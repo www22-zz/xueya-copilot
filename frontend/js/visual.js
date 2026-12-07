@@ -199,7 +199,7 @@
       node.el.addEventListener('blur',()=>{focused=null;drawGraph();});
       node.el.addEventListener('keydown',event=>{if(event.key==='Escape'){hovered=null;focused=null;drawGraph();node.el.blur();}});
     }
-    toggle.addEventListener('click',()=>{
+    toggle?.addEventListener('click',()=>{
       paused=!paused;toggle.setAttribute('aria-pressed',String(paused));
       toggle.setAttribute('aria-label',paused?'播放背景动态效果':'暂停背景动态效果');
       toggle.innerHTML=`<span data-icon="${paused?'play':'pause'}"></span>`;window.XueyaIcons();sync();

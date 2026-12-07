@@ -97,6 +97,8 @@ node scripts/test.js --frontend
 .venv/Scripts/python.exe -m scripts.check_redesign_browser --base http://127.0.0.1:4199 --out test-results/redesign-shots
 # 视频课程页（顶部提示删除、算法演示入口删除、随堂内联问答）与 Ask 侧栏滚轮检查（隔离数据库、模拟流、无付费调用）
 .venv/Scripts/python.exe -m scripts.check_video_course_browser
+# 公开首页导航、完整演示、学习路线、四种宽度、主题与减少动态效果（隔离数据库、受控流、无付费调用）
+.venv/Scripts/python.exe -m scripts.check_homepage_browser
 ```
 
 Node.js 20+ 用于前端回归。可选浏览器检查为 `node tests/e2e/browser.js`、`workspace.js`、`platform.js`，需要 Playwright 和浏览器，可设置 `CHROME_PATH`。测试使用临时数据库及受控上游，不等于真实模型质量验收。生成文件统一位于被 Git 忽略的 `test-results/`。

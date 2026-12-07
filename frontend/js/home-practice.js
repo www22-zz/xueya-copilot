@@ -20,8 +20,8 @@
     submit.disabled = index === null;
     submit.textContent = graded ? '重新作答' : '提交答案';
     feedback.textContent = !graded ? '' : index === 1
-      ? '回答正确。每次把候选区间缩小一半，最坏情况需要 O(log n) 次比较。'
-      : '回答错误。O(n) 是顺序查找的最坏复杂度，再试一次。';
+      ? '回答正确。平衡二叉搜索树的高度约为 log₂n，查找最多经过一条根到叶路径。'
+      : '回答错误。O(n) 是树退化成链时的最坏复杂度；平衡树的高度约为 log₂n，再试一次。';
   }
 
   function setMastered(mastered) {

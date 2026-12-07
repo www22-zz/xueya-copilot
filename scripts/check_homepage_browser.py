@@ -1,0 +1,298 @@
+"""Isolated browser acceptance for the public homepage learning journey.
+
+Runs with a temporary database and a controlled, browser-mocked answer stream.
+No external request or paid model call is allowed. Screenshots and a JSON report
+are written to the ignored test-results/homepage directory.
+"""
+from __future__ import annotations
+
+import json
+import socket
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+import uvicorn
+from playwright.sync_api import Page, expect, sync_playwright
+
+from backend.xueya.app import create_app
+from backend.xueya.config import Config
+from .browser_runtime import browser_path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "test-results" / "homepage"
+USERNAME = "homepagefixture"
+ROUTES = [
+    "#space/knowledge",
+    "#space/ask",
+    "#space/materials",
+    "#space/practice",
+    "#space/practice/hot100",
+    "#space/exams",
+    "#space/review",
+    "#space/materials/plan",
+    "#space/analysis/plans",
+]
+
+
+class NoModel:
+    async def generate(self, *args, **kwargs):
+        raise AssertionError("The isolated homepage check must not call a real model")
+
+
+def sse(payload: dict) -> str:
+    return "data: " + json.dumps(payload, ensure_ascii=False) + "\n\n"
+
+
+def reveal_page(page: Page) -> None:
+    reveals = page.locator("#homePage .reveal")
+    for index in range(reveals.count()):
+        reveal = reveals.nth(index)
+        reveal.scroll_into_view_if_needed()
+        page.wait_for_function(
+            "el => el.classList.contains('is-visible')", arg=reveal.element_handle()
+        )
+    page.evaluate("() => scrollTo({top: 0, behavior: 'instant'})")
+
+
+def check_width(page: Page, width: int) -> None:
+    page.set_viewport_size({"width": width, "height": 1000 if width >= 768 else 844})
+    page.goto(page.url.split("#", 1)[0] + "#home")
+    page.reload()
+    expect(page.locator(".home-header")).to_be_visible()
+    expect(page.get_by_role("link", name="功能演示", exact=True)).to_be_visible()
+    expect(page.get_by_role("link", name="原文引用", exact=True)).to_be_visible()
+    expect(page.get_by_role("link", name="练习巩固", exact=True)).to_be_visible()
+    expect(page.get_by_role("link", name="学习路线", exact=True)).to_be_visible()
+    expect(page.get_by_role("link", name="进入学习空间", exact=True)).to_be_visible()
+    expect(page.locator(".home-nav a")).to_have_count(4)
+    expect(page.locator("#motionToggle, .scroll-note")).to_have_count(0)
+    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
+
+    geometry = page.evaluate(
+        """() => {
+            const rect = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+            return {copy: rect('#possibilities .home-feature-copy'),
+                    demo: rect('#possibilities .home-feature-stage'),
+                    evidenceArt: rect('#evidence .evidence-art'),
+                    evidenceCopy: rect('#evidence .evidence-copy'),
+                    route: [...document.querySelectorAll('.route-stop')].map(el => el.getBoundingClientRect().toJSON())};
+        }"""
+    )
+    if width > 900:
+        assert geometry["copy"]["x"] < geometry["demo"]["x"], "question columns are not text/demo"
+        assert geometry["evidenceArt"]["x"] < geometry["evidenceCopy"]["x"], "evidence columns are not demo/text"
+        assert geometry["copy"]["y"] > geometry["demo"]["y"], "question copy must sit below the demo's top edge"
+        assert geometry["evidenceCopy"]["y"] > geometry["evidenceArt"]["y"], "evidence copy must sit below the art's top edge"
+    else:
+        assert geometry["copy"]["y"] < geometry["demo"]["y"], "mobile copy must precede the demo"
+        assert geometry["evidenceCopy"]["y"] < geometry["evidenceArt"]["y"], "mobile evidence copy must precede the art"
+    if width <= 700:
+        assert all(a["y"] < b["y"] for a, b in zip(geometry["route"], geometry["route"][1:])), "mobile route is not vertical"
+
+    reveal_page(page)
+    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth"), f"revealed page overflows at {width}"
+    # The original reveal controller hides off-screen elements again at scrollY=0.
+    # Freeze only the already-exercised reveal end state for truthful full-page captures.
+    page.add_style_tag(content="#homePage .reveal{opacity:1!important;transform:none!important}"
+                       "#homePage #demoContent[data-demo-stage] :is(.demo-question,.demo-answer,.demo-response,.demo-source,.demo-answer-note){visibility:visible!important}"
+                       "#homePage #demoContent :is(.demo-thinking,.demo-draft,.demo-pointer){display:none!important}")
+    names = {1440: "desktop-full", 768: "tablet-768-full", 390: "mobile-390-full", 360: "mobile-360-full"}
+    page.screenshot(path=str(OUT / f"{names[width]}.png"), full_page=True, animations="disabled")
+    if width in (1440, 390):
+        page.add_style_tag(content=".home-header,.skip-link{display:none!important}")
+        page.locator("#learning-path").screenshot(path=str(OUT / f"learning-route-{width}.png"), animations="disabled")
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    checks: list[str] = []
+    page_errors: list[str] = []
+    console_errors: list[str] = []
+    external: list[str] = []
+    stream_questions: list[str] = []
+
+    with tempfile.TemporaryDirectory(prefix="xueya-homepage-") as directory:
+        app = create_app(Config(root=ROOT, data_dir=Path(directory), api_key="",
+                                auto_import_demo=False, preserve_legacy_data=True), provider=NoModel())
+        sock = socket.socket()
+        sock.bind(("127.0.0.1", 0))
+        base = f"http://127.0.0.1:{sock.getsockname()[1]}"
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error", timeout_graceful_shutdown=3))
+        thread = threading.Thread(target=lambda: server.run(sockets=[sock]), daemon=True)
+        thread.start()
+        try:
+            for _ in range(100):
+                if server.started:
+                    break
+                time.sleep(.05)
+            assert server.started, "isolated host failed to start"
+
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(executable_path=browser_path(), headless=True)
+                context = browser.new_context(viewport={"width": 1440, "height": 1000}, service_workers="block")
+                try:
+                    def local_only(route):
+                        if route.request.url.startswith(base + "/"):
+                            route.continue_()
+                        else:
+                            external.append(route.request.url)
+                            route.abort()
+
+                    def mock_stream(route):
+                        payload = json.loads(route.request.post_data or "{}")
+                        question = str(payload.get("question") or "")
+                        stream_questions.append(question)
+                        answer = "受控回答：平衡二叉搜索树的查找复杂度为 O(log n)。"
+                        body = sse({"type": "workflow", "label": "正在核对受控讲义"})
+                        body += sse({"type": "content", "text": json.dumps({"answer": answer}, ensure_ascii=False)})
+                        body += sse({"type": "done", "ok": True, "answer": answer, "sources": [],
+                                     "engine": "资料问答", "online": True, "model": "controlled"})
+                        route.fulfill(status=200, content_type="text/event-stream; charset=utf-8", body=body)
+
+                    context.route("**/*", local_only)
+                    context.route("**/api/agent/stream", mock_stream)
+                    reply = context.request.post(base + "/api/account/register", data={
+                        "username": USERNAME, "password": "Fixture123", "confirmPassword": "Fixture123"})
+                    assert reply.ok, reply.text()
+                    page = context.new_page()
+                    page.set_default_timeout(20000)
+                    page.on("pageerror", lambda error: page_errors.append(str(error)))
+                    page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
+
+                    page.goto(base + "/#home")
+                    expect(page.locator(".home-header")).to_be_visible()
+                    expect(page.locator(".closing-section")).to_have_count(0)
+                    expect(page.locator(".route-stop")).to_have_count(6)
+                    expect(page.locator(".route-road-edge")).to_have_count(2)
+                    expect(page.locator(".route-footprints ellipse")).to_have_count(24)
+                    assert page.locator(".home-header .brand").get_attribute("href") == "#home"
+                    assert not stream_questions, "viewing the homepage must not call the model"
+                    checks.append("navigation-and-static-examples")
+
+                    page.evaluate(
+                        """() => {
+                            window.homeDemoStages = [];
+                            const el = document.querySelector('#demoContent');
+                            const record = () => window.homeDemoStages.push(el.dataset.demoStage || 'complete');
+                            record();
+                            new MutationObserver(record).observe(el, {attributes: true, attributeFilter: ['data-demo-stage']});
+                        }"""
+                    )
+                    page.locator("#demoContent").scroll_into_view_if_needed()
+                    page.wait_for_function(
+                        "() => window.homeDemoStages.includes('answering') && !document.querySelector('#demoContent').dataset.demoStage"
+                    )
+                    expect(page.locator(".demo-response")).to_be_visible()
+                    expect(page.locator(".demo-source")).to_be_visible()
+                    assert "O(log n)" in page.locator(".demo-response").inner_text()
+                    assert not stream_questions, "playing the example must not call the model"
+                    checks.append("question-answer-citation-playback")
+
+                    page.locator("[data-preview-detail]").scroll_into_view_if_needed()
+                    page.wait_for_function(
+                        "() => ['complete', 'static'].includes(document.querySelector('#practicePreview .preview-screen').dataset.playback)"
+                    )
+                    expect(page.locator("[data-preview-feedback]")).to_contain_text("回答正确")
+                    expect(page.locator("[data-preview-status]").first).to_have_text("已掌握")
+                    assert not stream_questions, "playing practice must not call the model"
+                    checks.append("practice-playback-and-state")
+
+                    page.goto(base + "/#learning-path")
+                    page.wait_for_function(
+                        "() => { const top = document.querySelector('#learning-path').getBoundingClientRect().top; return top >= 75 && top <= 135; }"
+                    )
+                    page.reload()
+                    expect(page.locator("#learning-path")).to_be_visible()
+                    assert page.evaluate("() => location.hash") == "#learning-path"
+                    page.locator(".home-header .brand").click()
+                    page.wait_for_function("() => location.hash === '#home'")
+                    page.go_back()
+                    page.wait_for_function("() => location.hash === '#learning-path'")
+                    page.go_forward()
+                    page.wait_for_function("() => location.hash === '#home'")
+                    checks.append("hash-direct-refresh-back-forward")
+
+                    for width in (1440, 768, 390, 360):
+                        check_width(page, width)
+                    checks.append("responsive-1440-768-390-360-and-screenshots")
+
+                    page.set_viewport_size({"width": 1440, "height": 1000})
+                    for route in ROUTES:
+                        page.goto(base + "/" + route)
+                        expect(page.locator("#spacePage")).to_be_visible()
+                        expect(page.locator("#homePage")).to_be_hidden()
+                    checks.append("all-learning-route-destinations")
+
+                    page.goto(base + "/#home")
+                    page.locator(".home-feature-link").click()
+                    expect(page.locator("#chatInput")).to_be_visible()
+                    page.locator("#chatInput").fill("平衡二叉搜索树为什么是对数复杂度？")
+                    page.get_by_role("button", name="发送问题", exact=True).click()
+                    expect(page.locator(".ai-message").last).to_contain_text("受控回答")
+                    assert stream_questions == ["平衡二叉搜索树为什么是对数复杂度？"]
+                    checks.append("configured-path-with-controlled-stream")
+
+                    context.unroute("**/api/agent/stream")
+                    page.locator("#chatInput").fill("缺少配置时如何反馈？")
+                    page.get_by_role("button", name="发送问题", exact=True).click()
+                    page.wait_for_function(
+                        "() => { const el = [...document.querySelectorAll('.ai-message')].at(-1); return el && !el.classList.contains('loading-message') && el.innerText.length > 0; }"
+                    )
+                    missing_feedback = page.locator(".ai-message").last.inner_text()
+                    assert any(text in missing_feedback for text in ("未配置", "不可用", "本地", "失败")), missing_feedback
+                    assert not any(text in missing_feedback for text in ("受控回答",)), "missing configuration must not reuse a controlled answer"
+                    checks.append("missing-configuration-feedback")
+
+                    page.goto(base + "/#home")
+                    page.locator("#demoContent").scroll_into_view_if_needed()
+                    page.wait_for_function("() => document.querySelector('#demoContent').dataset.demoStage === 'answering'")
+                    page.wait_for_function("() => !document.querySelector('#demoContent').dataset.demoStage")
+                    expect(page.locator(".demo-response")).to_be_visible()
+                    expect(page.locator(".home-header")).to_be_visible()
+                    page.locator(".home-header .brand").focus()
+                    assert page.evaluate("() => document.activeElement === document.querySelector('.home-header .brand')")
+                    for theme in ("light", "dark"):
+                        page.evaluate("theme => localStorage.setItem('xueya-theme', theme)", arg=theme)
+                        page.reload()
+                        assert page.evaluate("() => document.documentElement.dataset.theme") == theme
+                        assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")
+                    checks.append("workspace-return-keyboard-focus-and-themes")
+                finally:
+                    context.close()
+
+                reduced = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce",
+                                              service_workers="block")
+                try:
+                    reduced_page = reduced.new_page()
+                    reduced_page.goto(base + "/#home")
+                    expect(reduced_page.locator(".demo-response")).to_be_visible()
+                    expect(reduced_page.locator(".home-feature-link")).to_be_visible()
+                    reduced_page.locator("[data-preview-detail]").scroll_into_view_if_needed()
+                    reduced_page.wait_for_function(
+                        "() => document.querySelector('#practicePreview .preview-screen').dataset.playback === 'static'"
+                    )
+                    expect(reduced_page.locator("[data-preview-feedback]")).to_contain_text("回答正确")
+                    assert reduced_page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")
+                    checks.append("reduced-motion-readable-and-usable")
+                finally:
+                    reduced.close()
+                    browser.close()
+        finally:
+            server.should_exit = True
+            thread.join(timeout=8)
+            sock.close()
+
+    assert not external, f"external requests were attempted: {external}"
+    assert not page_errors, f"page errors: {page_errors}"
+    assert not console_errors, f"console errors: {console_errors}"
+    report = {"checks": checks, "pageErrors": page_errors, "consoleErrors": console_errors,
+              "externalRequests": external, "controlledQuestions": stream_questions,
+              "screenshots": str(OUT)}
+    (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
