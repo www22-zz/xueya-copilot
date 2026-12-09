@@ -89,8 +89,8 @@ html[data-theme="dark"] #homePage {
 #homePage .home-feature-grid {
   display: grid;
   grid-template-columns: minmax(280px, 35fr) minmax(0, 65fr);
-  grid-template-rows: minmax(40px, 1fr) auto auto;
-  column-gap: clamp(36px, 4vw, 64px);
+  grid-template-rows: minmax(0, 1fr) auto auto 24px;
+  column-gap: clamp(32px, 3vw, 48px);
   row-gap: 22px;
   align-items: end;
 }
@@ -149,7 +149,7 @@ html[data-theme="dark"] #homePage {
 
 #homePage .home-feature-stage {
   grid-column: 2;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
   width: 100%;
   min-width: 0;
 }
@@ -292,9 +292,9 @@ html[data-theme="dark"] #homePage {
 
 #homePage .evidence-inner {
   grid-template-columns: minmax(0, 65fr) minmax(280px, 35fr);
-  grid-template-rows: minmax(40px, 1fr) auto auto;
-  grid-template-areas: "art blank" "art copy" "art link";
-  column-gap: clamp(40px, 5vw, 76px);
+  grid-template-rows: minmax(0, 1fr) auto auto 24px;
+  grid-template-areas: "art ." "art copy" "art link" "art .";
+  column-gap: clamp(32px, 3vw, 48px);
   row-gap: 22px;
   align-items: end;
   padding-block: 90px;
@@ -399,6 +399,14 @@ html[data-theme="dark"] #homePage {
   display: block;
   margin: 0;
   padding-top: 0;
+}
+
+@media (min-width: 901px) {
+  #homePage .home-practice-grid .rhythm-title {
+    grid-row: 1 / -1;
+    align-self: end;
+    margin-bottom: 48px;
+  }
 }
 
 #homePage .home-practice-grid .rhythm-title h2 {
