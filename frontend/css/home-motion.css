@@ -1,0 +1,728 @@
+/* Public homepage motion system. All automatic motion is optional and one-shot. */
+
+/* Reserve the header's original space so its compact state never moves content. */
+#homePage {
+  padding-top: 76px;
+}
+
+#homePage .home-header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  width: 100%;
+  margin-inline: auto;
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  transition:
+    height 330ms var(--ease-standard),
+    top 330ms var(--ease-standard),
+    width 330ms var(--ease-standard),
+    border-color 330ms var(--ease-standard),
+    border-radius 330ms var(--ease-standard),
+    background-color 330ms var(--ease-standard),
+    box-shadow 330ms var(--ease-standard);
+}
+
+#homePage .home-header.is-compact {
+  top: 10px;
+  width: min(calc(100% - 48px), 1280px);
+  height: 64px;
+  border-color: rgba(104, 107, 153, .28);
+  border-radius: 16px;
+  background: var(--home-header-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(169, 181, 255, .07),
+    0 8px 32px rgba(0, 0, 0, .18);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+
+html[data-theme="dark"] #homePage .home-header {
+  background: rgba(16, 17, 27, .28);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="dark"] #homePage .home-header.is-compact {
+  background: rgba(16, 17, 27, .62);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+
+/* Independent shared hover and active indicators never exchange state. */
+#homePage .home-nav > a {
+  position: relative;
+  z-index: 1;
+}
+
+#homePage .home-nav-hover-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at center, rgba(169, 181, 255, .18) 0%, rgba(116, 125, 232, .07) 45%, transparent 75%);
+  opacity: 0;
+  transform: translateX(0) translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 250ms var(--ease-standard),
+    opacity 200ms var(--ease-standard);
+  pointer-events: none;
+}
+
+#homePage .home-nav-hover-indicator.is-visible {
+  opacity: 1;
+}
+
+html[data-theme="dark"] #homePage .home-nav a.is-hovered {
+  color: #f8f8ff;
+}
+
+/* One shared indicator; JS only changes its compositor transform. */
+#homePage .home-nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a9b5ff, #cbb0f9);
+  box-shadow: 0 0 8px rgba(169, 181, 255, .18);
+  opacity: 0;
+  transform: translateX(0) scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 300ms var(--ease-standard),
+    opacity 200ms var(--ease-standard);
+  pointer-events: none;
+}
+
+#homePage .home-nav-indicator.is-visible {
+  opacity: 1;
+}
+
+html[data-theme="dark"] #homePage .home-nav a {
+  color: #9fa4ba;
+  transition: color 200ms var(--ease-standard);
+}
+
+html[data-theme="dark"] #homePage .home-nav a.is-current {
+  color: #cbb0f9;
+}
+
+/* Content entrance is visual-only; layout containers never change size. */
+.js-motion #homePage .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-standard),
+    transform 500ms var(--ease-standard);
+  will-change: auto;
+}
+
+.js-motion #homePage .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-motion #homePage :is(.home-feature-copy, .evidence-copy, .learning-path-heading, .evidence-art).reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* The evidence art stays in flow while the paper and citation enter separately. */
+.js-motion #homePage .evidence-art > :is(.excerpt-paper, .citation-float) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 550ms var(--ease-standard),
+    translate 550ms var(--ease-standard);
+}
+
+.js-motion #homePage .evidence-art:not(.is-visible) > .excerpt-paper {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.js-motion #homePage .evidence-art:not(.is-visible) > .citation-float {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.js-motion #homePage .evidence-art.is-visible > .citation-float {
+  transition-delay: 260ms;
+}
+
+.js-motion #homePage .evidence-copy.is-visible > h2 {
+  transition-delay: 120ms;
+}
+
+.js-motion #homePage .evidence-copy.is-visible > p {
+  transition-delay: 200ms;
+}
+
+.js-motion #homePage .evidence-copy.is-visible > small {
+  transition-delay: 280ms;
+}
+
+.js-motion #homePage :is(.home-feature-copy, .evidence-copy, .learning-path-heading) > :is(h2, p, small, .eyebrow) {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 500ms var(--ease-standard),
+    transform 500ms var(--ease-standard);
+}
+
+.js-motion #homePage :is(.home-feature-copy, .evidence-copy, .learning-path-heading):not(.is-visible) > :is(h2, p, small, .eyebrow) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-motion #homePage :is(.home-feature-copy, .evidence-copy).is-visible > p {
+  transition-delay: 80ms;
+}
+
+.js-motion #homePage :is(.home-feature-copy, .evidence-copy).is-visible > small {
+  transition-delay: 160ms;
+}
+
+.js-motion #homePage .learning-path-heading.is-visible > h2 {
+  transition-delay: 80ms;
+}
+
+.js-motion #homePage .learning-path-heading.is-visible > p {
+  transition-delay: 160ms;
+}
+
+.js-motion #homePage :is(.product-demo, .home-practice-preview, .evidence-art).reveal {
+  transition-delay: 160ms;
+}
+
+.js-motion #homePage :is(.home-feature-link, .evidence-link).reveal {
+  transition-delay: 240ms;
+}
+
+/* Section light spans both columns and every gap; the card light stays local. */
+#homePage .home-section-spotlight {
+  --section-mouse-x: 50%;
+  --section-mouse-y: 45%;
+  position: absolute;
+  z-index: -1;
+  top: -120px;
+  bottom: -120px;
+  left: 50%;
+  width: 100vw;
+  border: 0;
+  background: radial-gradient(750px circle at var(--section-mouse-x) var(--section-mouse-y), rgba(116, 125, 232, .22) 0%, rgba(85, 85, 143, .12) 40%, transparent 100%);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 350ms var(--ease-standard);
+  pointer-events: none;
+}
+
+#homePage .is-section-pointer > .home-section-spotlight {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+
+/* Local spotlight layers never replace the card's own surface. */
+#homePage .home-spotlight {
+  --card-mouse-x: 50%;
+  --card-mouse-y: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+#homePage .preview-screen.home-spotlight {
+  border-radius: 16px;
+}
+
+#homePage .home-spotlight > :not(.home-spotlight-layer):not(.preview-pointer) {
+  position: relative;
+  z-index: 1;
+}
+
+#homePage .preview-screen.home-spotlight > .preview-pointer {
+  position: absolute;
+  z-index: 3;
+}
+
+#homePage .home-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 2;
+  background: radial-gradient(350px circle at var(--card-mouse-x) var(--card-mouse-y), rgba(169, 181, 255, .25) 0%, rgba(119, 116, 203, .10) 40%, transparent 100%);
+  opacity: 0;
+  transition: opacity 350ms var(--ease-standard);
+  pointer-events: none;
+}
+
+#homePage .home-spotlight.is-pointer-inside .home-spotlight-layer {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+
+/* Real, focusable node links share one activeStep with their cards. */
+#homePage .route-stop::before {
+  display: none;
+}
+
+#homePage .route-card {
+  --route-card-y: 0px;
+  translate: 0 0;
+  transform: translateY(var(--route-card-y));
+  transition:
+    transform 250ms var(--ease-standard),
+    translate 500ms var(--ease-standard),
+    opacity 500ms var(--ease-standard),
+    background-color 250ms var(--ease-standard),
+    border-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard);
+}
+
+#homePage .route-stop-down .route-card {
+  --route-card-y: 34px;
+  transform: translateY(var(--route-card-y));
+}
+
+#homePage .route-node {
+  position: absolute;
+  z-index: 4;
+  top: var(--dot-y);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 1px var(--lavender), 0 0 0 8px rgba(116, 125, 232, .09);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    transform 250ms var(--ease-standard),
+    opacity 250ms var(--ease-standard),
+    background-color 250ms var(--ease-standard),
+    border-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard);
+}
+
+#homePage .route-node::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
+
+html[data-theme="dark"] #homePage .route-node {
+  border-color: #10111b;
+  background: #747de8;
+  box-shadow: 0 0 0 1px #686b99, 0 0 0 8px rgba(116, 125, 232, .09);
+}
+
+#homePage .route-stop::after {
+  transform: scaleY(1);
+  transition:
+    opacity 250ms var(--ease-standard),
+    background-color 250ms var(--ease-standard),
+    box-shadow 250ms var(--ease-standard),
+    transform 500ms var(--ease-standard);
+}
+
+#homePage .route-stop-up::after {
+  transform-origin: center bottom;
+}
+
+#homePage .route-stop-down::after {
+  transform-origin: center top;
+}
+
+#homePage .route-stop.is-active .route-card,
+#homePage .route-card:focus-visible {
+  transform: translateY(calc(var(--route-card-y) - 4px));
+}
+
+html[data-theme="dark"] #homePage .route-stop.is-active .route-card {
+  border-color: #686b99;
+  background: #292b44;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .15);
+}
+
+html[data-theme="dark"] #homePage .route-stop.is-active .route-card h3 {
+  color: #cbb0f9;
+}
+
+#homePage .route-stop.is-active .route-node {
+  border-color: #a9b5ff;
+  background: #f8f8ff;
+  box-shadow: 0 0 0 1px #a9b5ff, 0 0 0 8px rgba(169, 181, 255, .25), 0 0 22px rgba(169, 181, 255, .25);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+#homePage .route-stop.is-active::after {
+  background: #a9b5ff;
+  box-shadow: 0 0 10px rgba(169, 181, 255, .25);
+}
+
+#homePage .learning-route-wrap.has-active .route-stop:not(.is-active) .route-node,
+#homePage .learning-route-wrap.has-active .route-stop:not(.is-active)::after {
+  opacity: .42;
+}
+
+/* SVG paths are added by the controller from the existing center path. */
+#homePage .route-progress {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+#homePage .route-motion-ready :is(.route-road-edge, .route-road-center) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+#homePage .route-motion-ready .route-footprints ellipse {
+  opacity: 0;
+  transition: opacity 250ms var(--ease-standard);
+}
+
+#homePage .route-progress {
+  stroke: url(#homeRouteActiveGradient);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 300ms var(--ease-standard),
+    opacity 200ms var(--ease-standard);
+}
+
+#homePage .learning-route-wrap.has-active .route-progress {
+  opacity: 1;
+}
+
+#homePage .route-motion-ready.has-entered :is(.route-road-edge, .route-road-center) {
+  animation: home-route-draw var(--duration-path) var(--ease-standard) both;
+}
+
+#homePage .route-motion-ready.has-entered .route-footprints ellipse {
+  opacity: 1;
+}
+
+#homePage .route-motion-ready .route-card {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+#homePage .route-motion-ready.has-entered .route-card {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--step-delay) + 100ms);
+}
+
+#homePage .route-motion-ready .route-node {
+  opacity: 0;
+}
+
+#homePage .route-motion-ready.has-entered .route-node {
+  opacity: 1;
+  transition-delay: var(--step-delay);
+}
+
+#homePage .route-motion-ready .route-stop::after {
+  opacity: 0;
+  transform: scaleY(0);
+}
+
+#homePage .route-motion-ready.has-entered .route-stop::after {
+  opacity: 1;
+  transform: scaleY(1);
+  transition-delay: calc(var(--step-delay) + 60ms);
+}
+
+#homePage .route-motion-ready .route-flag {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-standard);
+}
+
+#homePage .route-motion-ready.has-entered .route-flag {
+  opacity: 1;
+  transition-delay: 1700ms;
+}
+
+#homePage .route-flow {
+  fill: none;
+  stroke: url(#homeRouteFlowGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: .14 .86;
+  stroke-dashoffset: .14;
+  opacity: 0;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+#homePage .route-flow.is-flowing {
+  animation: home-route-flow 3600ms linear both;
+}
+
+#homePage .route-node.is-flow-passing {
+  background: #cbb0f9;
+  box-shadow: 0 0 0 1px #a9b5ff, 0 0 0 7px rgba(169, 181, 255, .18);
+}
+
+/* Active input wins immediately, even during the entrance sequence. */
+#homePage .route-motion-ready.entry-complete .route-card,
+#homePage .route-motion-ready.entry-complete .route-node,
+#homePage .route-motion-ready.entry-complete .route-stop::after,
+#homePage .route-motion-ready.entry-complete .route-flag {
+  transition-delay: 0s;
+}
+
+#homePage .route-motion-ready.entry-complete .route-card {
+  opacity: 1;
+  translate: 0 0;
+}
+
+#homePage .route-motion-ready.entry-complete .route-node {
+  opacity: 1;
+}
+
+#homePage .route-motion-ready.entry-complete .route-stop::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+#homePage .route-motion-ready.entry-complete .route-flag {
+  opacity: 1;
+}
+
+#homePage .route-motion-ready.entry-complete :is(.route-road-edge, .route-road-center) {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+#homePage .route-motion-ready.entry-complete .route-footprints ellipse {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+@keyframes home-route-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes home-route-flow {
+  0% { opacity: 0; stroke-dashoffset: .14; }
+  8% { opacity: .85; }
+  82% { opacity: .85; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
+}
+
+/* Each section's light follows its actual visual subject. */
+html[data-theme="dark"] #homePage .possibilities {
+  --ambient-x: 51%;
+  --ambient-y: 45%;
+}
+
+html[data-theme="dark"] #homePage .evidence-section {
+  --ambient-x: 38%;
+  --ambient-y: 48%;
+}
+
+html[data-theme="dark"] #homePage .rhythm-section {
+  --ambient-x: 63%;
+  --ambient-y: 48%;
+}
+
+html[data-theme="dark"] #homePage .learning-path {
+  --ambient-x: 51%;
+  --ambient-y: 52%;
+}
+
+html[data-theme="dark"] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path)::before {
+  background: radial-gradient(ellipse 82% 72% at var(--ambient-x) var(--ambient-y), rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 78%);
+}
+
+html[data-theme="dark"] #homePage .route-step {
+  color: #b4b8ce;
+}
+
+html[data-theme="dark"] #homePage .route-icon {
+  color: #a9b5ff;
+}
+
+@media (min-width: 801px) {
+  #homePage #rhythm {
+    padding-bottom: 70px;
+  }
+
+  #homePage #learning-path {
+    padding-top: 65px;
+  }
+}
+
+/* Immediate press feedback and quiet link/button feedback. */
+#homePage .button {
+  transition:
+    transform 150ms var(--ease-standard),
+    background-color 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-standard);
+}
+
+#homePage :is(.button, .text-link) svg {
+  transition: transform 200ms var(--ease-standard);
+}
+
+#homePage .button:active {
+  transform: scale(.97);
+  transition-duration: 100ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] #homePage .home-nav a:hover {
+    color: #f8f8ff;
+    text-decoration: none;
+  }
+
+  html[data-theme="dark"] #homePage .button-blue:hover {
+    background: linear-gradient(135deg, #747de8, #a9b5ff);
+    box-shadow: 0 10px 28px rgba(116, 125, 232, .24);
+    transform: translateY(-2px);
+  }
+
+  html[data-theme="dark"] #homePage :is(.text-link, .home-feature-link, .evidence-link):hover {
+    color: #cbb0f9;
+  }
+
+  #homePage :is(.button, .text-link):hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 800px) {
+  #homePage .route-stop-down .route-card {
+    --route-card-y: 0px;
+  }
+
+  #homePage .route-node {
+    top: 7px;
+    left: 10px;
+  }
+
+  #homePage .route-stop::after {
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 600px) {
+  #homePage {
+    padding-top: 102px;
+  }
+
+  #homePage .home-header.is-compact {
+    top: 8px;
+    width: calc(100% - 24px);
+    height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #homePage .home-header,
+  #homePage .home-nav-indicator,
+  #homePage .route-card,
+  #homePage .route-node,
+  #homePage .route-stop::after,
+  #homePage .route-flag,
+  #homePage :is(.button, .text-link) svg {
+    transition-duration: 150ms;
+  }
+
+  #homePage .home-header {
+    transition-property: background-color, border-color;
+  }
+
+  .js-motion #homePage .reveal,
+  .js-motion #homePage :is(.home-feature-copy, .evidence-copy, .learning-path-heading) > :is(h2, p, small, .eyebrow),
+  .js-motion #homePage :is(.home-feature-copy, .evidence-copy, .learning-path-heading):not(.is-visible) > :is(h2, p, small, .eyebrow),
+  .js-motion #homePage .evidence-art > :is(.excerpt-paper, .citation-float) {
+    opacity: 1;
+    transform: none;
+    translate: 0 0;
+    transition: opacity 150ms var(--ease-standard);
+    transition-delay: 0s;
+  }
+
+  #homePage :is(.home-spotlight-layer, .home-section-spotlight),
+  #homePage .route-flow {
+    display: none;
+  }
+
+  #homePage .route-motion-ready .route-card,
+  #homePage .route-motion-ready.has-entered .route-card {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  #homePage .route-motion-ready .route-node,
+  #homePage .route-motion-ready.has-entered .route-node {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  #homePage .route-motion-ready .route-stop::after,
+  #homePage .route-motion-ready.has-entered .route-stop::after {
+    opacity: 1;
+    transform: scaleY(1);
+    transition-delay: 0s;
+  }
+
+  #homePage .route-motion-ready .route-flag,
+  #homePage .route-motion-ready.has-entered .route-flag {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  #homePage .route-motion-ready :is(.route-road-edge, .route-road-center),
+  #homePage .route-motion-ready.has-entered :is(.route-road-edge, .route-road-center) {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  #homePage .route-motion-ready .route-footprints ellipse,
+  #homePage .route-motion-ready.has-entered .route-footprints ellipse {
+    opacity: 1;
+    transition: none;
+  }
+
+  #homePage .route-stop.is-active .route-card,
+  #homePage .route-card:focus-visible {
+    transform: translateY(var(--route-card-y));
+  }
+
+  #homePage .route-stop.is-active .route-node {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #homePage .home-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-theme="dark"] #homePage .home-header {
+    background: #10111b;
+  }
+
+  html[data-theme="dark"] #homePage .home-header.is-compact {
+    background: #10111b;
+  }
+}

@@ -5,9 +5,19 @@
   --home-header-bg: rgba(250, 251, 254, .88);
 }
 
+html[data-theme="dark"]:has(#homePage:not([hidden])),
+html[data-theme="dark"] body:has(#homePage:not([hidden])) {
+  background: #10111b;
+}
+
 html[data-theme="dark"] #homePage {
-  --home-panel: #1b2432;
-  --home-header-bg: rgba(23, 30, 41, .9);
+  --home-copy: #9fa4ba;
+  --home-panel: #202237;
+  --home-header-bg: rgba(16, 17, 27, .9);
+  --home-border: #686b99;
+  --home-component: #303249;
+  background: #10111b;
+  color: #f8f8ff;
 }
 
 #homePage :is(#possibilities, #evidence, #rhythm, #learning-path) {
@@ -92,7 +102,7 @@ html[data-theme="dark"] #homePage {
   grid-template-rows: minmax(0, 1fr) auto auto 24px;
   column-gap: clamp(32px, 3vw, 48px);
   row-gap: 22px;
-  align-items: end;
+  align-items: center;
 }
 
 #homePage .home-feature-copy {
@@ -105,7 +115,7 @@ html[data-theme="dark"] #homePage {
 #homePage .home-feature-copy h2 {
   margin: 0 0 24px;
   color: var(--ink);
-  font-size: clamp(40px, 3.6vw, 52px);
+  font-size: clamp(34px, 3vw, 44px);
   font-weight: 570;
   line-height: 1.25;
   letter-spacing: -.05em;
@@ -148,6 +158,8 @@ html[data-theme="dark"] #homePage {
 }
 
 #homePage .home-feature-stage {
+  position: relative;
+  isolation: isolate;
   grid-column: 2;
   grid-row: 1 / span 4;
   width: 100%;
@@ -296,7 +308,7 @@ html[data-theme="dark"] #homePage {
   grid-template-areas: "art ." "art copy" "art link" "art .";
   column-gap: clamp(32px, 3vw, 48px);
   row-gap: 22px;
-  align-items: end;
+  align-items: center;
   padding-block: 90px;
 }
 
@@ -316,7 +328,7 @@ html[data-theme="dark"] #homePage {
 #homePage .evidence-copy h2 {
   margin: 0 0 24px;
   color: var(--ink);
-  font-size: clamp(40px, 3.6vw, 52px);
+  font-size: clamp(34px, 3vw, 44px);
   line-height: 1.25;
 }
 
@@ -399,19 +411,19 @@ html[data-theme="dark"] #homePage {
   display: block;
   margin: 0;
   padding-top: 0;
+  align-self: end;
 }
 
 @media (min-width: 901px) {
   #homePage .home-practice-grid .rhythm-title {
     grid-row: 1 / -1;
-    align-self: end;
     margin-bottom: 48px;
   }
 }
 
 #homePage .home-practice-grid .rhythm-title h2 {
   margin: 20px 0 22px;
-  font-size: clamp(35px, 3.35vw, 48px);
+  font-size: clamp(31px, 2.9vw, 42px);
 }
 
 #homePage .home-practice-preview {
@@ -525,7 +537,7 @@ html[data-theme="dark"] #homePage {
 }
 
 #homePage .learning-path-heading {
-  max-width: 690px;
+  max-width: 900px;
   margin-inline: auto;
   text-align: center;
 }
@@ -533,7 +545,7 @@ html[data-theme="dark"] #homePage {
 #homePage .learning-path-heading h2 {
   margin: 20px 0 18px;
   color: var(--ink);
-  font-size: clamp(35px, 3.7vw, 50px);
+  font-size: clamp(30px, 3vw, 42px);
   font-weight: 560;
   line-height: 1.3;
   letter-spacing: -.05em;
@@ -663,10 +675,20 @@ html[data-theme="dark"] #homePage {
 #homePage .route-card {
   position: relative;
   z-index: 2;
+  display: block;
   width: 100%;
   min-width: 0;
-  padding: 0 9px;
+  padding: 8px 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--ink);
   text-align: center;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+#homePage .route-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 #homePage .route-stop-up .route-card {
@@ -724,30 +746,6 @@ html[data-theme="dark"] #homePage {
   line-height: 1.75;
 }
 
-#homePage .route-card a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 30px;
-  color: var(--blue);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-#homePage .route-card a svg {
-  width: 13px;
-  height: 13px;
-}
-
-#homePage .route-node-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1px 9px;
-}
-
 #homePage .learning-route-note {
   margin-top: 52px;
   color: var(--home-copy);
@@ -780,21 +778,303 @@ html[data-theme="dark"] #homePage {
   flex: 0 0 auto;
 }
 
+/* Dark homepage: the specified palette, visible ambient light and three surface levels. */
+html[data-theme="dark"] #homePage::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 18% at 51% 4%, rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 75%);
+  opacity: 1;
+}
+
+html[data-theme="dark"] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path) {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-theme="dark"] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  background: radial-gradient(ellipse 82% 72% at 51% 45%, rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 78%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] #homePage .home-header {
+  border-bottom-color: #42445b;
+}
+
+html[data-theme="dark"] #homePage .home-header .brand,
+html[data-theme="dark"] #homePage :is(.home-feature-copy h2, .evidence-copy h2, .learning-path-heading h2, .learning-path-cta h2) {
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .hero {
+  border-color: #686b99;
+  background: linear-gradient(135deg, #292b44 0%, #202237 100%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(169, 181, 255, .08);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme="dark"] #homePage .hero-keyword,
+html[data-theme="dark"] #homePage .hero-title-accent .hero-keyword {
+  --keyword-fill: linear-gradient(110deg, #a9b5ff 0%, #cbb0f9 100%);
+  --keyword-glow: rgba(169, 181, 255, .13);
+}
+
+html[data-theme="dark"] #homePage .home-title-accent {
+  color: #cbb0f9;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    html[data-theme="dark"] #homePage .home-title-accent {
+      background: linear-gradient(105deg, #a9b5ff, #cbb0f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+html[data-theme="dark"] #homePage :is(.eyebrow, .home-feature-link, .evidence-link, .preview-practice-link, .site-footer > a:last-child) {
+  color: #a9b5ff;
+}
+
+html[data-theme="dark"] #homePage :is(.hero-description, .home-feature-copy > p, .evidence-copy p, .learning-path-heading p, .demo-answer p, .demo-file, .intro-strip, .intro-strip > div, .site-footer, .node-subtitle, .knowledge-center > span, .knowledge-leaf, .universe-caption, .node-tooltip) {
+  color: #9fa4ba;
+}
+
+html[data-theme="dark"] #homePage :is(.hero-footnote, .home-example-note, .evidence-note, .demo-sidebar > small, .demo-file small, .demo-library-status, .demo-answer-note, .practice-detail-meta, .practice-row-id, .practice-row-meta, .practice-sync, .preview-feedback, .learning-route-note) {
+  color: #b4b8ce;
+}
+
+html[data-theme="dark"] #homePage :is(.intro-strip > p, .knowledge-center, .node-title, .node-tooltip strong, .practice-detail-head h2, .practice-row-title, .practice-prompt) {
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .node-tooltip {
+  border-color: #42445b;
+  background: #303249;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+}
+
+html[data-theme="dark"] #homePage .node-tooltip > span,
+html[data-theme="dark"] #homePage :is(.knowledge-node.is-active .node-title, .knowledge-node:hover .node-title, .knowledge-leaf.is-active) {
+  color: #a9b5ff;
+}
+
+html[data-theme="dark"] #homePage .knowledge-connections path {
+  stroke: #686b99;
+}
+
+html[data-theme="dark"] #homePage .universe-light {
+  background: radial-gradient(ellipse at 48% 44%, rgba(52, 53, 106, .42), transparent 68%);
+}
+
+html[data-theme="dark"] #homePage .button-blue {
+  border-color: #747de8;
+  background: linear-gradient(135deg, #747de8, #9b8ae8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(169, 181, 255, .08);
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .home-feature-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% -13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(52, 53, 106, .36), transparent 72%);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] #homePage :is(.demo-heading, #demoPanel, .preview-workbench, .learning-path-cta) {
+  border-color: #686b99;
+  background: linear-gradient(135deg, #292b44 0%, #202237 100%);
+}
+
+html[data-theme="dark"] #homePage :is(#demoPanel, .preview-workbench) {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(169, 181, 255, .08);
+}
+
+html[data-theme="dark"] #homePage .demo-heading > span {
+  border-color: #42445b;
+  background: #303249;
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .demo-sidebar {
+  border-color: #42445b;
+  background: #303249;
+}
+
+html[data-theme="dark"] #homePage .demo-question {
+  border-color: #42445b;
+  background: #303249;
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .demo-answer {
+  border-color: #42445b;
+  background: #303249;
+}
+
+html[data-theme="dark"] #homePage .demo-response strong,
+html[data-theme="dark"] #homePage .demo-sidebar > strong {
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .demo-response b {
+  color: #a9b5ff;
+}
+
+html[data-theme="dark"] #homePage .demo-compose {
+  border-color: #42445b;
+  background: #303249;
+  box-shadow: inset 0 1px 0 rgba(169, 181, 255, .08);
+  color: #b4b8ce;
+}
+
+html[data-theme="dark"] #homePage .demo-source {
+  border-color: #686b99;
+  background: #44456b;
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .demo-avatar {
+  background: #f8f8ff;
+  color: #202237;
+}
+
+html[data-theme="dark"] #homePage :is(.home-practice-preview .practice-list-pane, .home-practice-preview .practice-detail) {
+  border-color: #42445b;
+  background: #303249;
+}
+
+html[data-theme="dark"] #homePage :is(.home-practice-preview .practice-topic, .home-practice-preview .chip, .preview-workbench .button-outline) {
+  border-color: #42445b;
+  background: #303249;
+  color: #b4b8ce;
+}
+
+html[data-theme="dark"] #homePage .home-practice-preview .practice-row.is-active {
+  border-color: #686b99;
+  background: #44456b;
+}
+
+html[data-theme="dark"] #homePage .home-practice-preview .practice-option {
+  border-color: #42445b;
+  background: #202237;
+  color: #f8f8ff;
+}
+
+html[data-theme="dark"] #homePage .home-practice-preview .practice-option.is-chosen {
+  border-color: #747de8;
+  background: #44456b;
+}
+
+html[data-theme="dark"] #homePage .home-practice-preview .practice-option.is-correct {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 13%, #303249);
+}
+
+html[data-theme="dark"] #homePage .home-practice-preview .practice-option.is-wrong {
+  border-color: var(--preview-error);
+  background: color-mix(in srgb, var(--preview-error) 13%, #303249);
+}
+
+html[data-theme="dark"] #homePage .preview-workbench [data-preview-master].is-recorded {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, #303249);
+  color: var(--green);
+}
+
+html[data-theme="dark"] #homePage :is(.intro-strip, .site-footer) {
+  border-color: #42445b;
+}
+
+html[data-theme="dark"] #homePage .route-step,
+html[data-theme="dark"] #homePage .route-icon {
+  color: #747de8;
+}
+
+html[data-theme="dark"] #homePage .route-road-edge {
+  stroke: #42445b;
+}
+
+html[data-theme="dark"] #homePage .route-road-center,
+html[data-theme="dark"] #homePage .route-flag {
+  stroke: #686b99;
+}
+
+html[data-theme="dark"] #homePage .route-footprints {
+  fill: #24243f;
+  stroke: #686b99;
+}
+
+html[data-theme="dark"] #homePage .evidence-orbit {
+  border-color: #42445b;
+}
+
+html[data-theme="dark"] #homePage .excerpt-paper {
+  border-color: #686b99;
+  background: #f8f8ff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(169, 181, 255, .08);
+}
+
+html[data-theme="dark"] #homePage .excerpt-paper h3 {
+  color: #202237;
+}
+
+html[data-theme="dark"] #homePage .excerpt-paper p,
+html[data-theme="dark"] #homePage .excerpt-paper :is(.paper-top, .paper-bottom),
+html[data-theme="dark"] #homePage .excerpt-paper > small {
+  color: #42445b;
+}
+
+html[data-theme="dark"] #homePage .excerpt-paper mark {
+  background: #a9b5ff;
+  color: #202237;
+}
+
+html[data-theme="dark"] #homePage .citation-float {
+  border-color: #686b99;
+  background: #44456b;
+  color: #f8f8ff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+}
+
 html[data-theme="dark"] #homePage .route-stop::before {
-  border-color: #171e29;
+  border-color: #10111b;
+  background: #747de8;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  #homePage .home-nav a:hover,
-  #homePage .route-card a:hover {
+  #homePage .home-nav a:hover {
     color: var(--blue);
     text-decoration: underline;
     text-underline-offset: 5px;
   }
 
-  html[data-theme="dark"] #homePage .home-nav a:hover,
-  html[data-theme="dark"] #homePage .route-card a:hover {
-    color: #c4cffc;
+  #homePage .route-card:hover {
+    border-color: color-mix(in srgb, var(--blue) 20%, transparent);
+    background: color-mix(in srgb, var(--blue) 5%, transparent);
+  }
+
+  html[data-theme="dark"] #homePage .route-card:hover {
+    border-color: #686b99;
+    background: #24243f;
+  }
+
+  #homePage .route-card:hover h3,
+  html[data-theme="dark"] #homePage .home-nav a:hover {
+    color: #a9b5ff;
   }
 }
 
@@ -908,16 +1188,13 @@ html[data-theme="dark"] #homePage .route-stop::before {
     min-height: 6.4em;
   }
 
-  #homePage .route-node-links {
-    gap: 0 5px;
-  }
 }
 
 @media (max-width: 800px) {
   #homePage .home-feature-copy h2,
   #homePage .home-practice-grid .rhythm-title h2,
   #homePage .evidence-copy h2 {
-    font-size: 34px;
+    font-size: 30px;
   }
 
   #homePage .demo-panel {
@@ -1018,17 +1295,6 @@ html[data-theme="dark"] #homePage .route-stop::before {
     font-size: 12px;
   }
 
-  #homePage .route-card a {
-    justify-content: flex-start;
-    min-height: 32px;
-    font-size: 11px;
-  }
-
-  #homePage .route-node-links {
-    justify-content: flex-start;
-    gap: 0 16px;
-  }
-
   #homePage .learning-route-note {
     margin-top: 12px;
     text-align: left;
@@ -1113,7 +1379,7 @@ html[data-theme="dark"] #homePage .route-stop::before {
   #homePage .home-practice-grid .rhythm-title h2,
   #homePage .evidence-copy h2 {
     margin: 16px 0 17px;
-    font-size: 31px;
+    font-size: 28px;
   }
 
   #homePage .home-feature-copy > p,
@@ -1256,7 +1522,7 @@ html[data-theme="dark"] #homePage .route-stop::before {
   }
 
   #homePage .learning-path-heading h2 {
-    font-size: 34px;
+    font-size: 29px;
   }
 
   #homePage .learning-path-cta .button {
@@ -1301,9 +1567,25 @@ html[data-theme="dark"] #homePage .route-stop::before {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  #homePage .route-card {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   #homePage .home-header {
     background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-theme="dark"] #homePage .home-header {
+    background: #10111b;
+  }
+
+  html[data-theme="dark"] #homePage .hero {
+    background: #202237;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

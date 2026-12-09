@@ -4,28 +4,6 @@
   window.XueyaIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>{const name=el.dataset.icon;if(paths[name])el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;});
   document.addEventListener('DOMContentLoaded',()=>{
     window.XueyaIcons();const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    if('IntersectionObserver'in window){
-      document.body.classList.add('js-motion');
-      const observer=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-          if(entry.isIntersecting){
-            entry.target.classList.add('is-visible');
-          }else if(entry.boundingClientRect.top>0){
-            entry.target.classList.remove('is-visible');
-          }
-        });
-      },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-      window.addEventListener('scroll',()=>{
-        if(window.scrollY<40){
-          document.querySelectorAll('.reveal').forEach(el=>{
-            if(el.getBoundingClientRect().top>window.innerHeight){
-              el.classList.remove('is-visible');
-            }
-          });
-        }
-      },{passive:true});
-    }
     const universe=document.querySelector('.knowledge-universe');
     const canvas=document.getElementById('knowledgeCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
     const motion=window.XueyaMotion,fine=matchMedia('(hover: hover) and (pointer: fine)');

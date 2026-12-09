@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="css/sidebar-hub.css">
   <link rel="stylesheet" href="css/study-companion.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/home-motion.css">
   <noscript><style>html:not(.icons-ready) .material-symbols-outlined{visibility:visible}</style></noscript>
   <script>
   /* Runs after the stylesheets, so the @font-face is registered: reveal icon
@@ -106,6 +107,7 @@
   <script src="js/analysis-view.js" defer></script>
   <script src="js/motion.js" defer></script>
   <script src="js/visual.js" defer></script>
+  <script src="js/home-motion.js" defer></script>
   <script src="js/home-demo.js" defer></script>
   <script src="js/home-practice.js" defer></script>
   <script src="js/pointer.js" defer></script>
@@ -168,7 +170,7 @@
       <div class="intro-strip section-width reveal"><p>一次学习，三个小步骤。</p><div><span>带着资料提问</span><span class="strip-line"></span><span>回到原文理解</span><span class="strip-line"></span><span>通过练习巩固</span></div></div>
       <section id="possibilities" class="possibilities section-width section-space" aria-labelledby="possibilitiesTitle">
         <div class="home-feature-grid home-question-grid">
-          <div class="home-feature-copy reveal"><h2 id="possibilitiesTitle">拿着资料问，<br><span class="home-title-accent">答案带出处。</span></h2><p>从一个具体问题开始。学涯会沿着你选择的课程资料查找依据，回答之后，还能回到讲义原文核对。</p><small class="home-example-note"><span class="mini-dot"></span> 示例演示 · 浏览和播放不会调用真实模型</small></div>
+          <div class="home-feature-copy reveal"><h2 id="possibilitiesTitle">让每一份资料，<br><span class="home-title-accent">都能与你对话</span></h2><p>从一个具体问题开始。学涯会沿着你选择的课程资料查找依据，回答之后，还能回到讲义原文核对。</p><small class="home-example-note"><span class="mini-dot"></span> 示例演示 · 浏览和播放不会调用真实模型</small></div>
           <a class="text-link home-feature-link reveal" href="#space/ask">用我的资料提问 <span data-icon="arrow"></span></a>
           <div class="product-demo home-feature-stage reveal">
             <div class="demo-heading"><span>问得明白</span></div>
@@ -193,14 +195,14 @@
       </section>
       <section id="evidence" class="evidence-section" aria-labelledby="evidenceTitle">
         <div class="evidence-inner section-width">
-          <div class="evidence-copy reveal"><h2 id="evidenceTitle">沿着引用，<br><span class="home-title-accent">回到原文。</span></h2><p>刚才回答里的“讲义 · p.42”，对应这里的同一份示例资料。高亮句子说明了查找为什么只经过一条根到叶路径。</p><small class="evidence-note">资料不足时，学涯会明确说明，不补造出处。</small></div>
+          <div class="evidence-copy reveal"><h2 id="evidenceTitle">每一个答案，<br><span class="home-title-accent">都有迹可循</span></h2><p>刚才回答里的“讲义 · p.42”，对应这里的同一份示例资料。高亮句子说明了查找为什么只经过一条根到叶路径。</p><small class="evidence-note">资料不足时，学涯会明确说明，不补造出处。</small></div>
           <div class="evidence-art reveal"><div class="evidence-orbit"></div><div class="excerpt-paper"><div class="paper-top"><span data-icon="file"></span> 数据结构讲义 <span>第 42 页</span></div><small>3.2 二叉搜索树 · 示例原文</small><h3>每一次向下，<br>都缩小查找范围。</h3><p>查找操作从根节点开始，根据比较结果进入左子树或右子树，<mark>最多沿着一条根到叶的路径进行。</mark>在平衡二叉搜索树中，这条路径的长度约为 log₂n。</p><div class="paper-lines"><i></i><i></i><i></i></div><div class="paper-bottom">与上一段回答引用对应 <span data-icon="check"></span></div></div><div class="citation-float"><span data-icon="link"></span> 引用 1 · 已定位到原文 <span class="citation-number">1</span></div></div>
           <a class="text-link light-link evidence-link reveal" href="#space/materials">打开资料与课程 <span data-icon="arrow"></span></a>
         </div>
       </section>
       <section id="rhythm" class="rhythm-section section-width section-space" aria-labelledby="rhythmTitle">
         <div class="home-feature-grid home-practice-grid">
-          <div class="home-feature-copy rhythm-title reveal"><h2 id="rhythmTitle">做一道题，<br><span class="home-title-accent">看看自己会不会。</span></h2><p>还是这棵平衡二叉搜索树。先凭理解选择，再提交答案、查看反馈；答对后，把这道题标记为已掌握。</p><small class="home-example-note"><span class="mini-dot"></span> 固定示例题 · 不会写入你的练习记录</small></div>
+          <div class="home-feature-copy rhythm-title reveal"><h2 id="rhythmTitle">从理解知识，<br><span class="home-title-accent">到真正掌握</span></h2><p>还是这棵平衡二叉搜索树。先凭理解选择，再提交答案、查看反馈；答对后，把这道题标记为已掌握。</p><small class="home-example-note"><span class="mini-dot"></span> 固定示例题 · 不会写入你的练习记录</small></div>
           <article id="practicePreview" class="home-practice-preview home-feature-stage reveal">
           <div class="preview-screen" role="img" aria-label="平衡二叉搜索树查找练习示例，展示从答错、重新作答到答对并标记已掌握的过程。">
             <div class="practice-module preview-workbench" inert>
@@ -252,8 +254,8 @@
         </div>
       </section>
       <section id="learning-path" class="learning-path section-width section-space" aria-labelledby="learningPathTitle">
-        <div class="learning-path-heading reveal"><span class="eyebrow">A PATH THROUGH YOUR STUDIES</span><h2 id="learningPathTitle">从一份资料，到下一次复习。</h2><p>这是一条推荐路线，不是必须遵守的流程。从你的目标出发，每个节点都可以独立进入。</p></div>
-        <div class="learning-route-wrap reveal">
+        <div class="learning-path-heading reveal"><span class="eyebrow">A PATH THROUGH YOUR STUDIES</span><h2 id="learningPathTitle">让每一次学习，<span class="home-title-accent">成为下一次进步的起点</span></h2><p>这是一条推荐路线，不是必须遵守的流程。从你的目标出发，每个节点都可以独立进入。</p></div>
+        <div class="learning-route-wrap">
           <svg class="learning-route-map" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
             <path class="route-road-edge" d="M100 244 C170 244 220 252 300 252 S420 189 500 189 S620 235 700 235 S820 151 900 151 S1020 176 1100 176" transform="translate(0 -22)"></path>
             <path class="route-road-edge" d="M100 244 C170 244 220 252 300 252 S420 189 500 189 S620 235 700 235 S820 151 900 151 S1020 176 1100 176" transform="translate(0 22)"></path>
@@ -269,22 +271,22 @@
           </svg>
           <ol class="learning-route">
             <li class="route-stop route-stop-up" style="--dot-y:58.1%">
-              <article class="route-card"><span class="route-step">01 · 起点</span><div class="route-title"><span class="route-icon" data-icon="file"></span><h3>整理资料</h3></div><p>导入讲义和笔记，查看解析与索引状态。</p><a href="#space/knowledge">打开个人资料库 <span data-icon="arrow"></span></a></article>
+              <a class="route-card" href="#space/knowledge" aria-label="整理资料：打开个人资料库"><span class="route-step">01 · 起点</span><div class="route-title"><span class="route-icon" data-icon="file"></span><h3>整理资料</h3></div><p>导入讲义和笔记，查看解析与索引状态。</p></a>
             </li>
             <li class="route-stop route-stop-down" style="--dot-y:60%">
-              <article class="route-card"><span class="route-step">02 · 提问</span><div class="route-title"><span class="route-icon" data-icon="spark"></span><h3>带着资料提问</h3></div><p>选择课程上下文，回答有依据时可核对引用。</p><a href="#space/ask">进入资料问答 <span data-icon="arrow"></span></a></article>
+              <a class="route-card" href="#space/ask" aria-label="带着资料提问：进入资料问答"><span class="route-step">02 · 提问</span><div class="route-title"><span class="route-icon" data-icon="spark"></span><h3>带着资料提问</h3></div><p>选择课程上下文，回答有依据时可核对引用。</p></a>
             </li>
             <li class="route-stop route-stop-up" style="--dot-y:45%">
-              <article class="route-card"><span class="route-step">03 · 阅读</span><div class="route-title"><span class="route-icon" data-icon="link"></span><h3>读原文与课程</h3></div><p>从引用回到原文，也能打开书架、图谱和视频目录。</p><a href="#space/materials">打开课程资料学习 <span data-icon="arrow"></span></a></article>
+              <a class="route-card" href="#space/materials" aria-label="读原文与课程：打开课程资料学习"><span class="route-step">03 · 阅读</span><div class="route-title"><span class="route-icon" data-icon="link"></span><h3>读原文与课程</h3></div><p>从引用回到原文，也能打开书架、图谱和视频目录。</p></a>
             </li>
             <li class="route-stop route-stop-down route-practice-stop" style="--dot-y:56%">
-              <article class="route-card"><span class="route-step">04 · 巩固</span><div class="route-title"><span class="route-icon" data-icon="target"></span><h3>做题巩固</h3></div><p>课程练习、Hot100，以及 408 原创题与考点改编题。</p><div class="route-node-links"><a href="#space/practice">课程练习</a><a href="#space/practice/hot100">Hot100</a><a href="#space/exams">408 分科与模考</a></div></article>
+              <a class="route-card" href="#space/practice" aria-label="做题巩固：进入练习中心"><span class="route-step">04 · 巩固</span><div class="route-title"><span class="route-icon" data-icon="target"></span><h3>做题巩固</h3></div><p>课程练习、Hot100，以及 408 原创题与考点改编题。</p></a>
             </li>
             <li class="route-stop route-stop-up" style="--dot-y:36%">
-              <article class="route-card"><span class="route-step">05 · 回看</span><div class="route-title"><span class="route-icon" data-icon="refresh"></span><h3>回看错题</h3></div><p>按学习类别找到错题、原作答和解析。</p><a href="#space/review">打开错题本 <span data-icon="arrow"></span></a></article>
+              <a class="route-card" href="#space/review" aria-label="回看错题：打开错题本"><span class="route-step">05 · 回看</span><div class="route-title"><span class="route-icon" data-icon="refresh"></span><h3>回看错题</h3></div><p>按学习类别找到错题、原作答和解析。</p></a>
             </li>
             <li class="route-stop route-stop-down" style="--dot-y:42%">
-              <article class="route-card"><span class="route-step">06 · 下一步</span><div class="route-title"><span class="route-icon" data-icon="calendar"></span><h3>制定学习计划</h3></div><p>按目标生成并核对草稿，采用后再查看执行计划。</p><div class="route-node-links"><a href="#space/materials/plan">定制计划</a><a href="#space/analysis/plans">我的学习计划</a></div></article>
+              <a class="route-card" href="#space/materials/plan" aria-label="制定学习计划：进入定制计划"><span class="route-step">06 · 下一步</span><div class="route-title"><span class="route-icon" data-icon="calendar"></span><h3>制定学习计划</h3></div><p>按目标生成并核对草稿，采用后再查看执行计划。</p></a>
             </li>
           </ol>
         </div>

@@ -1,4 +1,4 @@
-/* Frame-synced pointer above modal dialogs; native cursors for editing. */
+/* Frame-synced workspace pointer; native cursors for editing and the public homepage. */
 (() => {
   document.addEventListener('DOMContentLoaded',()=>{
     const fine=matchMedia('(hover: hover) and (pointer: fine)');
@@ -58,6 +58,8 @@
     }
 
     function move(event){
+      const home=document.getElementById('homePage');
+      if(home&&!home.hidden)return hide();
       if(original())return;
       if(pressStart&&Math.hypot(event.clientX-pressStart.x,event.clientY-pressStart.y)>5)dragging=true;
       if(dragging||event.pointerType!=='mouse'||!fine.matches||reduced.matches)return hide();

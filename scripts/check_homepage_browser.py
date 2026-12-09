@@ -93,8 +93,7 @@ def check_width(page: Page, width: int) -> None:
 
     reveal_page(page)
     assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth"), f"revealed page overflows at {width}"
-    # The original reveal controller hides off-screen elements again at scrollY=0.
-    # Freeze only the already-exercised reveal end state for truthful full-page captures.
+    # Freeze the already-exercised, one-shot reveal end state for truthful full-page captures.
     page.add_style_tag(content="#homePage .reveal{opacity:1!important;transform:none!important}"
                        "#homePage #demoContent[data-demo-stage] :is(.demo-question,.demo-answer,.demo-response,.demo-source,.demo-answer-note){visibility:visible!important}"
                        "#homePage #demoContent :is(.demo-thinking,.demo-draft,.demo-pointer){display:none!important}")
@@ -167,6 +166,13 @@ def main() -> None:
                     expect(page.locator(".route-stop")).to_have_count(6)
                     expect(page.locator(".route-road-edge")).to_have_count(2)
                     expect(page.locator(".route-footprints ellipse")).to_have_count(24)
+                    for selector, title in {
+                        "#possibilitiesTitle": "让每一份资料，都能与你对话",
+                        "#evidenceTitle": "每一个答案，都有迹可循",
+                        "#rhythmTitle": "从理解知识，到真正掌握",
+                        "#learningPathTitle": "让每一次学习，成为下一次进步的起点",
+                    }.items():
+                        expect(page.locator(selector)).to_have_text(title)
                     assert page.locator(".home-header .brand").get_attribute("href") == "#home"
                     assert not stream_questions, "viewing the homepage must not call the model"
                     checks.append("navigation-and-static-examples")
@@ -199,6 +205,19 @@ def main() -> None:
                     assert not stream_questions, "playing practice must not call the model"
                     checks.append("practice-playback-and-state")
 
+                    route_cards = page.locator(".learning-route .route-card")
+                    expect(route_cards).to_have_count(6)
+                    assert route_cards.evaluate_all("els => els.every(el => el.tagName === 'A' && el.querySelector('p') && !el.querySelector('a'))")
+                    assert route_cards.evaluate_all("els => els.map(el => el.getAttribute('href'))") == [
+                        "#space/knowledge", "#space/ask", "#space/materials",
+                        "#space/practice", "#space/review", "#space/materials/plan",
+                    ]
+                    route_cards.first.locator("p").click()
+                    page.wait_for_function("() => location.hash === '#space/knowledge'")
+                    expect(page.locator("#spacePage")).to_be_visible()
+                    page.goto(base + "/#home")
+                    checks.append("whole-route-card-links-and-updated-titles")
+
                     page.goto(base + "/#learning-path")
                     page.wait_for_function(
                         "() => { const top = document.querySelector('#learning-path').getBoundingClientRect().top; return top >= 75 && top <= 135; }"
@@ -224,6 +243,14 @@ def main() -> None:
                         expect(page.locator("#spacePage")).to_be_visible()
                         expect(page.locator("#homePage")).to_be_hidden()
                     checks.append("all-learning-route-destinations")
+
+                    for area in ("materials", "algorithms", "exams"):
+                        page.goto(base + f"/#space/review/{area}")
+                        expect(page.locator(".wrong-area-tabs")).to_be_visible()
+                        expect(page.locator(".practice-review-title")).to_be_visible()
+                        expect(page.locator(".practice-review .study-quiz-card")).to_have_count(0)
+                        expect(page.locator("[data-wrong-refresh]")).to_have_count(0)
+                    checks.append("review-summary-banners-removed")
 
                     page.goto(base + "/#home")
                     page.locator(".home-feature-link").click()
