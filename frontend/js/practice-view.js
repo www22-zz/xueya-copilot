@@ -671,7 +671,6 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const selection=focused?.selectionStart,selectionEnd=focused?.selectionEnd;
     const sameQuestion=root.dataset.renderedQuestion===(current()?.id||'');
     const openDetails=sameQuestion?[...root.querySelectorAll('details')].map(el=>el.open):[],detailScroll=sameQuestion?root.querySelector('.practice-detail-pane')?.scrollTop||0:0;
-    const savedReview=root.querySelector('[data-review-area]');
     root.dataset.renderedQuestion=current()?.id||'';
     root.innerHTML=`<div class="practice-module ${view!=='review'&&ui.category==='hot100'?'hot100-workbench':''} ${view==='review'?'practice-review':''} ${ui.detailFullscreen&&current()?'is-fullscreen':''}">${toolbar()}${loading?'<p role="status">正在加载题库…</p>':loadError?`<p role="alert">${e(loadError)}</p>`:''}<div class="practice-split"><section class="practice-list-pane">${listRows()}</section><section class="practice-detail-pane">${detail()}</section></div></div>`;
     listScroller().scrollTop=position().scroll||0;
@@ -679,13 +678,6 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     ensureSelectedVisible();
     if(current()&&ui.category==='hot100'&&demoIds().includes(current().id)){
       const link=document.createElement('a');link.className='button button-outline';link.href='/algorithm-demo.html?question='+encodeURIComponent(current().id);link.target='_blank';link.rel='noopener';link.textContent='打开交互演示';root.querySelector('.practice-detail-pane').prepend(link);
-    }
-    if(view==='review'&&globalThis.XueyaStudyQuiz){
-      const keep=savedReview?.dataset.reviewArea===reviewArea()&&savedReview.dataset.bankVersion===client.version;
-      const section=keep?savedReview:document.createElement('section');section.className='study-quiz-card panel';
-      section.dataset.reviewArea=reviewArea();section.dataset.bankVersion=client.version;
-      root.querySelector('.wrong-area-tabs').after(section);
-      if(!keep)globalThis.XueyaStudyQuiz.review(section,{area:reviewArea(),bank:bank()});
     }
     root.querySelectorAll('details').forEach((el,i)=>{el.open=Boolean(openDetails[i]);});
     if(focusSelector){const input=root.querySelector(focusSelector);input?.focus({preventScroll:true});if(selection!=null&&typeof input?.setSelectionRange==='function')try{input.setSelectionRange(selection,selectionEnd);}catch{}}
