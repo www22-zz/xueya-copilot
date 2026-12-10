@@ -673,6 +673,8 @@ POST /plan/adopt继续要求confirmed=true、业务expectedRevision及operationI
 
 ## Markdown 第三层目录
 
+知识点节点（包括目录节点、已提取节点及固定练习节点）兼容新增 `introduction`（纯文本段落）、`introductionSource`（资料简介/知识点导读/学习导读）及 `difficulty: {stars,maxStars:5,label,basis:"topic-rule",reason}`。`stars` 为 1—5，按知识点主题规则估计学习难度，不表示个人掌握度或题目评分。简介优先节选当前可访问资料；固定练习提供知识点导读，无正文时明确说明。字段只在读取时计算，不调用模型、不创建作业、不改变持久节点 ID 或题目归属。
+
 `GET /api/learning/space/course-graph` 在已就绪 Markdown 尚无已保存的资料知识点时，直接从当前修订的校验片段 `sectionPath` 构建第三层节点，按原文顺序展示。节点的 `sourceType` 为 `markdown-outline`，`questionIds` 为空，出处绑定当前文档与片段；不提交作业、不生成题目、不计入 AI 完成批次。`coverage.outlineNodes` 表示本次目录节点数。文档新增 `title` 供中文章节名展示，`name` 仍保留原文件名。已有资料知识点优先，归档或被替换的文档不显示目录；原有资料正文保护继续生效。
 
 

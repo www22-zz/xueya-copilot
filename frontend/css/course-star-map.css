@@ -12,7 +12,7 @@
 .cg-star-root .cg-star-root-title{fill:#ffe09a;font-size:21px;font-weight:700}
 .cg-star-rail{fill:none;stroke:url(#cg-rail);stroke-width:1.8;filter:drop-shadow(0 0 4px #38bdf85a)}
 .cg-star-flow{fill:none;stroke:#ffe7a1;stroke-width:2;stroke-dasharray:3 240;animation:cg-stream 8s linear infinite}
-.cg-star-map{cursor:default}
+.cg-star-map{cursor:var(--xueya-default-cursor,default)}
 .cg-star-map.cg-panning{cursor:grabbing}
 .cg-chapter,.cg-leaf,.cg-theme{cursor:pointer;outline:none}
 .cg-chapter rect,.cg-leaf rect{fill:#101827;stroke:#27364b;stroke-width:1}
@@ -46,6 +46,17 @@
 .cg-pop-body{flex:1;min-height:120px;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
 .cg-pop-body:focus-visible{outline:2px solid var(--stitch-primary,#4058d8);outline-offset:-2px}
 .cg-pop-section h4{margin:0 0 10px;font-size:13px;color:var(--stitch-on-surface-variant,#5d6b8c)}
+.cg-pop-introduction p{margin:0;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+.cg-pop-introduction h4 small{margin-left:8px;font-size:11px;font-weight:400}
+.cg-pop-difficulty{padding:14px 16px;border:1px solid var(--stitch-outline-variant,#c8d2e6);border-radius:12px;background:var(--stitch-surface-container-low,#f2f5fb)}
+.cg-pop-difficulty-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cg-pop-difficulty-heading h4{margin:0 auto 0 0}
+.cg-pop-difficulty-heading strong{font-size:12px;font-weight:600}
+.cg-difficulty-stars{color:#a66b08;font-size:19px;letter-spacing:2px;white-space:nowrap;line-height:1.4}
+html[data-theme=dark] .cg-difficulty-stars{color:#ffd166}
+.cg-difficulty-unfilled{opacity:.5}
+.cg-pop-difficulty p{margin:8px 0 4px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.cg-pop-difficulty>small{color:var(--stitch-on-surface-variant,#5d6b8c);font-size:11px;line-height:1.6}
 .cg-pop-question{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid var(--stitch-outline-variant,#c8d2e6);border-radius:12px;padding:12px 14px;background:var(--stitch-surface-container-low,#f2f5fb);color:inherit;text-decoration:none;font:inherit;font-size:13px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .cg-pop-question+ .cg-pop-question{margin-top:8px}
 .cg-pop-question strong{font-weight:600}

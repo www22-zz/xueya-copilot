@@ -45,6 +45,7 @@ def test_graph_opens_local_markdown_without_generation_and_removes_withdrawn_nod
         assert graph['coverage']['outlineNodes'] == 2
         assert graph['coverage']['completedRanges'] == 0
         assert graph['coverage']['questions'] == 0
+        assert all(n['introduction'] and 1 <= n['difficulty']['stars'] <= 5 for n in nodes)
         assert p.db.one('SELECT count(*) AS n FROM revisions')['n'] == revisions
         assert not p.db.one('SELECT id FROM invocations')
         from backend.xueya.account_scope import account_owner

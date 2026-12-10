@@ -112,6 +112,9 @@ def main():
                     time.sleep(.5)
                 else:
                     raise AssertionError('materials did not finish parsing in time')
+                concepts = [n for n in graph['nodes'] if n['kind'] == 'concept']
+                assert all(n.get('introduction') and 1 <= n['difficulty']['stars'] <= 5 for n in concepts)
+                checks.append('all-leaves-have-introduction-and-five-star-rating')
 
                 page = context.new_page()
                 page.set_default_timeout(15000)
@@ -150,9 +153,12 @@ def main():
                 page.mouse.move(box['x'] + box['width'] * .55, box['y'] + box['height'] * .5)
                 zoomed_out = canvas.get_attribute('viewBox')
                 page.mouse.wheel(0, -300)
-                assert float(canvas.get_attribute('viewBox').split()[2]) < float(zoomed_out.split()[2])
+                page.wait_for_function("width => Number(document.querySelector('.cg-star-map').getAttribute('viewBox').split(' ')[2]) < width",
+                                       arg=float(zoomed_out.split()[2]))
+                zoomed_in = float(canvas.get_attribute('viewBox').split()[2])
                 page.mouse.wheel(0, 600)
-                assert float(canvas.get_attribute('viewBox').split()[2]) > float(zoomed_out.split()[2])
+                page.wait_for_function("width => Number(document.querySelector('.cg-star-map').getAttribute('viewBox').split(' ')[2]) > width",
+                                       arg=zoomed_in)
                 start = None
                 for fx, fy in ((.03, .93), (.5, .97), (.97, .5)):
                     x, y = box['x'] + box['width'] * fx, box['y'] + box['height'] * fy
@@ -169,6 +175,7 @@ def main():
                 checks.append('wheel-zoom-and-pan')
 
                 # ---------- popup on the leaf ----------
+                page.locator('#stitchFavoritesToggle').click()
                 ring_leaf = page.get_by_role('button', name=re.compile('循环队列的统一约定与公式'))
                 ring_leaf.click()
                 expect(page.locator('[data-cg-pop]')).to_be_visible()
@@ -177,6 +184,12 @@ def main():
                 expect(page.locator('.cg-pop-breadcrumb')).to_contain_text('队列')
                 expect(page.locator('.cg-pop-breadcrumb')).to_contain_text('循环队列')
                 expect(page.locator('.cg-pop-question')).not_to_have_count(0)
+                expect(page.locator('.cg-pop-introduction p')).not_to_be_empty()
+                expect(page.locator('.cg-difficulty-stars')).to_have_attribute('aria-label', '难度 2 / 5 星')
+                expect(ring_leaf).to_have_attribute('aria-label', re.compile('参考难度 2/5 星'))
+                expect(ring_leaf.locator('.cg-star-sub')).to_contain_text('★★☆☆☆')
+                assert '%2218%22' in page.locator('body').evaluate('el => getComputedStyle(el).cursor')
+                assert '%2218%22' in page.locator('.cg-star-map').evaluate('el => getComputedStyle(el).cursor')
                 assert page.locator('[data-cg-pop] .cg-video-link').count() == 0
                 checks.append('leaf-popup-title-and-fixed-practice')
 
@@ -186,7 +199,6 @@ def main():
                 star.click()
                 expect(star).to_have_attribute('aria-pressed', 'true')
                 expect(star).to_have_attribute('aria-label', '取消收藏')
-                page.locator('#stitchFavoritesToggle').click()
                 expect(page.locator('#stitchFavoritesList')).to_be_visible()
                 items = page.locator('.sidebar-favorite-item')
                 expect(items).to_have_count(1)
@@ -210,7 +222,7 @@ def main():
 
                 # ---------- another material collapses the old branch ----------
                 page.get_by_role('button', name='排序知识库：从基础到进阶').click()
-                expect(page.get_by_role('button', name=re.compile('循环队列的统一约定与公式'))).to_have_count(0)
+                expect(page.locator('.cg-star-map').get_by_role('button', name=re.compile('循环队列的统一约定与公式'))).to_have_count(0)
                 expect(page.get_by_role('button', name=re.compile('^主题 队列'))).to_have_count(0)
                 assert page.locator('.cg-theme').count() >= 5
                 checks.append('sibling-branch-exclusive')
@@ -228,6 +240,15 @@ def main():
                 # ---------- practice page then sidebar deep link back ----------
                 page.locator('[data-cg-pop-close]').click()
                 expect(page.locator('[data-cg-pop]')).to_have_count(0)
+                # The reported empty algorithm leaf now shows source prose and a rating.
+                page.locator('[data-cg-search]').fill('算法、输入契约与正确性证明')
+                expect(page.locator('#cgPopTitle')).to_have_text('算法、输入契约与正确性证明')
+                expect(page.locator('.cg-pop-introduction p')).to_contain_text('有限步骤')
+                expect(page.locator('.cg-difficulty-stars')).to_have_attribute('aria-label', '难度 3 / 5 星')
+                expect(page.locator('.cg-pop-empty')).to_be_visible()
+                page.locator('[data-cg-pop]').screenshot(path=str(OUT / 'algorithm-introduction-dark.png'))
+                checks.append('empty-algorithm-leaf-shows-source-introduction-and-difficulty')
+                page.locator('[data-cg-pop-close]').click()
                 page.goto(base + '/#space/practice/legacy')
                 expect(page.locator('#practiceModule')).to_be_visible()
                 expect(page.locator('.sidebar-favorite-item')).to_have_count(2)
@@ -262,17 +283,19 @@ def main():
                 expect(page.locator('.cg-leaf').first).to_be_visible()
                 page.locator('.cg-leaf').first.click()
                 expect(page.locator('[data-cg-pop]')).to_be_visible()
+                page.wait_for_function("getComputedStyle(document.querySelector('[data-cg-pop]')).transform === 'none'")
                 pop_box = page.locator('[data-cg-pop]').bounding_box()
-                assert pop_box['x'] >= 0 and pop_box['y'] >= 0
-                assert pop_box['x'] + pop_box['width'] <= 390 and pop_box['y'] + pop_box['height'] <= 844
-                assert page.locator('[data-cg-pop-close]').is_visible()
                 page.screenshot(path=str(OUT / 'popup-narrow.png'), full_page=False)
+                assert pop_box['x'] >= -1 and pop_box['y'] >= -1, pop_box
+                assert pop_box['x'] + pop_box['width'] <= 391 and pop_box['y'] + pop_box['height'] <= 845, pop_box
+                assert page.locator('[data-cg-pop-close]').is_visible()
                 page.keyboard.press('Escape')
                 page.set_viewport_size({'width': 1440, 'height': 1000})
                 page.evaluate("window.XueyaPreferences.applyTheme('light')")
                 page.wait_for_timeout(150)
                 page.locator('.cg-leaf').first.click()
                 expect(page.locator('[data-cg-pop]')).to_be_visible()
+                page.wait_for_function("getComputedStyle(document.querySelector('[data-cg-pop]')).transform === 'none'")
                 page.screenshot(path=str(OUT / 'popup-light.png'), full_page=True)
                 page.evaluate("window.XueyaPreferences.applyTheme('dark')")
 

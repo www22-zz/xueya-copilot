@@ -115,7 +115,7 @@
     function apply(next) {
       const nextSignature = JSON.stringify(next);
       // Keep the currently rendered data, answers and popup intact while editing.
-      const busy = target.querySelector('[data-quiz-card]') || target.querySelector('.cg-pop-overlay') ||
+      const busy = target.querySelector('[data-quiz-card]') || pop?.overlay.isConnected ||
         (target.contains(document.activeElement) && document.activeElement.matches('input,textarea,select'));
       if (data && nextSignature !== signature && busy) return;
       data = next; index();
@@ -304,7 +304,9 @@
           return `<g class="cg-theme${isExpanded?' is-active':''}" transform="translate(${x} ${y-24})" tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="主题 ${e(n.label)}，${count}个子节点" data-cg-parent="${e(n.id)}"><rect width="${w}" height="48" rx="13"/><text x="15" y="21">${e(clip(n.label,16))}</text><text class="cg-star-sub" x="15" y="38">${count}个子节点</text><title>${e(n.label)}</title></g>`;
         }
         const fixed = (n.fixedQuestions || []).length, material = n.questionIds.length;
-        return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${fixed}道课程固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
+        const rating = Number.isInteger(n.difficulty?.stars) ? Math.max(1, Math.min(5, n.difficulty.stars)) : 0;
+        const ratingText = rating ? '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' · ' : '';
+        return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${rating ? `参考难度 ${rating}/5 星，` : ''}${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${ratingText}${fixed}道固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
       };
       mapBox.innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(subject)} · ${documents().length}份资料 · 逐层展开</span></div>
         <svg class="cg-star-map" role="group" aria-label="${e(subject)}知识图谱">
@@ -408,6 +410,8 @@
       const doc = data.documents.find(d => d.id === node.references?.[0]?.documentId);
       const themePath = node.themePath || [];
       const fixed = node.fixedQuestions || [];
+      const difficulty = node.difficulty;
+      const stars = Number.isInteger(difficulty?.stars) ? Math.max(1, Math.min(5, difficulty.stars)) : 0;
       const overlay = document.createElement('div');
       overlay.className = 'cg-pop-overlay';
       overlay.innerHTML = `<div class="cg-pop" role="dialog" aria-modal="true" aria-labelledby="cgPopTitle" data-cg-pop>
@@ -420,11 +424,24 @@
           </div>
         </header>
         <div class="cg-pop-body" data-cg-pop-body>
+          <section class="cg-pop-section cg-pop-introduction" aria-labelledby="cgPopIntroTitle">
+            <h4 id="cgPopIntroTitle">知识点介绍 <small>${e(node.introductionSource || '资料简介')}</small></h4>
+            <p>${e(node.introduction || node.descriptions?.join(' ') || '当前资料尚未提供正文简介。')}</p>
+          </section>
+          <section class="cg-pop-section cg-pop-difficulty" aria-labelledby="cgPopDifficultyTitle">
+            <div class="cg-pop-difficulty-heading"><h4 id="cgPopDifficultyTitle">参考难度</h4>
+              ${stars ? `<span class="cg-difficulty-stars" role="img" aria-label="难度 ${stars} / 5 星"><span aria-hidden="true">${'★'.repeat(stars)}<span class="cg-difficulty-unfilled">${'☆'.repeat(5 - stars)}</span></span></span><strong>${stars}/5 · ${e(difficulty.label)}</strong>` : '<span>待评估</span>'}
+            </div>
+            <p>${e(difficulty?.reason || '暂无难度依据。')}</p>
+            <small>按知识点主题估计，5 星最高，供安排学习顺序参考。</small>
+          </section>
           ${fixed.length || node.questionIds.length ? '' : '<p class="cg-pop-empty">暂无关联题目</p>'}
           ${fixed.length ? `<section class="cg-pop-section"><h4>课程固定练习</h4>${fixed.map(q => `<a class="cg-pop-question" href="${e(q.url)}"><strong>${e(q.title)}</strong><span>固定练习 ↗</span></a>`).join('')}</section>` : ''}
           <div data-cg-material-questions></div>
         </div></div>`;
-      target.appendChild(overlay);
+      // A transformed/scrolling workspace ancestor can trap a fixed overlay.
+      // Attach to the viewport root so long introductions stay usable on mobile.
+      document.body.appendChild(overlay);
       pop = {node, overlay, origin: origin || null, focusReturn: origin || canvasNode(node.id)};
       const popEl = overlay.querySelector('[data-cg-pop]');
       const star = overlay.querySelector('[data-cg-star]');
@@ -435,6 +452,7 @@
         star.title = on ? '取消收藏' : '收藏知识点';
         star.classList.toggle('is-favorited', on);
       };
+      pop.syncStar = syncStar;
       syncStar();
       star.onclick = async () => {
         if (star.disabled) return;
@@ -469,7 +487,7 @@
         popEl.style.opacity = '0';
         requestAnimationFrame(() => { popEl.classList.add('is-open'); popEl.style.transform = ''; popEl.style.opacity = ''; });
       } else popEl.classList.add('is-open');
-      overlay.querySelector('[data-cg-pop-close]').focus();
+      overlay.querySelector('[data-cg-pop-close]').focus({preventScroll:true});
       if (node.questionIds.length) loadMaterialQuestions(node, overlay);
     }
     async function loadMaterialQuestions(node, overlay) {
@@ -540,7 +558,7 @@
       closePopup(true);
     };
     if (snapshots.has(cacheKey)) apply(snapshots.get(cacheKey));
-    favoritesApi().then(value => { if (alive()) { favorites = new Map((value.favorites || []).map(f => [f.nodeId, f])); if (subject) drawCanvas(); } }).catch(() => {});
+    favoritesApi().then(value => { if (alive()) { favorites = new Map((value.favorites || []).map(f => [f.nodeId, f])); pop?.syncStar?.(); if (subject) drawCanvas(); } }).catch(() => {});
     await load();
   }
   window.XueyaCourseGraph = {mount, unmount() { epoch++; clearTimeout(timer); detach(); }};

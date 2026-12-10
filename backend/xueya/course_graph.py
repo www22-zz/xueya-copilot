@@ -139,6 +139,8 @@ class CourseGraph:
         from .graph_practice import attach_practice
         catalog = workspace_catalog(self.m.app.state.practice_generation, account)
         attach_practice(documents, concepts, edges, catalog['questions'])
+        from .graph_node_details import attach_details
+        attach_details(concepts)
         nodes.extend(concepts.values())
         nodes.extend(theme_nodes)
         done = sum(bool(r['saved']) for r in ranges)
