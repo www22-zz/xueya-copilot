@@ -88,7 +88,13 @@
         <p role="status" data-material-status></p></section>`;
       container.dataset.renderedTab=tab;
       container.querySelectorAll('[data-material-tab]').forEach(button=>button.onclick=()=>{tab=button.dataset.materialTab;redraw();});
-      if(tab==='corpus'){window.XueyaCourseGraph.mount(container.querySelector('[data-material-subview]'),courseId,location.hash.split('/')[2]);}
+      if(tab==='corpus'){
+        const parts=location.hash.split('/'),deep=parts[2]||'';
+        const graphOptions={};
+        if(deep==='graph'&&parts[3]) graphOptions.focus={documentId:decodeURIComponent(parts[3]),nodeId:decodeURIComponent(parts[4]||'')};
+        else if(deep&&!['corpus','video','plan'].includes(deep)) graphOptions.reference=deep;
+        window.XueyaCourseGraph.mount(container.querySelector('[data-material-subview]'),courseId,graphOptions);
+      }
       if(tab==='plan'){
         const target=container.querySelector('[data-material-subview]');target.innerHTML='<div data-material-plan></div>';
         planUI=window.XueyaPlanWorkbench?.create?window.XueyaPlanWorkbench.create({toast:window.toast,navigate:hash=>{location.hash=hash;}}):window.XueyaPlan.create({toast:window.toast,navigate:hash=>{location.hash=hash;}});planUI.mount(target.querySelector('[data-material-plan]'));
@@ -104,7 +110,7 @@
       container.querySelectorAll('[data-material]').forEach(button=>button.onclick=()=>{selected=button.dataset.material;nodeId='';redraw();});
       // Existing accessible materials are prepared once; each document batch is
       // bounded server-side. Refreshing never retries a failed or unknown job.
-      container.onclick=event=>{const link=event.target.closest('a[href^="#space/"]');if(link)try{sessionStorage.setItem((window.XueyaDataKey||((key)=>key))('xueya-material-return'),JSON.stringify({hash:'#space/materials/'+selected+'/'+nodeId,name:material?.name||'课程资料学习'}));}catch{}};
+      container.onclick=event=>{const link=event.target.closest('a[href^="#space/"]');if(link)try{sessionStorage.setItem((window.XueyaDataKey||((key)=>key))('xueya-material-return'),JSON.stringify(tab==='corpus'?{hash:'#space/materials/graph',name:'课程知识图谱'}:{hash:'#space/materials/'+selected+'/'+nodeId,name:material?.name||'课程资料学习'}));}catch{}};
       schedule();
       function schedule(){
         clearTimeout(timer);

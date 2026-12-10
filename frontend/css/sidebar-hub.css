@@ -1,4 +1,4 @@
-/* Learning sidebar hub: current space card, today's plan, recent chats and account footer.
+/* Learning sidebar hub: favorite knowledge points, today's plan, recent chats and account footer.
    The navigation shell sizes stay in stitch-theme.css; this file only fills the rail. */
 
 #spacePage .stitch-sidebar {
@@ -8,7 +8,7 @@
   padding: 0;
 }
 
-/* ---------- Fixed top: caption, collapse control, current space ---------- */
+/* ---------- Fixed top: caption, collapse control, favorite knowledge points ---------- */
 #spacePage .stitch-sidebar-top {
   flex: 0 0 auto;
   display: flex;
@@ -58,7 +58,7 @@
   outline-offset: 2px;
 }
 
-.sidebar-space-card {
+.sidebar-favorites-card {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -69,7 +69,7 @@
   overflow: hidden;
 }
 
-.sidebar-space-main {
+.sidebar-favorites-main {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -84,16 +84,16 @@
   cursor: pointer;
 }
 
-.sidebar-space-main:hover {
+.sidebar-favorites-main:hover {
   background: var(--stitch-surface-container-high);
 }
 
-.sidebar-space-main:focus-visible {
+.sidebar-favorites-main:focus-visible {
   outline: 2px solid var(--stitch-primary);
   outline-offset: 2px;
 }
 
-.sidebar-space-badge {
+.sidebar-favorites-star {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -102,12 +102,10 @@
   border-radius: 10px;
   background: var(--stitch-primary-fixed);
   color: var(--stitch-primary);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
+  font-size: 19px;
 }
 
-.sidebar-space-copy {
+.sidebar-favorites-copy {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -115,7 +113,7 @@
   min-width: 0;
 }
 
-.sidebar-space-name {
+.sidebar-favorites-name {
   overflow: hidden;
   color: var(--stitch-on-surface);
   font-size: 13.5px;
@@ -125,7 +123,7 @@
   white-space: nowrap;
 }
 
-.sidebar-space-meta {
+.sidebar-favorites-meta {
   overflow: hidden;
   color: var(--stitch-on-surface-variant);
   font-size: 11px;
@@ -134,68 +132,148 @@
   white-space: nowrap;
 }
 
-.sidebar-space-switch {
+.sidebar-favorites-arrow {
   flex: 0 0 auto;
   color: var(--stitch-on-surface-variant);
   font-size: 16px;
+  transition: transform .18s ease;
 }
 
-.sidebar-resume {
+.sidebar-favorites-main[aria-expanded="true"] .sidebar-favorites-arrow {
+  transform: rotate(180deg);
+}
+
+.sidebar-favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  padding: 0 2px 2px;
+  scrollbar-color: var(--stitch-outline-variant) transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar-favorite-item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  width: 100%;
   min-width: 0;
-  padding: 8px;
+  padding: 7px 8px;
+  border: 0;
   border-radius: 10px;
-  color: var(--stitch-on-surface);
-  text-decoration: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.sidebar-resume:hover {
+.sidebar-favorite-item:hover {
   background: var(--stitch-surface-container-high);
 }
 
-.sidebar-resume:focus-visible {
+.sidebar-favorite-item:focus-visible {
   outline: 2px solid var(--stitch-primary);
   outline-offset: 2px;
 }
 
-.sidebar-resume-icon {
-  flex: 0 0 auto;
-  color: var(--stitch-primary);
-  font-size: 18px;
-}
-
-.sidebar-resume-copy {
+.sidebar-favorite-copy {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.sidebar-resume-label {
-  color: var(--stitch-on-surface-variant);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.sidebar-resume-title {
+.sidebar-favorite-label {
   overflow: hidden;
   color: var(--stitch-on-surface);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.sidebar-resume-arrow {
-  flex: 0 0 auto;
+.sidebar-favorite-context {
+  overflow: hidden;
   color: var(--stitch-on-surface-variant);
-  font-size: 15px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-favorite-dead {
+  align-self: flex-start;
+  margin-top: 1px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--stitch-error-container);
+  color: var(--stitch-error);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sidebar-favorite-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sidebar-favorite-row .sidebar-favorite-item {
+  flex: 1 1 auto;
+}
+
+.sidebar-favorite-remove {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--stitch-on-surface-variant);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sidebar-favorite-remove:hover {
+  background: var(--stitch-surface-container-high);
+  color: var(--stitch-error);
+}
+
+.sidebar-favorite-remove:focus-visible {
+  outline: 2px solid var(--stitch-primary);
+  outline-offset: 2px;
+}
+
+.sidebar-favorite-remove:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.sidebar-favorites-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 10px;
+  border: 1px dashed var(--stitch-outline-variant);
+  border-radius: 10px;
+  color: var(--stitch-on-surface-variant);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sidebar-favorites-empty strong {
+  color: var(--stitch-on-surface);
+  font-size: 12.5px;
+  font-weight: 650;
 }
 
 /* ---------- Scrollable middle ---------- */
@@ -529,18 +607,18 @@
 
 #spacePage .stitch-sidebar.collapsed .stitch-sidebar-head { justify-content: center; }
 
-#spacePage .stitch-sidebar.collapsed .sidebar-space-card {
+#spacePage .stitch-sidebar.collapsed .sidebar-favorites-card {
   padding: 0;
   border: 0;
   background: transparent;
 }
 
-#spacePage .stitch-sidebar.collapsed .sidebar-space-main {
+#spacePage .stitch-sidebar.collapsed .sidebar-favorites-main {
   justify-content: center;
   padding: 6px 0;
 }
 
-#spacePage .stitch-sidebar.collapsed :is(.sidebar-space-copy, .sidebar-space-switch, .sidebar-resume),
+#spacePage .stitch-sidebar.collapsed :is(.sidebar-favorites-copy, .sidebar-favorites-arrow, .sidebar-favorites-list),
 #spacePage .stitch-sidebar.collapsed :is(.sidebar-block-head, .sidebar-account-copy, .sidebar-account-arrow) {
   display: none;
 }
@@ -567,11 +645,15 @@
 @media (max-width: 1023px) {
   #spacePage .stitch-sidebar { width: 280px; }
   .stitch-sidebar-toggle { display: none; }
+  /* Short drawer screens keep the favorites list scrollable instead of overflowing. */
+  .sidebar-favorites-list { max-height: min(320px, 40vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar-space-main,
-  .sidebar-resume,
+  .sidebar-favorites-main,
+  .sidebar-favorites-arrow,
+  .sidebar-favorite-item,
+  .sidebar-favorite-remove,
   .sidebar-account,
   .stitch-sidebar-toggle,
   .stitch-sidebar-icon-btn { transition: none; }

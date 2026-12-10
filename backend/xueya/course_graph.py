@@ -7,6 +7,7 @@ import json
 import re
 import unicodedata
 from .common import digest, require
+from .graph_themes import hierarchy as theme_hierarchy
 from .markdown_outline import markdown_outline
 
 JOB = 'course-graph-range'
@@ -119,19 +120,27 @@ class CourseGraph:
                     edges.append(edge)
         represented = {edge['source'] for edge in edges if edge['target'] in concepts}
         outline_count = 0
+        theme_nodes = []
         for doc in documents:
             outline = doc.pop('_outline', [])
             if doc['id'] in represented:
                 continue
+            # Themes are display-only navigation layers between the material
+            # and its sections; section ids and question links never change.
+            theme_rows, theme_edges, section_themes = theme_hierarchy(doc, outline)
+            theme_nodes.extend(theme_rows)
+            edges.extend(theme_edges)
             for node in outline:
                 concepts[node['id']] = node
-                edges.append({'source': doc['id'], 'target': node['id'], 'relation': 'contains'})
+                if node['id'] not in section_themes:
+                    edges.append({'source': doc['id'], 'target': node['id'], 'relation': 'contains'})
                 outline_count += 1
         from .practice_catalog import workspace_catalog
         from .graph_practice import attach_practice
         catalog = workspace_catalog(self.m.app.state.practice_generation, account)
         attach_practice(documents, concepts, edges, catalog['questions'])
         nodes.extend(concepts.values())
+        nodes.extend(theme_nodes)
         done = sum(bool(r['saved']) for r in ranges)
         blocked = [{'id': r['id'], 'status': r['job']['status'], 'error': r['job'].get('error')}
                    for r in ranges if not r['saved'] and r['job'] and r['job']['status'] in ('failed', 'unknown', 'cancelled')]

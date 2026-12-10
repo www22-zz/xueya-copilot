@@ -127,6 +127,21 @@ def install_study_space(app):
         return success(**app.state.material_learning.corpus.submit(account_id(request),p.scope_user_id,
                        value.get('courseId','course-default'),value.get('subject',''),value.get('callLimit',10)))
 
+    @router.get('/favorites')
+    async def favorites(request: Request):
+        authorize(request)
+        from .concept_favorites import listing
+        p=app.state.platform
+        return success(**listing(app.state.material_learning,account_id(request),p.scope_user_id))
+
+    @router.post('/favorites/toggle')
+    async def toggle_favorite(request: Request):
+        authorize(request)
+        from .concept_favorites import toggle
+        value=await json_body(request,16384)
+        p=app.state.platform
+        return success(**toggle(app.state.material_learning,account_id(request),p.scope_user_id,value))
+
     @router.get('/materials/concept/{concept_id}')
     async def concept_practice(request: Request, concept_id: str):
         authorize(request)

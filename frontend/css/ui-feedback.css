@@ -3,12 +3,11 @@ html:not(.workspace-original) .study-title{padding-block:8px}
 html:not(.workspace-original) .study-title .title-lens{display:none}
 html:not(.workspace-original) .study-title .title-letter:hover{transform:none}
 html:not(.workspace-original) body:not(:has([data-open-settings])) .app-settings-trigger{display:flex!important}
-html:not(.workspace-original) .cursor-layer,html:not(.workspace-original) .cursor-layer:popover-open{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;z-index:2147483647;contain:strict}
-html:not(.workspace-original) .cursor-layer::backdrop{background:transparent;pointer-events:none}
-html:not(.workspace-original) .cursor-ring::before{width:24px;height:24px;left:-12px;top:-12px}
-html:not(.workspace-original) body.cursor-interactive .cursor-ring::before{transform:scale(1.2)}
-html:not(.workspace-original)[data-theme=dark] .cursor-ring::before{box-shadow:none;opacity:.7}
-html:not(.workspace-original)[data-theme=dark] .cursor-dot::before{width:4px;height:4px;left:-2px;top:-2px;box-shadow:none}
+/* Native cursors (requirement 1): a minimal black arrow with a thin light outline (24px SVG, hotspot 0 0, fallback default) replaces the retired ring/dot pointer; hand cursor on interactive elements, text cursor in inputs. */
+html,body{cursor:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M1%201L1%2019.5L5.5%2015L9%2023L12.5%2021.5L9%2013.5L16%2013.5Z%22%20fill=%22%23000%22%20stroke=%22%23fff%22%20stroke-width=%221.5%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E') 0 0,default}
+dialog,dialog::backdrop{cursor:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M1%201L1%2019.5L5.5%2015L9%2023L12.5%2021.5L9%2013.5L16%2013.5Z%22%20fill=%22%23000%22%20stroke=%22%23fff%22%20stroke-width=%221.5%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E') 0 0,default}
+a,summary,label[for],select,.plan-task,[role=button],[role=option],[role=tab],input[type=checkbox],input[type=radio],input[type=button],input[type=submit],input[type=file],input[type=color],button:not(:disabled){cursor:pointer}
+input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=file]):not([type=color]):not([type=range]),textarea,[contenteditable=true],[contenteditable=""]{cursor:text}
 html:not(.workspace-original) :is(.practice-list,.practice-list-pane,.chat-thread,.session-list,.source-content-body){scrollbar-width:thin;scrollbar-color:var(--muted) transparent;scrollbar-gutter:stable}
 html:not(.workspace-original) ::-webkit-scrollbar{width:10px;height:10px}
 html:not(.workspace-original) ::-webkit-scrollbar-track{background:transparent}

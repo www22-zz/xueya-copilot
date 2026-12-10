@@ -166,10 +166,15 @@ def main():
                                   body=json.dumps(plan_payload(primary_done=bool(data.get('completed'))),
                                                   ensure_ascii=False))
 
+                def favorites_route(route):
+                    route.fulfill(status=200, content_type='application/json',
+                                  body=json.dumps({'ok': True, 'favorites': []}, ensure_ascii=False))
+
                 context.route('**/*', local_only)
                 context.route('**/api/learning/space/today', today_route)
                 context.route('**/api/learning/space/plan/active', active_route)
                 context.route('**/api/learning/space/plan/task/toggle', toggle_route)
+                context.route('**/api/learning/space/favorites', favorites_route)
                 context.add_init_script(seed_script)
                 reply = context.request.post(base + '/api/account/register', data={
                     'username': USERNAME, 'password': 'Fixture123', 'confirmPassword': 'Fixture123'})
@@ -187,12 +192,17 @@ def main():
                 expect(page.locator('#stitchSidebar')).to_be_visible()
                 assert page.locator('#stitchSidebar').bounding_box()['width'] == 260
                 assert page.locator('.stitch-main-content').bounding_box()['x'] == 260
-                expect(page.locator('#stitchSpaceCard')).to_be_visible()
-                expect(page.locator('#stitchSpaceName')).to_have_text('数据结构')
-                assert '份资料' in page.locator('#stitchSpaceMeta').inner_text()
-                expect(page.locator('#stitchResumeTitle')).to_have_text('数据结构 · 树与二叉树')
-                assert page.locator('#stitchResumeLink').get_attribute('href') == '#space/courses/cs-ds-algo/ep-tree'
-                checks.append('space-card-course-and-resume')
+                expect(page.locator('#stitchFavoritesCard')).to_be_visible()
+                expect(page.locator('#stitchFavoritesToggle')).to_have_attribute('aria-expanded', 'false')
+                expect(page.locator('#stitchFavoritesList')).to_be_hidden()
+                page.locator('#stitchFavoritesToggle').click()
+                expect(page.locator('#stitchFavoritesList')).to_be_visible()
+                expect(page.locator('#stitchFavoritesList')).to_contain_text('还没有收藏的知识点')
+                expect(page.locator('#stitchFavoritesList')).to_contain_text('在知识点窗口点击 ☆ 即可收藏')
+                expect(page.locator('#stitchFavoritesToggle')).to_have_attribute('aria-expanded', 'true')
+                page.locator('#stitchFavoritesToggle').click()
+                expect(page.locator('#stitchFavoritesList')).to_be_hidden()
+                checks.append('favorites-entry-expand-and-empty-state')
 
                 expect(page.locator('#stitchTodaySection')).to_be_visible()
                 expect(page.locator('#stitchTodayCount')).to_have_text('2/3')
@@ -225,12 +235,13 @@ def main():
                 expect(page.locator('#appSettingsDialog')).to_be_hidden()
                 checks.append('footer-account-opens-settings')
 
-                page.locator('.sidebar-space-main').click()
+                # Course switching stays reachable through the header entry.
+                page.locator('.stitch-header-actions [data-manage-courses]').click()
                 expect(page.locator('#workspaceDialog')).to_be_visible()
                 expect(page.locator('#workspaceDialog')).to_contain_text('管理课程')
                 page.locator('#workspaceDialog [data-close-dialog]').first.click()
                 expect(page.locator('#workspaceDialog')).to_be_hidden()
-                checks.append('space-card-opens-course-manager')
+                checks.append('header-course-manager-opens')
 
                 page.screenshot(path=str(OUT / 'overview-desktop-dark.png'), full_page=True)
                 page.evaluate("window.XueyaPreferences.applyTheme('light')")
@@ -266,7 +277,7 @@ def main():
                 expect(page.locator('.learning-center-nav')).to_be_visible()
                 expect(page.locator('#stitchTodaySection')).to_be_hidden()
                 expect(page.locator('[data-ai-session-section]')).to_be_hidden()
-                expect(page.locator('#stitchSpaceCard')).to_be_visible()
+                expect(page.locator('#stitchFavoritesCard')).to_be_visible()
                 assert_no_page_overflow()
                 page.screenshot(path=str(OUT / 'learning-center-desktop.png'), full_page=True)
                 checks.append('learning-center-shows-navigation')
@@ -281,7 +292,7 @@ def main():
                     page.wait_for_function(
                         'document.querySelector("#stitchSidebar").getBoundingClientRect().left === 0')
                     assert page.locator('#stitchSidebar').bounding_box()['width'] == 280
-                    expect(page.locator('#stitchSpaceCard')).to_be_visible()
+                    expect(page.locator('#stitchFavoritesCard')).to_be_visible()
                     expect(page.locator('#stitchTodaySection')).to_be_visible()
                     assert_no_page_overflow()
                     page.screenshot(path=str(OUT / f'{shot}-drawer.png'), full_page=False)

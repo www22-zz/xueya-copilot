@@ -1,4 +1,4 @@
-/* Sidebar learning hub: current course, resume learning, today's plan tasks, recent-chat entry.
+/* Sidebar learning hub: favorite knowledge points, today's plan tasks, recent-chat entry.
    Reads only existing workspace state and the existing /api/learning/space endpoints. */
 (() => {
   'use strict';
@@ -6,10 +6,7 @@
   const CN_DATE = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
   const todayKey = () => CN_DATE.format(new Date());
   const escape = value => (window.XueyaRich?.escape ? window.XueyaRich.escape(String(value ?? '')) : String(value ?? ''));
-  const text = (selector, value) => {
-    const node = document.querySelector(selector);
-    if (node) node.textContent = value;
-  };
+  const FAVORITES_TTL = 45000;
 
   function create({ state, store, toast, platform }) {
     let plan = null;
@@ -17,61 +14,142 @@
     let planFailed = false;
     let planAt = 0;
     let planRequest = null;
-    let resume = null;
-    let resumeAt = 0;
+    /* Favorites card state: cached list, last sync time, expanded flag, failure flag
+       and the in-flight request. The sidebar DOM is static, so the expanded state
+       naturally survives view switches; only the list content is ever re-rendered. */
+    const favorites = { list: [], at: 0, expanded: false, failed: false, request: null };
 
     const available = () => Boolean(platform?.available);
 
-    function currentCourse() {
-      return (store?.courses || []).find(course => course.id === state.courseId) || null;
+    /* ---------- Favorite knowledge points ---------- */
+
+    function findFavorite(id) {
+      return favorites.list.find(entry => String(entry.id) === String(id)) || null;
     }
 
-    function documentCount() {
-      if (Number.isInteger(state.documentCount)) return state.documentCount;
-      return (state.documents || []).filter(doc => !doc.superseded && !doc.archived).length;
+    function favoriteContext(item) {
+      const material = String(item.materialTitle ?? '');
+      const theme = (Array.isArray(item.themePath) ? item.themePath : []).join(' / ');
+      return theme ? material + ' · ' + theme : material;
     }
 
-    function syncSpaceCard() {
-      const name = currentCourse()?.name || '数据结构';
-      text('#stitchSpaceName', name);
-      text('#stitchSpaceInitial', Array.from(name)[0] || '学');
-      text('#stitchSpaceMeta', documentCount() + ' 份资料');
+    function favoriteItemHtml(item) {
+      const dead = item.available === false;
+      const main =
+        '<button type="button" class="sidebar-favorite-item" data-fav-id="' + escape(item.id) + '">' +
+          '<span class="sidebar-favorite-copy">' +
+            '<span class="sidebar-favorite-label">' + escape(item.label) + '</span>' +
+            '<span class="sidebar-favorite-context">' + escape(favoriteContext(item)) + '</span>' +
+            (dead ? '<span class="sidebar-favorite-dead">该知识点已不可用</span>' : '') +
+          '</span>' +
+        '</button>';
+      if (!dead) return main;
+      /* HTML forbids nesting a button inside a button, so the remove control sits
+         beside the entry button inside one row. */
+      return '<div class="sidebar-favorite-row">' + main +
+        '<button type="button" class="sidebar-favorite-remove" aria-label="移除该收藏">移除</button>' +
+        '</div>';
     }
 
-    function syncResume() {
-      const link = document.querySelector('#stitchResumeLink');
-      if (!link) return;
-      const title = document.querySelector('#stitchResumeTitle');
-      const label = document.querySelector('#stitchResumeLabel');
-      if (resume?.url) {
-        link.href = resume.url;
-        if (title) title.textContent = resume.title || '继续上次学习';
-        if (label) label.textContent = '继续上次学习';
-        link.dataset.hasResume = 'true';
-      } else {
-        link.href = '#space/courses';
-        if (title) title.textContent = '打开课程学习中心';
-        if (label) label.textContent = '开始学习';
-        delete link.dataset.hasResume;
-      }
-    }
-
-    async function loadResume(force) {
-      if (!available()) {
-        syncResume();
+    function renderFavorites() {
+      const countNode = document.querySelector('#stitchFavoritesCount');
+      if (countNode) countNode.textContent = favorites.list.length ? String(favorites.list.length) : '';
+      const listNode = document.querySelector('#stitchFavoritesList');
+      if (!listNode || !favorites.expanded) return;
+      if (!favorites.at) {
+        listNode.innerHTML = '<p class="sidebar-favorites-empty"><strong>正在同步收藏</strong>马上就好。</p>';
         return;
       }
-      if (!force && Date.now() - resumeAt < 30000) return;
-      try {
-        const response = await platform.spaceFetch('/api/learning/space/today');
-        const data = await response.json();
-        resume = data?.lastCourse || null;
-        resumeAt = Date.now();
-      } catch {
-        /* Keep the local fallback; the sidebar must never block the page. */
+      if (favorites.failed) {
+        listNode.innerHTML = '<p class="sidebar-favorites-empty"><strong>收藏暂未同步</strong>学习服务暂时不可用。<button type="button" class="sidebar-inline-action" data-sidebar-retry-favorites>重新同步</button></p>';
+        return;
       }
-      syncResume();
+      if (!favorites.list.length) {
+        listNode.innerHTML = '<p class="sidebar-favorites-empty"><strong>还没有收藏的知识点</strong>在知识点窗口点击 ☆ 即可收藏</p>';
+        return;
+      }
+      listNode.innerHTML = favorites.list.map(favoriteItemHtml).join('');
     }
+
+    function applyExpanded() {
+      const toggle = document.querySelector('#stitchFavoritesToggle');
+      if (toggle) toggle.setAttribute('aria-expanded', favorites.expanded ? 'true' : 'false');
+      const listNode = document.querySelector('#stitchFavoritesList');
+      if (listNode) listNode.hidden = !favorites.expanded;
+    }
+
+    function loadFavorites(force) {
+      if (!available()) {
+        /* Without the learning service the card settles on its local fallback,
+           exactly like the today-plan card does. */
+        favorites.at = Date.now();
+        renderFavorites();
+        return Promise.resolve();
+      }
+      if (!force && Date.now() - favorites.at < FAVORITES_TTL) {
+        renderFavorites();
+        return Promise.resolve();
+      }
+      if (favorites.request) return favorites.request;
+      favorites.request = (async () => {
+        renderFavorites();
+        try {
+          const response = await platform.spaceFetch('/api/learning/space/favorites');
+          const data = await response.json();
+          if (data?.ok && Array.isArray(data.favorites)) {
+            favorites.list = data.favorites;
+            favorites.failed = false;
+          } else {
+            favorites.failed = true;
+          }
+        } catch {
+          favorites.failed = true;
+        } finally {
+          favorites.at = Date.now();
+          favorites.request = null;
+          renderFavorites();
+        }
+      })();
+      return favorites.request;
+    }
+
+    function jump(item) {
+      if (item.courseId && state.courseId !== item.courseId && typeof store?.switchCourse === 'function') {
+        try { store.switchCourse(item.courseId); } catch { /* Keep the current course when the switch is rejected. */ }
+      }
+      location.hash = '#space/materials/graph/' + encodeURIComponent(item.documentId) + '/' + encodeURIComponent(item.nodeId);
+    }
+
+    async function removeFavorite(item, button) {
+      if (!available()) {
+        toast?.('服务未连接，暂时无法移除收藏');
+        return;
+      }
+      button.disabled = true;
+      try {
+        const response = await platform.spaceFetch('/api/learning/space/favorites/toggle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ courseId: item.courseId, documentId: item.documentId, nodeId: item.nodeId, favorite: false }),
+        });
+        const value = await response.json();
+        if (!value?.ok) throw new Error(value?.error || '收藏更新未完成');
+        if (Array.isArray(value.favorites)) {
+          favorites.list = value.favorites;
+          favorites.failed = false;
+          favorites.at = Date.now();
+          renderFavorites();
+        } else {
+          await loadFavorites(true);
+        }
+        toast?.('已移除该收藏');
+      } catch (error) {
+        button.disabled = false;
+        toast?.(error?.message || '收藏更新未完成');
+      }
+    }
+
+    /* ---------- Today's plan ---------- */
 
     function planLink(label) {
       return escape(label) + '<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>';
@@ -199,6 +277,42 @@
         void loadPlan(true);
         return;
       }
+      if (target.closest('[data-sidebar-retry-favorites]')) {
+        event.preventDefault();
+        favorites.failed = false;
+        favorites.at = 0;
+        void loadFavorites(true);
+        return;
+      }
+      const removeButton = target.closest('.sidebar-favorite-remove');
+      if (removeButton) {
+        const itemNode = removeButton.closest('.sidebar-favorite-row');
+        const item = findFavorite(itemNode?.querySelector('.sidebar-favorite-item')?.dataset.favId);
+        if (item) {
+          event.preventDefault();
+          event.stopPropagation();
+          void removeFavorite(item, removeButton);
+        }
+        return;
+      }
+      if (target.closest('#stitchFavoritesToggle')) {
+        event.preventDefault();
+        favorites.expanded = !favorites.expanded;
+        applyExpanded();
+        renderFavorites();
+        if (favorites.expanded) void loadFavorites(false);
+        return;
+      }
+      const favoriteItem = target.closest('.sidebar-favorite-item');
+      if (favoriteItem) {
+        const item = findFavorite(favoriteItem.dataset.favId);
+        if (item) {
+          event.preventDefault();
+          if (item.available === false) toast?.('该知识点已不可用');
+          else jump(item);
+        }
+        return;
+      }
       const recentSession = target.closest('#stitchRecentSessions .session-item-btn');
       if (recentSession && state.view === 'overview') {
         setTimeout(() => {
@@ -215,20 +329,21 @@
 
     document.addEventListener('click', handleClick);
     document.addEventListener('change', handleChange);
+    document.addEventListener('xueya:favorites-changed', () => {
+      /* A star was toggled elsewhere (for example in the graph view): re-fetch so
+         the count and the list reflect the new favorites. */
+      void loadFavorites(true);
+    });
 
     function sync(view) {
-      syncSpaceCard();
-      syncResume();
+      renderFavorites();
       const section = document.querySelector('#stitchTodaySection');
       if (view !== 'overview') {
         if (section) section.hidden = true;
         return;
       }
       renderPlan();
-      if (available()) {
-        void loadPlan(false);
-        void loadResume(false);
-      }
+      if (available()) void loadPlan(false);
     }
 
     return { sync };

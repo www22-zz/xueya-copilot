@@ -1,7 +1,8 @@
-"""Static contract for the learning sidebar hub added on 2026-11-13.
+"""Static contract for the learning sidebar hub.
 
-The overview page keeps the current-space card, today's plan, recent AI sessions
-and the account footer; learning-center and ask views keep their original rail.
+The overview page keeps the favorited knowledge points entry, today's plan,
+recent AI sessions and the account footer; learning-center and ask views keep
+their original rail. The old space/resume card was replaced on 2026-12-10.
 """
 from pathlib import Path
 
@@ -16,10 +17,11 @@ def test_sidebar_hub_assets_and_contract():
 
     assert 'css/sidebar-hub.css' in index
     assert 'js/sidebar-hub.js' in index
-    for anchor in ('id="stitchSpaceCard"', 'id="stitchTodaySection"',
+    for anchor in ('id="stitchFavoritesCard"', 'id="stitchTodaySection"',
                    'id="stitchNavSection"', 'class="stitch-sidebar-foot"'):
         assert anchor in index, anchor
-    # Space card, account footer and settings row all remain reachable.
+    # The replaced card must not linger; course switching stays in the header.
+    assert 'stitchSpaceCard' not in index and 'stitchResumeLink' not in index
     assert index.count('data-open-settings') >= 3
     assert 'data-manage-courses' in index
 
@@ -29,8 +31,11 @@ def test_sidebar_hub_assets_and_contract():
 
     for endpoint in ('/api/learning/space/plan/active',
                      '/api/learning/space/plan/task/toggle',
-                     '/api/learning/space/today'):
+                     '/api/learning/space/favorites',
+                     '/api/learning/space/favorites/toggle'):
         assert endpoint in hub, endpoint
-    for selector in ('sidebar-space-card', 'sidebar-task', 'sidebar-account',
-                     'stitch-sidebar-scroll'):
+    for selector in ('sidebar-favorites-card', 'sidebar-favorite-item', 'sidebar-task',
+                     'sidebar-account', 'stitch-sidebar-scroll'):
         assert selector in css, selector
+    # The deep link into the layered graph is part of the sidebar contract.
+    assert '#space/materials/graph/' in hub

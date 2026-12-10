@@ -403,7 +403,7 @@
         </div>
       </header>
 
-      <!-- Stitch Global Left Sidebar: current space, today's plan, navigation, recent chats and account footer. -->
+      <!-- Stitch Global Left Sidebar: favorite knowledge points, today's plan, navigation, recent chats and account footer. -->
       <aside id="stitchSidebar" class="stitch-sidebar">
         <div class="stitch-sidebar-top">
           <div class="stitch-sidebar-head">
@@ -413,24 +413,14 @@
             </button>
           </div>
 
-          <!-- Current space and resume learning -->
-          <section id="stitchSpaceCard" class="sidebar-space-card" aria-label="当前学习空间">
-            <button type="button" class="sidebar-space-main" data-manage-courses title="切换课程" aria-label="切换课程">
-              <span class="sidebar-space-badge" id="stitchSpaceInitial" aria-hidden="true">数</span>
-              <span class="sidebar-space-copy">
-                <span class="sidebar-space-name" id="stitchSpaceName">数据结构</span>
-                <span class="sidebar-space-meta" id="stitchSpaceMeta">0 份资料</span>
-              </span>
-              <span class="material-symbols-outlined sidebar-space-switch" aria-hidden="true">unfold_more</span>
+          <!-- Favorite knowledge points: collapsed entry below the space caption -->
+          <section id="stitchFavoritesCard" class="sidebar-favorites-card" aria-label="收藏的知识点">
+            <button type="button" class="sidebar-favorites-main" id="stitchFavoritesToggle" aria-expanded="false" aria-controls="stitchFavoritesList">
+              <span class="material-symbols-outlined sidebar-favorites-star" aria-hidden="true">star</span>
+              <span class="sidebar-favorites-copy"><span class="sidebar-favorites-name">收藏的知识点</span><span class="sidebar-favorites-meta" id="stitchFavoritesCount" aria-hidden="true"></span></span>
+              <span class="material-symbols-outlined sidebar-favorites-arrow" aria-hidden="true">expand_more</span>
             </button>
-            <a class="sidebar-resume" id="stitchResumeLink" href="#space/courses">
-              <span class="material-symbols-outlined sidebar-resume-icon" aria-hidden="true">play_circle</span>
-              <span class="sidebar-resume-copy">
-                <span class="sidebar-resume-label" id="stitchResumeLabel">开始学习</span>
-                <span class="sidebar-resume-title" id="stitchResumeTitle">打开课程学习中心</span>
-              </span>
-              <span class="material-symbols-outlined sidebar-resume-arrow" aria-hidden="true">arrow_forward</span>
-            </a>
+            <div id="stitchFavoritesList" class="sidebar-favorites-list" hidden></div>
           </section>
         </div>
 

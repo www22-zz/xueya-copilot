@@ -13,7 +13,6 @@
  body.history-layout [data-history-resize]::after{content:"";position:absolute;top:45%;right:3px;height:60px;width:3px;border-radius:4px;background:var(--line);transition:background .15s}
  body.history-layout [data-history-resize]:hover::after,body.history-layout [data-history-resize]:focus-visible::after{background:var(--blue)}
  body.history-resizing,body.history-resizing *{cursor:col-resize!important;user-select:none!important;transition:none!important}
- body.history-resizing :is(.cursor-dot,.cursor-ring){display:none!important}
 
  /* Animation transitions ONLY when not manually resizing */
  body.history-layout:not(.history-resizing) .session-panel{transition:transform .22s cubic-bezier(.16,1,.3,1)!important}

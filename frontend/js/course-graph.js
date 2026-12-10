@@ -1,13 +1,18 @@
-/* Source-backed course books and interactive mind maps. No model calls on read. */
+/* Source-backed course books and layered mind maps. No model calls on read.
+   Layer rules: the canvas starts with the subject root plus every ready
+   material; clicking a material or theme expands one branch at a time, and
+   only leaf knowledge points open the practice popup. */
 (() => {
   'use strict';
   const e = window.XueyaRich.escape;
-  const messageFor = code => ({AI_CONNECTION_FAILED:'当前服务无法连接模型站点，未提交新批次。请检查服务启动环境或网络。',JOB_FAILED:'请求异常，尚无可核验结果；请先核对连接和调用账本。'}[code] || code);
-  const titleOf = name => name.replace(/\.[a-z0-9]+$/i, '').replace(/^week\d+[\s_-]*/i, '').replace(/[_-]+/g, ' ').trim();
+  const messageFor = code => ({AI_CONNECTION_FAILED:'当前服务无法连接模型站点，未提交新批次。请检查服务启动环境或网络。',JOB_FAILED:'请求异常，尚无可核验结果；请先核对连接和调用。'}[code] || code);
+  const titleOf = name => name.replace(/\.[a-z0-9]+$/i, '').replace(/^week\d+[\s_-]*/i, '').replace(/[\_-]+/g, ' ').trim();
+  const clip = (text, n) => { const chars = Array.from(String(text || '')); return chars.length > n ? chars.slice(0, n - 1).join('') + '…' : chars.join(''); };
   let epoch = 0, timer, detach = () => {};
   // Memory only: account/course data must never leak through a shared cache.
   const snapshots = new Map(), requests = new Map();
   const scopedKey = course => (window.XueyaDataKey || (key => key))('course-graph:' + course);
+
   function rememberSnapshot(key, value) {
     snapshots.delete(key); snapshots.set(key, value);
     if (snapshots.size > 6) snapshots.delete(snapshots.keys().next().value);
@@ -20,7 +25,6 @@
     }
     return requests.get(key);
   }
-
   async function api(course, body) {
     const response = await window.XueyaPlatform.spaceFetch('/api/learning/space/course-graph' + (body ? '/continue' : '?courseId=' + encodeURIComponent(course)), body ? {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body, courseId:course})
@@ -29,18 +33,33 @@
     if (!response.ok || !value.ok) throw Error(value.error || '图谱读取失败');
     return value;
   }
+  async function favoritesApi(body) {
+    const response = await window.XueyaPlatform.spaceFetch('/api/learning/space/favorites' + (body ? '/toggle' : ''), body ? {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body})
+    } : {});
+    const value = await response.json();
+    if (!response.ok || !value.ok) throw Error(value.error || '收藏服务暂不可用');
+    return value;
+  }
 
-  async function mount(target, course, reference, directory=false) {
+  async function mount(target, course, options) {
     const stamp = ++epoch;
     clearTimeout(timer);
     detach();
+    const given = typeof options === 'string' ? {reference: options} : (options || {});
+    let reference = given.reference || '', focus = given.focus || null;
     const cacheKey = scopedKey(course);
-    let data, signature = '', subject = '', filter = '', focusedDocument = '', selected = 'course', search = '', page = 0;
-    let viewport, viewportKey = '', courses = [], videoError = false, submitting = false;
-    let concepts = new Map(), children = new Map(), subjects = [];
-    const stateKey=(window.XueyaDataKey||((k)=>k))('course-graph-view:'+course);
-    try{const old=JSON.parse(sessionStorage.getItem(stateKey)||'{}');subject=old.subject||'';focusedDocument=old.focusedDocument||'';selected=old.selected||'course';page=old.page||0;viewport=old.viewport;viewportKey=old.viewportKey||'';}catch{}
-    const remember=()=>sessionStorage.setItem(stateKey,JSON.stringify({subject,focusedDocument,selected,page,viewport,viewportKey}));
+    let data, signature = '', subject = '', filter = '', search = '';
+    let expanded = {1: '', 2: '', 3: ''};
+    let viewport, favorites = new Map(), pop = null, submitting = false, pendingJump = '';
+    let concepts = new Map(), themes = new Map(), children = new Map(), subjects = [];
+    const stateKey = (window.XueyaDataKey || ((k) => k))('course-graph-view:' + course);
+    try { const old = JSON.parse(sessionStorage.getItem(stateKey) || '{}');
+      subject = old.subject || '';
+      expanded = {1: (old.expanded && old.expanded[1]) || '', 2: (old.expanded && old.expanded[2]) || '', 3: (old.expanded && old.expanded[3]) || ''};
+      viewport = old.viewport;
+    } catch {}
+    const remember = () => { try { sessionStorage.setItem(stateKey, JSON.stringify({subject, expanded, viewport})); } catch {} };
     const alive = () => stamp === epoch && target.isConnected && scopedKey(course) === cacheKey;
     if (!snapshots.has(cacheKey)) target.innerHTML = '<p role="status">正在读取课程书架…</p>';
     const chapterNumber = text => {
@@ -60,18 +79,34 @@
       for(let i=0;i<aa.length;i++)if(aa[i]!==bb[i])return aa[i]<bb[i]?-1:1;
       return a.name.localeCompare(b.name,'zh-CN',{numeric:true});
     });
-    const pointsFor = docs => [...new Map(docs.flatMap(d => children.get(d.id) || []).map(n => [n.id, n])).values()];
+    const sectionsUnder = docId => {
+      const out = [], stack = [...(children.get(docId) || [])];
+      while (stack.length) {
+        const id = stack.shift();
+        const node = concepts.get(id);
+        if (node) { out.push(node); continue; }
+        if (themes.has(id)) stack.push(...(children.get(id) || []));
+      }
+      return out;
+    };
+    const sectionsOfSubject = () => [...new Map(documents().flatMap(d => sectionsUnder(d.id)).map(n => [n.id, n])).values()];
     const questionCount = nodes => new Set(nodes.flatMap(n => [...n.questionIds, ...(n.fixedQuestions || []).map(q => q.id)])).size;
-    const openDocument = id => { focusedDocument = id; selected = id; page = 0; search = ''; draw(); };
-    const chooseConcept = id => { selected = id; remember(); updateSelection(); drawDetail(); target.querySelector('[data-cg-detail]')?.scrollIntoView({block:'nearest',behavior:'smooth'}); };
 
     function index() {
       concepts = new Map(data.nodes.filter(n => n.kind === 'concept').map(n => [n.id, n]));
-      children = new Map(data.documents.map(d => [d.id, []]));
-      for (const edge of data.edges) if (concepts.has(edge.target) && children.has(edge.source)) children.get(edge.source).push(concepts.get(edge.target));
+      themes = new Map(data.nodes.filter(n => n.kind === 'theme').map(n => [n.id, n]));
+      children = new Map();
+      for (const edge of data.edges) {
+        if (!children.has(edge.source)) children.set(edge.source, []);
+        if (!children.get(edge.source).includes(edge.target)) children.get(edge.source).push(edge.target);
+      }
       subjects = [...new Set(data.documents.filter(d => d.ready).map(d => d.subject))];
-      if (subject && !subjects.includes(subject)) { subject = ''; selected = 'course'; }
-      if (focusedDocument && !documents().some(d => d.id === focusedDocument)) focusedDocument = '';
+      if (subject && !subjects.includes(subject)) { subject = ''; expanded = {1: '', 2: '', 3: ''}; }
+      // Keep the restored expansion path consistent with the current data.
+      if (expanded[1] && !documents().some(d => d.id === expanded[1])) expanded[1] = '';
+      if (expanded[1] && expanded[2] && !(children.get(expanded[1]) || []).includes(expanded[2])) expanded[2] = '';
+      if (expanded[2] && expanded[3] && !(children.get(expanded[2]) || []).includes(expanded[3])) expanded[3] = '';
+      if (expanded[1] && !expanded[2]) expanded[3] = '';
     }
     function schedule() {
       clearTimeout(timer);
@@ -79,21 +114,32 @@
     }
     function apply(next) {
       const nextSignature = JSON.stringify(next);
-      // Keep the currently rendered data and selection consistent while editing.
-      const busy = target.querySelector('[data-quiz-card]') ||
+      // Keep the currently rendered data, answers and popup intact while editing.
+      const busy = target.querySelector('[data-quiz-card]') || target.querySelector('.cg-pop-overlay') ||
         (target.contains(document.activeElement) && document.activeElement.matches('input,textarea,select'));
       if (data && nextSignature !== signature && busy) return;
       data = next; index();
-      if (reference) {
-        const node = data.nodes.find(n => n.references?.some(r => r.materialId === reference));
-        const doc = data.documents.find(d => d.id === node?.references.find(r => r.materialId === reference)?.documentId);
-        if (doc?.ready) { subject = doc.subject; focusedDocument = doc.id; selected = node.id; }
-        reference = null;
+      if (reference || focus) {
+        const node = resolveTarget(reference, focus);
+        reference = ''; focus = null;
+        if (node) {
+          if (!subject) subject = data.documents.find(d => d.id === node.references?.[0]?.documentId)?.subject || subjects[0] || '';
+          pendingJump = node.id;
+        }
       }
       if (nextSignature !== signature) { signature = nextSignature; draw(); }
+      if (pendingJump) { const id = pendingJump; pendingJump = ''; requestAnimationFrame(() => queueJump(id, true)); }
       const status = target.querySelector('[data-cg-load-status]');
       if (status) status.textContent = '';
     }
+    const resolveTarget = (referenceId, focusTarget) => {
+      if (focusTarget?.nodeId && concepts.has(focusTarget.nodeId)) return concepts.get(focusTarget.nodeId);
+      if (referenceId) {
+        const node = [...concepts.values()].find(n => n.references?.some(r => r.materialId === referenceId));
+        if (node) return node;
+      }
+      return null;
+    };
     let loading = false, refreshAgain = false;
     async function load() {
       if (!alive() || loading) return;
@@ -122,7 +168,7 @@
     function coverage() {
       const c = data.coverage;
       return `<details class="cg-coverage"><summary>资料生成进度 · 已处理 ${c.completedRanges}/${c.totalRanges} 批${c.pendingJobs ? ' · 正在处理 ' + c.pendingJobs + ' 批' : ''}</summary>
-        <p>${c.questions}道已保存题 · ${data.blocked.length}批需核对 · ${c.unreadyDocuments}份未就绪。${c.inputComplete ? '当前可信输入均已处理，知识完整性仍待审校。' : '导图展示已保存的知识点，尚未完成全文提取。'}${c.outlineNodes ? `另有${c.outlineNodes}个节点来自MD章节标题，点击可读正文；目录展开不生成题目。` : ''}AI题目未经独立审校。</p>
+        <p>${c.questions}道已保存题 · ${data.blocked.length}批需核对 · ${c.unreadyDocuments}份未就绪。${c.inputComplete ? '当前可信输入均已处理，知识完整性仍待审校。' : '导图展示已保存的知识点，尚未完成全文提取。'}主题分组属于导航层级，不计入知识点总数。AI题目未经独立审校。</p>
         <details><summary>继续提取（调用外部模型）</summary><p>当前账号全部可访问资料还有${c.remainingCalls}批未提交。${subject || filter ? '本次仅提交“' + e(subject || filter) + '”范围内尚未开始的批次。' : ''}每批最多一次请求，成功批次复用，失败或状态未知不自动重试。</p>
         <label>本次最多调用次数 <input data-cg-limit type="number" min="1" max="50" value="10"></label>
         <label><input type="checkbox" data-cg-consent> 同意将所选范围发送给配置的外部模型并产生费用</label>
@@ -154,161 +200,348 @@
       target.innerHTML = `<div class="cg-shelf-heading"><div><span class="cg-eyebrow">我的课程书架</span><h2>把一门课，读成一张知识地图</h2><p>每本课程书汇集同一科目的已有资料。点击封面，打开思维导图。</p></div>
         <label class="form-field">科目<select data-cg-subject><option value="">全部已有科目</option>${subjects.map(s => `<option ${s === filter ? 'selected' : ''}>${e(s)}</option>`).join('')}</select></label></div>
         <div class="cg-books">${books.map((s, i) => {
-          const docs = data.documents.filter(d => d.ready && d.subject === s), nodes = pointsFor(docs);
+          const docs = data.documents.filter(d => d.ready && d.subject === s);
+          const unique = [...new Map(docs.flatMap(d => sectionsUnder(d.id)).map(n => [n.id, n])).values()];
           return `<button type="button" class="cg-book" data-cg-book="${e(s)}" aria-label="打开${e(s)}思维导图" style="--book-hue:${[250,200,155,320][i % 4]}">
             <span class="cg-book-cover"><span class="cg-book-edition">课程知识手册 <span>LEARNING ATLAS</span></span><strong>${e(s)}</strong><span class="cg-book-subtitle">从资料出发 · 串联知识与练习</span>
             <svg class="cg-cover-art" viewBox="0 0 240 160" aria-hidden="true"><path d="M120 84 48 36M120 84 194 40M120 84 58 134M120 84 194 128M48 36 18 76M194 40 224 78"/><circle cx="120" cy="84" r="26"/><circle cx="48" cy="36" r="14"/><circle cx="194" cy="40" r="18"/><circle cx="58" cy="134" r="18"/><circle cx="194" cy="128" r="13"/><circle cx="18" cy="76" r="6"/><circle cx="224" cy="78" r="7"/></svg>
             <span class="cg-book-footer">${docs.length}份资料汇编 <span>打开导图 ↗</span></span></span>
-            <span class="cg-book-caption"><strong>${e(s)}</strong><small data-cg-count>${nodes.length}个知识点 · ${questionCount(nodes)}道题</small><small>${nodes.length ? '已有部分知识内容 · 可进入学习' : '资料已就绪 · 知识点尚待生成'}</small></span></button>`;
+            <span class="cg-book-caption"><strong>${e(s)}</strong><small data-cg-count>${unique.length}个知识点 · ${questionCount(unique)}道题</small><small>${unique.length ? '已有部分知识内容 · 可进入学习' : '资料已就绪 · 知识点尚待生成'}</small></span></button>`;
         }).join('') || '<p class="cg-empty">暂无可信解析资料。上传并完成解析后，这里会出现对应的课程书。</p>'}</div>`;
       target.querySelector('[data-cg-subject]').onchange = event => { filter = event.target.value; draw(); };
       target.querySelectorAll('[data-cg-book]').forEach(button => button.onclick = () => {
-        subject = button.dataset.cgBook; focusedDocument = ''; selected = 'course'; page = 0; search = ''; draw();
-        target.querySelector('[data-cg-back]').focus({preventScroll:true});
-      });
-    }
-    function drawMap() {
-      const docs = documents(), nodes = pointsFor(docs), doc = docs.find(d => d.id === focusedDocument);
-      if (!concepts.has(selected) && selected !== 'course' && !docs.some(d => d.id === selected)) selected = doc?.id || 'course';
-      target.innerHTML = `<section class="cg-reader"><div class="cg-reader-heading"><button type="button" class="button button-outline" data-cg-back>← 返回书架</button><div><span class="cg-eyebrow">${e(subject)} / 知识图谱</span><h2>${e(doc ? titleOf(doc.title || doc.name) : subject)}</h2></div><span class="cg-reader-count">${docs.length}份资料 · ${nodes.length}个知识点 · ${questionCount(nodes)}道题</span></div>
-        <div class="cg-reader-layout"><div class="cg-map-area"><div class="cg-map-toolbar"><button class="button button-outline" data-cg-overview ${!doc ? 'disabled' : ''}>课程总览</button><button class="button button-outline" data-cg-zoom="0.8" aria-label="放大导图">＋</button><button class="button button-outline" data-cg-zoom="1.25" aria-label="缩小导图">−</button><button class="button button-outline" data-cg-fit>适应画布</button><label class="cg-search">查找知识点<input type="search" data-cg-search placeholder="输入名称" value="${e(search)}"></label></div>
-        <div class="cg-search-results" data-cg-results></div><div class="cg-map" data-cg-map></div>
-        <p class="cg-map-legend"><span>● 课程 / 资料</span><span>○ 知识点与固定练习</span><span>点击节点查看详情 · 拖动画布 · 连线表示包含关系</span></p></div>
-        <aside class="cg-detail" data-cg-detail aria-label="节点详情"></aside></div><div data-cg-questions></div></section>`;
-      target.querySelector('[data-cg-back]').onclick = () => { const previous = subject; subject = ''; draw(); target.querySelectorAll('[data-cg-book]').forEach(b => { if (b.dataset.cgBook === previous) b.focus({preventScroll:true}); }); };
-      target.querySelector('[data-cg-overview]').onclick = () => { focusedDocument = ''; selected = 'course'; page = 0; draw(); };
-      target.querySelector('[data-cg-search]').oninput = event => { search = event.target.value; drawSearch(); };
-      drawCanvas(); drawSearch(); drawDetail();
-      if(directory){const map=target.querySelector('.cg-map-area');map.innerHTML='<h3>章节与知识点目录</h3>'+docs.map(d=>`<details open><summary>${e(titleOf(d.title || d.name))}</summary>${(children.get(d.id)||[]).map(n=>`<button type="button" class="button button-outline" data-directory-node="${e(n.id)}">${e(n.label)} · ${n.questionIds.length}题</button>`).join('')||'<p>待补充资料或尚未生成题目</p>'}</details>`).join('');map.querySelectorAll('[data-directory-node]').forEach(b=>b.onclick=()=>chooseConcept(b.dataset.directoryNode));}
-    }
-    function drawSearch() {
-      const box = target.querySelector('[data-cg-results]');
-      if (!box) return;
-      const term = search.trim().toLocaleLowerCase(), matches = pointsFor(documents()).filter(n => n.label.toLocaleLowerCase().includes(term));
-      box.innerHTML = term ? (matches.slice(0, 30).map(n => `<button type="button" data-cg-result="${e(n.id)}">${e(n.label)}</button>`).join('') || '<p>没有匹配的已保存知识点。</p>') : '';
-      box.querySelectorAll('[data-cg-result]').forEach(b => b.onclick = () => {
-        const n = concepts.get(b.dataset.cgResult), ref = n.references.find(r => documents().some(d => d.id === r.documentId));
-        focusedDocument = ref.documentId; selected = n.id; page = Math.floor((children.get(ref.documentId) || []).findIndex(c => c.id === n.id) / 12); search = ''; draw();
+        subject = button.dataset.cgBook; expanded = {1: '', 2: '', 3: ''}; search = ''; draw();
+        target.querySelector('[data-cg-back]')?.focus({preventScroll:true});
       });
     }
 
+    function drawMap() {
+      const docs = documents(), nodes = sectionsOfSubject(), doc = docs.find(d => d.id === expanded[1]);
+      target.innerHTML = `<section class="cg-reader"><div class="cg-reader-heading"><button type="button" class="button button-outline" data-cg-back>← 返回书架</button><div><span class="cg-eyebrow">${e(subject)} / 知识图谱</span><h2>${e(doc ? titleOf(doc.title || doc.name) : subject)}</h2></div><span class="cg-reader-count">${docs.length}份资料 · ${nodes.length}个知识点 · ${questionCount(nodes)}道题</span></div>
+        <div class="cg-map-area"><div class="cg-map-toolbar"><button class="button button-outline" data-cg-overview>课程总览</button><button class="button button-outline" data-cg-zoom="0.85" aria-label="放大导图">＋</button><button class="button button-outline" data-cg-zoom="1.18" aria-label="缩小导图">−</button><button class="button button-outline" data-cg-fit>适应画布</button><label class="cg-search">查找知识点<input type="search" data-cg-search placeholder="输入名称" value="${e(search)}"></label></div>
+        <div class="cg-search-results" data-cg-results></div><div class="cg-map" data-cg-map></div>
+        <p class="cg-map-legend"><span>● 课程 / 资料 / 主题</span><span>○ 知识点与固定练习</span><span>点击资料或主题逐层展开 · 点击知识点打开题目窗口 · 滚轮缩放 · 拖动画布平移</span></p></div></section>`;
+      target.querySelector('[data-cg-back]').onclick = () => { const previous = subject; subject = ''; expanded = {1: '', 2: '', 3: ''}; draw(); target.querySelectorAll('[data-cg-book]').forEach(b => { if (b.dataset.cgBook === previous) b.focus({preventScroll:true}); }); };
+      target.querySelector('[data-cg-overview]').onclick = () => { expanded = {1: '', 2: '', 3: ''}; remember(); drawCanvas(); };
+      target.querySelector('[data-cg-search]').oninput = event => { search = event.target.value; drawSearch(); };
+      drawCanvas(); drawSearch();
+    }
+
+    function drawSearch() {
+      const box = target.querySelector('[data-cg-results]');
+      if (!box) return;
+      const term = search.trim().toLocaleLowerCase();
+      const matches = sectionsOfSubject().filter(n => n.label.toLocaleLowerCase().includes(term));
+      box.innerHTML = term ? (matches.slice(0, 30).map(n => {
+        const doc = data.documents.find(d => d.id === n.references?.[0]?.documentId) || {};
+        return `<button type="button" data-cg-result="${e(n.id)}">${e(n.label)}<small>${e(titleOf(doc.title || doc.name || ''))}${(n.themePath || []).length ? ' · ' + e(n.themePath.join(' / ')) : ''}</small></button>`;
+      }).join('') || '<p>没有匹配的已保存知识点。</p>') : '';
+      box.querySelectorAll('[data-cg-result]').forEach(b => b.onclick = () => jumpTo(b.dataset.cgResult));
+      // A unique hit is a direct jump: expand its path and open the popup.
+      if (term && matches.length === 1) jumpTo(matches[0].id);
+    }
+    function jumpTo(nodeId) {
+      search = '';
+      const input = target.querySelector('[data-cg-search]');
+      if (input) input.value = '';
+      queueJump(nodeId, true);
+    }
+    function queueJump(nodeId, open) {
+      const node = concepts.get(nodeId);
+      if (!node) return;
+      const documentId = node.references?.[0]?.documentId || '';
+      if (!documents().some(d => d.id === documentId)) { if (window.toast) window.toast('该知识点已不可用。'); return; }
+      expanded[1] = documentId;
+      expanded[2] = node.themeIds?.[0] && (children.get(documentId) || []).includes(node.themeIds[0]) ? node.themeIds[0] : '';
+      expanded[3] = expanded[2] && node.themeIds?.[1] && (children.get(expanded[2]) || []).includes(node.themeIds[1]) ? node.themeIds[1] : '';
+      remember(); drawCanvas(); drawSearch();
+      requestAnimationFrame(() => {
+        const element = canvasNode(nodeId);
+        centerOn(element);
+        if (open) openPopup(node, element);
+        else element?.focus?.({preventScroll:true});
+      });
+    }
+    const canvasNode = id => target.querySelector(`[data-cg-node="${CSS.escape(id)}"],[data-cg-parent="${CSS.escape(id)}"]`);
+
+    function visibleRows() {
+      const rows = [documents()];
+      const level = parentId => (children.get(parentId) || []).map(id => themes.get(id) || concepts.get(id)).filter(Boolean);
+      rows.push(expanded[1] ? level(expanded[1]) : []);
+      rows.push(expanded[2] && themes.has(expanded[2]) ? level(expanded[2]) : []);
+      rows.push(expanded[3] && themes.has(expanded[3]) ? level(expanded[3]) : []);
+      return rows;
+    }
+
     function drawCanvas() {
-      const docs = documents();
-      if (!focusedDocument && docs.length) focusedDocument = docs[0].id;
-      const doc = docs.find(d => d.id === focusedDocument), all = children.get(doc?.id) || [];
-      const matches = all.filter(n => !search || n.label.includes(search));
-      page = Math.min(page, Math.max(0, Math.ceil(matches.length / 12) - 1));
-      const items = matches.slice(page * 12, (page + 1) * 12);
-      const width = 1250;
-      const height = Math.max(560, docs.length * 78 + 70, items.length * 62 + 70);
-      const topic = subject === '数据结构' ? '数据结构与算法' : subject;
-      const topicChars = Array.from(topic);
-      const topicLabel = topicChars.length > 9 ? topicChars.slice(0, 8).join('') + '…' : topic;
-      const rootX = 20, rootY = height / 2, rootWidth = 210, rootHeight = 82;
-      const chapterX = 300, chapterWidth = 290, leafX = 820;
-      const yDoc = i => (height - docs.length * 78) / 2 + i * 78 + 39;
-      const yLeaf = i => (height - items.length * 62) / 2 + i * 62 + 31;
-      const connect = (fromX, fromY, toX, toY) => {
-        const bend = (fromX + toX) / 2;
-        return `M${fromX} ${fromY} C${bend} ${fromY},${bend} ${toY},${toX} ${toY}`;
+      const mapBox = target.querySelector('[data-cg-map]');
+      if (!mapBox) return;
+      const rows = visibleRows();
+      const W = 1620;
+      const rowH = [78, 62, 62, 56], colX = [60, 350, 660, 950, 1240], colW = [250, 260, 250, 250, 330];
+      const H = Math.max(640, ...rows.map((r, i) => r.length * rowH[i] + 190));
+      const yOf = (depth, i) => (H - rows[depth].length * rowH[depth]) / 2 + i * rowH[depth] + rowH[depth] / 2;
+      const connect = (x1, y1, x2, y2) => { const bend = (x1 + x2) / 2; return `M${x1} ${y1} C${bend} ${y1},${bend} ${y2},${x2} ${y2}`; };
+      const rootY = H / 2, rootX = colX[0], rootW = colW[0];
+      const rails = [];
+      documents().forEach((d, i) => rails.push({d: connect(rootX + rootW, rootY, colX[1], yOf(0, i)), on: expanded[1] === d.id}));
+      for (let depth = 1; depth <= 3; depth++) {
+        const parentId = [expanded[1], expanded[2], expanded[3]][depth - 1];
+        if (!parentId) continue;
+        const parentY = depth === 1 ? yOf(0, documents().findIndex(d => d.id === parentId)) : yOf(depth - 1, rows[depth - 1].findIndex(n => n.id === parentId));
+        rows[depth].forEach((n, i) => rails.push({d: connect(colX[depth] + colW[depth], parentY, colX[depth + 1], yOf(depth, i)), on: depth < 3 && expanded[depth + 1] === n.id}));
+      }
+      const docSub = d => {
+        const kids = children.get(d.id) || [];
+        const themeCount = kids.filter(id => themes.has(id)).length;
+        const total = sectionsUnder(d.id).length;
+        return themeCount ? `${themeCount}个主题 · ${total}个知识点` : `${total}个知识点`;
       };
-      const activeChapterY = yDoc(docs.findIndex(d => d.id === doc?.id));
-      const paths = items.map((_, i) => connect(chapterX + chapterWidth, activeChapterY, leafX, yLeaf(i)));
-      target.querySelector('[data-cg-map]').innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(topic)} · ${docs.length}份资料</span></div>${matches.length > 12 ? `<div class="heading-actions"><button class="button button-outline" data-cg-page="-1" ${page ? '' : 'disabled'}>上一组</button><span>${page * 12 + 1}–${Math.min((page + 1) * 12, matches.length)} / ${matches.length} 个节点</span><button class="button button-outline" data-cg-page="1" ${(page + 1) * 12 < matches.length ? '' : 'disabled'}>下一组</button></div>` : ''}<svg class="cg-star-map" viewBox="0 0 ${width} ${height}" role="group" aria-label="${e(topic)}章节知识图谱">
+      const nodeMarkup = (n, depth, x, w, y) => {
+        if (n.kind === 'theme') {
+          const isExpanded = expanded[depth] === n.id;
+          const count = (children.get(n.id) || []).length;
+          return `<g class="cg-theme${isExpanded?' is-active':''}" transform="translate(${x} ${y-24})" tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="主题 ${e(n.label)}，${count}个子节点" data-cg-parent="${e(n.id)}"><rect width="${w}" height="48" rx="13"/><text x="15" y="21">${e(clip(n.label,16))}</text><text class="cg-star-sub" x="15" y="38">${count}个子节点</text><title>${e(n.label)}</title></g>`;
+        }
+        const fixed = (n.fixedQuestions || []).length, material = n.questionIds.length;
+        return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${fixed}道课程固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
+      };
+      mapBox.innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(subject)} · ${documents().length}份资料 · 逐层展开</span></div>
+        <svg class="cg-star-map" role="group" aria-label="${e(subject)}知识图谱">
         <defs><linearGradient id="cg-rail"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
-        <g class="cg-stars" aria-hidden="true">${Array.from({length:65},(_,i)=>`<circle cx="${(i*173+31)%width}" cy="${(i*97+17)%height}" r="${i%3===0?1.4:.7}"/>`).join('')}</g>
-        ${docs.map((d, i) => `<path class="cg-root-rail ${doc?.id===d.id ? 'is-active' : ''}" d="${connect(rootX + rootWidth, rootY, chapterX, yDoc(i))}"/>`).join('')}
-        ${paths.map(d=>`<path class="cg-star-rail" d="${d}"/><path class="cg-star-flow" d="${d}"/>`).join('')}
-        <g class="cg-star-root" transform="translate(${rootX} ${rootY - rootHeight / 2})" role="img" aria-label="${e(topic)}">
-          <title>${e(topic)}</title><rect width="${rootWidth}" height="${rootHeight}" rx="18"/>
-          <text x="${rootWidth / 2}" y="31" class="cg-star-sub" text-anchor="middle">课程主题</text>
-          <text x="${rootWidth / 2}" y="58" class="cg-star-root-title" text-anchor="middle">${e(topicLabel)}</text>
-        </g>
-        ${docs.map((d,i)=>`<g class="cg-chapter ${doc?.id===d.id?'is-active':''}" transform="translate(${chapterX} ${yDoc(i)-27})" tabindex="0" role="button" aria-label="${e(titleOf(d.title || d.name))}" aria-pressed="${doc?.id===d.id}" data-star-doc="${e(d.id)}"><rect width="${chapterWidth}" height="54" rx="15"/><text x="16" y="23">${e(titleOf(d.title || d.name).slice(0,24))}</text><text class="cg-star-sub" x="16" y="42">${children.get(d.id)?.length||0}个知识点</text><title>${e(d.name)}</title></g>`).join('')}
-        ${items.map((n,i)=>`<g class="cg-leaf" transform="translate(${leafX} ${yLeaf(i)-23})" tabindex="0" role="button" data-cg-node="${e(n.id)}" aria-label="${e(n.label)}，查看对应练习"><rect width="410" height="46" rx="13"/><circle cx="18" cy="23" r="4"/><text x="32" y="20">${e(n.label)}</text><text class="cg-star-sub" x="32" y="37">${(n.fixedQuestions||[]).length}道课程固定练习 · ${n.questionIds.length}道资料题 →</text></g>`).join('')}
-        </svg>${!items.length?'<p class="cg-star-empty">本章暂无已保存知识点或可匹配的固定练习。</p>':''}<p class="cg-star-footer">点击章节切换知识点 · 点击知识点打开对应题目 · 连线表示包含关系</p></div>`;
-      const bind = (selector, action) => target.querySelectorAll(selector).forEach(el => {
+        <g class="cg-stars" aria-hidden="true">${Array.from({length:65},(_,i)=>`<circle cx="${(i*173+31)%W}" cy="${(i*97+17)%H}" r="${i%3===0?1.4:.7}"/>`).join('')}</g>
+        ${rails.map(r=>`<path class="cg-star-rail${r.on?' is-active':''}" d="${r.d}"/>${r.on?`<path class="cg-star-flow" d="${r.d}"/>`:''}`).join('')}
+        <g class="cg-star-root" transform="translate(${rootX} ${rootY - 40})" role="img" aria-label="${e(subject)}">
+          <title>${e(subject)}</title><rect width="${rootW}" height="80" rx="18"/>
+          <text x="${rootW / 2}" y="30" class="cg-star-sub" text-anchor="middle">课程主题</text>
+          <text x="${rootW / 2}" y="58" class="cg-star-root-title" text-anchor="middle">${e(clip(subject,9))}</text></g>
+        ${rows[0].map((d,i)=>`<g class="cg-chapter${expanded[1]===d.id?' is-active':''}" transform="translate(${colX[1]} ${yOf(0,i)-27})" tabindex="0" role="button" aria-expanded="${expanded[1]===d.id}" aria-label="${e(titleOf(d.title||d.name))}" data-cg-parent="${e(d.id)}"><rect width="${colW[1]}" height="54" rx="15"/><text x="16" y="23">${e(clip(titleOf(d.title||d.name),22))}</text><text class="cg-star-sub" x="16" y="42">${e(docSub(d))}</text><title>${e(d.name)}</title></g>`).join('')}
+        ${rows[1].map((n,i)=>nodeMarkup(n,2,colX[2],colW[2],yOf(1,i))).join('')}
+        ${rows[2].map((n,i)=>nodeMarkup(n,3,colX[3],colW[3],yOf(2,i))).join('')}
+        ${rows[3].map((n,i)=>nodeMarkup(n,4,colX[4],colW[4],yOf(3,i))).join('')}
+        </svg><p class="cg-star-footer">点击资料或主题展开一级 · 点击知识点打开题目窗口 · 滚轮以指针为中心缩放 · 空白处拖动平移</p></div>`;
+      const bind = (selector, action) => mapBox.querySelectorAll(selector).forEach(el => {
         el.onclick = () => action(el);
         el.onkeydown = ev => {if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();action(el);}};
       });
-      bind('[data-star-doc]', el => openDocument(el.dataset.starDoc));
-      bind('[data-cg-node]', el => chooseConcept(el.dataset.cgNode));
-      target.querySelectorAll('[data-cg-page]').forEach(button => button.onclick = () => {
-        page += Number(button.dataset.cgPage); viewportKey = ''; draw();
+      bind('[data-cg-parent]', el => toggleBranch(el.dataset.cgParent));
+      bind('[data-cg-node]', el => { const node = concepts.get(el.dataset.cgNode); if (node) openPopup(node, el); });
+
+      const svg = mapBox.querySelector('.cg-star-map');
+      if (!viewport || viewport.length !== 4) viewport = [0, 0, W, H];
+      const applyView = () => { svg.setAttribute('viewBox', viewport.join(' ')); remember(); };
+      applyView();
+      const zoomAt = (factor, cx, cy) => {
+        const next = Math.min(Math.max(viewport[2] * factor, 300), W * 2.4);
+        const actual = next / viewport[2];
+        viewport = [cx - (cx - viewport[0]) * actual, cy - (cy - viewport[1]) * actual, viewport[2] * actual, viewport[3] * actual];
+        applyView();
+      };
+      const pointerPoint = event => {
+        const rect = svg.getBoundingClientRect();
+        const scale = viewport[2] / Math.max(rect.width, 1);
+        return {x: viewport[0] + (event.clientX - rect.left) * scale, y: viewport[1] + (event.clientY - rect.top) * scale};
+      };
+      svg.addEventListener('wheel', event => {
+        event.preventDefault();
+        const point = pointerPoint(event);
+        zoomAt(event.deltaY < 0 ? 0.9 : 1 / 0.9, point.x, point.y);
+      }, {passive: false});
+      target.querySelectorAll('[data-cg-zoom]').forEach(b => b.onclick = () => {
+        zoomAt(Number(b.dataset.cgZoom), viewport[0] + viewport[2] / 2, viewport[1] + viewport[3] / 2);
       });
+      target.querySelector('[data-cg-fit]').onclick = () => {
+        // Fit the currently visible nodes, not the whole logical canvas.
+        const boxes = [[rootX, rootY - 40, rootW, 80]];
+        rows.forEach((r, depth) => r.forEach((_, i) => boxes.push([colX[depth + 1], yOf(depth, i) - rowH[depth] / 2, colW[depth + 1], rowH[depth]])));
+        const minX = Math.min(...boxes.map(b => b[0])), minY = Math.min(...boxes.map(b => b[1]));
+        const maxX = Math.max(...boxes.map(b => b[0] + b[2])), maxY = Math.max(...boxes.map(b => b[1] + b[3]));
+        const pad = 50;
+        viewport = [minX - pad, minY - pad, Math.min(maxX - minX + pad * 2, W * 2.4), maxY - minY + pad * 2];
+        applyView();
+      };
+      let drag = null;
+      svg.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || event.target.closest('[role="button"]')) return;
+        drag = {x: event.clientX, y: event.clientY};
+        svg.setPointerCapture(event.pointerId);
+      });
+      svg.addEventListener('pointermove', event => {
+        if (!drag) return;
+        const rect = svg.getBoundingClientRect();
+        const scale = viewport[2] / Math.max(rect.width, 1);
+        viewport[0] -= (event.clientX - drag.x) * scale;
+        viewport[1] -= (event.clientY - drag.y) * scale;
+        if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 4) svg.classList.add('cg-panning');
+        drag = {x: event.clientX, y: event.clientY};
+        applyView();
+      });
+      const endDrag = () => { drag = null; svg.classList.remove('cg-panning'); };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    }
+
+    function centerOn(element) {
       const svg = target.querySelector('.cg-star-map');
-      const base=[0,0,width,height], key=`${width}/${height}/${subject}/${focusedDocument}`;
-      if(viewportKey!==key){viewport=base.slice();viewportKey=key;}
-      const apply=()=>{svg.setAttribute('viewBox',viewport.join(' '));remember();};apply();
-      target.querySelectorAll('[data-cg-zoom]').forEach(b=>b.onclick=()=>{const f=Number(b.dataset.cgZoom);if(viewport[2]*f<300||viewport[2]*f>width*2)return;viewport=[viewport[0]+viewport[2]*(1-f)/2,viewport[1]+viewport[3]*(1-f)/2,viewport[2]*f,viewport[3]*f];apply();});
-      target.querySelector('[data-cg-fit]').onclick=()=>{viewport=base.slice();apply();};
-      let drag;
-      svg.onpointerdown=ev=>{if(ev.button!==0||ev.target.closest('[role="button"]'))return;drag={x:ev.clientX,y:ev.clientY};svg.setPointerCapture(ev.pointerId);};
-      svg.onpointermove=ev=>{if(!drag)return;const scale=viewport[2]/svg.getBoundingClientRect().width;viewport[0]-=(ev.clientX-drag.x)*scale;viewport[1]-=(ev.clientY-drag.y)*scale;drag={x:ev.clientX,y:ev.clientY};apply();};
-      svg.onpointerup=svg.onpointercancel=()=>{drag=null;};
+      if (!element || !svg || !viewport) return;
+      const point = (element.getAttribute('transform') || '').match(/translate\(([-\d.]+) ([-\d.]+)\)/);
+      if (!point) return;
+      const x = Number(point[1]), y = Number(point[2]);
+      viewport[0] = x - viewport[2] * .3;
+      viewport[1] = y - viewport[3] * .5;
+      svg.setAttribute('viewBox', viewport.join(' '));
+      remember();
     }
-    function updateSelection() {
-      target.querySelectorAll('[data-cg-node]').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.cgNode === selected)));
-      target.querySelector('[data-cg-questions]').innerHTML = '';
+
+    function toggleBranch(id) {
+      const theme = themes.get(id);
+      const depth = theme ? theme.level + 1 : (documents().some(d => d.id === id) ? 1 : 0);
+      if (!depth) return;
+      expanded[depth] = expanded[depth] === id ? '' : id;
+      for (let d = depth + 1; d <= 3; d++) expanded[d] = '';
+      remember(); drawCanvas();
     }
-    function drawDetail() {
-      const box = target.querySelector('[data-cg-detail]');
-      if (!box) return;
-      const docs = documents(), node = concepts.get(selected), doc = docs.find(d => d.id === selected);
-      if (node) {
-        const refs = [...new Map(node.references.map(r => [r.documentId + '/' + r.page, r])).values()];
-        const savedDescription = node.descriptions[0] || '';
-        const description = savedDescription.includes('[平台资料正文受保护]')
-          ? '本节点对应资料中的“' + node.label + '”章节。可查看关联练习，或向伴学助手提问学习本节内容。'
-          : savedDescription || '暂无知识点说明。';
-        box.innerHTML = `<span class="cg-eyebrow">${node.sourceType === 'markdown-outline' ? '资料章节 · 来自MD标题' : '知识点'}</span><h3>${e(node.label)}</h3><p>${e(description)}</p><div class="cg-detail-stat">${questionCount([node])}<span>道关联练习</span></div>
-          <button type="button" class="button button-blue" data-cg-practice ${node.questionIds.length ? '' : 'hidden disabled'}>打开资料生成题 →</button>${node.questionIds.length ? '<p class="cg-muted">资料生成题未经独立审校</p>' : ''}<h4>课程固定练习</h4><div class="cg-fixed-links">${(node.fixedQuestions||[]).map(q=>`<a class="cg-fixed-question" href="${e(q.url)}">${e(q.title)} ↗</a>`).join('')||'<p>暂无精确匹配的固定练习。</p>'}</div><h4>资料出处</h4><ul class="cg-source-list">${refs.map(r => `<li>${e(data.documents.find(d => d.id === r.documentId)?.name || '资料')}${r.page ? ' · 第' + e(r.page) + '页' : ''}</li>`).join('')}</ul><div data-cg-video></div>`;
-        box.querySelector('[data-cg-practice]').onclick = () => {
-          const questions = target.querySelector('[data-cg-questions]');
-          questions.innerHTML = '<button type="button" class="button button-outline" data-cg-close-quiz>返回知识图谱</button><div data-shared-practice></div>';
-          window.XueyaConceptPractice.mount(questions.querySelector('[data-shared-practice]'),node.id,course);
-          questions.querySelector('[data-cg-close-quiz]').onclick = () => { questions.innerHTML = ''; box.querySelector('[data-cg-practice]').focus(); };
-          questions.scrollIntoView({block:'start', behavior:'smooth'});
-        };
-      } else {
-        const list = doc ? children.get(doc.id) || [] : pointsFor(docs);
-        box.innerHTML = `<span class="cg-eyebrow">${doc ? '资料章节' : '课程总览'}</span><h3>${e(doc ? titleOf(doc.title || doc.name) : subject)}</h3><p>${doc ? e(doc.name) : '这本课程书汇集当前可访问的同科资料。点击图中的资料展开章节，点击知识点查看说明和练习。'}</p>
-          <div class="cg-detail-stat">${list.length}<span>个知识点 · ${questionCount(list)}题</span></div>
-          ${doc ? `<div class="cg-detail-links">${list.map(n => `<button type="button" data-cg-detail-node="${e(n.id)}">${e(n.label)} <span>${n.questionIds.length}题 ↗</span></button>`).join('') || '<p>此资料尚无已保存知识点，题目生成后会显示在这里。</p>'}</div>` : `<h4>资料目录</h4><div class="cg-detail-links">${docs.map(d => `<button type="button" data-cg-document="${e(d.id)}">${e(titleOf(d.title || d.name))}<span>${children.get(d.id)?.length || 0}个知识点 ↗</span></button>`).join('')}</div>`}
-          <div data-cg-video></div>`;
-        box.querySelectorAll('[data-cg-document]').forEach(b => b.onclick = () => openDocument(b.dataset.cgDocument));
-        box.querySelectorAll('[data-cg-detail-node]').forEach(b => b.onclick = () => {
-          const index = list.findIndex(n => n.id === b.dataset.cgDetailNode);
-          if (Math.floor(index / 12) !== page) { page = Math.floor(index / 12); selected = b.dataset.cgDetailNode; draw(); }
-          else chooseConcept(b.dataset.cgDetailNode);
+
+    /* ---- Knowledge point popup: fixed practice, material questions, favorites. ---- */
+    function openPopup(node, origin) {
+      closePopup(true);
+      const doc = data.documents.find(d => d.id === node.references?.[0]?.documentId);
+      const themePath = node.themePath || [];
+      const fixed = node.fixedQuestions || [];
+      const overlay = document.createElement('div');
+      overlay.className = 'cg-pop-overlay';
+      overlay.innerHTML = `<div class="cg-pop" role="dialog" aria-modal="true" aria-labelledby="cgPopTitle" data-cg-pop>
+        <header class="cg-pop-head">
+          <p class="cg-pop-breadcrumb">${e(doc ? titleOf(doc.title || doc.name) : '课程资料')}${themePath.map(t => ` <span aria-hidden="true">›</span> ${e(t)}`).join('')}</p>
+          <div class="cg-pop-title-row">
+            <h3 class="cg-pop-title" id="cgPopTitle">${e(node.label)}</h3>
+            <button type="button" class="cg-pop-star" data-cg-star aria-pressed="false" aria-label="收藏知识点" title="收藏知识点"><span aria-hidden="true">★</span></button>
+            <button type="button" class="cg-pop-close" data-cg-pop-close aria-label="关闭题目窗口" title="关闭"><span aria-hidden="true">✕</span></button>
+          </div>
+        </header>
+        <div class="cg-pop-body" data-cg-pop-body>
+          ${fixed.length || node.questionIds.length ? '' : '<p class="cg-pop-empty">暂无关联题目</p>'}
+          ${fixed.length ? `<section class="cg-pop-section"><h4>课程固定练习</h4>${fixed.map(q => `<a class="cg-pop-question" href="${e(q.url)}"><strong>${e(q.title)}</strong><span>固定练习 ↗</span></a>`).join('')}</section>` : ''}
+          <div data-cg-material-questions></div>
+        </div></div>`;
+      target.appendChild(overlay);
+      pop = {node, overlay, origin: origin || null, focusReturn: origin || canvasNode(node.id)};
+      const popEl = overlay.querySelector('[data-cg-pop]');
+      const star = overlay.querySelector('[data-cg-star]');
+      const syncStar = () => {
+        const on = favorites.has(node.id);
+        star.setAttribute('aria-pressed', String(on));
+        star.setAttribute('aria-label', on ? '取消收藏' : '收藏知识点');
+        star.title = on ? '取消收藏' : '收藏知识点';
+        star.classList.toggle('is-favorited', on);
+      };
+      syncStar();
+      star.onclick = async () => {
+        if (star.disabled) return;
+        const wanted = !favorites.has(node.id);
+        star.disabled = true;
+        try {
+          const value = await favoritesApi({courseId: course, documentId: node.references?.[0]?.documentId || '', nodeId: node.id, favorite: wanted});
+          favorites = new Map((value.favorites || []).map(f => [f.nodeId, f]));
+          syncStar();
+          document.dispatchEvent(new CustomEvent('xueya:favorites-changed', {detail: {favorites: value.favorites || [], source: 'graph'}}));
+        } catch (error) {
+          if (window.toast) window.toast('收藏未保存：' + error.message);
+        } finally { star.disabled = false; }
+      };
+      overlay.querySelector('[data-cg-pop-close]').onclick = () => closePopup();
+      overlay.addEventListener('pointerdown', event => { if (event.target === overlay) closePopup(); });
+      pop.escape = event => { if (event.key === 'Escape') closePopup(); };
+      pop.trap = event => {
+        if (event.key !== 'Tab') return;
+        const focusables = [...popEl.querySelectorAll('button,a,input,select,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      };
+      document.addEventListener('keydown', pop.escape);
+      document.addEventListener('keydown', pop.trap);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && origin && origin.getBoundingClientRect) {
+        const from = origin.getBoundingClientRect(), box = popEl.getBoundingClientRect();
+        popEl.style.transform = `translate(${from.left + from.width / 2 - (box.left + box.width / 2)}px, ${from.top + from.height / 2 - (box.top + box.height / 2)}px) scale(.35)`;
+        popEl.style.opacity = '0';
+        requestAnimationFrame(() => { popEl.classList.add('is-open'); popEl.style.transform = ''; popEl.style.opacity = ''; });
+      } else popEl.classList.add('is-open');
+      overlay.querySelector('[data-cg-pop-close]').focus();
+      if (node.questionIds.length) loadMaterialQuestions(node, overlay);
+    }
+    async function loadMaterialQuestions(node, overlay) {
+      const holder = overlay.querySelector('[data-cg-material-questions]');
+      if (!holder) return;
+      holder.innerHTML = '<p class="cg-pop-note" role="status">正在读取资料生成题…</p>';
+      try {
+        const response = await window.XueyaPlatform.spaceFetch('/api/learning/space/materials/concept/' + encodeURIComponent(node.id) + '?courseId=' + encodeURIComponent(course));
+        const value = await response.json();
+        if (!response.ok || !value.ok) throw Error(value.error || '资料题读取失败');
+        const rows = Object.values(value.groups || {}).flat();
+        if (!rows.length) { holder.innerHTML = ''; return; }
+        holder.innerHTML = `<section class="cg-pop-section"><h4>资料生成题 · ${rows.length}道</h4>${rows.map(q => `<button type="button" class="cg-pop-question" data-cg-material-question="${e(q.id)}"><strong>${e(clip(q.prompt || q.id, 46))}</strong><span>${e(q.difficulty || '待分级')} · 作答 →</span></button>`).join('')}<p class="cg-pop-note">资料生成题未经独立审校</p></section>`;
+        holder.querySelectorAll('[data-cg-material-question]').forEach(button => button.onclick = () => {
+          // Reuse the persisted concept practice flow inside the popup body.
+          const body = overlay.querySelector('[data-cg-pop-body]');
+          body.innerHTML = '<div class="cg-pop-practice" data-cg-practice-host></div>';
+          window.XueyaConceptPractice.mount(body.querySelector('[data-cg-practice-host]'), node.id, course);
+          body.scrollTop = 0;
         });
-      }
-      drawVideos();
+      } catch (error) { if (holder.isConnected) holder.innerHTML = `<p class="cg-pop-note" role="alert">资料题暂时无法读取：${e(error.message)}</p>`; }
     }
-    function drawVideos() {
-      const box = target.querySelector('[data-cg-video]');
-      if (!box) return;
-      const matching = courses.filter(c => c.subject === subject && /^https?:\/\//i.test(c.sourceUrl || ''));
-      box.innerHTML = `<h4>相关视频课程</h4>${matching.map(c => `<a class="cg-video-link" href="#space/courses/${e(c.id)}/${e(c.episodes?.[0]?.id||'')}" data-concept-video="${e(c.id)}">${e(c.title)} ↗</a>`).join('') || `<p>${videoError ? '课程目录暂时无法读取。' : '暂无匹配的课程入口。'}</p>`}<p class="cg-muted">${matching.length ? '已核验的本科目课程入口；尚未定位到该知识点的具体分集。' : '没有匹配视频时，不添加占位链接。'}</p>`;
+    function closePopup(immediate) {
+      if (!pop) return;
+      const current = pop; pop = null;
+      document.removeEventListener('keydown', current.escape);
+      document.removeEventListener('keydown', current.trap);
+      const popEl = current.overlay.querySelector('[data-cg-pop]');
+      const finish = () => { current.overlay.remove(); current.focusReturn?.focus?.({preventScroll:true}); };
+      if (immediate) { finish(); return; }
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && popEl && current.origin && current.origin.getBoundingClientRect) {
+        const from = current.origin.getBoundingClientRect(), box = popEl.getBoundingClientRect();
+        popEl.classList.remove('is-open');
+        popEl.style.transform = `translate(${from.left + from.width / 2 - (box.left + box.width / 2)}px, ${from.top + from.height / 2 - (box.top + box.height / 2)}px) scale(.35)`;
+        popEl.style.opacity = '0';
+        setTimeout(finish, 170);
+      } else { current.overlay.remove(); current.focusReturn?.focus?.({preventScroll:true}); }
     }
-    const onVideo = event => {const link=event.target.closest('[data-concept-video]');if(link)sessionStorage.setItem((window.XueyaDataKey||((k)=>k))('xueya-video-context'),JSON.stringify({courseId:link.dataset.conceptVideo,label:concepts.get(selected)?.label||subject,returnHash:location.hash,returnTab:directory?'graph':'corpus'}));};
+
     const refresh = () => { if (!document.hidden) { if (loading) refreshAgain = true; else void load(); } };
-    target.addEventListener('click', onVideo);
+    const onFavoritesChanged = event => {
+      if (event.detail?.source === 'graph') return;
+      const list = event.detail?.favorites;
+      if (!Array.isArray(list)) return;
+      favorites = new Map(list.map(f => [f.nodeId, f]));
+      const node = pop?.node;
+      if (node) {
+        const star = pop.overlay.querySelector('[data-cg-star]');
+        if (star) {
+          const on = favorites.has(node.id);
+          star.setAttribute('aria-pressed', String(on));
+          star.setAttribute('aria-label', on ? '取消收藏' : '收藏知识点');
+          star.classList.toggle('is-favorited', on);
+        }
+      }
+      drawCanvas();
+    };
+    document.addEventListener('xueya:favorites-changed', onFavoritesChanged);
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     window.addEventListener('xueya:materials-changed', refresh);
     detach = () => {
-      target.removeEventListener('click', onVideo);
+      document.removeEventListener('xueya:favorites-changed', onFavoritesChanged);
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('xueya:materials-changed', refresh);
+      closePopup(true);
     };
     if (snapshots.has(cacheKey)) apply(snapshots.get(cacheKey));
-    const videoPromise = window.XueyaPlatform.spaceFetch('/api/learning/space/courses').then(async response => {
-      const value = await response.json(); if (!response.ok || !value.ok) throw Error('课程目录读取失败');
-      if (alive()) { courses = value.courses || []; drawVideos(); }
-    }).catch(() => { if (alive()) { videoError = true; drawVideos(); } });
-    await load(); await videoPromise;
+    favoritesApi().then(value => { if (alive()) { favorites = new Map((value.favorites || []).map(f => [f.nodeId, f])); if (subject) drawCanvas(); } }).catch(() => {});
+    await load();
   }
   window.XueyaCourseGraph = {mount, unmount() { epoch++; clearTimeout(timer); detach(); }};
 })();

@@ -54,7 +54,7 @@ class Scope(BaseModel):
         return self.model_dump(by_alias=True)
 
 
-KINDS = frozenset("document source note question attempt event concept plan review session run checkpoint artifact vector".split())
+KINDS = frozenset("document source note question attempt event concept plan review session run checkpoint artifact vector favorite".split())
 
 
 def validate_workspace(value: Any) -> dict:
