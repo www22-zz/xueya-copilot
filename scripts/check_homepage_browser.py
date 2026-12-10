@@ -49,7 +49,9 @@ def reveal_page(page: Page) -> None:
     reveals = page.locator("#homePage .reveal")
     for index in range(reveals.count()):
         reveal = reveals.nth(index)
-        reveal.scroll_into_view_if_needed()
+        # Center the target inside the reveal observer's inset viewport, even
+        # when it was already visible at the very bottom of the screen.
+        reveal.evaluate("el => { const r=el.getBoundingClientRect(); scrollTo({top:scrollY+r.top+r.height/2-innerHeight/2,behavior:'instant'}); }")
         page.wait_for_function(
             "el => el.classList.contains('is-visible')", arg=reveal.element_handle()
         )
@@ -183,24 +185,38 @@ def main() -> None:
                             const el = document.querySelector('#demoContent');
                             const record = () => {
                                 window.homeDemoStages.push(el.dataset.demoStage || 'complete');
-                                if (el.dataset.demoStage === 'aiming') window.demoStartedAt = performance.now();
+                                if (el.dataset.demoStage === 'aiming') {
+                                    window.demoStartedAt = performance.now();
+                                    window.homeIntro = {
+                                        preview: document.querySelector('#possibilities .product-demo').getBoundingClientRect().toJSON(),
+                                        section: document.querySelector('#possibilities').getBoundingClientRect().toJSON(),
+                                        inert: document.querySelector('#possibilities .home-feature-link').inert
+                                    };
+                                }
                             };
                             record();
                             new MutationObserver(record).observe(el, {attributes: true, attributeFilter: ['data-demo-stage']});
+                            const section = document.querySelector('#possibilities');
+                            new MutationObserver(() => {
+                                if (section.dataset.demoLayout === 'arranging') {
+                                    window.homeLayoutStarted = {elapsed: performance.now() - window.demoStartedAt, stage: el.dataset.demoStage};
+                                }
+                            }).observe(section, {attributes: true, attributeFilter: ['data-demo-layout']});
                         }"""
                     )
                     page.locator("#demoContent").scroll_into_view_if_needed()
                     page.wait_for_function("() => document.querySelector('#demoContent').dataset.demoStage === 'typing'")
-                    intro = page.locator("#possibilities .product-demo").bounding_box()
-                    section = page.locator("#possibilities").bounding_box()
+                    initial = page.evaluate('() => window.homeIntro')
+                    intro, section = initial['preview'], initial['section']
                     assert intro and section
                     assert abs(intro["x"] + intro["width"] / 2 - section["x"] - section["width"] / 2) < 2
-                    assert page.locator("#possibilities .home-feature-link").evaluate("el => el.inert")
+                    assert initial['inert']
                     page.screenshot(path=str(OUT / "question-centered.png"))
-                    page.wait_for_function("() => document.querySelector('#possibilities').dataset.demoLayout === 'arranging'")
-                    elapsed = page.evaluate("() => performance.now() - window.demoStartedAt")
+                    page.wait_for_function("() => window.homeLayoutStarted")
+                    layout_start = page.evaluate('() => window.homeLayoutStarted')
+                    elapsed = layout_start['elapsed']
                     assert 900 <= elapsed < 1600, f"copy entry started at {elapsed}ms"
-                    assert page.locator("#demoContent").get_attribute("data-demo-stage") == "typing"
+                    assert layout_start['stage'] == 'typing'
                     page.wait_for_timeout(800)
                     page.screenshot(path=str(OUT / "question-moving.png"))
                     assert page.locator("#demoContent").get_attribute("data-demo-stage"), "conversation must continue during layout movement"
@@ -249,15 +265,49 @@ def main() -> None:
                     highlight = page.locator('#evidence .excerpt-paper mark')
                     assert highlight.inner_text() == "最多沿着一条根到叶的路径进行。"
                     assert highlight.get_attribute('data-highlight') == 'waiting'
+                    expect(page.locator('.evidence-page-back')).to_have_count(2)
+                    page.evaluate("""() => {
+                        const art = document.querySelector('.evidence-art');
+                        const record = () => {
+                            if (art.classList.contains('is-stacked') && !window.paperStackStart) {
+                                window.paperStackStart = getComputedStyle(art.querySelector('.evidence-page-far')).transform;
+                            }
+                        };
+                        new MutationObserver(record).observe(art, {attributes:true,attributeFilter:['class']});
+                    }""")
                     page.locator('#evidence .excerpt-paper').scroll_into_view_if_needed()
+                    page.wait_for_function("() => document.querySelector('.evidence-art').classList.contains('is-unfolding')")
+                    paper_positions = page.locator('.evidence-page-back, .excerpt-paper').evaluate_all("els => els.map(el => el.getBoundingClientRect().x)")
                     page.wait_for_function("() => document.querySelector('#evidence mark').dataset.highlight === 'revealed'")
-                    page.wait_for_timeout(900)
+                    page.wait_for_timeout(400)
                     progress = highlight.evaluate("el => parseFloat(getComputedStyle(el).backgroundSize)")
                     assert 0 < progress < 100, f"highlight did not sweep: {progress}"
                     page.screenshot(path=str(OUT / 'evidence-highlighting.png'))
+                    page.wait_for_timeout(600)
+                    spread_positions = page.locator('.evidence-page-back, .excerpt-paper').evaluate_all("els => els.map(el => el.getBoundingClientRect().x)")
+                    assert spread_positions[0] < paper_positions[0] - 25
+                    assert spread_positions[1] < paper_positions[1] - 10
+                    assert spread_positions[2] > paper_positions[2] + 8
+                    page.screenshot(path=str(OUT / 'evidence-three-page-unfold.png'))
                     page.wait_for_function("() => getComputedStyle(document.querySelector('#evidence mark')).backgroundSize === '100% 100%'")
                     page.screenshot(path=str(OUT / 'evidence-highlighted.png'))
-                    checks.append('citation-highlight-scroll-trigger-and-sweep')
+                    assert '188, 236, 255' in highlight.evaluate('el => getComputedStyle(el).backgroundImage')
+                    page.wait_for_function("() => document.querySelector('.evidence-art').classList.contains('is-stacked')")
+                    page.wait_for_timeout(400)
+                    assert page.locator('.evidence-page-far').evaluate('el => getComputedStyle(el).transform') != page.evaluate('() => window.paperStackStart')
+                    expect(page.locator('.paper-tree')).to_have_attribute('aria-label', '二叉搜索树示意：查找路径从根节点 8 经过 4，到达叶节点 6。')
+                    expect(page.locator('.paper-verified')).to_have_text('示例引用已核对')
+                    expect(page.locator('.evidence-orbit, .paper-lines')).to_have_count(0)
+                    assert page.locator('.evidence-tether path').get_attribute('d')
+                    page.wait_for_function("() => !document.querySelector('.evidence-art').classList.contains('is-unfolding')")
+                    page.screenshot(path=str(OUT / 'evidence-stacked-complete.png'))
+                    page.evaluate("() => scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_function("() => !document.querySelector('.evidence-art').classList.contains('is-stacked')")
+                    page.locator('.evidence-art').scroll_into_view_if_needed()
+                    page.wait_for_function("() => document.querySelector('.evidence-art').classList.contains('is-unfolding')")
+                    checks.append('all-three-pages-slide-apart-settle-and-replay-on-reentry')
+                    checks.append('scroll-revealed-paper-stack-tree-and-citation-anchor')
+                    checks.append('citation-highlight-scroll-trigger-and-bright-ice-blue-sweep')
 
                     page.locator("[data-preview-detail]").scroll_into_view_if_needed()
                     page.wait_for_function(
@@ -360,6 +410,8 @@ def main() -> None:
                     expect(reduced_page.locator(".demo-response")).to_be_visible()
                     expect(reduced_page.locator(".home-feature-link")).to_be_visible()
                     assert reduced_page.locator('#evidence mark').get_attribute('data-highlight') is None
+                    expect(reduced_page.locator('.evidence-page-far')).to_have_css('opacity', '1')
+                    expect(reduced_page.locator('.evidence-tether path')).to_have_css('animation-name', 'none')
                     assert reduced_page.locator('.home-ask-pill').evaluate("el => getComputedStyle(el).animationName") == 'none'
                     reduced_page.locator("[data-preview-detail]").scroll_into_view_if_needed()
                     reduced_page.wait_for_function(

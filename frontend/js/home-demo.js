@@ -173,15 +173,16 @@
 
 // Preserve the ring's current angle when changing speed on hover or focus.
 (() => {
-  const link = document.querySelector('.home-ask-link');
-  const pill = link?.querySelector('.home-ask-pill');
-  if (!pill?.getAnimations) return;
-  function syncSpeed() {
-    const speed = link.matches(':hover, :focus-visible') ? 2.8 : 1;
-    pill.getAnimations().filter(animation => animation.animationName === 'home-ask-orbit')
-      .forEach(animation => animation.updatePlaybackRate(speed));
-  }
-  ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(event => link.addEventListener(event, syncSpeed));
+  document.querySelectorAll('.home-ask-link, .home-resource-link, .home-practice-link').forEach(link => {
+    const surface = link.querySelector('.home-ask-pill, .home-resource-button, .home-practice-button');
+    if (!surface?.getAnimations) return;
+    function syncSpeed() {
+      const speed = link.matches(':hover, :focus-visible') ? 2.8 : 1;
+      surface.getAnimations({subtree: true}).filter(animation => animation.animationName === 'home-ask-orbit')
+        .forEach(animation => animation.updatePlaybackRate(speed));
+    }
+    ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(event => link.addEventListener(event, syncSpeed));
+  });
 })();
 
 // Draw the original citation highlight once the paper is comfortably in view.

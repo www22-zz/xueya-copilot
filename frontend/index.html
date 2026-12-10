@@ -164,7 +164,6 @@
           <a class="knowledge-node node-chat" data-node="chat" data-x="82" data-y="43" href="#space/ask" aria-label="有据问答" aria-describedby="nodeChatHint"><span class="node-dot"></span><span class="node-title">有据问答</span><span class="node-subtitle">从疑问走向理解</span><span class="node-tooltip" id="nodeChatHint" role="tooltip"><strong>答案，也有来路。</strong>围绕课程资料提问，点击引用，回到原文核对。<span>问一个课程问题 <span data-icon="arrow"></span></span></span></a>
           
           <span class="knowledge-leaf" data-leaf="notes" data-parent="library" data-x="7" data-y="12">讲义与笔记</span><span class="knowledge-leaf" data-leaf="text" data-parent="library" data-x="42" data-y="9">文本检索</span><span class="knowledge-leaf" data-leaf="citation" data-parent="chat" data-x="85" data-y="22">原文引用</span><span class="knowledge-leaf" data-leaf="question" data-parent="chat" data-x="91" data-y="62">继续追问</span><span class="knowledge-leaf" data-leaf="practice" data-parent="chat" data-x="8" data-y="66">练习巩固</span>
-          <span class="universe-caption"><span class="graph-desktop-hint">移动鼠标，看看知识如何连接</span><span class="graph-touch-hint">点一个知识节点，开始探索</span></span>
         </div>
       </section>
       <div class="intro-strip section-width reveal"><p>一次学习，三个小步骤。</p><div><span>带着资料提问</span><span class="strip-line"></span><span>回到原文理解</span><span class="strip-line"></span><span>通过练习巩固</span></div></div>
@@ -198,8 +197,27 @@
       <section id="evidence" class="evidence-section" aria-labelledby="evidenceTitle">
         <div class="evidence-inner section-width">
           <div class="evidence-copy reveal"><h2 id="evidenceTitle">每一个答案，<br><span class="home-title-accent">都有迹可循</span></h2><p>刚才回答里的“讲义 · p.42”，对应这里的同一份示例资料。高亮句子说明了查找为什么只经过一条根到叶路径。</p><small class="evidence-note">资料不足时，学涯会明确说明，不补造出处。</small></div>
-          <div class="evidence-art reveal"><div class="evidence-orbit"></div><div class="excerpt-paper"><div class="paper-top"><span data-icon="file"></span> 数据结构讲义 <span>第 42 页</span></div><small>3.2 二叉搜索树 · 示例原文</small><h3>每一次向下，<br>都缩小查找范围。</h3><p>查找操作从根节点开始，根据比较结果进入左子树或右子树，<mark>最多沿着一条根到叶的路径进行。</mark>在平衡二叉搜索树中，这条路径的长度约为 log₂n。</p><div class="paper-lines"><i></i><i></i><i></i></div><div class="paper-bottom">与上一段回答引用对应 <span data-icon="check"></span></div></div><div class="citation-float"><span data-icon="link"></span> 引用 1 · 已定位到原文 <span class="citation-number">1</span></div></div>
-          <a class="text-link light-link evidence-link reveal" href="#space/materials">打开资料与课程 <span data-icon="arrow"></span></a>
+          <div class="evidence-art reveal">
+            <div class="evidence-halo" aria-hidden="true"></div>
+            <div class="evidence-page-back evidence-page-far" aria-hidden="true"></div>
+            <div class="evidence-page-back evidence-page-near" aria-hidden="true"></div>
+            <div class="excerpt-paper">
+              <div class="paper-top"><span data-icon="file"></span> 数据结构讲义 <span>第 42 页</span></div>
+              <small>3.2 二叉搜索树 · 示例原文</small>
+              <h3>每一次向下，<br>都缩小查找范围。</h3>
+              <p>查找操作从根节点开始，根据比较结果进入左子树或右子树，<mark><span class="evidence-anchor-wrap"><i class="evidence-anchor-dot" aria-hidden="true"></i>最多</span>沿着一条根到叶的路径进行。</mark>在平衡二叉搜索树中，这条路径的长度约为 log₂n。</p>
+              <div class="paper-verification">
+                <figure class="paper-tree" aria-label="二叉搜索树示意：查找路径从根节点 8 经过 4，到达叶节点 6。">
+                  <svg viewBox="0 0 112 66" aria-hidden="true"><path class="tree-branch" d="M56 10 28 32 12 55M28 32 44 55M56 10 84 32 100 55M84 32 68 55"></path><path class="tree-search-path" d="M56 10 28 32 44 55"></path><g class="tree-node"><circle cx="56" cy="10" r="7"></circle><circle cx="28" cy="32" r="7"></circle><circle cx="44" cy="55" r="7"></circle></g><g class="tree-node-quiet"><circle cx="84" cy="32" r="6"></circle><circle cx="12" cy="55" r="6"></circle><circle cx="68" cy="55" r="6"></circle><circle cx="100" cy="55" r="6"></circle></g><g class="tree-labels"><text x="56" y="10">8</text><text x="28" y="32">4</text><text x="44" y="55">6</text></g></svg>
+                  <figcaption>只走一条根到叶路径</figcaption>
+                </figure>
+                <span class="paper-verified"><span data-icon="check"></span> 示例引用已核对</span>
+              </div>
+            </div>
+            <svg class="evidence-tether" aria-hidden="true"><path></path></svg>
+            <div class="citation-float"><span data-icon="link"></span> 引用 1 · 已定位到原文 <span class="citation-number">1</span></div>
+          </div>
+          <a class="text-link light-link evidence-link home-resource-link reveal" href="#space/materials"><span class="home-resource-button"><span class="home-document-stack" aria-hidden="true"><span data-icon="file"></span><span data-icon="file"></span></span><span>打开资料与课程</span><span class="home-link-arrow" data-icon="arrow" aria-hidden="true"></span></span></a>
         </div>
       </section>
       <section id="rhythm" class="rhythm-section section-width section-space" aria-labelledby="rhythmTitle">
@@ -251,7 +269,7 @@
             </div>
             <span class="preview-pointer" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 2 4 19 8.5 14.5 12 22 15 20.5 11.5 13 18 13Z"></path></svg></span>
           </div>
-          <a class="text-link preview-practice-link" href="#space/practice"><span>进入练习与错题</span><span data-icon="external"></span></a>
+          <a class="text-link preview-practice-link home-practice-link" href="#space/practice"><span class="home-practice-button"><span class="home-link-spark" data-icon="spark" aria-hidden="true"></span><span>进入练习与错题</span><span class="home-link-arrow" data-icon="arrow" aria-hidden="true"></span></span></a>
           </article>
         </div>
       </section>
@@ -259,6 +277,7 @@
         <div class="learning-path-heading reveal"><span class="eyebrow">A PATH THROUGH YOUR STUDIES</span><h2 id="learningPathTitle">让每一次学习，<span class="home-title-accent">成为下一次进步的起点</span></h2><p>这是一条推荐路线，不是必须遵守的流程。从你的目标出发，每个节点都可以独立进入。</p></div>
         <div class="learning-route-wrap">
           <svg class="learning-route-map" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="homeRouteIceGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0db"></stop><stop offset=".48" stop-color="#f4f9ff"></stop><stop offset="1" stop-color="#bcecff"></stop></linearGradient></defs>
             <path class="route-road-edge" d="M100 244 C170 244 220 252 300 252 S420 189 500 189 S620 235 700 235 S820 151 900 151 S1020 176 1100 176" transform="translate(0 -22)"></path>
             <path class="route-road-edge" d="M100 244 C170 244 220 252 300 252 S420 189 500 189 S620 235 700 235 S820 151 900 151 S1020 176 1100 176" transform="translate(0 22)"></path>
             <path class="route-road-center" d="M100 244 C170 244 220 252 300 252 S420 189 500 189 S620 235 700 235 S820 151 900 151 S1020 176 1100 176"></path>

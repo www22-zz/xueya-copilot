@@ -88,6 +88,10 @@ html[data-theme="dark"] #homePage {
   margin-top: 30px;
 }
 
+#homePage .hero h1 {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 #homePage .hero-demo-link {
   padding-block: 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
@@ -540,7 +544,7 @@ html[data-theme="dark"] #homePage .home-ask-pill {
 }
 
 #homePage .excerpt-paper mark {
-  --evidence-highlight: #dfe5fc;
+  --evidence-highlight: #bcecff;
   background: var(--evidence-highlight);
   color: #4058d8;
 }
@@ -999,8 +1003,8 @@ html[data-theme="dark"] #homePage .hero {
 
 html[data-theme="dark"] #homePage .hero-keyword,
 html[data-theme="dark"] #homePage .hero-title-accent .hero-keyword {
-  --keyword-fill: linear-gradient(110deg, #a9b5ff 0%, #cbb0f9 100%);
-  --keyword-glow: rgba(169, 181, 255, .13);
+  --keyword-fill: linear-gradient(110deg, #eadfcf 8%, #e2eaf0 48%, #afd9ea 94%);
+  --keyword-glow: #8edbff40;
 }
 
 html[data-theme="dark"] #homePage .home-title-accent {
@@ -1215,7 +1219,7 @@ html[data-theme="dark"] #homePage .excerpt-paper > small {
 }
 
 html[data-theme="dark"] #homePage .excerpt-paper mark {
-  --evidence-highlight: #a9b5ff;
+  --evidence-highlight: #bcecff;
   color: #202237;
 }
 

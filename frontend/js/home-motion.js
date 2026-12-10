@@ -177,13 +177,12 @@
     function setupSpotlights() {
       const resets = [];
       const sectionConfigs = [
-        {section: home.querySelector('#possibilities'), card: home.querySelector('#demoPanel'), sectionResponse: .22, cardResponse: .12},
         {section: home.querySelector('#evidence'), card: null, sectionResponse: .22, cardResponse: .12},
-        {section: home.querySelector('#rhythm'), card: home.querySelector('.preview-screen'), sectionResponse: .20, cardResponse: .12},
       ];
-      const extraCards = [home.querySelector('.learning-path-cta')].filter(Boolean);
+      const extraCards = [home.querySelector('.learning-path-cta'), home.querySelector('.home-practice-button')].filter(Boolean);
 
       function follow(element, {xProperty, yProperty, stateClass, response}) {
+        const nudge = element.matches('.home-practice-button');
         let frame = 0, last = 0, x = 0, y = 0, vx = 0, vy = 0, targetX = 0, targetY = 0;
         function allowed(event) {
           return event.pointerType === 'mouse' && fine.matches && !reduced.matches && !home.hidden;
@@ -191,6 +190,10 @@
         function paint() {
           element.style.setProperty(xProperty, `${x}px`);
           element.style.setProperty(yProperty, `${y}px`);
+          if (nudge) {
+            element.style.setProperty('--button-nudge-x', `${(x - element.clientWidth / 2) * .035}px`);
+            element.style.setProperty('--button-nudge-y', `${(y - element.clientHeight / 2) * .08}px`);
+          }
         }
         function tick(time) {
           frame = 0;
@@ -229,6 +232,10 @@
         }
         function reset() {
           element.classList.remove(stateClass);
+          if (nudge) {
+            element.style.setProperty('--button-nudge-x', '0px');
+            element.style.setProperty('--button-nudge-y', '0px');
+          }
           cancelAnimationFrame(frame);
           frame = 0; last = 0; vx = 0; vy = 0;
         }
@@ -320,9 +327,18 @@
           <stop offset="0" stop-color="#747DE8" stop-opacity="0"></stop>
           <stop offset=".58" stop-color="#747DE8"></stop>
           <stop offset="1" stop-color="#CBB0F9"></stop>
+        </linearGradient>
+        <linearGradient id="homeRouteCreekGradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="0" spreadMethod="repeat">
+          <stop offset="0" stop-color="#8edbff" stop-opacity="0"></stop>
+          <stop offset=".22" stop-color="#8edbff" stop-opacity="0"></stop>
+          <stop offset=".52" stop-color="#dff7ff" stop-opacity=".95"></stop>
+          <stop offset=".76" stop-color="#8edbff" stop-opacity=".18"></stop>
+          <stop offset="1" stop-color="#8edbff" stop-opacity="0"></stop>
+          <animateTransform id="homeRouteCreekMotion" attributeName="gradientTransform" type="translate" from="0 0" to="220 0" dur="2600ms" repeatCount="indefinite" begin="indefinite"></animateTransform>
         </linearGradient>`;
 
       svg.prepend(defs);
+      const creekMotion = defs.querySelector('#homeRouteCreekMotion');
       function path(className) {
         const element = document.createElementNS(svgNS, 'path');
         element.setAttribute('class', className);
@@ -333,17 +349,38 @@
       }
       const progress = path('route-progress');
       const flow = path('route-flow');
-      svg.querySelectorAll('.route-footprints ellipse').forEach(ellipse => {
+      const creek = path('route-creek');
+      progress.after(creek);
+      const stones = [...svg.querySelectorAll('.route-footprints ellipse')].map(ellipse => {
         const progress = progressAt(Number(ellipse.getAttribute('cx')), Number(ellipse.getAttribute('cy')));
         ellipse.style.transitionDelay = `${progress * pathDuration}ms`;
+        ellipse.style.setProperty('--creek-delay', `${-(1 - progress) * 2400}ms`);
+        return {element: ellipse, progress};
       });
       const nodes = stops.map(stop => stop.querySelector('.route-node'));
       let activeStep = null;
       let entered = false;
       let visible = false;
+      let routeOnScreen = false;
       let flowTimer = 0;
       let focusFrame = 0;
       let passTimers = [];
+
+      function syncCreek() {
+        const running = activeStep !== null && activeStep > 0 && routeOnScreen &&
+          !home.hidden && !document.hidden && !reduced.matches && !narrowRoute.matches;
+        const limit = running ? stepProgress[activeStep] : 0;
+        const wasRunning = wrap.classList.contains('has-creek');
+        wrap.classList.toggle('has-creek', running);
+        if (running && !wasRunning) creekMotion.beginElement();
+        if (!running && wasRunning) creekMotion.endElement();
+        stones.forEach(stone => stone.element.classList.toggle('is-streaming', running && stone.progress < limit));
+        if (running) {
+          const points = samples.slice(0, Math.ceil(limit * 500));
+          points.push(center.getPointAtLength(totalLength * limit));
+          creek.setAttribute('d', points.map((point, index) => `${index ? 'L' : 'M'}${point.x},${point.y}`).join(' '));
+        }
+      }
 
       function stopFlow() {
         clearTimeout(flowTimer);
@@ -383,8 +420,10 @@
         activeStep = index;
         if (index !== null) wrap.classList.add('entry-complete');
         wrap.classList.toggle('has-active', index !== null);
+        wrap.classList.toggle('is-finish-active', index === stops.length - 1);
         stops.forEach((stop, stopIndex) => stop.classList.toggle('is-active', stopIndex === index));
         progress.style.strokeDashoffset = index === null ? '1' : String(1 - stepProgress[index]);
+        syncCreek();
         if (index === null) scheduleFlow();
         else stopFlow();
       }
@@ -414,6 +453,8 @@
       });
       const observer = observe(new IntersectionObserver(([entry]) => {
         visible = entry.intersectionRatio >= .45;
+        routeOnScreen = entry.isIntersecting;
+        syncCreek();
         if (visible && !entered) {
           entered = true;
           wrap.classList.add('has-entered');
@@ -422,15 +463,19 @@
         else stopFlow();
       }, {threshold: [.05, .45]}));
       observer.observe(wrap);
-      listen(document, 'visibilitychange', () => document.hidden ? stopFlow() : scheduleFlow());
+      listen(document, 'visibilitychange', () => {
+        syncCreek();
+        document.hidden ? stopFlow() : scheduleFlow();
+      });
       listen(window, 'hashchange', () => {
         if (home.hidden) {
           setActive(null);
           stopFlow();
         } else scheduleFlow();
+        syncCreek();
       });
-      listen(reduced, 'change', () => reduced.matches ? stopFlow() : scheduleFlow());
-      listen(narrowRoute, 'change', () => narrowRoute.matches ? stopFlow() : scheduleFlow());
+      listen(reduced, 'change', () => { syncCreek(); reduced.matches ? stopFlow() : scheduleFlow(); });
+      listen(narrowRoute, 'change', () => { syncCreek(); narrowRoute.matches ? stopFlow() : scheduleFlow(); });
       cleanups.push(() => {
         stopFlow();
         cancelAnimationFrame(focusFrame);
@@ -438,11 +483,104 @@
       return {update() {}};
     }
 
+    function setupEvidenceDepth() {
+      const art = home.querySelector('.evidence-art');
+      const paper = art?.querySelector('.excerpt-paper');
+      const citation = art?.querySelector('.citation-float');
+      const anchor = art?.querySelector('.evidence-anchor-dot');
+      const tether = art?.querySelector('.evidence-tether');
+      if (!paper || !citation || !anchor || !tether) return {update() {}};
+      let frame = 0, until = 0, inView = false, eligible = false;
+      let startTimer = 0, finishTimer = 0;
+      art.classList.add('depth-ready');
+
+      function update() {
+        if (home.hidden || !art.clientWidth) return;
+        art.style.setProperty('--evidence-paper-width', `${paper.offsetWidth}px`);
+        art.style.setProperty('--evidence-paper-height', `${paper.offsetHeight}px`);
+        tether.setAttribute('viewBox', `0 0 ${art.clientWidth} ${art.clientHeight}`);
+        const origin = art.getBoundingClientRect(), from = citation.getBoundingClientRect(), to = anchor.getBoundingClientRect();
+        const x1 = from.left + from.width * .3 - origin.left, y1 = from.top + 2 - origin.top;
+        const x2 = to.left + to.width / 2 - origin.left, y2 = to.top + to.height / 2 - origin.top;
+        tether.querySelector('path').setAttribute('d', `M${x1},${y1} C${Math.min(x1,x2)-46},${y1-60} ${x2-65},${y2+12} ${x2},${y2}`);
+      }
+      function tick(now) {
+        frame = 0;
+        if (document.hidden) return;
+        update();
+        if (now < until) frame = requestAnimationFrame(tick);
+      }
+      function enter() {
+        if (art.classList.contains('is-stacked')) return;
+        art.classList.add('is-stacked');
+        if (!reduced.matches) {
+          art.classList.add('is-unfolding');
+          finishTimer = setTimeout(() => art.classList.remove('is-unfolding'), 2500);
+        }
+        until = performance.now() + 2800;
+        if (!frame) frame = requestAnimationFrame(tick);
+      }
+      function clearTimers() {
+        clearTimeout(startTimer);
+        clearTimeout(finishTimer);
+        startTimer = finishTimer = 0;
+      }
+      function resetStack() {
+        clearTimers();
+        cancelAnimationFrame(frame);
+        frame = 0;
+        art.classList.remove('is-stacked', 'is-unfolding');
+      }
+      if ('IntersectionObserver' in window && !reduced.matches) {
+        const observer = observe(new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          art.classList.toggle('is-depth-visible', inView && !document.hidden);
+          const threshold = Math.min(.65, innerHeight / art.clientHeight * .75);
+          eligible = entry.intersectionRatio >= threshold;
+          if (!inView && !reduced.matches) resetStack();
+          else if (eligible && !startTimer && !art.classList.contains('is-stacked')) {
+            // Wait until the reader has arrived, rather than unfolding while
+            // the section merely passes through the bottom of the viewport.
+            startTimer = setTimeout(() => {
+              startTimer = 0;
+              if (eligible && !document.hidden) enter();
+            }, 280);
+          } else if (!eligible) {
+            clearTimeout(startTimer);
+            startTimer = 0;
+          }
+        }, {threshold: [0, .35, .5, .65]}));
+        observer.observe(art);
+      } else enter();
+      if ('ResizeObserver' in window) {
+        const resize = observe(new ResizeObserver(update));
+        [art, paper, citation].forEach(element => resize.observe(element));
+      }
+      listen(reduced, 'change', () => {
+        if (reduced.matches) {
+          clearTimers();
+          art.classList.remove('is-unfolding');
+          enter();
+        }
+        update();
+      });
+      listen(document, 'visibilitychange', () => {
+        art.classList.toggle('is-depth-visible', inView && !document.hidden);
+        if (!document.hidden) {
+          if (eligible && !art.classList.contains('is-stacked')) enter();
+          update();
+        }
+      });
+      cleanups.push(() => { clearTimers(); cancelAnimationFrame(frame); });
+      update();
+      return {update};
+    }
+
     function setupParallax() {
       const section = home.querySelector('.evidence-section');
       const paper = home.querySelector('.excerpt-paper');
       const citation = home.querySelector('.citation-float');
-      const orbit = home.querySelector('.evidence-orbit');
+      const orbit = home.querySelector('.evidence-halo');
       if (!section || !paper || !citation || !orbit) return {update() {}};
 
       function reset() {
@@ -464,7 +602,7 @@
         const progress = (innerHeight / 2 - (rect.top + rect.height / 2)) / (innerHeight + rect.height);
         paper.style.transform = `translate3d(0, ${progress * 12}px, 0) rotate(2deg)`;
         citation.style.transform = `translate3d(0, ${progress * 24}px, 0) rotate(-3deg)`;
-        orbit.style.transform = `translate3d(0, ${progress * 8}px, 0) rotate(-34deg)`;
+          orbit.style.transform = `translate3d(0, ${progress * 8}px, 0)`;
       }
 
       listen(reduced, 'change', update);
@@ -477,6 +615,7 @@
     setupSpotlights();
     setupRoute();
     const parallax = setupParallax();
+    const evidenceDepth = setupEvidenceDepth();
 
     function requestScrollUpdate() {
       if (scrollFrame) return;
@@ -485,6 +624,7 @@
         if (document.hidden) return;
         navigation.update();
         parallax.update();
+        evidenceDepth.update();
       });
     }
 
