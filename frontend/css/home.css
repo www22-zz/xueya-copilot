@@ -166,6 +166,167 @@ html[data-theme="dark"] #homePage {
   min-width: 0;
 }
 
+@property --home-ask-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+#homePage .home-ask-link {
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+#homePage .home-ask-pill {
+  --ask-fill: #f5f7ff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(var(--ask-fill), var(--ask-fill)) padding-box,
+    conic-gradient(from var(--home-ask-angle), #8999dc40 15%, #8999dc70 55%, #a5b6ff 75%, #e0e6ff 80%, #8999dc40 88%) border-box;
+  color: #4058b5;
+  box-shadow: 0 3px 16px #6174d010;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  animation: home-ask-orbit 6s linear infinite;
+  transition: transform 350ms ease, box-shadow 350ms ease, color 350ms ease;
+}
+
+html[data-theme="dark"] #homePage .home-ask-pill {
+  --ask-fill: var(--home-panel);
+  color: #cbb0f9;
+}
+
+#homePage .home-ask-pill::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -30% 0;
+  background: linear-gradient(110deg, transparent 15%, #b7c4ff30 48%, transparent 78%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+#homePage .home-ask-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8194f8;
+  animation: home-ask-breathe 3s ease-in-out infinite;
+}
+
+#homePage #possibilities .home-example-note .mini-dot {
+  animation: home-ask-breathe 3s ease-in-out infinite;
+}
+
+#homePage .home-ask-labels {
+  display: grid;
+  overflow: hidden;
+}
+
+#homePage .home-ask-labels > span {
+  grid-area: 1 / 1;
+  transition: transform 450ms cubic-bezier(.22, .68, .18, 1), opacity 350ms ease;
+}
+
+#homePage .home-ask-labels > span + span {
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+#homePage .home-ask-arrow {
+  display: inline-flex;
+  transition: transform 450ms ease;
+}
+
+#homePage .home-ask-arrow svg { width: 14px; height: 14px; }
+
+#homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-pill {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px #7184ef26;
+}
+
+#homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-pill::before {
+  transform: translateX(130%);
+  transition: transform 850ms ease;
+}
+
+#homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-labels > span:first-child {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+
+#homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-labels > span + span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-arrow { transform: rotate(-35deg); }
+#homePage .home-ask-link:focus-visible { outline: 2px solid #8194f8; outline-offset: 4px; }
+
+@keyframes home-ask-orbit { to { --home-ask-angle: 360deg; } }
+@keyframes home-ask-breathe {
+  0%, 100% { opacity: .65; box-shadow: 0 0 0 0 #8194f800; }
+  50% { opacity: 1; box-shadow: 0 0 0 4px #8194f81a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #homePage :is(.home-ask-pill, .home-ask-dot, #possibilities .home-example-note .mini-dot) { animation: none; }
+  #homePage .home-ask-link :is(.home-ask-pill, .home-ask-pill::before, .home-ask-labels > span, .home-ask-arrow) { transition: none; }
+  #homePage .home-ask-link:is(:hover, :focus-visible) .home-ask-pill { transform: none; }
+  #homePage .home-ask-pill::before { display: none; }
+}
+
+/* Desktop entrance: a large centered conversation settles into the right column.
+   Without JS (or with reduced motion), the ordinary readable grid stays intact. */
+#homePage .home-question-grid { position: relative; }
+
+@media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  #homePage #possibilities[data-demo-layout] .product-demo {
+    opacity: 1;
+    transform-origin: center;
+    transform: translateX(0) scale(1);
+    transition: transform 1500ms cubic-bezier(.22, .68, .18, 1);
+    will-change: transform;
+    z-index: 2;
+  }
+
+  #homePage #possibilities[data-demo-layout="centered"] .product-demo {
+    transform: translateX(var(--demo-intro-x)) scale(var(--demo-intro-scale));
+    transition: none;
+  }
+
+  #homePage #possibilities[data-demo-layout] :is(.home-feature-copy, .home-feature-link) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #homePage #possibilities[data-demo-layout] :is(.home-feature-copy > *, .home-feature-link) {
+    transition: opacity 700ms ease, transform 1000ms cubic-bezier(.22, .68, .18, 1);
+    transition-delay: 0ms;
+  }
+
+  #homePage #possibilities[data-demo-layout] .home-feature-copy > p { transition-delay: 180ms; }
+  #homePage #possibilities[data-demo-layout] .home-example-note { transition-delay: 320ms; }
+  #homePage #possibilities[data-demo-layout] .home-feature-link { transition-delay: 460ms; }
+
+  #homePage #possibilities[data-demo-layout="centered"] :is(.home-feature-copy > *, .home-feature-link) {
+    opacity: 0;
+    transform: translate3d(-36px, 18px, 0);
+    pointer-events: none;
+    transition: none;
+  }
+}
+
 #homePage .product-demo {
   position: relative;
   margin-top: 0;
@@ -379,8 +540,23 @@ html[data-theme="dark"] #homePage {
 }
 
 #homePage .excerpt-paper mark {
-  background: #dfe5fc;
+  --evidence-highlight: #dfe5fc;
+  background: var(--evidence-highlight);
   color: #4058d8;
+}
+
+/* Slice one continuous stroke across wrapped lines in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  #homePage .excerpt-paper mark[data-highlight] {
+    background: linear-gradient(var(--evidence-highlight), var(--evidence-highlight)) left center / 0% 100% no-repeat;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+    transition: background-size 1600ms linear 350ms;
+  }
+
+  #homePage .excerpt-paper mark[data-highlight="revealed"] {
+    background-size: 100% 100%;
+  }
 }
 
 #homePage .excerpt-paper h3 {
@@ -1039,7 +1215,7 @@ html[data-theme="dark"] #homePage .excerpt-paper > small {
 }
 
 html[data-theme="dark"] #homePage .excerpt-paper mark {
-  background: #a9b5ff;
+  --evidence-highlight: #a9b5ff;
   color: #202237;
 }
 

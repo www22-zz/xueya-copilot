@@ -4,6 +4,50 @@
   const canObserve = 'IntersectionObserver' in window;
   const shortViewportThreshold = .4, startThreshold = .88;
   let inView = false, played = false, frame = 0, restoreText;
+  const section = document.getElementById('possibilities');
+  const grid = section.querySelector('.home-question-grid');
+  const preview = grid.querySelector('.product-demo');
+  const copy = grid.querySelector('.home-feature-copy');
+  const link = grid.querySelector('.home-feature-link');
+  const wide = matchMedia('(min-width: 901px) and (min-height: 700px)');
+  let layoutTimer = 0, layoutComplete = false;
+
+  // Keep the final grid in normal flow. Only the preview moves, so the next
+  // section never jumps and the existing conversation keeps its DOM and state.
+  function finishLayout() {
+    clearTimeout(layoutTimer);
+    layoutTimer = 0;
+    layoutComplete = true;
+    delete section.dataset.demoLayout;
+    copy.inert = link.inert = false;
+  }
+
+  function prepareLayout() {
+    if (!canObserve || reduced.matches || !wide.matches || layoutComplete) {
+      finishLayout();
+      return;
+    }
+    const scale = Math.min(1.28, (innerHeight - 180) / preview.offsetHeight);
+    const shift = (grid.clientWidth - preview.offsetWidth) / 2 - preview.offsetLeft;
+    section.style.setProperty('--demo-intro-x', `${shift}px`);
+    section.style.setProperty('--demo-intro-scale', Math.max(1, scale));
+    section.dataset.demoLayout = 'centered';
+    copy.inert = link.inert = true;
+  }
+
+  function revealLayout() {
+    if (section.dataset.demoLayout !== 'centered') return;
+    section.dataset.demoLayout = 'arranging';
+    copy.inert = link.inert = false;
+    layoutTimer = setTimeout(finishLayout, 2200);
+  }
+
+  prepareLayout();
+  wide.addEventListener('change', finishLayout);
+  window.addEventListener('resize', () => {
+    if (section.dataset.demoLayout === 'centered') prepareLayout();
+    else if (section.dataset.demoLayout) finishLayout();
+  });
 
   function stop() {
     cancelAnimationFrame(frame);
@@ -48,6 +92,8 @@
     function step(now) {
       start ??= now;
       const elapsed = now - start;
+      // Start the layout after one second while input and answer keep playing.
+      if (elapsed >= 1000) revealLayout();
       if (elapsed >= completeAt) {
         played = true;
         stop();
@@ -65,8 +111,9 @@
         if (from?.height) {
           const to = message.getBoundingClientRect();
           const scale = parseFloat(getComputedStyle(draft).fontSize) / parseFloat(getComputedStyle(message).fontSize);
+          const previewScale = preview.getBoundingClientRect().width / preview.offsetWidth;
           slide = message.animate([
-            {transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${scale})`},
+            {transform: `translate(${(from.left - to.left) / previewScale}px,${(from.top - to.top) / previewScale}px) scale(${scale})`},
             {transform: 'translate(0,0) scale(1)'}
           ], {duration: arriveAt - elapsed, easing: 'cubic-bezier(.22,.68,.18,1)', fill: 'both'});
         } else {
@@ -98,6 +145,7 @@
   function sync() {
     if (!canObserve || reduced.matches) {
       stop();
+      finishLayout();
       return;
     }
     if (played) return;
@@ -113,12 +161,47 @@
     new IntersectionObserver(([entry]) => {
       const viewportHeight = entry.rootBounds?.height ?? innerHeight;
       const threshold = viewportHeight < entry.boundingClientRect.height ? shortViewportThreshold : startThreshold;
-      inView = entry.intersectionRatio >= threshold;
+      inView = entry.intersectionRatio >= (section.dataset.demoLayout ? .65 : threshold);
       sync();
-    }, {threshold: [shortViewportThreshold, startThreshold]}).observe(content);
+    }, {threshold: [shortViewportThreshold, .65, startThreshold]}).observe(wide.matches ? grid : content);
   }
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   sync();
 
+})();
+
+// Preserve the ring's current angle when changing speed on hover or focus.
+(() => {
+  const link = document.querySelector('.home-ask-link');
+  const pill = link?.querySelector('.home-ask-pill');
+  if (!pill?.getAnimations) return;
+  function syncSpeed() {
+    const speed = link.matches(':hover, :focus-visible') ? 2.8 : 1;
+    pill.getAnimations().filter(animation => animation.animationName === 'home-ask-orbit')
+      .forEach(animation => animation.updatePlaybackRate(speed));
+  }
+  ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(event => link.addEventListener(event, syncSpeed));
+})();
+
+// Draw the original citation highlight once the paper is comfortably in view.
+(() => {
+  const paper = document.querySelector('#evidence .excerpt-paper');
+  const mark = paper?.querySelector('mark');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!mark || !('IntersectionObserver' in window) || reduced.matches) return;
+
+  mark.dataset.highlight = 'waiting';
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .65) return;
+    mark.dataset.highlight = 'revealed';
+    observer.disconnect();
+  }, {threshold: .65});
+  observer.observe(paper);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      delete mark.dataset.highlight;
+      observer.disconnect();
+    }
+  });
 })();

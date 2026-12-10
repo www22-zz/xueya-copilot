@@ -181,12 +181,29 @@ def main() -> None:
                         """() => {
                             window.homeDemoStages = [];
                             const el = document.querySelector('#demoContent');
-                            const record = () => window.homeDemoStages.push(el.dataset.demoStage || 'complete');
+                            const record = () => {
+                                window.homeDemoStages.push(el.dataset.demoStage || 'complete');
+                                if (el.dataset.demoStage === 'aiming') window.demoStartedAt = performance.now();
+                            };
                             record();
                             new MutationObserver(record).observe(el, {attributes: true, attributeFilter: ['data-demo-stage']});
                         }"""
                     )
                     page.locator("#demoContent").scroll_into_view_if_needed()
+                    page.wait_for_function("() => document.querySelector('#demoContent').dataset.demoStage === 'typing'")
+                    intro = page.locator("#possibilities .product-demo").bounding_box()
+                    section = page.locator("#possibilities").bounding_box()
+                    assert intro and section
+                    assert abs(intro["x"] + intro["width"] / 2 - section["x"] - section["width"] / 2) < 2
+                    assert page.locator("#possibilities .home-feature-link").evaluate("el => el.inert")
+                    page.screenshot(path=str(OUT / "question-centered.png"))
+                    page.wait_for_function("() => document.querySelector('#possibilities').dataset.demoLayout === 'arranging'")
+                    elapsed = page.evaluate("() => performance.now() - window.demoStartedAt")
+                    assert 900 <= elapsed < 1600, f"copy entry started at {elapsed}ms"
+                    assert page.locator("#demoContent").get_attribute("data-demo-stage") == "typing"
+                    page.wait_for_timeout(800)
+                    page.screenshot(path=str(OUT / "question-moving.png"))
+                    assert page.locator("#demoContent").get_attribute("data-demo-stage"), "conversation must continue during layout movement"
                     page.wait_for_function(
                         "() => window.homeDemoStages.includes('answering') && !document.querySelector('#demoContent').dataset.demoStage"
                     )
@@ -195,6 +212,52 @@ def main() -> None:
                     assert "O(log n)" in page.locator(".demo-response").inner_text()
                     assert not stream_questions, "playing the example must not call the model"
                     checks.append("question-answer-citation-playback")
+                    page.wait_for_function("() => !document.querySelector('#possibilities').dataset.demoLayout")
+                    settled = page.locator("#possibilities .product-demo").bounding_box()
+                    assert settled and settled["x"] > intro["x"] + 100
+                    assert settled["width"] < intro["width"] * .9
+                    assert not page.locator("#possibilities .home-feature-link").evaluate("el => el.inert")
+                    assert page.locator("#possibilities h2").evaluate("el => getComputedStyle(el).opacity") == "1"
+                    page.screenshot(path=str(OUT / "question-settled.png"))
+                    checks.append("centered-conversation-copy-entry-and-right-settle")
+
+                    ask_link = page.locator('.home-ask-link')
+                    assert ask_link.get_attribute('aria-label') == '用我的资料提问'
+                    assert ask_link.get_attribute('href') == '#space/ask'
+                    labels = ask_link.locator('.home-ask-labels > span')
+                    assert labels.nth(0).inner_text() == '用我的资料提问'
+                    assert labels.nth(1).inner_text() == '立即上传或关联资料'
+                    box = ask_link.bounding_box()
+                    assert box
+                    clip = dict(x=box['x'] - 8, y=box['y'] - 8, width=box['width'] + 16, height=box['height'] + 16)
+                    page.screenshot(path=str(OUT / 'ask-pill-default.png'), clip=clip)
+                    await_hover = "() => getComputedStyle(document.querySelector('.home-ask-labels > span + span')).opacity === '1'"
+                    ask_link.hover()
+                    page.wait_for_function(await_hover)
+                    page.wait_for_function("() => document.querySelector('.home-ask-pill').getAnimations().some(a => a.animationName === 'home-ask-orbit' && a.playbackRate > 2)")
+                    page.screenshot(path=str(OUT / 'ask-pill-hover.png'), clip=clip)
+                    ask_link.focus()
+                    page.keyboard.press('Tab')
+                    page.keyboard.press('Shift+Tab')
+                    assert ask_link.evaluate("el => el.matches(':focus-visible')")
+                    page.mouse.move(0, 0)
+                    page.wait_for_function(await_hover)
+                    ask_link.evaluate('el => el.blur()')
+                    page.wait_for_function("() => getComputedStyle(document.querySelector('.home-ask-labels > span + span')).opacity === '0'")
+                    checks.append('ask-pill-hover-keyboard-label-swap-and-orbit-speed')
+
+                    highlight = page.locator('#evidence .excerpt-paper mark')
+                    assert highlight.inner_text() == "最多沿着一条根到叶的路径进行。"
+                    assert highlight.get_attribute('data-highlight') == 'waiting'
+                    page.locator('#evidence .excerpt-paper').scroll_into_view_if_needed()
+                    page.wait_for_function("() => document.querySelector('#evidence mark').dataset.highlight === 'revealed'")
+                    page.wait_for_timeout(900)
+                    progress = highlight.evaluate("el => parseFloat(getComputedStyle(el).backgroundSize)")
+                    assert 0 < progress < 100, f"highlight did not sweep: {progress}"
+                    page.screenshot(path=str(OUT / 'evidence-highlighting.png'))
+                    page.wait_for_function("() => getComputedStyle(document.querySelector('#evidence mark')).backgroundSize === '100% 100%'")
+                    page.screenshot(path=str(OUT / 'evidence-highlighted.png'))
+                    checks.append('citation-highlight-scroll-trigger-and-sweep')
 
                     page.locator("[data-preview-detail]").scroll_into_view_if_needed()
                     page.wait_for_function(
@@ -296,6 +359,8 @@ def main() -> None:
                     reduced_page.goto(base + "/#home")
                     expect(reduced_page.locator(".demo-response")).to_be_visible()
                     expect(reduced_page.locator(".home-feature-link")).to_be_visible()
+                    assert reduced_page.locator('#evidence mark').get_attribute('data-highlight') is None
+                    assert reduced_page.locator('.home-ask-pill').evaluate("el => getComputedStyle(el).animationName") == 'none'
                     reduced_page.locator("[data-preview-detail]").scroll_into_view_if_needed()
                     reduced_page.wait_for_function(
                         "() => document.querySelector('#practicePreview .preview-screen').dataset.playback === 'static'"
