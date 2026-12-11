@@ -36,7 +36,7 @@
     detach();
     const cacheKey = scopedKey(course);
     let data, signature = '', subject = '', filter = '', focusedDocument = '', selected = 'course', search = '', page = 0;
-    let viewport, viewportKey = '', courses = [], videoError = false, submitting = false;
+    let viewport, viewportKey = '', courses = [], videoError = false, submitting = false, entered = false, focusRequested = false;
     let concepts = new Map(), children = new Map(), subjects = [];
     const stateKey=(window.XueyaDataKey||((k)=>k))('course-graph-view:'+course);
     try{const old=JSON.parse(sessionStorage.getItem(stateKey)||'{}');subject=old.subject||'';focusedDocument=old.focusedDocument||'';selected=old.selected||'course';page=old.page||0;viewport=old.viewport;viewportKey=old.viewportKey||'';}catch{}
@@ -63,7 +63,7 @@
     const pointsFor = docs => [...new Map(docs.flatMap(d => children.get(d.id) || []).map(n => [n.id, n])).values()];
     const questionCount = nodes => new Set(nodes.flatMap(n => [...n.questionIds, ...(n.fixedQuestions || []).map(q => q.id)])).size;
     const openDocument = id => { focusedDocument = id; selected = id; page = 0; search = ''; draw(); };
-    const chooseConcept = id => { selected = id; remember(); updateSelection(); drawDetail(); target.querySelector('[data-cg-detail]')?.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+    const chooseConcept = id => { selected = id; focusRequested = true; remember(); updateSelection(); drawDetail(); target.querySelector('[data-cg-detail]')?.scrollIntoView({block:'nearest',behavior:'smooth'}); };
 
     function index() {
       concepts = new Map(data.nodes.filter(n => n.kind === 'concept').map(n => [n.id, n]));
@@ -217,16 +217,18 @@
       target.querySelector('[data-cg-map]').innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(topic)} · ${docs.length}份资料</span></div>${matches.length > 12 ? `<div class="heading-actions"><button class="button button-outline" data-cg-page="-1" ${page ? '' : 'disabled'}>上一组</button><span>${page * 12 + 1}–${Math.min((page + 1) * 12, matches.length)} / ${matches.length} 个节点</span><button class="button button-outline" data-cg-page="1" ${(page + 1) * 12 < matches.length ? '' : 'disabled'}>下一组</button></div>` : ''}<svg class="cg-star-map" viewBox="0 0 ${width} ${height}" role="group" aria-label="${e(topic)}章节知识图谱">
         <defs><linearGradient id="cg-rail"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
         <g class="cg-stars" aria-hidden="true">${Array.from({length:65},(_,i)=>`<circle cx="${(i*173+31)%width}" cy="${(i*97+17)%height}" r="${i%3===0?1.4:.7}"/>`).join('')}</g>
-        ${docs.map((d, i) => `<path class="cg-root-rail ${doc?.id===d.id ? 'is-active' : ''}" d="${connect(rootX + rootWidth, rootY, chapterX, yDoc(i))}"/>`).join('')}
-        ${paths.map(d=>`<path class="cg-star-rail" d="${d}"/><path class="cg-star-flow" d="${d}"/>`).join('')}
+        ${docs.map((d, i) => `<path class="cg-root-rail ${doc?.id===d.id ? 'is-active' : ''}" pathLength="1" data-cg-rail="${e(d.id)}" style="--i:${i}" d="${connect(rootX + rootWidth, rootY, chapterX, yDoc(i))}"/>`).join('')}
+        ${paths.map((d,i)=>`<path class="cg-star-rail" pathLength="1" data-cg-edge="${i}" style="--i:${i}" d="${d}"/><path class="cg-star-flow" d="${d}"/>`).join('')}
         <g class="cg-star-root" transform="translate(${rootX} ${rootY - rootHeight / 2})" role="img" aria-label="${e(topic)}">
           <title>${e(topic)}</title><rect width="${rootWidth}" height="${rootHeight}" rx="18"/>
           <text x="${rootWidth / 2}" y="31" class="cg-star-sub" text-anchor="middle">课程主题</text>
           <text x="${rootWidth / 2}" y="58" class="cg-star-root-title" text-anchor="middle">${e(topicLabel)}</text>
         </g>
-        ${docs.map((d,i)=>`<g class="cg-chapter ${doc?.id===d.id?'is-active':''}" transform="translate(${chapterX} ${yDoc(i)-27})" tabindex="0" role="button" aria-label="${e(titleOf(d.title || d.name))}" aria-pressed="${doc?.id===d.id}" data-star-doc="${e(d.id)}"><rect width="${chapterWidth}" height="54" rx="15"/><text x="16" y="23">${e(titleOf(d.title || d.name).slice(0,24))}</text><text class="cg-star-sub" x="16" y="42">${children.get(d.id)?.length||0}个知识点</text><title>${e(d.name)}</title></g>`).join('')}
-        ${items.map((n,i)=>`<g class="cg-leaf" transform="translate(${leafX} ${yLeaf(i)-23})" tabindex="0" role="button" data-cg-node="${e(n.id)}" aria-label="${e(n.label)}，查看对应练习"><rect width="410" height="46" rx="13"/><circle cx="18" cy="23" r="4"/><text x="32" y="20">${e(n.label)}</text><text class="cg-star-sub" x="32" y="37">${(n.fixedQuestions||[]).length}道课程固定练习 · ${n.questionIds.length}道资料题 →</text></g>`).join('')}
+        ${docs.map((d,i)=>`<g class="cg-chapter ${doc?.id===d.id?'is-active':''}" transform="translate(${chapterX} ${yDoc(i)-27})" tabindex="0" role="button" aria-label="${e(titleOf(d.title || d.name))}" aria-pressed="${doc?.id===d.id}" data-star-doc="${e(d.id)}" data-cg-chapter="${e(d.id)}" style="--i:${i}"><rect width="${chapterWidth}" height="54" rx="15"/><text x="16" y="23">${e(titleOf(d.title || d.name).slice(0,24))}</text><text class="cg-star-sub" x="16" y="42">${children.get(d.id)?.length||0}个知识点</text><title>${e(d.name)}</title></g>`).join('')}
+        ${items.map((n,i)=>`<g class="cg-leaf ${selected===n.id?'is-active':''}" transform="translate(${leafX} ${yLeaf(i)-23})" tabindex="0" role="button" data-cg-node="${e(n.id)}" data-cg-index="${i}" aria-pressed="${selected===n.id}" aria-label="${e(n.label)}，查看对应练习" style="--i:${i}"><rect width="410" height="46" rx="13"/><circle cx="18" cy="23" r="4"/><text x="32" y="20">${e(n.label)}</text><text class="cg-star-sub" x="32" y="37">${(n.fixedQuestions||[]).length}道课程固定练习 · ${n.questionIds.length}道资料题 →</text></g>`).join('')}
         </svg>${!items.length?'<p class="cg-star-empty">本章暂无已保存知识点或可匹配的固定练习。</p>':''}<p class="cg-star-footer">点击章节切换知识点 · 点击知识点打开对应题目 · 连线表示包含关系</p></div>`;
+      const nebula = target.querySelector('.cg-nebula');
+      if (nebula && !entered) { entered = true; nebula.classList.add('cg-enter'); setTimeout(() => nebula.classList.remove('cg-enter'), 1750); }
       const bind = (selector, action) => target.querySelectorAll(selector).forEach(el => {
         el.onclick = () => action(el);
         el.onkeydown = ev => {if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();action(el);}};
@@ -243,13 +245,34 @@
       target.querySelectorAll('[data-cg-zoom]').forEach(b=>b.onclick=()=>{const f=Number(b.dataset.cgZoom);if(viewport[2]*f<300||viewport[2]*f>width*2)return;viewport=[viewport[0]+viewport[2]*(1-f)/2,viewport[1]+viewport[3]*(1-f)/2,viewport[2]*f,viewport[3]*f];apply();});
       target.querySelector('[data-cg-fit]').onclick=()=>{viewport=base.slice();apply();};
       let drag;
-      svg.onpointerdown=ev=>{if(ev.button!==0||ev.target.closest('[role="button"]'))return;drag={x:ev.clientX,y:ev.clientY};svg.setPointerCapture(ev.pointerId);};
-      svg.onpointermove=ev=>{if(!drag)return;const scale=viewport[2]/svg.getBoundingClientRect().width;viewport[0]-=(ev.clientX-drag.x)*scale;viewport[1]-=(ev.clientY-drag.y)*scale;drag={x:ev.clientX,y:ev.clientY};apply();};
-      svg.onpointerup=svg.onpointercancel=()=>{drag=null;};
+      svg.onpointerdown=ev=>{if(ev.button!==0||ev.target.closest('[role="button"]'))return;drag={x:ev.clientX,y:ev.clientY,moved:false};svg.setPointerCapture(ev.pointerId);};
+      svg.onpointermove=ev=>{if(!drag)return;const scale=viewport[2]/svg.getBoundingClientRect().width;if(Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)>4)drag.moved=true;viewport[0]-=(ev.clientX-drag.x)*scale;viewport[1]-=(ev.clientY-drag.y)*scale;drag={x:ev.clientX,y:ev.clientY};apply();};
+      svg.onpointerup=ev=>{const moved=drag?.moved;drag=null;if(!moved&&!ev.target.closest('[role="button"]')&&selected!=='course'){selected='course';focusRequested=false;remember();updateSelection();drawDetail();}};
+      svg.onpointercancel=()=>{drag=null;};
+      updateSelection();
     }
     function updateSelection() {
       target.querySelectorAll('[data-cg-node]').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.cgNode === selected)));
-      target.querySelector('[data-cg-questions]').innerHTML = '';
+      target.querySelectorAll('[data-star-doc]').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.starDoc === selected)));
+      target.querySelectorAll('g.cg-leaf').forEach(n => n.classList.toggle('is-active', n.dataset.cgNode === selected));
+      const nebula = target.querySelector('.cg-nebula');
+      if (nebula) {
+        nebula.querySelectorAll('.is-path').forEach(el => el.classList.remove('is-path'));
+        const node = concepts.get(selected);
+        let leaf = null;
+        if (node) nebula.querySelectorAll('[data-cg-node]').forEach(el => { if (el.dataset.cgNode === selected) leaf = el; });
+        nebula.classList.toggle('is-focused', focusRequested && !!leaf);
+        if (leaf) {
+          const docId = node.references.find(r => children.has(r.documentId))?.documentId;
+          nebula.querySelectorAll('[data-cg-chapter]').forEach(el => { if (el.dataset.cgChapter === docId) el.classList.add('is-path'); });
+          nebula.querySelectorAll('[data-cg-rail]').forEach(el => { if (el.dataset.cgRail === docId) el.classList.add('is-path'); });
+          leaf.classList.add('is-path');
+          const index = Number(leaf.dataset.cgIndex);
+          nebula.querySelectorAll('[data-cg-edge]').forEach(el => { if (Number(el.dataset.cgEdge) === index) el.classList.add('is-path'); });
+        }
+      }
+      const questions = target.querySelector('[data-cg-questions]');
+      if (questions) questions.innerHTML = '';
     }
     function drawDetail() {
       const box = target.querySelector('[data-cg-detail]');
