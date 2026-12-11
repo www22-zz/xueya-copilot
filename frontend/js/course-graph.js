@@ -51,7 +51,7 @@
     const cacheKey = scopedKey(course);
     let data, signature = '', subject = '', filter = '', search = '';
     let expanded = {1: '', 2: '', 3: ''};
-    let viewport, favorites = new Map(), pop = null, submitting = false, pendingJump = '';
+    let viewport, favorites = new Map(), pop = null, submitting = false, pendingJump = '', enterTimer;
     let concepts = new Map(), themes = new Map(), children = new Map(), subjects = [];
     const stateKey = (window.XueyaDataKey || ((k) => k))('course-graph-view:' + course);
     try { const old = JSON.parse(sessionStorage.getItem(stateKey) || '{}');
@@ -297,31 +297,37 @@
         const total = sectionsUnder(d.id).length;
         return themeCount ? `${themeCount}个主题 · ${total}个知识点` : `${total}个知识点`;
       };
-      const nodeMarkup = (n, depth, x, w, y) => {
+      const nodeMarkup = (n, depth, x, w, y, i) => {
         if (n.kind === 'theme') {
           const isExpanded = expanded[depth] === n.id;
           const count = (children.get(n.id) || []).length;
-          return `<g class="cg-theme${isExpanded?' is-active':''}" transform="translate(${x} ${y-24})" tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="主题 ${e(n.label)}，${count}个子节点" data-cg-parent="${e(n.id)}"><rect width="${w}" height="48" rx="13"/><text x="15" y="21">${e(clip(n.label,16))}</text><text class="cg-star-sub" x="15" y="38">${count}个子节点</text><title>${e(n.label)}</title></g>`;
+          return `<g class="cg-theme${isExpanded?' is-active':''}" style="--i:${i}" transform="translate(${x} ${y-24})" tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="主题 ${e(n.label)}，${count}个子节点" data-cg-parent="${e(n.id)}"><rect width="${w}" height="48" rx="13"/><text x="15" y="21">${e(clip(n.label,16))}</text><text class="cg-star-sub" x="15" y="38">${count}个子节点</text><title>${e(n.label)}</title></g>`;
         }
         const fixed = (n.fixedQuestions || []).length, material = n.questionIds.length;
         const rating = Number.isInteger(n.difficulty?.stars) ? Math.max(1, Math.min(5, n.difficulty.stars)) : 0;
         const ratingText = rating ? '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' · ' : '';
-        return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${rating ? `参考难度 ${rating}/5 星，` : ''}${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${ratingText}${fixed}道固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
+        return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" style="--i:${i}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${rating ? `参考难度 ${rating}/5 星，` : ''}${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${ratingText}${fixed}道固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
       };
       mapBox.innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(subject)} · ${documents().length}份资料 · 逐层展开</span></div>
         <svg class="cg-star-map" role="group" aria-label="${e(subject)}知识图谱">
         <defs><linearGradient id="cg-rail"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
         <g class="cg-stars" aria-hidden="true">${Array.from({length:65},(_,i)=>`<circle cx="${(i*173+31)%W}" cy="${(i*97+17)%H}" r="${i%3===0?1.4:.7}"/>`).join('')}</g>
-        ${rails.map(r=>`<path class="cg-star-rail${r.on?' is-active':''}" d="${r.d}"/>${r.on?`<path class="cg-star-flow" d="${r.d}"/>`:''}`).join('')}
+        ${rails.map((r,i)=>`<path class="cg-star-rail${r.on?' is-active':''}" d="${r.d}" pathLength="1" style="--i:${i}"/>${r.on?`<path class="cg-star-flow" d="${r.d}"/>`:''}`).join('')}
         <g class="cg-star-root" transform="translate(${rootX} ${rootY - 40})" role="img" aria-label="${e(subject)}">
           <title>${e(subject)}</title><rect width="${rootW}" height="80" rx="18"/>
           <text x="${rootW / 2}" y="30" class="cg-star-sub" text-anchor="middle">课程主题</text>
           <text x="${rootW / 2}" y="58" class="cg-star-root-title" text-anchor="middle">${e(clip(subject,9))}</text></g>
-        ${rows[0].map((d,i)=>`<g class="cg-chapter${expanded[1]===d.id?' is-active':''}" transform="translate(${colX[1]} ${yOf(0,i)-27})" tabindex="0" role="button" aria-expanded="${expanded[1]===d.id}" aria-label="${e(titleOf(d.title||d.name))}" data-cg-parent="${e(d.id)}"><rect width="${colW[1]}" height="54" rx="15"/><text x="16" y="23">${e(clip(titleOf(d.title||d.name),22))}</text><text class="cg-star-sub" x="16" y="42">${e(docSub(d))}</text><title>${e(d.name)}</title></g>`).join('')}
-        ${rows[1].map((n,i)=>nodeMarkup(n,2,colX[2],colW[2],yOf(1,i))).join('')}
-        ${rows[2].map((n,i)=>nodeMarkup(n,3,colX[3],colW[3],yOf(2,i))).join('')}
-        ${rows[3].map((n,i)=>nodeMarkup(n,4,colX[4],colW[4],yOf(3,i))).join('')}
+        ${rows[0].map((d,i)=>`<g class="cg-chapter${expanded[1]===d.id?' is-active':''}" style="--i:${i}" transform="translate(${colX[1]} ${yOf(0,i)-27})" tabindex="0" role="button" aria-expanded="${expanded[1]===d.id}" aria-label="${e(titleOf(d.title||d.name))}" data-cg-parent="${e(d.id)}"><rect width="${colW[1]}" height="54" rx="15"/><text x="16" y="23">${e(clip(titleOf(d.title||d.name),22))}</text><text class="cg-star-sub" x="16" y="42">${e(docSub(d))}</text><title>${e(d.name)}</title></g>`).join('')}
+        ${rows[1].map((n,i)=>nodeMarkup(n,2,colX[2],colW[2],yOf(1,i),i)).join('')}
+        ${rows[2].map((n,i)=>nodeMarkup(n,3,colX[3],colW[3],yOf(2,i),i)).join('')}
+        ${rows[3].map((n,i)=>nodeMarkup(n,4,colX[4],colW[4],yOf(3,i),i)).join('')}
         </svg><p class="cg-star-footer">点击资料或主题展开一级 · 点击知识点打开题目窗口 · 滚轮以指针为中心缩放 · 空白处拖动平移</p></div>`;
+      const nebula = mapBox.querySelector('.cg-nebula');
+      if (nebula) {
+        nebula.classList.add('cg-enter');
+        clearTimeout(enterTimer);
+        enterTimer = setTimeout(() => nebula.classList.remove('cg-enter'), 2000);
+      }
       const bind = (selector, action) => mapBox.querySelectorAll(selector).forEach(el => {
         el.onclick = () => action(el);
         el.onkeydown = ev => {if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();action(el);}};
