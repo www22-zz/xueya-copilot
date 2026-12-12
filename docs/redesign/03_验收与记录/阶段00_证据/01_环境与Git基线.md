@@ -7,7 +7,7 @@
 
 | 项 | 值 | 命令/来源 |
 |---|---|---|
-| 仓库根 | `C:\Users\12638\Desktop\web` | pwd |
+| 仓库根 | `<repo>` | pwd |
 | 当前分支 | `codex/knowledge-map-continuous`（追踪 `origin/main`） | `git status -b` |
 | HEAD | `0592dbb51726032e400db70d1323ad96a4fb6a2d`，2026-12-12 01:10:09 +0800，Merge PR #26 | `git log -3 --format=...` |
 | 未提交改动 | 2 个用户改动：`frontend/css/course-star-map.css`、`frontend/js/course-graph.js`（+63/−22）；审计未触碰 | `git status --porcelain` / `git diff --stat` |
@@ -38,7 +38,7 @@
 
 ## 4. 工具链探测（判题相关）
 
-`python -m backend.xueya.judge_toolchain --probe` 实际输出摘要：Python 3.13.9 available；g++ 16.2.0（`C:\MinGW_c23\mingw64\bin\g++.EXE`）available；JDK 21.0.12 available。
+`python -m backend.xueya.judge_toolchain --probe` 实际输出摘要：Python 3.13.9 available；g++ 16.2.0（`<mingw64>/bin\g++.EXE`）available；JDK 21.0.12 available。
 Node.js：系统 PATH 无 `node`/`npm`；仅在 Codex 运行时内发现 Node v24.24.0，前端回归用其执行成功（见证据 04）。`node_modules` 无 playwright/puppeteer/tailwindcss。
 Playwright：`.venv` 已装 Python playwright 1.64.1，但自带浏览器缓存为空；本机 Chrome 158.0.8127.108 可被 headless 驱动。
 
