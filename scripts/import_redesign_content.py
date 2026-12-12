@@ -23,7 +23,7 @@ def _node_ref(node):
     return dumps({'sourceRefs': node.get('sourceRefs') or [], 'chapter': node.get('chapterId')})
 
 
-def import_course(db, payload, *, dry_run=True):
+def import_course(db, payload, *, dry_run=True, replace=False):
     course = payload['course']
     chapters = payload.get('chapters') or []
     sources = payload.get('sources') or []
@@ -34,6 +34,18 @@ def import_course(db, payload, *, dry_run=True):
     leaf_nodes = {}
     try:
         with db.transaction():
+            if replace and db.one('SELECT id FROM course_catalog WHERE id=?', (course['id'],)):
+                old_questions = [row['id'] for row in db.all('SELECT q.id FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE v.course_id=?', (course['id'],))]
+                if old_questions:
+                    marks = ','.join('?' for _ in old_questions)
+                    db.execute('DELETE FROM question_knowledge WHERE question_id IN (' + marks + ')', tuple(old_questions))
+                    db.execute('DELETE FROM question_reviews WHERE question_id IN (' + marks + ')', tuple(old_questions))
+                    db.execute('DELETE FROM attempts WHERE question_id IN (' + marks + ')', tuple(old_questions))
+                    db.execute('DELETE FROM question_versions WHERE question_id IN (' + marks + ')', tuple(old_questions))
+                    db.execute('DELETE FROM questions WHERE id IN (' + marks + ')', tuple(old_questions))
+                db.execute('DELETE FROM knowledge_relations WHERE from_node IN (SELECT id FROM knowledge_nodes WHERE course_id=?) OR to_node IN (SELECT id FROM knowledge_nodes WHERE course_id=?)', (course['id'], course['id']))
+                db.execute('DELETE FROM knowledge_nodes WHERE course_id=?', (course['id'],))
+                db.execute('DELETE FROM course_catalog WHERE id=?', (course['id'],))
             result = repo.add_course({'id': course['id'], 'ownerId': None, 'kind': course.get('kind', 'platform_course'),
                                       'name': course['name'], 'category': course.get('category', ''),
                                       'description': course.get('description', ''), 'cover': course.get('cover'),
@@ -132,6 +144,7 @@ def main(argv=None):
     parser.add_argument('--course-file', required=True)
     parser.add_argument('--data-dir', required=True)
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--replace', action='store_true')
     parser.add_argument('--migrate', action='store_true')
     options = parser.parse_args(argv)
     data_dir = Path(options.data_dir)
@@ -141,7 +154,7 @@ def main(argv=None):
             require(options.migrate, 'CATALOG_SCHEMA_NOT_APPLIED')
             print(json.dumps(apply_schema(database)))
         payload = json.loads(Path(options.course_file).read_text(encoding='utf-8'))
-        result = import_course(database, payload, dry_run=not options.apply)
+        result = import_course(database, payload, dry_run=not options.apply, replace=options.replace)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     finally:
         database.close()

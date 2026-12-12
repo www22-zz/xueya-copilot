@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-13T06:55:00+08:00",
+  "collectedAt": "2026-12-13T07:00:00+08:00",
   "courses": [
     {
       "id": "course-data-structures",
@@ -21,20 +21,20 @@
     },
     {
       "id": "course-computer-network",
-      "chapters": 4,
-      "nodes": 24,
-      "questions": 72
+      "chapters": 6,
+      "nodes": 36,
+      "questions": 108
     }
   ],
   "totals": {
     "courses": 4,
-    "nodes": 162,
-    "questions": 486
+    "nodes": 174,
+    "questions": 522
   },
   "exam408": {
     "exam_scene_original": 329,
-    "course_scene_reused": 486,
-    "reusable_pool": 815,
+    "course_scene_reused": 522,
+    "reusable_pool": 851,
     "index_rows": 846,
     "standard_blueprint": "47 questions / 150 points / 180 minutes"
   },

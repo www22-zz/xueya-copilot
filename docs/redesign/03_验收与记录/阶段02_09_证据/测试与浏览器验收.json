@@ -57,5 +57,13 @@
     "durationSeconds": 563.12,
     "log": "test-results/phase09/full-pytest-round2.log",
     "note": "includes new learning-loop review/mastery test; AI scoring endpoint exercised via HTTP evidence separately."
+  },
+  "fullPythonRound4": {
+    "command": "python -m pytest -q",
+    "passed": 1191,
+    "skipped": 6,
+    "failures": 0,
+    "durationSeconds": 561.15,
+    "log": "test-results/phase09/full-pytest-round4.log"
   }
 }
