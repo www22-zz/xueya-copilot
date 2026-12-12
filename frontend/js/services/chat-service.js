@@ -2,6 +2,11 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('../../../shared/learning.js'),require('../../../shared/contracts/index.js'),require('../../../shared/agent/sse.js'),require('../../../shared/agent/context.js'),require('../../../shared/agent/tasks.js'));else root.XueyaChat=factory(root.XueyaLearning,root.XueyaContracts,root.XueyaSSE,root.XueyaContext,root.XueyaTasks);})(typeof globalThis!=='undefined'?globalThis:this,function(L,C,SSE,Context,Tasks){
   'use strict';
 
+  /* Stage 01: optional local app token for billable AI endpoints. Module scoped so
+     both createChatService and requestSuggestions use the same headers. */
+  function localToken(){try{return(globalThis.XueyaPlatform?.token||globalThis.__XUEYA_LOCAL_TOKEN__||'')}catch{return ''}}
+  function authHeaders(){const token=localToken();return token?{'X-Xueya-Token':token}:{}}
+
   function createChatService({fetchImpl=globalThis.fetch,protocol=globalThis.location?.protocol||'http:',timeoutMs=30000,streamTimeoutMs=240000}={}){
     function prepare(input,{currentSourcesOnly=false}={}){
       const request=C.normalizeChatRequest(input);
@@ -45,7 +50,7 @@
         try{
           if(protocol==='file:')throw new Error('LOCAL_PREVIEW');
           const response=await fetchImpl('/api/ai',{
-            method:'POST',headers:{'Content-Type':'application/json'},
+            method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},
             body:JSON.stringify({...request,sources:hits}),signal:AbortSignal.timeout(timeoutMs)
           });
           const payload=await response.json();
@@ -64,7 +69,7 @@
         try{
           if(protocol==='file:')throw new Error('LOCAL_PREVIEW');
           const response=await fetchImpl(workflow?'/api/agent/stream':'/api/ai/stream',{
-            method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,sources:hits,...(context?{context}:{})}),signal:requestSignal
+            method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({...request,sources:hits,...(context?{context}:{})}),signal:requestSignal
           });
           if(!response.ok||!response.headers.get('content-type')?.includes('text/event-stream'))throw new Error('AI_UNAVAILABLE');
           let content='',reasoning='',completed;
@@ -187,7 +192,7 @@
     if(typeof courseId==='string'&&courseId)body.courseId=courseId;
     let timer=null,controller=null;
     try{
-      const options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+      const options={method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify(body)};
       if(Number.isFinite(timeoutMs)&&timeoutMs>0&&typeof AbortController==='function'){
         controller=new AbortController();options.signal=controller.signal;
         timer=setTimeout(()=>{try{controller.abort();}catch{}},timeoutMs);

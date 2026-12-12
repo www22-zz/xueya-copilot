@@ -42,7 +42,24 @@ def install_practice(app):
         authorize(request)
         if request.query_params.get('source') == 'workspace':
             from .practice_catalog import workspace_catalog
-            return success(**workspace_catalog(app.state.practice_generation, account_id(request)))
+            catalog = workspace_catalog(app.state.practice_generation, account_id(request))
+            # Stage-01 answer-boundary compatibility: while a server-recorded exam is
+            # running, redact answers/explanations for its question ids in the public
+            # practice catalog. This is not a promise of secrecy for public practice
+            # content (cached copies or known questions can still be recalled).
+            from .exam_state import active_question_ids
+            exam_ids = active_question_ids(app.state.platform.db, account_id(request))
+            if exam_ids:
+                questions = []
+                for q in catalog['questions']:
+                    if q.get('id') in exam_ids:
+                        q = {key: value for key, value in q.items() if key not in ('answer', 'explanation')}
+                        if isinstance(q.get('parts'), list):
+                            q['parts'] = [{k: v for k, v in part.items() if k != 'reference'} for part in q['parts']]
+                        q['examAnswerRedacted'] = True
+                    questions.append(q)
+                catalog = {**catalog, 'questions': questions, 'examRedacted': True}
+            return success(**catalog)
         if request.query_params.get('courseId'):
             course = request.query_params['courseId']
             app.state.platform.repo.require_course(app.state.platform.scope(course), archived=True)

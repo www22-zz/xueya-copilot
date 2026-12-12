@@ -36,16 +36,15 @@ class Platform:
         self.authority = ActionAuthority(self.repo, recover=recover)
         self.migration = BrowserMigration(self.repo)
         self.jobs.register("parse-document", self.parse_job)
-        if not preserve_legacy_data:
-            self._one_time_practice_cleanup()
-
-    def _one_time_practice_cleanup(self):
-        """PRD 14: drop the pre-refactor 笔记/题库/计划/图谱 data exactly once, never the new data."""
-        from .practice_cleanup import already_done, cleanup, mark_done, purge_retired_learning
-        with self.db.transaction():
-            if not already_done(self.db):
-                mark_done(self.db, cleanup(self.db, self.repo), auto=True)
-            purge_retired_learning(self.db)
+        # Legacy cleanup is never implicit: startup only reports pending markers.
+        # Explicit maintenance (backup + plan + owner allow-list + audit) lives in
+        # backend.xueya.maintenance and the maintenance CLI commands.
+        from .maintenance import startup_status
+        self.maintenance = startup_status(self.db)
+        if self.maintenance.get('cleanupPending'):
+            import logging
+            logging.getLogger("uvicorn.error").warning(
+                "legacy cleanup is pending; no data was deleted. Run explicit maintenance after reviewing a plan.")
 
     @property
     def scope_user_id(self):

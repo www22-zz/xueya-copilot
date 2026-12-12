@@ -61,6 +61,12 @@ class Config:
     agent_durable_enabled: bool = True
     agent_interactive_enabled: bool = True
     agent_rollout_percent: int = 100
+    # Local access protection for billable AI/parse endpoints. Tests constructing
+    # Config directly keep the legacy no-token behavior; the production host opts in
+    # through XUEYA_REQUIRE_LOCAL_TOKEN (see load_config).
+    require_local_token: bool = False
+    # Stage-01 catalog schema/API are opt-in until the production migration is approved.
+    catalog_enabled: bool = False
 
     def __post_init__(self):
         from .common import require
@@ -90,7 +96,8 @@ class Config:
         require(math.isfinite(self.api_queue_timeout) and 0 <= self.api_queue_timeout <= 60, 'AI_INVALID_BUDGET_CONFIG')
         require(math.isfinite(self.general_route_min_score) and self.general_route_min_score >= 0, 'AI_INVALID_BUDGET_CONFIG')
         for value in (self.answer_repair_enabled, self.draft_streaming, self.early_review, self.early_review_failfast,
-                      self.planner_thinking_disabled, self.answer_thinking_disabled, self.prose_review):
+                      self.planner_thinking_disabled, self.answer_thinking_disabled, self.prose_review,
+                      self.require_local_token, self.catalog_enabled):
             require(type(value) is bool, 'AI_INVALID_BUDGET_CONFIG')
 
 
@@ -147,4 +154,6 @@ def load_config() -> Config:
                   agent_decision_tokens=int(env.get('AI_AGENT_DECISION_TOKENS', 1536)),
                   agent_durable_enabled=env.get('AI_AGENT_DURABLE_ENABLED', '1') == '1',
                   agent_interactive_enabled=env.get('AI_AGENT_INTERACTIVE_ENABLED', '1') == '1',
-                  agent_rollout_percent=int(env.get('AI_AGENT_ROLLOUT_PERCENT', 100)))
+                  agent_rollout_percent=int(env.get('AI_AGENT_ROLLOUT_PERCENT', 100)),
+                  require_local_token=env.get('XUEYA_REQUIRE_LOCAL_TOKEN', '1') == '1',
+                  catalog_enabled=env.get('XUEYA_CATALOG_ENABLED', '0') == '1')

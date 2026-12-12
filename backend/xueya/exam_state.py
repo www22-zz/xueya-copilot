@@ -1,0 +1,49 @@
+"""Server-authoritative exam state helpers (stage 01 compatibility boundary).
+
+The legacy exam sessions are stored as artifacts under space:<username>. Stage 01 adds
+a conservative server-side boundary: an exam is active only while status=running and a
+parseable future deadline exists, so stale running rows cannot lock companion AI forever.
+"""
+from __future__ import annotations
+
+import json
+import time
+
+
+def _number(value):
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def exams(db, account_id):
+    if not isinstance(account_id, str) or not account_id:
+        return []
+    rows = db.all("SELECT id,data FROM entities WHERE user_id=? AND kind='artifact' AND deleted=0", ('space:' + account_id,))
+    output = []
+    for row in rows:
+        try:
+            value = json.loads(row['data'])
+        except (ValueError, TypeError):
+            continue
+        if value.get('kind') != 'exam-session':
+            continue
+        deadline = _number(value.get('deadline'))
+        started = _number(value.get('startedAt'))
+        minutes = _number(value.get('minutes'))
+        if deadline is None and started is not None and minutes is not None:
+            deadline = started + minutes * 60
+        active = value.get('status') == 'running' and deadline is not None and deadline > time.time()
+        output.append({'id': value.get('id') or row['id'], 'status': value.get('status'),
+                       'deadline': deadline, 'active': active,
+                       'questionIds': [q.get('id') for q in (value.get('questions') or []) if isinstance(q, dict)]})
+    return output
+
+
+def active_exams(db, account_id):
+    return [item for item in exams(db, account_id) if item['active']]
+
+
+def active_question_ids(db, account_id):
+    ids = set()
+    for item in active_exams(db, account_id):
+        ids.update(q for q in item['questionIds'] if isinstance(q, str))
+    return ids

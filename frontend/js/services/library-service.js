@@ -21,8 +21,9 @@
       doc.chunks=L.extractChunks(text,doc);
     }else if(protocol!=='file:'){
       try{
+        const localToken=(()=>{try{return(globalThis.XueyaPlatform?.token||globalThis.__XUEYA_LOCAL_TOKEN__||'')}catch{return ''}})();
         const response=await fetchImpl('/api/parse?type='+ext,{
-          method:'POST',headers:{'Content-Type':'application/octet-stream'},body:await file.arrayBuffer(),signal:AbortSignal.timeout(30000)
+          method:'POST',headers:{'Content-Type':'application/octet-stream',...(localToken?{'X-Xueya-Token':localToken}:{})},body:await file.arrayBuffer(),signal:AbortSignal.timeout(30000)
         });
         const payload=await response.json();
         if(response.ok&&payload?.ok&&typeof payload.text==='string'&&payload.text.trim()){

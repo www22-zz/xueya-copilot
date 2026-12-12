@@ -20,6 +20,10 @@ from .provider import MimoProvider
 from .execution_budget import BudgetMiddleware
 
 PUBLIC_SHARED = frozenset("/shared/learning.js /shared/contracts/index.js /shared/fixtures/course.js /shared/rag/index.js /shared/agent/local-answer.js /shared/agent/sse.js /shared/agent/context.js /shared/agent/tasks.js".split())
+# Billable local endpoints: loopback Host is always required; the app token is
+# required when XUEYA_REQUIRE_LOCAL_TOKEN is enabled (production default in load_config).
+BILLABLE_PREFIXES = ('/api/ai', '/api/agent', '/api/topics', '/api/questions', '/api/suggestions', '/api/parse', '/api/tts')
+LOOPBACK_HOST = re.compile(r'(?:127\.0\.0\.1|localhost|\[::1\]|testserver)(?::\d+)?')
 
 
 class ClosingStreamingResponse(StreamingResponse):
@@ -38,7 +42,9 @@ def success(**value):
 
 def error_response(code, status=None):
     if status is None:
-        status = 403 if "AUTH" in code or "ORIGIN" in code else 409 if "CONFLICT" in code else 404 if "NOT_FOUND" in code else 413 if "TOO_LARGE" in code else 400
+        forbidden = {"COURSE_FORBIDDEN", "NODE_FORBIDDEN", "QUESTION_FORBIDDEN", "ATTEMPT_FORBIDDEN",
+                     "PAPER_FORBIDDEN", "SOURCE_FORBIDDEN"}
+        status = 403 if "AUTH" in code or "ORIGIN" in code or code in forbidden else 409 if "CONFLICT" in code else 404 if "NOT_FOUND" in code else 413 if "TOO_LARGE" in code else 400
     return JSONResponse({"ok": False, "error": code}, status_code=status)
 
 
@@ -138,9 +144,28 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                 return error_response("ORIGIN_FORBIDDEN")
             if request.url.path.startswith("/api/platform/") and not re.fullmatch(r"(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?", host):
                 return error_response("ORIGIN_FORBIDDEN")
+            if request.url.path.startswith(BILLABLE_PREFIXES):
+                # Block DNS-rebinding style hosts before any billable handler runs.
+                if not LOOPBACK_HOST.fullmatch(host):
+                    return error_response("ORIGIN_FORBIDDEN")
+                if config.require_local_token:
+                    supplied = request.headers.get("x-xueya-token", "")
+                    expected = getattr(app.state, "token", "") or ""
+                    if not expected or not secrets.compare_digest(supplied, expected):
+                        return JSONResponse({"ok": False, "error": "AUTH_REQUIRED"}, status_code=401)
         account = app.state.account
         if account and request.url.path.startswith('/api/') and request.url.path not in ('/api/health', '/api/account/status', '/api/account/login', '/api/account/register', '/api/platform/shutdown') and not account.authorized(request):
             return error_response('LOGIN_REQUIRED', 401)
+        # Stage-01 compatibility boundary: a running, not-yet-expired exam blocks
+        # server-side AI solving for the authenticated account. The complete exam
+        # workflow/AI policy remains stage 06 scope.
+        if account is not None and account.record() and request.url.path.startswith(('/api/ai', '/api/agent', '/api/topics', '/api/questions', '/api/suggestions')):
+            record = account.current(request)
+            if record is not None and getattr(app.state, 'platform', None) is not None:
+                from .exam_state import active_exams
+                account_id = record.get('learningOwner') or record.get('username')
+                if active_exams(app.state.platform.db, account_id):
+                    return JSONResponse({'ok': False, 'error': 'EXAM_AI_FORBIDDEN'}, status_code=409)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
@@ -159,6 +184,8 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         return success(engine="xiaomi-mimo" if config.api_key else "local-fallback", model=config.model,
                        uiBuild=UI_BUILD,
                        ragGeneralFallbackEnabled=config.rag_general_fallback,
+                       maintenance=getattr(platform, 'maintenance', None) if platform else None,
+                       catalogEnabled=config.catalog_enabled,
                        **({"instanceId": app.state.instance_id} if app.state.instance_id else {}),
                        **({"platform": {"schemaVersion": "1.0", "storage": "sqlite", "inference": "external-api-only", "resources": platform.resources.stats()}} if platform else {}))
 
@@ -462,6 +489,9 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         install_practice(app)
         from .study_space_api import install_study_space
         install_study_space(app)
+        if config.catalog_enabled:
+            from .catalog_api import install_catalog
+            install_catalog(app)
         from .companion_api import install_companion
         install_companion(app)
     return app
