@@ -50,10 +50,17 @@ def active_question_ids(db, account_id):
 
 
 def catalog_active_exam(db, owner_id):
-    """Stage 06 catalog papers: active iff running and a future server deadline exists."""
+    """Stage 06 catalog papers: active iff running and a future server deadline exists.
+
+    The catalog schema is opt-in; on installations where it is absent this helper must
+    behave as "no catalog exam" instead of breaking the legacy AI boundary.
+    """
     if not owner_id:
         return []
-    rows = db.all("SELECT id,deadline,status FROM papers WHERE owner_id=? AND status='running'", (owner_id,))
+    try:
+        rows = db.all("SELECT id,deadline,status FROM papers WHERE owner_id=? AND status='running'", (owner_id,))
+    except Exception:
+        return []
     return [{'id': row['id'], 'deadline': row['deadline']} for row in rows
             if isinstance(row['deadline'], (int, float)) and row['deadline'] > time.time()]
 

@@ -1,0 +1,43 @@
+{
+  "collectedAt": "2026-12-13T04:18:00+08:00",
+  "environment": "isolated 4198, delivery DB, test account, real external API",
+  "generalCompanion": {
+    "endpoint": "POST /api/agent",
+    "status": 200,
+    "seconds": 4.1,
+    "model": "mimo-v2.6-flash",
+    "engine": "general-chat",
+    "promptTokens": 211,
+    "outputTokens": 71,
+    "answerSample": "树是每个节点可以有任意多个子节点的层次结构，而二叉树是树的一种特例，每个节点最多两个子节点；例如家族族谱是普通树，限制每人最多两个孩子则成为二叉树。",
+    "verification": "general-knowledge-not-course-verified"
+  },
+  "webGrounded": {
+    "endpoint": "POST /api/ai",
+    "status": 200,
+    "seconds": 24.9,
+    "model": "mimo-v2.6-flash",
+    "engine": "xiaomi-mimo",
+    "modelCalls": 4,
+    "promptTokens": 17257,
+    "outputTokens": 1148,
+    "verification": "repaired-excerpts",
+    "sources": [
+      "web-5db61adf1c91",
+      "web-000be91a3bcc"
+    ],
+    "sourceLocations": [
+      "https://zhuanlan.zhihu.com/p/432640932",
+      "https://zhuanlan.zhihu.com/p/339484358"
+    ],
+    "note": "webSearch=true; real Tavily results returned; excerpts with source IDs; no course bank answer used."
+  },
+  "examBlock": {
+    "endpoint": "POST /api/ai",
+    "status": 409,
+    "error": "EXAM_AI_FORBIDDEN",
+    "condition": "server-side running catalog exam with future deadline",
+    "afterSubmit": "allowed (tested 200 for /api/ai when no active exam)"
+  },
+  "billing": "provider did not return amount; cost unknown"
+}

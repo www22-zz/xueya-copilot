@@ -1,0 +1,40 @@
+{
+  "course": {
+    "id": "course-data-structures",
+    "chapters": 10,
+    "nodes": 60,
+    "questions": 180,
+    "programming": 15,
+    "relations": 50,
+    "reviews": 180,
+    "coverageGaps": []
+  },
+  "exam408": {
+    "approved": 84,
+    "rejected": 43,
+    "single": 77,
+    "short": 7,
+    "bySubject": {
+      "数据结构": 24,
+      "计算机组成原理": 15,
+      "操作系统": 18,
+      "计算机网络": 20
+    }
+  },
+  "index": {
+    "years": 18,
+    "entries": 846,
+    "verifiedIndexRows": 137,
+    "sourcePolicy": "index_only_no_question_text",
+    "year2026": "third-party rebuild repository; index link only"
+  },
+  "aiOriginalExam": {
+    "file": "backend/xueya/data/redesign/ai-exams/ai-exam-20261213-041205.json",
+    "questions": 47,
+    "single": 40,
+    "short": 7,
+    "totalScore": 150,
+    "rejected": 17,
+    "review": "independent-solve+blueprint-v1"
+  }
+}
