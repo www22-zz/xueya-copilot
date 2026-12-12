@@ -182,7 +182,7 @@ def assign_ids(questions, node, start_index):
 def validate_question(item, node_ids):
     errors = []
     question_id = str(item.get('id') or '')
-    if not re.fullmatch(r'ds-c\d{2}-n\d+-q\d+', question_id):
+    if not re.fullmatch(r'[a-z]{2,3}-c\d{2}-n\d+-q\d+', question_id):
         errors.append('bad-id')
         return errors
     node_id = re.sub(r'-q\d+$', '', question_id)

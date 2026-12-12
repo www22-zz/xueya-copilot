@@ -29,7 +29,7 @@
     "result": "all titles rendered; no pageerror; new #space/learn and #space/exam408 showed legacy fallback links; 2 expected 404 console entries because catalog API disabled"
   },
   "browser": {
-    "screenshots": "阶段02_09_证据/截图/01-14",
+    "screenshots": "阶段02_09_证据/截图/01-16",
     "errors": 0,
     "observed": {
       "courseNodes": 60,
@@ -48,5 +48,14 @@
     "durationSeconds": 558.45,
     "log": "test-results/phase09/full-pytest-v2.log",
     "note": "first full run had 3 failures (catalog-absent AI guard + changed sidebar IA); fixed, full rerun green."
+  },
+  "fullPythonRound2": {
+    "command": "python -m pytest -q",
+    "passed": 1191,
+    "skipped": 6,
+    "failures": 0,
+    "durationSeconds": 563.12,
+    "log": "test-results/phase09/full-pytest-round2.log",
+    "note": "includes new learning-loop review/mastery test; AI scoring endpoint exercised via HTTP evidence separately."
   }
 }

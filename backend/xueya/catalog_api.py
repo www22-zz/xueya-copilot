@@ -235,6 +235,8 @@ def install_catalog(app):
         result['objectiveScore'] = round(objective, 2)
         result['subjectiveScore'] = round(subjective, 2)
         result['pendingPoints'] = 0.0
+        for stats in (result.get('subjectStats') or {}).values():
+            stats['pending'] = 0
         result['scoringMode'] = 'ai-assisted-reference'
         result['aiScoredAt'] = utc_now()
         app.state.platform.db.execute('UPDATE papers SET result_json=?,updated_at=? WHERE id=?', (dumps(result), utc_now(), paper_id))
