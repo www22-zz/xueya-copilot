@@ -15,7 +15,7 @@ from fastapi import APIRouter, Request
 from .account_scope import account_owner
 from .catalog import CATALOG_VERSION, CatalogRepository, schema_ready
 from .catalog_exam import CatalogExamService
-from .common import require
+from .common import dumps, require, utc_now
 
 
 def install_catalog(app):
@@ -74,6 +74,16 @@ def install_catalog(app):
     async def node(request: Request, node_id: str):
         authorize(request)
         return success(**repo().node(owner(request), node_id))
+
+    @router.get('/review')
+    async def review(request: Request):
+        authorize(request)
+        return success(**repo().review_questions(owner(request), limit=int(request.query_params.get('limit', '100') or 100)))
+
+    @router.get('/mastery')
+    async def mastery(request: Request):
+        authorize(request)
+        return success(**repo().mastery(owner(request)))
 
     @router.get('/courses/{course_id}/programming')
     async def course_programming(request: Request, course_id: str):
@@ -166,6 +176,69 @@ def install_catalog(app):
         authorize(request)
         value = await json_body(request, 524288)
         return success(paper=exams().submit(owner(request), paper_id, value.get('selfScores')))
+
+    @router.post('/exams/{paper_id}/ai-score')
+    async def ai_score_exam(request: Request, paper_id: str):
+        authorize(request)
+        service = exams()
+        paper = service.get(owner(request), paper_id)
+        require(paper['status'] == 'submitted', 'EXAM_NOT_SUBMITTED')
+        from .agent import parse_model_json
+        rows = app.state.platform.db.all(
+            'SELECT pq.position,pq.question_id,pq.points,pq.body_snapshot,pa.answer_json,pa.rubric_json '
+            'FROM paper_questions pq JOIN paper_answers pa ON pa.paper_id=pq.paper_id AND pa.question_id=pq.question_id '
+            'WHERE pq.paper_id=? ORDER BY pq.position', (paper_id,))
+        responses = {row['question_id']: json.loads(row['answer_json']) for row in app.state.platform.db.all(
+            'SELECT question_id,answer_json FROM paper_responses WHERE paper_id=?', (paper_id,))}
+        result = paper.get('result') or {'questions': []}
+        by_id = {item['questionId']: item for item in result.get('questions') or []}
+        calls = 0
+        provider = app.state.agent.model
+        scope = app.state.platform.scope('course-default')
+        for row in rows:
+            body = json.loads(row['body_snapshot'])
+            if body.get('type') != 'short':
+                continue
+            rubric = json.loads(row['rubric_json']) if row['rubric_json'] else []
+            student = responses.get(row['question_id'], {})
+            value = {'question': body.get('prompt'), 'parts': rubric, 'studentAnswer': student}
+            messages = [
+                {'role': 'system', 'content': '你是严格的 408 阅卷人。依据参考评分点给每个小问打分，不得超出小问分值；只输出 JSON。'},
+                {'role': 'user', 'content': '请按评分点评分，输出 {"parts":[{"id":"p1","score":0,"feedback":"..."}],"total":0,"feedback":"..."}。评分点、参考答案与学生作答：' + json.dumps(value, ensure_ascii=False)}]
+            response = await provider.generate(messages, scope=scope, temperature=0, timeout=120,
+                                               max_output_tokens=4096, response_format={'type': 'json_object'},
+                                               thinking={'type': 'disabled'})
+            calls += 1
+            parsed = parse_model_json(response['content'])
+            part_scores = {str(part.get('id')): part for part in parsed.get('parts') or [] if isinstance(part, dict)}
+            total = 0.0
+            details = []
+            for part in rubric:
+                got = part_scores.get(str(part.get('id')), {})
+                try:
+                    raw = float(got.get('score'))
+                except (TypeError, ValueError):
+                    raw = 0.0
+                raw = max(0.0, min(float(part.get('points') or 0), raw))
+                total += raw
+                details.append({'id': part.get('id'), 'score': raw, 'points': part.get('points'), 'feedback': str(got.get('feedback') or '')[:500]})
+            item = by_id.get(row['question_id'], {})
+            item.update({'score': round(total, 2), 'status': 'ai-assisted-reference',
+                         'aiParts': details, 'aiFeedback': str(parsed.get('feedback') or '')[:800]})
+            by_id[row['question_id']] = item
+        if not calls:
+            return success(paper=paper, calls=0, note='no short questions to score')
+        objective = sum(float(item.get('score') or 0) for item in result.get('questions') or [] if item.get('type') == 'single')
+        subjective = sum(float(item.get('score') or 0) for item in by_id.values() if item.get('type') == 'short')
+        result['questions'] = list(by_id.values())
+        result['score'] = round(objective + subjective, 2)
+        result['objectiveScore'] = round(objective, 2)
+        result['subjectiveScore'] = round(subjective, 2)
+        result['pendingPoints'] = 0.0
+        result['scoringMode'] = 'ai-assisted-reference'
+        result['aiScoredAt'] = utc_now()
+        app.state.platform.db.execute('UPDATE papers SET result_json=?,updated_at=? WHERE id=?', (dumps(result), utc_now(), paper_id))
+        return success(paper=service.report(owner(request), paper_id), calls=calls)
 
     @router.get('/exams/{paper_id}/report')
     async def exam_report(request: Request, paper_id: str):

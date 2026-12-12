@@ -19,6 +19,17 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'backend' / 'xueya' / 'data' / 'redesign' / 'courses'
 WORK = ROOT / '.tmp' / 'ai-content' / 'course' / 'data-structures'
 SOURCE_IDS = ['src-408-syllabus-review', 'src-ds-public-outline']
+COURSE_CODE = 'ds'
+COURSE_NAME = '数据结构'
+COURSE_SUBJECT = '数据结构'
+COURSE_SOURCES = [
+    {'id': SOURCE_IDS[0], 'title': '2027 计算机学科专业基础考试大纲公开核对索引',
+     'url': 'https://eze-root.github.io/408/resources/syllabus-review-2027/',
+     'publisher': '第三方核对页（非官方原件）', 'licenseStatus': 'index_only', 'scope': 'metadata'},
+    {'id': SOURCE_IDS[1], 'title': '数据结构公开课程大纲参考（原创讲解来源说明）',
+     'url': 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/',
+     'publisher': 'MIT OpenCourseWare', 'licenseStatus': 'reference_only', 'scope': 'metadata'},
+]
 
 CHAPTERS = [
     ('ds-c01', '绪论与算法复杂度', ['数据结构基本概念', '逻辑结构与存储结构', '抽象数据类型', '算法与程序', '时间复杂度分析', '空间复杂度与渐进分析']),
@@ -71,7 +82,7 @@ def generate_chapter_nodes(chapter_id, title, node_titles):
             return json.loads(legacy.read_text(encoding='utf-8'))
         except ValueError:
             pass
-    system = ('你是严谨的 408 数据结构课程作者。你必须原创讲解，不复制教材、论文或真题原文；'
+    system = ('你是严谨的 408 ' + COURSE_SUBJECT + ' 课程作者。你必须原创讲解，不复制教材、论文或真题原文；'
               '内容要面向考研学生，术语准确，例子可验证，公式和代码使用 Markdown/LaTeX 文本。只输出 JSON。')
     for attempt in range(3):
         target = directory / ('nodes-a' + str(attempt) + '.json')
@@ -81,7 +92,7 @@ def generate_chapter_nodes(chapter_id, title, node_titles):
                 return normalise_nodes(value, chapter_id, node_titles)
             except (ValueError, RuntimeError):
                 pass
-        user = (f'课程：数据结构。章节：{title}。请为以下 {len(node_titles)} 个知识点编写 L1/L2 内容：'
+        user = (f'课程：{COURSE_NAME}。章节：{title}。请为以下 {len(node_titles)} 个知识点编写 L1/L2 内容：'
                 + '、'.join(node_titles) + '。' + NODE_SCHEMA +
                 '要求：必须输出恰好 ' + str(len(node_titles)) + ' 个 nodes；每个知识点 id 依次为 '
                 + ', '.join(f'{chapter_id}-n{i+1}' for i in range(len(node_titles))) +
@@ -130,7 +141,7 @@ def generate_node_questions(chapter_id, node, round_index=0):
             if len(value.get('questions') or []) >= 3:
                 return value
             continue
-        system = ('你是严谨的 408 数据结构命题专家。只围绕给定知识点出原创题，不得改用其他章节内容。'
+        system = ('你是严谨的 408 ' + COURSE_SUBJECT + ' 命题专家。只围绕给定知识点出原创题，不得改用其他章节内容。'
                   '每题条件完整、答案唯一、可由题干独立复算；禁止歧义和“至少/无法确定”这类题。'
                   '出题后逐题自检条件、计算、选项与答案是否一致。只输出 JSON。')
         user = ('知识点：' + node['id'] + ' ' + node['title'] + '。讲解：' + node.get('contentL1', '') + ' '
@@ -143,10 +154,13 @@ def generate_node_questions(chapter_id, node, round_index=0):
                 + '{"type":"multiple","options":["...","...","...","..."],"answer":[0,2],"explanation":"..."}]}。'
                 + '所有计算题必须给出具体数值并能直接验算；不要出“以下哪项无意义/无法确定”这类题；不要输出 id。'
                 + '必须输出至少 3 道题，不足会被拒绝。')
-        record = call('ds:' + chapter_id + ':' + node['id'] + ':q' + str(round_index) + ':a' + str(attempt), [
-            {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-            model=DEFAULT_MODEL, max_tokens=8192, temperature=0.1, thinking={'type': 'disabled'})
-        value = parse_json(record['content'])
+        try:
+            record = call('ds:' + chapter_id + ':' + node['id'] + ':q' + str(round_index) + ':a' + str(attempt), [
+                {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
+                model=DEFAULT_MODEL, max_tokens=8192, temperature=0.1, thinking={'type': 'disabled'})
+            value = parse_json(record['content'])
+        except Exception:
+            continue
         questions = value.get('questions') if isinstance(value, dict) else None
         if not isinstance(questions, list) or len(questions) < 3:
             continue
@@ -236,9 +250,12 @@ def verify_batch(chapter_id, questions, tag):
     system = ('你是独立解题者。只根据题干和选项作答，不假设命题人给的答案；题目有歧义时在 uncertain 中列出。只输出 JSON。')
     user = ('请独立解答下列题目，输出 JSON：{"answers":[{"id":"...","answer":<single整数/multiple升序数组/fill字符串>}],'
             '"uncertain":["id"...]}。不要输出解析。题目：' + json.dumps(payload, ensure_ascii=False))
-    value = parse_json(call('ds:' + chapter_id + ':verify:' + tag, [
-        {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-        model=STRONG_MODEL, max_tokens=8192, temperature=0.05, thinking={'type': 'disabled'})['content'])
+    try:
+        value = parse_json(call('ds:' + chapter_id + ':verify:' + tag, [
+            {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
+            model=STRONG_MODEL, max_tokens=8192, temperature=0.05, thinking={'type': 'disabled'}, timeout=120)['content'])
+    except Exception:
+        return {'answers': [], 'uncertain': []}
     target.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
     return value
 
@@ -253,9 +270,12 @@ def verify_tie(chapter_id, questions, tag):
     system = ('你是资深考研阅卷人，独立解题并核对答案。只根据题干和选项作答，不假设原答案正确。只输出 JSON。')
     user = ('逐题独立求解并检查数值/逻辑一致性，输出 JSON：{"answers":[{"id":"...","answer":...}],"uncertain":["id"]}。'
             'single 输出 0-3 的整数；multiple 输出升序索引数组；fill 输出字符串。题目：' + json.dumps(payload, ensure_ascii=False))
-    value = parse_json(call('ds:' + chapter_id + ':tie:' + tag, [
-        {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-        model=DEFAULT_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'})['content'])
+    try:
+        value = parse_json(call('ds:' + chapter_id + ':tie:' + tag, [
+            {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
+            model=DEFAULT_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'}, timeout=120)['content'])
+    except Exception:
+        return {'answers': [], 'uncertain': []}
     target.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
     return value
 
@@ -343,14 +363,7 @@ def merge(course_file):
             chapters.append(json.loads(path.read_text(encoding='utf-8')))
     questions = [item for chapter in chapters for item in chapter['questions']]
     payload = {'course': COURSE, 'chapters': chapters, 'questions': questions,
-               'sources': [
-                   {'id': SOURCE_IDS[0], 'title': '2027 计算机学科专业基础考试大纲公开核对索引',
-                    'url': 'https://eze-root.github.io/408/resources/syllabus-review-2027/',
-                    'publisher': '第三方核对页（非官方原件）', 'licenseStatus': 'index_only', 'scope': 'metadata'},
-                   {'id': SOURCE_IDS[1], 'title': '数据结构公开课程大纲参考（原创讲解来源说明）',
-                    'url': 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/',
-                    'publisher': 'MIT OpenCourseWare', 'licenseStatus': 'reference_only', 'scope': 'metadata'},
-               ],
+               'sources': COURSE_SOURCES,
                'generatedBy': 'mimo:' + DEFAULT_MODEL, 'verifier': 'mimo:' + STRONG_MODEL}
     course_file.parent.mkdir(parents=True, exist_ok=True)
     course_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')

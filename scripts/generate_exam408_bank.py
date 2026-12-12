@@ -50,7 +50,7 @@ def generate_singles(subject, batch_index, count=8):
     try:
         record = call('e408:' + SUBJECTS[subject]['code'] + ':single:' + str(batch_index), [
             {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-            model=DEFAULT_MODEL, max_tokens=10192, temperature=0.1, thinking={'type': 'disabled'})
+            model=DEFAULT_MODEL, max_tokens=10192, temperature=0.1, thinking={'type': 'disabled'}, timeout=90)
     except RuntimeError:
         return {'questions': []}
     value = parse_json(record['content'])
@@ -98,7 +98,7 @@ def verify_singles(subject, questions):
     user = '独立解答并输出 {"answers":[{"id":"q0","answer":0}...],"uncertain":["q1"]}。题目：' + json.dumps(payload, ensure_ascii=False)
     record = call('e408:' + SUBJECTS[subject]['code'] + ':verify-single-' + path.stem[-6:], [
         {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-        model=STRONG_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'})
+        model=STRONG_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'}, timeout=60)
     value = parse_json(record['content'])
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
     return value
@@ -116,7 +116,7 @@ def verify_shorts(subject, questions):
     user = '输出 {"answers":[{"id":"q0","parts":[{"id":"p1","answer":"..."}]}]}。题目：' + json.dumps(payload, ensure_ascii=False)
     record = call('e408:' + SUBJECTS[subject]['code'] + ':verify-short', [
         {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-        model=STRONG_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'})
+        model=STRONG_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'}, timeout=60)
     value = parse_json(record['content'])
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
     return value

@@ -71,7 +71,7 @@ def parse_json(text: str):
 
 
 def call(purpose: str, messages, *, model=DEFAULT_MODEL, max_tokens=10192, temperature=0.2,
-         response_format=True, timeout=300, attempts=2, thinking=None) -> dict:
+         response_format=True, timeout=180, attempts=4, thinking=None) -> dict:
     base, key, configured_model = load_env()
     model = model or configured_model
     cache_key = _key(model, messages, max_tokens, temperature, purpose, thinking)

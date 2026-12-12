@@ -34,7 +34,7 @@
     state.error = ''; state.current = null; state.attempt = null;
     state.last = recall();
     if(!state.course){ loadShelf(); return; }
-    if(['overview','graph','practice','materials'].indexOf(state.tab) < 0) state.tab = 'overview';
+    if(['overview','graph','practice','progress','materials'].indexOf(state.tab) < 0) state.tab = 'overview';
     loadCourse();
   }
   function unmount(){ mounted = false; target = null; }
@@ -88,12 +88,12 @@
     var course = state.courseRow || {};
     var nodes = state.graph.nodes || [];
     var questions = state.progress.questionCount || 0;
-    var tabs = [['overview','概览'],['graph','知识图谱'],['practice','章节练习'],['materials','课程资料']];
+    var tabs = [['overview','概览'],['graph','知识图谱'],['practice','章节练习'],['progress','学情与错题'],['materials','课程资料']];
     var tabHtml = tabs.map(function(item){ return '<button type="button" class="cc-tab ' + (state.tab === item[0] ? 'is-active' : '') + '" data-cc-tab="' + item[0] + '">' + item[1] + '</button>'; }).join('');
     var header = '<header class="cc-header"><div><p class="cc-eyebrow"><a class="cc-tab" href="#space/learn">← 课程书架</a></p>' +
       '<h1 class="cc-title">' + esc(course.name || '课程') + '</h1><p class="cc-sub">' + esc(course.description || '') + '</p></div>' +
       '<div class="cc-actions"><span class="cc-badge">' + esc(course.category || '课程') + '</span><span class="cc-badge">已发布 v' + esc(course.version || 1) + '</span></div></header>';
-    var body = state.tab === 'graph' ? graphMarkup() : state.tab === 'practice' ? practiceMarkup() : state.tab === 'materials' ? materialsMarkup() : overviewMarkup();
+    var body = state.tab === 'graph' ? graphMarkup() : state.tab === 'practice' ? practiceMarkup() : state.tab === 'progress' ? progressMarkup() : state.tab === 'materials' ? materialsMarkup() : overviewMarkup();
     target.innerHTML = '<div class="cc-root">' + header + '<nav class="cc-tabs" aria-label="课程内页">' + tabHtml + '</nav>' + body + '</div>';
     bindCourse();
   }
@@ -137,6 +137,28 @@
     });
     parts.push('</svg></div></section><aside class="cc-detail" data-cc-node-detail><h3>知识点详情</h3><p>点击图谱节点查看 L1/L2 讲解、前置关系与配题。</p></aside></div>');
     return parts.join('');
+  }
+
+  function progressMarkup(){
+    return '<div class="cc-layout"><section class="cc-panel"><h2>学情与错题</h2><p class="cc-meta">数据来自服务端真实作答记录；运行中考试涉及的题目不会显示答案。</p><div data-cc-progress><div class="cc-empty">正在读取学情…</div></div></section>' +
+      '<aside class="cc-detail"><h3>闭环说明</h3><p>掌握度以最近一次作答为准：客观题满分记为已掌握；未满分/待评进入错题复习。点击错题可直接重做，提交后刷新本页。</p><p>课程与 408 场景分开统计，不把旧题库记忆当成新题掌握。</p><div class="cc-actions"><a class="cc-tab" href="#space/review">旧错题本（兼容）</a></div></aside></div>';
+  }
+
+  function loadProgress(){
+    var t=requestToken;
+    Promise.all([api('/api/learning/space/catalog/review?limit=100'), api('/api/learning/space/catalog/mastery')]).then(function(values){
+      if(!mounted || t !== requestToken) return;
+      var review=values[0]||{}, mastery=values[1]||{};
+      var mine=(mastery.courses||[]).filter(function(c){return c.courseId===state.course;})[0] || {questionCount:0,attempted:0,mastered:0,accuracy:null,nodes:[]};
+      var nodes=(mine.nodes||[]).map(function(node){ return '<div class="cc-node"><strong>'+esc(node.title)+'</strong><small>已答 '+esc(node.attempted)+' / '+esc(node.questionCount)+' · 掌握 '+esc(node.mastered)+'</small></div>'; }).join('');
+      var scoped=(review.questions||[]).filter(function(item){ return item.courseId===state.course; });
+      var wrong=scoped.map(function(item){ return '<button type="button" class="cc-node" data-cc-review-question="'+esc(item.questionId)+'">'+esc(item.prompt).slice(0,90)+'<small>'+esc(item.nodeTitle||'')+' · 错误 '+esc(item.wrongCount)+' 次 · 最近 '+esc(item.lastAttempt.score)+'/'+esc(item.lastAttempt.maxScore)+'</small></button>'; }).join('');
+      var holder=target.querySelector('[data-cc-progress]'); if(!holder) return;
+      holder.innerHTML='<div class="cc-stat"><div><strong>'+esc(mine.questionCount||0)+'</strong><small>课程题</small></div><div><strong>'+esc(mine.attempted||0)+'</strong><small>已作答</small></div><div><strong>'+esc(mine.mastered||0)+'</strong><small>已掌握</small></div></div>' +
+        '<h3 style="margin-top:18px">节点掌握度</h3><div class="cc-node-list">'+(nodes||'<span class="cc-meta">尚无节点作答记录。</span>')+'</div>' +
+        '<h3 style="margin-top:20px">待复习错题（'+scoped.length+'）</h3><div class="cc-list">'+(wrong||'<span class="cc-meta">没有待复习错题，继续保持。</span>')+'</div>';
+      holder.querySelectorAll('[data-cc-review-question]').forEach(function(button){ button.onclick=function(){ state.tab='practice'; history.replaceState(null,'','#'+courseUrl(state.course,'practice')); renderCourse(); openQuestion(button.dataset.ccReviewQuestion); }; });
+    }).catch(function(error){ var holder=target&&target.querySelector('[data-cc-progress]'); if(holder) holder.innerHTML='<div class="cc-empty">'+esc(error.message)+'</div>'; });
   }
 
   function materialsMarkup(){
@@ -217,6 +239,7 @@
     var close = target.querySelector('[data-cc-close-question]');
     if(close) close.onclick = function(){ state.current = null; state.attempt = null; renderCourse(); };
     if(state.tab === 'practice' && !state.questions.length) loadQuestions();
+    if(state.tab === 'progress') loadProgress();
     if(state.tab === 'materials') loadProgramming();
   }
 

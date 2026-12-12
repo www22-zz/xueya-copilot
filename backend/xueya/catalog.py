@@ -479,6 +479,75 @@ class CatalogRepository:
         return {'courseId': course_id, 'questionCount': len(questions), 'attempted': len(latest),
                 'mastered': mastered, 'latest': list(latest.values())}
 
+    def review_questions(self, owner_id, *, limit=100):
+        rows = self.db.all("SELECT a.* FROM attempts a JOIN questions q ON q.id=a.question_id "
+                           "JOIN (SELECT question_id,MAX(created_at) m FROM attempts WHERE owner_id=? GROUP BY question_id) latest "
+                           "ON latest.question_id=a.question_id AND latest.m=a.created_at WHERE a.owner_id=? ORDER BY a.created_at DESC LIMIT ?",
+                           (owner_id, owner_id, int(max(1, min(500, limit)))))
+        active = set()
+        username = self._exam_username(owner_id)
+        if username:
+            from .exam_state import active_question_ids
+            active = active_question_ids(self.db, username)
+        output = []
+        for row in rows:
+            question = self.question_row(row['question_id'])
+            if question is None or not self._question_allowed(owner_id, question):
+                continue
+            wrong = row['grading_status'] == 'pending' or row['score'] is None or row['score'] < (row['max_score'] or 0)
+            if not wrong:
+                continue
+            link = self.db.one('SELECT node_id FROM question_knowledge WHERE question_id=? LIMIT 1', (row['question_id'],))
+            node = self.db.one('SELECT id,title,course_id FROM knowledge_nodes WHERE id=?', (link['node_id'],)) if link else None
+            history = self.db.all('SELECT score,max_score,grading_status,created_at FROM attempts WHERE owner_id=? AND question_id=? ORDER BY created_at', (owner_id, row['question_id']))
+            item = {'questionId': row['question_id'], 'version': row['question_version'], 'type': question['type'],
+                    'prompt': question['prompt'], 'options': json.loads(question['options_json']) if question['options_json'] else None,
+                    'parts': json.loads(question['parts_json']) if question['parts_json'] else None,
+                    'topic': question['topic'], 'difficulty': question['difficulty'],
+                    'courseId': node['course_id'] if node else question['course_id'],
+                    'nodeId': node['id'] if node else None, 'nodeTitle': node['title'] if node else '',
+                    'lastAttempt': {'score': row['score'], 'maxScore': row['max_score'], 'gradingStatus': row['grading_status'],
+                                    'createdAt': row['created_at']},
+                    'attemptCount': len(history), 'wrongCount': sum(1 for h in history if h['grading_status'] == 'pending' or h['score'] is None or h['score'] < (h['max_score'] or 0)),
+                    'answerHidden': row['question_id'] in active}
+            if row['question_id'] not in active:
+                item['answer'] = json.loads(question['answer_json'])
+                item['explanation'] = question['explanation']
+            output.append(item)
+        return {'questions': output, 'count': len(output), 'activeExamQuestions': len(active)}
+
+    def mastery(self, owner_id):
+        courses = self.visible_courses(owner_id)
+        output = []
+        for course in courses:
+            questions = self.course_questions(owner_id, course['id'])['questions']
+            ids = {item['id'] for item in questions}
+            if not ids:
+                continue
+            placeholders = ','.join('?' for _ in ids)
+            attempts = self.db.all("SELECT question_id,score,max_score,grading_status,created_at FROM attempts WHERE owner_id=? AND question_id IN (" + placeholders + ") ORDER BY created_at", (owner_id, *ids))
+            latest = {}
+            for row in attempts:
+                latest[row['question_id']] = row
+            attempted = len(latest)
+            mastered = sum(1 for row in latest.values() if row['grading_status'] == 'graded' and row['score'] is not None and row['score'] >= (row['max_score'] or 0))
+            nodes = self.db.all('SELECT id,title,parent_id FROM knowledge_nodes WHERE course_id=? AND level>=1 ORDER BY parent_id,sort,title', (course['id'],))
+            node_stats = []
+            for node in nodes:
+                node_questions = self.db.all('SELECT question_id FROM question_knowledge WHERE node_id=?', (node['id'],))
+                node_ids = {row['question_id'] for row in node_questions} & ids
+                if not node_ids:
+                    continue
+                node_latest = {qid: latest[qid] for qid in node_ids if qid in latest}
+                node_stats.append({'nodeId': node['id'], 'title': node['title'], 'questionCount': len(node_ids),
+                                   'attempted': len(node_latest),
+                                   'mastered': sum(1 for row in node_latest.values() if row['grading_status'] == 'graded' and row['score'] is not None and row['score'] >= (row['max_score'] or 0))})
+            output.append({'courseId': course['id'], 'name': course['name'], 'questionCount': len(ids),
+                           'attempted': attempted, 'mastered': mastered,
+                           'accuracy': round(float(sum(1 for row in latest.values() if row['grading_status'] == 'graded' and row['score'] and row['score'] >= (row['max_score'] or 0))) / attempted, 4) if attempted else None,
+                           'nodes': node_stats})
+        return {'courses': output}
+
     def visible_question(self, owner_id, question_id, *, include_answer=False):
         row = self.question_row(question_id)
         require(row is not None, 'QUESTION_NOT_FOUND')
