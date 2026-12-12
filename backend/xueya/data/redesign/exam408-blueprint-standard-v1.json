@@ -1,0 +1,43 @@
+{
+  "id": "blueprint-408-standard-v1",
+  "version": 1,
+  "name": "408 标准模拟卷（项目模拟蓝图）",
+  "mode": "standard",
+  "examCode": "408",
+  "totalScore": 150,
+  "durationMinutes": 180,
+  "questionCount": 47,
+  "note": "项目标准模拟蓝图，不是对 2009-2026 任一年官方卷结构的断言；四科分值为参考目标，按 2 分单选/10 分综合的整数约束落到 46/44/38/22，并在报告中披露差异。",
+  "subjects": {
+    "数据结构": {
+      "single": 13,
+      "comprehensive": 2,
+      "singleScore": 2,
+      "comprehensiveScore": 10
+    },
+    "计算机组成原理": {
+      "single": 12,
+      "comprehensive": 2,
+      "singleScore": 2,
+      "comprehensiveScore": 10
+    },
+    "操作系统": {
+      "single": 9,
+      "comprehensive": 2,
+      "singleScore": 2,
+      "comprehensiveScore": 10
+    },
+    "计算机网络": {
+      "single": 6,
+      "comprehensive": 1,
+      "singleScore": 2,
+      "comprehensiveScore": 10
+    }
+  },
+  "scores": {
+    "数据结构": 46,
+    "计算机组成原理": 44,
+    "操作系统": 38,
+    "计算机网络": 22
+  }
+}

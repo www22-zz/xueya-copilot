@@ -13,7 +13,8 @@ import secrets
 from fastapi import APIRouter, Request
 
 from .account_scope import account_owner
-from .catalog import CatalogRepository, schema_ready
+from .catalog import CATALOG_VERSION, CatalogRepository, schema_ready
+from .catalog_exam import CatalogExamService
 from .common import require
 
 
@@ -22,7 +23,7 @@ def install_catalog(app):
     router = APIRouter(prefix='/api/learning/space/catalog')
 
     def authorize(request: Request):
-        require(bool(re.fullmatch(r"(?:127.0.0.1|localhost|[::1])(?::d+)?", request.headers.get("host", ""))),
+        require(bool(re.fullmatch(r"(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?", request.headers.get("host", ""))),
                 'ORIGIN_FORBIDDEN')
         supplied = request.headers.get('origin')
         require(not supplied or supplied == str(request.base_url).rstrip('/'), 'ORIGIN_FORBIDDEN')
@@ -48,7 +49,7 @@ def install_catalog(app):
         for table in ('course_catalog', 'knowledge_nodes', 'questions', 'question_versions', 'papers',
                       'attempts', 'content_sources'):
             counts[table] = app.state.platform.db.one(f'SELECT COUNT(*) n FROM "{table}"')['n']
-        return success(schemaVersion=1, counts=counts)
+        return success(schemaVersion=CATALOG_VERSION, counts=counts)
 
     @router.get('/courses')
     async def courses(request: Request):
@@ -73,6 +74,103 @@ def install_catalog(app):
     async def node(request: Request, node_id: str):
         authorize(request)
         return success(**repo().node(owner(request), node_id))
+
+    @router.get('/courses/{course_id}/programming')
+    async def course_programming(request: Request, course_id: str):
+        authorize(request)
+        from pathlib import Path
+        import json as _json
+        path = Path(__file__).with_name('data') / 'redesign' / 'courses' / 'data-structures.json'
+        require(path.is_file(), 'COURSE_CONTENT_NOT_BUILT')
+        value = _json.loads(path.read_text(encoding='utf-8'))
+        if value.get('course', {}).get('id') != course_id:
+            return success(programming=[], note='该课程暂无编程实践内容')
+        return success(programming=value.get('programming') or [], note=value.get('programmingNote'))
+
+    @router.get('/courses/{course_id}/questions')
+    async def course_questions(request: Request, course_id: str):
+        authorize(request)
+        return success(**repo().course_questions(owner(request), course_id))
+
+    @router.get('/courses/{course_id}/progress')
+    async def course_progress(request: Request, course_id: str):
+        authorize(request)
+        return success(**repo().course_progress(owner(request), course_id))
+
+    @router.get('/exam-index')
+    async def exam_index(request: Request):
+        authorize(request)
+        from pathlib import Path
+        path = Path(__file__).with_name('data') / 'redesign' / 'exam408-index.json'
+        require(path.is_file(), 'EXAM_INDEX_NOT_BUILT')
+        import json as _json
+        value = _json.loads(path.read_text(encoding='utf-8'))
+        year = request.query_params.get('year') or ''
+        entries = value.get('entries') or []
+        if year:
+            entries = [item for item in entries if item.get('year') == year]
+        return success(version=value.get('version'), years=value.get('years'), sourcePolicy=value.get('sourcePolicy'),
+                       entries=entries)
+
+    @router.get('/exam/questions')
+    async def exam_pool(request: Request):
+        authorize(request)
+        return success(**repo().exam_questions(owner(request), subject=request.query_params.get('subject', ''),
+                                               qtype=request.query_params.get('type', ''),
+                                               topic=request.query_params.get('topic', ''),
+                                               limit=int(request.query_params.get('limit', '60') or 60)))
+
+    def exams():
+        return CatalogExamService(app.state.platform.db)
+
+    @router.get('/exams')
+    async def list_exams(request: Request):
+        authorize(request)
+        return success(exams=exams().list(owner(request)))
+
+    @router.post('/exams')
+    async def create_exam(request: Request):
+        authorize(request)
+        value = await json_body(request, 4096)
+        return success(paper=exams().create_standard(owner(request), seed=value.get('seed')))
+
+    @router.get('/exams/ai/templates')
+    async def ai_templates(request: Request):
+        authorize(request)
+        return success(templates=exams().ai_templates())
+
+    @router.post('/exams/ai')
+    async def create_ai_exam(request: Request):
+        authorize(request)
+        value = await json_body(request, 4096)
+        return success(paper=exams().clone_ai_template(owner(request), str(value.get('templateId') or '')))
+
+    @router.get('/exams/{paper_id}')
+    async def get_exam(request: Request, paper_id: str):
+        authorize(request)
+        return success(paper=exams().get(owner(request), paper_id))
+
+    @router.post('/exams/{paper_id}/start')
+    async def start_exam(request: Request, paper_id: str):
+        authorize(request)
+        return success(paper=exams().start(owner(request), paper_id))
+
+    @router.post('/exams/{paper_id}/answers')
+    async def save_exam_answers(request: Request, paper_id: str):
+        authorize(request)
+        value = await json_body(request, 524288)
+        return success(paper=exams().save_answers(owner(request), paper_id, value.get('answers') or {}))
+
+    @router.post('/exams/{paper_id}/submit')
+    async def submit_exam(request: Request, paper_id: str):
+        authorize(request)
+        value = await json_body(request, 524288)
+        return success(paper=exams().submit(owner(request), paper_id, value.get('selfScores')))
+
+    @router.get('/exams/{paper_id}/report')
+    async def exam_report(request: Request, paper_id: str):
+        authorize(request)
+        return success(paper=exams().report(owner(request), paper_id))
 
     @router.get('/questions/{question_id}')
     async def question(request: Request, question_id: str):

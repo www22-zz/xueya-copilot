@@ -47,3 +47,21 @@ def active_question_ids(db, account_id):
     for item in active_exams(db, account_id):
         ids.update(q for q in item['questionIds'] if isinstance(q, str))
     return ids
+
+
+def catalog_active_exam(db, owner_id):
+    """Stage 06 catalog papers: active iff running and a future server deadline exists."""
+    if not owner_id:
+        return []
+    rows = db.all("SELECT id,deadline,status FROM papers WHERE owner_id=? AND status='running'", (owner_id,))
+    return [{'id': row['id'], 'deadline': row['deadline']} for row in rows
+            if isinstance(row['deadline'], (int, float)) and row['deadline'] > time.time()]
+
+
+def catalog_active_question_ids(db, owner_id):
+    papers = catalog_active_exam(db, owner_id)
+    ids = set()
+    for paper in papers:
+        for row in db.all('SELECT question_id FROM paper_questions WHERE paper_id=?', (paper['id'],)):
+            ids.add(row['question_id'])
+    return ids

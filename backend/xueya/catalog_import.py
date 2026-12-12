@@ -150,7 +150,7 @@ class CatalogImporter:
             explanation=q.get('explanation', ''), options=options, parts=q.get('parts'),
             subject=q.get('subject', ''), topic=q.get('topic') or q.get('subtopic', ''),
             difficulty=q.get('difficulty', ''), source_type=source_type, source_ref=source_ref,
-            scene=scene)
+            scene=scene, visibility='legacy_compat')
 
     # ------------------------------------------------------------ 408 index/sources
     def _import_index(self):
@@ -250,7 +250,7 @@ class CatalogImporter:
             ready_docs, _ = self._import_documents(owner_id, account_key, None)
         for index, (document_id, value) in enumerate(ready_docs):
             node_id = 'legacy-docnode-' + document_id
-            result = self.repo.add_node({'id': node_id, 'courseId': course_id, 'parentId': None, 'sort': index,
+            result = self.repo.add_node({'id': node_id, 'courseId': course_id, 'parentId': None, 'ownerId': owner_id, 'sort': index,
                                          'title': value.get('name') or document_id, 'level': 0,
                                          'summary': '资料：' + str(value.get('name') or document_id),
                                          'status': 'imported_pending_link', 'visibility': 'personal',
@@ -273,7 +273,7 @@ class CatalogImporter:
                 if item.get('documentId') == document_id:
                     sources.append(item)
             for outline in markdown_outline(node_id, sources):
-                result = self.repo.add_node({'id': outline['id'], 'courseId': course_id, 'parentId': node_id,
+                result = self.repo.add_node({'id': outline['id'], 'courseId': course_id, 'parentId': node_id, 'ownerId': owner_id,
                                              'sort': len(outline['label']), 'title': outline['label'], 'level': 1,
                                              'summary': (outline.get('descriptions') or [''])[0][:800],
                                              'status': 'imported_pending_link', 'visibility': 'personal',
@@ -293,7 +293,7 @@ class CatalogImporter:
                     if not isinstance(concept_id, str):
                         continue
                     parent = doc_nodes.get(concept.get('sourceDocumentId')) or None
-                    result = self.repo.add_node({'id': concept_id, 'courseId': course_id, 'parentId': parent,
+                    result = self.repo.add_node({'id': concept_id, 'courseId': course_id, 'parentId': parent, 'ownerId': owner_id,
                                                  'sort': 0, 'title': concept.get('label') or concept_id, 'level': 2,
                                                  'summary': str(concept.get('description') or '')[:800],
                                                  'status': 'imported_pending_link', 'visibility': 'personal',

@@ -31,19 +31,23 @@ def test_study_plan_lifecycle_and_constraints(client):
     token = client.get("/api/platform/bootstrap").json()["token"]
     headers = {"X-Xueya-Token": token, "X-Xueya-Account": "alice"}
 
-    # 1. Create a draft plan
+    # Use a rest day that is not today so the first study day has tasks on any weekday.
+    from datetime import datetime
+    rest_day = (datetime.now().isoweekday() % 7) + 1
     draft_res = client.post("/api/learning/space/plan/draft", headers=headers, json={
         "title": "408 核心两周突击",
         "goal": "完成数据结构与计组基础复习",
         "dailyMinutes": 60,
         "daysCount": 14,
-        "restDays": [7],
+        "restDays": [rest_day],
         "subjects": ["数据结构", "计算机组成原理"]
     })
     assert draft_res.status_code == 200
     plan = draft_res.json()["plan"]
     assert plan["status"] == "draft"
     assert len(plan["days"]) == 14
+    assert plan["days"][0]["tasks"], "first study day must have tasks"
+    assert any(not day["tasks"] for day in plan["days"]), "rest day should have no scheduled tasks"
     plan_id = plan["id"]
 
     # 2. Check active plan before adoption -> should be None

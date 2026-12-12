@@ -92,6 +92,8 @@ def test_import_is_transactional_idempotent_and_keeps_review_unapproved(tmp_path
         assert first_counts['attempts'] == 1
         # No imported content is marked reviewed/approved.
         assert db.one("SELECT COUNT(*) n FROM question_versions WHERE review_status!='unreviewed'")['n'] == 0
+        assert db.one("SELECT COUNT(*) n FROM questions WHERE visibility='legacy_compat'")['n'] == 750
+        assert db.one("SELECT COUNT(*) n FROM questions WHERE visibility='legacy_compat' AND owner_id IS NOT NULL")['n'] == 0
         # Local-user document is not claimed or copied into content_sources.
         assert db.one("SELECT id FROM content_sources WHERE id='legacy-doc-legacy-document'") is None
         # Old entities/revisions are read-only to the importer.

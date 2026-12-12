@@ -87,7 +87,13 @@ def test_catalog_permission_helpers_keep_public_and_personal_apart(tmp_path):
         repo.add_course({'id': 'mine', 'ownerId': 'owner-a', 'kind': 'personal_material', 'name': '我的资料',
                          'visibility': 'personal', 'status': 'draft'})
         repo.add_question({'id': 'pub-q', 'type': 'single', 'prompt': '题', 'options': ['A', 'B'], 'answer': 0,
+                           'visibility': 'public_fixed', 'scene': 'course', 'sourceType': 'authored',
+                           'reviewStatus': 'approved', 'licenseStatus': 'original'})
+        repo.add_question({'id': 'unreviewed-q', 'type': 'single', 'prompt': '未审核', 'options': ['A', 'B'], 'answer': 0,
                            'visibility': 'public_fixed', 'scene': 'course', 'sourceType': 'authored'})
+        repo.add_question({'id': 'legacy-q', 'type': 'single', 'prompt': '遗留', 'options': ['A', 'B'], 'answer': 0,
+                           'visibility': 'legacy_compat', 'scene': 'course', 'sourceType': 'legacy',
+                           'reviewStatus': 'approved', 'licenseStatus': 'original'})
         repo.add_question({'id': 'cand-q', 'type': 'single', 'prompt': '候选', 'options': ['A', 'B'], 'answer': 0,
                            'visibility': 'candidate', 'scene': 'course', 'sourceType': 'authored'})
         assert [row['id'] for row in repo.visible_courses('owner-a')] == ['mine', 'pub']
@@ -97,5 +103,21 @@ def test_catalog_permission_helpers_keep_public_and_personal_apart(tmp_path):
         assert repo.visible_question('owner-a', 'pub-q')['prompt'] == '题'
         with pytest.raises(AppError, match='QUESTION_FORBIDDEN'):
             repo.visible_question('owner-a', 'cand-q')
+        with pytest.raises(AppError, match='QUESTION_FORBIDDEN'):
+            repo.visible_question('owner-a', 'unreviewed-q')
+        with pytest.raises(AppError, match='QUESTION_FORBIDDEN'):
+            repo.visible_question('owner-a', 'legacy-q')
+        # Personal nodes need an explicit owner; a public course cannot expose them.
+        repo.add_node({'id': 'personal-node', 'courseId': 'pub', 'ownerId': 'owner-a', 'title': '私有节点',
+                       'visibility': 'personal', 'status': 'published'})
+        repo.add_node({'id': 'public-node', 'courseId': 'pub', 'title': '公共节点',
+                       'visibility': 'public', 'status': 'published'})
+        graph_a = repo.graph('owner-a', 'pub')
+        graph_b = repo.graph('owner-b', 'pub')
+        assert {n['id'] for n in graph_a['nodes']} == {'public-node', 'personal-node'}
+        assert {n['id'] for n in graph_b['nodes']} == {'public-node'}
+        assert repo.node('owner-a', 'personal-node')['node']['id'] == 'personal-node'
+        with pytest.raises(AppError, match='NODE_FORBIDDEN'):
+            repo.node('owner-b', 'personal-node')
     finally:
         db.close()

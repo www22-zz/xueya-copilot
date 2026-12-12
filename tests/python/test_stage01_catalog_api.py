@@ -1,6 +1,7 @@
 """Stage 01 · catalog HTTP permissions, attempt isolation and exam answer boundary."""
 import json
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.xueya.account_scope import account_owner
@@ -45,11 +46,22 @@ def _seed(db, alice, bob):
     repo.add_course({'id': 'bob-course', 'ownerId': bob, 'kind': 'personal_material', 'name': 'Bob 资料',
                      'visibility': 'personal', 'status': 'draft'})
     repo.add_question({'id': 'pub-q', 'type': 'single', 'prompt': '公开题', 'options': ['A', 'B'], 'answer': 0,
-                       'explanation': '解析', 'visibility': 'public_fixed', 'scene': 'course', 'sourceType': 'authored'})
+                       'explanation': '解析', 'visibility': 'public_fixed', 'scene': 'course', 'sourceType': 'authored',
+                       'reviewStatus': 'approved', 'licenseStatus': 'original'})
+    repo.add_question({'id': 'unreviewed-q', 'type': 'single', 'prompt': '未审核公共题', 'options': ['A', 'B'], 'answer': 0,
+                       'visibility': 'public_fixed', 'scene': 'course', 'sourceType': 'authored'})
+    repo.add_question({'id': 'legacy-q', 'type': 'single', 'prompt': '遗留兼容题', 'options': ['A', 'B'], 'answer': 0,
+                       'visibility': 'legacy_compat', 'scene': 'course', 'sourceType': 'legacy',
+                       'reviewStatus': 'approved', 'licenseStatus': 'original'})
     repo.add_question({'id': 'alice-q', 'type': 'single', 'prompt': 'Alice 私人题', 'options': ['A', 'B'], 'answer': 1,
                        'visibility': 'personal', 'ownerId': alice, 'scene': 'course', 'sourceType': 'authored'})
     repo.add_question({'id': 'candidate-q', 'type': 'single', 'prompt': '候选题', 'options': ['A', 'B'], 'answer': 1,
                        'visibility': 'candidate', 'scene': 'course', 'sourceType': 'authored'})
+    # Personal extension node under a public course: visible to its owner only.
+    repo.add_node({'id': 'alice-personal-node', 'courseId': 'pub-course', 'ownerId': alice, 'title': 'Alice 私有扩展',
+                   'visibility': 'personal', 'status': 'published'})
+    repo.add_node({'id': 'public-node', 'courseId': 'pub-course', 'title': '公共节点',
+                   'visibility': 'public', 'status': 'published'})
     db.execute('INSERT INTO papers(id,blueprint_id,mode,exam_year,owner_id,status,total_score,duration_minutes,snapshot_hash,source_ref,created_at,updated_at) '
                'VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
                ('alice-paper', None, 'legacy_program', None, alice, 'running', 2, 30, 'hash', '{}', utc_now(), utc_now()))
@@ -94,7 +106,12 @@ def test_catalog_two_account_permissions_attempts_and_exam_boundary(tmp_path):
 
         # Candidate questions are invisible to everyone through the catalog API.
         assert client.get('/api/learning/space/catalog/questions/candidate-q', headers=alice).status_code == 403
+        assert client.get('/api/learning/space/catalog/questions/unreviewed-q', headers=alice).status_code == 403
+        assert client.get('/api/learning/space/catalog/questions/legacy-q', headers=alice).status_code == 403
         assert client.get('/api/learning/space/catalog/questions/alice-q', headers=alice).status_code == 200
+        # Personal extension nodes are not exposed in a public course to other users.
+        graph_a = client.get('/api/learning/space/catalog/courses/pub-course/graph', headers=alice).json()
+        assert {n['id'] for n in graph_a['nodes']} == {'public-node', 'alice-personal-node'}
 
         # Attempt isolation and deterministic grading after submit (as Alice).
         created = client.post('/api/learning/space/catalog/attempts', headers=alice,
@@ -115,6 +132,25 @@ def test_catalog_two_account_permissions_attempts_and_exam_boundary(tmp_path):
         assert client.get('/api/learning/space/catalog/questions/alice-q', headers=bob).status_code == 403
         assert client.get('/api/learning/space/catalog/papers/alice-paper', headers=bob).status_code == 403
         assert client.get('/api/learning/space/catalog/attempts/' + attempt['id'], headers=bob).status_code == 403
+        graph_b = client.get('/api/learning/space/catalog/courses/pub-course/graph', headers=bob).json()
+        assert {n['id'] for n in graph_b['nodes']} == {'public-node'}
+        assert client.get('/api/learning/space/catalog/nodes/alice-personal-node', headers=bob).status_code == 403
+
+        # Attempt constraints: stale version, idempotency conflict and active-exam answers.
+        alice = _login(client, 'alice', 'Password123')
+        assert client.post('/api/learning/space/catalog/attempts', headers=alice,
+                           json={'questionId': 'pub-q', 'questionVersion': 99, 'scene': 'course', 'answer': 0,
+                                 'operationId': 'op-stale'}).status_code == 400
+        conflict = client.post('/api/learning/space/catalog/attempts', headers=alice,
+                               json={'questionId': 'pub-q', 'scene': 'course', 'answer': 1, 'operationId': 'op-a'})
+        assert conflict.status_code == 409 and conflict.json()['error'] == 'IDEMPOTENCY_CONFLICT'
+        # Make pub-q part of the active legacy exam; the catalog must refuse to reveal its answer.
+        active = json.loads(app.state.platform.db.one("SELECT data FROM entities WHERE id='legacy-running-exam'")['data'])
+        active['questions'].append({'id': 'pub-q', 'type': 'single', 'prompt': '公开题'})
+        app.state.platform.db.execute("UPDATE entities SET data=? WHERE id='legacy-running-exam'", (dumps(active),))
+        blocked_attempt = client.post('/api/learning/space/catalog/attempts', headers=alice,
+                                      json={'questionId': 'pub-q', 'scene': 'course', 'answer': 0, 'operationId': 'op-exam'})
+        assert blocked_attempt.status_code == 403 and blocked_attempt.json()['error'] == 'EXAM_ANSWER_FORBIDDEN'
 
         # Paper answers stay hidden while running, and appear only after submit.
         alice = _login(client, 'alice', 'Password123')

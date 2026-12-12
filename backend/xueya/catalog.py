@@ -14,59 +14,65 @@ from .account_scope import account_owner
 from .common import AppError, digest, dumps, identifier, require, utc_now
 from .objective_questions import TYPES as OBJECTIVE_TYPES, grade as grade_objective
 
-CATALOG_VERSION = 1
+CATALOG_VERSION = 3
 SCHEMA_FILE = Path(__file__).with_name('sql') / '004_catalog.sql'
+SCHEMA_UPGRADE_FILE = Path(__file__).with_name('sql') / '005_catalog_ownership.sql'
+SCHEMA_EXAM_FILE = Path(__file__).with_name('sql') / '006_catalog_exam.sql'
 SCHEMA_META_KEY = 'catalog:schema-version'
-EVIDENCE_FIELDS = ('account', 'accountId', 'learningOwner', 'owner', 'user', 'createdBy', 'username')
-SCAN_KINDS = ('artifact', 'question', 'attempt', 'plan', 'session', 'run', 'checkpoint', 'event', 'document', 'review')
+# Only server-written fields from server-owned records may confirm a legacy owner.
+TRUSTED_ARTIFACT_KINDS = ('exam-session',)
+TRUSTED_PLAN_FIELD = 'accountId'
+TRUSTED_JOB_TYPES = ('exam-assemble', 'space-plan-generate', 'space-framework', 'space-quiz-generate', 'space-quiz-evaluate')
 OWNER_VISIBILITIES = ('public', 'personal')
-QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate')
+QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat')
+PUBLIC_REVIEW_STATUSES = ('approved',)
+PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
+
+
+def _statements(path):
+    text = re.sub(r'--[^\n]*', '', Path(path).read_text(encoding='utf-8'))
+    return [statement.strip() for statement in text.split(';') if statement.strip()]
+
+
+def _catalog_version(db):
+    row = db.one('SELECT value FROM meta WHERE key=?', (SCHEMA_META_KEY,))
+    if not row:
+        return 0
+    try:
+        return int(json.loads(row['value']).get('version') or 0)
+    except (ValueError, TypeError):
+        return 0
 
 
 def schema_ready(db) -> bool:
     try:
-        row = db.one('SELECT value FROM meta WHERE key=?', (SCHEMA_META_KEY,))
+        return _catalog_version(db) == CATALOG_VERSION
     except Exception:
         return False
-    return bool(row) and json.loads(row['value']).get('version') == CATALOG_VERSION
 
 
 def apply_schema(db) -> dict:
-    """Create the catalog tables explicitly; idempotent and transactional."""
+    """Apply catalog schema v1 then incremental v2; never rewrites applied DDL."""
     require(db.one('PRAGMA user_version')['user_version'] == 3, 'UNEXPECTED_BASE_SCHEMA')
-    statements = []
-    for chunk in SCHEMA_FILE.read_text(encoding='utf-8').split(';'):
-        statement = chr(10).join(line for line in chunk.splitlines() if not line.strip().startswith('--')).strip()
-        if statement:
-            statements.append(statement)
+    version = _catalog_version(db)
+    require(version <= CATALOG_VERSION, 'CATALOG_SCHEMA_NEWER_THAN_APP')
+    applied = []
     with db.transaction():
-        for statement in statements:
-            db.execute(statement)
+        if version == 0:
+            for statement in _statements(SCHEMA_FILE):
+                db.execute(statement)
+                applied.append(statement)
+        if version < 2:
+            for statement in _statements(SCHEMA_UPGRADE_FILE):
+                db.execute(statement)
+                applied.append(statement)
+        if version < 3:
+            for statement in _statements(SCHEMA_EXAM_FILE):
+                db.execute(statement)
+                applied.append(statement)
         db.execute('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
                    (SCHEMA_META_KEY, dumps({'version': CATALOG_VERSION, 'appliedAt': utc_now()})))
-    return {'version': CATALOG_VERSION, 'statements': len(statements), 'ready': schema_ready(db)}
-
-
-def _walk_evidence(value, target, field, depth=0):
-    if depth > 3:
-        return None
-    if isinstance(value, dict):
-        for key, child in value.items():
-            if key in EVIDENCE_FIELDS and isinstance(child, str) and child == target:
-                return key
-            found = _walk_evidence(child, target, key, depth + 1)
-            if found:
-                return found
-        return None
-    if isinstance(value, list):
-        for child in value[:64]:
-            found = _walk_evidence(child, target, field, depth + 1)
-            if found:
-                return found
-        return None
-    if field in EVIDENCE_FIELDS and isinstance(value, str) and value == target:
-        return field
-    return None
+    return {'version': CATALOG_VERSION, 'statements': len(applied), 'ready': schema_ready(db)}
 
 
 class CatalogRepository:
@@ -102,24 +108,34 @@ class CatalogRepository:
         return sorted(keys)
 
     def _namespace_evidence(self, legacy_key, username):
-        evidence = {'entities': {}, 'jobs': {}}
-        for kind in SCAN_KINDS:
-            rows = self.db.all("SELECT kind, data FROM entities WHERE user_id=? AND kind=?", (legacy_key, kind))
-            for row in rows:
-                try:
-                    value = json.loads(row['data'])
-                except (ValueError, TypeError):
-                    continue
-                field = _walk_evidence(value, username, '')
-                if field:
-                    evidence['entities'][kind] = evidence['entities'].get(kind, 0) + 1
+        """Only server-written fields from server-owned records count as ownership proof.
+
+        User-authored prompts/notes/documents are deliberately excluded: a user can put
+        any text into them, so equal usernames or arbitrary payload matches are not proof.
+        """
+        evidence = {'artifacts': {}, 'plans': {}, 'jobs': {}}
+        for row in self.db.all("SELECT data FROM entities WHERE user_id=? AND kind='artifact' AND deleted=0", (legacy_key,)):
+            try:
+                value = json.loads(row['data'])
+            except (ValueError, TypeError):
+                continue
+            if value.get('kind') in TRUSTED_ARTIFACT_KINDS and value.get('account') == username:
+                evidence['artifacts'][value['kind']] = evidence['artifacts'].get(value['kind'], 0) + 1
+        for row in self.db.all("SELECT data FROM entities WHERE user_id=? AND kind='plan' AND deleted=0", (legacy_key,)):
+            try:
+                value = json.loads(row['data'])
+            except (ValueError, TypeError):
+                continue
+            if value.get(TRUSTED_PLAN_FIELD) == username:
+                evidence['plans']['accountId'] = evidence['plans'].get('accountId', 0) + 1
         for row in self.db.all('SELECT type,input FROM jobs WHERE user_id=?', (legacy_key,)):
+            if row['type'] not in TRUSTED_JOB_TYPES:
+                continue
             try:
                 value = json.loads(row['input'])
             except (ValueError, TypeError):
                 continue
-            field = _walk_evidence(value, username, '')
-            if field:
+            if value.get('account') == username:
                 evidence['jobs'][row['type']] = evidence['jobs'].get(row['type'], 0) + 1
         return evidence
 
@@ -146,7 +162,7 @@ class CatalogRepository:
                 if match and match.group(1) in by_username:
                     account = by_username[match.group(1)]
                     found = self._namespace_evidence(key, match.group(1))
-                    if found['entities'] or found['jobs']:
+                    if any(found[k] for k in ('artifacts', 'plans', 'jobs')):
                         owner_id, status, evidence = account['ownerId'], 'confirmed', found
                     else:
                         status, evidence = 'pending_claim', {'reason': 'username-match-without-payload-evidence'}
@@ -204,12 +220,12 @@ class CatalogRepository:
             prior = self.db.one('SELECT version FROM knowledge_nodes WHERE id=?', (node_id,))
             if prior:
                 return {'id': node_id, 'created': False}
-            self.db.execute('INSERT INTO knowledge_nodes(id,course_id,parent_id,sort,title,level,summary,content_l1,content_l2,goals_json,source_ref,status,visibility,version,created_at,updated_at) '
-                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                            (node_id, value['courseId'], value.get('parentId'), value.get('sort', 0), value['title'],
-                             value.get('level', 1), value.get('summary', ''), value.get('contentL1', ''),
-                             value.get('contentL2', ''), dumps(value.get('goals', [])), value.get('sourceRef'),
-                             value.get('status', 'draft'), value.get('visibility', 'private'), 1,
+            self.db.execute('INSERT INTO knowledge_nodes(id,course_id,parent_id,owner_id,sort,title,level,summary,content_l1,content_l2,goals_json,source_ref,status,visibility,version,created_at,updated_at) '
+                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                            (node_id, value['courseId'], value.get('parentId'), value.get('ownerId'),
+                             value.get('sort', 0), value['title'], value.get('level', 1), value.get('summary', ''),
+                             value.get('contentL1', ''), value.get('contentL2', ''), dumps(value.get('goals', [])),
+                             value.get('sourceRef'), value.get('status', 'draft'), value.get('visibility', 'private'), 1,
                              value.get('createdAt') or utc_now(), utc_now()))
         return {'id': node_id, 'created': True}
 
@@ -293,42 +309,180 @@ class CatalogRepository:
         return {**head, **body}
 
     # --------------------------------------------------------------- visibility
+    def _course_visible(self, owner_id, row):
+        if row['kind'] == 'video_catalog':
+            return False
+        if row['visibility'] == 'public':
+            return row['status'] == 'published'
+        return row['visibility'] == 'personal' and row['owner_id'] == owner_id
+
+    def _course(self, course_id):
+        row = self.db.one('SELECT * FROM course_catalog WHERE id=?', (course_id,))
+        require(row is not None, 'COURSE_NOT_FOUND')
+        return row
+
+    def _node_visible(self, owner_id, node, cache=None):
+        if cache is not None and node['id'] in cache:
+            return cache[node['id']]
+        course = self._course(node['course_id'])
+        if not self._course_visible(owner_id, course):
+            visible = False
+        elif course['visibility'] == 'public':
+            if node.get('visibility') == 'public':
+                visible = node.get('status') == 'published'
+            elif node.get('visibility') == 'personal':
+                visible = node.get('owner_id') == owner_id
+            else:
+                visible = False
+        else:
+            visible = node.get('owner_id') == owner_id and node.get('visibility') in ('personal', 'public')
+        if cache is not None:
+            cache[node['id']] = visible
+        return visible
+
+    def _question_allowed(self, owner_id, row):
+        if row.get('visibility') == 'personal':
+            return row.get('owner_id') == owner_id
+        if row.get('visibility') == 'public_fixed':
+            return (row.get('review_status') in PUBLIC_REVIEW_STATUSES
+                    and row.get('license_status') in PUBLIC_LICENSE_STATUSES)
+        return False
+
+    def _exam_username(self, owner_id):
+        row = self.db.one('SELECT username FROM app_users WHERE owner_id=?', (owner_id,))
+        if row:
+            return row['username']
+        for item in self._accounts():
+            if item['ownerId'] == owner_id:
+                return item['username']
+        return None
+
     def visible_courses(self, owner_id):
-        rows = self.db.all("SELECT * FROM course_catalog WHERE visibility='public' OR (owner_id=? AND visibility='personal') ORDER BY kind, name", (owner_id,))
+        rows = self.db.all("SELECT * FROM course_catalog WHERE (visibility='public' AND status='published' AND kind!='video_catalog') OR (visibility='personal' AND owner_id=?) ORDER BY kind, name", (owner_id,))
         return rows
 
     def course(self, owner_id, course_id):
-        row = self.db.one('SELECT * FROM course_catalog WHERE id=?', (course_id,))
-        require(row is not None, 'COURSE_NOT_FOUND')
-        require(row['visibility'] == 'public' or (row['visibility'] == 'personal' and row['owner_id'] == owner_id), 'COURSE_FORBIDDEN')
+        row = self._course(course_id)
+        require(self._course_visible(owner_id, row), 'COURSE_FORBIDDEN')
         return row
 
     def graph(self, owner_id, course_id):
         course = self.course(owner_id, course_id)
-        nodes = self.db.all("SELECT id,course_id,parent_id,sort,title,level,summary,status,visibility FROM knowledge_nodes WHERE course_id=? AND visibility IN ('public','personal') ORDER BY parent_id, sort, title",
-                            (course_id,))
-        edges = self.db.all('SELECT from_node,to_node,type,status FROM knowledge_relations WHERE status=?', ('confirmed',))
+        raw_nodes = self.db.all("SELECT * FROM knowledge_nodes WHERE course_id=? ORDER BY parent_id, sort, title", (course_id,))
+        cache = {}
+        nodes = [{key: row[key] for key in ('id', 'course_id', 'parent_id', 'sort', 'title', 'level', 'summary', 'status', 'visibility')}
+                 for row in raw_nodes if self._node_visible(owner_id, row, cache)]
+        visible_ids = {node['id'] for node in nodes}
+        edges = []
+        for edge in self.db.all("SELECT from_node,to_node,type,status FROM knowledge_relations WHERE status='confirmed'"):
+            if edge['from_node'] not in visible_ids and edge['to_node'] not in visible_ids:
+                continue
+            left = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (edge['from_node'],))
+            right = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (edge['to_node'],))
+            if left is None or right is None:
+                continue
+            if not self._node_visible(owner_id, left, cache) or not self._node_visible(owner_id, right, cache):
+                continue
+            edges.append(edge)
         return {'course': course, 'nodes': nodes, 'edges': edges}
 
     def node(self, owner_id, node_id):
         row = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (node_id,))
         require(row is not None, 'NODE_NOT_FOUND')
-        course = self.course(owner_id, row['course_id'])
-        require(row['visibility'] in ('public', 'personal'), 'NODE_FORBIDDEN')
-        relations = self.db.all('SELECT from_node,to_node,type,status FROM knowledge_relations WHERE from_node=? OR to_node=?', (node_id, node_id))
-        questions = self.db.all("SELECT q.id,q.type,q.current_version,v.prompt,v.topic FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE q.status='active' AND (q.visibility='public_fixed' OR (q.visibility='personal' AND q.owner_id=?)) AND q.id IN (SELECT question_id FROM question_knowledge WHERE node_id=? AND question_version=q.current_version) ORDER BY q.id",
-                                (owner_id, node_id))
-        resources = self.db.all("SELECT id,kind,source_id,document_id,anchor,permission FROM resource_links WHERE node_id=? AND (permission='public' OR (permission='private' AND owner_id=?))",
-                                (node_id, owner_id))
+        require(self._node_visible(owner_id, row), 'NODE_FORBIDDEN')
+        self.course(owner_id, row['course_id'])
+        cache = {}
+        relations = []
+        for edge in self.db.all('SELECT from_node,to_node,type,status FROM knowledge_relations WHERE (from_node=? OR to_node=?) AND status=?', (node_id, node_id, 'confirmed')):
+            left = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (edge['from_node'],))
+            right = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (edge['to_node'],))
+            if left and right and self._node_visible(owner_id, left, cache) and self._node_visible(owner_id, right, cache):
+                relations.append(edge)
+        linked = self.db.all("SELECT q.id,q.current_version,v.type,v.prompt,v.topic,v.review_status,v.license_status FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE q.status='active' AND q.id IN (SELECT question_id FROM question_knowledge WHERE node_id=? AND question_version=q.current_version) ORDER BY q.id",
+                             (node_id,))
+        questions = [{key: item[key] for key in ('id', 'type', 'current_version', 'prompt', 'topic')}
+                     for item in linked if self._question_allowed(owner_id, item)]
+        resources = []
+        for item in self.db.all("SELECT id,kind,source_id,document_id,anchor,permission FROM resource_links WHERE node_id=? ORDER BY id", (node_id,)):
+            if item['permission'] == 'public':
+                if item['source_id']:
+                    source = self.db.one('SELECT owner_id FROM content_sources WHERE id=?', (item['source_id'],))
+                    if source is not None and source['owner_id'] not in (None, owner_id):
+                        continue
+                resources.append(item)
+            elif item['permission'] == 'private' and item['owner_id'] == owner_id:
+                if item['source_id']:
+                    source = self.db.one('SELECT owner_id FROM content_sources WHERE id=?', (item['source_id'],))
+                    if source is not None and source['owner_id'] not in (None, owner_id):
+                        continue
+                resources.append(item)
         return {'node': row, 'relations': relations, 'questions': questions, 'resources': resources}
+
+    def course_questions(self, owner_id, course_id):
+        course = self.course(owner_id, course_id)
+        node_rows = self.db.all('SELECT id FROM knowledge_nodes WHERE course_id=?', (course_id,))
+        node_ids = [row['id'] for row in node_rows]
+        if not node_ids:
+            return {'course': course, 'questions': []}
+        placeholders = ','.join('?' for _ in node_ids)
+        rows = self.db.all("SELECT q.id,q.current_version,v.type,v.prompt,v.topic,v.difficulty,v.review_status,v.license_status,q.visibility,q.owner_id,"
+                           " qk.node_id FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
+                           "JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=q.current_version "
+                           "WHERE q.status='active' AND qk.node_id IN (" + placeholders + ") ORDER BY q.id", tuple(node_ids))
+        output = []
+        seen = set()
+        for row in rows:
+            if row['id'] in seen or not self._question_allowed(owner_id, row):
+                continue
+            seen.add(row['id'])
+            output.append({'id': row['id'], 'version': row['current_version'], 'type': row['type'],
+                           'prompt': row['prompt'], 'topic': row['topic'], 'difficulty': row['difficulty'],
+                           'nodeId': row['node_id']})
+        return {'course': course, 'questions': output}
+
+    def exam_questions(self, owner_id, *, subject='', qtype='', topic='', limit=60):
+        clauses = ["q.status='active'", "q.visibility='public_fixed'", "q.scene='exam408'",
+                   "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
+        params = []
+        if subject:
+            clauses.append('v.subject=?')
+            params.append(subject)
+        if qtype:
+            clauses.append('v.type=?')
+            params.append(qtype)
+        if topic:
+            clauses.append('v.topic=?')
+            params.append(topic)
+        params.append(int(max(1, min(200, limit))))
+        rows = self.db.all('SELECT q.id,q.current_version,v.type,v.subject,v.topic,v.prompt,v.difficulty FROM questions q '
+                           'JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE '
+                           + ' AND '.join(clauses) + ' ORDER BY q.id LIMIT ?', tuple(params))
+        base = ["q.status='active'", "q.visibility='public_fixed'", "q.scene='exam408'",
+                "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
+        counts = self.db.all('SELECT v.subject, v.type, COUNT(*) n FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE '
+                             + ' AND '.join(base) + ' GROUP BY v.subject, v.type')
+        return {'questions': rows, 'counts': counts}
+
+    def course_progress(self, owner_id, course_id):
+        questions = self.course_questions(owner_id, course_id)['questions']
+        by_id = {item['id']: item for item in questions}
+        attempts = []
+        if by_id:
+            placeholders = ','.join('?' for _ in by_id)
+            attempts = self.db.all("SELECT id,question_id,question_version,score,max_score,grading_status,created_at "
+                                   "FROM attempts WHERE owner_id=? AND question_id IN (" + placeholders + ") "
+                                   "ORDER BY created_at", (owner_id, *by_id.keys()))
+        latest = {}
+        for item in attempts:
+            latest[item['question_id']] = item
+        mastered = sum(1 for item in latest.values() if item.get('grading_status') == 'graded' and item.get('score') == item.get('max_score'))
+        return {'courseId': course_id, 'questionCount': len(questions), 'attempted': len(latest),
+                'mastered': mastered, 'latest': list(latest.values())}
 
     def visible_question(self, owner_id, question_id, *, include_answer=False):
         row = self.question_row(question_id)
         require(row is not None, 'QUESTION_NOT_FOUND')
-        if row['visibility'] == 'personal':
-            require(row['owner_id'] == owner_id, 'QUESTION_FORBIDDEN')
-        elif row['visibility'] != 'public_fixed':
-            raise AppError('QUESTION_FORBIDDEN')
+        require(self._question_allowed(owner_id, row), 'QUESTION_FORBIDDEN')
         payload = {key: row[key] for key in ('question_id', 'version', 'type', 'course_id', 'subject', 'topic',
                                              'prompt', 'difficulty', 'source_type', 'review_status')}
         payload['id'] = payload.pop('question_id')
@@ -342,19 +496,26 @@ class CatalogRepository:
 
     def submit_attempt(self, owner_id, value):
         question_id = identifier(value['questionId'])
-        version = int(value.get('questionVersion') or 0)
-        row = self.question_row(question_id, version or None)
+        row = self.question_row(question_id)
         require(row is not None, 'QUESTION_NOT_FOUND')
-        if row['visibility'] == 'personal':
-            require(row['owner_id'] == owner_id, 'QUESTION_FORBIDDEN')
-        elif row['visibility'] != 'public_fixed':
-            raise AppError('QUESTION_FORBIDDEN')
-        scene = value.get('scene') or 'course'
-        require(scene in ('course', 'algorithm'), 'STRICT_EXAM_NOT_ENABLED')
+        require(self._question_allowed(owner_id, row), 'QUESTION_FORBIDDEN')
+        supplied_version = value.get('questionVersion')
+        if supplied_version is not None:
+            require(type(supplied_version) is int and supplied_version == row['version'], 'STALE_QUESTION_VERSION')
+        scene = value.get('scene') or row['scene']
+        require(scene == row['scene'] and scene in ('course', 'algorithm'), 'INVALID_ATTEMPT_SCENE')
+        require(not value.get('paperId'), 'PAPER_ATTEMPT_NOT_ENABLED')
+        username = self._exam_username(owner_id)
+        if username:
+            from .exam_state import active_question_ids
+            require(question_id not in active_question_ids(self.db, username), 'EXAM_ANSWER_FORBIDDEN')
         operation = value.get('operationId')
         require(isinstance(operation, str) and 1 <= len(operation) <= 150, 'INVALID_OPERATION_ID')
-        existing = self.db.one('SELECT id FROM attempts WHERE owner_id=? AND idempotency_key=?', (owner_id, operation))
+        request_hash = digest({'questionId': question_id, 'version': row['version'], 'scene': scene,
+                               'answer': value.get('answer'), 'durationMs': value.get('durationMs')})
+        existing = self.db.one('SELECT id,request_hash FROM attempts WHERE owner_id=? AND idempotency_key=?', (owner_id, operation))
         if existing:
+            require(existing.get('request_hash') == request_hash, 'IDEMPOTENCY_CONFLICT')
             return self.get_attempt(owner_id, existing['id'])
         question = {'type': row['type'], 'prompt': row['prompt'], 'explanation': row['explanation'],
                     'answer': json.loads(row['answer_json']),
@@ -370,12 +531,12 @@ class CatalogRepository:
             score, max_score, status = None, None, 'pending'
             evidence = {'result': {'status': 'pending-review', 'method': 'not-implemented-stage01'}}
         with self.db.transaction():
-            self.db.execute('INSERT INTO attempts(id,owner_id,scene,question_id,question_version,paper_id,answer_json,score,max_score,grading_method,grading_status,duration_ms,evidence_json,idempotency_key,created_at) '
-                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                            (attempt_id, owner_id, scene, question_id, row['version'], value.get('paperId'),
+            self.db.execute('INSERT INTO attempts(id,owner_id,scene,question_id,question_version,paper_id,answer_json,score,max_score,grading_method,grading_status,duration_ms,evidence_json,idempotency_key,request_hash,created_at) '
+                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                            (attempt_id, owner_id, scene, question_id, row['version'], None,
                              dumps(value.get('answer')), score, max_score,
                              'deterministic-v1' if status == 'graded' else 'pending', status,
-                             value.get('durationMs'), dumps(evidence), operation, created))
+                             value.get('durationMs'), dumps(evidence), operation, request_hash, created))
             self.db.execute('INSERT INTO attempt_responses(attempt_id,part_id,answer_json,score,feedback) VALUES(?,?,?,?,?)',
                             (attempt_id, '', dumps(value.get('answer')), score, ''))
         return self.get_attempt(owner_id, attempt_id)

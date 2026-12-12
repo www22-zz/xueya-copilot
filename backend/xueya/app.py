@@ -43,7 +43,7 @@ def success(**value):
 def error_response(code, status=None):
     if status is None:
         forbidden = {"COURSE_FORBIDDEN", "NODE_FORBIDDEN", "QUESTION_FORBIDDEN", "ATTEMPT_FORBIDDEN",
-                     "PAPER_FORBIDDEN", "SOURCE_FORBIDDEN"}
+                     "PAPER_FORBIDDEN", "SOURCE_FORBIDDEN", "EXAM_ANSWER_FORBIDDEN"}
         status = 403 if "AUTH" in code or "ORIGIN" in code or code in forbidden else 409 if "CONFLICT" in code else 404 if "NOT_FOUND" in code else 413 if "TOO_LARGE" in code else 400
     return JSONResponse({"ok": False, "error": code}, status_code=status)
 
@@ -162,9 +162,10 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         if account is not None and account.record() and request.url.path.startswith(('/api/ai', '/api/agent', '/api/topics', '/api/questions', '/api/suggestions')):
             record = account.current(request)
             if record is not None and getattr(app.state, 'platform', None) is not None:
-                from .exam_state import active_exams
+                from .exam_state import active_exams, catalog_active_exam
+                from .account_scope import account_owner
                 account_id = record.get('learningOwner') or record.get('username')
-                if active_exams(app.state.platform.db, account_id):
+                if active_exams(app.state.platform.db, account_id) or catalog_active_exam(app.state.platform.db, account_owner(record)):
                     return JSONResponse({'ok': False, 'error': 'EXAM_AI_FORBIDDEN'}, status_code=409)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
