@@ -441,7 +441,8 @@ class CatalogRepository:
         return {'course': course, 'questions': output}
 
     def exam_questions(self, owner_id, *, subject='', qtype='', topic='', limit=60):
-        clauses = ["q.status='active'", "q.visibility='public_fixed'", "q.scene='exam408'",
+        clauses = ["q.status='active'", "q.visibility='public_fixed'", "q.scene IN ('exam408','course')",
+                   "v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络')",
                    "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
         params = []
         if subject:
@@ -457,7 +458,8 @@ class CatalogRepository:
         rows = self.db.all('SELECT q.id,q.current_version,v.type,v.subject,v.topic,v.prompt,v.difficulty FROM questions q '
                            'JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE '
                            + ' AND '.join(clauses) + ' ORDER BY q.id LIMIT ?', tuple(params))
-        base = ["q.status='active'", "q.visibility='public_fixed'", "q.scene='exam408'",
+        base = ["q.status='active'", "q.visibility='public_fixed'", "q.scene IN ('exam408','course')",
+                "v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络')",
                 "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
         counts = self.db.all('SELECT v.subject, v.type, COUNT(*) n FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE '
                              + ' AND '.join(base) + ' GROUP BY v.subject, v.type')

@@ -86,7 +86,7 @@ def import_course(db, payload, *, dry_run=True):
                 value = {'id': item['id'], 'type': item['type'], 'prompt': item['prompt'],
                          'options': item.get('options'), 'parts': item.get('parts'),
                          'answer': item.get('answer'), 'explanation': item.get('explanation', ''),
-                         'difficulty': item.get('difficulty', ''), 'subject': '数据结构',
+                         'difficulty': item.get('difficulty', ''), 'subject': course['name'],
                          'topic': node_ids[0], 'courseId': course['id'], 'sourceType': 'ai_original',
                          'sourceRef': dumps({'nodeIds': node_ids, 'review': item.get('review')}),
                          'visibility': 'public_fixed', 'ownerId': None, 'scene': 'course',

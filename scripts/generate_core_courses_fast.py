@@ -88,6 +88,7 @@ def build_fast(chapter_id, title, node_titles):
         extras = []
         for node in todo:
             raw = gen.generate_node_questions(chapter_id, node, round_index)['questions']
+            raw = [item for item in raw if isinstance(item, dict)]
             assigned = gen.assign_ids(raw, node, counter[node['id']])
             counter[node['id']] += len(assigned)
             extras.extend(assigned)

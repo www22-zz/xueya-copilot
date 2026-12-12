@@ -172,6 +172,8 @@ def generate_node_questions(chapter_id, node, round_index=0):
 def assign_ids(questions, node, start_index):
     output = []
     for offset, item in enumerate(questions):
+        if not isinstance(item, dict):
+            continue
         item = dict(item)
         item['id'] = node['id'] + '-q' + str(start_index + offset)
         item['nodeIds'] = [node['id']]

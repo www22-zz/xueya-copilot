@@ -30,7 +30,8 @@ class CatalogExamService:
     def _pool(self):
         rows = self.db.all("SELECT q.id,v.subject,v.type,v.prompt,v.options_json,v.parts_json,v.answer_json,v.explanation,"
                            "q.current_version FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
-                           "WHERE q.status='active' AND q.visibility='public_fixed' AND q.scene='exam408' "
+                           "WHERE q.status='active' AND q.visibility='public_fixed' AND q.scene IN ('exam408','course') "
+                           "AND v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络') "
                            "AND v.review_status='approved' AND v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')")
         return rows
 

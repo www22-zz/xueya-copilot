@@ -1,0 +1,46 @@
+{
+  "collectedAt": "2026-12-13T06:55:00+08:00",
+  "courses": [
+    {
+      "id": "course-data-structures",
+      "chapters": 10,
+      "nodes": 60,
+      "questions": 180
+    },
+    {
+      "id": "course-computer-organization",
+      "chapters": 7,
+      "nodes": 42,
+      "questions": 126
+    },
+    {
+      "id": "course-operating-system",
+      "chapters": 6,
+      "nodes": 36,
+      "questions": 108
+    },
+    {
+      "id": "course-computer-network",
+      "chapters": 4,
+      "nodes": 24,
+      "questions": 72
+    }
+  ],
+  "totals": {
+    "courses": 4,
+    "nodes": 162,
+    "questions": 486
+  },
+  "exam408": {
+    "exam_scene_original": 329,
+    "course_scene_reused": 486,
+    "reusable_pool": 815,
+    "index_rows": 846,
+    "standard_blueprint": "47 questions / 150 points / 180 minutes"
+  },
+  "notes": [
+    "Only independently-solve-approved original questions are counted.",
+    "Course/408 reuse is explicitly allowed and stays separated in attempt statistics.",
+    "Old 750 legacy questions and past-paper/index text are not counted in the 815."
+  ]
+}
