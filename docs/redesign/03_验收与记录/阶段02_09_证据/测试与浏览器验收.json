@@ -1,5 +1,5 @@
 {
-  "collectedAt": "2026-12-13T04:40:00+08:00",
+  "collectedAt": "2026-12-13T07:12:00+08:00",
   "environment": "isolated data dir .tmp/delivery/db, test account, no production data",
   "frontend": {
     "command": "bundled-node scripts/test.js --frontend",
@@ -65,5 +65,13 @@
     "failures": 0,
     "durationSeconds": 561.15,
     "log": "test-results/phase09/full-pytest-round4.log"
+  },
+  "fullPythonFinal": {
+    "command": "python -m pytest -q",
+    "passed": 1191,
+    "skipped": 6,
+    "failures": 0,
+    "durationSeconds": 559.65,
+    "log": "test-results/phase09/full-pytest-final.log"
   }
 }
