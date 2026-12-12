@@ -1,0 +1,20 @@
+{
+  "collectedAt": "2026-12-13T05:40:00+08:00",
+  "status": "in progress; data-structures complete; computer-organization 4/10 chapters complete; operating-system and computer-network queued",
+  "generator": "scripts/generate_core_courses.py (per-node, cache/resume) then scripts/generate_core_courses_fast.py (two grouped question calls/chapter + independent solve)",
+  "files": {
+    "dataStructures": "backend/xueya/data/redesign/courses/data-structures.json",
+    "computerOrganization": "backend/xueya/data/redesign/courses/computer-organization.json"
+  },
+  "computerOrganization": {
+    "chapters": 4,
+    "nodes": 24,
+    "approvedQuestions": 72,
+    "coverage": "each completed leaf 3 approved questions"
+  },
+  "notes": [
+    "Non-DS IDs initially failed validation because the validator was DS-specific; fixed to [a-z]{2,3} and re-ran caches.",
+    "Provider HTTP 500/hangs forced bounded retries and checkpoint/resume; generation continues in background.",
+    "Courses are not imported/published until chapter coverage is complete; partial files are work-in-progress, not empty shells in UI."
+  ]
+}
