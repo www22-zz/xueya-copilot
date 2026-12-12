@@ -102,7 +102,7 @@ def generate_chapter_nodes(chapter_id, title, node_titles):
         try:
             value = parse_json(call('ds:' + chapter_id + ':nodes:a' + str(attempt), [
                 {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-                model=DEFAULT_MODEL, max_tokens=10192, thinking={'type': 'disabled'})['content'])
+                model=DEFAULT_MODEL, max_tokens=10192, thinking={'type': 'disabled'}, timeout=120)['content'])
             value = normalise_nodes(value, chapter_id, node_titles)
         except Exception:
             continue
@@ -157,7 +157,7 @@ def generate_node_questions(chapter_id, node, round_index=0):
         try:
             record = call('ds:' + chapter_id + ':' + node['id'] + ':q' + str(round_index) + ':a' + str(attempt), [
                 {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-                model=DEFAULT_MODEL, max_tokens=8192, temperature=0.1, thinking={'type': 'disabled'})
+                model=DEFAULT_MODEL, max_tokens=8192, temperature=0.1, thinking={'type': 'disabled'}, timeout=60)
             value = parse_json(record['content'])
         except Exception:
             continue
@@ -253,7 +253,7 @@ def verify_batch(chapter_id, questions, tag):
     try:
         value = parse_json(call('ds:' + chapter_id + ':verify:' + tag, [
             {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-            model=STRONG_MODEL, max_tokens=8192, temperature=0.05, thinking={'type': 'disabled'}, timeout=120)['content'])
+            model=STRONG_MODEL, max_tokens=8192, temperature=0.05, thinking={'type': 'disabled'}, timeout=45)['content'])
     except Exception:
         return {'answers': [], 'uncertain': []}
     target.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -273,7 +273,7 @@ def verify_tie(chapter_id, questions, tag):
     try:
         value = parse_json(call('ds:' + chapter_id + ':tie:' + tag, [
             {'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-            model=DEFAULT_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'}, timeout=120)['content'])
+            model=DEFAULT_MODEL, max_tokens=8192, temperature=0, thinking={'type': 'disabled'}, timeout=45)['content'])
     except Exception:
         return {'answers': [], 'uncertain': []}
     target.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
