@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:23:04+0800",
+  "generatedAt": "2026-12-13T16:01:26+0800",
   "steps": [
     {
       "name": "register",
@@ -41,7 +41,7 @@
     {
       "name": "draft-save-status",
       "ok": true,
-      "detail": "已保存 16:22:59"
+      "detail": "已保存 16:01:20"
     },
     {
       "name": "refresh-keeps-answers",
@@ -69,7 +69,7 @@
     {
       "name": "report-route-after-submit",
       "ok": true,
-      "detail": "http://127.0.0.1:59482/#space/exam408/report/paper-584c1cda1306e5e458dc0fcb305d974fba535cd6"
+      "detail": "http://127.0.0.1:52855/#space/exam408/report/paper-ee9711d7032aae91f98bf16cf927df2fed55bdd0"
     },
     {
       "name": "report-shows-real-score",

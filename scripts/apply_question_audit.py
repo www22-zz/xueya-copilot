@@ -110,7 +110,10 @@ def main(argv=None):
                                         body[field] = current_row.get(field)
                                 body['knowledge'] = knowledge
                                 body['reviewStatus'] = 'approved'
-                                body['version'] = int(question.get('version') or (current['current_version'] + 1))
+                                target_version = int(question.get('version') or (current['current_version'] + 1))
+                                if target_version <= int(current['current_version']):
+                                    target_version = int(current['current_version']) + 1
+                                body['version'] = target_version
                                 repo.replace_question_version(body)
                                 summary['dbVersionUpdated'] += 1
                         actual = db.one('SELECT q.current_version,v.content_hash FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE q.id=?', (question['id'],))

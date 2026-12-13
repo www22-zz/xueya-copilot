@@ -1,0 +1,2448 @@
+{
+  "version": "r4-expansion-co-20261213",
+  "generatedAt": "2026-12-14T00:22:32+0800",
+  "description": "R4 408 计算机组成原理专项扩容候选第一批（40 道原创，仅列通过 qa-v2.0 审核的 approved 题）",
+  "originalityDeclaration": "全部题目由本批独立撰写，场景、数值、选项与解析均为自拟；未复制历年真题、教材原文或既有题库模板；计算题数据完整并给出可复核步骤。本文件仅含 approved 题，rejected 题的原因见 SUMMARY.json 与审核报告。",
+  "target": {
+    "batch": 40,
+    "programTotal": 120,
+    "remainingAfterBatch": 80
+  },
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-01.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-02.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-03.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-co-01.json",
+        "total": 40,
+        "approved": 37,
+        "rejected": 3,
+        "generatedAt": "2026-12-14T00:12:59+0800"
+      },
+      {
+        "report": "audit-v2-r4x-co-02.json",
+        "total": 3,
+        "approved": 2,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T00:18:25+0800"
+      },
+      {
+        "report": "audit-v2-r4x-co-03.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T00:21:15+0800"
+      }
+    ],
+    "approved": 40,
+    "rejected": 0
+  },
+  "counts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "fill": 8,
+      "multiple": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示/运算/校验": 11,
+      "存储层次/Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线/IO": 8
+    },
+    "byDifficulty": {
+      "中等": 32,
+      "较难": 8
+    }
+  },
+  "batchCounts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "fill": 8,
+      "multiple": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示与运算": 11,
+      "存储层次与 Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线与 I/O": 8
+    }
+  },
+  "coverage": {
+    "数据表示/运算/校验": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "存储层次/Cache": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "指令系统/CPU/流水线": {
+      "total": 10,
+      "types": {
+        "single": 5,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 10
+    },
+    "总线/IO": {
+      "total": 8,
+      "types": {
+        "single": 3,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 8
+    }
+  },
+  "rejectedCount": 0,
+  "rejectedDetails": "见 SUMMARY.json 的 rejected 列表与审核报告 questions[].failureReasons",
+  "evidence": {
+    "programVerified": [
+      "r4x-co-i01",
+      "r4x-co-i04",
+      "r4x-co-i09",
+      "r4x-co-i10",
+      "r4x-co-m01",
+      "r4x-co-m11"
+    ],
+    "deterministicPass": [
+      "r4x-co-i01",
+      "r4x-co-i04",
+      "r4x-co-i09",
+      "r4x-co-i10",
+      "r4x-co-m01",
+      "r4x-co-m11"
+    ],
+    "nearDuplicateThreshold": 0.55
+  },
+  "questions": [
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d01",
+      "type": "single",
+      "topic": "数据表示与运算（补码溢出判断）",
+      "difficulty": "中等",
+      "prompt": "某计算机字长为 8 位，采用补码表示带符号整数。下列四组 8 位补码数分别按模 2^8 相加，其中运算结果发生了带符号溢出的是（ ）。",
+      "options": [
+        "0x4F + 0x2E，结果为 0x7D",
+        "0x55 + 0x2A，结果为 0x7F",
+        "0x7B + 0x0D，结果为 0x88",
+        "0xD8 + 0xF0，结果为 0xC8"
+      ],
+      "answer": 2,
+      "explanation": "带符号溢出只会发生在两个同号数相加时。A 中 0x4F(+79) 与 0x2E(+46) 同为正数，和为 +125，对应 0x7D，未超出 8 位补码范围 [-128, +127]；B 中 +85 与 +42 得 +127，也未溢出；C 中 0x7B(+123) 与 0x0D(+13) 同为正数，真值和为 +136，超过 +127，按模 2^8 截断后为 0x88，其符号位为 1 表示 -120，两个正数相加却得到负数，说明发生溢出；D 中 0xD8(-40) 与 0xF0(-16) 同为负数，结果为 0xC8(-56)，未发生下溢。故选 C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "db62c90f1cc73c8ff7f145d2e9dd7568e69bdd8359818e36da692674d9d117d2",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "db62c90f1cc73c8ff7f145d2e9dd7568e69bdd8359818e36da692674d9d117d2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.241,
+        "nearest": "ai408b-co-s0297",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d02",
+      "type": "single",
+      "topic": "数据表示与运算（符号扩展与算术移位）",
+      "difficulty": "中等",
+      "prompt": "某 16 位机器数 0xD3A6 是补码表示的定点整数。先将它符号扩展为 32 位，再对该 32 位结果做算术右移 3 位，所得结果的十六进制表示是（ ）。",
+      "options": [
+        "0xFFFFFA74",
+        "0x1FFFFA74",
+        "0xFFFFFA75",
+        "0x0FFFFA74"
+      ],
+      "answer": 0,
+      "explanation": "0xD3A6 的最高位为 1，是负数，其真值 = 0xD3A6 - 0x10000 = -11354。符号扩展为 32 位后为 0xFFFFD3A6，即高 16 位全部补 1。算术右移 3 位等价于向下取整除以 8：floor(-11354 / 8) = floor(-1419.25) = -1420。把 -1420 写成 32 位补码：0x100000000 - 1420 = 0xFFFFFA74。检验：0xFFFFFA74 的十进制值为 -1420，且 -1420×8 = -11360 ≤ -11354，符合算术右移定义。若逻辑右移会得到 0x1FFFFA74；若只在高位补 0 扩展则得到 0x0FFFFA74，均错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "3417e4c34e337cd5d57656fcc214a0b607b9f28d2509ee0a47ad3b47c20a1e0a",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "3417e4c34e337cd5d57656fcc214a0b607b9f28d2509ee0a47ad3b47c20a1e0a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.13,
+        "nearest": "co-c02-n2-q3",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d03",
+      "type": "single",
+      "topic": "数据表示与运算（浮点加法与舍入）",
+      "difficulty": "较难",
+      "prompt": "某计算机采用 IEEE 754 单精度浮点格式（1 位符号位、8 位阶码、23 位尾数，阶码偏置 127，尾数隐含最高位 1）。已知 x = 0.5 和 y = 0.1 的单精度机器数分别为 0x3F000000 和 0x3DCCCCCD。按 IEEE 754 规则计算 x + y，结果按就近舍入到偶数舍入，则所得结果的机器数是（ ）。",
+      "options": [
+        "0x3F199999",
+        "0x3F19999A",
+        "0x3F19999B",
+        "0x3F199998"
+      ],
+      "answer": 1,
+      "explanation": "0x3F000000 的真值为 0.5；0x3DCCCCCD 的真值约为 0.10000000149。两者相加的真值约为 0.60000000149。规格化得 0.6 = 1.2×2^-1，阶码字段 = -1 + 127 = 126 = 01111110B，有效尾数 1.2 的小数部分 0.2×2^23 = 1677721.6，按就近舍入到偶数舍入为 1677722 = 0x19999A。因此机器数为 0 01111110 00110011001100110011010B，即 0x3F19999A。0x3F199999 是截断（向零舍入）结果，0x3F19999B 比正确值大 1 个 ULP，0x3F199998 偏差更大。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "ba5379c615a29ffa9880e674b31a292673f7f6d96af1e0de17906a02f050c280",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ba5379c615a29ffa9880e674b31a292673f7f6d96af1e0de17906a02f050c280",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.283,
+        "nearest": "ai408b-co-s0287",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d04",
+      "type": "fill",
+      "topic": "数据表示与运算（IEEE 754 解码）",
+      "difficulty": "中等",
+      "prompt": "IEEE 754 单精度浮点格式为：1 位符号位、8 位阶码（偏置 127）、23 位尾数（隐含最高位 1）。若某浮点数的机器数为 0xC3480000，则该浮点数对应的十进制真值为 ____。",
+      "answer": [
+        "-200",
+        "-200.0"
+      ],
+      "explanation": "0xC3480000 = 1100 0011 0100 1000 0000 0000 0000 0000B。符号位 S = 1；阶码字段 E = 10000110B = 134，实际阶码 e = 134 - 127 = 7；尾数字段 M = 1001000...0B，小数部分为 0x480000 / 2^23 = 0.5625，加上隐含最高位 1 后有效尾数为 1.5625。真值 = (-1)^1 × 1.5625 × 2^7 = -200。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "e7ae1ef7635e7d5560295db3c2ec8c6f535a0d4c2ee9e4ac3b9f2dd287dff25a",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "e7ae1ef7635e7d5560295db3c2ec8c6f535a0d4c2ee9e4ac3b9f2dd287dff25a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.367,
+        "nearest": "ai408-co-s002",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d05",
+      "type": "single",
+      "topic": "校验码（CRC 检错能力）",
+      "difficulty": "中等",
+      "prompt": "某 CRC 校验方案的生成多项式最高次数为 6，且该生成多项式不含 (x+1) 因子。发送方在数据后附加 FCS 后发送码字。关于该方案的检错能力，下列说法中正确的是（ ）。",
+      "options": [
+        "该方案能检测出所有奇数位错误。",
+        "该方案能纠正所有 1 位错误。",
+        "该方案附加的 FCS 为 7 位。",
+        "该方案能检测出所有长度不超过 6 位的突发错误。"
+      ],
+      "answer": 3,
+      "explanation": "生成多项式最高次数为 r 时，CRC 能检测出所有长度不超过 r 位的突发错误；本题 r = 6，因此能检测出所有长度不超过 6 位的突发错误，D 正确。生成多项式含 (x+1) 因子才能保证检测出所有奇数位错误，本题不含该因子，A 错误。CRC 只用于检测错误，不能纠正错误，B 错误。FCS 的位数等于生成多项式的最高次数 r，本题应为 6 位而非 7 位，C 错误。故选 D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-02.json",
+        "contentHash": "a47269ff71f5bb8a13bda3777358bdbe2d47a174910738b5d589d4b5f9248cb7",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "a47269ff71f5bb8a13bda3777358bdbe2d47a174910738b5d589d4b5f9248cb7",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-02.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.178,
+        "nearest": "r4s-co-s006",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d06",
+      "type": "multiple",
+      "topic": "校验码（海明码与码距）",
+      "difficulty": "中等",
+      "prompt": "关于海明码（Hamming code）与检错纠错编码，下列说法中正确的有（ ）。",
+      "options": [
+        "对 16 位数据进行单比特纠错，至少需要 5 位校验位。",
+        "一种编码的最小码距为 3 时，最多可以纠正 1 位错误。",
+        "在标准海明码中，校验位必须连续安排在数据位的最低位之后。",
+        "最小码距为 3 时，可以同时纠正 1 位错误并可靠检测 2 位错误。"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "A 正确：设校验位为 r，需要满足 2^r ≥ k + r + 1，k = 16 时取 r = 5 有 32 ≥ 22，而 r = 4 时 16 < 21，故至少 5 位。B 正确：最小码距 d 与纠错能力 t 的关系为 d ≥ 2t + 1，d = 3 时 t = 1。C 错误：标准海明码的校验位放在编号为 2 的幂次（1、2、4、8、…）的码位上，而不是连续放在最低位之后。D 错误：同时纠 1 位错并检 2 位错要求 d ≥ 1 + 2 + 1 = 4，d = 3 只能二选一（纠 1 位或检 2 位）。故选 A、B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "3a65373538a66e51c91a5df278b0a2a6e247fb89a8c02c49513ded9974bd6fde",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "3a65373538a66e51c91a5df278b0a2a6e247fb89a8c02c49513ded9974bd6fde",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.243,
+        "nearest": "r4s-co-s005",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d07",
+      "type": "single",
+      "topic": "数据表示与运算（补码定点小数范围）",
+      "difficulty": "中等",
+      "prompt": "某计算机字长为 16 位（含 1 位符号位），采用补码表示定点小数，小数点位于符号位之后。该格式能表示的十进制数值范围是（ ）。",
+      "options": [
+        "-1 ≤ x ≤ 1 - 2^-15",
+        "-1 ≤ x ≤ 1 - 2^-16",
+        "-(1 - 2^-15) ≤ x ≤ 1 - 2^-15",
+        "-1 ≤ x ≤ 1"
+      ],
+      "answer": 0,
+      "explanation": "16 位中 1 位为符号位，数值位 15 位。补码定点小数正数最大编码为 0.111…1（15 个 1），其值为 1 - 2^-15；负数最小可表示 -1，编码为 1.000…0；补码中 0 只有一种表示，正数范围为 0 ≤ x ≤ 1 - 2^-15，负数范围为 -1 ≤ x ≤ 0，合并得 -1 ≤ x ≤ 1 - 2^-15。选项 B 把数值位数误当作 16 位；C 是原码/反码的对称范围；D 忽略了 +1 在补码中无法表示。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "d2e00bff3273aab358c26db4e5dc565087df75eaa0b827d06e261d22bccd9675",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "d2e00bff3273aab358c26db4e5dc565087df75eaa0b827d06e261d22bccd9675",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.19,
+        "nearest": "ai408b-co-s0278",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d08",
+      "type": "fill",
+      "topic": "数据表示与运算（移码）",
+      "difficulty": "中等",
+      "prompt": "某计算机字长为 8 位，采用移码表示定点整数，偏置量为 128。机器数 0x9C 对应的十进制真值为 ____。",
+      "answer": [
+        "28"
+      ],
+      "explanation": "8 位移码的偏置量为 128，真值 = 移码值 - 128 = 0x9C - 128 = 156 - 128 = 28。也可利用“移码与补码只差符号位取反”：0x9C = 10011100B，符号位取反得 00011100B = 0x1C = 28，结果一致。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "90dde228d69a44ec00f20b17d94b645ff78d82469beac3d3f5a13894cc5a5ffb",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "90dde228d69a44ec00f20b17d94b645ff78d82469beac3d3f5a13894cc5a5ffb",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.208,
+        "nearest": "ai408b-co-s0278",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d09",
+      "type": "single",
+      "topic": "数据表示与运算（字节序）",
+      "difficulty": "中等",
+      "prompt": "某计算机按字节编址，采用小端（little-endian）方式存放数据。现将 32 位整数 0x12345678 存放于起始地址 0x2000 开始的连续 4 个字节中，则下列说法正确的是（ ）。",
+      "options": [
+        "地址 0x2000 单元的内容为 0x78，地址 0x2003 单元的内容为 0x12",
+        "地址 0x2000 单元的内容为 0x12，地址 0x2003 单元的内容为 0x78",
+        "地址 0x2000 单元的内容为 0x34，地址 0x2003 单元的内容为 0x56",
+        "地址 0x2000 单元的内容为 0x56，地址 0x2003 单元的内容为 0x34"
+      ],
+      "answer": 0,
+      "explanation": "小端方式把最低有效字节存放在最低地址。32 位整数 0x12345678 的 4 个字节从高到低为 0x12、0x34、0x56、0x78，因此从地址 0x2000 到 0x2003 依次存放 0x78、0x56、0x34、0x12。即 0x2000 单元为 0x78，0x2003 单元为 0x12。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "ffdcc3b1311be73b6e8916aae68293d7cd59007fde81356238aa6fe73b4ffead",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ffdcc3b1311be73b6e8916aae68293d7cd59007fde81356238aa6fe73b4ffead",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.113,
+        "nearest": "ai408b-co-s0270",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d10",
+      "type": "multiple",
+      "topic": "数据表示与运算（浮点运算性质）",
+      "difficulty": "中等",
+      "prompt": "关于浮点数加减运算及 IEEE 754 单精度格式，下列说法中正确的有（ ）。",
+      "options": [
+        "对阶时通常使小阶向大阶看齐，并将小阶数的尾数右移。",
+        "尾数右移时可能丢失有效位，因此需要按舍入规则处理。",
+        "IEEE 754 单精度浮点数的尾数字段只有 23 位，因此它最多只能精确表示 23 位二进制有效数字。",
+        "若两个浮点数的阶码相差很大，对阶后较小数的尾数可能变为 0 而被忽略。"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A 正确：对阶必须保持数值不变，小阶向大阶看齐时尾数右移、阶码增加。B 正确：右移会移出低位，需要按舍入规则处理以减小误差。C 错误：单精度浮点数的显式尾数字段为 23 位，但规格化数还隐含最高位 1，因此最多可精确表示 24 位二进制有效数字，“只能精确表示 23 位”是错误的。D 正确：阶码相差过大时，较小数对阶后尾数右移到有效位全部移出，结果近似为 0。故选 A、B、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-02.json",
+        "contentHash": "4ee3507a011d6c7248434bbfdc4d4e391ed585357e1555f3d4c03744cf96fcdd",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "4ee3507a011d6c7248434bbfdc4d4e391ed585357e1555f3d4c03744cf96fcdd",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-02.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.325,
+        "nearest": "co-c02-n4-q4",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-d11",
+      "type": "short",
+      "topic": "数据表示与校验（浮点格式、补码与校验码原理）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "请回答下列数据表示与校验相关的问题：\n\n(1) 简述 IEEE 754 单精度浮点格式的字段组成，并说明规格化数、非规格化数以及阶码全 1 时分别表示什么。\n\n(2) 以 8 位为例，说明补码、反码、移码三者之间的关系，并说明为什么补码中的 0 只有一种表示。\n\n(3) 比较奇偶校验、海明码和 CRC 三种校验方式在检错与纠错能力上的主要区别。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) IEEE 754 单精度字段组成与各类数的含义",
+          "points": 4,
+          "reference": "单精度共 32 位：1 位符号位 S、8 位阶码 E（偏置值 127）、23 位尾数 M。规格化数（E 既非全 0 也非全 1）的尾数隐含最高位 1，真值为 (-1)^S × 1.M × 2^(E-127)；非规格化数（E = 0 且 M ≠ 0）的尾数不隐含 1，真值为 (-1)^S × 0.M × 2^-126；阶码全 1（E = 255）时，M = 0 表示 ±∞，M ≠ 0 表示 NaN；E = 0 且 M = 0 表示 ±0。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 补码、反码、移码的关系及补码 0 的唯一性",
+          "points": 3,
+          "reference": "正数的补码、反码与原码相同；负数的反码为原码符号位不变、数值位按位取反，补码为反码末位加 1；移码为补码的符号位取反（常用于浮点数的阶码）。8 位补码中 0 的编码只有 00000000，编码 10000000 被用来表示 -128，因此 0 只有唯一表示；原码和反码则存在 +0（00000000）与 -0（10000000）两种表示。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 奇偶校验、海明码与 CRC 的能力比较",
+          "points": 3,
+          "reference": "奇偶校验只增加 1 位校验位，能检测奇数个位错误（偶校验）或偶数个位错误（奇校验），不能定位错误也不能纠错；海明码按 2^r ≥ k + r + 1 设置 r 位校验位，最小码距为 3，可以定位并纠正 1 位错误；CRC 用生成多项式对数据做模 2 除法产生 FCS，能检测突发错误（长度不超过生成多项式最高次数时必能检出），一般只用于检错而不纠错。"
+        }
+      ],
+      "answer": "（1）单精度为 1 位符号 + 8 位阶码（偏置 127）+ 23 位尾数；规格化数隐含最高位 1，非规格化数（E=0 且 M≠0）不隐含 1，E=255 且 M=0 表示 ±∞、M≠0 表示 NaN，E=0 且 M=0 表示 ±0；（2）负数反码为原码数值位取反，补码为反码加 1，移码为补码符号位取反；补码中 10000000 用于表示 -128，故 0 只有 00000000 一种表示；（3）奇偶校验只能检错不能纠错，海明码可定位并纠正 1 位错误，CRC 主要检测突发错误。",
+      "explanation": "本题从浮点格式、整数编码关系和校验码能力三个角度考查数据表示与校验的基本概念。(1) 关键是区分规格化数与非规格化数的隐含位规则，以及阶码全 0、全 1 的特殊含义；(2) 关键是掌握反码、补码、移码的转换关系和补码 0 唯一表示的原因（10000000 被用作 -128）；(3) 关键是区分检错与纠错能力：奇偶校验最简单且不能纠错，海明码可纠 1 位错，CRC 擅长检出突发错误。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-03.json",
+        "contentHash": "5a3971a0314b3609c6cc676c6fd54296dcff5c8d8f7a6347ac3bdb1e99f23a6f",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5a3971a0314b3609c6cc676c6fd54296dcff5c8d8f7a6347ac3bdb1e99f23a6f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-03.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.123,
+        "nearest": "r4s-co-s016",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m01",
+      "type": "single",
+      "topic": "存储系统（直接映射 Cache 地址划分）",
+      "difficulty": "中等",
+      "prompt": "某计算机主存地址为 32 位，按字节编址。Cache 采用直接映射方式，数据区容量为 16 KB，块大小为 32 B，采用写回策略，每行另设 1 位有效位和 1 位脏位。则主存地址中标记（tag）字段的位数、以及 Cache 标记阵列（含有效位、脏位和标记位）的总容量分别为（ ）。",
+      "options": [
+        "17 位、1280 B",
+        "18 位、1152 B",
+        "18 位、1280 B",
+        "18 位、1344 B"
+      ],
+      "answer": 2,
+      "explanation": "Cache 行数 = 16 KB / 32 B = 512 行。块内地址位数 = log2(32) = 5 位；行号（索引）位数 = log2(512) = 9 位；标记位数 = 32 - 5 - 9 = 18 位。每行标记阵列需 18 位标记 + 1 位有效位 + 1 位脏位 = 20 位，512 行共 512×20 = 10240 位 = 1280 B。故选 C。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 16384,
+              "block_bytes": 32
+            },
+            "expect": {
+              "lines": 512,
+              "blockOffsetBits": 5,
+              "lineBits": 9,
+              "tagBits": 18,
+              "tagArrayBits": 10240,
+              "tagArrayBytes": 1280
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "fcfd7dd1e7bf994e0e86227d9a5dba3beafc34d6c3621c36da2d818e6bb2de95",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "fcfd7dd1e7bf994e0e86227d9a5dba3beafc34d6c3621c36da2d818e6bb2de95",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.404,
+        "nearest": "co-c07-n5-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m02",
+      "type": "single",
+      "topic": "存储系统（组相联 Cache 字段划分）",
+      "difficulty": "中等",
+      "prompt": "某计算机主存地址为 32 位，按字节编址。Cache 数据区容量为 32 KB，采用 4 路组相联映射，块大小为 64 B。Cache 查找时，一个组内的各有效行需要并行比较标记（tag）。则该 Cache 每组的标记比较器个数、以及全部行的标记位总位数分别为（ ）。",
+      "options": [
+        "4 个、4864 位",
+        "4 个、9728 位",
+        "8 个、9728 位",
+        "1 个、9728 位"
+      ],
+      "answer": 1,
+      "explanation": "Cache 行数 = 32 KB / 64 B = 512 行；4 路组相联时每组 4 行，查找时组内 4 个标记并行比较，故需要 4 个标记比较器。块内地址位数 = log2(64) = 6 位；组数 = 512 / 4 = 128，组号位数 = log2(128) = 7 位；标记位数 = 32 - 6 - 7 = 19 位。全部 512 行的标记位总位数 = 512×19 = 9728 位。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "46bcc98ef39046b38cac225ebb6e79232d05fa158a573dd315320b882e1f3807",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "46bcc98ef39046b38cac225ebb6e79232d05fa158a573dd315320b882e1f3807",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.368,
+        "nearest": "ai408-co-s029",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m03",
+      "type": "single",
+      "topic": "存储系统（LRU 替换算法）",
+      "difficulty": "中等",
+      "prompt": "某 Cache 采用全相联映射，共 3 个块，采用 LRU 替换算法。主存块访问序列为 2、3、4、2、5、3、2、6、4、2、3、5。假设初始 Cache 为空，则整个访问过程中 Cache 命中次数为（ ）。",
+      "options": [
+        "2 次",
+        "3 次",
+        "4 次",
+        "5 次"
+      ],
+      "answer": 1,
+      "explanation": "模拟 LRU（括号内按最近到最久排列）：访问 2 缺失[2]；3 缺失[2,3]；4 缺失[2,3,4]；2 命中[3,4,2]；5 缺失，淘汰 3，得[4,2,5]；3 缺失，淘汰 4，得[2,5,3]；2 命中[5,3,2]；6 缺失，淘汰 5，得[3,2,6]；4 缺失，淘汰 3，得[2,6,4]；2 命中[6,4,2]；3 缺失，淘汰 6，得[4,2,3]；5 缺失，淘汰 4，得[2,3,5]。命中发生在第 4、7、10 次访问，共 3 次。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "aa4abc39314f2fc9929178ab843f911d53a8b507889f5eea471fb57a8266ddf0",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "aa4abc39314f2fc9929178ab843f911d53a8b507889f5eea471fb57a8266ddf0",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.326,
+        "nearest": "ai408b-co-s0274",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m04",
+      "type": "single",
+      "topic": "存储系统（多级 Cache 平均访存时间）",
+      "difficulty": "较难",
+      "prompt": "某计算机采用两级 Cache。L1 Cache 的命中时间为 1 ns，缺失率为 5%；L2 Cache 的命中时间为 6 ns，其本地缺失率为 25%；主存访问时间（含全部开销）为 80 ns。假设 L1 缺失时先访问 L2，L2 缺失时再访问主存。则该系统的平均访存时间 AMAT 约为（ ）。",
+      "options": [
+        "2.15 ns",
+        "2.3 ns",
+        "2.05 ns",
+        "3.05 ns"
+      ],
+      "answer": 1,
+      "explanation": "先求 L2 的平均访问时间：L2 命中时间 6 ns + 本地缺失率 25% × 主存访问时间 80 ns = 6 + 20 = 26 ns。再求 L1 的 AMAT：1 ns + L1 缺失率 5% × 26 ns = 1 + 1.3 = 2.3 ns。注意 25% 是 L2 的本地缺失率（相对到达 L2 的访问），不能与 L1 缺失率直接相乘后再加主存时间。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "8200aee13ac359e92a9240c2d75d5ce7f5a9d84cf3a6159058ade868a45b3ac7",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "8200aee13ac359e92a9240c2d75d5ce7f5a9d84cf3a6159058ade868a45b3ac7",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.29,
+        "nearest": "co-c07-n2-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m05",
+      "type": "single",
+      "topic": "存储系统（Cache 缺失类型）",
+      "difficulty": "中等",
+      "prompt": "某程序定义两个长度为 8192 的 char 型数组 A 和 B，B 紧接在 A 之后存放，即 B 的起始地址等于 A 的起始地址加 8192 B。系统采用直接映射 Cache，数据区容量为 8 KB，块大小为 32 B，A、B 的起始地址均按块边界对齐，且首次访问前 Cache 为空。程序执行 for (i = 0; i < 8192; i++) sum += A[i] + B[i];，在稳定循环访问阶段，A[i] 与 B[i] 的交替访问每次都会发生（ ）。",
+      "options": [
+        "强制缺失（compulsory miss）",
+        "容量缺失（capacity miss）",
+        "冲突缺失（conflict miss）",
+        "不会发生缺失，A[i] 与 B[i] 都能命中"
+      ],
+      "answer": 2,
+      "explanation": "Cache 共 8 KB / 32 B = 256 行，行号由地址中与 Cache 容量对应的位段决定。A 与 B 的同一相对位置相差 8192 B，恰好等于 Cache 数据区容量，因此 A[i] 与 B[i] 映射到同一个 Cache 行，而它们的标记不同。交替访问时后一次访问会把前一次的块替换出去，下一次再访问时又缺失；这不是首次访问必然产生的强制缺失，也不是 Cache 容量不足导致整块数据放不下所有工作集造成的容量缺失，而是多个块竞争同一个行引起的冲突缺失。故选 C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "610e2b8c3d6bd588ac33ec4771b565f41a00f1a5169b81ddb5a3a1e6ac3f6ca9",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "610e2b8c3d6bd588ac33ec4771b565f41a00f1a5169b81ddb5a3a1e6ac3f6ca9",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.127,
+        "nearest": "co-c07-n5-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m06",
+      "type": "single",
+      "topic": "存储系统（主存芯片扩展）",
+      "difficulty": "中等",
+      "prompt": "某计算机主存容量为 1 M×16 位，现用 256 K×8 位的 DRAM 芯片构成该主存（1 M = 2^20）。若采用字扩展与位扩展相结合的方式，则至少需要该种芯片（ ）。",
+      "options": [
+        "8 片",
+        "4 片",
+        "16 片",
+        "32 片"
+      ],
+      "answer": 0,
+      "explanation": "先做位扩展：目标字长 16 位，每片数据线 8 位，需要 16 / 8 = 2 片并联构成一组 256 K×16 位的存储模块。再做字扩展：目标单元数 1 M，每组 256 K = 2^18 个单元，需要 1 M / 256 K = 2^20 / 2^18 = 4 组。因此共需 4×2 = 8 片。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "12577b26ab09e69dc578a05fbddaf2abaf0a325ebe2c637e079fd7f50ad00b12",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "12577b26ab09e69dc578a05fbddaf2abaf0a325ebe2c637e079fd7f50ad00b12",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.128,
+        "nearest": "co-c03-n3-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m07",
+      "type": "multiple",
+      "topic": "存储系统（DRAM 刷新与地址复用）",
+      "difficulty": "中等",
+      "prompt": "关于 DRAM 的刷新与组织方式，下列说法中正确的有（ ）。",
+      "options": [
+        "DRAM 依靠电容存储信息，需要周期性刷新才能保持数据。",
+        "集中刷新方式在刷新期间存在死区，此时 CPU 不能访问存储器。",
+        "DRAM 的刷新操作由 CPU 逐行执行专门的刷新指令完成。",
+        "DRAM 采用行地址与列地址分时复用，可减少芯片的地址引脚数。"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A 正确：DRAM 的存储单元是电容，电荷会泄漏，必须周期性刷新。B 正确：集中刷新把所有刷新集中在一段时间内完成，刷新期间不能进行正常的读/写操作，形成死区。C 错误：DRAM 刷新由存储器内部的刷新逻辑自动完成，不需要 CPU 执行逐行刷新指令。D 正确：行地址与列地址分两次通过同一组地址引脚送入，可减少引脚数。故选 A、B、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "94e9e0412b4aa2915a4ea5bdc56e9d3f02a5d1fa577991c61441743b55c5a49f",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "94e9e0412b4aa2915a4ea5bdc56e9d3f02a5d1fa577991c61441743b55c5a49f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.52,
+        "nearest": "co-c03-n2-q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m08",
+      "type": "multiple",
+      "topic": "存储系统（虚拟存储器与 TLB）",
+      "difficulty": "中等",
+      "prompt": "关于页式虚拟存储管理中的 TLB（快表）与页表，下列说法中正确的有（ ）。",
+      "options": [
+        "TLB 未命中一定意味着发生了缺页。",
+        "TLB 命中时通常无需再访问内存中的页表即可得到页框号。",
+        "页表项中通常包含有效位、修改位、访问位和保护信息。",
+        "缺页时由操作系统将所缺页面从外存调入主存。"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 错误：TLB 只是页表项的高速缓存，TLB 未命中时页表项仍可能在主存中，此时只需访问页表即可，不一定缺页。B 正确：TLB 命中直接给出页框号，省去一次访存。C 正确：页表项一般包含有效位、修改位（脏位）、访问位和保护位等控制信息。D 正确：缺页异常由操作系统处理，将所缺页面从外存换入主存并更新页表。故选 B、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "003cc02cd2ca4a8b56223eafb66e027625fb577780efc2761f91dd25d507572f",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "003cc02cd2ca4a8b56223eafb66e027625fb577780efc2761f91dd25d507572f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.422,
+        "nearest": "r4s-co-s028",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m09",
+      "type": "fill",
+      "topic": "存储系统（页式虚拟存储地址划分）",
+      "difficulty": "中等",
+      "prompt": "某页式虚拟存储系统的页面大小为 16 KB。若虚拟地址为 32 位，则虚拟地址中页内偏移（页内地址）字段的位数为 ____。",
+      "answer": [
+        "14"
+      ],
+      "explanation": "页面大小为 16 KB = 2^14 B，页内偏移需要覆盖一个页面内的全部字节，故页内偏移位数 = log2(2^14) = 14 位。虚拟地址中其余 32 - 14 = 18 位用于页号。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "ca2275035a8f16d2d712b7a9e3bb836fb6848f26088d5112b2356a473522f5eb",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ca2275035a8f16d2d712b7a9e3bb836fb6848f26088d5112b2356a473522f5eb",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.306,
+        "nearest": "co-c03-n6-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m10",
+      "type": "fill",
+      "topic": "存储系统（DRAM 地址复用）",
+      "difficulty": "较难",
+      "prompt": "某 DRAM 芯片的容量为 1 G×4 位（1 G = 2^30），采用行地址与列地址分时复用的方式输入地址。则该芯片的地址引脚至少需要 ____ 根。",
+      "answer": [
+        "15"
+      ],
+      "explanation": "芯片有 2^30 个存储单元，行地址与列地址复用同一组引脚，因此行、列地址各需 log2(2^30) / 2 = 15 位。即芯片内部按 2^15 行 × 2^15 列组织，分两次送入行地址和列地址，地址引脚至少 15 根。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "ea408ea870e6d551fe8e0a08ef69c781c8f0de5d48b73b90556d84f7ef7ec8f1",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ea408ea870e6d551fe8e0a08ef69c781c8f0de5d48b73b90556d84f7ef7ec8f1",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.369,
+        "nearest": "ai408b-co-s0283",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-m11",
+      "type": "short",
+      "topic": "存储系统（直接映射 Cache 综合计算）",
+      "difficulty": "较难",
+      "points": 13,
+      "prompt": "某计算机主存按字节编址，地址为 32 位。Cache 采用直接映射方式，数据区容量为 32 KB，块大小为 32 B，采用写回（write-back）写策略和写分配方式。Cache 每行除数据外还设置 1 位有效位和 1 位脏位。主存与 Cache 之间的数据总线宽度为 64 位，总线时钟频率为 100 MHz；一次块传输包含 1 个地址周期和 4 个数据周期（共传输 32 B），若缺失块为脏块，替换时还需用同样的 5 个总线周期将其写回主存。Cache 命中时间为 2 ns，缺失率为 4%；每次缺失时访问主存的开销为 40 ns（不含块传输时间），缺失块中有 30% 为脏块。请回答下列问题：\n\n(1) 主存地址中标记（tag）、行号、块内地址各占多少位？Cache 共有多少行？\n\n(2) Cache 标记阵列（含有效位、脏位和标记位）的总容量为多少字节？\n\n(3) 若程序运行中发生 200 次 Cache 缺失，其中 40 次需要写回脏块，则完成这些缺失块的传输（含脏块写回）共需多少时钟周期和多少微秒？\n\n(4) 求该 Cache 的平均访存时间 AMAT（单位：ns）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 求标记、行号、块内地址位数及 Cache 行数",
+          "points": 3,
+          "reference": "Cache 行数 = 32 KB / 32 B = 1024 行。块内地址位数 = log2(32) = 5 位；行号位数 = log2(1024) = 10 位；标记位数 = 32 - 10 - 5 = 17 位。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 求标记阵列（含有效位、脏位、标记位）总容量",
+          "points": 3,
+          "reference": "每行标记阵列 = 17 位标记 + 1 位有效位 + 1 位脏位 = 19 位；总容量 = 1024 × 19 = 19456 位 = 2432 B。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 求 200 次缺失（其中 40 次脏块写回）的总线传输周期数与微秒数",
+          "points": 3,
+          "reference": "每次缺失的块传输为 1 个地址周期 + 4 个数据周期 = 5 个时钟周期；40 次脏块写回各需额外 5 个周期。总周期数 = (200 + 40) × 5 = 1200 个周期。总线周期 = 1 / 100 MHz = 10 ns，故总时间 = 1200 × 10 ns = 12000 ns = 12 μs。"
+        },
+        {
+          "id": "p4",
+          "label": "(4) 求平均访存时间 AMAT",
+          "points": 4,
+          "reference": "每次缺失的平均代价 = 访问主存 40 ns + 块传输 5×10 ns = 50 ns + 脏块写回附加 30%×50 ns = 15 ns，合计 105 ns。AMAT = 命中时间 + 缺失率 × 缺失代价 = 2 ns + 4% × 105 ns = 2 + 4.2 = 6.2 ns。"
+        }
+      ],
+      "answer": "（1）标记 17 位、行号 10 位、块内地址 5 位，共 1024 行；（2）标记阵列总容量 2432 B；（3）共 1200 个时钟周期，即 12 μs；（4）AMAT = 2 + 4%×(40+50+0.3×50) = 6.2 ns。",
+      "explanation": "本题把 Cache 地址划分、标记阵列容量、块传输总线时间与平均访存时间串在一起，各小问依次依赖：先由容量与块大小求行数、位段，再按每行附加位求标记阵列，然后按缺失/脏块次数计算总线周期，最后把主存访问开销、块传输和脏块写回合并为缺失代价求 AMAT。注意 (3) 中 200 次缺失对应 200 次块填充，40 次脏块替换额外增加 40 次写回，共 240 次 5 周期传输；(4) 中 30% 脏块比例作用于块传输时间，不含主存 40 ns 的访问开销。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 32768,
+              "block_bytes": 32
+            },
+            "expect": {
+              "lines": 1024,
+              "blockOffsetBits": 5,
+              "lineBits": 10,
+              "tagBits": 17,
+              "tagArrayBits": 19456,
+              "tagArrayBytes": 2432
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "bus_block_time",
+            "params": {
+              "misses": 200,
+              "dirty_misses": 40,
+              "data_cycles": 4,
+              "overhead_cycles": 1,
+              "clock_mhz": 100
+            },
+            "expect": {
+              "cycles": 1200,
+              "ns": 12000,
+              "ms": 0.012,
+              "fillCycles": 1000
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "35d5c0ed763aaf545b947889704e09dfc6fb792318750f3bc2cb52afc3ce8838",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "35d5c0ed763aaf545b947889704e09dfc6fb792318750f3bc2cb52afc3ce8838",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.349,
+        "nearest": "r4-408-c2-43a",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i01",
+      "type": "single",
+      "topic": "指令系统（指令编码）",
+      "difficulty": "中等",
+      "prompt": "某处理器采用 32 位定长指令，按字节编址，指令字段划分为：opcode 占 bit31～bit26（6 位），rs 占 bit25～bit21（5 位），rt 占 bit20～bit16（5 位），rd 占 bit15～bit11（5 位），imm 占 bit10～bit0（11 位）。若某指令的 opcode = 0x15、rs = 11、rt = 6、rd = 3、imm = 0x0A7，则该指令的 32 位机器码（十六进制）是（ ）。",
+      "options": [
+        "0x556608A7",
+        "0x55661867",
+        "0x556618A7",
+        "0x556609A7"
+      ],
+      "answer": 2,
+      "explanation": "按字段位置拼接：opcode 0x15 左移 26 位得 0x54000000；rs = 11 左移 21 位得 0x01600000；rt = 6 左移 16 位得 0x00060000；rd = 3 左移 11 位得 0x00001800；imm = 0x0A7 占低 11 位为 0x000000A7。逐项相加：0x54000000 + 0x01600000 + 0x00060000 + 0x00001800 + 0xA7 = 0x556618A7。故选 C。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 21,
+              "rs": 11,
+              "rt": 6,
+              "rd": 3,
+              "imm": 167
+            },
+            "expect": {
+              "value": 1432754343,
+              "hex": "0x556618A7"
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "27db18d18b3038a5b320aeb0fefbfb98f72261ffe1066ddd88af427422981a6b",
+        "auditedAt": "2026-12-14T00:22:31+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "27db18d18b3038a5b320aeb0fefbfb98f72261ffe1066ddd88af427422981a6b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.275,
+        "nearest": "r4s-co-s025",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i02",
+      "type": "single",
+      "topic": "指令系统（扩展操作码）",
+      "difficulty": "较难",
+      "prompt": "某计算机指令字长为 16 位，采用扩展操作码方式。三地址指令格式为：4 位基本操作码 + 3 个 4 位地址码。现规定基本操作码 0000～0111（共 8 个编码）用于三地址指令；剩余基本操作码 1000～1111 可用于扩展二地址指令：把原来 3 个地址码中最左边 4 位改作扩展操作码，其余 8 位作为 2 个 4 位地址码。按此方案，二地址指令最多可以设计（ ）。",
+      "options": [
+        "128 条",
+        "112 条",
+        "120 条",
+        "136 条"
+      ],
+      "answer": 0,
+      "explanation": "三地址指令已占用 8 个基本操作码，剩余 16 - 8 = 8 个基本操作码。每个剩余基本操作码可配合 4 位扩展操作码，共有 2^4 = 16 种组合，因此二地址指令最多为 8×16 = 128 条。112、120、136 均不是按“剩余基本操作码数×扩展字段编码数”计算的结果。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "883791e1e9643343e4aa60be87633c0f5d261197a6506d8f77b2bce2df174d0c",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "883791e1e9643343e4aa60be87633c0f5d261197a6506d8f77b2bce2df174d0c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.16,
+        "nearest": "ai408b-co-s0289",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i03",
+      "type": "single",
+      "topic": "指令系统（寻址方式与有效地址）",
+      "difficulty": "中等",
+      "prompt": "某计算机按字节编址，采用基址加变址寻址方式：EA = (基址寄存器) + (变址寄存器) + 符号扩展后的形式地址。已知基址寄存器内容为 0x2000，变址寄存器内容为 0x0F00，指令中的形式地址字段为 8 位补码 0xE0。则该指令的有效地址 EA 是（ ）。",
+      "options": [
+        "0x2FE0",
+        "0x2EE0",
+        "0x2EC0",
+        "0x2E20"
+      ],
+      "answer": 1,
+      "explanation": "8 位补码 0xE0 = 1110 0000B，符号位为 1，其真值为 0xE0 - 0x100 = -32 = -0x20。因此 EA = 0x2000 + 0x0F00 + (-0x20) = 0x2F00 - 0x20 = 0x2EE0。若错误地把 0xE0 当作无符号数 +224 处理，会得到 0x2FE0；若位移量误算为 -64 则得到 0x2EC0。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "9af0d6cd07216599488b618706592792b89aea3177bbeca209057510d431171c",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "9af0d6cd07216599488b618706592792b89aea3177bbeca209057510d431171c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.292,
+        "nearest": "co-c04-n2-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i04",
+      "type": "single",
+      "topic": "CPU（流水线周期数与停顿）",
+      "difficulty": "中等",
+      "prompt": "某处理器采用 5 段流水线（IF、ID、EX、MEM、WB），每段执行时间均为 1 个时钟周期。某段程序共 50 条指令，其中 9 处存在 load-use 数据相关，每处必须插入 1 个停顿周期；其余数据相关均可通过转发解决，且不存在结构冒险和控制冒险。则执行完该段程序共需（ ）。",
+      "options": [
+        "54 个时钟周期",
+        "59 个时钟周期",
+        "68 个时钟周期",
+        "63 个时钟周期"
+      ],
+      "answer": 3,
+      "explanation": "理想流水线执行 n 条指令需 k + (n - 1) 个周期，k = 5、n = 50 时为 5 + 49 = 54 个周期。9 处 load-use 相关各插入 1 个停顿周期，共增加 9 个周期，因此总计 54 + 9 = 63 个周期。故选 D。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 50,
+              "stalls": 9,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 63
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "782c76d2a367c3136d43404fdc2ff714f2c89c7a367e1837326da662952543f4",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "782c76d2a367c3136d43404fdc2ff714f2c89c7a367e1837326da662952543f4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.208,
+        "nearest": "co-c05-n5-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i05",
+      "type": "single",
+      "topic": "CPU（性能与加速比）",
+      "difficulty": "中等",
+      "prompt": "某处理器原主频为 2.5 GHz，执行某程序时平均 CPI 为 1.8，程序共 7.5×10^8 条指令。优化后主频提高到 3.0 GHz，平均 CPI 降为 1.5，指令数不变。优化后程序执行速度约是原来的（ ）。",
+      "options": [
+        "1.20 倍",
+        "1.30 倍",
+        "1.44 倍",
+        "1.56 倍"
+      ],
+      "answer": 2,
+      "explanation": "执行时间 T = 指令数 × CPI / 主频。优化前 T1 = 7.5×10^8 × 1.8 / (2.5×10^9) = 0.54 s；优化后 T2 = 7.5×10^8 × 1.5 / (3.0×10^9) = 0.375 s。加速比 = T1 / T2 = 0.54 / 0.375 = 1.44，即优化后速度约为原来的 1.44 倍。故选 C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "9049fe6634911b290bfcd9766841f5043ff0665e65741faa7b3005233f991889",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "9049fe6634911b290bfcd9766841f5043ff0665e65741faa7b3005233f991889",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.349,
+        "nearest": "ai408b-co-s0307",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i06",
+      "type": "multiple",
+      "topic": "CPU（流水线冒险与处理）",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的冒险及其处理方法，下列说法中正确的有（ ）。",
+      "options": [
+        "结构冒险由硬件资源冲突引起，可通过增加功能部件或分离指令 Cache 与数据 Cache 缓解。",
+        "写后读（RAW）数据冒险可通过转发（旁路）或插入停顿来解决。",
+        "控制冒险只会由无条件转移指令引起。",
+        "分支预测错误时通常需要冲刷流水线中已取入的错误路径指令并重新取指。"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A 正确：结构冒险源于同一部件在同一周期被多条指令争用，增加部件或分离指令/数据 Cache 可缓解。B 正确：RAW 是最常见的数据冒险，转发可把结果直接送到需要它的段，无法转发时插入停顿。C 错误：条件转移、无条件转移、中断/异常以及子程序调用等都可能改变 PC，从而引起控制冒险。D 正确：分支预测失败后必须清除错误路径上的指令并重新取指。故选 A、B、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "e8669057af89ca22a95fb979d9d2a33856640e9f1226baa3573dad748d6f9415",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "e8669057af89ca22a95fb979d9d2a33856640e9f1226baa3573dad748d6f9415",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.364,
+        "nearest": "co-c05-n5-q3",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i07",
+      "type": "multiple",
+      "topic": "CPU（微程序控制器与硬布线控制器）",
+      "difficulty": "中等",
+      "prompt": "关于微程序控制器与硬布线控制器，下列说法中正确的有（ ）。",
+      "options": [
+        "在微程序控制器中，微指令存放在控制存储器中，一段微程序由若干条微指令组成。",
+        "一条机器指令只对应一条微指令，二者一一对应。",
+        "与微程序控制器相比，硬布线控制器通常速度更快，但修改指令功能更困难。",
+        "微程序控制器通过修改微程序即可改变指令功能，因此灵活性较好。"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：微程序控制器把控制信号编成微指令存放在控制存储器中，一条机器指令由一段微程序（多条微指令）实现。B 错误：一条机器指令通常对应多条微指令组成的微程序，并非一一对应。C 正确：硬布线控制器由组合逻辑直接产生控制信号，速度快但设计后不易修改。D 正确：微程序控制器修改控制逻辑只需改写微程序，灵活性好。故选 A、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "377b63247b8a105a42d89d253d066982a3ce6abfe0a7ccc173ae05a563923e54",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "377b63247b8a105a42d89d253d066982a3ce6abfe0a7ccc173ae05a563923e54",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.3,
+        "nearest": "r4s-co-s013",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i08",
+      "type": "fill",
+      "topic": "CPU（微指令字段划分）",
+      "difficulty": "中等",
+      "prompt": "某微程序控制器中，控制存储器容量为 2048×48 位，微指令字长为 48 位。微指令格式包含下地址字段 11 位、判别测试字段 3 位，其余为微命令字段。则该微命令字段的位数为 ____。",
+      "answer": [
+        "34"
+      ],
+      "explanation": "微指令字长 48 位，其中下地址字段 11 位、判别测试字段 3 位，剩余微命令字段位数 = 48 - 11 - 3 = 34 位。控制存储器容量 2048×48 位对应 2^11 = 2048 条微指令，与下地址字段 11 位一致。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "e547d6a136490edd854e90303d0204076706f695e44721550afd858064b16c90",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "e547d6a136490edd854e90303d0204076706f695e44721550afd858064b16c90",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.468,
+        "nearest": "ai408b-co-s0294",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i09",
+      "type": "fill",
+      "topic": "CPU（流水线执行时间）",
+      "difficulty": "中等",
+      "prompt": "某处理器采用 5 段流水线，各段执行时间分别为 2 ns、3 ns、2 ns、4 ns、2 ns，流水线时钟周期取各段执行时间的最大值。执行 80 条无冲突、无转移的指令，从第 1 条指令进入流水线到全部执行完成共需 ____ ns。",
+      "answer": [
+        "336"
+      ],
+      "explanation": "流水线时钟周期取最慢段的时间，即 max(2,3,2,4,2) = 4 ns。执行 n 条指令共需 k + (n - 1) 个时钟周期，k = 5、n = 80 时为 5 + 79 = 84 个周期。总时间 = 84×4 = 336 ns。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 80,
+              "stalls": 0,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 84
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "5fa7ddb479723ccdc1f195e39ee121033e47e8d4f8431571df317b748d5e9b88",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5fa7ddb479723ccdc1f195e39ee121033e47e8d4f8431571df317b748d5e9b88",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.189,
+        "nearest": "ai408b-co-s0275",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-i10",
+      "type": "short",
+      "topic": "指令系统与 CPU（指令编码、流水线与性能综合）",
+      "difficulty": "较难",
+      "points": 13,
+      "prompt": "某 RISC 处理器采用 32 位定长指令，按字节编址。指令格式为：opcode 占 bit31～bit26（6 位），rs 占 bit25～bit21（5 位），rt 占 bit20～bit16（5 位），rd 占 bit15～bit11（5 位），imm 占 bit10～bit0（11 位）。处理器采用 5 级流水线 IF/ID/EX/MEM/WB，每级执行 1 个时钟周期；相邻指令的数据相关可通过转发解决，但 load-use 相关必须停顿 1 个周期。请回答下列问题：\n\n(1) 若某指令的 opcode = 0x23、rs = 8、rt = 9、rd = 10、imm = 0x155，求该指令的 32 位机器码（十六进制）。\n\n(2) 一段程序共 40 条指令，其中 6 处为 load-use 相关（每处需停顿 1 个周期，其余相关均可转发），且无结构冒险和控制冒险，求流水线执行完该段程序所需的时钟周期数。\n\n(3) 该处理器执行某程序共 2×10^8 条指令。原设计主频 1.6 GHz、平均 CPI 为 3.0；优化后主频 2.0 GHz、平均 CPI 为 2.4，指令数不变。求优化后程序的执行时间（单位：s）以及相对原设计的加速比。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 求给定字段的 32 位机器码",
+          "points": 4,
+          "reference": "opcode 0x23 左移 26 位 = 0x8C000000；rs = 8 左移 21 位 = 0x01000000；rt = 9 左移 16 位 = 0x00090000；rd = 10 左移 11 位 = 0x00005000；imm = 0x155 占低 11 位。逐项相加得 0x8D000000 + 0x00090000 + 0x00005000 + 0x155 = 0x8D095155。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 求含 6 次 load-use 停顿的流水线周期数",
+          "points": 4,
+          "reference": "理想情况下 n = 40 条指令需 k + (n - 1) = 5 + 39 = 44 个周期；6 处 load-use 相关各插入 1 个停顿周期，共增加 6 个周期，故总周期数 = 44 + 6 = 50。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 求优化后执行时间与加速比",
+          "points": 5,
+          "reference": "执行时间 T = 指令数 × CPI / 主频。原设计 T1 = 2×10^8 × 3.0 / (1.6×10^9) = 0.375 s；优化后 T2 = 2×10^8 × 2.4 / (2.0×10^9) = 0.24 s。加速比 = T1 / T2 = 0.375 / 0.24 = 1.5625。"
+        }
+      ],
+      "answer": "（1）0x8D095155；（2）44 + 6 = 50 个时钟周期；（3）优化后执行时间 0.24 s，加速比 1.5625。",
+      "explanation": "本题依次考查指令字段拼接、流水线周期数计算和 CPU 性能公式。第 (1) 问按各字段的位权左移后相加，注意 imm 只占低 11 位；第 (2) 问先算无停顿的理想周期数 k+(n-1)=44，再逐处累加 load-use 停顿；第 (3) 问分别用 T = 指令数×CPI/主频 求两个执行时间，再取比值得到加速比。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 35,
+              "rs": 8,
+              "rt": 9,
+              "rd": 10,
+              "imm": 341
+            },
+            "expect": {
+              "value": 2366198101,
+              "hex": "0x8D095155"
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 40,
+              "stalls": 6,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 50
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "88409599b2fa9df81341fa584f93c220a232750d99879daee8fa9d6fa10b1ce4",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "88409599b2fa9df81341fa584f93c220a232750d99879daee8fa9d6fa10b1ce4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.26,
+        "nearest": "r4-408-c44",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b01",
+      "type": "single",
+      "topic": "总线（突发传输与带宽）",
+      "difficulty": "中等",
+      "prompt": "某同步总线时钟频率为 80 MHz，数据线宽度为 64 位。采用突发传送方式，一次突发事务包含 1 个时钟周期的地址阶段、随后连续 8 个时钟周期的数据传输（每个时钟周期传送 64 位），以及 1 个时钟周期的总线恢复阶段。则该总线在突发传送方式下的有效数据传输率为（ ）。",
+      "options": [
+        "409.6 MB/s",
+        "512 MB/s",
+        "640 MB/s",
+        "800 MB/s"
+      ],
+      "answer": 1,
+      "explanation": "一次突发事务传送 8×64 位 = 512 位 = 64 B，占用 1 + 8 + 1 = 10 个时钟周期。总线时钟周期 = 1/80 MHz = 12.5 ns，故一次事务耗时 10×12.5 = 125 ns。有效数据传输率 = 64 B / 125 ns = 512×10^6 B/s = 512 MB/s（按 1 MB = 10^6 B 计）。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "cc87bd557e35e9cc257f19e440c490a6b9df5913516c0ee51c70b106e7a2c008",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "cc87bd557e35e9cc257f19e440c490a6b9df5913516c0ee51c70b106e7a2c008",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.348,
+        "nearest": "ai408b-co-s0277",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b02",
+      "type": "single",
+      "topic": "总线（异步握手方式）",
+      "difficulty": "中等",
+      "prompt": "在异步总线通信中，握手方式分为不互锁、半互锁和全互锁三种。下列关于半互锁方式的叙述中，正确的是（ ）。",
+      "options": [
+        "主设备发出请求后不等应答信号有效就撤销请求，从设备也不等请求撤销就撤销应答。",
+        "主设备等待应答信号有效后撤销请求，从设备也等待请求撤销后再撤销应答。",
+        "主设备与从设备依靠统一的时钟信号同步，不需要请求和应答信号。",
+        "主设备等待应答信号有效后撤销请求，但从设备发出应答后不等请求撤销就撤销应答。"
+      ],
+      "answer": 3,
+      "explanation": "不互锁方式中，主设备发出请求后不等待应答即撤销，从设备发出应答后也不等待请求撤销即撤销；全互锁方式中，主设备的请求要等应答有效才撤销，从设备的应答也要等请求撤销才撤销；半互锁介于两者之间：主设备等待应答有效后撤销请求，但从设备发出应答后不等待请求撤销就撤销应答。C 描述的是同步总线而非异步握手。故选 D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "f9a475c83a7d6aa86fb82d647dd52f2af2a68d4ea7ba2d597dfe19256119bcf2",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "f9a475c83a7d6aa86fb82d647dd52f2af2a68d4ea7ba2d597dfe19256119bcf2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.233,
+        "nearest": "co-c07-n1-q10",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b03",
+      "type": "single",
+      "topic": "I/O（中断向量表）",
+      "difficulty": "中等",
+      "prompt": "某计算机采用向量中断方式，中断向量表从主存地址 0x1000 开始连续存放，每个表项占 4 B，中断类型号为 8 位。某中断的类型号为 0x2A，则该中断服务程序入口地址在中断向量表中的存放单元首地址是（ ）。",
+      "options": [
+        "0x10A0",
+        "0x10A4",
+        "0x10A8",
+        "0x12A0"
+      ],
+      "answer": 2,
+      "explanation": "中断类型号 0x2A = 42，每个表项 4 B，故表项偏移 = 42×4 = 168 = 0xA8。表项首地址 = 0x1000 + 0xA8 = 0x10A8。该单元起连续 4 B 存放中断服务程序的入口地址。故选 C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "583f1030acb195756a4bcf56603a6e7282d3618413e4c8098605256e4cdb6127",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "583f1030acb195756a4bcf56603a6e7282d3618413e4c8098605256e4cdb6127",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.448,
+        "nearest": "ai408b-co-s0306",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b04",
+      "type": "multiple",
+      "topic": "总线（集中式仲裁）",
+      "difficulty": "中等",
+      "prompt": "关于集中式总线仲裁的三种方式，下列说法中正确的有（ ）。",
+      "options": [
+        "链式查询方式所需信号线少，但离总线控制器越远的设备优先级越低。",
+        "独立请求方式响应速度快，但每个设备都需要单独的请求线和允许线，线数多。",
+        "计数器定时查询方式中，可通过改变计数初值灵活调整各设备优先级。",
+        "链式查询方式中，设备通过地址线接收总线允许信号。"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：链式查询只需总线请求线、总线允许线和总线忙线，线数少，但允许信号逐级传递，靠近控制器的设备优先级高，越远越低。B 正确：独立请求方式每个设备各有请求线和允许线，控制器并行接收请求，响应快但线数多。C 正确：计数器定时查询由计数器值决定服务对象，改变计数初值即可改变优先级。D 错误：链式查询通过总线允许（BG）线逐级传递允许信号，而不是地址线。故选 A、B、C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "1c1193fdce37a27083da3fcef232b42fd8a19da8b312ceba000b118cb4ca6d27",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "1c1193fdce37a27083da3fcef232b42fd8a19da8b312ceba000b118cb4ca6d27",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.341,
+        "nearest": "co-c06-n1-q4",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b05",
+      "type": "multiple",
+      "topic": "I/O（程序查询、中断与 DMA）",
+      "difficulty": "中等",
+      "prompt": "关于程序查询、中断和 DMA 三种 I/O 方式，下列说法中正确的有（ ）。",
+      "options": [
+        "程序查询方式下 CPU 需要反复查询设备状态，CPU 与设备不能并行工作。",
+        "中断方式中每次传送数据都需要 CPU 执行中断服务程序，因此其数据传送速率一定高于 DMA 方式。",
+        "DMA 方式由 DMA 控制器直接完成主存与外设之间的数据传送，CPU 只在传送开始前和结束后参与。",
+        "中断方式下设备就绪时主动通知 CPU，CPU 与设备可在一定程度上并行工作。"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：程序查询方式下 CPU 循环读取设备状态并等待，CPU 与设备不能并行工作。B 错误：中断方式每次传送都要进入中断服务程序，额外开销大，其数据传送速率通常低于 DMA 方式，而不是一定高于。C 正确：DMA 由 DMA 控制器接管总线直接在主存与外设间传送数据，CPU 仅做初始化与结束处理。D 正确：中断方式下 CPU 执行其他任务，设备就绪后通过中断通知 CPU，二者可一定程度并行。故选 A、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "e04a1c9df6edc0ff76bd40e11d0c795f13dc58f79873fe4cdf6af9ca07c852ec",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "e04a1c9df6edc0ff76bd40e11d0c795f13dc58f79873fe4cdf6af9ca07c852ec",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.5,
+        "nearest": "co-c06-n4-q2",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b06",
+      "type": "fill",
+      "topic": "I/O（DMA 占用总线比例）",
+      "difficulty": "中等",
+      "prompt": "某外设采用周期挪用 DMA 方式传送数据，其平均数据传输率为 2 MB/s。DMA 每传送 8 B 需占用总线 2 个时钟周期，总线时钟频率为 40 MHz。若忽略总线竞争和其他设备占用，则 DMA 占用总线的时间占总时间的比例约为 ____ %。",
+      "answer": [
+        "1.25",
+        "1.25%"
+      ],
+      "explanation": "每秒传送 2 MB = 2×10^6 B，每传送 8 B 占用 2 个总线周期，故每秒需要 (2×10^6 / 8)×2 = 500000 个总线周期。总线每秒可提供 40×10^6 个时钟周期，因此 DMA 占用总线的时间比例 = 500000 / (40×10^6) = 1.25%。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "54e886995be1255c455c74ba9697fa1ade9789e7661d0966e51d187f42b13864",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "54e886995be1255c455c74ba9697fa1ade9789e7661d0966e51d187f42b13864",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.258,
+        "nearest": "r4s-co-s026",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b07",
+      "type": "fill",
+      "topic": "I/O（中断方式开销）",
+      "difficulty": "中等",
+      "prompt": "某系统采用中断方式以字节为单位传送 512 B 数据，每个字节传送引起一次中断，每次中断处理（含保存和恢复现场）平均需要 200 个时钟周期，CPU 时钟频率为 100 MHz。忽略设备传输时间和中断响应延迟，则传送 512 B 数据用于中断处理的总时间约为 ____ ms。",
+      "answer": [
+        "1.024",
+        "1.024ms",
+        "1.024 ms"
+      ],
+      "explanation": "传送 512 B 共需 512 次中断，每次中断处理 200 个时钟周期，总周期数 = 512×200 = 102400 个。CPU 时钟周期 = 1/100 MHz = 10 ns，总时间 = 102400×10 ns = 1024000 ns = 1.024 ms。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "5d0e287f071564422be2177c795953f45fa5e575f59cbe0202ad0309df4934a1",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5d0e287f071564422be2177c795953f45fa5e575f59cbe0202ad0309df4934a1",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.303,
+        "nearest": "co-c06-n4-r4q1",
+        "source": "course-co"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "r4x-co-b08",
+      "type": "short",
+      "topic": "总线与 I/O（突发传输、DMA 与中断开销综合）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某系统总线时钟频率为 80 MHz，数据线宽度为 64 位，采用突发（burst）传送方式。一次突发事务包括 1 个时钟周期的地址阶段、连续 8 个时钟周期的数据传输（每个时钟周期传送 8 B）和 1 个时钟周期的总线恢复阶段。系统还采用周期挪用 DMA 方式在主存与外设之间传送数据，DMA 每传送 8 B 占用 1 个总线周期。请回答下列问题：\n\n(1) 一次突发事务可传送多少字节？一次突发事务共占用多少个时钟周期？\n\n(2) 该突发方式下总线的有效数据传输率是多少 MB/s（按 1 MB = 10^6 B 计）？\n\n(3) 采用 DMA 传送 16 KB 数据块，在总线无冲突的情况下需占用总线多少微秒？\n\n(4) 若改用中断方式传送同一 16 KB 数据块，每传送 8 B 产生一次中断，每次中断处理开销为 300 个时钟周期，则传送 16 KB 数据的中断处理总开销为多少毫秒？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 求一次突发事务的字节数与时钟周期数",
+          "points": 2,
+          "reference": "每个数据周期传送 8 B，连续 8 个数据周期共 8×8 = 64 B。事务周期数 = 地址 1 + 数据 8 + 恢复 1 = 10 个时钟周期。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 求突发方式的有效数据传输率",
+          "points": 3,
+          "reference": "总线周期 = 1/80 MHz = 12.5 ns，一次事务耗时 10×12.5 = 125 ns；传输率 = 64 B / 125 ns = 512×10^6 B/s = 512 MB/s。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 求 DMA 传送 16 KB 占用总线的时间",
+          "points": 2,
+          "reference": "16 KB = 16384 B，每 8 B 占用 1 个总线周期，共 16384/8 = 2048 个周期；时间 = 2048×12.5 ns = 25600 ns = 25.6 μs。"
+        },
+        {
+          "id": "p4",
+          "label": "(4) 求中断方式传送 16 KB 的处理总开销",
+          "points": 3,
+          "reference": "16 KB 共需 16384/8 = 2048 次中断，每次 300 个时钟周期，总周期数 = 2048×300 = 614400；时间 = 614400×12.5 ns = 7680000 ns = 7.68 ms。"
+        }
+      ],
+      "answer": "（1）64 B，10 个时钟周期；（2）512 MB/s；（3）2048 个周期，即 25.6 μs；（4）2048×300 = 614400 个周期，即 7.68 ms。",
+      "explanation": "本题围绕同一总线时钟（80 MHz，周期 12.5 ns）比较突发传输、DMA 与中断三种路径：突发事务先算每事务字节数与周期数得到传输率；DMA 按 8 B/周期求占用时间；中断方式按每次 8 B 一次中断累加 CPU 开销。三问都用同一总线周期换算，便于核对数量级：突发 512 MB/s、DMA 25.6 μs、中断开销 7.68 ms，体现 DMA 相比中断在大块数据传送上的优势。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-co-01.json",
+        "contentHash": "96386b3f4396df3cb60641fd96806b64381051fc96cfbe809a64b1ed5d81d2f2",
+        "auditedAt": "2026-12-14T00:22:32+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "96386b3f4396df3cb60641fd96806b64381051fc96cfbe809a64b1ed5d81d2f2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-co-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.178,
+        "nearest": "r4s-co-s026",
+        "source": "exam408-bank"
+      }
+    }
+  ]
+}

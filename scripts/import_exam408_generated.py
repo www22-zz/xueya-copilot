@@ -23,7 +23,7 @@ def import_file(db, path, *, dry_run=True):
         with db.transaction():
             for item in questions:
                 subject = item.get('subject')
-                counts['bySubject'].setdefault(subject, {'single': 0, 'short': 0})
+                counts['bySubject'].setdefault(subject, {})
                 value = {'id': item['id'], 'type': item['type'], 'prompt': item['prompt'],
                          'options': item.get('options'), 'parts': item.get('parts'),
                          'answer': item.get('answer'), 'explanation': item.get('explanation', ''),
@@ -41,7 +41,8 @@ def import_file(db, path, *, dry_run=True):
                     raise
                 if result['status'] == 'inserted':
                     counts['inserted'] += 1
-                    counts['bySubject'][subject][item['type']] += 1
+                    bucket = counts['bySubject'][subject]
+                    bucket[item['type']] = int(bucket.get(item['type']) or 0) + 1
                     review = item.get('review') or {}
                     db.execute('INSERT OR REPLACE INTO question_reviews(id,question_id,question_version,reviewer,method,result,independent_answer,evidence,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
                                ('review-' + item['id'], item['id'], result['version'],

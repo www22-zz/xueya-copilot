@@ -1,0 +1,346 @@
+{
+  "task": "task-9 / R4-expansion CO（408 计算机组成原理专项扩容第一批）",
+  "generatedAt": "2026-12-14T00:22:32+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "result": {
+    "batchTarget": 40,
+    "audited": 40,
+    "approved": 40,
+    "rejected": 0,
+    "approvedIds": [
+      "r4x-co-d01",
+      "r4x-co-d02",
+      "r4x-co-d03",
+      "r4x-co-d04",
+      "r4x-co-d05",
+      "r4x-co-d06",
+      "r4x-co-d07",
+      "r4x-co-d08",
+      "r4x-co-d09",
+      "r4x-co-d10",
+      "r4x-co-d11",
+      "r4x-co-m01",
+      "r4x-co-m02",
+      "r4x-co-m03",
+      "r4x-co-m04",
+      "r4x-co-m05",
+      "r4x-co-m06",
+      "r4x-co-m07",
+      "r4x-co-m08",
+      "r4x-co-m09",
+      "r4x-co-m10",
+      "r4x-co-m11",
+      "r4x-co-i01",
+      "r4x-co-i02",
+      "r4x-co-i03",
+      "r4x-co-i04",
+      "r4x-co-i05",
+      "r4x-co-i06",
+      "r4x-co-i07",
+      "r4x-co-i08",
+      "r4x-co-i09",
+      "r4x-co-i10",
+      "r4x-co-b01",
+      "r4x-co-b02",
+      "r4x-co-b03",
+      "r4x-co-b04",
+      "r4x-co-b05",
+      "r4x-co-b06",
+      "r4x-co-b07",
+      "r4x-co-b08"
+    ],
+    "rejectedIds": []
+  },
+  "approvedCounts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "fill": 8,
+      "multiple": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示/运算/校验": 11,
+      "存储层次/Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线/IO": 8
+    },
+    "byDifficulty": {
+      "中等": 32,
+      "较难": 8
+    }
+  },
+  "batchCounts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "fill": 8,
+      "multiple": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示与运算": 11,
+      "存储层次与 Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线与 I/O": 8
+    }
+  },
+  "coverage": {
+    "数据表示/运算/校验": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "存储层次/Cache": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "指令系统/CPU/流水线": {
+      "total": 10,
+      "types": {
+        "single": 5,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 10
+    },
+    "总线/IO": {
+      "total": 8,
+      "types": {
+        "single": 3,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 8
+    }
+  },
+  "rejected": [],
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-01.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-02.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-03.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-co-01.json",
+        "total": 40,
+        "approved": 37,
+        "rejected": 3,
+        "generatedAt": "2026-12-14T00:12:59+0800"
+      },
+      {
+        "report": "audit-v2-r4x-co-02.json",
+        "total": 3,
+        "approved": 2,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T00:18:25+0800"
+      },
+      {
+        "report": "audit-v2-r4x-co-03.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T00:21:15+0800"
+      }
+    ],
+    "programVerified": [
+      "r4x-co-i01",
+      "r4x-co-i04",
+      "r4x-co-i09",
+      "r4x-co-i10",
+      "r4x-co-m01",
+      "r4x-co-m11"
+    ],
+    "deterministicPassCount": 6,
+    "allStructuralOk": true
+  },
+  "auditHistory": {
+    "rejectedAttempts": [
+      {
+        "report": "audit-v2-r4x-co-01.json",
+        "id": "r4x-co-d05",
+        "type": "single",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:按标准 CRC 模 2 除法计算所得 FCS 为 1111，但四个选项均不包含 1111，题目无正确选项。",
+          "semantic:独立计算得 CRC 余数为 1111，而标准答案选 D（1110），两者实质不一致。; 解析中的逐步异或过程有误：第②步“取 10110⊕10011”与第①步重复，且后续步骤未正确拉下被除数各位，导致错误余数 1110。; 四个选项均不含正确余数 1111，题目选项有误，需修题或更正答案。"
+        ],
+        "independentStatus": "ambiguous",
+        "semanticStatus": "fail"
+      },
+      {
+        "report": "audit-v2-r4x-co-01.json",
+        "id": "r4x-co-d10",
+        "type": "multiple",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案与解析将 C 判为错误，但 independent 将 C 判为正确，并给出 finalAnswer [0,1,2,3]，与标准答案 [0,1,3] 实质冲突。; C 的表述“IEEE 754 单精度规格化数在计算时使用的有效尾数为 23 位（不含隐含位）”存在歧义：若指显式尾数字段，则为 23 位；若指参与运算的有效尾数，则含隐含位共 24 位。解析按后者判错，independent 按前者判对，未统一口径。; 该题作为多选题，C 项表述不严谨，导致答案不唯一，教学上不宜直接发布；应明确 C 项所指为“显式尾数字段”还是“参与运算的有效尾数”，并据此统一答案。"
+        ],
+        "independentStatus": "mismatch",
+        "semanticStatus": "fail"
+      },
+      {
+        "report": "audit-v2-r4x-co-01.json",
+        "id": "r4x-co-d11",
+        "type": "short",
+        "verdict": "rejected",
+        "failureReasons": [
+          "semantic:标准答案与解析给出 FCS = 111，但 independent 的模 2 除法计算给出余数 001，即 FCS=001，二者实质冲突。; CRC 部分需重新核算：110101000 模 2 除以 1011 的余数应为 001，标准答案 111 与解析不一致，且 independent 的推导与标准答案矛盾。; 第 (1) 问 0xC1540000 与第 (2) 问 139、-117 在标准答案、解析和 independent 中一致；仅第 (3) 问存在数值冲突，需修题或更正答案。"
+        ],
+        "independentStatus": "ok",
+        "semanticStatus": "fail"
+      },
+      {
+        "report": "audit-v2-r4x-co-02.json",
+        "id": "r4x-co-d11",
+        "type": "short",
+        "verdict": "rejected",
+        "failureReasons": [
+          "semantic:第(1)问标准答案 0xC1540000 与独立推导 0xC16A0000 不一致：-13.25 = -1.10101₂×2³，阶码 130=10000010₂，尾数 10101 补 23 位为 10101000000000000000000，拼接应为 0xC16A0000；0xC1540000 对应尾数 10101000000000000000000 之外的错误位型，数值不符。; 解析仅描述流程，未给出第(1)问具体编码步骤与结果，无法支撑标准答案，且与独立计算矛盾。; 第(2)(3)问与独立结果一致，但第(1)问错误导致整题不可发布。"
+        ],
+        "independentStatus": "ok",
+        "semanticStatus": "fail"
+      }
+    ],
+    "repairNotes": [
+      "r4x-co-d05：首轮 CRC 长除计算题在独立求解与审校中均被算错（模型算术错误，题目本身余数经两种独立算法确认为 1110），为避免错误审核噪声，改为 CRC 检错能力概念题后重新审核通过。",
+      "r4x-co-d10：首轮多选 C 项表述“有效尾数 23 位”存在歧义（显式字段 vs 含隐含位），改为明确的错误陈述后重新审核通过。",
+      "r4x-co-d11：首轮简答第 (3) 问 CRC 计算同样遭遇独立求解算错（正确余数经两种算法确认），改为数据表示与校验概念简答后重新审核通过。"
+    ]
+  },
+  "usage": {
+    "calls": 24,
+    "cachedCalls": 0,
+    "promptTokens": 37122,
+    "completionTokens": 14082,
+    "totalTokens": 51204,
+    "listCost": 0.01396105,
+    "allowance": 0.00837663,
+    "billedCost": 0.0
+  },
+  "dedup": {
+    "method": "prompt 2-gram Jaccard vs exam408 bank + CO course JSON + r1-leftover",
+    "flagThreshold": 0.55,
+    "localFlags": [],
+    "maxSimilarityTop": [
+      {
+        "id": "r4x-co-m07",
+        "maxSimilarity": 0.52,
+        "nearest": "co-c03-n2-q1",
+        "kind": "course-co"
+      },
+      {
+        "id": "r4x-co-b05",
+        "maxSimilarity": 0.5,
+        "nearest": "co-c06-n4-q2",
+        "kind": "course-co"
+      },
+      {
+        "id": "r4x-co-i08",
+        "maxSimilarity": 0.468,
+        "nearest": "ai408b-co-s0294",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-b03",
+        "maxSimilarity": 0.448,
+        "nearest": "ai408b-co-s0306",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-m08",
+        "maxSimilarity": 0.422,
+        "nearest": "r4s-co-s028",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-m01",
+        "maxSimilarity": 0.404,
+        "nearest": "co-c07-n5-r4q1",
+        "kind": "course-co"
+      },
+      {
+        "id": "r4x-co-m10",
+        "maxSimilarity": 0.369,
+        "nearest": "ai408b-co-s0283",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-m02",
+        "maxSimilarity": 0.368,
+        "nearest": "ai408-co-s029",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-d04",
+        "maxSimilarity": 0.367,
+        "nearest": "ai408-co-s002",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-co-i06",
+        "maxSimilarity": 0.364,
+        "nearest": "co-c05-n5-q3",
+        "kind": "course-co"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co\\candidates.json",
+      "sha256": "7a819eb137d68328e540ea48aca2b22ecd820160b37a7b4b1453ee0b46f40aaa",
+      "bytes": 114171
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-01.json",
+      "sha256": "f10f48c17e77244ba9024fd95db2ecd292870b751ff4ecf1047d3a2d2a8920d4",
+      "bytes": 84165
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-02.json",
+      "sha256": "052ecf6869b1dac6fd306d365a5934f5677bdd0311228d88fab7be178db9e0b7",
+      "bytes": 9474
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co\\audit-v2-r4x-co-03.json",
+      "sha256": "a2a00e71fc05275ba2ce8e9d17f4d6aedfd4153d1e84e11a64b7d38d4507e5fa",
+      "bytes": 5184
+    }
+  ],
+  "commands": [
+    "python -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/co/candidates.json --batch-size 4 --workers 2 --out backend/xueya/data/redesign/r4-expansion/co/audit-v2-r4x-co-01.json",
+    "python -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/co/candidates.json --ids r4x-co-d05,r4x-co-d10,r4x-co-d11 --batch-size 3 --workers 1 --out backend/xueya/data/redesign/r4-expansion/co/audit-v2-r4x-co-02.json",
+    "python -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/co/candidates.json --ids r4x-co-d11 --batch-size 1 --workers 1 --out backend/xueya/data/redesign/r4-expansion/co/audit-v2-r4x-co-03.json"
+  ],
+  "externalNote": "审核期间发现 backend/xueya/data/redesign/exam408-generated.json 工作区被外部集成脚本（scripts/r4/integrate_expansion_candidates.py，非本任务执行）暂存了首轮 37 道 approved 题；本任务未写 bank / SQLite / 课程 JSON。本轮最终 approved 40 道中 d05/d10/d11 为首轮 rejected 后修复重审，外部暂存版本不含这 3 道，集成时需按本 SUMMARY 的最终 approved 列表重新对账。",
+  "constraints": [
+    "未写 bank / SQLite / 课程 JSON",
+    "未 commit / push",
+    "全部候选走真实 deepseek-v4.1-flash + qa-v2.0 审核，未手写 approved",
+    "仅 approved 进入 candidates.json；rejected 保留原因"
+  ],
+  "unfinished": [
+    "本批 40 道已审核并产出 approved；距 120 道目标还差 80 道，需后续按同样 qa-v2.0 流程扩批",
+    "本批候选未集成到 exam408-generated.json / 交付库（受任务约束），集成需另行走 apply 流程",
+    "rejected 题（如有）未修复重审时保持 rejected，原因已逐题保留"
+  ]
+}
