@@ -1,43 +1,332 @@
 {
-  "id": "blueprint-408-standard-v1",
-  "version": 1,
-  "name": "408 标准模拟卷（项目模拟蓝图）",
+  "id": "blueprint-408-standard-v2",
+  "version": 2,
+  "name": "408 标准模拟卷（项目模拟蓝图 v2）",
   "mode": "standard",
   "examCode": "408",
   "totalScore": 150,
   "durationMinutes": 180,
   "questionCount": 47,
-  "note": "项目标准模拟蓝图，不是对 2009-2026 任一年官方卷结构的断言；四科分值为参考目标，按 2 分单选/10 分综合的整数约束落到 46/44/38/22，并在报告中披露差异。",
+  "source": "docs/学涯_第二轮整改包/学涯_第二轮整改包/02_考试与内容建设.md（第三方整理，非官方授权；正式考纲与原卷结构仍须逐年核对）",
+  "note": "项目标准模拟蓝图 v2：四科分值 45/45/35/25；单选 1-40（2 分/题，共 80 分）；综合 41-47 分值依次 13,10,10,13,8,7,9（共 70 分）。不是对 2009-2026 任一年官方卷结构的断言。所有模式均固化题目版本、分值、评分点与答案快照；题池不足必须明示缺口，不得重复抽同一题补位。",
+  "scores": {
+    "数据结构": 45,
+    "计算机组成原理": 45,
+    "操作系统": 35,
+    "计算机网络": 25
+  },
   "subjects": {
     "数据结构": {
-      "single": 13,
+      "single": 11,
       "comprehensive": 2,
       "singleScore": 2,
-      "comprehensiveScore": 10
+      "comprehensiveScore": 23,
+      "score": 45
     },
     "计算机组成原理": {
-      "single": 12,
+      "single": 11,
       "comprehensive": 2,
       "singleScore": 2,
-      "comprehensiveScore": 10
+      "comprehensiveScore": 23,
+      "score": 45
     },
     "操作系统": {
-      "single": 9,
+      "single": 10,
       "comprehensive": 2,
       "singleScore": 2,
-      "comprehensiveScore": 10
+      "comprehensiveScore": 15,
+      "score": 35
     },
     "计算机网络": {
-      "single": 6,
+      "single": 8,
       "comprehensive": 1,
       "singleScore": 2,
-      "comprehensiveScore": 10
+      "comprehensiveScore": 9,
+      "score": 25
     }
   },
-  "scores": {
-    "数据结构": 46,
-    "计算机组成原理": 44,
-    "操作系统": 38,
-    "计算机网络": 22
-  }
+  "slots": [
+    {
+      "position": 1,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 2,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 3,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 4,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 5,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 6,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 7,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 8,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 9,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 10,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 11,
+      "subject": "数据结构",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 12,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 13,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 14,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 15,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 16,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 17,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 18,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 19,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 20,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 21,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 22,
+      "subject": "计算机组成原理",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 23,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 24,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 25,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 26,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 27,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 28,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 29,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 30,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 31,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 32,
+      "subject": "操作系统",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 33,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 34,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 35,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 36,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 37,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 38,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 39,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 40,
+      "subject": "计算机网络",
+      "type": "single",
+      "points": 2
+    },
+    {
+      "position": 41,
+      "subject": "数据结构",
+      "type": "comprehensive",
+      "points": 13
+    },
+    {
+      "position": 42,
+      "subject": "数据结构",
+      "type": "comprehensive",
+      "points": 10
+    },
+    {
+      "position": 43,
+      "subject": "计算机组成原理",
+      "type": "comprehensive",
+      "points": 10
+    },
+    {
+      "position": 44,
+      "subject": "计算机组成原理",
+      "type": "comprehensive",
+      "points": 13
+    },
+    {
+      "position": 45,
+      "subject": "操作系统",
+      "type": "comprehensive",
+      "points": 8
+    },
+    {
+      "position": 46,
+      "subject": "操作系统",
+      "type": "comprehensive",
+      "points": 7
+    },
+    {
+      "position": 47,
+      "subject": "计算机网络",
+      "type": "comprehensive",
+      "points": 9
+    }
+  ]
 }
