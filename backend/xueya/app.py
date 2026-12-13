@@ -493,6 +493,10 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         if config.catalog_enabled:
             from .catalog_api import install_catalog
             install_catalog(app)
+            from .catalog_ai_exam import install_ai_exam
+            install_ai_exam(app)
+            from .learning_loop import install_learning_loop
+            install_learning_loop(app)
         from .companion_api import install_companion
         install_companion(app)
     return app
