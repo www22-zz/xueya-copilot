@@ -27,6 +27,11 @@ TRUSTED_PLAN_FIELD = 'accountId'
 TRUSTED_JOB_TYPES = ('exam-assemble', 'space-plan-generate', 'space-framework', 'space-quiz-generate', 'space-quiz-evaluate')
 OWNER_VISIBILITIES = ('public', 'personal')
 QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat')
+# Standalone practice attempts are accepted for these question scenes. A question's
+# scene must match its own row, so an exam408 question is only ever attempted as
+# exam408 (it can never be smuggled in as course/algorithm history). Paper attempts
+# remain disabled here: exam papers are written by CatalogExamService.
+ATTEMPT_SCENES = ('course', 'algorithm', 'exam408')
 PUBLIC_REVIEW_STATUSES = ('approved',)
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
 
@@ -663,7 +668,7 @@ class CatalogRepository:
         if supplied_version is not None:
             require(type(supplied_version) is int and supplied_version == row['version'], 'STALE_QUESTION_VERSION')
         scene = value.get('scene') or row['scene']
-        require(scene == row['scene'] and scene in ('course', 'algorithm'), 'INVALID_ATTEMPT_SCENE')
+        require(scene == row['scene'] and scene in ATTEMPT_SCENES, 'INVALID_ATTEMPT_SCENE')
         require(not value.get('paperId'), 'PAPER_ATTEMPT_NOT_ENABLED')
         username = self._exam_username(owner_id)
         if username:

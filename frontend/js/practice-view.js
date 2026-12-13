@@ -127,13 +127,19 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
      --------------------------------------------------------------------------- */
   const LL_PREFIX='/api/learning/space/catalog/learning-loop';
   const LL_SCENES=[['all','全部'],['course','课程练习'],['exam408','408 考试']];
+  /* catalog/attempts accepts a standalone practice attempt only when the sent scene
+     matches the question row scene. R6 复练 must therefore send the real scene back
+     (course / algorithm / exam408); an unknown scene is never guessed into another one. */
+  const LL_ATTEMPT_SCENES=['course','algorithm','exam408'];
   const LL_TYPE_LABEL={single:'单选',multiple:'多选',fill:'填空',boolean:'判断',short:'综合应用',code:'代码'};
-  const LL_SKIP_TEXT={QUESTION_NOT_FOUND:'题体已不存在（仅保留历史作答），不可复练。',QUESTION_UNAVAILABLE:'当前版本未通过发布门禁或对当前账号不可见，暂不可复练。',QUESTION_QUARANTINED:'该题已被 R1 质量门禁隔离（保留历史，不提供答案），不可复练。',ACTIVE_EXAM_QUESTION:'该题在运行中的考试内，考试结束前答案不可见、不可复练。',INVALID_ANSWER:'作答格式无效，请重新选择。',STALE_QUESTION_VERSION:'题目版本已更新，请刷新错题本后重新复练。',IDEMPOTENCY_CONFLICT:'复练请求冲突（同一 operationId 对应不同题目），请重新发起。'};
+  const LL_SKIP_TEXT={QUESTION_NOT_FOUND:'题体已不存在（仅保留历史作答），不可复练。',QUESTION_UNAVAILABLE:'当前版本未通过发布门禁或对当前账号不可见，暂不可复练。',QUESTION_QUARANTINED:'该题已被 R1 质量门禁隔离（保留历史，不提供答案），不可复练。',ACTIVE_EXAM_QUESTION:'该题在运行中的考试内，考试结束前答案不可见、不可复练。',INVALID_ANSWER:'作答格式无效，请重新选择。',STALE_QUESTION_VERSION:'题目版本已更新，请刷新错题本后重新复练。',IDEMPOTENCY_CONFLICT:'复练请求冲突（同一 operationId 对应不同题目），请重新发起。',EXAM_ANSWER_FORBIDDEN:'该题在运行中的考试卷内，考试结束前不允许提交作答（答案隔离）。',QUESTION_FORBIDDEN:'当前账号无权作答该题（发布门禁或可见性限制），本次未提交。',INVALID_ATTEMPT_SCENE:'该题场景与服务端接受范围不一致，请刷新错题本后重新复练。'};
   const ll={loaded:false,loading:false,error:'',errorCode:'',scene:'all',review:null,summary:null,weak:null,mastery:null,selectedId:null,retry:null,retryQuestionId:null,retryLoading:false,retryAnswers:{},retrySubmitting:false,notice:null,lastResult:null};
   function llAvailable(){return Boolean(window.XueyaPlatform&&window.XueyaPlatform.available);}
   function llText(value){return value==null?'':String(value);}
   function llTypeLabel(type){return LL_TYPE_LABEL[type]||'题目';}
   function llSceneLabel(scene){for(const pair of LL_SCENES)if(pair[0]===scene)return pair[1];return scene||'—';}
+  function llSceneSubmittable(scene){return LL_ATTEMPT_SCENES.indexOf(scene)>=0;}
+  function llAttemptScene(scene){return LL_ATTEMPT_SCENES.indexOf(scene)>=0?scene:'course';}
   function llOutcomeText(outcome){if(outcome==='wrong')return '错误';if(outcome==='mastered')return '正确';if(outcome==='unresolved')return '待判分';return outcome?String(outcome):'未知';}
   function llFetch(path,options){return window.XueyaPlatform.spaceFetch(path,options).then(function(response){return response.json();});}
   function llItems(){return ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];}
@@ -412,12 +418,12 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const question=llCurrentRetryQuestion();
     if(!question)return '';
     const answers=ll.retryAnswers||{};
-    const canSubmitScene=question.scene==='course'||question.scene==='algorithm';
+    const canSubmitScene=llSceneSubmittable(question.scene);
     let html='<section class="ll-retry"><div class="ll-retry-head"><h3>复练 · 真实作答</h3><span class="ll-badge ll-badge-retry">operationId '+e(llText(ll.retry.operationId).slice(0,8))+'…</span><span class="ll-badge">'+(question.version==null?'':'v'+e(String(question.version)))+'</span></div>';
-    html+='<p class="ll-muted">题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口，成功后自动刷新错题本与真实统计。</p>';
+    html+='<p class="ll-muted">题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口（按题目真实场景提交：课程/算法/408），成功后自动刷新错题本、概览统计与薄弱知识点。</p>';
     html+='<p class="ll-prompt">'+e(llText(question.prompt))+'</p>';
     html+=llRetryOptions(question,answers);
-    if(!canSubmitScene)html+='<p class="ll-note ll-note-warn">该题场景为“'+e(llSceneLabel(question.scene))+'”，当前 catalog/attempts 只接受 course/algorithm 场景的作答，服务端会拒绝本次提交；请等待后端补充该场景的复练作答入口。</p>';
+    if(!canSubmitScene)html+='<p class="ll-note ll-note-warn">该题场景为“'+e(llSceneLabel(question.scene))+'”，服务端暂不支持该场景的独立复练作答；请从对应课程或考试入口完成作答。</p>';
     html+='<div class="ll-retry-actions"><button type="button" class="button button-blue button-small" data-action="ll-retry-submit"'+(ll.retrySubmitting||!canSubmitScene?' disabled':'')+'>'+(ll.retrySubmitting?'正在提交…':'提交复练作答')+'</button><button type="button" class="button button-outline button-small" data-action="ll-retry-cancel"'+(ll.retrySubmitting?' disabled':'')+'>取消复练</button></div>';
     html+='</section>';
     return html;
@@ -621,7 +627,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(root&&root.isConnected)render();
     try{
       const operationId=crypto.randomUUID();
-      const body={questionId:question.questionId,scene:(question.scene==='algorithm'?'algorithm':'course'),answer:collected.value,operationId:operationId};
+      const body={questionId:question.questionId,scene:llAttemptScene(question.scene),answer:collected.value,operationId:operationId};
       if(typeof question.version==='number')body.questionVersion=question.version;
       const value=await llFetch('/api/learning/space/catalog/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
       if(!value||value.ok!==true)throw Object.assign(new Error(value&&value.error?String(value.error):'提交未完成'),{code:value&&value.error});
