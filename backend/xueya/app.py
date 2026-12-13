@@ -497,6 +497,8 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             install_ai_exam(app)
             from .learning_loop import install_learning_loop
             install_learning_loop(app)
+            from .code_practice import install_code_practice
+            install_code_practice(app)
         from .companion_api import install_companion
         install_companion(app)
     return app
