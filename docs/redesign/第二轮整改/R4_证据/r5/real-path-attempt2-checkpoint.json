@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-13T18:21:15+0800",
+  "elapsedSeconds": 1018.3,
+  "status": "failed",
+  "stage": "failed",
+  "approved": 43,
+  "audited": 44,
+  "paperId": null,
+  "error": {
+    "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+    "reason": "槽位 44 连续 3 轮审核未通过（44:semantic:semantic-or-teaching-failed），整卷不发布",
+    "positions": [
+      44
+    ],
+    "at": "2026-12-13T10:21:13.808Z",
+    "auditVersion": "qa-v2.0"
+  }
+}

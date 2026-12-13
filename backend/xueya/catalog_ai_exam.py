@@ -71,9 +71,9 @@ SEGMENT_CALL_LIMIT = 1              # one audit batch per bounded job attempt (r
 GEN_TOKENS = 4096
 SOLVE_TOKENS = 2048
 REVIEW_TOKENS = 2048
-MAX_CALL_TIMEOUT = 90
+MAX_CALL_TIMEOUT = 150
 MIN_BATCH_SECONDS = 120
-RETRY_LIMIT = 2                     # per-slot regenerations after the first rejection
+RETRY_LIMIT = 4                     # per-slot regenerations after the first rejection
 CHECKPOINT_DRAFT_BUDGET = 48000     # job checkpoint cap is 64KiB; keep a safety margin
 EVENT_KEEP = 600
 # Definite (billed, known-bad) model outcomes may regenerate the slot; transport/timeouts
@@ -96,21 +96,27 @@ _GENERATE_SYSTEM = (
     '1. 每道题只承担一个明确任务，不得出现“若/可能/取决于”等分支条件；只使用题干中已给的数据，'
     '不得要求外部图表、图片或未给出的数据；题干不得内嵌选项，不得泄露答案；不得使用“以上都对/以上都'
     '不对/无法判断”类选项。\n'
-    '2. 题型要求：只命制“可计算、可判定、答案唯一”的题，并且必须给出具体数据/地址/参数/序列或算法执行过程：\n'
-    '   - 单选：题干必须包含具体数值、具体输入序列、具体存储/时间参数或确定的算法执行步骤，'
-    '要求计算唯一结果或判定唯一执行结论；禁止“下列关于X的说法正确/错误的是”这类纯概念罗列题。'
-    '4 个选项互不相同，只有 1 个正确；answer 为 0-3 下标且与解析结论一致。'
+    '2. 题型要求：只命制“可计算、可判定、答案唯一”的题，并且必须给出具体数据/地址/参数或算法执行过程：\n'
+    '   - 单选：题干必须包含具体数值、具体地址/参数或可一步到两步验算的过程，要求计算唯一结果或'
+    '判定唯一结论；优先单步公式计算、单位换算、地址/时间计算、定义与边界辨析。'
+    '严禁选择需要多步序列模拟才能确定答案的过程题（如页面置换/信号量P-V序列/流水线冒险序列/'
+    '多趟排序执行），因为本题模型容易算错；禁止“下列关于X的说法正确/错误的是”这类纯概念罗列题。'
+    '4 个选项互不相同，只有 1 个正确；answer 为 0-3 下标且必须与解析结论严格一致；'
+    '写解析前必须在内心重新验算一遍，若无法确定就换更简单的题。'
     '   - 综合：给出具体系统场景（如页表/流水线/Cache/网络分组/排序执行），逐小问计算或逐步分析，'
     '每小问答案唯一可复核。解析 40-120 字，先给结论再给关键推导，不要长篇铺陈。\n'
     '3. 综合题 parts 必须与给定 partPoints 一一对应：每项含 id、label、points、reference（可复核的参考'
-    '解答，60-150 字，不得为空）；points 必须精确等于 partPoints 对应值与槽位分值，总分和必须等于'
-    '槽位分值；answer 给出完整参考答案（40-120 字），explanation 用 40-80 字说明评分思路。\n'
+    '解答 80-200 字，必须写出该小问的明确结论/数值结果与评分依据，不得为空或只写“见解析”）；'
+    'points 必须精确等于 partPoints 对应值与槽位分值，总分和必须等于槽位分值；answer 给出覆盖全部小问'
+    '的完整参考答案（80-200 字），explanation 用 60-150 字逐小问说明评分点。\n'
     '4. 解析必须直接、确定地给出推导与结论；严禁出现质疑题目、修改题意或表示不确定的措辞（如“需重新'
     '审视”“无法确定”“说法不成立”“选项设置有误”“题目有误”“修正题意”“最终按”）。\n'
     '5. 出题后必须自行复核：把标准答案代回题干与解析，确认条件充分、答案唯一、解析与答案一致；若某题'
     '无法保证，就换成另一道你能确定的题，不能保留有疑问的题。\n'
-    '6. 每个槽位必须给出 2 道互不相同的候选题（position 相同，candidateIndex 为 0 和 1；'
-    '两道题的题干、数据或设问必须不同），供服务端审核择优；不得两道候选只是换数字。\n'
+    '6. 每个槽位必须按 candidatesPerSlot 给出互不相同的候选题（position 相同，candidateIndex 从 0 起；'
+    '各题的题干、数据、设问与考点必须不同，优先覆盖不同知识点），供服务端审核择优；'
+    '不得两道候选只是换数字。若本次是重新命制（retry=true），必须彻底更换考点与设问，'
+    '不得与 avoidPrompts（含已拒绝题目）相似。\n'
     '7. 不得与 avoidPrompts 中任何题目重复或近似，不得使用固定模板凑题；题目须与给定科目、考点相关。\n'
     '8. 只输出 {"questions":[...]}。字段：position,candidateIndex,type,subject,topic,difficulty,prompt,'
     'options(单选),answer,explanation,parts(综合)。'
@@ -132,6 +138,9 @@ _REVIEW_SYSTEM = (
     '不能只看选项下标。semantic=consistent 表示独立求解结论与标准答案实质一致；'
     'teaching=fail 仅用于真实教学缺陷：答案错误、解析与答案矛盾、条件不足或多解、'
     '选项/小问不合理、评分点与分值不符；不要因题目难度高低或表述风格判 fail。'
+    '综合题：只要每个小问的 reference 有明确结论/数值、answer 与 independent 各小问结论实质一致、'
+    '评分点之和等于分值，即 teaching=pass、semantic=consistent、finalAnswerMatches=true；'
+    '不要因为答案较长或小问较多而判 fail。'
     '只输出 JSON：{"reviews":[{"position":1,'
     '"semantic":"consistent|inconsistent|uncertain","teaching":"pass|fail",'
     '"finalAnswerMatches":true,"issues":[],"correctedAnswer":null}]}'
@@ -183,6 +192,33 @@ def _number(value):
     if value != value or value in (float('inf'), float('-inf')):
         return None
     return int(value) if value.is_integer() else round(value, 2)
+
+
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    if value != value or value in (float('inf'), float('-inf')):
+        return None
+    return value
+
+
+COMPREHENSIVE_FOCUS = {
+    41: ('给出一个具体带权有向图（5-6 个顶点、明确邻接矩阵或边表），小问固定为：写出 Dijkstra/最短路径'
+         '逐轮距离表、给出到指定顶点的最短距离与路径、说明时间复杂度；所有数据必须题干给出，答案唯一'),
+    42: ('给出具体关键字序列与散列函数（除留余数法）、表长、冲突处理方式与装载因子，小问固定为：'
+         '计算各关键字散列地址与冲突次数、画出最终散列表、计算查找成功 ASL；不得出现开放表述'),
+    43: ('IEEE754 单精度浮点：给出具体十进制数或 32 位十六进制模式，小问固定为：符号/阶码/尾数字段'
+         '拆分与偏移量计算、按规格化步骤转换并写出十六进制结果；必须给全约定与舍入规则'),
+    44: ('给出具体 32 位指令格式（字段位宽、操作码、寄存器编号）与 2-3 条汇编指令及寄存器值，小问固定为：'
+         '逐条写出机器码十六进制、计算总 CPI、给定主频与指令数算执行时间；不得出现未给出的数据'),
+    45: ('内存管理计算：给出页大小、页表项大小、虚拟/物理地址位数与一个具体虚拟地址，小问固定为：'
+         '页号/页内偏移计算、页表大小与页表级数计算、地址变换结果；所有参数题干给出'),
+    46: ('进程与资源计算：给出具体资源矩阵或信号量初值与确定的 P/V 操作序列（步骤不超过 6 步），'
+         '小问固定为：计算最终信号量/资源值、判断是否安全或是否死锁、说明依据；不得有开放分支'),
+    47: ('网络计算：给出具体 IP 地址、子网掩码、MTU 与分组头长度，小问固定为：计算网络号/广播地址/'
+         '可用主机数、分组分片数量与各片偏移；所有数据题干给出，答案数值唯一'),
+}
 
 
 def _part_points(points):
@@ -255,7 +291,7 @@ class CatalogAiExamService:
         platform = self.platform
         if platform is None:
             return
-        platform.jobs.register(JOB_TYPE, self.execute, timeout=290)
+        platform.jobs.register(JOB_TYPE, self.execute, timeout=590)
         self._job_registered = True
 
     def install(self):
@@ -484,7 +520,11 @@ class CatalogAiExamService:
                       'promptTokens': totals.get('promptTokens'),
                       'completionTokens': totals.get('completionTokens'),
                       'totalTokens': totals.get('totalTokens'),
-                      'amount': None, 'amountStatus': 'unknown',
+                      'amount': totals.get('amount'),
+                      'amountStatus': totals.get('amountStatus') or 'unknown',
+                      'listCost': totals.get('listCost'), 'cost': totals.get('cost'),
+                      'allowance': totals.get('allowance'),
+                      'billingSource': totals.get('billingSource'),
                       'completedQuestions': approved,
                       'purposeCounts': totals.get('purposeCounts') or {}},
             'createdAt': state.get('createdAt'), 'updatedAt': state.get('updatedAt'),
@@ -701,8 +741,8 @@ class CatalogAiExamService:
             if models + 3 > model_limit:
                 return False
             # One batch = 1 generate + up to 4 candidate solves + up to 4 reviews.
-            needed = (self._token_cap(GEN_TOKENS) + 4 * self._token_cap(SOLVE_TOKENS)
-                      + 4 * self._token_cap(REVIEW_TOKENS))
+            needed = (self._token_cap(GEN_TOKENS) + 6 * self._token_cap(SOLVE_TOKENS)
+                      + 6 * self._token_cap(REVIEW_TOKENS))
             if output_limit and output + needed > output_limit:
                 return False
         except (TypeError, ValueError):
@@ -720,10 +760,10 @@ class CatalogAiExamService:
 
     @staticmethod
     def _batch_for(pending, slots):
-        """2-4 slots per batch; comprehensive slots stay in smaller batches."""
+        """2-4 questions per batch; one comprehensive slot per batch stays focused."""
         if not pending:
             return []
-        limit = 2 if slots[pending[0]]['type'] == 'comprehensive' else BATCH_SIZE
+        limit = 1 if slots[pending[0]]['type'] == 'comprehensive' else BATCH_SIZE
         return list(pending[:limit])
 
     def _call_timeout(self):
@@ -794,19 +834,31 @@ class CatalogAiExamService:
                 value['optionCount'] = 4
             else:
                 value['partPoints'] = slot['partPoints']
+                focus = COMPREHENSIVE_FOCUS.get(position)
+                if focus:
+                    value['focus'] = focus
             payload_slots.append(value)
         avoid = []
         for draft in (state.get('drafts') or {}).values():
             prompt = ((draft or {}).get('question') or {}).get('prompt')
             if isinstance(prompt, str) and prompt:
                 avoid.append(prompt[:180])
-        avoid = avoid[-12:]
+        rejected = [str(item) for item in (state.get('rejectedPrompts') or []) if isinstance(item, str)]
+        avoid = (avoid[-8:] + rejected[-24:])
+        attempts = state.get('attempts') or {}
+        retry = any(int(attempts.get(str(position)) or 0) > 0 for position in batch)
+        # Retry rounds ask for a third candidate so a run can escape a mis-solved slot
+        # without exceeding the 2 regeneration rounds per slot.
+        candidates_per_slot = 3 if retry else 2
         payload = {
             'task': 'generate',
+            'retry': retry,
+            'candidatesPerSlot': candidates_per_slot,
+            'retryPositions': [position for position in batch
+                               if int(attempts.get(str(position)) or 0) > 0],
             'blueprint': {'id': BLUEPRINT_ID, 'version': BLUEPRINT_VERSION,
                           'questionCount': TOTAL_QUESTIONS, 'totalScore': TOTAL_SCORE},
             'slots': payload_slots,
-            'candidatesPerSlot': 2,
             'avoidPrompts': avoid,
             'requirements': [
                 '题干必须自包含、条件完整、只有一个明确正确答案',
@@ -814,6 +866,8 @@ class CatalogAiExamService:
                 '不得与 avoidPrompts 重复或近似',
                 '单选题 4 个互不相同的选项，answer 为 0-3 下标，解析说明推导和所选选项',
                 '综合题 parts 与 partPoints 一一对应，points 之和精确等于槽位分值，reference 必须可复核',
+                '两个候选题必须使用不同考点/数据/设问；retry=true 时必须完全更换题目背景',
+                '综合题若给出 focus，必须严格按 focus 指定的小问结构与数据约定命题，不得改题型或增减小问',
             ],
         }
         return [{'role': 'system', 'content': _GENERATE_SYSTEM},
@@ -985,11 +1039,16 @@ class CatalogAiExamService:
         calls = 0
         reasons = {}
         approved_drafts = {}
+        rejected_prompts = []
         payload = {}
+        attempts = state.get('attempts') or {}
+        max_attempt = max((int(attempts.get(str(position)) or 0) for position in positions), default=0)
+        temperature = 0.2 if max_attempt == 0 else (0.55 if max_attempt == 1 else 0.8)
         try:
             response = await self._model_call(owner, request_id, course_id, 'generate',
                                               self._generation_messages(state, positions),
-                                              self._token_cap(GEN_TOKENS), positions)
+                                              self._token_cap(GEN_TOKENS), positions,
+                                              temperature=temperature)
             calls += 1
             payload = _parse_model_json(response.get('content'))
         except _InvalidModelResponse:
@@ -1055,6 +1114,7 @@ class CatalogAiExamService:
                             break
                     if independent is None:
                         reasons[position].append(solve_reason or 'independent:missing')
+                        rejected_prompts.append(question['prompt'][:160])
                         continue
                     review = None
                     try:
@@ -1067,11 +1127,13 @@ class CatalogAiExamService:
                         reviews = _parse_model_json(review_payload.get('content'))
                     except _InvalidModelResponse:
                         reasons[position].append('review-invalid-response')
+                        rejected_prompts.append(question['prompt'][:160])
                         continue
                     except AppError as error:
                         if error.code not in DEFINITE_MODEL_ERRORS:
                             raise
                         reasons[position].append('review:' + error.code)
+                        rejected_prompts.append(question['prompt'][:160])
                         continue
                     review_items = reviews.get('reviews') if isinstance(reviews, dict) else None
                     if isinstance(review_items, list):
@@ -1089,6 +1151,7 @@ class CatalogAiExamService:
                             semantic_reason = 'semantic-or-teaching-failed'
                     if semantic_status != 'ok':
                         reasons[position].append('semantic:' + semantic_reason)
+                        rejected_prompts.append(question['prompt'][:160])
                         continue
                     independent_obj = {'status': 'ok', 'reason': '', 'result': independent}
                     semantic_obj = {'status': 'ok', 'reason': '', 'result': review}
@@ -1097,6 +1160,7 @@ class CatalogAiExamService:
                     if record.get('verdict') != 'approved':
                         failure = ','.join(str(code) for code in (record.get('failureReasons') or [])[:3])
                         reasons[position].append('audit:' + (failure or 'rejected'))
+                        rejected_prompts.append(question['prompt'][:160])
                         continue
                     approved = {
                         'position': position, 'slot': slots[position], 'question': question,
@@ -1114,6 +1178,10 @@ class CatalogAiExamService:
                 {str(key): value for key, value in new_drafts.items()})
             current.setdefault('attempts', {})
             current.setdefault('rejections', {})
+            current.setdefault('rejectedPrompts', [])
+            if rejected_prompts:
+                current['rejectedPrompts'].extend(rejected_prompts)
+                del current['rejectedPrompts'][:-40]
             evaluated = set()
             for item in current.get('evaluated') or []:
                 try:
@@ -1144,7 +1212,7 @@ class CatalogAiExamService:
 
     # ----------------------------------------------------------- model + ledger
     async def _model_call(self, owner, request_id, course_id, purpose, messages,
-                          max_output_tokens, positions):
+                          max_output_tokens, positions, temperature=0.2):
         started = time.perf_counter()
         request_hash = digest(messages)
         job_id = self._current_job_id()
@@ -1152,7 +1220,7 @@ class CatalogAiExamService:
         try:
             response = await self.provider.generate(
                 messages, scope=Scope(user_id=owner, course_id=course_id),
-                temperature=0.2, timeout=self._call_timeout(),
+                temperature=temperature, timeout=self._call_timeout(),
                 max_output_tokens=max_output_tokens,
                 response_format={'type': 'json_object'}, thinking={'type': 'disabled'})
         except asyncio.CancelledError:
@@ -1168,7 +1236,7 @@ class CatalogAiExamService:
         self._record_call(owner, request_id, purpose, positions, job_id, model, usage,
                           started, outcome='completed', error_code=None)
         self._enrich_invocation(owner, course_id, request_hash, purpose, positions,
-                                job_id, request_id)
+                                job_id, request_id, usage)
         return response or {}
 
     def _record_call(self, owner, request_id, purpose, positions, job_id, model, usage,
@@ -1182,11 +1250,29 @@ class CatalogAiExamService:
         total = None
         if prompt_tokens is not None and completion_tokens is not None:
             total = prompt_tokens + completion_tokens
+        # OpenCode Go reports a real list_cost and remaining allowance inside
+        # usage.opencode; cost is 0 when the Go subscription covers the call.
+        opencode = {}
+        usage_cost = None
+        if isinstance(usage, dict):
+            usage_cost = _finite_number(usage.get('cost'))
+            if isinstance(usage.get('opencode'), dict):
+                opencode = usage['opencode']
+        list_cost = _finite_number(opencode.get('list_cost'))
+        allowance = _finite_number(opencode.get('allowance'))
+        billing_source = (opencode.get('billing_source')
+                          if isinstance(opencode.get('billing_source'), str) else None)
+        if list_cost is None and usage_cost is not None:
+            list_cost = usage_cost
+        amount_status = 'reported' if list_cost is not None else 'unknown'
         call = {'id': 'call-' + digest([request_id, purpose, utc_now(), time.perf_counter()])[:20],
                 'purpose': purpose, 'model': model or 'unknown',
                 'promptTokens': prompt_tokens, 'completionTokens': completion_tokens,
-                'totalTokens': total, 'amount': None, 'amountStatus': 'unknown',
-                'billingStatus': 'unknown', 'jobId': job_id, 'requestId': request_id,
+                'totalTokens': total, 'amount': list_cost, 'amountStatus': amount_status,
+                'billingStatus': amount_status, 'listCost': list_cost,
+                'cost': usage_cost, 'allowance': allowance,
+                'billingSource': billing_source,
+                'jobId': job_id, 'requestId': request_id,
                 'positions': [int(position) for position in positions],
                 'outcome': outcome, 'errorCode': error_code,
                 'latencyMs': int(round((time.perf_counter() - started) * 1000)),
@@ -1207,8 +1293,19 @@ class CatalogAiExamService:
             totals['promptTokens'] = int(totals.get('promptTokens') or 0) + int(prompt_tokens or 0)
             totals['completionTokens'] = int(totals.get('completionTokens') or 0) + int(completion_tokens or 0)
             totals['totalTokens'] = int(totals.get('totalTokens') or 0) + int(total or 0)
-            totals['amount'] = None
-            totals['amountStatus'] = 'unknown'
+            if list_cost is not None:
+                totals['listCost'] = round(float(totals.get('listCost') or 0) + float(list_cost), 10)
+                totals['amount'] = totals['listCost']
+                totals['amountStatus'] = 'reported'
+            else:
+                totals.setdefault('amount', None)
+                totals.setdefault('amountStatus', 'unknown')
+            if usage_cost is not None:
+                totals['cost'] = round(float(totals.get('cost') or 0) + float(usage_cost), 10)
+            if allowance is not None:
+                totals['allowance'] = allowance
+            if billing_source:
+                totals['billingSource'] = billing_source
             purpose_counts = totals.setdefault('purposeCounts', {})
             purpose_counts[purpose] = int(purpose_counts.get(purpose) or 0) + 1
         try:
@@ -1218,8 +1315,8 @@ class CatalogAiExamService:
             pass
 
     def _enrich_invocation(self, owner, course_id, request_hash, purpose, positions,
-                           job_id, request_id):
-        """Attach purpose/requestId to the platform invocation ledger (best effort)."""
+                           job_id, request_id, usage=None):
+        """Attach purpose/requestId and reported billing to the invocation ledger."""
         try:
             row = self.db.one('SELECT id FROM invocations WHERE user_id=? AND course_id=? '
                               'AND request_hash=? ORDER BY at DESC LIMIT 1',
@@ -1231,11 +1328,21 @@ class CatalogAiExamService:
             context = json.loads(meta['value']) if meta else {}
             if not isinstance(context, dict):
                 context = {}
+            opencode = usage.get('opencode') if isinstance(usage, dict) and isinstance(usage.get('opencode'), dict) else {}
+            list_cost = _finite_number(opencode.get('list_cost'))
+            if list_cost is None and isinstance(usage, dict):
+                list_cost = _finite_number(usage.get('cost'))
+            reported = list_cost is not None
             context.update({'purpose': purpose, 'requestId': request_id,
                             'generationRequestId': request_id,
                             'jobId': job_id or context.get('jobId'),
                             'slotPositions': [int(position) for position in positions],
-                            'amountStatus': 'unknown', 'billingStatus': 'unknown'})
+                            'listCost': list_cost,
+                            'allowance': _finite_number(opencode.get('allowance')),
+                            'billingSource': (opencode.get('billing_source')
+                                              if isinstance(opencode.get('billing_source'), str) else None),
+                            'amountStatus': 'reported' if reported else 'unknown',
+                            'billingStatus': 'reported' if reported else 'unknown'})
             self.db.execute('INSERT INTO meta(key,value) VALUES(?,?) '
                             'ON CONFLICT(key) DO UPDATE SET value=excluded.value',
                             (key, dumps(context)))
@@ -1350,7 +1457,11 @@ class CatalogAiExamService:
             'usage': {'modelCalls': totals.get('modelCalls'),
                       'promptTokens': totals.get('promptTokens'),
                       'completionTokens': totals.get('completionTokens'),
-                      'amount': None, 'amountStatus': 'unknown'},
+                      'amount': totals.get('amount'),
+                      'amountStatus': totals.get('amountStatus') or 'unknown',
+                      'listCost': totals.get('listCost'), 'cost': totals.get('cost'),
+                      'allowance': totals.get('allowance'),
+                      'billingSource': totals.get('billingSource')},
             'slots': [{'position': item['position'], 'questionId': item['questionId'],
                        'type': 'single' if item['slot']['type'] == 'single' else 'short',
                        'subject': item['slot']['subject'],

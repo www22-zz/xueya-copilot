@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-13T17:21:07+0800",
-  "elapsedSeconds": 10.0,
+  "at": "2026-12-13T18:59:43+0800",
+  "elapsedSeconds": 1170.8,
   "status": "failed",
   "stage": "failed",
-  "approved": 0,
-  "audited": 0,
+  "approved": 43,
+  "audited": 44,
   "paperId": null,
   "error": {
-    "code": "AI_UNAVAILABLE",
-    "reason": "AI_UNAVAILABLE",
+    "code": "AI_TIMEOUT",
+    "reason": "provider-call-failed:TimeoutError",
     "positions": [],
-    "at": "2026-12-13T09:20:58.580Z",
+    "at": "2026-12-13T10:59:39.355Z",
     "auditVersion": "qa-v2.0"
   }
 }

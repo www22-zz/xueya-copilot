@@ -1,62 +1,74 @@
 {
   "mode": "full",
-  "startedAt": "2026-12-13T17:20:45+0800",
+  "startedAt": "2026-12-13T18:40:00+0800",
   "database": {
-    "owner": "account-f6acb82e52d535e69bcd4d7bd19b9d93ab7d2193",
+    "owner": "account-65e9b4330d1abdf3d2ce7f432e263e062275db26",
     "requestStatus": "failed",
-    "publicFixedQuestions": 1187,
-    "totalQuestions": 1187,
+    "publicFixedQuestions": 1931,
+    "totalQuestions": 1931,
     "papers": 21,
     "invocations": {
-      "count": 1,
+      "count": 196,
       "statusCounts": {
+        "succeeded": 194,
+        "failed": 1,
         "unknown": 1
       },
-      "promptTokens": 0,
-      "completionTokens": 0,
-      "totalTokens": 0,
-      "amount": null,
-      "amountStatus": "unknown",
-      "billingStatus": "not_reported"
+      "promptTokens": 161362,
+      "completionTokens": 88919,
+      "totalTokens": 250281,
+      "amount": 0.07307741,
+      "amountStatus": "reported",
+      "listCost": 0.07307741,
+      "cost": 0.0,
+      "allowance": 0.00020466,
+      "billingSources": [
+        "go"
+      ],
+      "billingStatus": "reported"
     },
-    "invocationPurposes": {}
+    "invocationPurposes": {
+      "generate": 32,
+      "independent-solve": 115,
+      "semantic-review": 47
+    }
   },
   "deliveryDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
   "steps": [
     {
       "step": "copy-database",
-      "at": "2026-12-13T17:20:45+0800",
+      "at": "2026-12-13T18:40:00+0800",
       "database": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5\\db\\workspace.sqlite",
       "ok": true
     },
     {
       "step": "install-service",
-      "at": "2026-12-13T17:20:45+0800",
+      "at": "2026-12-13T18:40:00+0800",
       "jobType": "ai-exam-generate",
       "schemaReady": true
     },
     {
       "step": "register-account",
-      "at": "2026-12-13T17:20:45+0800",
+      "at": "2026-12-13T18:40:00+0800",
       "httpStatus": 200,
-      "username": "r5-live-172045"
+      "username": "r5-live-184000"
     },
     {
       "step": "login-account",
-      "at": "2026-12-13T17:20:57+0800",
+      "at": "2026-12-13T18:40:12+0800",
       "httpStatus": 200,
       "tokenIssued": true
     },
     {
       "step": "create-request",
-      "at": "2026-12-13T17:20:57+0800",
+      "at": "2026-12-13T18:40:12+0800",
       "httpStatus": 200,
-      "operationId": "r5-live-20261213-172057"
+      "operationId": "r5-live-20261213-184012"
     }
   ],
   "poll": [
     {
-      "at": "2026-12-13T17:20:57+0800",
+      "at": "2026-12-13T18:40:12+0800",
       "elapsedSeconds": 0.0,
       "status": "queued",
       "stage": "queued",
@@ -66,21 +78,1471 @@
       "error": null
     },
     {
-      "at": "2026-12-13T17:21:07+0800",
-      "elapsedSeconds": 10.0,
-      "status": "failed",
-      "stage": "failed",
+      "at": "2026-12-13T18:40:20+0800",
+      "elapsedSeconds": 8.0,
+      "status": "running",
+      "stage": "generating",
       "approved": 0,
       "audited": 0,
       "paperId": null,
-      "error": "AI_UNAVAILABLE"
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:40:28+0800",
+      "elapsedSeconds": 16.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 0,
+      "audited": 0,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:40:36+0800",
+      "elapsedSeconds": 24.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 2,
+      "audited": 2,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:40:44+0800",
+      "elapsedSeconds": 32.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 2,
+      "audited": 2,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:40:52+0800",
+      "elapsedSeconds": 40.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 2,
+      "audited": 2,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:00+0800",
+      "elapsedSeconds": 48.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:08+0800",
+      "elapsedSeconds": 56.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:16+0800",
+      "elapsedSeconds": 64.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:24+0800",
+      "elapsedSeconds": 72.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:32+0800",
+      "elapsedSeconds": 80.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:40+0800",
+      "elapsedSeconds": 88.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:48+0800",
+      "elapsedSeconds": 96.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 4,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:41:56+0800",
+      "elapsedSeconds": 104.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:04+0800",
+      "elapsedSeconds": 112.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:12+0800",
+      "elapsedSeconds": 120.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 4,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:20+0800",
+      "elapsedSeconds": 128.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 6,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:28+0800",
+      "elapsedSeconds": 136.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 6,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:36+0800",
+      "elapsedSeconds": 144.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 6,
+      "audited": 6,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:44+0800",
+      "elapsedSeconds": 152.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 8,
+      "audited": 8,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:42:52+0800",
+      "elapsedSeconds": 160.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 8,
+      "audited": 8,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:00+0800",
+      "elapsedSeconds": 168.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 8,
+      "audited": 8,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:08+0800",
+      "elapsedSeconds": 176.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 8,
+      "audited": 8,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:16+0800",
+      "elapsedSeconds": 184.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 9,
+      "audited": 10,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:24+0800",
+      "elapsedSeconds": 192.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 9,
+      "audited": 10,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:32+0800",
+      "elapsedSeconds": 200.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 9,
+      "audited": 10,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:40+0800",
+      "elapsedSeconds": 208.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:48+0800",
+      "elapsedSeconds": 216.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:43:56+0800",
+      "elapsedSeconds": 224.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:04+0800",
+      "elapsedSeconds": 232.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:12+0800",
+      "elapsedSeconds": 240.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:20+0800",
+      "elapsedSeconds": 248.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:28+0800",
+      "elapsedSeconds": 256.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:36+0800",
+      "elapsedSeconds": 264.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 11,
+      "audited": 11,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:44+0800",
+      "elapsedSeconds": 272.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 13,
+      "audited": 13,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:44:52+0800",
+      "elapsedSeconds": 280.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 13,
+      "audited": 13,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:00+0800",
+      "elapsedSeconds": 288.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 13,
+      "audited": 13,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:09+0800",
+      "elapsedSeconds": 296.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 13,
+      "audited": 13,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:17+0800",
+      "elapsedSeconds": 304.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 13,
+      "audited": 13,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:25+0800",
+      "elapsedSeconds": 312.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:33+0800",
+      "elapsedSeconds": 320.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:41+0800",
+      "elapsedSeconds": 328.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:49+0800",
+      "elapsedSeconds": 336.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:45:57+0800",
+      "elapsedSeconds": 344.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:05+0800",
+      "elapsedSeconds": 352.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 14,
+      "audited": 15,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:13+0800",
+      "elapsedSeconds": 360.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:21+0800",
+      "elapsedSeconds": 368.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:29+0800",
+      "elapsedSeconds": 376.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:37+0800",
+      "elapsedSeconds": 384.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:45+0800",
+      "elapsedSeconds": 392.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:46:53+0800",
+      "elapsedSeconds": 400.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 16,
+      "audited": 16,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:01+0800",
+      "elapsedSeconds": 408.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 17,
+      "audited": 18,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:09+0800",
+      "elapsedSeconds": 416.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 17,
+      "audited": 18,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:17+0800",
+      "elapsedSeconds": 424.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 17,
+      "audited": 18,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:25+0800",
+      "elapsedSeconds": 432.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 19,
+      "audited": 19,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:33+0800",
+      "elapsedSeconds": 441.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 20,
+      "audited": 21,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:41+0800",
+      "elapsedSeconds": 449.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 20,
+      "audited": 21,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:49+0800",
+      "elapsedSeconds": 457.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 20,
+      "audited": 21,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:47:57+0800",
+      "elapsedSeconds": 465.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 22,
+      "audited": 22,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:05+0800",
+      "elapsedSeconds": 473.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 22,
+      "audited": 22,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:13+0800",
+      "elapsedSeconds": 481.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 22,
+      "audited": 22,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:21+0800",
+      "elapsedSeconds": 489.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 22,
+      "audited": 22,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:29+0800",
+      "elapsedSeconds": 497.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 22,
+      "audited": 22,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:37+0800",
+      "elapsedSeconds": 505.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 24,
+      "audited": 24,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:45+0800",
+      "elapsedSeconds": 513.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 24,
+      "audited": 24,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:48:53+0800",
+      "elapsedSeconds": 521.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 24,
+      "audited": 24,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:01+0800",
+      "elapsedSeconds": 529.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:09+0800",
+      "elapsedSeconds": 537.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:17+0800",
+      "elapsedSeconds": 545.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:25+0800",
+      "elapsedSeconds": 553.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:33+0800",
+      "elapsedSeconds": 561.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:41+0800",
+      "elapsedSeconds": 569.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:49+0800",
+      "elapsedSeconds": 577.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:49:57+0800",
+      "elapsedSeconds": 585.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 26,
+      "audited": 26,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:05+0800",
+      "elapsedSeconds": 593.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 28,
+      "audited": 28,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:13+0800",
+      "elapsedSeconds": 601.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 28,
+      "audited": 28,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:21+0800",
+      "elapsedSeconds": 609.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:29+0800",
+      "elapsedSeconds": 617.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:37+0800",
+      "elapsedSeconds": 625.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:45+0800",
+      "elapsedSeconds": 633.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:50:53+0800",
+      "elapsedSeconds": 641.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:01+0800",
+      "elapsedSeconds": 649.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:09+0800",
+      "elapsedSeconds": 657.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:17+0800",
+      "elapsedSeconds": 665.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 30,
+      "audited": 30,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:25+0800",
+      "elapsedSeconds": 673.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 32,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:33+0800",
+      "elapsedSeconds": 681.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 32,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:41+0800",
+      "elapsedSeconds": 689.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 32,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:49+0800",
+      "elapsedSeconds": 697.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 32,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:51:57+0800",
+      "elapsedSeconds": 705.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 32,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:06+0800",
+      "elapsedSeconds": 713.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 33,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:14+0800",
+      "elapsedSeconds": 721.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 33,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:22+0800",
+      "elapsedSeconds": 729.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 31,
+      "audited": 33,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:30+0800",
+      "elapsedSeconds": 737.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 33,
+      "audited": 33,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:38+0800",
+      "elapsedSeconds": 745.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 33,
+      "audited": 33,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:46+0800",
+      "elapsedSeconds": 753.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 35,
+      "audited": 35,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:52:54+0800",
+      "elapsedSeconds": 761.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 35,
+      "audited": 35,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:02+0800",
+      "elapsedSeconds": 769.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 37,
+      "audited": 37,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:10+0800",
+      "elapsedSeconds": 777.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 37,
+      "audited": 37,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:18+0800",
+      "elapsedSeconds": 785.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 37,
+      "audited": 37,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:26+0800",
+      "elapsedSeconds": 793.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 39,
+      "audited": 39,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:34+0800",
+      "elapsedSeconds": 801.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 39,
+      "audited": 39,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:42+0800",
+      "elapsedSeconds": 809.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 39,
+      "audited": 39,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:50+0800",
+      "elapsedSeconds": 817.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 39,
+      "audited": 39,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:53:58+0800",
+      "elapsedSeconds": 825.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 41,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:06+0800",
+      "elapsedSeconds": 833.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 41,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:14+0800",
+      "elapsedSeconds": 841.9,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 41,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:22+0800",
+      "elapsedSeconds": 850.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 41,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:30+0800",
+      "elapsedSeconds": 858.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:38+0800",
+      "elapsedSeconds": 866.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:46+0800",
+      "elapsedSeconds": 874.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:54:54+0800",
+      "elapsedSeconds": 882.0,
+      "status": "running",
+      "stage": "generating",
+      "approved": 41,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:02+0800",
+      "elapsedSeconds": 890.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:10+0800",
+      "elapsedSeconds": 898.1,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:18+0800",
+      "elapsedSeconds": 906.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:26+0800",
+      "elapsedSeconds": 914.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:34+0800",
+      "elapsedSeconds": 922.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 42,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:42+0800",
+      "elapsedSeconds": 930.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:50+0800",
+      "elapsedSeconds": 938.2,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:55:58+0800",
+      "elapsedSeconds": 946.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:06+0800",
+      "elapsedSeconds": 954.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:14+0800",
+      "elapsedSeconds": 962.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:22+0800",
+      "elapsedSeconds": 970.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:30+0800",
+      "elapsedSeconds": 978.3,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:38+0800",
+      "elapsedSeconds": 986.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:46+0800",
+      "elapsedSeconds": 994.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:56:54+0800",
+      "elapsedSeconds": 1002.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:02+0800",
+      "elapsedSeconds": 1010.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:10+0800",
+      "elapsedSeconds": 1018.4,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:18+0800",
+      "elapsedSeconds": 1026.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 42,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:26+0800",
+      "elapsedSeconds": 1034.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:34+0800",
+      "elapsedSeconds": 1042.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:42+0800",
+      "elapsedSeconds": 1050.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:50+0800",
+      "elapsedSeconds": 1058.5,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:57:58+0800",
+      "elapsedSeconds": 1066.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 43,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:06+0800",
+      "elapsedSeconds": 1074.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:14+0800",
+      "elapsedSeconds": 1082.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:23+0800",
+      "elapsedSeconds": 1090.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:31+0800",
+      "elapsedSeconds": 1098.6,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:39+0800",
+      "elapsedSeconds": 1106.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:47+0800",
+      "elapsedSeconds": 1114.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:58:55+0800",
+      "elapsedSeconds": 1122.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:03+0800",
+      "elapsedSeconds": 1130.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:11+0800",
+      "elapsedSeconds": 1138.7,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:19+0800",
+      "elapsedSeconds": 1146.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:27+0800",
+      "elapsedSeconds": 1154.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:35+0800",
+      "elapsedSeconds": 1162.8,
+      "status": "running",
+      "stage": "generating",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T18:59:43+0800",
+      "elapsedSeconds": 1170.8,
+      "status": "failed",
+      "stage": "failed",
+      "approved": 43,
+      "audited": 44,
+      "paperId": null,
+      "error": "AI_TIMEOUT"
     }
   ],
   "status": "failed",
   "amount": null,
   "amountStatus": "unknown",
-  "model": "mimo-v2.6-flash",
-  "baseUrl": "https://api.xiaomimimo.com/v1",
+  "model": "deepseek-v4.1-flash",
+  "baseUrl": "https://opencode.ai/inference/go/openai/v1",
   "budgets": {
     "runModelCalls": 16,
     "runOutputTokens": 32768,
@@ -89,15 +1551,15 @@
   },
   "catalogSchemaReady": true,
   "before": {
-    "publicFixedQuestions": 1187,
-    "questions": 1187,
+    "publicFixedQuestions": 1931,
+    "questions": 1931,
     "papers": 21
   },
-  "account": "r5-live-172045",
-  "requestId": "ai-exam-request-c457dc353c7565087a03dc0af63c223673d6a3a0",
+  "account": "r5-live-184000",
+  "requestId": "ai-exam-request-8705b7444bfce835b02d1188ab81ccf26574b031",
   "request": {
-    "requestId": "ai-exam-request-c457dc353c7565087a03dc0af63c223673d6a3a0",
-    "operationId": "r5-live-20261213-172057",
+    "requestId": "ai-exam-request-8705b7444bfce835b02d1188ab81ccf26574b031",
+    "operationId": "r5-live-20261213-184012",
     "status": "failed",
     "stage": "failed",
     "stageLabel": "生成失败",
@@ -111,11 +1573,11 @@
       "generationMode": "realtime-ai-original"
     },
     "progress": {
-      "approved": 0,
+      "approved": 43,
       "total": 47,
-      "audited": 0,
-      "evaluations": 0,
-      "percent": 0
+      "audited": 44,
+      "evaluations": 56,
+      "percent": 91
     },
     "slots": [
       {
@@ -123,7 +1585,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -131,7 +1593,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -139,7 +1601,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -147,7 +1609,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -155,23 +1617,23 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 6,
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 7,
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -179,7 +1641,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -187,7 +1649,7 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -195,15 +1657,15 @@
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 11,
         "subject": "数据结构",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -211,7 +1673,7 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -219,7 +1681,7 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -227,15 +1689,15 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 15,
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -243,7 +1705,7 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -251,15 +1713,15 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 18,
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -267,7 +1729,7 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -275,7 +1737,7 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -283,15 +1745,15 @@
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 22,
         "subject": "计算机组成原理",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -299,7 +1761,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -307,7 +1769,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -315,7 +1777,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -323,7 +1785,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -331,7 +1793,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -339,7 +1801,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -347,7 +1809,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -355,7 +1817,7 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -363,15 +1825,15 @@
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 2
       },
       {
         "position": 32,
         "subject": "操作系统",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -379,15 +1841,15 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 34,
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -395,7 +1857,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -403,7 +1865,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -411,7 +1873,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -419,7 +1881,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -427,7 +1889,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -435,7 +1897,7 @@
         "subject": "计算机网络",
         "type": "single",
         "points": 2,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -443,7 +1905,7 @@
         "subject": "数据结构",
         "type": "short",
         "points": 13,
-        "status": "pending",
+        "status": "approved",
         "attempts": 0
       },
       {
@@ -451,24 +1913,24 @@
         "subject": "数据结构",
         "type": "short",
         "points": 10,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 1
       },
       {
         "position": 43,
         "subject": "计算机组成原理",
         "type": "short",
         "points": 10,
-        "status": "pending",
-        "attempts": 0
+        "status": "approved",
+        "attempts": 2
       },
       {
         "position": 44,
         "subject": "计算机组成原理",
         "type": "short",
         "points": 13,
-        "status": "pending",
-        "attempts": 0
+        "status": "rejected-retry-pending",
+        "attempts": 1
       },
       {
         "position": 45,
@@ -495,38 +1957,44 @@
         "attempts": 0
       }
     ],
-    "jobId": "d6ba4b5d-d778-4f0f-a577-373d96e08aab",
+    "jobId": "752a77f2-aa38-4b21-b7ca-0db23ef295cb",
     "paperId": null,
     "error": {
-      "code": "AI_UNAVAILABLE",
-      "reason": "AI_UNAVAILABLE",
+      "code": "AI_TIMEOUT",
+      "reason": "provider-call-failed:TimeoutError",
       "positions": [],
-      "at": "2026-12-13T09:20:58.580Z",
+      "at": "2026-12-13T10:59:39.355Z",
       "auditVersion": "qa-v2.0"
     },
     "usage": {
-      "modelCalls": 1,
-      "completedCalls": 0,
-      "failedCalls": 1,
-      "promptTokens": 0,
-      "completionTokens": 0,
-      "totalTokens": 0,
-      "amount": null,
-      "amountStatus": "unknown",
-      "completedQuestions": 0,
+      "modelCalls": 196,
+      "completedCalls": 194,
+      "failedCalls": 2,
+      "promptTokens": 161091,
+      "completionTokens": 86871,
+      "totalTokens": 247962,
+      "amount": 0.07180796,
+      "amountStatus": "reported",
+      "listCost": 0.07180796,
+      "cost": 0.0,
+      "allowance": 0.00020466,
+      "billingSource": "go",
+      "completedQuestions": 43,
       "purposeCounts": {
-        "generate": 1
+        "generate": 32,
+        "independent-solve": 117,
+        "semantic-review": 47
       }
     },
-    "createdAt": "2026-12-13T09:20:57.711Z",
-    "updatedAt": "2026-12-13T09:20:58.580Z",
-    "finishedAt": "2026-12-13T09:20:58.580Z"
+    "createdAt": "2026-12-13T10:40:12.374Z",
+    "updatedAt": "2026-12-13T10:59:39.355Z",
+    "finishedAt": "2026-12-13T10:59:39.355Z"
   },
   "error": {
-    "code": "AI_UNAVAILABLE",
-    "reason": "AI_UNAVAILABLE",
+    "code": "AI_TIMEOUT",
+    "reason": "provider-call-failed:TimeoutError",
     "positions": [],
-    "at": "2026-12-13T09:20:58.580Z",
+    "at": "2026-12-13T10:59:39.355Z",
     "auditVersion": "qa-v2.0"
   }
 }

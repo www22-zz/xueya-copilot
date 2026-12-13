@@ -7,7 +7,9 @@ realtime AI exam request, polls the real stage/progress, then opens / saves / su
 generated paper. Evidence JSON, poll log and invocation/token statistics are written to
 docs/redesign/第二轮整改/R4_证据/r5 and the R5 record markdown.
 
-Billing amount is recorded as unknown: the provider does not report amounts.
+Billing: OpenCode Go reports usage.opencode.list_cost plus a remaining allowance; the
+ledger records both (cost=0 means the Go subscription covers the call). Amounts are never
+invented when the provider does not report them.
 
 Usage:
   python scripts/r5/run_realtime_ai_exam.py --mode smoke
@@ -78,22 +80,52 @@ def copy_database():
     return target
 
 
+def _number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
 def usage_of(rows):
     prompt = completion = 0
     statuses = {}
+    list_cost = usage_cost = 0.0
+    allowance = None
+    billing_sources = set()
+    reported_calls = 0
     for row in rows:
         statuses[row['status']] = statuses.get(row['status'], 0) + 1
         usage = json.loads(row['usage_json']) if row.get('usage_json') else None
-        if isinstance(usage, dict):
-            if type(usage.get('prompt_tokens')) is int:
-                prompt += usage['prompt_tokens']
-            if type(usage.get('completion_tokens')) is int:
-                completion += usage['completion_tokens']
+        if not isinstance(usage, dict):
+            continue
+        if type(usage.get('prompt_tokens')) is int:
+            prompt += usage['prompt_tokens']
+        if type(usage.get('completion_tokens')) is int:
+            completion += usage['completion_tokens']
+        opencode = usage.get('opencode') if isinstance(usage.get('opencode'), dict) else {}
+        cost = _number(usage.get('cost'))
+        reported = _number(opencode.get('list_cost'))
+        if reported is None:
+            reported = cost
+        if reported is not None:
+            list_cost += reported
+            reported_calls += 1
+        if cost is not None:
+            usage_cost += cost
+        if _number(opencode.get('allowance')) is not None:
+            allowance = _number(opencode.get('allowance'))
+        if isinstance(opencode.get('billing_source'), str):
+            billing_sources.add(opencode['billing_source'])
+    has_amount = reported_calls > 0
     return {'count': len(rows), 'statusCounts': statuses,
             'promptTokens': prompt, 'completionTokens': completion,
             'totalTokens': prompt + completion,
-            'amount': None, 'amountStatus': 'unknown',
-            'billingStatus': 'not_reported'}
+            'amount': round(list_cost, 12) if has_amount else None,
+            'amountStatus': 'reported' if has_amount else 'unknown',
+            'listCost': round(list_cost, 12) if has_amount else None,
+            'cost': round(usage_cost, 12) if has_amount else None,
+            'allowance': allowance, 'billingSources': sorted(billing_sources),
+            'billingStatus': 'reported' if has_amount else 'not_reported'}
 
 
 class RealtimeExamRunner:
@@ -262,6 +294,15 @@ class RealtimeExamRunner:
         return self._finish_full(client, db, headers, url, snapshot, started,
                                  public_before, papers_before)
 
+    def _apply_usage_amounts(self):
+        usage = (self.evidence.get('database') or {}).get('invocations') or {}
+        self.evidence['amount'] = usage.get('amount')
+        self.evidence['amountStatus'] = usage.get('amountStatus') or 'unknown'
+        self.evidence['listCost'] = usage.get('listCost')
+        self.evidence['cost'] = usage.get('cost')
+        self.evidence['allowance'] = usage.get('allowance')
+        self.evidence['billingSources'] = usage.get('billingSources')
+
     # --------------------------------------------------------------------- smoke
     def _finish_smoke(self, client, db, headers, url, snapshot, started):
         cancelled = False
@@ -291,6 +332,7 @@ class RealtimeExamRunner:
             'elapsedSeconds': round(time.time() - started, 1),
         }
         self.evidence['database'] = self._database_snapshot(db, snapshot)
+        self._apply_usage_amounts()
         self.evidence['status'] = 'smoke-complete'
         self.save()
         print('SMOKE ' + json.dumps(self.evidence['smoke'], ensure_ascii=False)[:2000], flush=True)
@@ -346,6 +388,7 @@ class RealtimeExamRunner:
                   score=report['score'], maxScore=report['maxScore'])
         self.evidence['database'] = self._database_snapshot(db, snapshot,
                                                             public_before=public_before)
+        self._apply_usage_amounts()
         self.evidence['status'] = 'succeeded'
         self.evidence['finishedAt'] = now_text()
         self.evidence['elapsedSeconds'] = round(time.time() - started, 1)
@@ -424,6 +467,15 @@ class RealtimeExamRunner:
                                         (paper_id,))['n']
         return output
 
+    @staticmethod
+    def _amount_text(usage):
+        if not usage or usage.get('amountStatus') != 'reported':
+            return 'unknown（供应商未返回金额；未编造）'
+        return ('list_cost 合计 ' + str(usage.get('listCost'))
+                + '；billed cost 合计 ' + str(usage.get('cost'))
+                + '（Go 订阅覆盖时 cost=0）；allowance 末值 ' + str(usage.get('allowance'))
+                + '；billing source ' + json.dumps(usage.get('billingSources'), ensure_ascii=False))
+
     # ------------------------------------------------------------------ report
     def _write_report(self):
         evidence = self.evidence
@@ -442,7 +494,7 @@ class RealtimeExamRunner:
             + '），调用走平台 provider 与账本；未伪造题面、未复用旧 ai-exams 模板。',
             '- 数据库：交付库副本 .tmp/delivery/db/workspace.sqlite → ' + str(evidence.get('database'))
             + '；未修改交付库/生产库。',
-            '- 金额：供应商未返回计费金额，金额记 unknown；token 来自 provider 返回的 usage。',
+            '- 金额：' + self._amount_text(usage) + '；token 来自 provider 返回的 usage。',
             '',
             '## 2. 真实调用链路与结果',
             '',
@@ -487,7 +539,7 @@ class RealtimeExamRunner:
             '- 平台 invocations：' + json.dumps(usage, ensure_ascii=False),
             '- invocation 用途分布：'
             + json.dumps((evidence.get('database') or {}).get('invocationPurposes'), ensure_ascii=False),
-            '- 金额：**unknown**（供应商未返回；未编造）。',
+            '- 金额：' + self._amount_text(usage) + '。',
             '',
             '## 5. 限制与风险',
             '',

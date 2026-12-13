@@ -1,0 +1,484 @@
+{
+  "task": "task-22 R5 五套 AI 原创预生成卷",
+  "paperIndex": 1,
+  "attempt": 1,
+  "runTag": "r5-pre-20261213",
+  "operationId": "r5-pre-20261213-p01-a1",
+  "requestId": "ai-exam-request-a765232ac1faa7eab3a919b2fde966b33b6896be",
+  "status": "failed",
+  "startedAt": "2026-12-13T18:28:42+0800",
+  "finishedAt": "2026-12-13T18:44:45+0800",
+  "elapsedSeconds": 963.9,
+  "database": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+  "deliveryDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+  "model": "deepseek-v4.1-flash",
+  "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+  "owner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+  "request": {
+    "requestId": "ai-exam-request-a765232ac1faa7eab3a919b2fde966b33b6896be",
+    "operationId": "r5-pre-20261213-p01-a1",
+    "status": "failed",
+    "stage": "failed",
+    "stageLabel": "生成失败",
+    "blueprint": {
+      "id": "blueprint-408-standard-v2",
+      "version": 2,
+      "questionCount": 47,
+      "totalScore": 150,
+      "durationMinutes": 180,
+      "realtime": true,
+      "generationMode": "realtime-ai-original"
+    },
+    "progress": {
+      "approved": 38,
+      "total": 47,
+      "audited": 40,
+      "evaluations": 52,
+      "percent": 81
+    },
+    "slots": [
+      {
+        "position": 1,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 2,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 3,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 4,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 5,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 6,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 7,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 8,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 9,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 10,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 11,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 12,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 13,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 14,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 15,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 16,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 17,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 18,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 19,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 20,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 21,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 22,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 23,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 24,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 25,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 26,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 27,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 28,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 29,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 30,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 31,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 32,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 33,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 34,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 35,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 36,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 37,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 38,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "exhausted",
+        "attempts": 3
+      },
+      {
+        "position": 39,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 40,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "rejected-retry-pending",
+        "attempts": 1
+      },
+      {
+        "position": 41,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 13,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 42,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 10,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 43,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 10,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 44,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 13,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 45,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 8,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 46,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 7,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 47,
+        "subject": "计算机网络",
+        "type": "short",
+        "points": 9,
+        "status": "pending",
+        "attempts": 0
+      }
+    ],
+    "jobId": "53f9ff83-514e-42fe-8065-76c6ef99180d",
+    "paperId": null,
+    "error": {
+      "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+      "reason": "槽位 38 连续 3 轮审核未通过（38:independent:mismatch），整卷不发布",
+      "positions": [
+        38
+      ],
+      "at": "2026-12-13T10:44:43.699Z",
+      "auditVersion": "qa-v2.0"
+    },
+    "usage": {
+      "modelCalls": 168,
+      "completedCalls": 161,
+      "failedCalls": 7,
+      "promptTokens": 118435,
+      "completionTokens": 64331,
+      "totalTokens": 182766,
+      "amount": 0.05286405,
+      "amountStatus": "reported",
+      "listCost": 0.05286405,
+      "cost": 0.0,
+      "allowance": 0.00014527,
+      "billingSource": "go",
+      "completedQuestions": 38,
+      "purposeCounts": {
+        "generate": 26,
+        "independent-solve": 102,
+        "semantic-review": 40
+      }
+    },
+    "createdAt": "2026-12-13T10:28:42.123Z",
+    "updatedAt": "2026-12-13T10:44:43.699Z",
+    "finishedAt": "2026-12-13T10:44:43.699Z"
+  },
+  "usage": {
+    "modelCalls": 168,
+    "completedCalls": 161,
+    "failedCalls": 7,
+    "promptTokens": 118435,
+    "completionTokens": 64331,
+    "totalTokens": 182766,
+    "amount": 0.05286405,
+    "amountStatus": "reported",
+    "listCost": 0.05286405,
+    "cost": 0.0,
+    "allowanceLast": 0.00014527,
+    "billingSource": "go",
+    "completedQuestions": 38,
+    "purposeCounts": {
+      "generate": 26,
+      "independent-solve": 102,
+      "semantic-review": 40
+    }
+  },
+  "error": {
+    "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+    "reason": "槽位 38 连续 3 轮审核未通过（38:independent:mismatch），整卷不发布",
+    "positions": [
+      38
+    ],
+    "at": "2026-12-13T10:44:43.699Z",
+    "auditVersion": "qa-v2.0"
+  },
+  "checks": null,
+  "paper": null,
+  "exam": null
+}

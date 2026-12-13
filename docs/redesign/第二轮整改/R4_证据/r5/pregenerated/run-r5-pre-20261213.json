@@ -1,0 +1,64 @@
+{
+  "task": "task-22 R5 五套 AI 原创预生成卷",
+  "runTag": "r5-pre-20261213",
+  "startedAt": "2026-12-13T18:45:27+0800",
+  "database": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+  "deliveryDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+  "requestedPapers": [
+    2
+  ],
+  "paperResults": [
+    {
+      "paperIndex": 2,
+      "status": "failed",
+      "requestId": "ai-exam-request-a77799553880da716e1e8a1555444dff983ffd9a",
+      "paperId": null,
+      "checks": null,
+      "error": {
+        "code": "AI_TIMEOUT",
+        "reason": "provider-call-failed:TimeoutError",
+        "positions": [],
+        "at": "2026-12-13T10:59:34.854Z",
+        "auditVersion": "qa-v2.0"
+      }
+    }
+  ],
+  "consecutiveFailures": 0,
+  "stoppedBy": {
+    "reason": "provider-blocker",
+    "paperIndex": 2,
+    "error": {
+      "code": "AI_TIMEOUT",
+      "reason": "provider-call-failed:TimeoutError",
+      "positions": [],
+      "at": "2026-12-13T10:59:34.854Z",
+      "auditVersion": "qa-v2.0"
+    }
+  },
+  "status": "running",
+  "databaseAction": "reused",
+  "model": "deepseek-v4.1-flash",
+  "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+  "budgets": {
+    "runModelCalls": 16,
+    "runOutputTokens": 32768,
+    "runTimeoutSeconds": 300.0,
+    "maxOutputTokens": 4096
+  },
+  "account": "r5-pregenerated",
+  "owner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+  "catalogSchemaReady": true,
+  "finishedAt": "2026-12-13T18:59:36+0800",
+  "elapsedSeconds": 848.8,
+  "usageTotals": {
+    "modelCalls": 340,
+    "promptTokens": 241829,
+    "completionTokens": 124646,
+    "totalTokens": 366475,
+    "listCost": 0.10361074,
+    "cost": 0.0,
+    "allowanceLast": 0.00010783,
+    "papers": 2,
+    "amountStatus": "reported"
+  }
+}

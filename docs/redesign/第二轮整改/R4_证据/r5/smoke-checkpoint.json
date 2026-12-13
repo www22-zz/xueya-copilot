@@ -1,16 +1,10 @@
 {
-  "at": "2026-12-13T17:19:48+0800",
-  "elapsedSeconds": 56.2,
-  "status": "failed",
-  "stage": "failed",
-  "approved": 0,
-  "audited": 0,
+  "at": "2026-12-13T17:55:13+0800",
+  "elapsedSeconds": 44.2,
+  "status": "running",
+  "stage": "generating",
+  "approved": 4,
+  "audited": 4,
   "paperId": null,
-  "error": {
-    "code": "AI_UNAVAILABLE",
-    "reason": "AI_UNAVAILABLE",
-    "positions": [],
-    "at": "2026-12-13T09:19:46.563Z",
-    "auditVersion": "qa-v2.0"
-  }
+  "error": null
 }

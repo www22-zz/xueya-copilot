@@ -402,19 +402,20 @@ def test_realtime_ai_paper_full_success(harness):
 
     # --------------------------------------------------------------- ledger/usage
     calls = provider.calls
-    # 24 batches of 2 slots; per-question solve/review for the 47 generated questions.
-    assert provider.calls_by_kind == {'generate': 24, 'independent-solve': 47,
+    # 20 single batches (2 slots) + 7 comprehensive batches (1 slot) = 27 batches;
+    # per-question solve/review for the 47 generated questions.
+    assert provider.calls_by_kind == {'generate': 27, 'independent-solve': 47,
                                       'semantic-review': 47}
-    assert provider.model_calls == 118
-    assert final['usage']['modelCalls'] == 118
-    assert final['usage']['completedCalls'] == 118
-    assert final['usage']['promptTokens'] == 11800
-    assert final['usage']['completionTokens'] == 5900
+    assert provider.model_calls == 121
+    assert final['usage']['modelCalls'] == 121
+    assert final['usage']['completedCalls'] == 121
+    assert final['usage']['promptTokens'] == 12100
+    assert final['usage']['completionTokens'] == 6050
     assert final['usage']['amount'] is None
     assert final['usage']['amountStatus'] == 'unknown'
     stored = ledger_state(db, request_id)
     ledger_calls = stored['ledger']['calls']
-    assert len(ledger_calls) == 118
+    assert len(ledger_calls) == 121
     assert {call['purpose'] for call in ledger_calls} == {
         'generate', 'independent-solve', 'semantic-review'}
     for call in ledger_calls:
@@ -544,7 +545,7 @@ def test_retry_limit_exhaustion_fails_without_partial_paper(harness):
     # Bounded retries: initial attempt + RETRY_LIMIT regenerations for that slot.
     state = ledger_state(db, created['requestId'])
     assert int(state['attempts']['2']) == RETRY_LIMIT + 1
-    assert provider.calls_by_kind['generate'] < 2 * 12
+    assert provider.calls_by_kind['generate'] < 4 * 12
 
 
 # ---------------------------------------------------------------------- cancel
@@ -618,7 +619,7 @@ def test_provider_failure_then_jobs_retry_recovers(harness):
     assert recovered['progress']['approved'] == 47
     assert db.one('SELECT COUNT(*) n FROM papers')['n'] == 1
     assert db.one('SELECT COUNT(*) n FROM questions')['n'] == 47
-    assert provider.calls_by_kind['generate'] == 25  # 1 failed + 24 successful batches
+    assert provider.calls_by_kind['generate'] == 28  # 1 failed + 27 successful batches
 
 
 # --------------------------------------------------------------- cross account
@@ -720,4 +721,4 @@ def test_slot_layout_matches_v2_blueprint():
     assert layout[0]['subject'] == '数据结构'
     assert layout[-1]['subject'] == '计算机网络'
     assert JOB_TYPE == 'ai-exam-generate'
-    assert RETRY_LIMIT == 2
+    assert RETRY_LIMIT == 4
