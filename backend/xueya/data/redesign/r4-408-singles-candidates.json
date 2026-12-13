@@ -1,0 +1,3684 @@
+{
+  "version": "r4-408-singles-20261213",
+  "generatedAt": "2026-12-13T17:01:01+0800",
+  "description": "R4 408 单选扩容（CO/OS/CN 各约 30 道原创题，qa-v2 审核后仅 approved 可合并）",
+  "counts": {
+    "co": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    },
+    "os": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    },
+    "cn": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    }
+  },
+  "questions": [
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s001",
+      "topic": "微程序控制器",
+      "prompt": "某计算机采用微程序控制器，控制存储器容量为 1024×32 位，微指令字长为 32 位。微指令格式中，下地址字段占 10 位，判别测试字段占 2 位，其余为微命令字段。若微命令字段采用直接控制方式（每一位对应一个微命令），则该控制器一条微指令最多可同时给出的微命令个数为（ ）。",
+      "options": [
+        "18",
+        "22",
+        "20",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "微指令字长 32 位，其中下地址字段 10 位、判别测试字段 2 位，剩余为微命令字段，其位数为 32 − 10 − 2 = 20 位。直接控制（水平型微指令、不编码）方式下，微命令字段的每一位直接控制一个微命令，因此一条微指令最多同时给出 20 个微命令，选 C。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7096fd16e8a4e768a87d2baeab2d539e871c1760",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7096fd16e8a4e768a87d2baeab2d539e871c1760",
+        "contentHash": "5579727ef53e3ae29778406d4b4e22fe91f00a52e3aa66192804fc72056caa59",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s002",
+      "topic": "校验码（海明距离）",
+      "prompt": "某校验码方案的最小海明距离 d_min = 5。若该编码方案只用于检错、不要求纠错，则最多可以保证检测出的比特错误位数为（ ）。",
+      "options": [
+        "2 位",
+        "3 位",
+        "4 位",
+        "5 位"
+      ],
+      "answer": 2,
+      "explanation": "码距 d_min 与检错能力 e 的关系为 d_min ≥ e + 1，故 e ≤ d_min − 1 = 4。若同时出现 5 位错误，接收码字可能恰好等于另一个合法码字而无法被判错，因此只检错时最多能保证检出 4 位错误，选 C。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e1aa2de20f676c52070298d2d25f1efe246ab979",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e1aa2de20f676c52070298d2d25f1efe246ab979",
+        "contentHash": "fccea0978bfc541b7906ebd9e92ebdf04678ae5f52ebdc827f810ac8f2b2ed05",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s003",
+      "topic": "x86 机器级表示：过程调用与栈帧",
+      "prompt": "在 x86-64 机器级程序中执行一条 call 指令时，下列关于返回地址与栈的操作的叙述中，正确的是（ ）。",
+      "options": [
+        "call 指令不改变栈指针，返回地址由被调用过程用 push 指令压栈",
+        "call 指令把返回地址压入栈，ret 指令从栈中弹出返回地址并据此跳转",
+        "返回地址存放在 rax 寄存器中，ret 指令从 rax 取地址跳转",
+        "call 与 jmp 对栈的影响相同，二者都只修改 rip 而不访问栈"
+      ],
+      "answer": 1,
+      "explanation": "call 指令执行时先把下一条指令的地址（即返回地址）压入栈，再把控制权转移到被调用过程；ret 指令则从栈顶弹出返回地址装入指令指针并继续执行。call 与 jmp 的关键区别正是 call 保存返回地址而 jmp 不保存，返回地址由 call 压栈而不是由被调用过程压栈，故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a6099f4474b23abc54b7d501a07b827866e69a74",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a6099f4474b23abc54b7d501a07b827866e69a74",
+        "contentHash": "5d891694e5aafc177ed7d4edd19ad75a091f5c321b2bcf6580155539213caf13",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s004",
+      "topic": "乘法运算（Booth 算法）",
+      "prompt": "用 Booth 算法（补码一位乘法）求两个 n 位补码数之积时，下列说法中正确的是（ ）。",
+      "options": [
+        "在乘数最低位右侧增设附加位 y−1 并令其初值为 0，根据乘数末位与 y−1 的组合决定加、减被乘数或不操作，最后部分积与乘数一起算术右移",
+        "每步只需对部分积做逻辑右移，因为 Booth 算法只处理无符号数",
+        "符号位与数值位必须分开处理，所得结果按原码解释",
+        "共需 n 次加法且不需要移位，附加位只用于记录当前进位"
+      ],
+      "answer": 0,
+      "explanation": "Booth 算法的规则是：在乘数最低位右侧增设附加位 y−1，初值为 0；每一步考察乘数最低位 yi 与 y−1 的组合，01 时加被乘数、10 时减被乘数、00 和 11 时不做运算，然后部分积与乘数联合进行算术右移。符号位与数值位一起参加运算，结果仍为补码，共需 n 次“判断—加法—算术右移”循环，故选 A。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e8c299490380c29466f2a5aae7d062489833cffb",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e8c299490380c29466f2a5aae7d062489833cffb",
+        "contentHash": "3d1cf8ba26c241cdf93817f6ecbcfe574a5137978510148b417b60ec825e7cf3",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s005",
+      "topic": "校验码（奇偶校验）",
+      "prompt": "关于奇偶校验码，下列说法中正确的是（ ）。",
+      "options": [
+        "偶校验码的最小码距为 2，能检出所有奇数位错误，但不能指出错误位置、不能纠正错误",
+        "偶校验码的最小码距为 1，因此只能检出 1 位错误",
+        "奇偶校验码可以通过重新计算校验位来纠正 1 位数据错误",
+        "奇偶校验码能检出所有偶数位错误，其检错能力与出错位数无关"
+      ],
+      "answer": 0,
+      "explanation": "奇偶校验是在数据位后附加 1 位校验位，使码字中 1 的个数为奇数（奇校验）或偶数（偶校验）。任意改变 1 位都会破坏奇偶性，因此最小码距为 2：可检出所有奇数位（1、3、5…）错误，但出现 2 位错误时奇偶性不变会漏检，且校验位不能定位错误、不能纠错。故 A 正确；B 关于码距与检错数的结论错误，C、D 也不成立，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7448c7a7463561046534dfb408d9cd85705bfa0f",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7448c7a7463561046534dfb408d9cd85705bfa0f",
+        "contentHash": "962e487396c07116b85a8f73112577b0048c6b92ba1d4e0781a20a7d5bffe6bb",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s006",
+      "topic": "校验码（CRC）",
+      "prompt": "某数据链路层协议采用 CRC 校验，生成多项式为 G(x) = x^4 + x^3 + 1，即二进制串 11001。若待发送的数据为 k 位，则发送方在数据后附加的冗余码（FCS）的位数为（ ）。",
+      "options": [
+        "3 位",
+        "4 位",
+        "5 位",
+        "k 位"
+      ],
+      "answer": 1,
+      "explanation": "CRC 的冗余码是数据多项式乘以 x^r 后对生成多项式做模 2 除法所得的余数，余数位数等于生成多项式的最高次数 r，与数据长度 k 无关。本题 G(x)=x^4+x^3+1 的最高次数为 4，故 FCS 为 4 位（即生成多项式二进制串 11001 去掉最高位后共 4 位），选 B。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3ddc520ca2202f30bf3283c36ff1810ac236cdf8",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3ddc520ca2202f30bf3283c36ff1810ac236cdf8",
+        "contentHash": "ea93b7ef7a6e5c01b627e9469099725745ad72c11af57abee678fcb8e90777ac",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s007",
+      "topic": "校验码（海明码）",
+      "prompt": "对 8 位二进制数据进行单比特纠错的海明编码，至少需要增加的校验位个数为（ ）。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "设校验位为 k 位，则编码后总码长为 n = 8 + k。海明码需要能区分“无错”和 n 个可能的 1 位错误位置，故须满足 2^k ≥ n + 1，即 2^k ≥ 8 + k + 1。k=3 时 8 < 12 不满足；k=4 时 16 ≥ 13 满足，因此至少需要 4 位校验位（总码长 12 位），选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5dad0859ad0f97bac46e20511976c8ab6ce65285",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5dad0859ad0f97bac46e20511976c8ab6ce65285",
+        "contentHash": "8946086ce1c76f1849ec9b4f8382a2f9ecc08629ef34cc5253707bf1feb68150",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s008",
+      "topic": "校验码（海明距离）",
+      "prompt": "某海明码的最小码距 d_min = 3。若该编码仅用于纠正错误，则最多能纠正的比特错误位数为（ ）。",
+      "options": [
+        "不能纠错",
+        "2 位",
+        "3 位",
+        "1 位"
+      ],
+      "answer": 3,
+      "explanation": "纠正 t 位错误要求最小码距满足 d_min ≥ 2t + 1。d_min = 3 时 2t + 1 ≤ 3，解得 t ≤ 1，故最多纠正 1 位错误（经典 (7,4) 海明码正是 d_min=3、纠 1 位错的情形）。纠 2 位错至少需要 d_min ≥ 5，选 D。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6512b0f01893d935a713e1c23bc58eadea051fca",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6512b0f01893d935a713e1c23bc58eadea051fca",
+        "contentHash": "0855d3f121b6da122af792f83ab0e38363f61654cf7613051ee2685d5b52587e",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s009",
+      "topic": "乘法运算（原码一位乘）",
+      "prompt": "用原码一位乘法计算两个 n 位定点数的乘积时，关于符号位与数值位的处理，下列说法中正确的是（ ）。",
+      "options": [
+        "先把两个操作数都取反再按无符号数相乘，乘积符号始终为 0",
+        "符号位与数值位一起参加部分积运算，最后对乘积取补码",
+        "符号位单独按异或处理，数值部分取绝对值后按无符号数相乘，乘积符号由两数符号异或决定",
+        "数值位相乘时先对乘数进行算术右移，符号位不单独处理"
+      ],
+      "answer": 2,
+      "explanation": "原码一位乘法的规则是符号位与数值位分开处理：乘积的符号位等于两个操作数符号位的异或，数值部分分别取绝对值后按无符号数逐位相乘并右移部分积，最后把符号位与数值位拼接得到原码乘积。B、D 混淆了补码乘法的处理方式，A 的“取反”没有依据，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0baa707557c4cdba58282c1c3e15a3c252dbe380",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0baa707557c4cdba58282c1c3e15a3c252dbe380",
+        "contentHash": "8691a78972ae8a7279dad4e39a536e29305deca6d421693f95b173f25584047e",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s010",
+      "topic": "除法运算（加减交替法）",
+      "prompt": "用加减交替法（不恢复余数法）实现原码除法时，若某一步试减后得到的余数为负，则下一步的正确操作是（ ）。",
+      "options": [
+        "先用加除数的方法把余数恢复为正，再左移一位并减除数",
+        "不恢复余数，将负余数左移一位后改为加上除数",
+        "将负余数右移一位后继续减除数",
+        "立即把该位商置 1 并结束整个除法运算"
+      ],
+      "answer": 1,
+      "explanation": "加减交替法的规则是：余数为正时商 1，下一步左移后减除数；余数为负时商 0，不恢复余数，而是把负余数左移一位后改为加除数，这样可省去恢复余数的加法操作。恢复余数法才需要先加除数恢复，故 A 描述的是恢复余数法，B 正确，选 B。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a8edda2b426a14221861ffca6125f4067ac8d52f",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a8edda2b426a14221861ffca6125f4067ac8d52f",
+        "contentHash": "b05d44ac6785f0152f827257d574a5631e604e1408dd9794f480ac034caa90fb",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s011",
+      "topic": "乘法运算（原码一位乘）",
+      "prompt": "用原码一位乘法求两个 8 位定点整数（各含 1 位符号位和 7 位数值位）的乘积时，在数值位相乘过程中，部分积需要进行的右移次数为（ ）。",
+      "options": [
+        "6",
+        "8",
+        "7",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "原码一位乘法中符号位单独处理，数值位按无符号数逐位相乘：乘数有 n 位数值位，就需要进行 n 次“部分积加被乘数（或加 0）后右移一位”的操作。8 位定点整数含 1 位符号位，数值位为 7 位，故共右移 7 次，得到一个 16 位（含符号位）的乘积，选 C。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1747346bbc44759c04aa30d58caa92aeeb3d23b5",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1747346bbc44759c04aa30d58caa92aeeb3d23b5",
+        "contentHash": "6c4652086d432eea87eba42e5072f1f4e1540486fc3370e4dffcb82e046e7f53",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s012",
+      "topic": "微程序控制器",
+      "prompt": "某微程序控制器中，控制存储器（CM）的容量为 512×36 位，微指令字长为 36 位。若一条机器指令对应的微程序平均包含 12 条微指令，则该控制存储器最多可容纳的机器指令微程序个数为（ ）。",
+      "options": [
+        "12",
+        "42",
+        "36",
+        "512"
+      ],
+      "answer": 1,
+      "explanation": "控制存储器共 512 个单元，每个单元存放一条 36 位微指令，故最多可存放 512 条微指令。每条机器指令的微程序平均占用 12 条微指令，512 ÷ 12 = 42 余 8，因此最多可容纳 42 个完整的机器指令微程序，剩余 8 个单元不足以再放一个完整微程序，选 B。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4023cac942a4ab0ccfcc29f1c70ed52920e4bb79",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4023cac942a4ab0ccfcc29f1c70ed52920e4bb79",
+        "contentHash": "a5419a1cf84ee10ccde4f55d1ce58023bf0f6637278d207181e1712e969ab9ba",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s013",
+      "topic": "控制器（硬布线与微程序）",
+      "prompt": "与硬布线控制器相比，微程序控制器的主要特点是（ ）。",
+      "options": [
+        "只能用于 RISC 处理器，并且必须采用流水线结构",
+        "完全由组合逻辑电路产生控制信号，速度快但无法修改指令系统",
+        "不需要时钟信号，控制信号直接由机器指令的操作码产生",
+        "用控制存储器中的微程序产生控制信号，设计规整、易于修改和扩展指令系统，但速度通常较慢"
+      ],
+      "answer": 3,
+      "explanation": "微程序控制器把每条机器指令的执行过程分解为若干条微指令并固化在控制存储器中，控制信号由微指令产生，因此设计规整、便于修改和扩充指令系统，但需要读取控制存储器，速度一般慢于硬布线控制器。硬布线控制器由组合逻辑电路产生控制信号，速度快但修改困难；微程序控制器并不限定 RISC 或流水线，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6e65395b8b9ea0c3b6d338a832997d850387b92e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6e65395b8b9ea0c3b6d338a832997d850387b92e",
+        "contentHash": "d4da84c64f0b3808cb86ec6ca26dcfbbeed34125b588a4eb0c1c9a623286637d",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s014",
+      "topic": "微程序控制器（微地址形成）",
+      "prompt": "在微程序控制器中，采用断定方式（下址字段方式）形成后继微地址的含义是（ ）。",
+      "options": [
+        "由 ALU 的运算结果决定后继微地址，不需要下地址字段",
+        "由微指令计数器自动加 1 得到后继微地址，不能实现跳转",
+        "由机器指令的操作码直接给出后继微指令地址，与微指令格式无关",
+        "由微指令中的下地址字段直接（或经判别测试字段修改后）给出后继微指令的地址"
+      ],
+      "answer": 3,
+      "explanation": "微地址的形成方式主要有计数器方式和断定方式。断定方式在微指令中设置下地址字段，直接（或在判别测试结果参与下）给出下一条微指令的地址，因此可灵活实现微程序分支。计数器方式由微程序计数器加 1 形成顺序地址，B 描述的是计数器方式；操作码给出入口地址只是微程序入口的确定方式，与“后继微地址”不同，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-521493a2bf725d2e5a2a766ddd2ba9fa675513cb",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-521493a2bf725d2e5a2a766ddd2ba9fa675513cb",
+        "contentHash": "de56f33b0c49b8a27ebaf3c2b73fde84f0e4ae2f35ec61b32d968f4844760441",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s015",
+      "topic": "控制器（指令周期）",
+      "prompt": "下列关于指令周期、机器周期和时钟周期的叙述中，正确的是（ ）。",
+      "options": [
+        "机器周期与时钟周期是同一个概念，指令周期只取决于 CPU 主频",
+        "一个时钟周期包含若干个机器周期，且所有指令的指令周期都固定等于 1 个时钟周期",
+        "一个指令周期通常包含若干个机器周期，一个机器周期又包含若干个时钟周期，不同指令的指令周期长度可以不同",
+        "指令周期的长度只由 CPU 主频决定，与具体指令的类型和处理步骤无关"
+      ],
+      "answer": 2,
+      "explanation": "时钟周期是 CPU 的基本时间单位；机器周期（CPU 周期）通常由若干个时钟周期组成，对应完成一个基本操作所需时间；一个指令周期由取指、译码、执行等若干机器周期组成。由于不同指令的操作步骤不同，其指令周期长度可以不同。B、C、D 颠倒了层次关系或忽略了指令类型的影响，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-df5a1e62fca896367327a6215e1a7cc0b724d10b",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-df5a1e62fca896367327a6215e1a7cc0b724d10b",
+        "contentHash": "91e4d2153fc4dba5d3233beadbd3e5d5e48142292fc4b328d0644a1b971a37db",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s016",
+      "topic": "IEEE 754 浮点格式",
+      "prompt": "IEEE 754 单精度浮点数用 1 位符号位、8 位阶码和 23 位尾数表示。其能表示的最小正规格化数，对应的阶码字段和尾数字段分别是（ ）。",
+      "options": [
+        "阶码字段为 0111 1111，尾数字段为 23 个 0",
+        "阶码字段为 0000 0000，尾数字段为 23 个 0",
+        "阶码字段为 1111 1110，尾数字段为 23 个 1",
+        "阶码字段为 0000 0001，尾数字段为 23 个 0"
+      ],
+      "answer": 3,
+      "explanation": "单精度阶码采用移码（偏置 127），阶码字段 0000 0001 对应真值 1−127 = −126；尾数取最小值全 0，隐含整数位为 1，故最小正规格化数为 1.0×2^−126。阶码全 0（0000 0000）表示 0 或非规格化数，不是规格化数；1111 1110 是最大阶码，0111 1111 对应真值 0 阶，故选 D。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6127ad46d1c96148f63a5d1e19aabd7a935e491d",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6127ad46d1c96148f63a5d1e19aabd7a935e491d",
+        "contentHash": "ec39a557d97d036cacedd0b59f6fa3531e2bff6e3532e4155e5b7b7bec01b427",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s017",
+      "topic": "IEEE 754 浮点格式（特殊值）",
+      "prompt": "IEEE 754 单精度浮点数的位模式 0x7F800000 表示（ ）。",
+      "options": [
+        "NaN（非数）",
+        "−∞（负无穷）",
+        "+∞（正无穷）",
+        "最大正规格化数"
+      ],
+      "answer": 2,
+      "explanation": "把 0x7F800000 写成二进制为 0 11111111 000…0：符号位为 0，阶码字段全 1，尾数字段全 0。按 IEEE 754 规定，阶码全 1 且尾数全 0 表示无穷大，符号位为 0 即 +∞；符号位为 1 才是 −∞，阶码全 1 而尾数非 0 表示 NaN。故该位模式表示 +∞，选 C。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0428cdfda53bc86939717cf1030203f1b003fd26",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0428cdfda53bc86939717cf1030203f1b003fd26",
+        "contentHash": "dbb593bdc8a29b33d34956d6dd560b7abadb0b707d78b66f550617e6a29a87d3",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s018",
+      "topic": "IEEE 754 浮点格式（非规格化数）",
+      "prompt": "IEEE 754 单精度浮点数的机器码为 0x00000001 时，其表示的十进制真值为（ ）。",
+      "options": [
+        "2^−127",
+        "2^−126",
+        "2^−149",
+        "2^−23"
+      ],
+      "answer": 2,
+      "explanation": "0x00000001 的阶码字段全 0、尾数字段最低位为 1，属于非规格化数。非规格化数按阶码真值 E = 1−127 = −126、尾数不隐含整数位 1 解释，其值为 0.f × 2^−126，其中 f = 2^−23，故真值 = 2^−23 × 2^−126 = 2^−149。2^−126 是最小正规格化数，2^−23 是尾数最低位的权值，故选 C。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8c106654994efb5c18b54d414d305432140ca0f",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8c106654994efb5c18b54d414d305432140ca0f",
+        "contentHash": "5aac20759cc8c927d08d1a49b4afa06193ff5a2358d4eea5582b5aedad250fad",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s019",
+      "topic": "浮点加减运算与舍入",
+      "prompt": "进行浮点数加减运算时，对阶操作通常遵循的原则是（ ）。",
+      "options": [
+        "小阶向大阶看齐：阶码小的操作数尾数右移若干位，移出的位参与舍入",
+        "大阶向小阶看齐：阶码大的操作数尾数左移若干位",
+        "两数阶码取算术平均后直接相加尾数",
+        "对阶只改变尾数的符号，不改变阶码和尾数数值"
+      ],
+      "answer": 0,
+      "explanation": "浮点加减需先使两数阶码相同，才能对尾数加减。为避免左移大阶数尾数导致高位丢失、也避免阶码变化带来溢出判断困难，规定小阶向大阶看齐，即把阶码较小的数的尾数右移（其值不变但精度降低），右移时移出的位按舍入规则处理。故 A 正确；B 方向相反且会丢失高位，C、D 均不符合对阶定义，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d9cb03ac4913d3969e921d2f813aa859142b6063",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d9cb03ac4913d3969e921d2f813aa859142b6063",
+        "contentHash": "408f4d311de7700df54c699926b387c3a601bb8e4f5d9f6c3ad92f499a1b0338",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s020",
+      "topic": "IEEE 754 浮点格式（表示范围）",
+      "prompt": "IEEE 754 单精度浮点数能表示的最大正规格化数约为（ ）。",
+      "options": [
+        "(1 − 2^−23) × 2^127",
+        "(2 − 2^−24) × 2^128",
+        "2^128",
+        "(2 − 2^−23) × 2^127"
+      ],
+      "answer": 3,
+      "explanation": "单精度最大阶码字段为 1111 1110，对应阶码真值 254−127 = 127；尾数字段全 1 时尾数绝对值为 1.111…1（23 个 1）= 2 − 2^−23。故最大正规格化数为 (2 − 2^−23) × 2^127。选项 B 的阶码超出规格化范围，C 未考虑尾数上限，A 漏掉了隐含整数位 1，故选 D。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7e637ab3349024b2e94c8969bf861c27435048c4",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7e637ab3349024b2e94c8969bf861c27435048c4",
+        "contentHash": "7c306e08b515cdb5b4484496396bab3c5d1bf4ac2ffbf6f52f8e09433ff79882",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s021",
+      "topic": "IEEE 754 浮点格式（精度）",
+      "prompt": "IEEE 754 单精度浮点数在规格化情况下有 23 位显式尾数，加上隐含的整数位，有效二进制位数为 24 位。该格式通常能保证的十进制有效数字约为（ ）。",
+      "options": [
+        "7 位",
+        "4 位",
+        "10 位",
+        "16 位"
+      ],
+      "answer": 0,
+      "explanation": "n 位二进制有效位对应的十进制有效数字约为 n × log10 2 ≈ n × 0.3010。单精度有效位为 24 位，24 × 0.3010 ≈ 7.22，故单精度通常可保证约 7 位十进制有效数字（float 约 7 位，double 为 53 位有效位、约 16 位十进制）。故 A 正确，B、C、D 不符合，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0183e895f40e83e655656f65380f4bfbdefe3aab",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0183e895f40e83e655656f65380f4bfbdefe3aab",
+        "contentHash": "999c1d6b10fb3040ab7f272e814c7d499fa910d2521be1b5a96437295cb44f7b",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s022",
+      "topic": "x86 机器级表示（条件码）",
+      "prompt": "在 x86-64 中，cmp 指令对两个操作数做减法并据此设置标志位，但不保存减法结果。条件转移指令 jne（jnz，即“不相等时转移”）发生转移所依据的标志位及其取值是（ ）。",
+      "options": [
+        "ZF = 1",
+        "ZF = 0",
+        "SF = 1",
+        "CF = 1"
+      ],
+      "answer": 1,
+      "explanation": "cmp 执行减法并设置 ZF、SF、OF、CF 等标志位：若两个操作数相等，减法结果为 0，则 ZF = 1；不相等则 ZF = 0。je（jz）在 ZF = 1 时转移，而 jne（jnz）在 ZF = 0 即两数不相等时转移。SF、CF 分别反映结果符号与进位情况，不能单独用于判断两个操作数是否相等，故 jne 依赖的条件是 ZF = 0，选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-934d31876fed2ebfef77965fe2120f301618f46e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-934d31876fed2ebfef77965fe2120f301618f46e",
+        "contentHash": "b16eccabd7fbf4af4549474b58e67ec0323b1941b3d4c123b001dcbeb8328625",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:56:31+0800",
+        "report": "audit-v2-r4s-co-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s023",
+      "topic": "x86 机器级表示（过程调用与栈帧）",
+      "prompt": "在 x86-64 汇编中，过程返回前执行的 leave 指令完成的操作是（ ）。",
+      "options": [
+        "把 %rbp 的值送入 %rsp，再从栈中弹出旧的 %rbp，从而撤销当前栈帧",
+        "把 %rbp 压入栈，再把 %rsp 送入 %rbp，从而建立新的栈帧",
+        "从栈中弹出返回地址并直接跳转到该地址",
+        "只把 %rsp 恢复到调用前的值，不修改 %rbp"
+      ],
+      "answer": 0,
+      "explanation": "leave 等价于两条指令：mov %rbp, %rsp（AT&T 语法，含义为 %rsp ← %rbp，释放当前栈帧）和 pop %rbp（弹出调用者保存的旧帧指针，恢复调用者的栈帧）。B 描述的是进入过程时建立栈帧的 push %rbp; mov %rsp, %rbp；C 是 ret 指令的行为；D 不完整。故 A 正确，选 A。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-79b07f4511b8a66630f1e4dd2493a8340b073c57",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-79b07f4511b8a66630f1e4dd2493a8340b073c57",
+        "contentHash": "3e3baec4efaaf850d7c4fc9046ae62c8bafbcc4e1ff95e9e35edae896040757c",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s024",
+      "topic": "x86 机器级表示（寻址方式）",
+      "prompt": "在 x86-64 中，指令 mov 8(%rbp,%rax,4), %rdx 的源操作数采用基址加变址比例寻址。若执行前 %rbp = 0x1000、%rax = 3，则该源操作数的有效地址 EA 为（ ）。",
+      "options": [
+        "0x100B",
+        "0x1018",
+        "0x1014",
+        "0x1020"
+      ],
+      "answer": 2,
+      "explanation": "x86-64 的寻址形式 disp(base,index,scale) 的有效地址为 EA = disp + base + index × scale。代入 disp = 8、base = %rbp = 0x1000、index = %rax = 3、scale = 4，得 EA = 8 + 0x1000 + 3×4 = 0x1000 + 8 + 12 = 0x1014，故选 C。注意 disp 是十进制 8（即 0x8），比例因子 4 只作用于变址寄存器。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e08e2ad886d31848bc0dba9f460431f3093d5216",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e08e2ad886d31848bc0dba9f460431f3093d5216",
+        "contentHash": "4215380179890e477d799e9428784014395b07762483b1d0473774d87eabff8a",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s025",
+      "topic": "指令编码",
+      "prompt": "某 32 位指令格式规定：操作码占第 31～26 位，rs 占第 25～21 位，rt 占第 20～16 位，rd 占第 15～11 位，低 11 位为立即数 imm。若 opcode = 0x05、rs = 3、rt = 6、rd = 9、imm = 0x12，则按该格式编码得到的 32 位指令字为（ ）。",
+      "options": [
+        "0x14668812",
+        "0x14660412",
+        "0x14664810",
+        "0x14664812"
+      ],
+      "answer": 3,
+      "explanation": "按字段位置计算：opcode 0x05 左移 26 位得 0x14000000；rs=3 左移 21 位得 0x00600000；rt=6 左移 16 位得 0x00060000；rd=9 左移 11 位得 0x00004800；imm=0x12 直接放低 11 位。相加得 0x14000000 + 0x00600000 + 0x00060000 + 0x00004800 + 0x12 = 0x14664812，故选 D。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 5,
+              "rs": 3,
+              "rt": 6,
+              "rd": 9,
+              "imm": 18
+            },
+            "expect": {
+              "value": 342247442,
+              "hex": "0x14664812"
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc0c446807bc9c2601d2405c758b7d0842dc524e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc0c446807bc9c2601d2405c758b7d0842dc524e",
+        "contentHash": "8ca2321f07f856edb898c1dd48944a7d33fff472bd30b7f250079c5144aa35c1",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s026",
+      "topic": "DMA 方式",
+      "prompt": "某系统采用 DMA 方式在主存与高速外设之间传送 4 KB 数据块。DMA 控制器每传送 1 个字节需要占用总线 1 个时钟周期，总线时钟频率为 100 MHz。若忽略 DMA 预处理和后处理时间，则 DMA 控制器为传送该数据块占用总线的时间约为（ ）。",
+      "options": [
+        "40.96 μs",
+        "20.48 μs",
+        "81.92 μs",
+        "409.60 μs"
+      ],
+      "answer": 0,
+      "explanation": "DMA 采用周期挪用方式时，每传送 1 字节占用 1 个总线时钟周期。4 KB = 4096 字节，共需 4096 个时钟周期；时钟周期 = 1/100 MHz = 10 ns，故占用总线时间 = 4096 × 10 ns = 40960 ns = 40.96 μs，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0209b6750fa1fde87699f793eb3728e6b5f47118",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0209b6750fa1fde87699f793eb3728e6b5f47118",
+        "contentHash": "d110a80540c32e0bbea53e68b4eee21428ab0dcd23289e674645875d2a7b3331",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s027",
+      "topic": "Cache 写策略",
+      "prompt": "关于 Cache 写策略，下列叙述中正确的是（ ）。",
+      "options": [
+        "写直达（write-through）每次写操作都同时写 Cache 和主存，实现简单、一致性好，但写开销大，通常配合写缓冲减少等待",
+        "写回（write-back）在每次写命中时立即写主存，因此不需要设置脏位",
+        "写回法在块被替换时才把整块写回主存，所以其一致性维护比写直达更简单",
+        "全写法（写直达）在替换时要把被替换的整块写回主存，故必须设置脏位"
+      ],
+      "answer": 0,
+      "explanation": "写直达法在每次写命中时同时更新 Cache 和主存，控制简单、Cache 与主存一致性好，但每次写都要访问主存、开销大，常用写缓冲（write buffer）缓解。写回法只在写命中时修改 Cache 并置脏位，替换时脏块才写回主存，故需要脏位且一致性维护更复杂；写直达不需要脏位。B、C、D 均把两种策略的特征混淆，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e84c770db9d6181cf52d0928d1d022bf4c9f9fc7",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e84c770db9d6181cf52d0928d1d022bf4c9f9fc7",
+        "contentHash": "28d5092b24f8c6fa6a31dbb9249e59467aec6dd9f0a57296b7bb1145a9b92eb7",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s028",
+      "topic": "虚拟存储器（TLB）",
+      "prompt": "某系统采用页式虚拟存储管理并设置 TLB（快表）。下列关于 TLB 与页表的叙述中，正确的是（ ）。",
+      "options": [
+        "TLB 命中时可直接得到页框号而无需再访问页表；TLB 未命中时仍需访问页表，所缺页表项可能已在 Cache 或主存中",
+        "TLB 命中时仍必须访问页表核对访问权限，因此 TLB 不能加快地址转换",
+        "TLB 未命中就说明发生了缺页，必须从磁盘调入页面",
+        "TLB 中保存的是虚拟地址到物理地址的完整映射，包括页内偏移量"
+      ],
+      "answer": 0,
+      "explanation": "TLB 是页表项的高速缓存，命中时直接得到该虚拟页对应的页框号，省去访问页表，因而能明显加快地址转换（访问权限等信息也在 TLB 表项中，故 B 错）。TLB 未命中只说明该页表项不在 TLB 中，需查页表，页表项可能在 Cache/主存中，与是否缺页无关（C 错）。页内偏移在地址转换中原样保留，不存入 TLB（D 错）。故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ad541aee73263248fee827c10f97461a06fd1037",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ad541aee73263248fee827c10f97461a06fd1037",
+        "contentHash": "27f3036c8499bff053a3e19eadff348bdb3b150caf17bc84bf9e5097e4b2ede6",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s029",
+      "topic": "流水线冒险与转发",
+      "prompt": "某 5 段指令流水线中，相邻指令存在“写后读”（RAW）数据相关，例如后一条指令要使用前一条指令刚计算出的寄存器结果。下列关于该相关引起冒险及处理方法的叙述中，正确的是（ ）。",
+      "options": [
+        "属于数据冒险；可采用转发（旁路）技术把结果直接送到需要它的部件，必要时再插入停顿（气泡）",
+        "属于结构冒险；必须增加寄存器端口数才能消除",
+        "属于控制冒险；必须清空流水线并重新取指",
+        "不存在冒险，因为寄存器写回一定发生在相邻指令取指之前"
+      ],
+      "answer": 0,
+      "explanation": "RAW 相关指后一条指令要读前一条指令尚未写回的结果，属于数据冒险。常用处理方法是转发（旁路）：把执行阶段或访存阶段产生的结果直接送给需要它的功能部件；对于 load-use 等转发也来不及的情形，需要插入一个或多个停顿（气泡）。结构冒险由硬件资源冲突引起，控制冒险由转移指令引起，故 B、C、D 均不正确，选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f9e4f4d7baaaacabf525daff58573713159b1308",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f9e4f4d7baaaacabf525daff58573713159b1308",
+        "contentHash": "42897426221a72a95259bbbfb3b0bb8a1323e9f5385ad7eccd210bef1438d642",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:44:28+0800",
+        "report": "audit-v2-r4s-co.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-co-s030",
+      "topic": "校验码（CRC）",
+      "prompt": "在某 CRC 校验方案中，生成多项式 G(x) 含有因子 (x + 1)。该 CRC 方案可以保证检出（ ）。",
+      "options": [
+        "所有奇数位错误",
+        "所有偶数位错误",
+        "所有 2 位错误",
+        "所有 4 位错误"
+      ],
+      "answer": 0,
+      "explanation": "CRC 的检错能力由生成多项式决定：若 G(x) 含因子 (x+1)，则任何奇数个比特错误对应的错误多项式在 x=1 处取值均为 1，不能被 G(x) 整除，故所有奇数位错误都能被检出。但 G(x) 含 (x+1) 并不能保证检出全部偶数位错误，也不能保证检出全部 2 位错误或全部 4 位错误，这些需要更强的多项式条件，故选 A。",
+      "difficulty": "较难",
+      "subject": "计算机组成原理",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c11823d0931c181753c70d6604e822a52a3531b6",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c11823d0931c181753c70d6604e822a52a3531b6",
+        "contentHash": "3c183f4494cb6f09406072072348daa254f5f401cfa0a872048b5601588972a5",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:49:57+0800",
+        "report": "audit-v2-r4s-co-fix2.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s001",
+      "topic": "虚拟内存（页面置换算法）",
+      "prompt": "某进程分得 3 个物理页框，初始时页框均为空。该进程依次访问页面 2、3、2、1、5、2、4、5、3、2（共 10 次访问）。若采用先进先出（FIFO）页面置换算法，则缺页次数为（ ）。",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "按 FIFO 模拟：访问 2 缺页，内存 [2]；访问 3 缺页，内存 [2,3]；访问 2 命中；访问 1 缺页，内存 [2,3,1]；访问 5 缺页，淘汰最先进入的 2，内存 [5,3,1]；访问 2 缺页，淘汰 3，内存 [5,2,1]；访问 4 缺页，淘汰 1，内存 [5,2,4]；访问 5 命中；访问 3 缺页，淘汰 5，内存 [3,2,4]；访问 2 命中。共缺页 7 次，选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "",
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                2,
+                3,
+                2,
+                1,
+                5,
+                2,
+                4,
+                5,
+                3,
+                2
+              ],
+              "frames": 3
+            },
+            "expect": {
+              "misses": 7,
+              "finalState": [
+                3,
+                2,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-36388bdf2417cbfdf72c56f1740f200a2d80cf05",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-36388bdf2417cbfdf72c56f1740f200a2d80cf05",
+        "contentHash": "8f1103a0bd8cf24d4bbfa93eb099e7b1d663af408b9de40820a8a1f1e6670b9f",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s002",
+      "topic": "虚拟内存（页面置换算法）",
+      "prompt": "某进程分得 3 个页框，初始为空。页面访问序列为 7、0、1、2、0、3、0、4。若采用 LRU（最近最久未使用）页面置换算法，则缺页次数为（ ）。",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "LRU 模拟：7 缺页，页框 [7]；0 缺页，[7,0]；1 缺页，[7,0,1]；2 缺页，淘汰最久未用的 7，[0,1,2]；0 命中；3 缺页，淘汰最久未用的 1，[2,0,3]；0 命中；4 缺页，淘汰最久未用的 2，[0,3,4]。缺页页面依次为 7、0、1、2、3、4，共 6 次，选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ce95a1abdd7cd13108b0b2a7134b868f50400862",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ce95a1abdd7cd13108b0b2a7134b868f50400862",
+        "contentHash": "28934d37a2a20fc0928d06b0db6faae8c084bb206cbea137d1f15a64e046bb97",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s003",
+      "topic": "虚拟内存（页面置换算法）",
+      "prompt": "某进程分得 3 个页框，页面访问序列为 1、2、3、4、1、2。若采用 OPT（最佳）页面置换算法，则缺页次数为（ ）。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "OPT 淘汰未来最长时间不被访问的页面：访问 1、2、3 时依次缺页，页框为 {1,2,3}；访问 4 时缺页，未来还要访问 1、2，而 3 以后不再使用，故淘汰 3，页框变为 {1,2,4}；随后访问 1、2 均命中。缺页发生在访问 1、2、3、4，共 4 次，故选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-16e3860e76f15f619f1d09d0faf04ae8f573dd8e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-16e3860e76f15f619f1d09d0faf04ae8f573dd8e",
+        "contentHash": "ab4efb9d60e8bb6e743a324b5e385c649c7bc3327555cc4e01ea968d4272c8ce",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:55:44+0800",
+        "report": "audit-v2-r4s-os-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s004",
+      "topic": "虚拟内存（TLB 与有效访问时间）",
+      "prompt": "某系统采用请求分页管理，页表为一级页表且常驻内存，忽略缺页。TLB 访问时间为 10 ns，一次主存访问时间为 100 ns。若 TLB 命中率为 90%，则平均有效访问时间（EAT）约为（ ）。",
+      "options": [
+        "110 ns",
+        "120 ns",
+        "210 ns",
+        "130 ns"
+      ],
+      "answer": 1,
+      "explanation": "TLB 命中时：查 TLB 10 ns，再访问主存取数据 100 ns，共 110 ns；TLB 未命中时：查 TLB 10 ns，再访问主存查页表 100 ns，再访问主存取数据 100 ns，共 210 ns。平均有效访问时间 = 0.9×110 + 0.1×210 = 99 + 21 = 120 ns，选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-55e9a85d18c97ea8cc7b5e861fe4c554669b6997",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-55e9a85d18c97ea8cc7b5e861fe4c554669b6997",
+        "contentHash": "8a46e508d30c8b93e5e348ec693af06470ba48453c6c9a4fc38dea1fa24760de",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s005",
+      "topic": "虚拟内存（抖动与工作集）",
+      "prompt": "在请求分页系统中，系统出现“抖动”（thrashing）的主要原因是（ ）。",
+      "options": [
+        "分配给进程的物理页框数少于其工作集大小，进程频繁缺页，CPU 大量时间用于换入换出页面",
+        "CPU 主频过低，算术运算速度跟不上内存访问速度",
+        "页面尺寸取得过小，使页表项数量增加",
+        "磁盘容量不足，无法保存所有页面的副本"
+      ],
+      "answer": 0,
+      "explanation": "抖动是指页面在内存与外存之间频繁换入换出，导致缺页率急剧升高、CPU 利用率反而下降的现象。其根本原因是多道程序度过高或分配给进程的页框数不足以容纳该进程的工作集。页面尺寸、磁盘容量不是抖动的直接原因，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f71e9aabe57382ec3036e7ac860b127f6cca71ad",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f71e9aabe57382ec3036e7ac860b127f6cca71ad",
+        "contentHash": "1895ccf5eb7556a0df5a8a21f46d691d28e5bfd7839d64651e1ce68671542ccf",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s006",
+      "topic": "虚拟内存（Belady 异常）",
+      "prompt": "在下列页面置换算法中，可能出现 Belady 异常（分配的页框数增加而缺页次数反而增加）的是（ ）。",
+      "options": [
+        "FIFO",
+        "LRU",
+        "OPT",
+        "LRU 和 OPT"
+      ],
+      "answer": 0,
+      "explanation": "Belady 异常是指给进程增加页框数时缺页次数反而增加。FIFO 算法不属于堆栈类算法，可能出现该异常（经典反例访问序列 1,2,3,4,1,2,5,1,2,3,4,5 在 3 个页框下缺页 9 次，4 个页框下缺页 10 次）。LRU 与 OPT 属于堆栈类算法，不会出现 Belady 异常，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-86ee11cf6b08537207a716ed2c1e9578a241f9fa",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-86ee11cf6b08537207a716ed2c1e9578a241f9fa",
+        "contentHash": "9417fa05a6502484779ed5fbfc390f0e4cae255ae752d7422b1b1902d4c422f6",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s007",
+      "topic": "虚拟内存（请求分页与缺页处理）",
+      "prompt": "在请求分页系统中，CPU 访问某虚拟地址时，若对应页表项已调入内存但其存在位（有效位）为 0，则会（ ）。",
+      "options": [
+        "产生缺页异常（缺页中断），由操作系统把该页从外存调入内存并更新页表，然后重新执行被中断的指令",
+        "产生地址越界异常并终止该进程",
+        "直接按页表项中的页框号访问内存并继续执行",
+        "仅使 TLB 中对应项失效，不产生任何异常"
+      ],
+      "answer": 0,
+      "explanation": "存在位为 0 表示该页不在内存，访问时触发缺页异常；操作系统的缺页处理程序在外存找到该页、分配页框、将其调入内存并修改页表，返回后重新执行引起缺页的指令。地址越界由页号/段号范围检查触发，TLB 未命中只是快表失效、不等同于缺页，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7c553d3ed3c5e447891cb955d1d3da8c751ae269",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7c553d3ed3c5e447891cb955d1d3da8c751ae269",
+        "contentHash": "ad0d5561c9ac44c58e357a0e517b46e542830a1314043d9d82cfbc85ebfd67cc",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s008",
+      "topic": "内存管理（多级页表）",
+      "prompt": "某系统页面大小为 4 KB，采用两级页表，虚拟地址中一级页号、二级页号各占 10 位，页内偏移占 12 位。若每个页表项占 4 B，则一个二级页表所能映射的虚拟地址空间大小为（ ）。",
+      "options": [
+        "4 MB",
+        "2 MB",
+        "1 GB",
+        "4 GB"
+      ],
+      "answer": 0,
+      "explanation": "页面大小 4 KB 对应 12 位页内偏移。一个二级页表包含 2^10 = 1024 个页表项，每个页表项对应一个页面，因此一个二级页表可映射 1024 × 4 KB = 4 MB 的虚拟地址空间；整个两级页表（1024 个二级页表）共覆盖 4 GB，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-10b1e6400e3c00333941a7974ed856a8e7176180",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-10b1e6400e3c00333941a7974ed856a8e7176180",
+        "contentHash": "74a1a1fef058bb55c71fb48d774aadcfef7ed285004ac225befae83f29494572",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s009",
+      "topic": "文件管理（空闲空间管理）",
+      "prompt": "某文件系统采用位示图记录磁盘块的使用情况，每个二进制位对应一个磁盘块。若磁盘共有 2^20 个磁盘块，则位示图占用的存储空间为（ ）。",
+      "options": [
+        "32 KB",
+        "128 KB",
+        "256 KB",
+        "1 MB"
+      ],
+      "answer": 1,
+      "explanation": "2^20 个磁盘块需要 2^20 个二进制位；2^20 位 ÷ 8 = 2^17 B = 131072 B = 128 KB，故选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1bed3cf65536db1f3c2a8121f06318b81f59a173",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1bed3cf65536db1f3c2a8121f06318b81f59a173",
+        "contentHash": "4be5c44a9ab7470ea8eb1a3e9c73841650b65a5ab538d0887fa249f592dc8330",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s010",
+      "topic": "文件管理（打开文件表）",
+      "prompt": "在文件系统中，进程调用 open 打开一个已存在文件时，系统的主要工作是（ ）。",
+      "options": [
+        "按路径名逐级检索目录找到文件控制块（索引节点），检查访问权限，在系统打开文件表和进程打开文件表中建立表项，并返回文件描述符",
+        "把整个文件从磁盘读入内存，并在内存中创建文件副本",
+        "直接修改文件在磁盘上的物理块，把该文件标记为已打开",
+        "为该文件重新分配磁盘块并更新位示图"
+      ],
+      "answer": 0,
+      "explanation": "open 的主要任务不是读取文件内容，而是按路径检索目录、找到 FCB/索引节点、检查访问权限，在内存中建立系统打开文件表和进程文件描述符表表项，供后续 read/write 使用；文件内容按需读取。B、C、D 分别描述读文件、修改文件内容和创建/扩展文件的操作，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-df9edbd9f34187d0fedcca811a169227b760c056",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-df9edbd9f34187d0fedcca811a169227b760c056",
+        "contentHash": "752a8470d6b06fc49609071ec89bf5326eb3c4d4e8d3181917f584b05133fac8",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s011",
+      "topic": "文件管理（文件共享）",
+      "prompt": "在支持硬链接的文件系统中，为已存在的文件 F 建立一个硬链接后，下列说法正确的是（ ）。",
+      "options": [
+        "目录中新增一个指向 F 的索引节点的目录项，F 的索引节点链接计数加 1；删除任一链接只使计数减 1，计数为 0 时才回收该文件",
+        "系统复制 F 的全部数据块，生成一个内容相同的独立新文件",
+        "新链接是一个独立文件，其内容是 F 的路径名字符串",
+        "建立硬链接后原文件 F 的目录项立即被删除，只保留新目录项"
+      ],
+      "answer": 0,
+      "explanation": "硬链接通过让多个目录项指向同一个索引节点实现文件共享：建立链接时新增目录项并使 inode 的链接计数加 1；删除一个链接只减少计数，最后一个链接被删除、计数变为 0 时才回收 inode 和数据块。复制数据块会得到独立文件，保存路径字符串的是符号链接（软链接），故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8e2c10589d98b3fad2f6df026ed42235d53ca36",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8e2c10589d98b3fad2f6df026ed42235d53ca36",
+        "contentHash": "253ad15a986ec26cb3560b830eb73e04fc035d621c2c2d96123a8b00375d5386",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s012",
+      "topic": "文件管理（文件物理结构）",
+      "prompt": "在文件的物理结构中，支持直接（随机）访问、但要求文件占用连续磁盘块且容易产生外部碎片的分配方式是（ ）。",
+      "options": [
+        "连续分配",
+        "链接分配",
+        "索引分配",
+        "FAT 链接分配"
+      ],
+      "answer": 0,
+      "explanation": "连续分配把文件存放在一组连续磁盘块中，由起始块号和文件长度可直接计算任意逻辑块的物理地址，随机访问效率高；但要求连续空间，文件动态增长困难，反复分配回收后会产生外部碎片。链接分配与索引分配不要求文件块连续，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-27fc7454690c7d2268630b87b23f1a776d982db6",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-27fc7454690c7d2268630b87b23f1a776d982db6",
+        "contentHash": "812543e88b7554fd443e066a4c13dcff71addb34a048e3deff21131ad1253ecf",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s013",
+      "topic": "文件管理（存储空间管理）",
+      "prompt": "在文件存储空间管理中，成组链接法的主要特点是（ ）。",
+      "options": [
+        "把空闲块分组，每组的第一块记录下一组的空闲块号与块数，从而用较少内存管理大量空闲块",
+        "用二进制位图逐块标记空闲与占用，便于快速找到连续空闲块",
+        "把所有空闲块链接成一条链表，从头依次分配",
+        "采用哈希表记录每个空闲块的位置，按块号直接定位"
+      ],
+      "answer": 0,
+      "explanation": "成组链接法把空闲块按固定数量分组，每组第一块存放下一组的空闲块号与块数，形成链接；系统只需在内存中保存当前组的空闲块信息，就能管理大量空闲块，适合大容量磁盘。位示图（B）、空闲链表（C）是其他空闲空间管理方法，故选 A。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0f469aebb2a875b15d5cf3f0ca78622da665f91a",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0f469aebb2a875b15d5cf3f0ca78622da665f91a",
+        "contentHash": "cb36b2718dbd191da3f3b85122ecd74f2a35607ba47e9d1e9ad52290904dffa5",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s014",
+      "topic": "文件管理（虚拟文件系统）",
+      "prompt": "在 Linux 等操作系统中，虚拟文件系统（VFS）的主要作用是（ ）。",
+      "options": [
+        "把磁盘上的文件数据全部缓存到内存中，以提高读写速度",
+        "为用户进程提供统一的文件操作接口，屏蔽不同具体文件系统的差异，并通过超级块、索引节点、目录项、文件对象等结构管理已挂载的文件系统",
+        "负责磁盘调度与磁头寻道优化",
+        "对文件内容进行压缩和加密存储"
+      ],
+      "answer": 1,
+      "explanation": "VFS 在系统调用与具体文件系统之间提供统一抽象，使用户可以用同一套 open/read/write 等接口访问 ext4、FAT 等不同文件系统；其核心对象包括超级块、索引节点、目录项和文件对象。文件缓存、磁盘调度、压缩加密分别由其他子系统完成，故选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ae3858eb593ad68b75558e178405504d6ee0889e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ae3858eb593ad68b75558e178405504d6ee0889e",
+        "contentHash": "9bd45787e080cb6b771df5dbcb5a940c3eefd9bd038673a7ad17c1cf53c35062",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s015",
+      "topic": "文件管理（文件逻辑结构）",
+      "prompt": "在某文件逻辑结构中，记录按关键字顺序排列并分组建立索引表，既可按顺序访问，也可借助索引随机访问指定记录，这种结构是（ ）。",
+      "options": [
+        "顺序文件",
+        "索引文件",
+        "索引顺序文件",
+        "散列文件"
+      ],
+      "answer": 2,
+      "explanation": "索引顺序文件把记录按关键字排序，并为主关键字建立索引表（通常分组索引），组内按顺序查找，因此既可顺序访问也可借助索引随机访问。索引文件为每个记录建立索引项、便于按记录随机访问，顺序文件只能顺序查找，散列文件按哈希函数定位，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d9178476339db5011344823a7f0102e0bf1c0094",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d9178476339db5011344823a7f0102e0bf1c0094",
+        "contentHash": "1d2fb978876e086792895ff1f72a4e0199c298462c5ade7ceed147251aa3acd5",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s016",
+      "topic": "I/O 管理（磁盘调度）",
+      "prompt": "某磁盘有 200 个磁道（编号 0～199），磁头当前位于 100 号磁道。磁头请求队列依次为 55、58、39、18、90、160、150、38、184。若采用最短寻道时间优先（SSTF）算法，则磁头移动的总磁道数为（ ）。",
+      "options": [
+        "208",
+        "248",
+        "278",
+        "300"
+      ],
+      "answer": 1,
+      "explanation": "SSTF 每次选择距当前磁头最近的请求：100→90（10）→58（32）→55（3）→39（16）→38（1）→18（20）→150（132）→160（10）→184（24）。总移动磁道数 = 10+32+3+16+1+20+132+10+24 = 248，选 B。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-636dfbe038a767c2e3923ff4f22fcc06a2978d96",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-636dfbe038a767c2e3923ff4f22fcc06a2978d96",
+        "contentHash": "2a44b8b19444b4f9e2542cea006f23b5def7aa63d56352d25efca18a6322ab7b",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s017",
+      "topic": "I/O 管理（磁盘调度）",
+      "prompt": "某磁盘有 200 个磁道（编号 0～199），磁头当前位于 50 号磁道并向磁道号增大的方向移动。磁头请求队列为 82、170、43、140、24、16、190。若采用 SCAN（电梯）算法（磁头移动到最边缘磁道后再反向），则磁头移动的总磁道数为（ ）。",
+      "options": [
+        "250",
+        "332",
+        "208",
+        "380"
+      ],
+      "answer": 1,
+      "explanation": "SCAN 先沿增大方向依次服务 82、140、170、190，到达边缘磁道 199 后反向，再服务 43、24、16。移动量：50→82 为 32，82→140 为 58，140→170 为 30，170→190 为 20，190→199 为 9，199→43 为 156，43→24 为 19，24→16 为 8，合计 32+58+30+20+9+156+19+8 = 332，选 B。",
+      "difficulty": "较难",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-29de0387e4fa9d120833b0dc460575e12d09962c",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-29de0387e4fa9d120833b0dc460575e12d09962c",
+        "contentHash": "28598a0acc0782a9f3f63424f2543ad7b5c2afc88bfaeb6baa0e6a9dbf350b57",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s018",
+      "topic": "I/O 管理（I/O 控制方式）",
+      "prompt": "在 I/O 控制方式中，DMA 方式与程序中断方式的主要区别是（ ）。",
+      "options": [
+        "程序中断方式的数据传输率一定高于 DMA 方式",
+        "DMA 方式下每传送一个字节都要向 CPU 发出一次中断请求",
+        "DMA 方式由 DMA 控制器直接在内存与外设之间传送数据，数据传送过程不需要 CPU 逐字节干预，仅在传送结束后中断 CPU",
+        "DMA 方式只能用于输入设备，不能用于输出设备"
+      ],
+      "answer": 2,
+      "explanation": "程序中断方式由 CPU 在中断服务程序中逐字节或逐字完成数据传送；DMA 方式由 DMA 控制器接管总线、在内存与外设之间成块直接传送，CPU 只需初始化并在传送结束时处理中断，因此传输率高、CPU 开销小。B 的描述与 DMA 相反，A 把两者速度关系说反，D 也不成立，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4c96b1de6e1c66ee96db4b8c2d93bb311b783b8d",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4c96b1de6e1c66ee96db4b8c2d93bb311b783b8d",
+        "contentHash": "8e904b38d88c0b0f5a649f68d2acecdde38e632e96ea0d4518614c1319433a7f",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s019",
+      "topic": "I/O 管理（缓冲技术）",
+      "prompt": "在操作系统中引入缓冲技术的主要目的是（ ）。",
+      "options": [
+        "把独占设备改造成共享设备，使多个进程可以同时使用打印机",
+        "扩大主存容量，使程序可以访问比物理内存更大的地址空间",
+        "缓和 CPU 与 I/O 设备速度不匹配的矛盾，减少中断次数和 CPU 的中断处理开销，提高 CPU 与 I/O 设备之间的并行性",
+        "对磁盘请求进行调度，减少平均寻道时间"
+      ],
+      "answer": 2,
+      "explanation": "缓冲区用于暂存数据：当 CPU 与 I/O 设备速度不匹配时，数据先进入缓冲区，CPU 可继续执行其他工作；成块输入/输出还能减少中断次数与中断处理开销，提高并行性。扩大地址空间由虚拟存储器实现，独占设备共享由 SPOOLing 实现，减少寻道时间属于磁盘调度，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-23e00342e4d535cb6b7530ba79f35e92e4aaf974",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-23e00342e4d535cb6b7530ba79f35e92e4aaf974",
+        "contentHash": "87bad4182edd9eb8d25b281ff98f667342f72245708df913b0e88a7bf8244c2b",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s020",
+      "topic": "I/O 管理（SPOOLing）",
+      "prompt": "SPOOLing（假脱机）技术的主要作用是（ ）。",
+      "options": [
+        "对磁盘请求进行电梯调度，减少寻道时间",
+        "通过增加内存容量来减少缺页次数",
+        "利用磁盘上的输入井、输出井和相应的管理进程，把独占设备改造为可同时供多个进程共享的虚拟设备",
+        "把 CPU 的指令流水线改为多级流水，提高主频"
+      ],
+      "answer": 2,
+      "explanation": "SPOOLing 在磁盘上建立输入井与输出井，配合输入进程、输出进程和内存缓冲区，把打印机等独占设备虚拟成可共享的设备，使多个进程可“同时”使用。B、A、D 分别属于虚拟内存、磁盘调度和 CPU 流水线的内容，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-22b07f6ac578d618223789d8b079d480c75356d5",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-22b07f6ac578d618223789d8b079d480c75356d5",
+        "contentHash": "b947c28f85346e7f35bb08bc613d06ed46d78686be1670c4217f790bb713f447",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s021",
+      "topic": "I/O 管理（I/O 软件层次）",
+      "prompt": "I/O 软件通常分为用户层 I/O 软件、设备独立性软件、设备驱动程序、中断处理程序等层次。其中设备独立性软件的主要功能是（ ）。",
+      "options": [
+        "保存中断现场并调用相应的中断服务例程",
+        "直接读写设备控制器中的寄存器，完成具体硬件的启动与状态查询",
+        "向用户层提供统一接口，负责缓冲管理、设备分配与回收、错误处理等，屏蔽具体设备的差异",
+        "把用户程序的逻辑地址转换为物理地址"
+      ],
+      "answer": 2,
+      "explanation": "设备独立性软件位于用户层 I/O 软件与设备驱动程序之间，提供统一的系统调用接口，完成设备命名与分配、缓冲管理、错误处理等，使上层程序不必关心具体设备。直接操作硬件寄存器是设备驱动程序的职责，中断现场保护由中断处理程序完成，地址转换属于存储管理，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1b3de1a2472478305917100c7f6950f50babbac1",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1b3de1a2472478305917100c7f6950f50babbac1",
+        "contentHash": "2dcdfd267891a024bfa31908d91cc38d1f6251125fab4127380093d75eb616c5",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s022",
+      "topic": "I/O 管理（磁盘访问时间）",
+      "prompt": "某磁盘转速为 7200 r/min，平均寻道时间为 8 ms，每个磁道有 500 个扇区，每个扇区 512 B。磁盘的平均访问时间按“平均寻道时间 + 平均旋转延迟 + 传输时间”计算，其中平均旋转延迟取旋转一周时间的一半，且不考虑控制器延迟和排队延迟。则读取一个扇区的平均访问时间约为（ ）。",
+      "options": [
+        "8.0 ms",
+        "16.7 ms",
+        "12.2 ms",
+        "4.2 ms"
+      ],
+      "answer": 2,
+      "explanation": "磁盘旋转一周时间 = 60/7200 s = 8.33 ms，平均旋转延迟为半周 = 4.17 ms；读取一个扇区的传输时间 = 8.33 ms / 500 ≈ 0.017 ms。按题目给定定义，平均访问时间 = 平均寻道时间 + 平均旋转延迟 + 传输时间 = 8 + 4.17 + 0.017 ≈ 12.2 ms，故选 C。",
+      "difficulty": "较难",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-89e1a7a6907575f4468aec5c9b70a0ad4a78993f",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-89e1a7a6907575f4468aec5c9b70a0ad4a78993f",
+        "contentHash": "0edf3f63d7be4638001d61fd5a6bfe4546a0149d5a78651c0e49d70b8aac870e",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:55:44+0800",
+        "report": "audit-v2-r4s-os-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s023",
+      "topic": "进程通信（管道）",
+      "prompt": "关于进程间通信中的管道（pipe），下列说法正确的是（ ）。",
+      "options": [
+        "管道数据直接从发送进程地址空间复制到接收进程地址空间，不经过内核",
+        "管道是全双工的消息队列，通信双方必须按消息边界收发",
+        "管道是半双工的字节流，写入的数据经内核缓冲区传递，读端按先进先出顺序读取，缓冲区写满时写进程可能阻塞",
+        "匿名管道可用于任意无亲缘关系的两个进程之间通信"
+      ],
+      "answer": 2,
+      "explanation": "匿名管道由内核缓冲区实现，是半双工的字节流，写端写入、读端按先进先出顺序读取；管道容量有限，写满后写进程可能阻塞。管道不保留消息边界，数据必须经过内核缓冲区；匿名管道只能用于有亲缘关系的进程，命名管道才可跨无亲缘进程。B、A、D 均错，故选 C。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9e1b9032d7a502b53e41de435e49c0d8bc61bf2a",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9e1b9032d7a502b53e41de435e49c0d8bc61bf2a",
+        "contentHash": "cf3552b14ecbd74cf77eaea4d22ae2dd4e511a58a3114180894c599309841be7",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s024",
+      "topic": "系统调用与中断异常",
+      "prompt": "用户程序执行系统调用（如 read）时，CPU 状态的变化和进入内核的方式是（ ）。",
+      "options": [
+        "先关闭所有中断并保持用户态，直到 I/O 操作完成",
+        "从内核态切换到用户态，因为系统调用由内核发起",
+        "保持用户态不变，系统调用只是普通的函数调用",
+        "通过陷入（trap）类指令由用户态切换到内核态，内核处理完成后返回用户态并继续执行用户程序"
+      ],
+      "answer": 3,
+      "explanation": "系统调用是用户程序请求内核服务的入口：用户程序通过陷入类指令（如 x86 的 int/syscall）主动引起异常，CPU 由用户态切换到内核态，在内核中执行相应的系统调用服务例程，完成后返回用户态继续执行。系统调用涉及特权操作，必须在内核态完成，故 B、C、A 错误，选 D。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2fca01230331786ce7329c139dac328340286187",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2fca01230331786ce7329c139dac328340286187",
+        "contentHash": "ec66817a401543c7240b6ffa03988cc99283acf056c0aab6f3c9f6eb07fa2152",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s025",
+      "topic": "系统调用与中断异常",
+      "prompt": "下列事件中，属于内中断（异常）的是（ ）。",
+      "options": [
+        "磁盘传输完成中断",
+        "键盘输入完成中断",
+        "时钟中断",
+        "除零错误"
+      ],
+      "answer": 3,
+      "explanation": "内中断（异常）由 CPU 执行指令过程中产生，例如除零、非法指令、地址越界、缺页等；键盘输入完成、时钟到点、磁盘传输完成等属于外中断（I/O 中断），由外部设备通过中断请求线发出，故选 D。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9a3c2f6dff82e1765856c06dfe1403161c142aed",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9a3c2f6dff82e1765856c06dfe1403161c142aed",
+        "contentHash": "37061f32f196ba39cdcc25386560e68a5dafb867dde0956c68dd948c9550a439",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s026",
+      "topic": "处理机调度（HRRN）",
+      "prompt": "有 3 个进程：P1 在 0 时刻到达、需运行 8 ms；P2 在 2 ms 到达、需运行 4 ms；P3 在 4 ms 到达、需运行 2 ms。系统采用最高响应比优先（HRRN）调度算法，忽略切换开销。各进程的执行顺序为（ ）。",
+      "options": [
+        "P2→P1→P3",
+        "P1→P2→P3",
+        "P3→P1→P2",
+        "P1→P3→P2"
+      ],
+      "answer": 3,
+      "explanation": "t=0 时只有 P1 到达，P1 运行到 8 ms 结束；此时 P2、P3 均已到达，响应比 =（等待时间 + 要求服务时间）/ 要求服务时间：P2 为 (6+4)/4 = 2.5，P3 为 (4+2)/2 = 3，故先调度 P3（8～10 ms），再调度 P2（10～14 ms）。执行顺序为 P1→P3→P2，选 D。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c5546e66ecf89daafe8e96812c49147be09a86b3",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c5546e66ecf89daafe8e96812c49147be09a86b3",
+        "contentHash": "954c5b7024869cd0a812cc817d9f8ff288c62f82eb23927e68b022516b024f68",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s027",
+      "topic": "处理机调度（实时调度）",
+      "prompt": "某单处理机系统采用最早截止时间优先（EDF）实时调度算法。有两个周期任务（假设截止时间等于周期）：任务 A 周期 20 ms、每次执行 10 ms；任务 B 周期 50 ms、每次执行 15 ms。关于该系统可调度性的判断，正确的是（ ）。",
+      "options": [
+        "无法判断，因为 EDF 只适用于非周期任务",
+        "不可调度，因为总利用率 0.8 < 1 仍可能超时",
+        "可调度，但总利用率必须严格小于 0.5",
+        "可调度，因为总利用率为 10/20 + 15/50 = 0.5 + 0.3 = 0.8 ≤ 1"
+      ],
+      "answer": 3,
+      "explanation": "任务 A 的利用率为 10/20 = 0.5，任务 B 为 15/50 = 0.3，总利用率 U = 0.8。对于截止时间等于周期的周期任务，单处理机上 EDF 可调度的充要条件是总利用率 U ≤ 1；0.8 ≤ 1，因此该任务集可调度，故选 D。",
+      "difficulty": "较难",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cae1e8cc9f6f52cbb0dbfd20cbd240dcdd978f7b",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cae1e8cc9f6f52cbb0dbfd20cbd240dcdd978f7b",
+        "contentHash": "21cc1ebd7227b09d5047ee8cd6ffd2be21a73f9dbee610643586c7fdb84f4a1f",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s028",
+      "topic": "处理机调度（SJF）",
+      "prompt": "关于短作业优先（SJF）调度算法，下列说法正确的是（ ）。",
+      "options": [
+        "SJF 与先来先服务（FCFS）完全相同，只是名称不同",
+        "SJF 在所有情况下平均等待时间都最短，并且不需要知道作业的运行时间",
+        "SJF 只能用于实时系统，不能用于批处理系统",
+        "在非抢占方式下，SJF 能使平均等待时间最短，但需要预知作业运行时间，且持续有短作业到达时长作业可能饥饿"
+      ],
+      "answer": 3,
+      "explanation": "在非抢占式批处理调度中，SJF 可使平均等待时间最短；但它要求预先知道或估计作业的运行时间，且当持续有短作业到达时，长作业可能长期得不到调度（饥饿），可用高响应比优先等算法缓解。B 错在“不需要知道运行时间”，C、A 也不正确，故选 D。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-86edb11ab426ad54723b51086127513c94d594fa",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-86edb11ab426ad54723b51086127513c94d594fa",
+        "contentHash": "5b8d55296a9815242a4bcabad52d2cc36cf6c9e53d2e9936ae25dc48d88691a8",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s029",
+      "topic": "进程管理（进程状态转换）",
+      "prompt": "在三态（就绪、运行、等待/阻塞）进程模型中，下列状态转换不可能发生的是（ ）。",
+      "options": [
+        "运行→就绪",
+        "就绪→运行",
+        "运行→等待",
+        "等待→运行"
+      ],
+      "answer": 3,
+      "explanation": "进程被调度后由就绪态转为运行态；运行中因请求 I/O 或等待某事件而转为等待态；时间片用完或被抢占则由运行态转为就绪态。等待态所等待的事件发生后，进程只能转为就绪态、重新等待调度，不能直接转为运行态，故“等待→运行”不可能发生，选 D。",
+      "difficulty": "中等",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f05dda13057d706f6d640abb6e7395278ee6679e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f05dda13057d706f6d640abb6e7395278ee6679e",
+        "contentHash": "eeb73ea8c92519993e8c97323e6b87e5986bc2b4ba69b351c89bf17e1d999190",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-os-s030",
+      "topic": "死锁（资源分配与死锁判断）",
+      "prompt": "某系统有 3 个并发进程，每个进程最多需要 2 台同类设备。若系统共有 4 台该设备，则关于死锁的说法正确的是（ ）。",
+      "options": [
+        "无法判断，是否死锁完全取决于进程调度顺序",
+        "可能发生死锁，因为 3 个进程总共至少需要 6 台设备",
+        "不会发生死锁，因为死锁只与进程数量和资源类型数量有关",
+        "不会发生死锁，因为最坏情况下每个进程各占 1 台后还剩 1 台，必有一个进程能获得第 2 台并完成"
+      ],
+      "answer": 3,
+      "explanation": "设资源数为 m、进程数为 n、每进程最大需求为 k，当 m ≥ n(k−1)+1 时系统不会发生死锁。本题 n = 3、k = 2，n(k−1)+1 = 3×1+1 = 4，系统恰有 4 台设备，满足条件：即使每个进程先各占 1 台，剩余的 1 台也能让某个进程获得第 2 台，该进程完成后释放 2 台供其他进程使用，故不会死锁，选 D。",
+      "difficulty": "较难",
+      "subject": "操作系统",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2ff663f55287c5da3b4009fe0d978d86429afa84",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2ff663f55287c5da3b4009fe0d978d86429afa84",
+        "contentHash": "953773d941745dc029081993a8d024737dbc568cf864fb6e08be7db313fb9b06",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:53:03+0800",
+        "report": "audit-v2-r4s-os.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s001",
+      "topic": "数据链路层（组帧）",
+      "prompt": "HDLC 采用零比特填充实现透明传输：发送方在数据比特流中每出现 5 个连续“1”后就立即插入一个“0”。某待发送数据比特流中连续“1”的游程长度依次为 6、5、3（即第一段为 6 个连续 1，第二段为 5 个连续 1，第三段为 3 个连续 1，各段之间均以“0”分隔），则发送方需要插入的“0”的个数为（ ）。",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "零比特填充规则是每出现 5 个连续 1 就插入一个 0。第一段游程为 6 个连续 1：在前 5 个 1 之后插入 1 个 0，插入的 0 把剩下的 1 隔开，不再构成 5 连 1；第二段游程恰为 5 个连续 1，其后插入 1 个 0；第三段游程为 3 个连续 1，不足 5 个，不需要插入。共插入 1 + 1 + 0 = 2 个 0，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ff8e8deec73f5127482fbf42d0e80c9c5a625390",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ff8e8deec73f5127482fbf42d0e80c9c5a625390",
+        "contentHash": "ed56515f8e0bab24f662fa8eda96c34460913004431c9f937ff196d151c8e97d",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T17:00:43+0800",
+        "report": "audit-v2-r4s-cn-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s002",
+      "topic": "数据链路层（字节填充）",
+      "prompt": "PPP 协议采用字节填充实现透明传输：信息字段中出现的 0x7E 转换为 0x7D 0x5E，出现的 0x7D 转换为 0x7D 0x5D。若原始信息字段（尚未填充）为十六进制字节序列 7E 7D 41，则填充后信息字段的字节数为（ ）。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "原始信息字段 3 个字节中，0x7E 需要转义为 0x7D 0x5E（2 字节），0x7D 需要转义为 0x7D 0x5D（2 字节），0x41 不需要转义（1 字节）。填充后共 2 + 2 + 1 = 5 字节，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5566a57d6561854879ff685534f78d3f4f9bfd21",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5566a57d6561854879ff685534f78d3f4f9bfd21",
+        "contentHash": "b603d2a75eeb188b3732e61ca3c963d453aa098c60f762b78d2d44b959fc9a82",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s003",
+      "topic": "数据链路层（GBN 滑动窗口）",
+      "prompt": "在后退 N 帧（GBN）协议中，若帧序号字段占 4 位，则发送窗口的最大尺寸为（ ）。",
+      "options": [
+        "8",
+        "15",
+        "16",
+        "31"
+      ],
+      "answer": 1,
+      "explanation": "GBN 协议允许发送窗口最多包含 2^n − 1 帧，其中 n 为序号位数，这样才能用接收方发回的确认序号区分新帧与重传帧。序号字段 4 位时 n = 4，发送窗口最大为 2^4 − 1 = 15，故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1fc575c0dbd4cebb20a6cc7e0aaac38ade81c2a8",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1fc575c0dbd4cebb20a6cc7e0aaac38ade81c2a8",
+        "contentHash": "db2c593b4a073e9250f108f7d5d38ef3ac9fb2ae8b62b76b6dd0ac03b5420874",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s004",
+      "topic": "数据链路层（SR 滑动窗口）",
+      "prompt": "在选择重传（SR）协议中，若帧序号字段占 4 位，则发送窗口和接收窗口的最大尺寸分别为（ ）。",
+      "options": [
+        "8 和 8",
+        "15 和 15",
+        "8 和 15",
+        "15 和 4"
+      ],
+      "answer": 0,
+      "explanation": "SR 协议的发送窗口与接收窗口尺寸之和不能超过序号空间 2^n，通常取两者相等，故最大尺寸为 2^(n−1)。序号字段 4 位时，发送窗口与接收窗口最大均为 2^3 = 8，故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-807a0afa69c7ac0e41805c286cf900aabf6fa3fb",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-807a0afa69c7ac0e41805c286cf900aabf6fa3fb",
+        "contentHash": "e9fa2089a79ad38a5a486f03e6a1f72689cacba1a6c371a15ba2e663db74a94a",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s005",
+      "topic": "数据链路层（GBN 重传）",
+      "prompt": "采用后退 N 帧（GBN）协议，发送窗口为 4。发送方已连续发送帧 0、1、2、3，随后收到 ACK0 和 ACK1，发送窗口滑动后又发送了帧 4 和帧 5。此时帧 2 的定时器超时，则发送方需要重传的帧为（ ）。",
+      "options": [
+        "2、3、4、5",
+        "仅 2",
+        "2、3",
+        "4、5"
+      ],
+      "answer": 0,
+      "explanation": "GBN 采用累积确认：收到 ACK1 表示帧 0、1 已被正确接收，窗口滑动后发送 4、5；此时帧 2 未被确认，且其后发送的 3、4、5 都可能因帧 2 出错而被接收方丢弃。超时后必须回退到帧 2，重传帧 2、3、4、5，故选 A。",
+      "difficulty": "较难",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c04a935efeef86d2c22f80347bc0b3e4260228ca",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c04a935efeef86d2c22f80347bc0b3e4260228ca",
+        "contentHash": "8622518daa306c6f71d50426c89f8b15426b1a8c17cae8b30082ee6a370b9232",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s006",
+      "topic": "数据链路层（停止-等待协议）",
+      "prompt": "采用停止-等待协议在一条链路上传输数据：每个数据帧的发送时延为 1 ms，单向传播时延为 20 ms，确认帧的发送时延忽略不计。忽略处理时延，则信道利用率约为（ ）。",
+      "options": [
+        "约 2.4%",
+        "约 4.9%",
+        "约 50%",
+        "约 97.6%"
+      ],
+      "answer": 0,
+      "explanation": "停止-等待协议的利用率 = 数据帧发送时延 ÷（数据帧发送时延 + 往返传播时延）= 1 ms ÷（1 + 2×20）ms = 1/41 ≈ 2.4%，故选 A。利用率低的原因是大部分时间在等待确认，可通过流水线协议提高。",
+      "difficulty": "较难",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6118a09065a190da6db6ddb6620166386ec800f0",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6118a09065a190da6db6ddb6620166386ec800f0",
+        "contentHash": "90b12375492745a2ef14b741365317103adf032694b9775245b234d4aa1ff55d",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s007",
+      "topic": "介质访问控制（CSMA/CA）",
+      "prompt": "IEEE 802.11 无线局域网采用 CSMA/CA 而不是 CSMA/CD，其主要原因是（ ）。",
+      "options": [
+        "无线信道难以可靠检测冲突（存在隐藏站问题、信号强度动态范围大），因此采用先避免冲突、再用确认机制保证可靠传输",
+        "无线局域网的传输速率太低，无法执行 CSMA/CD 的冲突检测",
+        "无线帧不携带校验字段，必须依靠介质访问控制完成差错检测",
+        "无线局域网不需要介质访问控制，任何时刻都可以发送"
+      ],
+      "answer": 0,
+      "explanation": "CSMA/CD 要求发送方能边发送边检测冲突，但无线环境中信号强度变化大、存在隐藏站，冲突检测不可靠，且冲突检测需要昂贵的收发设备。因此 802.11 采用 CSMA/CA：先通过帧间间隔与随机退避尽量避免冲突，并用链路层确认（ACK）保证可靠传输，故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c2db35e7bc329ccb8327564cf3f8a9cddfff4541",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c2db35e7bc329ccb8327564cf3f8a9cddfff4541",
+        "contentHash": "60002816f1ba9333ed7e184726ceea3c1b5dbca09bff6f9fa8d435b8f6943242",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s008",
+      "topic": "介质访问控制（VLAN）",
+      "prompt": "关于 IEEE 802.1Q VLAN，下列说法正确的是（ ）。",
+      "options": [
+        "在以太网帧中插入 4 字节的 VLAN 标签（其中包含 12 位 VLAN ID），可把一个物理局域网划分为多个逻辑广播域",
+        "VLAN 标签只增加 1 个字节，因此不会改变以太网帧的最大长度",
+        "同一 VLAN 内的主机默认不能相互通信，必须经过路由器转发",
+        "VLAN 只能基于交换机端口划分，不能跨越多台交换机"
+      ],
+      "answer": 0,
+      "explanation": "802.1Q 在以太网帧的源 MAC 地址后插入 4 字节标签（2 字节标签协议标识 TPID 与 2 字节标签控制信息 TCI，其中 12 位为 VLAN ID），从而在同一物理网络上划分多个逻辑广播域；不同 VLAN 之间通信需经三层设备。标签增加 4 字节，会改变最大帧长；VLAN 还可基于 MAC 地址等划分并能跨交换机（Trunk），故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc873600c65c4100bfc955e712530f59a2527d75",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc873600c65c4100bfc955e712530f59a2527d75",
+        "contentHash": "06b483ec80ec50ebaaa9ac40ef8a117fd87e34494bf53eb6ec661393cbbadb63",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s009",
+      "topic": "局域网（生成树协议）",
+      "prompt": "生成树协议（STP）的主要目的是（ ）。",
+      "options": [
+        "在有环路的交换网络中选举根桥并阻塞部分冗余端口，构造无环的逻辑拓扑，避免广播帧无限循环",
+        "把多条链路聚合为一条逻辑链路以提高带宽",
+        "实现不同 VLAN 之间的三层路由",
+        "对以太网帧进行差错检测与重传"
+      ],
+      "answer": 0,
+      "explanation": "交换网络中若存在环路，广播帧会被反复转发形成广播风暴，且交换表会剧烈抖动。STP 通过交换 BPDU 选举根桥，为每个网段确定指定桥与指定端口，并把其余冗余端口置为阻塞状态，从而形成无环的树状逻辑拓扑；链路故障时再重新计算、启用备份端口，故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-872118e7d5d2f3ec19b928e1c38bec9cf1f55dac",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-872118e7d5d2f3ec19b928e1c38bec9cf1f55dac",
+        "contentHash": "87684571be26ff41e12e47fe25aa1e9044502b3937135dfa4b98fd24dee9b063",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s010",
+      "topic": "局域网（以太网交换机）",
+      "prompt": "以太网交换机收到一个帧后的基本处理过程是（ ）。",
+      "options": [
+        "先记录该帧源 MAC 地址与入端口的对应关系，再按目的 MAC 地址查转发表转发；若目的地址未知则向除入端口外的所有其他端口泛洪",
+        "不学习地址，直接向包括入端口在内的所有端口转发",
+        "只根据目的 IP 地址查路由表转发",
+        "丢弃所有广播帧以消除环路"
+      ],
+      "answer": 0,
+      "explanation": "交换机通过自学习建立转发表：收到帧时记录源 MAC 与入端口的映射（便于以后按目的地址转发）；然后查表，若表中有目的 MAC 对应端口则从该端口转发，若没有（未知单播）则向除入端口外的所有端口泛洪。交换机工作在数据链路层，不按 IP 路由，且需要转发广播帧，故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0af969cbd62e18184af5ab9b987f31de883ac2aa",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0af969cbd62e18184af5ab9b987f31de883ac2aa",
+        "contentHash": "5816cd53443394ccf15a7a5cf24f17b282c69065d237b27f1df99f538def4593",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s011",
+      "topic": "局域网（冲突域与广播域）",
+      "prompt": "用交换机连接多个网段与用集线器连接这些网段相比，主要区别是（ ）。",
+      "options": [
+        "交换机的每个端口属于独立的冲突域，可同时为多对端口转发数据；集线器的所有端口处于同一冲突域，共享同一带宽",
+        "交换机不能隔离冲突域，而集线器可以隔离冲突域",
+        "集线器能隔离广播域，而交换机不能",
+        "两者均工作在数据链路层，行为完全相同"
+      ],
+      "answer": 0,
+      "explanation": "集线器是物理层设备，采用共享介质，所有端口处于同一冲突域，同一时刻只能有一台主机发送。交换机是数据链路层设备，每个端口是一个独立的冲突域，可为不同端口对同时转发帧，从而扩展带宽。但两者都转发广播帧，默认不隔离广播域（VLAN 才可划分广播域），故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a9ece0e9cdb7a207cd59e54ef7bc3b8828bba78c",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a9ece0e9cdb7a207cd59e54ef7bc3b8828bba78c",
+        "contentHash": "cac3e6ea1dc47884d1abdbab04f3204dbb2233739d625ddcc4112af51446cbab",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s012",
+      "topic": "数据链路层（海明码）",
+      "prompt": "在按 1、2、4、8……编号的 (7,4) 海明码中，接收端根据各校验组的校验结果计算出校正子（校验子）为 101（二进制）。若传输过程中至多发生 1 位错误，则该校正子说明（ ）。",
+      "options": [
+        "第 3 位出错，应丢弃整个码字",
+        "第 5 位出错，将其取反即可纠正",
+        "发生了 3 位错误，无法纠正",
+        "没有出错，可以正常接收"
+      ],
+      "answer": 1,
+      "explanation": "海明码中校正子的二进制值就等于出错位的编号（前提是校验位安排在编号为 2 的幂的位置）。校正子为 101B = 5，说明编号为 5 的码位出错；由于只发生 1 位错误，把该位取反即可纠正，故选 B。",
+      "difficulty": "较难",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bc288add3caa847f78885e2aa76b47e3411a6a91",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bc288add3caa847f78885e2aa76b47e3411a6a91",
+        "contentHash": "c69a3ec53c15ca8c3ae51209aa4a73a951ff76595103a748d544b32e1dc4ba7b",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s013",
+      "topic": "数据链路层（CRC 检错）",
+      "prompt": "数据链路层采用 CRC（循环冗余校验）进行差错检测。接收方判断一个帧是否出错的主要依据是（ ）。",
+      "options": [
+        "比较收到的冗余码与本地计算出的数据长度是否相等",
+        "用相同的生成多项式对“接收数据 + 收到的冗余码”做模 2 除法，若余数为 0 则认为帧无差错",
+        "对帧中所有字节求算术和，若和为偶数则无差错",
+        "直接利用海明码的校正子定位并纠正错误"
+      ],
+      "answer": 1,
+      "explanation": "CRC 发送端把数据多项式乘以 x^r 后对生成多项式 G(x) 做模 2 除法，将余数作为冗余码（FCS）附加在数据后发送。接收端用同一 G(x) 去除“接收数据 + 冗余码”对应的多项式：余数为 0 表示接收序列能被 G(x) 整除，判为无差错；余数不为 0 则说明传输中出现错误。其检错依据是余数而非长度、算术和或海明校正子，故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-285fe473944eea630bc132c63d81fd0d2238f71f",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-285fe473944eea630bc132c63d81fd0d2238f71f",
+        "contentHash": "68d569a77565f095ca9ad300fc715b7060fe717e000fd59f6627cc9a964dc312",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s014",
+      "topic": "数据链路层（检错与纠错编码）",
+      "prompt": "在下列常用的差错控制编码中，能够纠正单比特错误的是（ ）。",
+      "options": [
+        "奇偶校验码",
+        "CRC 校验码",
+        "海明码",
+        "Internet 校验和"
+      ],
+      "answer": 2,
+      "explanation": "奇偶校验码与 Internet 校验和只能检错、不能纠错；CRC 的检错能力强，但通常只用于检错而不定位错误位置；海明码通过多个校验组的校验结果形成校正子，可以定位并纠正单个比特错误（码距为 3 时纠 1 位错），故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-258d5412b8b5318a3e94f82959851b3d5dcad506",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-258d5412b8b5318a3e94f82959851b3d5dcad506",
+        "contentHash": "900d2568856332a74b08e00129a2550d07239eca66cf2d293ad1ba9f62854fc6",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s015",
+      "topic": "网络层（IP 组播）",
+      "prompt": "IPv4 组播地址使用 D 类地址，其地址范围是（ ）。",
+      "options": [
+        "192.0.0.0～223.255.255.255",
+        "224.0.0.0～239.255.255.255",
+        "240.0.0.0～255.255.255.255",
+        "128.0.0.0～191.255.255.255"
+      ],
+      "answer": 1,
+      "explanation": "IPv4 的 D 类地址最高 4 位为 1110，即前缀 224.0.0.0/4，范围是 224.0.0.0～239.255.255.255，用作组播（多播）地址；A 类为 0.0.0.0～127.255.255.255，B 类为 128.0.0.0～191.255.255.255，C 类为 192.0.0.0～223.255.255.255，E 类为 240.0.0.0～255.255.255.255，故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-caae46f0bb39046b3952a46993ff814f7b82d2f1",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-caae46f0bb39046b3952a46993ff814f7b82d2f1",
+        "contentHash": "7e7fc31b5a8b6c0635351c980c17bf7c6cb92ad69c3ef17be9b6b376e7923b72",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s016",
+      "topic": "网络层（组播 MAC 映射）",
+      "prompt": "IPv4 组播地址 224.0.1.1 映射到以太网组播 MAC 地址时，应取 IP 地址的低 23 位并加上固定前缀 01-00-5E，则映射结果为（ ）。",
+      "options": [
+        "01-00-5E-00-00-01",
+        "01-00-5E-00-01-01",
+        "01-00-5E-01-01-01",
+        "01-00-5E-00-01-00"
+      ],
+      "answer": 1,
+      "explanation": "以太网组播 MAC 地址的高 25 位固定为 01-00-5E-0（即 01-00-5E 后紧跟 1 位为 0），低 23 位取 IPv4 组播地址的低 23 位。224.0.1.1 的十六进制为 E0-00-01-01，其低 23 位为 00-01-01（去掉最高 9 位中的 1 位后），故映射为 01-00-5E-00-01-01，选 B。",
+      "difficulty": "较难",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4d82f7d34798103467075933f40786aaac53f0c7",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4d82f7d34798103467075933f40786aaac53f0c7",
+        "contentHash": "c415a9eb6f3c4bb30d634480777f81830586d73063981c9a92f0ed57274b39cd",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s017",
+      "topic": "网络层（IGMP）",
+      "prompt": "IGMP 协议的主要作用是（ ）。",
+      "options": [
+        "在路由器之间交换网络拓扑信息，计算最短路径",
+        "为数据包提供可靠传输与流量控制",
+        "把 IPv4 地址解析为 MAC 地址",
+        "让主机向本地组播路由器报告其对某个组播组的加入或离开，以建立和维护组播组成员关系"
+      ],
+      "answer": 3,
+      "explanation": "IGMP 工作在网络层，用于主机与本地组播路由器之间维护组播组成员关系：主机通过成员关系报告报文声明加入某组播组，路由器通过查询报文了解本网段还有哪些成员，从而决定是否继续转发该组组播数据。路由信息交换由路由协议完成，地址解析由 ARP 完成，可靠传输由 TCP 等完成，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f2df39ee2ebede623c6e0e3f30f8d61dbf5f5a89",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f2df39ee2ebede623c6e0e3f30f8d61dbf5f5a89",
+        "contentHash": "135deed08579139893f3de08a5a8f19dc46efe43d323469323848514afd763b8",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T17:00:43+0800",
+        "report": "audit-v2-r4s-cn-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s018",
+      "topic": "网络层（IPv6）",
+      "prompt": "与 IPv4 相比，IPv6 的主要特点包括（ ）。",
+      "options": [
+        "采用 64 位地址并保留首部校验和",
+        "采用 128 位地址，基本首部固定为 40 字节，取消首部校验和，分片由源端完成而中间路由器不再分片",
+        "采用 32 位地址，但把分片工作交给中间路由器完成",
+        "地址长度为 128 位，基本首部长度可变且必须逐跳计算校验和"
+      ],
+      "answer": 1,
+      "explanation": "IPv6 把地址从 32 位扩展到 128 位；基本首部固定为 40 字节，去掉了 IPv4 的首部校验和以减少路由器处理开销；分片只允许在源端进行，中间路由器不再分片（否则返回 ICMPv6 差错报文）。首部长度固定、校验和取消，故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8bf46c88528ed2fdfdf4abbdb46ccb0fc589164b",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8bf46c88528ed2fdfdf4abbdb46ccb0fc589164b",
+        "contentHash": "2f0dfe3df2d29f52e8d06ac8ebed7a7a920591c464bffb27433797fcf9ed1bbc",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s019",
+      "topic": "网络层（CIDR 与路由聚合）",
+      "prompt": "某路由器的路由表中包含 172.16.0.0/24、172.16.1.0/24、172.16.2.0/24、172.16.3.0/24 四条网络前缀。若把它们聚合成一条前缀，则聚合后的路由是（ ）。",
+      "options": [
+        "172.16.0.0/21",
+        "172.16.0.0/22",
+        "172.16.0.0/23",
+        "172.16.0.0/24"
+      ],
+      "answer": 1,
+      "explanation": "四条 /24 前缀的第三个字节分别为 0、1、2、3，二进制仅低 2 位不同（00、01、10、11），共同前缀为前 22 位。因此聚合后的前缀长度为 24 − 2 = 22，网络地址为 172.16.0.0/22（覆盖 172.16.0.0～172.16.3.255），故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "",
+            "solver": "subnet",
+            "params": {
+              "ip": "172.16.3.0",
+              "prefix": 22
+            },
+            "expect": {
+              "network": "172.16.0.0",
+              "broadcast": "172.16.3.255",
+              "prefix": 22
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b6e800625888c7deb7c2a1ae418f4a436635f60a",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b6e800625888c7deb7c2a1ae418f4a436635f60a",
+        "contentHash": "7664d5bf826434e8e91b3bf590f60109c99f3cdf449bfde08d2d6b7621914e5a",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s020",
+      "topic": "网络层（CIDR 与最长前缀匹配）",
+      "prompt": "某路由器转发表中有三条前缀：10.0.0.0/8 下一跳 R1，10.1.0.0/16 下一跳 R2，10.1.2.0/24 下一跳 R3。若到达一个目的地址为 10.1.2.130 的 IP 分组，则路由器应选择的下一跳及依据是（ ）。",
+      "options": [
+        "R2，因为它在转发表中排在 R3 之前",
+        "R1，按前缀最短、转发最快的原则选择",
+        "R3，按最长前缀匹配原则选择匹配前缀最长的路由",
+        "丢弃该分组，因为目的地址同时匹配多条路由"
+      ],
+      "answer": 2,
+      "explanation": "10.1.2.130 依次匹配 10.0.0.0/8、10.1.0.0/16 和 10.1.2.0/24 三条前缀；路由器采用最长前缀匹配原则，选择网络前缀最长（最具体）的那条路由，即 10.1.2.0/24，下一跳为 R3，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-34d0dbd06ccc2cc835e34a20b8b0e0d4d5cbe927",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-34d0dbd06ccc2cc835e34a20b8b0e0d4d5cbe927",
+        "contentHash": "c3541e89a5b1f8a14303fbafdeb5c89673a001e5b25686e1e87ab38a2b72e5f1",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s021",
+      "topic": "传输层（TCP 发送窗口）",
+      "prompt": "某 TCP 连接的发送方拥塞窗口 cwnd = 8 MSS，接收方通告窗口 rwnd = 12 MSS。若发送方目前已发送但尚未被确认的数据为 3 MSS，则在收到新的确认之前，发送方还可以发送的数据量为（ ）。",
+      "options": [
+        "9 MSS",
+        "8 MSS",
+        "5 MSS",
+        "12 MSS"
+      ],
+      "answer": 2,
+      "explanation": "TCP 发送方的发送窗口取拥塞窗口与接收窗口的较小值，即 W = min(cwnd, rwnd) = min(8, 12) = 8 MSS。已发送未确认 3 MSS，故还可发送 8 − 3 = 5 MSS，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-345176ecc19dffc94c89eb9ad18dd8d45afbb517",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-345176ecc19dffc94c89eb9ad18dd8d45afbb517",
+        "contentHash": "6f70baec8ad8398a9a4a9b619c2c474176735106f5853d1c80faa7b0d761617b",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s022",
+      "topic": "传输层（TCP 拥塞控制）",
+      "prompt": "某 TCP 连接处于慢启动阶段，初始拥塞窗口 cwnd = 1 MSS，慢启动门限 ssthresh = 8 MSS。假设按教材简化模型每个 RTT 内 cwnd 翻倍且不发生丢包，则经过 3 个 RTT 后 cwnd 为（ ）。",
+      "options": [
+        "3 MSS",
+        "4 MSS",
+        "8 MSS",
+        "16 MSS"
+      ],
+      "answer": 2,
+      "explanation": "慢启动阶段每经过 1 个 RTT 且无丢包时，拥塞窗口约翻倍：初始 1 MSS；第 1 个 RTT 后 2 MSS；第 2 个 RTT 后 4 MSS；第 3 个 RTT 后 8 MSS。此处 ssthresh = 8 MSS，cwnd 达到门限后改入拥塞避免阶段，故第 3 个 RTT 结束时 cwnd = 8 MSS，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6efebae508a6d45360bc7db13f42a844ad69c2e2",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6efebae508a6d45360bc7db13f42a844ad69c2e2",
+        "contentHash": "5ece2e6253dafd505e3ebcad0b49cfea49c65167eeddf8fb46063395c6e8c58f",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s023",
+      "topic": "传输层（TCP 快速重传）",
+      "prompt": "TCP 发送方连续收到 3 个重复的 ACK（对同一序号的确认），这通常说明（ ），发送方应采取的措施是立即快速重传丢失的报文段而不等待超时。",
+      "options": [
+        "接收方窗口变为 0，应停止发送",
+        "网络出现严重拥塞，必须关闭连接",
+        "某个报文段丢失，而其后已有多个报文段到达接收方",
+        "发送方发生了超时，需要重传所有未确认数据"
+      ],
+      "answer": 2,
+      "explanation": "接收方收到失序报文段时会重复发送对最后一个按序到达字节的确认，因此发送方连续收到 3 个重复 ACK 说明紧随其后的报文段很可能已经丢失，而后续报文段已被接收方收到。此时执行快速重传，立即重传丢失的报文段，无需等到重传定时器超时；随后通常进入快速恢复，而非关闭连接，故选 C。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7837d7f5e871672d72cf93a0b2e990ee5aba54e8",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7837d7f5e871672d72cf93a0b2e990ee5aba54e8",
+        "contentHash": "65080fcdab69c301a9d7ef8c584ca8e84314547cfcb5bb9b2d6d7666166196d0",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s024",
+      "topic": "传输层（TCP 连接建立）",
+      "prompt": "TCP 三次握手中，服务器收到客户端的 SYN 报文段后发送的第二个报文段（SYN+ACK）中，标志位和确认号字段的取值是（设客户端初始序号为 x，服务器初始序号为 y）（ ）。",
+      "options": [
+        "SYN = 1、ACK = 1，确认号 = y + 1",
+        "SYN = 1、ACK = 0，确认号 = y + 1",
+        "SYN = 0、ACK = 1，确认号 = x",
+        "SYN = 1、ACK = 1，确认号 = x + 1"
+      ],
+      "answer": 3,
+      "explanation": "客户端第一个 SYN 报文段的序号为 x，不携带数据，故占用序号 x；服务器回复的 SYN+ACK 报文段既要同步自己的初始序号 y（SYN = 1），又要确认客户端的 SYN（ACK = 1），确认号为 x + 1。第三个报文段再确认服务器的 SYN，确认号为 y + 1，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ada1ccf1130d037778802c7e4d08203489130a28",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ada1ccf1130d037778802c7e4d08203489130a28",
+        "contentHash": "a3990bbf106b1e09633fe642682f2c147c30d9abc6c9fbec07fb900bd53d64ea",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s025",
+      "topic": "传输层（TCP 序号与确认号）",
+      "prompt": "主机 A 向主机 B 发送一个 TCP 报文段，序号 seq = 1000，携带 500 字节数据。B 正确收到该报文段且此前没有未确认数据，则 B 回复的确认报文段中确认号 ack 的值为（ ）。",
+      "options": [
+        "1000",
+        "500",
+        "1499",
+        "1500"
+      ],
+      "answer": 3,
+      "explanation": "TCP 的确认号表示期望收到的下一个字节的序号。该报文段从序号 1000 开始携带 500 字节，占用的序号为 1000～1499，因此接收方正确收到后应确认 1500，即 ack = 初始序号 + 数据长度 = 1000 + 500 = 1500，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-130cdd499df6e9621b91875f2122b9296be3ded2",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-130cdd499df6e9621b91875f2122b9296be3ded2",
+        "contentHash": "5bed730765f5af0e56401e667cd378294b710ac0d1d207ea4dc1a0d1da83156e",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s026",
+      "topic": "应用层（DNS 查询方式）",
+      "prompt": "在 DNS 解析过程中，主机向本地域名服务器发出的查询通常采用（ ），而本地域名服务器向根域名服务器、顶级域名服务器等发出的查询通常采用（ ）。",
+      "options": [
+        "两者都采用迭代查询",
+        "迭代查询；递归查询",
+        "两者都采用递归查询",
+        "递归查询；迭代查询"
+      ],
+      "answer": 3,
+      "explanation": "主机通常把域名解析任务全部交给本地域名服务器，要求对方给出最终结果，属于递归查询；本地域名服务器在缺少缓存时，一般依次向根、顶级、权威域名服务器发起迭代查询，由自己逐步跟踪并完成解析。故前者为递归查询、后者为迭代查询，选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3f91776b02b2bd0e565b263e130734b0cf6ad0f7",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3f91776b02b2bd0e565b263e130734b0cf6ad0f7",
+        "contentHash": "84e8544834061837a7815a27ba8ff571d46956e7af783091dfd9d40ffb3008b6",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s027",
+      "topic": "应用层（HTTP 持久连接）",
+      "prompt": "某客户端访问一个包含 1 个 HTML 文件和 3 个内嵌图片的网页。HTTP/1.1 采用持久连接但不使用流水线，即每个请求必须收到相应响应后才能发送下一个请求。忽略数据传输时间与 DNS 解析时间，建立 TCP 连接需 1 个 RTT，每个对象的请求-响应过程需 1 个 RTT，且收到 HTML 响应后才能解析出 3 个图片引用。则从建立连接到收完全部对象共需（ ）。",
+      "options": [
+        "2 个 RTT",
+        "5 个 RTT",
+        "4 个 RTT",
+        "3 个 RTT"
+      ],
+      "answer": 1,
+      "explanation": "持久连接只需建立一次 TCP 连接，耗时 1 个 RTT；随后请求并接收 HTML 文件，耗时 1 个 RTT；收到 HTML 响应后解析出 3 个图片引用，由于不使用流水线，3 个图片必须依次请求和接收，每个图片的请求-响应耗时 1 个 RTT，共 3 个 RTT。总计 1 + 1 + 3 = 5 个 RTT，故选 B。",
+      "difficulty": "较难",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8c2cac897893cc4e53ba8e711395e10248f6767a",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8c2cac897893cc4e53ba8e711395e10248f6767a",
+        "contentHash": "ab60dbd1ac977ee36d3b7e577d35258e192f49a881835c78096fef6a9c7432b3",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T17:00:43+0800",
+        "report": "audit-v2-r4s-cn-fix1.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s028",
+      "topic": "应用层（Web 缓存与 CDN）",
+      "prompt": "内容分发网络（CDN）的主要作用是（ ）。",
+      "options": [
+        "在路由器之间交换链路状态信息以计算最短路径",
+        "对网络中传输的数据进行加密，防止窃听",
+        "替代 DNS 完成域名到 IP 地址的解析",
+        "把内容副本部署到离用户较近的边缘节点，使用户就近获取内容，从而降低响应时延、减少骨干网流量并减轻源服务器负载"
+      ],
+      "answer": 3,
+      "explanation": "CDN 通过把静态或热点内容的副本缓存到分布在各地的边缘服务器，并借助 DNS 重定向或 Anycast 等技术把用户请求引导到较近的节点：用户就近获取内容，时延降低，骨干网流量与源服务器压力也随之减小。加密、域名解析、路由计算分别由 TLS、DNS 和路由协议完成，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-dced75b03143e0433036963d7669a01aa25658d0",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-dced75b03143e0433036963d7669a01aa25658d0",
+        "contentHash": "2d5981edf441ddf615f8777396bb682fe5115af22f3d58fbb4db07f42372a9e4",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s029",
+      "topic": "应用层（HTTP 报文）",
+      "prompt": "在 HTTP/1.1 请求报文中，用于指出所请求资源所在主机名和端口号的报文首部字段是（ ）。",
+      "options": [
+        "Content-Type",
+        "User-Agent",
+        "Accept",
+        "Host"
+      ],
+      "answer": 3,
+      "explanation": "HTTP/1.1 要求请求报文中必须包含 Host 首部，用于指明请求的目标主机名（以及非默认端口），使同一 IP 地址上的多个虚拟主机能够区分请求。User-Agent 说明客户端类型，Accept 表示可接受的媒体类型，Content-Type 描述请求体（或响应体）的媒体类型，故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8f303cb284dcfa16b3381de0e367f6b438581f1e",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8f303cb284dcfa16b3381de0e367f6b438581f1e",
+        "contentHash": "b40756ab3b4116097a959ad78326b37423134cb6421d65265789d5c35ef008ff",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    },
+    {
+      "type": "single",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "id": "r4s-cn-s030",
+      "topic": "应用层（DNS 资源记录）",
+      "prompt": "在 DNS 资源记录中，用于把域名映射到 IPv6 地址的记录类型是（ ）。",
+      "options": [
+        "A",
+        "MX",
+        "CNAME",
+        "AAAA"
+      ],
+      "answer": 3,
+      "explanation": "DNS 中 A 记录把域名映射到 IPv4 地址，AAAA 记录把域名映射到 IPv6 地址，CNAME 记录为域名设置别名，MX 记录指定邮件交换服务器。故映射到 IPv6 地址的是 AAAA 记录，选 D。",
+      "difficulty": "中等",
+      "subject": "计算机网络",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5c0616424efd29868dcd425819f6d91d97c3dd54",
+        "rulesVersion": "rules-2026-12-13"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5c0616424efd29868dcd425819f6d91d97c3dd54",
+        "contentHash": "705234b6adaf1dbaca272fcb06c1c1ead11c9c13cfae38d16f93d1328b6dd8fb",
+        "verdict": "approved",
+        "model": "mimo-v2.6-pro",
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T16:58:37+0800",
+        "report": "audit-v2-r4s-cn.json"
+      }
+    }
+  ],
+  "localCheck": {
+    "problems": [],
+    "warnings": [],
+    "answerDistribution": {
+      "计算机组成原理": {
+        "0": 10,
+        "1": 6,
+        "2": 8,
+        "3": 6
+      },
+      "操作系统": {
+        "0": 8,
+        "1": 8,
+        "2": 7,
+        "3": 7
+      },
+      "计算机网络": {
+        "0": 8,
+        "1": 8,
+        "2": 7,
+        "3": 7
+      }
+    },
+    "total": 90
+  },
+  "nearDuplicates": [],
+  "auditReports": [
+    {
+      "report": "audit-v2-r4s-co.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-co-fix1.json",
+      "total": 2,
+      "approved": 1,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-r4s-co-fix2.json",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    },
+    {
+      "report": "audit-v2-r4s-os.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-os-fix1.json",
+      "total": 2,
+      "approved": 2,
+      "rejected": 0
+    },
+    {
+      "report": "audit-v2-r4s-cn.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-cn-fix1.json",
+      "total": 3,
+      "approved": 3,
+      "rejected": 0
+    }
+  ],
+  "approvedIds": [
+    "r4s-co-s001",
+    "r4s-co-s002",
+    "r4s-co-s003",
+    "r4s-co-s004",
+    "r4s-co-s005",
+    "r4s-co-s006",
+    "r4s-co-s007",
+    "r4s-co-s008",
+    "r4s-co-s009",
+    "r4s-co-s010",
+    "r4s-co-s011",
+    "r4s-co-s012",
+    "r4s-co-s013",
+    "r4s-co-s014",
+    "r4s-co-s015",
+    "r4s-co-s016",
+    "r4s-co-s017",
+    "r4s-co-s018",
+    "r4s-co-s019",
+    "r4s-co-s020",
+    "r4s-co-s021",
+    "r4s-co-s022",
+    "r4s-co-s023",
+    "r4s-co-s024",
+    "r4s-co-s025",
+    "r4s-co-s026",
+    "r4s-co-s027",
+    "r4s-co-s028",
+    "r4s-co-s029",
+    "r4s-co-s030",
+    "r4s-os-s001",
+    "r4s-os-s002",
+    "r4s-os-s003",
+    "r4s-os-s004",
+    "r4s-os-s005",
+    "r4s-os-s006",
+    "r4s-os-s007",
+    "r4s-os-s008",
+    "r4s-os-s009",
+    "r4s-os-s010",
+    "r4s-os-s011",
+    "r4s-os-s012",
+    "r4s-os-s013",
+    "r4s-os-s014",
+    "r4s-os-s015",
+    "r4s-os-s016",
+    "r4s-os-s017",
+    "r4s-os-s018",
+    "r4s-os-s019",
+    "r4s-os-s020",
+    "r4s-os-s021",
+    "r4s-os-s022",
+    "r4s-os-s023",
+    "r4s-os-s024",
+    "r4s-os-s025",
+    "r4s-os-s026",
+    "r4s-os-s027",
+    "r4s-os-s028",
+    "r4s-os-s029",
+    "r4s-os-s030",
+    "r4s-cn-s001",
+    "r4s-cn-s002",
+    "r4s-cn-s003",
+    "r4s-cn-s004",
+    "r4s-cn-s005",
+    "r4s-cn-s006",
+    "r4s-cn-s007",
+    "r4s-cn-s008",
+    "r4s-cn-s009",
+    "r4s-cn-s010",
+    "r4s-cn-s011",
+    "r4s-cn-s012",
+    "r4s-cn-s013",
+    "r4s-cn-s014",
+    "r4s-cn-s015",
+    "r4s-cn-s016",
+    "r4s-cn-s017",
+    "r4s-cn-s018",
+    "r4s-cn-s019",
+    "r4s-cn-s020",
+    "r4s-cn-s021",
+    "r4s-cn-s022",
+    "r4s-cn-s023",
+    "r4s-cn-s024",
+    "r4s-cn-s025",
+    "r4s-cn-s026",
+    "r4s-cn-s027",
+    "r4s-cn-s028",
+    "r4s-cn-s029",
+    "r4s-cn-s030"
+  ],
+  "merge": {
+    "auditReport": "backend/xueya/data/redesign/audit/audit-v2-r4s-merged.json",
+    "note": "lead 只合并 review.status=approved_v2 的题（见 approvedIds）；合并时不要改动题目正文，contentHash 必须与 audit/contentHash 及合并审核报告一致",
+    "bankTarget": "backend/xueya/data/redesign/exam408-generated.json"
+  }
+}

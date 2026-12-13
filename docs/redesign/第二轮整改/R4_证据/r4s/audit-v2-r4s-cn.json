@@ -1,0 +1,1521 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:58:37+0800",
+  "total": 30,
+  "approved": 28,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "r4s-cn-s003",
+      "questionVersion": 1,
+      "contentHash": "db2c593b4a073e9250f108f7d5d38ef3ac9fb2ae8b62b76b6dd0ac03b5420874",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s003",
+          "derivation": "帧序号字段占 4 位，可表示的序号数为 2^4 = 16。GBN 协议中，发送窗口最大尺寸必须满足 W_T ≤ 2^n - 1，否则接收端无法区分新帧与重传帧（例如 W_T = 2^n 时，发送方发送完一轮序号后，接收方无法判断收到的帧是新帧还是旧帧的重传）。因此 W_T,max = 2^4 - 1 = 15。",
+          "optionChecks": [
+            "A: 8，小于最大值 15，不是最大尺寸，错误",
+            "B: 15，等于 2^4 - 1，正确",
+            "C: 16，等于 2^4，违反 GBN 窗口约束 W_T ≤ 2^n - 1，错误",
+            "D: 31，对应 2^5 - 1，与 4 位序号不符，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s004",
+      "questionVersion": 1,
+      "contentHash": "e9fa2089a79ad38a5a486f03e6a1f72689cacba1a6c371a15ba2e663db74a94a",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s004",
+          "derivation": "帧序号字段占 4 位，可表示的序号数为 2^4 = 16。SR 协议中，发送窗口和接收窗口之和必须满足 W_T + W_R ≤ 2^n，否则接收端无法区分新帧与重传帧。为使发送窗口和接收窗口都尽可能大，通常取 W_T = W_R = 2^n / 2 = 2^(n-1)。因此 W_T,max = W_R,max = 2^4 / 2 = 8。",
+          "optionChecks": [
+            "A: 8 和 8，满足 W_T + W_R = 16 = 2^4，且为最大对称取值，正确",
+            "B: 15 和 15，W_T + W_R = 30 > 16，违反 SR 窗口约束，错误",
+            "C: 8 和 15，W_T + W_R = 23 > 16，违反 SR 窗口约束，错误",
+            "D: 15 和 4，W_T + W_R = 19 > 16，违反 SR 窗口约束，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s001",
+      "questionVersion": 1,
+      "contentHash": "25dcd7faea7bc9562d03f8fe886962e55f78ffdb2dd073ccfcfe703b56afd3b7",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s001",
+          "derivation": "HDLC 零比特填充规则：发送方在数据中每出现 5 个连续“1”后立即插入一个“0”。注意规则是“每出现 5 个连续 1 后插入”，即扫描数据流，每当连续 1 的计数达到 5，就在该第 5 个 1 后插入一个 0；插入的 0 会打断连续 1，因此不会重复计数。\\n\\n数据串：0 1 1 1 1 1 1 0 1 1 1 1 1 0 1 0\\n\\n逐位扫描：\\n- 第 1 位为 0，连续 1 计数为 0。\\n- 第 2~6 位为 1，连续 1 计数达到 5（第 6 位是第 5 个连续 1），插入第 1 个 0。插入后连续 1 计数清零。\\n- 第 7 位为 1，连续 1 计数为 1。\\n- 第 8 位为 0，计数清零。\\n- 第 9~13 位为 1，连续 1 计数达到 5（第 13 位是第 5 个连续 1），插入第 2 个 0。\\n- 第 14 位为 0，计数清零。\\n- 第 15 位为 1，计数为 1。\\n- 第 16 位为 0，计数清零。\\n\\n共插入 2 个“0”。填充后比特串为 0111110101111101010（共 19 位）。\\n\\n选项检查：\\nA: 0 —— 错误，数据中有两组 5 个连续 1。\\nB: 1 —— 错误，只统计了第一组。\\nC: 2 —— 正确。\\nD: 3 —— 错误，第三组只有 1 个连续 1，不触发插入。",
+          "optionChecks": [
+            "A: 0，错误，数据中有两组达到 5 个连续 1。",
+            "B: 1，错误，遗漏了第二组 5 个连续 1。",
+            "C: 2，正确，两组 5 个连续 1 各插入一个 0。",
+            "D: 3，错误，不存在第三组 5 个连续 1。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导的填充后比特串 0111110101111101010（19 位）与标准答案解析中的 011111010111110010（18 位）不一致，且两者均与正确填充结果不符。; 正确填充应为：在第 2~6 位的 5 个连续 1 后插入 0，第 7 位的 1 与插入的 0 之间不构成连续 1；在第 9~13 位的 5 个连续 1 后插入 0，得到 011111010111110010（18 位）。标准答案解析给出的串恰好正确，但独立推导的串错误。; 独立推导中“第 7 位为 1，连续 1 计数为 1”后未正确处理插入 0 对连续计数的影响，导致填充串错误。; 虽然插入 0 的个数（2）和选项",
+        "result": {
+          "id": "r4s-cn-s001",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "独立推导的填充后比特串 0111110101111101010（19 位）与标准答案解析中的 011111010111110010（18 位）不一致，且两者均与正确填充结果不符。",
+            "正确填充应为：在第 2~6 位的 5 个连续 1 后插入 0，第 7 位的 1 与插入的 0 之间不构成连续 1；在第 9~13 位的 5 个连续 1 后插入 0，得到 011111010111110010（18 位）。标准答案解析给出的串恰好正确，但独立推导的串错误。",
+            "独立推导中“第 7 位为 1，连续 1 计数为 1”后未正确处理插入 0 对连续计数的影响，导致填充串错误。",
+            "虽然插入 0 的个数（2）和选项 C 一致，但填充后比特串的展示错误会误导学生。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:独立推导的填充后比特串 0111110101111101010（19 位）与标准答案解析中的 011111010111110010（18 位）不一致，且两者均与正确填充结果不符。; 正确填充应为：在第 2~6 位的 5 个连续 1 后插入 0，第 7 位的 1 与插入的 0 之间不构成连续 1；在第 9~13 位的 5 个连续 1 后插入 0，得到 011111010111110010（18 位）。标准答案解析给出的串恰好正确，但独立推导的串错误。; 独立推导中“第 7 位为 1，连续 1 计数为 1”后未正确处理插入 0 对连续计数的影响，导致填充串错误。; 虽然插入 0 的个数（2）和选项"
+      ]
+    },
+    {
+      "id": "r4s-cn-s002",
+      "questionVersion": 1,
+      "contentHash": "b603d2a75eeb188b3732e61ca3c963d453aa098c60f762b78d2d44b959fc9a82",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s002",
+          "derivation": "PPP 字节填充规则：信息字段中每个 0x7E 替换为 0x7D 0x5E（2 字节），每个 0x7D 替换为 0x7D 0x5D（2 字节），其他字节不变（1 字节）。\\n\\n原始信息字段：7E 7D 41\\n- 7E → 7D 5E，占 2 字节。\\n- 7D → 7D 5D，占 2 字节。\\n- 41 → 41，占 1 字节。\\n\\n填充后字节序列：7D 5E 7D 5D 41，共 5 字节。\\n\\n选项检查：\\nA: 3 —— 错误，这是未填充的长度。\\nB: 4 —— 错误，只多算了 1 个字节。\\nC: 5 —— 正确。\\nD: 6 —— 错误，多算了 1 个字节。",
+          "optionChecks": [
+            "A: 3，错误，这是原始未填充长度。",
+            "B: 4，错误，两个特殊字节各扩展 1 字节，应为 5。",
+            "C: 5，正确。",
+            "D: 6，错误，填充后只有 5 字节。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s005",
+      "questionVersion": 1,
+      "contentHash": "8622518daa306c6f71d50426c89f8b15426b1a8c17cae8b30082ee6a370b9232",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s005",
+          "derivation": "GBN 中，发送窗口大小为 4，表示发送方最多可连续发送 4 个尚未确认的帧。初始已发送帧 0、1、2、3，窗口为 [0,3]。收到 ACK0、ACK1 后，帧 0、1 被确认，窗口滑动到 [2,5]，随后发送帧 4、5，当前未确认帧为 2、3、4、5。GBN 对每个未确认帧设置定时器；帧 2 超时后，发送方必须从超时帧开始，重传该帧及其后所有已发送但未确认的帧，即 2、3、4、5。",
+          "optionChecks": [
+            "A: 正确，重传 2、3、4、5。",
+            "B: 错误，GBN 不是仅重传超时帧。",
+            "C: 错误，遗漏了 4、5。",
+            "D: 错误，遗漏了超时帧 2 及帧 3。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s005",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s006",
+      "questionVersion": 1,
+      "contentHash": "90b12375492745a2ef14b741365317103adf032694b9775245b234d4aa1ff55d",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s006",
+          "derivation": "停止-等待协议中，一个数据帧的发送时延 Td=1 ms，单向传播时延 Tp=20 ms，确认帧发送时延忽略。一个发送周期为 Td+Tp+Ta+Tp，其中 Ta≈0，因此周期约为 1+20+0+20=41 ms。信道利用率 U=Td/(Td+2Tp)=1/41≈0.02439，即约 2.4%。",
+          "optionChecks": [
+            "A: 正确，1/(1+2×20)=1/41≈2.4%。",
+            "B: 错误，4.9% 对应约 1/20.4，未正确计入往返传播时延。",
+            "C: 错误，远高于实际利用率。",
+            "D: 错误，这是接近满载的数值，与本题参数不符。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s006",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s007",
+      "questionVersion": 1,
+      "contentHash": "60002816f1ba9333ed7e184726ceea3c1b5dbca09bff6f9fa8d435b8f6943242",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s007",
+          "derivation": "CSMA/CD 依赖发送过程中持续检测冲突，并要求冲突窗口内信号可被可靠识别。无线局域网中，发送端自身信号远强于接收端信号，动态范围大，难以可靠检测冲突；同时存在隐藏站问题，发送方无法感知远处发送者与接收者之间的冲突。因此 802.11 采用 CSMA/CA，通过退避、RTS/CTS 等机制尽量避免冲突，并用 ACK 确认和重传保证可靠性。选项 B 错误：速率高低不是不能执行 CSMA/CD 的根本原因。选项 C 错误：802.11 帧有 FCS 校验字段，且 MAC 也承担差错检测之外的其他功能。选项 D 错误：无线局域网必须进行介质访问控制，不能任意时刻发送。",
+          "optionChecks": [
+            "A: 正确，准确说明无线信道冲突检测困难、隐藏站问题以及采用避免冲突和确认机制的原因。",
+            "B: 错误，传输速率不是采用 CSMA/CA 的主要原因。",
+            "C: 错误，802.11 帧包含 FCS 校验字段。",
+            "D: 错误，无线局域网必须进行介质访问控制。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s008",
+      "questionVersion": 1,
+      "contentHash": "06b483ec80ec50ebaaa9ac40ef8a117fd87e34494bf53eb6ec661393cbbadb63",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s008",
+          "derivation": "IEEE 802.1Q 在以太网帧中插入 4 字节标签，标签包含 12 位 VLAN ID，可将物理网络划分为多个逻辑广播域。选项 B 错误：标签增加 4 字节而非 1 字节，并且会改变帧长度，标准以太网最大帧长由 1518 字节变为 1522 字节。选项 C 错误：同一 VLAN 内主机通常可直接通过二层交换通信，无需路由器；跨 VLAN 才需要三层转发。选项 D 错误：VLAN 可基于端口、MAC 地址、协议或子网等划分，也可跨多台交换机。",
+          "optionChecks": [
+            "A: 正确，802.1Q 标签为 4 字节，VLAN ID 为 12 位，可划分逻辑广播域。",
+            "B: 错误，标签增加 4 字节，最大帧长相应增加。",
+            "C: 错误，同一 VLAN 内主机默认可通过二层交换通信。",
+            "D: 错误，VLAN 划分方式不只限于端口，也可跨交换机。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s009",
+      "questionVersion": 1,
+      "contentHash": "87684571be26ff41e12e47fe25aa1e9044502b3937135dfa4b98fd24dee9b063",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s009",
+          "derivation": "STP（IEEE 802.1D）运行在二层交换网络中，通过选举根桥、计算到根桥的最短路径，并将非最短路径上的冗余端口置为阻塞状态，从而把物理上存在环路的网络变成逻辑上无环的树形拓扑。这样可以阻止广播帧、未知单播帧和组播帧在环路中无限复制/循环，避免广播风暴和MAC地址表不稳定。逐项判断：A准确描述了STP的机制和目的；B描述的是链路聚合（LACP/802.3ad）；C描述的是VLAN间路由（三层交换或路由器）；D描述的是以太网/数据链路层的差错检测（如FCS）及上层重传机制，均不是STP的主要目的。",
+          "optionChecks": [
+            "A: 成立，STP通过选举根桥并阻塞部分冗余端口构造无环逻辑拓扑，防止广播帧无限循环。",
+            "B: 不成立，链路聚合用于提高带宽和冗余，不是STP。",
+            "C: 不成立，VLAN间三层路由由三层交换机或路由器实现。",
+            "D: 不成立，差错检测与重传不是STP功能。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s010",
+      "questionVersion": 1,
+      "contentHash": "5816cd53443394ccf15a7a5cf24f17b282c69065d237b27f1df99f538def4593",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s010",
+          "derivation": "交换机收到帧后，通常先进行源MAC地址学习，把源MAC与接收端口写入MAC地址表；然后用目的MAC地址查表：若命中且出端口不同则从对应端口转发，若出端口与入端口相同则丢弃；若目的MAC未知（单播）或为广播/组播，则向除入端口外的其他端口泛洪。逐项判断：A符合上述基本过程；B错误，交换机需要学习地址，且不应向入端口转发；C错误，普通二层交换机依据目的MAC而非目的IP查路由表；D错误，交换机不会丢弃所有广播帧，广播帧需要泛洪，环路由STP等机制处理。",
+          "optionChecks": [
+            "A: 成立，先学习源MAC，再按目的MAC查表转发，未知目的地址则除入端口外泛洪。",
+            "B: 不成立，交换机进行地址学习，且不向入端口转发。",
+            "C: 不成立，二层交换依据目的MAC，不查IP路由表。",
+            "D: 不成立，广播帧需要泛洪，不能全部丢弃。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s011",
+      "questionVersion": 1,
+      "contentHash": "cac3e6ea1dc47884d1abdbab04f3204dbb2233739d625ddcc4112af51446cbab",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s011",
+          "derivation": "交换机按 MAC 地址转发帧，每个端口是独立的冲突域，可并行转发不同端口之间的数据；集线器只是物理层中继，所有端口共享同一冲突域和带宽。逐项判断：A 正确；B 错误，交换机恰恰能隔离冲突域；C 错误，集线器不能隔离广播域，交换机默认也不能隔离广播域；D 错误，交换机工作在数据链路层，集线器工作在物理层，行为不同。",
+          "optionChecks": [
+            "A: 正确，交换机端口隔离冲突域并支持并发转发，集线器共享冲突域和带宽",
+            "B: 错误，交换机可以隔离冲突域，集线器不能",
+            "C: 错误，集线器不能隔离广播域",
+            "D: 错误，集线器工作在物理层，交换机工作在数据链路层"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s011",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s012",
+      "questionVersion": 1,
+      "contentHash": "c69a3ec53c15ca8c3ae51209aa4a73a951ff76595103a748d544b32e1dc4ba7b",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s012",
+          "derivation": "按 1、2、4、8 编号的 (7,4) 海明码中，校正子 S=101₂=5，表示第 5 位出错。第 5 位是数据位，单比特错误可纠正，将其取反即可。逐项判断：A 错误，3 对应 011；B 正确；C 错误，题目限定至多 1 位错误，且 S=5 对应单比特错误；D 错误，S≠0 表示有错。",
+          "optionChecks": [
+            "A: 错误，校正子 101 对应第 5 位，不是第 3 位",
+            "B: 正确，第 5 位出错，取反纠正",
+            "C: 错误，至多 1 位错误，且校正子对应单比特错误",
+            "D: 错误，校正子非 0 表示存在错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s012",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s013",
+      "questionVersion": 1,
+      "contentHash": "68d569a77565f095ca9ad300fc715b7060fe717e000fd59f6627cc9a964dc312",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s013",
+          "derivation": "CRC 的基本原理是：发送方把数据多项式左移 r 位后除以生成多项式 G(x)，把余数作为冗余码附加到数据后发送。接收方收到“数据 + 冗余码”后，用同一个 G(x) 做模 2 除法。若传输无差错，接收序列对应的多项式能被 G(x) 整除，余数为 0；若余数不为 0，则说明发生了差错（但 CRC 不能保证检测出所有错误，存在漏检概率）。因此判断依据是用相同生成多项式做模 2 除法并检查余数是否为 0。",
+          "optionChecks": [
+            "A: 错误。冗余码长度由生成多项式次数固定决定，与数据长度比较没有意义，也不能判断数据内容是否出错。",
+            "B: 正确。接收方用相同生成多项式对接收数据和冗余码组成的序列做模 2 除法，余数为 0 时认为帧无差错。",
+            "C: 错误。算术和及奇偶性不是 CRC 的校验方式，且“和为偶数”不能可靠检测差错。",
+            "D: 错误。CRC 用于检错，不使用海明码校正子，也不能定位或纠正错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s014",
+      "questionVersion": 1,
+      "contentHash": "900d2568856332a74b08e00129a2550d07239eca66cf2d293ad1ba9f62854fc6",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s014",
+          "derivation": "逐项分析：奇偶校验码只能检测奇数个比特错误，不能定位错误；CRC 主要用于检错，标准 CRC 不提供纠错能力；海明码通过设置多个校验位，使每个单比特错误产生不同的校正子，从而既能检错又能纠正单比特错误；Internet 校验和用于检测传输差错，不能纠正错误。因此能够纠正单比特错误的是海明码。",
+          "optionChecks": [
+            "A: 错误。奇偶校验只能检测奇数个比特错误，不能纠正单比特错误。",
+            "B: 错误。CRC 主要用于检错，不能纠正单比特错误。",
+            "C: 正确。海明码可以纠正单比特错误。",
+            "D: 错误。Internet 校验和只能检错，不能纠错。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s017",
+      "questionVersion": 1,
+      "contentHash": "419a9706393cf217c95912d385978904acabb2264af09daa082d02d6465b9086",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s017",
+          "derivation": "IGMP（Internet Group Management Protocol，因特网组管理协议）运行在主机与所在网络的组播路由器之间，用于管理 IPv4 组播组成员关系。主机通过 IGMP 向本地组播路由器报告加入或离开某个组播组，路由器据此维护成员关系并转发组播流量。IGMP 不负责路由器之间的拓扑/最短路径计算（那是路由协议如 OSPF、PIM 等的作用），不负责 IPv4 地址到 MAC 地址解析（ARP），也不提供可靠传输与流量控制（TCP 等传输层协议）。因此 B 正确。",
+          "optionChecks": [
+            "A: 错误。IGMP 不在路由器之间交换拓扑信息或计算最短路径，这是路由协议的功能。",
+            "B: 正确。IGMP 用于主机向本地组播路由器报告组播组加入/离开，维护组播组成员关系。",
+            "C: 错误。IPv4 地址到 MAC 地址解析由 ARP 完成。",
+            "D: 错误。可靠传输与流量控制由 TCP 等传输层协议提供，IGMP 不提供。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s017",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s018",
+      "questionVersion": 1,
+      "contentHash": "2f0dfe3df2d29f52e8d06ac8ebed7a7a920591c464bffb27433797fcf9ed1bbc",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s018",
+          "derivation": "IPv6 地址长度为 128 位，基本首部固定 40 字节；IPv6 取消了首部校验和（由上层协议或链路层保证校验），分片由源端完成，中间路由器不再分片（通过路径 MTU 发现）。逐项判断：A 错误（IPv6 地址为 128 位而非 64 位，且取消首部校验和）；B 正确（128 位地址、40 字节固定基本首部、取消首部校验和、源端分片）；C 错误（IPv6 地址为 128 位，且中间路由器不分片）；D 错误（IPv6 基本首部固定 40 字节，且取消首部校验和，不逐跳计算校验和）。",
+          "optionChecks": [
+            "A: 错误。IPv6 地址为 128 位，且取消了首部校验和。",
+            "B: 正确。IPv6 地址 128 位，基本首部固定 40 字节，取消首部校验和，分片由源端完成，中间路由器不分片。",
+            "C: 错误。IPv6 地址为 128 位，且中间路由器不再分片。",
+            "D: 错误。IPv6 基本首部固定 40 字节，取消首部校验和，不逐跳计算校验和。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s018",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s015",
+      "questionVersion": 1,
+      "contentHash": "7e7fc31b5a8b6c0635351c980c17bf7c6cb92ad69c3ef17be9b6b376e7923b72",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s015",
+          "derivation": "IPv4 地址按首字节范围分类：A 类 0.0.0.0～127.255.255.255，B 类 128.0.0.0～191.255.255.255，C 类 192.0.0.0～223.255.255.255，D 类 224.0.0.0～239.255.255.255，E 类 240.0.0.0～255.255.255.255。D 类地址首字节二进制为 1110xxxx，即 224～239，因此组播地址范围为 224.0.0.0～239.255.255.255。",
+          "optionChecks": [
+            "A: 192.0.0.0～223.255.255.255 是 C 类单播地址范围，错误。",
+            "B: 224.0.0.0～239.255.255.255 是 D 类组播地址范围，正确。",
+            "C: 240.0.0.0～255.255.255.255 是 E 类保留地址范围，错误。",
+            "D: 128.0.0.0～191.255.255.255 是 B 类单播地址范围，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s015",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s016",
+      "questionVersion": 1,
+      "contentHash": "c415a9eb6f3c4bb30d634480777f81830586d73063981c9a92f0ed57274b39cd",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s016",
+          "derivation": "IPv4 组播地址映射到以太网组播 MAC 地址时，取 IP 地址的低 23 位，映射到 MAC 地址的低 23 位，高 25 位固定为 01-00-5E 加上 MAC 地址的组播位（即 01-00-5E-00-00-00 的低 23 位部分）。224.0.1.1 的二进制为 11100000.00000000.00000001.00000001。低 23 位为 0000000.00000001.00000001（即 0x000101）。MAC 地址低 23 位为 00-01-01，因此 MAC 地址为 01-00-5E-00-01-01。",
+          "optionChecks": [
+            "A: 01-00-5E-00-00-01 对应低 23 位 0x000001，错误。",
+            "B: 01-00-5E-00-01-01 对应低 23 位 0x000101，正确。",
+            "C: 01-00-5E-01-01-01 对应低 23 位 0x010101，错误。",
+            "D: 01-00-5E-00-01-00 对应低 23 位 0x000100，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s016",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s019",
+      "questionVersion": 1,
+      "contentHash": "7664d5bf826434e8e91b3bf590f60109c99f3cdf449bfde08d2d6b7621914e5a",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "172.16.0.0",
+              "broadcast": "172.16.3.255",
+              "first": "172.16.0.1",
+              "last": "172.16.3.254",
+              "hosts": 1022,
+              "mask": "255.255.252.0",
+              "prefix": 22
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "172.16.0.0",
+                "broadcast": "172.16.3.255",
+                "first": "172.16.0.1",
+                "last": "172.16.3.254",
+                "hosts": 1022,
+                "mask": "255.255.252.0",
+                "prefix": 22
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s019",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s020",
+      "questionVersion": 1,
+      "contentHash": "c3541e89a5b1f8a14303fbafdeb5c89673a001e5b25686e1e87ab38a2b72e5f1",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s020",
+          "derivation": "目的地址 10.1.2.130 的二进制表示为 00001010.00000001.00000010.10000010。逐条检查前缀：10.0.0.0/8 只要求前 8 位为 00001010，匹配；10.1.0.0/16 要求前 16 位为 00001010.00000001，匹配；10.1.2.0/24 要求前 24 位为 00001010.00000001.00000010，匹配。三条均匹配，但最长前缀匹配原则要求选择掩码最长者，即 /24，对应下一跳 R3。",
+          "optionChecks": [
+            "A: 错误。转发表匹配不以条目排列顺序为准，且 R3 对应的 /24 才是正确匹配。",
+            "B: 错误。应选择最长匹配前缀，而不是最短前缀；R1 对应 /8 不是最佳匹配。",
+            "C: 正确。10.1.2.0/24 是匹配前缀中最长的，因此下一跳为 R3。",
+            "D: 错误。多条前缀同时匹配是正常情况，路由器按最长前缀匹配选择，不应丢弃。"
+          ],
+          "finalAnswer": 2,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s020",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s021",
+      "questionVersion": 1,
+      "contentHash": "6f70baec8ad8398a9a4a9b619c2c474176735106f5853d1c80faa7b0d761617b",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s021",
+          "derivation": "TCP 发送方在收到新的确认之前，可发送数据量受 min(cwnd, rwnd) 限制。有效窗口 = min(8, 12) = 8 MSS。目前已发送但未确认的数据为 3 MSS，占用有效窗口 3 MSS，因此剩余可发送量 = 8 - 3 = 5 MSS。",
+          "optionChecks": [
+            "A: 9 MSS 错误，超过有效窗口 8 MSS",
+            "B: 8 MSS 错误，未扣除已发送未确认的 3 MSS",
+            "C: 5 MSS 正确，等于 8 - 3",
+            "D: 12 MSS 错误，rwnd 不是实际发送上限，且未扣除已发送数据"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s021",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s022",
+      "questionVersion": 1,
+      "contentHash": "5ece2e6253dafd505e3ebcad0b49cfea49c65167eeddf8fb46063395c6e8c58f",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s022",
+          "derivation": "慢启动阶段 cwnd 每个 RTT 翻倍。初始 cwnd = 1 MSS。第 1 个 RTT 后 cwnd = 2 MSS；第 2 个 RTT 后 cwnd = 4 MSS；第 3 个 RTT 后 cwnd = 8 MSS。此时 cwnd 达到 ssthresh = 8 MSS，但题目问的是经过 3 个 RTT 后的值，仍为 8 MSS。",
+          "optionChecks": [
+            "A: 3 MSS 错误，不是线性增长",
+            "B: 4 MSS 错误，这是经过 2 个 RTT 后的值",
+            "C: 8 MSS 正确，1×2^3 = 8",
+            "D: 16 MSS 错误，这是经过 4 个 RTT 后的值"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s022",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s025",
+      "questionVersion": 1,
+      "contentHash": "5bed730765f5af0e56401e667cd378294b710ac0d1d207ea4dc1a0d1da83156e",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s025",
+          "derivation": "TCP 报文段的序号 seq 表示本报文段数据部分第一个字节的序号。本段 seq=1000，数据长度为 500 字节，因此数据字节序号范围为 1000 至 1499（含）。TCP 确认号 ack 表示期望收到的下一个字节序号，即已正确接收的最后一个字节序号加 1。B 正确收到该段且此前没有未确认数据，故 ack=1000+500=1500。注意确认号不是最后一个字节序号 1499，也不是数据长度 500。",
+          "optionChecks": [
+            "A: 1000 是本报文段数据首字节序号，不是期望的下一字节序号，错误。",
+            "B: 500 是数据长度，不是确认号，错误。",
+            "C: 1499 是本报文段数据最后一个字节的序号，TCP 确认号应为下一字节序号 1500，错误。",
+            "D: 1500=1000+500，是期望收到的下一个字节序号，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s025",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s026",
+      "questionVersion": 1,
+      "contentHash": "84e8544834061837a7815a27ba8ff571d46956e7af783091dfd9d40ffb3008b6",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s026",
+          "derivation": "DNS 查询分为递归查询和迭代查询。主机（客户端）通常向本地域名服务器（递归解析器）发起递归查询，即由本地域名服务器负责完成整个解析并向主机返回最终结果。本地域名服务器在向根域名服务器、顶级域名服务器、权威域名服务器查询时，通常采用迭代查询：每一级服务器返回下一级服务器的地址或最终结果，由本地域名服务器继续查询，直到获得结果。因此两空依次为“递归查询；迭代查询”。",
+          "optionChecks": [
+            "A: 两空并非都为迭代查询，主机到本地域名服务器通常是递归查询，错误。",
+            "B: 将两空顺序颠倒，错误。",
+            "C: 两空并非都为递归查询，本地域名服务器向根/顶级服务器通常采用迭代查询，错误。",
+            "D: 主机到本地域名服务器为递归查询，本地域名服务器到根/顶级域名服务器为迭代查询，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s026",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s023",
+      "questionVersion": 1,
+      "contentHash": "65080fcdab69c301a9d7ef8c584ca8e84314547cfcb5bb9b2d6d7666166196d0",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s023",
+          "derivation": "TCP 接收方每收到一个失序报文段，都会重发对最后一个按序字节的确认，因此连续 3 个重复 ACK 通常意味着：某个报文段丢失，但其后的多个报文段已经到达接收方并触发重复 ACK。发送方据此可在超时前快速重传疑似丢失的报文段。逐项判断：A 错误，窗口为 0 时接收方通告窗口值为 0，不会表现为重复 ACK；B 错误，重复 ACK 只是轻度拥塞/丢包信号，不能推出严重拥塞或必须关闭连接；C 正确；D 错误，重复 ACK 不是超时，且快速重传只重传丢失报文段，不是重传所有未确认数据。",
+          "optionChecks": [
+            "A: 错误，窗口为 0 由 ACK 中的窗口字段通告，不是重复 ACK 的含义。",
+            "B: 错误，重复 ACK 不能推出严重拥塞，更不意味着必须关闭连接。",
+            "C: 正确，丢失报文段之后的多个报文段到达接收方，接收方会连续发送重复 ACK。",
+            "D: 错误，重复 ACK 不是超时，快速重传也不是重传所有未确认数据。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s023",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s024",
+      "questionVersion": 1,
+      "contentHash": "a3990bbf106b1e09633fe642682f2c147c30d9abc6c9fbec07fb900bd53d64ea",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s024",
+          "derivation": "客户端 SYN 报文段的序号为 x，SYN 标志占用 1 个序号，因此该 SYN 报文段所占序号范围为 x，下一期望序号为 x+1。服务器回复 SYN+ACK 时，SYN=1、ACK=1；确认号表示期望收到的下一个序号，所以确认号为 x+1。服务器自己的初始序号 y 放在序号字段中，而不是确认号字段。逐项判断：A 错误，y+1 是错误的确认号；B 错误，ACK 必须为 1，且确认号错误；C 错误，SYN 应为 1，确认号应为 x+1；D 正确。",
+          "optionChecks": [
+            "A: 错误，确认号应为 x+1，不是 y+1。",
+            "B: 错误，SYN+ACK 中 ACK=1，且确认号应为 x+1。",
+            "C: 错误，SYN=1，确认号应为 x+1。",
+            "D: 正确，SYN=1、ACK=1，确认号=x+1。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s024",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s029",
+      "questionVersion": 1,
+      "contentHash": "b40756ab3b4116097a959ad78326b37423134cb6421d65265789d5c35ef008ff",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s029",
+          "derivation": "HTTP/1.1 请求报文的 Host 首部字段用于指定请求目标资源所在的主机名和端口号。Content-Type 指定请求体的媒体类型，User-Agent 标识客户端软件，Accept 指定客户端可接受的响应媒体类型，均不用于指出资源所在主机名和端口号。",
+          "optionChecks": [
+            "A: Content-Type 用于说明请求体的媒体类型，不指出主机名和端口号，错误。",
+            "B: User-Agent 用于标识客户端软件信息，不指出主机名和端口号，错误。",
+            "C: Accept 用于说明客户端可接受的响应媒体类型，不指出主机名和端口号，错误。",
+            "D: Host 用于指出请求资源所在主机名和端口号，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s029",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s030",
+      "questionVersion": 1,
+      "contentHash": "705234b6adaf1dbaca272fcb06c1c1ead11c9c13cfae38d16f93d1328b6dd8fb",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s030",
+          "derivation": "DNS 资源记录中，A 记录将域名映射到 IPv4 地址；AAAA 记录将域名映射到 IPv6 地址；MX 记录指定邮件交换服务器；CNAME 记录指定域名的别名。因此用于把域名映射到 IPv6 地址的是 AAAA 记录。",
+          "optionChecks": [
+            "A: A 记录映射到 IPv4 地址，错误。",
+            "B: MX 记录用于邮件交换服务器，错误。",
+            "C: CNAME 记录用于域名别名，错误。",
+            "D: AAAA 记录映射到 IPv6 地址，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s027",
+      "questionVersion": 1,
+      "contentHash": "14284ff806f19c58611d0b86f519bb831740a67ba6a44fba445d8a36791c9b72",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "r4s-cn-s027",
+          "derivation": "网页包含 1 个 HTML 文件和 3 个内嵌图片，共 4 个对象。题目明确 HTTP/1.1 使用持久连接并支持流水线，且忽略数据传输时间和 DNS 解析时间。建立 TCP 连接需要 1 个 RTT。连接建立后，客户端可以连续发送 HTML 请求以及随后发现的 3 个图片请求，无需为每个对象重新建立连接，也无需等待前一个响应完成后才发送下一个请求。因此，从建立连接开始，收完全部对象的总时间为：TCP 建立 1 个 RTT + HTTP 请求/响应交互 1 个 RTT = 2 个 RTT。这里将 HTTP 请求和响应的往返合并计为 1 个 RTT，符合忽略数据传输时间的题意。",
+          "optionChecks": [
+            "A: 2 个 RTT。正确。TCP 建立 1 个 RTT，持久连接上的流水线请求/响应交互 1 个 RTT，共 2 个 RTT。",
+            "B: 5 个 RTT。错误。该结果通常对应非持久连接下每个对象分别建立连接并请求，或错误地为每个对象重复计算 RTT。",
+            "C: 4 个 RTT。错误。该结果可能误以为 4 个对象各需 1 个 RTT，但持久连接和流水线消除了逐对象的连接建立及串行等待。",
+            "D: 3 个 RTT。错误。该结果可能误以为 HTML 请求/响应需要 2 个 RTT，或错误地把图片请求再单独计 1 个 RTT。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导得出 2 个 RTT（选项 A），与标准答案 3 个 RTT（选项 D）实质不一致。; 独立推导错误地将 HTML 请求/响应与 3 个图片请求/响应合并为 1 个 RTT；实际上图片引用需在收到 HTML 响应后才能解析，因此流水线图片请求/响应还需额外 1 个 RTT，总计 1（TCP 建立）+ 1（HTML）+ 1（图片流水线）= 3 个 RTT。; 独立 optionChecks 将 A 判为正确、D 判为错误，与标准答案及解析完全相反。; 解析本身正确且与标准答案一致，但独立结论若发布会误导教学。",
+        "result": {
+          "id": "r4s-cn-s027",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导得出 2 个 RTT（选项 A），与标准答案 3 个 RTT（选项 D）实质不一致。",
+            "独立推导错误地将 HTML 请求/响应与 3 个图片请求/响应合并为 1 个 RTT；实际上图片引用需在收到 HTML 响应后才能解析，因此流水线图片请求/响应还需额外 1 个 RTT，总计 1（TCP 建立）+ 1（HTML）+ 1（图片流水线）= 3 个 RTT。",
+            "独立 optionChecks 将 A 判为正确、D 判为错误，与标准答案及解析完全相反。",
+            "解析本身正确且与标准答案一致，但独立结论若发布会误导教学。"
+          ],
+          "correctedAnswer": 3
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导得出 2 个 RTT（选项 A），与标准答案 3 个 RTT（选项 D）实质不一致。; 独立推导错误地将 HTML 请求/响应与 3 个图片请求/响应合并为 1 个 RTT；实际上图片引用需在收到 HTML 响应后才能解析，因此流水线图片请求/响应还需额外 1 个 RTT，总计 1（TCP 建立）+ 1（HTML）+ 1（图片流水线）= 3 个 RTT。; 独立 optionChecks 将 A 判为正确、D 判为错误，与标准答案及解析完全相反。; 解析本身正确且与标准答案一致，但独立结论若发布会误导教学。"
+      ]
+    },
+    {
+      "id": "r4s-cn-s028",
+      "questionVersion": 1,
+      "contentHash": "2d5981edf441ddf615f8777396bb682fe5115af22f3d58fbb4db07f42372a9e4",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s028",
+          "derivation": "CDN（内容分发网络）通过在多个地理位置部署缓存和边缘节点，将内容副本放置在离用户较近的位置。用户请求通常被调度到附近的边缘节点，从而减少访问距离和响应时延，降低骨干网传输流量，并分担源服务器的访问负载。逐项判断如下。",
+          "optionChecks": [
+            "A: 错误。路由器之间交换链路状态信息并计算最短路径是链路状态路由协议（如 OSPF）的功能，不是 CDN 的主要作用。",
+            "B: 错误。对传输数据加密、防止窃听主要是 TLS/SSL 等安全协议的功能，CDN 可能提供安全服务，但这不是其主要作用。",
+            "C: 错误。CDN 通常利用 DNS 或其他调度机制将用户引导到边缘节点，但并不替代 DNS 完成域名到 IP 地址的解析。",
+            "D: 正确。该选项准确描述了 CDN 将内容副本部署到离用户较近的边缘节点，并由此降低时延、骨干网流量和源服务器负载的核心作用。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s028",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

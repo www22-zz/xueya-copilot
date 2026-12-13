@@ -1,0 +1,207 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:31:20+0800",
+  "total": 4,
+  "approved": 4,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4s-co-s001",
+      "questionVersion": 1,
+      "contentHash": "de196b68f12a08a64f936a853f2173aa6df4daec804c03aa0766ff74f1ed0f4a",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s001",
+          "derivation": "控制存储器容量为 1024×32 位，因此微指令字长为 32 位。微指令格式中，下地址字段占 10 位，判别测试字段占 2 位，其余为微命令字段。故微命令字段位数为 32-10-2=20 位。采用直接控制方式时，每一位对应一个独立微命令，因此一条微指令最多可同时给出的微命令个数等于微命令字段位数，即 20 个。",
+          "optionChecks": [
+            "A: 18 位，少于实际微命令字段位数 20 位，错误。",
+            "B: 20 位，与 32-10-2=20 一致，正确。",
+            "C: 22 位，多于微命令字段位数，错误。",
+            "D: 24 位，多于微命令字段位数，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s002",
+      "questionVersion": 1,
+      "contentHash": "fccea0978bfc541b7906ebd9e92ebdf04678ae5f52ebdc827f810ac8f2b2ed05",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s002",
+          "derivation": "设编码的最小海明距离为 d_min=5。仅用于检错时，可保证检测任意不超过 d_min-1 位的错误，即最多可保证检测 5-1=4 位错误。若发生 5 位错误，可能变成另一个合法码字，因而不能保证检测。",
+          "optionChecks": [
+            "A: 2 位，低于可保证检测的 4 位，错误。",
+            "B: 3 位，低于可保证检测的 4 位，错误。",
+            "C: 4 位，等于 d_min-1=4，正确。",
+            "D: 5 位，5 位错误可能变成合法码字，不能保证检测，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s003",
+      "questionVersion": 1,
+      "contentHash": "5d891694e5aafc177ed7d4edd19ad75a091f5c321b2bcf6580155539213caf13",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s003",
+          "derivation": "x86-64 的 call 指令在跳转前，会把紧跟 call 的下一条指令地址（即返回地址）压入当前栈顶，并将 RSP 减 8（64 位模式下返回地址占 8 字节），随后把目标地址装入 RIP。被调用过程执行 ret 时，从当前栈顶读取返回地址，RSP 加 8，并将该地址装入 RIP，从而返回调用者。因此 A 错误：call 会改变 RSP 并压入返回地址，不是由被调用过程 push；C 错误：返回地址在栈中，不在 RAX；D 错误：jmp 只改变 RIP，不访问栈，而 call 会访问栈。",
+          "optionChecks": [
+            "A: 错误，call 会压入返回地址并使 RSP 减 8。",
+            "B: 正确，call 压入返回地址，ret 弹出返回地址并跳转。",
+            "C: 错误，返回地址存放在栈中，不是 RAX。",
+            "D: 错误，call 访问栈，jmp 不访问栈。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s004",
+      "questionVersion": 1,
+      "contentHash": "3d1cf8ba26c241cdf93817f6ecbcfe574a5137978510148b417b60ec825e7cf3",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s004",
+          "derivation": "Booth 补码一位乘法在乘数最低位右侧设置附加位 y_{-1}，初值为 0。每一步根据乘数当前最低位 y_i 与 y_{-1} 的组合决定操作：00 或 11 不操作，01 加被乘数，10 减被乘数；随后将部分积与乘数（含附加位）整体算术右移一位，使符号位保持不变。共进行 n 步，每步可能有一次加法或减法，并非固定 n 次加法。因此 A 正确；B 错误，Booth 处理补码有符号数，需要算术右移；C 错误，符号位参与运算，结果按补码解释；D 错误，需要移位，且附加位不是记录进位。",
+          "optionChecks": [
+            "A: 正确，符合 Booth 算法的附加位、组合判断和算术右移规则。",
+            "B: 错误，Booth 算法处理补码有符号数，使用算术右移。",
+            "C: 错误，符号位参与运算，结果按补码解释。",
+            "D: 错误，算法需要移位，附加位用于判断加减操作。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

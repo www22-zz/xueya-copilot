@@ -1,0 +1,158 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T17:00:43+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4s-cn-s027",
+      "questionVersion": 1,
+      "contentHash": "ab60dbd1ac977ee36d3b7e577d35258e192f49a881835c78096fef6a9c7432b3",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s027",
+          "derivation": "建立 TCP 连接需要 1 个 RTT。随后在同一条持久连接上按顺序请求 4 个对象（HTML 和 3 个图片），每个请求-响应过程需要 1 个 RTT，共 4 个 RTT。由于不使用流水线，必须串行进行；收到 HTML 响应后才能解析出图片引用，因此图片请求只能在 HTML 响应完成后开始。总时间 = 1 + 4 = 5 个 RTT。",
+          "optionChecks": [
+            "A: 2 个 RTT，错误，仅连接和 HTML 不足以覆盖 3 个图片请求。",
+            "B: 5 个 RTT，正确，1 个连接 RTT 加 4 个串行对象请求 RTT。",
+            "C: 4 个 RTT，错误，漏计连接建立或对象请求次数。",
+            "D: 3 个 RTT，错误，无法覆盖连接加 4 个对象请求。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s001",
+      "questionVersion": 1,
+      "contentHash": "ed56515f8e0bab24f662fa8eda96c34460913004431c9f937ff196d151c8e97d",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s001",
+          "derivation": "HDLC 零比特填充规则：发送方在数据比特流中每出现 5 个连续“1”后立即插入一个“0”。逐段分析：第一段有 6 个连续“1”，在第 5 个“1”后插入 1 个“0”；插入后该段变为 11111 0 1，剩余的第 6 个“1”与后续分隔“0”相连，不再形成新的 5 个连续“1”，故该段只插入 1 个“0”。第二段有 5 个连续“1”，在第 5 个“1”后插入 1 个“0”，故插入 1 个“0”。第三段只有 3 个连续“1”，不足 5 个，不插入“0”。因此总共插入 1+1+0=2 个“0”。",
+          "optionChecks": [
+            "A: 0，错误，第一段和第二段均需插入“0”。",
+            "B: 1，错误，第一段和第二段各插入 1 个，共 2 个。",
+            "C: 2，正确，第一段插入 1 个，第二段插入 1 个，第三段不插入。",
+            "D: 3，错误，第三段只有 3 个连续“1”，不满足插入条件。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s017",
+      "questionVersion": 1,
+      "contentHash": "135deed08579139893f3de08a5a8f19dc46efe43d323469323848514afd763b8",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s017",
+          "derivation": "IGMP（Internet Group Management Protocol）是主机与本地组播路由器之间的协议，用于主机加入或离开组播组，并让路由器维护组播组成员关系。逐项判断：A 描述的是路由协议（如 OSPF、IS-IS 等）；B 描述的是 TCP 等可靠传输协议；C 描述的是 ARP；D 准确描述了 IGMP 的作用。",
+          "optionChecks": [
+            "A: 错误，这是路由协议的作用，不是 IGMP。",
+            "B: 错误，IGMP 不提供可靠传输与流量控制。",
+            "C: 错误，IPv4 地址解析为 MAC 地址是 ARP 的作用。",
+            "D: 正确，IGMP 用于主机向本地组播路由器报告组播组加入或离开，维护组播组成员关系。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s017",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

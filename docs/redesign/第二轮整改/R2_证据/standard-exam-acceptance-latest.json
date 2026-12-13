@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T08:52:54.747Z",
-  "baseUrl": "http://127.0.0.1:61783",
+  "generatedAt": "2026-12-13T09:05:47.794Z",
+  "baseUrl": "http://127.0.0.1:60995",
   "database": ".tmp/r2-accept/db/workspace.sqlite",
-  "durationSeconds": 0.62,
+  "durationSeconds": 0.6,
   "steps": [
     {
       "name": "catalog-status",
@@ -12,8 +12,8 @@
         "counts": {
           "course_catalog": 4,
           "knowledge_nodes": 226,
-          "questions": 985,
-          "question_versions": 2195,
+          "questions": 1075,
+          "question_versions": 2375,
           "papers": 21,
           "attempts": 331,
           "content_sources": 10
@@ -205,8 +205,8 @@
       "name": "report-conservation",
       "ok": true,
       "detail": {
-        "score": 92,
-        "objectiveScore": 22,
+        "score": 98,
+        "objectiveScore": 28,
         "subjectiveScore": 70,
         "pendingPoints": 0,
         "maxScore": 150
@@ -229,15 +229,15 @@
           "maxScore": 45
         },
         "计算机组成原理": {
-          "score": 31,
+          "score": 29,
           "maxScore": 45
         },
         "操作系统": {
-          "score": 19,
+          "score": 23,
           "maxScore": 35
         },
         "计算机网络": {
-          "score": 9,
+          "score": 13,
           "maxScore": 25
         }
       }
@@ -269,8 +269,8 @@
       "name": "duplicate-submit-idempotent",
       "ok": true,
       "detail": {
-        "score": 92,
-        "submittedAt": "2026-12-13T08:52:54.388Z"
+        "score": 98,
+        "submittedAt": "2026-12-13T09:05:47.478Z"
       }
     },
     {
