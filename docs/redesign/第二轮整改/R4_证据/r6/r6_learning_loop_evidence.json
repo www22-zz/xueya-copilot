@@ -1,10 +1,10 @@
 {
   "task": "R6 unified learning loop · real data + synthetic flow evidence",
-  "generatedAt": "2026-12-13T08:36:54.628Z",
+  "generatedAt": "2026-12-13T08:42:22.167Z",
   "sourceDatabase": {
     "path": ".tmp\\delivery\\db\\workspace.sqlite",
-    "sizeBytes": 7319552,
-    "sha256": "f2946f49b358ed148c84e16f7c9ae9075697ff955a0775f275012046f53ef8a3",
+    "sizeBytes": 7540736,
+    "sha256": "9a24e75ab89a4da689ba53c0389f3928f17dcd2803a722ffd6c0a6b433d086ab",
     "walBytes": 0
   },
   "copyDatabase": ".tmp\\r6\\db\\delivery-copy.sqlite",
@@ -40,18 +40,18 @@
       "withPaper": 329,
       "withoutPaper": 2,
       "missingQuestionRows": 47,
-      "quarantinedQuestionAttempts": 41,
-      "publishedQuestionAttempts": 55,
+      "quarantinedQuestionAttempts": 16,
+      "publishedQuestionAttempts": 80,
       "unpublishedQuestionAttempts": 235
     },
     "publications": [
       {
         "status": "published",
-        "n": 634
+        "n": 677
       },
       {
         "status": "quarantined",
-        "n": 224
+        "n": 181
       }
     ],
     "questions": {
@@ -106,7 +106,7 @@
         "key": "local-account-v1"
       }
     ],
-    "serverNow": 1797151014.6152794,
+    "serverNow": 1797151342.153755,
     "runningPaperExpired": [
       {
         "id": "paper-c3d9bee44715bbc6bb07839915fce47ffc5063f8",
@@ -546,8 +546,8 @@
       "subjects": [
         {
           "subject": "操作系统",
-          "questionCount": 112,
-          "attempted": 8,
+          "questionCount": 123,
+          "attempted": 13,
           "mastered": 0,
           "accuracy": 0.0,
           "unlearnedNodes": 35,
@@ -556,8 +556,8 @@
         },
         {
           "subject": "数据结构",
-          "questionCount": 270,
-          "attempted": 17,
+          "questionCount": 280,
+          "attempted": 19,
           "mastered": 0,
           "accuracy": 0.0,
           "unlearnedNodes": 56,
@@ -566,8 +566,8 @@
         },
         {
           "subject": "计算机组成原理",
-          "questionCount": 145,
-          "attempted": 9,
+          "questionCount": 156,
+          "attempted": 13,
           "mastered": 0,
           "accuracy": 0.0,
           "unlearnedNodes": 42,
@@ -576,8 +576,8 @@
         },
         {
           "subject": "计算机网络",
-          "questionCount": 107,
-          "attempted": 4,
+          "questionCount": 118,
+          "attempted": 9,
           "mastered": 0,
           "accuracy": 0.0,
           "unlearnedNodes": 35,
@@ -680,7 +680,7 @@
     {
       "name": "delivery DB has a real quarantine history",
       "ok": true,
-      "detail": 41
+      "detail": 16
     },
     {
       "name": "delivery running paper is listed with its raw status",
