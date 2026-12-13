@@ -212,7 +212,7 @@ def process_batch(batch):
     return output
 
 
-def run(items, *, batch_size=4, limit=0, ids=None, workers=1):
+def run(items, *, batch_size=4, limit=0, ids=None, workers=1, out=None):
     OUT.mkdir(parents=True, exist_ok=True)
     selected = items
     if ids:
@@ -243,9 +243,14 @@ def run(items, *, batch_size=4, limit=0, ids=None, workers=1):
               'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
               'total': len(results), 'approved': sum(1 for r in results if r['verdict'] == 'approved'),
               'rejected': sum(1 for r in results if r['verdict'] != 'approved'), 'questions': results}
-    target = OUT / ('audit-v2-' + time.strftime('%Y%m%d-%H%M%S') + '.json')
-    # Stable latest path for consumers.
-    (OUT / 'audit-v2-latest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    if out:
+        # Parallel content agents must not race on the shared latest report.
+        target = Path(out)
+        target.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        target = OUT / ('audit-v2-' + time.strftime('%Y%m%d-%H%M%S') + '.json')
+        # Stable latest path for the single-audit workflow.
+        (OUT / 'audit-v2-latest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({'report': str(target), 'total': report['total'], 'approved': report['approved'],
                       'rejected': report['rejected']}, ensure_ascii=False))
@@ -263,6 +268,7 @@ def main(argv=None):
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--ids', default='')
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--out', default='', help='explicit report path; skips the shared audit-v2-latest.json write')
     options = parser.parse_args(argv)
     if options.source == 'custom':
         payload = json.loads(Path(options.file).read_text(encoding='utf-8'))
@@ -285,7 +291,7 @@ def main(argv=None):
             items.extend(json.loads(path.read_text(encoding='utf-8')).get('questions') or [])
     run(items, batch_size=options.batch_size, limit=options.limit,
         ids=[x.strip() for x in options.ids.split(',') if x.strip()],
-        workers=options.workers)
+        workers=options.workers, out=options.out or None)
     return 0
 
 
