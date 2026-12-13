@@ -1,0 +1,577 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:37:49+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4-408-c2-45a",
+      "questionVersion": 1,
+      "contentHash": "cb81b2e4816c55ac4f930c7ca2c3eb6cf74155a7369365cd3f9975ec2950f8fa",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                2,
+                3,
+                4,
+                2,
+                5,
+                3,
+                6,
+                4,
+                2,
+                7,
+                5,
+                3
+              ],
+              "offsets": [
+                4,
+                16,
+                8,
+                4,
+                12,
+                16,
+                16,
+                8,
+                4,
+                20,
+                12,
+                16
+              ],
+              "offsetHex": [
+                "0x4",
+                "0x10",
+                "0x8",
+                "0x4",
+                "0xC",
+                "0x10",
+                "0x10",
+                "0x8",
+                "0x4",
+                "0x14",
+                "0xC",
+                "0x10"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 8,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  7,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  7,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  7,
+                  3
+                ]
+              ],
+              "finalState": [
+                6,
+                2,
+                7,
+                3
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  5,
+                  2
+                ],
+                [
+                  7,
+                  5,
+                  3
+                ]
+              ],
+              "finalState": [
+                7,
+                5,
+                3
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  2,
+                  3,
+                  4,
+                  2,
+                  5,
+                  3,
+                  6,
+                  4,
+                  2,
+                  7,
+                  5,
+                  3
+                ],
+                "offsets": [
+                  4,
+                  16,
+                  8,
+                  4,
+                  12,
+                  16,
+                  16,
+                  8,
+                  4,
+                  20,
+                  12,
+                  16
+                ],
+                "offsetHex": [
+                  "0x4",
+                  "0x10",
+                  "0x8",
+                  "0x4",
+                  "0xC",
+                  "0x10",
+                  "0x10",
+                  "0x8",
+                  "0x4",
+                  "0x14",
+                  "0xC",
+                  "0x10"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 8,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    7,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    7,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    7,
+                    3
+                  ]
+                ],
+                "finalState": [
+                  6,
+                  2,
+                  7,
+                  3
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    6,
+                    4
+                  ],
+                  [
+                    5,
+                    6,
+                    4
+                  ],
+                  [
+                    5,
+                    6,
+                    2
+                  ],
+                  [
+                    7,
+                    6,
+                    2
+                  ],
+                  [
+                    7,
+                    5,
+                    2
+                  ],
+                  [
+                    7,
+                    5,
+                    3
+                  ]
+                ],
+                "finalState": [
+                  7,
+                  5,
+                  3
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-45a",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-45b",
+      "questionVersion": 1,
+      "contentHash": "8cd9850c2891bc61e1fc7fd35a92584d2d7ee4c28a37cce8a52b444c94706dbc",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                1027,
+                2032,
+                10
+              ],
+              "offsets": [
+                2636,
+                3088,
+                8
+              ],
+              "offsetHex": [
+                "0xA4C",
+                "0xC10",
+                "0x8"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "amat_ns",
+            "ok": true,
+            "computed": {
+              "fillNs": 0.0,
+              "averageMissPenaltyNs": 100.0,
+              "amatNs": 120.0
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  1027,
+                  2032,
+                  10
+                ],
+                "offsets": [
+                  2636,
+                  3088,
+                  8
+                ],
+                "offsetHex": [
+                  "0xA4C",
+                  "0xC10",
+                  "0x8"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "amat_ns",
+              "ok": true,
+              "computed": {
+                "fillNs": 0.0,
+                "averageMissPenaltyNs": 100.0,
+                "amatNs": 120.0
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-45b",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

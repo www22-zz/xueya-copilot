@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-12-13T16:41:48+0800",
+  "candidates": "backend/xueya/data/redesign/r4-comprehensive-batch2-candidates.json",
+  "candidatesGeneratedAt": "2026-12-13T16:24:09+0800",
+  "polishedAt": "2026-12-13T16:36:07+0800",
+  "auditReport": "backend/xueya/data/redesign/audit/audit-v2-r4c2-final.json",
+  "auditVersion": "qa-v2.0",
+  "auditModel": "mimo-v2.6-pro (STRONG_MODEL, scripts/ai_content_client.py)",
+  "total": 14,
+  "approved": 14,
+  "rejected": 0,
+  "allContentHashMatch": true,
+  "polishedFromApi": 10,
+  "revertedFromPolish": [
+    "r4-408-c2-43b"
+  ],
+  "revertHistory": [
+    "r4-408-c2-42b",
+    "r4-408-c2-43b",
+    "r4-408-c2-45a"
+  ],
+  "tokenUsage": {
+    "polish": {
+      "calls": 23,
+      "cachedCalls": 0,
+      "promptTokens": 27954,
+      "completionTokens": 29821,
+      "totalTokens": 57775
+    },
+    "audit-review": {
+      "calls": 7,
+      "cachedCalls": 0,
+      "promptTokens": 21529,
+      "completionTokens": 581,
+      "totalTokens": 22110
+    }
+  },
+  "billingNote": "供应商未返回价格，金额记为 unknown；token 来自响应 usage 字段（非缓存真实调用）。",
+  "questions": [
+    {
+      "id": "r4-408-c2-41a",
+      "slot": 41,
+      "subject": "数据结构",
+      "points": 13,
+      "topic": "堆与完全二叉树：顺序存储、堆性质判断与插入/删除调整算法",
+      "difficulty": "中等",
+      "partPoints": [
+        5,
+        4,
+        4
+      ],
+      "contentHash": "49704d9ce8e3a173d474f63ac0b5ab59fc8530e46b5a9646475f752fb64135e3",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "tree_from_level"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-41b",
+      "slot": 41,
+      "subject": "数据结构",
+      "points": 13,
+      "topic": "散列查找：线性探测构造、ASL 分析与开放定址删除",
+      "difficulty": "较难",
+      "partPoints": [
+        4,
+        5,
+        4
+      ],
+      "contentHash": "da6aacdafe9b35f414d9fe9eeed1789bfb60499e6681ec3142fbc7b672471b1e",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "linear_probe_hash"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-42a",
+      "slot": 42,
+      "subject": "数据结构",
+      "points": 10,
+      "topic": "二叉排序树：中序/先序序列、查找路径与删除算法",
+      "difficulty": "中等",
+      "partPoints": [
+        3,
+        3,
+        4
+      ],
+      "contentHash": "68d709381cecd34bb6e1a0ab11b15ed4adffbbbd4ea1afb7ef1506409d0dd459",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "tree_from_level"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-42b",
+      "slot": 42,
+      "subject": "数据结构",
+      "points": 10,
+      "topic": "二叉树遍历与结构性质：结点度数与宽度算法",
+      "difficulty": "中等",
+      "partPoints": [
+        3,
+        3,
+        4
+      ],
+      "contentHash": "e974819d271ab0e10be730b08ffe53260090177fd8bc41a497b74f50db7338cb",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "tree_from_level"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": true,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-43a",
+      "slot": 43,
+      "subject": "计算机组成原理",
+      "points": 10,
+      "topic": "直接映射 Cache：地址位段划分、标记阵列容量与 AMAT",
+      "difficulty": "中等",
+      "partPoints": [
+        4,
+        3,
+        3
+      ],
+      "contentHash": "373c2ae4c4413c4d2e1b6a65f06a647bfb4e1d69bca24a291134dd1f32014a36",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "amat_ns",
+        "direct_cache"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-43b",
+      "slot": 43,
+      "subject": "计算机组成原理",
+      "points": 10,
+      "topic": "指令格式与机器码：R 型/I 型指令编码与转移目标计算",
+      "difficulty": "中等",
+      "partPoints": [
+        4,
+        3,
+        3
+      ],
+      "contentHash": "8811261a52786034dd1180ccd4826cdff91bd6cd4f9c93e8b02f22246a3438c0",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "encode_instruction"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": false,
+      "revertedFromPolish": true,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-44a",
+      "slot": 44,
+      "subject": "计算机组成原理",
+      "points": 13,
+      "topic": "五级流水线：load-use 停顿、循环程序周期数与 CPI 性能",
+      "difficulty": "较难",
+      "partPoints": [
+        5,
+        4,
+        4
+      ],
+      "contentHash": "77c4af795cc46036c919f7fb545fa0a353f037a13fad4fca101285ccc3f99891",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "performance",
+        "pipeline_cycles"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-44b",
+      "slot": 44,
+      "subject": "计算机组成原理",
+      "points": 13,
+      "topic": "Cache 缺失处理、平均缺失代价与两种 Cache 参数对比",
+      "difficulty": "较难",
+      "partPoints": [
+        4,
+        4,
+        5
+      ],
+      "contentHash": "a6075c98fd9f0ee4473d6d307695364f7dcadc44547e9a595d5e5cb908606d8b",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "amat_ns",
+        "bus_block_time",
+        "direct_cache"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-45a",
+      "slot": 45,
+      "subject": "操作系统",
+      "points": 8,
+      "topic": "请求分页：地址转换、FIFO 页面置换与缺页率",
+      "difficulty": "中等",
+      "partPoints": [
+        3,
+        3,
+        2
+      ],
+      "contentHash": "cb81b2e4816c55ac4f930c7ca2c3eb6cf74155a7369365cd3f9975ec2950f8fa",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "address_split",
+        "fifo_page"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": true,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-45b",
+      "slot": 45,
+      "subject": "操作系统",
+      "points": 8,
+      "topic": "多级页表与 TLB：地址划分、页表开销与有效访问时间",
+      "difficulty": "中等",
+      "partPoints": [
+        3,
+        2,
+        3
+      ],
+      "contentHash": "8cd9850c2891bc61e1fc7fd35a92584d2d7ee4c28a37cce8a52b444c94706dbc",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "address_split",
+        "amat_ns"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-46a",
+      "slot": 46,
+      "subject": "操作系统",
+      "points": 7,
+      "topic": "银行家算法：安全状态判断与资源请求的试探分配",
+      "difficulty": "较难",
+      "partPoints": [
+        3,
+        2,
+        2
+      ],
+      "contentHash": "47bcac212cc19873e6303ea4bcfccc9eabe6ae3fa93c195ef70d6196eda95184",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "banker_request",
+        "banker_safety"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": false,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-46b",
+      "slot": 46,
+      "subject": "操作系统",
+      "points": 7,
+      "topic": "死锁检测：资源分配矩阵化简与死锁判定",
+      "difficulty": "较难",
+      "partPoints": [
+        3,
+        2,
+        2
+      ],
+      "contentHash": "a54d365c7310a1de4e4d8a5403808f62d615580030ce8e548e91d9c3298910de",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "banker_safety"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": true,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-47a",
+      "slot": 47,
+      "subject": "计算机网络",
+      "points": 9,
+      "topic": "IPv4 子网划分：等长划分、路由聚合与最长前缀匹配",
+      "difficulty": "中等",
+      "partPoints": [
+        4,
+        3,
+        2
+      ],
+      "contentHash": "07a87daccbf7f60ca5e84376ca5197b2815a5ff44474fcbab2c5c3049c51e3cb",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "subnet"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": false,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-47b",
+      "slot": 47,
+      "subject": "计算机网络",
+      "points": 9,
+      "topic": "TCP 慢启动与传输时延：RTT、拥塞窗口与带宽时延积",
+      "difficulty": "较难",
+      "partPoints": [
+        3,
+        3,
+        3
+      ],
+      "contentHash": "b584d9f6f2dc81dd149b812bf5371b80d1d8c8789fca950a1a0abd0ae3aa0ade",
+      "auditVerdict": "approved",
+      "contentHashMatch": true,
+      "structuralOk": true,
+      "deterministicStatus": "pass",
+      "deterministicSolvers": [
+        "rtt_ms",
+        "tcp_slow_start"
+      ],
+      "independentStatus": "ok",
+      "independentProgramVerified": true,
+      "semanticStatus": "ok",
+      "polishedFromApi": false,
+      "revertedFromPolish": false,
+      "failureReasons": []
+    }
+  ]
+}
