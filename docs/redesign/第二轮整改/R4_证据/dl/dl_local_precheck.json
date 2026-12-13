@@ -1,0 +1,16 @@
+{
+  "planTotal": 147,
+  "stored": 147,
+  "byType": {
+    "single": 49,
+    "fill": 49,
+    "short": 33,
+    "multiple": 16
+  },
+  "problemCount": 0,
+  "problems": [],
+  "leafNodes": 49,
+  "under3": {},
+  "nodesWithSingleType": {},
+  "contentNote": "全部为离线原创候选；尚未经过真实 v2 审核，review.status=candidate_v2，禁止发布"
+}

@@ -1,0 +1,756 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:52+0800",
+  "total": 15,
+  "approved": 14,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c05-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "ffa0a3207db47f0a08bed14103b7c30afcd41130cf38e30dc99e6251778d48cb",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n01-q1",
+          "derivation": "卷积输出边长公式为 O=floor((I+2P-K)/S)+1。代入 I=32，P=2，K=5，S=1：O=floor((32+2×2-5)/1)+1=floor(31)+1=32。因此输出特征图边长为 32。",
+          "optionChecks": [
+            "A: 28 不成立，计算得 32",
+            "B: 30 不成立，计算得 32",
+            "C: 32 成立，与公式计算结果一致",
+            "D: 36 不成立，计算得 32"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "27f2b602f8eb7258d717129f1bfa88faade82b194f038f4405e0ec685adfbff3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n01-q2",
+          "derivation": "卷积输出尺寸公式 O=floor((I+2P-K)/S)+1 中，I 为输入尺寸，K 为卷积核尺寸，S 为步幅，P 为在输入特征图四周各边补零的圈数，即填充（padding）大小。",
+          "optionChecks": [],
+          "finalAnswer": "填充（padding）大小",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "b31bb48a71af17f22c8db5a9e75e8da02f31561f9903f57c432a75cf55b3e191",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n01-q3",
+          "derivation": "（1）对边长为 n 的输入，卷积输出边长公式为 O=⌊(n+2p-k)/s⌋+1。代入 n=28、k=3、p=1、s=2：O=⌊(28+2-3)/2⌋+1=⌊27/2⌋+1=13+1=14，因此输出为 14x14。\n（2）卷积层参数量：每个输出通道对应 3x3x3 个权重，再加 1 个偏置，共 16*(3*3*3+1)=16*28=448。全连接层参数量：输入 28*28*3=2352 个元素，输出 16 个节点，权重 2352*16，偏置 16，共 2352*16+16=37632+16=37648。两者相差 37648-448=37200，全连接层参数量远大于该卷积层。",
+          "optionChecks": [],
+          "finalAnswer": "（1）输出边长为 14（即 14x14）；（2）卷积层 448 个参数，全连接层 37648 个参数，全连接层比卷积层多 37200 个参数。",
+          "parts": {
+            "p1": {
+              "steps": "使用公式 O=⌊(n+2p-k)/s⌋+1。n=28，p=1，k=3，s=2，所以 O=⌊(28+2-3)/2⌋+1=⌊27/2⌋+1=13+1=14。",
+              "answer": "14x14（输出边长为 14）"
+            },
+            "p2": {
+              "steps": "卷积层：权重数=输出通道数×输入通道数×核高×核宽=16×3×3×3=432，偏置数=16，总参数=432+16=448。全连接层：权重数=输入元素数×输出节点数=(28×28×3)×16=2352×16=37632，偏置数=16，总参数=37632+16=37648。比较：37648>448，全连接层参数更多，多 37648-448=37200 个。",
+              "answer": "卷积层 448 个参数；全连接层 37648 个参数；全连接层比卷积层多 37200 个参数。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "5e8afb7e5939d40e3e438acc764d1c4eb09f9401f1068babc1d1b5a9d6b37824",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n02-q1",
+          "derivation": "单层 3x3 卷积（步幅 1）使感受野从 1x1 扩展到 3x3。连续两层 3x3 卷积且中间无池化、步幅均为 1 时，第二层每个输出单元对应第一层 3x3 个单元，而第一层每个单元又对应输入 3x3 个单元，因此等效感受野边长为 3+3-1=5，即 5x5。逐项检查：A 的 3x3 只是一层卷积的感受野；B 的 5x5 正确；C 的 7x7 需要三层 3x3 卷积；D 的 9x9 需要四层 3x3 卷积。",
+          "optionChecks": [
+            "A: 3x3 错误，这是一层 3x3 卷积的感受野。",
+            "B: 5x5 正确，两层 3x3 卷积叠加的等效感受野为 5x5。",
+            "C: 7x7 错误，三层 3x3 卷积才得到 7x7。",
+            "D: 9x9 错误，四层 3x3 卷积才得到 9x9。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "6fac700181f2fc79b70f1332b8555c0349ff0d933b18ba804c514669cf3c4dc6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n02-q2",
+          "derivation": "卷积层对同一卷积核在不同空间位置重复使用，即参数共享。因此需要学习的参数量只由卷积核尺寸、输入/输出通道数决定，不随输入图像的高、宽（空间分辨率）增加而增加。所以参数量与输入图像的空间尺寸（分辨率）无关，同一模型可处理不同分辨率输入。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "尺寸",
+            "分辨率",
+            "大小"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "11faefc714a2a262ba60de879da08a226cb0cc56100b4fcf48fe8c956400f99b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n02-q3",
+          "derivation": "（1）感受野按逐层递推：若当前感受野为 R，前面累计步幅为 S，则加入一个 k×k 卷积（步幅 1）后 R' = R + (k-1)S，且 S 不变（步幅均为 1，故 S=1）。① 3 层 3×3：初始 R=1；第1层 R=1+2=3；第2层 R=3+2=5；第3层 R=5+2=7，故感受野 7×7。② 先 3×3 再 5×5：第1层 R=1+2=3；第2层 R=3+4=7，故感受野 7×7。两者感受野相同，均为 7×7。（2）参数共享好处：①显著减少参数量，降低过拟合风险与存储开销；②同一特征检测器可在图像不同位置复用，带来平移等变性/对位置变化更鲁棒，并减少计算/训练成本。代价：卷积核在空间上共享同一组权重，表达能力受限，难以对图像不同区域学习完全不同的位置特化特征；对需要位置相关权重的任务不够灵活。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "感受野递推公式 R' = R + (k-1)S，步幅均为 1 时 S=1。① 3 层 3×3：R0=1，R1=1+(3-1)=3，R2=3+(3-1)=5，R3=5+(3-1)=7，故为 7×7。② 3×3 再 5×5：R1=1+(3-1)=3，R2=3+(5-1)=7，故为 7×7。",
+              "answer": "① 3 层 3×3 卷积的感受野为 7×7；② 先 3×3 再 5×5 卷积的感受野为 7×7。两者相同。"
+            },
+            "p2": {
+              "steps": "参数共享指同一卷积核在输入的不同空间位置重复使用。好处可从参数量、泛化/平移等变性、计算存储成本论证；代价从表达能力与位置特化能力受限论证。",
+              "answer": "两个好处：①大幅减少参数量，降低过拟合风险和存储开销；②同一卷积核在不同位置复用，使模型具有平移等变性/对目标位置变化更鲁棒，并减少计算量。一个代价：空间上共享同一组权重限制了表达能力，难以对不同区域学习位置特化的特征，对需要位置相关权重的任务不够灵活。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "5cba58ab9ab60d5af203f6b93928d35d205c3970089c7b7db25d109817f892f7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n03-q1",
+          "derivation": "ResNet 引入残差连接（恒等捷径），使残差块学习 F(x)=H(x)-x，而不是直接学习 H(x)。当恒等映射最优时，只需把残差分支学成接近 0，优化更容易；反向传播时梯度可通过恒等捷径直接回传，缓解梯度消失/梯度传播困难。因此它主要解决深层网络的退化问题（degradation）与梯度传播困难。A 说参数量减少到零显然错误；C 过拟合不能彻底消除，残差连接也不是为此设计；D 卷积仍是卷积，残差连接只是加和，不会把卷积变成纯线性运算。",
+          "optionChecks": [
+            "A: 错误，残差连接不减少参数量到零，反而通常增加少量或保持参数。",
+            "B: 正确，深层网络退化问题与梯度传播困难是残差连接主要针对的问题。",
+            "C: 错误，不能彻底消除过拟合，过拟合需正则化、数据增强等手段。",
+            "D: 错误，卷积运算性质不变，残差连接是恒等映射加残差分支。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "a8ae802bfa8191fe56c1734762e68ddad34b6f6519fa16536ad227e64dfe6dae",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n03-q2",
+          "derivation": "ResNet 的恒等捷径（identity shortcut）把输入 x 直接加到残差分支输出 F(x) 上，得到 H(x)=F(x)+x。若某层最优变换接近恒等映射，则只需让残差分支 F(x) 学成接近 0，即残差块至少可以学到恒等映射。这样网络加深时不会因难以学习恒等映射而导致训练误差升高。",
+          "optionChecks": [],
+          "finalAnswer": "恒等",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "d446ad4ad8b69885b1e8a19b557a97a2fef40d3a4f387aade59209783e23bad4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n04-q2",
+          "derivation": "迁移学习中，保留预训练模型主干（特征提取部分）的参数不变，仅利用目标域数据训练新添加的分类头，这种策略通常称为“特征提取”（feature extraction），也称冻结主干、只训练分类头。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "特征",
+            "feature extraction",
+            "特征提取"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "c2c2756102638d6bd88f014279c4a4bc2fddb472acde0c5aa7b957dc60e97362",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n04-q3",
+          "derivation": "逐项判断：A 项，目标数据少且与源域接近时，冻结预训练主干、只训练新分类头可减少过拟合并利用源域特征，正确。B 项，目标域与源域差异较大或数据较多时，解冻部分层进行微调可让模型适应目标域，正确。C 项，预训练权重的许可证与商用条款必须核对，不能默认可直接商用，错误。D 项，分层学习率常让预训练主干使用较小学习率以保护预训练特征，新分类头使用较大学习率以快速学习，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，符合小目标数据且源域接近时的特征提取策略",
+            "B: 正确，符合差异较大或数据较多时的微调策略",
+            "C: 错误，许可证与商用条款必须核对",
+            "D: 正确，分层学习率可对主干设小学习率、分类头设大学习率"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "b8c1834667abe36c6d8aeadd09a1be5db3ca4eccd1bedb750d7832e1a5091ef6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n03-q3",
+          "derivation": "（1）感受野：连续堆叠两个 3×3 卷积（步长 1、无空洞）时，第二层一个神经元的感受野覆盖第一层的 3×3 个位置，而第一层每个位置又覆盖输入的 3×3，因此总感受野为 3+3-1=5，即与一个 5×5 卷积相同。参数量：若输入输出通道数均为 C，一个 5×5 卷积核参数量为 5×5×C×C=25C^2；两个 3×3 卷积的参数量为 2×(3×3×C×C)=18C^2，约为前者的 72%，更少。并且两个 3×3 之间可插入非线性激活，使表达能力/非线性更强。\n（2）残差连接把目标映射写成 H(x)=F(x)+x，反向传播时梯度满足 ∂L/∂x = ∂L/∂H · (∂F/∂x + I)，其中恒等项的梯度可直接回传，缓解深层网络中的梯度消失，使浅层也能获得有效梯度。退化问题指网络加深后训练误差反而增大，通常不是过拟合，而是深层网络难以优化（恒等映射难学）；过拟合指训练误差很小而验证/测试误差明显增大，模型记忆了训练数据。二者区别在于：退化表现为训练误差也高（优化困难），过拟合表现为训练误差低而泛化误差高。",
+          "optionChecks": [],
+          "finalAnswer": "（1）两个 3×3 卷积堆叠的感受野等于一个 5×5 卷积（均为 5×5）；在输入输出通道数相同为 C 时，两个 3×3 卷积参数量为 18C^2，一个 5×5 卷积为 25C^2，前者更少，且中间可加入非线性。（2）残差连接通过恒等捷径把梯度直接回传，反向传播含单位矩阵项，缓解梯度消失、改善深层网络梯度传播；退化问题是网络加深后训练误差反而上升、难以优化，不是过拟合；过拟合是训练误差低而验证/测试误差高、泛化差。",
+          "parts": {
+            "p1": {
+              "steps": "设步长 1、无空洞。两个 3×3 串联：第一层感受野 3×3，第二层每个单元看第一层 3×3 个单元，每个第一层单元又看输入 3×3，故总感受野边长 3+3-1=5，即 5×5，与单个 5×5 卷积相同。参数量：通道数 C 到 C 时，5×5 卷积为 25C^2；两个 3×3 卷积为 2×9C^2=18C^2，更少，且两层间有激活函数，非线性更强。",
+              "answer": "感受野相同（均为 5×5）；参数量 18C^2 < 25C^2，两个 3×3 更少，并可增加非线性。"
+            },
+            "p2": {
+              "steps": "残差块输出 y=F(x)+x，则 ∂y/∂x=∂F/∂x+I，反向传播梯度中保留恒等项，梯度可沿捷径直接传到浅层，减轻梯度消失，改善优化。退化问题：加深网络后训练误差反而增大，说明不是过拟合而是优化/恒等映射学习困难；过拟合：训练误差很小但验证误差大，泛化能力差。",
+              "answer": "残差连接提供恒等梯度通路，缓解梯度消失；退化是训练误差随深度增加而变差（优化问题），过拟合是训练误差低但泛化误差高。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "01f8a1ed620802921358dd4063f0a678def57da957d34b8a6308ac08e4f0092d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n04-q1",
+          "derivation": "逐项判断：A 错，验证集和测试集应保持与真实分布一致，不能做随机增强，否则评估不稳定且可能改变数据分布；B 对，数据增强通过对训练样本施加保持标签的变换（如裁剪、翻转等）扩大训练数据多样性，起到正则化作用，抑制过拟合；C 错，水平翻转并非适合所有任务，例如文字识别、左右方向有语义的任务中翻转会改变标签或语义；D 错，数据增强不能完全替代收集更多真实数据，它只是有限的数据变换，无法覆盖真实数据分布的全部变化。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。验证/测试集不应随机增强，应保持原始分布以稳定评估。",
+            "B: 正确。保持标签的变换扩大训练多样性，抑制过拟合。",
+            "C: 错误。水平翻转不适用于所有任务，可能改变语义或标签。",
+            "D: 错误。数据增强不能完全替代收集更多真实数据。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "ba955c88145d765aa9c74df57d6419cd1e5ab617dbae9feca6f9698b89b3890f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n05-q1",
+          "derivation": "训练损失持续下降而验证损失开始上升，说明模型在训练集上继续拟合，但泛化性能变差，属于过拟合的典型表现。合理策略是抑制过拟合并依据验证集选择模型：早停可在验证损失回升时停止训练；数据增强可扩充训练样本的多样性；正则化（如权重衰减、Dropout）可限制模型复杂度；同时应检查验证集指标以确认模型选择。A 继续训练到训练损失接近 0 会进一步过拟合；C 直接增大学习率并不能针对过拟合，且可能破坏训练稳定性；D 删除验证集只是掩盖问题，无法评估泛化。因此选 B。",
+          "optionChecks": [
+            "A: 错误。继续训练使训练损失趋近 0 会加剧过拟合，验证损失可能继续上升。",
+            "B: 正确。早停、数据增强、正则化都是缓解过拟合并依据验证集选模的合理做法。",
+            "C: 错误。增大学习率不是针对该现象的标准措施，且可能使训练不稳定。",
+            "D: 错误。删除验证集无法消除过拟合，反而失去模型选择与泛化评估依据。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "f23ec7dec525ff8ae215ee65079fd1b0ba624adb040f915c61826a66d7d88f8d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n05-q2",
+          "derivation": "总体准确率等于各类别正确数之和除以总样本数，等价于以各类样本数为权重的类别准确率加权平均。若某类样本数远多于其他类，则其权重更大，总体准确率会被样本量大的类别主导；极端情况下全部预测为多数类也能得到很高的总体准确率。因此空格应填“大”或“多”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "大",
+            "多"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "112c982fc3564cd6a44bb4c0328829ec8cc16b51131c59364ea3f84276938f12",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "开放设计题，数据规模、网络层数与超参可有多种合理选择，不存在唯一标准答案。",
+        "result": {
+          "id": "dl-c05-n05-q3",
+          "derivation": "本题为开放设计题，无唯一数值答案；按“CPU 分钟级可完成”约束，应选择小分辨率、小样本、浅层 CNN 与轻量训练配置，并明确评估与误差分析流程。",
+          "optionChecks": [],
+          "finalAnswer": "（1）数据规模：选用 CIFAR-10 或 Fashion-MNIST 的子集，如每类 500–1000 张训练图、每类 100 张验证/测试图，统一缩放到 16×16 或 28×28；做归一化与基础数据增强（随机水平翻转、少量平移）。（2）网络结构：2–3 个卷积块，每块 Conv3×3（8/16/32 通道）+ ReLU + MaxPool2×2，最后 GlobalAvgPool 或 Flatten 接 64 维全连接与 Softmax；总参数量控制在十万级以内。（3）训练配置：交叉熵损失，Adam 或 SGD（lr=1e-3 或 0.01，momentum=0.9），batch size 64–128，训练 5–15 个 epoch，CPU 多线程，总时长控制在数分钟；固定随机种子。（4）评估方式：在独立测试集上报告 accuracy、macro-F1 与混淆矩阵；用训练/验证曲线检查过拟合；重复 3 次取均值与标准差。误差分析：按类别统计混淆矩阵，找出最易混类别；抽取错分样本人工查看，归纳错误类型（背景干扰、类内差异、标注错误、分辨率不足）；按图像亮度/尺寸/类别不平衡等分组比较准确率；可视化卷积核或特征图辅助判断。外推边界：该小规模、低分辨率、浅层网络实验不能得出“该 CNN 在大规模高分辨率数据集上同样有效”或“在真实场景/其他域上具有同等泛化能力”的结论，也不能据此推断复杂深层模型的性能上限。",
+          "parts": {
+            "p1": {
+              "steps": "确定任务与数据子集；设计轻量 CNN；设置可在 CPU 分钟级跑完的训练超参；规定独立测试集与多指标评估。",
+              "answer": "数据：CIFAR-10/Fashion-MNIST 子集，16×16 或 28×28，归一化+轻增强；网络：2–3 个 Conv-ReLU-Pool 块（8/16/32 通道）+ 全连接 + Softmax；训练：交叉熵，Adam/SGD，batch 64–128，5–15 epoch，固定种子；评估：独立测试集 accuracy、macro-F1、混淆矩阵，重复 3 次。"
+            },
+            "p2": {
+              "steps": "用混淆矩阵定位易混类别；人工检查错分样本并归类错误来源；按亮度、类别等分组评估；明确实验规模与分辨率限制导致的外推边界。",
+              "answer": "误差分析：混淆矩阵+错分样本人工归因+分组准确率+特征可视化。不能得出的结论：不能外推到大规模高分辨率数据、真实场景或其他域上的泛化性能，也不能代表深层复杂模型的性能。"
+            }
+          },
+          "unique": false,
+          "ambiguities": [
+            "开放设计题，数据规模、网络层数与超参可有多种合理选择，不存在唯一标准答案。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:开放设计题，数据规模、网络层数与超参可有多种合理选择，不存在唯一标准答案。"
+      ]
+    }
+  ]
+}

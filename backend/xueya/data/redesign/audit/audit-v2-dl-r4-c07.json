@@ -1,0 +1,890 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:57:24+0800",
+  "total": 18,
+  "approved": 17,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "dadc6b69a5746660ca6278084e19d87111651a30141ca759a05a724511161afc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n01-q1",
+          "derivation": "缩放点积注意力计算 softmax(QK^T/√d_k)V。若 Q、K 各分量独立且方差为 1，则点积 q·k 的方差约为 d_k，标准差约为 √d_k；当 d_k 较大时，未缩放的点积数值范围大，softmax 容易进入饱和区，输出接近 one-hot，梯度很小。除以 √d_k 可把点积的标准差控制在约 1 的量级，从而缓解 softmax 饱和与梯度消失。softmax 本身已保证权重非负且和为 1，缩放不是形成严格概率分布的必要条件；缩放也不改变 Q/K/V 投影参数量；注意力矩阵一般不对称，缩放不能保证对称。",
+          "optionChecks": [
+            "A: 错误。softmax 已把注意力权重变为非负且和为 1 的分布，除以 √d_k 不是实现严格概率分布的主要作用。",
+            "B: 正确。除以 √d_k 控制点积方差量级，避免大 d_k 时 softmax 饱和及梯度消失。",
+            "C: 错误。缩放是数值操作，不减少 Q/K/V 投影的参数量。",
+            "D: 错误。缩放不保证注意力矩阵对称；QK^T 通常也不对称。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "432256db63d5dbaa591b17f89f08c7f0c3f81cb5d5979baedcd885886388b6c2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n01-q2",
+          "derivation": "Self-Attention 中 Q、K、V 分别表示查询（Query）、键（Key）与值（Value）。Q 与 K 计算相似度得到注意力权重，再用该权重对 V 加权求和。",
+          "optionChecks": [],
+          "finalAnswer": "值（Value）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "125a05eea289ddcda14b2d260368eb45ed2039db58b312cb213407cb77b638fd",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目只给出投影维度 d_k，未单独给出值维度 d_v；若严格按常见写法，输出形状为 n×d_v，若约定值投影也为 d_k，则为 n×d_k。",
+        "result": {
+          "id": "dl-c07-n01-q3",
+          "derivation": "（1）缩放点积注意力先由输入线性投影得到 Q=XW_Q、K=XW_K、V=XW_V。设序列长 n、键/查询投影维度 d_k、值维度 d_v，则 Q∈R^{n×d_k}，K∈R^{n×d_k}，V∈R^{n×d_v}。注意力权重为 softmax(QK^T/√d_k)，其中 QK^T∈R^{n×n}，除以 √d_k 是缩放；softmax 按行归一化。输出为 Attention(Q,K,V)=softmax(QK^T/√d_k)V∈R^{n×d_v}。若题目统一用 d_k 表示投影维度并令值维度也为 d_k，则输出形状为 n×d_k；更一般地输出形状为 n×d_v。\n（2）QK^T 中 Q 为 n×d_k，K^T 为 d_k×n，矩阵乘法每个输出元素需 d_k 次乘加，共 n^2 个输出元素，因此时间复杂度 O(n^2 d_k)，题中记 d=d_k 即 O(n^2 d)。因果掩码用于自回归/解码场景：在计算第 i 个位置的注意力时，把对第 j>i 个未来位置的注意力分数置为 -∞（或极大负数），经 softmax 后这些位置权重为 0，从而保证每个位置只能看到当前及之前的位置，防止信息泄漏并保持训练与逐 token 生成一致。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Attention(Q,K,V)=softmax(QK^T/√d_k)V；Q∈R^{n×d_k}，K∈R^{n×d_k}，V∈R^{n×d_v}，输出∈R^{n×d_v}（若值维度也取 d_k，则输出为 n×d_k）。（2）QK^T 需计算 n×n 个元素，每个元素为长度 d_k 的内积，故 O(n^2 d_k)=O(n^2 d)；因果掩码屏蔽未来位置（j>i 的分数置为 -∞），使位置 i 只能关注 ≤i 的位置，防止自回归生成中的未来信息泄漏。",
+          "parts": {
+            "p1": {
+              "steps": "设 Q=XW_Q、K=XW_K、V=XW_V。Q、K 的最后一维为 d_k，V 的最后一维为 d_v。先算分数矩阵 S=QK^T/√d_k，S∈R^{n×n}；再按行 softmax 得 A∈R^{n×n}；最后 A 与 V 相乘得输出。因此 Attention(Q,K,V)=softmax(QK^T/√d_k)V，输出形状为 n×d_v；若统一记投影维度为 d_k 且值维度相同，则输出为 n×d_k。",
+              "answer": "Attention(Q,K,V)=softmax(QK^T/√d_k)V；Q,K∈R^{n×d_k}，V∈R^{n×d_v}，输出∈R^{n×d_v}（值维度取 d_k 时为 n×d_k）。"
+            },
+            "p2": {
+              "steps": "QK^T 的结果是 n×n 矩阵；计算其中一个元素要做 d_k 次乘加，所以总代价为 n^2·d_k，即 O(n^2 d)。因果掩码把注意力分数矩阵中上三角的未来位置（j>i）置为 -∞，softmax 后对应权重为 0，于是第 i 个输出只依赖位置 1..i，保证自回归模型不能看到未来 token。",
+              "answer": "QK^T 有 n^2 个元素，每个元素是长度 d_k 的内积，故 O(n^2 d_k)=O(n^2 d)。因果掩码屏蔽未来位置，使位置 i 只能关注 ≤i 的位置，防止信息泄漏。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目只给出投影维度 d_k，未单独给出值维度 d_v；若严格按常见写法，输出形状为 n×d_v，若约定值投影也为 d_k，则为 n×d_k。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "题目只给出投影维度 d_k，未单独给出值维度 d_v；解析与独立解均按值维度为 d_k 给出输出形状 n×d_k，并补充一般情形 n×d_v，处理合理。",
+            "解析中 QK^T 复杂度写作 O(n^2 d)，与题目设 d=d_k 一致；独立解明确为 O(n^2 d_k)=O(n^2 d)，实质一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目只给出投影维度 d_k，未单独给出值维度 d_v；若严格按常见写法，输出形状为 n×d_v，若约定值投影也为 d_k，则为 n×d_k。"
+      ]
+    },
+    {
+      "id": "dl-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "babc9ff39e23e9e88f02e659e13f97a1758b3e58703aa5dca23a2b37658ff76e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n02-q1",
+          "derivation": "多头注意力将 d_model 维表示通过不同的线性投影分成 h 组，每组在较低维子空间中独立计算缩放点积注意力，再拼接并线性变换。这样不同头可以学习不同的关系模式（如局部/全局、语法/语义、不同位置关系等），增强表示能力；总参数量通常与单头同维注意力相当或按设计控制，并不会因“多头”而必然成倍增加；其时间复杂度仍为 O(n^2 d) 量级，不能降到 O(n)；位置编码仍需要，不能被多头注意力完全取代。",
+          "optionChecks": [
+            "A: 错误。多头注意力主要不是靠成倍增加总参数量来提升能力，参数量取决于投影矩阵设计，通常与单头同维模型相当。",
+            "B: 正确。多个头在不同表示子空间中并行建模不同类型的关系，这是多头注意力的主要目的。",
+            "C: 错误。标准自注意力的 QK^T 仍为 O(n^2 d)，多头不会把复杂度降到 O(n)。",
+            "D: 错误。多头注意力不提供位置信息，不能完全取代位置编码。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "d3d8ec66d4ceac046c8390b763f9891f88b3387dadd9659dbbdb2b7bcb485f07",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n02-q2",
+          "derivation": "Transformer 的自注意力本身对输入排列具有等变性，不包含词序信息；为注意力补充顺序信息的标准组件是位置编码（Positional Encoding），通常将位置编码与词嵌入相加后送入注意力层。",
+          "optionChecks": [],
+          "finalAnswer": "位置",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "3fa60d2333afd9ccbbe0c1565106760f78c27ba60bf0289455bb46a54906591f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n02-q3",
+          "derivation": "（1）多头注意力把 d_model 维表示投影到 h 组查询、键、值子空间，每组维度为 d_k=d_v=d_model/h；各头独立做缩放点积注意力，得到 h 个 d_v 维输出后拼接为 h·d_v=d_model 维，再经输出投影 W^O 得到最终结果。由于拼接后维度为 h·d_k，要恢复 d_model，必须满足 d_k=d_model/h（通常要求 d_model 能被 h 整除）。（2）自注意力对输入序列的置换等变：若同时置换键和值的位置，输出只随查询相应置换，注意力权重只依赖 q 与 k 的内容内积，不依赖绝对位置，因此无法区分“词相同但顺序不同”的序列。位置编码为每个位置引入可区分的位置向量（正弦/余弦固定编码或可学习编码），通常与词嵌入相加，使同一词在不同位置得到不同表示，从而让注意力计算能够利用顺序信息。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 对输入表示 X（每行一个 token，维度 d_model）分别用可学习矩阵 W_i^Q、W_i^K、W_i^V 投影，得到第 i 头的 Q_i=XW_i^Q、K_i=XW_i^K、V_i=XW_i^V，维度均为 d_k（值维度常记 d_v，通常 d_v=d_k）。2. 每个头独立计算缩放点积注意力：head_i=softmax(Q_iK_i^T/√d_k)V_i。3. 将 h 个头输出按最后一维拼接：Concat(head_1,...,head_h)，维度为 h·d_k。4. 通过输出投影矩阵 W^O 得到 MultiHead(Q,K,V)=Concat(head_1,...,head_h)W^O，最终维度为 d_model。5. 维度关系：d_k=d_v=d_model/h；拼接维度 h·d_k=d_model，故要求 d_model 可被 h 整除。",
+              "answer": "每个头用独立投影得到 Q_i、K_i、V_i，计算 softmax(Q_iK_i^T/√d_k)V_i；将 h 个头输出拼接后经 W^O 投影。d_k=d_v=d_model/h，且 h·d_k=d_model。"
+            },
+            "p2": {
+              "steps": "1. 自注意力权重为 softmax(QK^T/√d_k)，只由查询与键的内容内积决定；若对输入 token 做同一置换，键和值同步置换，输出只是相应置换，注意力机制本身没有位置概念。2. 因此仅靠自注意力，序列“A B”和“B A”在模型看来只是同一组 token 的不同排列，无法区分词序。3. 位置编码为每个位置 t 生成位置向量 PE_t（固定正弦/余弦或可学习），与对应词嵌入相加：x_t'=E(w_t)+PE_t。4. 这样同一词在不同位置具有不同表示，查询/键内积中隐含位置差异，注意力可据此区分顺序；也可采用相对位置编码等方式注入相对顺序信息。",
+              "answer": "自注意力对 token 置换等变，权重只依赖内容内积，故无法区分词序；位置编码为每个位置加入可区分的位置向量（常与词嵌入相加），使同一词在不同位置表示不同，从而让注意力利用顺序信息。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "e256dc548af441709e09690fa38e88d60e3d3f05e926743bd03dabbb1bdc0a27",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n03-q1",
+          "derivation": "Transformer 编码器块由多头自注意力子层和逐位置前馈网络子层组成，每个子层后接残差连接与层归一化。解码器块除包含多头自注意力子层和逐位置前馈网络子层外，还包含对编码器输出的交叉注意力子层；同时其自注意力子层使用掩码，防止看到未来位置。因此与编码器块相比，解码器块多出的关键子层是掩码自注意力以及对编码器输出的交叉注意力。",
+          "optionChecks": [
+            "A: 逐位置前馈网络在编码器块和解码器块中都存在，不是解码器多出的关键子层。",
+            "B: 掩码自注意力以及对编码器输出的交叉注意力是解码器块相对编码器块多出的关键子层，正确。",
+            "C: 位置编码通常加在输入嵌入上，不属于编码器块或解码器块内部多出的子层。",
+            "D: 残差连接在编码器和解码器的各子层后都使用，不是解码器多出的关键子层。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "c107a22b7361794172df3d24153f544e9b39301fe9b8002f2551e808814bedb4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n03-q2",
+          "derivation": "标准 Transformer 编码器块中，输入先经过多头自注意力，再做残差连接与层归一化；随后进入逐位置前馈网络，再做残差连接与层归一化。因此空缺处为“逐位置前馈网络”或“前馈神经网络”。",
+          "optionChecks": [],
+          "finalAnswer": "逐位置前馈网络",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "0caa010e4c1649a2116154faca8aa7b714aa6a695c558ffd4335fd4e88855023",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n04-q2",
+          "derivation": "题目描述的是用“指令-回答”数据训练模型遵循任务格式的阶段。大模型训练流程中，预训练之后通常进行指令微调（instruction tuning），其目的正是让模型学会按指令格式完成各类任务。因此该阶段称为指令微调。",
+          "optionChecks": [],
+          "finalAnswer": "指令",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "c918490c7864ad45ae2d087c64caff2fe9250eefbf16826d5eba957b0de60811",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n04-q3",
+          "derivation": "逐项判断：A，预训练通常使用大规模无标注文本，以自监督目标（如语言建模）训练，正确。B，指令微调使用“指令-回答”数据，主要让模型学会按任务格式作答，正确。C，对齐（如RLHF等）主要调整模型输出倾向、安全性和有用性，不显著增加知识容量，正确。D，训练大模型必须考虑数据版权与算力成本，该说法错误。因此正确项为A、B、C。",
+          "optionChecks": [
+            "A: 正确，预训练使用大规模无标注文本的自监督目标。",
+            "B: 正确，指令微调主要让模型学会按任务格式作答。",
+            "C: 正确，对齐可能改变输出倾向，但不显著增加知识容量。",
+            "D: 错误，训练大模型需要考虑数据版权与算力成本。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "8bbd0e20bd37f91019fb1261a13fc305231aedae09519b25363894a8a9e75216",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n03-q3",
+          "derivation": "（1）结构差异：post-LN 在每个子层（自注意力/前馈）输出与残差相加后做 LayerNorm，即 x_{l+1}=LN(x_l+F_l(x_l))；pre-LN 先对子层输入做 LayerNorm，再进入子层并与残差相加，即 x_{l+1}=x_l+F_l(LN(x_l))。稳定性影响：post-LN 的残差主干上每层都插入 LN，深层时梯度需穿过多个 LN 与子层，容易出现梯度消失/爆炸，常需 warmup 与精细初始化；pre-LN 保持一条从输入到输出的恒等残差通路，梯度可沿该通路直接回传，深层训练更稳定、对学习率与初始化更鲁棒，但最终表示可能需额外 LN（final LN）。（2）与 RNN 对比：训练并行性上，Transformer 自注意力可对序列所有位置并行计算，训练并行性高；RNN 依赖时间步递推，难以并行。长距离依赖路径长度上，Transformer 任意两位置直接交互，路径长度 O(1)（单层内），RNN 需经 O(n) 个时间步，路径长。计算复杂度上，Transformer 自注意力对序列长度 n 为 O(n^2 d)（d 为模型维度），RNN 为 O(n d^2)（或按隐藏维度记 O(n h^2)），前者随 n 二次增长、后者随 n 线性增长。",
+          "optionChecks": [],
+          "finalAnswer": "（1）post-LN：x_{l+1}=LN(x_l+F_l(x_l))；pre-LN：x_{l+1}=x_l+F_l(LN(x_l))。pre-LN 保留恒等残差通路，深层训练更稳定；post-LN 深层易不稳定，常需 warmup。（2）Transformer 训练并行性高、任意位置路径长度 O(1)、自注意力复杂度 O(n^2 d)；RNN 训练难并行、路径长度 O(n)、复杂度 O(n d^2)。",
+          "parts": {
+            "p1": {
+              "steps": "写出两种残差块公式；比较 LN 位置对残差主干和梯度回传通路的影响；说明 pre-LN 深层更稳定、post-LN 常需 warmup。",
+              "answer": "post-LN 为 LN(x+F(x))，pre-LN 为 x+F(LN(x))；pre-LN 有恒等残差通路，深层训练更稳定，post-LN 深层易不稳定、常需 warmup。"
+            },
+            "p2": {
+              "steps": "分别从并行性、任意两位置依赖路径长度、序列长度 n 下的计算复杂度三方面比较。",
+              "answer": "Transformer：全位置并行，路径长度 O(1)，自注意力复杂度 O(n^2 d)；RNN：时间步串行，路径长度 O(n)，复杂度 O(n d^2)。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "0d554f6be08ea3abc6c4cfa91e59338263bcd9ecca7ab88a5de5a675f653b02d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n04-q1",
+          "derivation": "大语言模型自监督预训练通常不依赖人工标签，而是利用文本自身构造监督信号：给定前文预测下一个 token，即自回归语言建模。选项 A 需要人工标注分类标签，不是最常见自监督目标；C 直接最大化人工奖励属于 RLHF 等对齐阶段，不是预训练目标；D 图像像素重建属于视觉自监督任务，不是大语言模型文本预训练目标。因此选 B。",
+          "optionChecks": [
+            "A: 人工标注文本分类标签属于有监督分类，不是自监督预训练最常见目标，不成立。",
+            "B: 给定前文预测下一个 token 的自回归语言建模，是 LLM 自监督预训练最常见目标，成立。",
+            "C: 直接最大化人工奖励属于强化学习对齐/微调，不是预训练目标，不成立。",
+            "D: 图像像素重建是视觉任务，不适用于大语言模型文本预训练，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "cdc26b3e1054a35ee341cbd7e7effbd9ec685433debc846bdd42fc339b26aaec",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n05-q1",
+          "derivation": "LoRA（Low-Rank Adaptation）的核心思想是保持预训练模型原权重 W 冻结不变，在旁路引入两个低秩矩阵 A 和 B，用它们的乘积 BA 作为权重增量，即 W' = W + BA，训练时只更新 A、B。因此基本形式是“冻结原权重，只训练两个低秩矩阵的乘积来修改权重”。",
+          "optionChecks": [
+            "A: 错误。LoRA 不训练模型全部参数，而是冻结原权重、只训练低秩适配矩阵。",
+            "B: 正确。符合 LoRA 冻结原权重并训练低秩矩阵乘积 BA 的定义。",
+            "C: 错误。量化到 4 比特属于量化/QLoRA 等技术，不是 LoRA 的基本形式。",
+            "D: 错误。LoRA 不删除网络层，而是通过低秩增量修改权重。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "14cbb908d32ff39ec4220bea6935abaf7508a2c283b24b1f5ae6304a53d607d6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n05-q2",
+          "derivation": "LoRA 的权重更新形式为 W' = W + B·A，其中 A、B 为低秩矩阵，其秩 r 远小于原矩阵维度。这种只训练低秩矩阵乘积的适配方式称为低秩适配（Low-Rank Adaptation）。",
+          "optionChecks": [],
+          "finalAnswer": "低",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "db9f9d40f5b3d83a2c217b318e5ff5d49ebc1067ff720f17fd475769b85c5883",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n05-q3",
+          "derivation": "LoRA 在预训练权重 W 旁加入低秩增量 ΔW=BA，其中 A∈R^{r×d_in}、B∈R^{d_out×r}，仅训练 A、B。逐项判断：A 项，可训练参数量为 r(d_in+d_out)，通常远小于全参数微调的 d_in·d_out，正确；B 项，秩 r 增大时低秩子空间维数增大，可训练容量与参数量 r(d_in+d_out) 均增大，正确；C 项，LoRA 是受限低秩增量，且训练目标/优化过程不同，不能保证与全参数微调最终效果永远完全等价，错误；D 项，推理时可令 W'=W+BA 合并，前向不再额外计算 BA，可减少额外延迟，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，LoRA 仅训练低秩矩阵 A、B，参数量 r(d_in+d_out) 通常远少于全参数微调的 d_in·d_out",
+            "B: 正确，r 越大低秩子空间容量越大，参数量 r(d_in+d_out) 也越多",
+            "C: 错误，LoRA 为低秩约束增量，不能保证与全参数微调最终效果永远完全等价",
+            "D: 正确，推理时可合并 W+BA，避免额外分支计算延迟"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "643ff31890696195bb9d384d408a5357efe46b422090a8dc9436dd6437ee8ad9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n06-q1",
+          "derivation": "缩放点积注意力计算 scores=QK^T/√d_k，形状为 [查询数, 键数]。softmax 应沿键维度进行，即对每个查询（每一行）在所有键上归一化，使该查询对各键的注意力权重之和为 1。逐项判断：A 项对每一行做归一化，正确；B 项对每一列归一化不符合注意力定义，错误；C 项对整个矩阵展平归一化会破坏每个查询独立的权重分布，错误；D 项不做 softmax 则不是标准缩放点积注意力，错误。故正确选项为 A。",
+          "optionChecks": [
+            "A: 正确，对每个查询在所有键上的得分做 softmax，即按行归一化",
+            "B: 错误，按列归一化会使每个键在所有查询上的权重和为 1，不符合注意力语义",
+            "C: 错误，展平后统一归一化会混合不同查询的分布",
+            "D: 错误，标准缩放点积注意力必须对得分做 softmax 得到权重"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "c947bba65a96e4eae1007434217d3d25ce5bb7e8f2e43f0db70055d4d4b9c94e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n06-q2",
+          "derivation": "因果注意力要求位置 i 只能关注 j≤i。对得分矩阵 S（形状 n×n）中 j>i 的上三角区域（不含对角线）置为负无穷，经 softmax 后这些位置的权重为 0，从而屏蔽未来位置。",
+          "optionChecks": [],
+          "finalAnswer": "负无穷（-∞）",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "7739930984caf16ae6ec22c04b090095b8c85ee1dfe75182c8e5256fec38ba73",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n06-q3",
+          "derivation": "多头注意力把 d_model 维拆成 h 个头，每头维度 d_k=d_v=d_model/h；先线性投影得到 Q,K,V，再 reshape/transpose 成 (B,h,n,d_k)，计算缩放点积注意力得到 (B,h,n,d_v)，合并头后投影回 d_model。验证时用形状断言逐阶段检查，并用小尺寸手算核对数值；因果掩码测试检查输出第 i 个位置不依赖输入第 j>i 个位置。",
+          "optionChecks": [],
+          "finalAnswer": "见各小问",
+          "parts": {
+            "p1": {
+              "steps": "输入 X∈(B,n,d_model)。1) 线性投影：Q=XW_Q, K=XW_K, V=XW_V，形状均为 (B,n,d_model)。2) 拆头：reshape 为 (B,n,h,d_k) 后 transpose 为 (B,h,n,d_k)，其中 d_k=d_v=d_model/h；K、V 同理。3) 缩放点积注意力：S=QK^T/√d_k，形状 (B,h,n,n)；对 S 做 softmax 得 A，形状 (B,h,n,n)；O=A V，形状 (B,h,n,d_v)。4) 合并头：transpose 回 (B,n,h,d_v) 并 reshape 为 (B,n,d_model)。5) 输出投影：Y=O W_O，形状 (B,n,d_model)。",
+              "answer": "(B,n,d_model) → 线性投影 Q,K,V 均 (B,n,d_model) → reshape/transpose 为 (B,h,n,d_k) → QK^T/√d_k 得 (B,h,n,n) → softmax 得 (B,h,n,n) → 与 V 相乘得 (B,h,n,d_v) → 合并为 (B,n,d_model) → 输出投影得 (B,n,d_model)"
+            },
+            "p2": {
+              "steps": "形状断言：在每步后 assert 张量形状，例如 assert Q.shape==(B,n,d_model)；assert Qh.shape==(B,h,n,d_k)；assert S.shape==(B,h,n,n)；assert O.shape==(B,h,n,d_v)；assert Y.shape==(B,n,d_model)。手算小例：取 B=1,n=2,d_model=2,h=1，令 W_Q=W_K=W_V=I、W_O=I，输入 X=[[1,0],[0,1]]，则 Q=K=V=X；S=QK^T/√2=[[1/√2,0],[0,1/√2]]，softmax 后 A 为对角占优矩阵，O=A X，可逐元素手算并与实现输出比对。因果掩码测试：构造上三角掩码 M（j>i 为 -∞，其余 0），S'=S+M 后 softmax；检查 1) 输出第 i 行只依赖输入前 i 个位置：将第 j>i 个输入 token 改为任意值，输出第 i 个位置不变；2) 掩码后注意力权重矩阵 A 的上三角（j>i）应严格为 0；3) 对 n=2 手算：位置 0 只能看位置 0，位置 1 可看 0、1，核对数值。",
+              "answer": "形状断言逐阶段检查 (B,n,d_model)→(B,h,n,d_k)→(B,h,n,n)→(B,h,n,d_v)→(B,n,d_model)；手算小例用 n=2、h=1、恒等投影核对 softmax 与加权和；因果掩码测试检查上三角注意力权重为 0，且改变未来位置输入不影响当前位置输出。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

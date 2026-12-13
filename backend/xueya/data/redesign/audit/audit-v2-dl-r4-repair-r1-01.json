@@ -1,0 +1,812 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:03:13+0800",
+  "total": 17,
+  "approved": 16,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "880b756eec83f80c249d0e5d1a81cf22f0544f08fc89c6d7236f1fe4242a1e9e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n02-q2",
+          "derivation": "AlexNet 是 2012 年 ImageNet 竞赛中取得突破的经典深度模型，其核心结构由多层卷积层和池化层组成，因此属于深度卷积神经网络。题干提示“与卷积有关”，应填“卷积”。",
+          "optionChecks": [],
+          "finalAnswer": "卷积",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "3acb0f74d5380144cbe691247049dc162a16d64b6b8090596f760440857ac2cb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n03-q2",
+          "derivation": "在 GPU 上训练深度模型时，模型参数、梯度以及中间激活等张量数据都存放在 GPU 的显存中；显存容量不足会限制可用的批量大小或模型规模。题干要求填两个汉字，故答案为“显存”。",
+          "optionChecks": [],
+          "finalAnswer": "显存",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "1abc4dd75b5f7f7d26b8de056a126da6515e755b2a4ff68188855c24e3679e79",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n04-q2",
+          "derivation": "反向模式自动微分（reverse-mode AD）一次反向传播即可计算标量目标对全部输入参数的梯度。其计算代价与计算图中输出（被微分结果）的个数成正比，而与该输出所依赖的输入参数个数基本无关。题中模型输出为 2 个标量，因此一次反传得到全部 1000 个梯度时，计算代价与输出个数 2 成正比。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "c6270a33944dc9fad34bca2156cd0255a6605fbf89cf888e987f0e531c0d76d7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n02-q2",
+          "derivation": "前馈网络若仅由线性变换堆叠，整体仍是线性函数，无法逼近任意连续函数。通用逼近定理要求隐藏层足够宽，并且激活函数为非线性函数（如 sigmoid、tanh、ReLU 等），以打破线性堆叠、获得非线性表达能力。题干要求填两个字，故填“激活”。",
+          "optionChecks": [],
+          "finalAnswer": "激活",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "f0a76e882db5ed5e5e4b1e713caa0e2b15ef34eda43af496de41d1d211806b91",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n05-q2",
+          "derivation": "题目描述的是适配 ReLU 激活函数、将权重方差按 2/fan_in 缩放的初始化方法。该方法由 He 等人在研究 ReLU 网络初始化时提出，常称为 He 初始化（也称 Kaiming 初始化）。题目要求填两个英文字母，因此填 He。",
+          "optionChecks": [],
+          "finalAnswer": "He",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "3a8c45bae677c7d373016617ddd468ecbcb303e3f93f2b93ae9ca2b2edd919f5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n02-q2",
+          "derivation": "训练初期将学习率从很小的值线性升高到目标值的策略，在深度学习中通常称为 warmup（学习率预热）。题目要求填英文单词且小写，因此填 warmup。",
+          "optionChecks": [],
+          "finalAnswer": "warmup",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "34b0ab99af14654ac5c2ce4ceaf05f9e56db88cc530a58b194c0884d50bfc27b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c04-n04-q2",
+          "derivation": "LayerNorm 对每个样本单独计算均值和方差，统计量沿该样本的特征维求取，不跨样本聚合，因此不依赖 batch size；BatchNorm 的统计量在 batch 维上计算，会随 batch 大小变化。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "batch size",
+            "batch大小",
+            "批大小",
+            "批次大小"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案（批量/batch/批次）与解析末尾“答案：特征”自相矛盾；解析正文说明的是“与 batch 大小无关”，因此答案应为 batch size/批大小，而非“特征”。; 解析与标准答案不一致，且解析内部结论错误，会误导学生。; independent 的 finalAnswer 为 batch size/batch大小/批大小/批次大小，与标准答案“批量/batch/批次”语义接近但不完全等价（缺少“大小”），且与解析“特征”冲突。",
+        "result": {
+          "id": "dl-c04-n04-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案（批量/batch/批次）与解析末尾“答案：特征”自相矛盾；解析正文说明的是“与 batch 大小无关”，因此答案应为 batch size/批大小，而非“特征”。",
+            "解析与标准答案不一致，且解析内部结论错误，会误导学生。",
+            "independent 的 finalAnswer 为 batch size/batch大小/批大小/批次大小，与标准答案“批量/batch/批次”语义接近但不完全等价（缺少“大小”），且与解析“特征”冲突。"
+          ],
+          "correctedAnswer": [
+            "batch size",
+            "batch大小",
+            "批大小",
+            "批次大小"
+          ],
+          "teachingNote": "需将解析末尾“答案：特征”改为“答案：batch size（批大小）”，并统一标准答案表述。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案（批量/batch/批次）与解析末尾“答案：特征”自相矛盾；解析正文说明的是“与 batch 大小无关”，因此答案应为 batch size/批大小，而非“特征”。; 解析与标准答案不一致，且解析内部结论错误，会误导学生。; independent 的 finalAnswer 为 batch size/batch大小/批大小/批次大小，与标准答案“批量/batch/批次”语义接近但不完全等价（缺少“大小”），且与解析“特征”冲突。"
+      ]
+    },
+    {
+      "id": "dl-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "17024e3ff44d509af656cbb93437788fb4e0724f62d48877e0c01b9d5b6075ba",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n04-q3",
+          "derivation": "（1）BatchNorm 对每个通道在 batch 维上计算均值与方差，再做标准化，并用可学习参数 gamma、beta 进行仿射变换。gamma 缩放标准化后的激活，beta 平移，使网络可恢复或调整表示能力。（2）对 [2,4,6,8]，均值 = (2+4+6+8)/4 = 5；总体方差 = [(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2]/4 = (9+1+1+9)/4 = 5；第一个值标准化 = (2-5)/sqrt(5) = -3/sqrt(5) ≈ -1.3416。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "设某通道一个 batch 的输入为 x_1,...,x_m，batch 均值 μ_B = (1/m)Σx_i，batch 方差 σ_B^2 = (1/m)Σ(x_i-μ_B)^2。标准化：x̂_i = (x_i-μ_B)/sqrt(σ_B^2+ε)。再仿射变换：y_i = γ x̂_i + β。γ 控制缩放（可学习尺度），β 控制平移（可学习偏置），使网络能够调整标准化后特征的分布、恢复表达能力。",
+              "answer": "x̂_i=(x_i-μ_B)/sqrt(σ_B^2+ε)，y_i=γx̂_i+β；γ 为可学习缩放参数，β 为可学习平移参数。"
+            },
+            "p2": {
+              "steps": "均值 μ=(2+4+6+8)/4=5。总体方差 σ^2=[(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2]/4=(9+1+1+9)/4=5。第一个值标准化：x̂_1=(2-5)/sqrt(5)=-3/sqrt(5)≈-1.3416。",
+              "answer": "均值=5，方差=5，标准化后的第一个值=-3/√5≈-1.3416。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "2d77047ddbe4528fcaa02b26ce38bcbdae108bdc53beec367e83cba017daf564",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c07-n01-q3",
+          "derivation": "（1）缩放点积注意力先计算查询与键的点积，除以 sqrt(d_k) 防止点积过大导致 softmax 饱和，再经 softmax 得到注意力权重，最后对值加权求和。设序列长度为 n，Q、K、V 的最后一维均为 d_k，则 Q∈R^{n×d_k}，K∈R^{n×d_k}，V∈R^{n×d_k}；QK^T∈R^{n×n}，softmax(QK^T/√d_k)∈R^{n×n}，输出∈R^{n×d_k}。公式为 Attention(Q,K,V)=softmax(QK^T/√d_k)V。\n（2）QK^T 中每个输出元素是长度为 d_k 的点积，共 n×n 个元素，因此乘法/加法次数为 O(n^2 d_k)，题中记 d_k 为 d 即 O(n^2 d)。因果掩码用于自回归生成：将注意力矩阵中未来位置（上三角，j>i）置为 -∞（或极大负数），使 softmax 后这些位置权重为 0，从而第 i 个位置只能关注当前位置及之前的位置，防止信息泄漏。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Attention(Q,K,V)=softmax(QK^T/√d_k)V；Q,K,V∈R^{n×d_k}，QK^T∈R^{n×n}，输出∈R^{n×d_k}。（2）QK^T 需计算 n×n 个长度为 d 的点积，故为 O(n^2 d)；因果掩码屏蔽未来位置，使每个位置只能关注当前及之前位置，保证自回归生成不泄漏未来信息。",
+          "parts": {
+            "p1": {
+              "steps": "写出缩放点积注意力公式；设 Q,K,V 形状均为 n×d_k，则 QK^T 为 n×n，softmax 后仍为 n×n，与 V 相乘得到 n×d_k 输出。",
+              "answer": "Attention(Q,K,V)=softmax(QK^T/√d_k)V；Q,K,V∈R^{n×d_k}，QK^T∈R^{n×n}，输出∈R^{n×d_k}。"
+            },
+            "p2": {
+              "steps": "QK^T 的每个元素为 d 维点积，共 n^2 个元素，故时间复杂度 O(n^2 d)。因果掩码把未来位置 j>i 的注意力分数置为 -∞，softmax 后权重为 0，使位置 i 只能看到 ≤i 的位置，防止未来信息泄漏。",
+              "answer": "QK^T 计算 n^2 个 d 维点积，复杂度 O(n^2 d)；因果掩码屏蔽未来位置，保证自回归生成时只能利用当前及历史信息。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "d670c6f034d48c9549c6f912052b27aa21018636aee2431c0b6cf14a9388c62c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n01-q2",
+          "derivation": "自编码器中的 bottleneck 指迫使网络将输入压缩到低维中间表示，以保留关键信息；中文常译为“瓶颈”。题目要求填两个汉字，故答案为“瓶颈”。",
+          "optionChecks": [],
+          "finalAnswer": "瓶颈",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c05-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "dfc20887fc173100afe0380fc26b27c2b25757563c9fc7227c82309552e17d39",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c05-n05-q3",
+          "derivation": "（1）训练集使用数据增强是为了在不改变标签语义的前提下扩充样本分布、引入平移/翻转/裁剪/颜色扰动等不变性，使模型学到更稳健的特征并抑制对训练样本的过拟合；验证集和测试集用于评估模型在真实数据分布上的泛化性能，必须保持与部署时一致的确定性预处理，若也做随机增强，会使评估结果随随机种子波动、不可复现，且可能改变样本难度，导致验证/测试指标不能稳定反映模型能力。（2）训练损失持续下降而验证损失开始上升是典型过拟合信号，可采取的具体措施包括：加入 L2 权重衰减或 dropout 等正则化；使用早停（在验证损失最低点停止训练并回滚到该检查点）；也可减小模型容量、增加数据增强强度、降低学习率等。题目要求两个具体措施，给出正则化与早停即可。此类小规模 CPU 实验不能得出的结论是：不能据此断言某方法在大规模数据集或真实部署场景中同样有效/最优，也不能把该小规模实验的绝对精度或泛化差距外推为普遍规律；即不能得出具有统计显著性和广泛外推性的结论。",
+          "optionChecks": [],
+          "finalAnswer": "（1）训练集增强用于扩充数据分布、引入不变性并抑制过拟合；验证/测试集只做确定性预处理以保证评估与部署一致、结果可复现且不改变样本难度。（2）可采取：加入 L2 权重衰减或 dropout 等正则化；使用早停并在验证损失最低点回滚检查点。不能得出：不能把该小规模实验的结论外推到大规模数据或真实部署场景，也不能据此断言某方法普遍最优。",
+          "parts": {
+            "p1": {
+              "steps": "训练阶段通过随机增强增加样本多样性，使模型学习平移、翻转、裁剪、颜色等不变性，降低对训练集的过拟合。验证/测试阶段需要稳定、可复现地估计泛化误差，预处理应与部署时一致且确定，否则随机性会引入评估方差并改变样本难度。",
+              "answer": "训练集增强用于扩充数据分布、引入不变性并抑制过拟合；验证/测试集只做确定性预处理以保证评估与部署一致、结果可复现且不改变样本难度。"
+            },
+            "p2": {
+              "steps": "训练损失下降而验证损失上升说明模型开始记忆训练集、泛化变差。具体措施：1）正则化，如 L2 权重衰减或 dropout；2）早停，在验证损失最低点停止并回滚到该检查点。小规模实验的边界：不能据此断言方法在大规模数据或真实部署中同样有效/最优，也不能把绝对精度外推为普遍规律。",
+              "answer": "措施：加入 L2 权重衰减或 dropout 等正则化；使用早停并在验证损失最低点回滚检查点。不能得出：不能把该小规模实验的结论外推到大规模数据或真实部署场景，也不能据此断言某方法普遍最优。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c05-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "64d936642ab353a33df3027dc17fb4eaf53a7193c4317bae021630ccb25f87f3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n03-q3",
+          "derivation": "（1）缩放点积注意力：输入查询矩阵 Q、键矩阵 K、值矩阵 V，设 Q 的形状为 n×d_k，K 为 m×d_k，V 为 m×d_v。先计算得分矩阵 S=QK^T，形状 n×m；再除以 sqrt(d_k) 得 S'=S/sqrt(d_k)，以稳定 softmax 的数值；对 S' 的每一行做 softmax 得到注意力权重 A=softmax(S'/按行)，A 的每行和为 1；最后输出 O=AV，形状 n×d_v。若为单步，则 q 为 1×d_k，得分向量 s=qK^T，权重 a=softmax(s/sqrt(d_k))，输出 o=aV。（2）对已完成缩放的一步得分 [2,1,0,-1] 做 softmax：e^2≈7.3891，e^1≈2.7183，e^0=1，e^{-1}≈0.3679，总和≈11.4753。权重分别约为 7.3891/11.4753≈0.6439，2.7183/11.4753≈0.2369，1/11.4753≈0.0871，0.3679/11.4753≈0.0321。保留两位小数得 [0.64,0.24,0.09,0.03]，四舍五入后和约为 1.00。权重含义：表示当前查询对四个键对应值向量的相对关注程度，权重越大表示该位置的值对输出贡献越大；所有权重非负且和为 1，输出是值向量的加权平均。",
+          "optionChecks": [],
+          "finalAnswer": "（1）S=QK^T；S'=S/sqrt(d_k)；A=softmax(S')（按行）；O=AV。（2）softmax([2,1,0,-1])≈[0.64,0.24,0.09,0.03]；权重表示查询对各键/值位置的相对关注度，非负且和为 1，输出为值向量的加权和。",
+          "parts": {
+            "p1": {
+              "steps": "1. 计算得分 S=QK^T；2. 缩放 S'=S/sqrt(d_k)；3. 对 S' 每行做 softmax 得权重 A；4. 加权和 O=AV。单步形式：s=qK^T，a=softmax(s/sqrt(d_k))，o=aV。",
+              "answer": "S=QK^T；S'=S/sqrt(d_k)；A=softmax(S')（按行）；O=AV。"
+            },
+            "p2": {
+              "steps": "e^2≈7.3891，e^1≈2.7183，e^0=1，e^{-1}≈0.3679，总和≈11.4753。权重：0.6439、0.2369、0.0871、0.0321，保留两位小数为 [0.64,0.24,0.09,0.03]。含义：查询对四个位置的相对关注度，权重越大贡献越大，权重非负且和为 1，输出为值向量的加权平均。",
+              "answer": "[0.64,0.24,0.09,0.03]；权重表示查询对各键/值位置的相对关注度，非负且和为 1，输出为值向量的加权和。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "9c7940aa3fd6b24c4338933f6e287d969be6c200d8df582a943de32b0eb34c29",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n04-q2",
+          "derivation": "题干描述的是将验证集按类别、场景等子集（slice）拆分后分别计算指标，以发现总体平均掩盖的薄弱环节。这种按子集分别评估的做法在机器学习/深度学习评估中称为“切片评估”（slice-based evaluation），对应英文 slice，填两个汉字即“切片”。",
+          "optionChecks": [],
+          "finalAnswer": "切片",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "29d5394fe799f028e0da8c4887b5be1de400eecf86a0f80e4ffee096c655e031",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n02-q2",
+          "derivation": "在多个随机种子下重复实验，报告均值与标准差。标准差是方差的算术平方根，用于衡量结果的离散程度。题干已明确“方差的算术平方根”，该统计量中文三个汉字为“标准差”。",
+          "optionChecks": [],
+          "finalAnswer": "标准差",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "cf7dfab29e19bda791a47ae50e531bda1f7ca2b6fa68673176b5f903ad9180a7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n03-q2",
+          "derivation": "题目描述的是将真实类别与预测类别交叉计数得到的表格，在机器学习中该表用于汇总分类结果，行通常为真实类别、列为预测类别，单元格为对应样本数，这一表格的标准名称为混淆矩阵（confusion matrix）。",
+          "optionChecks": [],
+          "finalAnswer": "混淆",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "5867059a4cd4f20b0db4c4710ab126c00a8e60107dbb1e70e0b0b80fce0c70ad",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n05-q2",
+          "derivation": "按性别、年龄等群体切片比较模型性能，目的是发现模型在某些群体上是否存在系统性劣势，这类评估属于公平性检查（fairness audit），题干要求填三个汉字，因此填“公平性”。",
+          "optionChecks": [],
+          "finalAnswer": "公平性",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "06ce89e31da2492e9f09fe8da904855b0488d0d86c8dabe51bc411ddcd75d662",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n05-q3",
+          "derivation": "本题为简答/综合题，需分别回答数据许可、隐私的具体做法，以及虚构实验环境与指标的两项危害和本课程实验的真实边界。数据许可强调数据来源合法、授权明确、遵守许可协议与使用范围；隐私强调对个人信息进行去标识化/匿名化、最小化收集、访问控制与合规使用。虚构实验环境与指标会破坏实验可复现性与结论可信度，并可能误导他人或造成学术不端。本课程实验的真实边界应如实说明：算力通常为单机/有限GPU或CPU资源，数据规模为课程提供的小规模数据集或子集，训练时间为分钟级到小时级，不能声称大规模集群、海量数据或长时间训练。",
+          "optionChecks": [],
+          "finalAnswer": "（1）数据许可：使用数据前确认来源合法并取得明确授权，严格遵守数据许可协议规定的使用范围、署名与再分发条件；隐私：对涉及个人信息的数据进行去标识化/匿名化处理，遵循最小必要原则收集和使用，并采取访问控制等合规保护措施。（2）两项危害：一是破坏实验的可复现性与结论可信度，使他人无法按报告复现结果；二是误导读者并可能构成学术不端，损害课程与个人诚信。本课程实验真实边界：算力为单机或有限GPU/CPU资源，数据规模为课程提供的小规模数据集或其子集，训练时间为分钟级到小时级，不应虚构为大规模集群、海量数据和长时间训练。",
+          "parts": {
+            "p1": {
+              "steps": "分别从数据许可与隐私两个角度给出可执行做法：许可方面核查来源、授权、协议与使用范围；隐私方面进行去标识化/匿名化、最小化收集、访问控制与合规使用。",
+              "answer": "数据许可：确认数据来源合法并取得明确授权，遵守许可协议的使用范围、署名和再分发条件。隐私：对个人信息去标识化/匿名化，最小必要收集使用，并实施访问控制等合规保护。"
+            },
+            "p2": {
+              "steps": "先说明虚构实验环境与指标的两项危害：破坏可复现性与结论可信度；误导他人并可能构成学术不端。再如实给出课程实验边界：有限算力（单机/有限GPU或CPU）、小规模数据（课程数据集或子集）、分钟级到小时级训练时间。",
+              "answer": "两项危害：破坏实验可复现性与结论可信度；误导读者并可能构成学术不端。真实边界：算力为单机或有限GPU/CPU资源，数据规模为课程提供的小规模数据集或子集，训练时间为分钟级到小时级。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
