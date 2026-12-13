@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:49+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "4947fe7c786e1022c559d69104d8e16de25237d4813674bbcb151e324f79ae0e",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n05-q1",
+          "derivation": "题目问“Agent 任务层面的健康度”，强调任务执行结果与行为安全，而非底层资源或进程状态。任务成功率直接反映任务完成情况；工具错误率反映 Agent 调用外部工具时的可靠性；越权拦截次数反映 Agent 行为是否越过权限边界，属于任务层面的安全健康指标。因此 B 最符合。A 是进程存活监控，属于基础设施/服务可用性；C 是磁盘资源监控，属于系统资源层面；D 是模型配置信息，不能反映健康度。",
+          "optionChecks": [
+            "A: 服务进程是否存活——只能说明服务是否运行，不能反映 Agent 任务完成质量与行为安全，不选。",
+            "B: 任务成功率、工具错误率与越权拦截次数等业务指标——直接覆盖任务完成、工具调用可靠性和权限安全，最能反映任务层面健康度，选。",
+            "C: 服务器磁盘剩余空间——属于系统资源指标，不是 Agent 任务层面健康度，不选。",
+            "D: 所用模型的名称——只是配置信息，不能反映健康度，不选。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "f49b968b05361318bf7ad22e8279c8971e3bc8e854a7081f2c2dbe3efa1d7328",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n04-q2",
+          "derivation": "逐项判断：A 强调先基于轨迹定位失败步骤，再区分模型、工具、提示或环境等根因，符合失败归因的基本流程，正确。B 将失败样例固化为回归用例，可防止同类问题复发，符合回归测试实践，正确。C 修复后重跑相关用例以确认无新退化，是回归验证的必要步骤，正确。D 偶发失败可能暴露竞态、超时、非确定性等真实问题，不能直接忽略，应多次运行确认，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，先看轨迹定位失败步骤并判断根因类别，是合理归因流程",
+            "B: 正确，失败样例固化为回归用例可防止同类问题再次出现",
+            "C: 正确，修复后重跑相关用例可确认没有引入新的退化",
+            "D: 错误，偶发失败不能忽略，应多次运行确认以排除非确定性或环境问题"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "9b1bce21e703e1ec032cde4b6041d11b1d8f592f098358f752b30b80ab5d8b0f",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n04-q3",
+          "derivation": "p1 要求给出基于轨迹的归因步骤：应选取失败任务的完整轨迹，按步骤检查输入、模型输出、工具调用参数与返回、提示约束及环境状态，定位首次偏离预期或报错的步骤，再判断根因属于模型推理、工具故障、提示缺陷还是环境异常。p2 要求说明如何固化为回归用例：保留失败任务的初始输入、上下文与关键环境配置，记录期望行为或判定标准，将轨迹中的关键步骤和最终结果作为断言，加入回归测试集，并在修复后重跑验证。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1) 收集失败任务的完整轨迹；2) 逐步核对模型输出、工具调用参数与返回、提示约束和环境状态；3) 定位首次偏离预期或报错的步骤；4) 根据该步骤判断根因属于模型、工具、提示还是环境问题。",
+              "answer": "选取失败任务的完整轨迹，逐步检查模型输出、工具调用与返回、提示约束及环境状态，定位首次偏离预期或报错的步骤，再判断根因属于模型、工具、提示还是环境问题。"
+            },
+            "p2": {
+              "steps": "1) 保存失败任务的初始输入、上下文和关键环境配置；2) 明确期望行为或判定标准；3) 将关键步骤与最终结果写成断言；4) 加入回归测试集，修复后重跑验证。",
+              "answer": "保留失败任务的初始输入、上下文与关键环境配置，记录期望行为或判定标准，把轨迹中的关键步骤和最终结果作为断言加入回归测试集，并在修复后重跑验证。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

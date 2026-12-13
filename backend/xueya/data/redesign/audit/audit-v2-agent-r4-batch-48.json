@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:09+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c09-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "2f568f1d1b804fd52c1e690b6bb631651d4e2f8d9edc0c0f8690241c1bd58301",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n05-q1",
+          "derivation": "长尾成本指少数异常或困难任务因反复调用、重试、超长上下文等导致成本显著放大。控制长尾成本的关键是设置硬性资源边界：为每次任务设置 token 与调用次数上限，并限制重试预算，可防止个别任务无限消耗资源。A 不设预算上限会使长尾任务成本失控；C 对所有任务使用最强模型会提高平均与长尾成本；D 关闭日志与监控虽可能减少少量开销，但会失去成本可观测性与异常发现能力，不利于控制长尾成本。因此 B 最有助于控制长尾成本。",
+          "optionChecks": [
+            "A: 不设置任何预算上限，保证任务总能完成——错误，缺少成本边界，长尾任务可能无限重试或超长消耗。",
+            "B: 为每次任务设置 token 与调用次数上限，并限制重试预算——正确，直接限制长尾任务的资源放大。",
+            "C: 对所有任务都使用最强的模型——错误，统一使用最强模型会抬高成本，且不能针对长尾异常。",
+            "D: 关闭日志与监控以减少开销——错误，牺牲可观测性，无法及时发现和治理长尾成本。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "472da50e0fe225088640c89156fbeea754da600e9d024428f1bc5b705cf06388",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n04-q2",
+          "derivation": "逐项分析人工审批设计原则。A：审批内容应让审批人能够判断是否放行，因此需要动作摘要、影响对象清单与判断依据，正确。B：审批记录用于审计与追责，应保留审批人、时间与执行结果，正确。C：审批被拒绝时，将拒绝原因回填给模型有助于模型调整计划，避免重复提交相同高风险动作，正确。D：审批单必须幂等，重复提交不应重复执行，否则可能造成重复退款等严重后果，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，审批内容应包含动作摘要、影响对象清单与判断依据，便于审批人判断。",
+            "B: 正确，审批记录应保留审批人、时间与执行结果，便于审计。",
+            "C: 正确，审批被拒绝时应把原因回填给模型以调整计划。",
+            "D: 错误，审批单需要幂等，重复提交不能重复执行。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "db5c914e425198b04b52322ae1e78752e869865f96a17eed9401764c9ee606ef",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n04-q3",
+          "derivation": "退款属于资金类高风险操作，需要结合金额、权限、异常程度、对象与证据完整性等判断是否转人工审批；审批链应完整记录可审计信息，包括审批人、时间、动作、对象、依据、结论、执行结果等。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "识别退款操作的风险来源：涉及资金变动、可能影响客户或商户权益、可能被滥用或误操作。必须转人工审批的情况包括：1）超过自动退款限额或大额退款；2）退款对象、金额、原因与原始订单/证据不一致或证据不足；3）高风险账户、异常频次、疑似欺诈或风控命中；4）涉及特殊商品/服务、争议订单、已部分退款或重复退款风险；5）模型置信度低、规则冲突或需要人工裁量的例外情况；6）法律法规或业务规则明确要求人工审批的退款。",
+              "answer": "超过限额或大额退款；证据不足、金额/对象/原因不一致；风控命中、异常频次或疑似欺诈；争议订单、特殊商品、重复退款风险；模型置信度低或规则冲突；法规或业务规则要求人工审批的退款。"
+            },
+            "p2": {
+              "steps": "审批链应保证可追溯、可审计、可复核。记录信息应覆盖审批前、审批中与执行后。",
+              "answer": "应记录：审批单号与幂等键；动作类型与动作摘要；影响对象清单（订单号、用户/商户、金额、币种等）；判断依据与证据（规则命中、模型建议、原始订单信息）；申请人/发起 Agent 与时间；审批人、审批时间、审批结论与意见；拒绝原因（如拒绝）；执行结果、执行时间与回执；关联日志/链路追踪 ID；版本与权限信息。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

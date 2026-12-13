@@ -1,0 +1,160 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:35+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c01-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "f5345550912715b7c4648c74176dde2d58c26ac3e6ce386e8b7f3b6efbec3b14",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c01-n03-q3",
+          "derivation": "题干讨论 Agent 场景选型与动作风险控制：先以风险最低的能力验证流程，再逐步开放写操作。与“写操作”相对、风险最低的通常是只读查询能力，因此应填“只读”或“只读查询”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "只读",
+            "只读查询"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c01-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "52ca45cb885b056b4acb6b34ab24ed3bd701318086d71b0fe785d1c77b952ea7",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n03-q1",
+          "derivation": "按动作风险划分：只读动作不改变系统状态；可逆写动作改变状态但可撤销/恢复；不可逆写动作造成难以或无法恢复的状态改变，通常应强制人工确认。逐项分析：A 检索文档为只读；B 保存草稿为可逆写（可随时修改）；C 删除生产数据库用户记录会永久丢失数据，属于不可逆写，应强制人工确认；D 读取本人资料为只读。因此选 C。",
+          "optionChecks": [
+            "A: 检索内部文档库中的制度说明——只读动作，不改变状态，不属于不可逆写",
+            "B: 保存一份可以随时修改的工单草稿——可逆写，可修改恢复，不属于不可逆写",
+            "C: 删除生产数据库中的用户记录——不可逆写，数据删除后难以恢复，应强制人工确认，正确",
+            "D: 读取当前登录用户自己的资料——只读动作，不改变状态，不属于不可逆写"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "c4c644637220f8c336a423806cfd8405111142a0bd5199801d1ed308ae2bd863",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n03-q2",
+          "derivation": "方案为“只读知识库检索 + 生成建议回复 + 人工确认后发送”。其中检索为只读，生成建议不改变外部状态，真正对外发送属于不可逆（或难以撤回）的写动作。将发送置于人工确认之后，可拦截错误或不当回复，降低误发风险。逐项分析：A 与“人工确认后发送”矛盾；B 正确描述该方案的风险控制优点；C 方案明确包含知识库检索，且跳过检索会降低依据性，不是优点；D 人工确认不能消除模型幻觉，只能降低其造成的外部影响。因此选 B。",
+          "optionChecks": [
+            "A: 整个流程完全不需要人工参与——与方案中“人工确认后发送”矛盾，不成立",
+            "B: 把不可逆的“对外发送”动作留在人工确认之后，降低误发风险——符合动作风险控制思想，成立",
+            "C: 可以完全跳过知识库检索，由模型直接回答——方案本身包含检索，且跳过检索并非优点，不成立",
+            "D: 模型从此不会再产生任何幻觉——人工确认不能消除幻觉，不成立"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:39+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "49c2a34896157618003fc007a7cc9f8f18222db0e383933da8cd22c73b50dc03",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n03-q1",
+          "derivation": "公开基准的价值在于提供可比较的评测参考，帮助了解模型或系统在特定任务上的能力边界；但基准任务与实际工程任务往往存在分布差异，且训练数据可能包含基准题目或其近似内容，导致数据污染和分数虚高。因此正确理解是：公开基准有助于了解能力边界，但要注意任务差异与数据污染风险。逐项检查：A 榜单分数只是参考，不能直接决定工程选型，还需考虑成本、延迟、数据合规、业务适配等，错误；B 表述准确，正确；C 基准题目可能因抓取、泄露或近似样本进入训练数据，不能断言永远不会出现，错误；D 成本与延迟是工程选型的重要约束，不能因分数高而忽略，错误。",
+          "optionChecks": [
+            "A: 错误。榜单分数不能直接决定工程选型，还需综合成本、延迟、业务需求等因素。",
+            "B: 正确。公开基准可帮助了解能力边界，但需注意任务差异与数据污染风险。",
+            "C: 错误。基准题目可能出现在训练数据中或存在近似污染，不能保证永远不出现。",
+            "D: 错误。成本和延迟是实际部署的重要指标，不能因基准分数高而忽略。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "4f8e55608663d194bc4afe56834997ea1b6d50be405e61bf3ecbc8331023671a",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c08-n02-q2",
+          "derivation": "题干列举一条完整轨迹应记录的内容：每步动作、参数摘要、观察状态、耗时，以及本次运行的某种原因。结合轨迹/日志的常见字段，除执行过程信息外，还应记录本次运行结束或终止的原因，以便复盘和审计。因此空格应填“终止”或“结束”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "终止",
+            "结束"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "80b00b7bd262103b2f74a73ee8a708a59e6c597be9a32668d6fedc4944442402",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n02-q3",
+          "derivation": "轨迹中统计重复动作次数，可以识别智能体是否陷入循环、反复执行相同动作而无进展。这直接反映循环设计质量与无进展轮次，并为减少无效调用、优化成本提供线索。A 与参数规模无关；C 说与成功率完全无关过于绝对，重复动作往往影响成功率；D 说只用于可视化报告错误，它主要用于诊断与优化。",
+          "optionChecks": [
+            "A: 错误。重复动作次数不说明模型参数规模。",
+            "B: 正确。重复动作次数反映循环设计质量与无进展轮次，是成本优化的重要线索。",
+            "C: 错误。重复动作与任务成功率并非完全无关，可能提示卡死或低效。",
+            "D: 错误。统计意义主要在诊断与优化，不仅用于可视化报告。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

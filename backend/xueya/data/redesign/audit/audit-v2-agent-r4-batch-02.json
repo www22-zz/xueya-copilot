@@ -1,0 +1,161 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:26+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c01-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "8490227c672c2ad36d4f56e51a19e6712163fbd7783b9f9721bce9283af7e3fb",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n02-q1",
+          "derivation": "工作流（workflow）通常指由开发者预先编排好的固定控制流：步骤、分支、调用顺序在运行前已确定，模型只是其中某些步骤的组件。自主 Agent 则由模型在运行时根据目标与环境反馈决定下一步动作（如选择工具、决定是否继续），执行路径具有动态性。逐项检查：A 正确描述了“路径预固定”与“运行时由模型选择动作”的核心区别；B 错误，工作流同样可以调用工具，工具调用不是 Agent 独有；C 错误，Agent 不要求每步都调用工具，工作流也可以包含模型调用；D 错误，区别在于控制流由谁决定，而非模型参数规模。",
+          "optionChecks": [
+            "A: 正确，工作流执行路径由开发者预先固定，Agent 的下一步动作由模型在运行时选择",
+            "B: 错误，工作流也能调用工具",
+            "C: 错误，Agent 不必每步调用工具，工作流也可使用模型",
+            "D: 错误，区别不是模型参数规模"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "e94691f70714629bab0d45e1684193248a59f6d5fbd88d853e8976fa23847e88",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "也可表述为“路由模式”“分类路由”“条件分支/分发”，核心含义为按类别分发到不同分支",
+        "result": {
+          "id": "ag-c01-n02-q2",
+          "derivation": "先对输入进行分类判断，再根据类别把请求路由到不同处理分支，这种在工作流中常见的控制模式称为“路由”（routing），也称分类分发/条件分支。",
+          "optionChecks": [],
+          "finalAnswer": "路由",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "也可表述为“路由模式”“分类路由”“条件分支/分发”，核心含义为按类别分发到不同分支"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:也可表述为“路由模式”“分类路由”“条件分支/分发”，核心含义为按类别分发到不同分支"
+      ]
+    },
+    {
+      "id": "ag-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "0e500e9906af662f894f0f3320226de5dff3ed0c1689340348f42bdf09ddea63",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n02-q3",
+          "derivation": "自主 Agent 的核心特征是能够在开放、不确定环境中自行规划、探索、调用工具并根据反馈调整策略；固定工作流适合步骤明确、输入输出稳定、可预先编排的任务。逐项分析：A 每天把固定文件夹里的 CSV 按固定字段导入数据库，步骤固定、字段固定，属于典型固定工作流；B 在陌生代码库中定位失败测试原因并尝试修复，需要探索代码结构、形成假设、运行测试、根据反馈迭代，路径不固定，最适合自主 Agent；C 按固定模板填周报并发送邮件，模板和流程固定，适合固定工作流；D 把固定 URL 网页翻译成中文，输入固定、处理流程明确，适合固定工作流或简单流水线。因此选 B。",
+          "optionChecks": [
+            "A: 固定文件夹、固定字段、固定导入流程，步骤可预先编排，不适合作为自主 Agent 的首选。",
+            "B: 陌生代码库和失败测试原因未知，需要自主探索、规划、执行与反馈迭代，最适合自主 Agent。",
+            "C: 固定模板填字段并发送邮件，流程确定，适合固定工作流。",
+            "D: 固定 URL 的翻译任务输入和处理方式明确，适合固定流水线，不需要自主决策。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:39+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "ddc7065e690ff49995c520d255336dcc302d5848a2432f4019928358c025ec29",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n04-q1",
+          "derivation": "反思要真正发挥作用，关键在于用可观察、可复核的外部证据（如程序校验失败、测试报错、运行日志等）来定位问题并驱动修正，而不是依赖模型自我感觉或自我宣布。选项A在没有失败证据时反复自我检查，容易陷入无依据的自我确认；选项C让模型给自己打分并宣布通过，缺乏独立验证，容易产生自我确认偏差；选项D无限循环直到模型说没问题，既无终止条件也无外部证据，成本不可控且不可靠。只有B以外部证据为依据，最能让反思落到实处。",
+          "optionChecks": [
+            "A: 不成立。没有失败证据时反复自我检查缺乏外部依据，容易空转或自我确认。",
+            "B: 成立。基于程序校验失败、测试报错等外部证据定位并修正，是有效反思的核心。",
+            "C: 不成立。模型自评并宣布通过不是独立验证，存在自我确认偏差。",
+            "D: 不成立。无限循环且以模型口头判断为终止条件，不可靠且成本失控。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "2a633e751295824c7c6cab5ac94c45d72c52a92df8a1dc642e9416b3e2a66756",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n04-q2",
+          "derivation": "逐项判断：A，反思轮次应设上限以控制成本与避免死循环，正确；B，引入独立评审可减少自我确认偏差，但评审者本身也可能出错，表述正确；C，同一错误反复出现说明当前修正策略无效，应终止并上报，正确；D，模型自评通过不等于验证通过，仍需外部证据或独立验证，错误。因此正确项为A、B、C。",
+          "optionChecks": [
+            "A: 正确。反思轮次应设上限，避免成本失控和无限循环。",
+            "B: 正确。独立评审可降低自我确认偏差，但评审本身也可能出错。",
+            "C: 正确。同一错误反复出现时应终止并上报，而不是继续循环。",
+            "D: 错误。模型自评通过不能视为验证通过，仍需外部证据或独立验证。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "a254ccc6419b1e669b39851d54ae516f2f30ef1f402f30991908f934d2d5136f",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n04-q3",
+          "derivation": "题目为简答题，核心是 Agent 在 JSON 连续两次校验失败后的反思与处理策略。证据驱动的反思要求反思内容必须基于可核验的失败证据（校验器返回的错误位置、错误类型、期望格式、实际片段），而不是泛泛地说“再仔细一点”。组织方式应包含：收集证据、定位原因、形成可执行修正计划、修正后重新校验。两次失败后不能无限重试，应升级处理：停止盲目重试，保留失败样本与错误日志，检查是否属于系统性模板/提示/工具问题，必要时回退到更保守的生成策略（如先输出最小合法 JSON 再逐步填充）、请求人工介入或切换模型/工具，并记录失败案例用于改进。",
+          "optionChecks": [],
+          "finalAnswer": "p1：反思应基于校验器返回的具体证据组织：记录每次失败的原始输出、校验错误信息（错误路径、期望类型/格式、实际值）、失败发生环节；据此归纳失败模式（如缺引号、尾逗号、字段类型错误、必填字段缺失），形成针对性的修正清单，并在修正后重新校验以验证反思是否有效。p2：两次失败后应停止简单重复重试，升级处理：保留两次失败证据与日志，判断是偶发错误还是系统性模板/提示/工具缺陷；采用更保守的生成与修复策略（如先构造最小合法 JSON、按 schema 逐字段填充、使用 JSON 修复器或结构化输出约束），必要时回退、切换模型/工具或请求人工介入，并记录案例防止再次发生。",
+          "parts": {
+            "p1": {
+              "steps": "1. 明确反思必须由证据驱动，而非主观猜测。2. 收集校验器输出：错误位置、错误类型、期望格式、实际片段、原始 JSON。3. 对证据分类归纳失败模式。4. 将反思转化为可执行的修正计划。5. 修正后重新校验，用结果验证反思有效性。",
+              "answer": "基于校验器返回的具体错误证据（错误路径、期望类型/格式、实际值、原始输出）组织反思：记录证据→归纳失败模式→形成针对性修正清单→修正后重新校验验证。"
+            },
+            "p2": {
+              "steps": "1. 两次失败说明简单重试收益低，应停止盲目重试。2. 保留失败样本和错误日志。3. 判断偶发错误还是系统性缺陷（提示模板、schema 约束、工具调用、模型能力）。4. 采用更保守策略：最小合法 JSON 起步、逐字段填充、结构化输出约束、JSON 修复器。5. 必要时回退、切换模型/工具或人工介入，并记录案例改进。",
+              "answer": "停止盲目重试，保留两次失败证据与日志，分析是否为系统性缺陷；改用更保守的结构化生成/修复策略，必要时回退、切换工具或请求人工介入，并记录失败案例。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

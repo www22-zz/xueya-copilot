@@ -1,0 +1,170 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:01:25+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c09-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "25f029d4f517e1d03738bb21c86e9a1b41afec378c1be4a95aaeb3c4f4ad6a61",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n05-q4",
+          "derivation": "逐项分析 Agent 部署与成本控制原则：A 项，为每次任务设置 token 与模型调用次数上限，可防止单次任务失控消耗，属于常见成本控制措施，正确；B 项，失败重试设置总预算，可避免重试风暴或单点故障导致成本放大，正确；C 项，按任务复杂度分级路由，简单任务使用小模型，可降低平均成本并保持效果，正确；D 项，任务失败后无限重试直到成功，会导致成本不可控且可能永远无法成功，违背成本控制原则，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，设置 token 与调用次数上限是防止单任务成本失控的基本措施。",
+            "B: 正确，重试需有总预算，避免故障放大成本。",
+            "C: 正确，按复杂度分级路由并用小模型处理简单任务可有效控制成本。",
+            "D: 错误，无限重试会导致成本不可控，应设置重试上限与预算。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "13384496a3992bb07a0a977dabdc3e2a02b1b19f6bcf1b99918749850874506a",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n05-q4",
+          "derivation": "逐项分析：A 项，任务成功率、工具错误率、越权拦截次数分别反映效果、工具可靠性与安全控制，属于线上监控应覆盖的业务指标，正确。B 项，日志入库前对邮箱、手机号等个人信息脱敏是隐私保护的基本要求，正确。C 项，模型调用与外部工具调用成本来源不同，分开归集才能定位成本来源并优化，正确。D 项，进程存活只说明服务未崩溃，不能说明任务成功、延迟、错误率、安全拦截等运行状态正常，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，任务成功率、工具错误率、越权拦截次数是有效的业务与安全监控指标",
+            "B: 正确，个人信息应在日志入库前脱敏以降低泄露风险",
+            "C: 正确，按模型调用与外部工具调用分开归集成本便于定位来源",
+            "D: 错误，进程存活不等于 Agent 运行正常，还需监控成功率、错误率、延迟、安全等"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "cbd7ee9db449c659716b42d9ff5cb505a5d1996f36093714de1791596f1cc058",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n02-q4",
+          "derivation": "p1：仅设置超时的子进程只是给执行过程加时间上限，超时后终止，防止无限运行；但子进程仍与宿主共享文件系统、网络、用户权限、环境变量等资源，恶意或错误代码仍可读写文件、访问网络、消耗资源或提权。隔离执行环境则通过沙箱、容器、虚拟机、权限降级、资源配额、网络隔离等机制，限制代码可访问的资源与可产生的影响，即使代码恶意也把破坏范围限制在隔离边界内。p2：隔离环境应限制的四个维度可从资源、文件系统、网络、权限/系统调用等角度给出，例如 CPU/内存/磁盘/进程数配额、文件系统读写范围、网络访问、用户权限与系统调用。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 超时子进程只控制运行时长，超时即终止，解决死循环或长时间占用问题。2. 它不改变子进程对宿主文件系统、网络、用户权限、环境变量等资源的可见性，无法阻止恶意代码读写文件、外联网络或提权。3. 隔离执行环境在超时之外，还通过沙箱/容器/虚拟机、权限最小化、资源配额、网络与文件系统隔离等建立安全边界。4. 因此前者是时间控制措施，后者是资源与影响范围控制措施，二者不能互相替代。",
+              "answer": "仅设置超时的子进程只限制执行时间，超时终止，但子进程仍共享宿主的文件系统、网络、权限等资源，无法阻止恶意代码造成破坏；隔离执行环境通过沙箱/容器/虚拟机、权限最小化、资源配额、网络与文件系统隔离等建立安全边界，把代码可访问的资源和可造成的影响限制在隔离范围内。"
+            },
+            "p2": {
+              "steps": "从执行环境需要约束的资源和能力出发，列出四类限制：计算与存储资源、文件系统、网络、权限与系统调用。",
+              "answer": "（1）CPU、内存、磁盘、进程数等资源配额；（2）文件系统访问范围（只读/临时目录/禁止访问宿主敏感文件）；（3）网络访问（默认禁止或白名单）；（4）用户权限与系统调用限制（非 root、最小权限、seccomp 等）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

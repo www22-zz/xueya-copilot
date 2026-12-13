@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:36+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c05-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "7e5c68003370e8f5cb2ec92accb55be22100ea8a713d689a885cc72506d23dac",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n01-q3",
+          "derivation": "题目要求判断“用户偏好用中文回答”这一信息的记忆类别，并说明跨会话使用及偏好变更处理。该信息描述的是用户长期稳定的交互偏好，不依赖当前会话上下文，也不是某次任务的临时状态，因此属于长期记忆中的用户偏好/用户画像类记忆（可归入语义记忆或用户档案）。下次会话应先检索并加载该偏好，在生成回答时默认使用中文；若用户明确表示偏好变更，则更新用户档案中的该字段，并以最新偏好为准，同时避免继续使用旧偏好。",
+          "optionChecks": [],
+          "finalAnswer": "p1：应写入长期记忆中的用户偏好/用户画像类记忆（语义记忆）。理由：它描述用户稳定、跨会话的交互偏好，不是当前会话的临时上下文，也不是一次性任务状态。p2：下次会话开始时检索并加载该偏好，默认用中文回答；若用户提出变更，则更新用户档案中的语言偏好字段，以最新偏好为准并停止使用旧偏好。",
+          "parts": {
+            "p1": {
+              "steps": "识别信息性质：用户偏好用中文回答，属于稳定、跨会话的用户特征；排除短期会话记忆和临时任务记忆；归入长期记忆中的用户偏好/用户画像（语义记忆）。",
+              "answer": "写入长期记忆中的用户偏好/用户画像类记忆（语义记忆）。理由：该信息是用户稳定、跨会话的交互偏好，不依赖当前会话上下文，也不是一次性任务状态。"
+            },
+            "p2": {
+              "steps": "下次会话先检索用户档案并加载语言偏好；生成回答时默认使用中文；若用户明确表示偏好变更，则更新档案中的语言偏好字段，以最新偏好为准，并避免继续使用旧偏好。",
+              "answer": "下次会话开始时检索并加载该偏好，默认用中文回答；若用户提出变更，则更新用户档案中的语言偏好字段，以最新偏好为准并停止使用旧偏好。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "85fa0cb2ff0284972f52ad8639984b3aea8293bebe22d6e914b12174b7eebd94",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n01-q1",
+          "derivation": "长期记忆指跨会话持久化、保存在外部存储中并可被后续检索复用的信息；短期上下文指当前会话或当前轮次内、受上下文窗口约束的信息。逐项看：A 是当前对话中的一句话，属于短期上下文；B 明确为跨会话保存在外部存储中的用户偏好，属于长期记忆；C 是系统提示中的固定角色设定，属于当前推理上下文配置，不是跨会话记忆；D 是本轮工具调用结果，属于当前轮次上下文。因此选 B。",
+          "optionChecks": [
+            "A: 当前对话中用户刚才说的一句话，属于短期上下文，不是长期记忆",
+            "B: 跨会话保存在外部存储中的用户偏好，符合长期记忆定义",
+            "C: 系统提示中固定的角色设定，属于上下文配置，不是长期记忆",
+            "D: 本轮工具调用返回的结果，属于当前轮次上下文，不是长期记忆"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "71531c5c56dd1c2a77666d4ecab01ad4247770c052fd95e506248b3440f167f2",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n01-q2",
+          "derivation": "逐项判断：A 正确，短期记忆通常位于上下文窗口内，受窗口长度限制，会话结束后一般不再保留；B 正确，长期记忆需要写入策略，应筛选值得长期保存的信息，避免噪声和隐私风险；C 正确，检索到的记忆带来源与时间戳有助于判断可信度和时效性；D 错误，把所有历史都写入长期记忆会引入冗余、冲突和噪声，反而可能降低检索精度与效果，不能保证提升。因此正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确，短期记忆受上下文窗口限制，会话结束后通常不再保留",
+            "B: 正确，长期记忆需要写入策略，不是所有对话都值得保存",
+            "C: 正确，检索到的记忆应带来源与时间戳，便于判断时效",
+            "D: 错误，把所有历史都写入长期记忆会引入冗余与噪声，不一定提升检索效果"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

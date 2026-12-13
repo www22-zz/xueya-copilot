@@ -1,0 +1,157 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:35+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c04-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "aeca7fb2af1e023e709f16dc3b41ac44ee690dd1e54a3b1d04324e66c9f445d1",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n05-q3",
+          "derivation": "树搜索的核心在于把问题求解过程建模为对状态空间的搜索，需要明确的状态表示、动作/转移、评价函数（或启发式）、搜索策略与回溯机制等。仅仅“同一个任务多试几次”只是重复采样或多次尝试，没有显式构造搜索树，也没有状态表示与评价函数等搜索要素，因此缺少的关键要素是状态表示与评价函数等搜索要素。",
+          "optionChecks": [
+            "A: 更大的模型参数与是否构成树搜索无关，重复尝试不因参数更大而成为树搜索，不成立。",
+            "B: 状态表示与评价函数等搜索要素正是树搜索的关键组成，缺少它们就不能称为树搜索，成立。",
+            "C: 更漂亮的用户界面属于交互展示，与搜索算法本质无关，不成立。",
+            "D: 更多的日志字段属于工程记录，与搜索算法本质无关，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "bd09d7011e59c8a9ca707b6bc4da58b3df5e865ef52ced41c16ce28fb72e589f",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n05-q1",
+          "derivation": "搜索式规划（如最佳优先搜索）依赖启发式评价函数在候选状态/方案间排序并反复扩展，因此其优势场景是：存在多条候选方案，且能够以较低成本进行试错、重试与评估，从而通过搜索找到较优或可行方案。若只有一条合理路径且失败代价极高，搜索的试错优势无法发挥且风险大；若不需要评价标准，最佳优先搜索无法排序扩展；完全确定性的四则运算不需要搜索规划。",
+          "optionChecks": [
+            "A: 不成立。只有一条合理路径且失败代价极高时，搜索式试错价值低，风险高。",
+            "B: 成立。多条候选方案且可低成本重试与评估，正是最佳优先搜索等搜索式规划发挥价值的场景。",
+            "C: 不成立。搜索式规划通常需要评价标准（启发式函数）来指导扩展。",
+            "D: 不成立。完全确定性的四则运算是直接计算问题，不需要搜索式规划。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "4cfd0d1d958c1528dcaa70792f01fb69403766f0f14143a7f89a48de9a9cea13",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n05-q2",
+          "derivation": "在树搜索/启发式搜索规划中，用于估计某状态到目标距离（或代价）的函数称为启发式函数（heuristic function），常记为 h(n)。",
+          "optionChecks": [],
+          "finalAnswer": "启发式",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

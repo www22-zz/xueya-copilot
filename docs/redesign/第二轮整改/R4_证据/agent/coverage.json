@@ -1,0 +1,428 @@
+{
+  "content": {
+    "nodes": 48,
+    "avgL1": 165.5,
+    "avgL2": 441.1,
+    "minL2": 402,
+    "belowL2Target": {
+      "ag-c02-n02": 414,
+      "ag-c02-n03": 404,
+      "ag-c02-n05": 418,
+      "ag-c04-n03": 407,
+      "ag-c04-n04": 403,
+      "ag-c05-n01": 413,
+      "ag-c05-n04": 402,
+      "ag-c05-n05": 411,
+      "ag-c06-n01": 418,
+      "ag-c06-n06": 403,
+      "ag-c07-n04": 408,
+      "ag-c07-n05": 416,
+      "ag-c08-n02": 413,
+      "ag-c08-n04": 403,
+      "ag-c09-n06": 404
+    }
+  },
+  "questions": {
+    "chapters": 9,
+    "nodes": 48,
+    "questions": 146,
+    "approved": 146,
+    "quarantined": 33,
+    "byType": {
+      "single": 78,
+      "multiple": 36,
+      "short": 27,
+      "fill": 5
+    },
+    "minPerNode": 3,
+    "maxPerNode": 4,
+    "nodesCovered": 48,
+    "stage": "final"
+  },
+  "precheck": {
+    "loadedModules": [
+      "scripts.r4.agent_q_01_02",
+      "scripts.r4.agent_q_03",
+      "scripts.r4.agent_q_04_05",
+      "scripts.r4.agent_q_06_07",
+      "scripts.r4.agent_q_08_09",
+      "scripts.r4.agent_q_supplement",
+      "scripts.r4.agent_q_supplement2"
+    ],
+    "questions": 179,
+    "planned": 150,
+    "supplements": 29,
+    "baseBatches": 50,
+    "supplementBatches": 10,
+    "missingSlots": 0,
+    "errors": 0,
+    "typeCounts": {
+      "single": 78,
+      "multiple": 37,
+      "short": 32,
+      "fill": 32
+    },
+    "nodesCovered": 48,
+    "nodesBelow3": {}
+  },
+  "database": {
+    "gate": "qa-v2.0",
+    "course": {
+      "id": "course-ai-agent",
+      "kind": "platform_course",
+      "visibility": "public",
+      "status": "published",
+      "name": "AI Agent"
+    },
+    "chapterCount": 9,
+    "chapters": [
+      {
+        "id": "ag-c01",
+        "title": "AI Agent 概论"
+      },
+      {
+        "id": "ag-c02",
+        "title": "大模型基础"
+      },
+      {
+        "id": "ag-c03",
+        "title": "工具调用"
+      },
+      {
+        "id": "ag-c04",
+        "title": "推理与规划"
+      },
+      {
+        "id": "ag-c05",
+        "title": "记忆与上下文管理"
+      },
+      {
+        "id": "ag-c06",
+        "title": "Agent 架构与工作流"
+      },
+      {
+        "id": "ag-c07",
+        "title": "协议与生态"
+      },
+      {
+        "id": "ag-c08",
+        "title": "评估与可观测性"
+      },
+      {
+        "id": "ag-c09",
+        "title": "安全、伦理与部署"
+      }
+    ],
+    "leafCount": 48,
+    "emptyContentNodes": [],
+    "publishedByNode": {
+      "ag-c01-n01": 3,
+      "ag-c01-n02": 3,
+      "ag-c01-n03": 3,
+      "ag-c01-n04": 4,
+      "ag-c01-n05": 3,
+      "ag-c02-n01": 3,
+      "ag-c02-n02": 3,
+      "ag-c02-n03": 3,
+      "ag-c02-n04": 3,
+      "ag-c02-n05": 3,
+      "ag-c03-n01": 3,
+      "ag-c03-n02": 3,
+      "ag-c03-n03": 3,
+      "ag-c03-n04": 3,
+      "ag-c03-n05": 3,
+      "ag-c03-n06": 3,
+      "ag-c04-n01": 3,
+      "ag-c04-n02": 3,
+      "ag-c04-n03": 3,
+      "ag-c04-n04": 3,
+      "ag-c04-n05": 3,
+      "ag-c05-n01": 3,
+      "ag-c05-n02": 3,
+      "ag-c05-n03": 3,
+      "ag-c05-n04": 3,
+      "ag-c05-n05": 3,
+      "ag-c06-n01": 3,
+      "ag-c06-n02": 3,
+      "ag-c06-n03": 3,
+      "ag-c06-n04": 3,
+      "ag-c06-n05": 3,
+      "ag-c06-n06": 3,
+      "ag-c07-n01": 4,
+      "ag-c07-n02": 3,
+      "ag-c07-n03": 3,
+      "ag-c07-n04": 3,
+      "ag-c07-n05": 3,
+      "ag-c08-n01": 3,
+      "ag-c08-n02": 3,
+      "ag-c08-n03": 3,
+      "ag-c08-n04": 3,
+      "ag-c08-n05": 3,
+      "ag-c09-n01": 3,
+      "ag-c09-n02": 3,
+      "ag-c09-n03": 3,
+      "ag-c09-n04": 3,
+      "ag-c09-n05": 3,
+      "ag-c09-n06": 3
+    },
+    "typesByNode": {
+      "ag-c01-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c01-n02": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c01-n03": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c01-n04": {
+        "single": 1,
+        "multiple": 2,
+        "short": 1
+      },
+      "ag-c01-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c02-n01": {
+        "single": 1,
+        "short": 1,
+        "multiple": 1
+      },
+      "ag-c02-n02": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c02-n03": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c02-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c02-n05": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c03-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c03-n02": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c03-n03": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c03-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c03-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c03-n06": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c04-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c04-n02": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c04-n03": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c04-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c04-n05": {
+        "single": 2,
+        "fill": 1
+      },
+      "ag-c05-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c05-n02": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c05-n03": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c05-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c05-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c06-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c06-n02": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c06-n03": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c06-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c06-n05": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c06-n06": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c07-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1,
+        "fill": 1
+      },
+      "ag-c07-n02": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c07-n03": {
+        "single": 2,
+        "fill": 1
+      },
+      "ag-c07-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c07-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c08-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c08-n02": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c08-n03": {
+        "single": 2,
+        "fill": 1
+      },
+      "ag-c08-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c08-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c09-n01": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c09-n02": {
+        "single": 2,
+        "short": 1
+      },
+      "ag-c09-n03": {
+        "single": 2,
+        "fill": 1
+      },
+      "ag-c09-n04": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      },
+      "ag-c09-n05": {
+        "single": 2,
+        "multiple": 1
+      },
+      "ag-c09-n06": {
+        "single": 2,
+        "multiple": 1
+      }
+    },
+    "gaps": {},
+    "singleTypeNodes": {},
+    "courseQuestionAuditRows": 146,
+    "publishedForCourse": 146,
+    "fileApproved": 146,
+    "publishedMissingFromFile": [],
+    "fileApprovedNotPublished": [],
+    "publishedTotals": {
+      "courses": 5,
+      "questions": 1333,
+      "questionVersions": 2891,
+      "published": 1152,
+      "quarantined": 181,
+      "attempts": 331,
+      "knowledgeNodes": 303,
+      "audits": 1378
+    },
+    "publishedDelta": {
+      "baseline": 1006,
+      "expected": 1152,
+      "actual": 1152,
+      "newlyPublished": 146
+    },
+    "otherCoursesUnchanged": true,
+    "attemptsUnchanged": true,
+    "ok": true
+  },
+  "baseline": {
+    "gate": "qa-v2.0",
+    "courses": 4,
+    "questions": 1187,
+    "questionVersions": 2599,
+    "published": 1006,
+    "quarantined": 181,
+    "attempts": 331,
+    "knowledgeNodes": 246,
+    "audits": 1232,
+    "publishedByCourse": {
+      "None": 801,
+      "course-computer-network": 205
+    },
+    "source": ".tmp\\delivery\\db\\workspace.sqlite",
+    "target": ".tmp\\r4-agent\\db\\workspace.sqlite",
+    "sha256": "bcb1146298d2f03df1aa0e30e98cf869348991b5105facd9af0a4cdced57a245",
+    "copiedAt": "2026-12-13T18:05:03+0800"
+  },
+  "verifyOk": true
+}

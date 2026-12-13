@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:44+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "4f1e3e3f02d41d8a1340d4d91ca3c0bb1c08702c0ea6683c83292e92475b97fd",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n02-q3",
+          "derivation": "RAG 的核心是“先检索、后生成”，生成应尽量以检索到的依据为基础。检索结果为空时，若让模型凭记忆补全，容易产生无依据内容甚至幻觉；随机返回无关片段会误导用户；静默失败则缺乏可用反馈。较合适的处理是明确告知未找到依据，并建议用户补充信息或扩大检索范围，既保持诚实又给出可操作的下一步。",
+          "optionChecks": [
+            "A: 让模型凭记忆补全答案——不成立，脱离检索依据，易产生幻觉。",
+            "B: 明确告知未找到依据，并建议用户补充信息或扩大检索范围——成立，符合 RAG 以证据为基础并保持透明交互的原则。",
+            "C: 随机返回一条无关片段以显得有内容——不成立，会误导用户并降低可信度。",
+            "D: 直接静默失败，不返回任何信息——不成立，缺乏反馈，用户体验和可恢复性差。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "6de4db85dedcc43b653fd11163be3bf998a2cc0a814173ee30ae06e06c61ff34",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n02-q1",
+          "derivation": "RAG（Retrieval-Augmented Generation，检索增强生成）的核心思想是：在生成回答前，先从外部知识库/文档中检索与用户问题相关的资料，然后将检索到的资料与原始问题一起作为上下文输入给生成模型，由模型基于这些资料生成回答。因此基本流程是“先检索相关资料，再把资料与问题一起交给模型生成回答”。逐项检查：A 描述的是先微调再凭记忆回答，属于参数化知识/微调路线，不是 RAG；B 准确描述了检索增强生成流程；C 完全不检索、只依赖模型参数知识，与 RAG 定义相反；D 先缓存答案再检索问题，顺序和目的均不符合 RAG。",
+          "optionChecks": [
+            "A: 错误。先微调模型、凭记忆回答不涉及检索增强流程。",
+            "B: 正确。先检索相关资料，再将资料与问题一起交给模型生成回答，符合 RAG 基本流程。",
+            "C: 错误。完全不检索只依赖参数知识，正是 RAG 要补充/缓解的情形，不是 RAG。",
+            "D: 错误。先缓存答案再检索问题不是 RAG 流程，且逻辑顺序不当。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "b2f800321dd8e67103b41b8e705155a4d0a4b6982a06c67972ad11e2786371ea",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "填空答案可接受“引用”“来源”“出处”等近义表述，题干未限定唯一措辞。",
+        "result": {
+          "id": "ag-c05-n02-q2",
+          "derivation": "RAG 中检索到的片段需要标注来源与位置（如文档名、URL、页码、段落编号等），目的是让最终回答能够回溯到原始资料，即提供可追溯的“引用/出处/来源信息”。题干“给出可追溯的____”最自然的填空是“引用”或“来源/出处”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "引用",
+            "来源",
+            "出处"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "填空答案可接受“引用”“来源”“出处”等近义表述，题干未限定唯一措辞。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:填空答案可接受“引用”“来源”“出处”等近义表述，题干未限定唯一措辞。"
+      ]
+    }
+  ]
+}

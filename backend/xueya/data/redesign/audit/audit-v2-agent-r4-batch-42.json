@@ -1,0 +1,157 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:44+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "358530d6e4671f4276b4c39138bb120cfc8ae7888347daa87b3920a7add26f15",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n04-q1",
+          "derivation": "题目描述失败表现为“工具连续两次返回 404”。404 通常表示请求的目标资源不存在，属于外部环境或数据状态问题，而非模型生成能力、输出格式约束或上下文截断问题。因此最可能归因为环境或数据类问题。",
+          "optionChecks": [
+            "A: 模型能力不足，无法生成正确参数——若参数错误可能返回 400/422 等，但连续 404 更直接指向资源不存在，不是最可能归因。",
+            "B: 环境或数据类问题，即目标资源不存在——与 404 语义直接吻合，成立。",
+            "C: 提示中的输出格式约束缺失——格式约束缺失不会导致工具返回 404。",
+            "D: 上下文窗口溢出导致的截断——截断可能造成调用异常，但不会稳定表现为连续两次 404。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "969c1c935a300cdc0db2d3c8e3f4888833cf2da4a8602660d376dac885638662",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n03-q2",
+          "derivation": "自建小规模评测集的核心在于可判定、可复现、可维护：必须有明确的验收标准（否则无法客观评分），输入固定以保证重复运行结果可比，并能随业务变化更新以保持相关性。逐项检查：A 只追求题量而无判定标准，无法形成有效评测；B 同时满足明确验收标准、输入固定可复现、可随业务更新，符合关键要求；C 仅用模型自评缺乏客观性且易偏差；D 只收录成功案例会产生选择偏差，无法评估失败情形。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。题目数量不是关键，缺少明确判定标准会使评测不可复核。",
+            "B: 正确。明确验收标准、输入固定可复现、可随业务更新，是自建小规模评测集的关键要求。",
+            "C: 错误。模型自评分数不能作为唯一判定依据，缺乏独立性与稳定性。",
+            "D: 错误。只收录成功案例会引入选择偏差，不能全面评估模型能力。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "8eab4fcb2c0f3d6a119a50bf02e97c76bbac0b795d377c8dfce0e320b8487c5c",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n03-q3",
+          "derivation": "公开基准题目若已出现在模型训练数据中，模型可能通过记忆而非泛化取得高分，造成分数虚高。这种训练数据覆盖评测题目的风险通常称为数据污染（data contamination），也称数据泄漏/基准污染。填空应填“污染”。",
+          "optionChecks": [],
+          "finalAnswer": "污染",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

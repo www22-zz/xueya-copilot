@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:06+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c09-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "57be2cbf683a548ee8ec93888ae82e6d705427df2a11dd751f3f8ae9e2401fb5",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n06-q1",
+          "derivation": "题目强调“用本地 mock 工具搭建最小 Agent 循环”的综合实践，其核心边界是实践环境应可控、可复现且不产生真实外部副作用。逐项分析：A 接入真实支付接口会访问真实付费服务并可能产生资金风险，超出本地 mock 实践边界；B 仅使用本地 mock 工具与自造数据，不访问生产系统或真实付费服务，符合最小实践与安全隔离要求；C 部署到线上环境并非完成最小 Agent 循环的必要条件，反而扩大风险与依赖；D 编造线上压测结果属于伪造评估依据，明显错误。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。接入真实支付接口会访问真实付费服务，可能产生真实交易与安全风险，不符合本地 mock 最小实践边界。",
+            "B: 正确。只使用本地 mock 工具与自造数据，不访问生产系统或真实付费服务，环境隔离且可复现。",
+            "C: 错误。最小 Agent 循环可在本地完成，部署线上不是必要条件。",
+            "D: 错误。编造压测结果违反评估真实性，不能作为依据。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "12fd50aaa386c83c50c273ea4b0bb24617a25a7b7d41f82101d84790e1645423",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题干已给出“分级____”，最贴切填“路由”；若课程教材采用“分级调度/分级调用”等表述，也可视为同义，但核心术语是路由。",
+        "result": {
+          "id": "ag-c09-n05-q2",
+          "derivation": "题干描述的是根据任务复杂度与价值，将请求路由到不同能力/成本的模型：低频简单任务用小模型，高价值复杂任务用强模型。这种按任务分配模型的策略在工程上通常称为“分级路由”或“模型分级路由”（也常表述为“分级调用/分级调度”）。空格处应填“路由”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "路由",
+            "模型路由",
+            "分级路由"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题干已给出“分级____”，最贴切填“路由”；若课程教材采用“分级调度/分级调用”等表述，也可视为同义，但核心术语是路由。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干已给出“分级____”，最贴切填“路由”；若课程教材采用“分级调度/分级调用”等表述，也可视为同义，但核心术语是路由。"
+      ]
+    },
+    {
+      "id": "ag-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "d0e927f3e2d2d8e8aabeb250de82de823f30da489cfb546609885a2233b50f99",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n05-q3",
+          "derivation": "Agent 部署形态涉及模型放在哪里、如何调用、数据是否出域、并发与成本、监控与故障处理等。最优先应考虑的是约束性因素：数据敏感度决定能否使用外部 API 或必须私有化部署；调用规模决定成本与容量设计；团队运维能力决定能否自建推理服务或采用托管服务。A 项“团队是否喜欢新技术”是偏好而非部署约束；C 项界面美观与部署形态选择无直接关系；D 项模型参数规模只是模型选择的一个维度，不能替代数据合规、规模和运维能力等部署决策因素。因此 B 最全面、最优先。",
+          "optionChecks": [
+            "A: 不成立。团队喜好不是部署形态的首要决定因素，不能覆盖合规、成本与运维约束。",
+            "B: 成立。数据敏感度、调用规模与团队运维能力直接决定部署形态（公有云 API、私有化、混合等）的可行性与成本。",
+            "C: 不成立。界面美观程度属于产品体验，不是 Agent 部署形态选择的核心因素。",
+            "D: 不成立。参数规模影响模型能力与资源需求，但部署形态还取决于数据、规模和运维等更优先约束。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:05+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c03-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "d1c7cd864c46a232ef15f0b3270f0cba33f788f331a6e3562208596ba02ce74b",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n03-q1",
+          "derivation": "题目问的是“当多个工具功能重叠时，哪种做法最能减少模型误选”。模型误选主要源于候选工具边界不清、描述不足，导致模型只能凭名称或猜测选择。逐项分析：A 保留全部工具并靠模型猜测，会放大重叠与歧义，误选概率更高；B 合并重叠工具可减少候选数量，并在描述中明确适用与不适用场景，能直接消除边界歧义，使模型按条件选择，最能减少误选；C 为每个工具注册别名只会增加候选与混淆，不会减少误选；D 删除描述只保留名称会丢失选择依据，反而增加误选。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 保留全部工具并靠模型猜测，重叠未消除且缺少选择依据，不能减少误选。",
+            "B: 合并重叠工具减少候选，明确适用与不适用场景消除边界歧义，最能减少误选。",
+            "C: 增加别名会扩大候选集合、加剧混淆，不能减少误选。",
+            "D: 删除工具描述使模型失去判断依据，会增加误选。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "9a6211378921b3afeac3a2049f70f8f506524033f77a528c3996e0053072e2ae",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c03-n02-q2",
+          "derivation": "工具执行结果回填给模型时，需要让模型能区分调用是否成功以及返回的数据内容，因此通常组织为包含状态码与数据字段的结构化形式（如 JSON 对象），而不是裸文本。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "结构化",
+            "JSON",
+            "JSON 对象",
+            "结构化数据"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c03-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "b1757e5565326538fe3d7ccf4f0ba50c85039141c017492168526e887da27a02",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n02-q3",
+          "derivation": "模型连续两次只输出自然语言而未调用工具且任务未完成，说明其未按工具调用协议执行。合理做法是先提示一次，要求其调用工具或明确说明无法完成；若仍无调用，则终止并报告原因，避免无限循环或伪造数据。A 无限等待会卡死；C 伪造工具结果会污染上下文、违背真实性；D 重复发送十次无意义且可能放大错误。",
+          "optionChecks": [
+            "A: 无限等待模型自行结束会导致流程无法收敛，错误。",
+            "B: 提示一次要求调用工具或说明无法完成，仍无调用则终止并报告原因，符合稳健的代理循环控制，正确。",
+            "C: 由宿主伪造工具结果回填会引入虚假信息，错误。",
+            "D: 原样重复发送十次不能解决未调用工具的问题，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

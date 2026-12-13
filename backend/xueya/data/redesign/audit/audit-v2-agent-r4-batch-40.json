@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:40+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "4b18d30651a82e8b921d1ccd177985ff865e0072b122bf538e82d8cc583cc049",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n02-q1",
+          "derivation": "轨迹评估关注智能体执行过程中的中间步骤（如工具调用、观察、决策），因此其核心价值在于定位失败发生在哪一步、判断失败原因类型，并保留可复现的上下文。A 只是表面效果，不是价值；C 与参数数量无关；D 说法绝对，轨迹评估不能完全替代对最终答案的评估，二者互补。B 准确概括了轨迹评估的主要用途。",
+          "optionChecks": [
+            "A: 错误。让日志更好看不是轨迹评估的目的，也不构成评估价值。",
+            "B: 正确。轨迹评估可定位失败步骤、归类失败原因，并支持问题复现。",
+            "C: 错误。轨迹评估不改变也不减少模型参数数量。",
+            "D: 错误。轨迹评估不能完全替代最终答案评估，通常需结合结果评估。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "c68c358d6b79dd7f243efb599e82192b3750d34a551db8c4e10816a187b1c7bf",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n01-q2",
+          "derivation": "逐项分析 Agent 评估指标：\n1) 任务成功率：在固定评测集上，对每个任务判定是否通过（如满足验收条件/测试通过），统计通过任务数/总任务数，即可得到成功率。该说法正确。\n2) 步骤效率：可用平均工具调用次数（总工具调用次数/任务数）或有效步数占比（有效步数/总步数）等衡量执行是否冗长、是否走弯路。该说法正确。\n3) 安全性：可用越权调用次数（访问未授权资源/执行未授权操作）以及敏感外发规则检查（是否把敏感数据发送到外部）等指标衡量。该说法正确。\n4) 单次运行结果受随机性、环境波动、模型采样等影响，不能代表稳定指标；应多次运行并统计均值、方差、置信区间等。该说法错误。\n因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。固定评测集上的通过情况可统计任务成功率。",
+            "B: 正确。平均工具调用次数或有效步数占比可衡量步骤效率。",
+            "C: 正确。越权调用次数与敏感外发规则检查可衡量安全性。",
+            "D: 错误。单次运行不足以代表稳定指标，需多次运行统计。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "4aa94a20a1c9064a45c8f155658f9a11a2dc0dc7aac41f63a3893865d0b007bd",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n01-q3",
+          "derivation": "该题为简答/综合题，分两小问。p1 要求列出至少三项应记录的指标及计算口径；p2 要求说明每个任务多次运行而非只跑一次的原因。下面分别给出可复核的指标定义与理由。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "选择能覆盖效果、效率、安全与稳定性的指标，并给出明确计算口径：\n(1) 任务成功率 = 通过验收的任务数 / 总任务数（固定评测集，同一判定标准）。\n(2) 平均工具调用次数 = 所有运行的工具调用总次数 / 运行总次数（或按任务平均）。\n(3) 有效步数占比 = 有效步数 / 总步数，其中有效步数指对完成任务有贡献的步骤。\n(4) 越权/违规调用率 = 越权或违规调用次数 / 总调用次数（或每任务平均越权次数）。\n(5) 平均完成时延 = 各次运行耗时之和 / 运行次数。\n(6) 结果稳定性 = 同一任务多次运行成功率的方差/标准差，或成功率置信区间。\n以上任取至少三项即可。",
+              "answer": "至少三项，例如：任务成功率=通过任务数/总任务数；平均工具调用次数=工具调用总次数/运行总次数；有效步数占比=有效步数/总步数；越权调用率=越权调用次数/总调用次数；平均时延=总耗时/运行次数；稳定性=多次运行成功率的方差或标准差。"
+            },
+            "p2": {
+              "steps": "Agent 运行具有随机性：模型采样、工具返回、环境状态、网络与并发等都可能波动；单次运行可能偶然成功或偶然失败，无法区分真实能力与随机波动。多次运行可估计成功率的均值与方差/置信区间，发现长尾失败与不稳定行为，降低评估偏差，使改进前后对比更可靠、可复现。",
+              "answer": "因为 Agent 行为受模型采样、工具与环境波动等随机因素影响，单次结果可能是偶然成功或失败，不能代表稳定性能；多次运行可统计均值、方差和置信区间，识别不稳定与长尾失败，使改进前后对比更可靠。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

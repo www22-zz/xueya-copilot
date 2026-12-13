@@ -1,0 +1,170 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:00:51+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c02-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "d35ba813b76f8152d2b346958d2c3072808f75781b172d7dc343c55ba8bd361e",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n03-q4",
+          "derivation": "逐项分析：(1) 严格 JSON 输出要求格式稳定、可解析，低温可降低随机性，同时结构化输出（如 JSON schema/约束解码）与程序校验能保证格式与内容合法，故正确。(2) 生成多种候选方案需要多样性，较高温度可增加采样多样性，在提议阶段合理，故正确。(3) 温度降低使分布更尖锐、输出更一致，但模型可能仍产生错误事实，一致性不等于真实性，故正确。(4) 高风险工具调用应优先稳定、可预测、可校验，高温会增加随机性与误调用风险，故错误。正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。低温降低随机性，配合结构化输出与程序校验可提高严格 JSON 的可靠性。",
+            "B: 正确。较高温度增加采样多样性，适合提议阶段生成多种候选。",
+            "C: 正确。低温提高一致性，但无法保证事实正确。",
+            "D: 错误。高风险工具调用不宜高温探索，应降低随机性并加强校验。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "971131ae3b488e034a6fdac4b363975c653b454c3356e525071586a0b019874a",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n01-q4",
+          "derivation": "逐项分析大语言模型输出可靠性的相关说法。A：温度控制采样随机性，同一输入在不同温度下采样结果可能不同，因此动作选择可能不同，正确。B：流畅性由语言建模目标决定，事实正确性取决于知识、推理与外部依据，两者不是一回事，正确。C：关键事实由工具或系统注入并标注来源，可减少模型幻觉并便于核验，是提高可靠性的常见工程措施，正确。D：温度设为0通常使解码更确定（贪心/近似贪心），但并不能保证事实正确，模型仍可能产生幻觉或错误，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。温度影响采样分布，不同温度下同一输入可能产生不同输出与动作选择。",
+            "B: 正确。输出流畅不等于事实正确，模型可能生成流畅但错误的内容。",
+            "C: 正确。关键事实由工具或系统注入并标注来源，可降低幻觉并便于追溯核验。",
+            "D: 错误。温度设为0只降低随机性，不能保证事实正确。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "21227845dede3945ead25f6dfca52d9f6e76f46f0075d17b88347a713a7010c9",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n02-q4",
+          "derivation": "上下文窗口总容量为 8000 token。已占用：系统提示 1200 + 工具定义 800 + 历史对话 5000 = 7000 token。还需为最终输出预留 800 token，因此可用于工具返回结果的 token 数为 8000 - 7000 - 800 = 200 token。若某次工具返回需要 1000 token，则超出可用预算 800 token，需要采取压缩/截断/分块/外部存储等策略。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "总窗口 8000；固定与历史占用 = 1200 + 800 + 5000 = 7000；输出预留 800；剩余 = 8000 - 7000 - 800 = 200 token。",
+              "answer": "200 token"
+            },
+            "p2": {
+              "steps": "工具返回 1000 token 超过可用 200 token，需控制进入上下文的工具结果规模。可采用：1）对工具返回做摘要/抽取关键字段后再注入上下文；2）将完整结果存入外部存储，只在上下文中保留引用或分块按需读取；也可截断到预算内并提示不完整，或压缩历史对话/减少工具定义以腾出空间。任选两种即可。",
+              "answer": "策略一：对工具返回结果做摘要或只抽取关键字段后注入；策略二：将完整结果存入外部存储/文件，上下文仅保留引用或分块按需加载（也可截断结果并标注不完整，或压缩历史对话以腾出预算）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

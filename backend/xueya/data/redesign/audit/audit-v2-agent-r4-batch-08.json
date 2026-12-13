@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:48+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c02-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "439f7ea10267b3ac31a2f7b212a6727ebb5a1163a35c5c5e5febf39532f944fa",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n03-q2",
+          "derivation": "温度参数通常用于对模型输出的 logits 做缩放后再经 softmax 得到采样概率：p_i = exp(z_i/T) / Σ_j exp(z_j/T)。当 T 增大时，各 token 的概率被拉近，分布更平缓，原本低概率的 token 获得相对更高的采样机会，因此输出更随机、多样。A 描述的是降低温度（T→0）的效果；C 上下文窗口由模型结构/配置决定，与温度无关；D 工具调用安全性不由温度参数直接决定。",
+          "optionChecks": [
+            "A: 错误。这是降低温度、趋于贪心选择时的效果。",
+            "B: 正确。提高温度使概率分布更平缓，低概率 token 更容易被选中。",
+            "C: 错误。温度不改变上下文窗口容量。",
+            "D: 错误。温度不直接使工具调用更安全。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "b5db35898f277f938208b5d614c2358b9bfad388f6854b610d1cd698e13bc3cd",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n02-q3",
+          "derivation": "题目描述的是“最后一步因 token 不足被截断”。在 Agent 调用中，上下文窗口同时容纳输入（系统提示、历史、工具结果等）和输出。若没有为输出预留 token 预算，而输入又占满了上下文窗口，则模型在生成最后一步时可用输出 token 不足，从而被截断。温度参数影响随机性，不影响 token 总量；工具数量与 token 截断无直接关系；思维链提示可能增加输出长度，但不是“输入占满窗口导致最后一步无输出预算”的最可能根因。",
+          "optionChecks": [
+            "A: 温度过高只影响采样随机性，不会直接造成 token 不足截断，不成立。",
+            "B: 未给输出预留 token 预算且输入占满上下文窗口，会直接导致最后一步输出空间不足，成立且最可能。",
+            "C: 注册工具数量太少与 token 预算耗尽无直接因果关系，不成立。",
+            "D: 未使用思维链提示不是 token 不足截断的直接原因，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "87b3521a3c9309834d9a9565e5d1448ab92894dcb0e9ed94084fbbf0f356bef5",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n03-q1",
+          "derivation": "要求模型稳定输出严格 JSON，需要同时降低采样随机性、施加结构化输出约束，并在程序侧用 schema 校验兜底。温度设为 0 可减少随机性；结构化输出约束（如 JSON mode/函数调用/schema 约束）可提高格式合规性；程序侧 schema 校验可确保最终结果严格符合预期。其他选项要么提高随机性，要么仅靠自然语言“尽量输出 JSON”，要么随机温度，均不利于稳定严格 JSON。",
+          "optionChecks": [
+            "A: 温度设为 0，并配合结构化输出约束与程序侧 schema 校验，能最大程度保证稳定严格 JSON，成立。",
+            "B: 温度设为 1.2 增加多样性，反而降低格式稳定性，不成立。",
+            "C: 仅要求“尽量输出 JSON”缺乏强制约束和校验，不稳定，不成立。",
+            "D: 随机温度会引入不确定性，不利于稳定严格 JSON，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

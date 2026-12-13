@@ -1,0 +1,175 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:00:53+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c01-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "bac36f250cbc8e5e4180af25e5ca7dfa14dfb32318e3e1164c6c943a93515c09",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n05-q4",
+          "derivation": "Agent 治理通常分为制度层、系统层、流程层三个层次：制度层负责规则与责任边界，系统层负责技术落实，流程层负责持续改进。逐项判断：A 描述制度层明确任务类型、数据分级与责任归属，正确；B 描述系统层通过最小权限、高风险动作强制确认与完整轨迹日志落实治理，正确；C 描述流程层通过上线前评测、变更回归与事故复盘持续改进，正确；D 声称模型能力足够强即可省略制度层与流程层，违背治理分层原则，错误。因此正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确，属于制度层对任务类型、数据分级与责任归属的明确。",
+            "B: 正确，属于系统层通过最小权限、强制确认和轨迹日志落实治理。",
+            "C: 正确，属于流程层通过评测、回归和复盘持续改进。",
+            "D: 错误，模型能力不能替代制度层与流程层。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "c3494155c5adeb8b09f7bb3cd3039659b9a216dc7b3b4e1109da295dfd127dfa",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n02-q4",
+          "derivation": "逐项分析：A 项主张将稳定、可枚举的步骤固化为工作流，仅把需要判断的环节交给模型，这符合工作流与自主 Agent 组合使用的原则，正确。B 项称工作流中一旦嵌入模型调用就不再属于工作流，错误：工作流可以包含模型节点，是否属于工作流取决于控制流是否由预定义编排决定，而非是否调用模型。C 项称运行时由模型决定路径的环节越多，越需要完整轨迹日志来定位问题，正确：模型决策路径越多，不确定性越大，完整轨迹日志是排查与审计的关键。D 项称任何任务都应改造成完全自主的 Agent，错误：应视任务稳定性与风险选择工作流或 Agent，不能一概而论。因此正确项为 A、C。",
+          "optionChecks": [
+            "A: 正确，稳定可枚举步骤适合工作流，判断环节交给模型，符合组合使用原则",
+            "B: 错误，嵌入模型调用不改变其工作流属性，控制流仍可由预定义编排决定",
+            "C: 正确，模型决定路径越多不确定性越大，越需要完整轨迹日志定位问题",
+            "D: 错误，不应把所有任务都改造成完全自主 Agent，需按任务特性选择"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "e4a7ace0755cc1bb5ecc8b751c8ef8c40d41cceb68a50573ca9ff4c07888e74e",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "生成建议回复若被持久化为草稿存储，可归为可逆写；题面未明确是否持久化，故按不改变外部业务状态归为只读。",
+        "result": {
+          "id": "ag-c01-n03-q4",
+          "derivation": "对三个步骤按副作用分类：检索文档只读取信息，不改变外部状态，属于只读；生成建议回复只产生文本建议，不直接对外发送，属于只读（若生成内容被持久化写入存储则可能涉及可逆写，但按题面流程其本身不改变外部业务状态）；发送邮件会对外产生实际通信副作用，邮件一旦发出通常无法撤回，属于不可逆写。落地顺序建议遵循先只读、再可逆写、最后不可逆写的原则，并在不可逆写前加入人工确认或审批，以降低风险。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "检索文档：仅读取知识库/文档，不修改任何状态，归为只读。生成建议回复：仅生成候选文本，不直接对外发送，归为只读（若落地时写入草稿存储，则可视为可逆写）。发送邮件：对外发送邮件，产生实际通信副作用且通常不可撤回，归为不可逆写。",
+              "answer": "检索文档：只读；生成建议回复：只读（若持久化为草稿则可逆写）；发送邮件：不可逆写。"
+            },
+            "p2": {
+              "steps": "按风险由低到高落地：先实现并验证只读的检索文档与生成建议回复，确保信息准确；发送邮件作为不可逆写，应放在最后，并在发送前加入人工确认/审批与发送前校验，必要时先以草稿或沙箱方式试运行，确认无误后再开放自动发送。",
+              "answer": "建议顺序：检索文档 → 生成建议回复 → （人工确认后）发送邮件。理由：先只读、再可逆、最后不可逆，降低不可逆副作用风险，发送前需人工确认或审批。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "生成建议回复若被持久化为草稿存储，可归为可逆写；题面未明确是否持久化，故按不改变外部业务状态归为只读。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "生成建议回复的只读/可逆写归类存在轻微歧义，解析已说明按题面不改变外部业务状态归为只读，不影响教学发布"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:生成建议回复若被持久化为草稿存储，可归为可逆写；题面未明确是否持久化，故按不改变外部业务状态归为只读。"
+      ]
+    }
+  ]
+}

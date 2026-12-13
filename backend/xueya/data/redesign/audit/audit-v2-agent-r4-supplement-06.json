@@ -1,0 +1,172 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:01:11+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c06-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "ce984070ccf724c27ffa7111590517f97691e2d04a70ffc99c2092f8264933c7",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n06-q4",
+          "derivation": "逐项分析：A 项，Agent 运行中失败重试和反思轮次都会产生额外模型/工具调用，成本估算必须计入，正确。B 项，延迟估算的基本方法是串行步骤的延迟相加，可并行部分取最长分支（关键路径），正确。C 项，工程上应先用最小可行结构跑通真实样例，再逐步增加能力，以控制成本与风险，正确。D 项，只按成功路径估算会忽略重试、失败、反思等额外调用，不能得到准确成本，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，失败重试与反思轮次会产生额外调用，应计入成本估算",
+            "B: 正确，串行相加、并行取最长分支符合延迟估算方法",
+            "C: 正确，先用最小可行结构跑通真实样例再扩展是合理工程实践",
+            "D: 错误，只按成功路径估算会遗漏失败重试等额外开销，不能得到准确成本"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "cfd5f0626e5516486aecd56c1605a8f5e64ba125a60dff61be909771db30e064",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n03-q4",
+          "derivation": "逐项分析多 Agent 协作的取舍。A：多 Agent 需要消息传递、状态同步与结果合并，确实增加通信开销，并可能因各 Agent 信息/上下文不一致产生冲突成本，正确。B：多 Agent 的适用前提是任务可分解为相对独立的子任务，并且分工带来的并行、专业化或质量收益应可测量地超过协调成本，正确。C：上线前应与“单 Agent 加更多工具”这一更简单基线做对照实验，以验证多 Agent 是否真正带来收益，正确。D：参与协作的角色越多并不必然效果越好，角色增加会带来通信、协调、冲突与错误传播成本，可能反而降低效果，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。多 Agent 会增加通信开销与信息不一致的成本。",
+            "B: 正确。适用前提是任务可分解，且分工收益可测量。",
+            "C: 正确。上线前应与“单 Agent 加更多工具”方案做对照实验。",
+            "D: 错误。角色越多不一定越好，协调成本可能上升。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "b8a63a392f643beaf8bd1e026e72ebaaaba474e0906b7b0dc00602fc8b56de8b",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n05-q4",
+          "derivation": "p1 要求列出五个可与官方文档核对的能力维度，应选择框架文档中通常明确描述、可逐项核验的维度，例如工具/函数调用、多 Agent 编排、记忆与状态管理、可观测性与调试、部署与运行时支持、安全与权限、模型与供应商兼容性、流式与人机协同等。p2 要求说明迁移锁定成本评估：应识别框架专有抽象与耦合点，估算重写/适配工作量，评估数据与状态迁移、接口兼容、测试回归、运维部署、人员学习与生态依赖等成本，并通过小规模原型或迁移试点量化风险。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "p1: 可列五个能力维度，如：①工具/函数调用与外部集成能力；②多 Agent 编排与任务分解能力；③记忆、状态与上下文管理能力；④可观测性、日志追踪与调试能力；⑤部署运行、安全权限与模型兼容性。以上均可与官方文档逐项核对。 p2: 评估迁移锁定成本时，先盘点框架专有 API、抽象层、插件与数据格式等耦合点；再估算替换这些耦合点所需的重写/适配工作量；评估数据与状态迁移、接口兼容、测试回归、部署运维、人员学习及生态依赖成本；最后通过小规模原型迁移或试点验证工作量与风险，形成可量化的成本清单和迁移方案。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "从官方文档可核验的框架能力中选取五个维度：工具调用与集成、多 Agent 编排、记忆与状态管理、可观测性与调试、部署运行与安全/模型兼容性。",
+              "answer": "工具/函数调用与外部集成；多 Agent 编排与任务分解；记忆、状态与上下文管理；可观测性、日志追踪与调试；部署运行、安全权限与模型兼容性。"
+            },
+            "p2": {
+              "steps": "识别框架专有抽象和耦合点，估算重写适配工作量，评估数据状态迁移、接口兼容、测试回归、部署运维、学习与生态依赖成本，并用原型迁移或试点量化验证。",
+              "answer": "盘点专有 API/抽象/插件/数据格式等锁定点，估算重写与适配工作量，评估数据与状态迁移、接口兼容、测试回归、部署运维、人员学习及生态依赖成本，并通过小规模原型迁移或试点量化风险与成本。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

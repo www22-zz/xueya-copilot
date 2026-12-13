@@ -1,0 +1,169 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:36+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "d5975658d3344087acd38e7cbf13bc8bd83e952588ab5639bbdb81a230ab6e1a",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n05-q1",
+          "derivation": "安全边界要求区分“指令”与“数据”：工具返回内容属于外部数据，可能包含提示注入或恶意指令，因此应标注为数据并隔离，不能提升为系统提示或可执行指令。逐项看：A 将返回文本直接拼进系统提示，会把不可信数据提升为高优先级指令，最危险；B 明确标注为数据并隔离、不当作新指令执行，符合最小权限与指令/数据分离原则；C 依赖模型自行判断可信度，缺乏确定性边界，不能作为安全机制；D 日志只便于审计，不能替代隔离，记录日志后仍可能被注入。故最符合的是 B。",
+          "optionChecks": [
+            "A: 错误。把工具返回文本直接拼进系统提示，会使外部数据获得系统级指令地位，易受提示注入。",
+            "B: 正确。将返回内容标注为数据并隔离，禁止作为新指令执行，符合安全边界。",
+            "C: 错误。让模型自行判断是否可信不可靠，不能替代结构性隔离。",
+            "D: 错误。日志用于审计，不能替代对返回内容的隔离。",
+            ""
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "f8eb18091da78f6396e282b6c97dc6d7e971e9ff6b97616a10125554d510dbd6",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n04-q2",
+          "derivation": "逐项评估：A，仓库提交频率、issue 响应时间/关闭率等属于可公开查看的元数据，能客观反映维护活跃度，正确。B，开源许可证规定使用、修改、分发及商业使用条件，因此决定能否用于特定商业场景，正确。C，依赖树越大，引入漏洞和供应链攻击面通常越大，升级兼容负担也越重，正确。D，star 数反映关注度而非代码质量，不能推出“一定越好”，错误。故正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，提交频率、issue 响应等仓库元数据可客观查看并反映维护活跃度。",
+            "B: 正确，许可证条款直接约束商业使用、分发等场景。",
+            "C: 正确，依赖树大小影响安全风险面与升级维护负担。",
+            "D: 错误，star 数只是关注度指标，不能保证代码质量。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "75d6bec70a6b9e8c0ba53242ce652cffe79402820b433a0fa1b0e7177009baeb",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n04-q3",
+          "derivation": "p1 要求给出三条可基于官方文档与仓库元数据核验的对比维度；p2 要求说明小规模对照实验如何降低选型风险，需体现控制变量、可量化指标、与真实场景贴近及决策门槛。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "从官方文档和仓库元数据中选取可核验维度：1）维护活跃度与社区支持：查看提交频率、最近发布间隔、issue/PR 响应与关闭情况、维护者数量；2）许可证与合规：核对许可证类型、商业使用/再分发条件、依赖许可证兼容性；3）功能与集成能力：依据官方文档核对 Agent 编排、工具调用、记忆、可观测性、部署方式及扩展接口；4）依赖与安全：查看依赖树规模、已知漏洞公告、安全策略与版本升级记录；5）文档与上手成本：查看快速开始、API 文档完整度、示例与迁移指南。任选三条即可。",
+              "answer": "可答：①维护活跃度与社区支持（提交频率、发布节奏、issue/PR 响应）；②许可证与商业合规性；③功能覆盖与集成扩展能力（或依赖树与安全风险、文档完整度与上手成本）。"
+            },
+            "p2": {
+              "steps": "小规模对照实验：1）固定相同任务集、模型、硬件与预算，仅替换框架；2）选取代表性场景（如工具调用、多轮任务、失败恢复），设置可量化指标：任务成功率、端到端时延、token/调用成本、错误率、部署与调试耗时；3）每个框架重复多轮并记录日志，控制随机性；4）先做小样本试点，设定通过门槛与回退方案，再逐步扩大；5）结合团队维护成本与许可证合规做最终决策。",
+              "answer": "在相同任务、模型、硬件和预算下，用两个框架分别跑同一组代表性小样本任务，比较多轮的任务成功率、时延、成本、错误率及部署调试成本；设置量化门槛和回退方案，先试点后扩大，以降低选型风险。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
