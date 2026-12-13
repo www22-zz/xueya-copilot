@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "course-machine-learning",
+  "name": "机器学习",
+  "nameEn": "Machine Learning",
+  "version": "2026.12-r4.1",
+  "generatedAt": "2026-12-13",
+  "status": "outline_ready",
+  "scope": [
+    "通用",
+    "前沿"
+  ],
+  "description": "面向计算机/数据科学专业本科与入门研究者的机器学习课程目录：概论与泛化、数学与优化、线性模型、树与集成、SVM、概率模型、无监督学习、评估与选择、特征工程与实战、进阶前沿。以 CPU 可运行的小数据实验为主。",
+  "audience": "计算机/数据科学专业本科生；具备线性代数、概率论与 Python 基础的学习者",
+  "prerequisites": [
+    {
+      "type": "topic",
+      "ref": "线性代数、概率统计、微积分",
+      "note": "推导与优化部分需要"
+    },
+    {
+      "type": "course",
+      "ref": "Python 编程（NumPy）",
+      "note": "实验与代码阅读需要"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-stanford-cs229",
+      "type": "course_site",
+      "title": "Stanford CS229: Machine Learning",
+      "publisher": "Stanford University",
+      "version": "Fall 2025 站点",
+      "url": "https://cs229.stanford.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程材料版权归 Stanford/授课教师，未声明开放许可",
+      "usePolicy": "仅参考主题顺序与课程笔记目录；不复制讲义、作业与数据集",
+      "evidence": "课程主页 HTTP 200（2026-12-13，Fall 2025）；syllabus-new.html 可访问。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-mit-6-036",
+      "type": "open_course",
+      "title": "MIT OCW 6.036 Introduction to Machine Learning",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Fall 2020",
+      "url": "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考监督/无监督与评估主题组织；不复制讲义",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-sklearn",
+      "type": "official_docs",
+      "title": "scikit-learn User Guide",
+      "publisher": "scikit-learn developers",
+      "version": "1.10.0 文档",
+      "url": "https://scikit-learn.org/stable/about.html",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "BSD License（文档页脚明示）",
+      "usePolicy": "可复用示例代码并保留版权；本项目只引用 API 概念，不整段搬运教程",
+      "evidence": "about 页页脚 “© Copyright 2007 - 2026, scikit-learn developers (BSD License)”（2026-12-13）。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-islr",
+      "type": "textbook_site",
+      "title": "An Introduction to Statistical Learning",
+      "publisher": "Springer / James, Witten, Hastie, Tibshirani",
+      "version": "在线免费 PDF 版",
+      "url": "https://www.statlearning.com/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "作者保留版权，免费下载不等于开放许可",
+      "usePolicy": "仅书目与章节主题参考；不复制正文、图与习题",
+      "evidence": "站点 HTTP 200（2026-12-13），提供免费 PDF；未声明 CC 许可。",
+      "scope": [
+        "机器学习"
+      ]
+    }
+  ],
+  "implementationBoundary": "实践节点使用 scikit-learn 在 CPU 与小数据集上运行，不虚构 GPU 训练或大规模分布式实验；深度学习衔接只讲概念，具体训练放在《深度学习》课程。",
+  "exam408": {
+    "covered": false,
+    "note": "机器学习不在 408 考纲内，属扩展课程。"
+  },
+  "chapters": [
+    {
+      "id": "ml-c01",
+      "title": "机器学习概论",
+      "order": 1,
+      "prerequisites": [],
+      "scope": "通用",
+      "summary": "机器学习定义与任务类型、监督/无监督/强化学习、数据划分与泛化、偏差-方差权衡。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c01-n01",
+          "title": "机器学习定义与任务类型",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "从数据中学习规律；分类/回归/聚类/排序/生成任务的区分。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c01-n02",
+          "title": "监督、无监督与强化学习",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "标签有无、奖励信号与探索；三者的典型问题形态。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "id": "ml-c01-n03",
+          "title": "数据集划分与泛化",
+          "level": "L2",
+          "kind": "method",
+          "summary": "训练/验证/测试集、分布偏移；泛化误差与经验风险。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c01-n04",
+          "title": "偏差-方差与模型复杂度",
+          "level": "L2",
+          "kind": "method",
+          "summary": "欠拟合/过拟合诊断；学习曲线与正则化的作用。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c02",
+      "title": "数学基础与优化",
+      "order": 2,
+      "prerequisites": [
+        "ml-c01"
+      ],
+      "scope": "通用",
+      "summary": "线代/概率回顾、损失函数与最大似然、梯度下降、凸优化与正则化。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c02-n01",
+          "title": "线性代数与概率统计回顾",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "向量/矩阵运算、特征值；期望/方差/条件概率/贝叶斯公式。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ml-c02-n02",
+          "title": "损失函数与最大似然",
+          "level": "L2",
+          "kind": "method",
+          "summary": "平方损失、交叉熵与最大似然估计的关系；负对数似然。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c02-n03",
+          "title": "梯度下降与随机梯度下降",
+          "level": "L2",
+          "kind": "method",
+          "summary": "梯度、学习率、批量大小；SGD 收敛直觉与震荡。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c02-n04",
+          "title": "凸优化与正则化",
+          "level": "L2",
+          "kind": "method",
+          "summary": "凸集/凸函数、局部与全局最优；L1/L2 正则的几何解释。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c02-n05",
+          "title": "优化实践与收敛诊断",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "学习率过大/过小的现象；训练/验证损失曲线诊断；代码阅读。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c03",
+      "title": "线性模型",
+      "order": 3,
+      "prerequisites": [
+        "ml-c02"
+      ],
+      "scope": "通用",
+      "summary": "线性回归、逻辑回归、Softmax、正则化与线性模型的可解释性与实现。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c03-n01",
+          "title": "线性回归",
+          "level": "L2",
+          "kind": "method",
+          "summary": "最小二乘、正规方程与梯度解；假设与残差诊断。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c03-n02",
+          "title": "逻辑回归与分类",
+          "level": "L2",
+          "kind": "method",
+          "summary": "sigmoid、交叉熵损失、决策边界；概率输出与阈值。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ml-c03-n03",
+          "title": "广义线性模型与 Softmax",
+          "level": "L2",
+          "kind": "method",
+          "summary": "指数族直觉、多分类 Softmax；one-vs-rest 策略。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c03-n04",
+          "title": "正则化：L1/L2 与稀疏性",
+          "level": "L2",
+          "kind": "method",
+          "summary": "岭回归/Lasso、特征稀疏与共线性；正则强度选择。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ml-c03-n05",
+          "title": "线性模型的可解释性",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "系数含义、特征标准化影响；线性模型的适用边界。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c03-n06",
+          "title": "线性模型综合与实现（工具实现）",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "用 scikit-learn 实现线性/逻辑回归并解读系数与指标。",
+          "sourceRefs": [
+            "src-sklearn",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c04",
+      "title": "决策树与集成学习",
+      "order": 4,
+      "prerequisites": [
+        "ml-c03"
+      ],
+      "scope": "通用",
+      "summary": "决策树划分与剪枝、Bagging/随机森林、Boosting/GBDT 与集成综合。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c04-n01",
+          "title": "决策树划分准则",
+          "level": "L2",
+          "kind": "method",
+          "summary": "信息增益、增益率、基尼指数；连续特征划分点选择。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c04-n02",
+          "title": "剪枝与过拟合控制",
+          "level": "L2",
+          "kind": "method",
+          "summary": "预剪枝/后剪枝；树的深度、叶样本数约束。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c04-n03",
+          "title": "随机森林与 Bagging",
+          "level": "L2",
+          "kind": "method",
+          "summary": "自助采样、特征随机、方差降低；袋外估计。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c04-n04",
+          "title": "Boosting 与 GBDT",
+          "level": "L2",
+          "kind": "method",
+          "summary": "AdaBoost 权重更新；梯度提升与残差拟合；学习率/树数。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c04-n05",
+          "title": "集成学习综合与对比",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "同一数据集上树/森林/Boosting 的偏差-方差与调参差异。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "short",
+            "code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c05",
+      "title": "支持向量机",
+      "order": 5,
+      "prerequisites": [
+        "ml-c03"
+      ],
+      "scope": "通用",
+      "summary": "最大间隔、对偶与核技巧、软间隔与参数 C 的作用。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c05-n01",
+          "title": "最大间隔与支持向量",
+          "level": "L2",
+          "kind": "method",
+          "summary": "间隔、支持向量；硬间隔优化问题。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c05-n02",
+          "title": "对偶问题与核函数",
+          "level": "L2",
+          "kind": "method",
+          "summary": "拉格朗日对偶、KKT 条件；线性/多项式/RBF 核。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c05-n03",
+          "title": "软间隔与参数 C",
+          "level": "L2",
+          "kind": "method",
+          "summary": "松弛变量、C 与正则强度的关系；噪声鲁棒性。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c05-n04",
+          "title": "SVM 综合与对比",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "核选择、参数调节与线性模型/树的适用场景对比。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c06",
+      "title": "概率图模型与贝叶斯方法",
+      "order": 6,
+      "prerequisites": [
+        "ml-c02"
+      ],
+      "scope": "通用",
+      "summary": "朴素贝叶斯、贝叶斯网络、HMM/CRF 概念与 EM 算法。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c06-n01",
+          "title": "朴素贝叶斯",
+          "level": "L2",
+          "kind": "method",
+          "summary": "条件独立假设、拉普拉斯平滑；文本分类中的应用。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c06-n02",
+          "title": "贝叶斯网络与图模型概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "有向无环图表示条件独立；推断与学习的计算难点。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c06-n03",
+          "title": "隐马尔可夫模型与 CRF 概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "状态/观测、前向-后向与 Viterbi 直觉；序列标注。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c06-n04",
+          "title": "EM 算法与高斯混合模型",
+          "level": "L2",
+          "kind": "method",
+          "summary": "E 步/M 步、隐变量下界；GMM 聚类与收敛性。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c06-n05",
+          "title": "概率模型综合",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "给定模型做参数估计与后验推断；与判别模型的取舍。",
+          "sourceRefs": [
+            "src-stanford-cs229",
+            "src-mit-6-036"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c07",
+      "title": "无监督学习",
+      "order": 7,
+      "prerequisites": [
+        "ml-c02"
+      ],
+      "scope": "通用",
+      "summary": "K-means、层次/密度聚类、PCA 降维、流形学习与异常检测。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c07-n01",
+          "title": "K-means 聚类",
+          "level": "L2",
+          "kind": "method",
+          "summary": "目标函数、初始化与 K-means++；K 的选择与局限。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ml-c07-n02",
+          "title": "层次聚类与密度聚类",
+          "level": "L2",
+          "kind": "method",
+          "summary": "凝聚/分裂、距离度量；DBSCAN 核心点与噪声。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c07-n03",
+          "title": "PCA 与降维",
+          "level": "L2",
+          "kind": "method",
+          "summary": "协方差矩阵特征分解、主成分方差解释率；标准化影响。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "fill"
+          ]
+        },
+        {
+          "id": "ml-c07-n04",
+          "title": "流形学习与 t-SNE 概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "降维可视化目标；t-SNE 的邻域保持与可解释性局限。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c07-n05",
+          "title": "聚类评价指标",
+          "level": "L2",
+          "kind": "method",
+          "summary": "轮廓系数、外部指标（ARI/NMI）；无真值时的评估。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c07-n06",
+          "title": "异常检测",
+          "level": "L2",
+          "kind": "method",
+          "summary": "统计阈值、孤立森林与密度方法概念；评估困难。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c08",
+      "title": "模型评估与选择",
+      "order": 8,
+      "prerequisites": [
+        "ml-c03"
+      ],
+      "scope": "通用",
+      "summary": "交叉验证、分类/回归指标、ROC-AUC、超参搜索与评估陷阱。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c08-n01",
+          "title": "交叉验证与数据划分",
+          "level": "L2",
+          "kind": "method",
+          "summary": "K 折、分层 K 折、留一法；时间序列切分。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c08-n02",
+          "title": "分类评价指标",
+          "level": "L2",
+          "kind": "method",
+          "summary": "准确率/精确率/召回率/F1、混淆矩阵；多分类宏/微平均。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c08-n03",
+          "title": "ROC/AUC 与 PR 曲线",
+          "level": "L2",
+          "kind": "method",
+          "summary": "阈值扫描、TPR/FPR；类别不平衡下 AUC 与 PR 的取舍。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c08-n04",
+          "title": "超参数搜索与嵌套交叉验证",
+          "level": "L2",
+          "kind": "method",
+          "summary": "网格/随机/贝叶斯搜索；调参与评估泄漏。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c08-n05",
+          "title": "回归评价指标",
+          "level": "L2",
+          "kind": "method",
+          "summary": "MSE/RMSE/MAE/R²；异常值敏感度。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ml-c08-n06",
+          "title": "评估陷阱：泄漏与不平衡",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "特征泄漏、重复样本、分布漂移的识别与修正；给出复核清单。",
+          "sourceRefs": [
+            "src-islr",
+            "src-sklearn"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c09",
+      "title": "特征工程与实战",
+      "order": 9,
+      "prerequisites": [
+        "ml-c08"
+      ],
+      "scope": "通用",
+      "summary": "预处理、特征选择、不平衡处理与 scikit-learn 流水线实践。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c09-n01",
+          "title": "数据预处理与缺失值",
+          "level": "L2",
+          "kind": "method",
+          "summary": "标准化/归一化、类别编码、缺失值填补策略。",
+          "sourceRefs": [
+            "src-sklearn",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code"
+          ]
+        },
+        {
+          "id": "ml-c09-n02",
+          "title": "特征选择与构造",
+          "level": "L2",
+          "kind": "method",
+          "summary": "过滤/包裹/嵌入方法；交互特征与时间特征。",
+          "sourceRefs": [
+            "src-sklearn",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c09-n03",
+          "title": "不平衡数据处理",
+          "level": "L2",
+          "kind": "method",
+          "summary": "重采样、类别权重、代价敏感学习。",
+          "sourceRefs": [
+            "src-sklearn",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c09-n04",
+          "title": "scikit-learn 流水线（工具实现）",
+          "level": "L3",
+          "kind": "tool",
+          "summary": "Pipeline + ColumnTransformer 组织预处理与模型；交叉验证配合。",
+          "sourceRefs": [
+            "src-sklearn",
+            "src-islr"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-c10",
+      "title": "进阶与前沿",
+      "order": 10,
+      "prerequisites": [
+        "ml-c08"
+      ],
+      "scope": "前沿",
+      "summary": "强化学习、迁移/半监督、因果推断与深度学习衔接；只讲概念与适用边界。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "ml-c10-n01",
+          "title": "强化学习基础概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "状态/动作/奖励/策略、价值函数与探索-利用；MDP 框架。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-stanford-cs229"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c10-n02",
+          "title": "迁移学习与半监督学习",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "预训练-微调、域适应、伪标签；适用条件与风险。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-stanford-cs229"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ml-c10-n03",
+          "title": "因果推断概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "相关与因果、混淆变量、潜在结果框架；A/B 测试的作用。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-stanford-cs229"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ml-c10-n04",
+          "title": "机器学习与深度学习的衔接",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "表示学习、特征自动化的动机；本课程与《深度学习》的分工。",
+          "sourceRefs": [
+            "src-mit-6-036",
+            "src-stanford-cs229"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "chapters": 10,
+    "nodes": 49,
+    "byLevel": {
+      "L1": 7,
+      "L2": 35,
+      "L3": 7
+    },
+    "byType": {
+      "single": 45,
+      "boolean": 9,
+      "multiple": 1,
+      "short": 34,
+      "fill": 10,
+      "code": 7
+    },
+    "byKind": {
+      "concept": 11,
+      "method": 31,
+      "practice": 6,
+      "tool": 1
+    },
+    "byScope": {
+      "通用": 9,
+      "前沿": 1
+    }
+  },
+  "handoff": {
+    "contentStatus": "outline_only",
+    "notIncluded": [
+      "题目与解析",
+      "L1/L2 正文",
+      "知识图谱坐标与布局",
+      "runtime content JSON"
+    ],
+    "nextSteps": [
+      "先审数学/优化与评估两组节点，避免公式错误",
+      "每叶节点至少 3 道题；概念题、推导题与 sklearn 代码题并重",
+      "实验统一 CPU 小数据集，给出可复现命令，不写 GPU 指标",
+      "与《深度学习》衔接章不重复计数"
+    ],
+    "versionNotes": "首版 R4 目录；10 章 49 节点；工具实现节点 2 个（线性模型实现、流水线）。",
+    "copyPolicy": "CS229/ISLR 为 reference_only；MIT 6.036 依 CC BY-NC-SA 只参考结构；scikit-learn BSD 可引用 API 示例。"
+  },
+  "conceptVsImplementation": {
+    "conceptNodeKinds": [
+      "concept",
+      "method"
+    ],
+    "implementationNodeKinds": [
+      "tool",
+      "practice"
+    ],
+    "note": "概念/推导与 sklearn 工具实现分开统计；不把工具调用当作原理掌握证据。"
+  }
+}

@@ -1,0 +1,14 @@
+﻿R4 课程教学目录校验
+========================================================================
+全局来源登记: 35 条
+课程ID                                    章节   节点   来源
+course-data-structures                  10   58    6
+course-computer-organization            10   54    5
+course-operating-system                 10   55    5
+course-computer-network                 10   52    7
+course-database                         10   50    5
+course-machine-learning                 10   49    4
+course-deep-learning                    10   49    4
+course-ai-agent                          9   48    5
+========================================================================
+PASS: 8 门课程目录结构、来源引用、408 覆盖/缺口与词表校验通过（0 error, 0 warning）

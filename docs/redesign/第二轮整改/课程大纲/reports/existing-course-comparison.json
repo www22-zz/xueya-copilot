@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-13",
+  "note": "现有 4 门课程（backend/xueya/data/redesign/courses）与 R4 新目录的对照；只读，不修改现有 content JSON。",
+  "courses": [
+    {
+      "name": "数据结构",
+      "existing": {
+        "file": "backend/xueya/data/redesign/courses/data-structures.json",
+        "chapters": 10,
+        "nodes": 60,
+        "nodesPerChapter": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "uniformSixPerChapter": true,
+        "questionCount": 180,
+        "questionTypes": {
+          "single": 163,
+          "multiple": 17
+        },
+        "programming": 15,
+        "status": "published"
+      },
+      "outline": {
+        "file": "courses/01-data-structures.json",
+        "chapters": 10,
+        "nodes": 58,
+        "nodesPerChapter": [
+          5,
+          6,
+          6,
+          4,
+          8,
+          4,
+          7,
+          6,
+          7,
+          5
+        ],
+        "sourceCount": 6,
+        "gaps408": [
+          "并查集：408 考纲『树与二叉树的应用』要求，现有目录无独立节点",
+          "B 树/B+ 树：现有仅概念级提及，缺插入分裂、删除合并与磁盘 I/O 视角",
+          "外部排序：考纲要求多路归并，现有未覆盖败者树/置换选择",
+          "关键路径：AOE 网完整流程（最早/最迟开始时间、时间余量）粒度不足",
+          "KMP 的 nextval 构造与失配跳转推导未单列",
+          "散列查找：装填因子、冲突处理与 ASL 计算缺独立节点"
+        ]
+      }
+    },
+    {
+      "name": "计算机组成原理",
+      "existing": {
+        "file": "backend/xueya/data/redesign/courses/computer-organization.json",
+        "chapters": 7,
+        "nodes": 42,
+        "nodesPerChapter": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "uniformSixPerChapter": true,
+        "questionCount": 126,
+        "questionTypes": {
+          "single": 106,
+          "multiple": 20
+        },
+        "programming": 0,
+        "status": "published"
+      },
+      "outline": {
+        "file": "courses/02-computer-organization.json",
+        "chapters": 10,
+        "nodes": 54,
+        "nodesPerChapter": [
+          5,
+          6,
+          5,
+          5,
+          6,
+          5,
+          4,
+          6,
+          7,
+          5
+        ],
+        "sourceCount": 5,
+        "gaps408": [
+          "校验码（奇偶/CRC/海明码）现有目录未单列",
+          "浮点数：IEEE 754 位域、规格化、舍入与特殊值未展开",
+          "Cache：映射方式、替换算法、写策略与多级 Cache 缺独立节点",
+          "虚拟存储器：页式/段式/段页式、TLB 与地址转换与 OS 交叉部分缺失",
+          "程序的机器级表示（x86 汇编、选择/循环/过程调用与栈帧）缺失",
+          "指令流水线：结构/数据/控制冒险与转发、分支预测未覆盖",
+          "DMA 与 I/O 控制方式缺计算型节点"
+        ]
+      }
+    },
+    {
+      "name": "操作系统",
+      "existing": {
+        "file": "backend/xueya/data/redesign/courses/operating-system.json",
+        "chapters": 6,
+        "nodes": 36,
+        "nodesPerChapter": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "uniformSixPerChapter": true,
+        "questionCount": 108,
+        "questionTypes": {
+          "single": 100,
+          "multiple": 8
+        },
+        "programming": 0,
+        "status": "published"
+      },
+      "outline": {
+        "file": "courses/03-operating-system.json",
+        "chapters": 10,
+        "nodes": 55,
+        "nodesPerChapter": [
+          5,
+          6,
+          6,
+          7,
+          4,
+          6,
+          5,
+          6,
+          6,
+          4
+        ],
+        "sourceCount": 5,
+        "gaps408": [
+          "虚拟内存：请求分页、页面置换算法（OPT/FIFO/LRU/Clock）、抖动与工作集，现有课程完全缺失",
+          "文件管理：文件逻辑结构、目录、文件实现、存储空间管理、VFS，现有课程完全缺失",
+          "I/O 管理：I/O 控制方式、缓冲、SPOOLing、磁盘调度，现有课程完全缺失",
+          "进程通信 IPC：管道/共享内存/消息队列未单列",
+          "系统调用与中断/异常机制仅概念提及，缺流程级节点",
+          "调度算法：多级反馈队列、实时调度缺独立节点"
+        ]
+      }
+    },
+    {
+      "name": "计算机网络",
+      "existing": {
+        "file": "backend/xueya/data/redesign/courses/computer-network.json",
+        "chapters": 6,
+        "nodes": 36,
+        "nodesPerChapter": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "uniformSixPerChapter": true,
+        "questionCount": 108,
+        "questionTypes": {
+          "single": 103,
+          "multiple": 5
+        },
+        "programming": 0,
+        "status": "published"
+      },
+      "outline": {
+        "file": "courses/04-computer-network.json",
+        "chapters": 10,
+        "nodes": 52,
+        "nodesPerChapter": [
+          5,
+          5,
+          6,
+          6,
+          3,
+          7,
+          4,
+          6,
+          6,
+          4
+        ],
+        "sourceCount": 7,
+        "gaps408": [
+          "数据链路层：GBN/SR 滑动窗口、组帧、海明码纠错未展开",
+          "介质访问控制：ALOHA/CSMA、CSMA/CA、VLAN 与无线局域网缺失",
+          "网络层：路由算法（距离向量/链路状态）、IPv6、组播缺节点",
+          "传输层：TCP 拥塞控制（慢启动/拥塞避免/快重传）粒度不足",
+          "应用层：HTTP 报文、DNS 解析过程、Web 缓存/CDN 未覆盖",
+          "物理层：奈奎斯特/香农计算、编码与调制缺计算型节点"
+        ]
+      }
+    }
+  ]
+}

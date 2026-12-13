@@ -219,13 +219,17 @@ def load_bank():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', default='exam408', choices=['exam408', 'ai-exam', 'courses'])
+    parser.add_argument('--source', default='exam408', choices=['exam408', 'ai-exam', 'courses', 'custom'])
+    parser.add_argument('--file', default='')
     parser.add_argument('--limit', type=int, default=0)
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--ids', default='')
     parser.add_argument('--workers', type=int, default=1)
     options = parser.parse_args(argv)
-    if options.source == 'exam408':
+    if options.source == 'custom':
+        payload = json.loads(Path(options.file).read_text(encoding='utf-8'))
+        items = payload.get('questions') or []
+    elif options.source == 'exam408':
         items = load_bank()
     elif options.source == 'ai-exam':
         files = sorted((DATA / 'ai-exams').glob('*.json'))

@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "course-computer-organization",
+  "name": "计算机组成原理",
+  "nameEn": "Computer Organization",
+  "version": "2026.12-r4.1",
+  "generatedAt": "2026-12-13",
+  "status": "outline_ready",
+  "scope": [
+    "408"
+  ],
+  "description": "面向 408 与计算机专业本科的计算机组成原理课程目录：系统概述、数据表示、运算器、浮点、存储层次、Cache 与虚拟存储、指令系统与机器级表示、CPU 与流水线、总线与 I/O。408 四科之一。",
+  "audience": "408 考生；计算机/电子专业本科生",
+  "prerequisites": [
+    {
+      "type": "topic",
+      "ref": "数字逻辑基础（门电路、组合/时序逻辑）",
+      "note": "数据通路与控制器章节需要"
+    },
+    {
+      "type": "course",
+      "ref": "程序设计基础（C 语言）",
+      "note": "机器级表示与程序的机器级实现需要"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-408-syllabus-2027",
+      "type": "syllabus",
+      "title": "2027年全国硕士研究生招生考试计算机学科专业基础考试大纲",
+      "publisher": "教育部教育考试院（编）；人民教育出版社",
+      "version": "2027 版，2026年9月出版，物料号 68451-00",
+      "url": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6aa97a0be119ac9729dd09ea",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "商业出版物，版权归出版方，未获复制授权",
+      "usePolicy": "仅核对考纲范围与章节映射；不复制正文、题型示例与原文表述；平台讲解须原创转述",
+      "evidence": "出版社选书平台书目页显示：作者=教育部教育考试院、出版时间=2026年9月、定价17.00元、物料号68451-00（检索于2026-12-13）。正文需购买。",
+      "scope": [
+        "408"
+      ]
+    },
+    {
+      "id": "src-mit-6-004",
+      "type": "open_course",
+      "title": "MIT OCW 6.004 Computation Structures",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2017",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考数字逻辑与体系结构章节组织；不复制讲义",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "计算机组成原理"
+      ]
+    },
+    {
+      "id": "src-cmu-15-213",
+      "type": "course_site",
+      "title": "CMU 15-213/15-513/14-513 Introduction to Computer Systems",
+      "publisher": "Carnegie Mellon University",
+      "version": "当前学期站点（访问日期版本）",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程站点未声明开放许可",
+      "usePolicy": "仅参考机器级表示与系统主题组织；不复制讲义、实验与习题",
+      "evidence": "课程主页 HTTP 200（2026-12-13）；syllabus PDF 与 textbook 页面可访问。",
+      "scope": [
+        "计算机组成原理",
+        "操作系统"
+      ]
+    },
+    {
+      "id": "src-csapp",
+      "type": "textbook_site",
+      "title": "CS:APP3e — Computer Systems: A Programmer's Perspective",
+      "publisher": "Carnegie Mellon University（Bryant & O'Hallaron）",
+      "version": "3rd Edition 配套站点",
+      "url": "https://csapp.cs.cmu.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "教材版权，站点 Copyright © 2015",
+      "usePolicy": "仅书目参考；不复制教材正文、习题与实验",
+      "evidence": "站点页脚 “Copyright © 2015”（HTTP 200，2026-12-13）。",
+      "scope": [
+        "计算机组成原理"
+      ]
+    },
+    {
+      "id": "src-408-eze-index",
+      "type": "syllabus_index",
+      "title": "2027 年考纲书目与范围核对（第三方 408 资料站）",
+      "publisher": "eze-root.github.io（个人资料站，非官方）",
+      "version": "2027 页面，访问日期版本",
+      "url": "https://eze-root.github.io/408/resources/syllabus-review-2027/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "index_only",
+      "license": "未声明开放许可",
+      "usePolicy": "只作官方大纲的定位索引；不引用其整理文字",
+      "evidence": "页面标题《2027 年考纲书目与范围核对 - 计算机考研 408 资料站》，Sphinx 静态页（访问 2026-12-13，HTTP 200）。",
+      "scope": [
+        "408"
+      ]
+    }
+  ],
+  "legacyMapping": {
+    "src-408-syllabus-review": "src-408-syllabus-2027",
+    "src-co-public-outline": "src-mit-6-004"
+  },
+  "exam408": {
+    "covered": true,
+    "syllabusVersion": "2027（官方书目已核验，正文 reference_only）",
+    "coverage": "现有 7 章 42 点覆盖主线；本目录细化为 10 章 54 点，补齐运算器细节、Cache 策略、虚拟存储器、机器级表示与流水线冒险。",
+    "gaps408": [
+      "校验码（奇偶/CRC/海明码）现有目录未单列",
+      "浮点数：IEEE 754 位域、规格化、舍入与特殊值未展开",
+      "Cache：映射方式、替换算法、写策略与多级 Cache 缺独立节点",
+      "虚拟存储器：页式/段式/段页式、TLB 与地址转换与 OS 交叉部分缺失",
+      "程序的机器级表示（x86 汇编、选择/循环/过程调用与栈帧）缺失",
+      "指令流水线：结构/数据/控制冒险与转发、分支预测未覆盖",
+      "DMA 与 I/O 控制方式缺计算型节点"
+    ],
+    "note": "多核 Cache 一致性（MESI）标为通用扩展，408 仅要求概念了解；不把扩展内容混入必考点。"
+  },
+  "chapters": [
+    {
+      "id": "co-c01",
+      "title": "计算机系统概述",
+      "order": 1,
+      "prerequisites": [],
+      "scope": "408",
+      "summary": "从层次结构与冯·诺依曼/哈佛结构建立整机观，掌握 CPI、MIPS、CPU 时间与 Amdahl 定律。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "计算机系统层次结构",
+          "计算机系统性能指标"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c01-n01",
+          "title": "计算机系统层次结构",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "硬件/软件分层与抽象；编译、汇编、链接与微程序解释的转换链。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c01-n02",
+          "title": "冯·诺依曼结构与存储程序",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "五大部件、指令与数据同存、取指-译码-执行流程；与哈佛结构对比。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c01-n03",
+          "title": "计算机性能指标",
+          "level": "L2",
+          "kind": "method",
+          "summary": "主频、CPI、MIPS、CPU 执行时间与指令条数的换算关系。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c01-n04",
+          "title": "Amdahl 定律与性能优化",
+          "level": "L2",
+          "kind": "method",
+          "summary": "加速比与可改进比例；系统瓶颈定位。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c01-n05",
+          "title": "计算机发展与应用",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "摩尔定律、体系结构演进与应用领域概览。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c02",
+      "title": "数据表示与编码",
+      "order": 2,
+      "prerequisites": [
+        "co-c01"
+      ],
+      "scope": "408",
+      "summary": "进制转换、定点数四种机器码与表示范围，字符编码与三类校验码。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "数制与编码：进位计数制及转换、定点数的编码表示",
+          "校验码"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c02-n01",
+          "title": "进位计数制与转换",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "二/八/十/十六进制互转；真值与机器数。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c02-n02",
+          "title": "定点数编码：原码/反码/补码/移码",
+          "level": "L2",
+          "kind": "method",
+          "summary": "四种编码的表示范围与转换；补码 0 的唯一表示。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c02-n03",
+          "title": "补码运算与溢出",
+          "level": "L2",
+          "kind": "method",
+          "summary": "模运算视角、符号位参与运算、双符号位与进位判溢出。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c02-n04",
+          "title": "字符与字符串编码",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "ASCII、汉字国标/GBK 与 Unicode/UTF-8 概览；大小端。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c02-n05",
+          "title": "校验码：奇偶校验",
+          "level": "L2",
+          "kind": "method",
+          "summary": "奇/偶校验的检错能力与局限；校验位计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c02-n06",
+          "title": "校验码：CRC 与海明码",
+          "level": "L2",
+          "kind": "method",
+          "summary": "CRC 生成多项式与模 2 除法；海明码校验位位置、纠错与海明距离。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c03",
+      "title": "运算方法与运算电路",
+      "order": 3,
+      "prerequisites": [
+        "co-c02"
+      ],
+      "scope": "408",
+      "summary": "加法器与并行进位、乘除法的机器实现、ALU 结构。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "运算方法和运算电路：基本运算部件、加/减运算、乘/除运算、溢出判断"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c03-n01",
+          "title": "加法器与并行进位",
+          "level": "L2",
+          "kind": "method",
+          "summary": "串行进位与先行进位（CLA）原理；延迟与面积权衡。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c03-n02",
+          "title": "减法与补码加减运算",
+          "level": "L2",
+          "kind": "method",
+          "summary": "补码减法转化为加法；溢出判断的三种方法。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c03-n03",
+          "title": "乘法运算",
+          "level": "L2",
+          "kind": "method",
+          "summary": "原码一位乘、补码 Booth 乘、阵列乘法器；部分积与移位。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c03-n04",
+          "title": "除法运算",
+          "level": "L2",
+          "kind": "method",
+          "summary": "原码恢复余数法、加减交替法；商与余数符号。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c03-n05",
+          "title": "ALU 与运算部件",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "ALU 功能、标志位（ZF/SF/CF/OF）与数据通路连接。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c04",
+      "title": "浮点数表示与运算",
+      "order": 4,
+      "prerequisites": [
+        "co-c02"
+      ],
+      "scope": "408",
+      "summary": "IEEE 754 位域与规格化、浮点加减与舍入、特殊值与精度问题。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "浮点数的表示与运算：IEEE 754、浮点数运算"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c04-n01",
+          "title": "IEEE 754 浮点格式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "单/双精度的符号、阶码（移码）、尾数位域；真值还原与写出机器数。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c04-n02",
+          "title": "规格化与表示范围",
+          "level": "L2",
+          "kind": "method",
+          "summary": "规格化形式、阶码偏移、可表示范围与精度；非规格化数。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c04-n03",
+          "title": "浮点加减运算与舍入",
+          "level": "L2",
+          "kind": "method",
+          "summary": "对阶、尾数运算、规格化、舍入四步；就近舍入等策略。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c04-n04",
+          "title": "特殊值与精度陷阱",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "∞、NaN、±0；浮点比较与累积误差。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c04-n05",
+          "title": "定点与浮点表示对比",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "范围/精度/运算复杂度对比；给定场景选择表示方式。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c05",
+      "title": "存储系统",
+      "order": 5,
+      "prerequisites": [
+        "co-c01"
+      ],
+      "scope": "408",
+      "summary": "存储层次、SRAM/DRAM、芯片扩展与 CPU 连接、磁盘/SSD 与性能度量。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "存储器层次结构",
+          "主存储器：SRAM、DRAM、存储芯片、存储器与 CPU 连接、存储器扩展",
+          "外部存储器：磁盘、SSD"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c05-n01",
+          "title": "存储器层次结构与分类",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "寄存器-Cache-主存-辅存层次；按介质/存取方式分类。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c05-n02",
+          "title": "SRAM 与 DRAM",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "存储元结构、刷新与破坏性读出；容量与地址线/数据线关系。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c05-n03",
+          "title": "存储芯片与 CPU 连接",
+          "level": "L2",
+          "kind": "method",
+          "summary": "位扩展、字扩展、字位同时扩展；地址线分配与片选。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c05-n04",
+          "title": "磁盘与固态硬盘",
+          "level": "L2",
+          "kind": "method",
+          "summary": "磁道/柱面/扇区、平均存取时间；SSD 闪存与磨损均衡概念。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c05-n05",
+          "title": "存储器性能与局部性",
+          "level": "L2",
+          "kind": "method",
+          "summary": "时间/空间局部性；带宽与存取周期计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c05-n06",
+          "title": "存储系统综合计算",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "芯片数量、地址范围、扩展方案的综合计算题。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c06",
+      "title": "高速缓冲存储器 Cache",
+      "order": 6,
+      "prerequisites": [
+        "co-c05"
+      ],
+      "scope": "408",
+      "summary": "Cache 的地址划分、三种映射、替换与写策略，以及平均访问时间计算。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "高速缓冲存储器：Cache 基本原理、映射方式、替换算法、写策略"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c06-n01",
+          "title": "Cache 工作原理与命中率",
+          "level": "L2",
+          "kind": "method",
+          "summary": "局部性驱动、命中/缺失；命中率与平均访问时间公式。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c06-n02",
+          "title": "Cache 映射方式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "直接映射、全相联、组相联的地址字段划分与容量计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c06-n03",
+          "title": "替换算法与写策略",
+          "level": "L2",
+          "kind": "method",
+          "summary": "LRU/FIFO/随机替换；写直达与写回、写分配与不写分配。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "id": "co-c06-n04",
+          "title": "多级 Cache 与一致性概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "L1/L2/L3 协作；多核一致性 MESI 仅概念级（通用扩展）。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c06-n05",
+          "title": "Cache 性能综合计算",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "地址映射、缺失率、AMAT 与实际 CPI 的综合题。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c07",
+      "title": "虚拟存储器",
+      "order": 7,
+      "prerequisites": [
+        "co-c05",
+        "co-c06"
+      ],
+      "scope": "408",
+      "summary": "页式/段式/段页式虚拟存储的地址转换、TLB 与缺页处理，与操作系统内存管理交叉。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "虚拟存储器：页式虚拟存储器、段式虚拟存储器、段页式虚拟存储器"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c07-n01",
+          "title": "虚拟存储器概念与页式管理",
+          "level": "L2",
+          "kind": "method",
+          "summary": "逻辑地址到物理地址、页表与页表项；虚拟存储的容量与保护意义。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004",
+            "src-cmu-15-213"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c07-n02",
+          "title": "地址转换与 TLB",
+          "level": "L2",
+          "kind": "method",
+          "summary": "多级页表、TLB 命中/缺失流程；地址划分与页大小计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004",
+            "src-cmu-15-213"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c07-n03",
+          "title": "段式与段页式虚拟存储",
+          "level": "L2",
+          "kind": "method",
+          "summary": "段表、段页式两级映射；与页式的差异。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004",
+            "src-cmu-15-213"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c07-n04",
+          "title": "缺页处理与性能",
+          "level": "L2",
+          "kind": "method",
+          "summary": "缺页中断流程、页面置换与写回；有效访问时间计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004",
+            "src-cmu-15-213"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c08",
+      "title": "指令系统与机器级表示",
+      "order": 8,
+      "prerequisites": [
+        "co-c02"
+      ],
+      "scope": "408",
+      "summary": "指令格式与寻址方式、CISC/RISC，以及 C 程序到 x86 机器级表示的映射。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "指令系统的基本概念",
+          "指令格式",
+          "寻址方式",
+          "程序的机器级表示"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c08-n01",
+          "title": "指令系统与指令格式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "操作码/地址码、定长与变长指令、扩展操作码编码。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c08-n02",
+          "title": "寻址方式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "立即/直接/间接/寄存器/变址/相对寻址；有效地址计算与指令长度。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c08-n03",
+          "title": "CISC 与 RISC",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "设计哲学、指令数与 CPI 的取舍；典型代表。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c08-n04",
+          "title": "从高级语言到机器代码",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "预处理、编译、汇编、链接与可执行文件；目标文件与重定位概念。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c08-n05",
+          "title": "x86 机器级表示：选择与循环",
+          "level": "L2",
+          "kind": "method",
+          "summary": "条件码、比较与跳转、if/switch 与循环的汇编结构；寄存器使用约定。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c08-n06",
+          "title": "x86 机器级表示：过程调用与栈帧",
+          "level": "L2",
+          "kind": "method",
+          "summary": "call/ret、参数传递、栈帧布局与局部变量；递归的栈行为。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-cmu-15-213",
+            "src-csapp"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c09",
+      "title": "中央处理器",
+      "order": 9,
+      "prerequisites": [
+        "co-c08",
+        "co-c05"
+      ],
+      "scope": "408",
+      "summary": "CPU 结构与指令执行、硬布线/微程序控制器、异常中断，以及流水线与冒险处理。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "CPU 的功能和基本结构",
+          "指令执行过程",
+          "数据通路的功能和基本结构",
+          "控制器的功能和工作原理",
+          "异常和中断处理机制",
+          "指令流水线"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c09-n01",
+          "title": "CPU 功能与基本结构",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "运算器、控制器、寄存器组；用户可见与不可见寄存器。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c09-n02",
+          "title": "指令执行过程与数据通路",
+          "level": "L2",
+          "kind": "method",
+          "summary": "取指/间址/执行/中断周期；单总线数据通路的微操作序列。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c09-n03",
+          "title": "硬布线控制器",
+          "level": "L2",
+          "kind": "method",
+          "summary": "组合逻辑产生控制信号；设计步骤与速度/灵活性权衡。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c09-n04",
+          "title": "微程序控制器",
+          "level": "L2",
+          "kind": "method",
+          "summary": "微指令格式、控制存储器、微地址形成；微程序与机器指令的关系。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c09-n05",
+          "title": "异常与中断处理",
+          "level": "L2",
+          "kind": "method",
+          "summary": "异常分类（故障/自陷/终止）、中断响应过程与向量表。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c09-n06",
+          "title": "指令流水线原理与性能",
+          "level": "L2",
+          "kind": "method",
+          "summary": "五段流水线、吞吐率与加速比、流水线寄存器；理想与真实 CPI。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c09-n07",
+          "title": "流水线冒险与动态调度",
+          "level": "L3",
+          "kind": "method",
+          "summary": "结构/数据/控制冒险；转发、停顿、分支预测与乱序执行概念。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-c10",
+      "title": "总线与输入输出系统",
+      "order": 10,
+      "prerequisites": [
+        "co-c09"
+      ],
+      "scope": "408",
+      "summary": "总线事务与定时、I/O 接口，以及程序查询/中断/DMA 三种 I/O 控制方式。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "总线概述",
+          "总线事务和定时",
+          "I/O 系统基本概念",
+          "外部设备",
+          "I/O 接口",
+          "I/O 方式：程序查询、程序中断、DMA"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "co-c10-n01",
+          "title": "总线概念与分类",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "片内/系统/通信总线；数据/地址/控制总线与带宽计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "co-c10-n02",
+          "title": "总线事务与定时",
+          "level": "L2",
+          "kind": "method",
+          "summary": "同步/异步定时、总线仲裁；突发传输与总线周期。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c10-n03",
+          "title": "I/O 接口与端口编址",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "接口功能与结构；统一编址与独立编址的差异。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "co-c10-n04",
+          "title": "程序查询与程序中断方式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "查询流程与 CPU 占用；中断优先级、中断屏蔽与嵌套。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "co-c10-n05",
+          "title": "DMA 方式",
+          "level": "L2",
+          "kind": "method",
+          "summary": "DMA 控制器、数据传送过程、与中断方式的 CPU 开销对比。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-004"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "chapters": 10,
+    "nodes": 54,
+    "byLevel": {
+      "L1": 10,
+      "L2": 40,
+      "L3": 4
+    },
+    "byType": {
+      "single": 51,
+      "fill": 24,
+      "boolean": 8,
+      "short": 36,
+      "multiple": 1,
+      "code": 2
+    },
+    "byKind": {
+      "concept": 15,
+      "method": 36,
+      "practice": 3
+    },
+    "byScope": {
+      "408": 10
+    }
+  },
+  "handoff": {
+    "contentStatus": "outline_only",
+    "notIncluded": [
+      "题目与解析",
+      "L1/L2 正文",
+      "知识图谱坐标与布局",
+      "runtime content JSON"
+    ],
+    "nextSteps": [
+      "目录与来源复核后逐章撰写原创 L1/L2",
+      "每叶节点至少 3 道题；计算题占比不低于 40%",
+      "优先补 Cache/虚拟存储/机器级表示/流水线冒险 4 个缺口",
+      "与操作系统『内存管理』章交叉引用，避免重复计数"
+    ],
+    "versionNotes": "首版 R4 目录；10 章 54 节点；408 缺口清单见 exam408.gaps408。",
+    "copyPolicy": "408 官方大纲 reference_only；MIT OCW 6.004 与 CMU 15-213/CS:APP 只参考结构，不复制讲义。"
+  }
+}
