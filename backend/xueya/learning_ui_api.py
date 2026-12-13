@@ -14,10 +14,12 @@ from .execution_budget import current_budget
 
 class TrackedNativeModel:
     """Native image/audio options, with the main host's limiter and durable ledger."""
-    def __init__(self, host, course, model):
+    def __init__(self, host, course, model, *, base_url=None, api_key=None):
         self.host, self.scope, self.model = host, host.p.scope(course), model
         config = host.app.state.config
-        self.native = NativeProvider({'apiKey': config.api_key, 'baseURL': config.base_url, 'model': model,
+        native_key = api_key if api_key is not None else config.api_key
+        native_base = base_url or config.base_url
+        self.native = NativeProvider({'apiKey': native_key, 'baseURL': native_base, 'model': model,
                                       'maxRequests': 1000000, 'maxOutputTokens': config.max_output_tokens}, transport=getattr(host.app.state.provider, 'transport', None))
 
     async def generate(self, value):
@@ -45,7 +47,15 @@ class TrackedNativeModel:
 
 class Speech:
     def __init__(self, host, course):
-        self.asr, self.tts = TrackedNativeModel(host, course, 'mimo-v2.5-asr'), TrackedNativeModel(host, course, 'mimo-v2.5-tts')
+        # Audio stays on the configured native-audio provider (MiMo) even though
+        # the text model now comes from the OpenAI-compatible OpenCode Go endpoint.
+        config = host.app.state.config
+        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        audio_base = getattr(config, 'audio_base_url', '') or config.base_url
+        self.asr = TrackedNativeModel(host, course, getattr(config, 'asr_model', 'mimo-v2.5-asr'),
+                                      base_url=audio_base, api_key=audio_key)
+        self.tts = TrackedNativeModel(host, course, getattr(config, 'audio_model', 'mimo-v2.5-tts'),
+                                      base_url=audio_base, api_key=audio_key)
 
     async def transcribe(self, value):
         result = await self.asr.generate({'signal': value.get('signal'), 'asrOptions': {'language': 'auto'},
@@ -98,7 +108,8 @@ class LearningPages:
         if factory:
             return factory(self.h, course)
         config = self.h.app.state.config
-        speech = Speech(self.h, course) if config.api_key else None
+        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        speech = Speech(self.h, course) if audio_key else None
         return MediaService(self.resolve_media, image_model=TrackedNativeModel(self.h, course, config.model) if config.api_key and MODELS.get(config.model, {}).get('image') else None,
                             asr=speech, tts=speech, cache=self.h.checkpoints)
 

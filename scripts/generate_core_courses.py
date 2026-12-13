@@ -81,7 +81,7 @@ COURSES = {
 
 def configure(code):
     config = COURSES[code]
-    gen.DEFAULT_MODEL = 'mimo-v2.6-flash'
+    gen.DEFAULT_MODEL = 'deepseek-v4.1-flash'
     gen.COURSE_CODE = code
     gen.COURSE_NAME = config['name']
     gen.COURSE_SUBJECT = config['name']

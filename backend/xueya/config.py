@@ -16,8 +16,15 @@ class Config:
     port: int = 4173
     api_key: str = ""
     tavily_api_key: str = ""
-    base_url: str = "https://api.xiaomimimo.com/v1"
-    model: str = "mimo-v2.6-flash"
+    base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    model: str = "deepseek-v4.1-flash"
+    session_id: str = "xueya-copilot"
+    # Audio/TTS stays on a separately configured provider (MiMo native audio);
+    # text models come from the main OpenAI-compatible endpoint above.
+    audio_base_url: str = ""
+    audio_api_key: str = ""
+    audio_model: str = "mimo-v2.5-tts"
+    asr_model: str = "mimo-v2.5-asr"
     api_slots: int = 2
     platform_enabled: bool = True
     auto_import_demo: bool = False
@@ -116,6 +123,11 @@ def load_config() -> Config:
                   port=int(env.get("PORT", 4173)), api_key=key,
                   tavily_api_key=env.get("TAVILY_API_KEY", "").strip("\"'"),
                   base_url=env.get("MIMO_BASE_URL", Config.base_url), model=env.get("MIMO_MODEL", Config.model),
+                  session_id=env.get("MIMO_SESSION_ID", Config.session_id),
+                  audio_base_url=env.get("MIMO_AUDIO_BASE_URL", "") or env.get("MIMO_BASE_URL", Config.base_url),
+                  audio_api_key=env.get("MIMO_AUDIO_API_KEY", "") or env.get("MIMO_API_KEY", ""),
+                  audio_model=env.get("MIMO_AUDIO_MODEL", Config.audio_model),
+                  asr_model=env.get("MIMO_ASR_MODEL", Config.asr_model),
                   api_slots=max(1, min(8, int(env.get("API_MAX_CONCURRENT", 4)))),
                   platform_enabled=env.get("XUEYA_PLATFORM_ENABLED", "1") != "0",
                   auto_import_demo=env.get('XUEYA_AUTO_IMPORT_DEMO', '0') == '1',

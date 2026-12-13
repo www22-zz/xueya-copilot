@@ -241,7 +241,9 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             plain = plain[:990] + '…'
 
         host = getattr(app.state, 'learning', None)
-        if not host or not app.state.config.api_key:
+        config = app.state.config
+        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        if not host or not audio_key:
             return JSONResponse({"ok": False, "error": "TTS_NOT_CONFIGURED", "fallback": True})
 
         try:

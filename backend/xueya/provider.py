@@ -64,8 +64,11 @@ class MimoProvider:
                 try:
                     if request_id:
                         status = 'succeeded' if state['usable'] else 'failed' if state['complete'] else 'unknown'
+                        usage = state['usage'] or {}
+                        reported = bool(usage.get('cost')) or bool(usage.get('opencode'))
                         self.platform.db.execute('UPDATE invocations SET status=?,updated_at=?,usage_json=?,billing_status=? WHERE id=?',
-                            (status, utc_now(), dumps(state['usage']) if state['usage'] else None, 'unknown' if status == 'unknown' else 'not_reported', request_id))
+                            (status, utc_now(), dumps(state['usage']) if state['usage'] else None,
+                             'reported' if reported else ('unknown' if status == 'unknown' else 'not_reported'), request_id))
                         key = 'invocation-context:'+request_id
                         row = self.platform.db.one('SELECT value FROM meta WHERE key=?', (key,))
                         if row:
@@ -80,11 +83,23 @@ class MimoProvider:
                     if release:
                         release()
 
+    def routing_headers(self):
+        """OpenCode Go requires a stable session header; other providers need none."""
+        from urllib.parse import urlsplit
+        host = (urlsplit(self.config.base_url).hostname or '').lower()
+        if 'opencode.ai' not in host:
+            return {}
+        seed = getattr(self.config, 'session_id', '') or 'xueya-copilot'
+        session = 'ses_' + __import__('hashlib').sha256(seed.encode('utf-8')).hexdigest()[:24]
+        return {'x-opencode-session': session}
+
     def new_client(self, timeout):
+        headers = {'Authorization': 'Bearer '+self.config.api_key, 'Content-Type': 'application/json'}
+        headers.update(self.routing_headers())
         return httpx.AsyncClient(timeout=timeout, follow_redirects=False, transport=self.transport,
                                  limits=httpx.Limits(max_connections=self.config.api_slots,
                                                     max_keepalive_connections=self.config.api_slots, keepalive_expiry=60),
-                                 headers={'Authorization': 'Bearer '+self.config.api_key, 'Content-Type': 'application/json'})
+                                 headers=headers)
 
     async def probe_connectivity(self):
         """Non-inference origin GET with no credentials or user content.
