@@ -1,0 +1,60 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:03:22+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4x-os2-s01",
+      "questionVersion": 1,
+      "contentHash": "6337026de0d15ad6fa34fa22083870377bae9baa500b292a50c22fde01c2cf30",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-s01",
+          "derivation": "时间片 q=3 ms，忽略切换开销，0 时刻就绪队列为 P1,P2,P3,P4。按 RR 依次执行：\n1) P1 运行 0-3，剩余 3，入队尾；队列 P2,P3,P4,P1。\n2) P2 运行 3-6，剩余 1，入队尾；队列 P3,P4,P1,P2。\n3) P3 运行 6-9，剩余 6，入队尾；队列 P4,P1,P2,P3。\n4) P4 运行 9-11，剩余 0，完成；队列 P1,P2,P3。\n5) P1 运行 11-14，剩余 0，完成；队列 P2,P3。\n6) P2 运行 14-15，剩余 0，完成；队列 P3。\n7) P3 运行 15-18，剩余 3，入队尾；队列 P3。\n8) P3 运行 18-21，剩余 0，完成。\n因此 P3 的完成时间为 21 ms，到达时间为 0，周转时间 = 完成时间 - 到达时间 = 21 - 0 = 21 ms。\n选项检查：A: 21 ms，正确；B: 20 ms，不符合计算；C: 18 ms，这是 P3 第二次运行结束时刻，但此时 P3 尚未完成；D: 24 ms，不符合计算。",
+          "optionChecks": [
+            "A: 21 ms，正确，P3 完成时刻为 21 ms",
+            "B: 20 ms，错误，P3 完成时刻不是 20 ms",
+            "C: 18 ms，错误，18 ms 时 P3 还剩 3 ms",
+            "D: 24 ms，错误，P3 完成时刻不是 24 ms"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-s01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

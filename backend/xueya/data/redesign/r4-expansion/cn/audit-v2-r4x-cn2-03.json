@@ -1,0 +1,55 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:08:08+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4x-cn2-d03",
+      "questionVersion": 1,
+      "contentHash": "0764fcfbf11c420f0beb44f3cac4ddda83dde5b39e4b298cf6d1beb104448d23",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-cn2-d03",
+          "derivation": "四个网段为 198.51.100.0/24 至 198.51.103.0/24，第三字节分别为 100、101、102、103。将第三字节写成 8 位二进制：100=01100100，101=01100101，102=01100110，103=01100111。它们前 6 位均为 011001，后 2 位覆盖 00、01、10、11，因此可聚合为 /22。前两字节 198.51 不变，第三字节取公共前缀 01100100 的高 6 位并补 0，即 01100100=100，所以聚合前缀为 198.51.100.0/22。验证：198.51.100.0/22 覆盖 198.51.100.0～198.51.103.255，恰好包含这 4 个 /24 网段，且是最具体聚合。",
+          "optionChecks": [],
+          "finalAnswer": "198.51.100.0/22",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-cn2-d03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

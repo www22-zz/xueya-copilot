@@ -1,0 +1,169 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:07:02+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "r4x-cn2-b03",
+      "questionVersion": 1,
+      "contentHash": "922ba3816e703cd463044f9aeadeeb106d81836e7908add3232569b82c8cab09",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-cn2-b03",
+          "derivation": "单段链路传播时延：d=1000 km=10^6 m，v=2×10^8 m/s，故 t_prop=10^6/(2×10^8)=0.005 s=5 ms。单段链路发送时延：带宽 R=10 Mb/s=10^7 b/s。端到端单向传播时延为 3×5=15 ms。RTT 取 2 倍单向端到端传播时延，即 2×15=30 ms。\n(1) 电路交换：建立连接时间为 2 个 RTT=60 ms；报文发送时延=6000/10^7=0.0006 s=0.6 ms；端到端单向传播时延=15 ms。总时间=60+0.6+15=75.6 ms。\n(2) 报文交换：3 段链路存储转发。每段发送时延=6000/10^7=0.6 ms。总时间=3×0.6+15=1.8+15=16.8 ms。\n(3) 分组交换：3 个分组，每个 2000 bit，单分组单段发送时延=2000/10^7=0.0002 s=0.2 ms。流水线存储转发下，总时间=首分组到达目的所需时间 + 其余 2 个分组依次发送所需时间。首分组经过 3 段：3×0.2+15=15.6 ms；其余 2 个分组在首分组之后以流水线方式发送，每个额外增加 0.2 ms，共 0.4 ms。总时间=15.6+0.4=16.0 ms。也可写为 (3+3-1)×0.2+15=5×0.2+15=16.0 ms。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "t_prop(单段)=1000×10^3/(2×10^8)=5 ms；端到端单向传播时延=3×5=15 ms；RTT=2×15=30 ms；建立连接=2 RTT=60 ms；报文发送时延=6000/10^7=0.6 ms；总时间=60+0.6+15=75.6 ms。",
+              "answer": "75.6 ms"
+            },
+            "p2": {
+              "steps": "每段发送时延=6000/10^7=0.6 ms；3 段存储转发发送时延合计=3×0.6=1.8 ms；端到端传播时延=15 ms；总时间=1.8+15=16.8 ms。",
+              "answer": "16.8 ms"
+            },
+            "p3": {
+              "steps": "每个分组长度=2000 bit；单分组单段发送时延=2000/10^7=0.2 ms；流水线存储转发总时间=(分组数+链路数-1)×单分组单段发送时延+端到端传播时延=(3+3-1)×0.2+15=5×0.2+15=16.0 ms。",
+              "answer": "16.0 ms"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-cn2-b03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-cn2-d03",
+      "questionVersion": 1,
+      "contentHash": "5842d4d25545e787cd175eec910b5426839d930656e8869294fd60e0a640b806",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "r4x-cn2-d03",
+          "derivation": "8 个网段为 192.168.8.0/24 到 192.168.15.0/24。第三字节分别为 8,9,10,11,12,13,14,15，二进制为 00001000 到 00001111，前 4 位均为 0000，第 5 位开始不同。因此最长公共前缀长度为 16+4=20 位。公共前缀为 192.168.0000xxxx，即 192.168.0.0/20 到 192.168.15.255 的范围；合并后的路由为 192.168.0.0/20。",
+          "optionChecks": [],
+          "finalAnswer": "192.168.0.0/20",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题结果与标准答案不一致：8~15 的第三字节二进制为 00001000~00001111，前 4 位相同、第 5 位不同，最长公共前缀应为 /20，合并路由为 192.168.0.0/20，而非 192.168.8.0/21。; 解析中“前 5 位相同”错误：8=00001000 与 15=00001111 在第 5 位（从高位起）已不同，公共前缀只有 4 位。; 解析用地址数验算也自相矛盾：8 个 /24 共 2^11 个地址，对应前缀长度 32-11=21，但 192.168.8.0/21 实际覆盖 192.168.8.0~192.168.15.255，恰好 8 个 /24，地址数验",
+        "result": {
+          "id": "r4x-cn2-d03",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解题结果与标准答案不一致：8~15 的第三字节二进制为 00001000~00001111，前 4 位相同、第 5 位不同，最长公共前缀应为 /20，合并路由为 192.168.0.0/20，而非 192.168.8.0/21。",
+            "解析中“前 5 位相同”错误：8=00001000 与 15=00001111 在第 5 位（从高位起）已不同，公共前缀只有 4 位。",
+            "解析用地址数验算也自相矛盾：8 个 /24 共 2^11 个地址，对应前缀长度 32-11=21，但 192.168.8.0/21 实际覆盖 192.168.8.0~192.168.15.255，恰好 8 个 /24，地址数验算本身成立；然而按二进制公共前缀应为 /20，标准答案 /21 与二进制推导冲突，需修题。",
+            "标准答案 192.168.8.0/21 与独立结果 192.168.0.0/20 实质不一致，题目不可按现答案发布。"
+          ],
+          "correctedAnswer": "192.168.0.0/20"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解题结果与标准答案不一致：8~15 的第三字节二进制为 00001000~00001111，前 4 位相同、第 5 位不同，最长公共前缀应为 /20，合并路由为 192.168.0.0/20，而非 192.168.8.0/21。; 解析中“前 5 位相同”错误：8=00001000 与 15=00001111 在第 5 位（从高位起）已不同，公共前缀只有 4 位。; 解析用地址数验算也自相矛盾：8 个 /24 共 2^11 个地址，对应前缀长度 32-11=21，但 192.168.8.0/21 实际覆盖 192.168.8.0~192.168.15.255，恰好 8 个 /24，地址数验"
+      ]
+    },
+    {
+      "id": "r4x-cn2-f01",
+      "questionVersion": 1,
+      "contentHash": "379bf49f87295db9e168349ce1c442cdc980e8453251f6ddb658ace7bacc068e",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-cn2-f01",
+          "derivation": "HTTP/1.1 持久连接，只建立一次 TCP 连接，耗时 1 RTT。\n非流水线：建立 TCP 连接 1 RTT；请求并收到 HTML 1 RTT；解析出 4 张图片后，依次请求 4 张图片，每张 1 RTT，共 4 RTT。总时间=1+1+4=6 RTT。\n流水线：建立 TCP 连接 1 RTT；请求并收到 HTML 1 RTT；解析出 4 张图片后，可连续发出 4 个图片请求，服务器按序连续响应，4 张图片的请求-响应交互在流水线下共需 1 RTT（从发出第一个图片请求到收完最后一张图片）。总时间=1+1+1=3 RTT。\n逐项检查：A 为 6 和 3，正确；B 为 6 和 4，流水线多算 1 RTT，错误；C 为 7 和 4，均多算，错误；D 为 5 和 3，非流水线少算 1 RTT，错误。",
+          "optionChecks": [
+            "A: 6 个 RTT 和 3 个 RTT，正确",
+            "B: 6 个 RTT 和 4 个 RTT，流水线方式错误",
+            "C: 7 个 RTT 和 4 个 RTT，两种方式均错误",
+            "D: 5 个 RTT 和 3 个 RTT，非流水线方式错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-cn2-f01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
