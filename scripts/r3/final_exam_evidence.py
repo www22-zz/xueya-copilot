@@ -193,6 +193,25 @@ def main():
               (str(len(entries)) in home_text and str(pool_total) in home_text
                and '可作答原创题' in home_text and '真题可作答' in home_text), '')
         check('408 首页展示四科真实进度与最近记录', ('四科备考进度' in home_text and '最近记录' in home_text), '')
+        # lead 修复：考点专项卡片只聚合四门 408 课程（不再把 ML/DL/AI Agent/数据库混算）
+        mastery = api_get('/api/learning/space/catalog/mastery').get('courses') or []
+        subject_ids = ['course-data-structures', 'course-computer-organization', 'course-operating-system', 'course-computer-network']
+        subject_nodes = 0
+        subject_questions = 0
+        for course in mastery:
+            if course.get('courseId') not in subject_ids:
+                continue
+            subject_nodes += len(course.get('nodes') or [])
+            subject_questions += int(course.get('questionCount') or 0)
+        expected_card = '4 门课程 · %d 个考点 · %d 道课程题' % (subject_nodes, subject_questions)
+        check('408 首页考点专项卡片只统计四门 408 课程（%s）' % expected_card, expected_card in home_text,
+              'subjectNodes=%d subjectQuestions=%d' % (subject_nodes, subject_questions))
+        all_course_count = sum(int(course.get('questionCount') or 0) for course in mastery)
+        check('408 首页未把非 408 课程混算进考点专项卡片',
+              all_course_count != subject_questions and ('%d 道课程题' % all_course_count) not in home_text,
+              'allCourses=%d subjectCourses=%d' % (all_course_count, subject_questions))
+        check('408 首页可作答原创题口径文案（408 题池及 4 门课程题）',
+              '408 题池及 4 门课程题' in home_text, '')
 
         # ------------------------------------------------ B. 考点专项交互
         goto(page, '#space/exam408/special', '.e4-question', 1400)

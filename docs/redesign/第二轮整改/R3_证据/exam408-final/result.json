@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T18:31:33+0800",
+  "generatedAt": "2026-12-13T18:52:52+0800",
   "branch": "remediation/r1-r6-20261213",
   "environment": {
     "baseUrl": "http://127.0.0.1:4186",
@@ -8,12 +8,12 @@
     "note": "交付库一致性快照副本（SQLite backup API）；交付库本身未修改。"
   },
   "snapshot": {
-    "capturedAt": "2026-12-13T18:16:34+0800",
-    "sourceMtime": "2026-12-13T18:12:44+0800",
+    "capturedAt": "2026-12-13T18:51:36+0800",
+    "sourceMtime": "2026-12-13T18:47:58+0800",
     "copies": {
       ".tmp\\r3-final\\db\\workspace.sqlite": {
-        "sha256": "4bab1445a1fd3c8304fac5c79eea9d7eb86616b5e373cd3ba58fafc5c1249cdd",
-        "bytes": 15626240,
+        "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
+        "bytes": 15794176,
         "counts": {
           "course_catalog": 8,
           "knowledge_nodes": 489,
@@ -21,8 +21,13 @@
           "question_publications": 1931,
           "papers": 21,
           "attempts": 331,
-          "published": 1750,
-          "quarantined": 181,
+          "published": 1809,
+          "quarantined": 122,
+          "active_questions": 1809,
+          "quarantined_questions": 122,
+          "leaves": 413,
+          "chapters": 76,
+          "question_versions": 4146,
           "courses_published_public": 8,
           "course_ids": [
             "course-ai-agent",
@@ -37,8 +42,8 @@
         }
       },
       ".tmp\\r3-final\\db-exam\\workspace.sqlite": {
-        "sha256": "4bab1445a1fd3c8304fac5c79eea9d7eb86616b5e373cd3ba58fafc5c1249cdd",
-        "bytes": 15626240,
+        "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
+        "bytes": 15794176,
         "counts": {
           "course_catalog": 8,
           "knowledge_nodes": 489,
@@ -46,8 +51,13 @@
           "question_publications": 1931,
           "papers": 21,
           "attempts": 331,
-          "published": 1750,
-          "quarantined": 181,
+          "published": 1809,
+          "quarantined": 122,
+          "active_questions": 1809,
+          "quarantined_questions": 122,
+          "leaves": 413,
+          "chapters": 76,
+          "question_versions": 4146,
           "courses_published_public": 8,
           "course_ids": [
             "course-ai-agent",
@@ -64,13 +74,13 @@
     }
   },
   "v2Paper": {
-    "id": "paper-10492285fe680b4dff9a8c74c3802f912da92132",
+    "id": "paper-1f0629a4147ade0b788903544b1d4fa153c07675",
     "status": "ready",
     "questionCount": 47,
     "totalScore": 150.0,
     "durationMinutes": 180,
     "blueprintVersion": 2,
-    "createdAt": "2026-12-13T10:32:08.144Z",
+    "createdAt": "2026-12-13T10:53:28.079Z",
     "points": [
       2.0,
       2.0,
@@ -120,7 +130,8 @@
       7.0,
       9.0
     ],
-    "createdVia": "UI 生成按钮 → POST /api/learning/space/catalog/exams（raw fetch 读取 409 gaps）"
+    "createdVia": "UI 生成按钮 → POST /api/learning/space/catalog/exams（raw fetch 读取 409 gaps）",
+    "statusAfterSubmit": "submitted"
   },
   "viewports": [
     {
@@ -138,9 +149,9 @@
   ],
   "checks": [
     {
-      "name": "登录隔离验收账号（真实账号 API）",
+      "name": "登录/注册隔离验收账号（真实账号 API）",
       "passed": true,
-      "detail": "HTTP 200"
+      "detail": "login=401 register=200"
     },
     {
       "name": "真题索引接口返回 846 个题号 / 18 年",
@@ -148,9 +159,9 @@
       "detail": "[\"2009\", \"2010\", \"2011\", \"2012\", \"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\", \"2025\", \"2026\"]"
     },
     {
-      "name": "408 可作答原创题接口计数 = 1152 道",
+      "name": "408 可作答原创题接口计数 = 1211 道",
       "passed": true,
-      "detail": "{\"fill\": 183, \"multiple\": 64, \"short\": 83, \"single\": 822}"
+      "detail": "{\"fill\": 183, \"multiple\": 65, \"short\": 83, \"single\": 880}"
     },
     {
       "name": "找到真实多选题考点（ds-c01-n2）",
@@ -243,12 +254,27 @@
       "detail": ""
     },
     {
-      "name": "408 首页区分真题索引与可作答题量（846 索引 / 1152 可作答）",
+      "name": "408 首页区分真题索引与可作答题量（846 索引 / 1211 可作答）",
       "passed": true,
       "detail": ""
     },
     {
       "name": "408 首页展示四科真实进度与最近记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "408 首页考点专项卡片只统计四门 408 课程（4 门课程 · 217 个考点 · 836 道课程题）",
+      "passed": true,
+      "detail": "subjectNodes=217 subjectQuestions=836"
+    },
+    {
+      "name": "408 首页未把非 408 课程混算进考点专项卡片",
+      "passed": true,
+      "detail": "allCourses=1434 subjectCourses=836"
+    },
+    {
+      "name": "408 首页可作答原创题口径文案（408 题池及 4 门课程题）",
       "passed": true,
       "detail": ""
     },
@@ -275,7 +301,7 @@
     {
       "name": "模拟考试页用真实 API 生成 v2 标准卷（UI 成功路径）",
       "passed": true,
-      "detail": "http://127.0.0.1:4186/#space/exam408/paper/paper-10492285fe680b4dff9a8c74c3802f912da92132"
+      "detail": "http://127.0.0.1:4186/#space/exam408/paper/paper-1f0629a4147ade0b788903544b1d4fa153c07675"
     },
     {
       "name": "v2 卷为 47 题 / 150 分 / 180 分钟",
@@ -320,7 +346,7 @@
     {
       "name": "作答后自动保存状态可见",
       "passed": true,
-      "detail": "已保存 18:32:16"
+      "detail": "已保存 18:53:36"
     },
     {
       "name": "答题卡已答计数随作答更新",
@@ -340,7 +366,7 @@
     {
       "name": "综合题作答后自动保存",
       "passed": true,
-      "detail": "已保存 18:32:21"
+      "detail": "已保存 18:53:41"
     },
     {
       "name": "单题模式只显示当前题",
@@ -375,7 +401,7 @@
     {
       "name": "报告含真实客观题得分（程序判分）",
       "passed": true,
-      "detail": 4
+      "detail": 0
     },
     {
       "name": "报告四科分布合计真实",
@@ -395,7 +421,7 @@
     {
       "name": "空态：注册/登录全新隔离账号（真实空数据）",
       "passed": true,
-      "detail": "HTTP 400"
+      "detail": "HTTP 200"
     },
     {
       "name": "空账号首页真实显示未学习/无记录",
@@ -1060,12 +1086,12 @@
       "2025",
       "2026"
     ],
-    "poolTotal": 1152,
+    "poolTotal": 1211,
     "poolByType": {
       "fill": 183,
-      "multiple": 64,
+      "multiple": 65,
       "short": 83,
-      "single": 822
+      "single": 880
     },
     "courses": [
       {
@@ -1119,24 +1145,24 @@
     ]
   },
   "report": {
-    "paperId": "paper-10492285fe680b4dff9a8c74c3802f912da92132",
+    "paperId": "paper-1f0629a4147ade0b788903544b1d4fa153c07675",
     "status": "submitted",
-    "score": 4,
+    "score": 0,
     "maxScore": 150,
-    "objectiveScore": 4,
+    "objectiveScore": 0,
     "subjectiveScore": 0,
     "pendingPoints": 70,
     "scoringMode": "pending",
     "subjectStats": {
       "数据结构": {
-        "score": 2,
+        "score": 0,
         "maxScore": 45,
         "pending": 2,
         "pendingPoints": 23,
         "questionCount": 13
       },
       "计算机组成原理": {
-        "score": 2,
+        "score": 0,
         "maxScore": 45,
         "pending": 2,
         "pendingPoints": 23,
@@ -1157,8 +1183,8 @@
         "questionCount": 9
       }
     },
-    "lossQuestionCount": 45,
-    "submittedAt": "2026-12-13T10:32:29.511Z"
+    "lossQuestionCount": 47,
+    "submittedAt": "2026-12-13T10:53:49.551Z"
   },
-  "generatedAtDisplay": "2026-12-13 18:32:42"
+  "generatedAtDisplay": "2026-12-13 18:54:02"
 }
