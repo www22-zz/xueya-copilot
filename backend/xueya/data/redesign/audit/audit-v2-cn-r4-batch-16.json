@@ -1,0 +1,311 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:43+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9f6c1fdbf96afd02e0b7e865af1665d37f85d4f2878e9c918365758f705487df",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n04-q1",
+          "derivation": "状态行“HTTP/1.1 304 Not Modified”中的状态码是十进制整数 304。304 属于 3xx 重定向类，表示资源未修改，客户端可继续使用缓存副本；ETag 用于条件请求校验，但不改变状态码数值。",
+          "optionChecks": [],
+          "finalAnswer": "304",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c09-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "f0fc98e78d08744fb2801dd3f26567d47ab3293db5a87a8aa7756b2f1c74434a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n05-q1",
+          "derivation": "命中率 = 缓存命中次数 / 总请求次数 = 1700 / 2000 = 0.85，即 85%。未命中 300 次不计入命中，但计入总请求次数。",
+          "optionChecks": [],
+          "finalAnswer": "85%",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c09-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "b7158e7baae73228425e6cf504a23ad6c35c7ddec141f9535a3dc15a1c86ef21",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n06-q1",
+          "derivation": "按阶段累加：DNS 解析 2 个 RTT = 2×50 = 100 ms；TCP 三次握手 1 个 RTT = 50 ms；TLS 1.3 完整握手 1 个 RTT = 50 ms；HTTP 请求与响应 1 个 RTT = 50 ms，另加服务器处理 10 ms；正文传输 20 ms。总时长 = 100 + 50 + 50 + 50 + 10 + 20 = 280 ms。",
+          "optionChecks": [],
+          "finalAnswer": "280 ms",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "independent 的推导中各阶段数值（100+50+50+50+10+20）相加应为 380 ms，但其结论写成 280 ms，存在算术错误，与标准答案 380 ms 不一致。; 标准答案与解析的计算过程正确，应以 380 ms 为准。",
+        "result": {
+          "id": "cn-c09-n06-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "independent 的推导中各阶段数值（100+50+50+50+10+20）相加应为 380 ms，但其结论写成 280 ms，存在算术错误，与标准答案 380 ms 不一致。",
+            "标准答案与解析的计算过程正确，应以 380 ms 为准。"
+          ],
+          "correctedAnswer": "380 ms"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:independent 的推导中各阶段数值（100+50+50+50+10+20）相加应为 380 ms，但其结论写成 280 ms，存在算术错误，与标准答案 380 ms 不一致。; 标准答案与解析的计算过程正确，应以 380 ms 为准。"
+      ]
+    },
+    {
+      "id": "cn-c09-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "c06d466307cf42c61a8c071c4cdb14d3be35073b969e78805496571f0694e7bb",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n06-q2",
+          "derivation": "DNS 命中，不计 DNS 时间。TCP 三次握手需要 1 个 RTT，即 40 ms。持久连接复用于 7 个对象，每个对象的 HTTP 请求与响应合计 1 个 RTT，因此 HTTP 阶段为 7×40=280 ms。服务器处理与传输时间忽略不计。总时间=40+280=320 ms。",
+          "optionChecks": [
+            "A: 320 ms，等于 TCP 握手 1 RTT 加 7 个对象各 1 RTT，正确。",
+            "B: 280 ms，只计算了 7 个 HTTP 请求/响应 RTT，漏掉 TCP 握手，错误。",
+            "C: 600 ms，相当于 15 个 RTT，与题设对象数量和持久连接不符，错误。",
+            "D: 40 ms，只计算了 TCP 握手，漏掉 7 个对象的 HTTP 请求/响应，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "题干“从建立连接到收完 7 个对象”存在歧义：若“建立连接”指 TCP 连接建立完成（握手完成）为计时起点，则答案为 280 ms（选项 B）；若指发起 TCP 连接建立过程，则答案为 320 ms（选项 A）。; 标准答案（280 ms）与 independent（320 ms）实质不一致，且 independent 的 optionChecks 将 A 判为正确、B 判为错误，与标准答案相反。; 解析虽最终选择 280 ms，但其推导过程先写“总计 40+280=320 ms？”再以“从建立连接到收完”为由排除握手，逻辑摇摆且未消除歧义，教学上易造成误解。",
+        "result": {
+          "id": "cn-c09-n06-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "题干“从建立连接到收完 7 个对象”存在歧义：若“建立连接”指 TCP 连接建立完成（握手完成）为计时起点，则答案为 280 ms（选项 B）；若指发起 TCP 连接建立过程，则答案为 320 ms（选项 A）。",
+            "标准答案（280 ms）与 independent（320 ms）实质不一致，且 independent 的 optionChecks 将 A 判为正确、B 判为错误，与标准答案相反。",
+            "解析虽最终选择 280 ms，但其推导过程先写“总计 40+280=320 ms？”再以“从建立连接到收完”为由排除握手，逻辑摇摆且未消除歧义，教学上易造成误解。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:题干“从建立连接到收完 7 个对象”存在歧义：若“建立连接”指 TCP 连接建立完成（握手完成）为计时起点，则答案为 280 ms（选项 B）；若指发起 TCP 连接建立过程，则答案为 320 ms（选项 A）。; 标准答案（280 ms）与 independent（320 ms）实质不一致，且 independent 的 optionChecks 将 A 判为正确、B 判为错误，与标准答案相反。; 解析虽最终选择 280 ms，但其推导过程先写“总计 40+280=320 ms？”再以“从建立连接到收完”为由排除握手，逻辑摇摆且未消除歧义，教学上易造成误解。"
+      ]
+    },
+    {
+      "id": "cn-c09-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "088475c2b166bdb609fc4465191b780253c25c15dfd1337a8d321d49846a8ba4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n06-q3",
+          "derivation": "TLS 1.2 完整握手通常需要 2 个 RTT。TLS 1.2 总时长：TCP 握手 1 RTT + TLS 握手 2 RTT + HTTP 请求/响应 1 RTT + 服务器处理 10 ms + 正文传输 30 ms = 4×50+40=240 ms。TLS 1.3 完整握手为 1 个 RTT，总时长：1+1+1=3 个 RTT，再加 40 ms，即 3×50+40=190 ms。减少量=240-190=50 ms。",
+          "optionChecks": [
+            "A: 50 ms，等于 TLS 握手减少的 1 个 RTT，正确。",
+            "B: 100 ms，相当于减少 2 个 RTT，错误。",
+            "C: 150 ms，相当于减少 3 个 RTT，错误。",
+            "D: 20 ms，只对应服务器处理与正文传输时间，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c09-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "26b1bd76c501e6450bc049cbeccf5160d36c08d78919295f091e023e299c6ce5",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n06-q4",
+          "derivation": "RTT=40 ms。p1：DNS 2 RTT=80 ms；TCP 握手 1 RTT=40 ms；TLS 1.3 完整握手 1 RTT=40 ms；HTTP 请求/响应 1 RTT=40 ms；服务器处理 15 ms；HTML 正文传输 25 ms。累计=80+40+40+40+15+25=240 ms。p2：连接复用，4 个子资源每个请求/响应 1 RTT，共 4×40=160 ms；每个子资源服务器处理与传输共 20 ms，共 4×20=80 ms；子资源阶段=240 ms；累计总时长=240+240=480 ms。p3：TLS 会话复用为 0 RTT，即省去 TLS 握手的 40 ms；其余时间不变，总时长=480-40=440 ms。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "DNS：2×40=80 ms；TCP：40 ms；TLS 1.3：40 ms；HTTP 请求/响应：40 ms；服务器处理：15 ms；HTML 传输：25 ms。合计 80+40+40+40+15+25=240 ms。",
+              "answer": "240 ms"
+            },
+            "p2": {
+              "steps": "4 个子资源的请求/响应：4×40=160 ms；服务器处理与传输：4×20=80 ms；子资源阶段合计 240 ms；累计总时长 240+240=480 ms。",
+              "answer": "480 ms"
+            },
+            "p3": {
+              "steps": "TLS 1.3 会话复用为 0 RTT，省去 TLS 握手 40 ms；总时长 480-40=440 ms。",
+              "answer": "440 ms"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

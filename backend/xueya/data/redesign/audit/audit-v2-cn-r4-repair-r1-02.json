@@ -1,0 +1,315 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:44:43+0800",
+  "total": 6,
+  "approved": 5,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "cn-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "e28967ab776f8bc0b346732e10e07b666a319a1d65006684a76486ffcd403d1e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n04-q2",
+          "derivation": "总传播时延：4×200 km=800 km=8×10^5 m，8×10^5/(2×10^8)=4×10^-3 s=4 ms。呼叫建立往返时延按题意为2×总传播时延=8 ms。建立后数据独占信道连续发送，15000 bit/10 Mbit/s=1.5 ms；数据从源到目的的传播时延为4 ms。因此总时延=8+1.5+4=13.5 ms。",
+          "optionChecks": [
+            "A: 13.5 ms，与推导结果一致，成立。",
+            "B: 16.5 ms，比正确结果多3 ms，不成立。",
+            "C: 12.5 ms，比正确结果少1 ms，不成立。",
+            "D: 10.5 ms，比正确结果少3 ms，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "c15210426d6c08b3a8fa0fd56ca7101d70d713d541583ab16c73e04737a66cc2",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n04-q3",
+          "derivation": "报文交换中，报文在每个节点存储转发。发送端发送报文耗时150000/100000000=1.5 ms；随后每段链路传播2 ms，共3段传播6 ms；中间两个交换节点各需先完整接收再转发，每个节点增加1.5 ms，共3 ms。总时延=1.5+6+3=10.5 ms。",
+          "optionChecks": [
+            "A: 10.5 ms，与推导结果一致，成立。",
+            "B: 16 ms，不成立。",
+            "C: 14 ms，不成立。",
+            "D: 18 ms，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "12d66f05b8f36856309d64f259e24af4c6deb0b71aaee121084c2b3460206a70",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n05-q1",
+          "derivation": "光纤损耗为 0.2 dB/km × 40 km = 8 dB；连接器损耗为 1 dB，因此总损耗为 8 + 1 = 9 dB。发射功率为 0 dBm，接收端可获得功率为 0 dBm - 9 dB = -9 dBm。题目要求填写“-____ dBm”，因此第二空填 9。",
+          "optionChecks": [],
+          "finalAnswer": "9, 9",
+          "parts": {
+            "p1": {
+              "steps": "光纤损耗：0.2 dB/km × 40 km = 8 dB；连接器损耗：1 dB；总损耗：8 dB + 1 dB = 9 dB。",
+              "answer": "9"
+            },
+            "p2": {
+              "steps": "接收功率 = 发射功率 - 总损耗 = 0 dBm - 9 dB = -9 dBm。由于空格前已有负号，填 9。",
+              "answer": "9"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "9adde3a38835b0b043bf5f27c690c4271ff0de2b9b060cae3bd608d02aa63d60",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n01-q1",
+          "derivation": "生成多项式 G(x)=x^4+x+1 对应除数 10011。被除数为数据 11010 后补 4 个 0，即 110100000。模 2 除法：110100000 XOR 100110000 = 010010000；下一位对齐后 10010000 XOR 10011000 = 00001000；继续对齐后 1000 XOR 10011 无法再消去最高位，最终余数为 0100。因此 FCS 为 0100。",
+          "optionChecks": [],
+          "finalAnswer": "0100",
+          "parts": {
+            "p1": {
+              "steps": "除数 10011；被除数 110100000。模 2 除法得到余数 0100。",
+              "answer": "0100"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导的模2除法过程有误，正确余数为0011而非0100; 标准答案0011正确，但独立结果0100与之不一致",
+        "result": {
+          "id": "cn-c03-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导的模2除法过程有误，正确余数为0011而非0100",
+            "标准答案0011正确，但独立结果0100与之不一致"
+          ],
+          "correctedAnswer": "0011"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导的模2除法过程有误，正确余数为0011而非0100; 标准答案0011正确，但独立结果0100与之不一致"
+      ]
+    },
+    {
+      "id": "cn-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "7d0c4d6ec2bd908214bd998eee4dbeae3c45d6f74b4f3fcdd8615e92176c7f74",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n01-q2",
+          "derivation": "争用期（碰撞窗口）应不小于信号在最远两点间往返传播所需时间，即 2L/v。代入 L=2 km=2000 m，v=2×10^8 m/s：2×2000/(2×10^8)=2×10^-5 s=20 μs。因此争用期至少为 20 μs。选项 A 的 10 μs 仅相当于单程传播时延，不能保证检测到最远端冲突；B 恰为最小值；C、D 虽大于最小值，但题目问“不小于下列哪个值”，应取最小保证值 20 μs。",
+          "optionChecks": [
+            "A: 10 μs 仅为单程传播时延，不能保证冲突检测有效，错误",
+            "B: 20 μs 等于往返传播时延，是争用期的最小保证值，正确",
+            "C: 40 μs 大于最小值，但不是题目所求的最小保证值，错误",
+            "D: 51.2 μs 是传统以太网在特定速率和帧长下的争用期，与本题给定跨距和传播速率无关，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "8492baa275d85cde559ac635e4c607f8d6d84babbbbf9ec2f010e04f99edfd67",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n02-q2",
+          "derivation": "比特填充法中，发送方在数据中连续出现 5 个 1 后插入一个 0；接收方在连续 5 个 1 后遇到 0，删除该 0。对 0111101111101110 逐位扫描：01111 后是 0，删除该 0；继续扫描 11111 后是 0，删除该 0；继续扫描 1111 后是 0，但前面只有 4 个 1，不删除。还原结果为 011110111110111。",
+          "optionChecks": [
+            "A: 0111101111101110 是填充后的数据字段，未删除填充位，错误",
+            "B: 011110111110111 是删除两个填充 0 后的原始数据，正确",
+            "C: 01111011111011100 多出两个 0，错误",
+            "D: 01111011111011101 多出一个 1，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

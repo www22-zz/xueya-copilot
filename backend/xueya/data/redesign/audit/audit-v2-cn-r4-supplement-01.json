@@ -1,0 +1,319 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:54:53+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c02-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "bd2fc315a8975ae4a41848c0a8df669fdfbb5f7d77b7248dbff7e774d90ba732",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c02-n04-q4",
+          "derivation": "分组数 n=M/L=6000/1000=6。每分组发送时延 L/R=1000/100000=0.01 s。P=3 段链路，流水线传输时延为 (n+P-1)L/R=(6+3-1)*0.01=0.08 s；传播时延总和为 0.03 s。总时延=0.08+0.03=0.11 s。",
+          "optionChecks": [],
+          "finalAnswer": "0.11",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 0.15 与独立计算 0.11 不一致; 解析内部矛盾：开头写 0.15，随后推导得 0.11 并自我修正为 0.11; 解析中串行方式的公式描述不准确（串行应为 k·(L/R)·P + 传播时延之和，而非 M/R + (P−1)L/R + P×传播时延）",
+        "result": {
+          "id": "cn-c02-n04-q4",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 0.15 与独立计算 0.11 不一致",
+            "解析内部矛盾：开头写 0.15，随后推导得 0.11 并自我修正为 0.11",
+            "解析中串行方式的公式描述不准确（串行应为 k·(L/R)·P + 传播时延之和，而非 M/R + (P−1)L/R + P×传播时延）"
+          ],
+          "correctedAnswer": "0.11"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 0.15 与独立计算 0.11 不一致; 解析内部矛盾：开头写 0.15，随后推导得 0.11 并自我修正为 0.11; 解析中串行方式的公式描述不准确（串行应为 k·(L/R)·P + 传播时延之和，而非 M/R + (P−1)L/R + P×传播时延）"
+      ]
+    },
+    {
+      "id": "cn-c03-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "341d10095118520ea3bc40501ff371f1de16d83751a7656c0905ece153a729d7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n01-q4",
+          "derivation": "以太网二进制指数退避：第 k 次冲突后，从 0 到 2^k-1 个时隙中随机选取整数。题目给出退避阶数为 10，即 k=10，因此范围为 0 到 2^10-1=1023 个时隙。",
+          "optionChecks": [],
+          "finalAnswer": "1023",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "fbcb07bb598124c82b5ea6c9672cb261e50114277ead76f25a4af946d19f5510",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n02-q4",
+          "derivation": "按覆盖范围，网络通常分为局域网（LAN，通常覆盖数百米至数千米，由单位自行拥有管理）、城域网（MAN，覆盖一个城市，常由多个局域网互联而成）和广域网（WAN，覆盖更大范围）。题中单位内部以太网半径约500 m、1 Gb/s、自行拥有管理，符合局域网特征；覆盖整个城市、可视为多个局域网互联的城市宽带网，按覆盖范围应归为城域网。题目要求填写三字中文名称，故为“城域网”。",
+          "optionChecks": [],
+          "finalAnswer": "城域网",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "3ba49bc2054142833aed99d654a8a439c0d6e4120acb27e5164b2ae89692f5d4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c01-n05-q4",
+          "derivation": "TCP/IP协议栈中，传输层的PDU是报文段（TCP）或用户数据报（UDP）。网络层（IP层）为传输层报文段添加IP首部后，形成的网络层PDU称为IP数据报。题目要求填写该层PDU的中文名称且为一个字，因此答案为“报”。",
+          "optionChecks": [],
+          "finalAnswer": "报",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解答将网络层PDU误答为“报”，与标准答案“分组/包”不一致；“报”并非网络层PDU的规范名称，且题目要求一个字时“分组”为两字，题干“一个字”与标准答案存在冲突，需修订题干为“填写该层PDU的中文名称”或明确允许“包”。; 解析中“网络层—分组”与答案一致，但未指出题干“一个字”与“分组”字数要求的矛盾，也未说明“包”作为单字答案的合理性。",
+        "result": {
+          "id": "cn-c01-n05-q4",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解答将网络层PDU误答为“报”，与标准答案“分组/包”不一致；“报”并非网络层PDU的规范名称，且题目要求一个字时“分组”为两字，题干“一个字”与标准答案存在冲突，需修订题干为“填写该层PDU的中文名称”或明确允许“包”。",
+            "解析中“网络层—分组”与答案一致，但未指出题干“一个字”与“分组”字数要求的矛盾，也未说明“包”作为单字答案的合理性。"
+          ],
+          "correctedAnswer": "包"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解答将网络层PDU误答为“报”，与标准答案“分组/包”不一致；“报”并非网络层PDU的规范名称，且题目要求一个字时“分组”为两字，题干“一个字”与标准答案存在冲突，需修订题干为“填写该层PDU的中文名称”或明确允许“包”。; 解析中“网络层—分组”与答案一致，但未指出题干“一个字”与“分组”字数要求的矛盾，也未说明“包”作为单字答案的合理性。"
+      ]
+    },
+    {
+      "id": "cn-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "ed13368dcfe7898117fb722a5de2dbaccbcd32135b973982cdc261e79d101970",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n03-q3",
+          "derivation": "设发送方采用偶校验，编码后8位码字中1的个数为偶数。传输中恰好2位翻转，每一位翻转都会改变1的个数奇偶性，因此2次翻转使1的个数奇偶性改变2次，最终仍为偶数，与发送方编码时的奇偶性相同。接收方按偶校验检查时，收到的1的个数仍为偶数，校验通过，无法发现该错误。",
+          "optionChecks": [
+            "相同：正确，2位翻转对奇偶性的影响相互抵消。",
+            "不同：错误，只有奇数个比特翻转才会改变奇偶性。",
+            "能：错误，偶校验只能检出奇数个比特错误。",
+            "不能：正确，2位错误使校验结果仍满足偶校验。"
+          ],
+          "finalAnswer": [
+            "相同",
+            "不能"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c03-n06-q5",
+      "questionVersion": 1,
+      "contentHash": "1f6daf311654c112bb5aa941a75429545a18db8e48a156f1a5bf2b29bb97f8d3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n06-q5",
+          "derivation": "(1) W_T(max)=2^n-W_R=2^4-4=16-4=12帧。(2) T_data=L/R=1000/(10^6)=0.001 s=1 ms；2T_prop=2×1 ms=2 ms。U=W_T·T_data/(W_T·T_data+2T_prop)=12×1/(12×1+2)=12/14=6/7≈0.857142857，保留3位小数为0.857。(3) 吞吐率=U×R=(6/7)×10^6 bps≈0.857142857×10^6 bps，保留2位小数为0.86×10^6 bps。",
+          "optionChecks": [
+            "W_T(max)=12：由2^4-4直接得到。",
+            "U=0.857：由12/(12+2)=6/7四舍五入得到。",
+            "吞吐率=0.86×10^6 bps：由(6/7)×10^6四舍五入得到。"
+          ],
+          "finalAnswer": [
+            "12",
+            "0.857",
+            "0.86"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "W_T(max)=2^4-4=12",
+              "answer": "12帧"
+            },
+            "p2": {
+              "steps": "T_data=1000/10^6=1 ms；U=12×1/(12×1+2)=12/14≈0.857",
+              "answer": "0.857"
+            },
+            "p3": {
+              "steps": "吞吐率=U×R=(6/7)×10^6≈0.86×10^6 bps",
+              "answer": "0.86×10^6 bps"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n06-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

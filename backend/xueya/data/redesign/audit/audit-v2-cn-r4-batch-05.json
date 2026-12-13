@@ -1,0 +1,320 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:33:36+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c03-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "9c36dfd214fc019090edd4213926fcab7038d3ba55b1c1c02118965d4fb58ff7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n04-q2",
+          "derivation": "设数据位 k=11，校验位 r 满足 2^r >= k+r+1。r=4 时 2^4=16，k+r+1=11+4+1=16，满足等式；r=3 时 8<15，不满足。因此最小校验位数 r=4。校验位放在 1、2、4、8 等 2 的幂次位置，数据位 11 个，码长 n=k+r=15。故 r=4、码长 15 位。",
+          "optionChecks": [
+            "A: r=5、码长16，r=5 虽满足不等式但不是最小所需校验位，且码长应为16，错误",
+            "B: r=4、码长15，符合最小校验位数和码长，正确",
+            "C: r=4、码长16，码长应为15，错误",
+            "D: r=5、码长15，r=5 不是最小所需校验位，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "b53759b6ab3d691d87cf6462af7fac2d1ced5942a821eae069c56149dda09af9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n04-q3",
+          "derivation": "数据 D4D3D2D1=1011，即 D1=1、D2=1、D3=0、D4=1。码字位置：1=P1，2=P2，3=D1=1，4=P4，5=D2=1，6=D3=0，7=D4=1。偶校验下 P1 使位置1,3,5,7 中 1 的个数为偶数：P1+1+1+1 为偶数，故 P1=1。P2 使位置2,3,6,7 中 1 的个数为偶数：P2+1+0+1 为偶数，故 P2=0。P4 使位置4,5,6,7 中 1 的个数为偶数：P4+1+0+1 为偶数，故 P4=0。发送码字为 0010101（位置1至7）。位置6出错，0 变为 1，接收码字为 0010111。S1 检查位置1,3,5,7：1+1+1+1=4 为偶数，S1=0。S2 检查位置2,3,6,7：0+1+1+1=3 为奇数，S2=1。S4 检查位置4,5,6,7：0+1+1+1=3 为奇数，S4=1。故 S4S2S1=110，二进制 110 对应十进制 6，即出错位置为 6。",
+          "optionChecks": [
+            "A: S4S2S1=110，出错位置6，正确",
+            "B: S4S2S1=011，与计算结果不符，错误",
+            "C: S4S2S1=101，与计算结果不符，错误",
+            "D: S4S2S1=111，与计算结果不符，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "fdf2fd3caa1f581de452899f5ea52d81a02c89af6a2f1cb1a7bfa2e6422c1273",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n05-q1",
+          "derivation": "L=1500 字节=1500*8=12000 bit。发送时延 L/R=12000/10^6=0.012 s=12 ms。传播时延 2T_prop=2*10=20 ms。传输周期 T=12+20=32 ms。信道利用率 U=(L/R)/T=12/32=0.375。保留3位小数为 0.375。",
+          "optionChecks": [],
+          "finalAnswer": "0.375",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 0.484 与独立计算结果 0.375 不一致，正确值为 0.375; 解析中虽已复核得出 0.375，但未修正标准答案，答案与解析不一致",
+        "result": {
+          "id": "cn-c03-n05-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 0.484 与独立计算结果 0.375 不一致，正确值为 0.375",
+            "解析中虽已复核得出 0.375，但未修正标准答案，答案与解析不一致"
+          ],
+          "correctedAnswer": "0.375"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 0.484 与独立计算结果 0.375 不一致，正确值为 0.375; 解析中虽已复核得出 0.375，但未修正标准答案，答案与解析不一致"
+      ]
+    },
+    {
+      "id": "cn-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "2d90f05f87498af1e9ca0a3c4306395bf58871e394b4b938d67568823b79a8f3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n05-q2",
+          "type": "short",
+          "derivation": "先统一单位并计算单帧发送时间：L=1000 字节=8000 bit，R=1 Mbps=10^6 bit/s，故 T_tx=L/R=8000/10^6=0.008 s=8 ms；T_prop=20 ms。ACK 帧长忽略，但 ACK 仍需传播返回，故 ACK 到达发送端的时延为 T_prop=20 ms。\n\np1：停止-等待协议每发送一帧后必须等待 ACK 返回，才能发送下一帧。一个完整周期为 T_tx+2T_prop=8+40=48 ms，其中信道忙（发送数据）时间为 T_tx=8 ms。因此 U1=T_tx/(T_tx+2T_prop)=8/48=1/6≈0.1667，即约 16.67%。\n\np2：GBN 发送窗口 W_T=4，无差错且窗口始终填满。发送端连续发送 4 帧，耗时 4T_tx=32 ms；第 1 帧的 ACK 在 T_tx+T_prop=8+20=28 ms 时返回，此后每 T_tx=8 ms 返回一个 ACK，发送端可立即补发一帧，因此发送端可连续发送，信道始终忙。稳态吞吐率为每 T_tx 发送一帧，即吞吐率=R，故 U2=W_T·T_tx/(W_T·T_tx+2T_prop)=32/(32+40)=32/72=4/9≈0.4444，即约 44.44%。也可用 U2=min(1,W_T/(1+2a))，其中 a=T_prop/T_tx=20/8=2.5，得 U2=4/(1+5)=4/9。\n\np3：停止-等待协议在每个 ACK 返回前信道空闲，信道利用率受往返时延限制；GBN 允许连续发送 W_T 个未确认帧，使传播时延与多个帧的发送时间重叠，ACK 流水化返回，从而减少信道空闲时间，提高利用率。",
+          "optionChecks": [],
+          "finalAnswer": "p1: U1 = T_tx/(T_tx+2T_prop) = 8/(8+40) = 1/6 ≈ 0.1667（约 16.67%）；p2: U2 = W_T·T_tx/(W_T·T_tx+2T_prop) = 32/(32+40) = 4/9 ≈ 0.4444（约 44.44%）；p3: GBN 通过流水线连续发送多个未确认帧，使传播时延与发送时间重叠，减少 ACK 等待造成的信道空闲，故利用率提高。",
+          "parts": {
+            "p1": {
+              "steps": "L=8000 bit，T_tx=8000/10^6=8 ms；停止-等待周期=T_tx+2T_prop=8+40=48 ms；U1=8/48=1/6≈0.1667。",
+              "answer": "U1 = 1/6 ≈ 0.1667（约 16.67%）"
+            },
+            "p2": {
+              "steps": "W_T=4，T_tx=8 ms，T_prop=20 ms；U2=W_T·T_tx/(W_T·T_tx+2T_prop)=32/(32+40)=4/9≈0.4444；窗口始终填满且无差错，发送端连续发送，吞吐率=R。",
+              "answer": "U2 = 4/9 ≈ 0.4444（约 44.44%）"
+            },
+            "p3": {
+              "steps": "停止-等待每帧需等待 ACK 返回，信道在往返时延期间空闲；GBN 允许连续发送 W_T 帧，传播时延与多帧发送重叠，ACK 流水化返回，信道空闲时间减少。",
+              "answer": "GBN 通过流水线连续发送多个未确认帧，使传播时延与发送时间重叠，减少等待 ACK 的信道空闲时间，从而提高利用率。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "a4869867526db5624fb1beb8d11d747f7b78ef989709a8843bf62b64ba04a80d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n06-q1",
+          "type": "fill",
+          "derivation": "GBN 协议中，发送窗口与接收窗口必须满足 W_T+W_R≤2^n，且 GBN 接收窗口 W_R=1，因此最大发送窗口为 W_T,max=2^n−1。题给 n=4，故 W_T,max=2^4−1=16−1=15 帧。注意：题中实际发送窗口 W_T=10 与链路速率、传播时延、帧长均不影响最大发送窗口的计算；且 10≤15，故实际窗口合法。",
+          "optionChecks": [],
+          "finalAnswer": "15",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "59f1c26fb84447acaabdae0c9ca70c42ff6b501816b84d3e55e15b7b9ca4abba",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目给出的四个选项均不正确。按 GBN 窗口始终填满、无差错的条件，W_T=10 已超过饱和窗口 W_T*=1+2a=2.25，故 U=1、吞吐率=10^6 bps；若题目本意是按单帧周期或未填满窗口计算，则需明确额外条件，当前条件不足以支持任一选项。",
+        "result": {
+          "id": "cn-c03-n06-q2",
+          "type": "single",
+          "derivation": "计算单帧发送时间：L=1000 字节=8000 bit，R=10^6 bit/s，T_tx=8000/10^6=0.008 s=8 ms；T_prop=5 ms。ACK 帧长忽略，但 ACK 仍需传播返回。\n\nGBN 发送窗口 W_T=10，无差错且窗口始终填满。发送端连续发送 10 帧耗时 10T_tx=80 ms；第 1 帧 ACK 在 T_tx+T_prop=8+5=13 ms 返回，此后每 T_tx=8 ms 返回一个 ACK，发送端可立即补发一帧，因此发送端连续发送，信道始终忙。稳态吞吐率=R=10^6 bit/s，U=1。\n\n也可用公式 U=min(1, W_T/(1+2a))，其中 a=T_prop/T_tx=5/8=0.625，1+2a=2.25，W_T/(1+2a)=10/2.25≈4.44>1，故 U=1，吞吐率=U·R=10^6 bit/s。\n\n逐项判断：\nA: U≈0.625、吞吐率≈6.25×10^5 bps——错误。0.625 实为 a=T_prop/T_tx，不是利用率；且窗口填满时 U=1。\nB: U≈0.556、吞吐率≈5.56×10^5 bps——错误。0.556≈10/18，相当于误用 2T_prop+T_tx=18 ms 作为周期，但 GBN 窗口填满时不应按单帧周期计算。\nC: U≈0.667、吞吐率≈6.67×10^5 bps——错误。0.667≈2/3，无对应正确公式。\nD: U≈0.500、吞吐率≈5.00×10^5 bps——错误。\n\n因此四个选项均不成立，无正确选项。",
+          "optionChecks": [
+            "A: 错误。U≈0.625、吞吐率≈6.25×10^5 bps 不成立；0.625 是 a=T_prop/T_tx，不是利用率，且窗口填满时 U=1。",
+            "B: 错误。U≈0.556、吞吐率≈5.56×10^5 bps 不成立；该值相当于误用单帧周期 2T_prop+T_tx=18 ms 计算，未考虑 GBN 窗口填满的流水线效应。",
+            "C: 错误。U≈0.667、吞吐率≈6.67×10^5 bps 不成立，无对应正确公式。",
+            "D: 错误。U≈0.500、吞吐率≈5.00×10^5 bps 不成立。"
+          ],
+          "finalAnswer": "无正确选项。正确结果为 U=1（100%），吞吐率=10^6 bps。",
+          "unique": false,
+          "ambiguities": [
+            "题目给出的四个选项均不正确。按 GBN 窗口始终填满、无差错的条件，W_T=10 已超过饱和窗口 W_T*=1+2a=2.25，故 U=1、吞吐率=10^6 bps；若题目本意是按单帧周期或未填满窗口计算，则需明确额外条件，当前条件不足以支持任一选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 index=0（U≈0.625）与独立计算结果 U=1、吞吐率=10^6 bps 不一致，且四个选项均不成立; 解析自身已发现按题面数据算得 U≈0.889 与选项不符，却仍给出答案 0，且解析中 0.889 与独立结果 U=1 也不一致（未正确应用 min(1, W_T/(1+2a)) 的饱和条件）; 题目选项与题面参数不匹配，无法作为单选题发布",
+        "result": {
+          "id": "cn-c03-n06-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 index=0（U≈0.625）与独立计算结果 U=1、吞吐率=10^6 bps 不一致，且四个选项均不成立",
+            "解析自身已发现按题面数据算得 U≈0.889 与选项不符，却仍给出答案 0，且解析中 0.889 与独立结果 U=1 也不一致（未正确应用 min(1, W_T/(1+2a)) 的饱和条件）",
+            "题目选项与题面参数不匹配，无法作为单选题发布"
+          ],
+          "correctedAnswer": "无正确选项。按题面 T_prop=5 ms、W_T=10、无差错且窗口填满，U=min(1, 10/(1+2×5/8))=1，吞吐率=10^6 bps。若拟保留选项 A（U≈0.625），需将 T_prop 改为 20 ms 并同步修改解析。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目给出的四个选项均不正确。按 GBN 窗口始终填满、无差错的条件，W_T=10 已超过饱和窗口 W_T*=1+2a=2.25，故 U=1、吞吐率=10^6 bps；若题目本意是按单帧周期或未填满窗口计算，则需明确额外条件，当前条件不足以支持任一选项。",
+        "semantic:标准答案 index=0（U≈0.625）与独立计算结果 U=1、吞吐率=10^6 bps 不一致，且四个选项均不成立; 解析自身已发现按题面数据算得 U≈0.889 与选项不符，却仍给出答案 0，且解析中 0.889 与独立结果 U=1 也不一致（未正确应用 min(1, W_T/(1+2a)) 的饱和条件）; 题目选项与题面参数不匹配，无法作为单选题发布"
+      ]
+    }
+  ]
+}

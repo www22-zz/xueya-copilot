@@ -1,0 +1,315 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:23+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c06-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "4747d8958e0776021a2078f64cbe3fbc67a554e1e1b1b64749e95820e5169b89",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n06-q1",
+          "derivation": "IPv6 地址为 2001:0db8:0000:0000:0001:0000:0000:0001。先省略各组前导 0，得到 2001:db8:0:0:1:0:0:1。地址中有两段连续全 0 组：第 3、4 组和第 6、7 组。规则规定 :: 只能使用一次，因此应压缩较长的一段，即第 3、4 组；第 6、7 组只能分别写成 0。压缩后为 2001:db8::1:0:0:1。该写法恢复时恰好补足 8 组，且不存在更短的等价表示。",
+          "optionChecks": [],
+          "finalAnswer": "2001:db8::1:0:0:1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n07-q1",
+      "questionVersion": 1,
+      "contentHash": "c5685df8bfbe13bac2981a7e3d2b63a4962fc5e730737e2bfafe370582e2ef3d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n07-q1",
+          "derivation": "目的地址 10.1.2.3 的二进制前缀为 00001010.00000001.00000010.00000011。10.0.0.0/8 要求前 8 位为 00001010，匹配；10.1.0.0/16 要求前 16 位为 00001010.00000001，匹配；0.0.0.0/0 匹配任意地址。匹配前缀长度分别为 8、16、0，最长为 16，因此选择 10.1.0.0/16 对应的下一跳 R2。",
+          "optionChecks": [],
+          "finalAnswer": "R2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n07-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n07-q2",
+      "questionVersion": 1,
+      "contentHash": "9f5495400796960222dce0dd42aeafee06c9fb3d8a807bbfac32663fc6fc77b5",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c06-n07-q2",
+          "derivation": "目的地址 192.168.1.200 的二进制为 11000000.10101000.00000001.11001000。192.168.0.0/16 的前 16 位为 11000000.10101000，匹配；192.168.1.0/24 的前 24 位为 11000000.10101000.00000001，匹配；192.168.1.128/25 的前 25 位为 11000000.10101000.00000001.1，而目的地址第 25 位为 1，匹配；0.0.0.0/0 匹配任意地址。因此四条表项均匹配，前缀长度分别为 16、24、25、0，最长为 25，应转发到下一跳 C。",
+          "optionChecks": [
+            "A: 错误。虽然 /16 与 /24 匹配，但 /25 也匹配且前缀更长，最终不是 B。",
+            "B: 错误。/24 与 /25 确实匹配，但遗漏了 /16 和默认路由，且“匹配两条”不准确。",
+            "C: 错误。四条表项确实全部匹配，但最长前缀是 /25，下一跳应为 C，而不是默认路由 D。",
+            "D: 正确。/25 的前 25 位与目的地址一致，且是匹配表项中最长前缀，因此转发到 C。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 answer=1（选项 B）与解析结论一致，但 independent 的 finalAnswer=3（选项 D）及 optionChecks 将 D 标为正确、B 标为错误，与标准答案实质冲突。; 选项 B 的表述“匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”不完整，实际还匹配 /16 与默认路由，作为单选题存在歧义；选项 D“仅匹配 /25”明显错误。; independent 的 optionChecks 与自身 derivation（四条均匹配、最长 /25、下一跳 C）自相矛盾，D 的理由错误。",
+        "result": {
+          "id": "cn-c06-n07-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 answer=1（选项 B）与解析结论一致，但 independent 的 finalAnswer=3（选项 D）及 optionChecks 将 D 标为正确、B 标为错误，与标准答案实质冲突。",
+            "选项 B 的表述“匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”不完整，实际还匹配 /16 与默认路由，作为单选题存在歧义；选项 D“仅匹配 /25”明显错误。",
+            "independent 的 optionChecks 与自身 derivation（四条均匹配、最长 /25、下一跳 C）自相矛盾，D 的理由错误。"
+          ],
+          "correctedAnswer": "B（选项索引 1）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 answer=1（选项 B）与解析结论一致，但 independent 的 finalAnswer=3（选项 D）及 optionChecks 将 D 标为正确、B 标为错误，与标准答案实质冲突。; 选项 B 的表述“匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”不完整，实际还匹配 /16 与默认路由，作为单选题存在歧义；选项 D“仅匹配 /25”明显错误。; independent 的 optionChecks 与自身 derivation（四条均匹配、最长 /25、下一跳 C）自相矛盾，D 的理由错误。"
+      ]
+    },
+    {
+      "id": "cn-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "846e68a2755834bdc7ec3579205cf623051469cd363806b3b6bed53201b92758",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n03-q3",
+          "derivation": "NAPT 的转换表项通常由公网 IP、公网端口、协议以及内网 IP、内网端口共同标识。A 的表项可表示为 (192.168.1.10, 4001) -> (202.112.5.6, 4001)，B 的表项可表示为 (192.168.1.20, 4001) -> (202.112.5.6, 4001)。虽然两条表项的私有端口相同，但私有 IP 不同，因此内网侧表项并不相同。更重要的是，NAT 路由器必须为 A、B 分配不同的公网端口，否则返回到 202.112.5.6:4001 的分组无法唯一映射到 A 或 B。题目所称“为 A 分配的公网端口号为 4001”并不意味着 B 也使用 4001；B 的私有端口为 4001，但其公网端口应由 NAT 另行分配。因此两条表项的公网端口互不冲突，路由器能够正确区分返回分组。",
+          "optionChecks": [
+            "A: 错误。NAT 路由器可通过不同的公网端口区分 A、B，无需丢弃分组。",
+            "B: 正确。A、B 的私有端口虽同为 4001，但 NAT 会为 B 分配不同的公网端口，避免公网侧映射冲突。",
+            "C: 错误。若公网端口相同，返回分组无法仅凭私有 IP 区分，因为返回分组只携带公网 IP 和公网端口。",
+            "D: 错误。私有端口相同不代表表项完全相同，私有 IP 不同，且公网端口也必须不同。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "91c842ba883e2175b3b50c446bbadcee81019638d97208b4e3edb67b3e3e03ba",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "选项 A 与选项 C 均为正确表述，题目却要求单选，存在选项设计歧义；若必须选择最完整描述第 4 个子网的选项，则选 C。",
+        "result": {
+          "id": "cn-c06-n04-q1",
+          "derivation": "200.16.8.0/24 借 2 位主机号划分子网，子网掩码为 /26，即 255.255.255.192。每个子网包含 2^(32-26)=64 个地址，扣除网络地址和广播地址后，可用主机数为 64-2=62。4 个子网分别为：200.16.8.0/26、200.16.8.64/26、200.16.8.128/26、200.16.8.192/26。第 4 个子网的地址范围是 200.16.8.192 至 200.16.8.255，网络地址为 200.16.8.192，广播地址为 200.16.8.255。62 台主机满足每个子网至少 50 台主机的要求。",
+          "optionChecks": [
+            "A: 正确。每个 /26 子网有 64 个地址，扣除网络地址和广播地址后为 62 台主机，满足至少 50 台的要求。",
+            "B: 错误。第 4 个子网的广播地址确实是 200.16.8.255，但该选项没有完整说明第 4 个子网的网络地址，且 A 已完整正确。",
+            "C: 正确。第 4 个子网为 200.16.8.192/26，网络地址 200.16.8.192，广播地址 200.16.8.255，且每个子网可用主机数为 62。",
+            "D: 错误。每个子网可用主机数是 62，不是 64。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "选项 A 与选项 C 均为正确表述，题目却要求单选，存在选项设计歧义；若必须选择最完整描述第 4 个子网的选项，则选 C。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "选项 A 与选项 C 均为正确表述，单选题存在歧义，无法唯一确定答案; independent 的 optionChecks 将 A 标为正确、C 标为正确，但 finalAnswer 为 2（C），内部自相矛盾; 标准答案选 C 但未落实 independent 已指出的选项歧义问题",
+        "result": {
+          "id": "cn-c06-n04-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "选项 A 与选项 C 均为正确表述，单选题存在歧义，无法唯一确定答案",
+            "independent 的 optionChecks 将 A 标为正确、C 标为正确，但 finalAnswer 为 2（C），内部自相矛盾",
+            "标准答案选 C 但未落实 independent 已指出的选项歧义问题"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:选项 A 与选项 C 均为正确表述，题目却要求单选，存在选项设计歧义；若必须选择最完整描述第 4 个子网的选项，则选 C。",
+        "semantic:选项 A 与选项 C 均为正确表述，单选题存在歧义，无法唯一确定答案; independent 的 optionChecks 将 A 标为正确、C 标为正确，但 finalAnswer 为 2（C），内部自相矛盾; 标准答案选 C 但未落实 independent 已指出的选项歧义问题"
+      ]
+    },
+    {
+      "id": "cn-c06-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "d847e6e421b81d0d1b81eaf1d0d0c723ca3dbfd74c8f4706d0ecdf5d38d80d28",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未给出主机 A 的 MAC 地址具体值，因此无法填写具体十六进制 MAC 地址，只能填写“A 的 MAC 地址”。",
+        "result": {
+          "id": "cn-c06-n05-q1",
+          "derivation": "ARP 请求采用广播方式，目的 MAC 地址为 FF:FF:FF:FF:FF:FF。B 收到请求后，知道请求方 A 的 IP 地址 192.168.1.10，并从请求帧中获得 A 的 MAC 地址。ARP 应答通常采用单播方式，直接发送给请求方 A，因此应答帧的目的 MAC 地址是 A 的 MAC 地址。题目没有给出 A 的 MAC 地址具体值，因此只能填写“A 的 MAC 地址”。",
+          "optionChecks": [],
+          "finalAnswer": "A 的 MAC 地址",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未给出主机 A 的 MAC 地址具体值，因此无法填写具体十六进制 MAC 地址，只能填写“A 的 MAC 地址”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "ARP 应答帧的目的 MAC 地址应为请求方 A 的 MAC 地址，而非 B 的 MAC 地址; 标准答案及解析均错误地填写为 B 的 MAC 地址，与 independent 推导的正确答案“A 的 MAC 地址”不一致; 解析中“将自己的 MAC 地址填入应答帧的目的 MAC 字段”混淆了源 MAC 与目的 MAC，概念错误",
+        "result": {
+          "id": "cn-c06-n05-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "ARP 应答帧的目的 MAC 地址应为请求方 A 的 MAC 地址，而非 B 的 MAC 地址",
+            "标准答案及解析均错误地填写为 B 的 MAC 地址，与 independent 推导的正确答案“A 的 MAC 地址”不一致",
+            "解析中“将自己的 MAC 地址填入应答帧的目的 MAC 字段”混淆了源 MAC 与目的 MAC，概念错误"
+          ],
+          "correctedAnswer": "A 的 MAC 地址"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未给出主机 A 的 MAC 地址具体值，因此无法填写具体十六进制 MAC 地址，只能填写“A 的 MAC 地址”。",
+        "semantic:ARP 应答帧的目的 MAC 地址应为请求方 A 的 MAC 地址，而非 B 的 MAC 地址; 标准答案及解析均错误地填写为 B 的 MAC 地址，与 independent 推导的正确答案“A 的 MAC 地址”不一致; 解析中“将自己的 MAC 地址填入应答帧的目的 MAC 字段”混淆了源 MAC 与目的 MAC，概念错误"
+      ]
+    }
+  ]
+}

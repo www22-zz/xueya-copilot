@@ -1,0 +1,336 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:33:25+0800",
+  "total": 6,
+  "approved": 2,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "cn-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "8befdde90ec522bcbc04aacd23d9630b439201519640e43269cd27ce9367c640",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按 GBN 标准约束 W_T≤2^n−1，计算得 U=15/17，选项中无正确项；若题目另有非标准窗口/利用率定义，需补充说明。",
+        "result": {
+          "id": "cn-c03-n06-q3",
+          "derivation": "n=4，GBN 序号空间为 2^4=16。GBN 要求发送窗口 W_T≤2^n−1=15，故最大发送窗口为 15 帧。帧发送时间 T_f=L/R=1000/10^6=1 ms；ACK 忽略，RTT=2T_prop=2 ms。窗口连续发送 15 帧耗时 15T_f=15 ms，随后等待 ACK 返回，周期为 15T_f+2T_prop=15+2=17 ms。信道利用率 U=15T_f/(15T_f+2T_prop)=15/17，不是 1/3 或 3/4。因此四个选项均不成立。",
+          "optionChecks": [
+            "A: 最大窗口应为 15 而非 16，且利用率 1/3 错误",
+            "B: 最大窗口 15 正确，但利用率应为 15/17，不是 3/4",
+            "C: 最大窗口 15 正确，但利用率应为 15/17，不是 1/3",
+            "D: 最大窗口应为 15 而非 16，且利用率 3/4 错误"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按 GBN 标准约束 W_T≤2^n−1，计算得 U=15/17，选项中无正确项；若题目另有非标准窗口/利用率定义，需补充说明。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 B 中的信道利用率 3/4 错误，正确值为 15/17≈0.882；四个选项均不成立; 解析自身已发现 15/17 与选项不符，却仍强行选 B，逻辑不成立; 题目选项设计有误，需修订选项或题干参数",
+        "result": {
+          "id": "cn-c03-n06-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 B 中的信道利用率 3/4 错误，正确值为 15/17≈0.882；四个选项均不成立",
+            "解析自身已发现 15/17 与选项不符，却仍强行选 B，逻辑不成立",
+            "题目选项设计有误，需修订选项或题干参数"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按 GBN 标准约束 W_T≤2^n−1，计算得 U=15/17，选项中无正确项；若题目另有非标准窗口/利用率定义，需补充说明。",
+        "semantic:标准答案 B 中的信道利用率 3/4 错误，正确值为 15/17≈0.882；四个选项均不成立; 解析自身已发现 15/17 与选项不符，却仍强行选 B，逻辑不成立; 题目选项设计有误，需修订选项或题干参数"
+      ]
+    },
+    {
+      "id": "cn-c03-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "43a72fdbb894fced221d9629dd296f29cfa31ba507fb4b350e22ab1d0138e371",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n06-q4",
+          "derivation": "SR 中发送窗口与接收窗口满足 W_T+W_R≤2^n。n=5，2^5=32，W_R=8，故 W_T≤24，最大 W_T=24 帧。T_f=L/R=2000/(2×10^6)=1 ms。ACK 忽略，RTT=2T_prop=4 ms。连续发送 24 帧耗时 24 ms，周期为 24T_f+2T_prop=24+4=28 ms。U=24/28=6/7。有效吞吐率=U×R=(6/7)×2×10^6=12/7×10^6≈1.7142857×10^6 bps。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "SR 约束 W_T+W_R≤2^n=32；W_R=8，故 W_T≤24，最大值为 24。",
+              "answer": "24 帧"
+            },
+            "p2": {
+              "steps": "T_f=2000/(2×10^6)=1 ms；RTT=2×2 ms=4 ms；U=24×1/(24×1+4)=24/28=6/7。",
+              "answer": "6/7（约 0.857）"
+            },
+            "p3": {
+              "steps": "有效吞吐率=U×R=(6/7)×2×10^6=12/7×10^6 bps。",
+              "answer": "12/7×10^6 bps（约 1.714×10^6 bps）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "18916fc584d4b05ef1d598f0aa5827da0c7d1c410e353cf4f905968aca71044e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c04-n01-q1",
+          "derivation": "TDM 每用户数据率 r=b×f=8×8000=64000 bps。STDM 每帧有 k=4 个用户，每用户每帧仍传 8 比特，因此每帧每用户平均贡献 8 比特。为保持每用户 64000 bps，每秒需有 64000/8=8000 个用户时隙；每帧含 4 个用户时隙，故每秒帧数=8000/4=2000 帧/秒。",
+          "optionChecks": [],
+          "finalAnswer": "2000",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 32000 错误，正确值为 2000 帧/秒; 解析前后自相矛盾：先算得 8000，随后又改口为 32000，最终答案与推导不符; 独立推导正确：每用户 64000 bps、每用户每帧 8 比特，每秒需 8000 个用户时隙，每帧 4 个用户时隙，故 f'=2000 帧/秒",
+        "result": {
+          "id": "cn-c04-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 32000 错误，正确值为 2000 帧/秒",
+            "解析前后自相矛盾：先算得 8000，随后又改口为 32000，最终答案与推导不符",
+            "独立推导正确：每用户 64000 bps、每用户每帧 8 比特，每秒需 8000 个用户时隙，每帧 4 个用户时隙，故 f'=2000 帧/秒"
+          ],
+          "correctedAnswer": "2000"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 32000 错误，正确值为 2000 帧/秒; 解析前后自相矛盾：先算得 8000，随后又改口为 32000，最终答案与推导不符; 独立推导正确：每用户 64000 bps、每用户每帧 8 比特，每秒需 8000 个用户时隙，每帧 4 个用户时隙，故 f'=2000 帧/秒"
+      ]
+    },
+    {
+      "id": "cn-c04-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "61392135a871148ed5e88684b39cc4f909cf04c55fde8db3a59daf7d1bdc7d12",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n02-q1",
+          "derivation": "纯 ALOHA 的吞吐量公式为 S = G e^{-2G}。代入 G = 0.5：S = 0.5 × e^{-1} = 0.5/e ≈ 0.5 × 0.3678794412 = 0.1839397206。保留三位小数为 0.184。",
+          "optionChecks": [],
+          "finalAnswer": "0.184",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "46c48ef8f2ea922c58905502cde75fe58686d6a7048f35d5961a0229c2dfcf56",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按标准公式计算，G=1 时纯 ALOHA 吞吐量为 e^{-2}≈0.135，但四个选项均未给出该值，故本题无正确选项。若题目意在考查 G=0.5 的纯 ALOHA 值 0.184，则选项 A 的纯 ALOHA 数值对应 G=0.5，与题设 G=1.0 不符。",
+        "result": {
+          "id": "cn-c04-n02-q2",
+          "derivation": "时隙 ALOHA 吞吐量公式为 S_slot = G e^{-G}，纯 ALOHA 吞吐量公式为 S_pure = G e^{-2G}。给定 G = 1.0：S_slot = 1 × e^{-1} = 1/e ≈ 0.367879 ≈ 0.368；S_pure = 1 × e^{-2} = 1/e^2 ≈ 0.135335 ≈ 0.135。因此正确说法应为“时隙 ALOHA 约 0.368，纯 ALOHA 约 0.135”。逐项检查：A 中纯 ALOHA 0.184 是 G=0.5 时的值，错误；B 中 0.271 无对应计算，错误；C 将两协议数值颠倒，错误；D 中 0.271 与 0.184 均不正确。四个选项均不成立，无正确选项。",
+          "optionChecks": [
+            "A: 时隙 0.368 正确，但纯 ALOHA 应为 0.135 而非 0.184，错误",
+            "B: 时隙 0.368 正确，但纯 ALOHA 应为 0.135 而非 0.271，错误",
+            "C: 时隙应为 0.368 而非 0.184，纯应为 0.135 而非 0.368，错误",
+            "D: 时隙应为 0.368 而非 0.271，纯应为 0.135 而非 0.184，错误"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "按标准公式计算，G=1 时纯 ALOHA 吞吐量为 e^{-2}≈0.135，但四个选项均未给出该值，故本题无正确选项。若题目意在考查 G=0.5 的纯 ALOHA 值 0.184，则选项 A 的纯 ALOHA 数值对应 G=0.5，与题设 G=1.0 不符。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "按题设 G=1.0 计算，时隙 ALOHA 吞吐量为 e^{-1}≈0.368，纯 ALOHA 吞吐量为 e^{-2}≈0.135，四个选项均未给出该正确组合，本题无正确选项。; 标准答案选 A（纯 ALOHA 0.184）与题设 G=1.0 不符，0.184 是 G=0.5 时纯 ALOHA 的最大吞吐量，不是 G=1.0 时的吞吐量。; 解析自身已承认 G=1.0 时纯 ALOHA 应为 0.135 且选项中无此值，却仍强行按命题意图选 A，解析与答案逻辑不自洽。; 独立求解结论为无正确选项（finalAnswer=null），与标准答案 1 实质不一致。",
+        "result": {
+          "id": "cn-c04-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "按题设 G=1.0 计算，时隙 ALOHA 吞吐量为 e^{-1}≈0.368，纯 ALOHA 吞吐量为 e^{-2}≈0.135，四个选项均未给出该正确组合，本题无正确选项。",
+            "标准答案选 A（纯 ALOHA 0.184）与题设 G=1.0 不符，0.184 是 G=0.5 时纯 ALOHA 的最大吞吐量，不是 G=1.0 时的吞吐量。",
+            "解析自身已承认 G=1.0 时纯 ALOHA 应为 0.135 且选项中无此值，却仍强行按命题意图选 A，解析与答案逻辑不自洽。",
+            "独立求解结论为无正确选项（finalAnswer=null），与标准答案 1 实质不一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按标准公式计算，G=1 时纯 ALOHA 吞吐量为 e^{-2}≈0.135，但四个选项均未给出该值，故本题无正确选项。若题目意在考查 G=0.5 的纯 ALOHA 值 0.184，则选项 A 的纯 ALOHA 数值对应 G=0.5，与题设 G=1.0 不符。",
+        "semantic:按题设 G=1.0 计算，时隙 ALOHA 吞吐量为 e^{-1}≈0.368，纯 ALOHA 吞吐量为 e^{-2}≈0.135，四个选项均未给出该正确组合，本题无正确选项。; 标准答案选 A（纯 ALOHA 0.184）与题设 G=1.0 不符，0.184 是 G=0.5 时纯 ALOHA 的最大吞吐量，不是 G=1.0 时的吞吐量。; 解析自身已承认 G=1.0 时纯 ALOHA 应为 0.135 且选项中无此值，却仍强行按命题意图选 A，解析与答案逻辑不自洽。; 独立求解结论为无正确选项（finalAnswer=null），与标准答案 1 实质不一致。"
+      ]
+    },
+    {
+      "id": "cn-c04-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "1e1d8c910055b461e2f9040d46b073043a74ed5ca827792b693c6020a933ecab",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c04-n02-q3",
+          "derivation": "冲突的根本原因是传播时延造成的感知滞后：站点 A 在 t=0 发送，其信号在 t=1 μs 才到达站点 B，而站点 B 在 t=0.5 μs 已检测到空闲并发送，导致冲突。冲突窗口约为传播时延 τ=1 μs。逐项分析：A 将 1-坚持改为非坚持 CSMA，仅在信道忙时随机退避，但本例中 B 在 t=0.5 μs 时信道仍被检测为空闲，非坚持 CSMA 同样会立即发送，不能消除该冲突，效果有限；B 缩短帧时长不改变传播时延和冲突窗口，反而降低帧时长/传播时延比，使冲突影响相对更大；C 增大传播时延会扩大冲突窗口，使冲突更严重，且不能让站点更早感知信道状态；D 改为时隙 ALOHA，要求所有站点在全局时隙边界发送，A 在 t=0 发送后，B 在 t=0.5 μs 不能立即发送，必须等到下一个时隙边界，从而避免本例中的冲突，是最有效的改进。",
+          "optionChecks": [
+            "A: 非坚持 CSMA 只在信道忙时退避，本例中 B 检测为空闲仍会立即发送，不能避免冲突，效果有限",
+            "B: 缩短帧时长不减小传播时延决定的冲突窗口，反而使冲突影响相对增大，错误",
+            "C: 增大传播时延会扩大冲突窗口，使冲突更严重，错误",
+            "D: 时隙 ALOHA 要求在全局时隙边界发送，可避免 t=0.5 μs 的即时发送冲突，正确"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "冲突源于传播时延造成的感知滞后：B 在 t=0.5 μs 时信道仍被检测为空闲，非坚持 CSMA 仅在检测到信道忙时才随机退避，此时 B 仍会立即发送，无法避免本例冲突，故 A 不是有效改进。; 时隙 ALOHA 要求站点在全局时隙边界发送，B 在 t=0.5 μs 不能立即发送而须等待下一个时隙边界，可避免本例中的即时发送冲突，独立求解给出 D（索引 3）更合理。; 标准答案 0（A）与独立求解结论 3（D）实质不一致，解析对非坚持 CSMA 的作用机制描述有误。",
+        "result": {
+          "id": "cn-c04-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "冲突源于传播时延造成的感知滞后：B 在 t=0.5 μs 时信道仍被检测为空闲，非坚持 CSMA 仅在检测到信道忙时才随机退避，此时 B 仍会立即发送，无法避免本例冲突，故 A 不是有效改进。",
+            "时隙 ALOHA 要求站点在全局时隙边界发送，B 在 t=0.5 μs 不能立即发送而须等待下一个时隙边界，可避免本例中的即时发送冲突，独立求解给出 D（索引 3）更合理。",
+            "标准答案 0（A）与独立求解结论 3（D）实质不一致，解析对非坚持 CSMA 的作用机制描述有误。"
+          ],
+          "correctedAnswer": 3
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:冲突源于传播时延造成的感知滞后：B 在 t=0.5 μs 时信道仍被检测为空闲，非坚持 CSMA 仅在检测到信道忙时才随机退避，此时 B 仍会立即发送，无法避免本例冲突，故 A 不是有效改进。; 时隙 ALOHA 要求站点在全局时隙边界发送，B 在 t=0.5 μs 不能立即发送而须等待下一个时隙边界，可避免本例中的即时发送冲突，独立求解给出 D（索引 3）更合理。; 标准答案 0（A）与独立求解结论 3（D）实质不一致，解析对非坚持 CSMA 的作用机制描述有误。"
+      ]
+    }
+  ]
+}

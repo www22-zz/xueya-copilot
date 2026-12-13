@@ -1,0 +1,319 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:33:50+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "8650622c8cda41d022c6c323980130ccf0b6a9fa735e61f7b53671664cedd0a7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n03-q1",
+          "derivation": "设最小帧长为 L bit，数据率 R=10 Mbit/s，单程传播时延 τ=25.6 μs。CSMA/CD 要求发送站在发送完毕前检测到可能发生的冲突，因此帧发送时间 T_f=L/R 至少应覆盖信号到达最远站点并返回的往返传播时延 2τ。于是 L/R ≥ 2τ，L ≥ R·2τ = 10×10^6 bit/s × 2×25.6×10^-6 s = 512 bit。故最小帧长为 512 bit。",
+          "optionChecks": [],
+          "finalAnswer": "512",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "45b1965dbb6d2aba0a3bfe3f2fe2f646658b519e3713087a72ab499382e8f19a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n03-q2",
+          "derivation": "已知 R=10 Mbit/s，单程传播时延 τ=25.6 μs，帧长 L=1000 bit，ACK 长 64 bit，忽略处理时延与帧间间隔。逐小问计算如下。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "争用期（碰撞窗口）等于最远两站点之间的往返传播时延：T_c=2τ=2×25.6 μs=51.2 μs。含义是：从某站开始发送起，经过一个争用期后，若仍未检测到冲突，则可认为本次发送不会与网络中其他站点的发送发生冲突，即冲突检测所需的最大时间。",
+              "answer": "51.2 μs；争用期为最远站点间往返传播时延，表示发送站在发送过程中检测冲突所需的最长时间。"
+            },
+            "p2": {
+              "steps": "发送时长 T_f=L/R=1000 bit/(10×10^6 bit/s)=100 μs。最小帧长要求 L_min=R·2τ=10×10^6×2×25.6×10^-6=512 bit。由于 1000 bit>512 bit，故满足最小帧长要求。",
+              "answer": "发送时长 100 μs；1000 bit>512 bit，满足最小帧长要求。"
+            },
+            "p3": {
+              "steps": "时间线：A 发送帧 100 μs；帧传播到 B 用 τ=25.6 μs；B 收到后立即发送 ACK，ACK 发送时长 64/(10×10^6)=6.4 μs；ACK 传播回 A 用 τ=25.6 μs。总时间 T=100+25.6+6.4+25.6=157.6 μs。",
+              "answer": "157.6 μs"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "97dcf15d2b190fa02215bb041390521e2daad81bd84df239d0cce0dbf1e984c9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c04-n04-q1",
+          "derivation": "从接收方开始发送 ACK 起，ACK 发送时延为 20 μs。ACK 发送完毕后，其他站点要判定信道可重新竞争，还需等待 DIFS=28 μs（SIFS=10 μs 是接收方等待后发送 ACK 的间隔，不计入本题所求时间段）。忽略传播时延，因此总时间至少为 20 μs+28 μs=48 μs。",
+          "optionChecks": [],
+          "finalAnswer": "48",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案字段为 38，但解析与独立推导均得出 48 μs（ACK 发送 20 μs + DIFS 28 μs），答案字段与解析自相矛盾; 独立结果为 48，与解析一致，故应修正标准答案为 48",
+        "result": {
+          "id": "cn-c04-n04-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案字段为 38，但解析与独立推导均得出 48 μs（ACK 发送 20 μs + DIFS 28 μs），答案字段与解析自相矛盾",
+            "独立结果为 48，与解析一致，故应修正标准答案为 48"
+          ],
+          "correctedAnswer": "48"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案字段为 38，但解析与独立推导均得出 48 μs（ACK 发送 20 μs + DIFS 28 μs），答案字段与解析自相矛盾; 独立结果为 48，与解析一致，故应修正标准答案为 48"
+      ]
+    },
+    {
+      "id": "cn-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "bbec00934253a71cc6f45fa3cef7a37e78601fb25464fbe3defc9561c6e5fbf7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n04-q2",
+          "derivation": "RTS/CTS 的作用是解决隐藏站问题。A 发送 RTS，AP 回复 CTS；C 虽听不到 A 的 RTS，但能听到 AP 的 CTS。CTS 中的 Duration 字段使 C 设置 NAV，在 NAV 结束前不发送，从而避免 C 的发送与 A 的数据帧冲突。逐项：A 错，CTS 由 AP 发出，A 也接收并据此安排发送，且 C 更新 NAV 后不会发送；B 正确；C 错，C 能收到 AP 的 CTS 并受 NAV 约束；D 错，AP 回传的是 CTS，不是数据帧。",
+          "optionChecks": [
+            "A: 错误。CTS 由 AP 发出，A 也接收并据此安排发送；C 收到 CTS 后更新 NAV，不会发送，故不会与 A 的数据帧冲突。",
+            "B: 正确。AP 回传 CTS，C 收到后更新 NAV，在 NAV 结束前不发送，避免与 A 的数据帧冲突。",
+            "C: 错误。C 能收到 AP 的 CTS 并更新 NAV，受到约束。",
+            "D: 错误。AP 回传的是 CTS，不是数据帧；CTS 用于预约信道并使隐藏站设置 NAV。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "e7b23fd8cc2baaed30318668e04b9cfc0f8328b847a8868941537d77fa36bbe0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "选项 B 中 CW=31 仅适用于第一次冲突后，第二次冲突后 CW 应为 63；但四个选项中只有 B 给出正确的总等待时间 6 个时隙，故按总时长判定 B。",
+        "result": {
+          "id": "cn-c04-n04-q3",
+          "derivation": "802.11 二进制指数退避中，CW 按 CW=2(CW+1)-1 更新，即 CWmin=15 → 31 → 63。第一次冲突后 CW=31，退避从 [0,31] 取 r=3，等待 3 个时隙；第二次冲突后 CW=63，退避从 [0,63] 取 r=3，等待 3 个时隙；总计 3+3=6 个时隙。选项 B 的 CW=31 仅对应第一次冲突后的窗口，第二次冲突后应为 63，但其给出的总等待时间 6 个时隙正确；选项 C 的 CW=30 不符合标准；选项 D 的 CW 重置错误。",
+          "optionChecks": [
+            "A: 总等待时间 6 个时隙正确，但未说明 CW 翻倍过程，表述不完整。",
+            "B: 总等待时间 6 个时隙正确；CW=31 是第一次冲突后的窗口，第二次冲突后应为 63，但该选项是唯一给出正确总时长的选项。",
+            "C: 错误。CW 应为 2(CW+1)-1，即 31，不是 30。",
+            "D: 错误。冲突后 CW 不会重置为 CWmin，而是指数增长。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "选项 B 中 CW=31 仅适用于第一次冲突后，第二次冲突后 CW 应为 63；但四个选项中只有 B 给出正确的总等待时间 6 个时隙，故按总时长判定 B。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "选项 B 的表述“第一次冲突后 CW 翻倍为 31，从 [0,31] 取 r=3，两次共等待 6 个时隙”未说明第二次冲突后 CW 应为 63，存在事实性不完整；但四个选项均给出总时长 6 个时隙，且 A、C、D 的错误点更明显，B 仍可作为唯一最佳选项。; 题目本身存在歧义：所有选项的总等待时间均为 6 个时隙，实际区分点仅在 CW 更新过程的描述，而 B 的描述也不完全准确。",
+        "result": {
+          "id": "cn-c04-n04-q3",
+          "semantic": "uncertain",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "选项 B 的表述“第一次冲突后 CW 翻倍为 31，从 [0,31] 取 r=3，两次共等待 6 个时隙”未说明第二次冲突后 CW 应为 63，存在事实性不完整；但四个选项均给出总时长 6 个时隙，且 A、C、D 的错误点更明显，B 仍可作为唯一最佳选项。",
+            "题目本身存在歧义：所有选项的总等待时间均为 6 个时隙，实际区分点仅在 CW 更新过程的描述，而 B 的描述也不完全准确。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:选项 B 中 CW=31 仅适用于第一次冲突后，第二次冲突后 CW 应为 63；但四个选项中只有 B 给出正确的总等待时间 6 个时隙，故按总时长判定 B。",
+        "semantic:选项 B 的表述“第一次冲突后 CW 翻倍为 31，从 [0,31] 取 r=3，两次共等待 6 个时隙”未说明第二次冲突后 CW 应为 63，存在事实性不完整；但四个选项均给出总时长 6 个时隙，且 A、C、D 的错误点更明显，B 仍可作为唯一最佳选项。; 题目本身存在歧义：所有选项的总等待时间均为 6 个时隙，实际区分点仅在 CW 更新过程的描述，而 B 的描述也不完全准确。"
+      ]
+    },
+    {
+      "id": "cn-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "e1957b20fd395b60a2d8c157112ba8525d9c4aa457e6f8ca2dd17da15a978a61",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c04-n05-q1",
+          "derivation": "令牌绕环一周的时延 = 环路传播时延 + 各站转发时延 + 令牌帧传输时延。令牌帧长度 3 字节 = 24 bit，数据率 4 Mbit/s，传输时延 = 24 / 4×10^6 = 6 μs。8 个站点转发时延 = 8 × 1.2 = 9.6 μs。环路传播时延 = 4 μs。总时延 = 4 + 9.6 + 6 = 19.6 μs。",
+          "optionChecks": [],
+          "finalAnswer": "19.6",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 13.6 μs 仅计算了转发时延与传播时延，遗漏了令牌帧本身的传输时延（3 字节=24 bit，24/(4×10^6)=6 μs），与题目给出的令牌长度和数据率信息不一致。; independent 计算的 19.6 μs（4+9.6+6）才完整包含了传播、转发和传输三部分时延，且题目特意给出令牌长度和数据率，说明应计入传输时延。; 解析中声称令牌长度与数据率“用于计算令牌本身的发送时长”但又不计入总时延，逻辑自相矛盾。",
+        "result": {
+          "id": "cn-c04-n05-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 13.6 μs 仅计算了转发时延与传播时延，遗漏了令牌帧本身的传输时延（3 字节=24 bit，24/(4×10^6)=6 μs），与题目给出的令牌长度和数据率信息不一致。",
+            "independent 计算的 19.6 μs（4+9.6+6）才完整包含了传播、转发和传输三部分时延，且题目特意给出令牌长度和数据率，说明应计入传输时延。",
+            "解析中声称令牌长度与数据率“用于计算令牌本身的发送时长”但又不计入总时延，逻辑自相矛盾。"
+          ],
+          "correctedAnswer": "19.6"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 13.6 μs 仅计算了转发时延与传播时延，遗漏了令牌帧本身的传输时延（3 字节=24 bit，24/(4×10^6)=6 μs），与题目给出的令牌长度和数据率信息不一致。; independent 计算的 19.6 μs（4+9.6+6）才完整包含了传播、转发和传输三部分时延，且题目特意给出令牌长度和数据率，说明应计入传输时延。; 解析中声称令牌长度与数据率“用于计算令牌本身的发送时长”但又不计入总时延，逻辑自相矛盾。"
+      ]
+    }
+  ]
+}

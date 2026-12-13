@@ -1,0 +1,318 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:32:52+0800",
+  "total": 6,
+  "approved": 2,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "cn-c01-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "53bb65b82eedac88dd9c970ae13a71441233008d483df88d8f12458ee290660a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c01-n05-q1",
+          "type": "fill",
+          "derivation": "应用层报文经传输层封装为报文段，经网络层封装为分组，经数据链路层封装为帧。数据链路层负责在相邻节点之间传送帧，其帧头中的地址用于标识下一跳的相邻节点，因此是物理地址（MAC地址），而不是网络层的逻辑地址（IP地址）。",
+          "optionChecks": [],
+          "finalAnswer": "物理地址（MAC地址）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c02-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "e58382a69aa2e0ce33d1bd2dd512546b6c1d65ad30448cdc48f09c3cf95194e0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n01-q1",
+          "type": "fill",
+          "derivation": "8相位PSK调制，每个码元可表示 log2(8)=3 比特。码元传输速率 R_B=2400 波特，信息传输速率 R_b=R_B*log2(M)=2400*3=7200 bps。",
+          "optionChecks": [],
+          "finalAnswer": "7200",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "6fb1d4a38c1d0104989ec92fcb27382918a3f675ad4094bb2eed4029841b1d55",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未说明是否允许将 log2(1001) 近似为 10；精确值约 59.8 kbps，常见近似答案为 60 kbps。",
+        "result": {
+          "id": "cn-c02-n02-q1",
+          "type": "fill",
+          "derivation": "信噪比 30 dB，即 10log10(S/N)=30，故 S/N=10^3=1000。香农公式 C=B*log2(1+S/N)=6000*log2(1001)。log2(1001)=ln(1001)/ln(2)≈6.90825/0.693147≈9.9672。C≈6000*9.9672≈59803.2 bps≈59.8 kbps。若按常见近似 log2(1001)≈10，则 C≈60 kbps。",
+          "optionChecks": [],
+          "finalAnswer": "约59.8（按log2(1001)精确计算；若近似为10则为60）",
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目未说明是否允许将 log2(1001) 近似为 10；精确值约 59.8 kbps，常见近似答案为 60 kbps。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "精确值约59.8 kbps，标准答案60 kbps为常见近似；解析已说明近似过程，可接受"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未说明是否允许将 log2(1001) 近似为 10；精确值约 59.8 kbps，常见近似答案为 60 kbps。"
+      ]
+    },
+    {
+      "id": "cn-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "088968b4561b0d4408140b97de3f274d0152acbd4abed29a0202f18aac39c9cc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "第(3)问的 64 kbps 高于第(2)问的香农极限 53.28 kbps，因此若要求无误传输则不可实现；但按题目所问的码元速率与调制阶数计算，实际信息速率仍为 64 kbps。",
+        "result": {
+          "id": "cn-c02-n02-q2",
+          "derivation": "(1) 奈奎斯特理想无噪信道极限速率：R_max = 2B log2 M。B = 8 kHz，16QAM 的 M = 16，log2 16 = 4，因此 R_max = 2×8000×4 = 64000 bps = 64 kbps。(2) 香农极限：C = B log2(1+SNR)。SNR = 20 dB，10^(20/10) = 100，故 1+SNR = 101；C = 8000×log2(101) ≈ 8000×6.66 = 53280 bps = 53.28 kbps。(3) 奈奎斯特极限对应的码元速率为 2B = 16000 波特；16QAM 每码元携带 log2 16 = 4 bit，故实际信息速率 R = 16000×4 = 64000 bps = 64 kbps。注意：该速率超过香农极限，说明在给定 20 dB 信噪比下不能无误地达到该速率；题目问的是按码元速率计算的实际信息速率，故仍为 64 kbps。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "64 kbps（64000 bps）",
+            "p2": "53.28 kbps（53280 bps）",
+            "p3": "64 kbps（64000 bps）"
+          },
+          "parts": {
+            "p1": {
+              "steps": "R_max = 2B log2 M = 2×8000×log2 16 = 2×8000×4 = 64000 bps。",
+              "answer": "64 kbps（64000 bps）"
+            },
+            "p2": {
+              "steps": "SNR = 10^(20/10) = 100；C = B log2(1+SNR) = 8000×log2(101) ≈ 8000×6.66 = 53280 bps。",
+              "answer": "53.28 kbps（53280 bps）"
+            },
+            "p3": {
+              "steps": "码元速率 R_s = 2B = 16000 波特；16QAM 每码元 4 bit；R = R_s×4 = 64000 bps。",
+              "answer": "64 kbps（64000 bps）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "第(3)问的 64 kbps 高于第(2)问的香农极限 53.28 kbps，因此若要求无误传输则不可实现；但按题目所问的码元速率与调制阶数计算，实际信息速率仍为 64 kbps。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:第(3)问的 64 kbps 高于第(2)问的香农极限 53.28 kbps，因此若要求无误传输则不可实现；但按题目所问的码元速率与调制阶数计算，实际信息速率仍为 64 kbps。"
+      ]
+    },
+    {
+      "id": "cn-c02-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "a0bf3ce6cd8f82154c222ad17a04d4d170f468de8bede503970d309230f5d76a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n03-q1",
+          "derivation": "曼彻斯特编码中，每个数据比特用两个码元（电平）表示，因此数据传输速率是码元传输速率的一半。已知码元速率为 1000 波特，故数据速率 = 1000/2 = 500 bps。",
+          "optionChecks": [],
+          "finalAnswer": "500",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "f54a10a1c897a0e7d9c0037564426f06ab7e0c8b64f86deded8990c12a03648c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c02-n04-q1",
+          "derivation": "每段链路传输时延：4800/9600 = 0.5 s = 500 ms。报文交换：报文在 3 段链路依次传输，总时延 = 3×500 = 1500 ms。分组交换：分组数 = 4800/600 = 8 个，每分组传输时延 = 600/9600 = 0.0625 s = 62.5 ms。流水线发送时，总时延 = (分组数 + 链路数 - 1)×单分组传输时延 = (8+3-1)×62.5 = 10×62.5 = 625 ms。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "1500",
+            "625"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案仅给出第一空1500 ms，遗漏第二空625 ms；解析与独立推导均正确算出第二空为625 ms，但answer字段未落实完整答案，导致评分标准不完整。",
+        "result": {
+          "id": "cn-c02-n04-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案仅给出第一空1500 ms，遗漏第二空625 ms；解析与独立推导均正确算出第二空为625 ms，但answer字段未落实完整答案，导致评分标准不完整。"
+          ],
+          "correctedAnswer": [
+            "1500",
+            "625"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案仅给出第一空1500 ms，遗漏第二空625 ms；解析与独立推导均正确算出第二空为625 ms，但answer字段未落实完整答案，导致评分标准不完整。"
+      ]
+    }
+  ]
+}

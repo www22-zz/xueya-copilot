@@ -1,0 +1,397 @@
+{
+  "courseId": "course-computer-network",
+  "script": "scripts/r4/cn_outline_migration.py",
+  "at": "2026-12-13T17:14:08+0800",
+  "mapping": {
+    "cn-c01-n1": "cn-c01-n01",
+    "cn-c01-n2": "cn-c01-n04",
+    "cn-c01-n3": "cn-c01-n04",
+    "cn-c01-n4": "cn-c01-n05",
+    "cn-c01-n5": "cn-c01-n03",
+    "cn-c01-n6": "cn-c01-n03",
+    "cn-c02-n1": "cn-c02-n01",
+    "cn-c02-n2": "cn-c02-n02",
+    "cn-c02-n3": "cn-c02-n03",
+    "cn-c02-n4": "cn-c02-n05",
+    "cn-c02-n5": "cn-c04-n01",
+    "cn-c02-n6": "cn-c02-n05",
+    "cn-c03-n1": "cn-c03-n03",
+    "cn-c03-n2": "cn-c03-n05",
+    "cn-c03-n3": "cn-c03-n05",
+    "cn-c03-n4": "cn-c03-n05",
+    "cn-c03-n5": "cn-c04-n03",
+    "cn-c03-n6": "cn-c04-n06",
+    "cn-c04-n1": "cn-c06-n04",
+    "cn-c04-n2": "cn-c06-n02",
+    "cn-c04-n3": "cn-c07-n01",
+    "cn-c04-n4": "cn-c07-n02",
+    "cn-c04-n5": "cn-c06-n05",
+    "cn-c04-n6": "cn-c06-n06",
+    "cn-c05-n1": "cn-c08-n02",
+    "cn-c05-n2": "cn-c08-n03",
+    "cn-c05-n3": "cn-c08-n04",
+    "cn-c05-n4": "cn-c08-n04",
+    "cn-c05-n5": "cn-c08-n05",
+    "cn-c05-n6": "cn-c08-n06",
+    "cn-c06-n1": "cn-c09-n02",
+    "cn-c06-n2": "cn-c09-n04",
+    "cn-c06-n3": "cn-c09-n03",
+    "cn-c06-n4": "cn-c06-n05",
+    "cn-c06-n5": "cn-c09-n05",
+    "cn-c06-n6": "cn-c09-n06"
+  },
+  "unmappedOldLeaves": [],
+  "oldLeavesPresent": 36,
+  "missingNewTargets": [
+    "cn-c01-n01",
+    "cn-c01-n04",
+    "cn-c01-n05",
+    "cn-c01-n03",
+    "cn-c02-n01",
+    "cn-c02-n02",
+    "cn-c02-n03",
+    "cn-c02-n05",
+    "cn-c04-n01",
+    "cn-c03-n03",
+    "cn-c03-n05",
+    "cn-c04-n03",
+    "cn-c04-n06",
+    "cn-c06-n04",
+    "cn-c06-n02",
+    "cn-c07-n01",
+    "cn-c07-n02",
+    "cn-c06-n05",
+    "cn-c06-n06",
+    "cn-c08-n02",
+    "cn-c08-n03",
+    "cn-c08-n04",
+    "cn-c08-n05",
+    "cn-c08-n06",
+    "cn-c09-n02",
+    "cn-c09-n04",
+    "cn-c09-n03",
+    "cn-c09-n05",
+    "cn-c09-n06"
+  ],
+  "before": {
+    "leafCount": 36,
+    "coverage": {
+      "cn-c06-n1": {
+        "title": "DNS",
+        "published": 0
+      },
+      "cn-c04-n1": {
+        "title": "IPv4 地址与子网划分",
+        "published": 0
+      },
+      "cn-c05-n1": {
+        "title": "UDP 与 TCP",
+        "published": 0
+      },
+      "cn-c03-n1": {
+        "title": "差错检测与 CRC",
+        "published": 0
+      },
+      "cn-c02-n1": {
+        "title": "数据通信基础",
+        "published": 0
+      },
+      "cn-c01-n1": {
+        "title": "计算机网络概念与组成",
+        "published": 0
+      },
+      "cn-c06-n2": {
+        "title": "HTTP 与 HTTPS",
+        "published": 0
+      },
+      "cn-c04-n2": {
+        "title": "IP 分组与分片",
+        "published": 0
+      },
+      "cn-c01-n2": {
+        "title": "OSI 七层模型",
+        "published": 0
+      },
+      "cn-c05-n2": {
+        "title": "TCP 连接管理",
+        "published": 0
+      },
+      "cn-c03-n2": {
+        "title": "停止等待协议",
+        "published": 0
+      },
+      "cn-c02-n2": {
+        "title": "奈奎斯特与香农定理",
+        "published": 0
+      },
+      "cn-c06-n3": {
+        "title": "FTP 与电子邮件",
+        "published": 0
+      },
+      "cn-c05-n3": {
+        "title": "TCP 可靠传输",
+        "published": 0
+      },
+      "cn-c01-n3": {
+        "title": "TCP/IP 体系结构",
+        "published": 0
+      },
+      "cn-c03-n3": {
+        "title": "滑动窗口与后退 N 帧",
+        "published": 0
+      },
+      "cn-c02-n3": {
+        "title": "编码与调制",
+        "published": 0
+      },
+      "cn-c04-n3": {
+        "title": "路由算法与 RIP",
+        "published": 0
+      },
+      "cn-c06-n4": {
+        "title": "DHCP",
+        "published": 0
+      },
+      "cn-c04-n4": {
+        "title": "OSPF 与 BGP",
+        "published": 0
+      },
+      "cn-c05-n4": {
+        "title": "TCP 流量控制",
+        "published": 0
+      },
+      "cn-c02-n4": {
+        "title": "传输介质",
+        "published": 0
+      },
+      "cn-c01-n4": {
+        "title": "封装与解封装",
+        "published": 0
+      },
+      "cn-c03-n4": {
+        "title": "选择重传",
+        "published": 0
+      },
+      "cn-c06-n5": {
+        "title": "CDN 与代理",
+        "published": 0
+      },
+      "cn-c03-n5": {
+        "title": "MAC 与 CSMA/CD",
+        "published": 0
+      },
+      "cn-c04-n5": {
+        "title": "NAT 与 ICMP",
+        "published": 0
+      },
+      "cn-c05-n5": {
+        "title": "TCP 拥塞控制",
+        "published": 0
+      },
+      "cn-c02-n5": {
+        "title": "信道复用",
+        "published": 0
+      },
+      "cn-c01-n5": {
+        "title": "时延与带宽",
+        "published": 0
+      },
+      "cn-c04-n6": {
+        "title": "IPv6",
+        "published": 0
+      },
+      "cn-c03-n6": {
+        "title": "以太网与交换机",
+        "published": 0
+      },
+      "cn-c05-n6": {
+        "title": "传输层综合计算",
+        "published": 0
+      },
+      "cn-c06-n6": {
+        "title": "应用层协议分析",
+        "published": 0
+      },
+      "cn-c02-n6": {
+        "title": "物理层设备",
+        "published": 0
+      },
+      "cn-c01-n6": {
+        "title": "网络性能计算",
+        "published": 0
+      }
+    },
+    "references": {
+      "question_knowledge.node_id": 294,
+      "resource_links.node_id": 72,
+      "knowledge_relations.from_node": 30,
+      "knowledge_relations.to_node": 30
+    },
+    "legacyTopicVersions": 108,
+    "publishedCounts": {
+      "questions": 1075,
+      "questionVersions": 2375,
+      "published": 894,
+      "quarantined": 181,
+      "attempts": 331
+    }
+  },
+  "status": "applied",
+  "deletedNodes": [
+    "cn-c01-n1",
+    "cn-c01-n2",
+    "cn-c01-n3",
+    "cn-c01-n4",
+    "cn-c01-n5",
+    "cn-c01-n6",
+    "cn-c02-n1",
+    "cn-c02-n2",
+    "cn-c02-n3",
+    "cn-c02-n4",
+    "cn-c02-n5",
+    "cn-c02-n6",
+    "cn-c03-n1",
+    "cn-c03-n2",
+    "cn-c03-n3",
+    "cn-c03-n4",
+    "cn-c03-n5",
+    "cn-c03-n6",
+    "cn-c04-n1",
+    "cn-c04-n2",
+    "cn-c04-n3",
+    "cn-c04-n4",
+    "cn-c04-n5",
+    "cn-c04-n6",
+    "cn-c05-n1",
+    "cn-c05-n2",
+    "cn-c05-n3",
+    "cn-c05-n4",
+    "cn-c05-n5",
+    "cn-c05-n6",
+    "cn-c06-n1",
+    "cn-c06-n2",
+    "cn-c06-n3",
+    "cn-c06-n4",
+    "cn-c06-n5",
+    "cn-c06-n6"
+  ],
+  "after": {
+    "leafCount": 0,
+    "coverage": {},
+    "gaps": {},
+    "publishedCounts": {
+      "questions": 1075,
+      "questionVersions": 2375,
+      "published": 894,
+      "quarantined": 181,
+      "attempts": 331
+    },
+    "nodeTypes": {
+      "cn-c01-n01": {
+        "single": 3
+      },
+      "cn-c01-n04": {
+        "single": 5
+      },
+      "cn-c01-n05": {
+        "single": 3
+      },
+      "cn-c01-n03": {
+        "single": 5
+      },
+      "cn-c02-n01": {
+        "single": 2
+      },
+      "cn-c02-n02": {
+        "single": 2
+      },
+      "cn-c02-n03": {
+        "single": 3
+      },
+      "cn-c02-n05": {
+        "single": 6
+      },
+      "cn-c04-n01": {
+        "single": 3
+      },
+      "cn-c03-n03": {
+        "single": 1
+      },
+      "cn-c03-n05": {
+        "single": 9
+      },
+      "cn-c04-n03": {
+        "single": 2
+      },
+      "cn-c04-n06": {
+        "single": 3
+      },
+      "cn-c06-n04": {
+        "single": 1,
+        "multiple": 1
+      },
+      "cn-c06-n02": {
+        "single": 1,
+        "multiple": 1
+      },
+      "cn-c07-n01": {
+        "single": 3
+      },
+      "cn-c07-n02": {
+        "single": 3
+      },
+      "cn-c06-n05": {
+        "single": 6
+      },
+      "cn-c06-n06": {
+        "single": 3
+      },
+      "cn-c08-n02": {
+        "single": 3
+      },
+      "cn-c08-n03": {
+        "single": 2
+      },
+      "cn-c08-n04": {
+        "single": 5
+      },
+      "cn-c08-n05": {
+        "single": 2
+      },
+      "cn-c08-n06": {
+        "single": 3
+      },
+      "cn-c09-n02": {
+        "single": 3
+      },
+      "cn-c09-n04": {
+        "single": 3
+      },
+      "cn-c09-n03": {
+        "single": 3
+      },
+      "cn-c09-n05": {
+        "single": 3
+      }
+    },
+    "remapped": {
+      "questionKnowledge": 294,
+      "resourceLinks": 72,
+      "relationsFrom": 29,
+      "relationsTo": 29,
+      "versionTopics": 108,
+      "versionSourceRefs": 108,
+      "questionKnowledgeDuplicatesRemoved": 0,
+      "relationDuplicatesRemoved": 1,
+      "metadataBackfill": {
+        "courseId": 186,
+        "topic": 186,
+        "courseIdByNode": 0
+      }
+    },
+    "deduped": {
+      "resourceLinks": 30,
+      "relations": 0
+    }
+  }
+}

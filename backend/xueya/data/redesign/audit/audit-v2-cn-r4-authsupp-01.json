@@ -1,0 +1,305 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:59:29+0800",
+  "total": 6,
+  "approved": 6,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn-c03-n03-q11",
+      "questionVersion": 1,
+      "contentHash": "2208ed16bc35bd889c288ed5ee4a2560eb50bf91cc1de3151139922096e48342",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n03-q11",
+          "derivation": "CRC 的基本过程是：设数据多项式为 M(x)，生成多项式 G(x) 的阶数为 r。发送方先将 M(x) 左移 r 位（即乘以 x^r），再除以 G(x)，得到余数 R(x)（次数小于 r），将余数作为 FCS 附加在数据后面，使 M(x)x^r + R(x) 能被 G(x) 整除。接收方对接收多项式除以 G(x)，余数为 0 则认为无错。逐项判断：A 描述左移 r 位、除以生成多项式、余数作 FCS，正确；B 说右移 r 位，错误；C 说商作 FCS，错误，应为余数；D 说可纠正任意多位错误，错误，CRC 通常只做检错，不能纠正任意错误。",
+          "optionChecks": [
+            "A: 正确，符合 CRC 发送方工作过程",
+            "B: 错误，应为左移 r 位而非右移",
+            "C: 错误，FCS 是余数而非商",
+            "D: 错误，CRC 不能纠正任意多位错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n03-q11",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n03-q12",
+      "questionVersion": 1,
+      "contentHash": "50b36e09b9d2bdf862b92f2e9c9792a7143f90bf20621d2f4aa53526ba36f739",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n03-q12",
+          "derivation": "生成多项式 G(x)=x^3+x+1 的最高次幂为 3，因此阶数 r=3。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n03-q12",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n04-q7",
+      "questionVersion": 1,
+      "contentHash": "fea87c89ec617c1ee4f4aa229d888c618928a5b555ace6dd997adcd6e8605683",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n04-q7",
+          "derivation": "逐项判断：A：电路交换在通信前建立连接，通信期间独占一条物理/逻辑通路，因此传输时延较小、实时性好，但空闲时线路不能被其他通信复用，线路利用率低，正确。B：报文交换以完整报文为单位进行存储转发，节点必须缓存整个报文，缓存需求较大；报文越长，存储转发时延越大，正确。C：分组交换将报文拆成较短分组，各分组可独立转发，相邻节点可流水线传输，且按需占用链路，适合突发性数据，正确。D：电路交换需要建立端到端连接；报文交换和分组交换属于存储转发，不需要先建立端到端连接，错误。因此正确选项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确：电路交换建立连接后独占通路，时延较小但利用率低。",
+            "B: 正确：报文交换以完整报文存储转发，缓存大，时延随报文长度增加。",
+            "C: 正确：分组交换拆分短分组，可流水线转发，适合突发数据。",
+            "D: 错误：报文交换和分组交换不要求先建立端到端连接。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n04-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n03-q10",
+      "questionVersion": 1,
+      "contentHash": "f318449d9da11cc071c96086c71543808822d1d9c11bcb3e5915c4dae4b6335b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n03-q10",
+          "derivation": "CRC 的 FCS 位数等于生成多项式 G(x) 的次数。G(x)=x^4+x+1 的最高次幂为 4，因此余数（FCS）为 4 位。对应比特串 10011 的长度为 5，FCS 位数为 5-1=4。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n03-q10",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n02-q7",
+      "questionVersion": 1,
+      "contentHash": "5abf34ebd39fb54fe7b317dcea2bcd19cbf1901a78e69c30a4c6437b02f37abf",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n02-q7",
+          "derivation": "交换机收到帧时，先根据源 MAC 地址学习/更新转发表；随后根据目的 MAC 地址查表。若目的 MAC 不在 MAC 地址表中，交换机无法确定目的主机所在端口，因此采用未知单播泛洪（unknown unicast flooding）：将该帧复制并发送到除接收该帧的入端口以外的所有其他端口。这样既避免把帧回送给发送者，又能让目的主机收到帧；目的主机响应后，交换机可学习其 MAC 与端口的对应关系。逐项检查：A 符合未知单播泛洪；B 会无故丢弃合法帧，不符合交换机转发规则；C 仅回送入端口不能到达目的主机；D 篡改目的 MAC 为广播地址会改变帧语义并造成不必要的广播，不是正确处理。",
+          "optionChecks": [
+            "A: 正确，未知单播帧应向除入端口外的所有端口泛洪。",
+            "B: 错误，未知目的 MAC 不是丢弃条件。",
+            "C: 错误，回送入端口无法把帧送达目的主机。",
+            "D: 错误，不应修改目的 MAC 为广播地址。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n02-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n03-q7",
+      "questionVersion": 1,
+      "contentHash": "51214dffe1b30d803335763cbc49e0692b366934b9df980d6dd8522279a61ce8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n03-q7",
+          "derivation": "交换机的每个端口连接一条独立的点到点链路，因此每个端口各自构成一个独立的冲突域；交换机不会把不同端口的信号直接共享到同一冲突域。未划分 VLAN 且所有端口处于同一广播域时，广播帧会转发到交换机的其他端口，所以整个交换机（在该 VLAN/广播域内）是一个广播域。逐项检查：A 正确；B 把冲突域和广播域概念颠倒；C 错误，交换机端口不是同一冲突域；D 错误，端口不是各自独立的广播域。",
+          "optionChecks": [
+            "A: 正确，每端口一个冲突域，整机一个广播域。",
+            "B: 错误，交换机不是整个一个冲突域，端口也不是各自广播域。",
+            "C: 错误，24 个端口不是同一冲突域。",
+            "D: 错误，端口不是各自独立的广播域。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

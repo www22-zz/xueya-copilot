@@ -1,0 +1,327 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:44:47+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "08a9087811a35beb9041f346e3cfffce1bdf79d80cb03b4148d494b07a2173de",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n02-q1",
+          "derivation": "香农公式为 C=B·log2(1+S/N)。信噪比30 dB对应 S/N=10^(30/10)=1000，因此 1+S/N=1001。按题给 log2(1001)≈10，C=6 kHz×10=60 kbps。",
+          "optionChecks": [],
+          "finalAnswer": "60",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "848958d3412d23fec068c5e6c0b860990991baace1bfc5d3fb488c2037468f34",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c02-n02-q2",
+          "derivation": "(1) 奈奎斯特理想无噪信道极限速率 C_N=2B·log2 M。16QAM有16个符号，log2 16=4 bit/符号；B=8 kHz，故 C_N=2×8×4=64 kbps。(2) 信噪比20 dB对应 S/N=10^(20/10)=100，1+S/N=101；C_S=B·log2(101)=8×6.66=53.28 kbps。(3) 奈奎斯特极限对应码元速率 R_s=2B=16 kbaud；16QAM每码元携带 log2 16=4 bit，故实际信息速率 R_b=R_s×4=64 kbps。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 64 kbps；(2) 53.28 kbps；(3) 64 kbps",
+          "parts": {
+            "p1": {
+              "steps": "16QAM每码元携带 log2 16=4 bit；奈奎斯特公式 C=2B log2 M=2×8 kHz×4=64 kbps。",
+              "answer": "64 kbps"
+            },
+            "p2": {
+              "steps": "20 dB对应 S/N=100，1+S/N=101；C=B log2(101)=8 kHz×6.66=53.28 kbps。",
+              "answer": "53.28 kbps"
+            },
+            "p3": {
+              "steps": "码元速率取奈奎斯特极限 R_s=2B=16 kbaud；16QAM每码元4 bit，故 R_b=16×4=64 kbps。",
+              "answer": "64 kbps"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "fb390a4983c6eb0dce5800524893a627efadb27549cffef8a3188a874e4d366e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c02-n04-q1",
+          "derivation": "报文交换：报文长度4800比特，链路速率9600 bps，单段传输时延为4800/9600=0.5 s=500 ms。3段链路需在3段上分别存储转发，忽略传播、排队和处理时延，总时延为3×500=1500 ms。分组交换：分组长度600比特，分组数为4800/600=8个。每个分组在单段链路上的传输时延为600/9600=0.0625 s=62.5 ms。采用连续流水线发送时，第一个分组到达目的端需经过3段链路，时延为3×62.5=187.5 ms；此后每个分组在每段链路上传输时间相同，后续7个分组每隔62.5 ms依次到达，故总时延为187.5+7×62.5=625 ms。也可按公式计算：(分组数+链路段数-1)×分组传输时延=(8+3-1)×62.5=625 ms。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "1500",
+            "625"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c02-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "b9d653528ff4a40fd96fbfda221d72e3d4fc81b2024ac1527b412a1aea2016d4",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c01-n02-q3",
+          "derivation": "逐项判断：A项，总线型拓扑中所有节点共享一条总线，任一节点故障可能影响全网，且需要处理介质访问冲突，正确。B项，星型拓扑以交换机为中心，单个节点故障不影响其他节点，是当前局域网的主流拓扑，正确。C项，网状拓扑中节点间存在多条路径，可靠性最高，但建设成本高，常用于广域网骨干，正确。D项，广域网覆盖数百至数千公里，其节点一般是交换机，负责在各局域网之间转发数据，正确。",
+          "optionChecks": [
+            "A: 正确。总线型拓扑中所有节点共享一条总线，任一节点故障可能影响全网，且需要处理介质访问冲突。",
+            "B: 正确。星型拓扑以交换机为中心，单个节点故障不影响其他节点，是当前局域网的主流拓扑。",
+            "C: 正确。网状拓扑中节点间存在多条路径，可靠性最高，但建设成本高，常用于广域网骨干。",
+            "D: 正确。广域网覆盖数百至数千公里，其节点一般是交换机，负责在各局域网之间转发数据。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "independent 将 D 项判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 不一致；D 项把广域网节点说成交换机，按本题解析应为路由器，故 independent 的 D 项判断错误。",
+        "result": {
+          "id": "cn-c01-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "independent 将 D 项判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 不一致；D 项把广域网节点说成交换机，按本题解析应为路由器，故 independent 的 D 项判断错误。"
+          ],
+          "correctedAnswer": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:independent 将 D 项判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 不一致；D 项把广域网节点说成交换机，按本题解析应为路由器，故 independent 的 D 项判断错误。"
+      ]
+    },
+    {
+      "id": "cn-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "d9888384450b0c3eda155965bf38d7bb75058fbda852f2ada38f0e29d7ac1591",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n03-q2",
+          "derivation": "设帧长 L=1500 B=1500×8=12000 bit。各段发送时延：t_s1=L/B1=12000/(10×10^6)=1.2×10^-3 s=1.2 ms；t_s2=12000/(100×10^6)=1.2×10^-4 s=0.12 ms；t_s3=12000/(10×10^6)=1.2 ms。发送时延之和=1.2+0.12+1.2=2.52 ms。传播时延：t_p1=200×10^3/(2×10^8)=1×10^-3 s=1 ms；t_p2=1000×10^3/(2×10^8)=5×10^-3 s=5 ms；t_p3=500×10^3/(2×10^8)=2.5×10^-3 s=2.5 ms。传播时延之和=1+5+2.5=8.5 ms。三段链路串联且忽略排队、处理时延时，总时延为各段发送时延与传播时延之和，即2.52+8.5=11.02 ms。第二段时延带宽积=传播时延×带宽=5×10^-3×100×10^6=5×10^5 bit；换算为字节为5×10^5/8=62500 B。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "L=1500 B=12000 bit。t_s1=12000/(10×10^6)=1.2 ms，t_s2=12000/(100×10^6)=0.12 ms，t_s3=12000/(10×10^6)=1.2 ms，故发送时延之和=2.52 ms。t_p1=200 km/(2×10^8 m/s)=1 ms，t_p2=1000 km/(2×10^8 m/s)=5 ms，t_p3=500 km/(2×10^8 m/s)=2.5 ms，故传播时延之和=8.5 ms。",
+              "answer": "发送时延之和为 2.52 ms，传播时延之和为 8.5 ms。"
+            },
+            "p2": {
+              "steps": "总时延=发送时延之和+传播时延之和=2.52 ms+8.5 ms=11.02 ms。",
+              "answer": "11.02 ms"
+            },
+            "p3": {
+              "steps": "第二段传播时延=5 ms=5×10^-3 s，带宽=100 Mb/s=100×10^6 bit/s。时延带宽积=5×10^-3×100×10^6=5×10^5 bit；5×10^5/8=62500 B。",
+              "answer": "5×10^5 bit，即 62500 B"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "53bb65b82eedac88dd9c970ae13a71441233008d483df88d8f12458ee290660a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c01-n05-q1",
+          "derivation": "数据链路层封装帧时，帧头用于在相邻节点之间进行数据链路层的寻址和转发，因此包含的是物理地址（硬件地址），在以太网中具体为 MAC 地址。",
+          "optionChecks": [],
+          "finalAnswer": "物理地址（硬件地址，MAC 地址）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

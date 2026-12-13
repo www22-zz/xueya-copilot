@@ -1,0 +1,321 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:37:56+0800",
+  "total": 6,
+  "approved": 2,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "cn-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "ea36c041003e416e67a1b5d0924fe60a8ca1bcb573284fdcc5d7b335c126d3da",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n01-q3",
+          "derivation": "逐项判断：A：P2P 中节点可动态加入/退出，资源分散在节点上，通常具有较好的扩展性且部署成本较低，正确。B：P2P 并非完全不需要服务器；节点加入时通常需要借助 Tracker、DHT 引导节点或索引服务等第三方/中心服务来发现资源拥有者，错误。C：BitTorrent 通常归为 P2P 应用，Tracker 只提供 peer 列表，数据分块在 peer 之间直接传输；将其称为“混合模型”不准确，错误。D：P2P 确实需要解决节点定位、激励（搭便车）和安全（恶意节点）等问题，正确。",
+          "optionChecks": [
+            "A: 正确，动态节点、分布式资源、扩展性好、部署成本低",
+            "B: 错误，P2P 仍可能需要 Tracker、DHT 引导节点等发现机制",
+            "C: 错误，BitTorrent 属于 P2P 模型，Tracker 仅提供 peer 列表",
+            "D: 正确，需解决定位、激励和安全问题"
+          ],
+          "finalAnswer": [
+            0,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题与标准答案在选项 C 上存在实质分歧：标准答案将 BitTorrent 归为混合模型（Tracker 只做定位、数据在节点间直接传输），独立解题认为 BitTorrent 属于 P2P 模型、称其为混合模型不准确，故独立答案为 A、D，与标准答案 A、C、D 不一致。; 题目与解析对“混合模型”的定义未明确：若按“有 Tracker/索引服务器辅助定位、数据在节点间传输”的常见教材定义，BitTorrent 可视为混合模型，C 正确；若按“纯 P2P 与混合模型”的严格分类，BitTorrent 通常归为 P2P 应用，C 的表述有争议。; 独立解题的 optionChecks 与 d",
+        "result": {
+          "id": "cn-c09-n01-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解题与标准答案在选项 C 上存在实质分歧：标准答案将 BitTorrent 归为混合模型（Tracker 只做定位、数据在节点间直接传输），独立解题认为 BitTorrent 属于 P2P 模型、称其为混合模型不准确，故独立答案为 A、D，与标准答案 A、C、D 不一致。",
+            "题目与解析对“混合模型”的定义未明确：若按“有 Tracker/索引服务器辅助定位、数据在节点间传输”的常见教材定义，BitTorrent 可视为混合模型，C 正确；若按“纯 P2P 与混合模型”的严格分类，BitTorrent 通常归为 P2P 应用，C 的表述有争议。",
+            "独立解题的 optionChecks 与 derivation 一致地否定 C，但与标准答案及解析冲突，需统一术语定义后再发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解题与标准答案在选项 C 上存在实质分歧：标准答案将 BitTorrent 归为混合模型（Tracker 只做定位、数据在节点间直接传输），独立解题认为 BitTorrent 属于 P2P 模型、称其为混合模型不准确，故独立答案为 A、D，与标准答案 A、C、D 不一致。; 题目与解析对“混合模型”的定义未明确：若按“有 Tracker/索引服务器辅助定位、数据在节点间传输”的常见教材定义，BitTorrent 可视为混合模型，C 正确；若按“纯 P2P 与混合模型”的严格分类，BitTorrent 通常归为 P2P 应用，C 的表述有争议。; 独立解题的 optionChecks 与 d"
+      ]
+    },
+    {
+      "id": "cn-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "2584ed47256de203f3f57ae3d1201509932abb7a22544a7b7326c86b4971450d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n02-q1",
+          "derivation": "DNS 资源记录类型中，A 记录（Address Record）用于将域名映射到 IPv4 地址；AAAA 记录用于 IPv6 地址。",
+          "optionChecks": [],
+          "finalAnswer": "A 记录",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "ada93bedb2cfaf9ddc05d15769671d86f9cb27a90ca388b7864d8566650b2c50",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n03-q1",
+          "derivation": "主动模式（PORT）要求服务器主动连接客户端的随机端口。客户端位于 NAT 后且 NAT 不为入站连接做端口映射，服务器无法建立到客户端的数据连接，因此主动模式不可用。被动模式（PASV）由客户端主动连接服务器开放的随机端口，NAT 允许客户端发起的出站连接，因此可以完成文件传输。",
+          "optionChecks": [],
+          "finalAnswer": "被动（PASV）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c08-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "c0bfc16c06bf9ebdb9918bf42253e06d05f0b898cee01594c03ebfd6d29e5da4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "有效吞吐量口径：若将 10 Mbit/s 视为有效数据带宽，则 U×10≈0.768 Mbit/s；若按含首部链路速率计算，则约 0.739 Mbit/s。题目未明确，通常取 0.739 Mbit/s。",
+        "result": {
+          "id": "cn-c08-n06-q2",
+          "derivation": "(1) 发送窗口 W = min(cwnd, rwnd) = min(4000, 8000) = 4000 字节。MSS=1000 字节，故一个窗口含 4 个报文段。每个报文段计入 TCP+IP 首部后为 1000+40=1040 字节，一个窗口共 4×1040=4160 字节。链路带宽 10 Mbit/s = 10^7 bit/s，发送时间 T_tx = 4160×8 / 10^7 = 33280/10^7 = 0.003328 s = 3.328 ms。(2) 信道利用率 U = T_tx/(RTT+T_tx) = 3.328/(40+3.328) = 3.328/43.328 ≈ 0.07681 ≈ 7.68%。有效吞吐量按每 RTT 周期发送 4000 字节有效数据计算：4000×8/(43.328×10^-3) = 32000/0.043328 ≈ 738,552 bit/s ≈ 0.739 Mbit/s；等价地 U×10 Mbit/s ≈ 0.768 Mbit/s（若把链路带宽视为有效数据带宽），或按含首部链路速率 10 Mbit/s×4000/4160 ≈ 0.738 Mbit/s。题目未明确带宽是否按有效数据计，故给出常用口径 0.739 Mbit/s，并注明约 0.74 Mbit/s。(3) 序号空间 N=8。GBN 要求 W_T + W_R ≤ N，且 W_R=1，故 W_T ≤ 7，最大为 7。SR 要求 W_T + W_R ≤ N，且 W_T=W_R，故 2W_T ≤ 8，W_T ≤ 4，最大为 4。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "W=min(cwnd,rwnd)=min(4000,8000)=4000 字节；4 个 MSS；每段 1000+40=1040 字节；总 4160 字节；T=4160×8/10^7=0.003328 s=3.328 ms。",
+              "answer": "W=4000 字节；发送一个窗口需 3.328 ms（约 3.33 ms）"
+            },
+            "p2": {
+              "steps": "U=T_tx/(RTT+T_tx)=3.328/(40+3.328)=0.07681≈7.68%；有效吞吐量=4000×8/(43.328×10^-3)≈738552 bit/s≈0.739 Mbit/s。",
+              "answer": "U≈7.68%；有效吞吐量≈0.739 Mbit/s（约 0.74 Mbit/s）"
+            },
+            "p3": {
+              "steps": "GBN：W_T+W_R≤8，W_R=1，W_T≤7；SR：W_T=W_R，2W_T≤8，W_T≤4。",
+              "answer": "GBN 最大发送窗口 7；SR 最大发送窗口 4"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "有效吞吐量口径：若将 10 Mbit/s 视为有效数据带宽，则 U×10≈0.768 Mbit/s；若按含首部链路速率计算，则约 0.739 Mbit/s。题目未明确，通常取 0.739 Mbit/s。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "有效吞吐量存在口径冲突：标准答案给出 0.768 Mbit/s（U×10 Mbit/s），而 independent 计算 4000×8/(43.328ms)≈0.739 Mbit/s，并指出若按含首部链路速率则约 0.738 Mbit/s。两者相差约 4%，且题目未明确带宽是否按有效数据计，导致标准答案与独立结果不一致。; 标准答案的 0.768 Mbit/s 实际是 U×链路带宽，隐含把 10 Mbit/s 当作有效数据带宽；但题目同时要求计入 40 字节首部开销，口径自相矛盾，需在题干中明确。; 独立结果 finalAnswer=null，未给出与标准答案完全一致的最终答案。",
+        "result": {
+          "id": "cn-c08-n06-q2",
+          "semantic": "uncertain",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "有效吞吐量存在口径冲突：标准答案给出 0.768 Mbit/s（U×10 Mbit/s），而 independent 计算 4000×8/(43.328ms)≈0.739 Mbit/s，并指出若按含首部链路速率则约 0.738 Mbit/s。两者相差约 4%，且题目未明确带宽是否按有效数据计，导致标准答案与独立结果不一致。",
+            "标准答案的 0.768 Mbit/s 实际是 U×链路带宽，隐含把 10 Mbit/s 当作有效数据带宽；但题目同时要求计入 40 字节首部开销，口径自相矛盾，需在题干中明确。",
+            "独立结果 finalAnswer=null，未给出与标准答案完全一致的最终答案。"
+          ],
+          "correctedAnswer": "(1) W=4000 字节；发送一个窗口需 3.328 ms。(2) U≈7.68%；有效吞吐量按含首部链路速率口径约 0.739 Mbit/s（若按有效数据带宽口径约 0.768 Mbit/s，需在题干明确）。(3) GBN 最大发送窗口 7；SR 最大发送窗口 4。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:有效吞吐量口径：若将 10 Mbit/s 视为有效数据带宽，则 U×10≈0.768 Mbit/s；若按含首部链路速率计算，则约 0.739 Mbit/s。题目未明确，通常取 0.739 Mbit/s。",
+        "semantic:有效吞吐量存在口径冲突：标准答案给出 0.768 Mbit/s（U×10 Mbit/s），而 independent 计算 4000×8/(43.328ms)≈0.739 Mbit/s，并指出若按含首部链路速率则约 0.738 Mbit/s。两者相差约 4%，且题目未明确带宽是否按有效数据计，导致标准答案与独立结果不一致。; 标准答案的 0.768 Mbit/s 实际是 U×链路带宽，隐含把 10 Mbit/s 当作有效数据带宽；但题目同时要求计入 40 字节首部开销，口径自相矛盾，需在题干中明确。; 独立结果 finalAnswer=null，未给出与标准答案完全一致的最终答案。"
+      ]
+    },
+    {
+      "id": "cn-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "c58c1a036d8ae5738155a188b99c771b410a2bd02a08b0086b9b47e6f4275011",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n01-q1",
+          "derivation": "两个套接字分别为 (203.0.113.5, 80) 与 (203.0.113.5, 51234)。IP 地址均为 203.0.113.5，端口号分别为 80 与 51234。题目问“端口号不同、IP 地址相同的那一部分”，即共同的 IP 地址部分。",
+          "optionChecks": [],
+          "finalAnswer": "203.0.113.5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "9e9b089d2f14ff2458d5512beabd2df500c7696839f9556db80f50e25f3d0b6c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n01-q2",
+          "derivation": "SMTP 用于发送邮件，采用“推”方式，用户代理将邮件推送到发送方邮件服务器，再由发送方邮件服务器通过 SMTP 转发到接收方邮件服务器；POP3 用于读取邮件，采用“拉”方式，用户代理从接收方邮件服务器拉取邮件。因此选项 A 正确。B 将 SMTP/POP3 用途颠倒；C 错误地认为接收方服务器主动连接用户代理推送邮件，且读取阶段描述错误；D 错误地认为用户代理直接使用 TCP 25 与对端通信且不经过邮件服务器。",
+          "optionChecks": [
+            "A: 正确，SMTP 推送发送、POP3 拉取读取，符合邮件系统工作方式",
+            "B: 错误，SMTP 与 POP3 的用途被颠倒",
+            "C: 错误，接收方邮件服务器不主动向用户代理推送邮件，且读取阶段应由用户代理用 POP3 拉取",
+            "D: 错误，邮件需经过邮件服务器，且读取使用 POP3 110 端口"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

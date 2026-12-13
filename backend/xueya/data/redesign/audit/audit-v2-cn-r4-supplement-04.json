@@ -1,0 +1,103 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:54:36+0800",
+  "total": 2,
+  "approved": 1,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "cn-c09-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "af7b8dd822622eebbcbbaccb425eacf09fdce0022a1ec35920100fdd611f2783",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n03-q4",
+          "derivation": "FTP 使用两条 TCP 连接：控制连接用于传输命令和响应，使用服务器熟知端口 21，且在整个 FTP 会话期间保持；数据连接用于传输文件或目录数据，每次传输时建立、传输结束后关闭。主动模式下服务器用端口 20 主动连接客户端；被动模式下客户端连接服务器临时开放的随机端口。因此空格应填 21。",
+          "optionChecks": [],
+          "finalAnswer": "21",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "b8c3b5797382204742b937602d117e1a5a1c3f1e1a35f5b5e914c93cf61d4ce0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c10-n03-q4",
+          "derivation": "生日攻击寻找碰撞的期望复杂度约为 2^(n/2)。对于 SHA-256，n=256，因此复杂度约为 2^(256/2)=2^128，指数值为 128。要求复杂度不低于 2^128，即 2^(n/2) ≥ 2^128，故 n/2 ≥ 128，n ≥ 256，因此摘要长度至少为 256 位。",
+          "optionChecks": [
+            "128；256: 正确，分别对应 256/2=128 和 n≥2×128=256"
+          ],
+          "finalAnswer": "128；256",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}
