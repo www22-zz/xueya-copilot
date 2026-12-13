@@ -654,7 +654,10 @@ class PaperRun:
 
     @staticmethod
     def _attempt_started(attempt):
-        text = attempt.get('createdAt') or attempt.get('resumedAt') or now_text()
+        # A cross-device resume may happen hours after the original attempt was
+        # created; prefer the latest resume timestamp so max-wait measures the
+        # current segment, not wall time between machines.
+        text = attempt.get('resumedAt') or attempt.get('createdAt') or now_text()
         try:
             return time.mktime(time.strptime(text[:19], '%Y-%m-%dT%H:%M:%S'))
         except ValueError:
