@@ -668,7 +668,408 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(action==='ll-retry-cancel'){ll.retry=null;ll.retryAnswers={};if(root&&root.isConnected)render();return;}
       if(action==='ll-retry-submit'){void llSubmitRetry();return;}
     }catch(error){toast(error.message||'操作未完成');}
-  }  function hot100Toolbar(){
+  }
+
+
+  /* ---------------------------------------------------------------------------
+     R5 编程实战 (#space/practice/code, no new route): the 15 catalog programming
+     exercises backed by the real local judge. Endpoints used:
+       GET  /api/learning/space/catalog/programming/problems?courseId=...
+       GET  /api/learning/space/catalog/programming/problems/{id}
+       GET  /api/learning/space/catalog/programming/problems/{id}/solution?language=python
+       POST /api/learning/space/catalog/programming/run
+            {problemId,language:'python',code,mode:'sample'|'submit',operationId}
+     sample mode renders per-case input/expected/actual; submit mode renders ONLY the
+     per-case pass/fail + error category (the server never returns hidden inputs or
+     expected values). Every run/submit generates an operationId; nothing is faked.
+     --------------------------------------------------------------------------- */
+  const CP_PREFIX='/api/learning/space/catalog/programming';
+  const CP_COURSE_ID='course-data-structures';
+  const CP_MAX_CODE=20000;
+  const CP_STATUS_LABEL={accepted:'全部通过','wrong-answer':'答案未通过','syntax-error':'语法错误','runtime-error':'运行时错误',timeout:'运行超时'};
+  const CP_ERROR_TEXT={ORIGIN_FORBIDDEN:'编程实战只允许本机回环地址访问。',PROBLEM_NOT_FOUND:'题目不存在或已下线，请刷新题目列表。',LANGUAGE_NOT_SUPPORTED:'当前只支持 Python；其它语言明确不支持。',INVALID_CODE:'代码无效：不能为空或包含非法字符。',CODE_TOO_LARGE:'代码超过 20000 字符上限。',INVALID_MODE:'运行模式非法（只支持 sample / submit）。',INVALID_OPERATION_ID:'操作 ID 非法，请重新点击（会生成新的 operationId）。',PROBLEM_NOT_JUDGE_READY:'该题未接入隐藏测试判题（judgeReady=false），只能运行公开样例。',PROBLEM_NOT_SAMPLE_RUNNABLE:'该题没有结构化样例，无法运行样例。',PROGRAMMING_CONTENT_NOT_BUILT:'本地服务尚未构建编程练习内容，请更新后端后重试。',IDEMPOTENCY_CONFLICT:'operationId 冲突：同一 ID 对应了不同请求，请重新点击。',SERVICE_UNAVAILABLE:'本地服务未就绪，请刷新页面后重试。',LOGIN_REQUIRED:'登录已失效：请重新登录后再运行或提交（不会伪造判题结果）。',AUTH_REQUIRED:'登录已失效或本机服务令牌无效，请刷新并重新登录。',PLATFORM_DISABLED:'当前本地服务未启用平台数据，编程判题不可用。',INVALID_LIMIT:'请求参数无效。',INVALID_RESPONSE:'服务端响应无法解析，请重试。',NETWORK:'网络请求失败，请检查本机服务是否仍在运行。'};
+  const cp={loaded:false,loading:false,error:'',errorCode:'',catalog:null,courseId:CP_COURSE_ID,problems:[],selectedId:null,detail:null,detailLoading:false,detailError:'',drafts:{},runs:{},solutions:{}};
+  let cpDraftTimer=null;
+  function cpAvailable(){return Boolean(window.XueyaPlatform&&typeof window.XueyaPlatform.spaceFetch==='function');}
+  function cpErrorMessage(error){
+    const code=error&&error.code?String(error.code):'';
+    if(!cpAvailable())return '本机服务未连接：编程实战依赖本地服务提供真实判题，请启动本机服务后刷新页面。';
+    if(CP_ERROR_TEXT[code])return CP_ERROR_TEXT[code];
+    if(code)return '操作未完成（'+code+'）：'+(error&&error.message?String(error.message):'未知错误');
+    return '操作未完成：'+(error&&error.message?String(error.message):'未知错误（不会伪造判题结果）');
+  }
+  function cpFetchJson(path,options){
+    if(!cpAvailable())return Promise.reject(Object.assign(new Error('服务未连接'),{code:'SERVICE_UNAVAILABLE'}));
+    return window.XueyaPlatform.spaceFetch(path,options).then(function(response){return response.json();});
+  }
+  function cpUuid(){
+    try{if(globalThis.crypto&&typeof globalThis.crypto.randomUUID==='function')return globalThis.crypto.randomUUID();}catch(error){}
+    const bytes=[];
+    for(let index=0;index<16;index+=1)bytes.push(Math.floor(Math.random()*256));
+    bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+    const hex=bytes.map(function(value){return (value+256).toString(16).slice(1);}).join('');
+    return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+  }
+  function cpDraftKey(){try{return (window.XueyaDataKey||function(key){return key;})('xueya-code-practice-drafts-v1');}catch(error){return 'xueya-code-practice-drafts-v1';}}
+  function cpLoadDrafts(){
+    try{
+      const raw=localStorage.getItem(cpDraftKey());
+      const value=raw?JSON.parse(raw):null;
+      if(value&&typeof value==='object'&&!Array.isArray(value))for(const id of Object.keys(value))if(typeof value[id]==='string')cp.drafts[id]=value[id];
+    }catch(error){}
+  }
+  function cpSaveDrafts(){
+    clearTimeout(cpDraftTimer);
+    cpDraftTimer=setTimeout(function(){
+      try{localStorage.setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
+    },400);
+  }
+  function cpSaveDraftsNow(){
+    clearTimeout(cpDraftTimer);
+    try{localStorage.setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
+  }
+  function cpSkeleton(problem){
+    const judge=problem&&problem.judge?problem.judge:{};
+    const label=String(judge.entryLabel||'');
+    if(judge.kind==='design'){
+      const className=(label.replace(/[^A-Za-z0-9_]/g,'')||'Solution');
+      return 'class '+className+':\n    def __init__(self):\n        pass\n\n    # TODO: 按题目要求实现各方法，判题会按操作序列依次调用。\n';
+    }
+    const dot=label.indexOf('.');
+    const method=(dot>=0?label.slice(dot+1):'solve').replace(/\(.*$/,'').replace(/[^A-Za-z0-9_]/g,'')||'solve';
+    return 'class Solution:\n    def '+method+'(self, *args):\n        # TODO: 在此实现你的解法（样例/判题会真实执行这段代码）\n        pass\n';
+  }
+  function cpCode(problem){
+    if(!problem)return '';
+    const stored=cp.drafts[problem.id];
+    return typeof stored==='string'?stored:cpSkeleton(problem);
+  }
+  function cpItems(){return Array.isArray(cp.problems)?cp.problems:[];}
+  function cpProblem(id){const list=cpItems();for(let index=0;index<list.length;index+=1)if(list[index].id===id)return list[index];return null;}
+  function cpSelected(){return cpProblem(cp.selectedId)||cpItems()[0]||null;}
+  function cpJudgeReady(problem){return Boolean(problem&&problem.judge&&problem.judge.ready);}
+  function cpDetailData(problem){return cp.detail&&problem&&cp.detail.id===problem.id?cp.detail:problem;}
+  function cpStatusLabel(status){return CP_STATUS_LABEL[status]||status||'未知状态';}
+  function cpBadge(text,kind){return '<span class="cp-badge '+(kind||'')+'">'+e(text)+'</span>';}
+  function cpLineNumbers(count){
+    let html='';
+    for(let index=1;index<=count;index+=1)html+='<span>'+index+'</span>';
+    return html;
+  }
+  function cpLineCount(code){return Math.max(12,String(code||'').split('\n').length);}
+  function cpOnCodeInput(el){
+    const problem=cpSelected();
+    if(!problem||!el)return;
+    cp.drafts[problem.id]=el.value;
+    cpSaveDrafts();
+    const gutter=root.querySelector('[data-cp-lines]');
+    if(gutter){gutter.innerHTML=cpLineNumbers(cpLineCount(el.value));gutter.scrollTop=el.scrollTop;}
+    const counter=root.querySelector('[data-cp-chars]');
+    if(counter)counter.textContent=el.value.length+' / '+CP_MAX_CODE+' 字符';
+  }
+  function cpEntry(){
+    return '<section class="cp-entry" data-cp-entry aria-label="编程实战入口">'
+      +'<div class="cp-entry-copy"><p class="cp-eyebrow">PROGRAMMING / 05</p>'
+      +'<h2>编程实战 · 数据结构课程题</h2>'
+      +'<p>15 道课程编程练习（10 题接入隐藏测试判题，5 题仅样例可运行）· 仅 Python · 本机真实执行并逐例比对，不做“假装通过”。</p></div>'
+      +'<a class="button button-blue cp-entry-link" data-cp-open href="#space/practice/code">进入编程实战 →</a></section>';
+  }
+  function cpHead(){
+    const catalog=cp.catalog||{};
+    const count=Number(catalog.count||cpItems().length||0);
+    const ready=Number(catalog.judgeReadyCount||cpItems().filter(cpJudgeReady).length||0);
+    const note='来自 data-structures 课程的 '+count+' 道编程练习：'+ready+' 题接入隐藏测试判题，'+Math.max(0,count-ready)+' 题仅样例可运行；语言仅 Python。';
+    return '<header class="cp-head" data-cp-head><div class="cp-head-copy">'
+      +'<p class="cp-eyebrow">PROGRAMMING PRACTICE · PYTHON ONLY</p>'
+      +'<h1>编程实战 · 数据结构</h1>'
+      +'<p class="cp-sub">'+e(note)+'</p>'
+      +'<p class="cp-meta-line">接口：GET '+e(CP_PREFIX)+'/problems · POST '+e(CP_PREFIX)+'/run（mode=sample|submit）· 本机可信执行，非公开安全沙箱</p></div>'
+      +'<div class="cp-head-actions"><button type="button" class="button button-outline button-small" data-action="cp-refresh"'+(cp.loading?' disabled':'')+'>'+(cp.loading?'正在读取…':'刷新题目')+'</button><a class="button button-outline button-small" href="#space/practice">返回练习首页</a></div></header>';
+  }
+  function cpRow(problem){
+    const active=problem.id===cp.selectedId;
+    const ready=cpJudgeReady(problem);
+    const samples=(problem.samples||[]).length;
+    const hidden=ready?Number(problem.judge&&problem.judge.hiddenTestCount||0):0;
+    return '<li role="option" aria-selected="'+active+'"><button type="button" class="cp-row'+(active?' is-active':'')+'" data-action="cp-select" data-id="'+e(problem.id)+'">'
+      +'<span class="cp-row-main"><span class="cp-row-title">'+e(problem.title||problem.id)+'</span>'
+      +'<span class="cp-row-meta"><span class="cp-row-id">'+e(problem.id)+'</span>'
+      +(ready?cpBadge('可判题','is-ready'):cpBadge('仅样例','is-sample'))
+      +'<span>'+samples+' 条样例'+(hidden?' · '+hidden+' 条隐藏测试':'')+'</span>'
+      +(problem.chapterTitle?'<span>'+e(problem.chapterTitle)+'</span>':'')
+      +'</span></span><span class="cp-row-arrow" aria-hidden="true">›</span></button></li>';
+  }
+  function cpBackLinks(problem){
+    const nodes=Array.isArray(problem.nodes)?problem.nodes:[];
+    const base='#space/learn/'+encodeURIComponent(cp.courseId||CP_COURSE_ID);
+    let html='<section class="cp-backlinks" aria-label="课程节点回跳"><span class="cp-backlinks-label">课程节点：</span>'
+      +'<a href="'+e(base)+'">数据结构课程</a>'
+      +(problem.chapterTitle?'<span class="cp-backlinks-chapter">'+e(problem.chapterTitle)+'</span>':'');
+    for(const node of nodes)html+='<a href="'+e(base+'/graph/'+encodeURIComponent(node.id))+'" data-cp-node="'+e(node.id)+'">'+e(node.title||node.id)+' →</a>';
+    html+='</section>';
+    return html;
+  }
+  function cpSamples(problem){
+    const samples=Array.isArray(problem.samples)?problem.samples:[];
+    let html='<section class="cp-samples"><h3>公开样例</h3>';
+    if(!samples.length)html+='<p class="cp-muted">该题没有公开样例。</p>';
+    samples.forEach(function(sample,index){
+      html+='<div class="cp-sample"><div class="cp-sample-head">样例 '+(index+1)+'</div>'
+        +'<div class="cp-line"><span>输入</span><code>'+e(sample.input||'')+'</code></div>'
+        +'<div class="cp-line"><span>输出</span><code>'+e(sample.output||'')+'</code></div>'
+        +(sample.explanation?'<p class="cp-sample-note">说明：'+e(sample.explanation)+'</p>':'')
+        +'</div>';
+    });
+    html+='<p class="cp-muted">公开样例与课程内容一致；隐藏测试只存在于服务端，样例模式不会执行隐藏用例。</p></section>';
+    return html;
+  }
+  function cpRunPanel(problem){
+    const state=cp.runs[problem.id];
+    if(!state)return '<div class="cp-output-empty"><h3>运行结果</h3><p class="cp-muted">还没有运行记录。点击“运行公开样例”会用服务端真实执行当前 Python 代码，逐例返回输入 / 期望 / 实际；点击“提交判题”只在 judgeReady 的题上运行隐藏测试，只回传逐例 pass/fail 与错误类别。</p></div>';
+    if(state.loading)return '<div class="cp-output-loading" role="status"><h3>运行结果</h3><p>'+(state.mode==='submit'?'正在提交隐藏测试判题（本机子进程真实执行，最长约 8 秒）…':'正在运行公开样例（本机子进程真实执行，最长约 8 秒）…')+'</p><p class="cp-muted">operationId：'+e(state.operationId||'')+'</p></div>';
+    if(state.error)return '<div class="cp-output-error" role="alert"><h3>运行未完成</h3><p>'+e(state.error)+'</p><p class="cp-muted">错误码：'+e(state.errorCode||'UNKNOWN')+' · 未产生“通过”结论</p><button type="button" class="button button-outline button-small" data-action="'+(state.mode==='submit'?'cp-submit':'cp-run')+'">重试</button></div>';
+    const result=state.result||{};
+    const mode=result.mode==='submit'?'submit':'sample';
+    const total=Number(result.total||0);
+    const passed=Number(result.passed||0);
+    const allPassed=result.allPassed===true&&total>0&&passed===total;
+    const cases=Array.isArray(result.cases)?result.cases:[];
+    let html='<div class="cp-output-summary '+(allPassed?'is-pass':'is-fail')+'" data-cp-result="'+(mode==='submit'?'submit':'sample')+'"><h3>运行结果 '+cpBadge(cpStatusLabel(result.status),allPassed?'is-ready':'is-sample')+'</h3><p class="cp-result-line">'+(mode==='submit'?'提交判题':'样例运行')+' · 通过 <strong>'+passed+' / '+total+'</strong>'+(typeof result.durationMs==='number'?' · 耗时 '+Number(result.durationMs)+' ms':'')+'</p>';
+    html+='<p class="cp-muted cp-operation">operationId '+e(String(result.operationId||state.operationId||'—'))+(result.replayed?' · 幂等重放首次结果':'')+(result.attemptId?' · attempt '+e(String(result.attemptId).slice(0,18))+'…':'')+'</p></div>';
+    if(mode==='submit'){
+      html+='<p class="cp-muted cp-hidden-note" data-cp-hidden-note>提交模式只回传逐例 pass/fail 与错误类别；隐藏测试的输入、期望、标准答案不会返回浏览器，也不在此显示。</p><ol class="cp-cases cp-cases-hidden" data-cp-hidden-cases>';
+      cases.forEach(function(item){
+        const itemPassed=item.passed===true;
+        const error=item.error?String(item.error):'';
+        html+='<li class="cp-case '+(itemPassed?'is-pass':'is-fail')+'"><span class="cp-case-index">用例 '+((Number(item.index)||0)+1)+'</span><span class="cp-case-state">'+(itemPassed?'通过':'未通过')+'</span>'+(error?'<span class="cp-case-error">'+e(error)+'</span>':'')+'</li>';
+      });
+      html+='</ol>';
+    }else{
+      html+='<ol class="cp-cases" data-cp-sample-cases>';
+      cases.forEach(function(item){
+        const itemPassed=item.passed===true;
+        const error=item.error&&typeof item.error==='object'?item.error:null;
+        html+='<li class="cp-case '+(itemPassed?'is-pass':'is-fail')+'"><div class="cp-case-head"><span class="cp-case-index">用例 '+((Number(item.index)||0)+1)+'</span><span class="cp-case-state">'+(itemPassed?'通过':'未通过')+'</span>'+(typeof item.durationMs==='number'?'<span class="cp-muted">'+Number(item.durationMs)+' ms</span>':'')+'</div>'
+          +'<div class="cp-line"><span>输入</span><code>'+e(item.input==null?'':item.input)+'</code></div>'
+          +'<div class="cp-line"><span>期望</span><code>'+e(item.expected==null?'null':item.expected)+'</code></div>'
+          +'<div class="cp-line"><span>实际</span><code>'+e(item.actual==null?'（无返回值）':item.actual)+'</code></div>'
+          +(error?'<div class="cp-case-error" role="alert">'+e(error.category||'runtime')+'：'+e(error.message||'')+'</div>':'')
+          +'</li>';
+      });
+      html+='</ol>';
+    }
+    if(result.judge&&result.judge.note)html+='<p class="cp-muted">'+e(result.judge.note)+'</p>';
+    if(result.execution&&result.execution.note)html+='<p class="cp-muted">'+e(result.execution.note)+'</p>';
+    return html;
+  }
+  function cpSolutionPanel(problem){
+    const state=cp.solutions[problem.id]||null;
+    let html='<div class="cp-solution-head"><h3>参考实现（Python，学习对照）</h3><button type="button" class="button button-outline button-small" data-action="cp-solution"'+(state&&state.loading?' disabled':'')+'>'+(state&&state.open?'收起参考实现':(state&&state.loading?'正在读取…':'展开参考实现'))+'</button></div>';
+    if(state&&state.error)html+='<p class="cp-note cp-note-warn" role="alert">参考实现读取失败：'+e(state.error)+'</p>';
+    if(state&&state.open&&state.source)html+='<pre class="cp-code" data-cp-solution-code><code>'+e(state.source)+'</code></pre><p class="cp-muted">参考实现用于学习对照；判题使用独立的隐藏测试，写法与参考实现不同也可以被判对。</p>';
+    html+='<p class="cp-muted">接口：GET '+e(CP_PREFIX)+'/problems/'+e(problem.id)+'/solution?language=python</p>';
+    return '<section class="cp-solution" data-cp-solution>'+html+'</section>';
+  }
+  function cpDetail(problem){
+    if(!problem)return '<div class="cp-empty" role="status"><p>题库中没有可练习的编程题。</p></div>';
+    const data=cpDetailData(problem)||problem;
+    const judge=data.judge||{};
+    const ready=Boolean(judge.ready);
+    const run=cp.runs[data.id]||null;
+    const code=cpCode(data);
+    let html='<article class="cp-detail" data-cp-detail="'+e(data.id)+'">';
+    html+='<header class="cp-detail-head"><h2>'+e(data.title||data.id)+'</h2><p class="cp-detail-meta"><span class="cp-row-id">'+e(data.id)+'</span>'
+      +(ready?cpBadge('judgeReady · 可提交判题','is-ready'):cpBadge('仅样例 · judgeReady=false','is-sample'))
+      +'<span>语言：Python（唯一支持）</span><span>'+(data.samples||[]).length+' 条公开样例</span>'
+      +(ready?'<span>'+Number(judge.hiddenTestCount||0)+' 条隐藏测试（内容不回传）</span>':'')
+      +'</p></header>';
+    html+=cpBackLinks(data);
+    html+='<section class="cp-prompt"><h3>题目描述</h3><p>'+e(data.prompt||'')+'</p></section>';
+    if(Array.isArray(data.hints)&&data.hints.length){
+      html+='<details class="cp-hints"><summary>思路提示（'+data.hints.length+' 条，折叠）</summary><ol>';
+      data.hints.forEach(function(hint){html+='<li>'+e(hint)+'</li>';});
+      html+='</ol></details>';
+    }
+    html+=cpSamples(data);
+    if(judge.note)html+='<div class="cp-note '+(ready?'cp-note-info':'cp-note-warn')+'" role="status"><strong>'+(ready?'判题说明':'仅样例可运行')+'</strong><p>'+e(judge.note)+'</p></div>';
+    if(!ready)html+='<p class="cp-muted cp-not-ready">该题 judgeReady=false：提交按钮已禁用，后端提交会返回 PROBLEM_NOT_JUDGE_READY；前端不会伪造通过。仅公开样例可运行。</p>';
+    if(data.complexity&&(data.complexity.time||data.complexity.space))html+='<p class="cp-muted">参考复杂度：时间 '+e(data.complexity.time||'—')+' · 空间 '+e(data.complexity.space||'—')+'（来自课程内容）</p>';
+    if(data.pitfalls)html+='<p class="cp-muted">易错点：'+e(data.pitfalls)+'</p>';
+    html+='<section class="cp-workbench"><div class="cp-editor-toolbar"><div class="cp-editor-tools"><label class="cp-language">语言<select class="form-field" data-cp-language aria-label="选择运行语言"><option value="python" selected>Python 3（唯一支持）</option><option value="cpp" disabled>C++ 17（暂不支持）</option><option value="java" disabled>Java 21（暂不支持）</option></select></label><span class="cp-char-count" data-cp-chars>'+code.length+' / '+CP_MAX_CODE+' 字符</span><span class="cp-muted">Tab 缩进 4 空格 · Ctrl+Enter 运行样例</span></div><div class="cp-editor-actions"><button type="button" class="button button-outline button-small" data-action="cp-reset">重置为代码模板</button></div></div>'
+      +'<div class="cp-editor-box"><div class="cp-editor-lines" data-cp-lines aria-hidden="true">'+cpLineNumbers(cpLineCount(code))+'</div><textarea class="cp-editor-textarea" data-cp-code rows="16" maxlength="'+CP_MAX_CODE+'" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Python 代码编辑器" placeholder="在这里编写 Python 解法…">'+e(code)+'</textarea></div>'
+      +'<div class="cp-runbar"><button type="button" class="button button-blue button-small" data-action="cp-run"'+(run&&run.loading?' disabled':'')+'>'+(run&&run.loading&&run.mode==='sample'?'正在运行样例…':'运行公开样例')+'</button>'
+      +'<button type="button" class="button button-outline button-small" data-action="cp-submit" '+((!ready||(run&&run.loading))?'disabled':'')+' title="'+(!ready?'该题 judgeReady=false，仅样例可运行':'提交隐藏测试判题')+'"'+(run&&run.loading&&run.mode==='submit'?' aria-busy="true"':'')+'>'+(run&&run.loading&&run.mode==='submit'?'正在判题…':'提交判题')+'</button>'
+      +(ready?'<span class="cp-muted">提交会真实执行隐藏测试，只回传逐例 pass/fail 与错误类别。</span>':'<span class="cp-muted cp-not-ready-inline">仅样例可运行：该题未接入隐藏测试判题</span>')
+      +'</div>'
+      +'<p class="cp-muted cp-security">本机可信执行：独立 Python 子进程（-I -B -X utf8）+ 8 秒超时 + 20000 字符上限 + 输出上限；这不是公开安全沙箱，请只运行自己信任的代码。隐藏测试只存在于服务端。</p></section>';
+    html+='<section class="cp-output" data-cp-output>'+cpRunPanel(data)+'</section>';
+    html+=cpSolutionPanel(data);
+    html+='</article>';
+    return html;
+  }
+  function cpMarkup(){
+    let html='<div class="practice-module cp-module" data-code-practice>';
+    html+=cpHead();
+    if(!cpAvailable()){
+      html+='<div class="cp-error" role="alert"><strong>本机服务未连接</strong><p>编程实战依赖本地服务提供真实判题。请启动本机服务后刷新页面。</p><a class="button button-outline button-small" href="#space/practice">返回练习首页</a></div></div>';
+      return html;
+    }
+    if(cp.loading&&!cp.loaded)html+='<p class="cp-muted" role="status">正在读取编程题列表（GET '+e(CP_PREFIX)+'/problems）…</p>';
+    if(cp.error)html+='<div class="cp-error" role="alert"><strong>编程题读取失败</strong><p>'+e(cp.error)+'</p><p class="cp-muted">接口：GET '+e(CP_PREFIX)+'/problems?courseId='+e(CP_COURSE_ID)+' · 错误码：'+e(cp.errorCode||'UNKNOWN')+'</p><button type="button" class="button button-outline button-small" data-action="cp-refresh">重试</button></div>';
+    if(cp.loaded&&!cp.error&&!cpItems().length)html+='<div class="cp-empty" role="status"><p>该课程暂无编程实战题目。</p></div>';
+    if(cp.loaded&&!cp.error&&cpItems().length){
+      html+='<div class="cp-layout"><section class="cp-list-pane" data-cp-list-pane><div class="cp-list-head"><strong>题目列表</strong><span class="cp-muted">'+cpItems().length+' 题 · '+cpItems().filter(cpJudgeReady).length+' 题可判题 · '+cpItems().filter(function(item){return !cpJudgeReady(item);}).length+' 题仅样例</span></div><ul class="cp-list" data-cp-list role="listbox" aria-label="编程题列表">'+cpItems().map(cpRow).join('')+'</ul></section>';
+      html+='<section class="cp-detail-pane" data-cp-detail-pane>'+(cp.detailLoading?'<p class="cp-muted" role="status">正在读取题目详情…</p>':'')+(cp.detailError?'<p class="cp-note cp-note-warn" role="alert">题目详情读取失败，暂用列表中的公开信息：'+e(cp.detailError)+'</p>':'')+cpDetail(cpSelected())+'</section></div>';
+    }
+    html+='</div>';
+    return html;
+  }
+  function renderCodePractice(){
+    if(!root||!root.isConnected)return;
+    if(!cp.loaded&&!cp.loading)void cpLoad(false);
+    const listPane=root.querySelector('[data-cp-list-pane]');
+    const detailPane=root.querySelector('[data-cp-detail-pane]');
+    const listScroll=listPane?listPane.scrollTop:0;
+    const detailScroll=detailPane?detailPane.scrollTop:0;
+    const active=root.contains(document.activeElement)?document.activeElement:null;
+    let focusSelector=null,selectionStart=null,selectionEnd=null;
+    if(active&&typeof active.hasAttribute==='function'){
+      if(active.hasAttribute('data-cp-code')){focusSelector='[data-cp-code]';selectionStart=active.selectionStart;selectionEnd=active.selectionEnd;}
+      else if(active.hasAttribute('data-cp-language'))focusSelector='[data-cp-language]';
+    }
+    root.innerHTML=cpMarkup();
+    const nextList=root.querySelector('[data-cp-list-pane]');
+    const nextDetail=root.querySelector('[data-cp-detail-pane]');
+    if(nextList)nextList.scrollTop=listScroll;
+    if(nextDetail)nextDetail.scrollTop=detailScroll;
+    if(focusSelector){
+      const field=root.querySelector(focusSelector);
+      if(field){
+        try{field.focus({preventScroll:true});if(selectionStart!=null&&typeof field.setSelectionRange==='function')field.setSelectionRange(selectionStart,selectionEnd);}catch(error){}
+      }
+    }
+    const editor=root.querySelector('[data-cp-code]');
+    if(editor&&editor.dataset.cpScrollSync!=='on'){
+      editor.dataset.cpScrollSync='on';
+      editor.addEventListener('scroll',function(){
+        const gutter=root.querySelector('[data-cp-lines]');
+        if(gutter)gutter.scrollTop=editor.scrollTop;
+      });
+    }
+  }
+  async function cpLoad(force){
+    if(cp.loading)return;
+    if(cp.loaded&&!force)return;
+    if(!cpAvailable()){cp.loaded=true;cp.loading=false;cp.errorCode='OFFLINE';cp.error=cpErrorMessage(null);if(root&&root.isConnected)renderCodePractice();return;}
+    cp.loading=true;cp.error='';cp.errorCode='';
+    cpLoadDrafts();
+    if(root&&root.isConnected)renderCodePractice();
+    try{
+      const value=await cpFetchJson(CP_PREFIX+'/problems?courseId='+encodeURIComponent(CP_COURSE_ID));
+      if(!value||value.ok!==true)throw Object.assign(new Error(value&&value.error?String(value.error):'题目列表未返回 ok'),{code:value&&value.error});
+      cp.catalog=value;
+      cp.problems=Array.isArray(value.problems)?value.problems:[];
+      cp.courseId=value.courseId||CP_COURSE_ID;
+      cp.loaded=true;
+      if(!cp.selectedId||!cpProblem(cp.selectedId))cp.selectedId=cpItems().length?cpItems()[0].id:null;
+      if(cp.selectedId)void cpLoadDetail(cp.selectedId);
+    }catch(error){
+      cp.loaded=true;cp.errorCode=error&&error.code?String(error.code):'UNKNOWN';cp.error=cpErrorMessage(error);
+    }finally{
+      cp.loading=false;
+      if(root&&root.isConnected)renderCodePractice();
+    }
+  }
+  async function cpLoadDetail(id){
+    if(!id||!cpAvailable())return;
+    if(cp.detail&&cp.detail.id===id)return;
+    cp.detailLoading=true;cp.detailError='';cp.detail=null;
+    if(root&&root.isConnected)renderCodePractice();
+    try{
+      const value=await cpFetchJson(CP_PREFIX+'/problems/'+encodeURIComponent(id));
+      if(cp.selectedId!==id)return;
+      const data=value&&value.problem?value.problem:null;
+      if(!data||data.id!==id)throw Object.assign(new Error('题目详情缺失'),{code:'INVALID_RESPONSE'});
+      cp.detail=data;
+    }catch(error){
+      if(cp.selectedId===id){cp.detailError=cpErrorMessage(error);cp.detail=null;}
+    }finally{
+      if(cp.selectedId===id){cp.detailLoading=false;if(root&&root.isConnected)renderCodePractice();}
+    }
+  }
+  async function cpExecute(mode){
+    const problem=cpSelected();
+    if(!problem||!cpAvailable()){if(!cpAvailable())toast('本机服务未连接，无法运行或提交');return;}
+    if(mode==='submit'&&!cpJudgeReady(problem)){toast('该题仅样例可运行：判题未接入（judgeReady=false）');return;}
+    const editor=root.querySelector('[data-cp-code]');
+    const source=editor?editor.value:cpCode(problem);
+    cp.drafts[problem.id]=source;cpSaveDraftsNow();
+    if(!source.trim()){toast('请先编写代码');return;}
+    if(source.length>CP_MAX_CODE){toast('代码超过 20000 字符上限');return;}
+    const previous=cp.runs[problem.id];
+    if(previous&&previous.loading)return;
+    const operationId='cp-'+mode+'-'+cpUuid();
+    cp.runs[problem.id]={loading:true,mode:mode,result:null,error:'',errorCode:'',operationId:operationId};
+    if(root&&root.isConnected)renderCodePractice();
+    try{
+      const value=await cpFetchJson(CP_PREFIX+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problemId:problem.id,language:'python',code:source,mode:mode,operationId:operationId})});
+      if(!value||value.ok!==true)throw Object.assign(new Error(value&&value.error?String(value.error):'运行接口未返回 ok'),{code:value&&value.error});
+      cp.runs[problem.id]={loading:false,mode:mode,result:value,error:'',errorCode:'',operationId:value.operationId||operationId};
+      if(mode==='submit')toast(value.allPassed===true?'提交判题：全部隐藏测试通过':'提交判题：'+Number(value.passed||0)+'/'+Number(value.total||0)+' 通过（真实判题，未伪造）');
+      else if(value.allPassed===true)toast('样例全部通过');
+    }catch(error){
+      cp.runs[problem.id]={loading:false,mode:mode,result:null,error:cpErrorMessage(error),errorCode:error&&error.code?String(error.code):'UNKNOWN',operationId:operationId};
+      toast('运行未完成：'+cpErrorMessage(error));
+    }finally{
+      if(root&&root.isConnected)renderCodePractice();
+    }
+  }
+  async function cpToggleSolution(){
+    const problem=cpSelected();
+    if(!problem)return;
+    const current=cp.solutions[problem.id]||{open:false,loading:false,source:null,error:''};
+    if(current.open){cp.solutions[problem.id]={open:false,loading:false,source:current.source,error:''};if(root&&root.isConnected)renderCodePractice();return;}
+    if(current.source){cp.solutions[problem.id]={open:true,loading:false,source:current.source,error:''};if(root&&root.isConnected)renderCodePractice();return;}
+    if(current.loading)return;
+    if(!cpAvailable()){toast('本机服务未连接，无法读取参考实现');return;}
+    cp.solutions[problem.id]={open:true,loading:true,source:null,error:''};
+    if(root&&root.isConnected)renderCodePractice();
+    try{
+      const value=await cpFetchJson(CP_PREFIX+'/problems/'+encodeURIComponent(problem.id)+'/solution?language=python');
+      if(!value||value.ok!==true||typeof value.solution!=='string'||!value.solution.trim())throw Object.assign(new Error(value&&value.error?String(value.error):'参考实现未返回'),{code:value&&value.error});
+      cp.solutions[problem.id]={open:true,loading:false,source:value.solution,error:''};
+    }catch(error){
+      cp.solutions[problem.id]={open:true,loading:false,source:null,error:cpErrorMessage(error)};
+      toast('参考实现读取失败');
+    }finally{
+      if(root&&root.isConnected)renderCodePractice();
+    }
+  }
+  async function cpAct(action,payload){
+    if(action==='cp-refresh'){cp.loaded=false;void cpLoad(true);return;}
+    if(action==='cp-select'){
+      const id=payload&&payload.id?String(payload.id):'';
+      if(!id||!cpProblem(id))return;
+      if(id===cp.selectedId&&cp.detail)return;
+      cp.selectedId=id;cp.detail=null;cp.detailError='';cp.detailLoading=false;
+      if(root&&root.isConnected)renderCodePractice();
+      void cpLoadDetail(id);
+      return;
+    }
+    if(action==='cp-run'){void cpExecute('sample');return;}
+    if(action==='cp-submit'){void cpExecute('submit');return;}
+    if(action==='cp-reset'){
+      const problem=cpSelected();
+      if(!problem)return;
+      cp.drafts[problem.id]=cpSkeleton(problem);cpSaveDraftsNow();cp.runs[problem.id]=null;
+      if(root&&root.isConnected)renderCodePractice();
+      toast('已重置为代码模板');
+      return;
+    }
+    if(action==='cp-solution'){void cpToggleSolution();return;}
+  }
+
+  function hot100Toolbar(){
     const f=filters();
     const pending=store.pendingOps;
     const syncText=pending?'待同步'+(pending?` · ${pending}`:''):(client.online?'已同步':'本机服务未连接');
@@ -1219,7 +1620,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function render(){
     if(!root?.isConnected)return;
     if(view==='review'){renderLearningLoop();return;}
-    if(view!=='review'&&entry!=='practice'){root.innerHTML=entry==='materials'?window.XueyaPracticeHub.materials():window.XueyaPracticeHub.home();return;}
+    if(view!=='review'&&entry==='code'){renderCodePractice();return;}
+    if(view!=='review'&&entry!=='practice'){root.innerHTML=(entry==='materials'?'':cpEntry())+(entry==='materials'?window.XueyaPracticeHub.materials():window.XueyaPracticeHub.home());return;}
     if(root.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;ensureSelected();const focused=root.contains(document.activeElement)?document.activeElement:null;
     const filterName=focused?.dataset.filter,focusSelector=filterName?`[data-filter="${filterName}"]`:focused?.hasAttribute('data-written')?`[data-written="${focused.dataset.written}"]`:focused?.hasAttribute('data-self-score')?`[data-self-score="${focused.dataset.selfScore}"]`:focused?.hasAttribute('data-note')?'[data-note]':focused?.hasAttribute('data-fill')?'[data-fill]':focused?.hasAttribute('data-short')?'[data-short]':null;
     const selection=focused?.selectionStart,selectionEnd=focused?.selectionEnd;
@@ -1251,6 +1653,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function act(action,payload={}){
     const q=current(),id=payload.id||q?.id;
     if(action.indexOf('ll-')===0){llAct(action,payload);return;}
+    if(action.indexOf('cp-')===0){void cpAct(action,payload);return;}
     try{
       if(action==='hot-topic'){filters().tag=payload.topic||'';resetSelection();render();return;}
       if(action==='toggle-whiteboard'){
@@ -1378,6 +1781,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function handleInput(event){
     const el=event.target;
     if(el.dataset.llFill!==undefined||el.dataset.llPart!==undefined){llRetryInput(el);return true;}
+    if(typeof el.hasAttribute==='function'&&el.hasAttribute('data-cp-code')){cpOnCodeInput(el);return true;}
+    if(typeof el.hasAttribute==='function'&&el.hasAttribute('data-cp-language')){if(el.value!=='python')toast('当前仅支持 Python；C++/Java 明确不支持。');return true;}
     if(el.dataset.fixedAiAnswer!==undefined){
       ui.fixedAiDrafts||={};
       if(current())ui.fixedAiDrafts[current().id]=el.value;
@@ -1401,6 +1806,17 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     node.oninput=event=>{if(event.target.tagName!=='SELECT')handleInput(event);};
     node.onchange=event=>{if(event.target.tagName==='SELECT')handleInput(event);};
     node.onkeydown=event=>{
+      if(event.target.hasAttribute&&event.target.hasAttribute('data-cp-code')){
+        if(event.key==='Tab'){
+          event.preventDefault();
+          const field=event.target,start=field.selectionStart,end=field.selectionEnd;
+          field.value=field.value.substring(0,start)+'    '+field.value.substring(end);
+          field.selectionStart=field.selectionEnd=start+4;
+          cpOnCodeInput(field);
+          return;
+        }
+        if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();void cpExecute('sample');return;}
+      }
       if(event.key==='Escape'&&event.target.closest('#aiWhiteboardDrawer')){
         event.preventDefault();act('toggle-whiteboard');return;
       }
@@ -1446,7 +1862,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function mount(node,nextView,params={}){
     const switched=root!==node||view!==nextView;
     if(switched){flushWritten();flushNote();clearTransient();}root=node;view=nextView;
-    entry=nextView==='review'?'practice':params.page==='materials'?'materials':params.category?'practice':'hub';
+    entry=nextView==='review'?'practice':params.page==='code'?'code':params.page==='materials'?'materials':params.category?'practice':'hub';
     if(nextView==='review'){ui.reviewArea=['materials','algorithms','exams'].includes(params.area)?params.area:'materials';}
     if(nextView==='review'&&!ll.loaded&&!ll.loading)void llLoad(true);
     const category=params.category;requestedQuestionId=params.questionId||null;
