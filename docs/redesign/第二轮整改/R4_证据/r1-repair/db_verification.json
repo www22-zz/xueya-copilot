@@ -1,0 +1,2053 @@
+{
+  "summary": {
+    "dbCopy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r1-repair\\db\\workspace.sqlite",
+    "gateVersion": "qa-v2.0",
+    "countsBefore": {
+      "questions": 634,
+      "quarantined": 224,
+      "versions": 1898,
+      "published": 634
+    },
+    "countsAfter": {
+      "active": 677,
+      "quarantined": 181
+    },
+    "versionsAfter": 1941,
+    "publicationsAfter": {
+      "published": 677,
+      "quarantined": 181
+    },
+    "approved": 43,
+    "rejected": 2,
+    "verified": 45,
+    "failures": [],
+    "newVersionsInserted": 43,
+    "delta": {
+      "active": 43,
+      "quarantined": -43,
+      "versions": 43,
+      "published": 43
+    }
+  },
+  "items": [
+    {
+      "id": "ai408-os-s020",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "8db53954e92e0d043317186f97cefcd204abebc248375bc40367b127a842464c",
+      "newVersionHash": "337837177d4eb9b8210b5a226716ce7132816f6238e96553349cdf9c173fd187",
+      "computedHash": "337837177d4eb9b8210b5a226716ce7132816f6238e96553349cdf9c173fd187",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "337837177d4eb9b8210b5a226716ce7132816f6238e96553349cdf9c173fd187"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.043Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-os-s0319",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "e8a2415dfde18266fa3b2598f3c18e1d19414864961fd8f2eb573836a4ad4682",
+      "newVersionHash": "7b2be33ca5bbb432cd115941bc8674973c870a0d2d1cc60f61307693c9439ff7",
+      "computedHash": "7b2be33ca5bbb432cd115941bc8674973c870a0d2d1cc60f61307693c9439ff7",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "7b2be33ca5bbb432cd115941bc8674973c870a0d2d1cc60f61307693c9439ff7"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.060Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s015",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "22356c60779a6f92457dbaa38abc3b8091b6d037a61defc68918157c95bbbd23",
+      "newVersionHash": "0073cb461118bd6f55f534a98d0dd137e4956279f2b7e928191158c98fbb7b5d",
+      "computedHash": "0073cb461118bd6f55f534a98d0dd137e4956279f2b7e928191158c98fbb7b5d",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "0073cb461118bd6f55f534a98d0dd137e4956279f2b7e928191158c98fbb7b5d"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.045Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-cn-s0324",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "d3f6fe1b24e9f5d961d262638c476e261a0c4acd660fb7c8e2e6ee7a62677d6b",
+      "newVersionHash": "90026dda0943085f2cbe3ebd8a10de2e3c08f22a51f4f97560f615f139a14b77",
+      "computedHash": "90026dda0943085f2cbe3ebd8a10de2e3c08f22a51f4f97560f615f139a14b77",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "90026dda0943085f2cbe3ebd8a10de2e3c08f22a51f4f97560f615f139a14b77"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.061Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s004",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "e8e0a4f141ef57c0ac189192eb004b2b62f0827786fce14ba22aaeaabb17f38b",
+      "newVersionHash": "d50b8b9a468908052b8be1e8b2eece22ecd70116c4db0a5b82b4d35901fabe97",
+      "computedHash": "d50b8b9a468908052b8be1e8b2eece22ecd70116c4db0a5b82b4d35901fabe97",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "d50b8b9a468908052b8be1e8b2eece22ecd70116c4db0a5b82b4d35901fabe97"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.042Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s006",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "421e9604e044e55a4367ea0b043988627562443f8cf49c1cd72130f9443006fe",
+      "newVersionHash": "6022e8ef6cb576f6c5e481dacffd2aa6e136b9746c22e071edad5824131742df",
+      "computedHash": "6022e8ef6cb576f6c5e481dacffd2aa6e136b9746c22e071edad5824131742df",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "6022e8ef6cb576f6c5e481dacffd2aa6e136b9746c22e071edad5824131742df"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.042Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s009",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "dba419cdcedcb86c71bc12766bc5bd40678b8107f4137474a6637c56d843f4ec",
+      "newVersionHash": "3cb0b933a88c1ec53dc46154ab0b1d2fb700d30cab752ae883a9114bf6f952ee",
+      "computedHash": "3cb0b933a88c1ec53dc46154ab0b1d2fb700d30cab752ae883a9114bf6f952ee",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "3cb0b933a88c1ec53dc46154ab0b1d2fb700d30cab752ae883a9114bf6f952ee"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.042Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s018",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "b957bbbbeff030f444579172b5d76d5440ea07981e973c73c72f8bc1ef8de7d6",
+      "newVersionHash": "616390a67ee8087718beeaed9c9fc3a7bd1b39df779f478521e46a0ea3e4fd93",
+      "computedHash": "616390a67ee8087718beeaed9c9fc3a7bd1b39df779f478521e46a0ea3e4fd93",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "616390a67ee8087718beeaed9c9fc3a7bd1b39df779f478521e46a0ea3e4fd93"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.043Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s022",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "c195a32c26bfc9ee3059f01ea63208c5942d11c381aa10e7d24b1fa6e842c035",
+      "newVersionHash": "fd4690c67c9841650ef9d9a1d4c2f64de3a517d29b0959156a605f08d1fab0ab",
+      "computedHash": "fd4690c67c9841650ef9d9a1d4c2f64de3a517d29b0959156a605f08d1fab0ab",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "fd4690c67c9841650ef9d9a1d4c2f64de3a517d29b0959156a605f08d1fab0ab"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.043Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s025",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "06bdef40c9506471d16333ff42f5e789dbda5036718db32ce708621e8ac7ef01",
+      "newVersionHash": "7ec3d90e01197bc5d52ece5ae72f451a89115f3b368f5e56eca0606931d07036",
+      "computedHash": "7ec3d90e01197bc5d52ece5ae72f451a89115f3b368f5e56eca0606931d07036",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "7ec3d90e01197bc5d52ece5ae72f451a89115f3b368f5e56eca0606931d07036"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.044Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-os-s028",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "09e92d9ae57a4931c6b029ff658486de5be8bcc7bb0a45d51be36ca523e4f316",
+      "newVersionHash": "c5d8a4f422cd6cd3679e2caf557000a36425d711f7829a4a8f5abc56844a597b",
+      "computedHash": "c5d8a4f422cd6cd3679e2caf557000a36425d711f7829a4a8f5abc56844a597b",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "c5d8a4f422cd6cd3679e2caf557000a36425d711f7829a4a8f5abc56844a597b"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.044Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-os-s0320",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "bf12a1655295f870312cf9efef850567a4a9f309ae60280e3bf8b3a3a80f1d5b",
+      "newVersionHash": "529d4afa284b408381170cde88f122c1f9dc21684c7f68594f06443db4f2d306",
+      "computedHash": "529d4afa284b408381170cde88f122c1f9dc21684c7f68594f06443db4f2d306",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "529d4afa284b408381170cde88f122c1f9dc21684c7f68594f06443db4f2d306"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.061Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-os-s0321",
+      "subject": "操作系统",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "248ae543da0255e31115c67d0cb673c79555fa50f7bea0e9c615da7e50d9ca32",
+      "newVersionHash": "498df2987b738feb6d14e0c1ed2c4fd4951a7c40c7e61768d6719eebb85b7dfd",
+      "computedHash": "498df2987b738feb6d14e0c1ed2c4fd4951a7c40c7e61768d6719eebb85b7dfd",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "498df2987b738feb6d14e0c1ed2c4fd4951a7c40c7e61768d6719eebb85b7dfd"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.061Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s008",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "5057d6e686dd76f691aff98a1f4de8f622f0a19aaff7bc81b43570b5d06bf88d",
+      "newVersionHash": "1cf74e9b64a64e85a599e144c138c0ad99e9a67df934bce92f85eda22ae0c220",
+      "computedHash": "1cf74e9b64a64e85a599e144c138c0ad99e9a67df934bce92f85eda22ae0c220",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "1cf74e9b64a64e85a599e144c138c0ad99e9a67df934bce92f85eda22ae0c220"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.044Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s010",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "a764832555ae9afafc76af9e2d2c03ff4353e404bf7879f83d047b00c8e84e44",
+      "newVersionHash": "7b619560080b3c06f9665f342f6c3b7a682e0d9ec3d2223ab57089fb1b4de2ee",
+      "computedHash": "7b619560080b3c06f9665f342f6c3b7a682e0d9ec3d2223ab57089fb1b4de2ee",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "7b619560080b3c06f9665f342f6c3b7a682e0d9ec3d2223ab57089fb1b4de2ee"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.045Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s011",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "9901977f8a3a27ec8e9a27b0385fcb4784f553163a6e7f18d23b4b22f47c46fc",
+      "newVersionHash": "a1c774f7e486985e86c86c35d624d48fd6e5bf6be1de394d9d3c62d6abc85182",
+      "computedHash": "a1c774f7e486985e86c86c35d624d48fd6e5bf6be1de394d9d3c62d6abc85182",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "a1c774f7e486985e86c86c35d624d48fd6e5bf6be1de394d9d3c62d6abc85182"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.045Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s016",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "95120b224b8272c7cdfeb1ebd33edce1745d75d8b9bba4e630900e04e6ce50b4",
+      "newVersionHash": "6c3aee3d5a1deac862c129f282b04d23ed9a97d87bdcc4e010ad6d4360e8706d",
+      "computedHash": "6c3aee3d5a1deac862c129f282b04d23ed9a97d87bdcc4e010ad6d4360e8706d",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "6c3aee3d5a1deac862c129f282b04d23ed9a97d87bdcc4e010ad6d4360e8706d"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.045Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s021",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "0cc9cd9838381e28b8a93693262ab09eb82579ccfaeda939652f457efa5767f8",
+      "newVersionHash": "fb1b6fcee121750db9267b9acb90872915286a3c3997a1f315121187cc8a0878",
+      "computedHash": "fb1b6fcee121750db9267b9acb90872915286a3c3997a1f315121187cc8a0878",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "fb1b6fcee121750db9267b9acb90872915286a3c3997a1f315121187cc8a0878"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.046Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s028",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "abd39575ca3c9ef5f02a0613d7778f9cdda6fd0cd87cf9a255e6c378939748c8",
+      "newVersionHash": "37e6c2e01309481ca9e10a1fb1c1b981cb678feca04803de18f114f0eed5291c",
+      "computedHash": "37e6c2e01309481ca9e10a1fb1c1b981cb678feca04803de18f114f0eed5291c",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "37e6c2e01309481ca9e10a1fb1c1b981cb678feca04803de18f114f0eed5291c"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.046Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-cn-s029",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "ee152ce7f2904e579a8518402b34aa9a25586f2fa53a51e13e48e88ee8e49883",
+      "newVersionHash": "4b32cc96fd430e1c754bbc47db1d186e17e105504335805629f2d638fd427a6f",
+      "computedHash": "4b32cc96fd430e1c754bbc47db1d186e17e105504335805629f2d638fd427a6f",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "4b32cc96fd430e1c754bbc47db1d186e17e105504335805629f2d638fd427a6f"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.047Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-cn-s0325",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "13f9d4f72a20c73f8a55a543853d5c7165fdebd11c1802dc37880d6fa854e704",
+      "newVersionHash": "85ae635096b041d7871b99feafba8c65435518ec069eee341d385b1ff9151a4b",
+      "computedHash": "85ae635096b041d7871b99feafba8c65435518ec069eee341d385b1ff9151a4b",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "85ae635096b041d7871b99feafba8c65435518ec069eee341d385b1ff9151a4b"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.062Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-cn-s0329",
+      "subject": "计算机网络",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "dae399a9b20e190df00eb8b0eb477d4581e2feda13eca51223d4d2de8ad43185",
+      "newVersionHash": "07cbd2d8810a2d4e126216ae90cc3b72141af1a09a8b254c787e760fe911336a",
+      "computedHash": "07cbd2d8810a2d4e126216ae90cc3b72141af1a09a8b254c787e760fe911336a",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "07cbd2d8810a2d4e126216ae90cc3b72141af1a09a8b254c787e760fe911336a"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.062Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-co-s002",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "c6f6c714332bdbe5f41a05d2030780799501690c68d3e4dcaec8df8167ab34c2",
+      "newVersionHash": "e448e41875262a6cafc557850e8205fbaad81cd1c4477cdef12097de5032df55",
+      "computedHash": "e448e41875262a6cafc557850e8205fbaad81cd1c4477cdef12097de5032df55",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "e448e41875262a6cafc557850e8205fbaad81cd1c4477cdef12097de5032df55"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.040Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-co-s003",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "45764d6c211c34b6e8c343e33bd4726a8f1bc61b8a3b3b60aaafb576c33bbc05",
+      "newVersionHash": "325f710a9c314d98845696139582663dfd97d1495428090ea881067cd1f4d4d3",
+      "computedHash": "325f710a9c314d98845696139582663dfd97d1495428090ea881067cd1f4d4d3",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "325f710a9c314d98845696139582663dfd97d1495428090ea881067cd1f4d4d3"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.040Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-co-s006",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "b81c28f19ed828f152d2c9e95b202585224a5ccafbc05b66d319634f335edcd2",
+      "newVersionHash": "0aca24d3b3ca9cdc7380ee1aeb27963b29d430194f3c89cbd9edc05e74f0c65b",
+      "computedHash": "0aca24d3b3ca9cdc7380ee1aeb27963b29d430194f3c89cbd9edc05e74f0c65b",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "0aca24d3b3ca9cdc7380ee1aeb27963b29d430194f3c89cbd9edc05e74f0c65b"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.041Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0277",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "5c9a332ebff564dc5629b2f4058b6aaca678c3781a215454c32ba8e2acfa793b",
+      "newVersionHash": "4150374170572c741c41f21f49030e939a7c523deb66f5df36fd3ab5f9291141",
+      "computedHash": "4150374170572c741c41f21f49030e939a7c523deb66f5df36fd3ab5f9291141",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "4150374170572c741c41f21f49030e939a7c523deb66f5df36fd3ab5f9291141"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.058Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-co-s030",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "479841534366b0cd077f834115581d26013a5935549bff17221f92caf5c33c4b",
+      "newVersionHash": "75a3703209a96954544bdc5f1498624e68a9179e098701ae2263dc71d5d7c6b5",
+      "computedHash": "75a3703209a96954544bdc5f1498624e68a9179e098701ae2263dc71d5d7c6b5",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "75a3703209a96954544bdc5f1498624e68a9179e098701ae2263dc71d5d7c6b5"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.041Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0262",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "3121f7ab3a550c9d4a37a7a41902a42e67d65ffb154716a9f280cc12fbdd15fc",
+      "newVersionHash": "878f3ea8bd8afdf5a2b279a0d0a081a3f4fa2da7f2d9b4ed5c9b5f79c0fc7625",
+      "computedHash": "878f3ea8bd8afdf5a2b279a0d0a081a3f4fa2da7f2d9b4ed5c9b5f79c0fc7625",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "878f3ea8bd8afdf5a2b279a0d0a081a3f4fa2da7f2d9b4ed5c9b5f79c0fc7625"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.058Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0280",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "b31442e826010fdadcfe8679c71ebd22a0a2fcb8dc93b3fbf78cc869e0c7cfa4",
+      "newVersionHash": "0efa204b449c010006e6c5dcd8f3718f8abb25ecc9a495ba875f6139caeee8fe",
+      "computedHash": "0efa204b449c010006e6c5dcd8f3718f8abb25ecc9a495ba875f6139caeee8fe",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "0efa204b449c010006e6c5dcd8f3718f8abb25ecc9a495ba875f6139caeee8fe"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.059Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0288",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "ace0a68314a769c2e6b12ea1bd416f7821ad67223b5537422f70790dfd19dad0",
+      "newVersionHash": "f9af516fd10c3d4c8e8b0ac5af3ba99b3e1a021bdf92ade0445f5235a00d21cf",
+      "computedHash": "f9af516fd10c3d4c8e8b0ac5af3ba99b3e1a021bdf92ade0445f5235a00d21cf",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "f9af516fd10c3d4c8e8b0ac5af3ba99b3e1a021bdf92ade0445f5235a00d21cf"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.059Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0298",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "18b13012dada3ae8d17ece6aa588f34308b589dde741988c7e294c7d45083b9a",
+      "newVersionHash": "f6efffb6eb0a22b782983e0763ac7c6019cbd9a02dcc5375e41278314db6a7ca",
+      "computedHash": "f6efffb6eb0a22b782983e0763ac7c6019cbd9a02dcc5375e41278314db6a7ca",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "f6efffb6eb0a22b782983e0763ac7c6019cbd9a02dcc5375e41278314db6a7ca"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.059Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0299",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "41ce93e8ee39bc4c47687ff858f14d544aef96cc69b340ee645b7546697a59a1",
+      "newVersionHash": "fb5b9841c9f2e50626d44d50e19e8de62f1f57685f69b1505a83a128e2c777e2",
+      "computedHash": "fb5b9841c9f2e50626d44d50e19e8de62f1f57685f69b1505a83a128e2c777e2",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "fb5b9841c9f2e50626d44d50e19e8de62f1f57685f69b1505a83a128e2c777e2"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.060Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-co-s0313",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "5b61362279be683c07b8fca80589ada39f9a8bd1b0fc68560fc3d906aa404a03",
+      "newVersionHash": "4a59c6a61068225bd755ad73710ba6cae0a5897947a0dcb4e5df2125970cce6b",
+      "computedHash": "4a59c6a61068225bd755ad73710ba6cae0a5897947a0dcb4e5df2125970cce6b",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "4a59c6a61068225bd755ad73710ba6cae0a5897947a0dcb4e5df2125970cce6b"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.060Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-ds-s003",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "1c7ddab9700815385adfedf0bb213f2d33538ce0a546acdfdef3f3406a86d405",
+      "newVersionHash": "8ab72e781535506c624338f8d1e5f04689908c0212d496ab231e7d53b4df1365",
+      "computedHash": "8ab72e781535506c624338f8d1e5f04689908c0212d496ab231e7d53b4df1365",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "8ab72e781535506c624338f8d1e5f04689908c0212d496ab231e7d53b4df1365"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.037Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408-ds-s029",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "36bde7b0a5ea246fb01924968c16e1f852cd9e9470e36443e044d3acba7b61aa",
+      "newVersionHash": "7ebc70918a167674e771fc2132ea79013faaad9dca8d2c697976d40a100f515f",
+      "computedHash": "7ebc70918a167674e771fc2132ea79013faaad9dca8d2c697976d40a100f515f",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "7ebc70918a167674e771fc2132ea79013faaad9dca8d2c697976d40a100f515f"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.040Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0085",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "78425d32a709e92453551a171a6b1e5794e815e63508e837507b6a85d9da3cab",
+      "newVersionHash": "224fdfa9a38d62fbf568cea9a0b5f914679c2170ca7b4f0b3dfb7bca64f521c1",
+      "computedHash": "224fdfa9a38d62fbf568cea9a0b5f914679c2170ca7b4f0b3dfb7bca64f521c1",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "224fdfa9a38d62fbf568cea9a0b5f914679c2170ca7b4f0b3dfb7bca64f521c1"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.047Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0101",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "06caadf4afa74f1dab0d276586b1cb0704b8bcf1586edabdb698fa14ea421c02",
+      "newVersionHash": "cdd68fca3ee4ee84efb6c1323e89e8a2c623bb978b69effc6b77c0cbe15e775b",
+      "computedHash": "cdd68fca3ee4ee84efb6c1323e89e8a2c623bb978b69effc6b77c0cbe15e775b",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "cdd68fca3ee4ee84efb6c1323e89e8a2c623bb978b69effc6b77c0cbe15e775b"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.047Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0109",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "ac9260917f32d7f11d09593f10c243bd96bb4b55b97abf19db60d86ede8df95a",
+      "newVersionHash": "dac7502728719b696a489618c0a9ec82adc6dfd57e760058854f6ceeeb71c935",
+      "computedHash": "dac7502728719b696a489618c0a9ec82adc6dfd57e760058854f6ceeeb71c935",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "dac7502728719b696a489618c0a9ec82adc6dfd57e760058854f6ceeeb71c935"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.052Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0116",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "2d167bedde673b8ebc490a3fabcf8fd479feb403eed7da3d7c28c41368ca770d",
+      "newVersionHash": "44360eab73d25f94163224ce69e4bd8f6bfc78f233b876a2c3ec2d15c9995006",
+      "computedHash": "44360eab73d25f94163224ce69e4bd8f6bfc78f233b876a2c3ec2d15c9995006",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "44360eab73d25f94163224ce69e4bd8f6bfc78f233b876a2c3ec2d15c9995006"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.052Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0125",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "8f9a80b57b0ab0f54772b7ac84efb20c938beeb69df2df0c227d8a726e77e232",
+      "newVersionHash": "ad642361f5a0daf2abcb913ccbad7db843e5b3a5e48517a53445ca624e245816",
+      "computedHash": "ad642361f5a0daf2abcb913ccbad7db843e5b3a5e48517a53445ca624e245816",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "ad642361f5a0daf2abcb913ccbad7db843e5b3a5e48517a53445ca624e245816"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.052Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0131",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "rejected",
+      "questionRow": {
+        "status": "quarantined",
+        "current_version": 1,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "37d602ad579f28babf9d9b6f720c9e388b97f7e05beb45e9fd2509d22ec0fd70",
+      "newVersionHash": null,
+      "computedHash": "a33ad8cedadae48259fb9d4258d08980cbab1b2d7fa800906f6fb3d3f5923b22",
+      "hashMatchesVersion": false,
+      "publication": {
+        "status": "quarantined",
+        "question_version": 1,
+        "content_hash": "37d602ad579f28babf9d9b6f720c9e388b97f7e05beb45e9fd2509d22ec0fd70"
+      },
+      "publicationMatchesVersion": false,
+      "auditRow": {
+        "verdict": "rejected",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "fail",
+        "created_at": "2026-12-13T08:29:59.056Z"
+      },
+      "gateOk": false,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusQuarantined": true,
+        "currentVersionUnchanged": true,
+        "oldVersionRetained": true,
+        "publicationQuarantined": true,
+        "oldVersionQuarantinedHistorically": true,
+        "gateHidden": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0142",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "30fffe4981812cddfb925fc73ca235e99e539a01dd8ddac71dd6e8193b381ccb",
+      "newVersionHash": "21d2699991160f4a188b12627778038c716a34e3e86a9a631ed8157658f4d456",
+      "computedHash": "21d2699991160f4a188b12627778038c716a34e3e86a9a631ed8157658f4d456",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "21d2699991160f4a188b12627778038c716a34e3e86a9a631ed8157658f4d456"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.056Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0147",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "698625ed71042022a81d3974b690bc4b1c1989e02a9849357bd4e6e87c1b689c",
+      "newVersionHash": "4b2603950ada766328ba87fae7fdc933bdde9fc978b60675e823a18f15e93313",
+      "computedHash": "4b2603950ada766328ba87fae7fdc933bdde9fc978b60675e823a18f15e93313",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "4b2603950ada766328ba87fae7fdc933bdde9fc978b60675e823a18f15e93313"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.057Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0186",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "approved",
+      "questionRow": {
+        "status": "active",
+        "current_version": 2,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "503b23399a0cdcd6e0e3ea4d2d96dabfcf6ab27da8236c41a43e51b49318b16e",
+      "newVersionHash": "46ba281cca81f41fc22ddcdd5690cd61a6a6965b59ffca1ba22e31df048461f5",
+      "computedHash": "46ba281cca81f41fc22ddcdd5690cd61a6a6965b59ffca1ba22e31df048461f5",
+      "hashMatchesVersion": true,
+      "publication": {
+        "status": "published",
+        "question_version": 2,
+        "content_hash": "46ba281cca81f41fc22ddcdd5690cd61a6a6965b59ffca1ba22e31df048461f5"
+      },
+      "publicationMatchesVersion": true,
+      "auditRow": {
+        "verdict": "approved",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "ok",
+        "created_at": "2026-12-13T08:29:59.057Z"
+      },
+      "gateOk": true,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusActive": true,
+        "currentVersion": true,
+        "oldVersionRetained": true,
+        "newVersionInserted": true,
+        "hashMatchesVersion": true,
+        "publicationPublished": true,
+        "publicationHashMatches": true,
+        "auditApproved": true,
+        "gateVisible": true
+      },
+      "ok": true
+    },
+    {
+      "id": "ai408b-ds-s0228",
+      "subject": "数据结构",
+      "type": "single",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "verdict": "rejected",
+      "questionRow": {
+        "status": "quarantined",
+        "current_version": 1,
+        "scene": "exam408",
+        "visibility": "public_fixed"
+      },
+      "oldVersionExists": true,
+      "oldVersionHash": "87dac7bac0007163cff7b63cb3b0f7363dd507d7223da4abf646423a0d370a03",
+      "newVersionHash": null,
+      "computedHash": "2752d9b39994c81fc562f2ccfd52e25d2dc30c3101e63a9b2c67354a9ebdbb6d",
+      "hashMatchesVersion": false,
+      "publication": {
+        "status": "quarantined",
+        "question_version": 1,
+        "content_hash": "87dac7bac0007163cff7b63cb3b0f7363dd507d7223da4abf646423a0d370a03"
+      },
+      "publicationMatchesVersion": false,
+      "auditRow": {
+        "verdict": "rejected",
+        "audit_version": "qa-v2.0",
+        "semantic_status": "fail",
+        "created_at": "2026-12-13T08:29:59.058Z"
+      },
+      "gateOk": false,
+      "oldVersionQuarantinedHistorically": true,
+      "checks": {
+        "statusQuarantined": true,
+        "currentVersionUnchanged": true,
+        "oldVersionRetained": true,
+        "publicationQuarantined": true,
+        "oldVersionQuarantinedHistorically": true,
+        "gateHidden": true
+      },
+      "ok": true
+    }
+  ]
+}
