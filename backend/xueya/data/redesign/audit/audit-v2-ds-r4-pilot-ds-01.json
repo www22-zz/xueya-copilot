@@ -1,0 +1,211 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:50:14+0800",
+  "total": 4,
+  "approved": 4,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ds-c01-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "67cbbb9bc09bcd57f705b45ec6162be95e5448324e7415206ff05492b77f7a02",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n5-r4q1",
+          "derivation": "外层循环变量 i 从 n=1024 开始，每次除以 2，条件为 i>1。i 的取值为 1024,512,256,128,64,32,16,8,4,2，共 10 次（当 i=1 时停止）。内层循环 j 从 1 到 n=1024，每次执行 1024 次。因此 x=x+1 的总执行次数为 10×1024=10240。",
+          "optionChecks": [],
+          "finalAnswer": "10240",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c04-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "3c2c9659b9ed0aa756edfda0cd24d47eed144a35b6b30e79e82a644b9b9382da",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n7-r4q2",
+          "derivation": "按 nextval 定义：nextval[1]=0；对 i>1，若 p[i]==p[next[i]]，则 nextval[i]=nextval[next[i]]，否则 nextval[i]=next[i]。模式串 p=\"abaabc\"，下标 1..6：p[1]=a,p[2]=b,p[3]=a,p[4]=a,p[5]=b,p[6]=c。next=[0,1,1,2,2,3]。逐项：i=1：nextval[1]=0。i=2：p[2]=b，p[next[2]]=p[1]=a，不相等，nextval[2]=next[2]=1。i=3：p[3]=a，p[next[3]]=p[1]=a，相等，nextval[3]=nextval[1]=0。i=4：p[4]=a，p[next[4]]=p[2]=b，不相等，nextval[4]=next[4]=2。i=5：p[5]=b，p[next[5]]=p[2]=b，相等，nextval[5]=nextval[2]=1。i=6：p[6]=c，p[next[6]]=p[3]=a，不相等，nextval[6]=next[6]=3。故 nextval=[0,1,0,2,1,3]。",
+          "optionChecks": [],
+          "finalAnswer": "0,1,0,2,1,3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c05-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "5555c3d197941752bc6e4e4abd2eb5528ed1ff43a8dfabadc6048f40d5f6c697",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n6-r4q2",
+          "derivation": "字符集权值：a=1,b=2,c=3,d=4,e=5。按约定每次取两个最小权值，较小者作左孩子；相等时先产生结点作左孩子。\n初始叶子按产生顺序：a(1), b(2), c(3), d(4), e(5)。\n第1次合并：取 a(1) 与 b(2)，产生内部结点 n1，权值 3，左 a、右 b。\n第2次合并：当前结点 c(3), n1(3), d(4), e(5)。两个最小为 c(3) 与 n1(3)，权值相等，先产生的结点作左孩子；n1 先于 c 产生，故 n1 为左、c 为右，产生 n2，权值 6。\n第3次合并：当前 d(4), e(5), n2(6)。取 d(4) 与 e(5)，产生 n3，权值 9，左 d、右 e。\n第4次合并：当前 n2(6), n3(9)。取 n2(6) 与 n3(9)，产生根 n4，权值 15，左 n2、右 n3。\n编码：左0右1。\na：n4左到n2，n2左到n1，n1左到a，路径 0-0-0，编码 000。\nb：n4左到n2，n2左到n1，n1右到b，路径 0-0-1，编码 001。\nc：n4左到n2，n2右到c，路径 0-1，编码 01。\nd：n4右到n3，n3左到d，路径 1-0，编码 10。\ne：n4右到n3，n3右到e，路径 1-1，编码 11。\nWPL = 1*3 + 2*3 + 3*2 + 4*2 + 5*2 = 3+6+6+8+10 = 33。\n平均码长 = WPL / 总权值 = 33/(1+2+3+4+5)=33/15=2.2。\n前缀编码原因：所有字符均对应哈夫曼二叉树叶子，任一叶子编码不是另一叶子编码的前缀；因为若一个叶子编码是另一个的前缀，则前者必须是后者的祖先，但叶子之间不存在祖先关系。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "合并过程：(1,2)->3；然后(3,3)->6（n1 与 c，n1 为左）；然后(4,5)->9；最后(6,9)->15。编码：a=000，b=001，c=01，d=10，e=11。",
+            "p2": "WPL=33，平均码长=2.2；哈夫曼编码对应二叉树叶子，任一叶子编码不是其他叶子编码的前缀，故为前缀编码。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "初始：a(1),b(2),c(3),d(4),e(5)。第1次取1,2合并为n1(3)，左a右b；第2次取n1(3),c(3)，因n1先产生作左，合并为n2(6)；第3次取d(4),e(5)合并为n3(9)，左d右e；第4次取n2(6),n3(9)合并为根n4(15)。按左0右1得：a=000,b=001,c=01,d=10,e=11。",
+              "answer": "合并：(1,2)->3；(3,3)->6（n1 左，c 右）；(4,5)->9；(6,9)->15。编码：a=000，b=001，c=01，d=10，e=11。"
+            },
+            "p2": {
+              "steps": "各叶子深度：a,b 深度3；c,d,e 深度2。WPL=1×3+2×3+3×2+4×2+5×2=33。总权值=15，平均码长=33/15=2.2。哈夫曼树中每个字符在叶结点，任一叶结点不是另一叶结点的祖先，因此任一编码不是另一编码的前缀，故为前缀编码。",
+              "answer": "WPL=33，平均码长=2.2；哈夫曼编码是前缀编码，因为字符均位于二叉树叶子，叶子编码之间不存在前缀关系。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c07-n2-r4q3",
+      "questionVersion": 1,
+      "contentHash": "994eb8e0529e16fc7c83bce5ad9c3fd5eabbffd4ee557750e4245da891d9e4bc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-r4q3",
+          "derivation": "有序表下标 1~11，折半查找取 mid=⌊(low+high)/2⌋。\n根：low=1, high=11，mid=⌊12/2⌋=6，根为下标6。\n左子树对应区间 [1,5]：low=1, high=5，mid=⌊6/2⌋=3，左子树根为下标3。\n右子树对应区间 [7,11]：low=7, high=11，mid=⌊18/2⌋=9，右子树根为下标9。\n判定树高度：按层数计，根为第1层。n=11 时判定树为完全二叉树形态：第1层1个，第2层2个，第3层4个，第4层4个（共11个），高度为4。若按边数计高度为3，但通常“判定树高度”按结点层数计为4。\n查找成功最多比较次数等于判定树高度，即4次。判定树中每个结点对应一次比较，从根到目标结点的路径长度加1就是比较次数；最大比较次数等于树高。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "根结点下标6；左子树根下标3；右子树根下标9；判定树高度为4（按层数计）。",
+            "p2": "查找成功最多比较4次；最大比较次数等于判定树高度。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "根 mid=⌊(1+11)/2⌋=6。左区间[1,5]：mid=⌊(1+5)/2⌋=3。右区间[7,11]：mid=⌊(7+11)/2⌋=9。判定树逐层结点数为1,2,4,4，共11个，高度4。",
+              "answer": "根=6，左子树根=3，右子树根=9，高度=4。"
+            },
+            "p2": {
+              "steps": "每次比较对应判定树一个结点，成功查找的比较次数为从根到该结点的路径长度加1，最大值即树高。树高为4，所以最多比较4次。",
+              "answer": "最多比较4次；最大比较次数等于判定树高度。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

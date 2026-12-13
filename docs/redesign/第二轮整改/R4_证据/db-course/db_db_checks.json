@@ -1,0 +1,715 @@
+{
+  "dbCopy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r4-db\\db\\workspace.sqlite",
+  "course": [
+    {
+      "id": "course-database",
+      "kind": "platform_course",
+      "name": "数据库",
+      "visibility": "public",
+      "status": "published"
+    }
+  ],
+  "gate": [
+    {
+      "key": "qa:gate-version",
+      "value": "{\"version\":\"qa-v2.0\",\"enabledAt\":\"2026-12-13T05:52:38.662Z\"}"
+    }
+  ],
+  "nodes": {
+    "total": 60,
+    "chapters": 10,
+    "leaves": 50
+  },
+  "questions": {
+    "total": 150,
+    "versions": 300,
+    "published": 150,
+    "audits": 150,
+    "auditApproved": 150,
+    "versionsPerQuestion": [
+      {
+        "question_id": "db-c01-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c01-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c02-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n06-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n06-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c03-n06-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n06-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n06-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c04-n06-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c05-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c06-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n06-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n06-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c07-n06-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c08-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n04-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n05-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n05-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c09-n05-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n01-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n01-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n01-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n02-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n02-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n02-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n03-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n03-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n03-q3",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n04-q1",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n04-q2",
+        "versions": 2
+      },
+      {
+        "question_id": "db-c10-n04-q3",
+        "versions": 2
+      }
+    ]
+  },
+  "leafCoverage": {
+    "db-c01-n01": 3,
+    "db-c01-n02": 3,
+    "db-c01-n03": 3,
+    "db-c01-n04": 3,
+    "db-c02-n01": 3,
+    "db-c02-n02": 3,
+    "db-c02-n03": 3,
+    "db-c02-n04": 3,
+    "db-c02-n05": 3,
+    "db-c03-n01": 3,
+    "db-c03-n02": 3,
+    "db-c03-n03": 3,
+    "db-c03-n04": 3,
+    "db-c03-n05": 3,
+    "db-c03-n06": 3,
+    "db-c04-n01": 3,
+    "db-c04-n02": 3,
+    "db-c04-n03": 3,
+    "db-c04-n04": 3,
+    "db-c04-n05": 3,
+    "db-c04-n06": 3,
+    "db-c05-n01": 3,
+    "db-c05-n02": 3,
+    "db-c05-n03": 3,
+    "db-c05-n04": 3,
+    "db-c05-n05": 3,
+    "db-c06-n01": 3,
+    "db-c06-n02": 3,
+    "db-c06-n03": 3,
+    "db-c06-n04": 3,
+    "db-c06-n05": 3,
+    "db-c07-n01": 3,
+    "db-c07-n02": 3,
+    "db-c07-n03": 3,
+    "db-c07-n04": 3,
+    "db-c07-n05": 3,
+    "db-c07-n06": 3,
+    "db-c08-n01": 3,
+    "db-c08-n02": 3,
+    "db-c08-n03": 3,
+    "db-c08-n04": 3,
+    "db-c09-n01": 3,
+    "db-c09-n02": 3,
+    "db-c09-n03": 3,
+    "db-c09-n04": 3,
+    "db-c09-n05": 3,
+    "db-c10-n01": 3,
+    "db-c10-n02": 3,
+    "db-c10-n03": 3,
+    "db-c10-n04": 3
+  },
+  "leafCoverageMin": 3,
+  "leafCoverageUnder3": {},
+  "publicationsByHash": 300,
+  "contentSources": [
+    {
+      "id": "src-cmu-15-445",
+      "title": "CMU 15-445/645 Database Systems",
+      "license_status": "reference_only"
+    },
+    {
+      "id": "src-db-book",
+      "title": "Database System Concepts (7th Ed.) 配套站点",
+      "license_status": "reference_only"
+    },
+    {
+      "id": "src-mit-6-830",
+      "title": "MIT OCW 6.830 Database Systems",
+      "license_status": "cc"
+    },
+    {
+      "id": "src-postgresql",
+      "title": "PostgreSQL License",
+      "license_status": "authorized"
+    },
+    {
+      "id": "src-sqlite",
+      "title": "SQLite 官方文档与版权声明",
+      "license_status": "public_domain"
+    }
+  ],
+  "resourceLinks": 117
+}

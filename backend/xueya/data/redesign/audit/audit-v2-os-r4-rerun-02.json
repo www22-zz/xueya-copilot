@@ -1,0 +1,435 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:39:15+0800",
+  "total": 8,
+  "approved": 4,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "os-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "2132b1b5dcc1b1b72b7d8af831201d4877bc38ef11dd8699b436bedb0f9d48f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "derivation": "单处理器系统中，进程切换通常由时钟中断或其他中断触发。若进程在进入临界区前执行“关中断”，则在临界区执行期间中断被屏蔽，不会发生中断响应，因而不会因中断引发的调度而切换到其他进程；临界区结束后再执行“开中断”恢复中断。执行“开中断”不能阻止中断，反而允许中断发生，无法保证不被中断切换。",
+          "optionChecks": [
+            "关中断：正确，屏蔽中断可避免中断触发的进程切换",
+            "开中断：错误，允许中断响应，不能保证不被中断切换"
+          ],
+          "finalAnswer": "关中断",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "f30d86d24fc138b6c527cdb519df88ba82836b00fabf53e57079e9f48e3de1fb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "derivation": "文件打开后，文件读写位置（偏移量）初始为 0。第一次 read 成功读取 10 个字节，且恰好读满 10 个字节，因此读取区间为文件偏移 0 到 9，读取完成后文件偏移量前移 10，变为 10。第二次 read 从当前偏移量 10 开始，即文件内第 10 个字节位置（按题目从 0 起计）。",
+          "optionChecks": [
+            "0：错误，这是第一次 read 的起始位置",
+            "10：正确，第一次读取 10 字节后偏移量为 10"
+          ],
+          "finalAnswer": "10",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "03be64f2104278fcb764bd0b53e76b19fd8e2a422081d17776c187404938d0f9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "derivation": "程序状态字（Program Status Word）用于保存处理器状态，包括当前运行模式（内核态/用户态）、条件码、中断允许位等。其标准英文缩写为 PSW。",
+          "optionChecks": [],
+          "finalAnswer": "PSW",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "7d07391dbcfe6d68aa837e50c896ba0fa2cc2a0177331f1f39053e4b1393abb6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "第（3）问中“连续两次成功的 fork”按通常理解为每个现有进程都执行第二次 fork，因此最终进程数为 4；若题意仅指同一进程连续调用两次 fork，则进程数为 3，最多写入 3 个字节。此处采用前一种常见解释。",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "derivation": "fork 后父子进程共享同一打开文件描述符，指向同一文件表项，因此共享文件偏移量；未使用 O_APPEND，写入位置由共享偏移量决定。父进程 wait(NULL) 只等待子进程结束，不决定子进程与父进程 write 的先后。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "fork 成功后，父进程和子进程各执行一次 write(fd, ..., 1)，每次写入 1 个字节。由于两个进程都成功执行一次写入，文件最终包含 2 个字节。",
+              "answer": "2 个字节；因为 fork 后父子进程各成功写入 1 个字节，共 2 次写入。"
+            },
+            "p2": {
+              "steps": "fork 后父子进程共享同一打开文件表项，因而共享文件偏移量。每次 write 会按当前偏移量写入并推进偏移量，所以两个字符不会覆盖。但父子进程的调度顺序不确定，谁先调用 write 不确定，因此两个字符的先后顺序不确定。",
+              "answer": "不确定；父子进程调度顺序不确定，且二者共享文件偏移量，故写入顺序不确定。"
+            },
+            "p3": {
+              "steps": "连续两次 fork：第一次 fork 后有 2 个进程；每个进程再 fork 一次，最终有 4 个进程。每个存在的进程各写 1 个字节，因此最多写入 4 个字节。",
+              "answer": "4 个字节；两次 fork 后最多产生 4 个进程，每个进程写 1 个字节。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "第（3）问中“连续两次成功的 fork”按通常理解为每个现有进程都执行第二次 fork，因此最终进程数为 4；若题意仅指同一进程连续调用两次 fork，则进程数为 3，最多写入 3 个字节。此处采用前一种常见解释。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:第（3）问中“连续两次成功的 fork”按通常理解为每个现有进程都执行第二次 fork，因此最终进程数为 4；若题意仅指同一进程连续调用两次 fork，则进程数为 3，最多写入 3 个字节。此处采用前一种常见解释。"
+      ]
+    },
+    {
+      "id": "os-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "ac3cd55b8a1e9b7220d676e9174f65ea496a83b8f0309a14e3c722f75f2f52be",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未指定具体文件系统实现；上述释放时机按 Linux/Unix 通用语义（unlink 后目录项立即失效，数据块和索引节点在最后一个打开引用关闭时释放）作答，实际文件系统可能有延迟回收等实现细节。",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "derivation": "（1）open：在进程的打开文件表中分配一个打开文件表项，记录文件标识、当前读写位置、访问模式等；根据路径查找目录并定位文件的 FCB/索引节点，将文件控制信息读入内存（若尚未在内存）；建立打开文件表项与 FCB/索引节点的关联，并返回文件描述符。read：根据文件描述符找到打开文件表项，检查访问权限；由当前读写位置和请求长度确定要读取的逻辑记录/字节范围；通过文件的索引结构（如索引表、索引节点）定位相应磁盘块；若所需数据不在缓冲区，则从磁盘读入缓冲区，再把数据复制到用户缓冲区；更新打开文件表项中的读写位置（以及可能的访问时间等）。close：检查文件描述符有效性；把缓冲区中尚未写回的修改数据写回磁盘（若有）；释放该进程打开文件表项及相应资源，解除与 FCB/索引节点的关联；必要时更新 FCB/索引节点并写回磁盘，使文件描述符失效。（2）close 只关闭进程对该文件的访问，不删除磁盘上的文件数据。Linux/Unix 中，unlink/删除文件时，目录项立即失效（从目录中移除），但文件的数据块和索引节点不会立即释放；只要仍有进程打开该文件，文件对象仍由打开引用计数维持。最后一个打开引用关闭（最后一个进程 close）时，文件引用计数降为 0，此时才释放索引节点和数据块（实际释放还可能受文件系统实现、延迟回收等影响）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）open：分配进程打开文件表项，查找目录并读入 FCB/索引节点，建立关联，返回文件描述符；read：由描述符定位打开文件表项，检查权限，按读写位置和长度经索引结构定位磁盘块，必要时读入缓冲区并复制到用户空间，更新读写位置；close：写回未保存修改，释放打开文件表项及资源，解除与 FCB/索引节点关联，必要时更新并写回 FCB/索引节点。（2）close 不删除磁盘文件数据。Linux/Unix 删除仍被打开的文件时，目录项立即失效，但数据块和索引节点暂不释放；直到最后一个打开引用关闭（引用计数归零）时才释放文件数据块和索引节点。",
+          "parts": {
+            "p1": {
+              "steps": "open：路径查找目录，定位并读入 FCB/索引节点；分配进程打开文件表项，记录文件标识、读写位置、访问模式，建立关联，返回文件描述符。read：由文件描述符找到打开文件表项，检查权限；根据当前读写位置和请求长度确定范围；通过索引结构定位磁盘块；不在缓冲区则读入缓冲区，再复制到用户缓冲区；更新读写位置。close：写回缓冲区中未保存的修改；释放打开文件表项及资源，解除与 FCB/索引节点关联；必要时更新并写回 FCB/索引节点，使描述符失效。",
+              "answer": "open 完成目录查找、FCB/索引节点读入、打开文件表项分配与关联并返回文件描述符；read 完成权限检查、按读写位置经索引结构定位磁盘块、读入缓冲区并复制到用户空间、更新读写位置；close 完成写回未保存修改、释放打开文件表项及资源、解除关联并必要时更新写回 FCB/索引节点。"
+            },
+            "p2": {
+              "steps": "close 仅结束进程对文件的访问，不删除磁盘数据。Linux/Unix 删除仍被打开的文件时，unlink 使目录项立即失效，但文件数据块和索引节点因打开引用计数仍大于 0 而暂不释放；最后一个进程 close 使引用计数归零时，才释放数据块和索引节点。",
+              "answer": "close 不删除磁盘文件数据；删除仍被打开的文件时，目录项立即失效，数据块和索引节点在最后一个打开引用关闭（引用计数归零）时才释放。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未指定具体文件系统实现；上述释放时机按 Linux/Unix 通用语义（unlink 后目录项立即失效，数据块和索引节点在最后一个打开引用关闭时释放）作答，实际文件系统可能有延迟回收等实现细节。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未指定具体文件系统实现；上述释放时机按 Linux/Unix 通用语义（unlink 后目录项立即失效，数据块和索引节点在最后一个打开引用关闭时释放）作答，实际文件系统可能有延迟回收等实现细节。"
+      ]
+    },
+    {
+      "id": "os-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "e25df4bd14ba67b07a0b06bbb86793b19c2b6f644467a83ad7ca2becb7007259",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "derivation": "索引表已读入内存并常驻，因此查找记录时不需要访问磁盘读取索引表。索引表给出记录所在磁盘块号，随后只需访问该数据块一次，从块内取出目标记录。最坏情况下（记录位于任意一个数据块）也只需访问 1 个数据块。1000 条记录、每块 10 条，共 100 个数据块，但索引表常驻内存，故数据块访问次数为 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "d244a9af6cfb8f5f390a901c96f8e1268f5a2c39116885e8a41708d2080aca42",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目明确采用“不移动到磁盘端点、不计端点行程”的SCAN约定，因此答案按该约定计算；若按教材中“移动到磁盘端点再反向”的SCAN定义，距离会不同。",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "derivation": "（1）初始位置53，方向为磁道号增大。请求集合{98,183,37,122,14,124,65,67}。先按当前方向服务大于53的请求，按磁道号升序：65、67、98、122、124、183；到达183后按题意立即反向，再服务小于53的请求，按磁道号降序：37、14。因此顺序为65,67,98,122,124,183,37,14。距离为|65-53|+|67-65|+|98-67|+|122-98|+|124-122|+|183-124|+|37-183|+|14-37|=12+2+31+24+2+59+146+23=299。也可按区间计算：53到183为130，183到14为169，合计299。注意本题明确不计端点行程，故不能按到达磁盘端点再反向的常见SCAN定义计算。\n（2）SSTF每次选择离当前磁头最近的请求，可能使离当前磁头较远的请求长期等待，存在饥饿风险；SCAN按方向依次扫描，等待中的请求最终会被服务，等待时间更可预测，公平性更好。C-SCAN在到达一端后直接快速返回另一端，返回途中不服务请求，使各磁道请求的等待时间更均匀，进一步改善了不同位置请求之间的公平性。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题，无选项）",
+            "B: 不适用（本题为简答题，无选项）"
+          ],
+          "finalAnswer": "（1）服务顺序：65、67、98、122、124、183、37、14；总移动距离：299。\n（2）SSTF可能使远离当前磁头的请求长期等待，存在饥饿风险；SCAN按方向依次服务，等待更公平、可预测。C-SCAN返回端点时不服务请求，使各磁道请求等待时间更均匀，进一步改善公平性。",
+          "parts": {
+            "p1": {
+              "steps": "当前方向为磁道号增大，先服务大于53的请求并按磁道号升序排列：65、67、98、122、124、183；到达183后立即反向，再服务小于53的请求并按磁道号降序排列：37、14。逐段距离：53→65=12，65→67=2，67→98=31，98→122=24，122→124=2，124→183=59，183→37=146，37→14=23；总和=299。",
+              "answer": "服务顺序：65、67、98、122、124、183、37、14；总移动距离：299。"
+            },
+            "p2": {
+              "steps": "SSTF按最近请求调度，可能使较远请求持续被推迟，存在饥饿风险；SCAN按当前方向依次扫描，请求最终会被服务，等待更公平、可预测。C-SCAN在到达一端后直接返回另一端，返回途中不服务请求，使各磁道请求的等待时间更均匀，进一步改善公平性。",
+              "answer": "SCAN比SSTF更公平，可避免饥饿并使等待更可预测；C-SCAN进一步使不同磁道请求的等待时间更均匀。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目明确采用“不移动到磁盘端点、不计端点行程”的SCAN约定，因此答案按该约定计算；若按教材中“移动到磁盘端点再反向”的SCAN定义，距离会不同。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目明确采用“不移动到磁盘端点、不计端点行程”的SCAN约定，因此答案按该约定计算；若按教材中“移动到磁盘端点再反向”的SCAN定义，距离会不同。"
+      ]
+    },
+    {
+      "id": "os-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "0050327c804645f2363b7bfd083871e18136085295c1fce65dded4e91645e507",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "进程睡眠状态的具体名称（可中断或不可中断睡眠）依Linux实现和I/O路径而异，题目未指定，因此答案同时说明两种可能。",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "derivation": "（1）read(fd,buf,n)进入内核后，先进行系统调用入口、参数与文件描述符检查，再由文件系统/VFS定位文件偏移和对应页；检查页缓存，命中则直接从页缓存复制到用户缓冲区并更新文件偏移、返回读取字节数。未命中则分配/查找页缓存页，向块设备提交读请求，等待I/O完成，将数据装入页缓存，再复制到用户缓冲区，最后返回。\n（2）数据不在页缓存时，进程发起I/O后进入可中断睡眠（TASK_INTERRUPTIBLE）或不可中断睡眠（TASK_UNINTERRUPTIBLE，取决于实现），从运行队列移除并让出CPU；I/O完成中断/完成回调唤醒进程，进程变为就绪（TASK_RUNNING），等待调度器选中后继续执行，完成复制并返回。\n（3）stdio在用户态维护缓冲区，读取时一次read尽量填满缓冲区，后续getchar/fread等先从缓冲区取数据，缓冲区耗尽才再次read，从而减少系统调用次数。主要减少两类开销：用户态/内核态切换及系统调用入口开销；每次小数据量I/O的固定开销（以及由此带来的调度、缓存管理等开销）。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题，无选项）",
+            "B: 不适用（本题为简答题，无选项）"
+          ],
+          "finalAnswer": "（1）系统调用入口与参数/文件描述符检查→VFS/文件系统定位文件偏移和页→检查页缓存；命中则复制到用户缓冲区并返回，未命中则分配页缓存页、提交块设备读请求、等待I/O完成、数据装入页缓存、复制到用户缓冲区并返回。\n（2）进程因等待I/O进入睡眠状态（可中断或不可中断睡眠），从运行队列移除；I/O完成后被唤醒为就绪状态，经调度器调度后继续执行。\n（3）stdio在用户态维护缓冲区，一次read尽量填满缓冲区，后续读取先从缓冲区取数据，缓冲区耗尽才再次read；主要减少用户态/内核态切换及系统调用入口开销，以及每次小数据量I/O的固定开销。",
+          "parts": {
+            "p1": {
+              "steps": "系统调用入口与参数检查；文件描述符和文件偏移检查；VFS/文件系统定位文件页；检查页缓存；命中则从页缓存复制到用户缓冲区并返回；未命中则分配页缓存页、提交块设备读请求、等待I/O完成、数据装入页缓存、复制到用户缓冲区并返回。",
+              "answer": "系统调用入口与检查→VFS/文件系统定位→页缓存查找→命中则复制返回；未命中则提交块设备I/O、等待完成、装入页缓存、复制到用户缓冲区并返回。"
+            },
+            "p2": {
+              "steps": "数据不在页缓存时，进程等待I/O，进入睡眠状态（可中断或不可中断睡眠），从运行队列移除并让出CPU；I/O完成后被唤醒为就绪状态，等待调度器调度后继续执行。",
+              "answer": "运行→睡眠（等待I/O）→被唤醒为就绪→经调度恢复运行。"
+            },
+            "p3": {
+              "steps": "stdio在用户态维护缓冲区，一次read尽量填满缓冲区，后续读取先从缓冲区取数据，缓冲区耗尽才再次read，从而减少系统调用次数；主要减少用户态/内核态切换及系统调用入口开销，以及每次小数据量I/O的固定开销。",
+              "answer": "用户态缓冲区批量填充、按需再次read；减少系统调用/用户态-内核态切换开销和小数据量I/O固定开销。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "进程睡眠状态的具体名称（可中断或不可中断睡眠）依Linux实现和I/O路径而异，题目未指定，因此答案同时说明两种可能。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:进程睡眠状态的具体名称（可中断或不可中断睡眠）依Linux实现和I/O路径而异，题目未指定，因此答案同时说明两种可能。"
+      ]
+    }
+  ]
+}

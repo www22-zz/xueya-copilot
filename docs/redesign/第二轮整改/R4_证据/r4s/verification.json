@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-13",
+  "candidates": {
+    "total": 90,
+    "approved": 90
+  },
+  "merged": {
+    "total": 90,
+    "approved": 90,
+    "rejected": 0
+  },
+  "counts": {
+    "co": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    },
+    "os": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    },
+    "cn": {
+      "total": 30,
+      "approved": 30,
+      "rejected": 0,
+      "pending": 0
+    }
+  },
+  "errors": [],
+  "exactPromptDuplicates": [],
+  "nearDuplicateTop5": [
+    {
+      "id": "r4s-cn-s003",
+      "maxSimilarity": 0.477,
+      "nearest": "r4s-cn-s004"
+    },
+    {
+      "id": "r4s-co-s018",
+      "maxSimilarity": 0.45,
+      "nearest": "ai408b-co-s0303"
+    },
+    {
+      "id": "r4s-os-s002",
+      "maxSimilarity": 0.429,
+      "nearest": "r4s-os-s003"
+    },
+    {
+      "id": "r4s-os-s017",
+      "maxSimilarity": 0.405,
+      "nearest": "ai408-os-s025"
+    },
+    {
+      "id": "r4s-co-s017",
+      "maxSimilarity": 0.4,
+      "nearest": "ai408b-co-s0273"
+    }
+  ],
+  "maxNearDuplicate": {
+    "id": "r4s-cn-s003",
+    "maxSimilarity": 0.477,
+    "nearest": "r4s-cn-s004"
+  },
+  "verificationQuestions": {
+    "r4s-co-s025": "pass",
+    "r4s-os-s001": "pass",
+    "r4s-cn-s019": "pass"
+  }
+}

@@ -1,0 +1,1083 @@
+[
+  {
+    "nodeId": "os-c01-n01",
+    "chapter": "os-c01",
+    "title": "操作系统概念与功能",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 134,
+    "contentL2Chars": 301,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c01-n02",
+    "chapter": "os-c01",
+    "title": "内核态与用户态",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 105,
+    "contentL2Chars": 279,
+    "exam408": true,
+    "published": 5,
+    "questions": 5,
+    "byType": {
+      "single": 3,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 3,
+    "newR4": 2
+  },
+  {
+    "nodeId": "os-c01-n03",
+    "chapter": "os-c01",
+    "title": "系统调用与中断异常",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 142,
+    "contentL2Chars": 348,
+    "exam408": true,
+    "published": 5,
+    "questions": 5,
+    "byType": {
+      "single": 3,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 3,
+    "newR4": 2
+  },
+  {
+    "nodeId": "os-c01-n04",
+    "chapter": "os-c01",
+    "title": "操作系统结构与引导",
+    "level": "L2",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 141,
+    "contentL2Chars": 324,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c01-n05",
+    "chapter": "os-c01",
+    "title": "操作系统发展与分类",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 126,
+    "contentL2Chars": 290,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 2,
+      "multiple": 1,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c02-n01",
+    "chapter": "os-c02",
+    "title": "进程的概念与 PCB",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 115,
+    "contentL2Chars": 287,
+    "exam408": true,
+    "published": 5,
+    "questions": 5,
+    "byType": {
+      "single": 4,
+      "fill": 1
+    },
+    "reusedR1": 4,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c02-n02",
+    "chapter": "os-c02",
+    "title": "进程状态与转换",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 109,
+    "contentL2Chars": 235,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 2,
+    "newR4": 2
+  },
+  {
+    "nodeId": "os-c02-n03",
+    "chapter": "os-c02",
+    "title": "进程控制与上下文切换",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 118,
+    "contentL2Chars": 373,
+    "exam408": true,
+    "published": 7,
+    "questions": 7,
+    "byType": {
+      "single": 5,
+      "multiple": 1,
+      "fill": 1
+    },
+    "reusedR1": 6,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c02-n04",
+    "chapter": "os-c02",
+    "title": "线程与多线程模型",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 116,
+    "contentL2Chars": 286,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c02-n05",
+    "chapter": "os-c02",
+    "title": "进程通信 IPC",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 111,
+    "contentL2Chars": 249,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 2,
+      "multiple": 1,
+      "short": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c02-n06",
+    "chapter": "os-c02",
+    "title": "进程与线程综合",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 119,
+    "contentL2Chars": 310,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "short": 1,
+      "fill": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c03-n01",
+    "chapter": "os-c03",
+    "title": "调度概念与评价指标",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 120,
+    "contentL2Chars": 252,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "multiple": 1,
+      "fill": 1
+    },
+    "reusedR1": 2,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c03-n02",
+    "chapter": "os-c03",
+    "title": "批处理调度算法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 119,
+    "contentL2Chars": 289,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 2,
+      "multiple": 1,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c03-n03",
+    "chapter": "os-c03",
+    "title": "交互式调度算法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 117,
+    "contentL2Chars": 272,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c03-n04",
+    "chapter": "os-c03",
+    "title": "实时调度",
+    "level": "L1",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 139,
+    "contentL2Chars": 254,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c03-n05",
+    "chapter": "os-c03",
+    "title": "多处理器调度",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 125,
+    "contentL2Chars": 258,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c03-n06",
+    "chapter": "os-c03",
+    "title": "调度综合计算",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 102,
+    "contentL2Chars": 254,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "fill": 1,
+      "single": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c04-n01",
+    "chapter": "os-c04",
+    "title": "临界区与同步互斥概念",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 101,
+    "contentL2Chars": 221,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c04-n02",
+    "chapter": "os-c04",
+    "title": "软件实现方法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 154,
+    "contentL2Chars": 359,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c04-n03",
+    "chapter": "os-c04",
+    "title": "硬件实现方法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 107,
+    "contentL2Chars": 290,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c04-n04",
+    "chapter": "os-c04",
+    "title": "信号量与 P/V 操作",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 129,
+    "contentL2Chars": 254,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c04-n05",
+    "chapter": "os-c04",
+    "title": "管程与条件变量",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 132,
+    "contentL2Chars": 304,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c04-n06",
+    "chapter": "os-c04",
+    "title": "经典同步问题",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 103,
+    "contentL2Chars": 411,
+    "exam408": true,
+    "published": 7,
+    "questions": 7,
+    "byType": {
+      "single": 6,
+      "fill": 1
+    },
+    "reusedR1": 6,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c04-n07",
+    "chapter": "os-c04",
+    "title": "同步综合与代码阅读",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 102,
+    "contentL2Chars": 336,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "short": 1,
+      "fill": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c05-n01",
+    "chapter": "os-c05",
+    "title": "死锁概念与产生条件",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 104,
+    "contentL2Chars": 284,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c05-n02",
+    "chapter": "os-c05",
+    "title": "死锁预防",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 132,
+    "contentL2Chars": 250,
+    "exam408": true,
+    "published": 5,
+    "questions": 5,
+    "byType": {
+      "single": 4,
+      "fill": 1
+    },
+    "reusedR1": 4,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c05-n03",
+    "chapter": "os-c05",
+    "title": "死锁避免与银行家算法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 128,
+    "contentL2Chars": 357,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 2,
+      "multiple": 1,
+      "short": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c05-n04",
+    "chapter": "os-c05",
+    "title": "死锁检测与解除",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 127,
+    "contentL2Chars": 292,
+    "exam408": true,
+    "published": 6,
+    "questions": 6,
+    "byType": {
+      "single": 5,
+      "fill": 1
+    },
+    "reusedR1": 5,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c06-n01",
+    "chapter": "os-c06",
+    "title": "内存管理概念与地址转换",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 116,
+    "contentL2Chars": 273,
+    "exam408": true,
+    "published": 7,
+    "questions": 7,
+    "byType": {
+      "single": 6,
+      "fill": 1
+    },
+    "reusedR1": 6,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c06-n02",
+    "chapter": "os-c06",
+    "title": "连续分配管理方式",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 91,
+    "contentL2Chars": 293,
+    "exam408": true,
+    "published": 5,
+    "questions": 5,
+    "byType": {
+      "single": 4,
+      "fill": 1
+    },
+    "reusedR1": 4,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c06-n03",
+    "chapter": "os-c06",
+    "title": "分页存储管理",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 89,
+    "contentL2Chars": 312,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c06-n04",
+    "chapter": "os-c06",
+    "title": "多级页表与 TLB",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 88,
+    "contentL2Chars": 283,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 3,
+      "fill": 1
+    },
+    "reusedR1": 2,
+    "newR4": 2
+  },
+  {
+    "nodeId": "os-c06-n05",
+    "chapter": "os-c06",
+    "title": "分段与段页式管理",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 109,
+    "contentL2Chars": 252,
+    "exam408": true,
+    "published": 4,
+    "questions": 4,
+    "byType": {
+      "single": 2,
+      "multiple": 1,
+      "fill": 1
+    },
+    "reusedR1": 3,
+    "newR4": 1
+  },
+  {
+    "nodeId": "os-c06-n06",
+    "chapter": "os-c06",
+    "title": "内存管理综合计算",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 106,
+    "contentL2Chars": 299,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "fill": 1,
+      "single": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c07-n01",
+    "chapter": "os-c07",
+    "title": "虚拟内存概念",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 89,
+    "contentL2Chars": 297,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c07-n02",
+    "chapter": "os-c07",
+    "title": "请求分页管理",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 87,
+    "contentL2Chars": 292,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c07-n03",
+    "chapter": "os-c07",
+    "title": "页面置换算法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 128,
+    "contentL2Chars": 312,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c07-n04",
+    "chapter": "os-c07",
+    "title": "页面分配策略与抖动",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 127,
+    "contentL2Chars": 251,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c07-n05",
+    "chapter": "os-c07",
+    "title": "虚拟内存综合计算",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "408",
+    "contentL1Chars": 90,
+    "contentL2Chars": 331,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "fill": 1,
+      "single": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n01",
+    "chapter": "os-c08",
+    "title": "文件与文件系统概念",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 116,
+    "contentL2Chars": 273,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n02",
+    "chapter": "os-c08",
+    "title": "文件的逻辑结构与目录",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 108,
+    "contentL2Chars": 271,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n03",
+    "chapter": "os-c08",
+    "title": "文件共享与保护",
+    "level": "L2",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 133,
+    "contentL2Chars": 279,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n04",
+    "chapter": "os-c08",
+    "title": "文件系统实现与目录实现",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 132,
+    "contentL2Chars": 259,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n05",
+    "chapter": "os-c08",
+    "title": "文件存储空间管理",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 134,
+    "contentL2Chars": 247,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c08-n06",
+    "chapter": "os-c08",
+    "title": "虚拟文件系统与挂载",
+    "level": "L2",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 133,
+    "contentL2Chars": 291,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n01",
+    "chapter": "os-c09",
+    "title": "I/O 设备与 I/O 控制方式",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 120,
+    "contentL2Chars": 312,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n02",
+    "chapter": "os-c09",
+    "title": "I/O 软件层次结构",
+    "level": "L2",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 126,
+    "contentL2Chars": 225,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n03",
+    "chapter": "os-c09",
+    "title": "缓冲与缓存",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 137,
+    "contentL2Chars": 286,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n04",
+    "chapter": "os-c09",
+    "title": "设备分配与 SPOOLing",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 129,
+    "contentL2Chars": 271,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n05",
+    "chapter": "os-c09",
+    "title": "磁盘调度算法",
+    "level": "L2",
+    "kind": "method",
+    "scope": "408",
+    "contentL1Chars": 168,
+    "contentL2Chars": 220,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c09-n06",
+    "chapter": "os-c09",
+    "title": "SSD 与存储管理",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "408",
+    "contentL1Chars": 95,
+    "contentL2Chars": 279,
+    "exam408": true,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "single": 1,
+      "fill": 1,
+      "multiple": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c10-n01",
+    "chapter": "os-c10",
+    "title": "进程与线程编程实践（代码阅读）",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "通用",
+    "contentL1Chars": 114,
+    "contentL2Chars": 286,
+    "exam408": false,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "single": 1,
+      "fill": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c10-n02",
+    "chapter": "os-c10",
+    "title": "同步与死锁综合",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "通用",
+    "contentL1Chars": 120,
+    "contentL2Chars": 309,
+    "exam408": false,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "single": 1,
+      "fill": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c10-n03",
+    "chapter": "os-c10",
+    "title": "系统调用与内核机制综合",
+    "level": "L3",
+    "kind": "practice",
+    "scope": "通用",
+    "contentL1Chars": 169,
+    "contentL2Chars": 249,
+    "exam408": false,
+    "published": 3,
+    "questions": 3,
+    "byType": {
+      "short": 1,
+      "single": 1,
+      "fill": 1
+    },
+    "reusedR1": 0,
+    "newR4": 3
+  },
+  {
+    "nodeId": "os-c10-n04",
+    "chapter": "os-c10",
+    "title": "容器与虚拟化概念",
+    "level": "L1",
+    "kind": "concept",
+    "scope": "通用",
+    "contentL1Chars": 129,
+    "contentL2Chars": 282,
+    "exam408": false,
+    "published": 6,
+    "questions": 6,
+    "byType": {
+      "single": 4,
+      "fill": 1,
+      "short": 1
+    },
+    "reusedR1": 3,
+    "newR4": 3
+  }
+]

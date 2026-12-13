@@ -1,0 +1,942 @@
+{
+  "task": "task-15 R5 实时 AI 命题前端 · UI 证据",
+  "generatedAt": "2026-12-13T17:36:47+0800",
+  "startedAt": "2026-12-13T17:36:11+0800",
+  "server": {
+    "pid": 21176,
+    "port": 4205,
+    "startedAt": "2026-12-13T17:35:54+0800",
+    "dbFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-ui\\db\\workspace.sqlite",
+    "deliveryDb": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+    "provider": "fake-r5-ui-model",
+    "paidApiCalls": 0,
+    "account": {
+      "username": "course-tester",
+      "password": "R5UiExam2026a"
+    },
+    "controlFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-ui\\provider_control.json",
+    "statsFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-ui\\provider_stats.json"
+  },
+  "provider": {
+    "model": "fake-r5-ui-model",
+    "paidApiCalls": 0,
+    "callCount": 139,
+    "counts": {
+      "generate": 30,
+      "independent-solve": 55,
+      "semantic-review": 54
+    },
+    "controlFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-ui\\provider_control.json"
+  },
+  "viewports": [
+    "1440x900",
+    "1280x800"
+  ],
+  "checks": [
+    {
+      "id": "server:healthy",
+      "name": "隔离服务的 /api/health 可用",
+      "ok": true,
+      "detail": "http://127.0.0.1:4205"
+    },
+    {
+      "id": "server:fake-provider",
+      "name": "服务使用无付费 fake provider（不触发真实付费 API）",
+      "ok": true,
+      "detail": "fake-r5-ui-model"
+    },
+    {
+      "id": "server:browser",
+      "name": "使用本机已安装浏览器进行真实页面操作",
+      "ok": true,
+      "detail": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    {
+      "id": "login:dialog",
+      "name": "已配置账号时展示真实登录弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "login:ok",
+      "name": "使用隔离副本账号登录成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "idle:section",
+      "name": "模拟考试页出现「实时 AI 原创卷」区域",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "idle:distinction",
+      "name": "明确区分标准模拟卷 / 预生成模板 / 实时 AI 原创卷",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "idle:button",
+      "name": "「创建实时 AI 原创卷」按钮可用",
+      "ok": true,
+      "detail": "创建实时 AI 原创卷"
+    },
+    {
+      "id": "idle:empty",
+      "name": "尚无请求时显示真实空态说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "overflow:1440-01-ai-live-idle.png",
+      "name": "无横向溢出 1440-01-ai-live-idle.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "overflow:1280-01-ai-live-idle.png",
+      "name": "无横向溢出 1280-01-ai-live-idle.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "regression:standard-create",
+      "name": "既有「生成标准模拟卷」仍真实组卷并进入考前确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "regression:standard-blueprint",
+      "name": "标准卷按 v2 蓝图展示 47 题 / 150 分",
+      "ok": true,
+      "detail": "计算机学科专业基础 · 模拟卷\n\nf21b01c8cd… · 47 题 · 150 分 · 180 分钟 · 蓝图 v2\n\n试卷 ID：paper-f21b01c8cd45c98f38ad6904b83829aee5363fdd\n\n单项选择题 40 题（第 1–40 题）· 80 分；综合应用题 7 题（第 41–47 题）· 70 分\n\n开始考试\n返回列表"
+    },
+    {
+      "id": "overflow:1440-02-standard-exam-ready.png",
+      "name": "无横向溢出 1440-02-standard-exam-ready.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "regression:years",
+      "name": "历年真题索引页仍可渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "regression:special",
+      "name": "考点专项页仍可渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "success:start",
+      "name": "开始实时 AI 原创卷成功流程",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "success:creating",
+      "name": "提交后按钮进入「正在创建实时命题任务…」禁用态",
+      "ok": true,
+      "detail": "正在创建实时命题任务…"
+    },
+    {
+      "id": "overflow:1440-03-ai-live-creating.png",
+      "name": "无横向溢出 1440-03-ai-live-creating.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "success:request-created",
+      "name": "创建后出现真实请求行（含状态/阶段/完成数/重试/创建时间）",
+      "ok": true,
+      "detail": "排队中\n排队中\n完成 0 / 47\n重试 0 次\n创建 2026-12-13 17:36 · 更新 2026-12-13 17:36\n取消请求"
+    },
+    {
+      "id": "success:operation-id",
+      "name": "请求行展示由服务端生成的请求 ID",
+      "ok": true,
+      "detail": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1"
+    },
+    {
+      "id": "success:running",
+      "name": "页面显示服务端真实阶段与已完成数量（running）",
+      "ok": true,
+      "detail": "生成中\n正在生成题目\n完成 7 / 47\n重试 1 次\n创建 2026-12-13 17:36 · 更新 2026-12-13 17:36\n取消请求"
+    },
+    {
+      "id": "success:detail-progress",
+      "name": "详情面板显示真实进度条 / 完成数 / 重试次数",
+      "ok": true,
+      "detail": "实时命题详情\n\n请求 ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1\n\noperationId e4ai-mxlnfkto-g6rjgx5g · 任务 caf095f4-d08b-4539-a14f-4cc5ae6671f0\n\n生成中\n\n当前阶段\n正在生成题目\n自动刷新中\n\n已完成 7 / 47（15%） · 审核评估 8 次 · 已完成重试 1 次\n\n蓝图\nv2 · 47 题 / 150 分 / 180 分钟\n实时原创模式\n模型账本\n模型调用 19 次（完成 19 / 失败 0 次） · token 2280 + 1140\n金额状态 未知（不虚构金额）\n时间\n2026-12-13 17:36 创建\n更新于 2026-12-13 17:36\n取消本次实时命题\n每 2 秒自动刷新真实进度；离开页面后停止刷新，后台任务继续运行。"
+    },
+    {
+      "id": "overflow:1440-04-ai-live-running.png",
+      "name": "无横向溢出 1440-04-ai-live-running.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "success:polling-count",
+      "name": "页面按 2 秒间隔真实轮询 GET 详情（>=3 次）",
+      "ok": true,
+      "detail": "{'count': 9, 'intervalsMs': [2017, 2017, 2017, 2014, 2019, 2017, 2029, 2018]}"
+    },
+    {
+      "id": "success:polling-cadence",
+      "name": "轮询间隔接近 2 秒",
+      "ok": true,
+      "detail": "{'medianMs': 2017.0, 'intervalsMs': [2017, 2017, 2017, 2014, 2019, 2017, 2029, 2018]}"
+    },
+    {
+      "id": "success:polling-stages",
+      "name": "轮询响应包含服务端真实阶段（generating/auditing 等）",
+      "ok": true,
+      "detail": "['auditing', 'generating', 'succeeded']"
+    },
+    {
+      "id": "success:completed",
+      "name": "请求真实完成（status=succeeded, approved=total, percent=100）",
+      "ok": true,
+      "detail": "{'status': 'succeeded', 'progress': {'approved': 47, 'total': 47, 'audited': 47, 'evaluations': 48, 'percent': 100}, 'paperId': 'paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b'}"
+    },
+    {
+      "id": "success:paper-id",
+      "name": "完成后显示「进入考试」并带真实 paperId",
+      "ok": true,
+      "detail": "paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b"
+    },
+    {
+      "id": "success:enter-link",
+      "name": "「进入考试」链接指向 #space/exam408/paper/<paperId>",
+      "ok": true,
+      "detail": "#space/exam408/paper/paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b"
+    },
+    {
+      "id": "overflow:1440-05-ai-live-succeeded.png",
+      "name": "无横向溢出 1440-05-ai-live-succeeded.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "overflow:1440-05b-ai-live-succeeded-detail.png",
+      "name": "无横向溢出 1440-05b-ai-live-succeeded-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "success:ai-paper-ready",
+      "name": "进入实时生成的个人 AI 原创卷考前确认（真实试卷）",
+      "ok": true,
+      "detail": "计算机学科专业基础 · 模拟卷\n\nai-realtim… · 47 题 · 150 分 · 180 分钟 · 蓝图 v2\n\n试卷 ID：paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b\n\n单项选择题 40 题（第 1–40 题）· 80 分；综合应用题 7 题（第 41–47 题）· 70 分\n\n开始考试\n返回列表"
+    },
+    {
+      "id": "overflow:1440-06-ai-exam-ready.png",
+      "name": "无横向溢出 1440-06-ai-exam-ready.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sitting:no-ai-entry",
+      "name": "运行中考试页面不显示任何 AI 解题入口",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "sitting:fullscreen",
+      "name": "沉浸考试隐藏顶栏/侧栏并启服务器计时",
+      "ok": true,
+      "detail": "{'topbarHidden': True, 'sidebarHidden': True, 'clock': '03:00:00'}"
+    },
+    {
+      "id": "sitting:no-ai-request",
+      "name": "考试期间未发起任何 AI/伴学请求",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "overflow:1440-07-ai-exam-sitting.png",
+      "name": "无横向溢出 1440-07-ai-exam-sitting.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "report:rendered",
+      "name": "AI 原创卷交卷后展示真实考试分析报告",
+      "ok": true,
+      "detail": "跳到主要内容\n学涯 Copilot\nM3\nStudy Workspace\nauto_awesome\nAI 伴学助手\nschool\n学习中心\nsearch\n搜索资料、笔记与操作…\n⌘K\n本地模式\nlibrary_books\nfile_download\nsettings\n学\n学习空间\ndock_to_right\nstar\n收藏的知识点\nexpand_more\n学习中心\nschool\n课程学习\ncode\n算法学习\nquiz\n408考研学习\nedit_note\n错题本\nfolder\n个人资料库\n0\n学\n我的账号\n本地学习空间\nchevron_right\nsettings 系统设置\n← 备考中心\n\nEX"
+    },
+    {
+      "id": "overflow:1440-08-ai-exam-report.png",
+      "name": "无横向溢出 1440-08-ai-exam-report.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "success:submitted-state",
+      "name": "已交卷试卷的请求状态正确显示「查看考试报告」",
+      "ok": true,
+      "detail": "{'href': '#space/exam408/report/paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b', 'label': '查看考试报告'}"
+    },
+    {
+      "id": "overflow:1440-09-ai-live-submitted-link.png",
+      "name": "无横向溢出 1440-09-ai-live-submitted-link.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "cancel:running",
+      "name": "取消前请求处于真实生成中并已有完成题目",
+      "ok": true,
+      "detail": "生成中\n正在生成题目\n完成 2 / 47\n重试 0 次\n创建 2026-12-13 17:36 · 更新 2026-12-13 17:36\n取消请求"
+    },
+    {
+      "id": "overflow:1280-02-ai-live-running.png",
+      "name": "无横向溢出 1280-02-ai-live-running.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "cancel:status",
+      "name": "取消后服务端状态为 cancelled 且未产生试卷",
+      "ok": true,
+      "detail": "{'status': 'cancelled', 'paperId': None}"
+    },
+    {
+      "id": "cancel:button-restored",
+      "name": "取消终态后创建按钮恢复可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "overflow:1440-10-ai-live-cancelled.png",
+      "name": "无横向溢出 1440-10-ai-live-cancelled.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "overflow:1440-10b-ai-live-cancelled-detail.png",
+      "name": "无横向溢出 1440-10b-ai-live-cancelled-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "failure:status",
+      "name": "审核重试耗尽后请求真实失败（不发布部分试卷）",
+      "ok": true,
+      "detail": "{'status': 'failed', 'paperId': None}"
+    },
+    {
+      "id": "failure:reason",
+      "name": "失败原因来自服务端（含槽位与错误码）",
+      "ok": true,
+      "detail": "{'code': 'AI_EXAM_AUDIT_RETRY_EXHAUSTED', 'reason': '槽位 2 连续 3 轮审核未通过（2:invalid-single-answer），整卷不发布', 'positions': [2]}"
+    },
+    {
+      "id": "failure:retries",
+      "name": "失败详情展示真实重试/审核评估数量（重试 > 0）",
+      "ok": true,
+      "detail": "实时命题详情\n\n请求 ai-exam-request-7bf53c546f792098511d2468f1703c05c005abce\n\noperationId e4ai-mxlng6fx-7lhig2xu · 任务 063b1e6f-b880-43b4-b3de-434d96b93c22\n\n生成失败\n\n当前阶段\n生成失败\n已结束\n\n已完成 3 / 47（6%） · 审核评估 6 次 · 已完成重试 2 次 · 重试耗尽槽位 1\n\n蓝图\nv2 · 47 题 / 150 分 / 180 分钟\n实时原创模式\n模型账本\n模型调用 9 次（完成 9 / 失败 0 次） · token 1080 + 540\n金额状态 未知（不虚构金额）\n时间\n2026-12-13 17:36 创建\n完成于 2026-12-13 17:36\n失败原因\n\n槽位 2 连续 3 轮审核未通过（2:invalid-single-answer），整卷不发布\n\n错误码 AI_EXAM_AUDIT_RETRY_EXHAUSTED · 涉及槽位 2 · 2026-12-13 17:36\n\n失败任务不发布任何部分试卷；如需继续，请"
+    },
+    {
+      "id": "failure:no-fake-progress",
+      "name": "失败态不虚构完成数量（完成数 < 总题数）",
+      "ok": true,
+      "detail": "{'approved': 3, 'total': 47, 'audited': 4, 'evaluations': 6, 'percent': 6}"
+    },
+    {
+      "id": "overflow:1440-11-ai-live-failed.png",
+      "name": "无横向溢出 1440-11-ai-live-failed.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "overflow:1440-11b-ai-live-failed-detail.png",
+      "name": "无横向溢出 1440-11b-ai-live-failed-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "expired:error-state",
+      "name": "请求不存在/已过期时显示真实 404 错误态（不伪造成功）",
+      "ok": true,
+      "detail": "AI_EXAM_REQUEST_NOT_FOUND"
+    },
+    {
+      "id": "overflow:1440-12-ai-request-expired.png",
+      "name": "无横向溢出 1440-12-ai-request-expired.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "overflow:1280-03-ai-live-final-list.png",
+      "name": "无横向溢出 1280-03-ai-live-final-list.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "1280:detail",
+      "name": "1280 宽下成功请求详情仍显示考试入口",
+      "ok": true,
+      "detail": "实时命题详情\n\n请求 ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1\n\noperationId e4ai-mxlnfkto-g6rjgx5g · 任务 b11c453d-8853-4503-8506-90b35f1ecee0\n\n已生成\n\n当前阶段\n已生成整卷\n已结束\n\n已完成 47 / 47（100%） · 审核评估 48 次 · 已完成重试 1 次\n\n蓝图\nv2 · 47 题 / 150 分 / 180 分钟\n实时原创模式\n模型账本\n模型调用 118 次（完成 118 / 失败 0 次） · token 14160 + 708"
+    },
+    {
+      "id": "overflow:1280-04-ai-live-succeeded-detail.png",
+      "name": "无横向溢出 1280-04-ai-live-succeeded-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "console:no-errors",
+      "name": "页面无未预期的 console error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "pageerror:none",
+      "name": "页面无 pageerror",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "summary": {
+    "total": 61,
+    "passed": 61,
+    "failed": 0
+  },
+  "consoleErrors": [],
+  "environmentNoise": [],
+  "consoleWarnings": [],
+  "expectedConsoleErrors": [
+    {
+      "at": "2026-12-13T17:36:45+0800",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:4205/api/learning/space/catalog/exams/ai/requests/ai-exam-request-7bf53c546f792098511d2468f1703c05c005abce",
+      "kind": "expected-request-detail-404"
+    }
+  ],
+  "pageErrors": [],
+  "horizontalOverflow": {
+    "1440-01-ai-live-idle.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1280-01-ai-live-idle.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    },
+    "1440-02-standard-exam-ready.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-03-ai-live-creating.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-04-ai-live-running.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-05-ai-live-succeeded.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-05b-ai-live-succeeded-detail.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-06-ai-exam-ready.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-07-ai-exam-sitting.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-08-ai-exam-report.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-09-ai-live-submitted-link.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1280-02-ai-live-running.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    },
+    "1440-10-ai-live-cancelled.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-10b-ai-live-cancelled-detail.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-11-ai-live-failed.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-11b-ai-live-failed-detail.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-12-ai-request-expired.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1280-03-ai-live-final-list.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    },
+    "1280-04-ai-live-succeeded-detail.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    }
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/1440-01-ai-live-idle.png",
+      "viewport": "1440x900",
+      "note": "实时 AI 原创卷区域初始态（空请求）"
+    },
+    {
+      "file": "screenshots/1280-01-ai-live-idle.png",
+      "viewport": "1280x800",
+      "note": "实时 AI 原创卷区域初始态（1280 宽）"
+    },
+    {
+      "file": "screenshots/1440-02-standard-exam-ready.png",
+      "viewport": "1440x900",
+      "note": "既有标准模拟卷真实组卷（未回退）"
+    },
+    {
+      "file": "screenshots/1440-03-ai-live-creating.png",
+      "viewport": "1440x900",
+      "note": "创建请求提交中（幂等 operationId）"
+    },
+    {
+      "file": "screenshots/1440-04-ai-live-running.png",
+      "viewport": "1440x900",
+      "note": "实时命题 running：真实阶段/完成数/重试/进度条"
+    },
+    {
+      "file": "screenshots/1440-05-ai-live-succeeded.png",
+      "viewport": "1440x900",
+      "note": "实时命题完成：进入考试链接 + 真实 paperId"
+    },
+    {
+      "file": "screenshots/1440-05b-ai-live-succeeded-detail.png",
+      "viewport": "1440x900",
+      "note": "完成详情：真实阶段/47 题完成/重试 1 次/模型账本"
+    },
+    {
+      "file": "screenshots/1440-06-ai-exam-ready.png",
+      "viewport": "1440x900",
+      "note": "实时 AI 原创卷考前确认（真实 47 题）"
+    },
+    {
+      "file": "screenshots/1440-07-ai-exam-sitting.png",
+      "viewport": "1440x900",
+      "note": "实时 AI 原创卷考试中：无 AI 解题入口"
+    },
+    {
+      "file": "screenshots/1440-08-ai-exam-report.png",
+      "viewport": "1440x900",
+      "note": "实时 AI 原创卷真实报告（未虚构综合题得分）"
+    },
+    {
+      "file": "screenshots/1440-09-ai-live-submitted-link.png",
+      "viewport": "1440x900",
+      "note": "已交卷后请求行进入报告（状态正确）"
+    },
+    {
+      "file": "screenshots/1280-02-ai-live-running.png",
+      "viewport": "1280x800",
+      "note": "实时命题生成中（1280 宽）"
+    },
+    {
+      "file": "screenshots/1440-10-ai-live-cancelled.png",
+      "viewport": "1440x900",
+      "note": "实时命题已取消（真实 POST cancel）"
+    },
+    {
+      "file": "screenshots/1440-10b-ai-live-cancelled-detail.png",
+      "viewport": "1440x900",
+      "note": "取消详情：服务端状态 cancelled / 未发布试卷"
+    },
+    {
+      "file": "screenshots/1440-11-ai-live-failed.png",
+      "viewport": "1440x900",
+      "note": "实时命题失败：真实失败原因/重试/未发布整卷"
+    },
+    {
+      "file": "screenshots/1440-11b-ai-live-failed-detail.png",
+      "viewport": "1440x900",
+      "note": "失败详情：审核重试耗尽原因/涉及槽位/重试 2 次"
+    },
+    {
+      "file": "screenshots/1440-12-ai-request-expired.png",
+      "viewport": "1440x900",
+      "note": "请求不存在/已过期：真实 404 错误态"
+    },
+    {
+      "file": "screenshots/1280-03-ai-live-final-list.png",
+      "viewport": "1280x800",
+      "note": "实时命题列表终态（成功/取消/失败，1280 宽）"
+    },
+    {
+      "file": "screenshots/1280-04-ai-live-succeeded-detail.png",
+      "viewport": "1280x800",
+      "note": "成功请求详情（1280 宽，已交卷显示报告入口）"
+    }
+  ],
+  "polling": {
+    "success": {
+      "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+      "snapshots": [
+        {
+          "at": 1797154577.829,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 7,
+          "total": 47,
+          "percent": 15,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154579.846,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 11,
+          "total": 47,
+          "percent": 23,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154581.863,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 17,
+          "total": 47,
+          "percent": 36,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154583.88,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 23,
+          "total": 47,
+          "percent": 49,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154585.894,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 27,
+          "total": 47,
+          "percent": 57,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154587.913,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 33,
+          "total": 47,
+          "percent": 70,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154589.93,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "generating",
+          "stageLabel": "正在生成题目",
+          "approved": 39,
+          "total": 47,
+          "percent": 83,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154591.959,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "running",
+          "stage": "auditing",
+          "stageLabel": "正在独立审核",
+          "approved": 45,
+          "total": 47,
+          "percent": 96,
+          "httpStatus": 200
+        },
+        {
+          "at": 1797154593.977,
+          "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+          "status": "succeeded",
+          "stage": "succeeded",
+          "stageLabel": "已生成整卷",
+          "approved": 47,
+          "total": 47,
+          "percent": 100,
+          "httpStatus": 200
+        }
+      ],
+      "intervalsMs": [
+        2017,
+        2017,
+        2017,
+        2014,
+        2019,
+        2017,
+        2029,
+        2018
+      ],
+      "stages": [
+        "auditing",
+        "generating",
+        "succeeded"
+      ]
+    }
+  },
+  "requests": {
+    "success": {
+      "requestId": "ai-exam-request-c339c4c2ede2fbc66c718e2e53817bb6a6aedfa1",
+      "operationId": "e4ai-mxlnfkto-g6rjgx5g",
+      "status": "succeeded",
+      "stage": "succeeded",
+      "stageLabel": "已生成整卷",
+      "jobId": "b11c453d-8853-4503-8506-90b35f1ecee0",
+      "paperId": "paper-ai-realtime-c71f31c47d5b6116e4fe0c3ec3fb578ead2b",
+      "createdAt": "2026-12-13T09:36:14.898Z",
+      "updatedAt": "2026-12-13T09:36:32.724Z",
+      "finishedAt": "2026-12-13T09:36:32.724Z",
+      "blueprint": {
+        "id": "blueprint-408-standard-v2",
+        "version": 2,
+        "questionCount": 47,
+        "totalScore": 150,
+        "durationMinutes": 180,
+        "realtime": true,
+        "generationMode": "realtime-ai-original"
+      },
+      "progress": {
+        "approved": 47,
+        "total": 47,
+        "audited": 47,
+        "evaluations": 48,
+        "percent": 100
+      },
+      "error": null,
+      "usage": {
+        "modelCalls": 118,
+        "completedCalls": 118,
+        "failedCalls": 0,
+        "promptTokens": 14160,
+        "completionTokens": 7080,
+        "totalTokens": 21240,
+        "amount": null,
+        "amountStatus": "unknown",
+        "completedQuestions": 47,
+        "purposeCounts": {
+          "generate": 24,
+          "independent-solve": 47,
+          "semantic-review": 47
+        }
+      }
+    },
+    "cancelled": {
+      "requestId": "ai-exam-request-42d535da98017fb0b2f9a0b5e41393285c74086c",
+      "operationId": "e4ai-mxlng1aq-sz06j5r9",
+      "status": "cancelled",
+      "stage": "cancelled",
+      "stageLabel": "已取消",
+      "jobId": "048a9005-7e3c-44c4-8c62-a4b8113c1ab3",
+      "paperId": null,
+      "createdAt": "2026-12-13T09:36:36.248Z",
+      "updatedAt": "2026-12-13T09:36:41.089Z",
+      "finishedAt": "2026-12-13T09:36:41.089Z",
+      "blueprint": {
+        "id": "blueprint-408-standard-v2",
+        "version": 2,
+        "questionCount": 47,
+        "totalScore": 150,
+        "durationMinutes": 180,
+        "realtime": true,
+        "generationMode": "realtime-ai-original"
+      },
+      "progress": {
+        "approved": 4,
+        "total": 47,
+        "audited": 4,
+        "evaluations": 4,
+        "percent": 9
+      },
+      "error": null,
+      "usage": {
+        "modelCalls": 12,
+        "completedCalls": 11,
+        "failedCalls": 1,
+        "promptTokens": 1320,
+        "completionTokens": 660,
+        "totalTokens": 1980,
+        "amount": null,
+        "amountStatus": "unknown",
+        "completedQuestions": 4,
+        "purposeCounts": {
+          "generate": 3,
+          "independent-solve": 5,
+          "semantic-review": 4
+        }
+      }
+    },
+    "failed": {
+      "requestId": "ai-exam-request-7bf53c546f792098511d2468f1703c05c005abce",
+      "operationId": "e4ai-mxlng6fx-7lhig2xu",
+      "status": "failed",
+      "stage": "failed",
+      "stageLabel": "生成失败",
+      "jobId": "063b1e6f-b880-43b4-b3de-434d96b93c22",
+      "paperId": null,
+      "createdAt": "2026-12-13T09:36:42.915Z",
+      "updatedAt": "2026-12-13T09:36:43.425Z",
+      "finishedAt": "2026-12-13T09:36:43.425Z",
+      "blueprint": {
+        "id": "blueprint-408-standard-v2",
+        "version": 2,
+        "questionCount": 47,
+        "totalScore": 150,
+        "durationMinutes": 180,
+        "realtime": true,
+        "generationMode": "realtime-ai-original"
+      },
+      "progress": {
+        "approved": 3,
+        "total": 47,
+        "audited": 4,
+        "evaluations": 6,
+        "percent": 6
+      },
+      "error": {
+        "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+        "reason": "槽位 2 连续 3 轮审核未通过（2:invalid-single-answer），整卷不发布",
+        "positions": [
+          2
+        ],
+        "at": "2026-12-13T09:36:43.425Z",
+        "auditVersion": "qa-v2.0"
+      },
+      "usage": {
+        "modelCalls": 9,
+        "completedCalls": 9,
+        "failedCalls": 0,
+        "promptTokens": 1080,
+        "completionTokens": 540,
+        "totalTokens": 1620,
+        "amount": null,
+        "amountStatus": "unknown",
+        "completedQuestions": 3,
+        "purposeCounts": {
+          "generate": 3,
+          "independent-solve": 3,
+          "semantic-review": 3
+        }
+      }
+    }
+  },
+  "notes": [
+    "所有模型调用由本地无付费 FakeProvider 应答（model=fake-r5-ui-model），不触发真实付费 API。",
+    "数据目录为 .tmp/r5-ui/db（从 .tmp/delivery/db 拷贝），未写入交付库或 .xueya-data。",
+    "“请求不存在或已过期”截图使用 Playwright 路由返回真实 404 错误码 AI_EXAM_REQUEST_NOT_FOUND，验证前端错误态，不伪造成功。"
+  ]
+}

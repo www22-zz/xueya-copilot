@@ -1,0 +1,620 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:58:05+0800",
+  "total": 12,
+  "approved": 12,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "db-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "e16b572eb27518625798a988bf45b263622d748ecb682145e680b8ddd79ef578",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n01-q1",
+          "derivation": "检查点时刻脏页表为空，说明检查点前已提交事务的修改都已落盘，无需 Redo；活动事务表含 T7、T8，说明二者在检查点时刻尚未提交。检查点后 T7 有修改记录并随后 COMMIT，T8 有修改记录但未提交即崩溃。恢复时：T7 已提交，但其修改可能仍在内存缓冲区未落盘，因此需要 Redo；T8 未提交，需要 Undo。标准恢复算法先进行 Redo（重做已提交事务），再进行 Undo（撤销未提交事务），顺序不可颠倒，否则可能撤销后又重做或破坏一致性。选项 A 错在认为 T7 无需 Redo；选项 B 正确；选项 C 错在 T7 已提交不应 Undo，且 Undo 顺序不是按活动事务表；选项 D 错在 T8 未提交不应 Redo，且 T7 已提交不应撤销。",
+          "optionChecks": [
+            "A: 错误。T7 虽已提交，但检查点后其修改可能尚未写回磁盘，仍需 Redo；且 T8 需 Undo。",
+            "B: 正确。T7 已提交需 Redo，T8 未提交需 Undo，恢复过程应先 Redo 后 Undo。",
+            "C: 错误。T7 已提交，不应 Undo；Undo 只针对未提交事务 T8。",
+            "D: 错误。T8 未提交不应 Redo；T7 已提交不应 Undo。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "0cdc3a56c98e2e5e7cb93b88b65e8a6846fc30fe1ee953625a5a52160a74ed40",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n01-q2",
+          "derivation": "事务故障指某个事务因逻辑错误、非法输入、死锁被选中撤销等原因无法继续执行，只影响该事务，DBMS 可利用日志撤销该事务已做的修改，使数据库恢复到该事务开始前的状态。系统故障指断电、操作系统崩溃、DBMS 异常终止等导致内存中数据丢失但磁盘数据通常未损坏的故障，恢复时需借助日志进行 Redo/Undo。因此第一空为“事务”。",
+          "optionChecks": [],
+          "finalAnswer": "事务",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "3b90673040aaf1976636a2725d88a443ea42ab3658854e58ab9538c0ddc724c2",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n01-q3",
+          "derivation": "（1）运行中突然断电，内存中的缓冲池和日志缓冲区内容全部丢失，而磁盘上的数据库文件与已落盘日志保留，这属于系统故障（软故障/崩溃故障），不是事务故障，也不是介质故障。事务故障是单个事务因逻辑错误、死锁被选中撤销等导致事务不能继续执行，恢复手段是UNDO该事务；介质故障是磁盘损坏等导致数据库或日志的物理存储部分丢失，恢复手段需要装入后备副本并利用日志重做已提交事务，必要时还需修复介质。系统故障的恢复手段是重启后利用磁盘上已落盘的日志，对未提交事务做UNDO、对已提交但数据页未落盘的事务做REDO，不需要装入数据库后备副本。根本区别在于：事务故障只需撤销故障事务；介质故障需要介质/副本级恢复；系统故障主要依靠日志进行UNDO/REDO恢复内存中丢失的未落盘修改。\n（2）系统故障恢复必须保证事务的原子性（Atomicity）和持久性（Durability）。原子性依赖日志中的事务开始、更新（旧值/新值）和事务结束/提交记录，对未提交事务执行UNDO；持久性依赖已落盘的日志（尤其是提交记录及相应更新日志），对已提交事务执行REDO，使已提交修改不丢失。\n（3）若断电时事务已经提交，但其数据页尚未写回磁盘，恢复后该事务的修改必须存在。因为事务提交意味着持久性承诺；在WAL规则下，提交记录及对应更新日志已先于数据页落盘，恢复时可根据日志对该事务执行REDO，把其修改重新应用到数据页。",
+          "optionChecks": [],
+          "finalAnswer": "（1）系统故障（崩溃故障/软故障）。根本区别：系统故障利用已落盘日志对未提交事务UNDO、对已提交事务REDO，无需装入后备副本；事务故障只需撤销该事务；介质故障需装入后备副本并利用日志重做，必要时修复介质。（2）原子性和持久性；原子性依赖日志中的事务开始、更新和结束/提交记录进行UNDO，持久性依赖已落盘日志（提交记录及更新日志）进行REDO。（3）必须存在；因为事务已提交，应保证持久性，且WAL保证提交日志已落盘，恢复时通过REDO重新应用其修改。",
+          "parts": {
+            "p1": {
+              "steps": "识别故障范围：断电导致内存（缓冲池、日志缓冲区）丢失，磁盘数据库文件和已落盘日志仍在，属于系统故障。比较恢复手段：事务故障用UNDO撤销单个事务；介质故障需后备副本和日志重做，并修复介质；系统故障重启后利用日志UNDO未提交事务、REDO已提交事务。",
+              "answer": "系统故障（崩溃故障/软故障）。根本区别：系统故障利用已落盘日志对未提交事务UNDO、对已提交事务REDO，无需装入后备副本；事务故障只需撤销该事务；介质故障需装入后备副本并利用日志重做，必要时修复介质。"
+            },
+            "p2": {
+              "steps": "系统故障恢复要消除未提交事务的影响并保留已提交事务的影响，因此保证原子性和持久性。原子性通过日志中的事务开始、更新、结束/提交记录识别未提交事务并UNDO；持久性通过已落盘日志中的提交记录及更新记录进行REDO。",
+              "answer": "原子性和持久性；原子性依赖日志中的事务开始、更新和结束/提交记录进行UNDO，持久性依赖已落盘日志（提交记录及更新日志）进行REDO。"
+            },
+            "p3": {
+              "steps": "事务已提交，按持久性要求其修改不能丢失。WAL要求日志先于数据页落盘，因此提交记录及更新日志已在磁盘上；恢复时扫描日志发现该事务已提交而数据页可能未包含其修改，执行REDO即可恢复。",
+              "answer": "必须存在；因为事务已提交，应保证持久性，且WAL保证提交日志已落盘，恢复时通过REDO重新应用其修改。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d9d43c4a4385220fc3bb0ee5e7df261218f27818739b33bc43adaa47929e2675",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n02-q1",
+          "derivation": "WAL（Write-Ahead Logging）的核心规则是：在把某个数据页的修改写回磁盘之前，必须先将其对应的日志记录写入稳定存储（落盘）。这样崩溃恢复时，日志中一定存在该修改的UNDO/REDO信息，不会出现数据页已改而日志缺失、无法恢复的情况。\n逐项检查：\nA：正确。日志记录先于对应数据页落盘，崩溃后才能依据日志重做或撤销该修改。\nB：错误。它把顺序说反了；若数据页先落盘而日志未落盘，崩溃后可能既无法重做也无法撤销。\nC：错误。WAL不仅要求提交时日志落盘，还要求数据页写回前相应日志已落盘；事务执行期间的日志不能任意丢弃，否则无法UNDO未提交事务或REDO已提交事务。\nD：错误。WAL并不要求每次修改数据页时立刻刷日志，日志记录可以先放在日志缓冲区；只要求在对应数据页写回磁盘之前，相关日志已经落盘。",
+          "optionChecks": [
+            "A: 正确，符合WAL先写日志后写数据页的规则。",
+            "B: 错误，顺序颠倒，数据页不应先于日志落盘。",
+            "C: 错误，WAL不只在提交时要求日志落盘，执行期间日志也不能任意丢弃。",
+            "D: 错误，WAL允许日志先缓存在日志缓冲区，只要求数据页写回前日志已落盘。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "cf076d86ecd3b883bce4de2a542a36ad051c57e509c810cc6a84e4591d541ff0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n02-q2",
+          "derivation": "WAL 要求日志先于数据页落盘。Steal 允许未提交事务的脏页提前写回，因此崩溃后磁盘上可能含有未提交事务的修改，必须用日志执行 UNDO（撤销）；No-Force 允许已提交事务的修改在崩溃时尚未写回数据页，因此必须用日志执行 REDO（重做）。题目已说明“必须同时执行重做和____”，故空缺为“撤销/UNDO”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "撤销",
+            "UNDO",
+            "undo",
+            "回滚"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "4f596854287e6defc229a82664d8c1f7f88bdfd78108ad8b678360cc9af0b9d3",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n02-q3",
+          "derivation": "逐项判断：A：Steal 允许未提交事务的脏页写回磁盘，崩溃恢复时磁盘可能含未提交修改，必须用日志撤销，正确。B：No-Steal 下未提交事务的修改不写回磁盘，因此恢复时无需撤销未提交事务对数据页的修改（仍可能需要撤销日志/其他结构，但就数据页修改而言正确），正确。C：Force 要求提交前把该事务修改的数据页写回磁盘，因此已提交事务的数据页修改已在磁盘上，恢复时无需重做该事务的数据页修改，正确。D：No-Force 是提交时不强制刷数据页，而不是“要求提交时把所有数据页强制刷盘”；且 No-Force 下已提交事务的修改可能未落盘，恢复时通常需要重做，故错误。正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。Steal 使未提交修改可能落盘，恢复需撤销。",
+            "B: 正确。No-Steal 下未提交修改不落盘，恢复无需撤销其数据页修改。",
+            "C: 正确。Force 使已提交修改在提交前落盘，恢复无需重做该事务的数据页修改。",
+            "D: 错误。No-Force 不要求提交时强制刷所有数据页，且可能需要重做。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "41b83c0e0b3284858817714ceaf110e90aac7acb19a2016728bdafbe45c60802",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n03-q1",
+          "derivation": "检查点恢复的基本规则：检查点前已提交且其数据页已写回磁盘的事务无需处理；检查点前已提交但数据页未写回的事务（检查点脏页表中记录）需要 Redo；检查点后提交的事务需要 Redo；崩溃时未提交的事务需要 Undo。逐项分析：T1 在检查点前提交且数据页已写回磁盘，无需 Redo/Undo；T2 在检查点前提交但数据页未写回，需 Redo；T3 在检查点后提交，需 Redo；T4 在检查点后开始且未提交，需 Undo。因此 Redo 集合为 {T2,T3}，Undo 集合为 {T4}。",
+          "optionChecks": [
+            "A: Redo 集合包含 T2、T3；Undo 集合包含 T4，正确",
+            "B: Redo 只含 T2 且 Undo 含 T3、T4，错误，T3 已提交应 Redo 而非 Undo",
+            "C: Redo 含 T1、T2、T3，错误，T1 数据页已写回无需 Redo",
+            "D: Redo 只含 T3 且 Undo 含 T2、T4，错误，T2 已提交应 Redo，T2 不应 Undo"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "34077f8f95ef19ceebe399f65f14d3b64ca10d1b62cd5f02fa9eeec3f4956185",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n03-q2",
+          "derivation": "题目描述“检查点时刻把所有脏页强制写回磁盘、并暂停事务执行”的检查点，是严格检查点（sharp checkpoint / 一致性检查点）。与之相对，只记录活动事务表和脏页表、允许事务继续执行的是模糊检查点。",
+          "optionChecks": [],
+          "finalAnswer": "严格",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "40396860bb039917ed18500ebf3c57efaebd919aaaf76aca07e8d8a14dcf99ea",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n04-q2",
+          "derivation": "ARIES 的 Undo 阶段对未提交事务做逻辑撤销。为保证撤销动作本身在再次崩溃后可重做、且不会重复撤销，每撤销一条更新，先写一条补偿日志记录（Compensation Log Record, CLR）。CLR 中记录该撤销动作以及 undo-next LSN，指向该事务下一条待撤销日志记录，从而在恢复重启时从 CLR 的 undo-next 继续，避免重复撤销。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "CLR",
+            "补偿日志记录",
+            "Compensation Log Record"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "fe13288becab901d48eabceba68315c561e5a91687c953f04f25d7824f73caf8",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n04-q3",
+          "derivation": "逐项判断：A 正确，ARIES 三阶段为 Analysis、Redo、Undo，先 Redo 再 Undo；Redo 是重复历史（repeating history），会重放包括未提交事务在内的所有已写日志更新，使数据库回到崩溃前状态，再由 Undo 回滚未提交事务。B 正确，每个数据页维护 PageLSN；Redo 某日志记录时，若其 LSN ≤ 页的 PageLSN，说明该更新已反映在页上，跳过即可，从而保证重做幂等。C 正确，Undo 从各未提交事务最后一条日志开始按 LSN 逆序回滚；每撤销一步写 CLR，CLR 的 undo-next 指向该事务下一条待撤销记录，崩溃后据此继续，避免重复撤销。D 错误，ARIES 规定先 Redo 后 Undo，而不是 Undo 必须在 Redo 之前；先 Redo 正是为了恢复崩溃前状态并保证已提交事务的更新不丢失，未提交数据随后由 Undo 清除。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。ARIES 先 Redo 后 Undo，Redo 重放包括未提交事务在内的历史，使数据库恢复到崩溃前状态。",
+            "B: 正确。利用 PageLSN 判断 LSN ≤ PageLSN 时跳过重做，保证 Redo 幂等。",
+            "C: 正确。未提交事务按 LSN 逆序撤销，并借助 CLR 的 undo-next 指针推进，避免重复撤销。",
+            "D: 错误。ARIES 要求先 Redo 后 Undo，并非 Undo 必须在 Redo 之前完成。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "c07d7d8357da2360effa7a256e0348ba1e799d89dd67826fac382f127abb35fc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n03-q3",
+          "derivation": "检查点是在日志中周期性地记录系统当前恢复相关状态（如活动事务表、脏页表等）的机制，使恢复不必从日志起点开始扫描和重做。\n（1）没有检查点时，恢复通常需要从日志开头分析并重做大量历史操作；引入检查点后，可以从最近的检查点附近开始分析，只处理检查点之后可能未完成或未落盘的事务与页面，从而减少需要扫描的日志量、需要重做的页数和需要撤销的事务范围，缩短恢复时间。\n（2）模糊检查点允许在产生检查点记录时仍有未完成事务和尚未写回磁盘的脏页，检查点记录中的脏页表记录了检查点时刻仍为脏的页及其最早相关 LSN（或恢复所需的重做起点信息）。恢复时不能简单从检查点时刻开始重做全部日志，因为某些脏页的修改可能早于检查点时刻，其最早未落盘修改的 LSN 可能小于检查点 LSN；若从检查点时刻开始重做，会漏掉这些更早的修改。因此应从脏页表给出的各脏页最早重做 LSN 出发确定重做起点，保证所有未落盘修改都被重做。\n（3）若在产生检查点的过程中系统崩溃，要保证恢复正确，检查点记录及其包含的恢复信息必须满足原子性/一致性：要么检查点记录完整写入日志并可作为有效检查点使用，要么不完整写入且恢复时能识别并忽略它；同时日志必须先于数据页写入（WAL），且检查点记录中记录的脏页表、活动事务表等信息必须与日志中已持久化的内容一致。这样恢复才能依据完整有效的检查点或回退到前一个有效检查点正确进行。",
+          "optionChecks": [],
+          "finalAnswer": "检查点用于周期性地记录恢复所需状态，使恢复从最近有效检查点开始，减少日志扫描、重做和撤销范围。\n（1）因为恢复不必从日志起点处理全部历史，只需处理检查点之后可能未完成或未落盘的事务与页面，所以缩短恢复时间。\n（2）模糊检查点允许检查点时刻仍有脏页，其最早未落盘修改的 LSN 可能早于检查点 LSN；若简单从检查点时刻重做会漏掉这些更早修改，故须依据检查点记录中的脏页表确定各脏页的重做起点。\n（3）检查点记录必须原子写入并可识别完整性：完整则作为有效检查点使用，不完整则忽略并回退到前一有效检查点；同时遵守 WAL，保证检查点记录中的脏页表、活动事务表与已持久化日志一致。",
+          "parts": {
+            "p1": {
+              "steps": "比较无检查点与有检查点时的恢复范围：无检查点需从日志起点分析并重做大量历史；有检查点可从最近检查点附近开始，只处理之后可能未完成或未落盘的事务和页面。",
+              "answer": "检查点记录恢复所需状态，使恢复从最近有效检查点开始，减少日志扫描量、重做页数和撤销范围，从而缩短恢复时间。"
+            },
+            "p2": {
+              "steps": "模糊检查点不要求检查点时刻所有脏页已落盘；某脏页的最早未落盘修改 LSN 可能小于检查点 LSN。若从检查点时刻开始重做，会漏掉检查点之前发生但尚未落盘的修改。检查点记录中的脏页表保存了这些脏页及其最早重做 LSN，因此应据此确定重做起点。",
+              "answer": "因为模糊检查点时刻仍可能有脏页，其最早未落盘修改可能早于检查点时刻；简单从检查点时刻重做会漏掉更早修改，必须依据脏页表确定各脏页的最早重做 LSN 作为重做起点。"
+            },
+            "p3": {
+              "steps": "检查点产生过程中崩溃时，检查点记录可能只写了一半。恢复必须能判断其完整性：完整有效的检查点记录才可使用；不完整记录应被识别并忽略，回退到前一个有效检查点。同时必须遵守 WAL，确保日志先于数据页持久化，且检查点记录中的脏页表、活动事务表与已持久化日志一致。",
+              "answer": "检查点记录必须原子写入且可判定完整性：完整则作为有效检查点使用，不完整则忽略并回退到前一有效检查点；同时遵守 WAL，保证检查点记录中的恢复信息与已持久化日志一致。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "ac15920e182f2d97af7f17b95f2752f1da3f9e2f74181b0ac83a5c2e1bfd8271",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c08-n04-q1",
+          "derivation": "ARIES 恢复算法按分析（Analysis）、重做（Redo）、撤销（Undo）三个阶段执行。分析阶段从最后一个检查点开始扫描日志，重建事务表（区分已提交、未提交/活动事务）和脏页表，确定重做起点；重做阶段从重做起点开始重放历史，使数据库恢复到崩溃前的状态（包括未提交事务的修改也先重做）；撤销阶段按 LSN 逆序撤销崩溃时仍未提交的事务。\n逐项检查：\nA：阶段顺序为分析→重做→撤销，且分析阶段重建活动事务表与脏页表，重做阶段重放历史，撤销阶段按 LSN 逆序撤销未提交事务，完全正确。\nB：顺序写成撤销→分析→重做，错误；ARIES 不会先撤销再分析和重做。\nC：顺序写成重做→分析→撤销，错误；必须先分析确定重做起点和活动事务。\nD：顺序写成分析→撤销→重做，错误；应先重做历史再撤销未提交事务。\n因此正确选项为 A（下标 0）。",
+          "optionChecks": [
+            "A: 正确。ARIES 顺序为分析→重做→撤销；分析重建活动事务表与脏页表，重做重放历史，撤销按 LSN 逆序撤销未提交事务。",
+            "B: 错误。阶段顺序不是撤销→分析→重做。",
+            "C: 错误。阶段顺序不是重做→分析→撤销。",
+            "D: 错误。阶段顺序不是分析→撤销→重做。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

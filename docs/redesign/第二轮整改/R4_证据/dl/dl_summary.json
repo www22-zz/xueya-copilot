@@ -1,0 +1,18 @@
+{
+  "course": "course-deep-learning",
+  "chapters": 10,
+  "leafNodes": 49,
+  "questionsTotal": 147,
+  "byType": {
+    "single": 49,
+    "fill": 49,
+    "multiple": 16,
+    "short": 33
+  },
+  "auditApproved": 147,
+  "auditTotal": 147,
+  "tokenTotal": 203944,
+  "tokenCalls": 176,
+  "leafCoverageMin": 3,
+  "leafCoverageUnder3": {}
+}

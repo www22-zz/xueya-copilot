@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:15+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "ea39a5f8f60a5be755bad90ad531039259d09cc67bb4bc454c51a15b3b301670",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n01-q1",
+          "derivation": "思维链提示通过显式生成中间推理步骤，提升模型处理需要分解、组合约束与多步计算任务的能力。逐项分析：A 查询固定常量值只需直接检索或记忆，无需推理链；B 需要组合多个约束并进行多步计算，正符合思维链擅长的分解与逐步推导；C 单复数转换是简单词形变换，通常无需多步推理；D 返回已知固定字符串是直接输出，无推理收益。因此最可能带来收益的是 B。",
+          "optionChecks": [
+            "A: 固定常量值查询无需多步推理，思维链收益很小。",
+            "B: 需要组合多个约束并进行多步计算，思维链可显式分解步骤，收益最大。",
+            "C: 单数改复数是简单词形变换，通常不需要思维链。",
+            "D: 返回已知固定字符串是直接输出，思维链无实质收益。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "0ca811abb6dc00b1b1ae19a4199b848d7b32628195b48b09c1e9d27e5601776e",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n06-q2",
+          "derivation": "工具的作用域参数（如 user_id）决定操作作用于哪个用户/会话，属于安全边界参数。若由模型填写，模型可能受到提示注入、外部文档或工具返回内容的影响，把作用域改成攻击者指定的值，导致越权访问或数据泄露。由宿主在调用工具前注入当前会话已认证的 user_id，可保证作用域与当前会话绑定，模型无法篡改。选项A、D以“模型不会/无法生成数字或字符串”为由，明显不成立；选项C说显著减少 token 数量，并非核心原因，且通常只减少少量参数输出，不能作为安全设计理由。",
+          "optionChecks": [
+            "A: 不成立，模型可以输出数字，且这不是作用域注入的原因",
+            "B: 成立，准确说明防止模型被诱导填错作用域并保证会话绑定",
+            "C: 不成立，减少 token 不是主要目的，也不是显著收益",
+            "D: 不成立，模型可以生成字符串"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "defbb2065b7c9fadbfac1dc5823e8e0fb5739787ede57ccd0059c405ad681979",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“人工____关口”可填“确认”或“审批”，二者语义相近；若要求唯一术语，需依据教材原文确定。",
+        "result": {
+          "id": "ag-c03-n06-q3",
+          "derivation": "对删除、支付等不可逆或高风险动作，仅靠最小权限不足以防止误操作或被诱导执行，还需要在真正执行前设置人工确认/审批关口，由人核对动作对象、金额、范围等关键信息。因此填入“确认”或“审批”均可表达该安全控制。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "确认",
+            "审批",
+            "人工确认"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "“人工____关口”可填“确认”或“审批”，二者语义相近；若要求唯一术语，需依据教材原文确定。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“人工____关口”可填“确认”或“审批”，二者语义相近；若要求唯一术语，需依据教材原文确定。"
+      ]
+    }
+  ]
+}

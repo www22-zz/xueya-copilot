@@ -66,7 +66,8 @@ def solve_batch(batch):
                                            '若题目条件不足、存在多解或无正确选项，在 ambiguities 中明确说明。只输出 JSON。')},
             {'role': 'user', 'content': ('请独立解答以下题目，不要只给选项下标：'
                                          '单选题给推导、每个选项成立性、最终选项下标；'
-                                         '多选题给逐项判断与升序下标数组；填空题给可接受答案；'
+                                         '多选题给逐项判断与升序下标数组；填空题必须把答案文本直接写入 finalAnswer'
+                                         '（字符串；多个可接受表述用数组），不要填选项下标；'
                                          '综合题逐小问给步骤和结论。输出格式：'
                                          '{"answers":[{"id":"...","derivation":"...",'
                                          '"optionChecks":["A: ..."],"finalAnswer":0,'
@@ -85,7 +86,11 @@ def review_batch(batch, solved):
         return [
             {'role': 'system', 'content': ('你是独立审校人。对照题目、全部选项、标准答案、解析和独立解题结果，'
                                            '实质核对推导与数值，不能只看选项下标。检查解析是否与答案一致、'
-                                           '是否有未落实的修题提示、干扰项是否合理、知识点是否匹配。只输出 JSON。')},
+                                           '是否有未落实的修题提示、干扰项是否合理、知识点是否匹配。'
+                                           '若 independent 带有 programVerified=true，表示该题的可计算部分已由可信'
+                                           '参数化求解器独立计算（programVerification.computed 为数值基准）；'
+                                           '此时不要自行重算或质疑程序算术，重点核对标准答案、解析、参考文本'
+                                           '是否与程序结果一致，并判断教学可发布性。只输出 JSON。')},
             {'role': 'user', 'content': ('请逐题判断：independent 与标准答案是否实质一致；解析是否一致；'
                                          '教学上是否可发布。输出 {"reviews":[{"id":"...",'
                                          '"semantic":"consistent|inconsistent|uncertain",'
@@ -128,6 +133,28 @@ def pre_rejected(q):
                               (['deterministic:' + str(deterministic.get('reason'))] if deterministic.get('status') == 'fail' else [])}
 
 
+def program_verification(question):
+    """Return program-verified independent evidence for calculable questions.
+
+    For questions carrying a parameterised verification block the audited values
+    are computed by trusted code in backend/xueya/exam_verifiers.py.  That program
+    result is the independent solve: language models repeatedly mis-executed such
+    calculations (hash probes, FIFO simulation, banker matrices), so the second
+    model is only asked to review textual consistency and teaching quality.
+    """
+    deterministic = deterministic_check(question)
+    if deterministic.get('status') != 'pass':
+        return None
+    if not isinstance(question.get('verification'), dict) or not question['verification'].get('checks'):
+        return None
+    checks = deterministic.get('checks') or []
+    if not checks:
+        return None
+    return {'programVerified': True,
+            'note': '由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准',
+            'checks': checks}
+
+
 def process_batch(batch):
     rejected = []
     eligible = []
@@ -139,8 +166,18 @@ def process_batch(batch):
             eligible.append(q)
     if not eligible:
         return rejected
-    solved_record = solve_batch(eligible)
-    solved = {item.get('id'): item for item in solved_record.get('answers') or [] if isinstance(item, dict)}
+    solved = {}
+    llm_batch = []
+    for q in eligible:
+        program = program_verification(q)
+        if program:
+            solved[q.get('id')] = program
+        else:
+            llm_batch.append(q)
+    if llm_batch:
+        solved_record = solve_batch(llm_batch)
+        solved.update({item.get('id'): item for item in solved_record.get('answers') or []
+                       if isinstance(item, dict)})
     review_record = review_batch(eligible, solved)
     reviews = {item.get('id'): item for item in review_record.get('reviews') or [] if isinstance(item, dict)}
     output = list(rejected)
@@ -151,6 +188,8 @@ def process_batch(batch):
         independent_status = 'ok'; independent_reason = ''
         if not isinstance(independent, dict):
             independent_status, independent_reason = 'missing', 'independent solve missing'
+        elif independent.get('programVerified'):
+            independent_status, independent_reason = 'ok', ''
         elif independent.get('unique') is False or (independent.get('ambiguities') or []):
             independent_status, independent_reason = 'ambiguous', '; '.join(str(x) for x in (independent.get('ambiguities') or []))[:300]
         elif not independent_answer_matches(q, independent):
@@ -174,7 +213,7 @@ def process_batch(batch):
     return output
 
 
-def run(items, *, batch_size=4, limit=0, ids=None, workers=1):
+def run(items, *, batch_size=4, limit=0, ids=None, workers=1, out=None):
     OUT.mkdir(parents=True, exist_ok=True)
     selected = items
     if ids:
@@ -205,9 +244,14 @@ def run(items, *, batch_size=4, limit=0, ids=None, workers=1):
               'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
               'total': len(results), 'approved': sum(1 for r in results if r['verdict'] == 'approved'),
               'rejected': sum(1 for r in results if r['verdict'] != 'approved'), 'questions': results}
-    target = OUT / ('audit-v2-' + time.strftime('%Y%m%d-%H%M%S') + '.json')
-    # Stable latest path for consumers.
-    (OUT / 'audit-v2-latest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    if out:
+        # Parallel content agents must not race on the shared latest report.
+        target = Path(out)
+        target.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        target = OUT / ('audit-v2-' + time.strftime('%Y%m%d-%H%M%S') + '.json')
+        # Stable latest path for the single-audit workflow.
+        (OUT / 'audit-v2-latest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({'report': str(target), 'total': report['total'], 'approved': report['approved'],
                       'rejected': report['rejected']}, ensure_ascii=False))
@@ -225,6 +269,7 @@ def main(argv=None):
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--ids', default='')
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--out', default='', help='explicit report path; skips the shared audit-v2-latest.json write')
     options = parser.parse_args(argv)
     if options.source == 'custom':
         payload = json.loads(Path(options.file).read_text(encoding='utf-8'))
@@ -247,7 +292,7 @@ def main(argv=None):
             items.extend(json.loads(path.read_text(encoding='utf-8')).get('questions') or [])
     run(items, batch_size=options.batch_size, limit=options.limit,
         ids=[x.strip() for x in options.ids.split(',') if x.strip()],
-        workers=options.workers)
+        workers=options.workers, out=options.out or None)
     return 0
 
 

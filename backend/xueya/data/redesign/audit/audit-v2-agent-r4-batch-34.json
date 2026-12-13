@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:16+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "e010711f69219d413c2635bef93ea0f27fb7061075dd1fcc2667f02746de4bbd",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n01-q2",
+          "derivation": "依据 MCP 2025-06-18 规范的能力分类：tools 表示可由模型调用以执行动作或产生副作用的能力；resources 表示可被读取、作为上下文数据提供的内容；prompts 表示可复用的提示模板。三者定位不同，并非都会改变外部状态，也不是必须一律禁用。因此 A、B、C 正确，D 错误。",
+          "optionChecks": [
+            "A: 正确。工具（tools）是可被模型调用执行的动作。",
+            "B: 正确。资源（resources）是可读取的上下文数据。",
+            "C: 正确。提示（prompts）是可复用的提示模板。",
+            "D: 错误。三类能力并非都会改变外部状态，且规范不要求一律禁用。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "78159ffa398cc744bb39933b721430196bafa28281b5d073de3f65c8be9f0cf0",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c06-n06-q3",
+          "derivation": "题干强调“任务路径可以提前枚举”且“失败代价较高”，说明需要确定性、可预先编排和验证的执行流程。固定工作流（workflow）把步骤预先定义好，执行路径可控、可测试、可审计，比让自主 Agent 在运行时探索更可靠，因此通常优先选择固定工作流而不是自主 Agent。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "工作流",
+            "workflow",
+            "固定工作流"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "881c14a747b3f21b261ef2a44ec7340b0a6fcb5d610fbe7b18de1586f2416cd7",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n01-q1",
+          "derivation": "MCP 2025-06-18 规范的三角色模型为 Host、Client、Server。Host 是宿主应用，负责创建并管理客户端，决定整体交互方式、权限与安全边界；Client 由 Host 创建，用于与某个 Server 建立连接并转发协议消息；Server 提供工具、资源、提示等能力；Tool 是 Server 暴露的能力，不是角色。因此创建并管理客户端、决定整体交互与权限的是 Host。",
+          "optionChecks": [
+            "A: Server（服务端）错误，Server 提供能力，不创建管理客户端，也不决定整体交互与权限。",
+            "B: Host（宿主应用）正确，Host 创建并管理客户端，决定整体交互与权限。",
+            "C: Client（客户端）错误，Client 由 Host 创建和管理，负责与 Server 的连接通信。",
+            "D: Tool（工具）错误，Tool 是 Server 暴露的能力，不是三角色模型中的角色。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

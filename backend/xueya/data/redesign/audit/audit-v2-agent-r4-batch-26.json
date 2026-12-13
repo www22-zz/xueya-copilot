@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:47+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c05-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "16adfdf5a6fb23f487aff67995d72b7db2a59f49698f64cca1775f8f056a4c4b",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n04-q2",
+          "derivation": "逐项分析上下文压缩的常见做法：A，滚动摘要（rolling summary）通常对较早的对话历史做增量摘要，保留近期原文，因此正确；B，关键信息抽取可从冗长工具输出中提取结构化字段（如状态、结果、错误码），显著缩短上下文，因此正确；C，压缩属于有损处理，保留原文引用/指针便于回溯核对，是合理且推荐的做法，因此正确；D，任务目标与约束是后续推理和执行的依据，压缩掉会导致目标漂移或违反约束，不应为省 token 而压缩，因此错误。",
+          "optionChecks": [
+            "A: 正确。滚动摘要正是用于压缩较早对话历史、保留近期细节的常用机制。",
+            "B: 正确。关键信息抽取可将长工具输出转为结构化字段，降低 token 占用。",
+            "C: 正确。压缩后保留原文引用便于需要时核对，避免有损压缩造成信息不可追溯。",
+            "D: 错误。任务目标与约束属于必须保留的关键信息，不应为节省 token 而压缩掉。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "227dd671c55c52754e063e6eaffe8b998ff225d06340b3391484fdc94c26bde4",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c05-n03-q3",
+          "derivation": "题干描述的是两阶段检索中的第二阶段：先由召回阶段取得较大的候选集，再用更强的模型（如 cross-encoder 或更精细的排序模型）对候选项重新打分并排序。该步骤在信息检索与 RAG 中通常称为“重排序”（reranking），对应英文术语 rerank/reranking。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "重排序",
+            "重排",
+            "reranking",
+            "rerank"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c05-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9ccea5256ab5484f6a5c0e60f6c1ff92404ad7a307b80eb536406c1676bb0d47",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n04-q1",
+          "derivation": "上下文压缩的目标是在不丢失完成任务所需关键信息的前提下，减少送入模型的上下文 token 数量，从而降低推理成本与响应延迟，并缓解上下文窗口限制。它并不用于让输出更长、不能完全替代长期记忆，也不改变模型参数规模。逐项检查：A 错误，压缩通常使输出更精炼而非更长；B 正确，准确概括了保留决策信息与降低 token/延迟的权衡；C 错误，压缩是上下文管理手段，不能替代长期记忆；D 错误，压缩不涉及模型参数规模。",
+          "optionChecks": [
+            "A: 错误，压缩不会让模型输出更长，反而倾向精简上下文",
+            "B: 正确，压缩的核心是在保留决策所需信息的前提下降低 token 消耗与延迟",
+            "C: 错误，上下文压缩不能完全替代长期记忆系统",
+            "D: 错误，压缩不增加模型参数规模"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

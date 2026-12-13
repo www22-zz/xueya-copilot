@@ -1,0 +1,2 @@
+{"at": "2026-12-13T17:20:57+0800", "elapsedSeconds": 0.0, "status": "queued", "stage": "queued", "approved": 0, "audited": 0, "paperId": null, "error": null}
+{"at": "2026-12-13T17:21:07+0800", "elapsedSeconds": 10.0, "status": "failed", "stage": "failed", "approved": 0, "audited": 0, "paperId": null, "error": "AI_UNAVAILABLE"}

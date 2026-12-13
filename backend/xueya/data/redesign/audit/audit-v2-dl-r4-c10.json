@@ -1,0 +1,775 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:59:12+0800",
+  "total": 15,
+  "approved": 11,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "dl-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "df4dfe5585e761e91e7447aa45a2f8f3fd0ba8395c5546aa6ab1819c2ff3ce1b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n01-q1",
+          "derivation": "DataLoader 的 shuffle=True 会在每个 epoch 打乱样本顺序。训练时打乱有助于破坏样本顺序带来的相关性、改善随机梯度下降效果；验证集和测试集需要可复现、稳定的评估结果，通常不应打乱（即使打乱一般也不影响聚合指标，但无必要且不利于逐样本对照）。因此通常只在训练集上使用。",
+          "optionChecks": [
+            "A: 训练集——正确，训练时打乱顺序是标准做法。",
+            "B: 验证集——错误，评估应保持稳定顺序，通常 shuffle=False。",
+            "C: 测试集——错误，测试评估同样应保持稳定顺序。",
+            "D: 所有数据集——错误，验证/测试集通常不打乱。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "03f7fed3116cc739432aebc5334652569fdfe7fb9fa83cc7481cfd860e00ee9b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n01-q2",
+          "derivation": "PyTorch 的 Dataset 是抽象接口：__len__ 返回数据集样本总数，__getitem__ 接收索引并返回对应的一条样本。题目已给出 __len__，空缺处应为 __getitem__。",
+          "optionChecks": [],
+          "finalAnswer": "__getitem__",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "e42e3d2e3bccd98fb163609c28af61e6b8e7fffc1fc7e6a5909b8df8a4f2956d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n01-q3",
+          "derivation": "（1）Dataset 负责“样本级”的数据表示与访问：定义数据来源、索引到单个样本（及其标签/变换）的映射，实现按索引取样本与数据集长度等；DataLoader 负责“批次级”的加载与调度：在 Dataset 之上进行采样/打乱、批划分、并行加载（多进程）、拼接为批次张量并迭代产出，是训练循环直接消费的迭代器。（2）批大小影响：较大的批通常提高硬件利用率和吞吐、使梯度估计更平滑稳定，但可能降低泛化、占用更多显存，且每 epoch 更新次数减少；较小的批提供更强随机性/正则效果、更新更频繁，但训练波动大、吞吐可能下降。打乱影响：训练集打乱可打破样本顺序相关性，避免模型学到顺序偏置，使小批量梯度成为更有代表性的无偏估计，通常有利于收敛与泛化；验证/测试集一般不打乱（或仅需保证可复现）。训练前应做的一项数据质量检查：例如检查缺失值/异常值/重复样本与标签一致性（任一项即可）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Dataset 负责按索引提供单个样本及其标签/变换，定义数据来源与样本映射；DataLoader 负责采样/打乱、批划分、并行加载与批次拼接，向训练循环迭代提供批次数据。（2）批大小：大批提高吞吐与梯度稳定性但占显存、更新次数少且可能影响泛化；小批更新频繁、随机性强但波动大。打乱：训练集打乱可打破顺序相关性、使小批量梯度更具代表性，利于收敛与泛化；验证/测试通常不打乱。数据质量检查示例：检查缺失值、异常值、重复样本或标签一致性。",
+          "parts": {
+            "p1": {
+              "steps": "区分层次：Dataset 是样本级抽象（__len__、__getitem__，含预处理/变换）；DataLoader 是批次级调度器（sampler/shuffle、batch_size、num_workers、collate_fn），封装迭代。",
+              "answer": "Dataset 负责单个样本的获取与预处理映射；DataLoader 负责采样、打乱、分批、并行加载与批次拼接，提供可迭代的批次。"
+            },
+            "p2": {
+              "steps": "分别讨论批大小对吞吐、显存、梯度方差与更新频率的影响；讨论打乱对顺序相关性与小批量梯度代表性的影响；给出一项可执行的数据质量检查。",
+              "answer": "批大小：大批提升吞吐和梯度平滑度但占显存、每轮更新少，可能影响泛化；小批更新频繁、随机性强但波动大。打乱：训练集打乱可消除顺序偏置、改善小批量梯度代表性，利于收敛与泛化；验证/测试一般不打乱。数据质量检查示例：检查缺失值/异常值/重复样本/标签一致性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "f0307e2625b794255fafa0dee156408398f4e74884da0ef642cc49218b34f6ee",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n02-q1",
+          "derivation": "可复现实验要求固定所有随机性来源并完整记录影响结果的要素。A 只记录最终指标无法复现过程与结果；B 固定随机种子并记录代码版本、配置、数据划分与环境，覆盖随机性控制与关键元信息，正确；C 只汇报最好一次属于选择性报告，不可复现且不客观；D 不记录预处理细节会导致数据管线不可复现。",
+          "optionChecks": [
+            "A: 只记录最终指标，缺少种子、配置、数据划分与环境等信息，无法复现，错误。",
+            "B: 固定随机种子并记录代码版本、配置、数据划分与环境，满足可复现要求，正确。",
+            "C: 只汇报最好的一次结果，存在选择性报告，无法复核，错误。",
+            "D: 不记录数据预处理细节，数据管线不可复现，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "990f60605348ab8c8f6caf80e7e9a992f84535aa4df238f8afc69649fa461094",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题干未限定具体统计量；标准差、标准误、置信区间均可用于描述波动范围或不确定性，但最常规表述为“标准差”。",
+        "result": {
+          "id": "dl-c10-n02-q2",
+          "type": "fill",
+          "derivation": "题干讨论在多个随机种子下重复实验，以评估结果的稳健性与波动范围。仅报告均值不足以反映波动，需要同时报告离散程度或不确定性度量。常用且与“波动范围”直接对应的统计量是标准差（或标准误、置信区间）。在实验报告规范中，最标准的填空为“标准差”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "标准差",
+            "标准误",
+            "置信区间"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题干未限定具体统计量；标准差、标准误、置信区间均可用于描述波动范围或不确定性，但最常规表述为“标准差”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干未限定具体统计量；标准差、标准误、置信区间均可用于描述波动范围或不确定性，但最常规表述为“标准差”。"
+      ]
+    },
+    {
+      "id": "dl-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "af4dc7b980fd6a58e17c44a96b392ce92ed4ac4a44254dbef8f0fb8235e6a79b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n02-q3",
+          "type": "short",
+          "derivation": "（1）可复现检查清单应覆盖数据、代码、环境、随机性、超参数、评估协议和结果记录等方面。至少列出四项即可，例如：固定并记录随机种子；记录代码版本与依赖环境；保存数据版本与预处理流程；记录完整超参数与训练配置；使用统一评估脚本与指标定义；保存原始运行日志和结果。\n（2）单次运行的指标差异可能来自随机初始化、数据打乱、采样噪声、硬件非确定性等随机波动，不能据此断言改进真实存在。正确做法是使用多个随机种子重复实验，报告均值与标准差/置信区间，并进行统计显著性检验或效应量分析，在相同评估协议下比较。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "列出可复现检查清单中的至少四项：1）固定并记录所有随机种子；2）记录代码版本、依赖库版本与运行环境；3）记录数据版本、划分方式与预处理流程；4）完整记录超参数、模型结构与训练配置；5）使用统一的评估脚本、指标定义与测试集；6）保存运行日志、原始输出和结果文件。",
+              "answer": "至少四项，例如：固定并记录随机种子；记录代码版本与依赖环境；记录数据版本与预处理流程；完整记录超参数与训练配置；统一评估脚本与指标定义；保存运行日志和结果。"
+            },
+            "p2": {
+              "steps": "单次运行差异小可能由随机初始化、数据打乱、采样噪声或非确定性计算造成，属于随机波动，不能证明改进显著。正确做法：在多个随机种子下重复实验，报告均值与标准差/置信区间，并进行显著性检验或效应量分析，在相同评估协议下比较。",
+              "answer": "单次差异可能源于随机波动，不能断言改进；应在多个随机种子下重复实验，报告均值与标准差/置信区间，并做统计显著性检验。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "f2db3284cef84ba86dc39f931f342ef125084ea869e3d7835e72530e1a95c686",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n03-q1",
+          "derivation": "置信度校准关注的是模型给出的预测置信度（如 softmax 概率）是否与真实正确率一致。若模型对一组样本预测置信度为 0.8，则其中约 80% 应确实正确，这才叫校准良好。softmax 概率不必然校准，深度网络常出现过度自信；校准也不等于提高准确率，它调整的是置信度与正确率的对应关系；校准适用于分类等任务，并非只适用于回归。因此只有“校准比较预测置信度与实际正确率是否一致”正确。",
+          "optionChecks": [
+            "A: 错误。softmax 概率只是模型输出的归一化分数，不保证与真实正确率一致，深度模型常需温度缩放等校准。",
+            "B: 正确。校准的核心就是比较预测置信度与实际正确率是否一致。",
+            "C: 错误。校准不改变或不一定提高分类准确率，它改善置信度的可靠性。",
+            "D: 错误。校准主要用于分类任务中的概率输出，不限于回归任务。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "72657dfb5f3d00854b89567922f9db9c1ac4438ea146c568452f65ec4e9820d0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c10-n03-q2",
+          "derivation": "按真实类别（行）与预测类别（列）交叉统计样本数量，形成二维表格，用于展示分类结果，这种表称为混淆矩阵（confusion matrix）。",
+          "optionChecks": [],
+          "finalAnswer": "混淆矩阵",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "8e84066c7bf2cd1da159044b842d39d7584131a1c245d2ea584150b4a46ee4c7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n04-q2",
+          "derivation": "题目描述的是让小模型学习大模型输出分布（通常用软标签/温度 softmax 的 KL 散度）的模型压缩方法，即知识蒸馏（knowledge distillation）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "知识蒸馏",
+            "knowledge distillation",
+            "Knowledge Distillation"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "e3c93d5d24b419fd93510dde9cee40f31d0c012be9808a9e880b190f9c202716",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n04-q3",
+          "derivation": "逐项判断：A：8 比特量化把权重/激活用 8 位表示，显著减少存储和内存带宽，但量化误差可能造成精度下降，正确。B：结构化剪枝按通道、滤波器或层整块删除，得到的稀疏结构可直接转化为更小的稠密张量，从而直接减少计算量，正确。C：理论 FLOPs 降低不一定带来实际延迟降低，因为实际延迟还受内存访问、并行度、算子实现、硬件利用率等影响，正确。D：训练后量化通常需要标定数据来确定激活的动态范围/量化参数，且不能保证精度无损，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，8 比特量化减少存储与带宽，但可能带来精度损失",
+            "B: 正确，结构化剪枝去掉整个通道或层，可直接减少计算量",
+            "C: 正确，理论 FLOPs 降低不一定带来实际推理延迟降低",
+            "D: 错误，训练后量化通常需要标定数据，且不能保证精度"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "98df9a1fa68fffa221ac06ef5eefdf6dd66a6a5c422096739b67a4f4919c9d3b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n03-q3",
+          "derivation": "（1）混淆矩阵按真实类别与预测类别交叉计数，能看出错误集中在哪些类别对：例如某类被大量误判为另一类，说明存在系统性混淆。由混淆矩阵可分别计算各类精确率 TP/(TP+FP) 与召回率 TP/(TP+FN)：精确率低说明该类的误报多（其他类被错判成它），召回率低说明该类的漏报多（它被错判成其他类）。结合两者可定位错误方向与类型，从而针对性地补数据、调阈值或改特征。\n（2）该桶平均置信度为 0.9，实际准确率为 7/10=0.7，置信度高于实际正确率，因此该桶过度自信。校准的含义是使模型输出的置信度能反映真实正确概率，即预测置信度为 p 的样本中约有比例为 p 的样本正确。",
+          "optionChecks": [],
+          "finalAnswer": "（1）混淆矩阵按真实/预测类别交叉计数，可发现错误集中的类别对；精确率低反映误报多，召回率低反映漏报多，结合二者可定位系统性错误的方向与类型并针对性改进。（2）该桶平均置信度0.9高于实际准确率0.7，属于过度自信；校准是使预测置信度与真实正确概率一致。",
+          "parts": {
+            "p1": {
+              "steps": "混淆矩阵的行/列分别对应真实类别和预测类别，单元格计数显示各类别被预测成各类别的数量。对某一类：精确率=TP/(TP+FP)，低精确率表示其他类被误判为该类（误报多）；召回率=TP/(TP+FN)，低召回率表示该类被误判为其他类（漏报多）。因此可定位系统性错误集中在哪些类别对、是误报还是漏报。",
+              "answer": "混淆矩阵按真实/预测类别交叉计数，可发现错误集中的类别对；精确率低反映误报多，召回率低反映漏报多，结合二者可定位系统性错误的方向与类型并针对性改进。"
+            },
+            "p2": {
+              "steps": "桶内样本数10，平均置信度0.9，正确数7，实际准确率=7/10=0.7。0.9>0.7，置信度高于实际正确率，故过度自信。校准要求置信度等于真实正确概率。",
+              "answer": "该桶平均置信度0.9高于实际准确率0.7，属于过度自信；校准是使预测置信度与真实正确概率一致。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "bd7f2b15c344763c880623321def6c8d76c85a378e2d1d8a403510983ba91713",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n04-q1",
+          "derivation": "模型量化是模型压缩的常用方法，核心是把权重和激活值从高精度浮点表示映射为低比特整数（如8比特）表示，以减少存储和计算开销。逐项检查：A 删除部分网络层属于剪枝/结构裁剪，不是量化；B 把权重与激活从浮点表示转换为低比特整数表示，符合量化定义；C 增加参数量与压缩相反；D 用大模型指导小模型训练属于知识蒸馏。因此选 B。",
+          "optionChecks": [
+            "A: 删除部分网络层属于剪枝或结构裁剪，不是量化。",
+            "B: 把权重与激活从浮点表示转换为低比特整数表示，正是模型量化的定义。",
+            "C: 增加模型参数量会增大模型，不是压缩中的量化。",
+            "D: 用大模型指导小模型训练属于知识蒸馏。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "cfc975768c31de57bc1b2cd218f19a26892675423df73effd5a3b1446cbbbb4a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "第（1）问为开放性要求，可接受的三项要求有多种组合与表述，不唯一。; 第（2）问的说明文字可有不同措辞，只要涵盖学术诚信、可复现性、如实记录与课程资源边界即可。",
+        "result": {
+          "id": "dl-c10-n05-q3",
+          "derivation": "本题为开放性简答题，无唯一标准表述。第（1）问要求从数据许可、隐私、偏见、算力成本、能力边界等角度列出三项负责任使用深度学习的要求，可任选三项并作简要说明。第（2）问需从学术诚信、可复现性、误导他人、责任归属等角度说明虚构 GPU 配置与准确率提升不可接受，并指出课程实验的真实边界：实验应在课程提供的算力与数据条件下完成，结果应如实记录，不得伪造硬件配置或夸大指标；若受算力限制，应说明限制并报告真实可复现结果。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": [
+              "尊重数据许可与知识产权，使用合法合规的数据集并遵守其许可协议",
+              "保护隐私，避免收集、泄露或滥用个人敏感数据，必要时进行脱敏与匿名化处理",
+              "警惕并减少偏见，检查数据与模型中的偏差，避免歧视性或不公平输出",
+              "如实评估并控制算力成本，考虑资源消耗与环境影响，不盲目追求大规模训练",
+              "明确模型能力边界，不夸大模型能力，对不确定或高风险场景保持谨慎并说明局限"
+            ],
+            "p2": "虚构 GPU 配置与准确率提升不可接受，因为其违反学术诚信与科研伦理，破坏实验的可复现性和可信度，误导读者与评估者，并可能造成责任归属不清；同时伪造硬件配置会掩盖真实资源约束，使结果无法被他人验证。本课程实验的真实边界是：在课程提供的算力、数据和软件环境下完成实验，如实记录配置与结果，受限于资源时应说明限制并报告真实、可复现的指标，不得伪造硬件信息或夸大准确率。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "从数据许可、隐私、偏见、算力成本、能力边界中任选三项，分别说明其含义与负责任做法即可。例如：1）数据许可：使用合法授权数据并遵守许可；2）隐私：脱敏处理、最小化收集、防止泄露；3）偏见：检查数据与模型偏差，避免歧视性输出。也可替换为算力成本或能力边界等。",
+              "answer": "三项要求可表述为：尊重数据许可与知识产权；保护隐私并防止数据滥用；警惕并减少数据与模型偏见（或：如实评估算力成本与环境影响；明确模型能力边界、不夸大能力）。"
+            },
+            "p2": {
+              "steps": "先说明虚构行为违反学术诚信与科研伦理，破坏可复现性与可信度，误导他人且责任不清；再说明课程实验应在给定算力与数据条件下如实记录配置和结果，受资源限制时说明限制并报告真实可复现指标，不得伪造硬件配置或夸大准确率。",
+              "answer": "虚构 GPU 配置与准确率提升违反学术诚信和科研伦理，破坏实验可复现性与可信度，误导读者并造成责任归属不清。本课程实验的真实边界是：在课程提供的算力、数据和软件环境下完成实验，如实记录配置与结果；受资源限制时应说明限制并报告真实、可复现的指标，不得伪造硬件信息或夸大准确率。"
+            }
+          },
+          "unique": false,
+          "ambiguities": [
+            "第（1）问为开放性要求，可接受的三项要求有多种组合与表述，不唯一。",
+            "第（2）问的说明文字可有不同措辞，只要涵盖学术诚信、可复现性、如实记录与课程资源边界即可。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:第（1）问为开放性要求，可接受的三项要求有多种组合与表述，不唯一。; 第（2）问的说明文字可有不同措辞，只要涵盖学术诚信、可复现性、如实记录与课程资源边界即可。"
+      ]
+    },
+    {
+      "id": "dl-c10-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "44be66f6f8d443660792adbfc975a5f555f05ffbc8d6123706c668212c039134",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c10-n05-q1",
+          "derivation": "逐项分析：A 项错误，公开可访问不等于授权复制或商用，仍受版权、数据库权利或使用条款约束；B 项正确，标注“仅限研究用途”的许可通常限制商业部署，必须遵守许可条款；C 项错误，许可证可覆盖文本、图片、代码等多种数据类型；D 项错误，预训练权重文件同样受许可证约束，不能无视许可随意分发。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误，公开可访问不授予任意复制和商用权利",
+            "B: 正确，研究用途许可通常不能直接用于商业部署，需遵守条款",
+            "C: 错误，许可证不只影响图片，也影响文本等数据",
+            "D: 错误，预训练权重文件也受许可证约束"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c10-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "596670c7134ec37004850157a38b9ea2a9d70d7ec6592de16e9e0cf720860a35",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "该空也可接受“偏差”或“偏见”等表述，但题干强调群体间系统性劣势，标准术语更倾向“公平性”。",
+        "result": {
+          "id": "dl-c10-n05-q2",
+          "derivation": "按性别、年龄等群体切片比较性能差异，目的是发现模型在不同群体上是否存在系统性性能劣势，这类检查通常称为公平性（fairness）检查，也可表述为偏差/偏见（bias）检查。结合题干“系统性劣势”，最贴切答案是“公平性”。",
+          "optionChecks": [],
+          "finalAnswer": "公平性",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "该空也可接受“偏差”或“偏见”等表述，但题干强调群体间系统性劣势，标准术语更倾向“公平性”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c10-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:该空也可接受“偏差”或“偏见”等表述，但题干强调群体间系统性劣势，标准术语更倾向“公平性”。"
+      ]
+    }
+  ]
+}

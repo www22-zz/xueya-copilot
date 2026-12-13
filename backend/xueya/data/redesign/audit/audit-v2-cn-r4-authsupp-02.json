@@ -1,0 +1,310 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:59:31+0800",
+  "total": 6,
+  "approved": 5,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "cn-c06-n04-q6",
+      "questionVersion": 1,
+      "contentHash": "14bc96af2f4f039efa235d65a861316047fcfca0787ba2aba67b426ce5e0f0eb",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n04-q6",
+          "derivation": "原网络 192.168.1.0/24 的主机位为 8 位，共有 2^8=256 个地址。等分为 4 个子网需要增加 2 位子网位，因此子网前缀长度为 /26，每个子网的地址总数为 2^(32-26)=2^6=64。每个子网中网络地址和广播地址不可分配给主机，故可分配主机地址数为 64-2=62。四个子网分别为 192.168.1.0/26、192.168.1.64/26、192.168.1.128/26、192.168.1.192/26。",
+          "optionChecks": [
+            "A: 62，符合 64-2=62，正确。",
+            "B: 30，对应 /27 子网的主机地址数，错误。",
+            "C: 64，是每个子网的总地址数，未扣除网络地址和广播地址，错误。",
+            "D: 126，对应 /25 子网的主机地址数，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n04-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n03-q7",
+      "questionVersion": 1,
+      "contentHash": "a34774aad857c4dfa931f459fa653ac79eb325130e515cc411ce2a286e996925",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n03-q7",
+          "derivation": "IPv4 地址按首字节范围分类：A 类 0~127，B 类 128~191，C 类 192~223，D 类 224~239，E 类 240~255。D 类地址专门用于 IPv4 组播，因此组播地址范围为 224.0.0.0~239.255.255.255。",
+          "optionChecks": [
+            "A: 224.0.0.0~239.255.255.255，正是 D 类组播地址范围，正确。",
+            "B: 192.0.0.0~192.255.255.255，属于 C 类单播地址范围，错误。",
+            "C: 240.0.0.0~255.255.255.255，属于 E 类保留地址范围，错误。",
+            "D: 10.0.0.0~10.255.255.255，是 A 类私有地址范围，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n03-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n03-q8",
+      "questionVersion": 1,
+      "contentHash": "497d61a829fa087c2890326e543d034afe226a67bf67425915de02892c037098",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c06-n03-q8",
+          "derivation": "NAPT（网络地址端口转换）在将多个内网连接映射到同一个公网 IP 时，仅靠 IP 地址无法区分不同连接，因此转换表还必须记录传输层端口号。对于从内网主机发出的连接，转换表中的关键标识是内网源 IP 地址和源端口号；转换后为公网 IP 地址和分配的公网端口号。题目句式为“源 IP 地址和源 ____”，因此空格应填“端口”或“端口号”。",
+          "optionChecks": [],
+          "finalAnswer": "端口（端口号）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n03-q8",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c06-n03-q9",
+      "questionVersion": 1,
+      "contentHash": "94b3e4ef2da3f0724aa9ea58b7a1d34400ab1de2042ad25000aa0abed54b7191",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n03-q9",
+          "derivation": "NAPT 在将多个内网连接复用到同一个公网 IP 时，必须同时转换网络层地址和传输层端口，并在转换表中保存内网地址/端口与公网地址/端口的映射。逐项分析：A 正确，转换表项需要记录内网源 IP、源端口以及转换后的公网 IP、公网端口；B 错误，若端口保持不变，不同主机或同一主机不同连接可能冲突，无法可靠区分并发连接；C 错误，NAPT 通常同时改写源 IP 和源端口（出站方向），并在入站方向根据转换表改写目的 IP 和目的端口；D 错误，NAPT 的目的正是让多个内网主机共享同一个公网 IP，不要求每台主机拥有独立公网 IP。",
+          "optionChecks": [
+            "A: 正确，转换表项记录内网源 IP、源端口与转换后的公网 IP、端口的对应关系，这是 NAPT 区分并发连接所必需的映射信息。",
+            "B: 错误，端口不能保持不变；NAPT 需要分配或转换公网端口，否则无法区分多个连接。",
+            "C: 错误，NAPT 不仅改写目的地址，出站时还改写源 IP 和源端口，入站时改写目的 IP 和目的端口。",
+            "D: 错误，NAPT 允许多个内网主机共享同一个公网 IP，不要求每台主机拥有独立公网 IP。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n03-q9",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n01-q7",
+      "questionVersion": 1,
+      "contentHash": "863a2255b331d6199d586e0922ff3f1bb1cba62bd6f7ebfe8e9a83b7c885f246",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n01-q7",
+          "derivation": "传输层端口号用于标识主机上的应用进程/套接字。TCP/UDP 首部中的端口字段均为 16 位，因此可表示 0~65535 共 65536 个端口号。端口号与 IP 地址共同标识通信端点（套接字），例如 TCP 连接由源/目的 IP 与源/目的端口共同确定。逐项判断：A 正确；B 将端口误作 8 位；C 将端口误作 32 位且与 IP 地址等长；D 错误，端口号与 IP 地址共同标识通信端点/连接。",
+          "optionChecks": [
+            "A: 正确，端口号为 16 位，范围 0~65535。",
+            "B: 错误，端口号不是 8 位，范围不是 0~255。",
+            "C: 错误，端口号不是 32 位，也不与 IP 地址等长。",
+            "D: 错误，端口号与 IP 地址共同标识通信端点/连接。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n01-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c09-n01-q11",
+      "questionVersion": 1,
+      "contentHash": "e094dfba3fbf46b3202b0c48dad0070972e2333189c6c5d2074ef8e00fa98eca",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n01-q11",
+          "derivation": "C/S 模型中，服务器通常长期运行，绑定并监听固定端口，被动等待客户进程主动发起连接请求；客户进程则主动发起连接。逐项判断：A 符合服务器典型工作方式；B 是主动周期性连接，不符合服务器被动等待特征；C 错误，服务器通常预先配置 IP 地址和端口，而非仅在请求时临时获得；D 描述的是对等（P2P）模型，不是典型 C/S 服务器工作方式。",
+          "optionChecks": [
+            "A: 正确，服务器先启动并被动等待客户连接请求。",
+            "B: 错误，服务器不主动向所有主机周期性发起连接。",
+            "C: 错误，服务器通常预先配置 IP 地址和端口。",
+            "D: 错误，完全对等、双方均可主动发起连接属于 P2P 模型。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n01-q11",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

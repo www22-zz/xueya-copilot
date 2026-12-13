@@ -31,7 +31,7 @@ def main(argv=None):
     parser.add_argument('--out', default=str(OUT))
     options = parser.parse_args(argv)
     bank.WORK = ROOT / '.tmp' / 'ai-content' / 'exam408-expand'
-    bank.DEFAULT_MODEL = 'mimo-v2.6-flash'
+    bank.DEFAULT_MODEL = 'deepseek-v4.1-flash'
     bank.WORK.mkdir(parents=True, exist_ok=True)
     partial = Path(str(options.out) + '.partial')
     source_path = partial if partial.exists() else Path(options.out)

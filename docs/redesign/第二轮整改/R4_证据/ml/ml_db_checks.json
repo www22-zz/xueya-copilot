@@ -1,0 +1,155 @@
+{
+ "courseId": "course-machine-learning",
+ "gate": {
+  "value": "{\"version\":\"qa-v2.0\",\"enabledAt\":\"2026-12-13T05:52:38.662Z\"}"
+ },
+ "course": {
+  "id": "course-machine-learning",
+  "name": "机器学习",
+  "kind": "platform_course",
+  "visibility": "public",
+  "status": "published",
+  "category": "人工智能与数据科学"
+ },
+ "courseCount": 5,
+ "otherCourses": [
+  {
+   "id": "course-computer-network",
+   "name": "计算机网络",
+   "status": "published"
+  },
+  {
+   "id": "course-computer-organization",
+   "name": "计算机组成原理",
+   "status": "published"
+  },
+  {
+   "id": "course-data-structures",
+   "name": "数据结构",
+   "status": "published"
+  },
+  {
+   "id": "course-operating-system",
+   "name": "操作系统",
+   "status": "published"
+  }
+ ],
+ "graphNodes": 59,
+ "chapters": 10,
+ "leaves": 49,
+ "publishedQuestions": 155,
+ "activeQuestions": 155,
+ "quarantinedQuestions": 0,
+ "questionVersionRows": 310,
+ "publicationRows": 155,
+ "auditRows": 155,
+ "auditVerdicts": [
+  {
+   "verdict": "approved",
+   "n": 155
+  }
+ ],
+ "currentVersionReviewStatus": [
+  {
+   "review_status": "approved",
+   "n": 155
+  }
+ ],
+ "byType": [
+  {
+   "type": "fill",
+   "n": 37
+  },
+  {
+   "type": "multiple",
+   "n": 27
+  },
+  {
+   "type": "short",
+   "n": 42
+  },
+  {
+   "type": "single",
+   "n": 49
+  }
+ ],
+ "perLeafPublished": {
+  "ml-c01-n01": 3,
+  "ml-c01-n02": 4,
+  "ml-c01-n03": 3,
+  "ml-c01-n04": 3,
+  "ml-c02-n01": 3,
+  "ml-c02-n02": 3,
+  "ml-c02-n03": 3,
+  "ml-c02-n04": 3,
+  "ml-c02-n05": 3,
+  "ml-c03-n01": 3,
+  "ml-c03-n02": 3,
+  "ml-c03-n03": 3,
+  "ml-c03-n04": 3,
+  "ml-c03-n05": 3,
+  "ml-c03-n06": 3,
+  "ml-c04-n01": 3,
+  "ml-c04-n02": 3,
+  "ml-c04-n03": 3,
+  "ml-c04-n04": 3,
+  "ml-c04-n05": 3,
+  "ml-c05-n01": 3,
+  "ml-c05-n02": 3,
+  "ml-c05-n03": 3,
+  "ml-c05-n04": 3,
+  "ml-c06-n01": 3,
+  "ml-c06-n02": 3,
+  "ml-c06-n03": 3,
+  "ml-c06-n04": 3,
+  "ml-c06-n05": 3,
+  "ml-c07-n01": 3,
+  "ml-c07-n02": 3,
+  "ml-c07-n03": 3,
+  "ml-c07-n04": 3,
+  "ml-c07-n05": 3,
+  "ml-c07-n06": 3,
+  "ml-c08-n01": 3,
+  "ml-c08-n02": 3,
+  "ml-c08-n03": 3,
+  "ml-c08-n04": 4,
+  "ml-c08-n05": 3,
+  "ml-c08-n06": 5,
+  "ml-c09-n01": 3,
+  "ml-c09-n02": 4,
+  "ml-c09-n03": 4,
+  "ml-c09-n04": 4,
+  "ml-c10-n01": 3,
+  "ml-c10-n02": 3,
+  "ml-c10-n03": 4,
+  "ml-c10-n04": 3
+ },
+ "minPerLeaf": 3,
+ "maxPerLeaf": 5,
+ "coverageGapsUnder3": {},
+ "resources": 98,
+ "sources": [
+  {
+   "id": "src-islr",
+   "title": "An Introduction to Statistical Learning",
+   "license_status": "reference_only"
+  },
+  {
+   "id": "src-mit-6-036",
+   "title": "MIT OCW 6.036 Introduction to Machine Learning",
+   "license_status": "cc"
+  },
+  {
+   "id": "src-sklearn",
+   "title": "scikit-learn User Guide",
+   "license_status": "authorized"
+  },
+  {
+   "id": "src-stanford-cs229",
+   "title": "Stanford CS229: Machine Learning",
+   "license_status": "reference_only"
+  }
+ ],
+ "orphanQuestionKnowledge": 0,
+ "otherCourseQuestionsUnchanged": 1075
+}

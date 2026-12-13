@@ -18,8 +18,33 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / '.tmp' / 'ai-content' / 'cache'
 LOG = ROOT / '.tmp' / 'ai-content' / 'calls.jsonl'
-DEFAULT_MODEL = 'mimo-v2.6-pro-ultraspeed'
-STRONG_MODEL = 'mimo-v2.6-pro'
+DEFAULT_MODEL = 'deepseek-v4.1-flash'
+STRONG_MODEL = 'deepseek-v4.1-flash'
+SESSION_ID_ENV = 'MIMO_SESSION_ID'
+DEFAULT_SESSION_SEED = 'xueya-copilot'
+
+
+def _opencode_session(base, purpose):
+    """Go-plan requests require a stable x-opencode-session header for routing."""
+    from urllib.parse import urlsplit
+    host = (urlsplit(base).hostname or '').lower()
+    if 'opencode.ai' not in host:
+        return None
+    values = load_env_values()
+    seed = values.get(SESSION_ID_ENV) or os.environ.get(SESSION_ID_ENV) or DEFAULT_SESSION_SEED
+    digest = hashlib.sha256((seed + '|' + str(purpose)).encode('utf-8')).hexdigest()[:24]
+    return 'ses_' + digest
+
+
+def load_env_values():
+    values = {}
+    env_file = ROOT / '.env'
+    if env_file.exists():
+        for line in env_file.read_text(encoding='utf-8-sig').splitlines():
+            if '=' in line and not line.lstrip().startswith('#'):
+                key, value = line.split('=', 1)
+                values[key.strip()] = value.strip().strip('"\'')
+    return values
 
 
 def load_env():
@@ -32,7 +57,7 @@ def load_env():
                 values[key.strip()] = value.strip().strip('"\'')
     base = values.get('MIMO_BASE_URL') or os.environ.get('MIMO_BASE_URL')
     key = values.get('MIMO_API_KEY') or os.environ.get('MIMO_API_KEY')
-    model = values.get('MIMO_MODEL') or os.environ.get('MIMO_MODEL') or 'mimo-v2.6-flash'
+    model = values.get('MIMO_MODEL') or os.environ.get('MIMO_MODEL') or 'deepseek-v4.1-flash'
     if not base or not key:
         raise RuntimeError('MIMO_API_NOT_CONFIGURED')
     return base.rstrip('/'), key, model
@@ -90,6 +115,9 @@ def call(purpose: str, messages, *, model=DEFAULT_MODEL, max_tokens=10192, tempe
     if thinking:
         payload['thinking'] = thinking
     headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
+    session = _opencode_session(base, purpose)
+    if session:
+        headers['x-opencode-session'] = session
     last_error = None
     for attempt in range(1, attempts + 1):
         started = time.time()
@@ -107,11 +135,13 @@ def call(purpose: str, messages, *, model=DEFAULT_MODEL, max_tokens=10192, tempe
             content = (choice.get('message') or {}).get('content')
             if not isinstance(content, str) or not content.strip() or choice.get('finish_reason') == 'length':
                 raise RuntimeError('AI_EMPTY_OR_TRUNCATED:' + str(choice.get('finish_reason')))
+            usage = data.get('usage') or {}
             record = {'at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'purpose': purpose, 'model': model,
-                      'usage': data.get('usage'), 'finishReason': choice.get('finish_reason'),
+                      'usage': usage, 'cost': usage.get('cost'),
+                      'billing': usage.get('opencode'), 'finishReason': choice.get('finish_reason'),
                       'durationSeconds': duration, 'content': content, 'attempt': attempt}
             cached.write_text(json.dumps(record, ensure_ascii=False), encoding='utf-8')
-            _log({k: record[k] for k in ('at', 'purpose', 'model', 'usage', 'finishReason', 'durationSeconds')} | {'cacheKey': cache_key})
+            _log({k: record[k] for k in ('at', 'purpose', 'model', 'usage', 'cost', 'billing', 'finishReason', 'durationSeconds')} | {'cacheKey': cache_key})
             return record
         except Exception as error:  # retry only transport/5xx; JSON errors are caller's concern
             last_error = type(error).__name__ + ':' + str(error)[:300]

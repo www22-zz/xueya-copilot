@@ -1,0 +1,244 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:40:54+0800",
+  "total": 4,
+  "approved": 3,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "os-c02-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "229d1bb07df230a57208593e41a69cd4b0b968a76a04728a7619588e96c2b477",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "derivation": "（1）fork 后父子进程共享同一打开文件描述符，文件偏移量属于打开文件描述，因此两个 write 各写 1 字节，文件长度为 2 字节。（2）fork 后父子进程调度顺序不确定，且未使用 O_APPEND，write 的偏移量竞争导致字符顺序不确定。（3）第一次 fork 产生 2 个进程；每个进程再 fork 一次，共产生 4 个进程；每个进程写 1 字节，最多写入 4 字节。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "fork 创建子进程，子进程继承父进程的文件描述符 fd，二者共享同一打开文件描述及文件偏移量。父进程写入 1 字节，子进程写入 1 字节，共写入 2 字节。",
+              "answer": "2 字节；因为父子进程各执行一次 write，每次写 1 字节。"
+            },
+            "p2": {
+              "steps": "fork 后父子进程的执行调度顺序不确定；未使用 O_APPEND，write 按当前文件偏移量写入，偏移量竞争导致写入顺序不确定。",
+              "answer": "不确定；父子进程调度顺序不确定，且未使用 O_APPEND，写入顺序取决于调度和偏移量竞争。"
+            },
+            "p3": {
+              "steps": "第一次 fork 后有 2 个进程；每个进程再 fork 一次，共产生 4 个进程；每个进程写 1 字节，最多写入 4 字节。",
+              "answer": "4 字节"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "e7255f7e71c7e2982b43f76a11e7cd8ef029c0793d6e73721373c2222a6f1f10",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "derivation": "（1）open：查找路径、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：检查权限和偏移量、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。（2）a）关闭文件不删除数据；b）删除文件时链接计数减 1；c）链接计数为 0 但仍有进程打开时，数据块不立即释放，待最后一个引用关闭后释放。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "open：解析路径、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：检查权限和偏移量、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。",
+              "answer": "open：路径解析、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：权限和偏移量检查、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。"
+            },
+            "p2": {
+              "steps": "a）关闭文件只释放打开文件描述，不删除数据；b）删除文件时链接计数减 1；c）链接计数为 0 但仍有进程打开时，数据块不立即释放，待最后一个引用关闭后释放。",
+              "answer": "a）不删除；b）链接计数减 1；c）不立即释放，待最后一个引用关闭后释放。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "d90bd6a53fbb581dab2d5db1ea9f04125728e5fac234df5b4245ec6102b8dae5",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "derivation": "（1）LOOK：初始位置53，方向为磁道号增大。大于53的请求按升序为65、67、98、122、124、183，因此先服务65、67、98、122、124、183；到183后该方向无更远请求，立即反向。反向阶段服务尚未完成且小于183的请求，按降序为37、14。故服务顺序为65、67、98、122、124、183、37、14。总移动距离为|53-65|+|65-67|+|67-98|+|98-122|+|122-124|+|124-183|+|183-37|+|37-14|=12+2+31+24+2+59+146+23=299。\n（2）SSTF每次选择离当前磁头最近的请求，可能使远端请求长期等待，存在饥饿风险；SCAN沿一个方向依次服务，使请求按磁道位置有序处理，减少饥饿、提高公平性。C-SCAN在到达一端后直接返回另一端，返回途中不服务请求，使各磁道请求的等待时间更均匀，进一步改善公平性。",
+          "optionChecks": [
+            "A: 本题为简答题，无选项。"
+          ],
+          "finalAnswer": "（1）服务顺序：65、67、98、122、124、183、37、14；总移动距离：299。\n（2）SCAN按方向顺序服务，减少SSTF可能造成的饥饿，提高公平性；C-SCAN返回时不服务请求，使等待时间更均匀，进一步改善公平性。",
+          "parts": {
+            "p1": {
+              "steps": "初始53，方向增大；先服务大于53的请求65、67、98、122、124、183；到183后反向，服务37、14。距离：12+2+31+24+2+59+146+23=299。",
+              "answer": "服务顺序：65、67、98、122、124、183、37、14；总移动距离：299。"
+            },
+            "p2": {
+              "steps": "SSTF按最近距离选择，远端请求可能长期得不到服务；SCAN沿方向依次服务，降低饥饿；C-SCAN返回阶段不服务请求，使各请求等待时间更均匀。",
+              "answer": "SCAN减少饥饿、提高公平性；C-SCAN进一步使等待时间更均匀，改善公平性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "题目明确要求 LOOK 算法，但标准答案 explanation 与 parts p1 的 label 均写成 SCAN，术语与题干不一致，易造成教学混淆；独立解答已正确按 LOOK 推导，数值 299 与服务顺序正确。; （2）问的是与 SSTF 相比 SCAN 的公平性优点及 C-SCAN 的进一步改善，独立解答与标准答案实质一致，但标准答案表述较简略，建议明确 SCAN 避免 SSTF 的饥饿、C-SCAN 使各磁道等待时间更均匀。",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "题目明确要求 LOOK 算法，但标准答案 explanation 与 parts p1 的 label 均写成 SCAN，术语与题干不一致，易造成教学混淆；独立解答已正确按 LOOK 推导，数值 299 与服务顺序正确。",
+            "（2）问的是与 SSTF 相比 SCAN 的公平性优点及 C-SCAN 的进一步改善，独立解答与标准答案实质一致，但标准答案表述较简略，建议明确 SCAN 避免 SSTF 的饥饿、C-SCAN 使各磁道等待时间更均匀。"
+          ],
+          "correctedAnswer": "（1）LOOK 服务顺序：65、67、98、122、124、183、37、14；总移动距离：299。\n（2）SCAN 按方向顺序服务，减少 SSTF 可能造成的饥饿，提高公平性；C-SCAN 返回时不服务请求，使各磁道请求等待时间更均匀，进一步改善公平性。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:题目明确要求 LOOK 算法，但标准答案 explanation 与 parts p1 的 label 均写成 SCAN，术语与题干不一致，易造成教学混淆；独立解答已正确按 LOOK 推导，数值 299 与服务顺序正确。; （2）问的是与 SSTF 相比 SCAN 的公平性优点及 C-SCAN 的进一步改善，独立解答与标准答案实质一致，但标准答案表述较简略，建议明确 SCAN 避免 SSTF 的饥饿、C-SCAN 使各磁道等待时间更均匀。"
+      ]
+    },
+    {
+      "id": "os-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "e1b99ea122b5706e17ca87b76ebcdb873165d123d9e564d6f3cc5681d71e4860",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "derivation": "（1）read(fd,buf,n)进入内核后，先进行系统调用入口、参数与文件描述符检查，定位file/inode及文件偏移；按页缓存查找所需文件页，命中则直接从页缓存复制到用户缓冲区并更新访问信息，未命中则分配/读取页面，向块设备提交I/O，等待I/O完成，将数据放入页缓存，再复制到用户缓冲区，最后更新文件偏移并返回读取字节数。\n（2）数据不在页缓存时，进程发起I/O后进入阻塞/等待状态，让出CPU；I/O完成中断使进程变为就绪状态，等待调度器选中后进入运行状态，继续复制数据并返回。\n（3）stdio在用户态维护缓冲区，一次read读取较大块数据，后续getchar/fread等从缓冲区取数据，缓冲区耗尽才再次read，从而减少系统调用次数。主要减少系统调用陷入/返回及用户态-内核态切换开销，以及每次小数据量I/O的固定开销（也可概括为CPU开销和I/O开销）。",
+          "optionChecks": [
+            "A: 本题为简答题，无选项。"
+          ],
+          "finalAnswer": "（1）系统调用入口与参数检查→定位文件/偏移→查页缓存；命中则复制到用户缓冲区，未命中则分配页面、提交块设备I/O、等待完成、填充页缓存，再复制到用户缓冲区，更新偏移并返回。\n（2）运行态→阻塞态（等待I/O）→I/O完成后就绪态→被调度后运行态。\n（3）stdio用用户态缓冲区一次read读取较大块，后续从缓冲区读取，减少系统调用；主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。",
+          "parts": {
+            "p1": {
+              "steps": "系统调用入口、参数和fd检查；定位file/inode及偏移；查页缓存；命中则复制到用户缓冲区；未命中则分配页面、提交块设备I/O、等待完成、填充页缓存，再复制到用户缓冲区；更新偏移并返回。",
+              "answer": "系统调用入口与检查→定位文件/偏移→查页缓存→命中复制或未命中读块设备并填充页缓存→复制到用户缓冲区→更新偏移并返回。"
+            },
+            "p2": {
+              "steps": "缺页/缓存未命中时进程等待I/O，进入阻塞态；I/O完成后变为就绪态；调度器选中后进入运行态继续执行。",
+              "answer": "运行态→阻塞态→就绪态→运行态。"
+            },
+            "p3": {
+              "steps": "stdio在用户态维护缓冲区，一次read读取较大块，后续从缓冲区读取，缓冲区耗尽才再次read；减少系统调用次数，主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。",
+              "answer": "用户态缓冲区批量读取，减少read次数；主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

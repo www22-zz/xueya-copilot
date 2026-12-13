@@ -1,0 +1,183 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:18+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "a6dcb9fff52842dedaab522fde6e7fda56a2a52a3f8f0501a09a0421ca0b251c",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n06-q1",
+          "derivation": "最小授权原则要求主体只获得完成当前任务所必需的最小权限，并且权限应尽量限定作用域、按需授予。工具设计中应默认采用低权限（如只读），在任务确实需要时再逐个开放写工具，并限定其作用域，从而降低误用或越权风险。",
+          "optionChecks": [
+            "A: 默认给所有工具写权限，发现越权后再收回——这是先授权后补救，违反最小授权原则。",
+            "B: 默认只读，按任务需要逐个开放写工具，并限定作用域——符合最小授权原则的具体体现。",
+            "C: 让模型自行决定每次调用需要什么权限——权限由模型自行决定会扩大越权风险，不是最小授权原则的体现。",
+            "D: 把权限检查写进系统提示即可——系统提示不是可靠的权限控制机制，不能替代最小授权设计。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "70b01facd5ba09492d1649b78372a6c76e09a1d8b4b981028a27c86664c9f3b6",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题干“按调用____”可填“顺序”“序号”“索引”或“ID”，语义等价；若要求唯一字面答案，需以教材原文为准。",
+        "result": {
+          "id": "ag-c03-n05-q2",
+          "type": "fill",
+          "derivation": "并行发起多个工具调用后，各调用可能以不同顺序完成。若按完成先后回填，结果就会与原始请求错配。因此必须记录每个调用在原始请求中的位置（序号/索引/ID），并按该标识把结果一一对应回填。题干空格处应填“顺序”或“序号/索引”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "顺序",
+            "序号",
+            "索引",
+            "ID"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题干“按调用____”可填“顺序”“序号”“索引”或“ID”，语义等价；若要求唯一字面答案，需以教材原文为准。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案要求填“id/ID/标识/编号/标识符”，解析也强调按调用 id 对应回填；但独立解题给出的核心答案是“顺序/序号/索引”，并把 ID 列为可接受项之一，二者在关键语义上不一致。; 题干“按调用____把结果一一对应回填”既可理解为按调用标识（id）对应，也可理解为按调用序号/索引对应；标准答案未覆盖“顺序/序号/索引”，独立答案未把 id 作为唯一核心答案，存在答案不唯一问题。; 解析称“若按到达顺序回填会错配”，但“按调用顺序/序号”与“按到达顺序”并非同一概念，解析未澄清这一歧义，容易误导。; 作为填空题，标准答案包含多个等价字面项但未在题干或解析中明确可接受范围，教学上判定标准",
+        "result": {
+          "id": "ag-c03-n05-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案要求填“id/ID/标识/编号/标识符”，解析也强调按调用 id 对应回填；但独立解题给出的核心答案是“顺序/序号/索引”，并把 ID 列为可接受项之一，二者在关键语义上不一致。",
+            "题干“按调用____把结果一一对应回填”既可理解为按调用标识（id）对应，也可理解为按调用序号/索引对应；标准答案未覆盖“顺序/序号/索引”，独立答案未把 id 作为唯一核心答案，存在答案不唯一问题。",
+            "解析称“若按到达顺序回填会错配”，但“按调用顺序/序号”与“按到达顺序”并非同一概念，解析未澄清这一歧义，容易误导。",
+            "作为填空题，标准答案包含多个等价字面项但未在题干或解析中明确可接受范围，教学上判定标准不清晰。"
+          ],
+          "correctedAnswer": [
+            "id",
+            "ID",
+            "标识",
+            "编号",
+            "标识符",
+            "顺序",
+            "序号",
+            "索引"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干“按调用____”可填“顺序”“序号”“索引”或“ID”，语义等价；若要求唯一字面答案，需以教材原文为准。",
+        "semantic:标准答案要求填“id/ID/标识/编号/标识符”，解析也强调按调用 id 对应回填；但独立解题给出的核心答案是“顺序/序号/索引”，并把 ID 列为可接受项之一，二者在关键语义上不一致。; 题干“按调用____把结果一一对应回填”既可理解为按调用标识（id）对应，也可理解为按调用序号/索引对应；标准答案未覆盖“顺序/序号/索引”，独立答案未把 id 作为唯一核心答案，存在答案不唯一问题。; 解析称“若按到达顺序回填会错配”，但“按调用顺序/序号”与“按到达顺序”并非同一概念，解析未澄清这一歧义，容易误导。; 作为填空题，标准答案包含多个等价字面项但未在题干或解析中明确可接受范围，教学上判定标准"
+      ]
+    },
+    {
+      "id": "ag-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "53466be49a5691787d3e5f0ed031a2ed5361f13497fc70ee6b5466047dc91181",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n05-q3",
+          "type": "single",
+          "derivation": "并行执行多个独立工具调用能缩短总时延，但会同时消耗配额，短时间内并发请求更容易触发限流；并且多个调用中部分失败时，需要分别处理成功与失败结果、重试或降级，错误处理更复杂。逐项检查：A“结果一定不准确”过于绝对，并行本身不必然导致结果不准确；B准确概括了配额/限流与部分失败处理复杂这两类主要代价；C“模型不再需要进行任何推理”错误，并行调用不消除推理；D“不需要再设置任何超时”错误，并行调用仍需超时控制。因此选B。",
+          "optionChecks": [
+            "A: 错误。并行不必然使结果不准确，结果准确性取决于调用与回填是否正确。",
+            "B: 正确。会同时占用配额、易触发限流，且部分失败处理更复杂。",
+            "C: 错误。模型仍需推理、规划与结果整合。",
+            "D: 错误。并行调用仍需设置超时以避免长时间阻塞。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

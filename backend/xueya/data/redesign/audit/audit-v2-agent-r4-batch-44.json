@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:47+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "b57559ad24877bdcc86e1706b90c25973f3bbfdaec681daa9e659951d90b5d9d",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n01-q1",
+          "derivation": "直接提示注入是攻击者把恶意指令直接放在用户输入中，模型在本次对话中直接接收并可能执行；间接提示注入则是把恶意指令隐藏在 Agent 会读取的外部内容（如网页、文档、邮件、工具返回结果）中，只有当 Agent 读取这些内容后才进入上下文并生效。因此主要区别在于注入载体和生效时机：间接注入藏在被读取的外部内容里，读取后才生效；直接注入由用户直接输入。",
+          "optionChecks": [
+            "A: 错误。该选项把来源说反了：直接注入通常来自用户输入，间接注入来自被 Agent 读取的外部内容。",
+            "B: 正确。准确描述了间接注入藏于外部内容、读取后生效，而直接注入由用户直接输入。",
+            "C: 错误。两者在注入载体、信任边界和生效路径上不同，并非只是名称不同。",
+            "D: 错误。间接提示注入影响的是模型/Agent 的上下文与行为决策，并非只影响模型参数，也不是不会影响行为。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c08-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "890132fe113b71bd2087a94143a9b4558d5ecf710dbbe72d85db9c7ef6176a31",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c08-n05-q2",
+          "derivation": "题目问线上日志中邮箱、手机号等个人信息在入库前应做何种处理以避免日志成为泄露渠道。个人信息直接写入日志会造成敏感数据暴露，因此入库前应进行脱敏（也称去标识化/匿名化处理），使日志中不保留可直接识别的原始个人信息。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "脱敏",
+            "脱敏处理",
+            "去标识化",
+            "匿名化"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c08-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "4c871b93673a81e28db41a1ac494b149866c102b6563566d301d820a673dd013",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n05-q3",
+          "derivation": "成本度量需要支持成本优化。模型调用成本与外部工具调用成本属于不同成本来源，分开归集可以定位成本主要来自模型使用还是工具调用，从而分别采取优化措施（如调整模型选择、减少调用次数、优化工具调用策略等）。A 只是形式上的整齐，不是目的；C 是优化可能带来的结果，不是归集成本的目的；D 与成本归集无直接关系。",
+          "optionChecks": [
+            "A: 让财务报表看起来更整齐——不是成本归集的主要目的，错误。",
+            "B: 定位成本来源，从而分别优化模型使用与工具调用——符合成本度量的管理目的，正确。",
+            "C: 自动减少调用次数——归集成本本身不会自动减少调用次数，错误。",
+            "D: 提高模型能力——与成本归集无直接关系，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T21:30:17+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ai408b-co-s0279",
+      "questionVersion": 2,
+      "contentHash": "055205c8e9b3bc91e6a90fad8839a574ee870605df21effcb30a6f714d55aa14",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 256,
+              "blockOffsetBits": 4,
+              "lineBits": 8,
+              "tagBits": 20,
+              "tagArrayBits": 5632,
+              "tagArrayBytes": 704
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 256,
+                "blockOffsetBits": 4,
+                "lineBits": 8,
+                "tagBits": 20,
+                "tagArrayBits": 5632,
+                "tagArrayBytes": 704
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0279",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0284",
+      "questionVersion": 2,
+      "contentHash": "795fbbe791905c78af997e170730a6bf2733cfa7332456babb489d6a5c630c18",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 104
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 104
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0284",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

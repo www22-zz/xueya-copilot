@@ -1,0 +1,166 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:45+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "858c6fd46526899a642f62cb89cef6046dcc136178bd52c63dfad67d25bf6635",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n03-q2",
+          "derivation": "嵌入模型把文本映射到向量空间。不同模型训练目标、语料和参数不同，得到的向量空间及其几何关系不同；查询向量必须与索引中向量处于同一模型空间才可比较。更换嵌入模型后，旧索引中的向量由旧模型生成，新查询向量由新模型生成，二者不在同一空间，相似度/距离不可靠，因此必须用新模型重新编码文档并重建索引。",
+          "optionChecks": [
+            "A: 错误。旧索引文件不会因更换模型而自动损坏，问题在于向量语义空间不匹配。",
+            "B: 正确。不同嵌入模型的向量空间不同，旧向量与新查询向量无法可靠比较，故需重建索引。",
+            "C: 错误。新模型维度不一定更小，维度大小也不是必须重建的根本原因。",
+            "D: 错误。更换模型后通常必须重建索引，否则查询向量与索引向量不匹配。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "2b876047df8d6209d14ba2f117e05c9325207c9ef253abeb4c9ea1b7e8186a92",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n02-q4",
+          "derivation": "逐项分析 RAG 效果影响因素：A 召回阶段负责从知识库中找出与问题相关的资料，召回质量直接决定相关资料能否被找到，正确；B 生成阶段负责基于召回资料组织答案，决定资料是否被正确使用与引用，正确；C 重排序对初步召回的候选片段按与问题的相关性重新排序，可改善候选片段与问题的相关性，正确；D 接入向量库只是提供检索基础，召回偏差、生成幻觉、资料缺失等仍可能导致回答出错，说法绝对化，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 召回质量决定相关资料能否被找到，正确",
+            "B: 生成环节决定找到的资料是否被正确使用与引用，正确",
+            "C: 重排序可以改善候选片段与问题的相关性，正确",
+            "D: 只要接入向量库，回答就不会出错，错误，向量库不能保证回答正确"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "af640d3a9b2f7c59ad34718061944c9530d4670ac1d6f1439f3f68d64507de60",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n03-q1",
+          "derivation": "分块大小需要权衡：块太大容易混入多个主题，引入噪声并降低检索精度；块太小则上下文不足、语义不完整，影响生成质量。因此不能简单认为越大越好、对检索无影响或固定字符切分最优。B 正确。",
+          "optionChecks": [
+            "A: 块越大越好，能提供尽可能多的上下文，错误，块过大会引入噪声",
+            "B: 块太大会混入多个主题导致噪声，块太小则语义不完整，需要权衡，正确",
+            "C: 块大小对检索质量没有影响，错误，块大小显著影响检索与生成质量",
+            "D: 只要按固定字符数切分就一定最优，错误，固定字符切分不保证语义完整，需结合内容与任务选择策略"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

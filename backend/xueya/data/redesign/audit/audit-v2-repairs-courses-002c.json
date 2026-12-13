@@ -1,0 +1,259 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:41:04+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ds-c07-n5-q2",
+      "questionVersion": 2,
+      "contentHash": "dc5e2fa2b256d136b2d0d32cc84f5aaa6d986ebdaf1f9b5315784af2fc378740",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                22,
+                null,
+                46,
+                13,
+                null,
+                null,
+                null,
+                null,
+                41,
+                53,
+                30
+              ],
+              "alpha": 0.5454545454545454,
+              "successComparisons": {
+                "22": 1,
+                "41": 1,
+                "53": 1,
+                "46": 1,
+                "30": 3,
+                "13": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                2,
+                1,
+                3,
+                2,
+                1,
+                1,
+                1,
+                1,
+                5,
+                4,
+                3
+              ],
+              "aslFailure": 2.1818181818181817
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  22,
+                  null,
+                  46,
+                  13,
+                  null,
+                  null,
+                  null,
+                  null,
+                  41,
+                  53,
+                  30
+                ],
+                "alpha": 0.5454545454545454,
+                "successComparisons": {
+                  "22": 1,
+                  "41": 1,
+                  "53": 1,
+                  "46": 1,
+                  "30": 3,
+                  "13": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  2,
+                  1,
+                  3,
+                  2,
+                  1,
+                  1,
+                  1,
+                  1,
+                  5,
+                  4,
+                  3
+                ],
+                "aslFailure": 2.1818181818181817
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n5-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c07-n6-q3",
+      "questionVersion": 2,
+      "contentHash": "37b1319db7041cc9f8d5f36f6f8aaedb3b6468967130a348b32f52325dd5a1c3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                10,
+                17,
+                24,
+                31
+              ],
+              "alpha": 0.5714285714285714,
+              "successComparisons": {
+                "10": 1,
+                "17": 2,
+                "24": 3,
+                "31": 4
+              },
+              "aslSuccess": 2.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 2.4285714285714284
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  10,
+                  17,
+                  24,
+                  31
+                ],
+                "alpha": 0.5714285714285714,
+                "successComparisons": {
+                  "10": 1,
+                  "17": 2,
+                  "24": 3,
+                  "31": 4
+                },
+                "aslSuccess": 2.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 2.4285714285714284
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n6-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

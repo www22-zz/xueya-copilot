@@ -1,0 +1,161 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:57+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "56f4e46dc66a1f4f42b1a00c65da97243a8815bf6879421c829dc6cf7b998571",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n04-q1",
+          "derivation": "人工审批的触发条件应基于可审计、可复现的规则，而不是依赖模型临场判断。通常按动作类型与影响范围预先设定阈值或清单，例如涉及资金支付、删除数据、批量外发信息等高风险动作触发人工审批。这样能保证一致性与安全性。逐项看：A 由模型自行判断，主观且不可靠，可能漏判；B 按动作类型与影响范围预先设定，符合风险分级与最小权限原则；C 只在启动时判断一次，无法覆盖运行期动态动作；D 所有动作同等审批，成本高且不区分风险，不合理。因此选 B。",
+          "optionChecks": [
+            "A: 错误。依赖模型自行判断高风险，缺乏稳定规则，易漏判且难审计。",
+            "B: 正确。按动作类型与影响范围预先设定，如资金、删除、批量外发，符合风险分级审批。",
+            "C: 错误。仅在启动时判断一次无法覆盖运行过程中的不同动作。",
+            "D: 错误。所有动作同等审批不区分风险，效率低且不符合风险分级原则。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "cc072ade5e04330c6e829eceb345a55cb3d74855fd564b4c9995bf893d12a5bd",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n03-q2",
+          "derivation": "用户请求删除个人数据时，合规且安全的做法是确保数据在所有存储位置均被删除或不可逆匿名化。个人数据可能存在于主数据库、日志、缓存、向量库、备份等多个副本中；仅删除主数据库记录、仅逻辑删除或忽略请求都会导致数据残留，无法满足删除请求。因此应覆盖所有副本，做到真删除或不可逆匿名化。",
+          "optionChecks": [
+            "A: 只删除主数据库中的记录即可——错误，日志、缓存、向量库、备份等仍可能保留个人数据。",
+            "B: 覆盖日志、缓存、向量库与备份等所有副本，做到真删除或不可逆匿名化——正确，满足彻底删除要求。",
+            "C: 忽略删除请求，因为数据已用于统计——错误，统计用途不能当然豁免删除请求。",
+            "D: 只把记录标记为逻辑删除，数据继续保留——错误，逻辑删除并未真正删除数据。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "e780d22bc4d935a58debe2f2982e2db4c6fa28d0c64949e221ee01c51edcdb07",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n03-q3",
+          "derivation": "将用户内容发送给外部模型或工具前，需要确认数据范围与留存政策；若数据包含敏感或个人信息，或外部留存政策不满足要求，应先进行脱敏/匿名化处理，以降低隐私与合规风险。因此空格处应填“脱敏”或“匿名化”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "脱敏",
+            "匿名化",
+            "脱敏或匿名化处理"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

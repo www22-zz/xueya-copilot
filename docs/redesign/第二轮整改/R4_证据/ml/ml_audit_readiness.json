@@ -1,0 +1,62 @@
+{
+ "precheck": ".tmp/r4-ml/local-precheck.json",
+ "structuralFailures": 0,
+ "chapterCandidates": [
+  {
+   "chapter": "ml-c01",
+   "file": ".tmp/r4-ml/candidates-ml-c01.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c01.json"
+  },
+  {
+   "chapter": "ml-c02",
+   "file": ".tmp/r4-ml/candidates-ml-c02.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c02.json"
+  },
+  {
+   "chapter": "ml-c03",
+   "file": ".tmp/r4-ml/candidates-ml-c03.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c03.json"
+  },
+  {
+   "chapter": "ml-c04",
+   "file": ".tmp/r4-ml/candidates-ml-c04.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c04.json"
+  },
+  {
+   "chapter": "ml-c05",
+   "file": ".tmp/r4-ml/candidates-ml-c05.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c05.json"
+  },
+  {
+   "chapter": "ml-c06",
+   "file": ".tmp/r4-ml/candidates-ml-c06.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c06.json"
+  },
+  {
+   "chapter": "ml-c07",
+   "file": ".tmp/r4-ml/candidates-ml-c07.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c07.json"
+  },
+  {
+   "chapter": "ml-c08",
+   "file": ".tmp/r4-ml/candidates-ml-c08.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c08.json"
+  },
+  {
+   "chapter": "ml-c09",
+   "file": ".tmp/r4-ml/candidates-ml-c09.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c09.json"
+  },
+  {
+   "chapter": "ml-c10",
+   "file": ".tmp/r4-ml/candidates-ml-c10.json",
+   "expectedReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-c10.json"
+  }
+ ],
+ "resumeCommands": [
+  "# 0) 确认 API 恢复（最小探针，1 次）",
+  ".venv\\Scripts\\python.exe .tmp\\r4-ml\\balance_probe.py",
+  "# 1) 逐章真实审核（batch 2 / workers 2，mimo-v2.6-pro 固定）",
+  ".venv\\Scripts\\python.exe -m scripts.r4.ml_audit_all"
+ ]
+}

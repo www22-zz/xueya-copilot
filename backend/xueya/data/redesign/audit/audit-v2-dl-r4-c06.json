@@ -1,0 +1,620 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:56:29+0800",
+  "total": 12,
+  "approved": 11,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c06-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "d18aa654bab2a70fd6d46a30536f89444db192bff1793a575183e9ce821072d0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n01-q1",
+          "derivation": "题干的递推式 h_t = tanh(W_x x_t + W_h h_{t-1} + b) 中，W_x、W_h、b 是模型参数，不带上标 t，表示在所有时间步复用同一组参数。因此参数量固定，与序列长度无关。逐项检查：A 说各不相同且参数量随时间步线性增加，与参数共享矛盾；B 说共享同一组参数、参数量与序列长度无关，正确；C 说只在最后一步更新，错误，参数在每个时间步都参与计算并通过 BPTT 更新；D 说只依赖当前输入不依赖 h_{t-1}，与递推式中含 W_h h_{t-1} 矛盾。",
+          "optionChecks": [
+            "A: 错误。若每个时间步参数各不相同，参数量会随步数增加，而标准 RNN 参数共享。",
+            "B: 正确。W_x、W_h、b 在所有时间步共享，参数量与序列长度无关。",
+            "C: 错误。参数在每个时间步都参与前向计算，训练时通过时间反向传播更新。",
+            "D: 错误。h_t 显式依赖 h_{t-1}，这正是循环结构。 "
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "af08cdd61637eda87f9444a48585594d7c5462202836a593ba6e734e81d8ad97",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n01-q2",
+          "derivation": "RNN 沿时间展开后，用链式法则从最后时间步向前逐时间步传播梯度，该算法称为随时间反向传播（Backpropagation Through Time，BPTT）。题干已给出缩写 BPTT，因此填空为“随时间反向传播”或“Backpropagation Through Time”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "随时间反向传播",
+            "Backpropagation Through Time",
+            "BPTT"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "bc838a18b0e82a0cc74d3a2b50ebf940bf913943b6fd1cd4cb80d58dce6bd696",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n01-q3",
+          "type": "short",
+          "derivation": "（1）普通 RNN 的隐状态递推为 h_t = φ(W_h h_{t-1} + W_x x_t + b)。损失对较早时刻 h_k 的梯度需经过从 t 到 k 的连乘：∂L/∂h_k = (∂L/∂h_t) ∏_{j=k+1}^{t} (∂h_j/∂h_{j-1})，其中 ∂h_j/∂h_{j-1} = D_j W_h，D_j = diag(φ'(·))。若 W_h 的谱半径或相关奇异值小于 1，且激活导数通常不超过 1，则连乘因子随距离 (t-k) 指数衰减；若大于 1，则指数爆炸。这就是长程依赖问题：远距离信息梯度被指数级放大或缩小，导致难以学习长程依赖。\n（2）每步传递因子平均为 0.5，50 步后的梯度因子约为 0.5^{50} = 2^{-50} ≈ 8.88×10^{-16}，即约 10^{-15} 数量级。缓解方法：使用门控循环结构（如 LSTM/GRU）的加性记忆路径；梯度裁剪（针对爆炸）；使用残差连接；合理初始化（如正交初始化）；使用 ReLU 等缓解饱和的激活函数。",
+          "optionChecks": [],
+          "finalAnswer": "（1）RNN 梯度需沿时间步连乘雅可比矩阵，若传递因子的谱范数/奇异值持续小于 1 则梯度随距离指数衰减，持续大于 1 则指数爆炸，导致远距离依赖难以学习。（2）0.5^{50}=2^{-50}≈8.88×10^{-16}，约 10^{-15} 数量级；缓解方法：采用 LSTM/GRU 等门控加性路径、梯度裁剪、残差连接、正交初始化等。",
+          "parts": {
+            "p1": {
+              "steps": "写出 RNN 递推 h_t=φ(W_h h_{t-1}+W_x x_t+b)，对 h_k 求导得 ∂L/∂h_k=(∂L/∂h_t)∏_{j=k+1}^{t}D_j W_h。连乘中每个因子由权重矩阵和激活导数决定；若其平均谱范数<1，则随步数指数衰减；若>1，则指数爆炸。",
+              "answer": "梯度沿时间步连乘雅可比矩阵，传递因子持续小于 1 导致指数衰减，持续大于 1 导致指数爆炸，从而产生长程依赖问题。"
+            },
+            "p2": {
+              "steps": "50 步传递因子为 0.5^{50}=2^{-50}。2^{10}≈10^3，故 2^{-50}≈10^{-15}，更精确为 8.88×10^{-16}。缓解方法包括门控结构（LSTM/GRU）、梯度裁剪、残差连接、正交初始化等。",
+              "answer": "约 10^{-15} 数量级（8.88×10^{-16}）；缓解方法：LSTM/GRU 门控加性路径、梯度裁剪（或残差连接、正交初始化等）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d1631d42d595bd252e229b332fd51695df282ef243d24f31f45a61ea4abaf1ce",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n02-q1",
+          "type": "single",
+          "derivation": "LSTM 的细胞状态更新 c_t = f_t ⊙ c_{t-1} + i_t ⊙ g_t 中，c_{t-1} 通过遗忘门 f_t 以逐元素乘法（加性路径的一部分）直接传到 c_t，而不是像普通 RNN 那样每步都经过完整的非线性变换和权重矩阵连乘。对 c_{t-1} 的梯度包含 f_t 项，形成较直接的加性梯度传播路径，从而缓解梯度消失。该结构并不保证输出范围在 (0,1)，也不能彻底消除所有长程依赖问题，更不是单纯增加参数量。",
+          "optionChecks": [
+            "A: 错误。加性结构的主要作用不是增加参数量；LSTM 参数量增加是结构结果，不是该式的主要目的。",
+            "B: 正确。c_t 对 c_{t-1} 的梯度含 f_t，提供更直接的加性传播路径，缓解梯度消失。",
+            "C: 错误。c_t 是加性更新，其范围不受 (0,1) 严格限制；只有门控和候选值常经 sigmoid/tanh 限制。",
+            "D: 错误。LSTM 只能缓解长程依赖问题，不能彻底消除所有长程依赖问题。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "a42372995a14b675f5418b0dd3dbf2bb8fe0df272d4fe3201df094b7908eea1f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n03-q1",
+          "derivation": "Seq2Seq 的经典编码器-解码器结构把整个输入序列压缩成一个固定长度向量，解码器每一步都依赖该向量，长序列时信息被压缩到有限维度，形成信息瓶颈。注意力机制在每个解码步根据当前解码状态对编码器各位置计算得分并 softmax 归一化，得到动态上下文向量，使解码器能按需关注输入的不同位置，从而缓解瓶颈。A 项：注意力通常增加参数与计算，不是减少参数量。B 项：准确描述主要动机。C 项：注意力不要求编码器去掉循环结构，二者可共存。D 项：注意力不能保证翻译完全正确。",
+          "optionChecks": [
+            "A: 不成立，注意力机制一般增加参数和计算量，而非减少参数量",
+            "B: 成立，正是为缓解固定长度上下文向量的信息瓶颈，使解码器按需关注编码器不同位置",
+            "C: 不成立，注意力机制与编码器是否使用循环结构无关，不要求去掉循环结构",
+            "D: 不成立，注意力机制不能保证翻译结果完全正确"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "211c925fa98ea74b18c7b346369026462b864256efd5a62f7581a2c2da1e0259",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n03-q2",
+          "derivation": "对注意力得分做 softmax 归一化后，得到的是同一解码步上各输入位置的注意力权重分布；softmax 输出非负且总和为 1，因此每个解码步的权重之和为 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "bb48dfd22d4604de0309ddbe282c502cc035b181650cd7856df0fd6aaa8fe9f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n02-q2",
+          "type": "fill",
+          "derivation": "LSTM 的遗忘门 f_t 由当前输入 x_t 与上一时刻隐状态 h_{t-1} 经 sigmoid 得到，逐元素乘到上一时刻细胞状态 C_{t-1} 上，即 C_t = f_t ⊙ C_{t-1} + i_t ⊙ g_t。因此它控制旧记忆 C_{t-1} 被保留的比例，故填“遗忘”。",
+          "optionChecks": [],
+          "finalAnswer": "遗忘",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "4671be740ef88f737399878ad05c50b9f10e485e949b475a56f1d116ddf35ea9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n02-q3",
+          "type": "short",
+          "derivation": "LSTM 每个时间步包含遗忘门、输入门、输出门以及候选记忆，门控由 sigmoid 产生 0 到 1 的保留/通过比例。遗忘门决定旧细胞状态保留多少；输入门决定新候选记忆写入多少；输出门决定当前细胞状态经过 tanh 后有多少暴露为隐状态。GRU 将 LSTM 的遗忘门与输入门合并为更新门，并引入重置门，同时取消独立的细胞状态，因此门控参数更少。按标准公式逐项计数：LSTM 每个门/候选的权重矩阵为 n_h×(n_x+n_h)，共 4 组，另有 4 个偏置向量，参数量约为 4n_h(n_x+n_h)+4n_h；GRU 有更新门、重置门、候选状态 3 组，参数量约为 3n_h(n_x+n_h)+3n_h。二者参数量比约为 4:3，即 GRU 约为 LSTM 的 3/4；当 n_h 远大于 n_x 时该比例近似成立，精确比例需计入偏置项。适用场景上，LSTM 表达与门控更细，适合长序列、长程依赖强或数据较充足的场景；GRU 参数少、训练与推理开销较低，适合数据量较小、算力受限或需要较快训练的场景，二者实际效果常需实验比较。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "LSTM 在 t 时刻有细胞状态 C_t 与隐状态 h_t。遗忘门 f_t=σ(W_f[h_{t-1},x_t]+b_f) 逐元素作用于 C_{t-1}，控制旧记忆保留比例；输入门 i_t=σ(W_i[h_{t-1},x_t]+b_i) 控制候选记忆 g_t=tanh(W_g[h_{t-1},x_t]+b_g) 写入当前细胞状态的比例，即 C_t=f_t⊙C_{t-1}+i_t⊙g_t；输出门 o_t=σ(W_o[h_{t-1},x_t]+b_o) 控制当前细胞状态经 tanh 后输出到隐状态的比例，即 h_t=o_t⊙tanh(C_t)。",
+              "answer": "遗忘门控制旧细胞状态 C_{t-1} 的保留比例；输入门控制新候选记忆写入细胞状态的比例；输出门控制当前细胞状态暴露为隐状态 h_t 的比例。"
+            },
+            "p2": {
+              "steps": "设输入维度 n_x、隐状态维度 n_h。LSTM 含遗忘门、输入门、候选记忆、输出门共 4 组 n_h×(n_x+n_h) 权重及 4 个 n_h 偏置，参数量 P_LSTM=4n_h(n_x+n_h)+4n_h。GRU 含更新门、重置门、候选状态共 3 组同形权重及 3 个偏置，参数量 P_GRU=3n_h(n_x+n_h)+3n_h。故 P_GRU/P_LSTM≈3/4，即 GRU 参数量约为 LSTM 的 75%，LSTM 约为 GRU 的 4/3；忽略偏置或 n_h≫n_x 时比例更接近 4:3。LSTM 门控更细、适合长程依赖强和数据较充足的场景；GRU 更轻量、训练更快，适合数据较少或算力受限场景。",
+              "answer": "参数量：LSTM 约 4n_h(n_x+n_h)+4n_h，GRU 约 3n_h(n_x+n_h)+3n_h，GRU 约为 LSTM 的 3/4，LSTM 约为 GRU 的 4/3。适用场景：LSTM 适合长序列、长程依赖强、数据较充足的任务；GRU 参数少、训练快，适合数据较少、算力受限或需快速训练的任务，实际选择应实验比较。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "1033b072d5a411c313cffcd107560d2ab03621d5d07f7f7efcaff0b82af70129",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确点积注意力是否除以 sqrt(d_k)；若给定的是已计算好的得分，则直接对得分做 softmax，不影响本题数值。; 保留两位小数时各权重四舍五入后和为 1.00；若要求严格和为 1，可按最大余数法微调，但通常接受 [0.64,0.24,0.09,0.03]。",
+        "result": {
+          "id": "dl-c06-n03-q3",
+          "type": "short",
+          "derivation": "（1）加性/点积注意力的一般流程：输入查询矩阵 Q、键矩阵 K、值矩阵 V。点积注意力先计算查询与键的相似度得分 S=QK^T（若为加性注意力则 S=w^T tanh(W_q Q + W_k K) 形式），再按最后一维做缩放（点积注意力常除以 sqrt(d_k)）并沿键维度做 softmax 得到注意力权重 A=softmax(S)，最后用权重对值加权求和 O=AV。若为单步，则 q 与各键 k_i 计算得分 s_i，softmax 得 α_i，输出为 Σ_i α_i v_i。\n（2）给定得分 [2,1,0,-1]。先减去最大值 2 以保证数值稳定：指数为 e^0=1, e^{-1}=0.367879, e^{-2}=0.135335, e^{-3}=0.049787，和为 1.553001。权重分别为 1/1.553001=0.6439≈0.64，0.367879/1.553001=0.2369≈0.24，0.135335/1.553001=0.0871≈0.09，0.049787/1.553001=0.0321≈0.03。四舍五入后为 [0.64,0.24,0.09,0.03]，总和为 1.00。权重含义：表示当前查询对各位置（各键对应值）的相对关注程度，权重越大该位置的值对加权和输出贡献越大；所有权重非负且和为 1，可视为在候选位置上的概率分布或软选择比例。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "（1）计算 S=QK^T（点积）或加性得分，缩放后 softmax 得权重 A，输出 O=AV；单步为 s_i=q·k_i，α_i=softmax(s)_i，输出 Σα_i v_i。",
+            "（2）softmax 权重约为 [0.64, 0.24, 0.09, 0.03]；表示各位置对当前查询的相对关注度/贡献比例，非负且和为 1。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "1. 由 Q、K 计算相似度得分：点积注意力 S=QK^T；加性注意力用可学习网络对 Q、K 组合打分。2. 对得分缩放（点积常用除以 sqrt(d_k)）。3. 沿键维度做 softmax 得注意力权重 A。4. 用 A 对 V 加权求和得输出 O=AV。单步时 q 与各 k_i 得 s_i，softmax 得 α_i，输出 Σ_i α_i v_i。",
+              "answer": "S=QK^T（或加性打分）→缩放→softmax 得权重→O=AV；单步为 α_i=softmax(q·k_i)，输出 Σα_i v_i。"
+            },
+            "p2": {
+              "steps": "得分 [2,1,0,-1]，减最大值 2 后指数为 [1,0.367879,0.135335,0.049787]，和 1.553001；归一化得 [0.6439,0.2369,0.0871,0.0321]，保留两位小数为 [0.64,0.24,0.09,0.03]。权重表示当前查询对各键位置的相对关注程度，越大则对应值对输出贡献越大，且权重非负、和为 1。",
+              "answer": "[0.64, 0.24, 0.09, 0.03]；表示各位置相对关注度/贡献比例，非负且和为 1。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未明确点积注意力是否除以 sqrt(d_k)；若给定的是已计算好的得分，则直接对得分做 softmax，不影响本题数值。",
+            "保留两位小数时各权重四舍五入后和为 1.00；若要求严格和为 1，可按最大余数法微调，但通常接受 [0.64,0.24,0.09,0.03]。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确点积注意力是否除以 sqrt(d_k)；若给定的是已计算好的得分，则直接对得分做 softmax，不影响本题数值。; 保留两位小数时各权重四舍五入后和为 1.00；若要求严格和为 1，可按最大余数法微调，但通常接受 [0.64,0.24,0.09,0.03]。"
+      ]
+    },
+    {
+      "id": "dl-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "96e508d300191ffcc88de1268d047d4aa3cd69fce287b97db70788be84c475bd",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n04-q1",
+          "type": "single",
+          "derivation": "字符级语言模型在小语料、CPU 上训练时，训练损失通常随训练逐步下降，模型优先拟合语料中高频、局部的字符模式（空格、常见字符搭配等），生成文本也先表现为这些局部统计规律。选项 A 符合这一真实可观察现象。选项 B 说几轮后困惑度必然达到人类水平，过于绝对且小语料小模型通常不能达到。选项 C 说小模型可稳定生成可靠事实性知识，不符合小模型和字符级模型的能力。选项 D 说不固定随机种子也能得到完全一致结果，忽略初始化、数据打乱等随机性，错误。因此选 A。",
+          "optionChecks": [
+            "A: 正确。训练损失逐步下降并先学会高频局部模式，是小语料字符级模型常见现象。",
+            "B: 错误。困惑度不会必然达到人类水平，且“几轮后必然”过于绝对。",
+            "C: 错误。小模型不能稳定生成可靠事实性知识。",
+            "D: 错误。不固定随机种子通常不能保证完全一致结果。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "a89042fe554b76aa6974bdbdd73dbdcd776735b6dfec27cf3361cc96797ff748",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n04-q2",
+          "derivation": "字符级语言模型在每个时间步需要预测下一个字符。字符表大小为 V，模型输出层产生 V 个未归一化分数（logits），通常通过 softmax 函数将其转换为概率分布，然后与真实下一字符的 one-hot 表示计算交叉熵损失。因此空白处应填“softmax”或“softmax 归一化/softmax 操作”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "softmax",
+            "softmax归一化",
+            "softmax 操作"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "91375319db652eb851d9c1d736fcdf14d3dc63fd8cd1e7da2afa61ff72b7e8b7",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c06-n04-q3",
+          "derivation": "（1）字符级语言模型最小实现：数据方面，收集文本，构建字符表（含特殊/未知字符可选），将文本编码为整数序列，按固定上下文长度切分输入-目标对（输入为前 n 个字符，目标为后一个字符或滑动窗口）。模型方面，可用嵌入层将字符索引映射为向量，接 RNN/LSTM/GRU 或简单 MLP/Transformer，输出层维度为字符表大小。训练方面，定义交叉熵损失，用优化器（如 Adam/SGD）最小化损失，按批次迭代并监控训练/验证损失。采样方面，给定起始字符或上下文，迭代地将模型输出经 softmax 得到概率分布，按贪心、温度采样或多项式采样选择下一字符，拼接并滑动上下文生成文本。\n（2）判断欠拟合/过拟合：比较训练损失与验证损失。若训练损失和验证损失都较高且接近，模型可能欠拟合（容量不足、训练不足或特征/上下文太短）；若训练损失持续下降而验证损失先降后升、二者差距明显增大，则过拟合。也可观察训练/验证准确率或困惑度。两个不能从该 CPU 小实验得出的结论示例：①不能据此断言某种模型结构在真实大规模语料上一定更优；②不能据此推断模型具备语义理解或泛化到其他语言/任务的能力；也不能仅凭小实验的损失曲线断定超参数在更大数据上的最优值。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "数据：构建字符表并把文本编码为整数序列，按固定上下文长度切分输入-目标对；模型：字符嵌入层 + 序列模型（如 RNN/LSTM/GRU 或 MLP/Transformer），输出层维度为字符表大小；训练：用交叉熵损失和优化器迭代训练，监控训练/验证损失；采样：给定上下文，经 softmax 得到下一字符概率，按贪心/温度/多项式采样生成字符并滑动上下文。",
+            "p2": "比较训练损失与验证损失：二者都高且接近→可能欠拟合；训练损失低而验证损失明显更高或先降后升→过拟合。不能从该 CPU 小实验得出的结论示例：不能断言某结构在真实大规模语料上一定更优；不能推断模型具备语义理解或可泛化到其他任务/语言。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "1. 数据：收集文本，建立字符到索引的映射，编码为整数序列，按上下文长度构造 (输入, 下一字符) 样本。2. 模型：嵌入层 + 序列建模层（RNN/LSTM/GRU 或 MLP/Transformer），输出层大小为字符表大小。3. 训练：交叉熵损失，优化器迭代更新，记录训练/验证损失。4. 采样：输入起始上下文，softmax 得概率，按策略选下一字符，滑动窗口重复生成。",
+              "answer": "数据构建字符表并切分上下文样本；模型用嵌入层+序列模型，输出维度为字符表大小；训练用交叉熵损失和优化器；采样时经 softmax 按贪心/温度/多项式采样逐字符生成。"
+            },
+            "p2": {
+              "steps": "比较训练损失与验证损失：都高且接近→欠拟合；训练低、验证高或验证先降后升→过拟合。外推边界：小规模 CPU 实验不能证明模型在真实大数据上的最优性，也不能证明其语义理解或跨任务泛化能力。",
+              "answer": "训练/验证损失都高且接近为欠拟合；训练损失低而验证损失明显更高或回升为过拟合。不能得出：某结构在真实大规模语料上一定更优；模型具备语义理解或可泛化到其他任务/语言。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

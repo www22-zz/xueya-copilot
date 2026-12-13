@@ -241,7 +241,9 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             plain = plain[:990] + '…'
 
         host = getattr(app.state, 'learning', None)
-        if not host or not app.state.config.api_key:
+        config = app.state.config
+        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        if not host or not audio_key:
             return JSONResponse({"ok": False, "error": "TTS_NOT_CONFIGURED", "fallback": True})
 
         try:
@@ -493,6 +495,12 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         if config.catalog_enabled:
             from .catalog_api import install_catalog
             install_catalog(app)
+            from .catalog_ai_exam import install_ai_exam
+            install_ai_exam(app)
+            from .learning_loop import install_learning_loop
+            install_learning_loop(app)
+            from .code_practice import install_code_practice
+            install_code_practice(app)
         from .companion_api import install_companion
         install_companion(app)
     return app

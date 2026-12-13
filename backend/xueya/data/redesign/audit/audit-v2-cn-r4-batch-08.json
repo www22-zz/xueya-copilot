@@ -1,0 +1,298 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:33:59+0800",
+  "total": 6,
+  "approved": 6,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "14cec75fcf2687bb91e1922a9a62a0c54aa0687fd1d4ac6f821e4035165bf139",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n05-q2",
+          "derivation": "令牌持有时间上限 THT=2 ms，链路速率 R=10 Mb/s=10^7 bit/s。若该站持续发送数据，2 ms 内可发送的比特数为 R×THT=10^7×2×10^-3=20000 bit。题目要求“不含帧开销”，因此不扣除令牌帧、帧头、FCS 等开销；每站转发时延 1 μs、环路传播时延 5 μs、令牌帧 3 字节只影响令牌循环/传播，不改变给定 THT 内的发送能力。故约为 20000 bit。",
+          "optionChecks": [
+            "A: 20000 bit，与 10 Mb/s×2 ms=20000 bit 一致，正确。",
+            "B: 2000 bit，少一个数量级，错误。",
+            "C: 200000 bit，多一个数量级，错误。",
+            "D: 2000000 bit，多两个数量级，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "ab012969c9303df5f36cd92533d4283f5c72842be96f7734f0936583e5df163b",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n05-q3",
+          "derivation": "逐项判断：A 正确，令牌传递是确定性/受控访问协议，令牌按环路顺序传递，重负载下各站仍有机会获得令牌，公平性可保证；B 错误，令牌环中同一时刻只有一个站持有令牌，不会因多站同时发送产生冲突，也不需要 CSMA/CD；C 正确，集中式轮询由主站依次向从站发送 poll 帧，从站被轮询到才可发送；D 错误，令牌传递在重负载下信道利用率高且稳定，不会像随机访问那样趋于崩溃。",
+          "optionChecks": [
+            "A: 正确。",
+            "B: 错误。",
+            "C: 正确。",
+            "D: 错误。"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "6ff332ad35f14894dfe9fb023ba9c83de17ce4f15d7993dc28103320adbe4c51",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n06-q1",
+          "derivation": "以太网最小帧长为 64 字节（不含前导码，含目的地址、源地址、类型/长度、数据和 FCS）。题目说数据字段长度为 30 字节且不含 FCS。设需填充 x 字节，则 6+6+2+30+x+4=64，解得 x=16。因此数据字段后需填充 16 字节。",
+          "optionChecks": [],
+          "finalAnswer": "16",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "215d6a301a76f5f9a255a9162cdfe168fa68a04dd7525a9227caa6dd691148f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n01-q1",
+          "derivation": "逐位扫描待发送数据 0111110111111，维护当前连续 1 的计数。第 1 位为 0，计数清零；随后连续 5 个 1，计数达到 5，按规则在其后插入一个 0，插入后计数清零；接着遇到数据中的 0，计数仍为 0；随后又连续 5 个 1，计数达到 5，再插入一个 0。末尾没有继续出现 1，因此不再插入。故共插入 2 个 0，填充后序列可写为 01111100111110。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "b23e37a5920a379f560590ab374acdc19a7144b739fefefdc6073f2602c42345",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n01-q2",
+          "derivation": "PPP 协议字段用于标识信息字段承载的协议。IPCP（IP Control Protocol）用于网络层协议参数协商，其协议字段值为 0x8021。0x0021 是 IPv4 数据报，0xC021 是 LCP，0x0800 是以太网 EtherType 中的 IPv4，不是 PPP 协议字段值。",
+          "optionChecks": [
+            "A: 0x0021 对应 PPP 中的 IPv4 数据报，不是 IPCP 配置消息，错误",
+            "B: 0x8021 对应 IPCP，配置本机 IP 地址的 Configure-Request/Configure-Ack 等消息使用该协议字段，正确",
+            "C: 0xC021 对应 LCP，用于链路建立与链路参数协商，不是 IPCP，错误",
+            "D: 0x0800 是以太网 EtherType 的 IPv4 值，不是 PPP 协议字段值，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "54f3929ba5fb52d4692f19584d734b75a6ac88de6ee7a53cb4644a65716e58f6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n01-q3",
+          "derivation": "异步 PPP 中，标志字节 0x7E 和转义字符 0x7D 均需转义。编码规则为：先输出转义字符 0x7D，再输出原字节与 0x20 异或后的结果。0x7E XOR 0x20 = 0x5E，因此 0x7E 编码为 0x7D 0x5E；0x7D XOR 0x20 = 0x5D，因此 0x7D 编码为 0x7D 0x5D。",
+          "optionChecks": [
+            "A: 0x7E 编码为 0x7D 0x5E，0x7D 编码为 0x7D 0x5D，符合规则，正确",
+            "B: 未进行与 0x20 的异或，错误",
+            "C: 缺少转义字符 0x7D，错误",
+            "D: 0x7D 的编码缺少转义字符 0x7D，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

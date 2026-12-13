@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:00+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "57e55cb9c267bb864f73cd196b14dbadf3a4c39423f89f0f1fb4a49ade915885",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题干未给出教材或课程中的固定术语表；若课程将“规划者拆分—多执行者完成—汇总”专门命名为“编排者—工作者模式”或“主从模式”，则也可接受这些表述。",
+        "result": {
+          "id": "ag-c06-n02-q2",
+          "derivation": "题干描述的是“规划者先拆分任务，再分给多个执行者并行完成，最后汇总结果”的编排方式。该方式在编排模式中对应“编排—执行—汇总”的分布式任务处理模式，通常称为“编排（Orchestration）”模式；若强调由中心规划者拆分并分配，也常表述为“编排者—工作者（Orchestrator-Worker）”模式。由于题干只要求填一个常见模式名称，最直接、通用的答案是“编排”。",
+          "optionChecks": [],
+          "finalAnswer": "编排",
+          "unique": true,
+          "ambiguities": [
+            "题干未给出教材或课程中的固定术语表；若课程将“规划者拆分—多执行者完成—汇总”专门命名为“编排者—工作者模式”或“主从模式”，则也可接受这些表述。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题给出的答案是“编排”，而标准答案为“编排者-工作者（orchestrator-worker）”，两者并非同一术语，存在实质差异。; 题干明确描述“规划者拆分、多个执行者分别完成、最后汇总”，该描述更贴合“编排者-工作者”模式，独立解题将其泛化为“编排”并称其为最直接答案，依据不足。; 独立解题的 ambiguities 中承认若课程固定术语为“编排者—工作者模式”也可接受，说明其自身答案并不唯一，却仍给出 unique: true 并选择“编排”，与标准答案冲突。; 解析与标准答案一致，均指向“编排者-工作者”模式，但独立解题结果与解析不一致，导致教学上无法直接发布。",
+        "result": {
+          "id": "ag-c06-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解题给出的答案是“编排”，而标准答案为“编排者-工作者（orchestrator-worker）”，两者并非同一术语，存在实质差异。",
+            "题干明确描述“规划者拆分、多个执行者分别完成、最后汇总”，该描述更贴合“编排者-工作者”模式，独立解题将其泛化为“编排”并称其为最直接答案，依据不足。",
+            "独立解题的 ambiguities 中承认若课程固定术语为“编排者—工作者模式”也可接受，说明其自身答案并不唯一，却仍给出 unique: true 并选择“编排”，与标准答案冲突。",
+            "解析与标准答案一致，均指向“编排者-工作者”模式，但独立解题结果与解析不一致，导致教学上无法直接发布。"
+          ],
+          "correctedAnswer": "编排者-工作者（orchestrator-worker）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干未给出教材或课程中的固定术语表；若课程将“规划者拆分—多执行者完成—汇总”专门命名为“编排者—工作者模式”或“主从模式”，则也可接受这些表述。",
+        "semantic:独立解题给出的答案是“编排”，而标准答案为“编排者-工作者（orchestrator-worker）”，两者并非同一术语，存在实质差异。; 题干明确描述“规划者拆分、多个执行者分别完成、最后汇总”，该描述更贴合“编排者-工作者”模式，独立解题将其泛化为“编排”并称其为最直接答案，依据不足。; 独立解题的 ambiguities 中承认若课程固定术语为“编排者—工作者模式”也可接受，说明其自身答案并不唯一，却仍给出 unique: true 并选择“编排”，与标准答案冲突。; 解析与标准答案一致，均指向“编排者-工作者”模式，但独立解题结果与解析不一致，导致教学上无法直接发布。"
+      ]
+    },
+    {
+      "id": "ag-c06-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "02ee959d22407531fb2bc553f50679ac3ae4a4cf47d34ffc251eb4d5c14eccc6",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n01-q3",
+          "derivation": "该循环仅以模型输出“完成”作为唯一退出条件，属于单点、语义型终止判据。需要从可靠性、可控性、资源与安全角度分析。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "潜在问题一：终止条件依赖模型自然语言输出，模型可能永不输出“完成”、输出变体（如“已完成”“done”）或误判完成，导致死循环/无法退出。潜在问题二：缺少最大轮数、超时、异常/错误、工具失败、预算/令牌上限等硬性保护，可能造成资源耗尽、成本失控或对外部系统持续产生副作用；同时若模型输出“完成”但任务实际未完成，也缺少校验。",
+              "answer": "①终止完全依赖模型输出“完成”，存在不输出、输出变体或误判完成导致死循环/无法退出的风险；②缺少最大轮数、超时、异常/工具失败、预算/令牌上限等硬性保护，可能资源耗尽、成本失控或持续产生副作用。"
+            },
+            "p2": {
+              "steps": "改进应把“模型声明完成”作为候选终止信号，并增加可验证的硬性终止条件和完成校验。例如：循环条件设为未完成且未超限；每轮检查是否达到最大迭代次数、总超时、令牌/费用预算、连续无进展次数、不可恢复错误；仅当模型输出规范化的完成信号且通过结果校验（如任务状态/断言/人工确认）时正常退出；否则达到任一硬限制即安全退出并报告未完成。",
+              "answer": "采用“正常完成 + 多重硬限制”的终止设计：while(未完成 && 轮数<MAX_ITERS && 未超时 && 未超预算 && 无不可恢复错误){执行一步；若模型输出规范化完成信号且通过结果校验，则正常退出；若连续无进展或达到任一硬限制，则安全退出并报告未完成/转人工。}"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "0cd1bfe924ade220e1e473161a2f500772af64a33fcd25247df17bdcda868cc9",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n02-q1",
+          "derivation": "提示链（chain）工作流把任务拆成固定顺序的若干步骤，每一步的提示/输出作为下一步输入，步骤间存在强依赖，适合流程确定、可预先编排的任务。逐项判断：A 描述的是先分类再分发，属于路由（routing）模式；B 描述步骤固定且前后强依赖，正是提示链；C 描述并行分支再聚合，属于并行化/扇出-聚合模式；D 描述运行时自由探索，属于自主 Agent/动态规划，不是固定链。",
+          "optionChecks": [
+            "A: 输入差异大、先分类再分发，属于路由模式，不是提示链最适合。",
+            "B: 步骤固定且前一步输出是后一步输入，符合提示链的强依赖顺序执行特征，成立。",
+            "C: 多个独立分支同时执行并聚合，属于并行化模式，不是提示链。",
+            "D: 运行时自由探索未知路径，属于自主 Agent/动态规划，不是固定提示链。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

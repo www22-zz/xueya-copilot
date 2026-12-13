@@ -16,6 +16,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from .exam_verifiers import verify_question as _verify_parameterised
+
 AUDIT_VERSION = 'qa-v2.0'
 RULES_VERSION = 'rules-2026-12-13'
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
@@ -255,7 +257,23 @@ def deterministic_binary_search(question):
             'reason': '按题目明确的中位取整约定计算出的比较序列为 ' + expected}
 
 
-DETERMINISTIC_CHECKS = (deterministic_insertion, deterministic_array_address, deterministic_binary_search)
+def deterministic_verification(question):
+    """Run the question's own parameterised verification specification.
+
+    Only questions carrying an explicit 'verification' block are affected; all
+    other questions keep the previous template checkers unchanged.  A malformed
+    or mismatching specification fails closed instead of being ignored.
+    """
+    spec = question.get('verification')
+    if not isinstance(spec, dict) or not spec.get('checks'):
+        return None
+    result = _verify_parameterised(question)
+    result['checker'] = 'deterministic_verification'
+    return result
+
+
+DETERMINISTIC_CHECKS = (deterministic_verification, deterministic_insertion,
+                        deterministic_array_address, deterministic_binary_search)
 
 
 def deterministic_check(question):
@@ -292,7 +310,47 @@ def independent_answer_matches(question, independent):
         independent = independent['result']
     qtype = question.get('type')
     if qtype in ('single', 'fill'):
-        return _answer_equal(qtype, question.get('answer'), independent.get('finalAnswer'))
+        if _answer_equal(qtype, question.get('answer'), independent.get('finalAnswer')):
+            return True
+        if qtype == 'fill':
+            # Independent solvers often answer a fill-in with a list of accepted
+            # phrasings, or append a short parenthetical explanation. Accept those
+            # equivalent forms, but never a different term: a prefix only counts when
+            # the next character is punctuation/space (not part of a longer word).
+            def norm(value):
+                return re.sub(r'\s+', '', str(value or '')).lower().strip('。.,，；;')
+
+            accepted = question.get('answer')
+            accepted = accepted if isinstance(accepted, list) else [accepted]
+            values = []
+            candidate = independent.get('finalAnswer')
+            if isinstance(candidate, list):
+                values.extend(candidate)
+            elif candidate not in (None, ''):
+                values.append(candidate)
+            parts = independent.get('parts') or {}
+            if isinstance(parts, dict):
+                for part in parts.values():
+                    if isinstance(part, dict):
+                        for key in ('answer', 'finalAnswer', 'value'):
+                            if part.get(key) not in (None, ''):
+                                values.append(part[key])
+                    elif part not in (None, ''):
+                        values.append(part)
+            for value in values:
+                text = norm(value)
+                for option in accepted:
+                    target = norm(option)
+                    if not target or not text:
+                        continue
+                    if text == target:
+                        return True
+                    if text.startswith(target):
+                        boundary = text[len(target)]
+                        if boundary in '（(：:，,。.;；、/ ':
+                            return True
+            return False
+        return False
     if qtype == 'multiple':
         return _answer_equal('multiple', question.get('answer'), independent.get('finalAnswer'))
     if qtype == 'short':

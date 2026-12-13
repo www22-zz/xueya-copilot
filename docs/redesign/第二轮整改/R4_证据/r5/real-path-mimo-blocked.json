@@ -1,0 +1,532 @@
+{
+  "mode": "full",
+  "startedAt": "2026-12-13T17:20:45+0800",
+  "database": {
+    "owner": "account-f6acb82e52d535e69bcd4d7bd19b9d93ab7d2193",
+    "requestStatus": "failed",
+    "publicFixedQuestions": 1187,
+    "totalQuestions": 1187,
+    "papers": 21,
+    "invocations": {
+      "count": 1,
+      "statusCounts": {
+        "unknown": 1
+      },
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "amount": null,
+      "amountStatus": "unknown",
+      "billingStatus": "not_reported"
+    },
+    "invocationPurposes": {}
+  },
+  "deliveryDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+  "steps": [
+    {
+      "step": "copy-database",
+      "at": "2026-12-13T17:20:45+0800",
+      "database": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5\\db\\workspace.sqlite",
+      "ok": true
+    },
+    {
+      "step": "install-service",
+      "at": "2026-12-13T17:20:45+0800",
+      "jobType": "ai-exam-generate",
+      "schemaReady": true
+    },
+    {
+      "step": "register-account",
+      "at": "2026-12-13T17:20:45+0800",
+      "httpStatus": 200,
+      "username": "r5-live-172045"
+    },
+    {
+      "step": "login-account",
+      "at": "2026-12-13T17:20:57+0800",
+      "httpStatus": 200,
+      "tokenIssued": true
+    },
+    {
+      "step": "create-request",
+      "at": "2026-12-13T17:20:57+0800",
+      "httpStatus": 200,
+      "operationId": "r5-live-20261213-172057"
+    }
+  ],
+  "poll": [
+    {
+      "at": "2026-12-13T17:20:57+0800",
+      "elapsedSeconds": 0.0,
+      "status": "queued",
+      "stage": "queued",
+      "approved": 0,
+      "audited": 0,
+      "paperId": null,
+      "error": null
+    },
+    {
+      "at": "2026-12-13T17:21:07+0800",
+      "elapsedSeconds": 10.0,
+      "status": "failed",
+      "stage": "failed",
+      "approved": 0,
+      "audited": 0,
+      "paperId": null,
+      "error": "AI_UNAVAILABLE"
+    }
+  ],
+  "status": "failed",
+  "amount": null,
+  "amountStatus": "unknown",
+  "model": "mimo-v2.6-flash",
+  "baseUrl": "https://api.xiaomimimo.com/v1",
+  "budgets": {
+    "runModelCalls": 16,
+    "runOutputTokens": 32768,
+    "runTimeoutSeconds": 300.0,
+    "maxOutputTokens": 4096
+  },
+  "catalogSchemaReady": true,
+  "before": {
+    "publicFixedQuestions": 1187,
+    "questions": 1187,
+    "papers": 21
+  },
+  "account": "r5-live-172045",
+  "requestId": "ai-exam-request-c457dc353c7565087a03dc0af63c223673d6a3a0",
+  "request": {
+    "requestId": "ai-exam-request-c457dc353c7565087a03dc0af63c223673d6a3a0",
+    "operationId": "r5-live-20261213-172057",
+    "status": "failed",
+    "stage": "failed",
+    "stageLabel": "生成失败",
+    "blueprint": {
+      "id": "blueprint-408-standard-v2",
+      "version": 2,
+      "questionCount": 47,
+      "totalScore": 150,
+      "durationMinutes": 180,
+      "realtime": true,
+      "generationMode": "realtime-ai-original"
+    },
+    "progress": {
+      "approved": 0,
+      "total": 47,
+      "audited": 0,
+      "evaluations": 0,
+      "percent": 0
+    },
+    "slots": [
+      {
+        "position": 1,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 2,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 3,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 4,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 5,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 6,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 7,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 8,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 9,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 10,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 11,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 12,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 13,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 14,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 15,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 16,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 17,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 18,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 19,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 20,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 21,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 22,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 23,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 24,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 25,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 26,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 27,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 28,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 29,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 30,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 31,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 32,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 33,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 34,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 35,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 36,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 37,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 38,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 39,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 40,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 41,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 13,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 42,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 10,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 43,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 10,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 44,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 13,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 45,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 8,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 46,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 7,
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "position": 47,
+        "subject": "计算机网络",
+        "type": "short",
+        "points": 9,
+        "status": "pending",
+        "attempts": 0
+      }
+    ],
+    "jobId": "d6ba4b5d-d778-4f0f-a577-373d96e08aab",
+    "paperId": null,
+    "error": {
+      "code": "AI_UNAVAILABLE",
+      "reason": "AI_UNAVAILABLE",
+      "positions": [],
+      "at": "2026-12-13T09:20:58.580Z",
+      "auditVersion": "qa-v2.0"
+    },
+    "usage": {
+      "modelCalls": 1,
+      "completedCalls": 0,
+      "failedCalls": 1,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "amount": null,
+      "amountStatus": "unknown",
+      "completedQuestions": 0,
+      "purposeCounts": {
+        "generate": 1
+      }
+    },
+    "createdAt": "2026-12-13T09:20:57.711Z",
+    "updatedAt": "2026-12-13T09:20:58.580Z",
+    "finishedAt": "2026-12-13T09:20:58.580Z"
+  },
+  "error": {
+    "code": "AI_UNAVAILABLE",
+    "reason": "AI_UNAVAILABLE",
+    "positions": [],
+    "at": "2026-12-13T09:20:58.580Z",
+    "auditVersion": "qa-v2.0"
+  }
+}

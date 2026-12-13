@@ -1,0 +1,350 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:07:26+0800",
+  "total": 4,
+  "approved": 3,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "cn-c01-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "e43a5430a3212e9318d7a9fde767de35933bc9be01c3f03a676a1dfb85131481",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "rtt_ms",
+            "ok": true,
+            "computed": {
+              "dataSendMs": 8.0,
+              "ackSendMs": 0.32,
+              "dataArrivalMs": 18.0,
+              "ackArrivalMs": 10.32,
+              "rttMs": 28.32
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "rtt_ms",
+              "ok": true,
+              "computed": {
+                "dataSendMs": 8.0,
+                "ackSendMs": 0.32,
+                "dataArrivalMs": 18.0,
+                "ackArrivalMs": 10.32,
+                "rttMs": 28.32
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "b0ea72356b3754ccb99b6525a38b7c7f537aee4668f0f2c1cbd823ea688d3bc2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.10.128",
+              "broadcast": "192.168.10.191",
+              "first": "192.168.10.129",
+              "last": "192.168.10.190",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.10.128",
+                "broadcast": "192.168.10.191",
+                "first": "192.168.10.129",
+                "last": "192.168.10.190",
+                "hosts": 62,
+                "mask": "255.255.255.192",
+                "prefix": 26
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "9e82188842fa791262c8110b9e0825fbf92ffef139435de992e465d0817e67d4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.5.0",
+              "broadcast": "192.168.5.255",
+              "first": "192.168.5.1",
+              "last": "192.168.5.254",
+              "hosts": 254,
+              "mask": "255.255.255.0",
+              "prefix": 24
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.5.0",
+              "broadcast": "192.168.5.255",
+              "first": "192.168.5.1",
+              "last": "192.168.5.254",
+              "hosts": 254,
+              "mask": "255.255.255.0",
+              "prefix": 24
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.5.0",
+              "broadcast": "192.168.5.255",
+              "first": "192.168.5.1",
+              "last": "192.168.5.254",
+              "hosts": 254,
+              "mask": "255.255.255.0",
+              "prefix": 24
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.5.0",
+                "broadcast": "192.168.5.255",
+                "first": "192.168.5.1",
+                "last": "192.168.5.254",
+                "hosts": 254,
+                "mask": "255.255.255.0",
+                "prefix": 24
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.5.0",
+                "broadcast": "192.168.5.255",
+                "first": "192.168.5.1",
+                "last": "192.168.5.254",
+                "hosts": 254,
+                "mask": "255.255.255.0",
+                "prefix": 24
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.5.0",
+                "broadcast": "192.168.5.255",
+                "first": "192.168.5.1",
+                "last": "192.168.5.254",
+                "hosts": 254,
+                "mask": "255.255.255.0",
+                "prefix": 24
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "b62818bfcbbda64212e4c0543c28247e685a4b2f8a3aa57cf8bc8795bfa6a24a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确采用 TCP Reno 还是 NewReno，以及 cwnd 更新的离散/连续模型；按常见 408 教材的 TCP Reno 快恢复规则（ssthresh=cwnd/2，cwnd=ssthresh+3）作答。若采用其他实现，数值可能不同。",
+        "result": {
+          "id": "cn-c08-n05-q2",
+          "derivation": "按题设采用“每个 RTT 内 cwnd 保持不变、RTT 结束时按累计新 ACK 更新”的离散模型。初始 cwnd=1、ssthresh=16。\n（1）慢启动阶段每收到一个新 ACK，cwnd 增加 1 MSS。第 1 个 RTT 发送 1 MSS，收到 1 个新 ACK，故 RTT1 结束 cwnd=2；RTT2 发送 2 MSS，收到 2 个新 ACK，cwnd=4；RTT3 发送 4 MSS，收到 4 个新 ACK，cwnd=8；RTT4 发送 8 MSS，收到 8 个新 ACK，cwnd=16。因此为 2、4、8、16 MSS。\n（2）慢启动在 cwnd 达到 ssthresh=16 MSS 时结束，即第 4 个 RTT 结束时结束；转入拥塞避免时 cwnd=16 MSS。\n（3）第 6 个 RTT 结束时 cwnd=18 MSS，发生 3 个重复 ACK，触发快重传/快恢复。按 TCP Reno，新的 ssthresh 取当前 cwnd 的一半，即 18/2=9 MSS；刚进入快恢复时（收到新确认之前）设置 cwnd=ssthresh+3 MSS（3 个重复 ACK 各加 1 MSS），即 9+3=12 MSS。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "RTT1：发送 1 MSS，收到 1 个新 ACK，cwnd=1+1=2；RTT2：发送 2 MSS，收到 2 个新 ACK，cwnd=2+2=4；RTT3：发送 4 MSS，收到 4 个新 ACK，cwnd=4+4=8；RTT4：发送 8 MSS，收到 8 个新 ACK，cwnd=8+8=16。",
+              "answer": "第 1、2、3、4 个 RTT 结束时 cwnd 分别为 2、4、8、16 MSS。"
+            },
+            "p2": {
+              "steps": "慢启动阶段 cwnd 每 RTT 翻倍：1→2→4→8→16。当 cwnd 达到 ssthresh=16 MSS 时，慢启动结束，转入拥塞避免。",
+              "answer": "慢启动在第 4 个 RTT 结束时结束；转入拥塞避免时 cwnd=16 MSS。"
+            },
+            "p3": {
+              "steps": "第 6 个 RTT 结束时 cwnd=18 MSS。收到 3 个重复 ACK 触发快重传/快恢复：新 ssthresh=max(cwnd/2, 2 MSS)=18/2=9 MSS；刚进入快恢复时 cwnd=ssthresh+3=9+3=12 MSS（尚未收到新确认）。",
+              "answer": "新的 ssthresh=9 MSS；刚进入快恢复时 cwnd=12 MSS。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未明确采用 TCP Reno 还是 NewReno，以及 cwnd 更新的离散/连续模型；按常见 408 教材的 TCP Reno 快恢复规则（ssthresh=cwnd/2，cwnd=ssthresh+3）作答。若采用其他实现，数值可能不同。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确采用 TCP Reno 还是 NewReno，以及 cwnd 更新的离散/连续模型；按常见 408 教材的 TCP Reno 快恢复规则（ssthresh=cwnd/2，cwnd=ssthresh+3）作答。若采用其他实现，数值可能不同。"
+      ]
+    }
+  ]
+}

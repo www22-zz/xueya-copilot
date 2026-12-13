@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:26+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c04-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "881b9c44d2e4d9f439f7c33600fc17c7464e2265dad997d6be23525d5179e27d",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n02-q1",
+          "derivation": "ReAct 的核心是把推理（Reasoning）与行动（Acting）交替进行：模型在每一步根据当前已有的推理和上一步工具/环境返回的真实观察，决定下一步动作，再根据新观察继续调整。与“先一次性规划全部步骤再执行”相比，这种循环式方法能在执行过程中不断用真实观察校正计划，从而减少对未验证假设的依赖。逐项看：A 说“不需要使用任何工具”，ReAct 通常正是借助工具与环境交互，错误；B 说“每一步都基于最新的真实观察调整，减少对未验证假设的依赖”，符合 ReAct 循环的主要优势；C 说“总调用次数一定更少”，循环式逐步决策通常可能增加调用次数，且“一定更少”无法成立；D 说“可以完全消除幻觉”，任何方法都不能保证完全消除幻觉，错误。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。ReAct 通常需要使用工具/环境交互，并非不需要工具。",
+            "B: 正确。ReAct 在每步利用最新真实观察调整后续推理与行动，降低对未验证假设的依赖。",
+            "C: 错误。逐步循环不保证总调用次数更少，反而可能因多次观察与调整而增加。",
+            "D: 错误。ReAct 可缓解但不能完全消除幻觉。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "3bcd38bff4eb0089045900435438d724070028eeadd8f0b06a7abfaed3f89da8",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n01-q2",
+          "derivation": "逐项分析：A，思维链把中间步骤显式写出，便于逐步检查每一步是否由前提出发、是否成立，正确。B，中间步骤看起来合理不等于逻辑或事实正确，可能存在隐藏错误、幻觉或计算错误，不能保证结论正确，错误。C，对可计算部分（如金额求和、比较）应由程序复算或校验，作为最终依据，可避免模型算术或推理错误，正确。D，简单事实查询不需要长思维链，强制输出长链通常增加 token 成本与延迟，正确。因此正确项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，显式中间步骤便于检查多步推理是否成立",
+            "B: 错误，中间步骤看似合理不能保证结论正确",
+            "C: 正确，可计算部分应由程序复算或校验作为最终依据",
+            "D: 正确，简单事实查询强制长思维链通常只增加成本"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "8427c78e881a9a5f6b763695760b812c75a932d7ca23f1e70b4bacab2470356a",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n01-q3",
+          "derivation": "该题要求说明如何用思维链组织“三个订单合计金额是否超过预算500元”的推理，并给出避免推理出错导致错误结论的校验方法。思维链应显式列出三个订单金额、求和、与500比较并给出结论；校验方法应使用程序或独立复算对金额求和与比较进行验证。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 明确目标：判断三个订单金额之和是否大于500元。2. 分别读取三个订单的金额，记为 a、b、c，并确认单位均为元。3. 计算合计 S = a + b + c。4. 将 S 与预算 500 比较：若 S > 500，则超过预算；若 S ≤ 500，则未超过预算。5. 输出结论时同时给出三个金额、合计值及比较结果，便于检查。",
+              "answer": "按“读取三个订单金额→求和→与500比较→给出结论”的顺序显式列出中间步骤。"
+            },
+            "p2": {
+              "steps": "避免推理出错导致错误结论的校验方法：不要仅依赖语言模型心算，而用程序或独立计算工具对三个订单金额重新求和，并将求和结果与500做比较；将程序复算结果与思维链中的合计和比较结果对照，若不一致则以程序复算为准并检查输入金额是否读取正确。",
+              "answer": "用程序或独立计算工具复算三个订单金额之和并与500比较，以复算结果作为最终依据。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

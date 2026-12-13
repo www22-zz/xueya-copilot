@@ -1,0 +1,853 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T21:32:34+0800",
+  "note": "Partial merge: only the pilot and 408 reports existed when the cross-device handoff checkpoint was written. Course-scene candidates were built and pre-checked but not audited.",
+  "total": 16,
+  "approved": 15,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ai408-co-s023",
+      "questionVersion": 2,
+      "contentHash": "fe8cceafb4c18240af106e219345c369e2dc9ef0af9accbe0fb76292625e2b37",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-co-s023",
+          "derivation": "总线宽度32位=4B，时钟100MHz，时钟周期T=10ns。突发事务：首地址阶段4个时钟周期，之后连续传输8个32位数据，每个数据1个时钟周期，共4+8=12个时钟周期=120ns。传输数据量=8×4B=32B。数据传输率=32B/120ns=32/(120×10^-9) B/s≈266.67×10^6 B/s≈267 MB/s。",
+          "optionChecks": [
+            "A: 约267 MB/s，计算为32B/120ns≈266.7MB/s，符合",
+            "B: 约308 MB/s，对应约104ns，不符合",
+            "C: 约400 MB/s，对应80ns，不符合",
+            "D: 约800 MB/s，对应40ns，不符合"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-co-s023",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0279",
+      "questionVersion": 2,
+      "contentHash": "055205c8e9b3bc91e6a90fad8839a574ee870605df21effcb30a6f714d55aa14",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 256,
+              "blockOffsetBits": 4,
+              "lineBits": 8,
+              "tagBits": 20,
+              "tagArrayBits": 5632,
+              "tagArrayBytes": 704
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 256,
+                "blockOffsetBits": 4,
+                "lineBits": 8,
+                "tagBits": 20,
+                "tagArrayBits": 5632,
+                "tagArrayBytes": 704
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0279",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0284",
+      "questionVersion": 2,
+      "contentHash": "795fbbe791905c78af997e170730a6bf2733cfa7332456babb489d6a5c630c18",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 104
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 104
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0284",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0292",
+      "questionVersion": 2,
+      "contentHash": "4f8b865d50cf339d26292b48f84a375a13d19bd03acdb9d9f1dc563c62f2b58a",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-co-s0292",
+          "derivation": "全相联、4块、LRU。逐次访问并维护Cache集合（按最近使用顺序，左为最久未用，右为最近使用）：\n1 未命中，Cache={1}，命中0\n2 未命中，Cache={1,2}，命中0\n3 未命中，Cache={1,2,3}，命中0\n4 未命中，Cache={1,2,3,4}，命中0\n1 命中，Cache={2,3,4,1}，命中1\n2 命中，Cache={3,4,1,2}，命中2\n5 未命中，淘汰3，Cache={4,1,2,5}，命中2\n1 命中，Cache={4,2,5,1}，命中3\n2 命中，Cache={4,5,1,2}，命中4\n3 未命中，淘汰4，Cache={5,1,2,3}，命中4\n4 未命中，淘汰5，Cache={1,2,3,4}，命中4\n5 未命中，淘汰1，Cache={2,3,4,5}，命中4\n总命中次数=4。",
+          "optionChecks": [
+            "A: 3，不符合逐次LRU模拟结果",
+            "B: 4，符合模拟结果",
+            "C: 5，不符合",
+            "D: 6，不符合"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0292",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0293",
+      "questionVersion": 2,
+      "contentHash": "54b55b55b4bbcedbd09c4e3c951b7f9086b3074e21bb08aa886c0c4b6d2ad511",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 104
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 104
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0293",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0296",
+      "questionVersion": 2,
+      "contentHash": "3055d480cdadbd51032bd2176148e5c92d4475fc2ac6df1f8befada7465884a2",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-co-s0296",
+          "derivation": "机器A执行时间 T_A=10s，时钟频率 f_A=500MHz，CPI_A=2.0。由 T_A = 指令数 I × CPI_A / f_A，得 I = T_A × f_A / CPI_A = 10 × 500×10^6 / 2.0 = 2.5×10^9 条指令。机器B指令数与A相同，I=2.5×10^9，f_B=800MHz，CPI_B=2.5，因此 T_B = I × CPI_B / f_B = 2.5×10^9 × 2.5 / (800×10^6) = 7.8125s。B相对A的加速比 = T_A / T_B = 10 / 7.8125 = 1.28。",
+          "optionChecks": [
+            "A: 12.5s，0.8：执行时间与加速比均错误。",
+            "B: 7.8125s，1.28：执行时间与加速比均正确。",
+            "C: 8s，1.25：执行时间与加速比均错误。",
+            "D: 8s，0.8：执行时间与加速比均错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0296",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0308",
+      "questionVersion": 2,
+      "contentHash": "44bf17c936f3e08a56c90324b41f7acc354b36586e90781bf6437004ab01ab10",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-co-s0308",
+          "derivation": "机器码 0 10010 1000000000：符号位0表示正数；阶码5位为10010B=18，移码偏置15，故实际阶码 E=18-15=3；尾数10位为1000000000，原码规格化隐含整数位1，故尾数真值为 1.1000000000B = 1 + 1/2 = 1.5。真值 = 1.5 × 2^3 = 12.0。",
+          "optionChecks": [
+            "A: 1.5 对应未乘阶码，错误",
+            "B: 3.0 对应阶码值或错误组合，错误",
+            "C: 6.0 对应 1.5×2^2，错误",
+            "D: 12.0 与计算一致，正确"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0308",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-co-s0314",
+      "questionVersion": 2,
+      "contentHash": "4e51c16ad3646e1401089c58afef35ec1dd2fc43c59f29f16bd844e880350f5f",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-co-s0314",
+          "derivation": "IEEE 754 单精度：符号位0为正；阶码8位 1000 0001B=129，实际阶码 E=129-127=2；尾数23位为 0100 0000 0000 0000 0000 000，即隐含1后为 1.01B = 1 + 1/4 = 1.25。真值 = 1.25 × 2^2 = 5.0。",
+          "optionChecks": [
+            "A: 5.0 与计算一致，正确",
+            "B: 2.5 对应 1.25×2，错误",
+            "C: 10.0 对应 1.25×2^3，错误",
+            "D: 1.25 未乘阶码，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-co-s0314",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0093",
+      "questionVersion": 2,
+      "contentHash": "ab92a7fd558d4acc21557dec746fcdb0d9f1e52096b431c15979ae7de4306627",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": "33",
+        "computedIndex": 0,
+        "reason": "按题目明确的中位取整约定计算出的比较序列为 33",
+        "checker": "deterministic_binary_search"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0093",
+          "derivation": "有序表下标 0..7，元素为 12,18,25,33,41,56,68,79。初始 low=0, high=7，mid=⌊7/2⌋=3，比较 A[3]=33，恰好等于目标 33，查找结束。因此依次比较的元素只有 33。",
+          "optionChecks": [
+            "A: 33，正确，第一次比较即命中",
+            "B: 41,25,33，错误，首次 mid 不是 41",
+            "C: 41,18,33，错误，首次 mid 不是 41",
+            "D: 25,33，错误，首次 mid 不是 25"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0093",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0098",
+      "questionVersion": 2,
+      "contentHash": "9f35cbb4f72f415eab33b00e6fe72a3593e55c7136e2aec7b07024a7413b8ad3",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "严格来说比较次数最多的元素有33和90两个，但选项中仅33出现，故按选项唯一确定。",
+        "result": {
+          "id": "ai408b-ds-s0098",
+          "derivation": "有序表下标1..9：1:12,2:18,3:25,4:33,5:41,6:56,7:68,8:79,9:90。折半查找每次取 mid=floor((low+high)/2)。构造判定树：根 mid=floor((1+9)/2)=5，即41；左区间[1,4] mid=floor((1+4)/2)=2，即18；右区间[6,9] mid=floor((6+9)/2)=7，即68。继续：18的左[1,1]为12，右[3,4] mid=3为25，25的右[4,4]为33；68的左[6,6]为56，右[8,9] mid=8为79，79的右[9,9]为90。各元素比较次数（根为1）：41:1；18,68:2；12,25,56,79:3；33,90:4。比较次数最多为4次，对应33和90。选项中只有33，因此选33。",
+          "optionChecks": [
+            "A: 33 的比较次数为4，是最大值之一，成立。",
+            "B: 56 的比较次数为3，不是最多，不成立。",
+            "C: 68 的比较次数为2，不是最多，不成立。",
+            "D: 79 的比较次数为3，不是最多，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "严格来说比较次数最多的元素有33和90两个，但选项中仅33出现，故按选项唯一确定。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0098",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "解析与独立推导一致：33 比较 4 次，为最多；严格说 90 也比较 4 次，但选项未列 90，不影响单选。",
+            "干扰项 56、68、79 的比较次数分别为 3、2、3，均少于 4，设置合理。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:严格来说比较次数最多的元素有33和90两个，但选项中仅33出现，故按选项唯一确定。"
+      ]
+    },
+    {
+      "id": "ai408b-ds-s0150",
+      "questionVersion": 2,
+      "contentHash": "978f95a84d68343a154cceca04324fb98b9ef72aed51873e036cf8a58c38c0a4",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0150",
+          "derivation": "直接插入排序升序。序列 5,3,8,1,9,2,7。处理元素 1 时，已有序前缀为 3,5,8。从后向前比较：第 1 次比较 1 与 8，1<8，8 后移；第 2 次比较 1 与 5，1<5，5 后移；第 3 次比较 1 与 3，1<3，3 后移；此时已到有序前缀前端，插入结束。含最后一次比较，共比较 3 次。",
+          "optionChecks": [
+            "A: 2 次，错误，比较次数不足",
+            "B: 3 次，正确，依次与 8、5、3 比较",
+            "C: 4 次，错误，多算一次",
+            "D: 5 次，错误，明显过多"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0150",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0162",
+      "questionVersion": 2,
+      "contentHash": "956dc690a981472160129a276f01fab056c8283e45b0f0ca0d0505ded870147f",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0162",
+          "derivation": "完全二叉树按层序从1编号，结点 i 若有左孩子则为 2i，有右孩子则为 2i+1。总结点数 n=2023。编号1012的结点：左孩子编号 2×1012=2024>2023，故无左孩子；因此也无右孩子。度为0。",
+          "optionChecks": [
+            "A: 度为0，正确。",
+            "B: 度为1，不成立，因为无左孩子。",
+            "C: 度为2，不成立。",
+            "D: 无法确定，不成立，完全二叉树结构由结点总数唯一确定。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0162",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0177",
+      "questionVersion": 2,
+      "contentHash": "5484d698fa5db308878c56dbf7ed7d433261d0a2d8116df0c57e762b96e9c031",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0177",
+          "derivation": "行优先存储，每行有 8 个元素（列下标 0..7）。A[3][5] 前面有 3 个完整行，共 3×8=24 个元素，本行前面有 5 个元素，所以线性偏移为 24+5=29。地址 = 1000 + 29×4 = 1000+116 = 1116。",
+          "optionChecks": [
+            "A: 1124 对应偏移 31，错误",
+            "B: 1108 对应偏移 27，错误",
+            "C: 1132 对应偏移 33，错误",
+            "D: 1116 对应偏移 29，正确"
+          ],
+          "finalAnswer": 3,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0177",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0202",
+      "questionVersion": 2,
+      "contentHash": "7b042c812cd62be58b5bd90087d51a2709054093ddcdc3637b5e32929b71ed2c",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0202",
+          "derivation": "Prim 算法每次从“未加入顶点”中选择与当前生成树之间边权最小的顶点加入。题目说本次加入的顶点为 v，并且 v 与生成树中各顶点相连的所有边权分别为 2、5、7、9。因此 v 到当前生成树的最小连接边权为 min{2,5,7,9}=2，本次加入 v 所用边就是权值为 2 的那条边。",
+          "optionChecks": [
+            "A: 2 是 v 到生成树所有连接边中的最小值，符合 Prim 算法选择规则，成立。",
+            "B: 5 不是最小值，若选它则违反 Prim 每次选最近未加入顶点的规则，不成立。",
+            "C: 7 不是最小值，不成立。",
+            "D: 9 不是最小值，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0202",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0204",
+      "questionVersion": 2,
+      "contentHash": "3fd14bb716308ed2f473380961ceaf22a54415fafd6a8b44403d4127b859d324",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0204",
+          "derivation": "直接插入排序升序。初始序列 (5,3,8,1,9,2)。处理到元素 1 时，前面已有序子序列为 {3,5,8}。将 1 插入时，从后向前比较：1<8，8 后移；1<5，5 后移；1<3，3 后移；到达子序列前端，停止。因此需要后移的元素为 8、5、3，共 3 个。",
+          "optionChecks": [
+            "A: 1 个，错误，实际后移 8、5、3 共 3 个",
+            "B: 2 个，错误，漏算一个后移元素",
+            "C: 3 个，正确，后移元素为 8、5、3",
+            "D: 4 个，错误，已有序子序列只有 3 个元素，不可能后移 4 个"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0204",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0259",
+      "questionVersion": 2,
+      "contentHash": "d06e119b8a882200a81d95c24a7c091890c969479011b14b397f93ab3ee87e26",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0259",
+          "derivation": "BFS 从 s 出发按层扩展，首次发现某顶点时经过的边数就是该顶点在 G 中到 s 的最短路径长度；BFS 树中根到该顶点的树上距离正是首次发现时的层数，因此 A 正确。BFS 树深度等于从 s 出发的最远最短路径长度（离心率），一般不等于图的直径；直径是任意两点最短路径长度的最大值，故 B 错。从不同起点做 BFS 可能得到不同 BFS 树，故 C 错。BFS 树只保证根到各点的树上距离等于图中最短路径长度，不保证任意两点的树上距离等于它们在 G 中的最短路径长度，故 D 错。",
+          "optionChecks": [
+            "A: BFS 树中根 s 到任意顶点的树上距离等于该顶点在 G 中到 s 的最短路径长度，正确。",
+            "B: BFS 树深度只等于从 s 出发的最大最短路径长度，不一定等于图的直径，错误。",
+            "C: 不同起点或同层不同访问顺序都可能得到不同 BFS 树，错误。",
+            "D: BFS 树中任意两点的树上距离不一定等于它们在 G 中的最短路径长度，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-ds-s0259",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

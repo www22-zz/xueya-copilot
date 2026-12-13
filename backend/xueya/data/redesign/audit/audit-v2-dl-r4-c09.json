@@ -1,0 +1,600 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:58:27+0800",
+  "total": 12,
+  "approved": 11,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "76f0fd27a5ba81c9f6f7e25f4688a37476c0879fbd67cff70d857840323047bc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n01-q1",
+          "derivation": "IoU（Intersection over Union，交并比）定义为两个区域（在目标检测中通常为预测边界框与真实边界框）交集面积与并集面积之比，即 IoU = |A∩B| / |A∪B|。它衡量两个边界框的重叠程度，与分类准确率、分辨率/速度之比、框数量之比均无关。",
+          "optionChecks": [
+            "A: 分类准确率——错误，IoU 衡量框重叠而非分类正确率。",
+            "B: 两个边界框的交集面积与并集面积之比——正确，符合 IoU 定义。",
+            "C: 图像分辨率与检测速度之比——错误，与 IoU 无关。",
+            "D: 检测框数量与真实框数量之比——错误，与 IoU 无关。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "e538f39a64ec59ee14b79a7f8c0c5de05bfb55610aef3dc3098c05c5f9de43da",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n01-q2",
+          "derivation": "非极大值抑制（Non-Maximum Suppression，NMS）是目标检测中用于去除重叠候选框的后处理算法，其名称中“非极大值”后接“抑制”，故填空为“抑制”。",
+          "optionChecks": [],
+          "finalAnswer": "抑制",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "1dccc7583009a9d00cebe61d16127dc0b96ed06a304a03e002edbc087459897f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n01-q3",
+          "derivation": "（1）锚框是在特征图每个空间位置上预设的一组不同尺度/长宽比的参考框，用于把目标检测从“直接回归任意框”转化为“以锚框为基准做类别判定与位置偏移回归”，从而覆盖不同大小和形状的目标，并降低回归难度。训练时通常依据锚框与真实框的匹配程度分配正负样本：常用依据是 IoU 阈值，例如 IoU 大于高阈值（如 0.7）的锚框标为正样本，IoU 小于低阈值（如 0.3）的标为负样本，介于两者之间的忽略；同时常把与每个真实框 IoU 最大的锚框强制标为正样本，以保证每个真实目标至少有一个正样本。不同算法阈值可能不同，也可能结合中心点是否落在真实框内等规则。\n（2）A=[0,0,2,2]，B=[1,1,3,3]。交集区域为 [max(0,1), max(0,1), min(2,3), min(2,3)] = [1,1,2,2]，宽=1、高=1，交集面积=1。A 面积=(2-0)*(2-0)=4，B 面积=(3-1)*(3-1)=4。并集面积=4+4-1=7。因此 IoU=1/7≈0.142857。",
+          "optionChecks": [],
+          "finalAnswer": "（1）锚框是预设的多尺度/多长宽比参考框，用于覆盖不同目标并作为类别判定和位置偏移回归的基准；训练时通常按锚框与真实框的 IoU 分配正负样本（高 IoU 为正、低 IoU 为负、中间忽略，并常将每个真实框的最大 IoU 锚框强制设为正样本）。（2）IoU=1/7≈0.1429。",
+          "parts": {
+            "p1": {
+              "steps": "锚框提供不同尺度与长宽比的先验参考框，使网络在特征图每个位置预测相对锚框的类别和偏移，提升对不同形状目标的覆盖与回归稳定性。正负样本分配通常依据锚框与真实框的 IoU：IoU 高于正阈值标为正，低于负阈值标为负，介于两者之间忽略；并常将每个真实框 IoU 最大的锚框强制标为正。",
+              "answer": "锚框是预设的多尺度/多长宽比参考框，用于覆盖不同目标并作为类别判定和位置偏移回归的基准；训练时通常按锚框与真实框的 IoU 分配正负样本（高 IoU 为正、低 IoU 为负、中间忽略，并常将每个真实框的最大 IoU 锚框强制设为正样本）。"
+            },
+            "p2": {
+              "steps": "交集：x 方向 [max(0,1), min(2,3)]=[1,2]，长度 1；y 方向 [max(0,1), min(2,3)]=[1,2]，长度 1；交集面积=1×1=1。A 面积=2×2=4，B 面积=2×2=4。并集面积=4+4-1=7。IoU=交集/并集=1/7≈0.142857。",
+              "answer": "IoU=1/7≈0.1429"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "17a8b20ea6e3c51fcbbae9385dc06b3980446ab3d0bc6b5ef0bb1af488e98080",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n02-q1",
+          "derivation": "语义分割只对每个像素预测类别，不区分同一类别中的不同个体；实例分割不仅预测像素类别，还要把同一类别的不同实例分开，即同时完成像素级分类与实例区分。因此主要区别是：实例分割区分同类不同个体，语义分割只区分像素类别。",
+          "optionChecks": [
+            "A: 错误。语义分割并不区分同类不同个体，实例分割才区分。",
+            "B: 正确。实例分割区分同类不同个体，语义分割只区分像素类别。",
+            "C: 错误。两者输出语义不同，并非完全相同。",
+            "D: 错误。语义分割输出像素级类别标签，不是只输出检测框。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "802c5bc8f696e94ff7ea47740336d4972d04f2438fe972cbc5610ef175e89c8c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n02-q2",
+          "derivation": "语义分割中常用平均交并比（mean Intersection over Union）衡量预测区域与真实区域的重合程度，其英文缩写为 mIoU。",
+          "optionChecks": [],
+          "finalAnswer": "mIoU",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "06584fef1ce3f8c57a4f4209c322abb18f5c4e6e2cd719d1f027a5d95dd80d89",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n02-q3",
+          "derivation": "逐项判断：A 语义分割为每个像素分配类别标签，正确；B 实例分割需在语义类别基础上区分同类不同个体，正确；C mIoU 先对每类计算 IoU 再取平均，小类权重不因像素数少而被淹没，相比像素准确率更能反映小类情况，正确；D 分割需要像素级标注，仅图像级标签不足，错误。",
+          "optionChecks": [
+            "A: 正确，语义分割输出逐像素类别标签",
+            "B: 正确，实例分割区分同一类别的不同个体",
+            "C: 正确，mIoU 对每类 IoU 取平均，类别不平衡时比像素准确率更能反映小类情况",
+            "D: 错误，分割任务需要像素级标注而非仅图像级标签"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "0e9456d1b94774bf0c942888b2e289a11faf3b82e5f9700fdc957f85232971a0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n03-q1",
+          "derivation": "CLIP 类模型通过图像编码器与文本编码器把图像和类别名称映射到同一嵌入空间，零样本分类时对给定图像计算其图像向量与各候选类别文本向量（如“a photo of a {class}”）的相似度，取相似度最高的类别作为预测。因此基本方式是相似度匹配而非训练新分类头、检测框定位或逐像素分类。",
+          "optionChecks": [
+            "A: 错误。零样本分类不针对目标类别单独训练分类头，CLIP 利用预训练的图像-文本对齐直接迁移。",
+            "B: 正确。计算图像向量与候选类别文本向量的相似度并取最相似类别，正是 CLIP 零样本分类做法。",
+            "C: 错误。CLIP 零样本分类不依赖目标检测框定位，属于整图/区域嵌入匹配。",
+            "D: 错误。直接输出每个像素类别是语义分割，不是图像级零样本分类。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "33784d4c39454ba58445c8bb3b47cadeca0c6e3d2958acb14f8fbac258471ac5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n03-q2",
+          "derivation": "图文对比学习（如 CLIP）在同一批次内把配对的图像-文本作为正样本、其余组合作为负样本，最大化正样本相似度并最小化负样本相似度，常用损失为 InfoNCE 对比损失，也称归一化温度缩放的交叉熵对比损失。",
+          "optionChecks": [],
+          "finalAnswer": "InfoNCE",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "0971cdec533777a564cf2c4e30405a7b98997ba7248479e918559b78945ef5f3",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n03-q3",
+          "derivation": "逐项分析多模态对齐相关说法。A：图文对比学习（如CLIP）通过对比损失拉近匹配图文对、推远不匹配对，正确。B：零样本分类需将候选类别名称编码为文本表示，与图像表示比较相似度，正确。C：对齐模型学习训练数据中的统计相关性，可能利用虚假相关，不能等同于因果理解，正确。D：网络图文数据受版权、隐私、许可等限制，不能无条件用于任何用途，错误。因此正确项为A、B、C。",
+          "optionChecks": [
+            "A: 正确，对比学习目标即让匹配图文对表示靠近",
+            "B: 正确，零样本分类依赖候选类别的文本嵌入",
+            "C: 正确，统计相关不等于因果理解",
+            "D: 错误，网络数据使用受版权、隐私和许可等约束"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "c04edab30d2d200c91163208fa80bb7d2b01b1b87ca4bb64dabd63b30acebe3e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n04-q1",
+          "derivation": "像素准确率=预测正确像素数/总像素数。当类别严重不均衡时，占多数像素的大类会主导该指标；模型即使完全忽略小类，仍可获得很高像素准确率，从而掩盖小类失效。A计算速度不是主要问题；C像素准确率可计算；D像素准确率与mIoU不等价，mIoU按类别交并比平均，更能反映小类表现。故主要问题是B。",
+          "optionChecks": [
+            "A: 错误，计算复杂度不是只报告像素准确率的主要缺陷",
+            "B: 正确，类别不均衡时大类主导指标并掩盖小类失效",
+            "C: 错误，像素准确率可以计算",
+            "D: 错误，像素准确率与mIoU不等价"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "453859b6eca65f7fe5c355c7abfcada0bafa1df107d19f0d568c4544b7149305",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "教材可能使用“分组评估”或“分片评估”等不同译名；若要求严格对应某一术语，需以课程教材为准。",
+        "result": {
+          "id": "dl-c09-n04-q2",
+          "derivation": "题干描述的是把整体数据按类别、场景、尺寸等子集拆分，并分别计算评估指标，以观察模型在不同子群上的表现。这种方法在机器学习/深度学习评估中称为“分组评估”或“分片评估”（slice-based evaluation）。填空处应填“分组”或“分片”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "分组",
+            "分片"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "教材可能使用“分组评估”或“分片评估”等不同译名；若要求严格对应某一术语，需以课程教材为准。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:教材可能使用“分组评估”或“分片评估”等不同译名；若要求严格对应某一术语，需以课程教材为准。"
+      ]
+    },
+    {
+      "id": "dl-c09-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "a92c3907673d13ecd171e7904c01e2162a9e7aa246c5a9f3bffe96d6bdc18424",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c09-n04-q3",
+          "derivation": "（1）数据集划分应满足：训练集、验证集、测试集互不重叠且同分布；划分前避免数据泄漏（如重复样本、同一患者/场景跨集合）；类别比例尽量一致（分层划分）；验证集用于调参与模型选择，测试集模拟未见数据，只在最终评估使用一次。若反复用测试集调参/选模型，测试集信息会泄漏到模型选择过程，导致评估结果乐观偏差，失去对泛化性能的无偏估计。\n（2）CPU 小规模视觉实验不能外推为 SOTA 或真实场景性能，理由包括：①规模与算力限制：小数据、小模型、短训练、CPU 算力有限，无法代表大规模训练和现代大模型/大数据下的性能上限；②数据与场景偏差：小规模实验数据分布、类别、采集条件有限，不能覆盖真实场景的多样性、长尾和域偏移；此外还可提评估不充分、超参未充分搜索等。题目要求两个理由，给出上述两点即可。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "原则：训练/验证/测试互斥、同分布、无泄漏、尽量分层；验证集用于调参和模型选择，测试集只做最终一次评估。原因：反复使用测试集会使测试信息参与模型选择，造成信息泄漏和乐观偏差，测试集不再代表未见数据，泛化误差估计失真。",
+              "answer": "数据集划分应保证训练集、验证集、测试集互不重叠且同分布，避免数据泄漏，类别比例尽量一致；验证集用于调参与模型选择，测试集只在最终评估使用一次。因为反复使用测试集会使其信息泄漏到模型选择中，导致评估结果乐观偏差，失去对泛化性能的无偏估计。"
+            },
+            "p2": {
+              "steps": "从实验规模和真实场景覆盖两方面说明外推边界。",
+              "answer": "两个理由：①CPU 小规模实验受数据规模、模型容量、训练时长和算力限制，不能代表大规模训练下的性能上限，因而不能据此宣称 SOTA；②小规模数据与有限场景不能覆盖真实场景的多样性、长尾分布和域偏移，实验结论不能外推为真实场景性能。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c09-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

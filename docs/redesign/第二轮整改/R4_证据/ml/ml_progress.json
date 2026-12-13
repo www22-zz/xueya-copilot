@@ -1,0 +1,146 @@
+{
+ "taskId": "task-16",
+ "agent": "r4-ml-course",
+ "status": "completed",
+ "updatedAt": "2026-12-13T10:04:29.930Z",
+ "branch": "remediation/r1-r6-20261213",
+ "summary": {
+  "course": {
+   "file": "backend/xueya/data/redesign/courses/machine-learning.json",
+   "bytes": 747588,
+   "id": "course-machine-learning",
+   "name": "机器学习",
+   "kind": "platform_course",
+   "visibility": "public",
+   "status": "published",
+   "chapters": 10,
+   "leaves": 49,
+   "questions": 155,
+   "byType": {
+    "single": 49,
+    "multiple": 27,
+    "fill": 37,
+    "short": 42
+   },
+   "coverageGapsUnder3": {},
+   "verifierModel": "deepseek-v4.1-flash"
+  },
+  "audit": {
+   "model": "deepseek-v4.1-flash",
+   "gate": "qa-v2.0",
+   "total": 155,
+   "approved": 155,
+   "rejected": 0,
+   "finalReport": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-final.json",
+   "firstRound": {
+    "approved": 141,
+    "rejected": 14
+   },
+   "repairRounds": 2,
+   "rejectedBreakdown": {
+    "fill": 12,
+    "multiple": 2
+   },
+   "repairs": "fill 11 题经 lead 修复共享匹配器后缓存重审翻 approved；multiple 2 题改写选项/解析后真实重审；fill 1 题改写题干消除歧义后重审；内容改动题 1 道重审（均无遗留 rejected）"
+  },
+  "dbCopy": {
+   "path": ".tmp/r4-ml/db/workspace.sqlite",
+   "import": {
+    "nodesCreated": 59,
+    "questionsInserted": 155,
+    "sourcesAdded": 4
+   },
+   "apply": {
+    "approved": 155,
+    "sourceUpdated": 155,
+    "dbVersionUpdated": 155
+   },
+   "verifyOnly": {
+    "courseId": "course-machine-learning",
+    "gate": "qa-v2.0",
+    "leaves": 49,
+    "covered": 49,
+    "gaps": {}
+   },
+   "dbChecks": {
+    "publishedQuestions": 155,
+    "activeQuestions": 155,
+    "leaves": 49,
+    "minPerLeaf": 3,
+    "maxPerLeaf": 5,
+    "coverageGapsUnder3": {},
+    "questionVersionRows": 310,
+    "publicationRows": 155,
+    "auditRows": 155,
+    "auditVerdicts": [
+     {
+      "verdict": "approved",
+      "n": 155
+     }
+    ],
+    "orphanQuestionKnowledge": 0,
+    "courseCount": 5
+   }
+  },
+  "apiUsage": {
+   "generation": {
+    "model": "mimo-v2.6-pro-ultraspeed (旧 MiMo 官方端点，402 前)",
+    "calls": 13,
+    "promptTokens": 21109,
+    "completionTokens": 14809,
+    "totalTokens": 35918,
+    "cost": "unknown"
+   },
+   "audit": {
+    "model": "deepseek-v4.1-flash (OpenCode Go)",
+    "calls": 182,
+    "promptTokens": 161856,
+    "completionTokens": 71513,
+    "totalTokens": 233369,
+    "gatewayListCost": 0.06686633,
+    "allowance": 0.04011979
+   },
+   "probes": {
+    "calls": 4,
+    "totalTokens": 100,
+    "gatewayListCost": 0.00002476
+   },
+   "totalTokens": 269387
+  },
+  "artifacts": {
+   "courseJson": "backend/xueya/data/redesign/courses/machine-learning.json",
+   "auditReports": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-{pilot,c01-c10,fix-01,fix-02,final}.json",
+   "scripts": [
+    "ml_content.json",
+    "ml_plan.json",
+    "ml_authored_questions.json",
+    "ml_generate.py",
+    "ml_materialize_authored.py",
+    "ml_precheck.py",
+    "ml_audit_all.py",
+    "ml_audit_status.py",
+    "ml_merge_audit_reports.py",
+    "ml_build_course.py",
+    "ml_token_report.py",
+    "ml_db_check.py"
+   ],
+   "record": "docs/redesign/第二轮整改/R4_机器学习课程建设记录.md",
+   "evidence": "docs/redesign/第二轮整改/R4_证据/ml/"
+  }
+ },
+ "unfinished": {
+  "deliveryIntegration": "未做（按任务规定只做自有副本；由 lead 按记录 §6 集成 .tmp/delivery/db）",
+  "notes": [
+   "交付库集成时先备份；只 apply 本批 ml 报告；不要用 import_redesign_content.py --replace",
+   "课程 exam408.covered=false，课程题不进入 408 标准卷"
+  ]
+ },
+ "leadNextCommands": [
+  "Copy-Item .tmp\\delivery\\db\\workspace.sqlite .tmp\\delivery\\backup-r4-ml-<date>.sqlite -Force",
+  ".venv\\Scripts\\python.exe -m scripts.import_course_incremental --course-file backend\\xueya\\data\\redesign\\courses\\machine-learning.json --data-dir .tmp\\delivery\\db --apply",
+  ".venv\\Scripts\\python.exe -m scripts.apply_question_audit --report backend\\xueya\\data\\redesign\\audit\\audit-v2-ml-r4-final.json --source backend\\xueya\\data\\redesign\\courses\\machine-learning.json --data-dir .tmp\\delivery\\db --apply --update-source",
+  ".venv\\Scripts\\python.exe -m scripts.r4.ml_build_course --sync-only",
+  ".venv\\Scripts\\python.exe -m scripts.import_course_incremental --course-file backend\\xueya\\data\\redesign\\courses\\machine-learning.json --data-dir .tmp\\delivery\\db --verify-only"
+ ],
+ "evidence": "docs/redesign/第二轮整改/R4_证据/ml/ml_final_summary.json"
+}

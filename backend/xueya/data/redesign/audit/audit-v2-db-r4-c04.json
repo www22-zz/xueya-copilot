@@ -1,0 +1,964 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:26+0800",
+  "total": 18,
+  "approved": 11,
+  "rejected": 7,
+  "questions": [
+    {
+      "id": "db-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "b973663aae3be7ce36015158029b3b864f52b4b7e517b9f4b4aaf9be120a0b21",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n01-q1",
+          "derivation": "数据库设计六阶段通常为：需求分析、概念结构设计、逻辑结构设计、物理结构设计、数据库实施、数据库运行与维护。题干说明已完成全局 E-R 图，明确了实体、属性与联系，且尚未涉及具体 DBMS 的表结构与索引。全局 E-R 图正是概念结构设计的核心产物；逻辑结构设计才把 E-R 图转换为关系模式并做主键、外键与范式分析；物理结构设计才涉及索引、分区与存取路径。因此当前处于概念结构设计阶段，直接产出为全局 E-R 图。",
+          "optionChecks": [
+            "A: 需求分析阶段的产物是数据流图、数据字典、需求说明书等，而题干已完成全局 E-R 图，故不成立。",
+            "B: 概念结构设计阶段以全局 E-R 图为直接产出，与题干“已绘制全局 E-R 图、尚未涉及 DBMS 表结构与索引”完全吻合，成立。",
+            "C: 逻辑结构设计阶段才把 E-R 图转换为关系模式并进行主键外键与范式分析，题干尚未进行，故不成立。",
+            "D: 物理结构设计阶段才设计索引、分区与存取路径，题干明确尚未涉及，故不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "f5eebffd2dd38897f8065a781ae7f3aa5a67c3dfcb53a8faf501849ada858fa6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c04-n01-q2",
+          "derivation": "数据库设计六阶段中，概念结构设计得到全局 E-R 图；随后逻辑结构设计将 E-R 图按转换规则转换为关系模式，并运用函数依赖与范式理论进行规范化，消除冗余与异常。因此该阶段称为逻辑结构设计阶段。",
+          "optionChecks": [],
+          "finalAnswer": "逻辑结构设计阶段",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c04-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "0f8d0b760e29d74bb1db3bab0117e7b2788851cccc153de81984d6ec9981e275",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n01-q3",
+          "derivation": "逐项判断：A 错，需求分析不仅要明确功能需求，还要收集数据量、数据完整性约束、处理频度等，为后续设计提供依据。B 对，概念结构设计以 E-R 模型描述实体、属性与联系，独立于具体 DBMS。C 错，物理结构设计（索引、分区、存储参数等）需根据运行情况和性能监控持续调整，并非上线后固定不变。D 对，运行与维护阶段包括监控慢查询、调整索引、备份恢复；若需求变化，应回到需求分析阶段重新迭代。因此正确项为 B、D。",
+          "optionChecks": [
+            "A: 错误。需求分析还需明确数据量、完整性约束、处理需求等。",
+            "B: 正确。概念结构设计用 E-R 模型描述实体、属性与联系，不涉及具体 DBMS 细节。",
+            "C: 错误。物理结构设计完成后仍可根据运行性能调整索引与分区。",
+            "D: 正确。运行维护需监控慢查询、调整索引、备份恢复，需求变化时回到需求分析迭代。"
+          ],
+          "finalAnswer": [
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "60d39e20c8632f0521cc9a40afe0ba015b9efc5cd417db8a3506f8455acaa51a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n02-q1",
+          "type": "single",
+          "prompt": "某电商系统中，一个客户可以下多个订单，每个订单只属于一个客户；订单中的每条明细行必须依附于某个订单才能存在，明细行自身只有商品编号与数量，无法单独标识。关于该场景的 E-R 建模，下列做法正确的是：",
+          "options": [
+            "把客户与订单之间的联系画成 m:n，并为明细行单独设置一个独立主键",
+            "把客户与订单之间的联系画成 1:n，把明细行建成弱实体集，其主键由订单主键与商品编号共同构成",
+            "把明细行建成强实体集并单独赋予自增主键，与订单之间画成 1:1 联系",
+            "把客户与订单之间的联系画成 1:1，明细行作为订单的多值属性处理"
+          ],
+          "derivation": "客户与订单：一个客户可下多个订单，每个订单只属于一个客户，故为 1:n（客户 1 端，订单 n 端）。明细行必须依附订单存在，且自身只有商品编号与数量，无法单独标识，符合弱实体集特征；其部分键可由商品编号承担，主键由所属订单主键与商品编号共同构成。逐项：A 把客户订单画成 m:n 错误，且给明细行独立主键不符合弱实体语义；B 正确；C 把明细行建成强实体并赋予自增主键，违背“必须依附订单、无法单独标识”的弱实体特征，1:1 联系也不妥；D 客户订单为 1:1 错误，明细行作为多值属性也不足以表达明细行含多个属性及弱实体语义。",
+          "optionChecks": [
+            "A: 错误。客户与订单应为 1:n；明细行不应单独设置独立主键。",
+            "B: 正确。客户订单为 1:n，明细行为弱实体集，主键由订单主键与商品编号共同构成。",
+            "C: 错误。明细行不能独立标识，不应建成强实体集；与订单也不是 1:1。",
+            "D: 错误。客户与订单不是 1:1；明细行含商品编号与数量，不宜仅作多值属性。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "488b009ef956c065cad2295c27d60b00338846815ae795c513dd36aadc7d3604",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n03-q1",
+          "derivation": "1:n 联系转换规则：将 1 端实体的主键作为外键放入 n 端实体对应的关系模式中，同时把联系自身的属性也放入 n 端关系模式。本题 A 端为 1，B 端为 n，因此应在 B 的关系中加入 A 的主键 a 作为外键，并把联系属性 r 放入 B 的关系。A 选项把 1:n 联系按 m:n 联系处理，错误；B 选项把外键和 r 放入 1 端 A，方向错误；D 选项新建关系且未在 B 中保留外键，错误。",
+          "optionChecks": [
+            "A: 错误。1:n 联系不需要新建以 (a,b) 为联合主键的联系关系，这是 m:n 联系的处理方式。",
+            "B: 错误。外键应放在 n 端 B，而不是 1 端 A；r 也应随外键放入 B。",
+            "C: 正确。B 的关系中加入 a 作为外键，并将联系属性 r 一并放入 B 的关系。",
+            "D: 错误。新建 R(a,r) 且 b 只保留在 B 中不能表达 A 与 B 的联系，且主键设置不合理。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "f6f484dbe53a041c5a3a182c4e1f066a185ac0365292fe1d4e4ecfb06fdabb7f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "derivation": "m:n 联系单独转换为关系模式时，其主键由各参与实体的主键组合而成。由多个属性共同构成的主键在关系数据库中称为复合主键（也称组合主键）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "复合主键",
+            "组合主键"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "9d472cd28c92062009d3cd5342aa26ad3e81626b73af68295f9e37b9bd8e9aca",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c04-n02-q2",
+          "derivation": "E-R模型中，属性按是否可直接存储分为基本属性和派生属性。派生属性不直接存储，而是由其他属性通过运算得到。年龄可由出生日期与当前日期计算得到，因此属于派生属性（也称导出属性）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "派生",
+            "导出"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c04-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "c81aee1ea0d87817414be5732281676d061113cce6c5297d6fbc4518942f5707",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n02-q3",
+          "derivation": "（1）教师与课程：一个教师可讲授多门课程，每门课程只由一位教师讲授，因此是1:n联系（教师端为1，课程端为n）。学生与课程：每门课程可被多名学生选修，每名学生可选修多门课程，因此是m:n联系。（2）成绩是选修联系上的属性，应安置在“学生—课程”的选修联系上，而不是学生实体或课程实体上。省、市、区是对家庭住址的进一步拆分，属于复合属性（住址由省、市、区组成）。一名学生可有多个联系电话，联系电话是同一学生实体的多值属性。（3）若把联系电话误建成独立实体并设主键，则电话成为独立实体，学生与电话之间需另建联系；电话主键（如电话号码）可能重复或变更，且难以体现“电话从属于学生”的语义，容易产生冗余、更新异常和联系基数表达不当等问题。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "教师—课程：教师1端，课程n端，因为一门课程只由一位教师讲授，而一位教师可讲授多门课程，故为1:n。学生—课程：学生与课程互相都可多个，故为m:n。",
+              "answer": "教师—课程为1:n（一对多）；学生—课程为m:n（多对多）。"
+            },
+            "p2": {
+              "steps": "成绩描述的是某学生选修某课程这一联系，故放在选修联系上。省、市、区是住址的组成部分，故住址为复合属性。联系电话一名学生可有多个，故为多值属性。",
+              "answer": "成绩放在学生—课程选修联系上；省、市、区构成复合属性（住址）；联系电话为多值属性。"
+            },
+            "p3": {
+              "steps": "独立实体需有主键，电话作为实体后与学生通过联系关联；电话号码可能重复、变更，且语义上电话从属于学生，独立建模会造成冗余、更新异常及联系基数/主键选择困难。",
+              "answer": "会造成语义弱化、数据冗余和更新异常，主键选择困难，并需额外联系表达从属关系。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "f224445580283ea31d3ba271693be72141815510b8be2665b050b20be7abd0dc",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n03-q3",
+          "derivation": "按 E-R 到关系模式转换规则：1:n 联系通常把 1 端主键作为外键放入 n 端实体关系，因此“员工”关系应含“部门号”外键，A 正确。m:n 联系必须转换为独立关系，其主键由两端实体主键联合构成，即（工号，项目号），B 正确。联系属性“承担角色”属于“参与”联系，应放入“参与”关系，而不是放入“员工”关系，C 错误。部门与员工是不同实体且为 1:n 联系，不应合并为一个关系，D 错误。",
+          "optionChecks": [
+            "A: 正确。1:n 的“隶属”联系可在“员工”关系中加入“部门号”外键表达。",
+            "B: 正确。m:n 的“参与”联系必须新建关系，主键为（工号，项目号）。",
+            "C: 错误。“承担角色”是“参与”联系的属性，应放入“参与”关系，不能放入“员工”关系。",
+            "D: 错误。“部门”和“员工”是不同实体，合并会丢失实体语义并造成冗余，不符合转换规则。"
+          ],
+          "finalAnswer": [
+            0,
+            1
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "5396b135939e3b2443eb0f6685ea65c5d59e7fa1c834cb80d811f2b2451ffaf8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n04-q1",
+          "derivation": "F={A→B, B→C, C→D}。由 A→B→C→D 得 A→D，故 A 能决定全部属性，A 是候选码。B 的闭包为 B+={B,C,D}，不含 A，不能决定全部属性；C+={C,D}；D+={D}，均不是候选码。又因 A 是单属性候选码，任何包含 A 的超集都不是候选码；不含 A 的属性集闭包均不含 A，不能成为候选码。因此 A 是唯一候选码。",
+          "optionChecks": [
+            "A: 正确。A+={A,B,C,D}，且 A 为唯一候选码。",
+            "B: 错误。B+={B,C,D}，不能决定 A，B 不是候选码。",
+            "C: 错误。B、C 均不能决定全部属性，不是候选码。",
+            "D: 错误。A 就是单属性候选码。"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "6573ee29b09d8f2229848dd76958f838ae4dec329c275ac4e20ad67d7f116a66",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n05-q1",
+          "derivation": "设 R=S，F={学号→学生姓名, 学号→院系, (学号,课程号)→成绩}。分解为 S1(学号,学生姓名,院系) 与 S2(学号,课程号,成绩)。\n1) 无损连接性：S1∩S2={学号}。在 F 中，学号→学生姓名、学号→院系，因此学号是 S1 的候选码（S1 中所有属性均由学号决定）。由分解的无损连接判定定理：若 R1∩R2→R1 或 R1∩R2→R2 属于 F+，则分解无损。这里 S1∩S2={学号}→S1 成立，所以该分解是无损连接分解。\n2) 依赖保持性：F 中的 (学号,课程号)→成绩 只涉及 S2 的属性，可由 S2 上的投影依赖保持；学号→学生姓名、学号→院系 只涉及 S1 的属性，可由 S1 上的投影依赖保持。因此 F 中每个函数依赖都能在某个子模式中检查，分解保持依赖。\n综上，该分解既无损连接又保持依赖。\n选项逐项检查：\nA: 既无损连接又保持依赖——成立。\nB: 无损连接但不保持依赖——不成立，因为依赖被保持。\nC: 不无损连接但保持依赖——不成立，因为分解无损。\nD: 既不无损连接也不保持依赖——不成立。",
+          "optionChecks": [
+            "A: 成立：S1∩S2={学号} 且 学号→S1，故无损；F 中各依赖分别落在 S1 或 S2 中，故保持依赖。",
+            "B: 不成立：依赖被保持。",
+            "C: 不成立：分解是无损连接分解。",
+            "D: 不成立：既无损又保持依赖。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "d789171e0f122be39c1c5216eb8b47b7d944ef719d313c5d4344e3b12d8a6335",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确 A、B、C 中哪些是主属性以及全部候选码；按通常教材语境，A→B、B→C 且 B 不决定 A 表示存在非主属性对码的传递依赖，故最高为 2NF。",
+        "result": {
+          "id": "db-c04-n05-q2",
+          "derivation": "R(A,B,C) 中存在非平凡函数依赖 A→B、B→C，且 B 不能函数决定 A。由 A→B 与 B→C 可推出 A→C；又因 B 不能决定 A，A→C 不是直接依赖，而是通过非主属性/非候选码属性 B 产生的传递依赖。题目问“R 最高只能达到第几范式”。在只给出这些依赖、未说明其他候选码或主属性信息时，按经典教材判定：存在非主属性对候选码的传递依赖，则 R 满足 2NF 但不满足 3NF，因此最高为第二范式（2NF）。",
+          "optionChecks": [],
+          "finalAnswer": "第二范式（2NF）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未明确 A、B、C 中哪些是主属性以及全部候选码；按通常教材语境，A→B、B→C 且 B 不决定 A 表示存在非主属性对码的传递依赖，故最高为 2NF。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确 A、B、C 中哪些是主属性以及全部候选码；按通常教材语境，A→B、B→C 且 B 不决定 A 表示存在非主属性对码的传递依赖，故最高为 2NF。"
+      ]
+    },
+    {
+      "id": "db-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "75fffad51f5ff834db126e921e189d9ba92315b305fc232aff3fd2ebb7c6cf84",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n04-q2",
+          "derivation": "属性闭包计算：初始 A+={A}。由 A→B，因 A⊆A+，加入 B，得 {A,B}。由 B→C，因 B⊆A+，加入 C，得 {A,B,C}。无其他依赖可用，故 A+={A,B,C}。",
+          "optionChecks": [],
+          "finalAnswer": "ABC",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "98c14787f4561ff1509a8d7a1b4680d189db8cb156fe87982bbc7d2d8277ada4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n04-q3",
+          "derivation": "对 F={AB→C, C→D, D→B, E→A} 逐项分析。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "计算 (A,E)+：初始 {A,E}。由 E→A 已含 A；由 AB→C，因 A,B 中 B 尚未出现，暂不可用；由 C→D 不可用；由 D→B 不可用。当前 {A,E} 无法推出新属性，故 (A,E)+={A,E}。判断 AE→D：若 AE→D∈F+，则 D 应属于 (A,E)+，但 D∉{A,E}，所以 AE→D 不属于 F+。",
+              "answer": "(A,E)+={A,E}；AE→D 不属于 F+。"
+            },
+            "p2": {
+              "steps": "候选码是能决定全部属性且真子集不能决定全部属性的属性集。先看各属性在依赖左部的出现情况：A 出现在 E→A 的右部，B 出现在 D→B 的右部，C 出现在 AB→C 的右部，D 出现在 C→D 的右部，E 只出现在左部且从不出现在右部。因此 E 必须属于每个候选码。计算 E+：初始 {E}，由 E→A 得 {A,E}；此时仍不能触发 AB→C（缺 B），故 E+={A,E}，不是全属性。加入 A 后 (A,E)+={A,E}，仍不是全属性。加入 B：计算 (A,B,E)+：初始 {A,B,E}；由 E→A 已有 A；由 AB→C 得 C，集合 {A,B,C,E}；由 C→D 得 D，集合 {A,B,C,D,E}，为全属性。故 ABE 是超码。检查其真子集：AE+={A,E}，BE+：初始 {B,E}，由 E→A 得 {A,B,E}，由 AB→C 得 C，由 C→D 得 D，得全属性，所以 BE 也是候选码；AB+：初始 {A,B}，由 AB→C 得 C，由 C→D 得 D，由 D→B 已有 B，得 {A,B,C,D}，不含 E，故 AB 不是超码。再检查 BE 的真子集：B+={B}（D→B 不能反向推出 D），E+={A,E}，均非全属性，故 BE 是候选码。检查 ABE 的真子集：AE 非全属性，AB 非全属性，BE 是全属性，因此 ABE 不是候选码（含候选码 BE）。还需检查其他可能候选码：由于 E 必须出现，候选码必含 E。含 E 且不含 A、B 的只有 E，非全属性；含 E 和 A 不含 B 的 AE 非全属性；含 E 和 B 不含 A 的 BE 已是候选码；含 E、A、B 的 ABE 含候选码 BE，不是候选码。故全部候选码为 BE。理由：E 是唯一不出现在任何函数依赖右部的属性，必属于每个候选码；E+={A,E} 不能决定全部属性，而 BE+={A,B,C,D,E}，且 B+={B}、E+={A,E} 均不能决定全部属性，所以 BE 是唯一候选码。",
+              "answer": "R 的全部候选码为 BE（唯一候选码）。"
+            },
+            "p3": {
+              "steps": "平凡依赖指右部属性完全包含于左部的函数依赖。F 中：AB→C 左部 {A,B} 不含 C，非平凡；C→D 左部 {C} 不含 D，非平凡；D→B 左部 {D} 不含 B，非平凡；E→A 左部 {E} 不含 A，非平凡。因此 F 中没有平凡依赖。检验最小覆盖：先看各依赖左部是否有多余属性。AB→C：若删 A，则 B+={B}，不能推出 C；若删 B，则 A+={A}，不能推出 C，故 A、B 均非冗余。C→D、D→B、E→A 左部均单属性，无冗余左部属性。再看是否有冗余依赖：删除 AB→C 后，用其余依赖计算 (A,B)+：初始 {A,B}，C→D 不可用，D→B 已有 B，E→A 不可用，无法推出 C，故 AB→C 不冗余。删除 C→D 后，C+：初始 {C}，无依赖可用（AB→C 需 A,B；D→B 需 D；E→A 需 E），不能推出 D，故 C→D 不冗余。删除 D→B 后，D+：初始 {D}，无依赖可用，不能推出 B，故 D→B 不冗余。删除 E→A 后，E+：初始 {E}，无依赖可用，不能推出 A，故 E→A 不冗余。因此 F 已是最小覆盖，无需删除冗余依赖或冗余左部属性。",
+              "answer": "F 中没有平凡依赖；F 已是最小覆盖，无需删除冗余依赖或冗余左部属性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案/解析 p2 给出候选码为 EB、EC、ED，但独立推导与验证表明唯一候选码是 BE（即 EB），EC 与 ED 不是候选码：E+={A,E}，C+={C,D,B} 不含 E，D+={D,B} 不含 E，故 EC、ED 均不能决定全部属性。; 解析 p2 中“逐个检验含 E 的子集，得 (E,B)+=(E,C)+=(E,D)+=全属性”错误：(E,C)+={A,B,C,D,E}? 实际 E→A 得 A，C→D 得 D，D→B 得 B，AB→C 已有 C，故 (E,C)+={A,B,C,D,E} 为全属性，但 EC 含候选码 BE 吗？不，EC 不含 B 作为子集？EC 的真子集 E、C",
+        "result": {
+          "id": "db-c04-n04-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案/解析 p2 给出候选码为 EB、EC、ED，但独立推导与验证表明唯一候选码是 BE（即 EB），EC 与 ED 不是候选码：E+={A,E}，C+={C,D,B} 不含 E，D+={D,B} 不含 E，故 EC、ED 均不能决定全部属性。",
+            "解析 p2 中“逐个检验含 E 的子集，得 (E,B)+=(E,C)+=(E,D)+=全属性”错误：(E,C)+={A,B,C,D,E}? 实际 E→A 得 A，C→D 得 D，D→B 得 B，AB→C 已有 C，故 (E,C)+={A,B,C,D,E} 为全属性，但 EC 含候选码 BE 吗？不，EC 不含 B 作为子集？EC 的真子集 E、C 均非全属性，故 EC 也应为候选码？需重新核对：E→A，C→D，D→B，AB→C。从 {E,C} 出发：E→A 得 A，C→D 得 D，D→B 得 B，AB→C 已有 C，故 {A,B,C,D,E} 全属性，且 E+={A,E} 非全，C+={C,D,B} 非全，所以 EC 也是候选码。同理 {E,D}：E→A 得 A，D→B 得 B，AB→C 得 C，得全属性，且 E+、D+ 非全，所以 ED 也是候选码。因此候选码应为 BE、CE、DE（即 EB、EC、ED），标准答案正确，独立推导 p2 错误地只给出 BE。",
+            "独立推导 p2 中“BE+={A,B,C,D,E}，且 B+={B}、E+={A,E} 均不能决定全部属性，所以 BE 是唯一候选码”遗漏了 EC、ED 同样满足候选码条件；其“含 E 和 B 不含 A 的 BE 已是候选码；含 E、A、B 的 ABE 含候选码 BE”推理不完整，未检验 EC、ED。",
+            "解析 p3 称“F 中四条依赖右部都不含于左部，均非平凡”正确；但需注意最小覆盖检验中删除 C→D 后，C+ 在其余依赖下是否真不能推出 D：其余依赖 AB→C、D→B、E→A，从 C 出发无可用依赖，确实不能推出 D，故 C→D 不冗余，此部分正确。",
+            "教学上解析 p2 与独立推导冲突，且独立推导结论错误，需修正独立推导或解析，当前不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案/解析 p2 给出候选码为 EB、EC、ED，但独立推导与验证表明唯一候选码是 BE（即 EB），EC 与 ED 不是候选码：E+={A,E}，C+={C,D,B} 不含 E，D+={D,B} 不含 E，故 EC、ED 均不能决定全部属性。; 解析 p2 中“逐个检验含 E 的子集，得 (E,B)+=(E,C)+=(E,D)+=全属性”错误：(E,C)+={A,B,C,D,E}? 实际 E→A 得 A，C→D 得 D，D→B 得 B，AB→C 已有 C，故 (E,C)+={A,B,C,D,E} 为全属性，但 EC 含候选码 BE 吗？不，EC 不含 B 作为子集？EC 的真子集 E、C"
+      ]
+    },
+    {
+      "id": "db-c04-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "9ec8930f7845a80cd2e9e31bead444d661fbb2682409188f9a3daf8ed3bad373",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n05-q3",
+          "derivation": "候选码：A+=ABCD，A 为唯一候选码，主属性为 A，非主属性为 B,C,D。F 中 A→B、A→D 左部为单属性，B→C 左部 B 不是候选码。\n\n1) 2NF：候选码 A 是单属性，不存在非主属性对候选码的真子集部分依赖，因此 R 满足 2NF。\n2) 3NF：A→B 且 B→C，B 不是超键，C 为非主属性，故 C 传递依赖于候选码 A，R 不满足 3NF。\n3) 分解 R1(A,B)、R2(C,D)：R1∩R2=∅，公共属性为空，无法用无损连接判定条件保证无损；实际自然连接会产生笛卡尔积，通常不能保持原关系，故不是无损连接分解。\n4) 分解 R1(A,B,D)、R2(B,C)：A→B 在 R1 中保持，A→D 在 R1 中保持，B→C 在 R2 中保持，因此保持全部函数依赖。\n\n逐项：A 正确；B 正确；C 错误；D 正确。",
+          "optionChecks": [
+            "A: 正确。候选码 A 为单属性，非主属性 B,C,D 对 A 不存在部分依赖，满足 2NF。",
+            "B: 正确。A→B、B→C，且 B 不是超键，C 为非主属性，存在传递依赖，不满足 3NF。",
+            "C: 错误。R1∩R2=∅，不满足无损连接条件，自然连接会丢失原关系信息。",
+            "D: 正确。A→B、A→D 可由 R1 保持，B→C 由 R2 保持，全部函数依赖均被保持。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "397095597bc8ad9c489afd6143c46ae6f1b324034a2ab03f41c45fbd759bc39b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n06-q1",
+          "derivation": "逐项分析：\nA：4NF 要求对每个非平凡多值依赖 X→→Y，X 都是超键。若存在非平凡多值依赖 A→→B 且 A 不是超键，则违反 4NF，应通过分解消除该多值依赖。正确。\nB：4NF 不仅约束非平凡函数依赖，还约束非平凡多值依赖；多值依赖直接影响 4NF 判定。错误。\nC：反规范化引入冗余以提高查询效率，可能带来更新异常，但并不必然破坏事务的原子性与持久性；原子性和持久性由事务机制保证。错误。\nD：BCNF 只约束非平凡函数依赖，4NF 还约束非平凡多值依赖；满足 BCNF 不一定满足 4NF，二者不等价。错误。\n因此只有 A 正确。",
+          "optionChecks": [
+            "A: 正确。非平凡多值依赖左部非超键即违反 4NF，应分解消除。",
+            "B: 错误。4NF 判定必须考虑多值依赖。",
+            "C: 错误。反规范化不必然破坏事务原子性与持久性。",
+            "D: 错误。BCNF 与 4NF 不等价，BCNF 不一定满足 4NF。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "12c76c2e9f2d3168d797c8726da1dddadc7e6fe15c2ec7b343d9d9d9a1d6de2a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c04-n06-q2",
+          "derivation": "多值依赖的补依赖性质：若在关系模式 R(A,B,C) 中 A→→B 成立，则 A→→C 也成立；反之亦然。题目已给出 A→→B 与 A→→C 同时成立，因此由多值依赖的补依赖性质可推出 A→→(B∪C) 成立。由于 R 的属性集为 {A,B,C}，B∪C 即 R 中除 A 外的全部属性，所以可写为 A→→BC。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "BC",
+            "B∪C",
+            "B C"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案要求填 B|C（即 B 与 C 的连接依赖），但 independent 的 finalAnswer 为 BC/B∪C/B C，二者语义不同：前者是连接依赖记号，后者是属性并集。; 解析称“多值依赖具有合并性”，但多值依赖的合并规则是：若 X→→Y 且 X→→Z，则 X→→YZ；这推出的是 A→→BC，而不是 A→→B|C。解析把“合并性”与“连接依赖”混为一谈，推导与结论不一致。; 解析中“由 A→→B|C 不能反推 A→→B 与 A→→C”方向性说明本身可讨论，但无法支撑标准答案 B|C；按标准多值依赖公理，由 A→→B 与 A→→C 应推出 A→→BC，而非 A→→B|C。; 干",
+        "result": {
+          "id": "db-c04-n06-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案要求填 B|C（即 B 与 C 的连接依赖），但 independent 的 finalAnswer 为 BC/B∪C/B C，二者语义不同：前者是连接依赖记号，后者是属性并集。",
+            "解析称“多值依赖具有合并性”，但多值依赖的合并规则是：若 X→→Y 且 X→→Z，则 X→→YZ；这推出的是 A→→BC，而不是 A→→B|C。解析把“合并性”与“连接依赖”混为一谈，推导与结论不一致。",
+            "解析中“由 A→→B|C 不能反推 A→→B 与 A→→C”方向性说明本身可讨论，但无法支撑标准答案 B|C；按标准多值依赖公理，由 A→→B 与 A→→C 应推出 A→→BC，而非 A→→B|C。",
+            "干扰项/答案别名 B,C、B和C 与 B|C 混用，容易让学生把属性并集与连接依赖混淆，教学上不可发布。"
+          ],
+          "correctedAnswer": [
+            "BC",
+            "B∪C",
+            "B C"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案要求填 B|C（即 B 与 C 的连接依赖），但 independent 的 finalAnswer 为 BC/B∪C/B C，二者语义不同：前者是连接依赖记号，后者是属性并集。; 解析称“多值依赖具有合并性”，但多值依赖的合并规则是：若 X→→Y 且 X→→Z，则 X→→YZ；这推出的是 A→→BC，而不是 A→→B|C。解析把“合并性”与“连接依赖”混为一谈，推导与结论不一致。; 解析中“由 A→→B|C 不能反推 A→→B 与 A→→C”方向性说明本身可讨论，但无法支撑标准答案 B|C；按标准多值依赖公理，由 A→→B 与 A→→C 应推出 A→→BC，而非 A→→B|C。; 干"
+      ]
+    },
+    {
+      "id": "db-c04-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "e51b913ae08dfab4246d2ef2d00c9fda3a7975b96d521959dda1e3764303ee53",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "p2 中若仅分解为 R1(员工, 语言) 与 R2(项目, 语言)，该分解不是无损连接；题目要求给出消除多值依赖的 4NF 分解方案，因此需补充保留连接属性的子关系或说明采用包含员工、项目的连接关系。",
+        "result": {
+          "id": "db-c04-n06-q3",
+          "derivation": "R(员工, 项目, 语言) 的候选键为 (员工, 项目, 语言)。题设给出员工→部门、项目→预算，以及员工→→语言、项目→→语言。4NF 要求每个非平凡多值依赖 X→→Y 的左部 X 都是超键。员工→→语言与项目→→语言均非平凡，且员工、项目都不是 R 的超键，因此 R 不满足 4NF。消除多值依赖可按多值依赖左部与右部进行分解：R1(员工, 语言)、R2(项目, 语言)，同时为保留函数依赖可加入 R3(员工, 部门)、R4(项目, 预算)。R1 与 R2 的公共属性为语言，语言不是 R1 或 R2 的键，因此仅 R1、R2 的分解不是无损连接；但若把 R 分解为 R1(员工, 语言)、R2(项目, 语言)、R3(员工, 项目, 部门, 预算) 或等价地保留原连接关系，则可通过公共属性员工、项目进行无损连接。更直接地，按 4NF 分解为 R1(员工, 语言)、R2(项目, 语言)、R3(员工, 项目, 部门, 预算) 可无损连接，且各子关系满足 4NF（R3 中无题设非平凡多值依赖）。反规范化合并回一张表时，需要应用层事务、触发器或约束保证员工-语言、项目-语言、员工-部门、项目-预算之间的一致性，避免更新异常。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "R 的属性为员工、项目、语言，候选键为 (员工, 项目, 语言)。4NF 判定：对每个非平凡多值依赖 X→→Y，X 必须是超键。题设员工→→语言成立，且员工不是超键；项目→→语言成立，且项目不是超键。因此 R 违反 4NF，违反的具体依赖为 员工→→语言 与 项目→→语言。",
+              "answer": "R 不满足 4NF；违反 4NF 的依赖是 员工→→语言 和 项目→→语言，因为它们的左部员工、项目都不是 R 的超键。"
+            },
+            "p2": {
+              "steps": "为消除非平凡多值依赖，按左部与右部拆分：R1(员工, 语言) 消除 员工→→语言；R2(项目, 语言) 消除 项目→→语言；同时保留函数依赖相关属性，可设 R3(员工, 部门)、R4(项目, 预算)。若只取 R1、R2，公共属性为语言，语言不是任一子关系的键，因此不是无损连接。若采用 R1(员工, 语言)、R2(项目, 语言)、R3(员工, 项目, 部门, 预算)，则 R1 与 R3 公共属性员工是 R1 的键，R2 与 R3 公共属性项目是 R2 的键，可无损连接。",
+              "answer": "4NF 分解方案：R1(员工, 语言)、R2(项目, 语言)、R3(员工, 项目, 部门, 预算)（或进一步拆为 R3(员工, 部门)、R4(项目, 预算) 并保留连接关系）。该分解是无损连接的。"
+            },
+            "p3": {
+              "steps": "反规范化合并后，员工-语言、项目-语言、员工-部门、项目-预算之间的独立性可能被破坏，产生更新异常。工程上需通过数据库约束（主键、外键、唯一约束、检查约束）、触发器或应用层事务保证：员工掌握语言与项目使用语言的组合不被错误关联；员工部门、项目预算的修改保持一致；批量更新时使用事务并校验依赖。",
+              "answer": "需要采取一致性保障措施：使用事务保证原子性；用主键、外键、唯一约束和检查约束限制非法数据；用触发器或应用层校验维护员工-语言、项目-语言、员工-部门、项目-预算之间的一致性；对反规范化冗余字段的更新进行统一入口控制，避免更新异常。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "p2 中若仅分解为 R1(员工, 语言) 与 R2(项目, 语言)，该分解不是无损连接；题目要求给出消除多值依赖的 4NF 分解方案，因此需补充保留连接属性的子关系或说明采用包含员工、项目的连接关系。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p1 判定 R 不满足 4NF 的结论正确，但题设 R(员工,项目,语言) 中并未包含“部门”“预算”属性，解析却直接使用员工→部门、项目→预算，属性集与题面不一致。; p2 标准解析给出 R1(员工,语言) 与 R2(员工,项目,预算,部门)，但 independent 指出仅 R1、R2 公共属性为语言、语言不是键，因此不是无损连接；解析却称“分解无损连接”，二者实质冲突。; independent 的 p2 方案为 R1(员工,语言)、R2(项目,语言)、R3(员工,项目,部门,预算)，与解析的 R1(员工,语言)、R2(员工,项目,预算,部门) 不一致；且 R2 含“语言”与否、是否保",
+        "result": {
+          "id": "db-c04-n06-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p1 判定 R 不满足 4NF 的结论正确，但题设 R(员工,项目,语言) 中并未包含“部门”“预算”属性，解析却直接使用员工→部门、项目→预算，属性集与题面不一致。",
+            "p2 标准解析给出 R1(员工,语言) 与 R2(员工,项目,预算,部门)，但 independent 指出仅 R1、R2 公共属性为语言、语言不是键，因此不是无损连接；解析却称“分解无损连接”，二者实质冲突。",
+            "independent 的 p2 方案为 R1(员工,语言)、R2(项目,语言)、R3(员工,项目,部门,预算)，与解析的 R1(员工,语言)、R2(员工,项目,预算,部门) 不一致；且 R2 含“语言”与否、是否保留项目→→语言，均未统一。",
+            "题面 R 只有员工、项目、语言三属性，却要求分解出部门、预算，属于题目属性集与依赖集不匹配，需修题；解析未落实该修题提示。",
+            "p3 工程一致性措施本身合理，但建立在 p2 错误分解之上，整体教学不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:p2 中若仅分解为 R1(员工, 语言) 与 R2(项目, 语言)，该分解不是无损连接；题目要求给出消除多值依赖的 4NF 分解方案，因此需补充保留连接属性的子关系或说明采用包含员工、项目的连接关系。",
+        "semantic:p1 判定 R 不满足 4NF 的结论正确，但题设 R(员工,项目,语言) 中并未包含“部门”“预算”属性，解析却直接使用员工→部门、项目→预算，属性集与题面不一致。; p2 标准解析给出 R1(员工,语言) 与 R2(员工,项目,预算,部门)，但 independent 指出仅 R1、R2 公共属性为语言、语言不是键，因此不是无损连接；解析却称“分解无损连接”，二者实质冲突。; independent 的 p2 方案为 R1(员工,语言)、R2(项目,语言)、R3(员工,项目,部门,预算)，与解析的 R1(员工,语言)、R2(员工,项目,预算,部门) 不一致；且 R2 含“语言”与否、是否保"
+      ]
+    }
+  ]
+}

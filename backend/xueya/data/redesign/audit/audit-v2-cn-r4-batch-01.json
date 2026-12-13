@@ -1,0 +1,326 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:32:49+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "f712cf1c17db214cae1ccc6ccf4bce9bdba99d2410383756000290b247cf63a7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n01-q1",
+          "derivation": "题目先区分了网络的工作方式划分（边缘部分、核心部分）和功能逻辑划分（资源子网、通信子网）。在功能逻辑划分中，资源子网负责提供和处理数据资源，通信子网负责数据的传输。通信子网由通信处理机（如路由器、交换机等）和通信链路组成，专门承担数据传输任务。因此空格应填“通信子网”。",
+          "optionChecks": [],
+          "finalAnswer": "通信子网",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "3a5667a9455a3335c22a4d57e24ae909e6f20da1ef914be93b3de6e95b13d55c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n02-q1",
+          "derivation": "按覆盖范围分类：局域网覆盖约100m至数km，通常由一个单位拥有，数据速率较高；城域网覆盖一个城市，可视为多个局域网互联；广域网覆盖数百至数千公里，节点一般为路由器，强调网络之间的互联。题目描述的正是广域网的特征，因此空格应填“广域网”。",
+          "optionChecks": [],
+          "finalAnswer": "广域网",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "73438a445ea8815f816a59153412bc5d20754affad0b64f0820e0e92d23c5af4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n02-q2",
+          "derivation": "题目要求：任一终端接入或拔出时不影响其他终端的正常通信，且便于集中管理和故障定位。逐项分析：A总线型拓扑中所有终端共享一条总线，任一终端接入/拔出或总线故障会影响其他终端，且故障定位困难，不满足要求。B星型拓扑以交换机为中心，各终端通过独立链路连接到中心交换机，任一终端接入或拔出只影响该终端自身，不影响其他终端；中心交换机便于集中管理和故障定位，满足要求。C环型拓扑中终端依次串接成闭合环路，任一终端或链路故障可能影响整个环路，且接入/拔出需要断开环路，不满足要求。D网状拓扑中每对终端之间都单独铺设一条链路，可靠性高但成本极高，且终端接入/拔出需要增加或删除多条链路，管理复杂，不满足“便于集中管理”的要求。综合可靠性与管理便利性，星型拓扑最适宜。",
+          "optionChecks": [
+            "A: 总线型拓扑，所有终端共享一条总线——不成立，共享总线导致任一终端接入/拔出或故障影响其他终端，且故障定位困难。",
+            "B: 星型拓扑，以交换机为中心连接各终端——成立，各终端独立链路接入中心交换机，接入/拔出不影响其他终端，便于集中管理和故障定位。",
+            "C: 环型拓扑，终端依次串接成闭合环路——不成立，任一终端或链路故障可能影响整个环路，接入/拔出需断开环路。",
+            "D: 网状拓扑，每对终端之间都单独铺设一条链路——不成立，成本极高，接入/拔出需增删多条链路，管理复杂，不便于集中管理。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "a7df174e8a36394ca46e16a41b54577e1af090b0f3798197ffa1a42ed6981095",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c01-n02-q3",
+          "derivation": "逐项判断：A：总线型拓扑中所有节点共享一条总线，任一节点故障可能影响全网，且需要处理介质访问冲突，正确。B：星型拓扑以交换机为中心，单个节点故障不影响其他节点，是当前局域网的主流拓扑，正确。C：网状拓扑中节点间存在多条路径，可靠性最高，但建设成本高，常用于广域网骨干，正确。D：广域网覆盖数百至数千公里，其节点一般是交换机，负责在各局域网之间转发数据，正确。",
+          "optionChecks": [
+            "A: 正确",
+            "B: 正确",
+            "C: 正确",
+            "D: 正确"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "independent 将 D 判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 及解析不一致; D 项表述错误：广域网节点一般为路由器而非交换机，交换机用于局域网内部转发; independent 的 optionChecks 与 derivation 自相矛盾（D 既被标为正确又与标准答案冲突）",
+        "result": {
+          "id": "cn-c01-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "independent 将 D 判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 及解析不一致",
+            "D 项表述错误：广域网节点一般为路由器而非交换机，交换机用于局域网内部转发",
+            "independent 的 optionChecks 与 derivation 自相矛盾（D 既被标为正确又与标准答案冲突）"
+          ],
+          "correctedAnswer": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:independent 将 D 判为正确并给出 [0,1,2,3]，与标准答案 [0,1,2] 及解析不一致; D 项表述错误：广域网节点一般为路由器而非交换机，交换机用于局域网内部转发; independent 的 optionChecks 与 derivation 自相矛盾（D 既被标为正确又与标准答案冲突）"
+      ]
+    },
+    {
+      "id": "cn-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "d9888384450b0c3eda155965bf38d7bb75058fbda852f2ada38f0e29d7ac1591",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n03-q2",
+          "derivation": "帧长1500B=12000bit。发送时延：第一段12000/10^7=1.2ms，第二段12000/10^8=0.12ms，第三段12000/10^7=1.2ms，合计2.52ms。传播时延：第一段200000/2×10^8=1ms，第二段1000000/2×10^8=5ms，第三段500000/2×10^8=2.5ms，合计8.5ms。总时延=发送时延之和+传播时延之和=2.52+8.5=11.02ms。第二段时延带宽积=传播时延×带宽=5ms×100Mb/s=5×10^6bit=625000B。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "发送时延：1500B=12000bit；第一段12000/10^7=1.2ms，第二段12000/10^8=0.12ms，第三段12000/10^7=1.2ms，合计2.52ms。传播时延：第一段200000/2×10^8=1ms，第二段1000000/2×10^8=5ms，第三段500000/2×10^8=2.5ms，合计8.5ms。",
+              "answer": "发送时延之和2.52ms，传播时延之和8.5ms"
+            },
+            "p2": {
+              "steps": "总时延=发送时延之和+传播时延之和=2.52ms+8.5ms=11.02ms。",
+              "answer": "11.02ms"
+            },
+            "p3": {
+              "steps": "第二段传播时延=1000000/2×10^8=5ms；时延带宽积=5ms×100Mb/s=5×10^6bit=625000B。",
+              "answer": "5×10^6bit，625000B"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p3 时延带宽积计算错误：5 ms × 100 Mb/s = 5×10^5 bit = 62500 B，而非 5×10^6 bit = 625000 B; independent 的 derivation 与 parts.p3 均给出错误的 5×10^6 bit / 625000 B，与解析中的 5×10^5 bit / 62500 B 不一致; p1、p2 数值（2.52 ms、8.5 ms、11.02 ms）正确",
+        "result": {
+          "id": "cn-c01-n03-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p3 时延带宽积计算错误：5 ms × 100 Mb/s = 5×10^5 bit = 62500 B，而非 5×10^6 bit = 625000 B",
+            "independent 的 derivation 与 parts.p3 均给出错误的 5×10^6 bit / 625000 B，与解析中的 5×10^5 bit / 62500 B 不一致",
+            "p1、p2 数值（2.52 ms、8.5 ms、11.02 ms）正确"
+          ],
+          "correctedAnswer": {
+            "p1": "发送时延之和 2.52 ms，传播时延之和 8.5 ms",
+            "p2": "11.02 ms",
+            "p3": "5×10^5 bit，62500 B"
+          }
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:p3 时延带宽积计算错误：5 ms × 100 Mb/s = 5×10^5 bit = 62500 B，而非 5×10^6 bit = 625000 B; independent 的 derivation 与 parts.p3 均给出错误的 5×10^6 bit / 625000 B，与解析中的 5×10^5 bit / 62500 B 不一致; p1、p2 数值（2.52 ms、8.5 ms、11.02 ms）正确"
+      ]
+    },
+    {
+      "id": "cn-c01-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "fe77328fcf0c66591cb536def4b330332cdd130946ff7579fc39c7fa0422a92a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c01-n04-q1",
+          "derivation": "TCP/IP体系结构中，OSI的会话层、表示层与应用层合并对应应用层。",
+          "optionChecks": [],
+          "finalAnswer": "应用层",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c01-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "解析中“会话层、表示层、表示层之上的应用层”表述有笔误，应为“会话层、表示层与应用层”，不影响答案正确性"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

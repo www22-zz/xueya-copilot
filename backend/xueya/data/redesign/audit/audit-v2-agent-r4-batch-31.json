@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:07+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "fa88869cc6b754434cb15d35bcdec9557d2c6f4da0c7126e4d6d4511b7bf8b18",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n04-q2",
+          "derivation": "逐项分析人在回路审批设计原则：A项，确认界面必须让审批人清楚操作意图、作用对象和依据，否则无法做出知情决策，正确；B项，确认操作应具备幂等性，重复提交或重试不会造成重复执行，这是可靠审批流程的基本要求，正确；C项，审批记录包含审批人、时间、动作摘要，是审计追溯的必要信息，正确；D项，审批通过只表示该动作获得授权，不能替代后续的权限检查、参数校验和最小权限约束，跳过所有后续权限检查会引入越权风险，错误。因此正确项为A、B、C。",
+          "optionChecks": [
+            "A: 正确，确认内容应展示将要做什么、影响哪些对象以及依据，保证知情审批",
+            "B: 正确，确认应幂等，重复确认不会导致重复执行",
+            "C: 正确，审批记录应包含审批人、时间与动作摘要，便于审计",
+            "D: 错误，审批通过后仍须执行后续权限检查，不能跳过所有检查"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "ed17d9840eac2415947f3ed86c89d32d0a8da2ed7943631b8dd2ba367e528ec9",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c06-n03-q3",
+          "derivation": "题干讨论多 Agent 方案上线前，需要与“单 Agent 加更多工具”方案比较，以确认多 Agent 分工是否带来额外收益。此类比较在实验设计上属于对照实验：设置基线方案（单 Agent 加更多工具）与待评估方案（多 Agent），在相同任务和条件下比较效果、成本等指标。因此空格应填“对照”或“对比”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "对照",
+            "对比",
+            "对照/对比"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9f57eca9cc1b68a2d0f58e8921cbcf57b6aed95b9d588ed719ef4ec9c7edef57",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n04-q1",
+          "derivation": "Human-in-the-loop 的核心目的是在自动化系统可能造成不可逆或高风险后果之前引入人工判断。若在动作执行完成之后才确认，损失可能已经发生；只在启动时确认一次无法覆盖运行中的高风险动作；只在故障后确认属于事后补救。因此最佳位置是高风险动作执行之前，由人决定是否放行。",
+          "optionChecks": [
+            "A: 动作执行完成之后确认，无法阻止高风险动作造成后果，保护效果差。",
+            "B: 在高风险动作执行之前由人决定是否放行，可在不可逆后果发生前拦截，保护效果最好。",
+            "C: 只在系统启动时确认一次，无法覆盖运行过程中出现的高风险动作。",
+            "D: 只在发生故障之后确认，属于事后处理，不能预防损害。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

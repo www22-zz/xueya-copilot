@@ -1,0 +1,60 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:49:57+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4s-co-s030",
+      "questionVersion": 1,
+      "contentHash": "3c183f4494cb6f09406072072348daa254f5f401cfa0a872048b5601588972a5",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s030",
+          "derivation": "设错误图样为 E(x)，CRC 不能检出错误当且仅当 G(x) 整除 E(x)。已知 G(x) 含有因子 (x+1)，因此若 E(x) 能被 (x+1) 整除，则可能漏检；反之若 E(x) 不能被 (x+1) 整除，则 G(x) 不整除 E(x)，必能检出。\\n\\n在 GF(2) 上，x+1 整除 E(x) 当且仅当 E(1)=0，即 E(x) 的非零系数个数为偶数。因此：\\n1. 奇数个错误位时，E(1)=1，x+1 不整除 E(x)，故 G(x) 不整除 E(x)，一定检出。\\n2. 偶数个错误位时，E(1)=0，x+1 整除 E(x)，但 G(x) 是否整除 E(x) 还取决于 G(x) 的其他因子，故不能保证检出。\\n3. 2 位错误是偶数位错误的特例，不能保证检出。\\n4. 4 位错误也是偶数位错误的特例，不能保证检出。\\n\\n因此，G(x) 含有因子 (x+1) 的 CRC 方案保证检出所有奇数位错误。",
+          "optionChecks": [
+            "A: 成立。奇数位错误时 E(1)=1，x+1 不整除 E(x)，故 G(x) 不整除 E(x)，必能检出。",
+            "B: 不成立。偶数位错误时 E(1)=0，x+1 整除 E(x)，但 G(x) 可能整除 E(x)，不能保证检出。",
+            "C: 不成立。2 位错误是偶数位错误，不能保证检出。",
+            "D: 不成立。4 位错误是偶数位错误，不能保证检出。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

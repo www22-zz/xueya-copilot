@@ -51,7 +51,10 @@ def install_chat_attachments(app):
         course = request.query_params.get('courseId', 'course-default')
         require('courseId' not in value or value['courseId'] == course, 'COURSE_MISMATCH')
         scope = app.state.platform.scope(course)
-        require(app.state.config.api_key and MODELS.get(app.state.config.model, {}).get('image'), 'IMAGE_MODEL_NOT_CONFIGURED')
+        config = app.state.config
+        image_model = getattr(config, 'image_model', '') or config.model
+        image_key = getattr(config, 'image_api_key', '') or config.api_key
+        require(image_key and MODELS.get(image_model, {}).get('image'), 'IMAGE_MODEL_NOT_CONFIGURED')
         media = value.pop('media', None)
         require(isinstance(media, list) and 0 < len(media) <= 4, 'INVALID_CHAT_IMAGES')
         images, revisions, total = [], [], 0

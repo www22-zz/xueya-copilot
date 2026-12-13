@@ -1,0 +1,216 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:47:56+0800",
+  "total": 4,
+  "approved": 2,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ml-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "44c4c1af5bbf4aaa143bbeb3997228190eb49c5795d67bdaacd5867abd0ffd8a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q1",
+          "derivation": "机器学习系统的核心特征是：模型的行为/规则由数据（输入输出样例）通过训练或估计得到，而不是由人把所有判断规则预先写死。题干明确说规则由工程师人工编写并写死在程序里，输入邮件后按这些固定规则输出“垃圾/正常”，因此它是传统规则程序。数据量大、输出为离散类别、处理大量邮件都不能改变“规则由人预先写定”这一本质。",
+          "optionChecks": [
+            "A: 错误。处理大量邮件数据不等于从数据中学习规则；规则仍是人工写死的。",
+            "B: 正确。判断规则由人预先写定，未从输入输出样例中估计，属于传统规则程序。",
+            "C: 错误。输出为离散类别只说明任务形式像分类，但分类任务是否用机器学习取决于规则/模型是否由数据学习得到。",
+            "D: 错误。数据量大不是机器学习的充分条件；没有从样例学习规则就不是机器学习。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "1275bac7f0684fc21a4d9e237b27477fc0597a72c87dc4c0f768277c3d5b76c3",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q2",
+          "derivation": "逐项判断：A 中查询—文档对带相关性标注，要求对同一查询下候选文档按相关程度排序，这是排序（learning to rank）任务，判断正确。B 中无标签消费记录按行为相似性分组，是聚类，属于无监督学习，判断正确。C 中预测房价为实数，是回归任务而非分类任务，判断错误。D 中学习手写数字数据分布并生成新的、训练集中不存在的图片，是生成任务，判断正确。E 中带“垃圾/正常”标签训练判断新邮件类别，是监督分类任务而非聚类任务，判断错误。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。带相关性标注的查询—文档对，输出候选文档的相关性次序，属于排序任务。",
+            "B: 正确。无标签数据按相似性分组属于聚类，是无监督学习。",
+            "C: 错误。预测实数成交价格属于回归，不是分类。",
+            "D: 正确。学习数据分布并生成训练集中不存在的新样本属于生成任务。",
+            "E: 错误。带标签的垃圾/正常邮件训练属于监督分类，不是聚类。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "96f218738faa709c71987fac0b8fd9bd08825d8c85b5937d684fa495821dcfb4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "严格说，R(θ) 的数值形式是性能度量（平方损失）在训练集上的平均，因此也可被理解为“性能度量 P 的经验估计”；但按 Mitchell 三要素的通常对应，训练集/经验数据对应 E，故本题取“经验 E”。",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "derivation": "Mitchell 对机器学习的定义是：对于任务 T 和性能度量 P，如果程序在任务 T 上的性能（用 P 衡量）随着经验 E 而提高，则称该程序从经验 E 中学习。本题中经验风险 R(θ)=(1/n)Σ(y_i−f_θ(x_i))² 是在给定训练数据上计算出的平均平方损失，用来衡量模型在训练样本上的误差，因此它对应三要素中的“经验 E”（即训练数据/经验数据），而不是任务 T 或性能度量 P。注意：若问的是“性能度量 P”，则平方损失本身可视为 P；但题干明确问 R(θ) 对应三要素中的哪一项，R(θ) 是依据经验数据计算出的经验风险，故填“经验 E”。",
+          "optionChecks": [],
+          "finalAnswer": "经验 E",
+          "unique": true,
+          "ambiguities": [
+            "严格说，R(θ) 的数值形式是性能度量（平方损失）在训练集上的平均，因此也可被理解为“性能度量 P 的经验估计”；但按 Mitchell 三要素的通常对应，训练集/经验数据对应 E，故本题取“经验 E”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案将 R(θ) 判为“性能度量P”，但题干问的是经验风险 R(θ) 在 Mitchell 三要素中的对应项；R(θ) 是依据训练数据（经验 E）计算出的经验风险，按通常对应应归为“经验 E”，独立解题结果亦为“经验 E”。; 解析把“平方误差/均方误差”这一损失形式与“性能度量P”混同：P 是衡量系统在任务 T 上表现好坏的度量，而 R(θ) 是在给定数据集上对损失取平均得到的经验风险，其数据来源对应 E。; 独立解题结果与标准答案实质冲突，且解析未落实该冲突，教学上会误导学生对 Mitchell 三要素中 E 与 P 的区分。",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案将 R(θ) 判为“性能度量P”，但题干问的是经验风险 R(θ) 在 Mitchell 三要素中的对应项；R(θ) 是依据训练数据（经验 E）计算出的经验风险，按通常对应应归为“经验 E”，独立解题结果亦为“经验 E”。",
+            "解析把“平方误差/均方误差”这一损失形式与“性能度量P”混同：P 是衡量系统在任务 T 上表现好坏的度量，而 R(θ) 是在给定数据集上对损失取平均得到的经验风险，其数据来源对应 E。",
+            "独立解题结果与标准答案实质冲突，且解析未落实该冲突，教学上会误导学生对 Mitchell 三要素中 E 与 P 的区分。"
+          ],
+          "correctedAnswer": "经验E"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:严格说，R(θ) 的数值形式是性能度量（平方损失）在训练集上的平均，因此也可被理解为“性能度量 P 的经验估计”；但按 Mitchell 三要素的通常对应，训练集/经验数据对应 E，故本题取“经验 E”。",
+        "semantic:标准答案将 R(θ) 判为“性能度量P”，但题干问的是经验风险 R(θ) 在 Mitchell 三要素中的对应项；R(θ) 是依据训练数据（经验 E）计算出的经验风险，按通常对应应归为“经验 E”，独立解题结果亦为“经验 E”。; 解析把“平方误差/均方误差”这一损失形式与“性能度量P”混同：P 是衡量系统在任务 T 上表现好坏的度量，而 R(θ) 是在给定数据集上对损失取平均得到的经验风险，其数据来源对应 E。; 独立解题结果与标准答案实质冲突，且解析未落实该冲突，教学上会误导学生对 Mitchell 三要素中 E 与 P 的区分。"
+      ]
+    },
+    {
+      "id": "ml-c01-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "b3e292250b1f5b45c4551116deebd2a1ae3b0b419037f7a5d6b51794ec85e43d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c01-n03-q3",
+          "derivation": "（1）经验风险是在训练样本上的平均损失：R_emp(θ)=1/n Σ_{i=1}^n L(f_θ(x_i),y_i)，本题 L 为 0-1 损失，故 R_emp=0.05。泛化风险（期望风险）是在与训练数据同分布的新样本上的期望损失：R(θ)=E_{(x,y)∼D}[L(f_θ(x),y)]，本题估计为 0.18。泛化间隙定义为泛化风险与经验风险之差：0.18−0.05=0.13（也可表述为 13 个百分点）。（2）“训练误差只有 5%，所以上线错误率约 5%”的问题在于：训练误差是经验风险，只反映模型在已见训练集上的拟合程度；它不能保证同分布新样本上的期望风险也接近训练误差。二者之差即泛化间隙，本题已达 0.13，说明存在明显泛化差距（可能由过拟合、样本量有限、模型复杂度过高或训练/评估分布差异等造成）。更可信的做法包括：使用独立验证集/测试集评估；采用 k 折交叉验证；用留出法重复划分并报告均值与方差/置信区间；若样本量允许，增大独立测试集；进行学习曲线分析；检查训练与部署数据分布是否一致；必要时用正则化/简化模型降低过拟合。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "经验风险 R_emp(θ)=1/n Σ L(f_θ(x_i),y_i)=0.05；泛化风险 R(θ)=E_{(x,y)∼D}[L(f_θ(x),y)]≈0.18；泛化间隙=0.18−0.05=0.13。",
+            "p2": "问题：训练误差是经验风险，不能直接等同于同分布新样本上的期望错误率；本题泛化间隙为 0.13，说明训练误差严重低估上线错误率。修正做法：使用独立验证/测试集；k 折交叉验证并报告均值与方差；重复留出评估并给置信区间；增大独立测试样本；检查训练与部署分布一致性；用正则化或降低模型复杂度以减小泛化间隙。"
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:24+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "77b49db813383930b4c9aff1dbb85920ac9906314949e33ee8151c5a04f16f0b",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n04-q1",
+          "derivation": "概念级对比关注框架的定位、能力边界、生态与可维护性等可核验信息。官方文档描述能力类别与适用范围，属于概念级对比的核心依据；仓库提交频率与 issue 响应情况反映活跃度与维护状况，可作为辅助依据；许可证与依赖树大小反映合规性与工程成本，也可作为依据。宣传材料中的性能承诺通常缺乏可复核条件，且概念级对比不应以营销性性能承诺为主要依据，因此最不适合。",
+          "optionChecks": [
+            "A: 官方文档描述的能力类别与适用范围——适合作为概念级对比依据。",
+            "B: 仓库提交频率与 issue 响应情况——可反映维护活跃度，适合作为辅助依据。",
+            "C: 宣传材料中的性能承诺——营销性强、可复核性弱，最不适合作为主要依据。",
+            "D: 许可证与依赖树大小——涉及合规与工程成本，适合作为依据。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "d6dda0a8f58d2c5080fe46852b8eecd06a7649c00b560021afc6a2b6d68755ce",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n03-q2",
+          "derivation": "比较升级前后行为变化需要可重复、可量化的证据。固定输入集可保证前后条件一致，回归测试通过比较成功率、平均步数、成本等指标，能客观反映行为是否变化及变化方向。只对比一个成功案例样本不足且可能有偏；凭主观感觉不可复核；只看模型名称不能说明实际行为。因此最合适的是用固定输入集跑回归并比较指标。",
+          "optionChecks": [
+            "A: 只对比一个成功案例即可——样本过少且存在选择偏差，不能代表整体行为变化，不成立。",
+            "B: 用固定输入集跑回归，比较成功率、平均步数与成本等指标——控制输入一致，指标可量化、可复核，成立。",
+            "C: 凭主观感觉判断“似乎变好了”——缺乏客观度量，不可复核，不成立。",
+            "D: 只看模型名称是否变化——名称变化不等于行为或效果变化，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "d1f9f7672db02ef7d51fb3a1c4c4dd6c47ec536e9f8928446634f94a4a89aae4",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n03-q3",
+          "derivation": "为关键行为建立小规模固定输入集，并在模型或框架升级后重跑对比，目的是检测升级是否引入行为退化或非预期变化；这种在修改/升级后重复运行既有用例并比较结果的测试称为回归测试。",
+          "optionChecks": [],
+          "finalAnswer": "回归",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

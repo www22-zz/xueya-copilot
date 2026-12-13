@@ -1,0 +1,1283 @@
+{
+  "generatedAt": "2026-12-13T16:28:29+0800",
+  "count": 45,
+  "items": [
+    {
+      "id": "ai408-os-s020",
+      "subject": "操作系统",
+      "topic": "调度",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：正确时间线 P3 于 13–16ms 执行完剩余 3ms，完成时间 16ms",
+        "解析与答案矛盾：原文写 P3 在 18–18ms 完成，与 13–16ms 已运行满 6ms 冲突"
+      ],
+      "summary": "保留时间片轮转考点，修正 P3 完成时间答案 16ms，重写时间线解析",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-os-s0319",
+      "subject": "操作系统",
+      "topic": "内存管理",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：0x1A3F 的页号为 1、页内偏移 0xA3F，页号 1→块号 8，物理地址应为 0x8A3F；原 answer 指向 0x5A3F 对应块号 5（页号 0）"
+      ],
+      "summary": "保留页表地址转换考点，修正物理地址答案 0x8A3F",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s015",
+      "subject": "计算机网络",
+      "topic": "传输层与TCP可靠传输",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：RFC 5681 快恢复结束后 cwnd=ssthresh=8 MSS，原 answer 指向 cwnd=9 MSS",
+        "解析自相矛盾：正文推导出 cwnd=8 却仍选 cwnd=9 的选项"
+      ],
+      "summary": "保留 TCP 快重传/快恢复考点，修正快恢复结束后的 cwnd=8、ssthresh=8",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-cn-s0324",
+      "subject": "计算机网络",
+      "topic": "数据链路层与差错控制",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：101001000 作模 2 除法除以 1011 的余数为 100，选项中原本没有 100",
+        "解析结论与计算不符：原解析称余数 011 且声称可反向验证，实际不成立"
+      ],
+      "summary": "保留 CRC 模 2 除法考点，修正余数为 100 并同步选项",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-os-s004",
+      "subject": "操作系统",
+      "topic": "死锁",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "多解：原数据 Available=(7,6,5,3) 过大，B、C、D 三个序列都成立，单选不唯一",
+        "解析遗留未落实的修题提示（承认 C 也安全却未改数据）",
+        "重审后独立求解仍误判多解，改为可程序验证的唯一链式资源数据"
+      ],
+      "summary": "保留银行家算法安全序列考点，重构资源数据使安全序列唯一，并接入程序化验证",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                1,
+                3,
+                0,
+                2,
+                4
+              ],
+              "work": [
+                2,
+                2,
+                2,
+                1
+              ],
+              "finish": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408-os-s006",
+      "subject": "操作系统",
+      "topic": "文件系统",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：按 1KB 块、4B 指针计算最大长度为 64MB+268KB，原选项 D 误写为 268MB",
+        "解析含未落实的修题提示（承认选项有误但未改选项）"
+      ],
+      "summary": "保留混合索引文件最大长度考点，修正选项为 64MB+268KB",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-os-s009",
+      "subject": "操作系统",
+      "topic": "内存管理",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：段表 24B + 页表 5376B = 5400B ≈ 5.27KB，原选项 24/28/32/36KB 全不匹配",
+        "解析含未落实的修题提示（承认与选项不符但未改选项）"
+      ],
+      "summary": "保留段页式存储表项开销考点，修正选项为约 5.27KB",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-os-s018",
+      "subject": "操作系统",
+      "topic": "进程与线程",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "歧义：未说明 20ms 时间片是否包含 2ms 切换开销，独立求解因表述含糊判为 ambiguous",
+        "原解析未说明\"每个时间片执行 20ms + 切换 2ms\"的假设"
+      ],
+      "summary": "保留时间片轮转切换开销占比考点，明确时间片全部用于执行，答案 10%",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-os-s022",
+      "subject": "操作系统",
+      "topic": "死锁",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：初始 Work=(2,1,0,3) 只有 P0 的 Need(1,1,0,1) 可满足，正确安全序列为 P0,P1,P2",
+        "解析错误计算 Work 更新，误判 P2 可先执行"
+      ],
+      "summary": "保留银行家算法安全序列判断考点，修正答案为 P0,P1,P2 并重写推导",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                0,
+                1,
+                2
+              ],
+              "work": [
+                4,
+                3,
+                2,
+                6
+              ],
+              "finish": [
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408-os-s025",
+      "subject": "操作系统",
+      "topic": "设备与I/O",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：标准 SCAN（100→120→150→80→55→30）总移动 170 磁道，原选项 240/260/280/300 全不匹配",
+        "解析与答案矛盾：解析算出 170 却标注 260"
+      ],
+      "summary": "保留 SCAN 磁盘调度考点，明确折返约定，修正选项为 170 磁道",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-os-s028",
+      "subject": "操作系统",
+      "topic": "调度",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：P3 在 40ms 开始执行 10ms，50ms 完成，原 answer 指向 70ms",
+        "解析含草稿式自我否定与未落实的修题提示"
+      ],
+      "summary": "保留时间片轮转完成时间考点，修正 P3 完成时间为 50ms",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-os-s0320",
+      "subject": "操作系统",
+      "topic": "死锁",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "多解：原数据 P0 的 Need(1,1,0,1) 与 P3 的 Need(1,1,0,0) 都 ≤ Available，两个选项都正确",
+        "解析含未落实的修题提示（提出修改 P0 的 Need 但未落到题干）"
+      ],
+      "summary": "保留银行家算法即时可完成判断考点，修正 Need 矩阵使答案唯一",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                3,
+                0,
+                1,
+                2
+              ],
+              "work": [
+                4,
+                3,
+                2,
+                7
+              ],
+              "finish": [
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408b-os-s0321",
+      "subject": "操作系统",
+      "topic": "内存管理",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：0x2F3A 页号 2、偏移 0xF3A，页号 2→块号 8，物理地址应为 0x8F3A；原 answer 指向 0x1AF3A",
+        "解析已写出修正结论但未落实到 answer 字段"
+      ],
+      "summary": "保留页表地址转换考点，修正物理地址为 0x8F3A",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                2
+              ],
+              "offsets": [
+                3898
+              ],
+              "offsetHex": [
+                "0xF3A"
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408-cn-s008",
+      "subject": "计算机网络",
+      "topic": "应用层与 DNS/HTTP",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：DNS 1 RTT + 4 对象 × 2 RTT = 9 RTT，原选项 10/8/7/12 中没有 9",
+        "解析强行凑 10 RTT，逻辑不成立"
+      ],
+      "summary": "保留非持久连接 HTTP 时延考点，修正选项含 9 RTT",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s010",
+      "subject": "计算机网络",
+      "topic": "物理层与数据通信",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "歧义：题干同时提奈奎斯特与香农，但未给调制电平数，独立求解因之判 ambiguous"
+      ],
+      "summary": "保留香农公式考点，明确只按香农公式计算，答案 40kbps",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s011",
+      "subject": "计算机网络",
+      "topic": "数据链路层与差错控制",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "独立求解算错余数（把正确结果 1110 误算为 1011），标准答案本身正确",
+        "解析过于简略，未给出可复核的除法过程"
+      ],
+      "summary": "保留 CRC 模 2 除法考点，明确补 0 与除法约定，答案 1110",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s016",
+      "subject": "计算机网络",
+      "topic": "应用层与DNS/HTTP",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：DNS 1 RTT + 4 对象 × 2 RTT = 9 RTT，原 answer 指向 8",
+        "解析被截断且与答案矛盾"
+      ],
+      "summary": "保留非持久连接对象数时延考点，修正答案为 9 RTT",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s021",
+      "subject": "计算机网络",
+      "topic": "网络层与IP地址划分",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：/24 恰好划 4 个等长子网需借 2 位得 /26，掩码 255.255.255.192；原 answer 指向 /27（会划出 8 个子网）",
+        "解析混淆\"恰好 4 个子网\"与\"至少 30 台主机\"两个约束"
+      ],
+      "summary": "保留子网划分考点，修正答案为 /26 掩码 255.255.255.192",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "202.112.10.0",
+              "broadcast": "202.112.10.63",
+              "first": "202.112.10.1",
+              "last": "202.112.10.62",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408-cn-s028",
+      "subject": "计算机网络",
+      "topic": "局域网与介质访问控制",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：最小帧长 = 100Mbps × 2τ = 2000 bit = 250 字节，原 answer 指向 500",
+        "解析混入以太网争用期 512bit 的无关讨论"
+      ],
+      "summary": "保留 CSMA/CD 最小帧长考点，修正答案为 250 字节",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-cn-s029",
+      "subject": "计算机网络",
+      "topic": "网络层与IP地址划分",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "题面前提矛盾：/26 划 4 个等长子网后每子网仅 14 个可用地址，无法容纳 30 台主机；改为 2 个等长子网后自洽",
+        "解析承认矛盾仍强行选 A，属未落实的修题提示"
+      ],
+      "summary": "保留子网掩码与可用地址范围考点，修正前提为 2 个等长子网",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "202.112.10.64",
+              "broadcast": "202.112.10.95",
+              "first": "202.112.10.65",
+              "last": "202.112.10.94",
+              "hosts": 30,
+              "mask": "255.255.255.224",
+              "prefix": 27
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408b-cn-s0325",
+      "subject": "计算机网络",
+      "topic": "路由算法与RIP",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：R1 经 R2 到 N 的距离 = R2 报告值 2 + 1 = 3，下一跳仍为 R2，原 answer 指向距离 2",
+        "解析自相矛盾并遗留修题痕迹"
+      ],
+      "summary": "保留 RIP 距离向量更新考点，修正答案为距离 3、下一跳 R2",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-cn-s0329",
+      "subject": "计算机网络",
+      "topic": "应用层与DNS/HTTP",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：4×20 + 20 + 20 = 120ms，原 answer 指向 140ms；解析自身算出 120 却标 140",
+        "解析含\"多算一次握手\"的错误依据"
+      ],
+      "summary": "保留 DNS 迭代查询时延考点，修正答案为 120ms",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-co-s002",
+      "subject": "计算机组成原理",
+      "topic": "数据表示与运算",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案本身正确（-120.0），但独立求解与审校均算错阶码，导致误判无正确选项",
+        "原解析未逐步给出符号位/阶码/尾数的解码过程"
+      ],
+      "summary": "保留 IEEE 754 单精度解码考点，改写解析，答案 -120.0",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-co-s003",
+      "subject": "计算机组成原理",
+      "topic": "存储系统",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案 0x15B 本身正确，但审校未逐步计算行号字段导致误判",
+        "原解析缺少块内偏移位/行号位的拆分过程"
+      ],
+      "summary": "保留直接映像 Cache 行号考点，重写解析，答案 0x15B",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 512,
+              "blockOffsetBits": 4,
+              "lineBits": 9,
+              "tagBits": 19,
+              "tagArrayBits": 10752,
+              "tagArrayBytes": 1344
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      }
+    },
+    {
+      "id": "ai408-co-s006",
+      "subject": "计算机组成原理",
+      "topic": "指令系统与CPU",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "歧义：未说明相对寻址以\"PC 已指向下一条指令\"为基准，独立求解按 PC 本身算出 0x50",
+        "原解析未写出 PC+1+D 的约定来源"
+      ],
+      "summary": "保留相对寻址考点，明确 PC 已指向下一条指令，答案 0x04F",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0277",
+      "subject": "计算机组成原理",
+      "topic": "总线与I/O",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：1+8+1=10 个周期共 100ns 传输 32B，带宽 320MB/s，原 answer 指向 256",
+        "解析含草稿式和未落实的修题痕迹"
+      ],
+      "summary": "保留突发传输带宽考点，修正答案为 320MB/s",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-co-s030",
+      "subject": "计算机组成原理",
+      "topic": "存储系统",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：虚拟地址 0000 2345H 页号 2、页内偏移 345H，页号 2→页框 9，物理地址应为 0000 9345H",
+        "原 answer 指向页框 5（页号 0 的映射）"
+      ],
+      "summary": "保留页式虚拟存储地址转换考点，修正物理地址为 0000 9345H",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0262",
+      "subject": "计算机组成原理",
+      "topic": "数据表示与运算",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案本身正确，但解析含错误中间结论与\"两负数相加\"等与本题不符的表述",
+        "审校因解析混乱判语义不一致"
+      ],
+      "summary": "保留补码加法与溢出判断考点，重写解析，答案 +65 无溢出",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0280",
+      "subject": "计算机组成原理",
+      "topic": "计算机系统与性能",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：按题设算得 9.375s，原四个选项均不包含；标准答案 7.5s 与题设矛盾",
+        "解析含\"若 CPI_B=2.4\"等未落实的修题提示"
+      ],
+      "summary": "保留 CPU 性能公式考点，修正选项与答案为 9.375s",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0288",
+      "subject": "计算机组成原理",
+      "topic": "存储系统",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案 4 次本身正确，但原解析模拟过程自相矛盾（先写 5 次又写选 5）",
+        "审校因解析结论错误判语义不一致"
+      ],
+      "summary": "保留 LRU 全相联 Cache 命中计数考点，重写模拟过程，答案 4 次",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0298",
+      "subject": "计算机组成原理",
+      "topic": "数据表示与运算",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案本身正确，但独立求解把 0.75 写成 1.1×2^-2 导致 0xBFA00000，误判答案错误",
+        "原解析缺少数值到阶码/尾数的完整编码步骤"
+      ],
+      "summary": "保留 IEEE 754 编码考点，重写解析，答案 0xBF400000",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0299",
+      "subject": "计算机组成原理",
+      "topic": "指令系统与CPU",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案 0x0DC 本身正确，但解析未用补码加法推导，审校判表述不严谨/歧义",
+        "独立求解未按 12 位地址空间取模，得出 0x1DC"
+      ],
+      "summary": "保留变址寻址有效地址考点，明确 12 位取模约定，答案 0x0DC",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-co-s0313",
+      "subject": "计算机组成原理",
+      "topic": "指令系统与CPU",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：平均 CPI = 0.4×5+0.6×4 = 4.4，总时间 1000×4.4×2ns = 8.8μs，原选项无此值",
+        "解析含\"最接近\"式凑答案与未落实的修题提示"
+      ],
+      "summary": "保留多周期 CPU 平均 CPI 考点，修正选项与答案为 8.8μs",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-ds-s003",
+      "subject": "数据结构",
+      "topic": "树与二叉树",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案本身正确（左孩子 2000），但 answer=0 被审校误读为\"选项 D（0）\"",
+        "原解析给出 2000 却又留下索引约定混乱"
+      ],
+      "summary": "保留完全二叉树顺序编号考点，重排选项并重写解析，答案 2000",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408-ds-s029",
+      "subject": "数据结构",
+      "topic": "排序算法复杂度",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "歧义：未说明冒泡排序是否带提前结束标志，优化冒泡最好情况也是 O(n)，独立求解判 ambiguous",
+        "原解析未给出\"常规实现\"的约定"
+      ],
+      "summary": "保留排序算法最好情况复杂度考点，明确按未优化实现判断，答案直接插入排序",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0085",
+      "subject": "数据结构",
+      "topic": "线性表",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：循环体执行次数为 k-1（k=1 时为 0），原 answer 指向 k",
+        "原解析混淆循环条件检查与循环体执行次数"
+      ],
+      "summary": "保留单链表删除定位考点，明确头结点不计数，答案 k-1",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0101",
+      "subject": "数据结构",
+      "topic": "线性表",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：由 p_i=(i+1)/S 推得 ASL=(2n+1)/3，原 answer 指向 (n+1)(2n+1)/(6n)",
+        "原解析自身推导出 (2n+1)/3 并写索引 1，与 answer=0 矛盾，且含草稿痕迹"
+      ],
+      "summary": "保留非等概率顺序查找 ASL 考点，修正答案为 (2n+1)/3",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0109",
+      "subject": "数据结构",
+      "topic": "算法复杂度",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：逐层展开 T(2)=4、T(4)=12、T(8)=2×12+8=32，原 answer 指向 40"
+      ],
+      "summary": "保留递推式求解考点，修正答案为 32",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0116",
+      "subject": "数据结构",
+      "topic": "树与二叉树",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案 500 本身正确，但原解析含\"755？重新计算\"等草稿式自我质疑",
+        "审校因解析混乱判教学不可发布"
+      ],
+      "summary": "保留完全二叉树叶子结点计数考点，重写解析，答案 500",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0125",
+      "subject": "数据结构",
+      "topic": "线性表",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "表述歧义：题目问\"后移\"但把 a[i] 移到表尾时后续元素实际前移，独立求解判方向性错误",
+        "原解析将 a[i+1]..a[n-1] 描述为\"后移\"，方向表述错误"
+      ],
+      "summary": "保留顺序表元素移动个数考点，消除\"后移\"方向歧义，答案 n-i-1",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0131",
+      "subject": "数据结构",
+      "topic": "栈与队列",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "标准答案\"0 个\"本身正确，但独立求解误模拟为栈内还有 c，审校判答案错误",
+        "原解析过程描述与出栈序列矛盾"
+      ],
+      "summary": "保留出栈序列栈内元素计数考点，重排选项并重写模拟，答案 0 个",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0142",
+      "subject": "数据结构",
+      "topic": "图",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "选项错误：Kruskal 选中权值 1、2、3、4、6 共 16，原选项 12/13/14/15 均不正确",
+        "解析承认算出 16 却未修正选项与答案"
+      ],
+      "summary": "保留 Kruskal 最小生成树考点，修正选项与答案为 16",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0147",
+      "subject": "数据结构",
+      "topic": "树与二叉树",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：由中序 DBEAFC、后序 DEBFCA 还原先序为 A B D E C F，原 answer 指向 A B D E F C",
+        "原解析已推导出正确结果并写\"选 A\"，但 answer 索引未更新"
+      ],
+      "summary": "保留由中序/后序还原二叉树考点，修正先序为 ABECF 型序列，答案 A B D E C F",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0186",
+      "subject": "数据结构",
+      "topic": "数组与字符串",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误：地址 = 1000+(3×8+5)×4 = 1116，原 answer 指向 1108",
+        "原解析含\"1116？重新计算\"等草稿痕迹且最终结论与 answer 不一致"
+      ],
+      "summary": "保留二维数组行优先地址计算考点，修正答案为 1116",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "pass",
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": 1116,
+        "computedIndex": 2,
+        "reason": "行优先偏移 (3×8+5)×4+1000=1116",
+        "checker": "deterministic_array_address"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0228",
+      "subject": "数据结构",
+      "topic": "排序",
+      "oldVersion": 1,
+      "oldDbStatus": "quarantined",
+      "newVersion": 2,
+      "reasons": [
+        "答案错误/歧义：按严蔚敏教材挖坑法划分，结果应为 48,27,36,15,52,63（枢轴 52 归位到下标 4），原 answer 指向其他序列",
+        "原题未说明划分实现，独立求解给出不同结果"
+      ],
+      "summary": "保留快速排序一趟划分考点，明确挖坑法划分约定，答案 48,27,36,15,52,63",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministicStatus": "not_applicable",
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      }
+    }
+  ]
+}

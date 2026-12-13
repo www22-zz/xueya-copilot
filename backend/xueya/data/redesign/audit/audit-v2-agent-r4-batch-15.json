@@ -1,0 +1,171 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:15+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "7325808d25aa85f854decf64508be870868bb6cb9a6bccdd87ace3eb8dcebaf9",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n05-q1",
+          "derivation": "并行执行要求各工具调用之间没有数据依赖或先后顺序约束。逐项分析：A 中更新订单状态依赖创建订单返回的订单号，存在数据依赖，不能并行；B 中查询三个互不相关城市的天气，彼此独立、无共享状态和先后约束，适合并行；C 中写入订单记录在业务上依赖扣款结果，存在先后与结果依赖，不能并行；D 中修改目标文件依赖读取到的配置内容，存在数据依赖，不能并行。因此只有 B 适合并行执行。",
+          "optionChecks": [
+            "A: 不成立，更新订单状态依赖创建订单返回的订单号，必须串行",
+            "B: 成立，三个城市天气查询互不相关，可并行",
+            "C: 不成立，写入订单记录依赖扣款结果，必须串行",
+            "D: 不成立，修改文件依赖读取到的配置内容，必须串行"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "bf4fe7bd4e0a823e2ece294a648ea5766eee6d88837010c73d454480b6c9a2cc",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n04-q2",
+          "derivation": "逐项判断工具错误处理原则。A：超时、限流、5xx 属于瞬时性错误，通常可通过指数退避等策略有限重试，正确。B：参数或校验错误属于请求本身不合法，原样重试不会成功，应回到模型修正参数或向用户澄清，正确。C：权限错误通常不可通过重试解决，应终止当前调用并明确告知调用方，正确。D：吞掉错误并返回空数据会掩盖故障、导致错误决策，且可能破坏循环的可观测性与正确性，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，瞬时错误可按退避策略有限重试",
+            "B: 正确，参数/校验错误不应原样重试，应修正或澄清",
+            "C: 正确，权限错误应终止并告知调用方",
+            "D: 错误，吞错返回空数据会掩盖故障，不能采用"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "689e903818e44841813e7480bee61c86df73ee0eedca4a8817254fbfc599c9d1",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n04-q3",
+          "derivation": "提交工单工具超时，说明调用方未收到明确结果，但服务端可能已经成功创建工单。若无幂等保证，直接重试可能产生重复工单等副作用。正确处理应避免盲目重试：先查询/确认原请求结果，或使用幂等键/去重机制；必要时向用户说明并让其确认，或采用可安全重试的补偿流程。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "超时只表示调用方在时限内未收到响应，并不表示服务端未执行。提交工单是可能产生副作用的非幂等操作；若服务端已成功创建工单而客户端重试，可能重复提交，造成重复工单、重复通知或资源浪费。因此没有幂等保证时不能直接重试。",
+              "answer": "超时结果不确定，服务端可能已成功创建工单；无幂等保证时重试可能重复提交并产生重复工单等副作用。"
+            },
+            "p2": {
+              "steps": "措施一：先通过查询接口按请求标识/业务单号确认工单是否已创建，再决定是否重试。措施二：为提交操作引入幂等键或服务端去重机制，使同一请求重复提交只生效一次；也可在无法确认时向用户说明并请求确认，而不是盲目重试。",
+              "answer": [
+                "先查询/确认原请求是否已成功，再决定是否重试",
+                "使用幂等键或服务端去重机制，保证重复提交只生效一次"
+              ]
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

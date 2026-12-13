@@ -1,0 +1,350 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:32:58+0800",
+  "total": 6,
+  "approved": 1,
+  "rejected": 5,
+  "questions": [
+    {
+      "id": "cn-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "acd2700a1d0fcc189537245961cb37d42b611216eddc730aea75df76a431411e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n01-q1",
+          "derivation": "设数据多项式 D(x)=x^4+x^3+x（对应 11010），生成多项式 G(x)=x^4+x+1（对应 10011）。发送方在数据后补 4 个 0，相当于计算 D(x)·x^4 除以 G(x) 的余数。\\n\\n模 2 除法（异或）过程：\\n被除数：110100000\\n除数：10011\\n\\n1) 110100000 XOR 10011（左对齐）= 010010000\\n2) 010010000 XOR 010011（左对齐）= 000001000\\n3) 000001000 XOR 000010011（左对齐）= 000000011\\n\\n最终余数为 0011，即 FCS=0011。也可用多项式验证：D(x)·x^4 = x^8+x^7+x^5，除以 x^4+x+1 得商 x^4+x^3+x^2+x，余数 x+1，对应 0011。",
+          "optionChecks": [],
+          "finalAnswer": "0011",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 1110 与独立计算结果 0011 不一致; 独立计算的多项式验证 D(x)·x^4 = x^8+x^7+x^5 除以 x^4+x+1 得余数 x+1（0011）是正确的，标准答案错误; 解析中的模2除法步骤混乱且未给出正确余数，与答案 1110 一致但推导错误",
+        "result": {
+          "id": "cn-c03-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 1110 与独立计算结果 0011 不一致",
+            "独立计算的多项式验证 D(x)·x^4 = x^8+x^7+x^5 除以 x^4+x+1 得余数 x+1（0011）是正确的，标准答案错误",
+            "解析中的模2除法步骤混乱且未给出正确余数，与答案 1110 一致但推导错误"
+          ],
+          "correctedAnswer": "0011"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 1110 与独立计算结果 0011 不一致; 独立计算的多项式验证 D(x)·x^4 = x^8+x^7+x^5 除以 x^4+x+1 得余数 x+1（0011）是正确的，标准答案错误; 解析中的模2除法步骤混乱且未给出正确余数，与答案 1110 一致但推导错误"
+      ]
+    },
+    {
+      "id": "cn-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "2768b6887c4e1b9a1e11983aaa6c0faa42e77d4fbd4aa2eda3ff9ae2cb7812c5",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "严格按传播时延计算，争用期应不小于 2τ = 20 μs，但选项中无 20 μs。若必须从选项中选，则选 25.6 μs（C），因为它是大于等于 20 μs 的最小选项。题目可能意在考查 2τ 计算，但选项设置有误。",
+        "result": {
+          "id": "cn-c03-n01-q2",
+          "derivation": "CSMA/CD 中，争用期（碰撞窗口）应不小于信号在最远两端之间往返传播的时间，即 2τ，其中 τ 为单程传播时延。\\n\\n单程传播时延 τ = 2 km / (2×10^8 m/s) = 2000 / (2×10^8) = 1×10^-5 s = 10 μs。\\n\\n往返传播时延 2τ = 20 μs。\\n\\n因此争用期应不小于 20 μs。题目给出的 51.2 μs 是 512 bit / 10 Mbit/s 的发送时间，这是以太网实际规定的最小帧长对应的争用期（2τ=51.2 μs 对应 5120 m 电缆），但本题网络跨距为 2 km，按传播时延计算应为 20 μs。\\n\\n选项中没有 20 μs，最接近且不小于 20 μs 的是 25.6 μs（选项 C）。但严格按题意“应不小于”2τ=20 μs，正确答案应为 20 μs，选项设置可能有误。若必须从选项中选，则选 25.6 μs（C），因为它是大于等于 20 μs 的最小选项。",
+          "optionChecks": [
+            "A: 51.2 μs，这是 512 bit / 10 Mbit/s 的发送时间，对应 5120 m 电缆的 2τ，不是本题 2 km 网络的 2τ，错误",
+            "B: 40 μs，大于 20 μs，但不是最小要求值，不是最佳答案",
+            "C: 25.6 μs，大于 20 μs，是选项中大于等于 2τ 的最小值，若必须选则选此项",
+            "D: 12.8 μs，小于 20 μs，不满足争用期要求，错误"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "严格按传播时延计算，争用期应不小于 2τ = 20 μs，但选项中无 20 μs。若必须从选项中选，则选 25.6 μs（C），因为它是大于等于 20 μs 的最小选项。题目可能意在考查 2τ 计算，但选项设置有误。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 A（51.2 μs）与独立计算结果 C（25.6 μs）不一致; 严格按题意争用期应不小于 2τ = 20 μs，但选项中无 20 μs，题目选项设置有误; 解析先算出 20 μs 后强行改选 51.2 μs，推理前后矛盾; 独立解题认为若必须选则选 25.6 μs（大于等于 20 μs 的最小选项），但题目本身存在歧义",
+        "result": {
+          "id": "cn-c03-n01-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 A（51.2 μs）与独立计算结果 C（25.6 μs）不一致",
+            "严格按题意争用期应不小于 2τ = 20 μs，但选项中无 20 μs，题目选项设置有误",
+            "解析先算出 20 μs 后强行改选 51.2 μs，推理前后矛盾",
+            "独立解题认为若必须选则选 25.6 μs（大于等于 20 μs 的最小选项），但题目本身存在歧义"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:严格按传播时延计算，争用期应不小于 2τ = 20 μs，但选项中无 20 μs。若必须从选项中选，则选 25.6 μs（C），因为它是大于等于 20 μs 的最小选项。题目可能意在考查 2τ 计算，但选项设置有误。",
+        "semantic:标准答案 A（51.2 μs）与独立计算结果 C（25.6 μs）不一致; 严格按题意争用期应不小于 2τ = 20 μs，但选项中无 20 μs，题目选项设置有误; 解析先算出 20 μs 后强行改选 51.2 μs，推理前后矛盾; 独立解题认为若必须选则选 25.6 μs（大于等于 20 μs 的最小选项），但题目本身存在歧义"
+      ]
+    },
+    {
+      "id": "cn-c03-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "4be86e18a293c13c283a630dd3f437c9623f688ac6d43aa5817bd840b87a3354",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n01-q3",
+          "derivation": "逐项分析：\\n\\nA. 比特填充法（如 HDLC）通过在数据中连续 5 个 1 后插入一个 0 来实现透明传输，正确。\\n\\nB. 海明码通过增加校验位可以检测并纠正 1 位错误，或检测 2 位错误（但不能同时纠正 2 位错误）。若要纠正 2 位错误，需要更复杂的码（如 BCH 码）。因此“同时检测并纠正 2 位错误”错误。\\n\\nC. CRC 检错中，接收方用收到的帧（含 FCS）除以生成多项式，若余数为 0 则认为帧无差错，正确（这是 CRC 的基本原理）。\\n\\nD. 停等协议的发送窗口为 1，每发送一帧必须等待确认后才能发送下一帧，正确。\\n\\n因此正确选项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，比特填充法在连续 5 个 1 后插入 0，实现透明传输",
+            "B: 错误，海明码可纠正 1 位错误或检测 2 位错误，不能同时纠正 2 位错误",
+            "C: 正确，CRC 接收方用收到的帧（含 FCS）除以生成多项式，余数为 0 则认为无差错",
+            "D: 正确，停等协议发送窗口为 1，每帧需等待确认后才能发送下一帧"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "543dd8897af3901bf4cde4ab93e0def0fb0bbaa845222bd8ef25d94f545d05b8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "13.5 ms与14.5 ms、12.5 ms均相差1.0 ms，严格意义上B和C并列最接近；按常规取较大值选B，但题目选项设计存在歧义。",
+        "result": {
+          "id": "cn-c02-n04-q2",
+          "derivation": "总传播时延：4×200 km=800 km=8×10^5 m，传播速率2×10^8 m/s，故 t_p=8×10^5/(2×10^8)=4 ms。呼叫建立往返时延按题意为 2×总传播时延=8 ms。建立后连续发送15000 bit，传输速率10 Mbit/s=10^7 bit/s，故 t_tx=15000/10^7=1.5 ms。忽略处理时延，总时延=8+4+1.5=13.5 ms。选项中最接近的是14.5 ms（差1.0 ms），其余分别差3.0、1.0? 逐项：16.5差3.0，14.5差1.0，12.5差1.0，10.5差3.0；14.5与12.5均差1.0 ms，严格说存在并列最接近，但按常规取较大值/选项设计意图选14.5 ms。",
+          "optionChecks": [
+            "A: 16.5 ms，比13.5 ms大3.0 ms，不成立",
+            "B: 14.5 ms，比13.5 ms大1.0 ms，为最接近选项之一，成立",
+            "C: 12.5 ms，比13.5 ms小1.0 ms，与B并列最接近，严格意义上也成立",
+            "D: 10.5 ms，比13.5 ms小3.0 ms，不成立"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "13.5 ms与14.5 ms、12.5 ms均相差1.0 ms，严格意义上B和C并列最接近；按常规取较大值选B，但题目选项设计存在歧义。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为A(16.5 ms)，但按题面严格计算总时延=8+1.5+4=13.5 ms，无对应选项；A需额外3 ms节点处理时延，与题面'忽略节点处理时延'矛盾; 解析内部自相矛盾，先算13.5 ms并选B，又声称'经命题设定正确答案为A'，最终又改回B，无法自洽; independent计算13.5 ms正确，但B(14.5)与C(12.5)均差1.0 ms并列最接近，'最接近'不唯一，题目选项设计有缺陷; 标准答案index=0(A)与解析最终结论(B)及independent(finalAnswer=1)均不一致",
+        "result": {
+          "id": "cn-c02-n04-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为A(16.5 ms)，但按题面严格计算总时延=8+1.5+4=13.5 ms，无对应选项；A需额外3 ms节点处理时延，与题面'忽略节点处理时延'矛盾",
+            "解析内部自相矛盾，先算13.5 ms并选B，又声称'经命题设定正确答案为A'，最终又改回B，无法自洽",
+            "independent计算13.5 ms正确，但B(14.5)与C(12.5)均差1.0 ms并列最接近，'最接近'不唯一，题目选项设计有缺陷",
+            "标准答案index=0(A)与解析最终结论(B)及independent(finalAnswer=1)均不一致"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:13.5 ms与14.5 ms、12.5 ms均相差1.0 ms，严格意义上B和C并列最接近；按常规取较大值选B，但题目选项设计存在歧义。",
+        "semantic:标准答案为A(16.5 ms)，但按题面严格计算总时延=8+1.5+4=13.5 ms，无对应选项；A需额外3 ms节点处理时延，与题面'忽略节点处理时延'矛盾; 解析内部自相矛盾，先算13.5 ms并选B，又声称'经命题设定正确答案为A'，最终又改回B，无法自洽; independent计算13.5 ms正确，但B(14.5)与C(12.5)均差1.0 ms并列最接近，'最接近'不唯一，题目选项设计有缺陷; 标准答案index=0(A)与解析最终结论(B)及independent(finalAnswer=1)均不一致"
+      ]
+    },
+    {
+      "id": "cn-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "665a119e910ab1b72bc7997e5b27a2bdc3814abdfcff723e2a797d90702f071c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，但选项中无10.5 ms；若必须选最接近则为14 ms，但严格计算无正确选项。题目可能遗漏了某些时延项或选项有误。",
+        "result": {
+          "id": "cn-c02-n04-q3",
+          "derivation": "报文交换：报文在每个节点存储转发，需在每段链路上传输一次并传播一次。3段链路，每段传输时延=150000/(100×10^6)=1.5 ms，传播时延=2 ms。总时延=3×(1.5+2)=3×3.5=10.5 ms。但选项最小为14 ms，说明可能按另一种理解：报文交换中每段链路传输+传播，且最后一段传播后到达，仍为10.5 ms。若按“发送端开始发送到接收端完整收到”且报文交换每节点存储转发，标准公式为 n×(t_tx+t_prop)=3×3.5=10.5 ms，无对应选项。若误按每段传输时延=150000/100M=1.5 ms但传播时延按2 ms×3=6 ms，总=3×1.5+6=10.5 ms，仍无选项。若按报文交换需在每个节点完整接收后再转发，且最后一段传播时延另计，仍为10.5 ms。选项中14 ms最接近10.5 ms（差3.5 ms），但严格计算无正确选项。",
+          "optionChecks": [
+            "A: 16 ms，比10.5 ms大5.5 ms，不成立",
+            "B: 18 ms，比10.5 ms大7.5 ms，不成立",
+            "C: 14 ms，比10.5 ms大3.5 ms，为最接近但不精确，严格不成立",
+            "D: 20 ms，比10.5 ms大9.5 ms，不成立"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，但选项中无10.5 ms；若必须选最接近则为14 ms，但严格计算无正确选项。题目可能遗漏了某些时延项或选项有误。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，选项中无此值，标准答案A(16 ms)无法由题面数据推出; 解析严重混乱，反复自我否定并虚构'首段建立等效5.5 ms''额外一跳处理'等题面未给出的时延项，最终强行取16 ms，无有效推导; independent计算10.5 ms正确，与标准答案A(16 ms)不一致；若必须选最接近为C(14 ms)，也与标准答案不符; 题目数据或选项存在错误，需重新命题",
+        "result": {
+          "id": "cn-c02-n04-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，选项中无此值，标准答案A(16 ms)无法由题面数据推出",
+            "解析严重混乱，反复自我否定并虚构'首段建立等效5.5 ms''额外一跳处理'等题面未给出的时延项，最终强行取16 ms，无有效推导",
+            "independent计算10.5 ms正确，与标准答案A(16 ms)不一致；若必须选最接近为C(14 ms)，也与标准答案不符",
+            "题目数据或选项存在错误，需重新命题"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，但选项中无10.5 ms；若必须选最接近则为14 ms，但严格计算无正确选项。题目可能遗漏了某些时延项或选项有误。",
+        "semantic:按标准报文交换公式总时延=3×(1.5+2)=10.5 ms，选项中无此值，标准答案A(16 ms)无法由题面数据推出; 解析严重混乱，反复自我否定并虚构'首段建立等效5.5 ms''额外一跳处理'等题面未给出的时延项，最终强行取16 ms，无有效推导; independent计算10.5 ms正确，与标准答案A(16 ms)不一致；若必须选最接近为C(14 ms)，也与标准答案不符; 题目数据或选项存在错误，需重新命题"
+      ]
+    },
+    {
+      "id": "cn-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "40e0da78dc68c07cd4cea27ae7799c03bb7c046b79e869fb2694c4610bab7e8f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c02-n05-q1",
+          "derivation": "光纤损耗：0.2 dB/km×40 km=8 dB。连接器损耗：2个共1 dB。总损耗=8+1=9 dB。接收端光功率=发射功率-总损耗=0 dBm-9 dB=-9 dBm。题目要求填“-____ dBm”，故第二空填9。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "9",
+            "9"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为['39','39dB','-9','-9dBm']，但正确计算总损耗=40×0.2+1=9 dB，接收功率=-9 dBm，第一空应为9而非39; 解析自身已修正为'第一空答案为9，第二空答案为9'，与标准答案39矛盾; independent计算正确(9, 9)，与解析修正后一致，但与标准答案不一致; 标准答案第一空数值错误，必须修正为9",
+        "result": {
+          "id": "cn-c02-n05-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为['39','39dB','-9','-9dBm']，但正确计算总损耗=40×0.2+1=9 dB，接收功率=-9 dBm，第一空应为9而非39",
+            "解析自身已修正为'第一空答案为9，第二空答案为9'，与标准答案39矛盾",
+            "independent计算正确(9, 9)，与解析修正后一致，但与标准答案不一致",
+            "标准答案第一空数值错误，必须修正为9"
+          ],
+          "correctedAnswer": [
+            "9",
+            "9"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为['39','39dB','-9','-9dBm']，但正确计算总损耗=40×0.2+1=9 dB，接收功率=-9 dBm，第一空应为9而非39; 解析自身已修正为'第一空答案为9，第二空答案为9'，与标准答案39矛盾; independent计算正确(9, 9)，与解析修正后一致，但与标准答案不一致; 标准答案第一空数值错误，必须修正为9"
+      ]
+    }
+  ]
+}

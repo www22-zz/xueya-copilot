@@ -1,0 +1,4574 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T18:04:21+0800",
+  "files": [
+    "audit-v2-ds-r4-full-01.json",
+    "audit-v2-ds-r4-full-02.json",
+    "audit-v2-ds-r4-pilot-ds-01.json",
+    "audit-v2-ds-r4-pilot.json",
+    "audit-v2-ds-r4-retry-01.json",
+    "audit-v2-ds-r4-retry-02.json",
+    "audit-v2-ds-r4-retry-03.json",
+    "audit-v2-ds-r4-typemix-01.json"
+  ],
+  "total": 90,
+  "approved": 90,
+  "rejected": 0,
+  "approvedEver": 90,
+  "questions": [
+    {
+      "id": "ds-c01-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "4404cfe97dfcd09ac51c10b6d4ee67cf4f8d746c2df66086025b24f9e5c54a7d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n1-r4q1",
+          "derivation": "题目给出的结构关系是：除首元素外每个元素恰有一个直接前驱，除尾元素外每个元素恰有一个直接后继。这正是线性结构（线性表）的定义：元素按一对一的前驱/后继关系排列，首元素无前驱，尾元素无后继。树形结构中除根外每个元素恰有一个前驱，但可有多个后继；图状结构中前驱/后继数量不固定；集合结构元素间无序且无前驱/后继关系。因此该结构属于线性结构。",
+          "optionChecks": [],
+          "finalAnswer": "线性结构",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ec36ac7b004c8b00e79a78dbee651ac63c03490d52bf7731cc3b1431365d90d4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q1",
+          "derivation": "逐项分析：A错误，算法是解决问题的方法与步骤，不依赖于是否在计算机上运行；B正确，算法是解决问题的方法与步骤，程序是算法在某种语言中的实现；C错误，算法必须满足有穷性，程序不一定（如死循环程序）；D错误，算法与程序不是完全等价的概念。",
+          "optionChecks": [
+            "A: 错误，算法不以在计算机上运行为前提",
+            "B: 正确，符合算法与程序的定义",
+            "C: 错误，算法必须有穷，程序不一定有穷",
+            "D: 错误，二者概念不同"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n4-r4q2",
+      "questionVersion": 1,
+      "contentHash": "920520338c87e3e6fa1bb4d643939cda991a6da921a665d209cbb56e1691fde5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q2",
+          "derivation": "算法的五个特性通常指有穷性、确定性、可行性、输入、输出。题目描述“保证算法在执行有限步之后能够结束、不会陷入死循环”，对应有穷性（有限性）的定义。",
+          "optionChecks": [],
+          "finalAnswer": "有穷性",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n4-r4q3",
+      "questionVersion": 1,
+      "contentHash": "f809f2aafc004a5d99d9ad50b0871defd7a5fa14372bd19579c8ad6639c413bb",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q3",
+          "derivation": "题目要求评价算法优劣不能只看“能跑出正确结果”。算法评价通常从正确性、时间效率（时间复杂度）、空间效率（空间复杂度）、可读性、健壮性、可维护性/可移植性等方面综合考察。p1 至少三点：时间复杂度、空间复杂度、可读性、健壮性等，并说明理由。p2 时间与空间可相互转化：例如用查表/缓存（如动态规划保存子问题结果、预计算表）以额外空间换时间；或用重复计算/压缩存储减少空间但增加时间。评价算法必须固定问题规模 n，因为运行时间、空间消耗通常随 n 增长而变化，只有固定 n 才能在同一输入规模下比较不同算法的效率，并用渐近复杂度刻画增长趋势。",
+          "optionChecks": [],
+          "finalAnswer": "p1：除结果正确外，还应考察时间复杂度、空间复杂度、可读性、健壮性（以及可维护性、可移植性等）。理由：时间复杂度反映运行效率，空间复杂度反映存储开销，可读性影响理解与维护，健壮性反映异常/非法输入下的可靠性；仅正确但效率低或难维护的算法不一定“好”。p2：例如动态规划用表格保存子问题结果，以额外空间换时间；或压缩存储/重复计算以减少空间但增加时间。必须固定问题规模 n，因为算法的时间、空间开销通常随 n 变化，只有同一 n 下才能公平比较，并用复杂度描述增长趋势。",
+          "parts": {
+            "p1": {
+              "steps": "从算法评价指标出发：正确性只是基本要求；还需考察时间效率、空间效率、可读性、健壮性、可维护性等。逐项说明其意义。",
+              "answer": "时间复杂度、空间复杂度、可读性、健壮性（可加可维护性/可移植性）。理由分别对应运行效率、存储开销、理解维护成本、异常输入可靠性等。"
+            },
+            "p2": {
+              "steps": "举例：动态规划/查表/缓存用额外空间减少重复计算时间；压缩存储或重复计算减少空间但增加时间。固定 n 的原因：算法开销是 n 的函数，不同 n 下比较不公平；固定 n 才能在同一规模下比较，并用渐近复杂度分析增长趋势。",
+              "answer": "时间换空间或空间换时间，如动态规划保存子问题结果；固定 n 是为了在同一问题规模下公平比较算法效率并分析复杂度增长。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "67cbbb9bc09bcd57f705b45ec6162be95e5448324e7415206ff05492b77f7a02",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n5-r4q1",
+          "derivation": "外层循环变量 i 从 n=1024 开始，每次除以 2，条件为 i>1。i 的取值为 1024,512,256,128,64,32,16,8,4,2，共 10 次（当 i=1 时停止）。内层循环 j 从 1 到 n=1024，每次执行 1024 次。因此 x=x+1 的总执行次数为 10×1024=10240。",
+          "optionChecks": [],
+          "finalAnswer": "10240",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot-ds-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "6a1fa10c556e75706479d658269b053a5cbc9e740fb0254a7e896d68384e52ec",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n6-r4q1",
+          "derivation": "递归函数 f(n)=f(n-1)+1，f(0)=1。每次调用只产生一个子调用，递归深度为 n+1（从 n 到 0）。每个栈帧占常数空间，且无尾递归优化，因此最大栈空间为 (n+1)·c = O(n)。虽然时间上也是 O(n)，但题目问空间复杂度，递归栈深度决定空间。",
+          "optionChecks": [],
+          "finalAnswer": "O(n)",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "5e36c62d4ad118356b6f58244cf2156010ded06093d4acf90906bb07dceeac1c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n6-r4q2",
+          "derivation": "p1：T(n)=3n^2+2n+1，g(n)=n^2。对 n≥1，T(n)≤3n^2+2n^2+n^2=6n^2，取 c2=6；T(n)≥3n^2，取 c1=3。故 n≥1 时 3n^2≤T(n)≤6n^2，即 T(n)=Θ(n^2)。p2：h(n)=h(n-1)+h(n-2)，h(1)=h(2)=1，为斐波那契数列。朴素递归每次分解为两个子问题，递归树节点数约 O(φ^n)，φ=(1+√5)/2，时间复杂度 O(φ^n)，即指数级；空间为递归深度 O(n)。迭代实现用两个变量滚动，时间 O(n)、空间 O(1)；数组记忆化实现时间 O(n)、空间 O(n)。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "取 c1=3，c2=6，n0=1。验证：T(n)=3n^2+2n+1≥3n^2（因 2n+1>0）；T(n)=3n^2+2n+1≤3n^2+2n^2+n^2=6n^2（n≥1 时 2n≤2n^2，1≤n^2）。因此对所有 n≥1，3n^2≤T(n)≤6n^2，故 T(n)=Θ(n^2)。",
+              "answer": "c1=3，c2=6，n0=1；n≥1 时 3n^2≤3n^2+2n+1≤6n^2，故 T(n)=Θ(n^2)。"
+            },
+            "p2": {
+              "steps": "递推 h(n)=h(n-1)+h(n-2) 且 h(1)=h(2)=1 即斐波那契数列。朴素递归的递归树有约 φ^n 个节点（φ=(1+√5)/2），每节点常数工作，时间 O(φ^n)，指数级；递归深度 O(n)，空间 O(n)。迭代法用两个变量滚动计算，时间 O(n)、空间 O(1)。数组记忆化保存已算值，每个 n 只算一次，时间 O(n)、空间 O(n)。",
+              "answer": "朴素递归时间复杂度 O(φ^n)（指数级），空间 O(n)；迭代实现时间 O(n)、空间 O(1)；数组记忆化时间 O(n)、空间 O(n)。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "b966c307f20cc289871140ffd2da18c48f53759de13cf3b4f798d95beb2b8b6a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n1-r4q1",
+          "derivation": "顺序存储结构中元素地址连续，第 i 个元素地址为 base+(i-1)*sizeof(element)，可直接计算并访问，与 i、n 无关，故时间复杂度为 O(1)。",
+          "optionChecks": [
+            "A: 本题为填空题，无选项。"
+          ],
+          "finalAnswer": "O(1)",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "febde588d691c136563a2932e7829bd8c1998d021200b0aafc81579a3468e2ef",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n2-r4q1",
+          "derivation": "设顺序表元素下标为 1,2,…,n。在第 i 个位置插入新元素后，新元素占据位置 i，原位置 i,i+1,…,n 的元素必须依次后移到 i+1,i+2,…,n+1。因此需要移动的元素是原第 i 至第 n 个，共 n-i+1 个。验证边界：i=1 时移动 n 个；i=n+1 时移动 0 个，均符合。",
+          "optionChecks": [],
+          "finalAnswer": "n-i+1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "24f47c645de7e3a843b5812d37f6d98659082763756df25d1a68c548b7a9254c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n5-r4q1",
+          "derivation": "在带头结点的单链表中，p 指向某结点，s 为新结点。要在 p 之后插入 s，应先让 s 指向 p 的后继，再让 p 指向 s，即 s->next=p->next; p->next=s;。因此空格应填 p->next。",
+          "optionChecks": [],
+          "finalAnswer": "p->next",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "719a70c469e2cdf076cff105beb5d14f0a9719ed7eed6fcaebfb226b91748a8f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n6-r4q2",
+          "derivation": "带头结点的循环单链表中，头结点始终存在，因此不能用 L==NULL 判断空表。空表时头结点的 next 指向头结点自身，即 L->next == L。非空表时 L->next 指向第一个数据结点，不等于 L。因此判断空表的关系表达式为 L->next == L。",
+          "optionChecks": [],
+          "finalAnswer": "L->next == L",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "28cef77ee6e54b0a54a44b3f072ae8ddef723c9e1a61a19fc8fb63bdfea8bbbe",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n1-r4q1",
+          "derivation": "顺序栈采用 top 指向栈顶元素，初始 top=-1，表示空栈。入栈时先 top=top+1，再存入元素。因此有 1 个元素时 top=0，有 2 个元素时 top=1，依此类推，有 k 个元素时 top=k-1。",
+          "optionChecks": [],
+          "finalAnswer": "k-1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "448c25468781bef4a57b71edefb05702383f870b53f3d78559de48f78cabb33c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n5-r4q2",
+          "derivation": "带头结点的单链表删除第 i 个结点，需要修改第 i-1 个结点的 next 指针，使其越过被删结点。由于单链表只能沿 next 单向访问，若只给头指针 L，则必须从头结点开始沿链找到第 i-1 个结点；找到后令 q=p->next，p->next=q->next，再释放 q。一般不能直接定位第 i 个结点，因为即使知道第 i 个结点，也无法由它得到前驱。若只给指针 p 而不给头指针，常规删除 p 需要前驱；但若 p 不是尾结点，可把 p->next 的数据复制到 p，再删除 p->next，从而在 O(1) 时间内逻辑删除 p。该做法前提是 p 有后继且结点数据可复制；若 p 是尾结点，则无法用此技巧删除，除非另有指向其前驱的指针或采用其他结构/标记删除。",
+          "optionChecks": [],
+          "finalAnswer": "p1：从头结点开始沿 next 查找第 i-1 个结点 p；若不存在或 p->next 为空则删除位置非法；令 q=p->next，p->next=q->next，释放 q。因为单链表只能单向向后访问，删除第 i 个结点必须修改其前驱第 i-1 个结点的 next，而由第 i 个结点不能反向得到前驱，所以一般要从头查找第 i-1 个结点。 p2：只给 p 时，若 p 不是尾结点，可以做到：把 p->next 的数据复制到 p，然后令 q=p->next，p->next=q->next，释放 q，即逻辑删除原 p 结点；前提是 p 有后继且允许复制结点数据。若 p 是尾结点，则不能仅凭 p 用该法删除，需要前驱指针或其他机制。",
+          "parts": {
+            "p1": {
+              "steps": "1. 令工作指针从带头结点的头结点开始。2. 沿 next 走 i-1 步，定位第 i-1 个结点 p；若走不到或 p->next 为空，说明第 i 个结点不存在。3. 令 q=p->next。4. 令 p->next=q->next。5. 释放 q。原因：删除第 i 个结点要改其前驱的 next，而单链表不能由第 i 个结点反向找到前驱，只能从头顺序查找第 i-1 个结点。",
+              "answer": "从头结点起查找第 i-1 个结点 p，检查 p 及其后继；令 q=p->next，p->next=q->next，释放 q。因为单链表只能单向访问，删除第 i 个结点必须修改第 i-1 个结点的 next，不能由第 i 个结点反推前驱，所以一般要从头查找第 i-1 个结点。"
+            },
+            "p2": {
+              "steps": "1. 若 p 有后继，令 q=p->next。2. 将 q 的数据域复制到 p。3. 令 p->next=q->next。4. 释放 q。这样原 p 的逻辑内容被后继替代，原后继被删除。前提：p 不是尾结点，且结点数据可复制。若 p 是尾结点，则没有后继可复制，不能仅凭 p 完成常规删除。",
+              "answer": "能，但前提是 p 不是尾结点且允许复制数据：把 p->next 的数据复制到 p，再删除 p->next。若 p 是尾结点，则仅给 p 不能按此方法删除，需要前驱指针或其他机制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n5-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "5b89709af8d77c51fbdaf1b4ef87aa2f82921ab87887d89a2a4fa3fef1d7848e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n6-r4q1",
+          "derivation": "双向循环链表中，p->prior 是 p 的前驱。插入 s 到 p 之前，需要先保存 p->prior，再依次设置 s->prior=p->prior、p->prior->next=s、s->next=p、p->prior=s。逐项检查：A 正确；B 最后一步 s->prior=p->prior 时 p->prior 已被改为 s，导致 s->prior=s，错误；C 中 p->prior=s 后再 s->prior=p->prior，得到 s->prior=s，错误；D 中 p->prior=s 后再 p->prior->next=s，等价于 s->next=s，破坏链表，错误。",
+          "optionChecks": [
+            "A: s->prior=p->prior; p->prior->next=s; s->next=p; p->prior=s; 正确，先保存并连接前驱，再连接 p，最后更新 p->prior。",
+            "B: 最后 s->prior=p->prior 时 p->prior 已是 s，导致 s->prior=s，错误。",
+            "C: p->prior=s 后 s->prior=p->prior，得到 s->prior=s，错误。",
+            "D: p->prior=s 后 p->prior->next=s，得到 s->next=s，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "58a3c807b53448bb796f9f283ee9b0235f6b836e3a35cd287093a7863897a3d5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n2-r4q1",
+          "derivation": "链栈以链表头部作为栈顶：入栈时创建新结点，将其 next 指向原头结点，再更新头指针，只需常数次指针操作；出栈时读取头结点数据，将头指针改为原头结点的 next，再释放原头结点，也只需常数次指针操作。二者均不依赖栈中元素个数 n，因此时间复杂度均为 O(1)。",
+          "optionChecks": [],
+          "finalAnswer": "O(1)",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "dc91b20913596f030468c97b4ee61f67deff2daf1a378fb29cc88bbe4319049f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n3-r4q1",
+          "derivation": "按通常优先级，先算 b*c，再算 a+(b*c)，最后减 d。中缀 a+b*c-d 等价于 (a+(b*c))-d。转换为后缀：a 输出；+ 入栈；b 输出；* 优先级高于 +，入栈；c 输出；遇到 -，弹出 * 和 +，输出 b c * +，然后 - 入栈；d 输出；结束弹出 -。得到 a b c * + d -，去掉空格为 abc*+d-。",
+          "optionChecks": [],
+          "finalAnswer": "abc*+d-",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "4cb1326eb50f203747e562fc26160f294b8bafbe07d5f28222bbcb974d92e4f6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n1-r4q1",
+          "derivation": "主串 s=\"ababcabcacbab\"，模式串 p=\"abcac\"，长度分别为 13 和 5。朴素匹配从主串位置 i=1 开始，逐字符比较：i=1 时 s[1..5]=\"ababc\"，与 p 在第 4 个字符不匹配；i=2 时 s[2..6]=\"babca\"，第 1 个字符即不匹配；i=3 时 s[3..7]=\"abcab\"，前 4 个字符 \"abca\" 匹配，第 5 个字符 s[7]='b' 与 p[5]='c' 不匹配；i=4 时 s[4..8]=\"bcabc\"，第 1 个字符即不匹配；i=5 时 s[5..9]=\"cabc\"，第 1 个字符即不匹配；i=6 时 s[6..10]=\"abcac\"，与 p 的 5 个字符全部匹配，因此第一次出现位置为 6。",
+          "optionChecks": [
+            "A: 4 不正确，s[4..8]=\"bcabc\"，与 p 不匹配",
+            "B: 5 不正确，s[5..9]=\"cabc\"，与 p 不匹配",
+            "C: 6 正确，s[6..10]=\"abcac\" 与 p 完全匹配",
+            "D: 7 不正确，s[7..11]=\"bcacb\"，与 p 不匹配"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n1-r4q2",
+      "questionVersion": 1,
+      "contentHash": "8217ea61a4b1190bf350145fa0304a5bd57ba96572deecf1b49b3f28a245828a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n1-r4q2",
+          "derivation": "串的两种主要存储方式是定长顺序存储和堆分配存储。定长顺序存储使用固定大小的字符数组；堆分配存储按串的实际长度动态分配连续空间，并用一个指针指向串的首地址。题目描述的正是堆分配存储。",
+          "optionChecks": [],
+          "finalAnswer": "堆分配",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n1-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n3-r4q2",
+      "questionVersion": 1,
+      "contentHash": "80ee056b32cd1a29fc86fd7380cb964ea888c5dad21d72786f2effe952d360bb",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n3-r4q2",
+          "derivation": "p1：用栈检查只含圆括号的表达式是否配对时，从左到右扫描表达式：遇到左括号 '(' 则入栈；遇到右括号 ')' 时，若栈空则说明右括号多余，非法；否则弹出栈顶左括号与之配对。扫描结束后，若栈非空则说明有左括号未匹配，非法；若栈空则配对合法。两类非法情形为：扫描中遇到右括号而栈空（右括号多余/不匹配），以及扫描结束后栈非空（左括号多余/未闭合）。\np2：中缀表达式 (a+b)*(c-d) 转后缀，按运算符优先级和括号规则处理，输出序列与栈变化如下：\n1. 读 '('：入栈，栈=['(']，输出空。\n2. 读 'a'：直接输出，输出='a'。\n3. 读 '+'：栈顶为 '('，'+'入栈，栈=['(', '+']。\n4. 读 'b'：输出，输出='ab'。\n5. 读 ')'：弹出栈顶直到 '('，弹出 '+' 输出，再弹出 '('；输出='ab+'，栈空。\n6. 读 '*'：栈空，'*'入栈，栈=['*']。\n7. 读 '('：入栈，栈=['*', '(']。\n8. 读 'c'：输出，输出='ab+c'。\n9. 读 '-'：栈顶为 '('，'-'入栈，栈=['*', '(', '-']。\n10. 读 'd'：输出，输出='ab+cd'。\n11. 读 ')'：弹出 '-' 输出，再弹出 '('；输出='ab+cd-'，栈=['*']。\n12. 扫描结束：弹出栈中剩余运算符 '*' 输出，输出='ab+cd-*'。\n最终后缀表达式为 ab+cd-*。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "从左到右扫描表达式：遇 '(' 入栈；遇 ')' 时若栈空则非法，否则弹出栈顶 '(' 配对。扫描结束后检查栈是否为空。",
+              "answer": "基本步骤：遇左括号入栈；遇右括号时若栈空则非法，否则弹出栈顶左括号配对；扫描结束后栈空则合法，否则非法。两类非法情形：右括号多余（遇右括号时栈空）和左括号多余（扫描结束后栈非空）。"
+            },
+            "p2": {
+              "steps": "依次处理字符并维护输出串和运算符栈：'('入栈；'a'输出；'+'入栈；'b'输出；')'弹出'+'输出并弹出'('；'*'入栈；'('入栈；'c'输出；'-'入栈；'d'输出；')'弹出'-'输出并弹出'('；最后弹出'*'输出。",
+              "answer": "ab+cd-*"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n3-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "611d6bd7d3606adf07f8a6c514e69bc0b861a0fac36bfeac5a36a66f0f13b836",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n5-r4q1",
+          "derivation": "循环队列中 front 指向队头元素，rear 指向队尾元素的下一个位置，因此元素个数公式为 (rear - front + MaxSize) % MaxSize。代入 MaxSize=10、front=3、rear=8：(8 - 3 + 10) % 10 = 15 % 10 = 5。也可直接数：下标 3、4、5、6、7 共 5 个元素。",
+          "optionChecks": [],
+          "finalAnswer": "5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "7e51efb75b61949668f884bbc517c7645eae83cffcc0fed06a80efaed40cb560",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n4-r4q1",
+          "derivation": "下三角部分含主对角线，按行优先压缩。对于 A[i][j]（i≥j），其前面完整行 k=0,...,i-1 分别含 k+1 个元素，共 i(i+1)/2 个；第 i 行中 j 之前有 j 个元素。因此 B 下标为 i(i+1)/2 + j。代入 i=8、j=3：8×9/2 + 3 = 36 + 3 = 39。",
+          "optionChecks": [],
+          "finalAnswer": "39",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "199513e615cda71a00ea9564bba439712888bf766280ff73083af8335cb2a257",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n5-r4q1",
+          "derivation": "三元组顺序表只存储非零元素，每个非零元素对应一个三元组，每个三元组占 3 个存储单元。非零元素数为 12，因此存储单元数为 12×3 = 36。题目未要求存储矩阵行数、列数和非零元素总数等附加信息，故不计入。",
+          "optionChecks": [],
+          "finalAnswer": "36",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "f6ef97de1f5ea70b7519e7fdf6600f3d2ac5f67dc07ee05f31a007fc75746792",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n6-r4q1",
+          "derivation": "广义表的长度定义为最外层括号内直接元素的个数（递归子表整体算一个元素）。L=((a,b),c,(d,(e))) 的最外层元素依次为：(a,b)、c、(d,(e))，共 3 个。因此长度为 3。",
+          "optionChecks": [
+            "A: 2，错误，最外层有 3 个直接元素",
+            "B: 3，正确",
+            "C: 4，错误，把子表内部元素也计入了长度",
+            "D: 5，错误，把更深层元素也计入了长度"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "11a48dcd6a253375f89f48f98051b7eb8c35a509e3b7004c9825de6d2a89da43",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n7-r4q1",
+          "derivation": "按 1 起始下标、next[1]=0 的常用定义，next[j] 取 p[1..j-1] 的最长相等真前缀后缀长度加 1（无匹配时为 1）。p=\"abaabc\"，下标 1..6 为 a,b,a,a,b,c。next[1]=0。j=2：前缀 a 无相等真前后缀，next[2]=1。j=3：p[1..2]=ab，无相等真前后缀，next[3]=1。j=4：p[1..3]=aba，最长相等真前后缀为 a，长度 1，next[4]=2。j=5：p[1..4]=abaa，最长相等真前后缀为 a，长度 1，next[5]=2。j=6：p[1..5]=abaab，最长相等真前后缀为 ab，长度 2，next[6]=3。故 next 数组为 0,1,1,2,2,3。",
+          "optionChecks": [
+            "A: 0,1,1,2,2,3，正确",
+            "B: 0,1,1,2,3,3，错误，next[5] 应为 2 而非 3",
+            "C: 0,1,2,2,2,3，错误，next[3] 应为 1 而非 2",
+            "D: 0,1,1,2,2,2，错误，next[6] 应为 3 而非 2"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "07cf4e258808e17b0ff811b48cf5157d6c6b78ec2bc9463316947a0b10a5650f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n1-r4q1",
+          "derivation": "设完全二叉树结点总数 N=1001。完全二叉树按层编号 1..N，叶子结点是编号 i 满足 2i>N 的结点。因此叶子数 n0=ceil(N/2)=ceil(1001/2)=501。也可由 N=n0+n1+n2，且完全二叉树中 n1 只能为 0 或 1；N 为奇数，故 n1=0，再由 n0=n2+1 得 2n0-1=1001，n0=501。",
+          "optionChecks": [],
+          "finalAnswer": "501",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n1-r4q2",
+      "questionVersion": 1,
+      "contentHash": "4c640cc0c6d20126caa7986ea2ebd76de13d4a249b8a3883e255643191f1b3cb",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n1-r4q2",
+          "derivation": "p1：设非空二叉树结点总数为 n，叶子数为 n0，度为1的结点数为 n1，度为2的结点数为 n2。则 n=n0+n1+n2。再看边数：除根外每个结点恰有一条入边，故边数=n-1；另一方面所有结点的出边数之和为 0*n0+1*n1+2*n2=n1+2n2。于是 n-1=n1+2n2，即 n=n1+2n2+1。与 n=n0+n1+n2 相减得 n0=n2+1。p2：高度为 h 的完全二叉树，前 h-1 层必须是满的（共 2^{h-1}-1 个结点），第 h 层至少有 1 个结点，故最少结点数为 (2^{h-1}-1)+1=2^{h-1}；取到最少的树形是前 h-1 层满、第 h 层仅最左一个结点。至多时前 h 层全满，结点数为 2^h-1；取到最多的树形是高度为 h 的满二叉树。",
+          "optionChecks": [],
+          "finalAnswer": "p1：n0=n2+1（证明见步骤）。p2：至少 2^{h-1} 个结点（前 h-1 层满、第 h 层仅 1 个最左结点）；至多 2^h-1 个结点（满二叉树）。",
+          "parts": {
+            "p1": {
+              "steps": "n=n0+n1+n2；边数 n-1=n1+2n2；联立得 n0=n2+1。",
+              "answer": "n0=n2+1"
+            },
+            "p2": {
+              "steps": "完全二叉树前 h-1 层必满，共 2^{h-1}-1 个；第 h 层至少 1 个，故最少 2^{h-1}。至多前 h 层全满，共 2^h-1。",
+              "answer": "最少 2^{h-1} 个（前 h-1 层满、第 h 层仅最左 1 个结点）；最多 2^h-1 个（满二叉树）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n1-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "3c2c9659b9ed0aa756edfda0cd24d47eed144a35b6b30e79e82a644b9b9382da",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n7-r4q2",
+          "derivation": "按 nextval 定义：nextval[1]=0；对 i>1，若 p[i]==p[next[i]]，则 nextval[i]=nextval[next[i]]，否则 nextval[i]=next[i]。模式串 p=\"abaabc\"，下标 1..6：p[1]=a,p[2]=b,p[3]=a,p[4]=a,p[5]=b,p[6]=c。next=[0,1,1,2,2,3]。逐项：i=1：nextval[1]=0。i=2：p[2]=b，p[next[2]]=p[1]=a，不相等，nextval[2]=next[2]=1。i=3：p[3]=a，p[next[3]]=p[1]=a，相等，nextval[3]=nextval[1]=0。i=4：p[4]=a，p[next[4]]=p[2]=b，不相等，nextval[4]=next[4]=2。i=5：p[5]=b，p[next[5]]=p[2]=b，相等，nextval[5]=nextval[2]=1。i=6：p[6]=c，p[next[6]]=p[3]=a，不相等，nextval[6]=next[6]=3。故 nextval=[0,1,0,2,1,3]。",
+          "optionChecks": [],
+          "finalAnswer": "0,1,0,2,1,3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot-ds-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "847d8e76d4f89b4990e95f446419c906fc46b4e8251766e958eb1f936de45777",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n7-r4q3",
+          "derivation": "KMP 的核心是预处理模式串得到 next（或 nextval）数组，使得某次失配后模式串右移时，主串指针 i 不回退，只调整模式串指针 j。next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（在 1 起始下标、next[1]=0 的约定下），即失配于 p[j] 时下一步应让 p[next[j]] 与当前主串字符继续比较。next[1]=0 是哨兵约定，表示模式串第一个字符就失配时，模式串整体右移一位，主串指针前进。next 数组只由模式串自身决定，与主串无关。对 p=\"abaabc\"，按约定 next=[0,1,1,2,2,3]：next[1]=0；next[2]=1；next[3]=1；next[4]=2；next[5]=2；next[6]=3。逐位比较 s=\"abaabaabc\" 与 p=\"abaabc\"：i=1,j=1：s[1]=a,p[1]=a 匹配；i=2,j=2：s[2]=b,p[2]=b 匹配；i=3,j=3：s[3]=a,p[3]=a 匹配；i=4,j=4：s[4]=a,p[4]=a 匹配；i=5,j=5：s[5]=b,p[5]=b 匹配；i=6,j=6：s[6]=a,p[6]=c 失配。因此前 5 次比较全部匹配，第一次失配在主串第 6 个字符、模式串第 6 个字符。失配后 j=next[6]=3，下一步比较 p[3] 与 s[6]（主串指针不回退，仍为 6）。",
+          "optionChecks": [],
+          "finalAnswer": "p1：next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（1 起始下标约定下），即 p[j] 失配时下一步用 p[next[j]] 与当前主串字符比较；next[1]=0 是哨兵约定，表示模式串首字符失配时模式串右移一位、主串指针前进；next 数组只与模式串有关，与主串无关。p2：①是，前 5 次比较 s[1]~s[5] 与 p[1]~p[5] 全部匹配；②第一次失配在主串第 6 个字符、模式串第 6 个字符（s[6]=a 与 p[6]=c）；③j 回退到 3，下一步比较 p 的第 3 个字符与主串第 6 个字符。",
+          "parts": {
+            "p1": {
+              "steps": "next[j] 刻画模式串前缀 p[1..j-1] 的最长相等真前缀/真后缀长度，失配时据此把模式串右移，使主串指针不回退。next[1]=0 为哨兵，处理首字符失配。next 仅由模式串决定，与主串无关。",
+              "answer": "next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（1 起始下标约定下），即 p[j] 失配时下一步用 p[next[j]] 与当前主串字符比较；next[1]=0 是哨兵约定，表示模式串首字符失配时模式串右移一位、主串指针前进；next 数组只与模式串有关，与主串无关。"
+            },
+            "p2": {
+              "steps": "逐位比较：s[1..5]=abaab 与 p[1..5]=abaab 全部匹配；i=6,j=6 时 s[6]=a 与 p[6]=c 失配；由 next[6]=3，j 回退到 3，下一步比较 p[3] 与 s[6]。",
+              "answer": "①是，前 5 次比较全部匹配；②第一次失配在主串第 6 个字符、模式串第 6 个字符；③j 回退到 3，下一步比较 p 的第 3 个字符与主串第 6 个字符。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-retry-03.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "9f1d483f495fa8f18c6d862a2aca614a48b8184a03ef53170570053369529c88",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n3-r4q1",
+          "derivation": "完全二叉树按层序从 1 开始编号时，结点 i 的左孩子编号为 2i，右孩子编号为 2i+1。因此，当结点 i 存在右孩子时，其右孩子编号为 2i+1。",
+          "optionChecks": [],
+          "finalAnswer": "2i+1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "6407a930ae177b37fd28d4dae34ccb1a1ddf8a2958cc6685d89120e7434d9d90",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n4-r4q1",
+          "derivation": "中序遍历的访问顺序是左子树、根结点、右子树。因此，整个二叉树中最后被访问的结点，必须位于最右侧路径的末端，即最右下的结点（该结点没有右孩子，否则其右子树中的结点会更晚被访问）。逐项分析：A 根结点只有在整棵树没有右子树时才可能是最后一个，不具有一般性；B 最左下的结点是中序遍历第一个被访问的结点；C 最右下的结点符合中序遍历最后访问的性质；D 深度最大的任意叶子不一定在最右侧路径上，不一定是最后一个。",
+          "optionChecks": [
+            "A: 根结点：仅当树无右子树时才可能是最后一个，不具有一般性，错误。",
+            "B: 最左下的结点：是中序遍历第一个被访问的结点，错误。",
+            "C: 最右下的结点：中序遍历最后访问的结点，正确。",
+            "D: 深度最大的任意叶子：不一定位于最右侧路径，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "9df97c65243a1afd77a867bd82f442527a863bd07d4f9d7eab62aba16fdbb423",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n5-r4q1",
+          "derivation": "中序遍历顺序为：左子树、根、右子树。若 p 有右孩子，则 p 的中序后继一定位于 p 的右子树中，且是右子树中最先被中序访问的结点。中序访问右子树时，会先递归访问其左子树，因此后继是右子树中最左下的结点（即从 p 的右孩子出发，沿左孩子指针一直走到尽头）。逐项判断：A 仅当右孩子没有左子树时才成立，不是一般情况；B 正确；C 是右子树中最后访问的结点，不是后继；D 不一定，且 p 有右孩子时后继必在右子树内。",
+          "optionChecks": [
+            "A: 错误，仅当右孩子无左子树时才成立",
+            "B: 正确，右子树中最左下结点是中序后继",
+            "C: 错误，最右下结点是右子树中序遍历的最后一个结点",
+            "D: 错误，p 有右孩子时后继必在右子树内"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "820f5e0146a570beabdfb696ff9740fce2c3176e773670f3694423a60405bb5e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n5-r4q2",
+          "derivation": "左孩子右兄弟表示法中，原树结点的左孩子指针指向其第一个孩子，右孩子指针指向其下一个兄弟。原树的根结点没有兄弟，因此转换后二叉树根结点的右孩子指针必为空。左孩子指针则指向原树根的第一个孩子（若存在），不一定为空。",
+          "optionChecks": [],
+          "finalAnswer": "右",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n5-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "cc8d46cdf3f099334e7b0d23d76a7214286c0741150c871a2cc0a614f6f6ea82",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n7-r4q1",
+          "derivation": "并查集维护的是元素之间的等价关系（是否属于同一集合），不维护集合内元素的大小、顺序或中序遍历关系。标准实现用森林表示集合，通常以双亲数组 parent[] 存储，每个集合有一棵有根树，树根是集合的代表元；Find(x) 查找 x 所在树的根，Union(x,y) 将两棵树的根合并。路径压缩只改变树的父子指针，使查找路径上的节点直接指向根，不改变元素所属的集合划分。逐项判断：A 错误，Find/Union 不提供大小比较；B 正确，符合并查集定义；C 错误，树只是集合表示，不要求中序有序；D 错误，路径压缩不改变集合划分。",
+          "optionChecks": [
+            "A: 错误。并查集只判断元素是否同集合，不维护集合内元素的大小关系。",
+            "B: 正确。并查集可用双亲数组表示森林，Find 返回代表元（树根），Union 合并两个集合。",
+            "C: 错误。并查集的树结构与中序遍历无关，合并后无需保持中序序列有序。",
+            "D: 错误。路径压缩只调整树的父子指针，不改变元素所属集合的划分。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "7612bb18e03b48ebcd85ce8a70bc095fb77c69fd5e5e0c284bf15125a884e03e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n7-r4q2",
+          "derivation": "初始化时每个顶点各自成一个集合，共 7 个集合。依次处理边：(1,2) 合并 {1} 与 {2}，集合数 7-1=6；(3,4) 合并 {3} 与 {4}，集合数 6-1=5；(5,6) 合并 {5} 与 {6}，集合数 5-1=4。三条边分别连接不同集合，均减少一个连通分量。最终集合为 {1,2}、{3,4}、{5,6}、{7}，共 4 个连通分量。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "fdb098a22081318d4d79487ec65a1bd2a3fc580a75fc0e98d43b1fb19f233a34",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n6-r4q1",
+          "derivation": "按哈夫曼算法：初始权值 {1,2,3,4,5}。第一次合并 1+2=3，得到 {3,3,4,5}；第二次合并两个最小权值 3+3=6（可取原 3 与新 3），得到 {4,5,6}；第三次合并 4+5=9，得到 {6,9}；第四次合并 6+9=15。带权路径长度 WPL 等于所有非叶结点权值之和：3+6+9+15=33。也可按叶子深度计算：一种合法树中 1、2 深度为 3，3 深度为 2，4、5 深度为 2，则 WPL=1×3+2×3+3×2+4×2+5×2=33。",
+          "optionChecks": [],
+          "finalAnswer": "33",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "0b8c629160f9c41098995fb673af180ee081809b06d9ac9fda548c3daf6e523a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n6-r4q2",
+          "derivation": "初始叶子：a:1, b:2, c:3, d:4, e:5。每次取两个最小权值，较小者作左孩子，左 0 右 1。第一次合并 a(1) 与 b(2)，得内部结点 n1=3；第二次在 {c(3), n1(3), d(4), e(5)} 中取两个最小权值 3 和 3，因权值相等时先产生的结点作为左孩子，故 c(3) 为左、n1(3) 为右，得 n2=6；第三次在 {d(4), e(5), n2(6)} 中取 d(4) 与 e(5)，得 n3=9；第四次合并 n2(6) 与 n3(9)，得根 n4=15。编码：a=00，b=01，c=10，d=110，e=111。WPL=1×2+2×2+3×2+4×3+5×3=43；平均码长=WPL/总权值=43/(1+2+3+4+5)=43/15≈2.8667。哈夫曼编码是前缀编码，因为所有字符都只位于二叉树的叶结点，任一字符编码都不是另一字符编码的前缀；从根到叶的路径不会经过其他叶结点，故任一码字不可能成为另一码字的前缀。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1) 合并 1 和 2，得 n1=3；2) 合并 3 和 n1=3（c 先产生，作左孩子），得 n2=6；3) 合并 4 和 5，得 n3=9；4) 合并 n2=6 和 n3=9，得根 15。按左 0 右 1 得：a=00，b=01，c=10，d=110，e=111。",
+              "answer": "合并过程：(1,2)→3；(3,3)→6；(4,5)→9；(6,9)→15。编码：a=00，b=01，c=10，d=110，e=111。"
+            },
+            "p2": {
+              "steps": "WPL=Σ(权值×码长)=1×2+2×2+3×2+4×3+5×3=43。平均码长=WPL/Σ权值=43/15≈2.8667。前缀性：哈夫曼树中所有字符均在叶结点，任一叶结点都不是另一叶结点的祖先，因此任一码字都不是另一码字的前缀。",
+              "answer": "WPL=43；平均码长=43/15≈2.8667；哈夫曼编码的码字对应叶结点，任一码字不是另一码字的前缀，所以是前缀编码。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot-ds-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "22e7cb52ce4bc9f01455da8505cafe582c2d904cc099f0f991b393a663abe623",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n7-r4q3",
+          "derivation": "并查集用双亲数组 parent 表示森林，每个集合是一棵树，根满足 parent[root]=root。Find 沿双亲链找到根，并在回溯时把路径上结点直接挂到根上，即路径压缩；Union 先分别找根，再按集合大小（或秩）把小树根挂到大树根下，即按大小合并。Kruskal 按边权递增扫描边，用并查集维护已选边形成的连通分量：若边两端点属于不同集合则选入并合并，否则会成环而舍弃。并查集维护的是无向连通分量，不能表达有向图中“沿方向可达”的关系，因此不能用于判断有向图是否存在环。",
+          "optionChecks": [],
+          "finalAnswer": "p1: Find(x){ if parent[x]!=x then parent[x]=Find(parent[x]); return parent[x]; } Union(a,b){ ra=Find(a); rb=Find(b); if ra==rb return false; if size[ra]<size[rb] swap(ra,rb); parent[rb]=ra; size[ra]+=size[rb]; return true; } 作用：Find 查代表元并路径压缩；Union 按大小合并两集合。 p2: Kruskal 中用于判断边两端是否已连通并动态合并连通分量；并查集只维护无向等价类，不能表示有向可达性，故不能判断有向图环。",
+          "parts": {
+            "p1": {
+              "steps": "1. 初始化：对每个元素 x，parent[x]=x，size[x]=1。2. Find(x)：若 parent[x]==x 则 x 为根；否则递归 Find(parent[x])，并把 parent[x] 改为返回的根，实现路径压缩。3. Union(a,b)：ra=Find(a)，rb=Find(b)；若 ra==rb 说明已在同一集合，返回 false；否则比较 size[ra] 与 size[rb]，将较小根挂到较大根下，并更新大树 size，返回 true。4. 作用：Find 返回集合代表元并压缩路径，使后续查找接近常数；Union 合并两个不相交集合，按大小合并保证树高为 O(log n)。",
+              "answer": "Find(x){ if parent[x]!=x then parent[x]=Find(parent[x]); return parent[x]; } Union(a,b){ ra=Find(a); rb=Find(b); if ra==rb return false; if size[ra]<size[rb] swap(ra,rb); parent[rb]=ra; size[ra]+=size[rb]; return true; }"
+            },
+            "p2": {
+              "steps": "1. Kruskal 将边按权值升序排序，依次考察每条边 (u,v)。2. 用并查集判断 u、v 是否在同一连通分量：若 Find(u)!=Find(v)，选该边并 Union(u,v)；否则选入会形成环，舍弃。3. 选够 n-1 条边即得最小生成树。4. 并查集维护的是无向图的连通等价关系；有向图的环要求沿边方向回到起点，不能仅由“是否在同一无向连通分量”判断，因此并查集不适用于有向图判环。",
+              "answer": "Kruskal 中用并查集动态维护已选边连通分量，判断边两端是否已连通：不同则选入并合并，相同则舍弃以避免成环。并查集只表示无向连通等价类，不能表示有向可达性，故不能判断有向图是否存在环。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "cf2f2437503a5988cd1663aa862e9e428524ecb4d92d063b623b24abf4745685",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n3-r4q1",
+          "derivation": "邻接矩阵存储无向图时，DFS 需要对每个已访问顶点扫描其邻接矩阵的一整行以寻找邻接顶点。设顶点数 n=8，边数 e=9。扫描所有行的总代价为 n*n，边数只影响矩阵中 1 的个数，不影响扫描整行的代价。因此 DFS 时间复杂度为 O(n^2)，代入 n=8 仍为常数规模，但按渐进复杂度记为 O(n^2)。",
+          "optionChecks": [
+            "A: O(n)：错误，邻接矩阵 DFS 需要扫描 n 行、每行 n 个元素，不能只与 n 成正比。",
+            "B: O(n^2)：正确，邻接矩阵 DFS 的时间复杂度为 O(n^2)。",
+            "C: O(n+e)：错误，这是邻接表存储下 DFS 的时间复杂度，不适用于邻接矩阵。",
+            "D: O(e)：错误，邻接矩阵 DFS 还要扫描大量非边位置，复杂度不能只由边数决定。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n3-r4q2",
+      "questionVersion": 1,
+      "contentHash": "412ae10e2eb6a82a2c8c2197c525ff8ef61c674c13487bed4b086b9db002c53d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n3-r4q2",
+          "derivation": "邻接表给出的边为：1-2、1-3、2-5、3-4、3-6。BFS 从顶点 1 开始，根 1 为第 1 层。第 2 层为 1 的邻接点 2、3；第 3 层为 2、3 的未访问邻接点 5、4、6。因此顶点 5 位于第 3 层。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n3-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n3-r4q3",
+      "questionVersion": 1,
+      "contentHash": "cfd80741f3458ddee7c7ca2763e5b3463f185aaccfddbdaa42420c182ded55c9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n3-r4q3",
+          "derivation": "DFS 与 BFS 的时间复杂度取决于存储结构。邻接矩阵有 n 个顶点，每个顶点访问时需扫描其整行 n 个表项，故 DFS/BFS 均为 O(n^2)。邻接表有 n 个顶点和 e 条边，每个顶点的邻接表只扫描一次，总扫描边表项 O(e)，加上顶点访问 O(n)，故 DFS/BFS 均为 O(n+e)。BFS 从源点出发按层扩展，首次访问某顶点时经过的边数最少，因此 dist[v]=dist[u]+1 给出无权图（或边权相等图）的最短路径长度；记录前驱可还原路径。",
+          "optionChecks": [],
+          "finalAnswer": "p1: 邻接矩阵：DFS、BFS 均 O(n^2)；邻接表：DFS、BFS 均 O(n+e)。差异来源是邻接矩阵需扫描每个顶点的整行，邻接表只扫描实际边表项。 p2: BFS 按层扩展，首次到达顶点时层数最少，故 dist[v]=dist[u]+1 为最短路径长度；初始化 dist[s]=0，访问未访问邻接点 v 时令 dist[v]=dist[u]+1，可记录 pre[v]=u 还原路径。",
+          "parts": {
+            "p1": {
+              "steps": "1. 邻接矩阵：每个顶点访问时检查其与所有 n 个顶点的邻接关系，共 n 个顶点，故 DFS 和 BFS 均为 O(n^2)。2. 邻接表：每个顶点的邻接表只被扫描一次，所有边表项总数为 2e（无向图）或 e（有向图），加顶点访问 O(n)，故 DFS 和 BFS 均为 O(n+e)。3. 差异来源：邻接矩阵存储了所有可能边，扫描代价与 n^2 相关；邻接表只存实际边，扫描代价与边数相关。",
+              "answer": "邻接矩阵：DFS、BFS 均 O(n^2)；邻接表：DFS、BFS 均 O(n+e)。差异来源是邻接矩阵需扫描每个顶点的整行，邻接表只扫描实际边表项。"
+            },
+            "p2": {
+              "steps": "1. BFS 从源点 s 开始，按距离层依次访问：先访问距离 0 的 s，再访问距离 1 的顶点，再距离 2，依此类推。2. 由于 BFS 使用队列且按层扩展，任何顶点 v 第一次被访问时，所经过的边数就是从 s 到 v 的最少边数；若存在更短路径，v 应更早被访问，矛盾。3. 实现：dist[s]=0，其余 dist 初始为无穷；从队列取出 u 时，对每个未访问邻接点 v，令 dist[v]=dist[u]+1，pre[v]=u，并入队。4. 最终 dist[v] 即最短路径长度；沿 pre 数组可从 v 回溯到 s 得到路径。",
+              "answer": "BFS 按层扩展，首次到达顶点时层数最少，故 dist[v]=dist[u]+1 为最短路径长度；初始化 dist[s]=0，访问未访问邻接点 v 时令 dist[v]=dist[u]+1，可记录 pre[v]=u 还原路径。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n3-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "c766bcf47c9bae3c9a1507a5bc405a42c719de39366db258ca0d1e73b2cd9ee4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n7-r4q1",
+          "derivation": "AOE 网中，顶点表示事件，边表示活动，边权表示活动持续时间。工程从源点开始、到汇点结束；一个事件只有在其所有前驱活动完成后才能发生，因此从源点到汇点的每条路径都构成一条必须依次完成的活动链。工程完成时间至少为各路径总时长的最大值，且按各活动最早开始时间安排时，该最大值可以达到。因此完成整个工程的最短时间等于源点到汇点的最长路径长度（关键路径长度）。最短路径、边数最少路径或活动数最多的路径均不能保证覆盖所有并行活动的约束。",
+          "optionChecks": [
+            "A: 错误。最短路径长度只反映一条较短的活动链，不能覆盖其他更长路径上的活动约束。",
+            "B: 正确。最长路径长度即关键路径长度，等于工程最短完成时间。",
+            "C: 错误。边数最少的路径与活动持续时间无关，不能决定完成时间。",
+            "D: 错误。活动数最多的路径未考虑各活动持续时间，路径总时长未必最大。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "2b270404a35cfe6a2be660ba9e6ab5304bd821af39086ee493c4afe47ae18325",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n7-r4q2",
+          "derivation": "AOE 网中工程最短完成时间等于源点 v1 到汇点 v6 的最长路径长度。列出所有 v1 到 v6 的路径及总时长：v1→v2→v4→v5→v6：3+2+2+1=8；v1→v2→v5→v6：3+3+1=7；v1→v3→v4→v5→v6：2+4+2+1=9。最长路径为 v1→v3→v4→v5→v6，长度为 9，因此最短完成时间为 9。也可用事件最早发生时间递推：ve(v1)=0，ve(v2)=3，ve(v3)=2，ve(v4)=max(3+2,2+4)=6，ve(v5)=max(3+3,6+2)=8，ve(v6)=8+1=9。",
+          "optionChecks": [],
+          "finalAnswer": "9",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "158b6c8511e95ad49542562135db23110826a4c525a204491dfd02797918e32a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n5-r4q1",
+          "derivation": "初始化 dist[1]=0，其余为∞。未确定集合 {1,2,3,4,5}。第1步选1，松弛1→2得10、1→4得5，dist=[0,10,∞,5,∞]。第2步选4，松弛4→2得5+3=8、4→3得5+9=14、4→5得5+2=7，dist=[0,8,14,5,7]。第3步选5，松弛5→3得7+6=13、5→1得14但1已确定，dist=[0,8,13,5,7]。第4步选2，松弛2→3得8+1=9、2→4得10但4已确定，dist=[0,8,9,5,7]。第5步选3，松弛3→5得9+4=13但5已确定。最终 dist[3]=9，路径1→4→2→3，长度5+3+1=9。",
+          "optionChecks": [],
+          "finalAnswer": "9",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "dbfb34ba212fc610f6d457717f329349f87d217a6a525986c7926d8c684a5bf3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n5-r4q2",
+          "derivation": "题设图为有向带权图，边为 1→2(10), 1→4(5), 2→3(1), 2→4(2), 4→2(3), 4→3(9), 4→5(2), 3→5(4), 5→3(6), 5→1(7)。Dijkstra 从 1 出发，初始 dist[1]=0，其余为∞。每步在未确定集合中选 dist 最小者加入 S，并用其出边松弛。逐步：初始 dist=(0,∞,∞,∞,∞)。第1步选1，松弛1→2得10，1→4得5，dist=(0,10,∞,5,∞)。第2步选4，松弛4→2：5+3=8<10，更新为8；4→3：5+9=14；4→5：5+2=7；dist=(0,8,14,5,7)。第3步选5，松弛5→3：7+6=13<14，更新为13；5→1：7+7=14>0不更新；dist=(0,8,13,5,7)。第4步选2，松弛2→3：8+1=9<13，更新为9；2→4：8+2=10>5不更新；dist=(0,8,9,5,7)。第5步选3，松弛3→5：9+4=13>7不更新；dist=(0,8,9,5,7)。最终 dist[5]=7，路径为1→4→5，长度7。Dijkstra 不能处理负权边，因为其正确性依赖“已选点的 dist 不会再被更短路径改进”的贪心性质；若存在负权边，后续经过负权边可能使已确定点的距离变小，导致已选点失效。可处理负权边的单源最短路算法是 Bellman-Ford 算法（也可提 SPFA，但最标准为 Bellman-Ford）。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "初始 S={1}，dist=(0,∞,∞,∞,∞)。第1步选1：dist[2]=10，dist[4]=5，dist=(0,10,∞,5,∞)。第2步选4：dist[2]=min(10,5+3)=8，dist[3]=5+9=14，dist[5]=5+2=7，dist=(0,8,14,5,7)。第3步选5：dist[3]=min(14,7+6)=13，dist[1]不更新，dist=(0,8,13,5,7)。第4步选2：dist[3]=min(13,8+1)=9，dist[4]不更新，dist=(0,8,9,5,7)。第5步选3：dist[5]=min(7,9+4)=7，dist=(0,8,9,5,7)。到顶点5最短路径为1→4→5，长度7。",
+              "answer": "每步选点：1,4,5,2,3；dist 变化：初始(0,∞,∞,∞,∞)→选1后(0,10,∞,5,∞)→选4后(0,8,14,5,7)→选5后(0,8,13,5,7)→选2后(0,8,9,5,7)→选3后(0,8,9,5,7)。到顶点5最短路径：1→4→5，长度7。"
+            },
+            "p2": {
+              "steps": "Dijkstra 每步选择当前 dist 最小的未确定点并认为其最短距离已最终确定。该性质依赖非负权：若存在负权边，之后可能通过负权边得到更短路径，使已确定点的距离被更新，贪心选择失效。可处理负权边的单源最短路算法为 Bellman-Ford 算法。",
+              "answer": "Dijkstra 不能处理负权边，因为负权边可能使已确定的最短距离继续变小，破坏贪心正确性；可处理负权边的单源最短路算法是 Bellman-Ford 算法。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n5-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n2-r4q2",
+      "questionVersion": 1,
+      "contentHash": "b132d133bcaf545eadca65fdf9736417f39c917d99b300e62844a5345c7921af",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-r4q2",
+          "derivation": "长度 n=11，下标 1..11，mid=⌊(low+high)/2⌋。构造判定树：根 mid=⌊(1+11)/2⌋=6，深度 1。左区间 1..5：根 mid=3，深度 2；其左区间 1..2 根 mid=1，深度 3，右子 2 深度 4；其右区间 4..5 根 mid=4，深度 3，右子 5 深度 4。右区间 7..11：根 mid=9，深度 2；其左区间 7..8 根 mid=7，深度 3，右子 8 深度 4；其右区间 10..11 根 mid=10，深度 3，右子 11 深度 4。各深度结点数：深度1：1 个（6）；深度2：2 个（3,9）；深度3：4 个（1,4,7,10）；深度4：4 个（2,5,8,11）。成功查找长度等于结点深度，ASL=(1×1+2×2+3×4+4×4)/11=(1+4+12+16)/11=33/11=3。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n2-r4q3",
+      "questionVersion": 1,
+      "contentHash": "994eb8e0529e16fc7c83bce5ad9c3fd5eabbffd4ee557750e4245da891d9e4bc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-r4q3",
+          "derivation": "有序表下标 1~11，折半查找取 mid=⌊(low+high)/2⌋。\n根：low=1, high=11，mid=⌊12/2⌋=6，根为下标6。\n左子树对应区间 [1,5]：low=1, high=5，mid=⌊6/2⌋=3，左子树根为下标3。\n右子树对应区间 [7,11]：low=7, high=11，mid=⌊18/2⌋=9，右子树根为下标9。\n判定树高度：按层数计，根为第1层。n=11 时判定树为完全二叉树形态：第1层1个，第2层2个，第3层4个，第4层4个（共11个），高度为4。若按边数计高度为3，但通常“判定树高度”按结点层数计为4。\n查找成功最多比较次数等于判定树高度，即4次。判定树中每个结点对应一次比较，从根到目标结点的路径长度加1就是比较次数；最大比较次数等于树高。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "根结点下标6；左子树根下标3；右子树根下标9；判定树高度为4（按层数计）。",
+            "p2": "查找成功最多比较4次；最大比较次数等于判定树高度。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "根 mid=⌊(1+11)/2⌋=6。左区间[1,5]：mid=⌊(1+5)/2⌋=3。右区间[7,11]：mid=⌊(7+11)/2⌋=9。判定树逐层结点数为1,2,4,4，共11个，高度4。",
+              "answer": "根=6，左子树根=3，右子树根=9，高度=4。"
+            },
+            "p2": {
+              "steps": "每次比较对应判定树一个结点，成功查找的比较次数为从根到该结点的路径长度加1，最大值即树高。树高为4，所以最多比较4次。",
+              "answer": "最多比较4次；最大比较次数等于判定树高度。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-pilot-ds-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "b775cf406f49ec658444f7cce9bae9490107281b27247003c8aab114b59bf18f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n7-r4q3",
+          "derivation": "AOE 网边为 v1→v2(3), v1→v3(2), v2→v4(2), v3→v4(4), v2→v5(3), v4→v5(2), v5→v6(1)。按拓扑序 v1,v2,v3,v4,v5,v6 计算 ve：ve(1)=0；ve(2)=3；ve(3)=2；ve(4)=max(ve(2)+2=5, ve(3)+4=6)=6；ve(5)=max(ve(2)+3=6, ve(4)+2=8)=8；ve(6)=ve(5)+1=9。逆拓扑计算 vl，令 vl(6)=ve(6)=9：vl(5)=vl(6)-1=8；vl(4)=vl(5)-2=6；vl(3)=vl(4)-4=2；vl(2)=min(vl(4)-2=4, vl(5)-3=5)=4；vl(1)=min(vl(2)-3=1, vl(3)-2=0)=0。活动 e=ve(起点)，l=vl(终点)-持续时间。各活动：v1→v2：e=0,l=4-3=1；v1→v3：e=0,l=2-2=0；v2→v4：e=3,l=6-2=4；v3→v4：e=2,l=6-4=2；v2→v5：e=3,l=8-3=5；v4→v5：e=6,l=8-2=6；v5→v6：e=8,l=9-1=8。关键活动为 e=l 的活动：v1→v3、v3→v4、v4→v5、v5→v6，关键路径为 v1→v3→v4→v5→v6，总工期9。缩短 v2→v5 的3个时间单位：该活动 e=3,l=5，总时差 l-e=2，最多只能缩短2而不影响其他路径；且它不在关键路径上，缩短它不会缩短总工期。因此不能缩短总工期。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "正向计算 ve：ve(1)=0；ve(2)=3；ve(3)=2；ve(4)=max(3+2,2+4)=6；ve(5)=max(3+3,6+2)=8；ve(6)=8+1=9。逆向计算 vl，vl(6)=9；vl(5)=8；vl(4)=6；vl(3)=2；vl(2)=min(6-2,8-3)=4；vl(1)=min(4-3,2-2)=0。",
+              "answer": "ve：v1=0, v2=3, v3=2, v4=6, v5=8, v6=9；vl：v1=0, v2=4, v3=2, v4=6, v5=8, v6=9。"
+            },
+            "p2": {
+              "steps": "活动 e=ve(起点)，l=vl(终点)-持续时间。v1→v2：e=0,l=1；v1→v3：e=0,l=0；v2→v4：e=3,l=4；v3→v4：e=2,l=2；v2→v5：e=3,l=5；v4→v5：e=6,l=6；v5→v6：e=8,l=8。e=l 的活动为关键活动：v1→v3、v3→v4、v4→v5、v5→v6，关键路径 v1→v3→v4→v5→v6，总工期9。v2→v5 的总时差为 l-e=2，且不在关键路径上，缩短3个单位不能缩短总工期。",
+              "answer": "各活动 e/l：v1→v2(0/1)，v1→v3(0/0)，v2→v4(3/4)，v3→v4(2/2)，v2→v5(3/5)，v4→v5(6/6)，v5→v6(8/8)。关键活动：v1→v3、v3→v4、v4→v5、v5→v6；关键路径：v1→v3→v4→v5→v6；总工期9。缩短 v2→v5 的3个时间单位不能缩短总工期。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "0cedac904aac54acad93f5a890f804e47472c428750ceb858e910d5a3792bece",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-r4q1",
+          "derivation": "折半查找的判定树按 mid=⌊(low+high)/2⌋ 递归构造：根为 mid，左子树对应 low..mid-1，右子树对应 mid+1..high。由于左子树所有下标小于根、右子树所有下标大于根，因此该树满足二叉排序树性质；又因中序遍历先左子树、再根、再右子树，得到的是原有序表的下标递增序列，故中序序列有序。它不一定是完全二叉树（例如长度 6 时构造出的树不是完全二叉树），也不一定是根度数为 1 的二叉树（多数情况根度数为 2 或 0），更不是中序无序的平衡二叉树。",
+          "optionChecks": [
+            "A: 不一定。折半判定树不保证完全二叉树，例如 n=6 时根 mid=2，左子树 2 个结点、右子树 3 个结点，形态不是完全二叉树。",
+            "B: 正确。判定树满足左小右大，且中序遍历得到有序下标序列，因此是二叉排序树（中序序列有序）。",
+            "C: 错误。折半判定树的中序序列一定有序，不是无序。",
+            "D: 错误。根结点度数不一定是 1，可能为 0、1 或 2。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ea046ad4b350f5a30574bb718cc68f768aba81ad91591624dd8a29f54de4bbac",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n4-r4q1",
+          "derivation": "B 树阶数 m=5，表示每个结点最多有 5 个子结点、最多含 m-1=4 个关键字。除根结点外，每个非叶结点至少有 ceil(m/2)=ceil(5/2)=3 个子结点，因此至少含 ceil(m/2)-1=3-1=2 个关键字。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "6e928767bf0b1652fcb1376fe1fb01dbc2a2ffb382f6d58ab3287d26959bb47f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n5-r4q1",
+          "derivation": "链地址法的装填因子定义为表中元素个数 n 除以哈希表长度 m，即 α=n/m。已知 n=12、m=16，故 α=12/16=3/4=0.75。",
+          "optionChecks": [],
+          "finalAnswer": "0.75",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "a6eb24db11f9707b2621a5a35b63e66425101e207022231c4eba0f31fe99ab14",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n3-r4q1",
+          "derivation": "逐项分析快速排序的性质：\n1) 平均时间复杂度：在枢轴划分较均衡的平均情形下，递归深度为 O(log n)，每层划分代价 O(n)，故平均时间复杂度为 O(n log n)，A 正确。\n2) 最坏情形：若序列基本有序且固定取第一个元素为枢轴，划分可能持续产生规模 n-1、n-2、… 的子问题，递归深度 O(n)，总比较/移动代价 O(n^2)，B 正确。\n3) 稳定性：快速排序的交换/划分操作可能改变相等元素的相对次序，因此不是稳定排序，C 错误。\n4) 空间复杂度：递归实现的最坏递归深度为 O(n)，因此最坏空间复杂度为 O(n)（不含输入数组本身），D 正确。",
+          "optionChecks": [
+            "A: 正确，平均时间复杂度为 O(n log n)。",
+            "B: 正确，基本有序且固定取首元素为枢轴时最坏退化为 O(n^2)。",
+            "C: 错误，快速排序不稳定。",
+            "D: 正确，递归实现最坏空间复杂度为 O(n)。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "d942a6ab2db7a917eec217219ecc204a0f0a73b1a33fab50d8f59a69684f837b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n4-r4q1",
+          "derivation": "原层序序列为 {20,17,8,3,15}，对应完全二叉树：根 20，左孩子 17，右孩子 8，17 的左孩子 3，17 的右孩子 15。删除堆顶 20 后，将堆尾 15 移到根，得到 {15,17,8,3}。向下调整时，根 15 与左右孩子 17、8 比较，最大孩子为 17，15<17，交换根与 17，得到 {17,15,8,3}。此时 15 的孩子为 3，15>3，不再交换。调整完成后堆顶为 17。",
+          "optionChecks": [],
+          "finalAnswer": "17",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "650d0dde87d72e6a0c5e13baab4b039391476d1946e19735871b20d145fb3ff3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n5-r4q2",
+          "derivation": "依次插入并线性探测：19 mod 13=6，放入 6，比较 1 次；14 mod 13=1，放入 1，比较 1 次；23 mod 13=10，放入 10，比较 1 次；1 mod 13=1，位置 1 被占，探测 2 空，放入 2，比较 2 次；68 mod 13=3，放入 3，比较 1 次；20 mod 13=7，放入 7，比较 1 次；84 mod 13=6，位置 6 被占，探测 7、8，放入 8，比较 3 次；27 mod 13=1，位置 1、2 被占，探测 3、4，放入 4，比较 4 次；55 mod 13=3，位置 3、4 被占，探测 5，放入 5，比较 3 次；11 mod 13=11，放入 11，比较 1 次。总比较次数=1+1+1+2+1+1+3+4+3+1=18，ASL成功=18/10=1.8。",
+          "optionChecks": [],
+          "finalAnswer": "1.8",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n5-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "bf4c92b5af42a950a59ed2ab2944ca146526a604ae6dfadf3fa83c4f4952bb2e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n6-r4q1",
+          "derivation": "H(key)=key mod 11。22 mod 11=0，放入0；11 mod 11=0，位置0被22占用，线性探测到1，放入1；33 mod 11=0，先探测0（被22占用），再探测1（被11占用），再探测2（空），因此共探测3次。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "f36c6ffa1b13328e7d577ec4b1fd331b8c45caffb7703cc6aaeca76dc769cc95",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n5-r4q1",
+          "type": "fill",
+          "derivation": "迭代二路归并排序从长度为1的有序段开始，每趟将相邻有序段两两归并，段长度约翻倍。8个元素的段长度依次为1→2→4→8，因此需要3趟：第1趟得到4个长度为2的段，第2趟得到2个长度为4的段，第3趟得到1个长度为8的有序段。一般地，趟数为ceil(log2 8)=3。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "36d6824e81f44f714071edba3d76bfd54886718051101585e226576148fbb546",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n6-r4q1",
+          "type": "fill",
+          "derivation": "逐项筛选常用内部排序算法：快速排序平均O(n log n)但最坏O(n^2)，且不稳定；堆排序最坏O(n log n)但不稳定，且通常为O(1)辅助空间；插入、冒泡、选择排序最坏O(n^2)；归并排序（二路归并）平均和最坏均为O(n log n)，归并时相等元素优先取前一有序段可保证稳定，但需要与原序列等规模的辅助数组，空间复杂度为O(n)。因此满足全部条件的是归并排序。",
+          "optionChecks": [],
+          "finalAnswer": "归并排序",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "10682de525cc786a7fbf3ea39a24ba42787ab59b78d53a532dcb5ad25f14829d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n6-r4q2",
+          "derivation": "题目要求：常用内部排序算法中，最坏和平均时间复杂度均为 O(n log n)，且辅助空间为 O(1)。逐项考察常见算法：\n1. 快速排序：平均 O(n log n)，最坏 O(n^2)，辅助空间平均 O(log n)，不满足。\n2. 归并排序：平均和最坏均 O(n log n)，但辅助空间 O(n)，不满足。\n3. 堆排序：建堆 O(n)，每次调整 O(log n)，总时间平均和最坏均为 O(n log n)；且只需常数个辅助变量，辅助空间 O(1)，满足。\n4. 希尔排序：最坏时间复杂度依赖增量序列，通常不是 O(n log n)，不满足。\n5. 直接插入、冒泡、简单选择等：最坏或平均为 O(n^2)，不满足。\n因此唯一符合“最坏和平均均为 O(n log n) 且辅助空间 O(1)”的常用内部排序算法是堆排序。",
+          "optionChecks": [],
+          "finalAnswer": "堆排序",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "c776d46d91eaa6adf9001212752b6cdaa3f500021c75ad7fa0a8fc1424b4c7a5",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n7-r4q1",
+          "derivation": "外部排序通常分为两个阶段：第一阶段将外存中的数据分段读入内存，进行内部排序后写回外存，形成初始归并段；第二阶段对这些初始归并段进行多路归并，逐步合并为最终有序文件。因此正确选项为 B。A 是排序分类而非外部排序的两个阶段；C 中置换-选择排序是生成初始归并段的方法，不是与多路归并并列的阶段；D 读入/写出是 I/O 操作，不是外部排序的两个阶段。",
+          "optionChecks": [
+            "A: 内部排序与外部排序是排序分类，不是外部排序的两个阶段，错误",
+            "B: 生成初始归并段与多路归并，正确",
+            "C: 置换-选择排序是生成初始归并段的方法，不是阶段，错误",
+            "D: 读入数据与写出结果是 I/O 操作，不是外部排序的两个阶段，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "0db9a297751bc0b1e53b31ff3717b0c77aba7ab7ffa6c44bed9d6341d7da5ea5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n7-r4q2",
+          "derivation": "设初始归并段数为 N=16，归并路数为 k=4。每趟归并可将段数约缩小为原来的 1/k，因此归并趟数为 ceil(log_k N)。计算 log_4 16=2，且 4^2=16，恰好整除，故需要 2 趟。注意：这里“归并趟数”指初始归并段生成后的归并趟数，不计生成初始归并段的趟。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "3058969dbc4a6697401f7284cb73a52e5365bf0196e90f865937a1653895e797",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n7-r4q3",
+          "derivation": "外部排序中，初始归并段数 r = ceil(N / M)，其中 N 为记录总数，M 为内存一次可容纳记录数。归并趟数 s = ceil(log_k r)，k 为归并路数。总读写次数按题意“每个记录每趟读写各一次、生成初始段读写各一次”估算：生成初始段时每个记录读一次、写一次，共 2N 次；每趟归并每个记录读一次、写一次，共 2N 次；s 趟共 2sN 次。因此总读写次数 = 2N(1+s)。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "N=10000，M=1000，初始归并段数 r = ceil(10000/1000) = 10。二路归并 k=2，趟数 s = ceil(log_2 10)。因为 2^3=8<10，2^4=16>=10，所以 s=4 趟。",
+              "answer": "初始归并段共有 10 个；二路归并需要 4 趟。"
+            },
+            "p2": {
+              "steps": "5 路归并 k=5，r=10，趟数 s = ceil(log_5 10)。因为 5^1=5<10，5^2=25>=10，所以 s=2 趟。\n按题意估算总读写次数：生成初始段读写各一次，为 2N=20000 次；每趟归并每个记录读写各一次，为 2N=20000 次。\n二路归并 s=4：总读写次数 = 2N(1+4)=2×10000×5=100000 次。\n5 路归并 s=2：总读写次数 = 2N(1+2)=2×10000×3=60000 次。\n比较：5 路归并比二路归并少 40000 次读写，约为二路归并的 60%。",
+              "answer": "5 路归并需要 2 趟；总读写次数约为 60000 次，而二路归并约为 100000 次，5 路归并少 40000 次（约为二路归并的 60%）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "fbb95638b88003d61ae1b9d32263aaf7ebc8abe73a8bcfe7234fdf35698dd87a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n1-r4q1",
+          "derivation": "令 n=2^k。展开递归：T(n)=2T(n/2)+n=2[2T(n/4)+n/2]+n=4T(n/4)+2n。继续展开，第 i 层贡献为 n，共 k 层，故 T(n)=2^k T(1)+kn=n+kn=(k+1)n。由于 k=log_2 n，T(n)=n(log_2 n+1)=n log_2 n+n。用 O 记号表示为 O(n log n)。注意：若题目要求精确解，应为 n log_2 n+n；但题干明确要求用 O 记号，故填 O(n log n)。",
+          "optionChecks": [],
+          "finalAnswer": "O(n log n)",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "2122bd91f900d642356be7a1dd96e0624a0891a1f68eee3f86f32b16b991c143",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n3-r4q1",
+          "derivation": "按结束时间排序：[1,3]、[2,5]、[4,6]、[5,7]、[6,9]。贪心选择：1) 选[1,3]（结束最早）；2) [2,5]与[1,3]重叠，跳过；3) [4,6]与[1,3]不重叠（4>3），选；4) [5,7]与[4,6]重叠，跳过；5) [6,9]与[4,6]端点相接，视为不重叠，选。共选3个：[1,3]、[4,6]、[6,9]。验证最优性：区间[1,3]、[2,5]、[4,6]、[5,7]、[6,9]中，[2,5]与[1,3]、[4,6]均重叠，最多只能选3个（例如[1,3]、[4,6]、[6,9]或[1,3]、[5,7]、[6,9]等）。故最多3个。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "7aac6ef8dd15481b5f86dc520fb6b4fde487e37a0d5b7f80e3f7d9d776ddcd4a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n4-r4q1",
+          "derivation": "回溯法在解空间树上按深度优先方式逐层扩展候选解，遇到不满足约束或不可能改进当前最优解的节点时剪枝，因此 A、B 正确。回溯法本质上是穷举加剪枝，最坏情况下仍需遍历指数级节点，不能保证多项式时间求出最优解，C 错误。解空间树常按问题结构组织为子集树（如 0-1 背包）或排列树（如旅行商问题），D 正确。",
+          "optionChecks": [
+            "A: 正确，回溯法按深度优先搜索解空间树",
+            "B: 正确，剪枝函数包括约束函数和限界函数",
+            "C: 错误，回溯法最坏情况下可能为指数时间，不能保证多项式时间",
+            "D: 正确，子集树和排列树是常见解空间树组织方式"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "6e1c59afe464bfb7e7f935cf5b929ea900ff62256f75bd2967e3b5a23a63c9e5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n5-r4q1",
+          "derivation": "未优化冒泡排序固定进行 n-1 趟。第 i 趟（i=1,...,n-1）比较相邻元素，比较次数为 n-i。总比较次数为 sum_{i=1}^{n-1}(n-i)= (n-1)+(n-2)+...+1 = n(n-1)/2。代入 n=10，得 10*9/2=45。",
+          "optionChecks": [],
+          "finalAnswer": "45",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "7fe5d33b2961780e27db508b927b16954169c6b026ebbc3b6134f28b5bd8b48d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n2-r4q1",
+          "derivation": "p1：先序 ABDECF，中序 DBEAFC。先序首元素 A 为根；中序中 A 左侧 DBE 为左子树，右侧 FC 为右子树。左子树先序 BDE、中序 DBE：B 为根，D 为左孩子，E 为右孩子。右子树先序 CF、中序 FC：C 为根，F 为左孩子。故二叉树为：A 的左孩子 B，B 的左孩子 D、右孩子 E；A 的右孩子 C，C 的左孩子 F。后序为左右根：D E B F C A，即 DEBFCA。p2：按权值升序边为 (1,4,1)、(1,2,2)、(2,3,3)、(1,3,4)、(3,4,5)、(3,5,6)、(2,5,7)、(4,5,8)。Kruskal 依次选边并查环：选 (1,4) 权1；选 (1,2) 权2；选 (2,3) 权3；此时已有 3 条边连接 4 个顶点。下一条 (1,3) 权4 会与 1-2-3 成环，舍弃；(3,4) 权5 也会成环，舍弃；选 (3,5) 权6，连接第 5 个顶点，得到 4 条边，算法结束。总权值 1+2+3+6=12。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "p1: 后序序列 DEBFCA；p2: 选入边 (1,4),(1,2),(2,3),(3,5)，总权值 12"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "由先序确定根 A；中序划分左子树 DBE、右子树 FC。左子树先序 BDE、中序 DBE 得 B 为根，D 左、E 右；右子树先序 CF、中序 FC 得 C 为根，F 左。后序遍历得 D,E,B,F,C,A。",
+              "answer": "DEBFCA"
+            },
+            "p2": {
+              "steps": "边按权值排序：1,2,3,4,5,6,7,8。依次选 (1,4)=1、(1,2)=2、(2,3)=3；跳过成环的 (1,3)=4、(3,4)=5；选 (3,5)=6 后连通全部 5 个顶点。总权值 1+2+3+6=12。",
+              "answer": "选入边 (1,4),(1,2),(2,3),(3,5)，总权值 12"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "c6a08eae7c483d7352b51b0c94bada212b5a28fee3a8ad5f6d4fe44e3b09e4c0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n3-r4q1",
+          "derivation": "折半查找的判定树是一棵平衡二叉判定树。对长度 n=1024 的有序表，查找成功时最多比较次数等于判定树高度（根到最深成功结点的层数）。折半查找最多比较次数为 ⌈log2(n+1)⌉。代入 n=1024：log2(1025) 略大于 10，故 ⌈log2(1025)⌉=11。也可按区间长度递推：每次比较后区间长度最多为 ⌊(n-1)/2⌋ 或 ⌈(n-1)/2⌉；1024→512→256→128→64→32→16→8→4→2→1，共 11 次比较（最后一次在长度 1 的区间命中）。",
+          "optionChecks": [],
+          "finalAnswer": "11",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ca2313910c3f7c7f99e21a7bb61bebe6aa9e13260b1e7900d25ba4ab7e327881",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n1-r4q1",
+          "derivation": "设 A=(1,4,7)，B=(2,3,8,9)，按二路归并逐次比较当前最小元素：\n1) 比较 1 与 2，1<2，取 1，比较 1 次；\n2) 比较 4 与 2，2<4，取 2，比较 2 次；\n3) 比较 4 与 3，3<4，取 3，比较 3 次；\n4) 比较 4 与 8，4<8，取 4，比较 4 次；\n5) 比较 7 与 8，7<8，取 7，比较 5 次；\n此时 A 已耗尽，B 中剩余 8、9 直接依次追加，不再比较。\n因此总比较次数为 5。也可用上界 m+n-1=3+4-1=6，但本题具体序列只比较 5 次。",
+          "optionChecks": [],
+          "finalAnswer": "5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n1-r4q2",
+      "questionVersion": 1,
+      "contentHash": "9c611a90eba76a0087994e4e6417287f20354a42b771b6bcf6ca874adf84edb3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n1-r4q2",
+          "derivation": "p1：顺序表用数组存储，设元素为 a[0..n-1]。用双指针 i=0、j=n-1，当 i<j 时交换 a[i] 与 a[j]，然后 i++、j--，直到 i>=j。只使用常数个辅助变量，故空间复杂度 O(1)，且不改变元素集合，属于就地逆置。交换次数为 floor(n/2)。p2：二路归并每次比较两个有序表当前首元素，将较小者输出并推进对应指针。最坏情况下，在其中一个表尚未耗尽前，每次比较只输出一个元素；当某个表已输出完时，另一个表剩余元素可直接接上，不再比较。两个表共有 m+n 个元素，最后至少有一个元素是在另一表耗尽后直接接上的，因此最坏比较次数为 (m+n)-1 = m+n-1。该上界可达到，例如两表元素交错且最后一个元素来自较长剩余段时。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "p1: 双指针从两端向中间交换，交换次数 floor(n/2)；p2: 最坏比较次数 m+n-1，因为归并共输出 m+n 个元素，最后一个元素无需比较即可接上"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "令 i=0，j=n-1；循环条件 i<j：交换 a[i] 和 a[j]；i++，j--。循环结束时完成逆置。辅助空间仅 i、j、临时变量，O(1)。每轮交换一对元素，共 floor(n/2) 次交换。",
+              "answer": "双指针从两端向中间交换；交换次数为 floor(n/2)"
+            },
+            "p2": {
+              "steps": "归并时每次比较两表当前元素并输出较小者。最坏情况下每次比较只确定一个输出元素；当某一表耗尽后，另一表剩余元素直接复制，不再比较。m+n 个元素中最后一个输出元素至多由前 m+n-1 次比较确定，因此最坏比较次数为 m+n-1，且该界可达到。",
+              "answer": "最坏比较次数为 m+n-1"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n1-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-02.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "9f4978fb58ec3222f92f059c7d45de9cf81b8480fade54548c9e6389c8cf4f6b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n6-r4q1",
+          "derivation": "逐项分析：A 错误，渐近复杂度只描述 n 足够大时的增长趋势，不保证任意规模下实际运行时间更快，常数因子、低阶项和输入结构都会影响；B 正确，时间复杂度以问题规模 n 增长时运行时间的渐近上界刻画算法效率，忽略机器常数等具体因素；C 错误，最坏时间复杂度给出性能上界，是算法分析的重要指标；D 错误，平均时间复杂度依赖输入分布，通常不等于最坏时间复杂度。",
+          "optionChecks": [
+            "A: 错误，O(n) 与 O(n^2) 只表示渐近增长关系，不能推出任何输入规模下都更快。",
+            "B: 正确，时间复杂度描述运行时间随 n 增长的渐近上界，与具体机器无关。",
+            "C: 错误，最坏时间复杂度能反映算法性能上界，分析有意义。",
+            "D: 错误，平均时间复杂度依赖输入分布，不一定等于最坏时间复杂度。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "89d694198c69cf754ab2ea45433297308609e4f112f1812c843676c4c4a42e1b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n6-r4q2",
+          "derivation": "顺序表长度为 100，插入位置可为 0,1,...,100，共 101 个等概率位置。若在位置 i 插入（从 0 开始计），需要移动 100-i 个元素。总移动数为 sum_{i=0}^{100}(100-i)=100+99+...+0=5050。平均移动数为 5050/101=50。",
+          "optionChecks": [],
+          "finalAnswer": "50",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-full-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "13068dda19294c2efcaae8539faa030aecbea3bb63343f381bad09b398390128",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n3-r4q1",
+          "derivation": "顺序表长度为 n=100，删除第 i=50 个元素时，需要将第 51 至第 100 个元素依次前移一位，共 n-i=100-50=50 个元素。",
+          "optionChecks": [],
+          "finalAnswer": "50",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c02-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "1f0e34f0566a6fdfebeeeeaa055d2b2e3dae640480e029a92a42fe274cf85cf5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n4-r4q1",
+          "derivation": "在单链表中，p 指向某非尾结点，要在 p 之后插入新结点 s，需要执行：s->next = p->next；p->next = s。共修改指针字段的赋值语句 2 条。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ecee87a49554310350830cc46fc37175b0a28783bf2c7ed0f445d977a8ba1d95",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n2-r4q1",
+          "derivation": "逐项判断：A 逻辑结构只刻画数据元素之间的逻辑关系，与计算机内如何存储无关，正确。B 存储结构（物理结构）是逻辑结构在存储器中的表示/映像，正确。C 同一逻辑结构可采用不同存储结构，如线性表既可用顺序存储也可用链式存储，故“只能采用一种”错误。D 顺序存储与链式存储是两种常见存储结构，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，逻辑结构描述元素间关系，不依赖具体存储方式",
+            "B: 正确，存储结构是逻辑结构在存储器中的表示（映像）",
+            "C: 错误，同一逻辑结构可采用多种存储结构",
+            "D: 正确，顺序存储与链式存储是常见存储结构"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c01-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "74d0782305f35555ed1987e520d3be24a4f86e584037f3f41502ec301159eb6a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n3-r4q1",
+          "derivation": "逐项判断：A ADT 由数据对象及定义在其上的一组操作组成，正确。B ADT 强调接口与实现分离，使用者只需了解操作语义而不关心内部实现，正确。C ADT 是抽象描述，不要求必须用面向对象语言中的类实现，可用结构体加函数等方式实现，错误。D ADT 的定义是抽象层面的，与具体程序设计语言无关，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，ADT 包含数据对象和其上的一组操作",
+            "B: 正确，ADT 强调接口与实现分离",
+            "C: 错误，ADT 不必须用面向对象语言中的类实现",
+            "D: 正确，ADT 定义与具体程序设计语言无关"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c03-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "47c8840db7766a353b3929aba7c038e5dc03aad2cc585782ba4bce9df4b0bf9b",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n6-r4q1",
+          "derivation": "逐项判断：A：栈的插入删除都在同一端（栈顶），后进先出；队列在队尾插入、队头删除，先进先出，正确。B：循环队列通过 (rear+1)%MAXSIZE 等取模运算使指针绕回，能复用已出队空间，避免顺序队列中 rear 到达数组末端而前面有空位却无法入队的假溢出，正确。C：栈只能在表的一端（栈顶）插入和删除；队列允许在表的一端插入（队尾）、另一端删除（队头），并非都只能在一端操作，错误。D：n 个元素按固定次序依次入栈，合法出栈序列数等于第 n 个卡特兰数 C_n = (1/(n+1))·C(2n,n)，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，栈 LIFO、队列 FIFO 是基本定义",
+            "B: 正确，取模实现循环队列可避免假溢出",
+            "C: 错误，队列在两端分别插入和删除",
+            "D: 正确，合法出栈序列数为第 n 个卡特兰数"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c04-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "bea6dcac503535a2f07364f2c3b5a765cc1133a5bc3560074bd0b47a6f9707e6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n6-r4q2",
+          "derivation": "广义表深度定义为括号嵌套的最大层数（原子深度为 0，空表深度为 1）。L=(a,(b,c),(d,(e,f)))：最外层为第 1 层；元素 a 为原子；子表 (b,c) 深度为 1；子表 (d,(e,f)) 中 d 为原子，内层子表 (e,f) 深度为 1，故 (d,(e,f)) 深度为 2。整体深度 = 1 + max(0,1,2) = 3。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "16a69776a2fc0ba1bb3bda6a41e54f778393f7ce98ef9e199bac5678888f9dec",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n2-r4q1",
+          "derivation": "设叶子结点数为 n0，度为1的结点数为 n1=5，度为2的结点数为 n2=10。二叉树中结点总数 n=n0+n1+n2，边数 n-1=n1+2n2。代入得 n0+n1+n2-1=n1+2n2，即 n0=n2+1=10+1=11。",
+          "optionChecks": [],
+          "finalAnswer": "11",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c05-n4-r4q2",
+      "questionVersion": 1,
+      "contentHash": "aabe11b5bc82d90269780551eee9f664a741b8a2c5e4f3423f1beb24496c3b32",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n4-r4q2",
+          "derivation": "逐项判断：A：先序+中序可唯一确定二叉树，先序首元素为根，中序划分左右子树，递归唯一，正确。B：后序+中序可唯一确定二叉树，后序末元素为根，中序划分左右子树，递归唯一，正确。C：先序+后序一般不能唯一确定，例如根只有左孩子或只有右孩子时先序与后序可能相同而结构不同，错误。D：层序+中序可唯一确定二叉树，层序首元素为根，中序划分左右子树，再按层序中左右子树结点顺序递归确定，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，先序定根、中序分左右子树，递归唯一确定",
+            "B: 正确，后序定根、中序分左右子树，递归唯一确定",
+            "C: 错误，先序与后序不能区分单孩子为左或右，不能唯一确定",
+            "D: 正确，层序定根及子树结点集合，中序分左右，递归唯一确定"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n4-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "385837879a1593cc4606e622247c0b4923f4fc2eb22832016c3a9ab541aac2e9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n1-r4q1",
+          "derivation": "含 n 个顶点的无向完全图任意两个不同顶点之间恰有一条边，边数为组合数 C(n,2)=n(n-1)/2。代入 n=6，得 6×5/2=15。",
+          "optionChecks": [],
+          "finalAnswer": "15",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "2ab1ee8f0bddbebb209a8f584051ec4b51dcdbb317bc55a96e39cfc190e6eab1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n2-r4q1",
+          "derivation": "无向图的邻接矩阵是 n×n 方阵，与边数无关。n=10 时矩阵共有 10×10=100 个元素；每个元素占 1 个存储单元，因此需要 100 个存储单元。",
+          "optionChecks": [],
+          "finalAnswer": "100",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "c9324cad0aeb5c72c1040705fae19ae2e90758456694c4f08397703b5dc4a7f0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n4-r4q1",
+          "derivation": "按 Kruskal 算法将边按权值升序排列：(1,3,1)、(2,3,2)、(1,2,3)、(2,4,4)、(3,4,5)。依次考察：选 (1,3,1)，不成环；选 (2,3,2)，不成环；考察 (1,2,3) 时，1、2、3 已连通，加入会成环，故舍弃；选 (2,4,4)，不成环。此时已选 3 条边，覆盖 4 个顶点，最小生成树为 {(1,3),(2,3),(2,4)}，总权值 = 1+2+4 = 7。",
+          "optionChecks": [],
+          "finalAnswer": "7",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c06-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "03158d20c6e01693fc2f6c8269700fc99851dbe805f6d5649c0d2d031c4d7d53",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c06-n6-r4q1",
+          "derivation": "逐项判断：A：有向无环图不存在有向环，因此一定可以进行拓扑排序，存在拓扑序列，正确。B：DAG 中若存在多个入度为 0 的顶点或可同时选择的顶点，拓扑序列可能不唯一，正确。C：AOE 网中关键路径定义为从源点到汇点的最长路径，其长度决定工程最短完成时间，正确。D：一个 AOE 网可能存在多条长度相同的最长路径，因此关键路径不一定唯一，错误。正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 有向无环图一定存在拓扑序列，正确",
+            "B: 有向无环图的拓扑序列可能不唯一，正确",
+            "C: AOE 网中关键路径是源点到汇点的最长路径，正确",
+            "D: 一个 AOE 网的关键路径一定唯一，错误，可能有多条关键路径"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c06-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "9df1b3f02757f7283c178e0aa03a5669f145c4e19d4aa6dba1407d84ffe0902b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n1-r4q1",
+          "derivation": "顺序查找时，若各元素查找概率相等，则第 i 个元素（i=1..10）的查找比较次数为 i。成功查找的平均查找长度 ASL = (1/10) * (1+2+...+10) = (1/10) * 55 = 5.5。",
+          "optionChecks": [],
+          "finalAnswer": "5.5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c07-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "8a4af16eac3f3d35dc29bbcdf4c5a07c231c3cad5cbe764df61670aeaef1ce3b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n3-r4q1",
+          "derivation": "分块查找要求块间有序：前一块中的最大关键字小于后一块中的最小关键字，因此块间必须按关键字有序排列。",
+          "optionChecks": [],
+          "finalAnswer": "有序",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "5743b0f32b3ee498a75de90431eb112fb98504c44d0b3f9974ee90925329ae9e",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n1-r4q1",
+          "derivation": "逐项判断：A 是排序稳定性的标准定义，正确；B 直接插入排序在遇到相等元素时通常插在其后，不改变相等关键字记录的相对次序，是稳定排序，正确；C 堆排序在筛选和交换过程中会破坏相等关键字记录的相对次序，是不稳定排序，错误；D 归并排序在合并时若相等元素优先取左半部分，可保持相对次序，是稳定排序，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 稳定性的标准定义，正确",
+            "B: 直接插入排序稳定，正确",
+            "C: 堆排序不稳定，错误",
+            "D: 归并排序稳定，正确"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c08-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "f5fb1f92d8cd578ec011af194848f69b91306b24abbb20923a68b6d6f48cc1c2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n2-r4q1",
+          "derivation": "初始序列 (5,3,8,1)。第1趟插入3：3<5，得 (3,5,8,1)。第2趟插入8：8>5，保持 (3,5,8,1)。第3趟插入1：1依次与8、5、3比较并前移，得 (1,3,5,8)。因此完成把第4个元素1插入的那一趟后序列为 1,3,5,8。",
+          "optionChecks": [],
+          "finalAnswer": "1,3,5,8",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "8209d5ecfe59f5022c59e90f6949c0aca75d1e717dd5d938b94600c99f087144",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n2-r4q1",
+          "derivation": "按约定 F(1)=F(2)=1，递推 F(n)=F(n-1)+F(n-2)。动态规划自底向上计算：F(3)=1+1=2，F(4)=1+2=3，F(5)=2+3=5，F(6)=3+5=8，F(7)=5+8=13，F(8)=8+13=21，F(9)=13+21=34，F(10)=21+34=55。",
+          "optionChecks": [],
+          "finalAnswer": "55",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c09-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "bf27166e2694dc9480748e3b5b8ba10d006428a09462cd8c403ebdbcecbd85d8",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n6-r4q1",
+          "derivation": "408 算法设计题通常要求：先阐述算法思想/思路，再给出代码或伪代码；代码应注明语言并保持变量含义清楚、可读；最后进行时间复杂度和空间复杂度分析。因此 A、B、C 正确；D 说无需分析复杂度，与规范不符，错误。",
+          "optionChecks": [
+            "A: 正确，算法设计题应先说明算法思想再写代码/伪代码。",
+            "B: 正确，代码需注明语言并保证变量含义清楚、可读。",
+            "C: 正确，最后应给出时间复杂度和空间复杂度分析。",
+            "D: 错误，复杂度分析是作答规范的一部分，不能省略。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "9d20772b498b29291e827323d4532553553d16aafdf1a635c943062f0a656f80",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n4-r4q1",
+          "derivation": "采用双指针（快慢指针）一次遍历定位。设单链表带头结点，头结点不参与计数。先令快指针 fast 和慢指针 slow 均指向第一个数据结点（即 head->next）。若链表为空或 k 非法（k<=0），直接返回失败。让 fast 先沿 next 前进 k-1 步；若在前进过程中 fast 变为 NULL，说明表长小于 k，不存在倒数第 k 个结点，返回失败。随后同时令 fast 和 slow 每次各前进一步，直到 fast->next 为 NULL（即 fast 到达最后一个结点）。此时 slow 所指结点即为倒数第 k 个结点。正确性：fast 与 slow 之间相隔 k-1 个结点，当 fast 到达表尾时，slow 距表尾恰好 k-1 个结点，故 slow 为倒数第 k 个。",
+          "optionChecks": [],
+          "finalAnswer": "快慢指针法：两指针初始均指向首元结点，快指针先走 k-1 步（不足 k 个结点则失败），然后快慢指针同步后移，快指针到表尾时慢指针所指即倒数第 k 个结点。",
+          "parts": {
+            "p1": {
+              "steps": "1. 检查 k<=0 或 head->next==NULL，若成立返回失败。2. fast=slow=head->next。3. fast 先走 k-1 步，每步 fast=fast->next；若中途 fast==NULL，返回失败（表长<k）。4. 当 fast->next!=NULL 时，fast=fast->next，slow=slow->next。5. 返回 slow（倒数第 k 个结点）。",
+              "answer": "双指针一次遍历：快指针先走 k-1 步，再与慢指针同步后移，快指针到表尾时慢指针即倒数第 k 个结点；若先走时越界则不存在。"
+            },
+            "p2": {
+              "steps": "时间：快指针先走至多 k-1 步，之后两指针同步走至多 n-k 步，总步数 O(n)，故时间复杂度 O(n)。空间：只使用 fast、slow 两个指针变量，额外空间 O(1)。若先求表长再顺序查找：第一次遍历求表长 n，第二次遍历从头找第 n-k+1 个结点，共需 2 次遍历（两趟）。",
+              "answer": "时间复杂度 O(n)，空间复杂度 O(1)；先求表长再顺序查找需要 2 次遍历。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    },
+    {
+      "id": "ds-c10-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ff07c57be69f54c3668dad0397793cc8dfb42ebf6e1f8ceaba3d605aa245415a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c10-n5-r4q1",
+          "derivation": "逐项判断：A 项，408 数据结构考纲与历年真题覆盖线性表、树、图、查找、排序五大模块，正确。B 项，图的最短路径（Dijkstra、Floyd 等）与最小生成树（Prim、Kruskal）是常考的计算/选择考点，正确。C 项，哈希查找不仅考概念，也常考装填因子、冲突处理及 ASL 计算，故“从不考 ASL 计算”错误。D 项，排序算法的稳定性、时间/空间复杂度对比是常见选择题考点，正确。因此正确项为 A、B、D，对应下标 0、1、3。",
+          "optionChecks": [
+            "A: 正确，五大模块均有覆盖。",
+            "B: 正确，最短路径与最小生成树为常考计算/选择考点。",
+            "C: 错误，哈希查找常考 ASL 计算。",
+            "D: 正确，排序稳定性与复杂度对比为常见选择题考点。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c10-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "mergedFrom": "audit-v2-ds-r4-typemix-01.json",
+      "approvedEver": true,
+      "contentHashCurrent": true
+    }
+  ]
+}

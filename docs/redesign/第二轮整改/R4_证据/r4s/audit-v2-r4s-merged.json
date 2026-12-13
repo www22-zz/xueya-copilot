@@ -1,0 +1,4625 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T17:01:01+0800",
+  "total": 90,
+  "approved": 90,
+  "rejected": 0,
+  "note": "R4 408 singles: latest record per question id from the listed reports",
+  "sources": [
+    {
+      "report": "audit-v2-r4s-co.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-co-fix1.json",
+      "total": 2,
+      "approved": 1,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-r4s-co-fix2.json",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    },
+    {
+      "report": "audit-v2-r4s-os.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-os-fix1.json",
+      "total": 2,
+      "approved": 2,
+      "rejected": 0
+    },
+    {
+      "report": "audit-v2-r4s-cn.json",
+      "total": 30,
+      "approved": 28,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-r4s-cn-fix1.json",
+      "total": 3,
+      "approved": 3,
+      "rejected": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "r4s-co-s003",
+      "questionVersion": 1,
+      "contentHash": "5d891694e5aafc177ed7d4edd19ad75a091f5c321b2bcf6580155539213caf13",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s003",
+          "derivation": "x86-64 的 call 指令在跳转前，会把紧跟 call 的下一条指令地址（即返回地址）压入当前栈顶，并将 RSP 减 8（64 位模式下返回地址占 8 字节），随后把目标地址装入 RIP。被调用过程执行 ret 时，从当前栈顶读取返回地址，RSP 加 8，并将该地址装入 RIP，从而返回调用者。因此 A 错误：call 会改变 RSP 并压入返回地址，不是由被调用过程 push；C 错误：返回地址在栈中，不在 RAX；D 错误：jmp 只改变 RIP，不访问栈，而 call 会访问栈。",
+          "optionChecks": [
+            "A: 错误，call 会压入返回地址并使 RSP 减 8。",
+            "B: 正确，call 压入返回地址，ret 弹出返回地址并跳转。",
+            "C: 错误，返回地址存放在栈中，不是 RAX。",
+            "D: 错误，call 访问栈，jmp 不访问栈。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s004",
+      "questionVersion": 1,
+      "contentHash": "3d1cf8ba26c241cdf93817f6ecbcfe574a5137978510148b417b60ec825e7cf3",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s004",
+          "derivation": "Booth 补码一位乘法在乘数最低位右侧设置附加位 y_{-1}，初值为 0。每一步根据乘数当前最低位 y_i 与 y_{-1} 的组合决定操作：00 或 11 不操作，01 加被乘数，10 减被乘数；随后将部分积与乘数（含附加位）整体算术右移一位，使符号位保持不变。共进行 n 步，每步可能有一次加法或减法，并非固定 n 次加法。因此 A 正确；B 错误，Booth 处理补码有符号数，需要算术右移；C 错误，符号位参与运算，结果按补码解释；D 错误，需要移位，且附加位不是记录进位。",
+          "optionChecks": [
+            "A: 正确，符合 Booth 算法的附加位、组合判断和算术右移规则。",
+            "B: 错误，Booth 算法处理补码有符号数，使用算术右移。",
+            "C: 错误，符号位参与运算，结果按补码解释。",
+            "D: 错误，算法需要移位，附加位用于判断加减操作。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s001",
+      "questionVersion": 1,
+      "contentHash": "5579727ef53e3ae29778406d4b4e22fe91f00a52e3aa66192804fc72056caa59",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s001",
+          "derivation": "控制存储器容量为 1024×32 位，因此微指令字长为 32 位。微指令格式中，下地址字段占 10 位，判别测试字段占 2 位，其余为微命令字段。微命令字段位数 = 32 - 10 - 2 = 20 位。采用直接控制方式时，微命令字段的每一位对应一个独立的微命令，因此一条微指令最多可同时给出的微命令个数等于微命令字段的位数，即 20 个。选项 A（18）少算了 2 位，选项 B（22）多算了 2 位，选项 D（24）多算了 4 位，均不正确。",
+          "optionChecks": [
+            "A: 18，错误，微命令字段应为 32-10-2=20 位",
+            "B: 22，错误，多算了 2 位",
+            "C: 20，正确，等于微命令字段位数",
+            "D: 24，错误，多算了 4 位"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s002",
+      "questionVersion": 1,
+      "contentHash": "fccea0978bfc541b7906ebd9e92ebdf04678ae5f52ebdc827f810ac8f2b2ed05",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s002",
+          "derivation": "海明距离为 d_min 的编码，检错能力为 d_min - 1 位，纠错能力为 floor((d_min - 1)/2) 位。本题 d_min = 5，只用于检错，因此最多可保证检测出的比特错误位数为 5 - 1 = 4 位。选项 A（2 位）和 B（3 位）均小于 4，选项 D（5 位）超过检错能力，均不正确。",
+          "optionChecks": [
+            "A: 2 位，错误，检错能力应为 4 位",
+            "B: 3 位，错误，检错能力应为 4 位",
+            "C: 4 位，正确，等于 d_min - 1",
+            "D: 5 位，错误，超过检错能力"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s005",
+      "questionVersion": 1,
+      "contentHash": "962e487396c07116b85a8f73112577b0048c6b92ba1d4e0781a20a7d5bffe6bb",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s005",
+          "derivation": "奇偶校验码在 k 位数据后增加 1 位校验位，使整个码字中 1 的个数为偶数（偶校验）或奇数（奇校验）。合法码字集合是所有满足该奇偶性的二进制串。任意两个合法码字的 1 的个数奇偶性相同，因此它们的汉明距离必为偶数；又存在仅相差 1 位的合法码字（例如 0000 与 0001，按偶校验分别对应码字 00000 与 00011，距离为 2），故最小码距 d_min = 2。根据检错/纠错关系：可检出 e 位错误需 d_min >= e+1，故 e <= 1，即能检出所有 1 位错误；一般地，奇偶校验能检出所有奇数位错误（奇数位翻转会改变 1 的个数奇偶性），但偶数位错误可能不改变奇偶性而漏检。由于 d_min = 2 < 2t+1（t=1 时需 3），不能纠正 1 位错误，也不能定位错误位置。逐项：A 正确；B 错在最小码距为 2 且并非只能检 1 位错误（可检所有奇数位错误）；C 错，重新计算校验位只能发现奇偶性不一致，无法定位/纠正；D 错，偶数位错误可能漏检，检错能力与出错位数奇偶性有关。",
+          "optionChecks": [
+            "A: 正确。偶校验码最小码距为 2，能检出所有奇数位错误，但不能定位或纠正错误。",
+            "B: 错误。最小码距是 2 而非 1；且能检出所有奇数位错误，不只是 1 位错误。",
+            "C: 错误。奇偶校验只能发现奇偶性异常，无法确定错误位置，因而不能纠正 1 位数据错误。",
+            "D: 错误。偶数位错误可能不改变 1 的个数奇偶性而漏检，检错能力与出错位数的奇偶性有关。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s005",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s006",
+      "questionVersion": 1,
+      "contentHash": "ea93b7ef7a6e5c01b627e9469099725745ad72c11af57abee678fcb8e90777ac",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s006",
+          "derivation": "CRC 编码中，生成多项式 G(x) 的次数为 r 时，发送方在 k 位数据后附加 r 位冗余码（FCS），即先将数据多项式左移 r 位（乘 x^r），再除以 G(x)，余数作为 FCS。本题 G(x) = x^4 + x^3 + 1，最高次项为 x^4，故次数 r = 4；其二进制系数串为 11001，共 5 位，但冗余位数等于次数 4，而不是系数串长度 5。因此 FCS 为 4 位，与数据长度 k 无关。逐项：A（3 位）错误；B（4 位）正确；C（5 位）错误，5 是 G(x) 系数串长度而非余数位数；D（k 位）错误。",
+          "optionChecks": [
+            "A: 错误。G(x) 次数为 4，不是 3。",
+            "B: 正确。冗余位数等于生成多项式次数 4。",
+            "C: 错误。11001 是 5 位系数串，但 FCS 位数为次数 4。",
+            "D: 错误。FCS 位数与数据长度 k 无关。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s006",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s007",
+      "questionVersion": 1,
+      "contentHash": "8946086ce1c76f1849ec9b4f8382a2f9ecc08629ef34cc5253707bf1feb68150",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s007",
+          "derivation": "设数据位 k=8，校验位 r，总码长 n=k+r=2^r-1（标准海明码满码长；若允许缩短码，仍需满足 2^r >= k+r+1）。单比特纠错要求每个数据位和校验位都有唯一校验子，故 2^r >= n+1 = k+r+1。代入 k=8：r=3 时 2^3=8 < 8+3+1=12，不满足；r=4 时 2^4=16 >= 8+4+1=13，满足。因此至少需要 4 个校验位。",
+          "optionChecks": [
+            "A: 3 个校验位只能提供 8 个校验子，不足以覆盖 11 个码位的单错定位，错误。",
+            "B: 4 个校验位提供 16 个校验子，满足 8+4+1=13 个所需校验子，正确。",
+            "C: 5 个校验位虽可纠错但不是最少，错误。",
+            "D: 8 个校验位远超最少需求，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s008",
+      "questionVersion": 1,
+      "contentHash": "0855d3f121b6da122af792f83ab0e38363f61654cf7613051ee2685d5b52587e",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s008",
+          "derivation": "海明码最小码距 d_min 与纠错能力的关系为：可纠正 t 个错误当且仅当 d_min >= 2t+1。已知 d_min=3，则 2t+1 <= 3，解得 t <= 1。因此最多可纠正 1 位错误。",
+          "optionChecks": [
+            "A: d_min=3 满足 2*1+1=3，可纠正 1 位错误，错误。",
+            "B: 纠正 2 位错误需 d_min >= 5，不满足，错误。",
+            "C: 纠正 3 位错误需 d_min >= 7，不满足，错误。",
+            "D: 纠正 1 位错误需 d_min >= 3，恰好满足，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s009",
+      "questionVersion": 1,
+      "contentHash": "8691a78972ae8a7279dad4e39a536e29305deca6d421693f95b173f25584047e",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s009",
+          "derivation": "原码一位乘法中，符号位不参与数值部分的乘法运算。两个原码数的符号位单独处理，乘积符号等于两个操作数符号位的异或；数值部分（绝对值）按无符号数进行一位乘法，逐位判断乘数位并累加部分积、右移部分积。因此：A错误，取反不是原码乘法的处理方式，且乘积符号并非恒为0；B错误，符号位不与数值位一起参加部分积运算，乘积符号也不是最后对数值乘积取补码得到；C正确，符合原码乘法的符号与数值分离规则；D错误，数值部分乘法中通常对部分积/乘数右移，而不是对乘数算术右移，且符号位必须单独处理。",
+          "optionChecks": [
+            "A: 错误，原码乘法不通过两个操作数取反实现，乘积符号由符号异或决定，不恒为0。",
+            "B: 错误，符号位不参与部分积运算，乘积符号单独由符号位异或得到。",
+            "C: 正确，符号位单独异或，数值部分取绝对值后按无符号数相乘。",
+            "D: 错误，数值乘法通常右移部分积/乘数，且符号位必须单独处理。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s010",
+      "questionVersion": 1,
+      "contentHash": "b05d44ac6785f0152f827257d574a5631e604e1408dd9794f480ac034caa90fb",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s010",
+          "derivation": "加减交替法（不恢复余数法）在每一步先根据当前余数符号决定商位，并进行左移后加/减除数。若某一步试减后余数为负，说明该步商位应为0，但不能直接恢复余数；应将负余数左移一位，然后改为加上除数，以抵消上一步的减法并继续运算。因此：A描述的是恢复余数法，不是加减交替法；B正确；C错误，余数应左移而不是右移；D错误，负余数对应商位为0，且不能立即结束除法。",
+          "optionChecks": [
+            "A: 错误，这是恢复余数法的操作，不符合不恢复余数法。",
+            "B: 正确，负余数不恢复，左移后改为加除数。",
+            "C: 错误，应左移余数，不是右移。",
+            "D: 错误，负余数对应商位为0，且除法需继续完成。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s011",
+      "questionVersion": 1,
+      "contentHash": "6c4652086d432eea87eba42e5072f1f4e1540486fc3370e4dffcb82e046e7f53",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s011",
+          "derivation": "原码一位乘法只对两个数的数值位相乘。每个数有 7 位数值位，因此乘法循环次数为 7。每轮根据乘数当前最低位决定是否加被乘数，然后将部分积与乘数整体右移 1 位；7 轮共右移 7 次。符号位单独异或得到，不参与数值位乘法，因此不能按 8 位或 14 次计算。",
+          "optionChecks": [
+            "A: 6 少于 7 位数值位对应的乘法轮数，错误。",
+            "B: 8 把符号位也计入乘法位数，错误。",
+            "C: 7 与 7 位数值位的乘法轮数一致，正确。",
+            "D: 14 可能误把两个操作数的数值位数相加，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s011",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s012",
+      "questionVersion": 1,
+      "contentHash": "a5419a1cf84ee10ccde4f55d1ce58023bf0f6637278d207181e1712e969ab9ba",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s012",
+          "derivation": "控制存储器容量为 512×36 位，微指令字长为 36 位，因此 CM 共有 512 条微指令存储位置。每条机器指令的微程序平均占用 12 条微指令，故最多容纳的机器指令微程序数为 512÷12=42.666…。微程序个数必须为整数，向下取整得 42。",
+          "optionChecks": [
+            "A: 12 是每条机器指令平均占用的微指令数，不是可容纳的机器指令数，错误。",
+            "B: 42 是 512÷12 向下取整的结果，正确。",
+            "C: 36 是微指令字长，不是机器指令微程序数，错误。",
+            "D: 512 是微指令总条数，未考虑每条机器指令占用 12 条微指令，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s012",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s013",
+      "questionVersion": 1,
+      "contentHash": "d4da84c64f0b3808cb86ec6ca26dcfbbeed34125b588a4eb0c1c9a623286637d",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s013",
+          "derivation": "硬布线控制器用组合逻辑/时序逻辑直接产生控制信号，速度快，但控制逻辑复杂、设计不规整，修改或扩展指令系统困难。微程序控制器把每条机器指令的控制信号序列组织为微程序，存放在控制存储器（控存）中，执行时逐条读出微指令并译码产生控制信号。其优点是设计规整、便于实现复杂指令、易于修改和扩展指令系统；缺点是增加微指令取指/译码等环节，速度通常低于硬布线控制器。逐项判断：A 错，微程序控制器并非只能用于 RISC，也常用于 CISC，且不必须流水线；B 描述的是硬布线控制器，不是微程序控制器；C 错，微程序控制器仍需时钟/时序控制，控制信号由微指令产生，而非直接由操作码产生；D 正确。",
+          "optionChecks": [
+            "A: 错误，微程序控制器不限于 RISC，也不必须采用流水线结构。",
+            "B: 错误，完全由组合逻辑产生控制信号是硬布线控制器的特点。",
+            "C: 错误，微程序控制器需要时钟/时序信号，控制信号由微指令产生。",
+            "D: 正确，控制存储器中的微程序产生控制信号，设计规整、易修改扩展，但速度通常较慢。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s014",
+      "questionVersion": 1,
+      "contentHash": "de56f33b0c49b8a27ebaf3c2b73fde84f0e4ae2f35ec61b32d968f4844760441",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s014",
+          "derivation": "微程序控制器中，后继微地址的形成方式通常有计数器方式、断定方式（下址字段方式）等。断定方式是在微指令中设置下地址字段，后继微地址由该字段直接给出；若微指令还设置判别测试字段，则可依据测试结果对下地址字段进行修改，从而实现条件转移。逐项判断：A 错，断定方式不是由 ALU 结果决定，且需要下地址字段；B 描述的是计数器方式，且断定方式可以实现跳转；C 错，后继微地址由微指令的下地址字段给出，不是由机器指令操作码直接给出；D 正确。",
+          "optionChecks": [
+            "A: 错误，断定方式需要下地址字段，不是由 ALU 结果决定。",
+            "B: 错误，自动加 1 是计数器方式，断定方式可实现跳转。",
+            "C: 错误，后继微地址由微指令下地址字段给出，不是操作码直接给出。",
+            "D: 正确，下地址字段直接或经判别测试字段修改后给出后继微地址。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s015",
+      "questionVersion": 1,
+      "contentHash": "91e4d2153fc4dba5d3233beadbd3e5d5e48142292fc4b328d0644a1b971a37db",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s015",
+          "derivation": "指令周期是取出并执行一条指令所需的全部时间，通常由取指、间址、执行、中断等若干机器周期组成；机器周期是完成一个基本操作所需的时间，通常由若干时钟周期（节拍）组成。因此指令周期通常包含若干机器周期，机器周期包含若干时钟周期。不同指令所需的基本操作不同，指令周期长度可以不同。逐项判断：A 将机器周期与时钟周期混为一谈，且指令周期并非只取决于主频，错误；B 把包含关系颠倒，且不同指令周期并非固定为一个时钟周期，错误；C 符合上述层次关系，正确；D 忽略指令类型和处理步骤的影响，错误。",
+          "optionChecks": [
+            "A: 错误，机器周期与时钟周期不是同一概念，指令周期还取决于指令类型和处理步骤。",
+            "B: 错误，应是机器周期包含若干时钟周期，且指令周期长度不固定。",
+            "C: 正确，符合指令周期、机器周期、时钟周期的层次关系。",
+            "D: 错误，指令周期还与指令类型和处理步骤有关。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s015",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s016",
+      "questionVersion": 1,
+      "contentHash": "ec39a557d97d036cacedd0b59f6fa3531e2bff6e3532e4155e5b7b7bec01b427",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s016",
+          "derivation": "IEEE 754 单精度规格化数的阶码采用移码，偏置值为 127。最小正规格化数的指数为 -126，因此阶码字段为 -126+127=1，即 8 位二进制 0000 0001。规格化数的尾数隐含前导 1，要使数值最小，尾数字段应取 0，即 23 个 0。该数为 2^{-126}。逐项判断：A 的阶码字段 0111 1111 对应指数 0，不是最小正规格化数；B 的阶码字段全 0 表示零或非规格化数，不是正规格化数；C 的阶码字段 1111 1110 对应指数 253，且尾数全 1，数值很大；D 的阶码字段 0000 0001、尾数全 0，正确。",
+          "optionChecks": [
+            "A: 错误，阶码字段 0111 1111 对应指数 0。",
+            "B: 错误，阶码字段全 0 表示零或非规格化数。",
+            "C: 错误，阶码字段 1111 1110 对应指数 253，不是最小正规格化数。",
+            "D: 正确，阶码字段 0000 0001、尾数字段 23 个 0。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s016",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s017",
+      "questionVersion": 1,
+      "contentHash": "dbb593bdc8a29b33d34956d6dd560b7abadb0b707d78b66f550617e6a29a87d3",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s017",
+          "derivation": "IEEE 754 单精度格式：1 位符号、8 位阶码、23 位尾数。0x7F800000 = 0111 1111 1000 0000 0000 0000 0000 0000，故符号位 s=0，阶码 e=11111111=255，尾数 f=0。阶码全 1 且尾数为 0 表示无穷，符号位为 0，因此是 +∞。NaN 要求阶码全 1 且尾数非 0；−∞ 的符号位应为 1；最大正规格化数为 0x7F7FFFFF。",
+          "optionChecks": [
+            "A: 错误，NaN 需要阶码全 1 且尾数非 0，本题尾数为 0。",
+            "B: 错误，负无穷的符号位应为 1，本题符号位为 0。",
+            "C: 正确，阶码全 1、尾数为 0、符号位为 0 表示 +∞。",
+            "D: 错误，最大正规格化数为 0x7F7FFFFF，约 3.4028235×10^38。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s017",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s018",
+      "questionVersion": 1,
+      "contentHash": "5aac20759cc8c927d08d1a49b4afa06193ff5a2358d4eea5582b5aedad250fad",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s018",
+          "derivation": "0x00000001 = 0000 0000 0000 0000 0000 0000 0000 0001，故符号位 s=0，阶码 e=0，尾数 f=1（二进制 000...001）。阶码全 0 表示非规格化数，其值为 (-1)^s × 2^(1-127) × (f / 2^23) = 2^(-126) × 2^(-23) = 2^(-149)。因此十进制真值为 2^(-149)。",
+          "optionChecks": [
+            "A: 错误，2^(-127) 不对应此位模式。",
+            "B: 错误，2^(-126) 是最小正规格化数 0x00800000 的值。",
+            "C: 正确，非规格化数 0x00000001 的值为 2^(-149)。",
+            "D: 错误，2^(-23) 仅是尾数位权，未包含非规格化指数偏移。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s018",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s019",
+      "questionVersion": 1,
+      "contentHash": "408f4d311de7700df54c699926b387c3a601bb8e4f5d9f6c3ad92f499a1b0338",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s019",
+          "derivation": "浮点数加减前必须使两数阶码相同。设两数阶码分别为 e1、e2，且 e1<e2。为保持数值不变，将阶码较小的数的尾数右移 e2−e1 位，同时把阶码增大到 e2；右移时低位移出，这些移出位应保留并参与后续舍入，不能简单丢弃。若反向让大阶向小阶看齐而左移尾数，会丢失高位有效数字甚至溢出，且阶码减小可能下溢，不是通常做法。",
+          "optionChecks": [
+            "A: 正确。小阶向大阶看齐，小阶数尾数右移，移出位参与舍入，符合浮点加减对阶规则。",
+            "B: 错误。大阶向小阶看齐需左移大阶数尾数，会损失高位有效信息并可能造成阶码下溢，不是通常原则。",
+            "C: 错误。阶码不能取算术平均，否则改变操作数的数值，且尾数不能在阶码不一致时直接相加。",
+            "D: 错误。对阶会改变阶码和尾数的表示（尾数移位），并非只改变尾数符号。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s019",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s020",
+      "questionVersion": 1,
+      "contentHash": "7c306e08b515cdb5b4484496396bab3c5d1bf4ac2ffbf6f52f8e09433ff79882",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s020",
+          "derivation": "IEEE 754 单精度：1 位符号、8 位阶码、23 位尾数。规格化数的阶码字段全 1 保留给无穷大/NaN，因此最大有限阶码字段为 254，实际指数 e=254−127=127。尾数字段全 1 时，有效数为 1+(2^23−1)/2^23 = 2−2^−23。故最大正规格化有限数为 (2−2^−23)×2^127。逐项比较：A 少了隐含的 1，仅为尾数小数部分；B 的指数 128 超出最大有限指数；C 是 2^128，超过最大可表示有限值；D 与推导一致。",
+          "optionChecks": [
+            "A: 错误。该值为 (1−2^−23)×2^127，遗漏隐含前导 1，不是最大数。",
+            "B: 错误。指数 128 对应阶码字段 255，属于无穷大/NaN 编码范围，不是有限正规格化数。",
+            "C: 错误。2^128 大于最大有限单精度数，无法表示。",
+            "D: 正确。等于 (2−2^−23)×2^127，即尾数全 1、指数 127 的最大正规格化有限数。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s020",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s021",
+      "questionVersion": 1,
+      "contentHash": "999c1d6b10fb3040ab7f272e814c7d499fa910d2521be1b5a96437295cb44f7b",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s021",
+          "derivation": "IEEE 754 单精度浮点数的规格化数具有 24 位有效二进制位（23 位显式尾数加 1 位隐含整数位）。十进制有效数字位数可由 24×log10(2)≈24×0.30103≈7.22 估算，因此通常保证约 7 位十进制有效数字。逐项检查：A“7 位”符合；B“4 位”过低；C“10 位”和 D“16 位”均超过单精度精度。",
+          "optionChecks": [
+            "A: 成立，24 位二进制精度约对应 7 位十进制有效数字",
+            "B: 不成立，4 位明显低于单精度精度",
+            "C: 不成立，10 位超过单精度通常保证的精度",
+            "D: 不成立，16 位远超单精度精度"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s021",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s022",
+      "questionVersion": 1,
+      "contentHash": "b16eccabd7fbf4af4549474b58e67ec0323b1941b3d4c123b001dcbeb8328625",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s022",
+          "derivation": "cmp dst, src 在 x86 中按 dst-src 计算并设置标志位，不写回结果。若两数相等，差为 0，ZF=1；若不相等，差非 0，ZF=0。jne/jnz 的条件是 ZF=0，因此发生转移的依据是 ZF=0。SF、CF 不是 jne 的直接条件。",
+          "optionChecks": [
+            "A: ZF=1 表示相等，jne 不转移，错误",
+            "B: ZF=0 表示不相等，jne 转移，正确",
+            "C: SF=1 表示结果为负，与不相等无直接对应，错误",
+            "D: CF=1 表示无符号借位，与不相等无直接对应，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s022",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s023",
+      "questionVersion": 1,
+      "contentHash": "3e3baec4efaaf850d7c4fc9046ae62c8bafbcc4e1ff95e9e35edae896040757c",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s023",
+          "derivation": "leave 等价于 mov %rbp,%rsp; pop %rbp。它先把栈指针恢复到当前帧基址，再弹出保存的旧 %rbp，从而撤销当前栈帧；返回地址由随后的 ret 弹出。逐项检查：A 正确；B 描述的是建立栈帧的 push %rbp; mov %rsp,%rbp，不是 leave；C 是 ret 的作用；D 错误，因为 leave 会修改 %rbp。",
+          "optionChecks": [
+            "A: 正确，leave = mov %rbp,%rsp; pop %rbp",
+            "B: 错误，这是建立栈帧的操作",
+            "C: 错误，弹出返回地址并跳转是 ret",
+            "D: 错误，leave 会弹出并修改 %rbp"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s023",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s024",
+      "questionVersion": 1,
+      "contentHash": "4215380179890e477d799e9428784014395b07762483b1d0473774d87eabff8a",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s024",
+          "derivation": "基址加变址比例寻址的有效地址为 EA = 基址 + 变址×比例 + 位移。这里基址 %rbp=0x1000，变址 %rax=3，比例为 4，位移为 8，因此 EA = 0x1000 + 3×4 + 8 = 0x1000 + 12 + 8 = 0x1000 + 20 = 0x1014。逐项检查：0x100B、0x1018、0x1020 均不符合该公式。",
+          "optionChecks": [
+            "A: 错误，0x100B 不等于 0x1014",
+            "B: 错误，0x1018 不等于 0x1014",
+            "C: 正确，0x1000 + 3×4 + 8 = 0x1014",
+            "D: 错误，0x1020 不等于 0x1014"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s024",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s025",
+      "questionVersion": 1,
+      "contentHash": "8ca2321f07f856edb898c1dd48944a7d33fff472bd30b7f250079c5144aa35c1",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 342247442,
+              "hex": "0x14664812"
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 342247442,
+                "hex": "0x14664812"
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s025",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s026",
+      "questionVersion": 1,
+      "contentHash": "d110a80540c32e0bbea53e68b4eee21428ab0dcd23289e674645875d2a7b3331",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s026",
+          "derivation": "数据块大小为 4 KB。按计算机组成原理中存储容量的常用约定，1 KB = 1024 B，因此数据量为 4 × 1024 = 4096 B。DMA 每传送 1 字节占用总线 1 个时钟周期，故共占用 4096 个时钟周期。总线时钟频率为 100 MHz，时钟周期为 1 / (100 × 10^6) s = 10 ns。总占用时间为 4096 × 10 ns = 40960 ns = 40.96 μs。",
+          "optionChecks": [
+            "A: 40.96 μs，与按 1 KB = 1024 B 计算的结果一致，成立。",
+            "B: 20.48 μs，相当于只按 2048 字节计算，不成立。",
+            "C: 81.92 μs，相当于按 8192 字节计算，不成立。",
+            "D: 409.60 μs，相当于把时钟周期误按 100 ns 或数据量扩大 10 倍计算，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s026",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s027",
+      "questionVersion": 1,
+      "contentHash": "28d5092b24f8c6fa6a31dbb9249e59467aec6dd9f0a57296b7bb1145a9b92eb7",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s027",
+          "derivation": "写直达（write-through）：每次写命中（以及通常写分配时的写未命中）都同时更新 Cache 与主存，因此 Cache 与主存内容保持一致，硬件/控制逻辑较简单；但每次写都要访问主存，写开销大，常设置写缓冲（write buffer）以减少 CPU 等待。写回（write-back）：写命中只更新 Cache，并置脏位；只有当脏块被替换（或显式写回）时才把整块写回主存，因此需要脏位，且一致性维护比写直达复杂（主存可能不是最新值）。逐项判断：A 正确；B 错误，写回写命中不立即写主存，且必须有脏位；C 错误，写回的一致性维护更复杂而非更简单；D 错误，写直达替换时无需写回整块，也不需要脏位。",
+          "optionChecks": [
+            "A: 正确。写直达每次写同时更新 Cache 和主存，一致性好、实现简单，但写主存开销大，通常用写缓冲降低等待。",
+            "B: 错误。写回写命中只写 Cache，不立即写主存；为记录块是否被修改，必须设置脏位。",
+            "C: 错误。写回时主存可能滞后于 Cache，需处理脏块写回和一致性，维护比写直达更复杂。",
+            "D: 错误。写直达替换时 Cache 与主存一致，无需写回整块，也不需要脏位。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s028",
+      "questionVersion": 1,
+      "contentHash": "27f3036c8499bff053a3e19eadff348bdb3b150caf17bc84bf9e5097e4b2ede6",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s028",
+          "derivation": "TLB 是页表的高速缓存，保存虚拟页号到页框号（以及权限等）的映射。TLB 命中时，可直接用其中的页框号与页内偏移拼接得到物理地址，无需再访问页表（权限等信息通常也随 TLB 项保存并检查）；TLB 未命中只表示该页表项不在 TLB，仍需访问页表，页表项可能在 Cache 或主存中，只有页表项有效位为无效（页面不在内存）时才发生缺页并需从磁盘调入。TLB 不保存页内偏移，偏移在地址转换中直接保留。逐项判断：A 正确；B 错误，TLB 命中无需访问页表，且 TLB 正是为加速地址转换；C 错误，TLB 未命中不等于缺页；D 错误，TLB 不保存页内偏移，也不是完整虚拟地址到物理地址映射。",
+          "optionChecks": [
+            "A: 正确。TLB 命中直接得到页框号，无需访问页表；未命中需查页表，页表项可能在 Cache 或主存。",
+            "B: 错误。TLB 命中无需访问页表，权限信息通常随 TLB 项保存并检查，TLB 能加速地址转换。",
+            "C: 错误。TLB 未命中仅表示页表项不在 TLB，不等于页面不在内存，只有页表项无效时才缺页。",
+            "D: 错误。TLB 保存的是虚拟页号到页框号的映射及权限等，不含页内偏移。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s028",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s029",
+      "questionVersion": 1,
+      "contentHash": "42897426221a72a95259bbbfb3b0bb8a1323e9f5385ad7eccd210bef1438d642",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s029",
+          "derivation": "RAW（Read After Write）表示后一条指令读取前一条指令尚未写回的寄存器结果，属于数据相关；若流水线按序执行且读写阶段分离，可能读到旧值，形成数据冒险。转发（旁路）可把前一条指令的 ALU/执行结果直接送到后一条指令的执行阶段，减少或消除停顿；但若相关距离过短（例如 load-use，结果要到访存后才可用），仍需插入一个或多个气泡。因此 A 正确。B 错误：这不是结构冒险，增加寄存器端口不能解决 RAW 时序问题。C 错误：控制冒险由分支/跳转引起，RAW 不需要清空流水线。D 错误：写回通常晚于后续指令取指，且流水线各阶段并行，不能保证写回先于取指。",
+          "optionChecks": [
+            "A: 正确，RAW 是数据冒险，转发可传递结果，必要时插入停顿。",
+            "B: 错误，RAW 不是结构冒险，增加寄存器端口不能消除该相关。",
+            "C: 错误，控制冒险与分支预测/跳转有关，RAW 不要求清空流水线。",
+            "D: 错误，流水线中写回与后续取指并行，不能保证写回先于取指。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s029",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-co-s030",
+      "questionVersion": 1,
+      "contentHash": "3c183f4494cb6f09406072072348daa254f5f401cfa0a872048b5601588972a5",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-co-s030",
+          "derivation": "设错误图样为 E(x)，CRC 不能检出错误当且仅当 G(x) 整除 E(x)。已知 G(x) 含有因子 (x+1)，因此若 E(x) 能被 (x+1) 整除，则可能漏检；反之若 E(x) 不能被 (x+1) 整除，则 G(x) 不整除 E(x)，必能检出。\\n\\n在 GF(2) 上，x+1 整除 E(x) 当且仅当 E(1)=0，即 E(x) 的非零系数个数为偶数。因此：\\n1. 奇数个错误位时，E(1)=1，x+1 不整除 E(x)，故 G(x) 不整除 E(x)，一定检出。\\n2. 偶数个错误位时，E(1)=0，x+1 整除 E(x)，但 G(x) 是否整除 E(x) 还取决于 G(x) 的其他因子，故不能保证检出。\\n3. 2 位错误是偶数位错误的特例，不能保证检出。\\n4. 4 位错误也是偶数位错误的特例，不能保证检出。\\n\\n因此，G(x) 含有因子 (x+1) 的 CRC 方案保证检出所有奇数位错误。",
+          "optionChecks": [
+            "A: 成立。奇数位错误时 E(1)=1，x+1 不整除 E(x)，故 G(x) 不整除 E(x)，必能检出。",
+            "B: 不成立。偶数位错误时 E(1)=0，x+1 整除 E(x)，但 G(x) 可能整除 E(x)，不能保证检出。",
+            "C: 不成立。2 位错误是偶数位错误，不能保证检出。",
+            "D: 不成立。4 位错误是偶数位错误，不能保证检出。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-co-s030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s001",
+      "questionVersion": 1,
+      "contentHash": "8f1103a0bd8cf24d4bbfa93eb099e7b1d663af408b9de40820a8a1f1e6670b9f",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 7,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ]
+              ],
+              "finalState": [
+                3,
+                2,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 7,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s002",
+      "questionVersion": 1,
+      "contentHash": "28934d37a2a20fc0928d06b0db6faae8c084bb206cbea137d1f15a64e046bb97",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s002",
+          "derivation": "设 3 个页框初始为空，按 LRU 逐次处理访问序列 7、0、1、2、0、3、0、4：\n1) 访问 7：空页框，缺页，内存 {7}，缺页数 1。\n2) 访问 0：缺页，内存 {7,0}，缺页数 2。\n3) 访问 1：缺页，内存 {7,0,1}，缺页数 3。\n4) 访问 2：缺页，需淘汰最久未使用的 7，内存 {0,1,2}，缺页数 4。\n5) 访问 0：命中，更新 0 为最近使用，内存 {1,2,0}，缺页数仍 4。\n6) 访问 3：缺页，淘汰最久未使用的 1，内存 {2,0,3}，缺页数 5。\n7) 访问 0：命中，更新 0 为最近使用，内存 {2,3,0}，缺页数仍 5。\n8) 访问 4：缺页，淘汰最久未使用的 2，内存 {3,0,4}，缺页数 6。\n因此缺页次数为 6。",
+          "optionChecks": [
+            "A: 5，错误，漏计了至少一次缺页。",
+            "B: 6，正确，与逐次模拟结果一致。",
+            "C: 7，错误，序列中有 2 次命中，8-2=6。",
+            "D: 8，错误，只有全部访问均缺页时才为 8。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s003",
+      "questionVersion": 1,
+      "contentHash": "ab4efb9d60e8bb6e743a324b5e385c649c7bc3327555cc4e01ea968d4272c8ce",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s003",
+          "derivation": "设页框数为3，访问序列1、2、3、4、1、2。初始内存为空，因此访问1、2、3时均发生缺页，共3次，内存为{1,2,3}。访问4时发生缺页，需按OPT选择未来最长时间不再访问的页面淘汰：在剩余序列1、2中，页面1将在下一次访问，页面2将在再下一次访问，页面3不再访问，因此淘汰3，内存为{1,2,4}。访问1时命中，访问2时命中。故总缺页次数为4。",
+          "optionChecks": [
+            "A: 3，错误，未计入访问4时的缺页。",
+            "B: 4，正确，访问1、2、3、4各缺页一次。",
+            "C: 5，错误，访问1、2时均命中。",
+            "D: 6，错误，访问1、2时均命中。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s004",
+      "questionVersion": 1,
+      "contentHash": "8a46e508d30c8b93e5e348ec693af06470ba48453c6c9a4fc38dea1fa24760de",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s004",
+          "derivation": "一级页表常驻内存，忽略缺页。TLB命中时：访问TLB 10 ns，再访问主存100 ns，共110 ns。TLB未命中时：访问TLB 10 ns，访问页表100 ns，再访问数据页100 ns，共210 ns。命中率90%，未命中率10%。平均EAT = 0.9×110 + 0.1×210 = 99 + 21 = 120 ns。",
+          "optionChecks": [
+            "A: 110 ns，错误，这是TLB命中时的访问时间，不是平均值。",
+            "B: 120 ns，正确。",
+            "C: 210 ns，错误，这是TLB未命中时的访问时间。",
+            "D: 130 ns，错误，计算结果不是130 ns。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s005",
+      "questionVersion": 1,
+      "contentHash": "1895ccf5eb7556a0df5a8a21f46d691d28e5bfd7839d64651e1ce68671542ccf",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s005",
+          "derivation": "请求分页系统中，抖动（thrashing）指进程频繁缺页，系统大量时间用于页面换入换出，CPU 利用率下降。其根本原因是分配给进程的物理页框数不足以容纳其工作集，导致频繁缺页和页面置换。逐项分析：A 选项准确描述了工作集与页框数的关系及抖动表现，正确；B 选项将抖动归因于 CPU 主频，与抖动机制无关，错误；C 选项页面尺寸过小虽可能增加页表项，但不是抖动的主要原因，错误；D 选项磁盘容量不足不是抖动的成因，错误。",
+          "optionChecks": [
+            "A: 正确，页框数少于工作集导致频繁缺页和换入换出，是抖动的主要原因",
+            "B: 错误，CPU 主频低与抖动无直接因果关系",
+            "C: 错误，页面尺寸小增加页表项，但不直接导致抖动",
+            "D: 错误，磁盘容量不足不是抖动成因"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s005",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s006",
+      "questionVersion": 1,
+      "contentHash": "9417fa05a6502484779ed5fbfc390f0e4cae255ae752d7422b1b1902d4c422f6",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s006",
+          "derivation": "Belady 异常指分配页框数增加时缺页次数反而增加。FIFO 置换算法不满足栈式性质，存在 Belady 异常，例如引用串 1,2,3,4,1,2,5,1,2,3,4,5，3 个页框缺页 9 次，4 个页框缺页 10 次。LRU 和 OPT 都满足栈式性质，页框数增加时缺页次数不会增加，因此不存在 Belady 异常。逐项分析：A FIFO 正确；B LRU 错误；C OPT 错误；D LRU 和 OPT 错误。",
+          "optionChecks": [
+            "A: 正确，FIFO 不满足栈式性质，可出现 Belady 异常",
+            "B: 错误，LRU 满足栈式性质，无 Belady 异常",
+            "C: 错误，OPT 满足栈式性质，无 Belady 异常",
+            "D: 错误，LRU 和 OPT 均无 Belady 异常"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s006",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s007",
+      "questionVersion": 1,
+      "contentHash": "ad0d5561c9ac44c58e357a0e517b46e542830a1314043d9d82cfbc85ebfd67cc",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s007",
+          "derivation": "请求分页系统中，页表项存在位（有效位）为 0 表示该页当前不在内存中。CPU 访问该虚拟地址时，MMU/地址转换过程发现有效位为 0，触发缺页异常（缺页中断）。操作系统缺页处理程序从外存（交换区/文件）将该页调入内存，分配页框并更新页表项（设置有效位、页框号等），然后重新执行引发缺页的指令。逐项判断：A 描述正确；B 错误，有效位为 0 不是地址越界；C 错误，有效位为 0 时不能直接使用页框号访问；D 错误，TLB 失效不是该情形的处理，且必须产生缺页异常。",
+          "optionChecks": [
+            "A: 正确，缺页异常后调页并重新执行指令",
+            "B: 错误，不是地址越界异常",
+            "C: 错误，有效位为 0 不能直接访问",
+            "D: 错误，必须产生缺页异常"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s008",
+      "questionVersion": 1,
+      "contentHash": "74a1a1fef058bb55c71fb48d774aadcfef7ed285004ac225befae83f29494572",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s008",
+          "derivation": "页面大小 4 KB = 2^12 B，页内偏移 12 位。一级页号 10 位、二级页号 10 位，共 20 位页号，虚拟地址共 32 位。一个二级页表有 2^10 个页表项，每个页表项映射一个 4 KB 页面，因此一个二级页表可映射 2^10 × 4 KB = 1024 × 4 KB = 4 MB。逐项判断：A 4 MB 正确；B 2 MB 错误；C 1 GB 错误（这是 2^10 个二级页表合计映射的 2^20 × 4 KB = 4 GB 的一部分，不是单个二级页表）；D 4 GB 错误（这是整个两级页表可映射的虚拟地址空间大小）。",
+          "optionChecks": [
+            "A: 正确，2^10 × 4 KB = 4 MB",
+            "B: 错误，计算不符",
+            "C: 错误，1 GB 不是单个二级页表映射量",
+            "D: 错误，4 GB 是整个两级页表映射量"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s009",
+      "questionVersion": 1,
+      "contentHash": "4be5c44a9ab7470ea8eb1a3e9c73841650b65a5ab538d0887fa249f592dc8330",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s009",
+          "derivation": "位示图中每个磁盘块对应 1 个二进制位。磁盘块数为 2^20，因此位示图位数为 2^20 位。换算为字节：2^20 位 ÷ 8 位/字节 = 2^20 ÷ 2^3 = 2^17 字节。再换算为 KB（按 1 KB = 2^10 字节）：2^17 ÷ 2^10 = 2^7 KB = 128 KB。因此位示图占用 128 KB。",
+          "optionChecks": [
+            "A: 32 KB，对应 2^15 字节，即 2^18 位，与 2^20 位不符，错误。",
+            "B: 128 KB，对应 2^17 字节，即 2^20 位，与磁盘块数一致，正确。",
+            "C: 256 KB，对应 2^18 字节，即 2^21 位，多于磁盘块数，错误。",
+            "D: 1 MB，对应 2^20 字节，即 2^23 位，远多于磁盘块数，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s010",
+      "questionVersion": 1,
+      "contentHash": "752a8470d6b06fc49609071ec89bf5326eb3c4d4e8d3181917f584b05133fac8",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s010",
+          "derivation": "open 系统调用用于建立进程与文件之间的访问关系。对于已存在文件，系统通常按路径名逐级检索目录，找到文件控制块或索引节点；检查进程是否有相应访问权限；在系统打开文件表中建立或引用文件的打开表项，并在进程打开文件表中建立表项；最后返回文件描述符。open 并不把整个文件读入内存，也不修改磁盘物理块或重新分配磁盘块。",
+          "optionChecks": [
+            "A: 描述了路径检索、权限检查、建立系统打开文件表和进程打开文件表表项并返回文件描述符，符合 open 的主要工作，正确。",
+            "B: open 不需要把整个文件读入内存，文件内容通常在 read 时按需读取，错误。",
+            "C: open 不直接修改文件的磁盘物理块，也不在磁盘上标记文件为已打开，错误。",
+            "D: open 不重新分配磁盘块，也不更新位示图，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s011",
+      "questionVersion": 1,
+      "contentHash": "253ad15a986ec26cb3560b830eb73e04fc035d621c2c2d96123a8b00375d5386",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s011",
+          "derivation": "硬链接不是复制文件数据，而是为同一个索引节点（inode）增加一个目录项。建立硬链接后，该 inode 的链接计数（link count）加 1。删除任一链接时，链接计数减 1；只有当链接计数减为 0 且没有进程仍打开该文件时，文件系统才回收 inode 及其数据块。因此 A 正确。B 描述的是复制文件，不是硬链接；C 描述的是符号链接（软链接）的常见实现，且软链接是独立 inode，内容为目标路径字符串；D 错误，建立硬链接不会删除原目录项。",
+          "optionChecks": [
+            "A: 正确，硬链接增加指向同一 inode 的目录项，链接计数加 1，计数为 0 时回收文件",
+            "B: 错误，硬链接不复制数据块，不生成独立新文件",
+            "C: 错误，这是符号链接（软链接）的特征，不是硬链接",
+            "D: 错误，建立硬链接不会删除原文件的目录项"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s011",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s012",
+      "questionVersion": 1,
+      "contentHash": "812543e88b7554fd443e066a4c13dcff71addb34a048e3deff21131ad1253ecf",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s012",
+          "derivation": "题目要求同时满足：支持直接（随机）访问、文件占用连续磁盘块、容易产生外部碎片。连续分配将文件占用的磁盘块安排为连续区域，可通过起始块号和块号偏移直接计算任意逻辑块的物理位置，因此支持随机访问；但由于文件长度变化和文件删除，连续空闲区容易被分割，产生外部碎片。链接分配和 FAT 链接分配通过指针链接磁盘块，不要求连续，支持顺序访问，随机访问效率低；索引分配通过索引表记录各块地址，支持随机访问，但不要求文件块连续，也不产生外部碎片。因此正确选项是连续分配。",
+          "optionChecks": [
+            "A: 正确，连续分配支持随机访问，要求连续磁盘块，容易产生外部碎片",
+            "B: 错误，链接分配不要求连续块，随机访问效率低",
+            "C: 错误，索引分配支持随机访问，但不要求连续块，也不产生外部碎片",
+            "D: 错误，FAT 链接分配本质是链接分配，不要求连续块"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s012",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s013",
+      "questionVersion": 1,
+      "contentHash": "cb36b2718dbd191da3f3b85122ecd74f2a35607ba47e9d1e9ad52290904dffa5",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s013",
+          "derivation": "成组链接法（grouped free-space list）将空闲块按组组织。每组通常以一个空闲块作为该组的“组描述块”，其中记录本组空闲块号、块数以及下一组的组描述块位置（或下一组信息）。分配时从当前组取出空闲块；当当前组耗尽时，读取下一组的描述信息继续分配。这样只需在内存中保留当前组的少量信息，即可管理大量空闲块，减少内存占用。逐项判断：A准确描述了分组、组首块记录下一组信息及节省内存的特点；B是位图法，不是成组链接法；C是空闲块链表法，未体现分组；D是哈希表定位，也不是成组链接法。",
+          "optionChecks": [
+            "A: 正确，符合成组链接法的分组组织和组描述块记录下一组信息的特点。",
+            "B: 错误，这是位图法。",
+            "C: 错误，这是空闲块链表法。",
+            "D: 错误，哈希表不是成组链接法。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s014",
+      "questionVersion": 1,
+      "contentHash": "9bd45787e080cb6b771df5dbcb5a940c3eefd9bd038673a7ad17c1cf53c35062",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s014",
+          "derivation": "Linux VFS 是内核中的抽象层，向上为用户进程提供统一的文件操作接口（如 open、read、write 等），向下通过文件系统类型接口适配 ext4、XFS 等具体文件系统。VFS 使用超级块（superblock）、索引节点（inode）、目录项（dentry）、文件对象（file）等核心对象管理已挂载的文件系统。逐项判断：A 描述的是文件缓存/页缓存的作用，不是 VFS 的主要作用；B 准确描述了 VFS 的抽象接口和核心对象；C 是磁盘调度层的作用；D 是具体文件系统或加密层的功能，不是 VFS 的主要作用。",
+          "optionChecks": [
+            "A: 错误，这是文件缓存的作用。",
+            "B: 正确，准确描述了 VFS 的统一接口抽象和核心管理对象。",
+            "C: 错误，这是磁盘调度层的作用。",
+            "D: 错误，这不是 VFS 的主要作用。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s015",
+      "questionVersion": 1,
+      "contentHash": "1d2fb978876e086792895ff1f72a4e0199c298462c5ade7ceed147251aa3acd5",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s015",
+          "derivation": "题干给出两个关键特征：一是记录按关键字顺序排列，二是分组建立索引表，既支持顺序访问，也支持借助索引随机访问。顺序文件通常按记录进入次序或关键字顺序组织，但不一定建立索引，随机访问能力有限；索引文件为每个记录或记录块建立索引，支持随机访问，但记录本身不一定按关键字顺序排列；索引顺序文件将记录按关键字顺序排列，并按记录块建立索引，既可顺序访问，也可通过索引定位后随机访问；散列文件通过散列函数定位记录，不以关键字顺序排列，也不采用题述的分组索引方式。因此符合题意的是索引顺序文件。",
+          "optionChecks": [
+            "A: 顺序文件：记录可顺序排列，但题干还要求分组建立索引并支持借助索引随机访问，故不完整。",
+            "B: 索引文件：强调索引和随机访问，但未体现记录按关键字顺序排列，故不准确。",
+            "C: 索引顺序文件：记录按关键字顺序排列，并按块建立索引，兼具顺序访问和随机访问，符合题意。",
+            "D: 散列文件：按散列函数组织记录，不按关键字顺序排列，也不采用题述分组索引方式。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s015",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s016",
+      "questionVersion": 1,
+      "contentHash": "2a44b8b19444b4f9e2542cea006f23b5def7aa63d56352d25efca18a6322ab7b",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s016",
+          "derivation": "SSTF 每次选择距离当前磁头位置最近的未处理请求。初始位置为 100。\n1. 100→90，距离 10，剩余 55、58、39、18、160、150、38、184。\n2. 90→58，距离 32，剩余 55、39、18、160、150、38、184。\n3. 58→55，距离 3，剩余 39、18、160、150、38、184。\n4. 55→39，距离 16，剩余 18、160、150、38、184。\n5. 39→38，距离 1，剩余 18、160、150、184。\n6. 38→18，距离 20，剩余 160、150、184。\n7. 18→150，距离 132，剩余 160、184。\n8. 150→160，距离 10，剩余 184。\n9. 160→184，距离 24。\n总移动磁道数为 10+32+3+16+1+20+132+10+24=248。",
+          "optionChecks": [
+            "A: 208：与逐步距离求和结果不符。",
+            "B: 248：与 SSTF 逐步计算结果一致。",
+            "C: 278：与 SSTF 逐步计算结果不符。",
+            "D: 300：与 SSTF 逐步计算结果不符。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s016",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s017",
+      "questionVersion": 1,
+      "contentHash": "28598a0acc0782a9f3f63424f2543ad7b5c2afc88bfaeb6baa0e6a9dbf350b57",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s017",
+          "derivation": "SCAN 算法下，磁头从 50 号磁道开始，沿磁道号增大的方向移动，先服务该方向上的请求，直到最边缘磁道 199，然后反向服务剩余请求。\\n\\n1. 向磁道号增大方向移动并服务请求：50 → 82 → 140 → 170 → 190，移动距离为 82-50 + 140-82 + 170-140 + 190-170 = 32 + 58 + 30 + 20 = 140。\\n2. 继续移动到最边缘磁道 199：190 → 199，移动距离为 199-190 = 9。\\n3. 反向移动并服务剩余请求：199 → 43 → 24 → 16，移动距离为 199-43 + 43-24 + 24-16 = 156 + 19 + 8 = 183。\\n4. 总移动磁道数 = 140 + 9 + 183 = 332。\\n\\n逐项检查选项：\\nA: 250，不等于 332，错误。\\nB: 332，与计算结果一致，正确。\\nC: 208，不等于 332，错误。\\nD: 380，不等于 332，错误。",
+          "optionChecks": [
+            "A: 250，错误，计算结果为 332。",
+            "B: 332，正确，与 SCAN 算法计算结果一致。",
+            "C: 208，错误，计算结果为 332。",
+            "D: 380，错误，计算结果为 332。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s017",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s018",
+      "questionVersion": 1,
+      "contentHash": "8e904b38d88c0b0f5a649f68d2acecdde38e632e96ea0d4518614c1319433a7f",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s018",
+          "derivation": "DMA（直接存储器访问）方式与程序中断方式的主要区别在于数据传送过程中 CPU 的参与程度。\\n\\nDMA 方式下，DMA 控制器直接在内存与外设之间传送数据块，CPU 只需在传送开始前进行初始化设置（如内存起始地址、传送字节数、传送方向等），在数据传送过程中不需要 CPU 逐字节干预，仅在整块数据传送结束后向 CPU 发出中断请求，通知 CPU 传送完成。\\n\\n程序中断方式下，每传送一个字（或字节）都需要 CPU 执行中断服务程序进行数据搬运，CPU 参与每一次数据传送，效率较低。\\n\\n逐项检查选项：\\nA: 程序中断方式的数据传输率一定高于 DMA 方式，错误。DMA 方式通常数据传输率更高，因为减少了 CPU 的逐次干预。\\nB: DMA 方式下每传送一个字节都要向 CPU 发出一次中断请求，错误。DMA 方式仅在整块数据传送结束后中断 CPU，而不是每字节中断。\\nC: DMA 方式由 DMA 控制器直接在内存与外设之间传送数据，数据传送过程不需要 CPU 逐字节干预，仅在传送结束后中断 CPU，正确。\\nD: DMA 方式只能用于输入设备，不能用于输出设备，错误。DMA 方式既可用于输入也可用于输出。",
+          "optionChecks": [
+            "A: 错误，DMA 方式数据传输率通常高于程序中断方式。",
+            "B: 错误，DMA 方式仅在整块数据传送结束后中断 CPU，不是每字节中断。",
+            "C: 正确，准确描述了 DMA 方式与程序中断方式的主要区别。",
+            "D: 错误，DMA 方式既可用于输入设备也可用于输出设备。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s018",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s019",
+      "questionVersion": 1,
+      "contentHash": "87bad4182edd9eb8d25b281ff98f667342f72245708df913b0e88a7bf8244c2b",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s019",
+          "derivation": "缓冲技术在 CPU 与 I/O 设备之间设置缓冲区，用于暂存数据。其作用包括：1）缓和 CPU 与 I/O 设备速度不匹配；2）减少中断次数（例如缓冲区满/空才中断）；3）提高 CPU 与 I/O 并行性。逐项判断：A 是 SPOOLing 的作用；B 是虚拟存储的作用；D 是磁盘调度的作用。",
+          "optionChecks": [
+            "A: 错误，独占设备改造成共享设备是 SPOOLing 的作用",
+            "B: 错误，扩大主存容量/访问更大地址空间是虚拟存储的作用",
+            "C: 正确，符合缓冲技术的主要目的",
+            "D: 错误，磁盘请求调度是磁盘调度算法的作用"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s019",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s020",
+      "questionVersion": 1,
+      "contentHash": "b947c28f85346e7f35bb08bc613d06ed46d78686be1670c4217f790bb713f447",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s020",
+          "derivation": "SPOOLing（Simultaneous Peripheral Operations On-Line，假脱机）技术利用磁盘作为输入井和输出井，配合输入/输出管理进程，将独占设备（如打印机）改造为可同时供多个进程使用的虚拟设备。逐项判断：A 是磁盘调度算法的作用；B 是虚拟存储/内存管理的作用；D 是 CPU 体系结构改进，与 SPOOLing 无关。",
+          "optionChecks": [
+            "A: 错误，电梯调度是磁盘调度算法",
+            "B: 错误，减少缺页次数是虚拟存储/内存管理的作用",
+            "C: 正确，符合 SPOOLing 技术的主要作用",
+            "D: 错误，CPU 流水线与 SPOOLing 无关"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s020",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s021",
+      "questionVersion": 1,
+      "contentHash": "2dcdfd267891a024bfa31908d91cc38d1f6251125fab4127380093d75eb616c5",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s021",
+          "derivation": "设备独立性软件位于用户层 I/O 软件与设备驱动程序之间，其核心目标是让上层程序不依赖具体设备。它向用户层提供统一的 I/O 接口和系统调用语义，并完成与设备型号无关的公共工作，如缓冲/缓存管理、设备分配与回收、逻辑设备到物理设备的映射、错误报告与处理等。具体设备寄存器访问和硬件启动属于设备驱动程序；保存中断现场并调用中断服务例程属于中断处理程序；逻辑地址到物理地址的转换属于存储管理。",
+          "optionChecks": [
+            "A: 错误。保存中断现场并调用中断服务例程是中断处理程序的功能。",
+            "B: 错误。直接读写设备控制器寄存器、启动硬件和查询状态是设备驱动程序的功能。",
+            "C: 正确。统一接口、缓冲管理、设备分配回收和错误处理并屏蔽设备差异，正是设备独立性软件的主要功能。",
+            "D: 错误。逻辑地址到物理地址的转换属于内存管理/地址重定位，不是 I/O 软件功能。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s021",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s022",
+      "questionVersion": 1,
+      "contentHash": "0edf3f63d7be4638001d61fd5a6bfe4546a0149d5a78651c0e49d70b8aac870e",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s022",
+          "derivation": "转速7200 r/min，即每秒120转，旋转一周时间为1/120 s=8.333 ms。平均旋转延迟为8.333/2=4.167 ms。每磁道500扇区，每扇区512 B，故每磁道容量为500×512=256000 B。读取一个扇区的传输时间为512/256000×8.333 ms=1/500×8.333 ms=0.0167 ms。平均访问时间=8+4.167+0.0167=12.1837 ms，约为12.2 ms。",
+          "optionChecks": [
+            "A: 8.0 ms，错误，仅约为平均寻道时间，未计旋转延迟和传输时间。",
+            "B: 16.7 ms，错误，约为旋转一周时间，未按平均旋转延迟计算。",
+            "C: 12.2 ms，正确，8+4.167+0.0167≈12.2 ms。",
+            "D: 4.2 ms，错误，仅为平均旋转延迟，未计寻道和传输时间。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s022",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s023",
+      "questionVersion": 1,
+      "contentHash": "cf3552b14ecbd74cf77eaea4d22ae2dd4e511a58a3114180894c599309841be7",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s023",
+          "derivation": "管道（pipe）是操作系统提供的进程间通信机制。匿名管道通常由 pipe() 创建，得到读端和写端两个文件描述符；数据由写端写入内核维护的管道缓冲区，再由读端从该缓冲区读出，因此并非在用户地址空间之间直接复制。管道通常是半双工（单向）字节流，不保留消息边界，读取按 FIFO 顺序；当缓冲区写满且没有读端消费时，写操作可能阻塞（阻塞管道）。匿名管道一般只能在具有亲缘关系的进程（如父子进程）之间使用，无亲缘关系进程通常需要命名管道（FIFO）或共享文件等方式。逐项判断：A 错误，数据经过内核缓冲区；B 错误，管道不是全双工消息队列，也不按消息边界收发；C 正确，符合半双工字节流、内核缓冲、FIFO 和写满阻塞的特性；D 错误，匿名管道不能用于任意无亲缘关系进程。",
+          "optionChecks": [
+            "A: 错误，数据经内核缓冲区传递，不是直接从发送进程地址空间复制到接收进程地址空间",
+            "B: 错误，管道通常是半双工字节流，不是全双工消息队列，也不按消息边界收发",
+            "C: 正确，管道是半双工字节流，数据经内核缓冲区传递，按 FIFO 读取，缓冲区写满时写进程可能阻塞",
+            "D: 错误，匿名管道通常只能用于有亲缘关系的进程，无亲缘关系进程一般使用命名管道等机制"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s023",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s024",
+      "questionVersion": 1,
+      "contentHash": "ec66817a401543c7240b6ffa03988cc99283acf056c0aab6f3c9f6eb07fa2152",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s024",
+          "derivation": "系统调用是用户程序请求操作系统服务的接口。用户程序执行 read 等系统调用时，通过陷入（trap）类指令（如 syscall、int 等）触发异常或陷入，使 CPU 从用户态切换到内核态；内核根据系统调用号执行相应处理，完成后通过返回指令恢复用户态，并返回用户程序继续执行。逐项判断：A 错误，系统调用期间并非关闭所有中断并保持用户态，而是进入内核态处理；B 错误，系统调用由用户程序发起，方向是用户态到内核态，不是内核态到用户态；C 错误，系统调用不是普通函数调用，需要特权级切换和内核处理；D 正确，描述了陷入指令进入内核、处理后返回用户态的过程。",
+          "optionChecks": [
+            "A: 错误，系统调用需要进入内核态处理，不是保持用户态并关闭所有中断",
+            "B: 错误，系统调用由用户程序发起，从用户态切换到内核态，而不是从内核态切换到用户态",
+            "C: 错误，系统调用涉及特权级切换和内核处理，不是普通函数调用",
+            "D: 正确，通过陷入类指令由用户态切换到内核态，内核处理完成后返回用户态继续执行"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s024",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s025",
+      "questionVersion": 1,
+      "contentHash": "37061f32f196ba39cdcc25386560e68a5dafb867dde0956c68dd948c9550a439",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s025",
+          "derivation": "内中断（异常）是由 CPU 内部执行指令时产生的同步事件，通常包括程序性异常（如除零、溢出、非法指令、缺页等）。外中断（中断）是由 CPU 外部设备或时钟等异步事件触发的。逐项判断：磁盘传输完成中断由磁盘控制器发出，属于外中断；键盘输入完成中断由键盘设备发出，属于外中断；时钟中断由时钟设备发出，属于外中断；除零错误由 CPU 执行除法指令时检测到除数为 0 而产生，属于内中断（异常）。因此只有除零错误符合题意。",
+          "optionChecks": [
+            "A: 磁盘传输完成中断是设备完成 I/O 后发出的外中断，不成立。",
+            "B: 键盘输入完成中断是键盘设备发出的外中断，不成立。",
+            "C: 时钟中断是时钟设备发出的外中断，不成立。",
+            "D: 除零错误是 CPU 执行指令时产生的内中断（异常），成立。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s025",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s026",
+      "questionVersion": 1,
+      "contentHash": "954c5b7024869cd0a812cc817d9f8ff288c62f82eb23927e68b022516b024f68",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s026",
+          "derivation": "HRRN 在每次 CPU 空闲且有多个就绪进程时，选择响应比 R=(等待时间+运行时间)/运行时间 最大者。t=0：仅 P1 就绪，P1 开始运行。P1 需 8ms，若运行至 t=8，则 P2、P3 已到达；但需检查 P1 是否会被抢占：HRRN 为非抢占式，P1 一旦开始运行就运行至完成，因此 P1 运行至 t=8。t=8 时就绪队列有 P2（到达 2，等待 6，运行 4）和 P3（到达 4，等待 4，运行 2）。P2 响应比=(6+4)/4=2.5；P3 响应比=(4+2)/2=3。P3 响应比更高，P3 运行至 t=10。t=10 时仅 P2 就绪，P2 运行至 t=14。执行顺序为 P1→P3→P2。",
+          "optionChecks": [
+            "A: P2→P1→P3：t=0 时 P2 尚未到达，不可能先执行 P2，不成立。",
+            "B: P1→P2→P3：t=8 时 P2 响应比 2.5 小于 P3 的 3，不应选 P2，不成立。",
+            "C: P3→P1→P2：t=0 时 P3 尚未到达，不可能先执行 P3，不成立。",
+            "D: P1→P3→P2：符合 HRRN 计算结果，成立。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s026",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s027",
+      "questionVersion": 1,
+      "contentHash": "21cc1ebd7227b09d5047ee8cd6ffd2be21a73f9dbee610643586c7fdb84f4a1f",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s027",
+          "derivation": "任务 A 的利用率为 C_A/T_A = 10/20 = 0.5；任务 B 的利用率为 C_B/T_B = 15/50 = 0.3；总利用率 U = 0.5 + 0.3 = 0.8。对于单处理机、周期任务、截止时间等于周期的 EDF 调度，充分必要条件是总利用率不超过 1（在理想模型下）。因此 0.8 ≤ 1，系统可调度。逐项检查：A 错误，EDF 适用于周期实时任务；B 错误，0.8 ≤ 1 时 EDF 可调度；C 错误，没有必须严格小于 0.5 的要求；D 正确，计算和结论均正确。",
+          "optionChecks": [
+            "A: 错误，EDF 可用于周期实时任务，不是只适用于非周期任务。",
+            "B: 错误，EDF 在单处理机、截止时间等于周期的周期任务模型下，总利用率不超过 1 即可调度。",
+            "C: 错误，EDF 的利用率条件是 U ≤ 1，不是必须严格小于 0.5。",
+            "D: 正确，U = 10/20 + 15/50 = 0.8 ≤ 1，因此可调度。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s028",
+      "questionVersion": 1,
+      "contentHash": "5b8d55296a9815242a4bcabad52d2cc36cf6c9e53d2e9936ae25dc48d88691a8",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s028",
+          "derivation": "SJF 与 FCFS 不同：FCFS 按到达顺序，SJF 按运行时间排序，故 A 错。SJF 并非在所有情况下平均等待时间都最短，且需要预知或估计作业运行时间，故 B 错。SJF 可用于批处理系统，不是只能用于实时系统，故 C 错。非抢占 SJF 在给定作业集合下可使平均等待时间最短，但需要预知运行时间；若持续有短作业到达，长作业可能长期得不到调度而饥饿，故 D 正确。",
+          "optionChecks": [
+            "A: 错误，SJF 按作业运行时间排序，FCFS 按到达顺序，二者不同。",
+            "B: 错误，SJF 需要预知或估计运行时间，且并非所有情况下平均等待时间都最短。",
+            "C: 错误，SJF 可用于批处理系统，并非只能用于实时系统。",
+            "D: 正确，非抢占 SJF 可使平均等待时间最短，但需要预知运行时间，且持续短作业到达时长作业可能饥饿。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s028",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s029",
+      "questionVersion": 1,
+      "contentHash": "eeb73ea8c92519993e8c97323e6b87e5986bc2b4ba69b351c89bf17e1d999190",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s029",
+          "derivation": "三态进程模型中，进程状态包括就绪、运行、等待（阻塞）。就绪态进程被调度程序选中后进入运行态，故“就绪→运行”可能；运行态进程因时间片用完或被更高优先级进程抢占而回到就绪态，故“运行→就绪”可能；运行态进程因等待I/O、信号量等事件而进入等待态，故“运行→等待”可能；等待态进程必须等待的事件完成后先转入就绪态，经调度后才能进入运行态，不能由等待态直接转入运行态，故“等待→运行”不可能。",
+          "optionChecks": [
+            "A: 运行→就绪：可能，时间片用完或被抢占时发生。",
+            "B: 就绪→运行：可能，进程被调度程序选中时发生。",
+            "C: 运行→等待：可能，进程请求I/O或等待事件时发生。",
+            "D: 等待→运行：不可能，等待事件完成后应先进入就绪态，再经调度进入运行态。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s029",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-os-s030",
+      "questionVersion": 1,
+      "contentHash": "953773d941745dc029081993a8d024737dbc568cf864fb6e08be7db313fb9b06",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-os-s030",
+          "derivation": "设每个进程最多需要2台设备，系统共有4台。考虑最坏情况：3个进程各已获得1台设备，此时已占用3台，还剩1台。由于每个进程最多需要2台，剩余的1台设备可以分配给其中任意一个进程，使其达到最大需求2台并运行完成，随后释放其占用的2台设备。此后系统有2台空闲设备，可继续满足其余进程的需求。因此，无论调度顺序如何，系统总能保证至少一个进程获得所需全部设备并完成，不会发生死锁。选项B错误：死锁判断不能简单用总需求6台与资源数4台比较，因为进程是逐步申请资源的，且完成后会释放资源；选项C错误：死锁不仅与进程数量和资源类型数量有关，还与每类资源数量、进程最大需求及分配情况有关；选项A错误：在给定条件下可确定不会死锁，不完全取决于调度顺序。",
+          "optionChecks": [
+            "A: 错误，给定资源数和最大需求可判定不会死锁，并非完全取决于调度顺序。",
+            "B: 错误，不能用总需求6台与资源数4台直接比较判断死锁，进程可逐步申请并释放资源。",
+            "C: 错误，死锁还与资源数量、进程最大需求和分配情况有关，不只是进程数和资源类型数。",
+            "D: 正确，最坏情况下每个进程各占1台后剩1台，必有一个进程能获得第2台并完成，从而不会死锁。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-os-s030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s003",
+      "questionVersion": 1,
+      "contentHash": "db2c593b4a073e9250f108f7d5d38ef3ac9fb2ae8b62b76b6dd0ac03b5420874",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s003",
+          "derivation": "帧序号字段占 4 位，可表示的序号数为 2^4 = 16。GBN 协议中，发送窗口最大尺寸必须满足 W_T ≤ 2^n - 1，否则接收端无法区分新帧与重传帧（例如 W_T = 2^n 时，发送方发送完一轮序号后，接收方无法判断收到的帧是新帧还是旧帧的重传）。因此 W_T,max = 2^4 - 1 = 15。",
+          "optionChecks": [
+            "A: 8，小于最大值 15，不是最大尺寸，错误",
+            "B: 15，等于 2^4 - 1，正确",
+            "C: 16，等于 2^4，违反 GBN 窗口约束 W_T ≤ 2^n - 1，错误",
+            "D: 31，对应 2^5 - 1，与 4 位序号不符，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s004",
+      "questionVersion": 1,
+      "contentHash": "e9fa2089a79ad38a5a486f03e6a1f72689cacba1a6c371a15ba2e663db74a94a",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s004",
+          "derivation": "帧序号字段占 4 位，可表示的序号数为 2^4 = 16。SR 协议中，发送窗口和接收窗口之和必须满足 W_T + W_R ≤ 2^n，否则接收端无法区分新帧与重传帧。为使发送窗口和接收窗口都尽可能大，通常取 W_T = W_R = 2^n / 2 = 2^(n-1)。因此 W_T,max = W_R,max = 2^4 / 2 = 8。",
+          "optionChecks": [
+            "A: 8 和 8，满足 W_T + W_R = 16 = 2^4，且为最大对称取值，正确",
+            "B: 15 和 15，W_T + W_R = 30 > 16，违反 SR 窗口约束，错误",
+            "C: 8 和 15，W_T + W_R = 23 > 16，违反 SR 窗口约束，错误",
+            "D: 15 和 4，W_T + W_R = 19 > 16，违反 SR 窗口约束，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s001",
+      "questionVersion": 1,
+      "contentHash": "ed56515f8e0bab24f662fa8eda96c34460913004431c9f937ff196d151c8e97d",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s001",
+          "derivation": "HDLC 零比特填充规则：发送方在数据比特流中每出现 5 个连续“1”后立即插入一个“0”。逐段分析：第一段有 6 个连续“1”，在第 5 个“1”后插入 1 个“0”；插入后该段变为 11111 0 1，剩余的第 6 个“1”与后续分隔“0”相连，不再形成新的 5 个连续“1”，故该段只插入 1 个“0”。第二段有 5 个连续“1”，在第 5 个“1”后插入 1 个“0”，故插入 1 个“0”。第三段只有 3 个连续“1”，不足 5 个，不插入“0”。因此总共插入 1+1+0=2 个“0”。",
+          "optionChecks": [
+            "A: 0，错误，第一段和第二段均需插入“0”。",
+            "B: 1，错误，第一段和第二段各插入 1 个，共 2 个。",
+            "C: 2，正确，第一段插入 1 个，第二段插入 1 个，第三段不插入。",
+            "D: 3，错误，第三段只有 3 个连续“1”，不满足插入条件。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s002",
+      "questionVersion": 1,
+      "contentHash": "b603d2a75eeb188b3732e61ca3c963d453aa098c60f762b78d2d44b959fc9a82",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s002",
+          "derivation": "PPP 字节填充规则：信息字段中每个 0x7E 替换为 0x7D 0x5E（2 字节），每个 0x7D 替换为 0x7D 0x5D（2 字节），其他字节不变（1 字节）。\\n\\n原始信息字段：7E 7D 41\\n- 7E → 7D 5E，占 2 字节。\\n- 7D → 7D 5D，占 2 字节。\\n- 41 → 41，占 1 字节。\\n\\n填充后字节序列：7D 5E 7D 5D 41，共 5 字节。\\n\\n选项检查：\\nA: 3 —— 错误，这是未填充的长度。\\nB: 4 —— 错误，只多算了 1 个字节。\\nC: 5 —— 正确。\\nD: 6 —— 错误，多算了 1 个字节。",
+          "optionChecks": [
+            "A: 3，错误，这是原始未填充长度。",
+            "B: 4，错误，两个特殊字节各扩展 1 字节，应为 5。",
+            "C: 5，正确。",
+            "D: 6，错误，填充后只有 5 字节。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s005",
+      "questionVersion": 1,
+      "contentHash": "8622518daa306c6f71d50426c89f8b15426b1a8c17cae8b30082ee6a370b9232",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s005",
+          "derivation": "GBN 中，发送窗口大小为 4，表示发送方最多可连续发送 4 个尚未确认的帧。初始已发送帧 0、1、2、3，窗口为 [0,3]。收到 ACK0、ACK1 后，帧 0、1 被确认，窗口滑动到 [2,5]，随后发送帧 4、5，当前未确认帧为 2、3、4、5。GBN 对每个未确认帧设置定时器；帧 2 超时后，发送方必须从超时帧开始，重传该帧及其后所有已发送但未确认的帧，即 2、3、4、5。",
+          "optionChecks": [
+            "A: 正确，重传 2、3、4、5。",
+            "B: 错误，GBN 不是仅重传超时帧。",
+            "C: 错误，遗漏了 4、5。",
+            "D: 错误，遗漏了超时帧 2 及帧 3。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s005",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s006",
+      "questionVersion": 1,
+      "contentHash": "90b12375492745a2ef14b741365317103adf032694b9775245b234d4aa1ff55d",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s006",
+          "derivation": "停止-等待协议中，一个数据帧的发送时延 Td=1 ms，单向传播时延 Tp=20 ms，确认帧发送时延忽略。一个发送周期为 Td+Tp+Ta+Tp，其中 Ta≈0，因此周期约为 1+20+0+20=41 ms。信道利用率 U=Td/(Td+2Tp)=1/41≈0.02439，即约 2.4%。",
+          "optionChecks": [
+            "A: 正确，1/(1+2×20)=1/41≈2.4%。",
+            "B: 错误，4.9% 对应约 1/20.4，未正确计入往返传播时延。",
+            "C: 错误，远高于实际利用率。",
+            "D: 错误，这是接近满载的数值，与本题参数不符。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s006",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s007",
+      "questionVersion": 1,
+      "contentHash": "60002816f1ba9333ed7e184726ceea3c1b5dbca09bff6f9fa8d435b8f6943242",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s007",
+          "derivation": "CSMA/CD 依赖发送过程中持续检测冲突，并要求冲突窗口内信号可被可靠识别。无线局域网中，发送端自身信号远强于接收端信号，动态范围大，难以可靠检测冲突；同时存在隐藏站问题，发送方无法感知远处发送者与接收者之间的冲突。因此 802.11 采用 CSMA/CA，通过退避、RTS/CTS 等机制尽量避免冲突，并用 ACK 确认和重传保证可靠性。选项 B 错误：速率高低不是不能执行 CSMA/CD 的根本原因。选项 C 错误：802.11 帧有 FCS 校验字段，且 MAC 也承担差错检测之外的其他功能。选项 D 错误：无线局域网必须进行介质访问控制，不能任意时刻发送。",
+          "optionChecks": [
+            "A: 正确，准确说明无线信道冲突检测困难、隐藏站问题以及采用避免冲突和确认机制的原因。",
+            "B: 错误，传输速率不是采用 CSMA/CA 的主要原因。",
+            "C: 错误，802.11 帧包含 FCS 校验字段。",
+            "D: 错误，无线局域网必须进行介质访问控制。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s008",
+      "questionVersion": 1,
+      "contentHash": "06b483ec80ec50ebaaa9ac40ef8a117fd87e34494bf53eb6ec661393cbbadb63",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s008",
+          "derivation": "IEEE 802.1Q 在以太网帧中插入 4 字节标签，标签包含 12 位 VLAN ID，可将物理网络划分为多个逻辑广播域。选项 B 错误：标签增加 4 字节而非 1 字节，并且会改变帧长度，标准以太网最大帧长由 1518 字节变为 1522 字节。选项 C 错误：同一 VLAN 内主机通常可直接通过二层交换通信，无需路由器；跨 VLAN 才需要三层转发。选项 D 错误：VLAN 可基于端口、MAC 地址、协议或子网等划分，也可跨多台交换机。",
+          "optionChecks": [
+            "A: 正确，802.1Q 标签为 4 字节，VLAN ID 为 12 位，可划分逻辑广播域。",
+            "B: 错误，标签增加 4 字节，最大帧长相应增加。",
+            "C: 错误，同一 VLAN 内主机默认可通过二层交换通信。",
+            "D: 错误，VLAN 划分方式不只限于端口，也可跨交换机。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s009",
+      "questionVersion": 1,
+      "contentHash": "87684571be26ff41e12e47fe25aa1e9044502b3937135dfa4b98fd24dee9b063",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s009",
+          "derivation": "STP（IEEE 802.1D）运行在二层交换网络中，通过选举根桥、计算到根桥的最短路径，并将非最短路径上的冗余端口置为阻塞状态，从而把物理上存在环路的网络变成逻辑上无环的树形拓扑。这样可以阻止广播帧、未知单播帧和组播帧在环路中无限复制/循环，避免广播风暴和MAC地址表不稳定。逐项判断：A准确描述了STP的机制和目的；B描述的是链路聚合（LACP/802.3ad）；C描述的是VLAN间路由（三层交换或路由器）；D描述的是以太网/数据链路层的差错检测（如FCS）及上层重传机制，均不是STP的主要目的。",
+          "optionChecks": [
+            "A: 成立，STP通过选举根桥并阻塞部分冗余端口构造无环逻辑拓扑，防止广播帧无限循环。",
+            "B: 不成立，链路聚合用于提高带宽和冗余，不是STP。",
+            "C: 不成立，VLAN间三层路由由三层交换机或路由器实现。",
+            "D: 不成立，差错检测与重传不是STP功能。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s010",
+      "questionVersion": 1,
+      "contentHash": "5816cd53443394ccf15a7a5cf24f17b282c69065d237b27f1df99f538def4593",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s010",
+          "derivation": "交换机收到帧后，通常先进行源MAC地址学习，把源MAC与接收端口写入MAC地址表；然后用目的MAC地址查表：若命中且出端口不同则从对应端口转发，若出端口与入端口相同则丢弃；若目的MAC未知（单播）或为广播/组播，则向除入端口外的其他端口泛洪。逐项判断：A符合上述基本过程；B错误，交换机需要学习地址，且不应向入端口转发；C错误，普通二层交换机依据目的MAC而非目的IP查路由表；D错误，交换机不会丢弃所有广播帧，广播帧需要泛洪，环路由STP等机制处理。",
+          "optionChecks": [
+            "A: 成立，先学习源MAC，再按目的MAC查表转发，未知目的地址则除入端口外泛洪。",
+            "B: 不成立，交换机进行地址学习，且不向入端口转发。",
+            "C: 不成立，二层交换依据目的MAC，不查IP路由表。",
+            "D: 不成立，广播帧需要泛洪，不能全部丢弃。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s011",
+      "questionVersion": 1,
+      "contentHash": "cac3e6ea1dc47884d1abdbab04f3204dbb2233739d625ddcc4112af51446cbab",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s011",
+          "derivation": "交换机按 MAC 地址转发帧，每个端口是独立的冲突域，可并行转发不同端口之间的数据；集线器只是物理层中继，所有端口共享同一冲突域和带宽。逐项判断：A 正确；B 错误，交换机恰恰能隔离冲突域；C 错误，集线器不能隔离广播域，交换机默认也不能隔离广播域；D 错误，交换机工作在数据链路层，集线器工作在物理层，行为不同。",
+          "optionChecks": [
+            "A: 正确，交换机端口隔离冲突域并支持并发转发，集线器共享冲突域和带宽",
+            "B: 错误，交换机可以隔离冲突域，集线器不能",
+            "C: 错误，集线器不能隔离广播域",
+            "D: 错误，集线器工作在物理层，交换机工作在数据链路层"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s011",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s012",
+      "questionVersion": 1,
+      "contentHash": "c69a3ec53c15ca8c3ae51209aa4a73a951ff76595103a748d544b32e1dc4ba7b",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s012",
+          "derivation": "按 1、2、4、8 编号的 (7,4) 海明码中，校正子 S=101₂=5，表示第 5 位出错。第 5 位是数据位，单比特错误可纠正，将其取反即可。逐项判断：A 错误，3 对应 011；B 正确；C 错误，题目限定至多 1 位错误，且 S=5 对应单比特错误；D 错误，S≠0 表示有错。",
+          "optionChecks": [
+            "A: 错误，校正子 101 对应第 5 位，不是第 3 位",
+            "B: 正确，第 5 位出错，取反纠正",
+            "C: 错误，至多 1 位错误，且校正子对应单比特错误",
+            "D: 错误，校正子非 0 表示存在错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s012",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s013",
+      "questionVersion": 1,
+      "contentHash": "68d569a77565f095ca9ad300fc715b7060fe717e000fd59f6627cc9a964dc312",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s013",
+          "derivation": "CRC 的基本原理是：发送方把数据多项式左移 r 位后除以生成多项式 G(x)，把余数作为冗余码附加到数据后发送。接收方收到“数据 + 冗余码”后，用同一个 G(x) 做模 2 除法。若传输无差错，接收序列对应的多项式能被 G(x) 整除，余数为 0；若余数不为 0，则说明发生了差错（但 CRC 不能保证检测出所有错误，存在漏检概率）。因此判断依据是用相同生成多项式做模 2 除法并检查余数是否为 0。",
+          "optionChecks": [
+            "A: 错误。冗余码长度由生成多项式次数固定决定，与数据长度比较没有意义，也不能判断数据内容是否出错。",
+            "B: 正确。接收方用相同生成多项式对接收数据和冗余码组成的序列做模 2 除法，余数为 0 时认为帧无差错。",
+            "C: 错误。算术和及奇偶性不是 CRC 的校验方式，且“和为偶数”不能可靠检测差错。",
+            "D: 错误。CRC 用于检错，不使用海明码校正子，也不能定位或纠正错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s014",
+      "questionVersion": 1,
+      "contentHash": "900d2568856332a74b08e00129a2550d07239eca66cf2d293ad1ba9f62854fc6",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s014",
+          "derivation": "逐项分析：奇偶校验码只能检测奇数个比特错误，不能定位错误；CRC 主要用于检错，标准 CRC 不提供纠错能力；海明码通过设置多个校验位，使每个单比特错误产生不同的校正子，从而既能检错又能纠正单比特错误；Internet 校验和用于检测传输差错，不能纠正错误。因此能够纠正单比特错误的是海明码。",
+          "optionChecks": [
+            "A: 错误。奇偶校验只能检测奇数个比特错误，不能纠正单比特错误。",
+            "B: 错误。CRC 主要用于检错，不能纠正单比特错误。",
+            "C: 正确。海明码可以纠正单比特错误。",
+            "D: 错误。Internet 校验和只能检错，不能纠错。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s017",
+      "questionVersion": 1,
+      "contentHash": "135deed08579139893f3de08a5a8f19dc46efe43d323469323848514afd763b8",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s017",
+          "derivation": "IGMP（Internet Group Management Protocol）是主机与本地组播路由器之间的协议，用于主机加入或离开组播组，并让路由器维护组播组成员关系。逐项判断：A 描述的是路由协议（如 OSPF、IS-IS 等）；B 描述的是 TCP 等可靠传输协议；C 描述的是 ARP；D 准确描述了 IGMP 的作用。",
+          "optionChecks": [
+            "A: 错误，这是路由协议的作用，不是 IGMP。",
+            "B: 错误，IGMP 不提供可靠传输与流量控制。",
+            "C: 错误，IPv4 地址解析为 MAC 地址是 ARP 的作用。",
+            "D: 正确，IGMP 用于主机向本地组播路由器报告组播组加入或离开，维护组播组成员关系。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s017",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s018",
+      "questionVersion": 1,
+      "contentHash": "2f0dfe3df2d29f52e8d06ac8ebed7a7a920591c464bffb27433797fcf9ed1bbc",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s018",
+          "derivation": "IPv6 地址长度为 128 位，基本首部固定 40 字节；IPv6 取消了首部校验和（由上层协议或链路层保证校验），分片由源端完成，中间路由器不再分片（通过路径 MTU 发现）。逐项判断：A 错误（IPv6 地址为 128 位而非 64 位，且取消首部校验和）；B 正确（128 位地址、40 字节固定基本首部、取消首部校验和、源端分片）；C 错误（IPv6 地址为 128 位，且中间路由器不分片）；D 错误（IPv6 基本首部固定 40 字节，且取消首部校验和，不逐跳计算校验和）。",
+          "optionChecks": [
+            "A: 错误。IPv6 地址为 128 位，且取消了首部校验和。",
+            "B: 正确。IPv6 地址 128 位，基本首部固定 40 字节，取消首部校验和，分片由源端完成，中间路由器不分片。",
+            "C: 错误。IPv6 地址为 128 位，且中间路由器不再分片。",
+            "D: 错误。IPv6 基本首部固定 40 字节，取消首部校验和，不逐跳计算校验和。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s018",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s015",
+      "questionVersion": 1,
+      "contentHash": "7e7fc31b5a8b6c0635351c980c17bf7c6cb92ad69c3ef17be9b6b376e7923b72",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s015",
+          "derivation": "IPv4 地址按首字节范围分类：A 类 0.0.0.0～127.255.255.255，B 类 128.0.0.0～191.255.255.255，C 类 192.0.0.0～223.255.255.255，D 类 224.0.0.0～239.255.255.255，E 类 240.0.0.0～255.255.255.255。D 类地址首字节二进制为 1110xxxx，即 224～239，因此组播地址范围为 224.0.0.0～239.255.255.255。",
+          "optionChecks": [
+            "A: 192.0.0.0～223.255.255.255 是 C 类单播地址范围，错误。",
+            "B: 224.0.0.0～239.255.255.255 是 D 类组播地址范围，正确。",
+            "C: 240.0.0.0～255.255.255.255 是 E 类保留地址范围，错误。",
+            "D: 128.0.0.0～191.255.255.255 是 B 类单播地址范围，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s015",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s016",
+      "questionVersion": 1,
+      "contentHash": "c415a9eb6f3c4bb30d634480777f81830586d73063981c9a92f0ed57274b39cd",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s016",
+          "derivation": "IPv4 组播地址映射到以太网组播 MAC 地址时，取 IP 地址的低 23 位，映射到 MAC 地址的低 23 位，高 25 位固定为 01-00-5E 加上 MAC 地址的组播位（即 01-00-5E-00-00-00 的低 23 位部分）。224.0.1.1 的二进制为 11100000.00000000.00000001.00000001。低 23 位为 0000000.00000001.00000001（即 0x000101）。MAC 地址低 23 位为 00-01-01，因此 MAC 地址为 01-00-5E-00-01-01。",
+          "optionChecks": [
+            "A: 01-00-5E-00-00-01 对应低 23 位 0x000001，错误。",
+            "B: 01-00-5E-00-01-01 对应低 23 位 0x000101，正确。",
+            "C: 01-00-5E-01-01-01 对应低 23 位 0x010101，错误。",
+            "D: 01-00-5E-00-01-00 对应低 23 位 0x000100，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s016",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s019",
+      "questionVersion": 1,
+      "contentHash": "7664d5bf826434e8e91b3bf590f60109c99f3cdf449bfde08d2d6b7621914e5a",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "172.16.0.0",
+              "broadcast": "172.16.3.255",
+              "first": "172.16.0.1",
+              "last": "172.16.3.254",
+              "hosts": 1022,
+              "mask": "255.255.252.0",
+              "prefix": 22
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "172.16.0.0",
+                "broadcast": "172.16.3.255",
+                "first": "172.16.0.1",
+                "last": "172.16.3.254",
+                "hosts": 1022,
+                "mask": "255.255.252.0",
+                "prefix": 22
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s019",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s020",
+      "questionVersion": 1,
+      "contentHash": "c3541e89a5b1f8a14303fbafdeb5c89673a001e5b25686e1e87ab38a2b72e5f1",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s020",
+          "derivation": "目的地址 10.1.2.130 的二进制表示为 00001010.00000001.00000010.10000010。逐条检查前缀：10.0.0.0/8 只要求前 8 位为 00001010，匹配；10.1.0.0/16 要求前 16 位为 00001010.00000001，匹配；10.1.2.0/24 要求前 24 位为 00001010.00000001.00000010，匹配。三条均匹配，但最长前缀匹配原则要求选择掩码最长者，即 /24，对应下一跳 R3。",
+          "optionChecks": [
+            "A: 错误。转发表匹配不以条目排列顺序为准，且 R3 对应的 /24 才是正确匹配。",
+            "B: 错误。应选择最长匹配前缀，而不是最短前缀；R1 对应 /8 不是最佳匹配。",
+            "C: 正确。10.1.2.0/24 是匹配前缀中最长的，因此下一跳为 R3。",
+            "D: 错误。多条前缀同时匹配是正常情况，路由器按最长前缀匹配选择，不应丢弃。"
+          ],
+          "finalAnswer": 2,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s020",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s021",
+      "questionVersion": 1,
+      "contentHash": "6f70baec8ad8398a9a4a9b619c2c474176735106f5853d1c80faa7b0d761617b",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s021",
+          "derivation": "TCP 发送方在收到新的确认之前，可发送数据量受 min(cwnd, rwnd) 限制。有效窗口 = min(8, 12) = 8 MSS。目前已发送但未确认的数据为 3 MSS，占用有效窗口 3 MSS，因此剩余可发送量 = 8 - 3 = 5 MSS。",
+          "optionChecks": [
+            "A: 9 MSS 错误，超过有效窗口 8 MSS",
+            "B: 8 MSS 错误，未扣除已发送未确认的 3 MSS",
+            "C: 5 MSS 正确，等于 8 - 3",
+            "D: 12 MSS 错误，rwnd 不是实际发送上限，且未扣除已发送数据"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s021",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s022",
+      "questionVersion": 1,
+      "contentHash": "5ece2e6253dafd505e3ebcad0b49cfea49c65167eeddf8fb46063395c6e8c58f",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s022",
+          "derivation": "慢启动阶段 cwnd 每个 RTT 翻倍。初始 cwnd = 1 MSS。第 1 个 RTT 后 cwnd = 2 MSS；第 2 个 RTT 后 cwnd = 4 MSS；第 3 个 RTT 后 cwnd = 8 MSS。此时 cwnd 达到 ssthresh = 8 MSS，但题目问的是经过 3 个 RTT 后的值，仍为 8 MSS。",
+          "optionChecks": [
+            "A: 3 MSS 错误，不是线性增长",
+            "B: 4 MSS 错误，这是经过 2 个 RTT 后的值",
+            "C: 8 MSS 正确，1×2^3 = 8",
+            "D: 16 MSS 错误，这是经过 4 个 RTT 后的值"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s022",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s025",
+      "questionVersion": 1,
+      "contentHash": "5bed730765f5af0e56401e667cd378294b710ac0d1d207ea4dc1a0d1da83156e",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s025",
+          "derivation": "TCP 报文段的序号 seq 表示本报文段数据部分第一个字节的序号。本段 seq=1000，数据长度为 500 字节，因此数据字节序号范围为 1000 至 1499（含）。TCP 确认号 ack 表示期望收到的下一个字节序号，即已正确接收的最后一个字节序号加 1。B 正确收到该段且此前没有未确认数据，故 ack=1000+500=1500。注意确认号不是最后一个字节序号 1499，也不是数据长度 500。",
+          "optionChecks": [
+            "A: 1000 是本报文段数据首字节序号，不是期望的下一字节序号，错误。",
+            "B: 500 是数据长度，不是确认号，错误。",
+            "C: 1499 是本报文段数据最后一个字节的序号，TCP 确认号应为下一字节序号 1500，错误。",
+            "D: 1500=1000+500，是期望收到的下一个字节序号，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s025",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s026",
+      "questionVersion": 1,
+      "contentHash": "84e8544834061837a7815a27ba8ff571d46956e7af783091dfd9d40ffb3008b6",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s026",
+          "derivation": "DNS 查询分为递归查询和迭代查询。主机（客户端）通常向本地域名服务器（递归解析器）发起递归查询，即由本地域名服务器负责完成整个解析并向主机返回最终结果。本地域名服务器在向根域名服务器、顶级域名服务器、权威域名服务器查询时，通常采用迭代查询：每一级服务器返回下一级服务器的地址或最终结果，由本地域名服务器继续查询，直到获得结果。因此两空依次为“递归查询；迭代查询”。",
+          "optionChecks": [
+            "A: 两空并非都为迭代查询，主机到本地域名服务器通常是递归查询，错误。",
+            "B: 将两空顺序颠倒，错误。",
+            "C: 两空并非都为递归查询，本地域名服务器向根/顶级服务器通常采用迭代查询，错误。",
+            "D: 主机到本地域名服务器为递归查询，本地域名服务器到根/顶级域名服务器为迭代查询，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s026",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s023",
+      "questionVersion": 1,
+      "contentHash": "65080fcdab69c301a9d7ef8c584ca8e84314547cfcb5bb9b2d6d7666166196d0",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s023",
+          "derivation": "TCP 接收方每收到一个失序报文段，都会重发对最后一个按序字节的确认，因此连续 3 个重复 ACK 通常意味着：某个报文段丢失，但其后的多个报文段已经到达接收方并触发重复 ACK。发送方据此可在超时前快速重传疑似丢失的报文段。逐项判断：A 错误，窗口为 0 时接收方通告窗口值为 0，不会表现为重复 ACK；B 错误，重复 ACK 只是轻度拥塞/丢包信号，不能推出严重拥塞或必须关闭连接；C 正确；D 错误，重复 ACK 不是超时，且快速重传只重传丢失报文段，不是重传所有未确认数据。",
+          "optionChecks": [
+            "A: 错误，窗口为 0 由 ACK 中的窗口字段通告，不是重复 ACK 的含义。",
+            "B: 错误，重复 ACK 不能推出严重拥塞，更不意味着必须关闭连接。",
+            "C: 正确，丢失报文段之后的多个报文段到达接收方，接收方会连续发送重复 ACK。",
+            "D: 错误，重复 ACK 不是超时，快速重传也不是重传所有未确认数据。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s023",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s024",
+      "questionVersion": 1,
+      "contentHash": "a3990bbf106b1e09633fe642682f2c147c30d9abc6c9fbec07fb900bd53d64ea",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s024",
+          "derivation": "客户端 SYN 报文段的序号为 x，SYN 标志占用 1 个序号，因此该 SYN 报文段所占序号范围为 x，下一期望序号为 x+1。服务器回复 SYN+ACK 时，SYN=1、ACK=1；确认号表示期望收到的下一个序号，所以确认号为 x+1。服务器自己的初始序号 y 放在序号字段中，而不是确认号字段。逐项判断：A 错误，y+1 是错误的确认号；B 错误，ACK 必须为 1，且确认号错误；C 错误，SYN 应为 1，确认号应为 x+1；D 正确。",
+          "optionChecks": [
+            "A: 错误，确认号应为 x+1，不是 y+1。",
+            "B: 错误，SYN+ACK 中 ACK=1，且确认号应为 x+1。",
+            "C: 错误，SYN=1，确认号应为 x+1。",
+            "D: 正确，SYN=1、ACK=1，确认号=x+1。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s024",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s029",
+      "questionVersion": 1,
+      "contentHash": "b40756ab3b4116097a959ad78326b37423134cb6421d65265789d5c35ef008ff",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s029",
+          "derivation": "HTTP/1.1 请求报文的 Host 首部字段用于指定请求目标资源所在的主机名和端口号。Content-Type 指定请求体的媒体类型，User-Agent 标识客户端软件，Accept 指定客户端可接受的响应媒体类型，均不用于指出资源所在主机名和端口号。",
+          "optionChecks": [
+            "A: Content-Type 用于说明请求体的媒体类型，不指出主机名和端口号，错误。",
+            "B: User-Agent 用于标识客户端软件信息，不指出主机名和端口号，错误。",
+            "C: Accept 用于说明客户端可接受的响应媒体类型，不指出主机名和端口号，错误。",
+            "D: Host 用于指出请求资源所在主机名和端口号，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s029",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s030",
+      "questionVersion": 1,
+      "contentHash": "705234b6adaf1dbaca272fcb06c1c1ead11c9c13cfae38d16f93d1328b6dd8fb",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s030",
+          "derivation": "DNS 资源记录中，A 记录将域名映射到 IPv4 地址；AAAA 记录将域名映射到 IPv6 地址；MX 记录指定邮件交换服务器；CNAME 记录指定域名的别名。因此用于把域名映射到 IPv6 地址的是 AAAA 记录。",
+          "optionChecks": [
+            "A: A 记录映射到 IPv4 地址，错误。",
+            "B: MX 记录用于邮件交换服务器，错误。",
+            "C: CNAME 记录用于域名别名，错误。",
+            "D: AAAA 记录映射到 IPv6 地址，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s027",
+      "questionVersion": 1,
+      "contentHash": "ab60dbd1ac977ee36d3b7e577d35258e192f49a881835c78096fef6a9c7432b3",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s027",
+          "derivation": "建立 TCP 连接需要 1 个 RTT。随后在同一条持久连接上按顺序请求 4 个对象（HTML 和 3 个图片），每个请求-响应过程需要 1 个 RTT，共 4 个 RTT。由于不使用流水线，必须串行进行；收到 HTML 响应后才能解析出图片引用，因此图片请求只能在 HTML 响应完成后开始。总时间 = 1 + 4 = 5 个 RTT。",
+          "optionChecks": [
+            "A: 2 个 RTT，错误，仅连接和 HTML 不足以覆盖 3 个图片请求。",
+            "B: 5 个 RTT，正确，1 个连接 RTT 加 4 个串行对象请求 RTT。",
+            "C: 4 个 RTT，错误，漏计连接建立或对象请求次数。",
+            "D: 3 个 RTT，错误，无法覆盖连接加 4 个对象请求。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4s-cn-s028",
+      "questionVersion": 1,
+      "contentHash": "2d5981edf441ddf615f8777396bb682fe5115af22f3d58fbb4db07f42372a9e4",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4s-cn-s028",
+          "derivation": "CDN（内容分发网络）通过在多个地理位置部署缓存和边缘节点，将内容副本放置在离用户较近的位置。用户请求通常被调度到附近的边缘节点，从而减少访问距离和响应时延，降低骨干网传输流量，并分担源服务器的访问负载。逐项判断如下。",
+          "optionChecks": [
+            "A: 错误。路由器之间交换链路状态信息并计算最短路径是链路状态路由协议（如 OSPF）的功能，不是 CDN 的主要作用。",
+            "B: 错误。对传输数据加密、防止窃听主要是 TLS/SSL 等安全协议的功能，CDN 可能提供安全服务，但这不是其主要作用。",
+            "C: 错误。CDN 通常利用 DNS 或其他调度机制将用户引导到边缘节点，但并不替代 DNS 完成域名到 IP 地址的解析。",
+            "D: 正确。该选项准确描述了 CDN 将内容副本部署到离用户较近的边缘节点，并由此降低时延、骨干网流量和源服务器负载的核心作用。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4s-cn-s028",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

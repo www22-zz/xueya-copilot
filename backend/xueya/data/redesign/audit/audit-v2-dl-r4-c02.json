@@ -1,0 +1,748 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:15+0800",
+  "total": 15,
+  "approved": 14,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c02-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "d16b313efdb67cc8790aafb3149afbef88cc2263403b7cc785342d7f90b37b39",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n01-q1",
+          "derivation": "张量 A 的形状为 (32,3,4)，元素总数为 32×3×4=384。reshape(32,12) 要求新形状元素总数也为 32×12=384，与原张量一致，因此合法。reshape 只改变形状/索引方式，不改变元素总数和底层数据顺序。",
+          "optionChecks": [
+            "A: 形状 (32,12)，元素总数保持 32*3*4=384，正确。",
+            "B: 形状写成 (12,32)，与 reshape(32,12) 不符，错误。",
+            "C: 形状 (96,4) 不是指定形状，且元素总数不会减半，错误。",
+            "D: reshape 会改变形状，并非形状不变，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "59253fbbb24741f409c00c5abb25ded656149fb03abc603ba93fb32048ba3595",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n01-q2",
+          "derivation": "矩阵乘法 A @ B 要求 A 的列数等于 B 的行数：A 形状 (4,5)，B 形状 (5,6)，满足 5=5。输出形状为 (A 的行数, B 的列数)，即 (4,6)。",
+          "optionChecks": [],
+          "finalAnswer": "(4, 6)",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "065f12e21b016b585b9b0ea26adacfa301b23c5c27ec153882df0ad51670a102",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n01-q3",
+          "derivation": "逐项判断：A 项，逐元素相乘（Hadamard 积）与矩阵乘法是不同运算；逐元素相乘要求形状相同或按广播规则可广播，正确。B 项，两个形状完全相同的张量可以逐元素相加，正确。C 项，矩阵乘法一般不满足交换律，A@B 与 B@A 未必同形也未必相等，错误。D 项，转置（如 NumPy 的 transpose 或 PyTorch 的 .T）会交换矩阵的最后两个维度，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，逐元素相乘与矩阵乘法不同，且要求形状相同或可广播",
+            "B: 正确，形状完全相同的张量可逐元素相加",
+            "C: 错误，矩阵乘法一般不满足交换律",
+            "D: 正确，转置交换最后两个维度"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "6365031c154d6c25534c8f002e675323e916afa2ed31d83393e11270fa9a35a5",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n02-q1",
+          "derivation": "广播从右向左对齐维度：A 形状 (4,1,3)，B 形状 (2,3)。先将 B 视为 (1,2,3)，再与 A 的 (4,1,3) 逐维比较：第 3 维 3 与 3 相同；第 2 维 1 与 2，其中 1 可广播为 2；第 1 维 4 与 1，其中 1 可广播为 4。故结果形状为 (4,2,3)。",
+          "optionChecks": [
+            "A: (4,2,3) 正确，符合广播规则",
+            "B: (4,1,3) 错误，未将 B 的第 2 维 2 广播进结果",
+            "C: (2,3) 错误，忽略了 A 的第 1 维 4",
+            "D: 无法相加，广播失败 错误，各维均可广播"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "d23f7dce188fbe17dc8e4ba835e5fe433179d99bbd6682d1c089c9a0012ca8c6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n02-q2",
+          "derivation": "广播规则：从尾部维度对齐，逐维比较；若某维大小相等，或其中一个为 1，则该维可广播，结果在该维取非 1 的大小。题设该维分别为 1 和 3，其他维兼容，因此结果在该维大小为 max(1,3)=3。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "9e3cd8ffc182064d64d833a112e85221d631c02d56e45fc6a3c521fdc01655c5",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n02-q3",
+          "derivation": "逐项判断：A：形状 (3,4) 与 (4,) 从尾部对齐为 (3,4) 与 (1,4)，第 2 维 4=4，第 1 维 3 与 1 可广播，结果 (3,4)，正确。B：形状 (3,4) 与 (3,) 从尾部对齐为 (3,4) 与 (1,3)，最后一维 4 与 3 既不相等也非 1，不能广播，错误。C：形状 (2,3) 与 (3,2) 从尾部对齐，最后一维 3 与 2 不相等且均非 1，不能直接广播相加，正确。D：广播通常通过逻辑扩展/隐式复制实现，可能增加内存与计算开销，正确。因此正确项为 A、C、D，对应下标 0、2、3。",
+          "optionChecks": [
+            "A: 正确，(3,4) 与 (4,) 可广播，结果 (3,4)",
+            "B: 错误，(3,4) 与 (3,) 尾部维 4 与 3 不兼容",
+            "C: 正确，(2,3) 与 (3,2) 尾部维 3 与 2 不兼容",
+            "D: 正确，广播可能隐式复制数据并带来额外开销"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "11d30cf426e4964d030c282b62db2c5d9b5da2b7440ee5210318606884b40175",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n03-q1",
+          "derivation": "逐项分析：A 项，PyTorch 采用动态计算图，前向计算时按实际执行的操作即时构建计算图，调用 backward() 时沿该图反向传播并计算梯度，正确。B 项，计算图在前向计算过程中构建，而不是只在 backward() 时构建，错误。C 项，detach() 返回与原图断开梯度连接的新张量，不再参与原图梯度传播，错误。D 项，PyTorch 的梯度默认累加；若不清零，第二次 backward 会把新梯度累加到已有梯度上，不会自动清零，错误。因此只有 A 正确。",
+          "optionChecks": [
+            "A: 正确。动态图在前向时构建，backward() 沿图反向计算梯度。",
+            "B: 错误。计算图在前向计算时构建，不是只在 backward() 时构建。",
+            "C: 错误。detach() 会断开与原图的梯度连接。",
+            "D: 错误。多次 backward 且不清零时梯度会累加，不会自动清零。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "349db2b472067a24491d54fa4d91b12344ea587dc0735f1434e0c4285ace7e3a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n03-q2",
+          "derivation": "由 y=3x，得 z=y^2=(3x)^2=9x^2。对 x 求导：dz/dx=18x。在 x=1 处，dz/dx=18。也可用链式法则：dz/dy=2y，dy/dx=3，故 dz/dx=2y·3=6y=6(3x)=18x，x=1 时为 18。",
+          "optionChecks": [],
+          "finalAnswer": "18",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "7709c5cdb520a9fb3eac018be6775344c32ec18d1784d6f1b80a3e8ba54eed8d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c02-n04-q2",
+          "derivation": "自动微分反向模式（reverse mode）先做一次前向计算保存中间结果，再从输出反向传播梯度；其计算代价与输出个数（或输出维度）成正比，因为每个输出需要一次反向传播。前向模式（forward mode）每次传播对应一个输入方向，代价与输入个数成正比。因此空格应填“输出个数”或“输出维度”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "输出个数",
+            "输出维度"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "bcec15db7747c19689534af2876ada7b0e0eeec7d740aa2b5330679bb75a4184",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n04-q3",
+          "derivation": "（1）前向模式一次前向传播可同时计算所有输出对某一个输入方向的导数，适合输入少、输出多（或需要雅可比-向量积）的场景；反向模式一次反向传播可同时计算所有输入对某一个输出方向的梯度，适合输入多、输出少（尤其是标量损失对大量参数求梯度）的场景。（2）动态图在运行时构建计算图，便于逐行调试、打印中间值和动态控制流，典型优势是调试直观；静态图在运行前先构建并优化计算图，便于图级优化、跨设备部署和高效执行，典型优势是部署优化与性能。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "前向模式：对每个输入方向做一次前向传播，得到该方向上的所有输出导数，代价与输入个数成正比，适合输入少、输出多。反向模式：先前向保存中间量，再对每个输出方向做一次反向传播，得到该输出对所有输入的梯度，代价与输出个数成正比，适合输入多、输出少（如标量损失对大量参数求梯度）。",
+              "answer": "前向模式适合输入少、输出多的场景；反向模式适合输入多、输出少的场景。"
+            },
+            "p2": {
+              "steps": "动态图边执行边构建，便于断点调试、打印中间张量和处理动态控制流，典型优势是调试便利；静态图先定义后执行，可在运行前做图优化、算子融合和跨平台部署，典型优势是部署优化与执行效率。",
+              "answer": "动态图优势在调试便利（如逐行调试、动态控制流）；静态图优势在部署优化（如图优化、算子融合、跨设备高效执行）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "9a58d01108d26365d53a3be092191bb09f2b7dd02d81436913e5660b93e7d660",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n03-q3",
+          "type": "short",
+          "derivation": "（1）计算图在前向时建立：对 y=w*x、L=y^2，前向计算 y 和 L 时，框架记录每个张量由哪些输入、通过什么运算得到，并保存反向所需的中间值（如 y、w、x 等），从而形成有向无环计算图。backward 之前必须先做前向，因为反向传播按链式法则从 L 出发，需要用到前向保存的中间值以及图中节点间的依赖关系；没有前向计算就没有可遍历的计算图和中间结果。\n（2）zero_grad 的作用：在反向传播前把参数梯度清零，避免梯度在多次 backward 之间累加。以 L=w^2、w=1 为例，单次反向 dL/dw=2w=2。若连续两次调用 backward 且不清零，第一次后 w.grad=2，第二次反向又累加 2，得到 w.grad=4，是单次的 2 倍。",
+          "optionChecks": [],
+          "finalAnswer": "（1）前向计算时框架记录运算依赖并保存反向所需中间值，形成计算图；backward 依赖该计算图和前向中间值，所以必须先做前向。（2）zero_grad 用于清零参数梯度、防止梯度累加；L=w^2、w=1 时单次梯度为 2，连续两次不清零后 w.grad=4，是单次的 2 倍。",
+          "parts": {
+            "p1": {
+              "steps": "前向执行 y=w*x 和 L=y^2 时，框架记录每个张量的来源运算及依赖关系，并保存反向传播需要的中间值，形成计算图。反向传播从标量 L 出发，按链式法则沿图反向计算，需要这些中间值和依赖关系；若未做前向，则没有计算图和中间结果，无法正确反传。",
+              "answer": "计算图在前向时建立指前向计算过程中记录运算依赖并保存反向所需中间值；backward 依赖计算图和前向中间值，因此必须先做前向。"
+            },
+            "p2": {
+              "steps": "zero_grad 将参数已有梯度清零，防止多次 backward 累加。取 L=w^2、w=1：单次反向 dL/dw=2w=2。第一次 backward 后 w.grad=2；不清零再 backward，第二次继续累加 2，w.grad=4。4/2=2，故为单次的 2 倍。",
+              "answer": "zero_grad 用于清零梯度、避免累加；连续两次 backward 且不清零时，w.grad 是单次的 2 倍（w=1 时单次为 2，两次后为 4）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "a3ea5ab8021a002298618e47f4541edd393a03523d04b76bbca04a08e824cb34",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n04-q1",
+          "type": "single",
+          "derivation": "深度学习损失通常是标量，而参数数量巨大。反向模式自动微分从标量输出出发做一次反向传播，就能以与参数规模同阶的代价得到所有参数的梯度；前向模式若要对每个输入方向分别传播，参数量大时代价过高。\nA：正确，说明损失为标量、参数量巨大时反向模式一次反传得到全部参数梯度。\nB：错误，前向模式可以计算函数导数，只是对多输入到少输出的情形效率低。\nC：错误，反向模式通常需要保存前向中间结果。\nD：错误，前向模式并不限于线性函数。",
+          "optionChecks": [
+            "A: 正确。损失是标量而参数量巨大，反向模式一次反传即可得到全部参数的梯度。",
+            "B: 错误。前向模式并非无法计算任何函数的导数。",
+            "C: 错误。反向模式通常需要保存前向中间结果。",
+            "D: 错误。前向模式不只能处理线性函数。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "45708ef0eb11e7147d5d11fe6e2d38c4205a036ae0b6c5b5b3d7bf2ebef30c06",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n05-q1",
+          "derivation": "loss=(w*2).sum()=2w1+2w2，对 w 的梯度为 (∂loss/∂w1, ∂loss/∂w2)=(2,2)。backward 后 w.grad 为张量 [2.0, 2.0]。",
+          "optionChecks": [
+            "A: [1.0, 2.0] 错误，未乘系数 2",
+            "B: [2.0, 2.0] 正确，符合逐元素梯度",
+            "C: [2.0, 4.0] 错误，第二分量多乘了 2",
+            "D: 1.0 错误，梯度应为与 w 同形状的张量"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "ae1d9a28ec79658dcbe9c2ee2f6d1500d98c3f75b8be18e446f09bbe9311a86f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n05-q2",
+          "derivation": "PyTorch 提供 torch.no_grad() 上下文管理器，在该上下文中执行的计算不会构建计算图、不记录梯度，常用于推理或参数更新。",
+          "optionChecks": [],
+          "finalAnswer": "no_grad",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c02-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "3d5ce73dc8fd0329393dfc7bde48b49c47df77f5f3d264356c9aac8c48fd89c4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c02-n05-q3",
+          "derivation": "（1）PyTorch 的 autograd 通过记录张量上的运算构建计算图，调用 backward() 后叶子张量的梯度累加到 .grad。对 f(x)=x^2，df/dx=2x，在 x=3.0 处为 6.0。最小代码：import torch; x=torch.tensor(3.0, requires_grad=True); y=x**2; y.backward(); print(x.grad)。x 是 0 维标量张量，因此 x.grad 为 tensor(6.)，形状为 torch.Size([])（即 0 维标量）。注意若重复 backward 需先 x.grad.zero_()，否则梯度会累加。\n（2）detach() 是张量方法，返回一个与原张量共享底层数据但脱离计算图的新张量（requires_grad=False），原张量仍在图中；它作用于单个张量，可在前向过程中随时使用。with torch.no_grad(): 是上下文管理器，在其作用域内执行的所有运算都不构建计算图、不记录梯度，作用范围是代码块。二者都不改变原张量本身的 requires_grad 属性（detach 返回新张量；no_grad 只影响块内新建运算结果）。适用场景：detach() 常用于从计算图中取出某中间结果作为目标/标签、停止某条分支的梯度回传，或在强化学习/对抗训练中固定目标网络输出；torch.no_grad() 常用于模型推理/评估、参数更新时避免记录梯度，以及不需要梯度的数据预处理或指标计算。",
+          "optionChecks": [],
+          "finalAnswer": "（1）x=torch.tensor(3.0, requires_grad=True); y=x**2; y.backward(); x.grad 为 tensor(6.)，形状 torch.Size([])（0 维标量）。（2）detach() 返回与原张量共享数据但脱离计算图的新张量，作用于单个张量；torch.no_grad() 是上下文管理器，使作用域内所有运算不记录梯度。适用场景：detach() 用于截断某分支梯度/取目标值；no_grad() 用于推理评估或参数更新等无需构建计算图的代码块。",
+          "parts": {
+            "p1": {
+              "steps": "定义 requires_grad=True 的标量 x=3.0；计算 y=x**2；调用 y.backward() 由链式法则得 dy/dx=2x=6；读取 x.grad。最小代码：import torch\\nx=torch.tensor(3.0, requires_grad=True)\\ny=x**2\\ny.backward()\\nprint(x.grad)  # tensor(6.)",
+              "answer": "x.grad = tensor(6.)，形状为 torch.Size([])（0 维标量张量）"
+            },
+            "p2": {
+              "steps": "detach()：张量方法，返回共享存储但 requires_grad=False 的新张量，原计算图不受影响，只切断该新张量参与后续图构建；no_grad()：上下文管理器，块内所有运算均不追踪梯度。区别在于作用对象（单张量 vs 代码块）和是否返回新张量。场景：detach 用于固定目标网络输出/截断分支梯度；no_grad 用于模型推理、评估和手动参数更新。",
+              "answer": "detach() 返回脱离计算图的新张量（共享数据），用于截断单条梯度路径或取目标值；with torch.no_grad(): 使整个代码块不构建计算图，用于推理/评估及参数更新等无需梯度的场景。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c02-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

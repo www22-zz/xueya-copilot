@@ -1,0 +1,1198 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:23:15+0800",
+  "total": 15,
+  "approved": 10,
+  "rejected": 5,
+  "questions": [
+    {
+      "id": "os-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "a6ac77b3924d488fa9e85bf1d258f749285517327e4e7207cfdae04e79aa4c9e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n01-q1",
+          "derivation": "虚拟内存将程序的逻辑地址空间与物理内存解耦，允许程序地址空间大于物理内存，并通过请求调页/置换机制按需装入页面。其有效性依赖于程序执行时对指令和数据的访问并非均匀随机，而是集中在较小的工作集上，即局部性原理（时间局部性和空间局部性）。因此，缺页率可以保持在可接受水平，少量物理内存即可支撑较大的程序。逐项判断：A 仅说明磁盘容量较大，是实现虚拟存储的必要资源条件之一，但不是有效工作的根本依据；B 正确，局部性原理保证按需调页时访问集中、缺页不频繁；C CPU 速度与虚拟内存有效性无直接因果关系；D 页表不一定全部装入内存，现代系统可采用多级页表、倒排页表等，且该说法不是根本依据。",
+          "optionChecks": [
+            "A: 错误，磁盘容量大只是提供后备存储的条件，不能保证虚拟内存有效工作",
+            "B: 正确，局部性原理使程序访问集中于较小工作集，缺页率可控",
+            "C: 错误，CPU 速度不是虚拟内存有效工作的根本依据",
+            "D: 错误，页表不一定全部装入内存，且不是根本依据"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "0a09d76f3c2b4d157066f8db5cbf18fa122111b796ae5a6cf18f5fe93eeaa9fa",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c07-n01-q2",
+          "derivation": "题目描述“程序在一段时间内只访问地址空间的一小部分”，这是程序执行时访问局部性的典型表述。局部性原理包括时间局部性和空间局部性，按需调页时由于访问集中，缺页次数相对较少，因此性能下降不显著。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "识别题干关键描述：一段时间内只访问地址空间的一小部分；对应局部性原理（局部性）。",
+              "answer": "局部性"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "2454535c79491487e6c2d2ea67cc2978049ca7e6a235e01750d9bac34914eafa",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n01-q3",
+          "derivation": "（1）局部性原理分为时间局部性和空间局部性。时间局部性指刚被访问过的数据/指令很可能在不久后再次被访问；空间局部性指与刚被访问地址相邻的地址很可能随后被访问。例子：时间局部性——程序中的循环变量 i 在每次循环中反复读写；空间局部性——按顺序遍历数组 a[0],a[1],a[2],...，相邻元素地址连续。（2）虚拟内存机制：进程拥有远大于物理内存的虚拟地址空间，但并非所有页都同时装入物理内存；页表记录虚拟页到物理页框的映射及存在位，未装入的页驻留在磁盘（交换区/文件）中。访问未装入页时触发缺页异常，OS按需调入所需页（必要时置换出某页），从而让程序感觉拥有大容量内存。容量限制：虚拟地址空间大小受地址位数（如32位进程通常4GB）限制；实际可用虚拟内存还受磁盘交换空间大小、物理内存大小、OS实现及地址空间布局等限制。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 时间局部性：刚访问过的指令/数据近期可能再次访问。例：循环体中反复访问变量 i 或循环代码。2. 空间局部性：与刚访问地址相邻的地址近期可能被访问。例：顺序遍历数组 a[0],a[1],a[2],...，元素地址连续。",
+              "answer": "时间局部性：循环中反复访问变量 i；空间局部性：顺序遍历数组 a[0],a[1],a[2],...（相邻地址连续访问）。"
+            },
+            "p2": {
+              "steps": "1. 进程虚拟地址空间远大于物理内存，页表建立虚拟页到物理页框映射，存在位标识是否在内存。2. 未装入页存放在磁盘交换区/文件中，访问时触发缺页异常，OS按需调入所需页并可能置换出旧页，实现按需分页。3. 容量限制：虚拟地址空间受地址位数限制（如32位约4GB）；实际可用虚拟内存还受磁盘交换空间、物理内存、OS实现限制。",
+              "answer": "通过按需分页（页表映射+磁盘交换区+缺页调入）让程序使用大于物理内存的地址空间；虚拟内存容量受虚拟地址位数（地址空间大小）限制，实际可用还受磁盘交换空间、物理内存及OS实现限制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "8788bdc5cf79aadfbd756cfa62bbed3c5e3be35786fb1d5d37cef33adcbc128e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n02-q1",
+          "derivation": "缺页异常是CPU在执行指令过程中因访问的页不在内存（存在位=0）而产生的同步异常，属于故障（fault）类异常。故障类异常的特点是：异常发生在指令执行过程中，处理完成后重新执行引起异常的指令（因为该指令尚未完成）。缺页处理程序将所需页调入内存、更新页表后，返回到引起缺页的指令重新执行，此时页已在内存，指令可正常完成。外部中断是异步的、与当前指令无关；陷阱是主动陷入（如系统调用），返回到下一条指令；中止类异常是严重错误，不可恢复，终止进程。",
+          "optionChecks": [
+            "A: 外部中断；执行下一条指令 —— 错误。缺页是同步异常，不是外部中断；且应重新执行引起缺页的指令，不是执行下一条。",
+            "B: 故障类异常；重新执行引起缺页的指令 —— 正确。缺页属于fault，处理后重新执行该指令。",
+            "C: 陷阱类异常；从系统调用返回 —— 错误。缺页不是主动陷入的trap，也不是系统调用。",
+            "D: 中止类异常；终止该进程 —— 错误。缺页是可恢复的，不是abort。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "73c017b4af6506251be9fede5724c1aee1abd397b28bb2f33256c0ec65eaf495",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n03-q1",
+          "derivation": "Belady 异常指：在固定页面访问序列下，增加物理页框数反而使缺页次数增加。它不是所有置换算法都会出现的性质，而与算法是否满足“栈性质（stack property）”有关。若算法满足栈性质，则 n 个页框下的驻留页面集合是 n+1 个页框下驻留页面集合的子集，因此缺页次数随页框数增加单调不增，不可能出现 Belady 异常。OPT 与 LRU 都满足栈性质，故不会出现 Belady 异常。FIFO 不满足栈性质，存在经典反例：访问序列 1,2,3,4,1,2,5,1,2,3,4,5。3 个页框时 FIFO 缺页 9 次，4 个页框时 FIFO 缺页 10 次，页框增加而缺页增加，故 FIFO 可能出现 Belady 异常。",
+          "optionChecks": [
+            "A: OPT 满足栈性质，缺页次数随页框数增加单调不增，不会出现 Belady 异常，错误。",
+            "B: LRU 满足栈性质，不会出现 Belady 异常，错误。",
+            "C: FIFO 不满足栈性质，存在页框数增加而缺页次数增加的反例，正确。",
+            "D: OPT 与 LRU 不会出现 Belady 异常，因此“都可能出现”错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "b344cebd8ca2ff9233c69ad292fdc1d0cba11e594281496159c79ab7826328c6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "41c95bb1ddbf49baad13d412db0f1c7af4fc0ec49712934bc40a0825bbc2c5ca",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "该字段在不同教材中也称“有效位”“在/不在位”或“驻留位”，但“存在位”是最常见标准答案。",
+        "result": {
+          "id": "os-c07-n02-q2",
+          "derivation": "请求分页系统中，页表项需要记录逻辑页当前是否已经装入物理内存。该状态位通常称为“存在位”（present bit），也称“有效位”（valid bit）或“在/不在位”。题目要求填写“____位”，标准术语为“存在”位。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "该字段在不同教材中也称“有效位”“在/不在位”或“驻留位”，但“存在位”是最常见标准答案。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:该字段在不同教材中也称“有效位”“在/不在位”或“驻留位”，但“存在位”是最常见标准答案。"
+      ]
+    },
+    {
+      "id": "os-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "f1a36745a2cf83214239817350d9a9d5e5363eddc67af79cc0db8659f846e4f8",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n02-q3",
+          "derivation": "缺页异常发生时，CPU 产生缺页中断，操作系统接管处理。处理流程需区分内存是否有空闲物理块；修改位用于判断被淘汰页是否需要写回外存。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. CPU 访问某页，查页表发现该页不在内存（存在位为 0），触发缺页异常，保存断点和现场。\n2. 操作系统检查该访问是否合法（地址越界、权限是否匹配）；若非法则终止进程，否则继续。\n3. 在外存（对换区/文件）中定位所需页面。\n4. 检查内存中是否有空闲物理块：\n   - 若有空闲块：直接把所需页面从外存读入该空闲块。\n   - 若无空闲块：按页面置换算法（如 FIFO、LRU、Clock 等）选择一个牺牲页；若牺牲页的修改位为 1，先将其写回外存（或文件），再把所需页面读入该物理块；若修改位为 0，可直接覆盖，无需写回。\n5. 更新页表：为新调入页建立页框号与存在位=1 等映射信息；若发生置换，将被换出页的存在位置 0，并保留其外存地址。\n6. 更新相关数据结构（如空闲块表、TLB，必要时刷新 TLB 项）。\n7. 恢复现场，重新执行引发缺页的那条指令。",
+              "answer": "缺页处理按时间顺序为：保存现场→合法性检查→定位外存页面→检查内存是否已满；未满则直接调入空闲块，已满则按置换算法选牺牲页，必要时写回脏页后调入所需页→更新页表及相关结构→恢复现场并重新执行指令。"
+            },
+            "p2": {
+              "steps": "修改位（脏位）记录该页自调入内存后是否被写过。缺页处理中若需淘汰某页：修改位为 1 表示页内容与外存副本不一致，必须先写回外存再覆盖；修改位为 0 表示内容未变，可直接覆盖，省去写盘。\n若取消修改位：系统无法判断被淘汰页是否被修改过，只能对所有被淘汰页都写回外存（增加不必要的磁盘 I/O，降低性能），或者不写回而直接覆盖（会导致已修改数据丢失，破坏数据一致性）。",
+              "answer": "修改位用于判断被淘汰页是否需要写回外存，避免不必要的写盘；取消修改位会导致要么所有换出页都必须写回（I/O 开销增大、性能下降），要么可能丢失已修改数据（数据不一致）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "3e9d88bde7a86444e4bfaed06419060b31460790e21c2230c53bf041e636f358",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "3f5d66ccb3e4998bf5417bf870fadc8b445856b94f9bd49981a2645257aa5a1d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n04-q1",
+          "derivation": "抖动（thrashing）指进程实际使用的页面数超过分配给它的物理页框数，导致频繁缺页。系统不断在内存与外存之间换页，磁盘 I/O 队列很长，CPU 大部分时间等待页面调入，因此缺页率极高而 CPU 利用率反而下降。逐项判断：A 与抖动时磁盘繁忙、CPU 利用率下降的特征相反；B 准确描述抖动的典型表现；C 混淆概念，抖动不是内存泄漏，也不意味着置换算法失效；D 抖动时进程多处于阻塞态等待页面 I/O，而非全部就绪排队。",
+          "optionChecks": [
+            "A: 错误，抖动时磁盘忙于换页，CPU 利用率下降",
+            "B: 正确，缺页率极高，系统大部分时间用于换页，CPU 利用率下降",
+            "C: 错误，抖动不是内存泄漏，也不等于置换算法失效",
+            "D: 错误，进程多因等待页面 I/O 而阻塞"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "531959c4beab4ba8178feb29e92212c0ecf95549b1666215c62b031f70c7bada",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  5,
+                  4
+                ],
+                [
+                  3,
+                  5,
+                  2
+                ]
+              ],
+              "finalState": [
+                3,
+                5,
+                2
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5,
+                    4
+                  ],
+                  [
+                    3,
+                    5,
+                    2
+                  ]
+                ],
+                "finalState": [
+                  3,
+                  5,
+                  2
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "124923d09532aa9d1d4a8226887aa43f224a126a6b3a75b8df3ec869f798603b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c07-n05-q2",
+          "derivation": "已知访存时间 T_m = 100 ns，缺页处理时间 T_f = 10 ms = 10 × 10^6 ns = 10,000,000 ns，缺页率 p = 0.001。按题给公式：EAT = (1-p) × T_m + p × T_f = (1-0.001) × 100 + 0.001 × 10,000,000 = 0.999 × 100 + 10,000 = 99.9 + 10,000 = 10,099.9 ns。保留 1 位小数为 10099.9 ns。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1) 单位换算：10 ms = 10,000,000 ns。\\n2) 代入公式：EAT = 0.999 × 100 + 0.001 × 10,000,000。\\n3) 计算：99.9 + 10,000 = 10,099.9 ns。",
+              "answer": "10099.9"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "3e1016bfdce4dc45282e5ea11634bbe393cab79c22675345224a5d5359637819",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c07-n04-q2",
+          "derivation": "工作集模型定义：在时刻 t，给定窗口大小 Δ，进程在最近 Δ 次访存（或最近 Δ 个时间单位）中访问过的页面集合 W(t,Δ) 称为该进程的工作集。工作集用于估计进程当前局部性所需的驻留页面数，是工作集置换策略的基础。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 回忆工作集模型定义：W(t,Δ) = {p | 页面 p 在时刻 t 前最近 Δ 次访存中被访问过}。2. 该集合刻画进程当前的局部性范围，称为工作集。3. 填空应填“工作集”。",
+              "answer": "工作集"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "2f6b6afd56172827f12712ef00ec7e3d906626c73c1b61d2ce4dd5d280ea4513",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "（2）措施不唯一，工作集置换、缺页率反馈控制、限制并发进程数、局部置换等任选两种并说明原理均可。",
+        "result": {
+          "id": "os-c07-n04-q3",
+          "derivation": "（1）可变分配+全局置换：系统不为每个进程固定分配帧数，而是根据进程需要动态调整；缺页时可从系统空闲帧中取帧，也可从其他进程占用的帧中选取牺牲页（全局置换），因此进程的驻留集大小可变。负面影响：某进程缺页频繁时会抢占其他进程的帧，使其他进程驻留集缩小、缺页率上升，严重时引发连锁缺页和抖动，影响系统整体吞吐量与响应时间。（2）控制抖动的常用措施：①工作集模型/工作集置换：按进程当前工作集大小分配帧，保证进程所需页面基本驻留，避免频繁缺页；②缺页率反馈控制（PFF）：设定缺页率上下限，缺页率过高则增加分配帧，过低则减少分配帧，使缺页率维持在合理区间；③限制并发进程数（挂起/交换部分进程）：减少竞争内存的进程数，使每个进程获得足够帧；④局部置换策略：限制进程只能置换自己的帧，防止抢占他人帧。任选两种并说明原理即可。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 可变分配：进程的物理帧数不固定，随需要动态增减。2. 全局置换：缺页时可从系统中任一进程的驻留帧中选牺牲页，也可使用空闲帧。3. 因此进程驻留集大小可变，系统内存利用率高。4. 负面影响：缺页频繁的进程会抢占其他进程的帧，导致其他进程驻留集缩小、缺页率上升，可能引发连锁缺页和抖动，降低系统吞吐量和响应性。",
+              "answer": "可变分配+全局置换：进程帧数不固定，缺页时可从空闲帧或其他进程的帧中取帧，驻留集大小动态变化；负面影响是缺页频繁的进程会抢占其他进程的帧，使其驻留集缩小、缺页率上升，严重时引发连锁缺页和抖动。"
+            },
+            "p2": {
+              "steps": "1. 工作集模型/工作集置换：按进程当前工作集大小分配帧，保证其局部性所需页面驻留，减少缺页。2. 缺页率反馈控制（PFF）：设定缺页率上下限，缺页率过高则增加分配帧，过低则减少分配帧，使缺页率维持在合理区间。3. 也可答：限制并发进程数（挂起部分进程）以减少内存竞争；或采用局部置换防止抢占他人帧。",
+              "answer": "①工作集置换：按工作集大小分配帧，保证局部性所需页面驻留；②缺页率反馈控制：根据缺页率高低动态增减分配帧，使缺页率维持合理区间。（也可答限制并发进程数、局部置换等）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "（2）措施不唯一，工作集置换、缺页率反馈控制、限制并发进程数、局部置换等任选两种并说明原理均可。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:（2）措施不唯一，工作集置换、缺页率反馈控制、限制并发进程数、局部置换等任选两种并说明原理均可。"
+      ]
+    },
+    {
+      "id": "os-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "495f166c14dd14f2708add5d42f9863f70861b58e0fe5656d581ae805ad4562e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n05-q3",
+          "derivation": "设普通访存时间为 M，缺页处理时间为 F，缺页率为 p，则 EAT=(1-p)M+pF=M+p(F-M)。通常 F>M，因此 EAT 随 p 增大而增大，随 p 减小而趋近 M。逐项：A 错，p 越小 EAT 越接近普通访存时间 M，而非 F；B 对，固定 p 时 ∂EAT/∂F=p>0（p>0），F 越大 EAT 越大；C 错，EAT 明显依赖 p；D 错，p=1 时 EAT=F，而非 M。",
+          "optionChecks": [
+            "A: 错误。p→0 时 EAT→M（普通访存时间），不是缺页处理时间。",
+            "B: 正确。EAT=(1-p)M+pF，固定 p>0 时 F 越大 EAT 越大。",
+            "C: 错误。EAT=M+p(F-M)，与 p 有关。",
+            "D: 错误。p=1 时 EAT=F（缺页处理时间），不是普通访存时间。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

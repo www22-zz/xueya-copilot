@@ -1,0 +1,519 @@
+{
+  "base": "http://127.0.0.1:4183",
+  "account": "courseui",
+  "viewports": [
+    "1440x900",
+    "1664x915",
+    "1280x800"
+  ],
+  "theme": "dark（另含浅色主题截图）",
+  "generatedAt": "2026-12-13T16:57:40",
+  "paidApiCalls": 0,
+  "checks": [
+    {
+      "check": "书架渲染 4 门已发布课程",
+      "ok": true,
+      "detail": "count=4"
+    },
+    {
+      "check": "书架书籍封面纵向高宽比 1.4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架显示真实章节/知识点数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架进度来自真实作答",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架搜索过滤到 1 门课程",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "check": "书架搜索清空恢复全部课程",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架分类筛选可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架分类恢复全部",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "课程主页含书封+标题+简介",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "课程主页四个内页 tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "概览含真实进度与待巩固",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "概览章节为纵向清单（10 行）",
+      "ok": true,
+      "detail": "count=10"
+    },
+    {
+      "check": "章节内含知识点链接",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "章节可展开知识点清单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "知识点详情弹窗宽度 760–920px",
+      "ok": true,
+      "detail": "width=880"
+    },
+    {
+      "check": "关闭弹窗后回课程主页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨初始只有根节点+一级章节",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨根节点存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨画布占满内容宽度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "点击章节逐层展开子节点",
+      "ok": true,
+      "detail": "leaves=6"
+    },
+    {
+      "check": "展开后章节 aria-expanded=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "切换另一章保持逐层展开（一次一分支）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨放大按钮改变 viewBox",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨适应画布可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨滚轮缩放",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "掌握状态可单独关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "掌握状态可恢复显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "考纲范围明确空态（未接入不伪造）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "星轨搜索返回匹配结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "搜索回车打开知识点详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "深入学习渲染公式与代码",
+      "ok": true,
+      "detail": "树的递归定义给出了两个等价视角：自顶向下看是根加若干子树，自底向上看是若干子树挂到一个根上。基于此可以建立一套计数工具。\n\n核心公式：设树有 n 个结点、e 条"
+    },
+    {
+      "check": "参考资料读取真实 sources",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "check": "详情练习实战列出真实配题",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "check": "Esc 关闭详情弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "关闭后焦点回到原图谱节点",
+      "ok": true,
+      "detail": "focus=ds-c05-n1"
+    },
+    {
+      "check": "键盘 Enter 打开知识点详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "键盘 Esc 关闭并保持画布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "图谱深链自动定位并打开详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "练习左章节树列出 10 章",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "练习中栏列出 122 道已发布题",
+      "ok": true,
+      "detail": "rows=122"
+    },
+    {
+      "check": "三栏布局存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "左章节树 200–230px",
+      "ok": true,
+      "detail": {
+        "tree": 210,
+        "aux": 240,
+        "main": 634
+      }
+    },
+    {
+      "check": "中央正文 ≥600px",
+      "ok": true,
+      "detail": {
+        "tree": 210,
+        "aux": 240,
+        "main": 634
+      }
+    },
+    {
+      "check": "右辅助栏 220–260px",
+      "ok": true,
+      "detail": {
+        "tree": 210,
+        "aux": 240,
+        "main": 634
+      }
+    },
+    {
+      "check": "题目作答前不显示答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "题干与四个选项清晰显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "提交后才显示答案与解析",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "提交后标注对错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "题号/题型/难度元信息可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "多选题显示复选框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "多选题提交后显示判定与解析",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "长题干完整渲染且行数>5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "辅助栏可收起",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "左章节树可折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "章节树可重新展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "无配题知识点显示真实空态",
+      "ok": true,
+      "detail": "该范围内暂无已发布题目\n\n换一个章节或知识点；题目必须通过发布门禁后才会出现。"
+    },
+    {
+      "check": "课程资料列出真实来源",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "check": "课程资料含编程实践区块",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "不存在的课程显示错误态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架读取失败显示错误态与重试",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "错误态重试恢复书架",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "书架继续学习条记录真实上次位置",
+      "ok": true,
+      "detail": "auto_stories\n上次学习\n数据结构 · 绪论与算法复杂度 / 逻辑结构与存储结构\n真实进度：已作答 3 / 122 题（2%）\n继续学习 →"
+    },
+    {
+      "check": "1664 星轨展开知识点",
+      "ok": true,
+      "detail": "leaves=6"
+    },
+    {
+      "check": "1280 星轨初始只有根+一级章",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1280 下详情弹窗自适应不溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1280 默认折叠辅助栏",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "1280 辅助栏以抽屉展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "抽屉内含收起按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "抽屉收起按钮可关闭辅助栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "浅色主题下书架可读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "旧路由可用：旧资料学习页",
+      "ok": true,
+      "detail": "#space/materials"
+    },
+    {
+      "check": "旧路由可用：旧算法练习页",
+      "ok": true,
+      "detail": "#space/practice/hot100"
+    },
+    {
+      "check": "旧路由可用：个人资料库",
+      "ok": true,
+      "detail": "#space/knowledge"
+    },
+    {
+      "check": "旧路由可用：旧考试工作区",
+      "ok": true,
+      "detail": "#space/exams"
+    },
+    {
+      "check": "旧路由可用：旧学情路由",
+      "ok": true,
+      "detail": "#space/learn/course-data-structures/progress"
+    },
+    {
+      "check": "旧学情路由合并到概览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "侧栏导航保持完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "小涯助手仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "页面标题为课程学习",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "无 pageerror",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "无 console error（排除错误态测试的预期网络失败）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "无外网请求",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "所有截图无横向溢出",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "checkSummary": {
+    "total": 83,
+    "passed": 83,
+    "failed": 0
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedNetworkConsoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": "http://127.0.0.1:4183/api/learning/space/catalog/courses/course-does-not-exist/graph",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": "http://127.0.0.1:4183/api/learning/space/catalog/courses/course-does-not-exist/progress",
+      "expected": true
+    },
+    {
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "location": "http://127.0.0.1:4183/api/learning/space/catalog/courses",
+      "expected": true
+    }
+  ],
+  "externalRequests": [],
+  "overflow": [],
+  "screenshots": [
+    "书架-1440x900.png",
+    "书架-搜索课程-1440x900.png",
+    "课程主页-概览-1440x900.png",
+    "课程主页-概览-1440-full.png",
+    "课程主页-知识点弹窗-1440x900.png",
+    "星轨-初始-1440x900.png",
+    "星轨-一级展开-1440x900.png",
+    "星轨-二级展开-切换分支-1440x900.png",
+    "星轨-考纲范围空态-1440x900.png",
+    "星轨-搜索定位-1440x900.png",
+    "星轨-详情弹窗-快速理解-1440x900.png",
+    "星轨-详情弹窗-深入学习-1440x900.png",
+    "星轨-详情弹窗-参考资料-1440x900.png",
+    "星轨-详情弹窗-练习实战-1440x900.png",
+    "星轨-深链定位详情-1440x900.png",
+    "练习-作答前-1440x900.png",
+    "练习-题目作答前-1440x900.png",
+    "练习-提交后-解析-1440x900.png",
+    "练习-多选-作答前-1440x900.png",
+    "练习-多选-提交后-1440x900.png",
+    "练习-长题干-1440x900.png",
+    "练习-辅助栏收起-1440x900.png",
+    "练习-章节树折叠-1440x900.png",
+    "空态-知识点暂无配题-1440x900.png",
+    "课程资料-1440x900.png",
+    "错误态-课程不存在-1440x900.png",
+    "错误态-书架读取失败-1440x900.png",
+    "书架-继续学习条-1440x900.png",
+    "书架-1664x915.png",
+    "课程主页-概览-1664x915.png",
+    "星轨-一级展开-1664x915.png",
+    "星轨-详情弹窗-1664x915.png",
+    "练习-1664x915.png",
+    "书架-1280x800.png",
+    "课程主页-概览-1280x800.png",
+    "星轨-初始-1280x800.png",
+    "星轨-详情弹窗-1280x800.png",
+    "练习-1280x800.png",
+    "练习-辅助栏抽屉-1280x800.png",
+    "书架-浅色主题-1440x900.png",
+    "星轨-浅色主题-1440x900.png"
+  ],
+  "knownLimitations": [
+    "catalog 节点收藏/考频/考纲范围接口未接通：只展示明确空态与“收藏未接通”，没有伪造数据。",
+    "课程题目 difficulty/topic 字段在 delivery DB 中为空：界面如实显示“难度未标注”。",
+    "当前 4 门课程的知识图谱只有根→章→知识点两层；逐层展开逻辑支持更深层级，但本数据集没有第 3 层可截图。",
+    "课程题仅单选/多选已有已发布数据；填空/简答/代码的渲染与提交路径已实现，但本数据集无此类已发布课程题，无法用真实数据截图。",
+    "AI 提示需调用外部付费模型，本轮验收未触发；点击时明确提示未启用，不生成伪造提示。",
+    "书架网络错误态用 Playwright 拦截请求模拟，仅用于验证错误 UI；错误态测试会产生预期的浏览器网络 404/ERR_FAILED console 记录，已与真实 JS 错误分开统计。",
+    "脚本化导航后小涯悬浮助手（app 壳层组件，不属课程域）可能被 headless 视口变化停到左上角；截图前仅在它处于左上角时恢复其默认右下锚点，未触碰产品数据或产品文件。"
+  ]
+}

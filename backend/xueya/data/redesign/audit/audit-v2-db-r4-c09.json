@@ -1,0 +1,766 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:58:48+0800",
+  "total": 15,
+  "approved": 15,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "db-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "2813140ea2913679b0cbcb54cc41b453d45a513f7c39b64b6e33dcc3c52be570",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n01-q1",
+          "derivation": "分析型查询通常只访问表中少数列并对这些列做聚合。列式存储把同一列的值连续存放，因此只需读取相关列的数据块，避免读取整行，I/O 更少；而行式存储按整行连续存放，适合按主键/索引读取整行以及单行更新。逐项看：A 正确描述了列存适合列裁剪的聚合分析、行存适合整行点查与单行更新；B 错误，列存同一行各列通常不连续，单行更新需维护多列位置，不如行存自然；C 错误，只扫描一列做聚合时列存通常优于行存，且“行式压缩率一定更高”不成立；D 错误，列存同样支持范围查询与聚合，只是访问方式不同。",
+          "optionChecks": [
+            "A: 正确。列存按列连续存放，分析型查询只扫描少数列时只需读这些列，I/O 少；行存按行连续存放，整行点查和单行更新更合适。",
+            "B: 错误。列存同一行的各列通常分散存放，并不物理连续，频繁单行更新不是其优势。",
+            "C: 错误。只扫描一列聚合时列存通常 I/O 更少；行式压缩率不一定更高。",
+            "D: 错误。列存可支持范围查询和聚合，并非只能等值查询。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "266061749d9307a8cc2bf9025b6c312b8ddc93956ffaa14860767ae32d220af6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n01-q2",
+          "derivation": "LSM 树把写入先放入内存有序结构（如 memtable），写满后顺序刷盘形成不可变 SSTable；后台通过合并多个 SSTable、清理过期版本以控制读放大和空间放大的操作称为 compaction（压缩/合并）。因此空格应填“compaction”或“合并/压缩”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "compaction",
+            "合并",
+            "压缩合并"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "2e33955edc0ea00e9fce1d1570125398bc178c10ecbddb7bfab2c3d6d2dc57a7",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n01-q3",
+          "derivation": "逐项分析：A：缓冲池将磁盘页缓存于内存，减少随机I/O；脏页需择机刷盘，并依赖WAL（先写日志）保证崩溃恢复，正确。B：朴素LRU在顺序扫描大表时会把大量一次性页装入并淘汰热点页，造成缓存污染；LRU-K、2Q/分段LRU可缓解，正确。C：LSM树将随机写转为顺序写（内存表+有序SSTable），写吞吐高，但读需查多层并可能合并，存在读放大，正确。D：B+树原地更新通常写放大不一定低于LSM；LSM通过顺序写和合并也有写放大，且B+树页分裂/合并、WAL、双写等会产生额外写，故“一定低于”“不会产生任何额外写”错误。",
+          "optionChecks": [
+            "A: 正确，缓冲池减少随机I/O，脏页刷盘配合WAL保证可恢复",
+            "B: 正确，LRU顺序扫描会污染缓存，LRU-K/2Q可缓解",
+            "C: 正确，LSM随机写转顺序写，但读放大",
+            "D: 错误，B+树写放大不一定低于LSM，且并非无额外写"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "7c001118f72946334493e7df8f2ef3c4a347d659d9320795dec6e30f69759b6d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n02-q1",
+          "type": "single",
+          "prompt": "关于水平分片与主从复制，下列说法正确的是：",
+          "options": [
+            "水平分片按分片键把同一张表的行分散到不同节点，可扩展存储与写入能力；主从复制把同一份数据的多个副本放到不同节点，主要用于读扩展与故障切换",
+            "水平分片与主从复制都要求每个节点保存完整的数据副本，否则无法查询",
+            "主从复制会按行把数据分散到不同节点，因此每个查询都需要跨节点聚合",
+            "水平分片的主要目的是降低单条记录的读取延迟，与容量扩展无关"
+          ],
+          "derivation": "A正确：水平分片按分片键将同一表的行分布到不同节点，扩展存储与写入；主从复制保存同一数据的多个副本，用于读扩展和故障切换。B错误：水平分片各节点只保存部分行，不要求完整副本。C错误：主从复制是整份数据的副本复制，不是按行分散，查询通常无需跨节点聚合。D错误：水平分片主要目的是容量与写入扩展，不是降低单条记录读取延迟。",
+          "optionChecks": [
+            "A: 正确，符合水平分片与主从复制的定义和目的",
+            "B: 错误，水平分片节点不保存完整数据",
+            "C: 错误，主从复制不按行分散数据",
+            "D: 错误，水平分片与容量扩展直接相关"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "bf9946a2961a0e88e2c940696763f704547a49a0b555dbb314b50bcca214bc5e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n03-q1",
+          "derivation": "CAP 理论指出：在分布式系统中，当网络分区（P）发生时，系统无法同时保证一致性（C）与可用性（A），必须在二者之间取舍。NoSQL 常见数据模型包括键值、文档、列族、图四类，分别适合缓存/会话、半结构化文档、海量列式存储、关系网络等不同访问模式，故 A 正确。B 将 CAP 中的 C 误解为数据库完整性约束，实际指分布式副本间的一致性（线性一致性/原子一致性），错误。C 中最终一致性允许短暂返回旧数据，与强一致不等价，错误。D 图数据库可表达带属性的边（属性图模型），并非只能存三元组，错误。",
+          "optionChecks": [
+            "A: 正确。CAP 在分区时需在 C 与 A 间取舍；键值、文档、列族、图确为常见四类 NoSQL 数据模型。",
+            "B: 错误。CAP 的 C 指副本间一致性，不是数据库完整性约束。",
+            "C: 错误。最终一致性允许短暂不一致，与强一致不等价。",
+            "D: 错误。图数据库可表达带属性的边，不限于三元组。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "36175d8c016fa89bc29c1bc6b3e12fdad236126c72b15c64496eb8e2b4063a55",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n03-q2",
+          "derivation": "题目描述：网络分区时选择保证可用性，可能返回旧数据；允许副本间短暂不一致，但在没有新写入时最终收敛到一致状态。这正是最终一致性（eventual consistency）的定义。",
+          "optionChecks": [],
+          "finalAnswer": "最终",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "b4eb7527c5bea3f1b1c0c83c7d5c7923c3f52fb3ed64bb14b47adb7d6fbe4ffa",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n02-q2",
+          "derivation": "两阶段提交协议第一阶段为准备阶段：协调者询问所有参与者是否可以提交。若所有参与者均回复“可以”（prepared/yes），协调者进入提交阶段，向所有参与者发送 commit（提交）消息；否则发送 abort（回滚）消息。因此空格应填“提交”或“commit”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "提交",
+            "commit"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "c92c742bb01e120d92cb779acc2ad9c80a706df39a83ce03627f01eca087bdd0",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n02-q3",
+          "derivation": "逐项判断：A：垂直分片按列拆分，可把访问相关性低的列分到不同节点；水平分片按行拆分，分片键选择影响跨分片查询，正确。B：同步复制要求主节点等待从节点确认复制完成后再向客户端返回提交成功，一致性强但提交延迟增加，正确。C：异步复制下主节点提交后不等待从节点确认，主节点故障切换时可能丢失尚未复制的事务，正确。D：2PC 在协调者故障时参与者可能处于阻塞状态，需要超时、日志与恢复机制（如协调者恢复、参与者询问/终止协议）才能推进，不能仅靠协议本身保证最终一致，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。垂直分片按列拆分，水平分片按行拆分且分片键影响跨分片查询。",
+            "B: 正确。同步复制等待从节点确认，一致性强但增加提交延迟。",
+            "C: 正确。异步复制在主节点故障切换时可能丢失未复制事务。",
+            "D: 错误。2PC 协调者故障时可能阻塞，需要恢复机制或超时处理。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "eed03929375118d0d326b74a32198ea342c891754ffcb5e52c828db2031b2fd5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n04-q2",
+          "derivation": "题干描述云数据库将计算节点与存储节点解耦，计算节点无状态、可独立扩缩容，数据持久化由共享存储或分布式存储层承担。这种把计算资源与存储资源分离、分别独立扩展的架构在数据库领域通常称为“存算分离”架构。因此空格应填“分离”。",
+          "optionChecks": [],
+          "finalAnswer": "分离",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "81be7621120ff2071dc92d8061df62278cf84973613d495537338944c6c01784",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n04-q3",
+          "derivation": "逐项判断：A 项，托管数据库由云服务商负责安装、备份、补丁等运维，用户按规格与用量付费，但 schema 设计、索引设计和查询优化仍属于用户责任，正确。B 项，存算分离使计算节点无状态、可按需扩缩容，存储层独立扩展，适合负载波动较大的场景，正确。C 项，数据仓库通常采用列式存储与批量加载，面向分析查询；OLTP 数据库面向高并发短事务，两者负载特征不同，正确。D 项，托管到云上并不意味着用户无需考虑备份与恢复策略，云服务商也不能保证任意时间点数据零丢失，错误。因此正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确。托管数据库转移的是安装、备份、补丁等运维工作，schema、索引与查询优化仍由用户负责。",
+            "B: 正确。存算分离支持计算无状态扩缩容与存储独立扩展，适合负载波动场景。",
+            "C: 正确。数据仓库偏列式存储、批量加载与分析查询；OLTP 偏高并发短事务，负载特征不同。",
+            "D: 错误。云托管不消除用户备份与恢复责任，也不能保证任意时间点零丢失。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "4ddc8e44a94c5458e0f33da6812c6d358bf63eb1896e9fa0ee0d21d5744fde16",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n03-q3",
+          "derivation": "逐项判断：A 描述键值存储与文档存储的典型数据组织及适用场景，符合 NoSQL 数据模型常识，正确。B 描述列族存储适合稀疏宽表、按列族/列聚合，图存储以顶点和边为基本元素并适合多跳关系查询，正确。C 按 CAP，网络分区发生时 CP 系统为保证一致性可能拒绝部分请求，AP 系统为保证可用性可能返回旧数据，正确。D 断言 NoSQL 一律不支持事务且任何场景都不应使用，过于绝对且错误；许多 NoSQL 系统支持单文档/单行事务或有限事务，且 NoSQL 在合适场景可用。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。键值存储按键定位值，适合会话缓存和简单点查；文档存储以类 JSON 文档为单位，适合结构灵活、按文档读取。",
+            "B: 正确。列族存储按列族组织，适合稀疏宽表与按列聚合；图存储以顶点和边为基本元素，适合多跳关系查询。",
+            "C: 正确。CAP 下 CP 在分区时可能拒绝部分请求以保一致性，AP 可能返回旧数据以保可用性。",
+            "D: 错误。NoSQL 并非一律不支持事务，也不能据此否定所有业务场景使用 NoSQL。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "ff8664ea0697d26dae8a2f3dc56b2840c299eb4869d122dde949c16e9a1f45b9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n04-q1",
+          "derivation": "OLTP 典型负载是短事务、点查和更新；OLAP 典型负载是大规模扫描、聚合分析，列式存储按列连续存放并利于压缩，因此更适合 OLAP。逐项看：A 正确。B 错误，OLAP 并不要求每个事务只修改一行，且行式存储并非其分析负载的优选。C 错误，列式存储按列连续存放，单行更新通常不如行式存储方便快速。D 错误，数据仓库主要承载分析查询而非高并发联机交易，也不必须采用行式存储。最终选 A。",
+          "optionChecks": [
+            "A: 正确。准确描述 OLTP 与 OLAP 负载差异，并指出列式存储与压缩更适合 OLAP。",
+            "B: 错误。OLAP 不要求每事务只改一行，行式存储也不是其典型优选。",
+            "C: 错误。列式存储按列存放，单行更新通常不优于行式存储。",
+            "D: 错误。数据仓库用于分析而非高并发联机交易，且不必须行式存储。"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "fcb4cfd96231e6715e6de3bb43b8f9f36410e5d75649521f5a2c0cf1afc783ab",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n05-q1",
+          "derivation": "题干关键约束：日均写10万、读100万，读多写少；要求下单后立即可查（读己之写）；5年内数据量不超过单机容量，因此没有必须分片的容量压力。合理方案应使用关系型数据库主库承担写入与强一致读，只读副本分担一般读请求，而“下单后立即可查”的请求走主库以避免异步复制延迟；同时未实测前不应虚构容量与QPS。逐项看：A满足强一致读己之写、读写分离且不虚构指标，最合理；B以“读多写少”推出“必须分片”不成立，且异步多主可能破坏读己之写；C仅最终一致且取消事务，无法保证立即可查，也不必要地牺牲事务；D所有读走异步从库会违反读己之写。",
+          "optionChecks": [
+            "A: 关系型主库承担写入与强一致读，只读副本分担一般读，读己之写请求走主库；符合约束且不虚构容量/QPS，成立且最合理",
+            "B: 读多写少不等于必须分片；数据量不超过单机容量，分片非必需；异步多主还可能不满足读己之写，不成立",
+            "C: 仅最终一致性无法保证写入成功后立刻读到自己的写入，取消事务也非必要，不成立",
+            "D: 所有读走异步从库可能读到滞后数据，违反读己之写，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "dc67102c13ba9fca6cfd6cf9bb292517cf29f23841791135d36b1cc98953091a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n05-q2",
+          "derivation": "“写入成功后立刻能读到自己的写入”对应的一致性模型是读己之写（read-your-writes consistency），因此空格应填“写”。",
+          "optionChecks": [],
+          "finalAnswer": "写",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "4109c58f169e88682ad813d8dec1af652cb05dedd35197f2903847b26cfd0a8c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c09-n05-q3",
+          "derivation": "题目为简答题，需按三个小问分别作答。已知负载：写约20万条/日、读约200万次/日，读写比约10:1；订单状态更新要求强一致；历史订单按月统计；两年约500GB；无专职DBA。选型应基于可量化指标和真实/可复现压测，不能虚构容量测试数据，否则会掩盖I/O、锁竞争、复制延迟、运维复杂度等风险。",
+          "optionChecks": [],
+          "finalAnswer": "（1）三类量化指标：①吞吐与延迟：日/峰值写入TPS、读取QPS、P95/P99读写延迟、事务提交延迟；②容量与增长：当前及两年数据量、索引/副本/日志膨胀后的存储量、备份保留量、月增长速率；③一致性与可用性/运维成本：复制延迟、故障恢复时间RTO、数据丢失窗口RPO、可用性目标、备份恢复耗时、运维人力与自动化程度。不能虚构容量测试数据，因为容量规划必须依据真实数据模型、访问分布、峰值倍率、索引和副本开销；虚构数据会导致选型、分片/扩容、备份和SLA判断失真，无法复核。\n（2）主库+只读副本理由：读约200万次/日远高于写约20万条/日，读写比约10:1，可将报表、列表查询、历史查询等只读流量分流到副本，降低主库压力；主库专注强一致写和关键读，副本可水平扩展读能力，且无需专职DBA时可用托管数据库降低运维负担。必须路由到主库的请求：订单创建/写入、订单状态更新、支付/库存等需要强一致的事务读写、写后立即读己之写、需要最新订单状态的查询、事务内多表一致性操作、以及复制延迟不可接受的实时校验。\n（3）分工：在线订单库负责交易写入、强一致状态更新、按订单号/用户维度的低延迟点查和事务处理，是事实源；数据仓库或列式存储负责从在线库抽取/同步历史订单，做按月统计、聚合分析、报表和趋势查询，采用列式压缩与批量扫描优化分析负载。二者通过CDC/ETL/批量同步解耦，分析查询不直接压在线主库；需明确同步延迟、口径一致性和历史数据保留策略。",
+          "parts": {
+            "p1": {
+              "steps": "从负载、容量、一致性/运维三方面量化：吞吐延迟、容量增长、复制延迟/RTO/RPO/可用性/运维成本；说明虚构压测数据会使容量与SLA判断不可复核。",
+              "answer": "三类指标：吞吐与延迟（TPS/QPS、P95/P99延迟）；容量与增长（数据量、索引/副本/日志膨胀、月增长、备份量）；一致性与可用性/运维（复制延迟、RTO/RPO、可用性、恢复耗时、运维人力）。不能虚构容量测试数据，因为选型与扩容必须基于真实数据模型、访问分布和峰值，否则会低估存储、锁竞争、复制延迟和运维风险。"
+            },
+            "p2": {
+              "steps": "读写比约10:1，读多写少适合主库承担强一致写、只读副本分流查询；列出写操作、强一致事务、写后立即读、实时状态校验等必须走主库。",
+              "answer": "理由：读约200万次/日、写约20万条/日，读多写少，副本可分流只读查询并降低主库压力，托管方案适合无专职DBA团队。必须路由主库：订单创建/更新、状态变更、支付/库存等强一致事务、写后立即读己之写、需要最新状态的实时查询、事务内一致性操作。"
+            },
+            "p3": {
+              "steps": "在线库作为交易事实源承担OLTP；数仓/列式存储承担历史订单的批量抽取、按月聚合和OLAP报表；通过CDC/ETL解耦，避免分析查询压主库。",
+              "answer": "在线订单库负责交易写入、强一致状态更新和低延迟点查，是事实源；数据仓库/列式存储负责历史订单同步、按月统计、聚合报表和趋势分析，优化批量扫描与压缩。二者通过CDC/ETL/批量同步解耦，分析不直接压在线主库，并明确同步延迟与统计口径。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

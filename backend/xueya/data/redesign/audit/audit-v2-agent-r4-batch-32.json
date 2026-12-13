@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:10+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c06-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "2e517c42178086a9c546d1abf7cb9c3029eaddb7a1ee80edf6f5fbd30e9cf2ac",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c06-n05-q2",
+          "derivation": "题干强调使用具体 Agent 框架时应依据其官方发布的权威说明，并记录版本，以免将某一实现细节误认为通用原理。因此空格处应填“文档”或“官方文档”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "文档",
+            "官方文档"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "016361f3b608d28b653f7814f57a4e953367221b6be9c478958863f3cec57685",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n04-q3",
+          "derivation": "该题是设计说明题，需围绕批量归档 37 封邮件这一高风险批量操作，给出人工确认页面信息与幂等防重机制。",
+          "optionChecks": [],
+          "finalAnswer": "p1：确认页面应展示操作摘要（批量归档、共37封）、邮件清单及每封的主题/发件人/时间/当前文件夹、目标归档位置、筛选与排除规则、预计影响与不可逆性提示、执行账号与时间、确认/取消按钮及二次确认；p2：为本次批量操作生成唯一操作ID/幂等键，确认提交携带该键，服务端以唯一约束或状态机记录已确认/已执行，重复请求直接返回原结果；执行前检查邮件状态并采用事务或逐项幂等处理，确认令牌一次性使用并设置过期。",
+          "parts": {
+            "p1": {
+              "steps": "识别批量归档属于批量写操作，确认页需让用户核对待处理对象、目标位置和影响范围，并提供取消与二次确认。",
+              "answer": "展示操作类型与数量（归档37封）、邮件明细（主题、发件人、时间、当前文件夹）、目标归档位置、筛选/排除规则、影响与不可逆提示、执行账号与时间、确认与取消按钮及二次确认。"
+            },
+            "p2": {
+              "steps": "采用唯一操作ID作为幂等键；服务端持久化确认状态并以唯一约束防止重复；重复确认返回首次结果；执行阶段按邮件ID做状态检查与幂等更新。",
+              "answer": "生成唯一操作ID/幂等键并随确认提交；服务端用唯一约束或状态机记录已确认/已执行，重复请求返回原结果；确认令牌一次性且可过期；执行时检查邮件状态并事务化或逐项幂等处理。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "a3d86f36cd4d0026ec0e0ad60b6f72d608b2ab434f2b168a5cd06d0350c5c71d",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n05-q1",
+          "derivation": "通用能力维度应描述跨框架可比较的能力类别，如编排能力（链、路由、并行、循环）和可观测性；A、C 是具体实现细节，D 是宣传口号，均不属于通用能力维度。",
+          "optionChecks": [
+            "A: 某个函数的参数名拼写方式属于具体实现细节，不是通用能力维度。",
+            "B: 编排能力（链、路由、并行、循环）与可观测性等能力类别可跨框架比较，属于通用能力维度。",
+            "C: 某个小版本新增的类名属于版本实现细节，不是通用能力维度。",
+            "D: 宣传文章里的口号不是可比较的能力类别。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

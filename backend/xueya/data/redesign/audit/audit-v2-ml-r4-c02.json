@@ -1,0 +1,768 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:49:57+0800",
+  "total": 15,
+  "approved": 13,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ml-c02-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "48661f0e119d8dc51f387debe7ea7b2582eab7ec1673e44ab87b2802be123738",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n01-q1",
+          "derivation": "令 f(x)=xᵀAx=Σ_iΣ_j A_{ij}x_i x_j。对分量 x_k 求偏导：∂f/∂x_k=Σ_j A_{kj}x_j+Σ_i A_{ik}x_i=(Ax)_k+(Aᵀx)_k，因此按分母布局（梯度为列向量）∂f/∂x=(A+Aᵀ)x。若 A 对称，则 Aᵀ=A，化为 2Ax；一般实矩阵不恒等于 2Ax。",
+          "optionChecks": [
+            "A: 仅当 A 对称时成立，一般矩阵不成立",
+            "B: 正确，由 ∂f/∂x=(A+Aᵀ)x，对称时化为 2Ax",
+            "C: 错误，二次型中的 A 不一定对称，且一般梯度不是 Ax",
+            "D: 错误，反对称部分对二次型无贡献，但梯度不是 (A−Aᵀ)x"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "503a20457d38002ec665afe09d2d0fa441857f6434aa3c0c10e4bc866c33d42e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n01-q2",
+          "derivation": "由方差性质 Var(aX+b)=a²Var(X)。这里 a=2，b=1，所以 Var(Y)=2²·Var(X)=4×2=8。",
+          "optionChecks": [],
+          "finalAnswer": "8",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "1e83d0ae24b8ab7a77f8b02935b0d83a7c216d1bd6ec14fc33d10ea666dd5521",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n01-q3",
+          "derivation": "（1）由贝叶斯公式：P(θ=1|D)=P(D|θ=1)P(θ=1)/P(D)。证据为全概率：P(D)=P(D|θ=1)P(θ=1)+P(D|θ=0)P(θ=0)=0.6×0.2+0.1×0.8=0.12+0.08=0.20。故后验 P(θ=1|D)=0.12/0.20=0.6，P(θ=0|D)=0.08/0.20=0.4。（2）MAP 比较后验：P(θ=1|D)=0.6>P(θ=0|D)=0.4，故 MAP 选 θ=1。MLE 比较似然：P(D|θ=1)=0.6>P(D|θ=0)=0.1，故 MLE 也选 θ=1；本题二者决策相同，但依据不同：MAP 用后验（含先验），MLE 仅用似然。若先验为高斯（对参数施加 L2 惩罚），MAP 目标为最大化 log P(D|θ)+log P(θ)，等价于最小化负对数似然加 L2 正则项：−log P(D|θ)+λ||θ||²（λ 由先验方差决定）；MLE 只最小化 −log P(D|θ)，即无正则项。",
+          "optionChecks": [],
+          "finalAnswer": "（1）P(D)=0.20，P(θ=1|D)=0.6；（2）MAP 与 MLE 本题均选 θ=1，但 MAP 基于后验、MLE 基于似然；高斯先验下 MAP 等价于负对数似然加 L2 正则项，MLE 无正则项。",
+          "parts": {
+            "p1": {
+              "steps": "P(D)=0.6×0.2+0.1×0.8=0.20；P(θ=1|D)=0.6×0.2/0.20=0.6。",
+              "answer": "P(D)=0.20，P(θ=1|D)=0.6"
+            },
+            "p2": {
+              "steps": "MAP 比较后验：0.6>0.4，选 θ=1；MLE 比较似然：0.6>0.1，也选 θ=1。高斯先验对应 L2：MAP 最小化 −log P(D|θ)+λ||θ||²，MLE 仅最小化 −log P(D|θ)。",
+              "answer": "本题 MAP 与 MLE 决策相同（均选 θ=1），但 MAP 含先验、MLE 不含；高斯先验下 MAP 目标为负对数似然加 L2 惩罚，MLE 无惩罚项。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "fb258ffc6dc1abfde02f5d3be4036f735a80e384278a9df329eed1c6ad77927d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n02-q1",
+          "type": "single",
+          "derivation": "伯努利模型下 P(y|x)=p^y(1−p)^{1−y}，负对数似然即 ℓ=−[y log p+(1−y)log(1−p)]，故最小化交叉熵等价于伯努利似然下的 MLE。对 z=θᵀx，p=σ(z)，有 ∂ℓ/∂z=p−y，故 ∂ℓ/∂θ=(p−y)x。逐项：A 正确；B 错误，MLE 可用于分类；C 错误，交叉熵对应伯努利而非高斯噪声；D 错误，交叉熵是经验分布与预测分布间 KL 散度的一部分（差一个与参数无关的熵项），并非完全相等，梯度也不在任何情况下都相同。",
+          "optionChecks": [
+            "A: 正确，伯努利负对数似然即交叉熵，且梯度为 (p−y)x",
+            "B: 错误，最大似然不限于回归",
+            "C: 错误，对应伯努利似然而非高斯噪声",
+            "D: 错误，交叉熵与 KL 散度相差标签熵项，不能断言完全相等且梯度恒同"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "847cb46a783eba9bd8958ab8b4560a14ac0cbc36843294c54e2f59b09a4d7bd2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c02-n02-q2",
+          "derivation": "高斯噪声下单个样本的似然为 p(y_i|x_i;θ)=1/(√(2π)σ) exp[-(y_i-f_θ(x_i))²/(2σ²)]。N 个独立样本的负对数似然为 N log(√(2π)σ)+Σ(y_i-f_θ(x_i))²/(2σ²)。去掉与 θ 无关的常数并乘以正常数 2σ²，得到 Σ(y_i-f_θ(x_i))²。因此最大化似然等价于最小化该平方误差和，即最小二乘（平方损失/残差平方和）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "平方误差和（残差平方和/最小二乘损失）",
+            "Σ(y_i−f_θ(x_i))²",
+            "最小二乘"
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c02-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "2293161c101d9980f9a8d4b1c7806348f6419c95753078b9f55afdb5a2debe2a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n02-q3",
+          "derivation": "设标签 y∈{0,1}，p=σ(z)，则交叉熵 ℓ= -[y log p+(1-y)log(1-p)]。利用 σ'(z)=p(1-p)，有 ∂ℓ/∂z = -[y(1-p)-(1-y)p] = p-y。也可写成 σ(z)-y。当模型“自信地错”时，若 y=1 而 p→0，则 ∂ℓ/∂z→-1；若 y=0 而 p→1，则 ∂ℓ/∂z→1，梯度绝对值接近 1，而正确且自信时梯度接近 0。因此错误越自信，梯度越大，会产生较大更新。交叉熵可视为伯努利条件概率 p(y|x)=p^y(1-p)^{1-y} 的负对数似然，最小化交叉熵等价于最大似然估计。类别不平衡时，不加权交叉熵会被多数类主导，模型可能偏向多数类、少数类召回低；常见处理是给各类别损失加权（如按类别频率反比加权）或重采样/阈值调整等。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "ℓ= -[y log p+(1-y)log(1-p)]，p=σ(z)。对 z 求导：∂ℓ/∂z = -[y(1-p)-(1-y)p] = p-y。若 y=1 且 p→0（自信地判负），梯度→-1；若 y=0 且 p→1（自信地判正），梯度→1；梯度绝对值大，故“自信地错”时数值较大。",
+              "answer": "∂ℓ/∂z = p-y = σ(θᵀx)-y；自信地错时 |p-y| 接近 1，梯度较大。"
+            },
+            "p2": {
+              "steps": "交叉熵对应标签服从伯努利分布、正类概率 p=σ(θᵀx) 的负对数似然，最小化交叉熵即最大似然估计。类别不平衡时多数类主导总损失，模型偏向多数类，少数类识别差；常见处理为类别加权交叉熵（少数类权重更大），也可重采样或调整决策阈值。",
+              "answer": "概率假设：y|x~Bernoulli(p)，p=σ(θᵀx)；交叉熵即负对数似然，最小化交叉熵等价于 MLE。不平衡问题：多数类主导、少数类性能差；处理：类别加权交叉熵（或重采样/阈值调整）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "f13eede6ae7c03bccef5627b9e5b52ae0c9e9209369d69f6b579aabf7b531900",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n03-q1",
+          "derivation": "设 g_t=∇J(θ_t)。由 L-光滑性，对任意 θ,θ' 有 J(θ')≤J(θ)+⟨∇J(θ),θ'−θ⟩+(L/2)||θ'−θ||²。取 θ'=θ_t−ηg_t，则 J(θ_{t+1})≤J(θ_t)−η||g_t||²+(Lη²/2)||g_t||²=J(θ_t)−η(1−Lη/2)||g_t||²。因 0<η<2/L，有 1−Lη/2>0，故 J(θ_{t+1})≤J(θ_t)，即单调不增；当 g_t≠0 时严格下降，当 g_t=0 时等号成立，因此未必严格下降。该不等式只保证目标值不增，并不保证有限步到达全局最优；在一般非凸或凸但非强凸情形下，固定步长梯度下降通常只能得到次线性收敛或收敛到邻域，不能保证有限步最优。故 A 错（有限步到最优不成立，且严格单调下降也不总成立）；B 对；C 错（在 0<η<2/L 下不会出现“整体趋势仍下降但来回震荡”的必然描述，且单调不增已排除先升后降式震荡）；D 错（η<2/L 已设上限，光滑目标下不会因该步长发散）。",
+          "optionChecks": [
+            "A: 错。单调不增成立，但“严格单调下降”在梯度为零时失效，且有限步到达全局最优无保证。",
+            "B: 对。由下降引理得 J(θ_{t+1})≤J(θ_t)，梯度为零时可不严格下降；固定步长不保证有限步最优。",
+            "C: 错。0<η<2/L 时损失序列单调不增，不是“来回震荡但整体趋势下降”的必然情形。",
+            "D: 错。η<2/L 正是防止光滑梯度下降发散的步长上界条件。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "cd6f6021a3e465cca86afbaf16185e22b365fb865a15c33136e78d60bfad493f",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n03-q2",
+          "derivation": "逐项分析：A，若样本 i 按经验分布均匀抽取，则 E[∇ℓ_i(θ)]=(1/n)Σ_i∇ℓ_i(θ)=∇J(θ)，故单样本梯度是真实梯度的无偏估计，正确。B，小批量梯度 g_B=(1/B)Σ_{i∈B}∇ℓ_i，在独立同分布抽样下 Var(g_B)=Var(∇ℓ_i)/B，批量越小方差越大，损失曲线越抖动，正确。C，SGD 的梯度噪声可提供随机扰动，有助于逃离鞍点及较尖锐的局部极小，正确。D，无偏性只说明期望梯度正确，单次更新仍可能使损失上升，SGD 损失曲线不必然单调下降，错误。E，一个 epoch 通常指遍历整个训练集一次，包含约 n/B 次参数更新；只有 B=1 时更新次数才等于 n，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 对。均匀抽取单样本时 E[∇ℓ_i]=∇J。",
+            "B: 对。小批量梯度方差约与 1/B 成正比，批量越小越抖动。",
+            "C: 对。梯度噪声可帮助逃离鞍点和尖锐局部极小。",
+            "D: 错。无偏不等于每次更新都下降，SGD 损失曲线可非单调。",
+            "E: 错。一个 epoch 是遍历训练集一次，更新次数约为 n/B，不总等于 n。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "e11e720c957d32f04afb8445a51cbaf698814bb795acaf4ce928b497bd8a150d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n03-q3",
+          "derivation": "小批量梯度下降每个 epoch 的更新次数为 ceil(n/B)（当 n 能被 B 整除时即 n/B）。这里 n=1000，B=50，故每个 epoch 更新 1000/50=20 次。3 个 epoch 共更新 20×3=60 次。",
+          "optionChecks": [],
+          "finalAnswer": "60",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "c56c9189565e735af85f680827da5274117c80c83a495c1331b1cd635ff05068",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n04-q1",
+          "derivation": "凸优化基本结论：若目标函数为凸函数且可行域为凸集，则任意局部最优解都是全局最优解。逐项检查：A 错，因为若可行域非凸，局部最优未必全局最优；B 正确，正是凸优化标准结论；C 错，梯度下降收敛到全局最优需要合适学习率等条件，学习率过大可能发散或震荡；D 错，凸函数不一定有闭式解，例如很多约束凸问题需迭代求解。",
+          "optionChecks": [
+            "A: 错误。仅目标函数凸而可行域非凸时，局部最优不一定是全局最优。",
+            "B: 正确。目标函数与可行域均为凸时，任意局部最优解都是全局最优解。",
+            "C: 错误。梯度下降的收敛性与学习率设置有关，学习率不当可能不收敛。",
+            "D: 错误。凸函数不一定存在闭式解。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "10d8d4a4c005ee49da6f25ec7d17d4ca9c773e8fb0b1c45ce948baec8785897f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n05-q1",
+          "derivation": "训练损失先快速下降说明模型与数据基本正常、优化方向初期有效；随后剧烈震荡并偶发 NaN，在损失函数与标签无误的前提下，最常见根因是学习率过大导致参数更新越过稳定区域，甚至数值溢出。优先措施应是降低学习率并观察震荡是否缓解。A 直接针对该根因，成本低且可验证。B 调大 L2 正则主要抑制参数幅度，不能直接解决步长过大造成的震荡/NaN，且可能改变优化目标。C 把批量减到 1 会增大梯度方差，通常使训练更不稳定，不是优先措施。D 增加轮数不能解决每步更新过大问题，反而可能继续发散。",
+          "optionChecks": [
+            "A: 正确。学习率减半可检验并缓解步长过大导致的震荡与 NaN，是最优先、最直接的排查措施。",
+            "B: 不正确。增大 L2 正则不是针对学习率过大/数值不稳定的首选手段，且会改变正则化强度。",
+            "C: 不正确。批量大小减到 1 通常增大随机梯度噪声，使训练更不稳定。",
+            "D: 不正确。训练轮数翻倍不改变单步更新幅度，不能解决震荡和 NaN。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "b79acef5acd32f03a32b9f192daff8383fd89ba977d61ffd552e77c58dca75a7",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n05-q2",
+          "derivation": "逐项分析：A，SGDClassifier 的 loss='log_loss' 即逻辑损失/交叉熵，用于概率式分类，正确。B，early_stopping=True 时 scikit-learn 会从训练数据中留出 validation_fraction 比例作为内部验证集，并以 n_iter_no_change 控制连续若干轮无提升则停止，正确。C，内部验证集参与早停决策，不能替代独立测试集报告最终泛化性能，错误。D，alpha 是正则化强度的倒数式参数：alpha 越大正则越强，而非越弱，错误。E，learning_rate='optimal' 使用基于初始学习率与正则项等设定的理论最优学习率，并随已见样本数增加而衰减，有助于后期稳定贴近最优点，正确。因此正确项为 A、B、E。",
+          "optionChecks": [
+            "A: 正确。loss='log_loss' 表示逻辑回归式交叉熵损失，适用于分类。",
+            "B: 正确。early_stopping=True 时从训练数据按 validation_fraction 划出内部验证集，连续 n_iter_no_change 轮验证分数不提升则停止。",
+            "C: 不正确。内部验证集用于早停选择，不能替代独立测试集评估最终泛化性能。",
+            "D: 不正确。alpha 越大表示 L2 正则越强，模型更受约束，而非越弱。",
+            "E: 正确。learning_rate='optimal' 采用随训练进程衰减的最优学习率规则，有助于后期收敛。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "9074f1bd784ae4590e9ee255182581829e9dbdb619b1cd6d8233c01138ba31a4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n04-q2",
+          "derivation": "（1）J(θ)=‖Xθ−y‖₂²+λ‖θ‖₂²。展开第一项为 θᵀXᵀXθ−2yᵀXθ+yᵀy，第二项为 λθᵀθ。对 θ 求梯度：∇J(θ)=2XᵀXθ−2Xᵀy+2λθ=2[(XᵀX+λI)θ−Xᵀy]。令梯度为零得 (XᵀX+λI)θ=Xᵀy。由于 λ>0，对任意非零向量 v 有 vᵀ(XᵀX+λI)v=‖Xv‖₂²+λ‖v‖₂²≥λ‖v‖₂²>0，故 XᵀX+λI 正定、必可逆，从而 θ=(XᵀX+λI)⁻¹Xᵀy。当 X 的列存在共线性时，XᵀX 可能奇异或病态；加入 λI 相当于把 XᵀX 的每个特征值增加 λ，使最小特征值至少为 λ，从而消除不可逆性并改善条件数，使解稳定。\n（2）L2 正则约束 ‖θ‖₂≤t 在二维参数空间中的可行域是圆盘（边界为圆），L1 正则约束 ‖θ‖₁≤t 的可行域是菱形（边界为四条直线段，顶点位于坐标轴上）。在约束优化视角下，最优解通常出现在损失函数等高线与可行域边界的切点处。L2 的圆形边界光滑，切点一般不会恰好落在坐标轴上，因此各分量通常非零；L1 的菱形边界在坐标轴方向有尖角（顶点），等高线更容易在某个坐标轴顶点处与可行域相切，此时某些参数分量恰为 0，因此 L1 更容易产生稀疏解。",
+          "optionChecks": [],
+          "finalAnswer": "（1）∇J(θ)=2[(XᵀX+λI)θ−Xᵀy]，令其为零得 θ=(XᵀX+λI)⁻¹Xᵀy；λ>0 使 XᵀX+λI 正定可逆，并改善条件数，缓解共线性导致的不可逆/病态问题。（2）L2 可行域为圆盘（圆形边界），L1 可行域为菱形（尖角在坐标轴上）；L1 的尖角使等高线更易在坐标轴顶点处相切，从而产生部分参数恰为 0 的稀疏解。",
+          "parts": {
+            "p1": {
+              "steps": "J(θ)=‖Xθ−y‖₂²+λ‖θ‖₂²=θᵀXᵀXθ−2yᵀXθ+yᵀy+λθᵀθ。求梯度：∇J(θ)=2XᵀXθ−2Xᵀy+2λθ=2[(XᵀX+λI)θ−Xᵀy]。令 ∇J(θ)=0，得 (XᵀX+λI)θ=Xᵀy。因 λ>0，对任意 v≠0，vᵀ(XᵀX+λI)v=‖Xv‖₂²+λ‖v‖₂²≥λ‖v‖₂²>0，故矩阵正定可逆，θ=(XᵀX+λI)⁻¹Xᵀy。λI 将 XᵀX 的特征值整体抬高 λ，最小特征值至少为 λ，从而避免 XᵀX 奇异并降低条件数，缓解列共线性。",
+              "answer": "∇J(θ)=2[(XᵀX+λI)θ−Xᵀy]；θ=(XᵀX+λI)⁻¹Xᵀy；λ>0 使 XᵀX+λI 正定可逆并改善条件数，从而缓解共线性导致的不可逆问题。"
+            },
+            "p2": {
+              "steps": "L2 约束 ‖θ‖₂≤t 的可行域是二维圆盘，边界为光滑圆；L1 约束 ‖θ‖₁≤t 的可行域是菱形，边界由四条线段组成，顶点在坐标轴上。约束优化中，最优解常在损失等高线与可行域边界的切点处。圆形边界光滑，切点一般不在坐标轴上，故参数通常非零；菱形边界在坐标轴方向有尖角，等高线更容易在尖角（坐标轴顶点）处相切，使某些参数分量恰为 0，因此 L1 更容易产生稀疏解。",
+              "answer": "L2 可行域为圆盘（圆形边界），L1 可行域为菱形（尖角在坐标轴上）；L1 的尖角使等高线更易在坐标轴顶点处相切，从而产生部分参数恰为 0 的稀疏解。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "7dee710e1ae7edccb9cd9329cc1e893dc82859050ad6ab99380d2dd80ebbab70",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c02-n04-q3",
+          "derivation": "约束形式 min R_emp(θ) s.t. ‖θ‖₁≤t 中，‖θ‖₁=|θ₁|+|θ₂|≤t。在二维参数空间 (θ₁,θ₂) 中，该不等式对应以原点为中心、顶点为 (±t,0)、(0,±t) 的菱形（正方形旋转 45°），其边界由四条直线段组成。",
+          "optionChecks": [],
+          "finalAnswer": "菱形（正方形旋转45°，顶点在坐标轴上）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c02-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "71846cc3fb9193498e026148a3503b8c1ecf4448c6d86cb835f5c6623f672b89",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n05-q3",
+          "derivation": "训练损失与验证损失在前5个epoch同步下降，说明模型仍在学习有效模式；第6个epoch起训练损失继续缓慢下降而验证损失持续上升，形成典型的训练/验证曲线分叉，表明模型开始记忆训练集噪声或小数据特有细节，泛化误差增大，即过拟合。由于验证损失在第6个epoch后单调上升，最佳泛化点约在第5个epoch附近，继续训练到第30个epoch只会使过拟合加重。改进时应以验证集损失（或验证集主指标）为模型选择依据，在验证损失连续若干epoch不再改善时早停并回滚到最佳检查点；学习率采用预热后衰减或按验证指标平台期衰减，使前期充分收敛、后期减小步长避免越过较优点；批量大小在CPU小数据上宜取较小值（如16/32/64）并配合适度学习率，批量增大时相应调整学习率，且保持训练/验证划分固定。最终泛化性能不能再用调参时反复查看的验证集报告，而应在早停和超参数确定后，用独立测试集或嵌套交叉验证评估，报告多次随机种子下的均值与方差。",
+          "optionChecks": [],
+          "finalAnswer": "（1）主要问题是过拟合。依据：前5个epoch训练损失和验证损失同时下降，模型尚在正常学习；第6个epoch起训练损失继续缓慢下降，而验证损失持续上升，训练与验证曲线明显分叉，说明模型对训练数据拟合过强、泛化能力下降，最佳泛化点约在第5个epoch附近，继续训练到第30个epoch会加重过拟合。（2）改进方案：以验证损失（或验证集主指标）监控训练，设置早停耐心值（如5~10个epoch），验证损失连续若干轮不改善即停止并恢复最佳检查点；学习率采用预热后衰减或ReduceLROnPlateau，在验证指标平台期将学习率乘以0.1~0.5，避免后期步长过大；CPU小数据上批量大小取较小值（如16/32/64），批量增大时按比例调整学习率，并固定训练/验证/测试划分。最终泛化性能应在超参数和早停策略确定后，用未参与调参的独立测试集评估，或采用嵌套交叉验证，并报告多个随机种子下指标的均值和方差。",
+          "parts": {
+            "p1": {
+              "steps": "观察两条损失曲线：前5个epoch训练损失与验证损失均下降，说明模型仍在学习；第6个epoch起训练损失继续缓慢下降而验证损失持续上升，二者分叉。该模式说明训练误差继续减小但泛化误差增大，模型开始拟合训练集中的噪声或小数据特例，因此主要问题是过拟合。验证损失最低点约在第5个epoch，是较优的早停位置。",
+              "answer": "主要问题是过拟合；依据是第6个epoch起训练损失继续下降而验证损失持续上升，训练/验证曲线分叉，最佳泛化点约在第5个epoch附近。"
+            },
+            "p2": {
+              "steps": "1）监控指标：以验证损失或验证集主指标作为模型选择依据，记录每个epoch的验证指标与最佳检查点。2）早停：设置耐心值（如5~10），验证指标连续若干epoch不改善即停止训练，并回滚到最佳检查点，而不是固定训练30个epoch。3）学习率衰减：采用预热后衰减或ReduceLROnPlateau，在验证指标进入平台期时降低学习率（如乘以0.1~0.5），使后期更新步长减小。4）批量大小：CPU小数据上使用较小批量（如16/32/64），批量增大时相应调整学习率，保持训练稳定。5）数据与正则：固定训练/验证/测试划分，可配合权重衰减、Dropout、数据增强等抑制过拟合。6）最终评估：超参数和早停策略确定后，在独立测试集上评估，或使用嵌套交叉验证，报告多个随机种子下指标的均值和方差。",
+              "answer": "以验证损失/主指标监控并早停（耐心值5~10，回滚最佳检查点）；学习率预热后衰减或在平台期按比例降低；CPU小数据取较小批量（16/32/64）并随批量调整学习率；最终用独立测试集或嵌套交叉验证、多随机种子均值与方差评估泛化性能。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

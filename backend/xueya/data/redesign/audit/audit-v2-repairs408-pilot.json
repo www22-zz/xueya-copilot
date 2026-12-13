@@ -1,0 +1,207 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:02:33+0800",
+  "total": 4,
+  "approved": 4,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ai408-os-s020",
+      "questionVersion": 2,
+      "contentHash": "407f4d6a2cab3d564141a4e6a32e3845e8f54e4852bb57b67f1f207ed15721cd",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-os-s020",
+          "derivation": "所有进程在 0 时刻到达，就绪队列初始为 P1、P2、P3，时间片 3ms，切换开销为 0。按轮转顺序执行：\n1) 0–3ms：P1 运行 3ms，剩余 5ms，入队尾；队列变为 P2、P3、P1。\n2) 3–6ms：P2 运行 3ms，剩余 1ms，入队尾；队列变为 P3、P1、P2。\n3) 6–9ms：P3 运行 3ms，剩余 3ms，入队尾；队列变为 P1、P2、P3。\n4) 9–12ms：P1 运行 3ms，剩余 2ms，入队尾；队列变为 P2、P3、P1。\n5) 12–13ms：P2 运行 1ms 后完成，不再入队；队列变为 P3、P1。\n6) 13–16ms：P3 运行 3ms 后完成，不再入队。\n因此 P3 的完成时间为 16ms。",
+          "optionChecks": [
+            "A: 15ms，错误，P3 在 16ms 才完成",
+            "B: 16ms，正确",
+            "C: 18ms，错误",
+            "D: 17ms，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-os-s020",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-os-s0319",
+      "questionVersion": 2,
+      "contentHash": "1cfe5b876b8b7b96681f6a4d7a64f377e8ccdeef5c58a82013238ee93cc2fb4a",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-os-s0319",
+          "derivation": "页面大小 4KB = 2^12 B，因此逻辑地址低 12 位为页内偏移，高 4 位为页号。逻辑地址 0x1A3F 的二进制为 0001 1010 0011 1111，高 4 位为 0001，即页号 1；低 12 位为 0xA3F，即页内偏移。页表中页号 1 对应块号 8，因此物理地址 = 块号 8 对应的基址 0x8000 加偏移 0xA3F，得到 0x8A3F。",
+          "optionChecks": [
+            "A: 0x5A3F，错误，这是页号 0 对应的物理地址",
+            "B: 0x8A3F，正确",
+            "C: 0x1A3F，错误，这是逻辑地址本身",
+            "D: 发生缺页异常，错误，访问的是页号 1，不是缺页的页号 2"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-os-s0319",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-cn-s015",
+      "questionVersion": 2,
+      "contentHash": "f6dad9b202dffb43b79113862cec3cdb28616b28ec999a4b00fe1647b808b4c0",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-cn-s015",
+          "derivation": "RFC 5681 快重传/快恢复：收到 3 个重复 ACK 时，ssthresh = max(FlightSize/2, 2*MSS)。当前 cwnd=16 MSS，故 ssthresh=8 MSS。随后执行快恢复：cwnd = ssthresh + 3*MSS = 8+3=11 MSS（每收到一个重复 ACK，cwnd 增加 1 MSS；已收到 3 个重复 ACK，故加 3）。重传丢失报文段。之后每收到一个新 ACK（对重传报文段的确认），将 cwnd 设置为 ssthresh，即 8 MSS，快恢复结束。因此快恢复结束后 cwnd=8 MSS，ssthresh=8 MSS。",
+          "optionChecks": [
+            "A: cwnd=8、ssthresh=8，符合 RFC 5681，正确",
+            "B: cwnd=9、ssthresh=8，cwnd 错误，快恢复结束时应设为 ssthresh=8",
+            "C: cwnd=16、ssthresh=8，cwnd 错误，未反映快恢复后的调整",
+            "D: cwnd=8、ssthresh=16，ssthresh 错误，应为 FlightSize/2=8"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-cn-s015",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-cn-s0324",
+      "questionVersion": 2,
+      "contentHash": "21aff42adfeb6acb65a44373b81685997772566a100f4b5dd0bad0d4e8353ed3",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-cn-s0324",
+          "derivation": "G(x)=x^3+x+1，阶数 r=3，故在数据 101001 后补 3 个 0，得到 101001000。用 1011 做模 2 除法：\n101001000 ÷ 1011：\n1) 1010 ⊕ 1011 = 0001，落下 0 → 00010\n2) 00010 ⊕ 1011 = 1001，落下 1 → 10011\n3) 10011 ⊕ 1011 = 1000，落下 0 → 10000\n4) 10000 ⊕ 1011 = 1011，落下 0 → 10110\n5) 10110 ⊕ 1011 = 1101，落下 0 → 11010\n6) 11010 ⊕ 1011 = 1001，落下 0 → 10010\n7) 10010 ⊕ 1011 = 1001，落下 0 → 10010\n8) 10010 ⊕ 1011 = 1001，余数为 100。\n因此冗余码为 100。",
+          "optionChecks": [
+            "A: 100，与计算余数一致，正确",
+            "B: 011，与计算余数不符",
+            "C: 110，与计算余数不符",
+            "D: 101，与计算余数不符"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408b-cn-s0324",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

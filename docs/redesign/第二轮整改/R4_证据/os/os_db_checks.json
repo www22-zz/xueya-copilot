@@ -1,0 +1,15 @@
+{
+  "dbPath": ".tmp/r4-os/db/workspace.sqlite (delivery DB copy)",
+  "gate": "{\"version\":\"qa-v2.0\",\"enabledAt\":\"2026-12-13T05:52:38.662Z\"}",
+  "graphNodes": 65,
+  "chapters": 10,
+  "leaves": 55,
+  "oldNodeIdsStillPresent": [],
+  "osQuestionsCurrent": 221,
+  "publishedTotal": 211,
+  "oldR1VersionRowsKept": 304,
+  "orphanQuestionKnowledge": 0,
+  "orphanKnowledgeRelations": 0,
+  "orphanResourceLinks": 0,
+  "note": "旧节点删除前已把全部 question_versions 的 question_knowledge、resource_links、knowledge_relations、topic/source_ref 元数据迁移到 outline 节点；questions/question_versions/question_publications/attempts 未删除。"
+}

@@ -1,0 +1,10 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T17:23:09+0800",
+  "total": 0,
+  "approved": 0,
+  "rejected": 0,
+  "questions": []
+}

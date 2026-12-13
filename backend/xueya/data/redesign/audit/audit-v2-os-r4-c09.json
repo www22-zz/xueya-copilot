@@ -1,0 +1,919 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:25:36+0800",
+  "total": 18,
+  "approved": 15,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "os-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "268a62357aeb4d4ee3653f7d1f5e03580eff353cdf28f6b246ce31f9fc1c8a46",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n01-q1",
+          "derivation": "逐项分析：A 错误，程序查询（轮询）方式下 CPU 启动 I/O 后需反复查询状态寄存器，不能转去执行其他程序。B 错误，中断方式下 CPU 仍需执行中断服务程序搬运数据，数据搬运并非完全由设备控制器完成。C 正确，DMA 方式下 CPU 仅进行初始化（设置内存地址、字节数、方向等）并在传输完成后处理中断，成块数据由 DMA 控制器直接在内存与设备间传送。D 错误，通道方式由通道执行通道程序管理 I/O，CPU 占用远低于程序查询方式。",
+          "optionChecks": [
+            "A: 错误，轮询方式 CPU 必须持续查询 I/O 状态，不能转去执行其他程序",
+            "B: 错误，中断方式下数据搬运仍由 CPU 在中断服务程序中完成",
+            "C: 正确，DMA 仅需 CPU 初始化和完成中断处理，成块数据由 DMA 控制器传送",
+            "D: 错误，通道方式 CPU 占用远低于程序查询方式"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "ca70be16a89f7f418a41d07869fdd38affcac3b245d23d7fa269043819618351",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n01-q2",
+          "derivation": "DMA（Direct Memory Access）允许 DMA 控制器在内存与 I/O 设备之间直接传送数据，CPU 只负责初始化和结束处理。DMA 以数据块为单位进行成块传输，而不是像中断方式那样由 CPU 逐字节/逐字搬运。",
+          "optionChecks": [],
+          "finalAnswer": "数据块",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "5e4c02822bcdbc8e08c9667dfee54f09cf4aa99b8d9748c9112b5bda1f89d21a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q2",
+          "derivation": "I/O 软件通常分为用户层 I/O 软件、设备独立性软件（设备无关性软件）、设备驱动程序和中断处理程序。用户程序使用逻辑设备名（如 /dev/printer 或逻辑设备号）提出 I/O 请求，设备独立性软件负责将逻辑设备名映射到具体的物理设备名（或设备驱动程序），并完成设备分配、保护、缓冲、错误处理等与具体设备无关的工作。设备驱动程序只接收已确定的物理设备/控制器并直接控制硬件，不负责逻辑名到物理名的映射。因此该转换由设备独立性软件层完成。",
+          "optionChecks": [],
+          "finalAnswer": "设备独立性软件",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "ddc2b6da28b0e359ce1e016070f3571b2ef7b9de5ceb308409697ff8e9622bae",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q3",
+          "derivation": "逐项判断：A 正确，用户层 I/O 软件包括 C 库等库函数以及 SPOOLing 等；B 正确，设备驱动程序是内核态软件，通过设备控制器的寄存器/命令与设备交互；C 错误，缓冲管理通常属于设备独立性软件（设备无关性软件）的职责，而非设备驱动程序；D 正确，中断处理程序保存被中断进程现场、处理中断并唤醒等待该 I/O 的进程。故正确选项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，用户层 I/O 软件包括库函数与 SPOOLing 等",
+            "B: 正确，设备驱动程序运行在内核态，直接与设备控制器交互",
+            "C: 错误，缓冲管理属于设备独立性软件的职责，不是设备驱动程序的职责",
+            "D: 正确，中断处理程序保存现场并唤醒等待 I/O 的进程"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "362caca830f7bad5da1df28f6ed058507c72d81e7c883209fc8091ac8c0cd295",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目中的 1 MB、4 KB 按二进制单位（2^20、2^12）计算；若按十进制 1 MB = 10^6 B，则中断次数为 1,000,000 次、时间 0.2 秒，块数为 244.140625（非整数），与题意不符，故采用二进制解释。",
+        "result": {
+          "id": "os-c09-n01-q3",
+          "derivation": "先统一单位：1 MB = 2^20 B = 1,048,576 B；4 KB = 2^12 B = 4,096 B。块数 = 2^20 / 2^12 = 2^8 = 256 块。CPU 主频 1 GHz = 10^9 周期/秒，故 1 个时钟周期 = 10^-9 秒。\n\n（1）中断方式每字节一次中断，中断次数 = 1,048,576 次。每次 200 周期，总周期 = 1,048,576 × 200 = 209,715,200 周期。时间 = 209,715,200 / 10^9 = 0.2097152 秒，约 0.21 秒。\n\n（2）DMA 每块一次中断，中断次数 = 256 次。每次 1,000 周期，总周期 = 256 × 1,000 = 256,000 周期。时间 = 256,000 / 10^9 = 0.000256 秒 = 0.256 毫秒。\n\n（3）中断方式 CPU 每字节都介入，约 1,048,576 次中断、0.21 秒开销；DMA 由控制器成块传送，CPU 仅在每块结束时介入，256 次中断、0.256 毫秒开销。中断次数比为 4096:1，CPU 中断处理时间比为 0.2097152 s / 0.000256 s = 819.2，即 DMA 方式 CPU 参与程度显著降低。",
+          "optionChecks": [],
+          "finalAnswer": "（1）1048576 次；约 0.2097152 秒（约 0.21 秒）。（2）256 次；0.256 毫秒。（3）中断方式 CPU 每字节介入一次，DMA 方式 CPU 仅每块介入一次，CPU 参与程度大幅降低。",
+          "parts": {
+            "p1": {
+              "steps": "1 MB = 2^20 B = 1,048,576 B。每字节一次中断，故中断次数 = 1,048,576 次。总时钟周期 = 1,048,576 × 200 = 209,715,200。CPU 主频 1 GHz = 10^9 周期/秒，时间 = 209,715,200 / 10^9 = 0.2097152 秒。",
+              "answer": "1048576 次中断；约 0.2097152 秒（约 0.21 秒）"
+            },
+            "p2": {
+              "steps": "4 KB = 4,096 B，块数 = 1,048,576 / 4,096 = 256 块。每块一次中断，故中断次数 = 256 次。总时钟周期 = 256 × 1,000 = 256,000。时间 = 256,000 / 10^9 秒 = 0.000256 秒 = 0.256 毫秒。",
+              "answer": "256 次中断；0.256 毫秒"
+            },
+            "p3": {
+              "steps": "中断方式 CPU 每传输 1 字节即被中断一次，共 1,048,576 次，CPU 中断处理耗时约 0.21 秒；DMA 方式由 DMA 控制器成块传输，CPU 仅在每块结束时被中断，共 256 次，耗时 0.256 毫秒。中断次数之比 1,048,576:256 = 4096:1，CPU 中断处理时间之比 0.2097152 s : 0.000256 s = 819.2:1。",
+              "answer": "中断方式 CPU 每字节介入一次、参与程度高；DMA 方式 CPU 仅每块介入一次，参与程度显著降低（中断次数减少到 1/4096，CPU 中断处理时间减少到约 1/819.2）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目中的 1 MB、4 KB 按二进制单位（2^20、2^12）计算；若按十进制 1 MB = 10^6 B，则中断次数为 1,000,000 次、时间 0.2 秒，块数为 244.140625（非整数），与题意不符，故采用二进制解释。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目中的 1 MB、4 KB 按二进制单位（2^20、2^12）计算；若按十进制 1 MB = 10^6 B，则中断次数为 1,000,000 次、时间 0.2 秒，块数为 244.140625（非整数），与题意不符，故采用二进制解释。"
+      ]
+    },
+    {
+      "id": "os-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "1da7d56c95f37239f28c42a09cb60170ea187d97e90b19f1f1b69d7091eb3252",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q1",
+          "derivation": "I/O 软件四层通常为：用户层 I/O 软件、设备独立性软件、设备驱动程序、中断处理程序。设备独立性软件负责与设备无关的通用功能，包括逻辑设备名到物理设备名的映射、设备分配、缓冲管理、错误报告等；设备驱动程序负责具体设备的控制，如寄存器读写、命令序列、中断处理。逐项判断：A 属于设备驱动程序；B 属于设备独立性软件；C 属于设备驱动程序；D 属于中断处理程序（或驱动程序的中断处理部分），均不属于设备独立性软件。",
+          "optionChecks": [
+            "A: 直接读写设备控制器的寄存器是设备驱动程序的功能，不属于设备独立性软件，错误。",
+            "B: 把逻辑设备名映射为物理设备名并管理缓冲区是设备独立性软件的典型功能，正确。",
+            "C: 向设备控制器发出具体的读写命令序列是设备驱动程序的功能，不属于设备独立性软件，错误。",
+            "D: 处理设备传输完成的中断信号属于中断处理程序/驱动程序的功能，不属于设备独立性软件，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "5fe8325212339264bdcd85b3d8e08b8f761f236aff9871429443480f15b5a365",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q1",
+          "derivation": "缓冲（buffer）与缓存（cache）是两个不同概念。缓冲区用于在速度不同的两个部件或进程之间暂存数据，典型作用是缓和 CPU 与 I/O 设备的速度差异、平滑数据流、减少中断次数；缓存则保存近期使用数据的副本，利用局部性原理加速重复访问。逐项判断：A 错，缓冲并非只用于重复访问，常用于一次性数据的暂存与速度匹配；B 对，准确概括二者主要作用；C 错，缓冲可在内存、设备控制器等处，缓存也可在 CPU 内部（如 L1/L2/L3）或磁盘缓存等，位置并非固定；D 错，二者功能和设计目的不同，不能等价。",
+          "optionChecks": [
+            "A: 错误，缓冲的主要作用是暂存与速度匹配，并非只加速重复访问",
+            "B: 正确，缓冲解决速度不匹配，缓存保存副本以加速重复访问",
+            "C: 错误，缓冲和缓存的位置均不固定，缓存可在 CPU 内部，缓冲也可在内存或设备中",
+            "D: 错误，二者概念、目的和实现机制不同"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "776870f6ea43db8d5953ef0a73341302098b40a4e50c8d6e0b1aa3c427332cf2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q2",
+          "derivation": "题目描述的是在内存中开辟、用于缓和 CPU 与 I/O 设备速度差异并减少中断次数的暂存区域。该区域按批次暂存输入/输出数据，使 CPU 不必对每个字节或每个 I/O 操作都响应中断，这正是缓冲区（buffer）的定义。缓存（cache）强调保存数据副本以加速重复访问，不符合“减少中断次数、缓和速度差异”的描述。",
+          "optionChecks": [],
+          "finalAnswer": "缓冲区",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "c33b9ccd37764a50153d3507569500e2ee6e63f6bfabf684064488780ccd74c1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q3",
+          "derivation": "按题设直接计算：单缓冲下每块占用缓冲区的总时间为输入时间与 CPU 处理时间之和；双缓冲下输入与处理并行，稳定吞吐由较慢阶段决定，因此每块平均时间为二者最大值。\n（1）输入 100 μs，处理 50 μs，单缓冲平均时间 = 100 + 50 = 150 μs。\n（2）双缓冲平均时间 = max(100, 50) = 100 μs。\n（3）处理时间改为 120 μs：单缓冲 = 100 + 120 = 220 μs；双缓冲 = max(100, 120) = 120 μs。",
+          "optionChecks": [],
+          "finalAnswer": "（1）150 μs；（2）100 μs；（3）单缓冲 220 μs，双缓冲 120 μs",
+          "parts": {
+            "p1": {
+              "steps": "单缓冲要求设备输入和 CPU 处理串行使用同一缓冲区，因此每块的平均处理时间为 100 μs + 50 μs = 150 μs。",
+              "answer": "150 μs"
+            },
+            "p2": {
+              "steps": "双缓冲允许输入与处理并行，流水线稳定后每块平均时间由较慢阶段决定，即 max(100 μs, 50 μs) = 100 μs。",
+              "answer": "100 μs"
+            },
+            "p3": {
+              "steps": "CPU 处理时间改为 120 μs 后，单缓冲为 100 μs + 120 μs = 220 μs；双缓冲为 max(100 μs, 120 μs) = 120 μs。",
+              "answer": "单缓冲 220 μs，双缓冲 120 μs"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "bf664936a01c970c04ef2d0325db3cc246bf707b3b2b3813ede9c531ad17eb58",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q1",
+          "derivation": "SPOOLing（Simultaneous Peripheral Operations On-Line，假脱机）通过磁盘上的输入井和输出井暂存数据，使 CPU 与设备能够并行工作；同时，它把独占型设备改造为逻辑上的共享虚拟设备，例如多个进程可将打印任务提交到输出井，由 SPOOLing 系统统一调度物理打印机。逐项判断如下。",
+          "optionChecks": [
+            "A: 错误。SPOOLing 的本质不是增加物理设备数量，而是利用磁盘缓冲和调度改善独占设备的使用方式。",
+            "B: 正确。输入井/输出井作为磁盘缓冲，配合预输入、缓输出和井管理，把独占设备改造成可共享的虚拟设备。",
+            "C: 错误。提高中断优先级只影响中断响应和调度，不能实现假脱机的设备虚拟化与共享。",
+            "D: 错误。设备驱动程序通常属于操作系统内核或受信任的系统组件，SPOOLing 并不把驱动程序移入用户态。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "e7b245d4fcde20794796892079e2eb2bac9cc7ff19e5e9efa22e93609e8356a8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q2",
+          "derivation": "SPOOLing（Simultaneous Peripheral Operations On-Line）利用磁盘上的输入井和输出井，把独占设备改造为可由多个进程共享使用的逻辑设备：各进程的 I/O 先写入井，再由专门的输出/输入进程按序与设备交互。因此它属于虚拟设备技术（也称虚拟设备技术/虚拟化独占设备技术）。",
+          "optionChecks": [],
+          "finalAnswer": "虚拟",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "f9fa9c8054aa410333181b20695feee7faef73d39924f45070af41d5d50eddf9",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q3",
+          "derivation": "逐项判断：A 正确，独占设备同一时刻只能分配给一个进程；B 正确，共享设备允许多进程并发访问，但物理块/磁道等资源的使用需互斥排队；C 正确，静态分配在作业执行前一次性分配所需设备，可避免因设备请求导致的死锁，但设备在作业整个运行期间被占用，利用率低；D 错误，SPOOLing 的输入井和输出井位于磁盘上，需要磁盘空间，而非内存。",
+          "optionChecks": [
+            "A: 正确，独占设备一次只能分配给一个进程使用",
+            "B: 正确，共享设备可并发访问，但物理块使用需排队/互斥",
+            "C: 正确，静态分配在作业开始前一次性分配设备，可避免死锁但利用率较低",
+            "D: 错误，SPOOLing 的输出井位于磁盘上，需要磁盘空间"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "2e9f1dcbbe1a69f8bf59fb4e90ddaf527b599c823f69a3fcf85c310b18b79a72",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q1",
+          "derivation": "SSTF 每次选择距离当前磁头位置最近的请求。若请求持续到达，且新请求不断出现在当前磁头附近，则每次都会优先服务这些近处请求；距离较远的请求与当前磁头的距离始终不是最小，因而可能被无限推迟，形成饥饿。非抢占不是根本原因，因为即使允许抢占，SSTF 的选择规则仍可能持续偏向近处请求；磁头方向并非固定不变，SSTF 会根据最近请求改变方向；SSTF 只需当前等待队列，不需要预知未来请求序列。",
+          "optionChecks": [
+            "A: 错误。SSTF 通常按当前队列非抢占地选择请求，但非抢占本身不是饥饿的根本原因；即使可抢占，近处请求持续到达仍可能造成饥饿。",
+            "B: 正确。新到达的近处请求不断被优先选择，远处请求长期得不到服务，正是 SSTF 饥饿的根本原因。",
+            "C: 错误。SSTF 根据最近请求选择，磁头移动方向可以改变，并非固定不变。",
+            "D: 错误。SSTF 只需知道当前等待请求及其磁道号，不需要预知未来请求序列。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "7ce9e99c8275fe48fa3284ba6d20b145a5ee61791e9a8c00369ae2583460eeef",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q2",
+          "derivation": "初始磁头位置为 53。SSTF 每次选择距离当前磁头最近的请求：\n1. 53 到 65，距离 12；\n2. 65 到 67，距离 2；\n3. 67 到 37，距离 30；\n4. 37 到 14，距离 23；\n5. 14 到 98，距离 84；\n6. 98 到 122，距离 24；\n7. 122 到 124，距离 2；\n8. 124 到 183，距离 59。\n总距离为 12+2+30+23+84+24+2+59=236。",
+          "optionChecks": [],
+          "finalAnswer": "236",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "e3137c87b495d58f9dc510d970ad3547fdb5d855e382ba2412e23122871206c1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "derivation": "（1）SCAN 算法沿当前方向（磁道号增大）依次服务该方向上的请求，到达最远请求后反向服务剩余请求。初始位置 53，方向向上。请求排序：14、37、53（当前位置）、65、67、98、122、124、183。向上服务：65、67、98、122、124、183；随后反向服务：67、65、37、14。因此服务顺序为 65、67、98、122、124、183、67、65、37、14。总移动距离：53→65=12，65→67=2，67→98=31，98→122=24，122→124=2，124→183=59，183→67=116，67→65=2，65→37=28，37→14=23，合计 12+2+31+24+2+59+116+2+28+23=299 磁道。（2）SSTF 可能使远离当前磁头的请求长期等待，存在饥饿；SCAN 按方向顺序扫描，等待时间更均衡，公平性更好。C-SCAN 在到达一端后直接快速返回另一端，返回期间不服务请求，使各磁道请求的等待时间更均匀，进一步改善公平性。",
+          "optionChecks": [],
+          "finalAnswer": "（1）服务顺序：65、67、98、122、124、183、67、65、37、14；总移动距离：299 磁道。（2）SCAN 比 SSTF 更公平，避免请求长期饥饿；C-SCAN 进一步使各磁道请求等待时间更均匀。",
+          "parts": {
+            "p1": {
+              "steps": "按 SCAN 规则，从 53 向磁道号增大方向服务 65、67、98、122、124、183，再反向服务 67、65、37、14。逐段距离：12、2、31、24、2、59、116、2、28、23，求和得 299。",
+              "answer": "服务顺序：65、67、98、122、124、183、67、65、37、14；总移动距离：299 磁道。"
+            },
+            "p2": {
+              "steps": "SSTF 可能导致远离当前磁头的请求长期等待；SCAN 按方向顺序扫描，等待时间更均衡。C-SCAN 到达一端后快速返回另一端，返回期间不服务请求，使各磁道请求等待时间更均匀。",
+              "answer": "SCAN 比 SSTF 更公平，避免请求饥饿；C-SCAN 进一步改善各磁道请求等待时间的均匀性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解答在反向服务阶段错误地重复服务了已服务的请求 67、65，导致服务顺序错误（正确应为 65、67、98、122、124、183、37、14）; 独立解答的总移动距离 299 与标准答案一致，但其分段距离求和（含 183→67、67→65 等错误段）并非正确路径的距离，属于错误推导碰巧得到正确数值; 标准答案的服务顺序正确，但解析中未明确说明反向阶段不应重复服务已处理请求，存在被独立解答误导的风险",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解答在反向服务阶段错误地重复服务了已服务的请求 67、65，导致服务顺序错误（正确应为 65、67、98、122、124、183、37、14）",
+            "独立解答的总移动距离 299 与标准答案一致，但其分段距离求和（含 183→67、67→65 等错误段）并非正确路径的距离，属于错误推导碰巧得到正确数值",
+            "标准答案的服务顺序正确，但解析中未明确说明反向阶段不应重复服务已处理请求，存在被独立解答误导的风险"
+          ],
+          "correctedAnswer": "（1）服务顺序：65、67、98、122、124、183、37、14；总移动距离：299 磁道。（2）SCAN 比 SSTF 更公平，避免请求饥饿；C-SCAN 进一步使各磁道请求等待时间更均匀。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:独立解答在反向服务阶段错误地重复服务了已服务的请求 67、65，导致服务顺序错误（正确应为 65、67、98、122、124、183、37、14）; 独立解答的总移动距离 299 与标准答案一致，但其分段距离求和（含 183→67、67→65 等错误段）并非正确路径的距离，属于错误推导碰巧得到正确数值; 标准答案的服务顺序正确，但解析中未明确说明反向阶段不应重复服务已处理请求，存在被独立解答误导的风险"
+      ]
+    },
+    {
+      "id": "os-c09-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "be33160404937f53a5b2770c352d3a17638b4c1e4508ceb226079a0c15ae1a55",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n06-q1",
+          "derivation": "闪存的写入以页为单位，但擦除以块为单位，且擦除后才能重新写入，因此不能像磁盘那样直接就地覆盖写。逐项判断：A 读写速度慢不是根本原因；B 正确；C SSD 有控制器；D SSD 无机械磁头。",
+          "optionChecks": [
+            "A: 错误，速度不是不能就地覆盖写的根本原因",
+            "B: 正确，擦除单位（块）大于写入单位（页），必须先擦除后写",
+            "C: 错误，SSD 有设备控制器",
+            "D: 错误，SSD 无机械磁头"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "ca3afe790853820a1dd674af9fdcdc4428871f251c49d322406dba94dc3c88b6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c09-n06-q2",
+          "derivation": "SSD 的闪存不能像磁盘那样直接覆盖写，且逻辑块地址（LBA）与闪存物理页/块之间需要动态映射；该映射层还负责垃圾回收（回收无效页、擦除块）和磨损均衡（使擦除次数尽量均衡）。这一层通常称为 Flash Translation Layer，缩写 FTL，中文可称闪存转换层/闪存翻译层。",
+          "optionChecks": [],
+          "finalAnswer": "FTL（闪存转换层）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c09-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "5f8036962dc862dc0cd7288dbaa51d59de1ed197b41d7389a1d488ddb60263c6",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n06-q3",
+          "derivation": "逐项判断：A 正确，磨损均衡通过均衡各块擦除次数避免局部块过早失效，从而延长寿命；B 正确，TRIM 告知 SSD 哪些逻辑块已删除/不再使用，使 SSD 可提前回收无效数据；C 错误，SSD 虽无机械寻道，但调度仍可能影响并发、队列深度、功耗等，不能说完全无意义；D 正确，闪存随机读通常无需机械寻道，延迟明显低于机械磁盘随机读。",
+          "optionChecks": [
+            "A: 正确，磨损均衡使擦除次数尽量均匀分布，延长 SSD 寿命",
+            "B: 正确，TRIM 通知 SSD 逻辑块不再使用，便于提前回收",
+            "C: 错误，SSD 无寻道不等于调度算法完全无意义",
+            "D: 正确，闪存随机读延迟通常明显低于机械磁盘随机读延迟"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

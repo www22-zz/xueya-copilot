@@ -1,0 +1,302 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:45:08+0800",
+  "total": 6,
+  "approved": 1,
+  "rejected": 5,
+  "questions": [
+    {
+      "id": "cn-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "cdc04300875c1195ccd8de6f2c43f10402bdd441d63ecafeea7b0032a82c3245",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n02-q1",
+          "derivation": "UDP 首部固定 8 字节，Length 字段包含 UDP 首部和数据部分，因此总长度 = 8 + 12 = 20 字节，与 Length 字段值 20 一致。IPv4 中 UDP 校验和字段为 0 表示发送方未计算校验和，接收端不需要校验（IPv6 则必须计算，但本题明确为 IPv4）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "20",
+            "不需要"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "124f3e9c62eceb83dbd2cbe34d849051c4c5b11edffd9fc2a761a5d062341751",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n05-q1",
+          "derivation": "TCP 超时重传视为严重拥塞，执行：ssthresh = cwnd/2 = 16/2 = 8 MSS；cwnd 重置为 1 MSS，重新进入慢启动。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "1",
+            "8"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c08-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "bf5db0a142c81986b381e07611723c825be4c242814db0f1999602cb1ae26346",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "利用率的“保留两位小数”可指小数 0.09，也可指百分数 9.09%；两者等价，均列出。",
+        "result": {
+          "id": "cn-c08-n06-q1",
+          "derivation": "发送窗口取接收窗口与拥塞窗口的较小值。cwnd=5 MSS=5×1000=5000 字节，rwnd=8000 字节，因此发送窗口=min(5000,8000)=5000 字节。链路带宽 10 Mbps=10,000,000 bit/s，发送窗口所需时间=5000×8/10,000,000=0.004 s=4 ms。按题给公式，利用率=4/(4+40)=4/44≈0.090909…，保留两位小数为 0.09（即 9.09%）。",
+          "optionChecks": [],
+          "finalAnswer": "发送窗口为 5000 字节，链路利用率为 0.09（约 9.09%）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "利用率的“保留两位小数”可指小数 0.09，也可指百分数 9.09%；两者等价，均列出。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:利用率的“保留两位小数”可指小数 0.09，也可指百分数 9.09%；两者等价，均列出。"
+      ]
+    },
+    {
+      "id": "cn-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "d34b1f8a650df967b6a418e98abc19612bb34cebc948cab7d7bbefc05cfd1d86",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n03-q1",
+          "derivation": "主动模式 PORT 下，服务器从 20 端口主动向客户端随机端口发起数据连接。客户端位于 NAT 后且 NAT 不为入站连接做端口映射，服务器无法直接连接到客户端，故 PORT 模式不可行。被动模式 PASV 下，服务器开放随机端口并等待客户端发起连接；客户端位于 NAT 后，其出站连接可由 NAT 正常建立并映射，因此客户端可以主动连接服务器，完成数据传输。故必须使用被动模式。",
+          "optionChecks": [],
+          "finalAnswer": "被动（PASV）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c09-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "f5c8aca7733de08cbb6d723f5932ae9b4ca4b9daa08bf922a0f412befcc762b1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c09-n06-q1",
+          "derivation": "总时长按串行阶段相加：DNS 解析 2×RTT=100 ms；TCP 三次握手 1×RTT=50 ms；TLS 1.3 完整握手 1×RTT=50 ms；HTTP 请求与响应 1×RTT=50 ms，再加服务器处理 10 ms；正文传输 20 ms。合计 100+50+50+50+10+20=280 ms。",
+          "optionChecks": [],
+          "finalAnswer": "280 ms",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导的算术错误：100+50+50+50+10+20=280 ms，但正确合计为 380 ms；独立结论 280 ms 与标准答案 380 ms 不一致; 解析的阶段拆分与累加正确，但与独立结果冲突，需修正独立答案",
+        "result": {
+          "id": "cn-c09-n06-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导的算术错误：100+50+50+50+10+20=280 ms，但正确合计为 380 ms；独立结论 280 ms 与标准答案 380 ms 不一致",
+            "解析的阶段拆分与累加正确，但与独立结果冲突，需修正独立答案"
+          ],
+          "correctedAnswer": "380 ms"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导的算术错误：100+50+50+50+10+20=280 ms，但正确合计为 380 ms；独立结论 280 ms 与标准答案 380 ms 不一致; 解析的阶段拆分与累加正确，但与独立结果冲突，需修正独立答案"
+      ]
+    },
+    {
+      "id": "cn-c09-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "93b065f107e6eb13678a528cc1fea3372983ef71fb9df750d25df432345ab781",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c09-n06-q2",
+          "derivation": "DNS 已命中，不计 DNS 时间。TCP 建立需 1×RTT=40 ms。持久连接上，7 个对象的请求/响应各占 1 RTT，共 7×RTT=280 ms。总耗时 40+280=320 ms。",
+          "optionChecks": [
+            "A: 320 ms，正确，等于 TCP 建立 1 RTT 加 7 个对象各 1 RTT，共 8 RTT=320 ms",
+            "B: 280 ms，错误，只计 7 个对象的请求/响应，漏掉 TCP 建立的 1 RTT",
+            "C: 600 ms，错误，相当于按非持久连接为每个对象重新建立 TCP，7×(1+1) RTT=560 ms 也不等于 600 ms",
+            "D: 40 ms，错误，只计 TCP 建立，未计 7 个对象的请求/响应"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

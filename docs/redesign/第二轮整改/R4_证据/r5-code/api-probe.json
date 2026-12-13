@@ -1,0 +1,591 @@
+{
+ "generatedAt": "2026-12-13T09:07:12.247Z",
+ "module": "backend/xueya/code_practice.py",
+ "prefix": "/api/learning/space/catalog/programming",
+ "environment": {
+  "python": "3.13.17",
+  "executable": "C:\\Users\\24210\\Desktop\\web\\.venv\\Scripts\\python.exe",
+  "timeoutSeconds": 8.0,
+  "maxCodeChars": 20000,
+  "paidApiCalls": 0
+ },
+ "checks": [
+  {
+   "name": "accounts configured (alice/bob)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "catalog list 15 problems / 10 judgeReady",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "catalog list marks judgeReady=false problems",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "problem detail keeps course node back-jump metadata",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "python reference solution matches course content",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "sample mode correct solution accepted with input/expected/actual",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "sample mode wrong solution reports wrong-answer with actual values",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "operationId replay returns the same attempt without a second run",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "submit mode accepts the reference solution (6 hidden cases)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "submit response exposes only per-case pass/fail + category",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "submit response never leaks hidden inputs/expected",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "syntax errors are classified as syntax",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "runtime errors are classified as runtime",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "timeout kills the child and reports timeout error category",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "code longer than 20000 chars is rejected with 413",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "non-python language is LANGUAGE_NOT_SUPPORTED",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "judgeReady=false problem rejects submit with PROBLEM_NOT_JUDGE_READY",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "judgeReady=false problem still supports sample runs",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "missing X-Xueya-Token is 401",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "anonymous request is 401",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "non-loopback Host is 403 ORIGIN_FORBIDDEN",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "same operationId is isolated per account (no cross-account replay)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "attempt evidence is owner-scoped",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "evidence DB stores attempts for both owners",
+   "ok": true,
+   "detail": {
+    "attempts": 9,
+    "owners": 2
+   }
+  },
+  {
+   "name": "evidence DB never stores the full source code",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "evidence DB never stores hidden inputs/expected",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "every attempt has owner/problem/mode/passed/total/operationId/timestamp",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "passed": 27,
+ "failed": 0,
+ "requests": [
+  {
+   "name": "catalog list",
+   "status": 200,
+   "error": null,
+   "count": 15,
+   "judgeReadyCount": 10
+  },
+  {
+   "name": "problem detail",
+   "status": 200,
+   "error": null
+  },
+  {
+   "name": "reference solution",
+   "status": 200,
+   "error": null
+  },
+  {
+   "name": "sample correct solution",
+   "status": "accepted",
+   "error": null,
+   "passed": 3,
+   "total": 3
+  },
+  {
+   "name": "sample wrong solution",
+   "status": "wrong-answer",
+   "error": null
+  },
+  {
+   "name": "sample replay",
+   "status": 200,
+   "error": null,
+   "replayed": true
+  },
+  {
+   "name": "submit correct solution",
+   "status": "accepted",
+   "error": null,
+   "passed": 6,
+   "total": 6
+  },
+  {
+   "name": "syntax error",
+   "status": "syntax-error",
+   "error": null
+  },
+  {
+   "name": "runtime error",
+   "status": "runtime-error",
+   "error": null
+  },
+  {
+   "name": "timeout",
+   "status": "timeout",
+   "error": null,
+   "durationMs": 1033.42
+  },
+  {
+   "name": "code too long",
+   "status": 413,
+   "error": "CODE_TOO_LARGE"
+  },
+  {
+   "name": "unsupported language",
+   "status": 400,
+   "error": "LANGUAGE_NOT_SUPPORTED"
+  },
+  {
+   "name": "submit judgeReady=false problem",
+   "status": 400,
+   "error": "PROBLEM_NOT_JUDGE_READY"
+  },
+  {
+   "name": "sample run judgeReady=false problem",
+   "status": "accepted",
+   "error": null
+  },
+  {
+   "name": "missing token",
+   "status": 401,
+   "error": "AUTH_REQUIRED"
+  },
+  {
+   "name": "anonymous",
+   "status": 401,
+   "error": "LOGIN_REQUIRED"
+  },
+  {
+   "name": "non-loopback host",
+   "status": 403,
+   "error": "ORIGIN_FORBIDDEN"
+  },
+  {
+   "name": "alice isolation run",
+   "status": 200,
+   "error": null
+  },
+  {
+   "name": "bob same-operationId run",
+   "status": 200,
+   "error": null
+  }
+ ],
+ "db": {
+  "path": ".tmp/r5-code/db/workspace.sqlite",
+  "attempts": [
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-complexity-09",
+    "mode": "sample",
+    "status": "accepted",
+    "passed": 3,
+    "total": 3,
+    "all_passed": true,
+    "code_sha256": "cff41b1250dd2caf75d4ced3a3ac4fe0d137e034be6f704ab91c48fe0aa0fe1a",
+    "code_chars": 339,
+    "duration_ms": 54,
+    "operation_id": "probe-sample-good",
+    "created_at": "2026-12-13T09:07:10.766Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-complexity-09",
+    "mode": "sample",
+    "status": "wrong-answer",
+    "passed": 0,
+    "total": 3,
+    "all_passed": false,
+    "code_sha256": "9cb9de3afe1754f733909b45b25b10130a7fd492e320d2b4f82909bad902e67a",
+    "code_chars": 76,
+    "duration_ms": 67,
+    "operation_id": "probe-sample-wrong",
+    "created_at": "2026-12-13T09:07:10.842Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-strings-09",
+    "mode": "submit",
+    "status": "accepted",
+    "passed": 6,
+    "total": 6,
+    "all_passed": true,
+    "code_sha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61",
+    "code_chars": 341,
+    "duration_ms": 65,
+    "operation_id": "probe-submit-good",
+    "created_at": "2026-12-13T09:07:10.922Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-complexity-09",
+    "mode": "sample",
+    "status": "syntax-error",
+    "passed": 0,
+    "total": 3,
+    "all_passed": false,
+    "code_sha256": "1171c9c579294b3b08ff1ed9777f152a4d9eaa8de8a0a551d06bc934902200f0",
+    "code_chars": 26,
+    "duration_ms": 0,
+    "operation_id": "probe-syntax",
+    "created_at": "2026-12-13T09:07:10.932Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-complexity-09",
+    "mode": "sample",
+    "status": "runtime-error",
+    "passed": 0,
+    "total": 3,
+    "all_passed": false,
+    "code_sha256": "2075b81a789d2b8e8ac792f72363c44f4eba761c76e314cc489d1ccdb734a29d",
+    "code_chars": 93,
+    "duration_ms": 59,
+    "operation_id": "probe-runtime",
+    "created_at": "2026-12-13T09:07:10.998Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-complexity-09",
+    "mode": "submit",
+    "status": "timeout",
+    "passed": 0,
+    "total": 5,
+    "all_passed": false,
+    "code_sha256": "eeb22a385190cbafba92aed00df709d110fef4fc76ae00fba8d8fbf960810c2a",
+    "code_chars": 95,
+    "duration_ms": 1033,
+    "operation_id": "probe-timeout",
+    "created_at": "2026-12-13T09:07:12.040Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-linear-10",
+    "mode": "sample",
+    "status": "accepted",
+    "passed": 1,
+    "total": 1,
+    "all_passed": true,
+    "code_sha256": "ce144e6cef8ac9da8eb73caaab03c597083e52a5471cd09d643a93716c60daf2",
+    "code_chars": 377,
+    "duration_ms": 50,
+    "operation_id": "probe-sample-only",
+    "created_at": "2026-12-13T09:07:12.114Z"
+   },
+   {
+    "owner_id": "account-2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+    "problem_id": "prog-ds-hot100-strings-09",
+    "mode": "submit",
+    "status": "runtime-error",
+    "passed": 0,
+    "total": 6,
+    "all_passed": false,
+    "code_sha256": "9cb9de3afe1754f733909b45b25b10130a7fd492e320d2b4f82909bad902e67a",
+    "code_chars": 76,
+    "duration_ms": 52,
+    "operation_id": "probe-iso",
+    "created_at": "2026-12-13T09:07:12.176Z"
+   },
+   {
+    "owner_id": "account-81b637d8fcd2c6da6359e6963113a1170de795e4",
+    "problem_id": "prog-ds-hot100-strings-09",
+    "mode": "submit",
+    "status": "accepted",
+    "passed": 6,
+    "total": 6,
+    "all_passed": true,
+    "code_sha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61",
+    "code_chars": 341,
+    "duration_ms": 54,
+    "operation_id": "probe-iso",
+    "created_at": "2026-12-13T09:07:12.238Z"
+   }
+  ],
+  "operations": 9,
+  "policy": {
+   "code": "only sha256 + char count stored, never the source",
+   "hidden": "never stored in attempt evidence",
+   "idempotency": "code_practice_operations(owner_id, operation_id) -> attempt"
+  }
+ },
+ "coverage": {
+  "version": "r5-code-1",
+  "stats": {
+   "sampleCases": 36,
+   "hiddenCases": 56,
+   "judgeReadyProblems": 10,
+   "sampleOnlyProblems": 5,
+   "totalProblems": 15
+  },
+  "problems": [
+   {
+    "problemId": "prog-ds-hot100-complexity-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 5,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_search_insert",
+    "independentCasesMatched": 8
+   },
+   {
+    "problemId": "prog-ds-hot100-complexity-10",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 6,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_max_sub_array",
+    "independentCasesMatched": 9
+   },
+   {
+    "problemId": "prog-ds-hot100-linear-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 5,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_reverse_list",
+    "independentCasesMatched": 8
+   },
+   {
+    "problemId": "prog-ds-hot100-linear-10",
+    "judgeReady": false,
+    "sampleCases": 1,
+    "hiddenCases": 0,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_merge_two_lists",
+    "independentCasesMatched": 1
+   },
+   {
+    "problemId": "prog-ds-hot100-stack-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 7,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_is_valid",
+    "independentCasesMatched": 10
+   },
+   {
+    "problemId": "prog-ds-hot100-stack-10",
+    "judgeReady": false,
+    "sampleCases": 1,
+    "hiddenCases": 0,
+    "comparator": "exact",
+    "kind": "design-ops",
+    "referenceVerified": true,
+    "independentChecker": null,
+    "independentCasesMatched": 0
+   },
+   {
+    "problemId": "prog-ds-hot100-strings-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 6,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_longest_substring",
+    "independentCasesMatched": 9
+   },
+   {
+    "problemId": "prog-ds-hot100-strings-10",
+    "judgeReady": true,
+    "sampleCases": 2,
+    "hiddenCases": 5,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_spiral",
+    "independentCasesMatched": 7
+   },
+   {
+    "problemId": "prog-ds-hot100-trees-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 5,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_inorder",
+    "independentCasesMatched": 8
+   },
+   {
+    "problemId": "prog-ds-hot100-trees-10",
+    "judgeReady": false,
+    "sampleCases": 3,
+    "hiddenCases": 0,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_level_order",
+    "independentCasesMatched": 3
+   },
+   {
+    "problemId": "prog-ds-hot100-heap-09",
+    "judgeReady": true,
+    "sampleCases": 2,
+    "hiddenCases": 6,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_kth_largest",
+    "independentCasesMatched": 8
+   },
+   {
+    "problemId": "prog-ds-hot100-heap-10",
+    "judgeReady": false,
+    "sampleCases": 2,
+    "hiddenCases": 0,
+    "comparator": "unordered-scalars",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_top_k_frequent",
+    "independentCasesMatched": 2
+   },
+   {
+    "problemId": "prog-ds-hot100-graphs-09",
+    "judgeReady": true,
+    "sampleCases": 2,
+    "hiddenCases": 6,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_num_islands",
+    "independentCasesMatched": 8
+   },
+   {
+    "problemId": "prog-ds-hot100-graphs-10",
+    "judgeReady": false,
+    "sampleCases": 2,
+    "hiddenCases": 0,
+    "comparator": "exact",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_can_finish",
+    "independentCasesMatched": 2
+   },
+   {
+    "problemId": "prog-ds-hot100-search-09",
+    "judgeReady": true,
+    "sampleCases": 3,
+    "hiddenCases": 5,
+    "comparator": "unordered-pair",
+    "kind": "solution-method",
+    "referenceVerified": true,
+    "independentChecker": "independent_two_sum",
+    "independentCasesMatched": 8
+   }
+  ],
+  "judgeReadyCount": 10,
+  "sampleOnlyCount": 5,
+  "policy": {
+   "sampleMode": "runs public samples only and returns input/expected/actual",
+   "submitMode": "runs hidden cases only and returns per-case pass/fail + error category",
+   "hiddenLeak": "hidden inputs and expected values are never included in submit responses",
+   "expectedValues": "generated by executing the course reference solution; never hand written",
+   "comparators": [
+    "exact",
+    "unordered-scalars",
+    "unordered-pair"
+   ]
+  }
+ },
+ "security": {
+  "execution": "local-trusted-subprocess (not a public sandbox)",
+  "isolation": "separate process, -I -B -X utf8, no shell, repo .tmp run dir",
+  "auth": "loopback Host + X-Xueya-Token + account cookie owner scope"
+ }
+}

@@ -1,0 +1,482 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:20:12+0800",
+  "total": 9,
+  "approved": 2,
+  "rejected": 7,
+  "questions": [
+    {
+      "id": "os-c02-n01-q5",
+      "questionVersion": 1,
+      "contentHash": "62fd047e7575fb685c072321ca6a9c2ff0ab8203110462004d604092bfb0515c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c02-n01-q5",
+          "derivation": "进程实体由程序段、数据段和进程控制块（PCB）组成。程序段和数据段描述进程要执行的代码与数据，但它们本身不能唯一标识一个进程；操作系统通过 PCB 记录进程标识、状态、资源、调度等信息，并以 PCB 作为进程存在的唯一标志。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 程序段：存放进程执行的代码，不能唯一标识进程。\\n2. 数据段：存放进程执行所需的数据，不能唯一标识进程。\\n3. 进程控制块（PCB）：记录进程标识、状态、资源等信息，是操作系统管理进程的依据，也是进程存在的唯一标志。",
+              "answer": "进程控制块（PCB）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n01-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c02-n02-q5",
+      "questionVersion": 1,
+      "contentHash": "b667719f4290593ddaed12ccf0e4f2ed18bd263e57f42b75e90007f753c53a60",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n02-q5",
+          "derivation": "五态模型中，运行态进程因自身请求某事件（如 I/O）而无法继续执行时，会由运行态直接转换为阻塞态。请求读取磁盘文件并等待其完成属于进程主动等待 I/O 完成，因此运行态直接转为阻塞态。时间片用完转为就绪态；等待事件发生由阻塞态转为就绪态；更高优先级进程出现通常使运行进程转为就绪态。",
+          "optionChecks": [
+            "A: 时间片用完后，进程仍具备运行条件，只是让出 CPU，应由运行态转为就绪态，错误。",
+            "B: 进程请求读取磁盘文件并等待其完成，属于等待 I/O 事件，运行态直接转为阻塞态，正确。",
+            "C: 等待的事件已经发生，是阻塞态转为就绪态的事件，不是运行态转为阻塞态，错误。",
+            "D: 就绪队列出现更高优先级进程时，当前运行进程通常被抢占并转为就绪态，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n02-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n02-q6",
+      "questionVersion": 1,
+      "contentHash": "a1ee9a798b7826a995c3d3e203a1c5f3d2e9790973e658af0f84f12242f5943c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“阻塞态”与“等待态”“睡眠态”为同义表述，均可接受；若教材使用“等待态”作为标准术语，答案应为“等待”。",
+        "result": {
+          "id": "os-c02-n02-q6",
+          "derivation": "进程状态判断：进程已获得除 CPU 外的全部资源，说明资源分配条件已满足，但正在等待 I/O 操作完成，即进程因等待外部事件（I/O 完成）而暂时无法继续执行。在进程状态模型中，等待外部事件完成的状态称为阻塞态（也称等待态、睡眠态）。就绪态是进程已具备运行条件、只等待 CPU；运行态是正在 CPU 上执行。本题进程等待 I/O，故为阻塞态。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 进程已获得除 CPU 外的全部资源，说明不存在资源等待导致的阻塞。\n2. 但进程正在等待 I/O 操作完成，属于等待外部事件。\n3. 等待外部事件（如 I/O）完成的状态定义为阻塞态（等待态）。\n4. 因此填“阻塞”（或“等待”）。",
+              "answer": "阻塞（等待）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "“阻塞态”与“等待态”“睡眠态”为同义表述，均可接受；若教材使用“等待态”作为标准术语，答案应为“等待”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n02-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“阻塞态”与“等待态”“睡眠态”为同义表述，均可接受；若教材使用“等待态”作为标准术语，答案应为“等待”。"
+      ]
+    },
+    {
+      "id": "os-c02-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "acc871d1d5e6f1d1bd33cd84d65775912607d67fa11cb2601b1e5000f5985575",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c02-n03-q4",
+          "derivation": "fork() 系统调用创建子进程后，父进程和子进程各自获得一个返回值。在父进程中，fork() 返回子进程的 PID（正整数）；在子进程中，fork() 返回 0。这是 POSIX 标准和类 Unix 系统的约定。题目问的是子进程中 fork() 的返回值，因此为 0。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. fork() 成功时创建一个新进程（子进程），调用一次返回两次。\n2. 在父进程中，返回值为子进程的 PID（>0）。\n3. 在子进程中，返回值为 0。\n4. 题目问子进程中的返回值，故填 0。",
+              "answer": "0"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c02-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "adcac2e7e277a3ce04bc462ea47911f010ed0b121707196c6e23f7ed4da05fa1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c02-n04-q4",
+          "derivation": "用户级线程由用户空间线程库调度，内核只把整个进程（以及其中的执行流）作为调度单位。当某个用户线程执行阻塞式系统调用时，该系统调用会阻塞整个进程的执行；由于内核不知道进程内还有其他用户线程，不会切换到同一进程内的其他线程，因此整个进程（进程内的所有用户线程）都会进入阻塞状态。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c02-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "1ab565e3193a628a0736b6401c034492f91c8b12668cacd7617df51d63f3d0f1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n05-q4",
+          "derivation": "（1）匿名管道通过内核中的管道缓冲区传递数据：写进程把数据写入管道，内核缓冲，读进程再从管道读出，数据要经过用户空间与内核空间之间的复制（至少一次复制），是面向字节流的通信通道。共享内存则把同一物理内存区域映射到多个进程的地址空间，进程直接读写该内存，数据无需经过内核中转或复制，因此路径更短、速度更快。匿名管道之所以能用于有亲缘关系的进程，是因为管道创建时在父进程中生成一对文件描述符（读端、写端），父进程 fork 后子进程继承这两个文件描述符，从而父子（或兄弟）进程通过继承的描述符访问同一管道；匿名管道没有文件系统中的名字，无法由无亲缘关系的进程通过路径打开，所以通常只适用于有亲缘关系的进程。\n（2）共享内存只提供共享的存储区域，本身不提供互斥、原子性或顺序保证。多个进程可能同时读写同一内存单元，产生竞态条件（race condition），例如两个进程同时执行“读-修改-写”操作时结果不确定；此外还可能出现一个进程写到一半、另一个进程读到不一致数据，或读写顺序与预期不符。因此必须配合信号量、互斥锁、条件变量等同步机制，保证临界区互斥、操作原子性以及进程间的可见性与顺序。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 匿名管道：数据写入内核管道缓冲区，再由读进程读出，涉及用户空间与内核空间之间的数据复制，是字节流通道。\n2. 共享内存：同一物理内存映射到多个进程地址空间，进程直接读写，无内核中转和复制，路径更短。\n3. 匿名管道在创建时生成读/写文件描述符，fork 后子进程继承这些描述符，因此父子/兄弟等有亲缘关系的进程可访问同一管道；匿名管道无文件系统路径名，无亲缘关系进程无法打开。",
+              "answer": "管道经内核缓冲区复制数据，共享内存直接读写共享物理内存；匿名管道的文件描述符经 fork 继承，故适用于有亲缘关系的进程。"
+            },
+            "p2": {
+              "steps": "1. 共享内存仅提供存储，不提供互斥、原子性和顺序保证。\n2. 多进程并发读写会产生竞态条件，读-修改-写可能交错，导致结果不确定或读到不一致数据。\n3. 因此需用信号量、互斥锁等同步机制保证临界区互斥、操作原子性和可见性/顺序。",
+              "answer": "共享内存不提供互斥与原子性，多进程并发访问会产生竞态，必须配合信号量、互斥锁等同步机制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "c51874e5e75e7830beca769f07795fe00a20d0ccc7166af57c2f373755bfff05",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n06-q1",
+          "derivation": "fork() 每次成功调用会把当前进程一分为二：原进程继续存在，同时产生一个子进程，因此每次 fork 使进程数增加 1。设初始进程数为 1。第一次 fork 后进程数为 1+1=2；第二次 fork 时，第一次产生的两个进程都继续执行到第二次 fork，各自再产生一个子进程，所以进程数为 2+2=4。也可以按进程树计算：根进程 1 个，第一层子进程 1 个，第二层子进程 2 个，共 1+1+2=4。两次调用之间没有 wait 不影响进程创建数量，只影响进程回收时机。",
+          "optionChecks": [
+            "A: 2 个——错误，只计了两次 fork 各产生一个子进程，漏掉第二次 fork 时已有两个进程都会创建子进程。",
+            "B: 3 个——错误，不符合 fork 使进程数翻倍的规律。",
+            "C: 4 个——正确，1→2→4。",
+            "D: 8 个——错误，8 是三次 fork 后的进程数。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 answer=2（对应选项 B“3 个”），但解析、独立推导和正确计算结果均为 4 个（选项 C，索引 2），答案与解析自相矛盾。; 正确答案应为选项 C（4 个），answer 字段应为 2（0 基索引）或明确标注为 C。",
+        "result": {
+          "id": "os-c02-n06-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 answer=2（对应选项 B“3 个”），但解析、独立推导和正确计算结果均为 4 个（选项 C，索引 2），答案与解析自相矛盾。",
+            "正确答案应为选项 C（4 个），answer 字段应为 2（0 基索引）或明确标注为 C。"
+          ],
+          "correctedAnswer": "选项 C（4 个）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案 answer=2（对应选项 B“3 个”），但解析、独立推导和正确计算结果均为 4 个（选项 C，索引 2），答案与解析自相矛盾。; 正确答案应为选项 C（4 个），answer 字段应为 2（0 基索引）或明确标注为 C。"
+      ]
+    },
+    {
+      "id": "os-c02-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "40fb584219946963518fd0971983422f6ce9aa5ad8b76f04bdf8989224db1b0c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "q2(3) 中“每个进程各写 1 个字节”按最终存在的 4 个进程理解；若理解为仅原程序及其直接子进程各写一次，则答案为 2 字节，但结合“连续两次 fork”和“最多”语境，取 4 字节更合理。",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "derivation": "fork 后父子进程共享同一打开文件描述符（指向同一文件表项），因此共享文件偏移量；write 对普通文件的写入是原子的（单次 write 不会与其他 write 交错），但父子进程的执行顺序由调度决定。父进程写 P 后 wait(NULL) 等待子进程结束，但 wait 只保证父进程在子进程退出后才继续，不规定子进程何时执行 write。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "fork 成功后，父进程执行 else 分支写入 1 字节 'P'，子进程执行 if 分支写入 1 字节 'C'。两个进程各调用一次 write(fd, ..., 1)，每次写入 1 字节，且没有其他写入或截断操作。因此文件最终长度为 1+1=2 字节。原因：fork 产生两个进程，每个进程恰好写 1 字节，write 成功且写入普通文件时按请求长度写入。",
+              "answer": "2 个字节"
+            },
+            "p2": {
+              "steps": "不确定。fork 后父子进程并发执行，调度器决定哪个进程先运行。父进程的 wait(NULL) 只保证父进程在子进程结束后才返回，但不保证子进程的 write 一定先于父进程的 write 执行。由于父子进程共享同一文件偏移量，谁先 write 谁就占据文件的第一个字节。因此可能得到 \"PC\"，也可能得到 \"CP\"，顺序不确定。",
+              "answer": "不确定；可能为 PC 或 CP"
+            },
+            "p3": {
+              "steps": "连续两次成功 fork 且中间无 wait：第一次 fork 后有 2 个进程，第二次 fork 时这 2 个进程各自再 fork，产生 2 个新子进程，最终共有 4 个进程。若每个进程各写 1 字节，则最多写入 4×1=4 字节。这里“最多”即所有 4 个进程都成功执行一次 write，没有进程提前退出或被拦截。",
+              "answer": "4 字节"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "q2(3) 中“每个进程各写 1 个字节”按最终存在的 4 个进程理解；若理解为仅原程序及其直接子进程各写一次，则答案为 2 字节，但结合“连续两次 fork”和“最多”语境，取 4 字节更合理。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:q2(3) 中“每个进程各写 1 个字节”按最终存在的 4 个进程理解；若理解为仅原程序及其直接子进程各写一次，则答案为 2 字节，但结合“连续两次 fork”和“最多”语境，取 4 字节更合理。"
+      ]
+    },
+    {
+      "id": "os-c02-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "60a87e9ae50eee7e8f2384c43ddcdc3fb91336c1864f82b594b9fd877c56d090",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c02-n06-q3",
+          "derivation": "子进程终止后，其退出状态需要由父进程通过 wait() 等系统调用回收。在父进程调用 wait() 之前，子进程虽已终止，但其 PCB 仍保留在系统中，用于保存退出状态等信息，这种进程称为僵尸进程（zombie）。注意与孤儿进程区分：孤儿进程是父进程先终止而子进程仍在运行，由 init/收养进程接管；本题描述的是子进程已终止但未被回收，因此是僵尸进程。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 子进程终止后，操作系统不能立即删除其 PCB，因为其中保存了退出状态，等待父进程读取。\n2. 父进程调用 wait() 后，内核才释放该 PCB，完成回收。\n3. 在 wait() 调用之前，该已终止但未回收的进程称为僵尸进程。",
+              "answer": "僵尸"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+course=course-deep-learning
+gate=qa-v2.0
+chapters=10
+leaves=49
+gaps={}
+singleTypeNodes={}
+contentGaps=[]
+publishedTotals={"published": 1153, "questions": 1334, "questionVersions": 2893, "attempts": 331}
+publishedDelta={"baseline": 1006, "expected": 1153, "actual": 1153, "newlyPublished": 147}
+reportApproved=147
+reportApprovedPublished=147
+verifyOnly={"courseId": "course-deep-learning", "gate": "qa-v2.0", "leaves": 49, "covered": 49, "gaps": {}}
+ok=True

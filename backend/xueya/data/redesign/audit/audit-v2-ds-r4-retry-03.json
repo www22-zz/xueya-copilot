@@ -1,0 +1,64 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:56:15+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ds-c04-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "847d8e76d4f89b4990e95f446419c906fc46b4e8251766e958eb1f936de45777",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n7-r4q3",
+          "derivation": "KMP 的核心是预处理模式串得到 next（或 nextval）数组，使得某次失配后模式串右移时，主串指针 i 不回退，只调整模式串指针 j。next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（在 1 起始下标、next[1]=0 的约定下），即失配于 p[j] 时下一步应让 p[next[j]] 与当前主串字符继续比较。next[1]=0 是哨兵约定，表示模式串第一个字符就失配时，模式串整体右移一位，主串指针前进。next 数组只由模式串自身决定，与主串无关。对 p=\"abaabc\"，按约定 next=[0,1,1,2,2,3]：next[1]=0；next[2]=1；next[3]=1；next[4]=2；next[5]=2；next[6]=3。逐位比较 s=\"abaabaabc\" 与 p=\"abaabc\"：i=1,j=1：s[1]=a,p[1]=a 匹配；i=2,j=2：s[2]=b,p[2]=b 匹配；i=3,j=3：s[3]=a,p[3]=a 匹配；i=4,j=4：s[4]=a,p[4]=a 匹配；i=5,j=5：s[5]=b,p[5]=b 匹配；i=6,j=6：s[6]=a,p[6]=c 失配。因此前 5 次比较全部匹配，第一次失配在主串第 6 个字符、模式串第 6 个字符。失配后 j=next[6]=3，下一步比较 p[3] 与 s[6]（主串指针不回退，仍为 6）。",
+          "optionChecks": [],
+          "finalAnswer": "p1：next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（1 起始下标约定下），即 p[j] 失配时下一步用 p[next[j]] 与当前主串字符比较；next[1]=0 是哨兵约定，表示模式串首字符失配时模式串右移一位、主串指针前进；next 数组只与模式串有关，与主串无关。p2：①是，前 5 次比较 s[1]~s[5] 与 p[1]~p[5] 全部匹配；②第一次失配在主串第 6 个字符、模式串第 6 个字符（s[6]=a 与 p[6]=c）；③j 回退到 3，下一步比较 p 的第 3 个字符与主串第 6 个字符。",
+          "parts": {
+            "p1": {
+              "steps": "next[j] 刻画模式串前缀 p[1..j-1] 的最长相等真前缀/真后缀长度，失配时据此把模式串右移，使主串指针不回退。next[1]=0 为哨兵，处理首字符失配。next 仅由模式串决定，与主串无关。",
+              "answer": "next[j] 表示模式串 p[1..j-1] 的最长相等真前缀与真后缀的长度加 1（1 起始下标约定下），即 p[j] 失配时下一步用 p[next[j]] 与当前主串字符比较；next[1]=0 是哨兵约定，表示模式串首字符失配时模式串右移一位、主串指针前进；next 数组只与模式串有关，与主串无关。"
+            },
+            "p2": {
+              "steps": "逐位比较：s[1..5]=abaab 与 p[1..5]=abaab 全部匹配；i=6,j=6 时 s[6]=a 与 p[6]=c 失配；由 next[6]=3，j 回退到 3，下一步比较 p[3] 与 s[6]。",
+              "answer": "①是，前 5 次比较全部匹配；②第一次失配在主串第 6 个字符、模式串第 6 个字符；③j 回退到 3，下一步比较 p 的第 3 个字符与主串第 6 个字符。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:45+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "b4c017470428582ffa847a6a377b946a70402731e7ffdb0730a80565104e1564",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n04-q1",
+          "derivation": "TLS 1.2 记录层使用 AEAD 加密时，明文应用数据长度为 1000 字节。AEAD 加密不改变明文长度，密文长度等于明文长度，即 1000 字节；认证标签长度为 16 字节。因此密文+标签总长度 = 1000 + 16 = 1016 字节。题目明确排除 5 字节记录层首部，故不计入。主密钥 48 字节是 TLS 1.2 标准主密钥长度，仅用于密钥派生，不影响记录层长度计算。",
+          "optionChecks": [],
+          "finalAnswer": "1016",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "0ff3a927cfc457dc48085af2acc338e283e9d3ca687e14c82c260613dd98b631",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n04-q2",
+          "derivation": "需求分析：(1) 仅允许内网访问外部 Web 服务（TCP 80/443）——包过滤/状态检测可按端口过滤；(2) 跟踪已建立 TCP 连接的回包状态——需要状态检测防火墙；(3) 对 HTTP 请求内容进行深度检查以拦截恶意载荷——需要应用层代理/深度包检测能力。逐项判断：A 仅包过滤无法跟踪连接状态，也无法做 HTTP 内容深度检查，不满足；B 状态检测可跟踪 TCP 状态并按端口过滤，但通常不解析 HTTP 应用层内容，无法深度检查恶意载荷，不满足全部需求；C 仅应用代理可做 HTTP 内容检查，但题目还要求跟踪已建立 TCP 连接的回包状态，这是状态检测的典型功能，且应用代理通常不直接承担状态跟踪职责，表述不完整；D 状态检测防火墙负责连接状态跟踪与端口过滤，应用代理防火墙负责 HTTP 内容深度检查，二者配合可满足全部需求。",
+          "optionChecks": [
+            "A: 仅包过滤防火墙无法跟踪 TCP 连接状态，也无法对 HTTP 内容做深度检查，不成立",
+            "B: 状态检测防火墙可跟踪连接状态并按端口过滤，但不解析 HTTP 应用层内容，无法深度检查恶意载荷，不成立",
+            "C: 应用代理可做 HTTP 内容检查，但题目要求跟踪已建立 TCP 连接的回包状态，这是状态检测功能，仅应用代理不完整，不成立",
+            "D: 状态检测负责连接状态跟踪与端口过滤，应用代理负责 HTTP 内容深度检查，配合可满足全部需求，成立"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "64a566bb7593abb35fbbec76e094e8444df6e0e696735468862fec60d20dcd3b",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n04-q3",
+          "derivation": "逐项判断：A 正确，TLS 1.2 中客户端在 ClientHello 中发送支持的密码套件列表，服务器在 ServerHello 中选定一个；B 正确，服务器证书由客户端验证（验证签名、有效期、链到受信任根），验证失败应中止握手；C 正确，TLS 1.2 标准握手需要 2-RTT（ClientHello/ServerHello+证书+ServerHelloDone 一轮，ClientKeyExchange+ChangeCipherSpec+Finished 一轮，服务器 Finished 回来），TLS 1.3 优化为 1-RTT；D 错误，ServerKeyExchange 传输的是密钥交换参数（如 DH 参数或 ECDHE 参数）及其签名，绝不传输服务器长期私钥，私钥必须保密。",
+          "optionChecks": [
+            "A: 客户端在 ClientHello 发送密码套件列表，服务器在 ServerHello 选定，正确",
+            "B: 服务器证书由客户端验证，失败应中止连接，正确",
+            "C: TLS 1.2 需 2-RTT，TLS 1.3 优化为 1-RTT，正确",
+            "D: ServerKeyExchange 传输密钥交换参数及签名，不传输长期私钥，错误"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "2099e7efcdc7b3d5b21b32f0e6b79ac935ee9f9cef2456f4184fe8da9e5ebd59",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c10-n03-q1",
+          "derivation": "设 H 为 SHA-256，采用 Merkle–Damgård 结构，内部状态为 256 位，消息按固定块长分组并按规范填充。已知合法对 (M, MAC=H(K‖M))，攻击者可将 K‖M 的填充 pad 以及后续消息 M′ 接到原消息之后，构造 K‖M‖pad‖M′。由于 SHA-256 的填充是确定性的，K‖M‖pad‖M′ 的填充只取决于其总长度，不会改变前缀 K‖M‖pad 的处理过程。因此，处理完 K‖M‖pad 后的内部状态与处理完 K‖M 后的内部状态相同，攻击者可从已知的 H(K‖M) 继续计算，得到 H(K‖M‖pad‖M′)。这利用了哈希函数的长度扩展性质，即 H(K‖M) 作为 MAC 不具备抗长度扩展性。",
+          "optionChecks": [],
+          "finalAnswer": "长度扩展攻击（或长度扩展性）",
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "804cea7b9e6f90dae615383eb7f59ad4d1dcdbaf97b0123f97cd72b010bb2c10",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n03-q2",
+          "derivation": "生日攻击寻找 n 位哈希函数的碰撞，所需随机消息数量约为 2^(n/2)。当 n=128 时，约为 2^64，与题干一致。当 n=256 时，约为 2^(256/2)=2^128。因此在相同攻击策略下，需要约 2^128 个随机消息的摘要。",
+          "optionChecks": [
+            "A: 2^128 个：符合生日攻击复杂度 2^(n/2)，正确。",
+            "B: 2^192 个：不是生日攻击的复杂度，错误。",
+            "C: 2^256 个：这是穷举或单向性相关量级，不是碰撞攻击复杂度，错误。",
+            "D: 2^128 个且无法通过增加随机消息数实现：前半句正确，但后半句错误，增加随机消息数正是生日攻击的实现方式。"
+          ],
+          "finalAnswer": 0,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "fecab8bd64aa3ed64d9983965cdf4063eadda7404374855642518d94b993390a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c10-n03-q3",
+          "derivation": "设 h=H(M)，h′=H(M′)。攻击者构造 s′=s·(h′·h^{-1})^d mod N。由于 s=h^d mod N，有 s′=h^d·(h′·h^{-1})^d=(h′)^d mod N。接收方计算 s′^e mod N=(h′)^{de} mod N=h′ mod N，恰好等于 H(M′)。因此验证会通过，攻击者在不知道 d 的情况下完成了伪造。",
+          "optionChecks": [
+            "A: 验证通过，因为 s′ 是用私钥 d 正确计算的签名：验证确实通过，且 s′ 等价于 H(M′)^d，正确。",
+            "B: 验证失败，因为 s′^e mod N 不等于 H(M′)：计算表明二者相等，错误。",
+            "C: 验证通过，因为接收方只检查签名值格式是否合法：题干明确接收方比较 H(M′) 与 s′^e mod N，并非只检查格式，错误。",
+            "D: 验证失败，因为 RSA 签名必须对完整消息而非摘要运算：题干方案就是对摘要签名，且验证会通过，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": [],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 index 1（验证失败）与独立推导及数学事实不符：s′^e ≡ H(M′) (mod N)，验证会通过，正确选项应为 index 0; 解析自相矛盾且被截断：先推导出验证通过，又声称关键在于逆元可能不存在，最终未给出结论，且与标准答案不一致; 解析末尾“但本题选项中 A 描述”未完成，无法作为可发布解析; 选项 A 的理由表述“因为 s′ 是用私钥 d 正确计算的签名”不严谨：攻击者未使用私钥 d，但 s′ 在数学上等价于 H(M′)^d，验证仍会通过",
+        "result": {
+          "id": "cn-c10-n03-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 index 1（验证失败）与独立推导及数学事实不符：s′^e ≡ H(M′) (mod N)，验证会通过，正确选项应为 index 0",
+            "解析自相矛盾且被截断：先推导出验证通过，又声称关键在于逆元可能不存在，最终未给出结论，且与标准答案不一致",
+            "解析末尾“但本题选项中 A 描述”未完成，无法作为可发布解析",
+            "选项 A 的理由表述“因为 s′ 是用私钥 d 正确计算的签名”不严谨：攻击者未使用私钥 d，但 s′ 在数学上等价于 H(M′)^d，验证仍会通过"
+          ],
+          "correctedAnswer": 0
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 index 1（验证失败）与独立推导及数学事实不符：s′^e ≡ H(M′) (mod N)，验证会通过，正确选项应为 index 0; 解析自相矛盾且被截断：先推导出验证通过，又声称关键在于逆元可能不存在，最终未给出结论，且与标准答案不一致; 解析末尾“但本题选项中 A 描述”未完成，无法作为可发布解析; 选项 A 的理由表述“因为 s′ 是用私钥 d 正确计算的签名”不严谨：攻击者未使用私钥 d，但 s′ 在数学上等价于 H(M′)^d，验证仍会通过"
+      ]
+    }
+  ]
+}

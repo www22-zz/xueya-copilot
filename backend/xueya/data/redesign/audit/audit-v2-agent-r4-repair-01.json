@@ -1,0 +1,117 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:03:07+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c01-n03-q5",
+      "questionVersion": 1,
+      "contentHash": "e2c65f7a5d0f2831e13c38026a57d9f7eb18630f3cb276a9ec05617b0f42e86b",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n03-q5",
+          "derivation": "逐项分析候选流程“检索文档 → 生成建议回复 → 发送邮件”的动作风险与落地顺序。检索文档为只读操作，不改变外部状态，失败或误操作代价低，适合作为最先开放的能力，A正确。生成建议回复只产生内部草稿/建议，不直接改变外部状态，风险低于对外发送，可在只读能力验证后开放，B正确。发送邮件是对外发送动作，一旦发出通常难以撤回，可能造成声誉、合规或业务影响，应经过人工确认后执行，C正确。三个步骤风险并不相同，从只读到生成建议再到对外发送风险递增，应进行风险分级并分阶段上线，不能直接同时上线，D错误。因此正确选项为A、B、C。",
+          "optionChecks": [
+            "A: 正确。检索文档是只读动作，失败代价低，适合最先开放。",
+            "B: 正确。生成建议回复不改变外部状态，可在只读能力验证后开放。",
+            "C: 正确。发送邮件对外且不易撤回，应在人工确认后执行。",
+            "D: 错误。流程存在明显风险差异，需要风险分级和分阶段上线，不能直接同时上线。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n03-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n03-q5",
+      "questionVersion": 1,
+      "contentHash": "2238f08fcdeedacfb18002dc3454fe162c81ebcbe1137e152d80ab41a059739b",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n03-q5",
+          "derivation": "逐项分析 Agent 工具选择与参数校验。A：多个工具功能重叠会增加模型误选概率，应合并工具或明确各自适用条件，正确。B：参数校验首先应检查结构合法性，包括必填字段、类型、枚举范围等，正确。C：仅结构合法不代表允许执行，还需权限校验，确认当前用户可操作该资源，正确。D：模型输出参数即使自信也不能替代宿主校验，宿主必须进行结构与权限等校验，错误。因此正确选项为A、B、C。",
+          "optionChecks": [
+            "A: 正确。功能重叠工具应合并或写明使用条件，以减少误选。",
+            "B: 正确。参数校验应包含必填、类型、枚举等结构校验。",
+            "C: 正确。参数校验还应包含权限校验，确认用户可操作该资源。",
+            "D: 错误。模型自信不能替代宿主校验，宿主仍需校验参数。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n03-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

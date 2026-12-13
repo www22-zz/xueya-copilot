@@ -1,0 +1,56 @@
+{
+  "courseId": "course-computer-network",
+  "gate": "qa-v2.0",
+  "leaves": 36,
+  "covered": 24,
+  "gaps": {
+    "cn-c04-n1": {
+      "title": "IPv4 地址与子网划分",
+      "published": 2
+    },
+    "cn-c03-n1": {
+      "title": "差错检测与 CRC",
+      "published": 1
+    },
+    "cn-c02-n1": {
+      "title": "数据通信基础",
+      "published": 2
+    },
+    "cn-c04-n2": {
+      "title": "IP 分组与分片",
+      "published": 2
+    },
+    "cn-c05-n2": {
+      "title": "TCP 连接管理",
+      "published": 2
+    },
+    "cn-c02-n2": {
+      "title": "奈奎斯特与香农定理",
+      "published": 2
+    },
+    "cn-c05-n3": {
+      "title": "TCP 可靠传输",
+      "published": 2
+    },
+    "cn-c01-n3": {
+      "title": "TCP/IP 体系结构",
+      "published": 2
+    },
+    "cn-c03-n5": {
+      "title": "MAC 与 CSMA/CD",
+      "published": 2
+    },
+    "cn-c05-n5": {
+      "title": "TCP 拥塞控制",
+      "published": 2
+    },
+    "cn-c06-n6": {
+      "title": "应用层协议分析",
+      "published": 0
+    },
+    "cn-c01-n6": {
+      "title": "网络性能计算",
+      "published": 2
+    }
+  }
+}

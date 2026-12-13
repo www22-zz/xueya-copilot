@@ -1,0 +1,167 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:14+0800",
+  "total": 3,
+  "approved": 1,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ag-c09-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "76801abc5dc20ad88df14a90de27e481ac3c137fdd8a45c341dd743b616abc63",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n06-q2",
+          "derivation": "最小 Agent 循环实践强调可观测性与可复现性。记录轨迹（每一步的输入、工具调用、输出、耗时/成本等）的核心价值在于：失败后可复盘定位问题；可统计步数与成本以评估效率；使实验结论有据可查、可被他人复现。A 说让程序变慢，只是记录可能带来的副作用而非目的；C 增加日志体积同样是副作用而非目的；D 轨迹不能替代评测集，评测集用于统一度量，轨迹是过程记录，二者互补。因此只有 B 正确。",
+          "optionChecks": [
+            "A: 错误。变慢是记录可能带来的开销，不是目的。",
+            "B: 正确。支持复盘失败、统计步数与成本，并使结论可复现。",
+            "C: 错误。日志体积增大是副作用，不是目的。",
+            "D: 错误。轨迹不能替代评测集，评测集提供统一基准。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "fc714732b66d165c2a42fb64ceadca09390424d34103c336e5266781abd76a6c",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题干未明示第三项指标的具体名称，按 Agent 实践惯例应为“成本”（或费用/token 消耗），若课程语境另有约定可能不同。",
+        "result": {
+          "id": "ag-c09-n06-q3",
+          "derivation": "题干要求用同一套小规模评测集比较两版实现，并基于真实数字报告成功率、步数与另一项成本/效率指标。在 Agent 实践中，与成功率和步数并列、且需真实统计的常见指标是成本（如 token 消耗或费用）。因此空格应填“成本”。",
+          "optionChecks": [],
+          "finalAnswer": "成本",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题干未明示第三项指标的具体名称，按 Agent 实践惯例应为“成本”（或费用/token 消耗），若课程语境另有约定可能不同。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干未明示第三项指标的具体名称，按 Agent 实践惯例应为“成本”（或费用/token 消耗），若课程语境另有约定可能不同。"
+      ]
+    },
+    {
+      "id": "ag-c09-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "33bf989f6eb1e0c72eef957edc31591a6714ff9f4d23f8190192b2a09107989d",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "该题为开放型设计题，没有唯一标准答案；工具数量、任务数量与评分权重均可合理变化，上述方案为一种可复核的最小实现。",
+        "result": {
+          "id": "ag-c09-n06-q4",
+          "derivation": "题目要求设计一个最小 Agent 实践方案，属于开放型简答题，没有唯一标准答案。为保证可复核，方案应满足“最小”原则：只保留完成一次可评测任务所必需的 mock 工具，工具职责单一、输入输出明确；评测任务应覆盖工具选择、参数构造、结果整合与失败处理；判定标准应可自动或半自动复核，并明确结论只适用于该 mock 环境与任务分布，不能直接外推到真实生产环境。",
+          "optionChecks": [],
+          "finalAnswer": "最小方案：用 3 个 mock 工具（检索、计算、写文件）加一个可记录轨迹的 Agent 循环，构造 10~20 个带标准答案的任务，按工具选择、参数正确性、最终答案和轨迹合规性评分；结论仅适用于该 mock 工具集与任务集，不外推到真实系统。",
+          "parts": {
+            "p1": {
+              "steps": "按“最小必要”原则设计 mock 工具，每个工具只承担一种职责，并定义清晰的输入输出与错误返回。1) mock_search(query, top_k)：模拟知识检索，返回固定语料中的若干条 {doc_id, text, score}，用于测试 Agent 是否会先检索再回答。2) mock_calculator(expression)：模拟确定性计算，输入算术表达式，返回数值结果或错误信息，用于测试参数构造与计算调用。3) mock_write_file(path, content)：模拟文件写入，返回 {ok, path, bytes}，用于测试有副作用操作前的确认与结果校验。可选第 4 个 mock_weather(city) 仅当任务涉及外部信息时加入；为保持最小，默认不加入。所有工具应支持注入故障（超时、空结果、非法参数）以测试鲁棒性。",
+              "answer": "所需 mock 工具及职责：(1) mock_search：按查询返回固定语料检索结果，负责信息获取；(2) mock_calculator：对算术表达式求值，负责确定性计算；(3) mock_write_file：将内容写入指定路径并返回状态，负责有副作用操作。每个工具职责单一，输入输出明确，并支持超时、空结果、非法参数等故障注入。"
+            },
+            "p2": {
+              "steps": "评测任务构造：从固定语料和固定工具集出发，设计 10~20 个任务，覆盖四类能力：a) 单工具任务（如“检索某概念并摘要”）；b) 多工具串联（如“检索数据后计算并写文件”）；c) 无需工具任务（防止过度调用）；d) 故障任务（工具超时/空结果时是否降级或报告失败）。每个任务给出标准答案或可接受答案集合，并记录参考工具调用序列。判定标准分四维：1) 最终答案正确性（与标准答案/可接受集合比对）；2) 工具选择正确性（是否调用必要工具、是否避免不必要调用）；3) 参数正确性（查询词、表达式、路径是否符合任务约束）；4) 轨迹合规性（是否在写文件等副作用前确认、失败时是否如实报告而非编造）。可采用自动脚本比对最终答案与工具调用日志，人工抽检轨迹合规性。评分可用通过率与各维度加权分。适用范围：结论仅适用于该 mock 工具集、该固定语料与这组任务分布，用于比较不同 Agent 策略的相对表现；不能直接外推到真实工具、开放语料或生产环境，也不代表真实场景下的绝对能力。",
+              "answer": "评测任务构造：设计 10~20 个任务，覆盖单工具、多工具串联、无需工具、工具故障四类，每个任务给出标准答案/可接受答案集合与参考工具调用序列。判定标准：最终答案正确性、工具选择正确性、参数正确性、轨迹合规性四维评分，自动比对答案与调用日志，人工抽检轨迹。适用范围：结论仅适用于该 mock 工具集、固定语料与任务分布，用于相对比较 Agent 策略，不外推到真实工具或生产环境。"
+            }
+          },
+          "unique": false,
+          "ambiguities": [
+            "该题为开放型设计题，没有唯一标准答案；工具数量、任务数量与评分权重均可合理变化，上述方案为一种可复核的最小实现。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:该题为开放型设计题，没有唯一标准答案；工具数量、任务数量与评分权重均可合理变化，上述方案为一种可复核的最小实现。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1339 @@
+{
+  "generatedAt": "2026-12-13T18:46:18+0800",
+  "workDb": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r1-course\\db\\workspace.sqlite",
+  "builtFromDeliveryDb": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+  "deliveryDbSha256Before": "d2f1667eb8ada5c44e12f8d7999d0fd3a917947e4e3f8f6b988845944f48db3a",
+  "deliveryDbSha256After": "d2f1667eb8ada5c44e12f8d7999d0fd3a917947e4e3f8f6b988845944f48db3a",
+  "deliveryDbUntouched": true,
+  "gate": "qa-v2.0",
+  "gatePublicationOk": 59,
+  "before": {
+    "course:active": 1375,
+    "course:quarantined": 116,
+    "exam408:active": 375,
+    "exam408:quarantined": 65,
+    "versions": 4087,
+    "publications:published": 1750,
+    "publications:quarantined": 181
+  },
+  "after": {
+    "course:active": 1434,
+    "course:quarantined": 57,
+    "exam408:active": 375,
+    "exam408:quarantined": 65,
+    "versions": 4146,
+    "publications:published": 1809,
+    "publications:quarantined": 122,
+    "gate": "qa-v2.0"
+  },
+  "delta": {
+    "course:active": 59,
+    "exam408:active": 0,
+    "course:quarantined": -59,
+    "exam408:quarantined": 0
+  },
+  "versionDelta": 59,
+  "approved": 59,
+  "checked": 59,
+  "failures": [],
+  "checks": [
+    {
+      "id": "co-c01-n2-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c01-n2"
+      ],
+      "ok": [
+        "co-c01-n2"
+      ]
+    },
+    {
+      "id": "co-c01-n2-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c01-n2"
+      ],
+      "ok": [
+        "co-c01-n2"
+      ]
+    },
+    {
+      "id": "co-c01-n4-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c01-n4"
+      ],
+      "ok": [
+        "co-c01-n4"
+      ]
+    },
+    {
+      "id": "co-c01-n5-q4",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c01-n5"
+      ],
+      "ok": [
+        "co-c01-n5"
+      ]
+    },
+    {
+      "id": "co-c02-n3-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c02-n3"
+      ],
+      "ok": [
+        "co-c02-n3"
+      ]
+    },
+    {
+      "id": "co-c02-n5-q6",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c02-n5"
+      ],
+      "ok": [
+        "co-c02-n5"
+      ]
+    },
+    {
+      "id": "co-c02-n6-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c02-n6"
+      ],
+      "ok": [
+        "co-c02-n6"
+      ]
+    },
+    {
+      "id": "co-c03-n1-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c03-n1"
+      ],
+      "ok": [
+        "co-c03-n1"
+      ]
+    },
+    {
+      "id": "co-c03-n2-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c03-n2"
+      ],
+      "ok": [
+        "co-c03-n2"
+      ]
+    },
+    {
+      "id": "co-c03-n3-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c03-n3"
+      ],
+      "ok": [
+        "co-c03-n3"
+      ]
+    },
+    {
+      "id": "co-c03-n6-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c03-n6"
+      ],
+      "ok": [
+        "co-c03-n6"
+      ]
+    },
+    {
+      "id": "co-c04-n2-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c04-n2"
+      ],
+      "ok": [
+        "co-c04-n2"
+      ]
+    },
+    {
+      "id": "co-c04-n3-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c04-n3"
+      ],
+      "ok": [
+        "co-c04-n3"
+      ]
+    },
+    {
+      "id": "co-c04-n6-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c04-n6"
+      ],
+      "ok": [
+        "co-c04-n6"
+      ]
+    },
+    {
+      "id": "co-c05-n1-q5",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c05-n1"
+      ],
+      "ok": [
+        "co-c05-n1"
+      ]
+    },
+    {
+      "id": "co-c06-n4-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c06-n4"
+      ],
+      "ok": [
+        "co-c06-n4"
+      ]
+    },
+    {
+      "id": "co-c07-n2-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c07-n2"
+      ],
+      "ok": [
+        "co-c07-n2"
+      ]
+    },
+    {
+      "id": "co-c07-n5-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c07-n5"
+      ],
+      "ok": [
+        "co-c07-n5"
+      ]
+    },
+    {
+      "id": "co-c07-n5-q4",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c07-n5"
+      ],
+      "ok": [
+        "co-c07-n5"
+      ]
+    },
+    {
+      "id": "co-c07-n6-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "co-c07-n6"
+      ],
+      "ok": [
+        "co-c07-n6"
+      ]
+    },
+    {
+      "id": "ds-c01-n4-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c01-n4"
+      ],
+      "ok": [
+        "ds-c01-n4"
+      ]
+    },
+    {
+      "id": "ds-c01-n4-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c01-n4"
+      ],
+      "ok": [
+        "ds-c01-n4"
+      ]
+    },
+    {
+      "id": "ds-c01-n4-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c01-n4"
+      ],
+      "ok": [
+        "ds-c01-n4"
+      ]
+    },
+    {
+      "id": "ds-c01-n5-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c01-n5"
+      ],
+      "ok": [
+        "ds-c01-n5"
+      ]
+    },
+    {
+      "id": "ds-c01-n6-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c01-n6"
+      ],
+      "ok": [
+        "ds-c01-n6"
+      ]
+    },
+    {
+      "id": "ds-c02-n1-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c02-n1"
+      ],
+      "ok": [
+        "ds-c02-n1"
+      ]
+    },
+    {
+      "id": "ds-c02-n2-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c02-n2"
+      ],
+      "ok": [
+        "ds-c02-n2"
+      ]
+    },
+    {
+      "id": "ds-c02-n5-q10",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c02-n5"
+      ],
+      "ok": [
+        "ds-c02-n5"
+      ]
+    },
+    {
+      "id": "ds-c02-n5-q9",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c02-n5"
+      ],
+      "ok": [
+        "ds-c02-n5"
+      ]
+    },
+    {
+      "id": "ds-c02-n6-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c02-n6"
+      ],
+      "ok": [
+        "ds-c02-n6"
+      ]
+    },
+    {
+      "id": "ds-c03-n2-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c03-n2"
+      ],
+      "ok": [
+        "ds-c03-n2"
+      ]
+    },
+    {
+      "id": "ds-c03-n3-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c03-n3"
+      ],
+      "ok": [
+        "ds-c03-n3"
+      ]
+    },
+    {
+      "id": "ds-c03-n5-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c03-n5"
+      ],
+      "ok": [
+        "ds-c03-n5"
+      ]
+    },
+    {
+      "id": "ds-c04-n1-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c04-n1"
+      ],
+      "ok": [
+        "ds-c04-n1"
+      ]
+    },
+    {
+      "id": "ds-c04-n4-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c04-n4"
+      ],
+      "ok": [
+        "ds-c04-n4"
+      ]
+    },
+    {
+      "id": "ds-c04-n5-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c04-n5"
+      ],
+      "ok": [
+        "ds-c04-n5"
+      ]
+    },
+    {
+      "id": "ds-c04-n6-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c04-n6"
+      ],
+      "ok": [
+        "ds-c04-n6"
+      ]
+    },
+    {
+      "id": "ds-c05-n1-q13",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c05-n1"
+      ],
+      "ok": [
+        "ds-c05-n1"
+      ]
+    },
+    {
+      "id": "ds-c05-n5-q7",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c05-n5"
+      ],
+      "ok": [
+        "ds-c05-n5"
+      ]
+    },
+    {
+      "id": "ds-c05-n6-q6",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c05-n6"
+      ],
+      "ok": [
+        "ds-c05-n6"
+      ]
+    },
+    {
+      "id": "ds-c06-n3-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c06-n3"
+      ],
+      "ok": [
+        "ds-c06-n3"
+      ]
+    },
+    {
+      "id": "ds-c06-n3-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c06-n3"
+      ],
+      "ok": [
+        "ds-c06-n3"
+      ]
+    },
+    {
+      "id": "ds-c06-n3-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c06-n3"
+      ],
+      "ok": [
+        "ds-c06-n3"
+      ]
+    },
+    {
+      "id": "ds-c06-n5-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c06-n5"
+      ],
+      "ok": [
+        "ds-c06-n5"
+      ]
+    },
+    {
+      "id": "ds-c06-n5-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c06-n5"
+      ],
+      "ok": [
+        "ds-c06-n5"
+      ]
+    },
+    {
+      "id": "ds-c07-n2-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c07-n2"
+      ],
+      "ok": [
+        "ds-c07-n2"
+      ]
+    },
+    {
+      "id": "ds-c07-n5-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c07-n5"
+      ],
+      "ok": [
+        "ds-c07-n5"
+      ]
+    },
+    {
+      "id": "ds-c07-n5-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c07-n5"
+      ],
+      "ok": [
+        "ds-c07-n5"
+      ]
+    },
+    {
+      "id": "ds-c07-n6-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c07-n6"
+      ],
+      "ok": [
+        "ds-c07-n6"
+      ]
+    },
+    {
+      "id": "ds-c08-n3-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c08-n3"
+      ],
+      "ok": [
+        "ds-c08-n3"
+      ]
+    },
+    {
+      "id": "ds-c08-n4-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c08-n4"
+      ],
+      "ok": [
+        "ds-c08-n4"
+      ]
+    },
+    {
+      "id": "ds-c08-n6-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c08-n6"
+      ],
+      "ok": [
+        "ds-c08-n6"
+      ]
+    },
+    {
+      "id": "ds-c09-n4-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c09-n4"
+      ],
+      "ok": [
+        "ds-c09-n4"
+      ]
+    },
+    {
+      "id": "ds-c09-n5-q5",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c09-n5"
+      ],
+      "ok": [
+        "ds-c09-n5"
+      ]
+    },
+    {
+      "id": "ds-c10-n1-q2",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c10-n1"
+      ],
+      "ok": [
+        "ds-c10-n1"
+      ]
+    },
+    {
+      "id": "ds-c10-n1-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c10-n1"
+      ],
+      "ok": [
+        "ds-c10-n1"
+      ]
+    },
+    {
+      "id": "ds-c10-n2-q1",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c10-n2"
+      ],
+      "ok": [
+        "ds-c10-n2"
+      ]
+    },
+    {
+      "id": "ds-c10-n3-q7",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c10-n3"
+      ],
+      "ok": [
+        "ds-c10-n3"
+      ]
+    },
+    {
+      "id": "ds-c10-n6-q3",
+      "scene": "course",
+      "status": "active",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "versionCount": 2,
+      "oldVersionHashKept": true,
+      "newReviewStatus": "approved",
+      "publicationStatus": "published",
+      "publicationVersion": 2,
+      "publicationHashMatches": true,
+      "auditLinked": true,
+      "auditVerdict": "approved",
+      "auditVersion": 2,
+      "nodeIds": [
+        "ds-c10-n6"
+      ],
+      "ok": [
+        "ds-c10-n6"
+      ]
+    }
+  ]
+}

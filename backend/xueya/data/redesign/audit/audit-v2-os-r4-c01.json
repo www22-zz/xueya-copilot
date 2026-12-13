@@ -1,0 +1,372 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:19:33+0800",
+  "total": 7,
+  "approved": 2,
+  "rejected": 5,
+  "questions": [
+    {
+      "id": "os-c01-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "624d5bf5a15ee851e68f1580cd29c41d17940899b0061fa005e9331373c4e13c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c01-n01-q4",
+          "derivation": "操作系统四大资源管理功能通常表述为：处理机管理、存储器管理、文件管理和设备管理。设备管理负责管理I/O设备及其控制器、驱动程序，完成设备分配、缓冲管理、设备独立性等。因此空缺处应填“设备”。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 回顾操作系统资源管理功能的标准分类：处理机管理、存储器管理、文件管理、设备管理。\\n2. 题干已列出前三项，第四项为设备管理。",
+              "answer": "设备"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "370a04845a1bc19215dc86bdc11d87c87fee916881c98726bd3ebe5860f2419b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "derivation": "CPU中用于记录当前运行状态（内核态/用户态）的寄存器称为程序状态字，英文为Program Status Word，缩写为PSW。部分体系结构中也称为状态寄存器（如x86的FLAGS/EFLAGS/RFLAGS），但题目明确要求程序状态字的英文缩写或中文名称，故标准答案为PSW或程序状态字。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 程序状态字的英文全称为Program Status Word。\\n2. 其标准英文缩写为PSW。\\n3. 中文名称即“程序状态字”。",
+              "answer": "PSW（或程序状态字）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c01-n02-q5",
+      "questionVersion": 1,
+      "contentHash": "cb0e04a689941ef5ed237b1b0fa9ee2d24d6d24a0a3bc8242e6a70a776a77965",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n02-q5",
+          "derivation": "（1）用户态进入内核态必须经由硬件定义的受控入口，典型三类是：①系统调用（syscall）：用户程序主动请求内核服务，例如 Linux x86-64 的 write() 通过 syscall 指令进入内核；②异常/陷阱（exception/trap）：程序执行中发生异常或执行陷阱指令，例如除零异常、缺页异常，或 int3 断点；③中断（interrupt）：外部设备或时钟异步打断用户程序，例如时钟中断、键盘中断。三者都由硬件保存现场并跳转到内核预设的入口地址，随后由内核处理并按约定返回用户态。\n（2）关中断、修改页表基址等属于特权指令，只能在内核态执行。用户程序若直接执行，CPU 检测到当前特权级低于指令要求的特权级，会触发保护异常（如 x86 的 #GP），不执行该指令，转入内核异常处理程序；操作系统通常终止该进程或进行相应处理，从而保护系统完整性。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "列出三类受控入口并各举一例：系统调用（如 Linux write()）、异常/陷阱（如除零异常或 int3）、中断（如时钟中断）。",
+              "answer": "系统调用（如 write()）、异常/陷阱（如除零异常或 int3）、中断（如时钟中断）。"
+            },
+            "p2": {
+              "steps": "特权指令只能在内核态执行；用户态执行时 CPU 检测特权级不足，触发保护异常（如 #GP），不执行指令，转入内核异常处理，通常终止进程。",
+              "answer": "用户态执行特权指令会触发保护异常（如 #GP），指令不执行，转入内核异常处理，通常终止该进程。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n02-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "09c0184819873b2e0a4aafc222f5ccb9a7affcf05becc406a0429d8a444e0a52",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c01-n03-q4",
+          "derivation": "系统调用约定中，用户程序将系统调用号放入约定寄存器（如 x86-64 的 rax），执行 syscall/sysenter/int 0x80 进入内核。内核根据系统调用号在系统调用表（syscall table）中查找对应的内核服务例程并调用。因此空格应填“系统调用表”。",
+          "optionChecks": [
+            "A: 不适用（本题为填空题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c01-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "a8577d72af977e0d79dbcf4faeeeb108f347ea5b0e34cc5173f93048c871b704",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“利用率”与“使用率”在中文教材中常可互换，均可视为正确答案。",
+        "result": {
+          "id": "os-c01-n05-q4",
+          "derivation": "多道程序设计的核心机制是：内存中同时驻留多道作业，当某道作业因 I/O 等待而阻塞时，CPU 转去执行另一道作业，从而避免 CPU 空闲。这样 CPU 与 I/O 设备可以并行工作，减少彼此的空闲时间。因此其主要目标是提高 CPU 与设备等资源的利用率（或使用率）。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 多道批处理系统通过作业调度与进程切换，使 CPU 在某作业等待 I/O 时执行其他作业。\n2. 这使 CPU 与 I/O 设备能够并行工作，减少空闲时间。\n3. 因此目标是提高资源的利用率。",
+              "answer": "利用率"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "“利用率”与“使用率”在中文教材中常可互换，均可视为正确答案。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“利用率”与“使用率”在中文教材中常可互换，均可视为正确答案。"
+      ]
+    },
+    {
+      "id": "os-c01-n03-q5",
+      "questionVersion": 1,
+      "contentHash": "5b001a60977acef96b3446150bed2265389bbe136105ae87e1d9395ec7dbc2bf",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n03-q5",
+          "derivation": "（1）按事件来源分类：中断来自 CPU 外部异步事件；系统调用是用户程序主动请求内核服务；异常是 CPU 执行指令时因内部原因同步发生、需内核处理的事件。P 执行访存指令时发现页不在内存，是该指令执行过程中同步触发的缺页，因此属于异常，具体是缺页异常（page fault），属于故障（fault）类异常，处理后重新执行触发异常的指令。（2）完整流程：① CPU 执行访存指令，MMU 查页表发现有效位为 0（页不在内存），产生缺页异常；② CPU 保存必要现场（如异常返回地址、状态寄存器等），从用户态切换到内核态，跳转到缺页异常处理程序；③ 内核根据异常地址、进程页表等判断是否为合法访问（地址是否在进程地址空间、权限是否匹配），非法则终止进程；④ 合法时确定所需页面在外存（交换区/文件）中的位置；⑤ 若无空闲物理页框，按置换算法选择牺牲页，若牺牲页被修改则先写回外存；⑥ 分配物理页框，必要时将所需页面从外存读入；⑦ 更新页表项（有效位置 1，填入物理页框号及访问/修改位等），必要时刷新 TLB；⑧ 恢复现场，返回用户态，重新执行同一条访存指令，此时命中页表完成访存。（3）相同点：二者都由用户态进入内核态，都需保存现场、切换到内核栈、执行内核代码，完成后返回用户态继续执行。不同点：read() 是用户程序主动通过陷入/系统调用指令（如 syscall/int）进入内核，属于系统调用，入口是系统调用处理程序，参数经约定寄存器/栈传递；缺页是执行访存指令时由 CPU/MMU 同步触发的异常，属于异常，入口是缺页异常处理程序，异常地址等由硬件提供，且处理后重新执行触发异常的指令，而系统调用通常从系统调用返回后继续执行后续指令。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "区分中断、异常、系统调用的来源与触发方式；缺页由当前访存指令同步触发，故为异常；异常按 Intel 分类为故障（fault），处理后重执行该指令。",
+              "answer": "属于异常，具体为缺页异常（page fault），属于故障（fault）类异常。"
+            },
+            "p2": {
+              "steps": "按硬件触发→内核入口→合法性检查→定位外存页面→分配/置换物理页框→读入页面→更新页表/TLB→恢复现场→重执行指令的顺序展开。",
+              "answer": "MMU 查页表发现页无效并触发缺页异常；CPU 保存现场并进入内核；内核检查访问合法性；定位外存页面；必要时置换并写回牺牲页；分配页框并读入页面；更新页表项并刷新 TLB；恢复现场返回用户态，重新执行同一条访存指令。"
+            },
+            "p3": {
+              "steps": "比较进入内核的触发方式、入口、参数来源、返回后执行位置。",
+              "answer": "相同点：都从用户态陷入内核态，保存现场、执行内核代码后返回用户态。不同点：read() 是用户主动执行陷入/系统调用指令进入系统调用处理程序，返回后执行后续指令；缺页是访存指令执行中由硬件同步触发的异常，进入缺页异常处理程序，处理后重新执行触发异常的同一条指令。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n03-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "a7136ec55efb49b6a5016c12e4cf5c4db07e285f4a59d5deb72e73010fec5cbe",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c01-n04-q4",
+          "derivation": "题目描述的是将操作系统中最基本的机制（进程调度、基本内存管理、进程间通信）保留在内核，而将文件系统、设备驱动等策略性/复杂服务移到用户态，以服务进程形式运行。这正是微内核（microkernel）结构的定义。宏内核/单体内核则将这些服务都放在内核中；层次结构强调分层调用；客户-服务器结构强调请求/服务模型，但题目强调“内核只保留最基本机制、其余作为用户态服务进程”，标准术语为微内核结构。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

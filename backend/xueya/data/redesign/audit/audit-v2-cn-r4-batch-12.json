@@ -1,0 +1,322 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:31+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c06-n07-q3",
+      "questionVersion": 1,
+      "contentHash": "67da1ac368f551f1777916816131c041c1130e719e50f7557ba0cb695dc577c8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n07-q3",
+          "derivation": "目的地址 10.1.2.3 与各前缀匹配：10.0.0.0/8 的前 8 位为 10，匹配；10.1.0.0/16 的前 16 位为 10.1，匹配；0.0.0.0/0 匹配所有地址。最长前缀为 /16，即表项②，下一跳为 192.168.0.1。",
+          "optionChecks": [
+            "A: 172.16.0.1 对应 /8，前缀较短，不采用",
+            "B: 192.168.0.1 对应 /16，前缀最长，采用",
+            "C: 203.0.113.1 对应默认路由 /0，前缀最短，不采用",
+            "D: 10.1.2.3 是目的地址本身，不是转发表中的下一跳"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n07-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "43d80c185422d9a9d523b8951990def61b5c7b030c0039d55fd76a1ebf3d9b48",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n01-q1",
+          "derivation": "按 Bellman-Ford 公式，分别计算经邻居 V 和 W 的路径代价：经 V 为 c(X,V)+D_V(N)=2+5=7；经 W 为 c(X,W)+D_W(N)=6+4=10。取最小值 min{7,10}=7。",
+          "optionChecks": [],
+          "finalAnswer": "7",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "解析中将距离单位表述为“跳数”不准确：题目给出的是链路开销，结果 7 是路径代价而非跳数；但不影响数值答案。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "9fb09fb0428c0dccc2c1273baeca9b18aa77bc878b8b5225fff150d8216071f8",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n01-q2",
+          "derivation": "Dijkstra 算法从 S 开始，逐步确定最短路径。第一轮松弛后得到各节点距离估计；随后依次确定 A、B、C、D 的最短距离。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 最短路径开销为 8，路径为 S→A→B→C→D；(2) 第一轮松弛后距离估计为 d(A)=2，d(B)=5，d(C)=∞，d(D)=∞",
+          "parts": {
+            "p1": {
+              "steps": "初始 d(S)=0，其余为 ∞。第一轮松弛 S 的邻居：d(A)=2，d(B)=5。之后确定 A，松弛 A 的邻居：d(B)=min(5,2+1)=3，d(C)=2+4=6。确定 B，松弛 B 的邻居：d(C)=min(6,3+2)=5。确定 C，松弛 C 的邻居：d(D)=5+3=8。因此 S 到 D 的最短路径为 S→A→B→C→D，开销 8。",
+              "answer": "最短路径开销为 8，路径为 S→A→B→C→D"
+            },
+            "p2": {
+              "steps": "第一轮松弛指将 S 加入已确定集合 N 后，对 S 的直接邻居进行距离更新：d(A)=c(S,A)=2，d(B)=c(S,B)=5；C、D 不是 S 的直接邻居，距离保持 ∞。",
+              "answer": "d(A)=2，d(B)=5，d(C)=∞，d(D)=∞"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "82925309a6f48d46939afd356bb966083f96f3c4ba6ae9a0592bdb8c3db73e58",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "若严格按公式计算且允许小数，则结果为 0.1；但 OSPF 开销字段为整数且最小值为 1，故标准答案为 1。",
+        "result": {
+          "id": "cn-c07-n02-q1",
+          "derivation": "OSPF 默认链路开销公式为 Cost = 10^8 / 带宽(bps)。接口带宽为 1000Mbps = 1000 × 10^6 bps = 10^9 bps。代入公式：Cost = 10^8 / 10^9 = 0.1。OSPF 链路开销通常取整数，且最小值为 1，因此实际默认开销值为 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "若严格按公式计算且允许小数，则结果为 0.1；但 OSPF 开销字段为整数且最小值为 1，故标准答案为 1。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 0.1 与 independent 的 1 不一致。; 题目明确要求按公式 10^8/带宽(bps) 计算，10^8/10^9=0.1，标准答案与解析在题设条件下正确；independent 引入 OSPF 实际取整/最小值为 1 的实现约束，超出题设，导致结论冲突。; 解析未提及取整或最小值 1，与 independent 的歧义说明不一致，需统一口径。",
+        "result": {
+          "id": "cn-c07-n02-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 0.1 与 independent 的 1 不一致。",
+            "题目明确要求按公式 10^8/带宽(bps) 计算，10^8/10^9=0.1，标准答案与解析在题设条件下正确；independent 引入 OSPF 实际取整/最小值为 1 的实现约束，超出题设，导致结论冲突。",
+            "解析未提及取整或最小值 1，与 independent 的歧义说明不一致，需统一口径。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:若严格按公式计算且允许小数，则结果为 0.1；但 OSPF 开销字段为整数且最小值为 1，故标准答案为 1。",
+        "semantic:标准答案 0.1 与 independent 的 1 不一致。; 题目明确要求按公式 10^8/带宽(bps) 计算，10^8/10^9=0.1，标准答案与解析在题设条件下正确；independent 引入 OSPF 实际取整/最小值为 1 的实现约束，超出题设，导致结论冲突。; 解析未提及取整或最小值 1，与 independent 的歧义说明不一致，需统一口径。"
+      ]
+    },
+    {
+      "id": "cn-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "7439b85cea2ff0b6e21269639eb9a2890bb081a3562ae79f155157902f1e1cce",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c07-n03-q1",
+          "derivation": "IPv4 组播地址 239.255.255.250 的二进制表示为：239 = 11101111，255 = 11111111，255 = 11111111，250 = 11111010。组播 MAC 地址格式为 01:00:5E:xx:xx:xx，其中 xx 由 IP 组播地址的低 23 位映射得到。IP 组播地址低 23 位为：去掉第一个字节的最高位（即去掉 11101111 的最高位 1），得到 1101111，再拼接后三个字节的低 23 位。具体地，低 23 位为：1101111 11111111 11111010。映射到 MAC 地址的后三个字节：第一个字节为 01101111 = 0x6F，第二个字节为 11111111 = 0xFF，第三个字节为 11111010 = 0xFA。因此组播 MAC 地址为 01:00:5E:6F:FF:FA。",
+          "optionChecks": [],
+          "finalAnswer": "01:00:5E:6F:FF:FA",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 01:00:5E:7F:FF:FA 与 independent 的 01:00:5E:6F:FF:FA 不一致。; 正确映射应取 IP 组播地址低 23 位：239.255.255.250 的低 23 位为 1101111 11111111 11111010，对应 0x6F 0xFF 0xFA，即 01:00:5E:6F:FF:FA。; 标准答案与解析把第 2 字节 255 的低 7 位误算为 0x7F，实际应为 0x6F，解析推导错误。",
+        "result": {
+          "id": "cn-c07-n03-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 01:00:5E:7F:FF:FA 与 independent 的 01:00:5E:6F:FF:FA 不一致。",
+            "正确映射应取 IP 组播地址低 23 位：239.255.255.250 的低 23 位为 1101111 11111111 11111010，对应 0x6F 0xFF 0xFA，即 01:00:5E:6F:FF:FA。",
+            "标准答案与解析把第 2 字节 255 的低 7 位误算为 0x7F，实际应为 0x6F，解析推导错误。"
+          ],
+          "correctedAnswer": "01:00:5E:6F:FF:FA"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 01:00:5E:7F:FF:FA 与 independent 的 01:00:5E:6F:FF:FA 不一致。; 正确映射应取 IP 组播地址低 23 位：239.255.255.250 的低 23 位为 1101111 11111111 11111010，对应 0x6F 0xFF 0xFA，即 01:00:5E:6F:FF:FA。; 标准答案与解析把第 2 字节 255 的低 7 位误算为 0x7F，实际应为 0x6F，解析推导错误。"
+      ]
+    },
+    {
+      "id": "cn-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "680f59c9f65b107259a66a5f829a70a82302aa4f40006c9da97072cca85daa55",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目描述的映射规则“xx 由 IP 地址第 24~31 位（去掉最高位 0）填充”表述不准确，标准 IPv4 组播 MAC 映射规则是取 IP 组播地址的低 23 位（即去掉第一个字节的最高位 1），但根据选项和常见题目表述，此处应理解为取 IP 地址的后三个字节（即第 24~31 位）并去掉最高位 0，映射到 MAC 地址的后三个字节。",
+        "result": {
+          "id": "cn-c07-n03-q2",
+          "derivation": "IP 组播地址 239.1.2.3 的二进制表示为：239 = 11101111，1 = 00000001，2 = 00000010，3 = 00000011。组播 MAC 地址格式为 01:00:5E:xx:xx:xx，其中 xx 由 IP 地址的低 23 位映射得到。低 23 位为：去掉第一个字节的最高位（即去掉 11101111 的最高位 1），得到 1101111，再拼接后三个字节的低 23 位。具体地，低 23 位为：1101111 00000001 00000010 00000011。映射到 MAC 地址的后三个字节：第一个字节为 01101111 = 0x6F，第二个字节为 00000001 = 0x01，第三个字节为 00000010 = 0x02。因此组播 MAC 地址为 01:00:5E:6F:01:02。但选项中没有此答案，需重新检查映射规则。题目描述为“xx 由 IP 地址第 24~31 位（去掉最高位 0）填充”，这可能意味着只取 IP 地址的后三个字节（即第 24~31 位），并去掉最高位 0。IP 地址 239.1.2.3 的后三个字节为 1.2.3，即 00000001 00000010 00000011。去掉最高位 0 后，得到 0000001 00000010 00000011，映射到 MAC 地址的后三个字节为 01:02:03。因此组播 MAC 地址为 01:00:5E:01:02:03。",
+          "optionChecks": [
+            "A: 01:00:5E:01:02:03 — 符合映射规则，正确。",
+            "B: 01:00:5E:01:02:83 — 第三个字节为 0x83，与 IP 地址第三个字节 3 不符，错误。",
+            "C: 01:00:5E:81:02:03 — 第一个字节为 0x81，与 IP 地址第二个字节 1 不符，错误。",
+            "D: 01:00:5E:01:02:07 — 第三个字节为 0x07，与 IP 地址第三个字节 3 不符，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目描述的映射规则“xx 由 IP 地址第 24~31 位（去掉最高位 0）填充”表述不准确，标准 IPv4 组播 MAC 映射规则是取 IP 组播地址的低 23 位（即去掉第一个字节的最高位 1），但根据选项和常见题目表述，此处应理解为取 IP 地址的后三个字节（即第 24~31 位）并去掉最高位 0，映射到 MAC 地址的后三个字节。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案选项 A（01:00:5E:01:02:03）与 independent 的 finalAnswer=0 一致。; 但 independent 的推导过程混乱且自相矛盾，多次给出错误中间结果（如 0x6F:01:02），最终才改用题目自定义规则得出 A。; 题目映射规则表述不准确：标准 IPv4 组播 MAC 映射应取 IP 低 23 位，239.1.2.3 应映射为 01:00:5E:6F:01:02，而非 01:00:5E:01:02:03；选项设计与标准规则不符。; 解析中大量自我否定和错误推导，教学上不可直接发布，需重写解析并修正题目规则表述或选项。",
+        "result": {
+          "id": "cn-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "标准答案选项 A（01:00:5E:01:02:03）与 independent 的 finalAnswer=0 一致。",
+            "但 independent 的推导过程混乱且自相矛盾，多次给出错误中间结果（如 0x6F:01:02），最终才改用题目自定义规则得出 A。",
+            "题目映射规则表述不准确：标准 IPv4 组播 MAC 映射应取 IP 低 23 位，239.1.2.3 应映射为 01:00:5E:6F:01:02，而非 01:00:5E:01:02:03；选项设计与标准规则不符。",
+            "解析中大量自我否定和错误推导，教学上不可直接发布，需重写解析并修正题目规则表述或选项。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目描述的映射规则“xx 由 IP 地址第 24~31 位（去掉最高位 0）填充”表述不准确，标准 IPv4 组播 MAC 映射规则是取 IP 组播地址的低 23 位（即去掉第一个字节的最高位 1），但根据选项和常见题目表述，此处应理解为取 IP 地址的后三个字节（即第 24~31 位）并去掉最高位 0，映射到 MAC 地址的后三个字节。",
+        "semantic:标准答案选项 A（01:00:5E:01:02:03）与 independent 的 finalAnswer=0 一致。; 但 independent 的推导过程混乱且自相矛盾，多次给出错误中间结果（如 0x6F:01:02），最终才改用题目自定义规则得出 A。; 题目映射规则表述不准确：标准 IPv4 组播 MAC 映射应取 IP 低 23 位，239.1.2.3 应映射为 01:00:5E:6F:01:02，而非 01:00:5E:01:02:03；选项设计与标准规则不符。; 解析中大量自我否定和错误推导，教学上不可直接发布，需重写解析并修正题目规则表述或选项。"
+      ]
+    }
+  ]
+}

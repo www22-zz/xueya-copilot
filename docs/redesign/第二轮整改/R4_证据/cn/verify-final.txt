@@ -1,0 +1,11 @@
+course=course-computer-network
+gate=qa-v2.0
+chapters=10
+leaves=52
+gaps={}
+singleTypeNodes={}
+unexpectedLeafIds=[]
+publishedTotals={"questions": 1187, "questionVersions": 2599, "published": 1006, "attempts": 331}
+reportApproved=112
+reportApprovedPublished=112
+ok=True

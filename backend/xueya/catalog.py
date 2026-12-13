@@ -27,6 +27,11 @@ TRUSTED_PLAN_FIELD = 'accountId'
 TRUSTED_JOB_TYPES = ('exam-assemble', 'space-plan-generate', 'space-framework', 'space-quiz-generate', 'space-quiz-evaluate')
 OWNER_VISIBILITIES = ('public', 'personal')
 QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat')
+# Standalone practice attempts are accepted for these question scenes. A question's
+# scene must match its own row, so an exam408 question is only ever attempted as
+# exam408 (it can never be smuggled in as course/algorithm history). Paper attempts
+# remain disabled here: exam papers are written by CatalogExamService.
+ATTEMPT_SCENES = ('course', 'algorithm', 'exam408')
 PUBLIC_REVIEW_STATUSES = ('approved',)
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
 
@@ -566,9 +571,14 @@ class CatalogRepository:
                 'mastered': mastered, 'latest': list(latest.values())}
 
     def review_questions(self, owner_id, *, limit=100):
+        # Latest attempt per question with a stable tie-break: two attempts can share
+        # the same millisecond timestamp, so the highest rowid must win deterministically.
         rows = self.db.all("SELECT a.* FROM attempts a JOIN questions q ON q.id=a.question_id "
-                           "JOIN (SELECT question_id,MAX(created_at) m FROM attempts WHERE owner_id=? GROUP BY question_id) latest "
-                           "ON latest.question_id=a.question_id AND latest.m=a.created_at WHERE a.owner_id=? ORDER BY a.created_at DESC LIMIT ?",
+                           "WHERE a.owner_id=? AND a.rowid IN ("
+                           "  SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER ("
+                           "    PARTITION BY question_id ORDER BY created_at DESC, rowid DESC) rn "
+                           "    FROM attempts WHERE owner_id=?) WHERE rn=1)"
+                           " ORDER BY a.created_at DESC, a.rowid DESC LIMIT ?",
                            (owner_id, owner_id, int(max(1, min(500, limit)))))
         active = set()
         username = self._exam_username(owner_id)
@@ -658,7 +668,7 @@ class CatalogRepository:
         if supplied_version is not None:
             require(type(supplied_version) is int and supplied_version == row['version'], 'STALE_QUESTION_VERSION')
         scene = value.get('scene') or row['scene']
-        require(scene == row['scene'] and scene in ('course', 'algorithm'), 'INVALID_ATTEMPT_SCENE')
+        require(scene == row['scene'] and scene in ATTEMPT_SCENES, 'INVALID_ATTEMPT_SCENE')
         require(not value.get('paperId'), 'PAPER_ATTEMPT_NOT_ENABLED')
         username = self._exam_username(owner_id)
         if username:

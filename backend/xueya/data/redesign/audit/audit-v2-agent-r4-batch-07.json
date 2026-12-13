@@ -1,0 +1,171 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:48+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "9aca03dc8d91618c690f5d5aad8584ef1bda82970cbad0b7a0d04130a8051a24",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目为单空填空，但“摘要”“概括”“压缩”等表述均可成立，未限定唯一术语；若要求严格术语，常见标准答案为“摘要”。",
+        "result": {
+          "id": "ag-c02-n02-q2",
+          "type": "fill",
+          "derivation": "题目问工具返回内容过长时的常见处理：先做某种压缩/精简或截断，再回填上下文以控制预算。在上下文工程中，常见做法是对长返回内容先做摘要（概括要点）或截断，以降低 token 占用。因此空格处应填“摘要”或“概括/压缩”等表述。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "摘要",
+            "概括",
+            "压缩"
+          ],
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目为单空填空，但“摘要”“概括”“压缩”等表述均可成立，未限定唯一术语；若要求严格术语，常见标准答案为“摘要”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "独立解给出的“概括”未列入标准答案，但标准答案已含“摘要/压缩/摘要压缩/提取要点”，语义覆盖充分，不影响判分",
+            "题目为单空填空且接受多个近义表述，存在轻微非唯一性，但属于合理宽答，教学可接受"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目为单空填空，但“摘要”“概括”“压缩”等表述均可成立，未限定唯一术语；若要求严格术语，常见标准答案为“摘要”。"
+      ]
+    },
+    {
+      "id": "ag-c02-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "cded155a308b51fef418b6f5df5ac6fd7cad410445ff1eec0626541d9a42dac6",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n01-q3",
+          "derivation": "模型参数中固化的是训练语料中的统计规律，训练完成后不会自动获得实时日期；模型记忆的“当前日期”可能来自训练数据或系统提示，既可能过时也可能错误。若据此安排日程，会产生日期错位等不可复核的错误。因此应由系统在运行时注入可信的当前日期事实，例如在系统提示或工具返回中提供日期，或让 Agent 调用系统时间/日历工具获取。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 模型的知识来自训练数据，训练截止后时间继续流逝，模型无法自动感知。2. 模型若凭记忆回答日期，可能把训练语料中的日期或上次对话中的日期当作当前日期，产生过时或幻觉。3. 日期是强时效、可外部确定的事实，应由可信系统源提供而非依赖参数记忆。",
+              "answer": "因为模型参数在训练后固定，不能自动感知训练截止后的时间变化；凭记忆给出的日期可能过时或来自训练语料/上下文而错误，日期属于强时效事实，应由系统实时提供以保证正确性。"
+            },
+            "p2": {
+              "steps": "在构造请求时由运行环境读取系统时钟，将当前日期以明确事实写入系统提示（如“当前日期：YYYY-MM-DD”），或提供 get_current_date 工具让 Agent 调用并返回系统时间；Agent 依据该返回值安排日程。",
+              "answer": "由系统在运行时读取系统时钟，把当前日期注入系统提示（或通过时间工具返回给 Agent），例如系统提示中加入“当前日期：2025-01-01”，Agent 以该事实为准。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "30403107e326e642bd3d066d66606a475f029c309db30a8c61964b2ab607e41b",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n02-q1",
+          "derivation": "逐项分析：A 错，token 数不仅影响计费，还决定是否超出上下文窗口，从而影响任务能否完成；B 对，上下文窗口是模型一次可处理的 token 总容量，通常包含系统提示、对话历史、工具描述和工具返回结果等；C 错，汉字的分词方式因模型分词器而异，并不恒等于一个 token；D 错，窗口增大可缓解但不能完全消除关键信息被淹没（lost in the middle）的问题。故正确项为 B。",
+          "optionChecks": [
+            "A: 错误。token 数还受上下文窗口限制，超限会导致截断或无法完成。",
+            "B: 正确。上下文窗口容纳系统提示、历史、工具描述与工具返回等全部输入 token。",
+            "C: 错误。汉字 token 数取决于具体分词器，可能一个或多个 token。",
+            "D: 错误。窗口增大只能缓解，不能完全消除关键信息淹没问题。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

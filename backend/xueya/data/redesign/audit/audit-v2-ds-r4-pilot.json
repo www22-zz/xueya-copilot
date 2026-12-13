@@ -1,0 +1,203 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T17:09:02+0800",
+  "total": 4,
+  "approved": 4,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ds-c01-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "4404cfe97dfcd09ac51c10b6d4ee67cf4f8d746c2df66086025b24f9e5c54a7d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n1-r4q1",
+          "derivation": "题目给出的结构关系是：除首元素外每个元素恰有一个直接前驱，除尾元素外每个元素恰有一个直接后继。这正是线性结构（线性表）的定义：元素按一对一的前驱/后继关系排列，首元素无前驱，尾元素无后继。树形结构中除根外每个元素恰有一个前驱，但可有多个后继；图状结构中前驱/后继数量不固定；集合结构元素间无序且无前驱/后继关系。因此该结构属于线性结构。",
+          "optionChecks": [],
+          "finalAnswer": "线性结构",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ec36ac7b004c8b00e79a78dbee651ac63c03490d52bf7731cc3b1431365d90d4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q1",
+          "derivation": "逐项分析：A错误，算法是解决问题的方法与步骤，不依赖于是否在计算机上运行；B正确，算法是解决问题的方法与步骤，程序是算法在某种语言中的实现；C错误，算法必须满足有穷性，程序不一定（如死循环程序）；D错误，算法与程序不是完全等价的概念。",
+          "optionChecks": [
+            "A: 错误，算法不以在计算机上运行为前提",
+            "B: 正确，符合算法与程序的定义",
+            "C: 错误，算法必须有穷，程序不一定有穷",
+            "D: 错误，二者概念不同"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q2",
+      "questionVersion": 1,
+      "contentHash": "920520338c87e3e6fa1bb4d643939cda991a6da921a665d209cbb56e1691fde5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q2",
+          "derivation": "算法的五个特性通常指有穷性、确定性、可行性、输入、输出。题目描述“保证算法在执行有限步之后能够结束、不会陷入死循环”，对应有穷性（有限性）的定义。",
+          "optionChecks": [],
+          "finalAnswer": "有穷性",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q3",
+      "questionVersion": 1,
+      "contentHash": "58fe39f42fbe5931ae48d4a31de326f0a0ca7a5ee43703cbc7c16f375a2a4bad",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n4-r4q3",
+          "derivation": "算法评价不能只看结果正确，还要考虑效率、资源消耗、可读性、健壮性等；时间与空间可通过预处理/缓存、压缩存储等方式相互转化，但评价时必须固定问题规模 n，否则复杂度比较失去统一基准。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 结果正确只是算法的基本要求，不是充分条件。2. 还应考察时间效率（时间复杂度/运行时间），因为实际应用有响应时间要求。3. 考察空间效率（空间复杂度/内存占用），因为设备内存有限。4. 考察可读性与可维护性，便于理解、调试和修改。5. 考察健壮性，能处理非法输入、边界情况和异常。6. 还可考虑稳定性、实现难度、可扩展性等。",
+              "answer": "除结果正确外，还必须考察时间效率、空间效率、可读性/可维护性、健壮性等（至少三点）。理由：算法需在有限时间和内存内完成，便于理解和维护，并能正确处理各种输入情况。"
+            },
+            "p2": {
+              "steps": "1. 时间与空间可相互转化：例如用额外数组缓存中间结果，减少重复计算，以空间换时间；或用压缩、原地算法减少存储，以时间换空间。2. 具体例子：预处理并存储查找表，查询时 O(1)，但占用 O(n) 空间；不存储则每次查询 O(n)，节省空间。3. 评价算法时必须固定问题规模 n，因为时间/空间复杂度是 n 的函数，不同 n 下的比较结果可能不同；只有在同一 n 或同一增长趋势下比较才有意义。",
+              "answer": "例如用额外存储缓存中间结果以空间换时间，或压缩/原地计算以时间换空间。评价时必须固定问题规模 n，因为复杂度随 n 变化，只有统一 n 才能公平比较。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n4-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

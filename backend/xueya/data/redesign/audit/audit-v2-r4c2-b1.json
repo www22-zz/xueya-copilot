@@ -1,0 +1,255 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:37:09+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4-408-c2-41a",
+      "questionVersion": 1,
+      "contentHash": "49704d9ce8e3a173d474f63ac0b5ab59fc8530e46b5a9646475f752fb64135e3",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                5,
+                9,
+                14,
+                30,
+                18,
+                20,
+                22,
+                21,
+                12,
+                17,
+                27,
+                25
+              ],
+              "sum": 220,
+              "count": 12,
+              "complete": true
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  5,
+                  9,
+                  14,
+                  30,
+                  18,
+                  20,
+                  22,
+                  21,
+                  12,
+                  17,
+                  27,
+                  25
+                ],
+                "sum": 220,
+                "count": 12,
+                "complete": true
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-41a",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-41b",
+      "questionVersion": 1,
+      "contentHash": "da6aacdafe9b35f414d9fe9eeed1789bfb60499e6681ec3142fbc7b672471b1e",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                41,
+                68,
+                81,
+                18,
+                31,
+                44,
+                5,
+                57,
+                22,
+                35,
+                null
+              ],
+              "alpha": 0.7692307692307693,
+              "successComparisons": {
+                "18": 1,
+                "31": 2,
+                "44": 3,
+                "5": 4,
+                "57": 5,
+                "22": 2,
+                "35": 3,
+                "68": 1,
+                "81": 2,
+                "41": 1
+              },
+              "aslSuccess": 2.4,
+              "failComparisons": [
+                1,
+                1,
+                11,
+                10,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "aslFailure": 5.230769230769231
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  41,
+                  68,
+                  81,
+                  18,
+                  31,
+                  44,
+                  5,
+                  57,
+                  22,
+                  35,
+                  null
+                ],
+                "alpha": 0.7692307692307693,
+                "successComparisons": {
+                  "18": 1,
+                  "31": 2,
+                  "44": 3,
+                  "5": 4,
+                  "57": 5,
+                  "22": 2,
+                  "35": 3,
+                  "68": 1,
+                  "81": 2,
+                  "41": 1
+                },
+                "aslSuccess": 2.4,
+                "failComparisons": [
+                  1,
+                  1,
+                  11,
+                  10,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ],
+                "aslFailure": 5.230769230769231
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-41b",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

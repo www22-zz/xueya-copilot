@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-13T16:41:48+0800",
+  "tokenUsage": {
+    "polish": {
+      "calls": 23,
+      "cachedCalls": 0,
+      "promptTokens": 27954,
+      "completionTokens": 29821,
+      "totalTokens": 57775
+    },
+    "audit-review": {
+      "calls": 7,
+      "cachedCalls": 0,
+      "promptTokens": 21529,
+      "completionTokens": 581,
+      "totalTokens": 22110
+    }
+  },
+  "billingNote": "供应商未返回价格，金额记为 unknown；token 来自响应 usage 字段（非缓存真实调用）。"
+}

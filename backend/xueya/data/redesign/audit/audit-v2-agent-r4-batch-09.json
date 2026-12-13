@@ -1,0 +1,166 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:51+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c02-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "0c4ea60a7018e4584e51e44241f615ab4fccddc28e9d58faba655081d547f8aa",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c02-n03-q3",
+          "derivation": "题干描述的是按概率从高到低累加，取累计概率首次达到阈值 p 的最小 token 集合，再在该集合内重新归一化后采样。这正是 nucleus sampling（核采样）的定义，也称 top-p sampling。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "核采样",
+            "nucleus sampling",
+            "top-p sampling",
+            "Top-p采样"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "cf6a1cbc9d8065e413c305ad7127ed68a6ee0077de7c01dc88fe996ccceae892",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n04-q1",
+          "derivation": "系统提示用于设定全局行为规则、角色与安全边界；用户输入表达本次具体需求。正常情况下用户输入不应覆盖系统约束，因此 A 正确。B 错：二者作用与优先级不同，不能等价替换。C 错：系统提示长度并无“只能一句话”的限制。D 错：用户输入优先级并不总是高于系统提示，系统约束通常优先。",
+          "optionChecks": [
+            "A: 正确，系统提示定义全局规则，用户输入表达本次需求，且用户输入不应轻易覆盖系统约束",
+            "B: 错误，二者不等价，不能互相替换",
+            "C: 错误，系统提示没有只能一句话的限制",
+            "D: 错误，用户输入优先级并非总高于系统提示"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "537c9cd50a7925818b5d3600f5ce66e27766019c79e6c4258e4d62c7ef396545",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n04-q2",
+          "derivation": "可维护的提示应结构清晰、信息必要且可复用。A 明确角色与目标，是提示的基本组成；B 说明可用工具与资源，便于模型正确调用并降低歧义；C 给出约束、流程与终止条件，可控制行为并保证可维护性；D 加入大量与任务无关的背景故事会增加噪声、降低可维护性，不属于必要组成部分。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 成立。角色与目标是提示的核心要素，明确模型身份和任务目标。",
+            "B: 成立。工具与资源说明（名称、参数、使用条件）有助于正确执行任务。",
+            "C: 成立。约束、流程与终止条件能规范行为并提高可维护性。",
+            "D: 不成立。大量无关背景故事会增加噪声，不利于可维护性。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

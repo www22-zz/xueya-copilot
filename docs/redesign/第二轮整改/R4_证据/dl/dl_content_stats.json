@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-13",
+  "courseId": "course-deep-learning",
+  "nodes": 49,
+  "contentSource": "12 nodes real API (mimo-v2.6-flash, 3 successful batches) + 37 nodes offline-authored by agent",
+  "L1": {
+    "min": 135,
+    "avg": 182,
+    "max": 262
+  },
+  "L2": {
+    "min": 354,
+    "avg": 566.7,
+    "max": 1126
+  },
+  "goalsMinPerNode": 3,
+  "misconceptionsMinPerNode": 2,
+  "practiceBoundary": "all practice nodes CPU-only, small dataset, minutes; no GPU/SOTA/fabricated metrics",
+  "note": "内容长度阈值（L1>=120, L2>=300）与 OS 课程记录口径一致，本课程实际高于该下限"
+}

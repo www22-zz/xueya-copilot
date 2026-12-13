@@ -1,0 +1,174 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:26+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "d347d7c61b926194b830f5477f9c14d50a2fe8bac36479e746d72d177d760231",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n03-q1",
+          "derivation": "题目问应对 Agent 生态快速版本变化最有效的做法。Agent 生态中外部依赖和接口变化频繁，若盲目跟随最新版本或不做测试，容易引入不兼容和回归问题；不记录版本号则无法复现和定位问题。更稳妥的工程实践是：固定关键依赖版本以控制变更范围，为外部接口增加适配层以隔离变化，并建立回归测试以验证升级或接口变化后的正确性。因此选项 B 最有效。",
+          "optionChecks": [
+            "A: 所有依赖都跟随最新版本自动升级，会放大版本变化带来的不兼容风险，且缺少控制与验证，不是最有效做法。",
+            "B: 固定关键依赖版本、为外部接口加适配层、建立回归测试，能控制依赖变更、隔离外部接口变化并通过测试保障正确性，是最有效做法。",
+            "C: 不记录任何版本号会破坏可复现性，增加维护和排障难度，不是有效做法。",
+            "D: 每次升级后直接上线、不做事前测试，容易把回归问题带入生产环境，不是有效做法。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "74d689c118b18aa057f7c0b9ed5db175f02289cf73ea0bb60da2317e7f2bde8a",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "不同教材或协议文档可能使用“能力声明”“能力通告”“能力公布”等近义表述，但语义均指向向其他 Agent 公开自身能力。",
+        "result": {
+          "id": "ag-c07-n02-q2",
+          "derivation": "题干描述的是 Agent 在协作前向其他 Agent 声明自身可执行的功能或服务，使对方能够发现并选择合适协作者。该机制在 Agent 间协作协议中通常称为“能力声明”（capability declaration），也可表述为“能力通告/能力公布”。核心是让其他 Agent 知道本 Agent 具备哪些能力。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "能力声明",
+            "能力通告",
+            "能力公布"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "不同教材或协议文档可能使用“能力声明”“能力通告”“能力公布”等近义表述，但语义均指向向其他 Agent 公开自身能力。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案接受“发现/发现机制/声明/广播”，解析也明确称“能力发现（capability discovery）”；但独立解题结论为“能力声明/能力通告/能力公布”，核心术语与标准答案不一致。; 题干“先让其他 Agent 知道自己具备哪些能力”更贴近“能力声明/通告”，而“能力发现”侧重查找与识别，二者在 Agent 协作协议中并非同一机制；解析把“声明”与“发现”混为一谈，术语边界不清。; 标准答案同时接受“发现”和“声明/广播”，使填空答案过宽，无法唯一判定；独立结果也指出存在近义表述歧义，教学上不宜作为唯一答案发布。",
+        "result": {
+          "id": "ag-c07-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案接受“发现/发现机制/声明/广播”，解析也明确称“能力发现（capability discovery）”；但独立解题结论为“能力声明/能力通告/能力公布”，核心术语与标准答案不一致。",
+            "题干“先让其他 Agent 知道自己具备哪些能力”更贴近“能力声明/通告”，而“能力发现”侧重查找与识别，二者在 Agent 协作协议中并非同一机制；解析把“声明”与“发现”混为一谈，术语边界不清。",
+            "标准答案同时接受“发现”和“声明/广播”，使填空答案过宽，无法唯一判定；独立结果也指出存在近义表述歧义，教学上不宜作为唯一答案发布。"
+          ],
+          "correctedAnswer": [
+            "能力声明",
+            "能力通告",
+            "能力公布"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:不同教材或协议文档可能使用“能力声明”“能力通告”“能力公布”等近义表述，但语义均指向向其他 Agent 公开自身能力。",
+        "semantic:标准答案接受“发现/发现机制/声明/广播”，解析也明确称“能力发现（capability discovery）”；但独立解题结论为“能力声明/能力通告/能力公布”，核心术语与标准答案不一致。; 题干“先让其他 Agent 知道自己具备哪些能力”更贴近“能力声明/通告”，而“能力发现”侧重查找与识别，二者在 Agent 协作协议中并非同一机制；解析把“声明”与“发现”混为一谈，术语边界不清。; 标准答案同时接受“发现”和“声明/广播”，使填空答案过宽，无法唯一判定；独立结果也指出存在近义表述歧义，教学上不宜作为唯一答案发布。"
+      ]
+    },
+    {
+      "id": "ag-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "a47eb10652c7ab128700af600d82b353d067b33d2ac587617eab887b2df50543",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n02-q3",
+          "derivation": "厂商发布的协议草案只是候选规范，尚未经过正式标准化流程，其版本、条款和兼容性都可能变化；同时，是否成为行业标准还取决于官方标准化组织、生态采用情况和实际互操作验证。因此把草案直接写成“行业标准”的主要问题是混淆了草案与正式标准，并忽视版本与采用情况核对。逐项看：A 正确指出草案不是标准、版本条款可能变化、应以官方文档和实际采用情况核对；B 说草案一定不能用于任何实验，过于绝对，草案可用于实验和评估；C 说草案比正式标准更权威应照抄，错误；D 说草案没有技术内容无法讨论，错误。",
+          "optionChecks": [
+            "A: 正确。草案不等于正式标准，版本与条款可能变化，应核对官方文档和实际采用情况。",
+            "B: 错误。草案可以用于实验、原型验证和讨论，并非绝对不能使用。",
+            "C: 错误。草案通常不如正式标准权威，也不应盲目照抄。",
+            "D: 错误。草案通常包含技术内容，可以讨论和评审。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

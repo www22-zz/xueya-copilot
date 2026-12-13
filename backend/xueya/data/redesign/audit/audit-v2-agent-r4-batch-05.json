@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:35+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c01-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "08e0ba5b852d9bbbd646be99e137d8cdcb72c3079db003c778da6ed25985a13a",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c01-n05-q2",
+          "type": "fill",
+          "derivation": "题目描述的是 Agent 治理中的高风险动作控制。对于删除数据、支付、对外发送等不可逆或影响较大的操作，常见治理原则是在自动执行前引入人工介入，即由人进行确认或审批，以降低误操作和越权风险。因此空格处应填“确认”或“审批”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "确认",
+            "审批"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c01-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "a7476d70a38edee0377023f76451fe76ff09dedb41c18be7cd13b54ec1b67ea8",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n04-q4",
+          "derivation": "逐项分析任务成功率与成本之间的权衡。A：增加反思轮次会让模型进行更多次推理/调用，可能修正错误从而提高部分任务成功率，但调用次数与 token 消耗增加，成本上升，正确。B：对简单事实查询增加长思维链会增加推理 token 与调用开销，通常提高而非降低成本，错误。C：工具失败重试若无上限，遇到持续故障会反复调用，单点故障被放大为大量调用成本，应设上限，正确。D：平均成功率相同不代表失败分布相同；失败集中在高风险/高损失任务与分散在低损失任务上的实际损失不同，错误。因此正确项为 A、C。",
+          "optionChecks": [
+            "A: 正确，反思轮次增加调用与 token，成本上升，但可能提升部分任务成功率",
+            "B: 错误，简单事实查询加长思维链通常增加成本",
+            "C: 正确，重试不设上限会放大单点故障的调用成本",
+            "D: 错误，平均成功率相同但失败分布不同，实际损失可能不同"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "c02b7b319e2b6aa25f02253cfd369937174bd11bb8b6b2a31d8e6fd813c916b9",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n05-q1",
+          "derivation": "“最小授权与人工监督”要求权限按任务最小化，并对高风险、不可逆操作引入人工确认与审计留痕。A 开放全部工具权限，违背最小授权；B 按任务只开放必需工具，不可逆动作人工确认并留痕，同时满足最小授权与人工监督；C 仅靠提示词约束而不做权限限制，不能保证最小授权；D 由模型自行决定处理并继续执行，缺乏人工监督。故最符合的是 B。",
+          "optionChecks": [
+            "A: 不符合，全部工具权限违反最小授权",
+            "B: 符合，按任务最小授权，不可逆动作人工确认并留痕",
+            "C: 不符合，仅提示词约束，无权限控制与人工监督",
+            "D: 不符合，模型自行决定并继续执行，缺少人工监督"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

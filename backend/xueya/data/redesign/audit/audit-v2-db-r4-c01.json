@@ -1,0 +1,626 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:51:47+0800",
+  "total": 12,
+  "approved": 9,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "db-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "6a90de6228519b2dc39d9044690ee16945672338e26f8b67c883a3160b6afa4c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n01-q1",
+          "derivation": "题干现象是同一事实（学生专业）在选课文件与档案文件中各存一份，修改后只更新了一处，产生数据不一致。文件系统实现中数据面向应用、重复存储，缺乏统一控制。改用数据库系统后，数据按整体结构组织，同一事实尽量只存一处，其他数据通过联系/引用关联，修改点唯一；同时 DBMS 提供统一的数据完整性、并发与更新控制，从根本上减少冗余及更新异常。选项A错误：数据库并非简单把三个文件合并成一个物理文件，逻辑集成不等于物理集中；选项C错误：外模式是用户视图，与消除冗余和更新不一致无直接根本关系；选项D错误：数据库数据是长期保存的，不是只在内存临时存在。",
+          "optionChecks": [
+            "A: 错误。数据库的集成性是逻辑上的集中组织，不是把三个文件合并成一个物理文件；且“不再出现两份数据”表述不准确。",
+            "B: 正确。指出同一事实只存一处、其余通过引用关联、修改点唯一，并由 DBMS 统一实施完整性控制，直接对应消除不一致的根本原因。",
+            "C: 错误。外模式解决用户视图与安全性等问题，不能直接消除同一事实的重复存储与更新不一致。",
+            "D: 错误。数据库数据具有长期保存性，并非只在内存临时存在。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "a3fc4d42177a6f672b57971e1d6bd89b10824bf4f579e9e0b0f2be9e8584a9f5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n01-q2",
+          "derivation": "数据管理技术发展三阶段为：人工管理阶段、文件系统阶段、数据库系统阶段。人工管理阶段数据不长期保存在计算机内，程序与数据不可分离，数据面向应用、重复定义，且没有专门软件管理数据。因此该阶段是人工管理阶段。",
+          "optionChecks": [],
+          "finalAnswer": "人工管理",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "24f2d56fae71bc560fa6e6268661e2b0808ad7fe69004c1e5958b093ce76af67",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c01-n02-q2",
+          "derivation": "题目描述的是数据库全局逻辑结构（模式）改变时，通过修改外模式/模式映像使外模式保持不变，从而应用程序无需修改。这正是逻辑数据独立性的定义：模式改变不影响外模式及基于外模式的应用程序。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "逻辑数据独立性",
+            "逻辑独立性"
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "f7fb004c69a4f167c082d77b16ace3c71a59762b9237030238843c437fef7a42",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n02-q3",
+          "derivation": "逐项判断：A 正确，一个数据库可有多个外模式，对应不同用户/应用视图；B 正确，内模式（存储方式）改变时修改模式/内模式映像使模式不变，属于物理数据独立性；C 错误，外模式/模式映像保证的是模式改变时外模式及应用程序不变，即逻辑独立性，而非内模式改变时；D 正确，一个数据库只有一个模式，描述全局逻辑结构，是全体用户的公共数据视图。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，外模式可有多个，对应不同用户或应用程序的数据视图。",
+            "B: 正确，内模式由行存改为列存属于物理存储改变，通过模式/内模式映像保持模式不变，体现物理数据独立性。",
+            "C: 错误，外模式/模式映像保证逻辑独立性；内模式改变由模式/内模式映像保证物理独立性。",
+            "D: 正确，数据库只有一个模式，描述全局逻辑结构，是公共数据视图。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "321ee7d6c889b58346021cc4b2ce23ddc968a7a5a8124115a843b3adad2db627",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n03-q1",
+          "derivation": "SQL 语言按功能分为：DDL（数据定义语言）用于定义和修改数据库对象，如 CREATE、ALTER、DROP；DML（数据操纵语言）用于查询和更新数据，如 SELECT、INSERT、UPDATE、DELETE；DCL（数据控制语言）用于权限控制，如 GRANT、REVOKE。因此 GRANT SELECT ... TO user1 属于 DCL，CREATE TABLE、ALTER TABLE 属于 DDL。逐项检查：A 正确；B 把 GRANT 归为 DML，错误；C 把 GRANT 归为 DDL、把 CREATE/ALTER 归为 DML，错误；D 把 GRANT 归为 DML、把 CREATE/ALTER 归为 DCL，错误。",
+          "optionChecks": [
+            "A: GRANT 属于 DCL，CREATE/ALTER 属于 DDL，正确。",
+            "B: GRANT 属于 DML 错误，CREATE/ALTER 属于 DDL 正确，整体错误。",
+            "C: GRANT 属于 DDL 错误，CREATE/ALTER 属于 DML 错误，整体错误。",
+            "D: GRANT 属于 DML 错误，CREATE/ALTER 属于 DCL 错误，整体错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "186fd398bd477b2ac24dd9e6e2971ba31a7c3a10be17d0f8887444d015814bc8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c01-n03-q2",
+          "derivation": "查询处理通常包括查询分析、查询检查、查询优化和查询执行。逻辑查询计划生成后，优化器会基于代价估算在多个物理执行方案（如索引扫描与全表扫描）之间选择较优方案，这一阶段是查询优化中的物理优化阶段，通常称为查询优化（或物理优化/基于代价的优化）。题干强调“基于代价估算在多种可选的物理执行方案中进行选择”，因此应填“查询优化”或“物理优化”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "查询优化",
+            "物理优化",
+            "基于代价的查询优化"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "67160efaafb938238cbf47edfb670712e2daf0c0ce163d84a7c6c1f11376c117",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n01-q3",
+          "derivation": "题干给出两个现象：①同一患者基本信息在挂号、就诊、收费三个文件中重复存放，改名后只更新挂号文件，导致就诊、收费文件仍为旧姓名；②收费程序依赖收费文件的固定存储格式，文件格式调整就必须改程序。前者是数据冗余及由此引起的数据不一致，根源是文件系统阶段数据面向应用、文件之间相互独立、缺乏统一管理与共享；后者是应用程序与数据存储结构（文件格式）紧密耦合，根源是文件系统阶段程序与数据之间缺乏独立性，数据逻辑/物理结构变化会迫使程序修改。改用数据库系统后：对数据冗余与不一致，通过统一的数据管理、数据共享、规范化设计（如将患者基本信息集中存储、其他表通过外键引用）以及完整性约束/并发与恢复控制来保证一致性；对程序依赖存储格式，通过三级模式两级映像实现数据独立性，尤其模式/内模式映像使内模式（存储组织、索引、文件格式）改变时逻辑模式及应用程序不变。数据库系统在数据控制方面新增的统一能力通常包括：数据安全性控制、数据完整性控制、并发控制、数据库恢复（故障恢复）。",
+          "optionChecks": [],
+          "finalAnswer": "p1：数据冗余与数据不一致（同一患者信息重复存储，改名后仅一处更新）；由文件系统数据面向应用、文件间相互独立、缺乏统一数据管理（数据共享性差、冗余大）导致。程序与数据存储格式紧密耦合（文件格式一变收费程序就要改）；由文件系统程序与数据缺乏独立性（数据物理组织依赖应用程序）导致。p2：针对冗余与不一致，采用数据库统一存储与共享，将患者基本信息集中存放并由其他数据通过联系/外键引用，配合完整性约束与统一更新控制保证一致性；针对程序依赖存储格式，利用数据库三级模式两级映像（尤其模式/内模式映像）实现物理数据独立性，使存储结构或索引改变而应用程序不变。p3：安全性控制、完整性控制、并发控制、恢复（故障恢复）控制。",
+          "parts": {
+            "p1": {
+              "steps": "从题干提取两个现象并对应文件系统特征：重复存储且更新不同步→数据冗余与不一致，原因是文件系统数据面向应用、文件独立、缺乏统一管理；收费程序随文件格式修改→程序与数据耦合，原因是缺乏数据独立性。",
+              "answer": "①数据冗余与数据不一致：患者基本信息在三个文件中重复存放，改名只更新挂号文件；由文件系统数据面向应用、文件间相互独立、缺乏统一数据管理（共享性差、冗余大）导致。②程序与数据存储格式紧密耦合：收费程序必须按收费文件固定格式编写，格式调整就要改程序；由文件系统程序与数据缺乏独立性（数据物理组织依赖应用程序）导致。"
+            },
+            "p2": {
+              "steps": "数据库系统通过统一数据管理与共享消除不必要冗余，并用完整性约束、统一更新和事务控制维护一致性；通过三级模式两级映像提供数据独立性，使内模式变化不影响逻辑模式与应用程序。",
+              "answer": "①对冗余与不一致：将患者基本信息集中存储、其他数据通过联系/外键引用，避免重复存放，并利用完整性约束和统一更新/事务控制保证一致性。②对程序依赖存储格式：利用数据库三级模式两级映像，特别是模式/内模式映像实现物理数据独立性，使存储组织、索引或文件格式改变时应用程序无需修改。"
+            },
+            "p3": {
+              "steps": "数据库系统相对文件系统新增的统一数据控制能力包括安全性、完整性、并发和恢复四类。",
+              "answer": "安全性控制、完整性控制、并发控制、恢复（故障恢复）控制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "755cb8a0254e01b9a50fe3a3ed4079edcf4b7d8af3476f9b8ca2bd5db491545b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n02-q1",
+          "derivation": "题目中改变的是内模式：由 B+ 树索引组织改为按学号有序的堆文件并删除索引，属于存储结构与存取方式的改变；学生表的逻辑结构（模式）不变，基于该表编写的查询程序也无需修改。这正是物理数据独立性：内模式改变时，通过模式/内模式映像的相应调整，使逻辑模式保持不变，从而应用程序不变。逐项检查：A 错，逻辑数据独立性对应外模式/模式映像，且本题改变的是内模式而非逻辑模式；B 对，符合物理数据独立性及模式/内模式映像；C 错，本题未发生外模式改变，也不是外模式改变引起模式改变；D 错，本题是内模式改变而模式不变，不是模式改变引起内模式改变。",
+          "optionChecks": [
+            "A: 错误。逻辑数据独立性由外模式/模式映像实现，针对逻辑模式改变；本题改变的是内模式。",
+            "B: 正确。内模式（存储组织、索引）改变而逻辑模式与应用程序不变，体现物理数据独立性，由模式/内模式映像实现。",
+            "C: 错误。题干没有外模式改变，且数据库系统通过映像保持模式稳定，不是外模式改变引起模式改变。",
+            "D: 错误。题干是内模式改变、模式不变，并非模式改变引起内模式改变。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "8c1b2bee38a07d5d6c534c30e17d0215941ea2a38b39d9000a806144513f06f8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c01-n04-q2",
+          "derivation": "查询处理器通常包括查询解析、查询优化和查询执行等部分。其中查询优化器（optimizer）依据统计信息和代价模型，在顺序扫描、索引扫描等多种可行物理计划之间进行代价估算并选择较优计划。因此该部件是查询优化器。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "查询优化器",
+            "优化器",
+            "查询优化部件"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c01-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "84fdf2dcee8b3a2a3e6e2029c46b2ee21ba2cc4e468a3bad0c4ec0d97c49d419",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n04-q3",
+          "derivation": "逐项判断：A 项：解析器通常完成词法分析、语法分析，并可能进行语义检查（如表列存在性、权限等），生成语法树；该表述基本符合 DBMS 查询处理中解析阶段的职责。B 项：预处理器/查询重写阶段常负责视图展开、权限检查等，把对视图的查询转换为对基本表的查询；表述正确。C 项：存储管理器负责缓冲区管理、文件与存取方法等；缓冲区命中率越高，越少需要从磁盘读页，通常磁盘 I/O 越少；表述正确。D 项：两阶段锁协议要求事务分为增长阶段和收缩阶段，一旦释放第一把锁即进入收缩阶段，不能再申请新锁；题述“释放第一把锁之后仍可继续申请新锁”违反 2PL，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。解析器负责词法、语法分析并生成语法树，语义检查包括表列存在性与权限等。",
+            "B: 正确。预处理器/重写阶段负责视图展开与权限检查，将视图查询转换为基本表查询。",
+            "C: 正确。存储管理器负责缓冲区管理与存取方法，命中率提高可减少磁盘读页和 I/O。",
+            "D: 错误。2PL 在释放第一把锁后进入收缩阶段，不能再申请新锁。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "25bf84d25e71e2ddab58e06fdf64daee16aeed2199abd089ca62f7e281e058c4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n03-q3",
+          "derivation": "（1）文档甲用“学生—选修—课程”及实体属性刻画业务，不涉及具体 DBMS，属于概念层数据模型（概念模型，典型为 E-R 模型）。文档乙规定表结构、主键及外键引用，属于逻辑层数据模型（关系模型）。文档丙规定记录在磁盘上的存放方式并建立 B+ 树索引，属于物理层数据模型（物理存储与存取结构）。（2）文档乙中“选修表以学号引用学生表”是参照完整性（引用完整性）约束：选修表学号是外键，学生表学号是被参照的主键（或候选键）。关系模型中的实现机制是外键约束，由 DBMS 在插入、删除、更新时检查，并可配合级联、置空或拒绝等参照动作。（3）只读视图只暴露课程号与成绩两列，隐藏底层选修表的学号等列，主要体现外模式/视图层的数据逻辑独立性与安全性（用户只看到所需数据、屏蔽底层结构变化），即三级模式结构中通过外模式实现的数据独立性（逻辑独立性）与访问控制目标。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "文档甲：概念层数据模型（概念模型/E-R 模型）；文档乙：逻辑层数据模型（关系模型）；文档丙：物理层数据模型（物理存储模型）",
+            "p2": "参照完整性（引用完整性）约束；实现机制为外键约束，由 DBMS 检查外键值必须等于被参照表中某主键值或为空，并可设置级联、置空、拒绝等参照动作",
+            "p3": "外模式（视图层）的数据逻辑独立性与安全性，即通过外模式屏蔽底层模式、只向用户暴露所需数据"
+          },
+          "parts": {
+            "p1": {
+              "steps": "逐份文档判断抽象层次：甲只描述实体、联系和属性，与 DBMS 无关，是概念模型；乙给出关系表、主键、外键，是关系逻辑模型；丙给出磁盘页存放和 B+ 树索引，是物理存储模型。",
+              "answer": "甲：概念层数据模型；乙：逻辑层数据模型；丙：物理层数据模型。"
+            },
+            "p2": {
+              "steps": "“选修表以学号引用学生表”表示选修表学号取值必须对应学生表中存在的学号，属于参照完整性。关系模型中用外键约束实现，DBMS 在相关增删改操作时检查，并可定义级联更新/删除、置空或拒绝等动作。",
+              "answer": "参照完整性（引用完整性）；通过外键约束实现并由 DBMS 自动检查。"
+            },
+            "p3": {
+              "steps": "视图只暴露课程号与成绩，隐藏学号等列，使用户程序与底层表结构解耦，并限制可见数据范围，体现外模式层的数据逻辑独立性和安全性。",
+              "answer": "外模式（视图层）的数据逻辑独立性与安全性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "abb363c972382d609803eb5c5553a3c42c984e9f9801382e956b92adf0bebcee",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n04-q1",
+          "derivation": "逐项分析：A 错，优化器生成的物理计划已经确定存取路径（如顺序扫描或索引扫描）及连接算法等，执行器按计划执行，并非运行时临时决定。B 对，WAL 要求修改日志先于对应数据页刷盘，从而在故障后能依据日志重做已提交修改、撤销未完成修改，保证事务的原子性和持久性。C 错，页是磁盘与内存交换单位，但提高缓冲区命中率会减少缺页，从而减少磁盘 I/O 次数。D 错，语义检查（表列存在性、权限等）在解析和语义分析阶段完成，位于优化器之前。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。物理计划已决定顺序扫描或索引扫描等存取路径，执行器不临时决定。",
+            "B: 正确。日志先于数据页写盘即 WAL，用于故障恢复中的重做/撤销。",
+            "C: 错误。提高缓冲区命中率会减少磁盘 I/O 次数。",
+            "D: 错误。语义检查在优化器之前进行。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "report": "backend\\xueya\\data\\redesign\\audit\\audit-v2-ml-r4-final.json",
+ "total": 155,
+ "approved": 155,
+ "rejected": 0,
+ "byVerdictType": {
+  "single:approved": 49,
+  "multiple:approved": 27,
+  "fill:approved": 37,
+  "short:approved": 42
+ },
+ "byChapter": {
+  "ml-c01": {
+   "total": 13,
+   "approved": 13,
+   "rejected": 0
+  },
+  "ml-c02": {
+   "total": 15,
+   "approved": 15,
+   "rejected": 0
+  },
+  "ml-c03": {
+   "total": 18,
+   "approved": 18,
+   "rejected": 0
+  },
+  "ml-c04": {
+   "total": 15,
+   "approved": 15,
+   "rejected": 0
+  },
+  "ml-c05": {
+   "total": 12,
+   "approved": 12,
+   "rejected": 0
+  },
+  "ml-c06": {
+   "total": 15,
+   "approved": 15,
+   "rejected": 0
+  },
+  "ml-c07": {
+   "total": 18,
+   "approved": 18,
+   "rejected": 0
+  },
+  "ml-c08": {
+   "total": 21,
+   "approved": 21,
+   "rejected": 0
+  },
+  "ml-c09": {
+   "total": 15,
+   "approved": 15,
+   "rejected": 0
+  },
+  "ml-c10": {
+   "total": 13,
+   "approved": 13,
+   "rejected": 0
+  }
+ },
+ "rejectedDetail": []
+}

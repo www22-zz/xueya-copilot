@@ -1,0 +1,162 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:27+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "cabf33dcab9eaad8bc96a49a097dfaa0bf3a175d65416e2d1aa245de43d54616",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c04-n03-q3",
+          "derivation": "题干讨论任务拆分与可独立验证的子任务，要求每个子任务具备明确的输入、输出以及用于判断完成质量的“验收”标准。常见表述为“验收标准”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "验收",
+            "验收标准"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "cb32ca106cd1fe72126c7f47b954ef3ac66d39f97c6f79f50baf53ea616957c9",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n03-q1",
+          "derivation": "好的任务分解应满足可执行、可验证、边界清晰：每个子任务应有明确的输入输出，并能独立判断是否完成。A 追求越细越多，会增加协调成本且未必可靠；C 强制所有子任务并行，不符合依赖关系；D 计划不可修改，缺乏对异常的适应能力。只有 B 符合良好任务分解的条件。",
+          "optionChecks": [
+            "A: 错误。子任务并非越细越好、数量越多越可靠，过度细分会增加协调与集成成本。",
+            "B: 正确。每个子任务能独立判断是否完成且输入输出明确，是良好任务分解的核心条件。",
+            "C: 错误。任务分解不要求所有子任务并行执行，存在依赖时应串行或按依赖调度。",
+            "D: 错误。计划应允许根据执行反馈修改，不能一旦写出就不可变。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "4546df7c10f0697a762722e8e014effe21d534411b56771f4d1d7250a110bd58",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n03-q2",
+          "derivation": "按风险视角分解任务时，不可逆动作一旦执行可能造成难以恢复的后果，因此应尽量后置，并在执行前单独设置确认步骤，以便在前置检查和人工确认后再实施。A 放在最前面会放大风险；C 与只读动作混合会削弱风险隔离和确认；D 完全省略不可行，因为任务本身可能需要该动作。",
+          "optionChecks": [
+            "A: 错误。不可逆动作放在最前面会尽早暴露不可恢复风险，不符合风险控制原则。",
+            "B: 正确。不可逆动作应放在最后，并单独设置确认步骤，以降低误操作风险。",
+            "C: 错误。与只读动作混合执行不利于风险隔离和单独确认。",
+            "D: 错误。不可逆动作不能从计划中完全省略，而应受控执行。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

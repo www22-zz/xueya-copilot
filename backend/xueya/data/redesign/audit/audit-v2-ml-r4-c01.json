@@ -1,0 +1,671 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:49:04+0800",
+  "total": 13,
+  "approved": 12,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ml-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "44c4c1af5bbf4aaa143bbeb3997228190eb49c5795d67bdaacd5867abd0ffd8a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q1",
+          "derivation": "机器学习系统的核心特征是：模型的行为/规则由数据（输入输出样例）通过训练或估计得到，而不是由人把所有判断规则预先写死。题干明确说规则由工程师人工编写并写死在程序里，输入邮件后按这些固定规则输出“垃圾/正常”，因此它是传统规则程序。数据量大、输出为离散类别、处理大量邮件都不能改变“规则由人预先写定”这一本质。",
+          "optionChecks": [
+            "A: 错误。处理大量邮件数据不等于从数据中学习规则；规则仍是人工写死的。",
+            "B: 正确。判断规则由人预先写定，未从输入输出样例中估计，属于传统规则程序。",
+            "C: 错误。输出为离散类别只说明任务形式像分类，但分类任务是否用机器学习取决于规则/模型是否由数据学习得到。",
+            "D: 错误。数据量大不是机器学习的充分条件；没有从样例学习规则就不是机器学习。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "1275bac7f0684fc21a4d9e237b27477fc0597a72c87dc4c0f768277c3d5b76c3",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q2",
+          "derivation": "逐项判断：A 中查询—文档对带相关性标注，要求对同一查询下候选文档按相关程度排序，这是排序（learning to rank）任务，判断正确。B 中无标签消费记录按行为相似性分组，是聚类，属于无监督学习，判断正确。C 中预测房价为实数，是回归任务而非分类任务，判断错误。D 中学习手写数字数据分布并生成新的、训练集中不存在的图片，是生成任务，判断正确。E 中带“垃圾/正常”标签训练判断新邮件类别，是监督分类任务而非聚类任务，判断错误。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。带相关性标注的查询—文档对，输出候选文档的相关性次序，属于排序任务。",
+            "B: 正确。无标签数据按相似性分组属于聚类，是无监督学习。",
+            "C: 错误。预测实数成交价格属于回归，不是分类。",
+            "D: 正确。学习数据分布并生成训练集中不存在的新样本属于生成任务。",
+            "E: 错误。带标签的垃圾/正常邮件训练属于监督分类，不是聚类。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "c54b05d393f239ecc1c56d8737da64adaa0fa5d965c91a86962166c1abe4b6f7",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n02-q2",
+          "derivation": "逐项分析：A 正确，监督学习以输入-标签对训练，损失衡量预测与标签差异；B 错误，无监督学习虽无标签，仍可用聚类紧致度、重构误差、似然、下游任务等评价；C 正确，强化学习基本框架为策略选动作、环境给奖励并转移状态，目标通常是最大化期望折扣回报；D 错误，强化学习反馈是延迟、序列相关且由环境奖励给出，监督学习反馈是每个样本的即时标签，二者反馈结构不同；E 正确，监督学习常假设样本独立同分布，强化学习样本来自马尔可夫决策过程的状态转移序列，通常不独立同分布。因此正确项为 A、C、E。",
+          "optionChecks": [
+            "A: 正确，监督学习训练数据为输入-标签对，损失由预测与标签差异定义",
+            "B: 错误，无标签不等于无法评价，可用聚类质量、重构误差、似然等指标评价",
+            "C: 正确，强化学习按策略选动作，环境返回奖励并转移状态，目标是最大化期望折扣回报",
+            "D: 错误，强化学习与监督学习的反馈结构不同，奖励通常是延迟且序列相关的，不是简单把标签改名为奖励",
+            "E: 正确，监督学习样本通常视为独立同分布，强化学习样本来自状态转移序列"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            4
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "4a91a8a751076939c1c4f14f6db0f3f64f9c17da6e87ff934611dd18edad4177",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n02-q3",
+          "derivation": "强化学习中，智能体需要在尝试未知动作以发现更优回报（探索）与选择当前已知回报较高的动作（利用）之间权衡，这一经典问题称为探索与利用问题。",
+          "optionChecks": [],
+          "finalAnswer": "利用",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "96f218738faa709c71987fac0b8fd9bd08825d8c85b5937d684fa495821dcfb4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "derivation": "Mitchell 对机器学习的定义是：对于任务 T 和性能度量 P，如果计算机程序在 T 上以 P 衡量的性能随着经验 E 而自我完善，则称该程序从经验 E 中学习。经验风险 R(θ)=(1/n)Σ(y_i−f_θ(x_i))² 是模型在给定数据上的平均平方误差，用来衡量模型预测与真实值之间的误差，因此它对应性能度量 P；它本身不是任务 T，也不是经验 E（经验 E 是训练数据集/样本）。",
+          "optionChecks": [],
+          "finalAnswer": "性能度量 P",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d5c23a82088ee34226aa89614ba142592a43fc4a92d74ba66b5c17a7c973d07e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n02-q1",
+          "derivation": "题目描述智能体在环境中通过选择动作获得奖励并转移到下一状态，目标是最大化长期累积奖励。这是典型的序贯决策问题，奖励信号不是每个动作的“标准答案标签”，而是环境反馈；智能体需要通过试错学习策略。因此属于强化学习。逐项检查：A 错，动作没有监督标签，且奖励是延迟/累积的；B 错，虽然可能涉及状态结构，但核心是奖励驱动的策略学习，不是无监督学习；C 对，符合强化学习定义；D 错，奖励不是标准答案标签，监督学习需要输入-输出标签对。",
+          "optionChecks": [
+            "A: 错误。动作不是带标签训练样本，奖励也不是逐动作标准答案。",
+            "B: 错误。任务核心是最大化长期奖励，不是发现状态结构。",
+            "C: 正确。智能体通过动作与环境交互，仅获得奖励信号并学习策略。",
+            "D: 错误。奖励是环境反馈而非监督标签。"
+          ],
+          "finalAnswer": 2,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "0b2c0d4ff7a38487c6e61d76754bb8ec0b3a0526f4023d4f3a81199c120c884a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n02-q4",
+          "derivation": "逐项分析学习范式：A 预测连续成交价格，有特征和真实价格标签，属于监督学习回归；B 无标注用户按行为分组，属于无监督聚类；C 通过点赞/点踩反馈调整策略以最大化长期满意度，是强化学习中的策略学习；D 用无标注文本预测被遮住的词，遮住的词来自文本本身，属于自监督学习（常作为无监督/自监督预训练），不是人工标注的监督学习；E 把即时奖励直接当分类标签训练不能正确解决强化学习，因为强化学习需要处理延迟奖励、探索与利用、序列决策等，即时奖励不是动作的正确分类标签。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。房屋面积、地段等为特征，成交价格为连续标签，属于监督学习回归。",
+            "B: 正确。无标注用户按消费行为分组，属于无监督学习聚类。",
+            "C: 正确。根据用户反馈调整回复策略以最大化长期满意度，符合强化学习。",
+            "D: 错误。遮住的词来自无标注文本自身，属于自监督学习，不是人工标注的监督学习。",
+            "E: 错误。即时奖励不能直接当作动作分类标签，强化学习还涉及延迟回报、探索和序列决策。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "bec95dcd0716fcf0ea43de9d55236b59ec357adfb68aad83428a18f0164c17ae",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n03-q1",
+          "derivation": "数据按用户组织且同一用户有多条记录。若对记录随机打散划分，同一用户的不同记录可能同时进入训练集和验证集，造成用户信息泄漏。模型可借助用户身份或用户特有模式在验证集上表现很好，但上线面对新用户时泛化下降。因此最合理解释是 B。A 只说明记录数比例一致，不能保证验证可信；C 验证集未参与梯度更新不等于验证分数等于泛化误差；D 上线下降更可能是过拟合/数据泄漏而非欠拟合。",
+          "optionChecks": [
+            "A: 错误。记录数比例一致不能排除同一用户跨集合造成的信息泄漏。",
+            "B: 正确。同一用户记录同时出现在训练和验证集，模型可能记住用户特征，验证分数被高估。",
+            "C: 错误。验证集未参与梯度更新，但验证分数仍是估计，不一定等于泛化误差。",
+            "D: 错误。上线效果下降通常不是欠拟合，且增大复杂度可能更糟。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "5df6d88f72d8b301ad609ab2e90a15b43c335a6a157230f537183cf9cc4b6f76",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c01-n03-q2",
+          "derivation": "时间序列样本之间存在时间依赖，若随机划分或让训练集包含验证集之后时刻的数据，验证集信息会通过时间相关性泄漏到训练中，造成过于乐观的评估。严格按时间先后划分，使训练集只包含验证集之前时刻的数据，主要目的是避免数据泄漏（更具体地说是未来信息泄漏/时间信息泄漏）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "数据泄漏",
+            "数据泄露",
+            "未来信息泄漏",
+            "时间信息泄漏",
+            "信息泄漏"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c01-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "b3e292250b1f5b45c4551116deebd2a1ae3b0b419037f7a5d6b51794ec85e43d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n03-q3",
+          "derivation": "（1）设训练样本为 \\(\\{(x_i,y_i)\\}_{i=1}^n\\)，损失为 \\(\\ell\\)。经验风险是训练集上的平均损失：\\(\\hat R_n=\\frac1n\\sum_{i=1}^n \\ell(f(x_i),y_i)\\)。泛化风险（期望风险）是在与训练数据同分布的新样本上的期望损失：\\(R=\\mathbb E_{(x,y)\\sim P}[\\ell(f(x),y)]\\)。本题 \\(\\hat R_n=0.05\\)，估计 \\(R=0.18\\)，故泛化间隙为 \\(R-\\hat R_n=0.18-0.05=0.13\\)（即 13 个百分点）。（2）“训练误差只有 5%，所以上线错误率约 5%”的问题在于：训练误差是经验风险，只反映模型在已见训练样本上的拟合程度；上线错误率对应泛化风险。二者之间可能存在泛化间隙，本题中估计间隙为 0.13，说明仅凭训练误差会严重低估真实错误率。可能原因包括过拟合、样本量有限导致评估波动、训练/验证/测试分布不一致、数据泄漏或评估方式不当等。使评估更可信的做法包括：使用独立测试集评估；采用交叉验证或留出验证集并报告均值与方差/置信区间；保证验证/测试数据与训练数据同分布且严格隔离，避免数据泄漏；时间序列按时间顺序划分；增加样本量；进行模型选择时只用验证集，最终在测试集上一次性评估；必要时做分布偏移检测或在线监控。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "经验风险：\\(\\hat R_n=\\frac1n\\sum_{i=1}^n \\ell(f(x_i),y_i)\\)。泛化风险：\\(R=\\mathbb E_{(x,y)\\sim P}[\\ell(f(x),y)]\\)。代入 \\(\\hat R_n=0.05\\)、\\(R=0.18\\)，泛化间隙 \\(R-\\hat R_n=0.18-0.05=0.13\\)。",
+              "answer": "经验风险为训练集平均损失 \\(\\hat R_n=\\frac1n\\sum_{i=1}^n \\ell(f(x_i),y_i)\\)；泛化风险为同分布新样本上的期望损失 \\(R=\\mathbb E_{(x,y)\\sim P}[\\ell(f(x),y)]\\)；泛化间隙为 \\(0.18-0.05=0.13\\)。"
+            },
+            "p2": {
+              "steps": "训练误差只度量已见样本上的经验风险，不能保证同分布新样本上的期望风险同样低；本题训练误差 0.05 与估计泛化风险 0.18 相差 0.13，说明直接用 5% 估计上线错误率不可靠。改进评估可信度可：1）使用独立测试集；2）采用交叉验证或留出验证集并报告均值、方差或置信区间；3）严格隔离训练/验证/测试数据，防止数据泄漏；4）时间序列按时间顺序划分；5）增加样本量；6）最终只在测试集上评估一次，避免用测试集调参。",
+              "answer": "该说法把经验风险误当作泛化风险，忽略了泛化间隙和过拟合/评估偏差；本题间隙为 0.13，上线错误率不能简单估计为 5%。可采用独立测试集、交叉验证并报告波动或置信区间、严格防止数据泄漏、按时间顺序划分、增加样本量、避免用测试集调参等做法。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "81376474c13012bc742fd55a5c5c483bd74bb392b5404f462572e03b38a69b22",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n04-q1",
+          "derivation": "训练集MSE=0.02，验证集MSE=0.35，验证误差显著高于训练误差，说明训练集上拟合很好但泛化到独立验证集较差，典型表现为高方差（过拟合）。题干又指出随着训练样本量继续增加，两条误差曲线差距逐渐缩小，这正是学习曲线中高方差模型的典型特征：增加数据可降低方差、缩小泛化差距。因此最合理诊断是高方差（过拟合），补充训练数据是有效措施之一。",
+          "optionChecks": [
+            "A: 高偏差（欠拟合）通常表现为训练误差和验证误差都较高且接近，与本题训练误差很低、验证误差高不符，故不成立。",
+            "B: 训练误差低、验证误差高且随样本量增加差距缩小，符合高方差（过拟合），补充数据可降低方差，成立。",
+            "C: 不可约噪声过大时训练误差通常也较高，且增加数据不会使训练-验证差距按此方式明显缩小；本题差距可由方差解释，故不成立。",
+            "D: 验证误差高于训练误差是过拟合/高方差的常见表现，不能仅归因于分布偏移；且题干已说明随样本量增加差距缩小，与模型复杂度/方差有关，故不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "39b6468a2bda319a151b1a4b9feb2244e184f7efdcff6ea81d1b4e7d169ed875",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n04-q2",
+          "derivation": "逐项分析：A在平方损失下，对给定输入x的期望预测误差可分解为噪声方差、偏差平方和方差，噪声由数据生成过程决定，不随模型复杂度改变，正确。B模型复杂度提高通常降低偏差、增大方差，总期望误差常呈先降后升的U形，正确。C训练误差与验证误差都高且接近，说明高偏差（欠拟合），增加训练数据通常收效有限，应提高模型容量，正确。D训练集准确率高不能保证泛化好，可能过拟合，错误。E小样本区间验证误差波动大可能由样本量小、估计不稳定导致，不能立即断定过拟合并大幅加强正则化，错误。",
+          "optionChecks": [
+            "A: 正确，平方损失下期望泛化误差=噪声方差+偏差平方+方差，噪声项与模型复杂度无关。",
+            "B: 正确，复杂度提高通常偏差下降、方差上升，总误差呈U形。",
+            "C: 正确，训练与验证误差都高且接近对应高偏差，增加数据收效有限，应提高模型容量。",
+            "D: 错误，训练集准确率高可能过拟合，不能断定泛化能力良好。",
+            "E: 错误，小样本验证误差波动大不能直接断定过拟合，更不应立即大幅加强正则化。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "5251203acdd547aa76e1649e90ed6c6bccf21f65e0634cc46b06b486359349df",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n04-q3",
+          "derivation": "（1）岭回归目标为最小化训练残差平方和加 alpha 倍 L2 惩罚。alpha 从 1.0 增大到 10.0 时，对权重的收缩更强，模型有效复杂度降低。偏差-方差分解下，期望泛化误差可写为偏差平方+方差+不可约噪声。增大 alpha 使模型更难拟合训练数据，拟合能力下降，因此训练误差由 0.05 升至 0.18，体现偏差增大；同时权重被限制得更小，模型对训练样本扰动更不敏感，方差下降，因此验证误差由 0.40 降至 0.22。原先训练误差远低于验证误差（0.05 对 0.40），说明模型对训练数据拟合过强而泛化差，处于过拟合/高方差状态；增大正则化后验证误差下降，进一步验证原状态为过拟合。\n（2）alpha=100.0 时训练误差 0.60、验证误差 0.65，二者都较高且接近，说明模型连训练数据都拟合不足，正则化过强，处于欠拟合/高偏差状态。改进措施一：减小 alpha（例如回到 1~10 附近并用验证集/交叉验证选择），依据是降低 L2 惩罚可减小偏差、恢复模型拟合能力；改进措施二：增加模型容量或引入更有用的特征/多项式特征（在岭回归中可加入非线性特征或交互项），依据是当前高偏差需要提高假设空间表达能力；也可采用减少过强正则、用交叉验证调参等。两种具体措施可答：调小 alpha；增加特征/提高模型复杂度（或改用非线性模型）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）增大 alpha 加强 L2 收缩，模型复杂度降低：偏差增大使训练误差上升，方差减小使验证误差下降；原模型训练误差远小于验证误差，处于过拟合（高方差）状态。（2）alpha=100 时训练与验证误差均高且接近，处于欠拟合（高偏差）状态；改进：①调小 alpha（交叉验证选参），降低正则化以减小偏差；②增加有效特征/提高模型复杂度（如加入多项式或交互特征、改用更强模型），提升拟合能力。",
+          "parts": {
+            "p1": {
+              "steps": "岭回归中 alpha 控制 L2 惩罚强度。alpha 增大使权重向 0 收缩，有效模型复杂度下降。偏差-方差分解：泛化误差=偏差^2+方差+噪声。正则化增强后，模型拟合训练集能力下降，偏差上升，故训练 MSE 从 0.05 升至 0.18；但权重受约束、对样本扰动不敏感，方差下降，故验证 MSE 从 0.40 降至 0.22。原状态下训练误差 0.05 远低于验证误差 0.40，说明训练集被过度拟合、泛化误差主要来自方差，即过拟合/高方差。",
+              "answer": "增大 alpha 使 L2 收缩增强、模型复杂度降低：偏差增大导致训练误差上升，方差减小导致验证误差下降；原模型处于过拟合（高方差）状态。"
+            },
+            "p2": {
+              "steps": "alpha=100 时训练 MSE=0.60、验证 MSE=0.65，两者均高且接近，说明模型在训练集上已拟合不足，正则化过强，泛化误差主要来自偏差，即欠拟合/高偏差。改进依据是降低偏差、提高模型表达能力。措施一：减小 alpha，例如通过交叉验证在较小范围选参，减弱 L2 惩罚；措施二：增加有效特征或提高模型复杂度，例如加入多项式/交互特征，或改用表达能力更强的回归模型。",
+              "answer": "alpha=100 时模型处于欠拟合（高偏差）状态。改进措施：①调小 alpha（用交叉验证选参），减弱正则化以降低偏差；②增加有效特征或提高模型复杂度（如多项式/交互特征、改用更强模型），增强拟合能力。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
