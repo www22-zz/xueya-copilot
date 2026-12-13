@@ -14,10 +14,12 @@ from .account_scope import account_owner
 from .common import AppError, digest, dumps, identifier, require, utc_now
 from .objective_questions import TYPES as OBJECTIVE_TYPES, grade as grade_objective
 
-CATALOG_VERSION = 3
+CATALOG_VERSION = 4
 SCHEMA_FILE = Path(__file__).with_name('sql') / '004_catalog.sql'
 SCHEMA_UPGRADE_FILE = Path(__file__).with_name('sql') / '005_catalog_ownership.sql'
 SCHEMA_EXAM_FILE = Path(__file__).with_name('sql') / '006_catalog_exam.sql'
+SCHEMA_AUDIT_FILE = Path(__file__).with_name('sql') / '007_question_audit.sql'
+AUDIT_GATE_KEY = 'qa:gate-version'
 SCHEMA_META_KEY = 'catalog:schema-version'
 # Only server-written fields from server-owned records may confirm a legacy owner.
 TRUSTED_ARTIFACT_KINDS = ('exam-session',)
@@ -68,6 +70,10 @@ def apply_schema(db) -> dict:
                 applied.append(statement)
         if version < 3:
             for statement in _statements(SCHEMA_EXAM_FILE):
+                db.execute(statement)
+                applied.append(statement)
+        if version < 4:
+            for statement in _statements(SCHEMA_AUDIT_FILE):
                 db.execute(statement)
                 applied.append(statement)
         db.execute('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
@@ -199,6 +205,47 @@ class CatalogRepository:
         row = self.db.one('SELECT owner_id,status FROM owner_namespaces WHERE legacy_key=?', (legacy_key,))
         return (row['owner_id'], row['status']) if row else (None, 'unknown')
 
+    # ---------------------------------------------------------------- audit gate
+    def audit_gate_version(self):
+        row = self.db.one('SELECT value FROM meta WHERE key=?', (AUDIT_GATE_KEY,))
+        if not row:
+            return None
+        try:
+            value = json.loads(row['value'])
+            return str(value.get('version') or '') if isinstance(value, dict) else None
+        except (ValueError, TypeError):
+            return None
+
+    def publication_ok(self, question_id, version=None, content_hash=None):
+        gate = self.audit_gate_version()
+        if not gate:
+            return True
+        row = self.db.one('SELECT * FROM question_publications WHERE question_id=?', (question_id,))
+        if not row or row.get('status') != 'published':
+            return False
+        if version is not None and int(row.get('question_version') or -1) != int(version):
+            return False
+        if content_hash is not None and row.get('content_hash') != content_hash:
+            return False
+        return True
+
+    def set_audit_gate(self, version='qa-v2.0'):
+        require(bool(version), 'INVALID_AUDIT_GATE_VERSION')
+        self.db.execute('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
+                        (AUDIT_GATE_KEY, dumps({'version': version, 'enabledAt': utc_now()})))
+
+    def publish_question(self, question_id, version, content_hash_value, audit_id):
+        self.db.execute('INSERT INTO question_publications(question_id,question_version,content_hash,audit_id,status,updated_at) '
+                        'VALUES(?,?,?,?,?,?) ON CONFLICT(question_id) DO UPDATE SET question_version=excluded.question_version,'
+                        'content_hash=excluded.content_hash,audit_id=excluded.audit_id,status=excluded.status,updated_at=excluded.updated_at',
+                        (question_id, int(version), content_hash_value, audit_id, 'published', utc_now()))
+
+    def quarantine_question(self, question_id, version, content_hash_value, audit_id):
+        self.db.execute('INSERT INTO question_publications(question_id,question_version,content_hash,audit_id,status,updated_at) '
+                        'VALUES(?,?,?,?,?,?) ON CONFLICT(question_id) DO UPDATE SET question_version=excluded.question_version,'
+                        'content_hash=excluded.content_hash,audit_id=excluded.audit_id,status=excluded.status,updated_at=excluded.updated_at',
+                        (question_id, int(version), content_hash_value, audit_id, 'quarantined', utc_now()))
+
     # ---------------------------------------------------------------- content
     def add_course(self, value):
         course_id = identifier(value['id'])
@@ -298,6 +345,41 @@ class CatalogRepository:
                                 (question_id, version, link['nodeId'], link.get('role', 'primary'), link.get('partId', '')))
         return {'id': question_id, 'version': version, 'status': 'inserted'}
 
+    def replace_question_version(self, value):
+        """Append a new immutable version for an existing question (R1 repairs)."""
+        question_id = identifier(value['id'])
+        body = {key: value.get(key) for key in ('type', 'prompt', 'options', 'parts', 'answer', 'explanation',
+                                                'difficulty', 'subject', 'topic', 'courseId', 'sourceType',
+                                                'sourceRef', 'licenseStatus')}
+        content_hash = digest(body)
+        with self.db.transaction():
+            head = self.db.one('SELECT current_version,visibility,owner_id FROM questions WHERE id=?', (question_id,))
+            require(head is not None, 'QUESTION_NOT_FOUND')
+            current = int(head['current_version'])
+            same = self.db.one('SELECT content_hash FROM question_versions WHERE question_id=? AND content_hash=?', (question_id, content_hash))
+            if same:
+                return {'id': question_id, 'version': same.get('version', current), 'status': 'unchanged'}
+            version = int(value.get('version') or (current + 1))
+            require(version > current, 'QUESTION_VERSION_NOT_INCREASING')
+            require(self.db.one('SELECT 1 AS x FROM question_versions WHERE question_id=? AND version=?', (question_id, version)) is None,
+                    'QUESTION_VERSION_EXISTS')
+            self.db.execute('UPDATE questions SET current_version=?,updated_at=? WHERE id=?', (version, utc_now(), question_id))
+            self.db.execute('INSERT INTO question_versions(question_id,version,type,course_id,subject,topic,prompt,options_json,parts_json,answer_json,explanation,difficulty,source_type,source_ref,license_status,content_hash,review_status,created_at) '
+                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                            (question_id, version, value['type'], value.get('courseId'), value.get('subject', ''),
+                             value.get('topic', ''), value['prompt'],
+                             dumps(value['options']) if value.get('options') is not None else None,
+                             dumps(value['parts']) if value.get('parts') is not None else None,
+                             dumps(value['answer']), value.get('explanation', ''), value.get('difficulty', ''),
+                             value.get('sourceType', 'legacy'),
+                             dumps(value['sourceRef']) if isinstance(value.get('sourceRef'), (dict, list)) else value.get('sourceRef'),
+                             value.get('licenseStatus', 'unknown'), content_hash,
+                             value.get('reviewStatus', 'unreviewed'), value.get('createdAt') or utc_now()))
+            for link in value.get('knowledge') or []:
+                self.db.execute('INSERT OR IGNORE INTO question_knowledge(question_id,question_version,node_id,role,part_id) VALUES(?,?,?,?,?)',
+                                (question_id, version, link['nodeId'], link.get('role', 'primary'), link.get('partId', '')))
+        return {'id': question_id, 'version': version, 'status': 'inserted'}
+
     def question_row(self, question_id, version=None):
         head = self.db.one('SELECT * FROM questions WHERE id=? AND status=?', (question_id, 'active'))
         if head is None:
@@ -345,7 +427,9 @@ class CatalogRepository:
             return row.get('owner_id') == owner_id
         if row.get('visibility') == 'public_fixed':
             return (row.get('review_status') in PUBLIC_REVIEW_STATUSES
-                    and row.get('license_status') in PUBLIC_LICENSE_STATUSES)
+                    and row.get('license_status') in PUBLIC_LICENSE_STATUSES
+                    and self.publication_ok(row.get('id') or row.get('question_id'), row.get('version'),
+                                            row.get('content_hash')))
         return False
 
     def _exam_username(self, owner_id):

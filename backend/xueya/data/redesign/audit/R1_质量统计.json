@@ -1,0 +1,250 @@
+{
+  "exam408": {
+    "total": 329,
+    "approved": 221,
+    "rejected": 108,
+    "by": {
+      "数据结构|single|approved": 144,
+      "数据结构|single|rejected": 56,
+      "计算机组成原理|single|rejected": 24,
+      "计算机组成原理|single|approved": 49,
+      "计算机组成原理|short|approved": 1,
+      "操作系统|single|approved": 12,
+      "计算机组成原理|short|rejected": 1,
+      "操作系统|single|rejected": 11,
+      "计算机网络|single|approved": 13,
+      "计算机网络|single|rejected": 13,
+      "操作系统|short|rejected": 2,
+      "数据结构|short|approved": 2,
+      "计算机网络|short|rejected": 1
+    },
+    "reasons": [
+      [
+        "independent:独立求解与标准答案不一致",
+        48
+      ],
+      [
+        "independent:题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到",
+        1
+      ],
+      [
+        "semantic:题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到",
+        1
+      ],
+      [
+        "independent:题目要求选出不可能的输出序列，但四个选项均可由合法栈操作实现，故无正确选项；若必",
+        1
+      ],
+      [
+        "semantic:标准答案标注为 C（索引2），但经模拟，C 序列 3,4,2,5,1 可由 pu",
+        1
+      ],
+      [
+        "semantic:标准答案 answer=0 对应选项 D（0），但正确答案应为选项 A（2000",
+        1
+      ],
+      [
+        "independent:若冒泡排序采用带交换标志的优化版本，则其最好情况也可为O(n)，此时B和C均可能",
+        1
+      ],
+      [
+        "independent:题目说“Hoare 或 Lomuto 均可”，但又指定采用从右向左找小于 piv",
+        1
+      ],
+      [
+        "semantic:题目自相矛盾：括号内称采用 Lomuto 划分，但描述为“从右向左找小于 piv",
+        1
+      ],
+      [
+        "independent:题目选项与 IEEE 754 计算结果不一致，0xC2F00000 的真值为 -",
+        1
+      ],
+      [
+        "semantic:独立解题的指数字段计算错误：0xC2F00000 的指数字段为 0x85=133",
+        1
+      ],
+      [
+        "semantic:标准答案与解析采用 PC+1+D（PC 已指向下一条），得 D=4FH；inde",
+        1
+      ],
+      [
+        "independent:题目给出的时钟周期数（1+2×8+1=18）计算出的带宽约177.8MB/s，不",
+        1
+      ],
+      [
+        "semantic:标准答案与 independent 均正确指出：按题干数据（1+8×2+1=18",
+        1
+      ],
+      [
+        "independent:按题面严格计算得约266.7MB/s，选项中无此值；若题目意在忽略首地址开销或首",
+        1
+      ]
+    ]
+  },
+  "courses": {
+    "total": 522,
+    "approved": 406,
+    "rejected": 116,
+    "by": {
+      "unknown|single|approved": 379,
+      "unknown|single|rejected": 93,
+      "unknown|multiple|rejected": 23,
+      "unknown|multiple|approved": 27
+    },
+    "reasons": [
+      [
+        "independent:独立求解与标准答案不一致",
+        52
+      ],
+      [
+        "structural:embedded-options-in-prompt",
+        9
+      ],
+      [
+        "deterministic-needs-manual:",
+        5
+      ],
+      [
+        "semantic:标准答案 answer=0（5.8 ns）与精确计算结果 6.0 ns 不符，正",
+        2
+      ],
+      [
+        "structural:explanation-unresolved:选项设置有误",
+        2
+      ],
+      [
+        "independent:ARP的层次归属在不同教材中略有差异：部分教材将其归入网际层，部分归入网络接口层",
+        1
+      ],
+      [
+        "semantic:标准答案为1（网际层），但independent推导和finalAnswer为0",
+        1
+      ],
+      [
+        "independent:题目要求同时完成发送端正向转换和接收端反向转换，但选项中没有“发送器和接收器”组",
+        1
+      ],
+      [
+        "semantic:题目要求设备同时完成发送端正向转换和接收端反向转换，但选项中没有“发送器和接收器",
+        1
+      ],
+      [
+        "independent:按标准公式计算总时延为5.24 ms，但选项中无此值；若必须选最接近项则为B(4",
+        1
+      ],
+      [
+        "semantic:标准答案与解析均确认正确计算值为5.24 ms，但原选项中无此值，解析中临时修改",
+        1
+      ],
+      [
+        "semantic:标准答案 answer=2（索引2，即4倍）与解析、独立推导的正确结果3倍（索引",
+        1
+      ],
+      [
+        "independent:按标准CRC补3个0后余数为111，按字面直接除M(x)余数也为111，均不在选",
+        1
+      ],
+      [
+        "semantic:标准答案A(011)与独立推导不一致：按标准CRC补3个0后10101000÷1",
+        1
+      ],
+      [
+        "semantic:标准答案B(31位)与独立推导不一致：CRC-32生成多项式阶数r=32，能保证",
+        1
+      ]
+    ]
+  },
+  "ai_exam": {
+    "total": 47,
+    "approved": 26,
+    "rejected": 21,
+    "by": {
+      "数据结构|single|rejected": 3,
+      "数据结构|single|approved": 10,
+      "数据结构|short|rejected": 2,
+      "计算机组成原理|single|approved": 8,
+      "计算机组成原理|single|rejected": 4,
+      "计算机组成原理|short|rejected": 2,
+      "操作系统|single|rejected": 7,
+      "操作系统|single|approved": 2,
+      "操作系统|short|rejected": 2,
+      "计算机网络|single|approved": 6,
+      "计算机网络|short|rejected": 1
+    },
+    "reasons": [
+      [
+        "deterministic-needs-manual:",
+        3
+      ],
+      [
+        "independent:独立求解与标准答案不一致",
+        3
+      ],
+      [
+        "semantic:标准答案与解析仅给出考查范围说明，未提供各小问的具体答案，无法与 indepen",
+        2
+      ],
+      [
+        "semantic:semantic review missing",
+        2
+      ],
+      [
+        "deterministic:按顺序表插入移动定义 n-i+1（在 i 前）或 n-i（在 i 后）",
+        1
+      ],
+      [
+        "semantic:标准答案与解析自相矛盾：解析先写'队列共4个'，随后又说'实际只能入2个（d、e",
+        1
+      ],
+      [
+        "independent:p3 中原队列在 front=2、rear=4 时的具体元素值未给出，只能用占位",
+        1
+      ],
+      [
+        "independent:p3 中 Prim 在权值相等时（AC=3 与 DE=3）存在多种合法最小生成树",
+        1
+      ],
+      [
+        "independent:按题面“指令数减少25%”应理解为新指令数为原来的75%，此时加速比约为1.07",
+        1
+      ],
+      [
+        "semantic:加速比严格计算为2/1.875≈1.067，四个选项均不匹配，标准答案0（1.2",
+        1
+      ],
+      [
+        "semantic:独立解法正确：0x42C80000阶码字段10000101=133，指数6，尾数",
+        1
+      ],
+      [
+        "independent:按标准流水线模型计算总耗时为 358ns，与所有选项均不符；若按最接近值选 C(",
+        1
+      ],
+      [
+        "semantic:标准答案为A(315ns)，但独立推导与解析均得出358ns（或按标准公式364",
+        1
+      ],
+      [
+        "independent:按题意计算最大数据传输率约为 177.8MB/s，与所有选项均不符；若按最接近值",
+        1
+      ],
+      [
+        "semantic:标准答案为A(266.7MB/s)，但独立推导与解析均得出约123MB/s（含地",
+        1
+      ]
+    ]
+  },
+  "sample": {
+    "singles": 40,
+    "shorts": 7,
+    "file": "C:\\Users\\12638\\Desktop\\web\\backend\\xueya\\data\\redesign\\audit\\R1_分层抽检.json"
+  },
+  "api": {
+    "calls": 602,
+    "prompt": 713515,
+    "completion": 317862,
+    "models": {
+      "mimo-v2.6-pro": 602
+    }
+  }
+}

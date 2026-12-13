@@ -4493,11 +4493,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664835+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e4edebaf2eec60401072be915c9ac290b5fef7f1",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e4edebaf2eec60401072be915c9ac290b5fef7f1",
+        "contentHash": "b5be47bdebc25db48d80ffe1a8b561263b06a96129eaa7bef9522404e2ed3030",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.773Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664835+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -4521,11 +4539,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664866+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-367c0d4bd78b94cb9a216c572355d74b8e7a439f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-367c0d4bd78b94cb9a216c572355d74b8e7a439f",
+        "contentHash": "1483fd078476628540d15ad26c35c9888bae013f93970bfd1730b72549fd0115",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案为 [0,1,2]，但 independent 判定 B 错误并给出 finalAnswer=null，实质不一致; B 项层次顺序存在教材差异：按唐朔飞《计算机组成原理》层次为微程序机器层→传统机器语言层→操作系统层→汇编语言层→高级语言层→应用软件层，此时 B 正确；按其他常见教材（如操作系统位于汇编语言层之上）则 B 错误，题目未指定教材导致歧义; independent 的 finalAnswer 为 null，未给出确定答案，无法与标准答案核对; 若按标准答案的层次模型，independent 对 B 的否定判断错误，应修正为 B 正确、答案 [0,1,2]"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.775Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664866+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4545,11 +4584,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664955+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2164dc696b48e2b159615fd03ae80b1f21930b7e",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2164dc696b48e2b159615fd03ae80b1f21930b7e",
+        "contentHash": "17e8b7c7d1e9a8a5ccda122e5062240abab7a561d769663ee9ac6e7f18ae9f61",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.776Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664955+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4569,11 +4626,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664874+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-71c4cca55720265fd04d7d05b16c777c9738b2cb",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-71c4cca55720265fd04d7d05b16c777c9738b2cb",
+        "contentHash": "1fe48c6a009d4b82637328954bf723121fdc867c0e4e3678e82a3e0f5b709ea7",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "structural:embedded-options-in-prompt"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.776Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664874+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4593,11 +4670,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664880+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b4e749954bbbc3d8994b42558e71f39edc0611e6",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b4e749954bbbc3d8994b42558e71f39edc0611e6",
+        "contentHash": "65878d0fca8577f355ca0132dadc192991f1ecb45cd1de3e6fd747807d6d8f46",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "structural:embedded-options-in-prompt"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.777Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664880+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4617,11 +4714,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.666587+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c128c7b6830d092a696efa92497998fdf4cf6e59",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c128c7b6830d092a696efa92497998fdf4cf6e59",
+        "contentHash": "195f36149021f7e3f0602004f119d08fb7944372506505579580aa111b8af9a7",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.777Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.666587+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4641,11 +4756,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664886+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-12c9d79daab5e8ba7bba0ac401f11055395689d8",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-12c9d79daab5e8ba7bba0ac401f11055395689d8",
+        "contentHash": "e6e71096673cff81cf0f4158656e3058db1cc904da9e08218bcfccfe6233e78b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.777Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664886+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4665,11 +4798,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664890+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-52213f2b502931ada901b90d8cdc159e706f1cfe",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-52213f2b502931ada901b90d8cdc159e706f1cfe",
+        "contentHash": "ba7ebac021088c1f4e0b4859817280acf37861c8fc06403b32cf335218f5de49",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.778Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664890+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4689,11 +4840,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664895+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-90c4525e46c836b0212e3766c6fd18ceda5847b2",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-90c4525e46c836b0212e3766c6fd18ceda5847b2",
+        "contentHash": "786b51f6a49327503e5d5339df110b250c8bcd11820b87f2001d8c05f8f54ad9",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.778Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664895+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4713,11 +4882,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664902+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9caf9d80096e301d8fc98b7c0e63e4c2458f3b44",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9caf9d80096e301d8fc98b7c0e63e4c2458f3b44",
+        "contentHash": "eb26cc524e06f14a6ef54a3f4d5c58f2e207c46848e61dd1867a84efd8dc8286",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.778Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664902+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4737,11 +4924,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664910+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-91342da30d0fa1869894bdc097fdd918313b7cf6",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-91342da30d0fa1869894bdc097fdd918313b7cf6",
+        "contentHash": "5a94fe15f0b4650f9b0050ebd5ce6197c5e3e14938a40f29a83300f010b3b972",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:四个选项均不成立：MIPS_A = MIPS_B = 1000，但 T_A = 4 ms > T_B = 2 ms，即两机 MIPS 相同而机器 B 执行时间更短，该结论不在选项中。若必须选最接近的表述，选项 A 的后半句正确但前半句错误，仍不能视为正确选项。",
+          "semantic:标准答案标注 answer=2（选项 C），但解析明确指出选项 C 描述有误、正确答案应为 B，解析与标准答案自相矛盾; 独立解题结论为四个选项均不成立（MIPS 相同但机器 B 执行时间更短），与标准答案 answer=2 不一致; 选项设置存在缺陷：正确结论（MIPS 相同、机器 B 执行时间更短）未出现在任何选项中，无法选出正确项"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.779Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664910+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -4765,11 +4973,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664915+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93bfad16e38865dc5f7a2a12ed460fb6ae5a9dce",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93bfad16e38865dc5f7a2a12ed460fb6ae5a9dce",
+        "contentHash": "4497d8953180192da91d2f14458a40ad5711d783589b714e4fbb321de0b23b95",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.779Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664915+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4789,11 +5015,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664923+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4fab6808925d00220891baca244bd46e8e1636bf",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4fab6808925d00220891baca244bd46e8e1636bf",
+        "contentHash": "87109ef405f99620facd076de7270e9274083b345dbbe21f8a58c3cedf0c8283",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.780Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664923+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4813,11 +5057,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664928+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c7e1e9ec7b7783c3aaf550adb9df4bb026df0d83",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c7e1e9ec7b7783c3aaf550adb9df4bb026df0d83",
+        "contentHash": "e87f76d2467dd042229d55968a111e437d17134f0a2dbae14a77c25b925ce58b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.780Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664928+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -4841,11 +5103,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664934+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c623355d5a4e67d7cffd1b99e7ddc04252df908f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c623355d5a4e67d7cffd1b99e7ddc04252df908f",
+        "contentHash": "a745bb9f17b98df1683e8409f7586e7d51b17be473d1afe9758b8ececf7e39e4",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:B 选项中的 ≈1.39 与精确计算值 ≈1.37 不符，按严格计算应判为错误；若题目允许四舍五入或近似表述，需明确误差范围。",
+          "semantic:B 选项数值错误：1/[(1-0.3)+0.3/10]=1/0.73≈1.37，不是 1.39，按严格计算应判为错误; 标准答案 [0,1,3] 与独立解题结果 [0,3] 不一致; 解析中将 1.37 与 1.39 称为“同一数量级的近似表述”不成立，属于实质性数值错误，不能作为正确选项发布"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.780Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664934+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4865,11 +5148,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664939+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3518260ea24af641700acde3eafbfb5d3d36b65e",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3518260ea24af641700acde3eafbfb5d3d36b65e",
+        "contentHash": "9dfdf29a72b512a8c7408d83dc97731489f2a4f4d870d96658056eaa2ccc77fd",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.781Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664939+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4889,11 +5190,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664944+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-23f7072ea1bc89eaf8fb75168cf117b899ba980f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-23f7072ea1bc89eaf8fb75168cf117b899ba980f",
+        "contentHash": "ce6290cde40ec8ba9b8b14f91684629e1288169d63f9e06b85417374ee4a2600",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.781Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664944+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4913,11 +5232,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.664949+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8b236fcdb9be7b0c967b1dfd2fdac1c5536a5c57",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8b236fcdb9be7b0c967b1dfd2fdac1c5536a5c57",
+        "contentHash": "630677155f9b9158d407f10ce7cb1445a44675c6dfe1b26b3d934319555d90ab",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.782Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.664949+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4937,11 +5274,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846618+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-513145bb4323a97a99c020d24fe11504d93dc751",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-513145bb4323a97a99c020d24fe11504d93dc751",
+        "contentHash": "69d4adfb57e7a7b44680c8bf583e8bf1e98eedcb20056e4a3fc46dd308b96bcd",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.782Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846618+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -4961,11 +5316,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846638+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cc11a6744e0099068b875f121c84f0b4d3f59bc5",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cc11a6744e0099068b875f121c84f0b4d3f59bc5",
+        "contentHash": "2a872638c4ada025ff610524313b5d39d40ebac12bfb95e15d6f55f15cf1f215",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.783Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846638+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -4989,11 +5362,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846645+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9c2d704fcf06b8188f5bad9d77ef4c727127c5fd",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9c2d704fcf06b8188f5bad9d77ef4c727127c5fd",
+        "contentHash": "1e551509da52f96e477a38ae33e78721e9b8839b2afce3de2323810848a8a92b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.783Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846645+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5013,11 +5404,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846651+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5f4e5599025d27410bcc8c9ad213967e99013c0f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5f4e5599025d27410bcc8c9ad213967e99013c0f",
+        "contentHash": "ca1cae0231e8b124a17cf8d4d7196aeabc177e8212ce6604ea37fc7d3b33c8b3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.783Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846651+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5037,11 +5446,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846656+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8395e7146e64c7e395cd6f8e58f548e1fbe2803d",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8395e7146e64c7e395cd6f8e58f548e1fbe2803d",
+        "contentHash": "48f26f2f39873f38ef69c9d9510bd38197b8696fb97f91395dd64e5e4774031e",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.784Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846656+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5064,11 +5491,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846662+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b0886c81a00d786133f118e9c792a2a3aa6f6b9f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b0886c81a00d786133f118e9c792a2a3aa6f6b9f",
+        "contentHash": "a08dddf3382a8faf7a5dc712c09153ec03317808a4c7af745292510750e8f236",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.784Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846662+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5088,11 +5533,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846667+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-404a0e615c588f4d1bdc59850eb9c4f9c186e117",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-404a0e615c588f4d1bdc59850eb9c4f9c186e117",
+        "contentHash": "df9180fc0119327250e7de5d0eb442433f168c433e5dddc1899a716997eefbf4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.784Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846667+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5112,11 +5575,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846672+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bb5b930ab8c433912f5b93b396af50fa4b1cdd32",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bb5b930ab8c433912f5b93b396af50fa4b1cdd32",
+        "contentHash": "ea4064faf3350ab0ce4dec5d9ee26eb4542f21baea2e160106909ec2d0dda144",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.785Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846672+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5137,11 +5618,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846678+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-57b8270f2771ac3042df68f88edd1588384448fc",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-57b8270f2771ac3042df68f88edd1588384448fc",
+        "contentHash": "342b6c4b9f3e48b6e22f8cc169dab3c1d61459147fc65ea0b773092a74a056a7",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=0（124.0）与实际计算结果 120.0 不符，正确答案应为选项索引 1（120.0）; 解析中虽已自行发现并修正为 120.0/选项索引 1，但未落实到 answer 字段，导致答案与解析矛盾; 解析存在明显的自我修正过程（'等等，1.875×64=120，重新核对'），教学上不应直接发布，需清理为干净的推导"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.785Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846678+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5161,11 +5663,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846685+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-80e90494685a9ecfc7bdcc56c62dbf2b3e536a54",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-80e90494685a9ecfc7bdcc56c62dbf2b3e536a54",
+        "contentHash": "304245dd582a65d1e8bf90c2b87c6868985054c465be2f56229dcce87dd62877",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.785Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846685+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5185,11 +5705,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846690+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5ec714b7d7b904c363920fec5b3d8436d143d2db",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5ec714b7d7b904c363920fec5b3d8436d143d2db",
+        "contentHash": "b22e3c3ecf833a52906e34b191e11b9cbba45a5803d2e056ee949ef9c491ca57",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.786Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846690+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5213,11 +5751,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846695+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-92a73230ec434d102cdc0edde60dec08ac04277b",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-92a73230ec434d102cdc0edde60dec08ac04277b",
+        "contentHash": "53bd056a55c147833a44ed25fd3126c5f3ad39671fc5e1b3fe72f1502d637175",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.787Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846695+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5237,11 +5795,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846700+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e7872690b3dc80cc74de0b0c597d20177d7a2fff",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e7872690b3dc80cc74de0b0c597d20177d7a2fff",
+        "contentHash": "264ed306d8c6f820a60361337c5b8ba70da224109be51fecc0a9e795376ce8fe",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.787Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846700+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5261,11 +5837,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846705+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ab6a328c7ed6361c7874db0b5a3cd6292de234af",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ab6a328c7ed6361c7874db0b5a3cd6292de234af",
+        "contentHash": "35f9ca590d6ba3e81a63678eca369e5ea137602880b514f1bff440b2048e1447",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.788Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846705+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5285,11 +5879,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.890107+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bc895966fd621fbb7ea784ce2b065f45a7376f87",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bc895966fd621fbb7ea784ce2b065f45a7376f87",
+        "contentHash": "8179bb4d24cd599a76e6fe0fecfce6692410a28050de86dbd2115de74fe1499a",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:题目未给出 ALU 的具体电路实现；本题按常见 ALU 设计约定，逻辑运算不经过加法器，C=0，Z/N 按结果生成。若采用特殊电路，C 的行为可能不同。"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.788Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.890107+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5309,11 +5923,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846710+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-65eb735655eca7f9e62acac0772ddaf7219cbbcf",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-65eb735655eca7f9e62acac0772ddaf7219cbbcf",
+        "contentHash": "8688687a8db0beb6244268e4807082c03e4477ca7d9ecb46a8017a336978792c",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:题干给出 C₇=0，但按 01111111+00000001 的逐位加法，第7位（bit6）产生进位 C₇=1；题干数据自相矛盾。按标准补码溢出定义 V=C_out XOR C₇=1，选项A成立。",
+          "semantic:题干声称 C₇=0，但 01111111+00000001 的逐位加法中 bit6 产生进位 C₇=1，题设数据自相矛盾，未落实修题提示; 解析先写 V=0⊕0=0？再自我纠正为 C₇=1、V=1，推导混乱且与题干 C₇=0 冲突; independent 同样先按题干 C₇=0 算出 V=0，再重新核算发现 C₇=1，最终结论 V=1 与标准答案一致但依赖对题干的否定; 选项 A 的 Z=0,N=1,C=0,V=1 在标准补码定义下正确，但题干 C₇=0 若被采信则 V=0，题目存在歧义"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.788Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846710+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5333,11 +5968,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846715+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bd6092c86c2708d577a0072159e97442962fb6eb",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bd6092c86c2708d577a0072159e97442962fb6eb",
+        "contentHash": "900e0eaeff03219b770d7bd9a06859b49d6baed0998aa9c34b233719c8c3f8e8",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.788Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846715+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5357,11 +6010,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:46.846719+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93375f25824f339cde3124a7a9fdb2cd16c7c752",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93375f25824f339cde3124a7a9fdb2cd16c7c752",
+        "contentHash": "94ed527ad909265e23d9ffd82febbdf8fd2ac5251a77f712d5ba17833d594484",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.789Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:46.846719+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5381,11 +6052,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057871+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a39475224b50cc9cfcc8044eb857aec015847af8",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a39475224b50cc9cfcc8044eb857aec015847af8",
+        "contentHash": "8617df99c475cc71eed9153828f95867779ae5d8c68ca1809937e5d2b95540dc",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.789Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057871+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5409,11 +6098,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057891+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4f74b5bac60dbe693dc47ffd62f628f76306e589",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4f74b5bac60dbe693dc47ffd62f628f76306e589",
+        "contentHash": "c56c41f4f80878e2214ac67041b1df525bdaa645450dd4661cc2f2d2f9908a50",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.790Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057891+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5433,11 +6140,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057974+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f54647cfd45d15e817cbbb48f040bf4169246712",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f54647cfd45d15e817cbbb48f040bf4169246712",
+        "contentHash": "87998065547328c7e7018aed40d634c9f599d40df1803e76f430811f41c5e970",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:若按 1GB=1000MB 计算，倍数为 10000/1010≈9.901，仍最接近 10 倍，不影响选项。",
+          "semantic:标准答案 answer=2（约10240倍）与解析、独立推导均不符：按题意计算 10240/1034≈9.903，最接近选项 A（10倍），正确答案应为索引 0; 解析中出现自我否定与修正过程（\"不对——重新计算\"\"修正：答案应为约 10 倍\"），未落实为最终答案，仍保留 answer=2，解析与答案不一致; 独立解答 finalAnswer=0 与标准答案 answer=2 不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.790Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057974+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5457,11 +6185,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057898+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2270697888d93caf659b68aab4b1f5b751e56080",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2270697888d93caf659b68aab4b1f5b751e56080",
+        "contentHash": "e3c3bb590327c527e962db8be0e2493e7d043fb8dae50ee94fa1fb71da22fe7b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.791Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057898+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5482,11 +6228,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057904+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4872b03c3a00d9c10cfee85183e11e2c07307512",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4872b03c3a00d9c10cfee85183e11e2c07307512",
+        "contentHash": "6e3ead54ba264c9aeeace9ad329b33d672725ae3efb6cd041b7fcf130b4934df",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:512M=2^29，行、列地址位数相同无法严格拆分 29 位；按整数引脚数取整应为 15 根，但选项中无此答案，题目条件与选项不一致。",
+          "semantic:标准答案为18根，但512M=2^29，地址复用后行/列各约15位，应为15根地址引脚，选项中无正确答案; 标准答案解析自相矛盾，反复推导后仍强行选18根，缺乏合理依据; 独立解答正确指出题目条件与选项不一致，无严格正确选项，与标准答案实质不符; 题目条件'行地址与列地址位数相同'与29位地址无法严格等分，存在设计缺陷"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.791Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057904+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5510,11 +6277,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057910+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e674b05cd41dbaecfb377ae3de39c1efb7d93976",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e674b05cd41dbaecfb377ae3de39c1efb7d93976",
+        "contentHash": "8821dfc1e943c8fe4969fe12fa0a9f532f8bf9625f51aeb62845d24a93551d1b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.791Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057910+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5534,11 +6319,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057915+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ec7247f39cf2abde0e94e60254f8f4d5b24ee0b3",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-ec7247f39cf2abde0e94e60254f8f4d5b24ee0b3",
+        "contentHash": "f1539c8a824ada06ad2f7f790fe863b933a44f0fdbb3ac6f23df6945baec444f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.792Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057915+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5558,11 +6361,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057921+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc696b6d3b6db2c2f8adb6669daeed47a8e79a46",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fc696b6d3b6db2c2f8adb6669daeed47a8e79a46",
+        "contentHash": "8d62e0ed6278741fdf8beb699f177c67b0083191a4c2773837eb5fe9e5f67054",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.793Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057921+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5583,11 +6404,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057926+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0b9c48755e5931b569d2bee6f96f731845bfb191",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0b9c48755e5931b569d2bee6f96f731845bfb191",
+        "contentHash": "77f720e25cec35a08194cfbaed77dfec24d9078793ce42fe18941b0e44320036",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=1（6000H~7FFFH）错误，正确答案应为选项 0（4000H~5FFFH）; 解析内部自相矛盾：先推导 6000H~7FFFH，随后验算发现错误并改口为 4000H~5FFFH、答案应为 0，但 answer 字段仍为 1; 解析中'6000H=0110 0000 0000 0000B，高 3 位 A14A13A12=011'的表述有误，6000H 的 A14A13A12 实为 011，但该地址属于 Y3 而非 Y2，且 6000H 的二进制应为 0110 0000 0000 0000B（A15=0），此处虽二进制书写正确但结论混乱; independent 推导"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.793Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057926+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5607,11 +6449,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057933+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a206bdddf6ebf29d351db96cf46efb2cf8b53626",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a206bdddf6ebf29d351db96cf46efb2cf8b53626",
+        "contentHash": "16ecfdd2d9c77ba9c4b3acb5b9ac46c05d3c4a6e36dec78191abd3a2d0ddb9c5",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.793Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057933+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5631,11 +6491,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057938+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93adab8fdcdfd3d2167a5de78609b91332487380",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-93adab8fdcdfd3d2167a5de78609b91332487380",
+        "contentHash": "9399737b263b52721bdeb90f4f9a9726f16d682821c2e0c4d5f1610c85253acf",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.794Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057938+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5659,11 +6537,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057943+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7dfd3c1322c14c60ad045b030fd38505020b136a",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7dfd3c1322c14c60ad045b030fd38505020b136a",
+        "contentHash": "d364b190c464eb029d33620d4f609ff5874eaa6a0ab90c7c6b60381af99fd522",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.794Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057943+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5683,11 +6579,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057948+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4a8965f8815d7c1057f967d35d12f4776f587f47",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4a8965f8815d7c1057f967d35d12f4776f587f47",
+        "contentHash": "d2ed84b294f27d1f4c91500f2c12f4c745577e811c6bce727a4e35adee7ae0c4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.795Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057948+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5707,11 +6621,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057953+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2b1183d26134e70c810d0780dc6a7ca99097b72b",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2b1183d26134e70c810d0780dc6a7ca99097b72b",
+        "contentHash": "57b655c8c1a19b3d0c3f1fddf777bacae48d056a03aac832be7ac1988bb002ec",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.795Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057953+00:00"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -5735,11 +6667,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057958+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa73bafef1db9b43c3f2d98cab328f75ab910abb",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa73bafef1db9b43c3f2d98cab328f75ab910abb",
+        "contentHash": "5e250fa988c19395edd97bc5360a41ae36988318c22cd0b5e3b2bd8ef73e9d2f",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:选项 C 的表述“约 1 位/行”与 FIFO 轮转指针的实际开销（约 log2(N) 位/组）不符，independent 判定 C 错误，而标准答案包含 C，二者实质不一致; 标准答案 [0,1,2] 与解析“故选 ABC”一致，但解析未识别 C 中“1 位/行”的表述错误，导致答案错误; independent 的最终答案 [0,1] 与标准答案 [0,1,2] 不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.795Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057958+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5760,11 +6713,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057964+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa5c11f39754165ba093ea3b10f04c5f93792192",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa5c11f39754165ba093ea3b10f04c5f93792192",
+        "contentHash": "db040d0d781568fc59bb3ed9d8f707768f22d52425b302e72261f7b438b82f77",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案为选项A（0x0B2C8F），但正确计算为PA=(0x0B<<12)|0xC8F=0x0B0C8F，即选项C; 解析自身承认正确值为0x0BC8F（应为0x0B0C8F，解析中0x0B000|0xC8F=0x0B0C8F的算术有误，写成0x0BC8F），与选项A不符，解析与答案矛盾; 解析中多处算术错误：0x0B<<12=0x0B000，|0xC8F=0x0B0C8F，而非0x0BC8F; independent正确识别选项C为正确答案，与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.795Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057964+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5784,11 +6758,29 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057969+00:00"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-58c31ee5ebedb79d58ba619788c30e391a18cdaa",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-58c31ee5ebedb79d58ba619788c30e391a18cdaa",
+        "contentHash": "39aaf05820e76f5397e5ec1858a21168f67aa8bd76c80a25a2ea655cb7c33a7c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.796Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057969+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5809,11 +6801,32 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro",
-        "verifiedAt": "2026-12-12T21:21:47.057981+00:00"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3b668b7c6a87a122b1c21f3ace102e24f8b053f7",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3b668b7c6a87a122b1c21f3ace102e24f8b053f7",
+        "contentHash": "3ec3703f56d88f72e7a41c622732bbc2a56cdd969b269b3eea15308dde6fb0e3",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:按题给公式与参数精确计算 EAT≈343.996 ns，四个选项均不正确；选项 B 约 166.5 ns 只有在把 h_p 解释为命中率（即缺页率 0.001）或把 t_page 改为约 5us 时才成立，题目条件与选项不一致。",
+          "semantic:标准答案为选项B（约166.5ns），但按题给公式和参数精确计算EAT≈344ns，四个选项均不正确; 解析自身计算得344ns并承认选项中无此值，与标准答案B矛盾; independent正确识别无正确选项（finalAnswer=-1），与标准答案不一致; 题目条件与选项不匹配，需修正选项或参数"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.796Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro",
+          "verifiedAt": "2026-12-12T21:21:47.057981+00:00"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5833,10 +6846,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-66fe787b6384a85357a385ce3db956b646c16b15",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-66fe787b6384a85357a385ce3db956b646c16b15",
+        "contentHash": "f5d85190c87f7d24a2488f979486b17d1d2ccfc32e284e5199286a41041d00c9",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.796Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5856,10 +6887,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fbf0f69cb77eafd11e58e294199157873203313c",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fbf0f69cb77eafd11e58e294199157873203313c",
+        "contentHash": "1c551aed9bd7c9d706bb0c83bd15ce29eebb6e9358308e959bd9029947236693",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.797Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5879,10 +6928,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7044065261fd9a9cfe1c195b77dd9690ba0fde87",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7044065261fd9a9cfe1c195b77dd9690ba0fde87",
+        "contentHash": "2c3c6a3aae9bc7335c597c4cf15d885c57217f198c1a9edf6667bbfa903683e1",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.797Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5902,10 +6969,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1a2b48122f2286a6dbc4165398063619c99fb285",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1a2b48122f2286a6dbc4165398063619c99fb285",
+        "contentHash": "b96daa52ec0f77c43c9af57901345e02238b55f48a4243dd402998363b6f1429",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.797Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5925,10 +7010,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b24c22131ee805bbe4b07d95bfe2cf8760b26407",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b24c22131ee805bbe4b07d95bfe2cf8760b26407",
+        "contentHash": "96e7a2239340f8e625fe9bfd7769b9ca0b3d96d6cf785acae7bfed9ea81c238e",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:若 IX 表示元素下标而非字节偏移，则 EA=3024 也可能成立；题目未明确 IX 的单位。",
+          "semantic:独立解答与标准答案不一致：标准答案为 B（3024），独立解答选 A（3006）; 题目明确给出每个元素占 4 字节，IX=6 应理解为元素下标，EA=3000+6×4=3024，独立解答的歧义判断不成立; 独立解答的 ambiguities 声称题目未说明 IX 单位，但元素长度信息已足以确定按字节偏移计算"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.798Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5948,10 +7054,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1b463f5df59a7ed13b27f4b712434a1f9086ef7d",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1b463f5df59a7ed13b27f4b712434a1f9086ef7d",
+        "contentHash": "e2e95dad2b6194560c372e7b91fe1c3523b3ad48003a432110f20a8ac605f7d8",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.798Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5971,10 +7095,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-526542540550579ca0726a1e4e4ecf4a12361533",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-526542540550579ca0726a1e4e4ecf4a12361533",
+        "contentHash": "d4c0ff58e6529747f8e1970ea388812b0d195c257d214866cd8d20f635a731c3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.798Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -5994,10 +7136,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b96453729b1b5c37056543fdcaf5636d58bd8a02",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b96453729b1b5c37056543fdcaf5636d58bd8a02",
+        "contentHash": "142e40349145b4e0fd1982d1b1436cbe7bb500359a692653eab756cb0e21b2c9",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:按题给数据计算，CISC:RISC = 5:4，但四个选项中没有 5:4，故无正确选项；若题目数据或选项有误，请核对。",
+          "semantic:按题给数据计算 CISC:RISC = 5:4，四个选项均不匹配，标准答案 2（2:1）错误; 解析中出现未落实的修题痕迹（'重新计算'、'说明题目数值需调整'、'修正：…'），且最终又声称正确选项为 A（1:1），与标准答案 2 自相矛盾; 解析给出的修正方案（CISC CPI=8、RISC CPI=2）未落实到题干，题干仍为 CPI=10 与 CPI=2; 独立解题正确识别无正确选项（finalAnswer=-1），与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.799Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6021,10 +7184,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7d320416bc7105541cccfd6b43d48e26286edaf7",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7d320416bc7105541cccfd6b43d48e26286edaf7",
+        "contentHash": "699c16c1c7095a3b9116b7eb48e60dd0d496bdfee12f7c10a856198730f7d920",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.799Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6044,10 +7225,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fdd8029038dafdd9ca5a4b930bebdc7944dd9966",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fdd8029038dafdd9ca5a4b930bebdc7944dd9966",
+        "contentHash": "8764b830715a6a1e6708c1c69f3050f38490401a7f1c16d6679c3c0a4f8c0d4c",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.799Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6067,10 +7268,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-40c822be47891c2228bd4865b49d929f204e39f4",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-40c822be47891c2228bd4865b49d929f204e39f4",
+        "contentHash": "318347cc9d8fd425da27015996810a2e92f5c1a1e8e6ea50b8bec31c83f7f278",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.799Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6090,10 +7309,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cbe0f201159d7cf717a5c6e0a5e6ddfe6c179138",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cbe0f201159d7cf717a5c6e0a5e6ddfe6c179138",
+        "contentHash": "02acbd23b4cb90dfb3c2c88d7d78c64de52de0e4694d38088dfdb7b92e1a077f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.800Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6113,10 +7350,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6a3eaf0b23e9384806fc1dfea0c518e2029f09c7",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6a3eaf0b23e9384806fc1dfea0c518e2029f09c7",
+        "contentHash": "9ee24ac8f80bda3b7d79eb839c12afea1fb39e955f0b31fae4f7c3ef28c531f6",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.800Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6136,10 +7391,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2e83ba00279268b56aa6e43ef1d95973d4dd66c7",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2e83ba00279268b56aa6e43ef1d95973d4dd66c7",
+        "contentHash": "c3d4f24ca25b6fe45b095abc068db1f41fcb98a7a2065ba14ccaf9fb6baee558",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.801Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6159,10 +7432,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8b303349748ddbba97f87c31e5d12d4cd57fb7a2",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8b303349748ddbba97f87c31e5d12d4cd57fb7a2",
+        "contentHash": "326c2e2f752a29266e7ea129c5cb31342a371b0bb3cd36ff62ce90ff52fba139",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.801Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6182,10 +7473,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4d86bcce9051a389a8591c84f0b16c8b2e8fe243",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4d86bcce9051a389a8591c84f0b16c8b2e8fe243",
+        "contentHash": "d6a0a38ec4776ab4a780fa2a61a981deead7158f50bfb67487c8a82e6bf35d4d",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.801Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6205,10 +7516,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-40d5503686b4f5b16d25601d8895ea9f37ca401f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-40d5503686b4f5b16d25601d8895ea9f37ca401f",
+        "contentHash": "48bcb69bf913da8e710b1d8a85030ca9620ff263e492d989fcf893707caacdb7",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=0（选项A，1:1）与解析、独立推导均得出的 2:3（选项D）矛盾; 解析自身前后混乱：先写比值 2:3，又说选项D正确，但 answer 标为 0; 正确答案应为选项D（2:3），即 answer 应为 3"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.802Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6231,10 +7563,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-efaadb1db800300f2ee5e1f99a272893c2fda296",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-efaadb1db800300f2ee5e1f99a272893c2fda296",
+        "contentHash": "2c3310d79bb14aad9f01c31f8aca9ca8403833a399685335a75512116ff9fd5c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.802Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6254,10 +7604,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-123e25225cebd7ee2b73a592ff4e9fe9b6b98e56",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-123e25225cebd7ee2b73a592ff4e9fe9b6b98e56",
+        "contentHash": "44f0567e4844564c2e62f85e3e00ff3a32de236c5cfb983f9fe23cb57b3758e3",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:题目未明确分支条件是否成立；若分支不成立，PC 应为 0x0000_0014。按常规题意理解为分支成立并跳转到目标地址。"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.802Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6277,10 +7647,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a8a5bd0a08a562c2ca49b186b96bcd4b6a97b0b3",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a8a5bd0a08a562c2ca49b186b96bcd4b6a97b0b3",
+        "contentHash": "37a954a01fc70a3e6793814ac17d33bf4bc79f7f123a5a5e011810baa24ccbd3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.803Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6300,10 +7688,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0732c1d4722e05a0d74f6339c82952017b313fe1",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-0732c1d4722e05a0d74f6339c82952017b313fe1",
+        "contentHash": "f0f2a7f7b79bf964245182cd3246f173254482b961f367fdb15032b8be960ae3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.803Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6323,10 +7729,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6f81cadfecd2b7b6a54589d78bfd2f05a61c232f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6f81cadfecd2b7b6a54589d78bfd2f05a61c232f",
+        "contentHash": "1f00bc0e2a1609f2b1031895a20fef41d6d44dd792026f8aee920d0609ae9759",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.804Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6346,10 +7770,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-083199995aef60e503e848a09281f1cabe8251fd",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-083199995aef60e503e848a09281f1cabe8251fd",
+        "contentHash": "60a94fd5bab4ae41f1e86a463d8ecf8417391ba5c4cf5b68419f3caf2386b7ff",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.804Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6369,10 +7811,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9ed314b7b721804fdcdd67fa54233df7cb66d902",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9ed314b7b721804fdcdd67fa54233df7cb66d902",
+        "contentHash": "9e878cdfc08c94e265660b6170b09f499e8b1300a4ba6e3339f12977f029b1ae",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:题目未明确给出写回寄存器的建立时间是否包含在 t_rf_setup 中，也未说明是否需要额外的时钟偏移；按常规单周期数据通路模型，将 t_rf_setup 视为写回建立时间，得到 720ps。若采用其他路径或额外延迟，结果可能不同。",
+          "semantic:解析与独立推导不一致：解析先按含 t_mux 的 740ps 算得约 1.35GHz，再改用 720ps 口径得 1.39GHz，自相矛盾且未说明 t_mux 是否应计入关键路径。; 独立推导未计入 t_mux=20ps，但题干明确给出该参数，关键路径应为 20+200+100+150+200+50+20=740ps，f≈1.35GHz，与选项 1.39GHz 不符，题目选项与参数不匹配。; 解析中出现“题干给出的 720ps 计算”等表述，但题干并未给出 720ps，属于残留的修题痕迹。"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.804Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6392,10 +7855,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8ccf6e27f0e13d76987005d69f5d36676b77f379",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8ccf6e27f0e13d76987005d69f5d36676b77f379",
+        "contentHash": "a87595451c40d34da1759726d85682780b6af0aebe863b2bb9f0951040b1b674",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.805Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6415,10 +7896,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-907a8d82adb010ccdffdadcfcae43e410b3dff23",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-907a8d82adb010ccdffdadcfcae43e410b3dff23",
+        "contentHash": "29cfaad84650aec8b18f32d0ae62952b04a586ce36e165a052d85443a2016c63",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.805Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6438,10 +7937,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-734e3d577d968014d3ce3b8d5a4212f77dc31494",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-734e3d577d968014d3ce3b8d5a4212f77dc31494",
+        "contentHash": "58d03a42b69960eb9757003588c6dec9e2733914de962bd1d86540a2811c0e54",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.805Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6461,10 +7978,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c541ae8c2b5bcadae8a5f22007ed32b3bae71a0c",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c541ae8c2b5bcadae8a5f22007ed32b3bae71a0c",
+        "contentHash": "85e24ddd805c8f78479600df9f34de97eb85198db4c62bcd022cb6fc06d71f17",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.806Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6484,10 +8019,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-47102c2992f9c9b4f9786a22e47a4d4fe9bf710b",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-47102c2992f9c9b4f9786a22e47a4d4fe9bf710b",
+        "contentHash": "97b0d0c0932a4defcab63a26a1b3df8617c743fb592291b59d38bfb23a78a2d3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.806Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6510,10 +8063,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a49ab9c91690ea0add4d55008ec6e1ddd33e87fa",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a49ab9c91690ea0add4d55008ec6e1ddd33e87fa",
+        "contentHash": "c525c8158b21dce91c8016afbeb6374a91aa89447fd5544bab588ce0bbdec74d",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.806Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6533,10 +8106,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cbdb1c2469e642096a3deb5cb161f98045108b14",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-cbdb1c2469e642096a3deb5cb161f98045108b14",
+        "contentHash": "4339d3dec7022339d871db6d2e7c577c49e486d92e855847ff3f5c451c5fee07",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.807Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6560,10 +8151,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d6d68dc7eb0e4d639d16204c5f1aca6ebdde7633",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-d6d68dc7eb0e4d639d16204c5f1aca6ebdde7633",
+        "contentHash": "8ebac7347d4081c49d50f3984bbb9c30d846152368d583a3bb172b36b755313d",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.807Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6583,10 +8194,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7cdf5083e9dc24e235879ab3194c176dc67b1d94",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-7cdf5083e9dc24e235879ab3194c176dc67b1d94",
+        "contentHash": "967ec86da38a456d7f27fc54446fe1ca854211ca6b9cff2411047e41f81f56a9",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.807Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6606,10 +8235,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-25a7da35ab3c43f11083c8c87bb653f833f9cb20",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-25a7da35ab3c43f11083c8c87bb653f833f9cb20",
+        "contentHash": "af54b68efea43ad2e30770b695619984ba520c7144202cfaa3c2c128d5856810",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.808Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6629,10 +8276,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b7440d6ee23c8cc61bf6ec3d0c4dc2ca1412acdf",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b7440d6ee23c8cc61bf6ec3d0c4dc2ca1412acdf",
+        "contentHash": "aead0c2238a0828e4d7b8c51f9d534d2723c073f7b22535349da5c6f57ef1966",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.808Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6652,10 +8317,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-89e2788555152e0e38833f718321208aa6470f9f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-89e2788555152e0e38833f718321208aa6470f9f",
+        "contentHash": "7451612f551b78b9b44e76d8d6217494db94d8e4132185db00d9180411ff2a0f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.809Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6675,10 +8358,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3c8591dbfe7215ac2b17271b7a567e86d114fd0f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3c8591dbfe7215ac2b17271b7a567e86d114fd0f",
+        "contentHash": "784afaf0bae46daa7dd37b9ec0bfee57952939a4f7259a3785adba0d951b2016",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.809Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6698,10 +8399,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a7172a334c3688327865b97509c4f956acad8110",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a7172a334c3688327865b97509c4f956acad8110",
+        "contentHash": "fa0b7a65556b61150803fc65500b8ac01450155180c334e649bc6f64e3393ca9",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.810Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6725,10 +8444,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-29742de238116b8df060fdf70a371c05414d0885",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-29742de238116b8df060fdf70a371c05414d0885",
+        "contentHash": "a88f0a8199548bfdc6905a5f24df22058f0d17dc2a6db14007fe39bed944c086",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.810Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6752,10 +8489,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2e07e503996e96ac0d0ca307b0d35a75f233fab4",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2e07e503996e96ac0d0ca307b0d35a75f233fab4",
+        "contentHash": "57cdbc43c3062727e09c3d4fd8943d95cc99eef958b625d8244323bb861588f4",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.811Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6775,10 +8532,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e2ebca53934a7b97d8c67210c38d2c22bd9f2874",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e2ebca53934a7b97d8c67210c38d2c22bd9f2874",
+        "contentHash": "49d940dbb0dd69bfc22ef7cb096839b3c4b51e015ea6a4787c85978fba2f6ee0",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.811Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6798,10 +8573,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a9b530e3dd9db7a67500a3d0c08362160322bfff",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a9b530e3dd9db7a67500a3d0c08362160322bfff",
+        "contentHash": "5b84555d3cc22af73c9ad3429325edef6f6793f39bbb1e84226887bd96d99433",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.811Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6821,10 +8614,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a7e9208a9f7f11461f7f86c3750e9028bb54f302",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-a7e9208a9f7f11461f7f86c3750e9028bb54f302",
+        "contentHash": "dcae1e6e4d1cd265907bc7c18f9f960a13f574a37c3d820da7d73a75e3d30b17",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.812Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -6848,10 +8659,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f66397c7afbd12b312d2c15b7326071ee373c2c6",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-f66397c7afbd12b312d2c15b7326071ee373c2c6",
+        "contentHash": "5906b904429a0003f8ef1b13aeaf563d4ae40cad706335801541b525d296a829",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.812Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6871,10 +8700,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6ba2af6a8e54d7f8b2fd659b867c884c3ad45197",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-6ba2af6a8e54d7f8b2fd659b867c884c3ad45197",
+        "contentHash": "7a408138ad0f0c0d119d65d3da13e38effa6971a051c2ea19a4028a50554f85e",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.812Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6894,10 +8741,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bcc8bde61396fdc3aa9a011870fe0816457ad1f3",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-bcc8bde61396fdc3aa9a011870fe0816457ad1f3",
+        "contentHash": "dd9818089c543bf513e3a18212c92567dde2cf092281c8b85cd544d20c12df0e",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:题目未明确每次轮询操作的具体耗时，导致轮询时间占比无法唯一确定，10% 和 1% 均可能成立",
+          "semantic:题目表述存在歧义：'CPU 每 10 个时钟周期轮询一次状态位'未明确每次轮询操作本身耗时多少时钟周期，导致轮询时间占比无法唯一确定。若每次轮询耗时 1 个周期则为 10%，若耗时 2 个周期则为 20%（不在选项中），若仅占 1/10 周期则为 1%。; 标准答案 B（10%）隐含假设每次轮询耗时恰为 1 个时钟周期，但该假设未在题目中给出，属于未落实的隐含条件。; independent 指出条件不足、10% 与 1% 均可能，与标准答案的确定性结论不一致。; 解析中'每 10 个周期中有 1 个周期花在读状态上'是未经题目支持的假设，应明确说明该假设或修改题目。"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.813Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6917,10 +8785,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4ed85cb7e97026085d63b2b1fba7c588181ef192",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4ed85cb7e97026085d63b2b1fba7c588181ef192",
+        "contentHash": "340aa6f2cc87aec4564f795a74a7bf93b59d76db9c1bafaa3aff02d0dcacb05e",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.813Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6940,10 +8826,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1e012493ef8205f382ec3ad42e1609df7e1c72e8",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1e012493ef8205f382ec3ad42e1609df7e1c72e8",
+        "contentHash": "767d851004dbf78cee2abf068c75ee349ccc4aa7cae3678f59d32d0df96c543c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.814Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6963,10 +8867,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2026db49366bf17a59198cc2d32ed4e5e5742c0c",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-2026db49366bf17a59198cc2d32ed4e5e5742c0c",
+        "contentHash": "079b770b26637e9c310695a408eacb82773e72d57021f0887371b2a24d8db427",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.814Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -6986,10 +8908,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5740649408caa2eab28338b59d8a40903a9ec49c",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-5740649408caa2eab28338b59d8a40903a9ec49c",
+        "contentHash": "d25e36da2cdd5cea25a43edba65fb5cb6cf307af43e735753311f1981604cc18",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.815Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7009,10 +8949,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-50813dd4898fd22796f49aa3cc9fc41c0249417f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-50813dd4898fd22796f49aa3cc9fc41c0249417f",
+        "contentHash": "80a12fa363a0cef9ea59c2e33e08d35866ff5a50d1c923ccd769b484cd597034",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.815Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7032,10 +8990,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fef825d70a36e0f4fb61712436204e14a5e3deaa",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fef825d70a36e0f4fb61712436204e14a5e3deaa",
+        "contentHash": "d5bcd2b2007d03920a80f749585f9bcb61dbc6bfd191865a26a838c21b2f7e0c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.815Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7055,10 +9031,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-879899f5ee34c665238af14637d9c0df7d03f15f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-879899f5ee34c665238af14637d9c0df7d03f15f",
+        "contentHash": "cc99d16470639f1ad72bb538d39b3c7029eb49bf16f6e0ee0c9974306f1bbd3b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.816Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7078,10 +9072,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8c3dbb34a92935cedd55ffd1428749c108c3a51",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b8c3dbb34a92935cedd55ffd1428749c108c3a51",
+        "contentHash": "1d320a2b37a564e651180f8ca1052fb1d499b52e61ed370f664f30b389c31740",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.816Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7101,10 +9113,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4950452b9524e6e766abaa2f4a18e68602e98d24",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4950452b9524e6e766abaa2f4a18e68602e98d24",
+        "contentHash": "22520b36a964cd8e75375568ecdb4a58e26514b35126e542b812d6e65bdfde95",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.816Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -7128,10 +9158,30 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b157b7b31a1fd82ec3782ca22381789f44510c77",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b157b7b31a1fd82ec3782ca22381789f44510c77",
+        "contentHash": "f250357d92f9af0f358b0ff7ce996c2d377ec4c4f6346bcd0be2db7027394813",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.817Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7151,10 +9201,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3e3a64520095cac1bd755e37a4a1a5eee2d063b9",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3e3a64520095cac1bd755e37a4a1a5eee2d063b9",
+        "contentHash": "bbf955e6a73093a8460cd463079eb405ed72a21108879ca1b81c6b636fb88faa",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.817Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7174,10 +9242,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4097d478581669277aab957d963bdf8a731954e9",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-4097d478581669277aab957d963bdf8a731954e9",
+        "contentHash": "187ebf5dc741eb6fdbedb22351aa0a4487af427928913fbed6296114b9fe73b6",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=0（5.8 ns）与精确计算结果 6.0 ns 不符，正确选项应为 1（6.0 ns）; 解析自身已指出答案需修正为选项1，但 answer 字段仍为 0，解析与答案不一致; 独立解题 finalAnswer=1 与标准答案 0 不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.818Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -7201,10 +9290,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fddd121b23e8eab12f7c403aa63432a006e78425",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fddd121b23e8eab12f7c403aa63432a006e78425",
+        "contentHash": "350d59d4d42690f798df583d4c6b83f629b150725e854ede3ec031f0b07f4854",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.818Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7224,10 +9331,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9f28e9fffbfb40a54500b0e7acb35e81af0fccd1",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-9f28e9fffbfb40a54500b0e7acb35e81af0fccd1",
+        "contentHash": "187ebf5dc741eb6fdbedb22351aa0a4487af427928913fbed6296114b9fe73b6",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=0（5.8 ns）与精确计算结果 6.0 ns 不符，正确选项应为 1（6.0 ns）; 解析自身已指出答案需修正为选项1，但 answer 字段仍为 0，解析与答案不一致; 独立解题 finalAnswer=1 与标准答案 0 不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.819Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7247,10 +9375,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-22aadf5b37114de77bc0b2732dc8bd7d2413be33",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-22aadf5b37114de77bc0b2732dc8bd7d2413be33",
+        "contentHash": "e826971dc8a847faab9fd2cd81ace8e1e7657d23a1b484109e3eb17d17587cb2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.819Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "multiple",
@@ -7274,10 +9420,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-33522dfcef91fea9563aa1930dc034d9fc0e48e2",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-33522dfcef91fea9563aa1930dc034d9fc0e48e2",
+        "contentHash": "dd86308085ee5f3acda6dc640bbc6f87644834602240a3f485ded61e0c1d600b",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:independent 的 finalAnswer 为 0（单个数字），但本题为多选题，标准答案为 [0,1,3]，格式与内容均不匹配; independent 的 optionChecks 与 derivation 实际支持 A、B、D 正确，与标准答案 [0,1,3] 一致，但最终答案字段未落实为多选数组"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.820Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7297,10 +9464,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-495889b721f83146b4a49021b96c1506b42593bb",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-495889b721f83146b4a49021b96c1506b42593bb",
+        "contentHash": "6e8e999878558db504a23a0e988e53b761d6d68e8f41278a199057fbacfa3986",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.820Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7320,10 +9505,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-809f98e842d850b6dbe9b595f70bea15ea233a4b",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-809f98e842d850b6dbe9b595f70bea15ea233a4b",
+        "contentHash": "a5ede6a2845be9495c61538ac62541f4e67fb9c5152c0232d706022cf65dab2a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.820Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7343,10 +9546,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa73a2f922639a6a81e4b9e90277d2beab62aac2",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-aa73a2f922639a6a81e4b9e90277d2beab62aac2",
+        "contentHash": "044df4c333c06b3ca4d55569269c9f2bcd9ae4a4c366a8d64f267a81b26a0a6e",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.821Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7366,10 +9587,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c277de64175704c4983fab52cb89a2cc3f9c43c3",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c277de64175704c4983fab52cb89a2cc3f9c43c3",
+        "contentHash": "03c11d9a95573814b60aab3d4ef48102021782f1f3132425bd8afcc6ee767b22",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.821Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7389,10 +9628,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e6a9553851e1833c3fcfe0d0914b5bdd27aae1e1",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-e6a9553851e1833c3fcfe0d0914b5bdd27aae1e1",
+        "contentHash": "f4c3d7f28acc6040153da67618e7f05192dd661d85fe691a0f772f5029717df8",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:计算精确值为 1.44 周期，选项中无精确值，按最接近原则选 1.4 周期。",
+          "semantic:精确值为1.44周期，选项无精确值，按最接近原则选1.4周期，但1.4与1.44相差0.04，而1.6相差0.16，1.58相差0.14，2.0相差0.56，1.4确实最接近，但题目选项设计不严谨，应给出1.44或明确说明取近似值; 解析中1.44≈1.4的表述不够严谨，应说明是四舍五入或最接近选项"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.822Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7412,10 +9672,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c290ee0ff14fb380240edf8685297afd18b2924f",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-c290ee0ff14fb380240edf8685297afd18b2924f",
+        "contentHash": "e2f06c56eae83baf5aee3cd84f700a2147a4d336d4a841f038fd6fa9d4d65a53",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:计算精确值为 4.8 周期，选项中无精确值；4.8 与 5.6、4.0 等距，存在歧义。若按最接近原则取 5.6，但 4.0 同样接近。",
+          "semantic:标准答案为1（5.9周期），但解析计算结果为4.8周期，与答案不一致; 独立解题结果为0（5.6周期），与标准答案1不一致; 4.8与5.6、4.0等距，存在歧义，题目选项设计有缺陷; 解析中计算结果4.8与所选答案5.9不符，解析与答案矛盾; 独立解题中选择5.6的理由不充分，与标准答案5.9不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.822Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7435,10 +9716,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8faa2b668cd72d5f405f025a0a82c95335e80044",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-8faa2b668cd72d5f405f025a0a82c95335e80044",
+        "contentHash": "c6e62d564be0a2011cb52faefe5696fea0701d66f1ecb21e9a6c2e1aba9b8bbd",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.822Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7458,10 +9757,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3a3f1361107253435e896293fae18ea67f6d8683",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-3a3f1361107253435e896293fae18ea67f6d8683",
+        "contentHash": "1e266bac8ce59954aa9bc107bce78c917633b7a9175b0f6577ae4c72074d6b0c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.822Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7481,10 +9798,31 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "rejected_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1ba3c79a3beb81d89e83d18c6f647c9d35d51d0a",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-1ba3c79a3beb81d89e83d18c6f647c9d35d51d0a",
+        "contentHash": "8f5b3d22c7ad1322cdb98abec9ba3d92c6e8d0d768f64d7771378cf0a2fce6b9",
+        "verdict": "rejected",
+        "model": null,
+        "failureReasons": [
+          "independent:按题面标准 AMAT 公式计算，优化后 AMAT = 3.4 周期，但选项中无此答案；四个选项均不成立。若题目意在让选最接近值，则 4.0 周期最接近，但严格计算下无正确选项。",
+          "semantic:标准答案 index=2（5.8 周期）是优化前阻塞式 AMAT，不是优化后 AMAT，与解析自述的 3.4 周期矛盾; 解析给出 3.4 周期但选项中无此答案，题目选项设置有误; independent 正确识别无正确选项并给出 finalAnswer=null，与标准答案不一致"
+        ],
+        "auditedAt": "2026-12-13T05:51:01.823Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     },
     {
       "type": "single",
@@ -7504,10 +9842,28 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "approved",
-        "method": "independent-solve-v1",
-        "verifierModel": "mimo-v2.6-pro"
-      }
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-70ba178ecdae51f822a813381b3f6cbdee681b61",
+        "rulesVersion": null
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-70ba178ecdae51f822a813381b3f6cbdee681b61",
+        "contentHash": "9c3a4ffc90fe967376716ee4f30b3c270382933de74048b5bda0daf29677bada",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T05:51:01.823Z"
+      },
+      "previousReviews": [
+        {
+          "status": "approved",
+          "method": "independent-solve-v1",
+          "verifierModel": "mimo-v2.6-pro"
+        }
+      ]
     }
   ],
   "sources": [

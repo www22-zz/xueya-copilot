@@ -1,0 +1,634 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T12:28:22+0800",
+  "total": 12,
+  "approved": 8,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "ai408-ds-s001",
+      "questionVersion": 3,
+      "contentHash": "9733aec8a6292a6b292d34aa91ac5ef24ed8aba4d2e9ee3f6b70b841c726682f",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": 1,
+        "computedIndex": 1,
+        "computedExpression": "n-i+1",
+        "reason": "按顺序表插入移动定义 n-i+1（在 i 前）或 n-i（在 i 后）",
+        "checker": "deterministic_insertion"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s001",
+          "derivation": "顺序表按地址连续存放，插入位置为第 i 个元素之前，即新元素占据下标 i（1-based），原第 i 至第 n 个元素均需后移一位。后移元素为 a_i, a_{i+1}, ..., a_n，共 n-i+1 个。LOC(a_i) 与 L 只用于说明连续存储，不影响移动个数。",
+          "optionChecks": [
+            "A: n-i，漏掉原第 i 个元素，错误",
+            "B: n-i+1，与推导一致，正确",
+            "C: i，与插入位置前元素个数混淆，错误",
+            "D: i-1，是插入位置前元素个数，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s003",
+      "questionVersion": 1,
+      "contentHash": "621f5eb6e3f5644cb9bca857378a8ed1103df83f6e622c9e80d8446ed4b8d0d8",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s003",
+          "derivation": "完全二叉树按层序编号时，结点 k 的左孩子编号为 2k，但仅当 2k≤n 时存在。n=2024，k=1000，2k=2000≤2024，因此左孩子存在且编号为 2000。右孩子编号为 2001，但题目问左孩子。",
+          "optionChecks": [
+            "A: 2000，符合 2k 且 2000≤2024，正确",
+            "B: 1999，不是完全二叉树左孩子编号规则，错误",
+            "C: 2001，是右孩子编号，错误",
+            "D: 0，仅当 2000>2024 时才成立，此处不成立，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 answer=0 对应选项 D（0），但正确答案应为选项 A（2000）；解析与 independent 均推导出左孩子编号为 2000，与 answer=0 矛盾; independent 的 finalAnswer=0 与其自身推导（2000）及 optionChecks（A 正确）不一致，应为 0（若按选项下标则 A=0）; 需修正 answer 为选项 A 的下标 0（若 0-based）或明确选项索引约定",
+        "result": {
+          "id": "ai408-ds-s003",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 answer=0 对应选项 D（0），但正确答案应为选项 A（2000）；解析与 independent 均推导出左孩子编号为 2000，与 answer=0 矛盾",
+            "independent 的 finalAnswer=0 与其自身推导（2000）及 optionChecks（A 正确）不一致，应为 0（若按选项下标则 A=0）",
+            "需修正 answer 为选项 A 的下标 0（若 0-based）或明确选项索引约定"
+          ],
+          "correctedAnswer": 0
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案 answer=0 对应选项 D（0），但正确答案应为选项 A（2000）；解析与 independent 均推导出左孩子编号为 2000，与 answer=0 矛盾; independent 的 finalAnswer=0 与其自身推导（2000）及 optionChecks（A 正确）不一致，应为 0（若按选项下标则 A=0）; 需修正 answer 为选项 A 的下标 0（若 0-based）或明确选项索引约定"
+      ]
+    },
+    {
+      "id": "ai408-ds-s004",
+      "questionVersion": 1,
+      "contentHash": "b00ead7521b02fe97333968571135ac7afadbcf1bb0dff1f3fb5e1b64504a321",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s004",
+          "derivation": "第一问：n 个顶点的连通无向图至少有 n-1 条边，n=6，故至少 5 条边。第二问：6 个顶点的无向图若有 5 条边且连通，则边数恰为 n-1，连通且边数为 n-1 的无向图必为树，树无回路，因此不一定存在回路，实际上一定不存在回路。",
+          "optionChecks": [
+            "A: 5条边，一定存在回路，第二问错误",
+            "B: 5条边，不一定存在回路，两问均正确",
+            "C: 6条边，一定存在回路，第一问错误且第二问错误",
+            "D: 6条边，不一定存在回路，第一问错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s005",
+      "questionVersion": 2,
+      "contentHash": "f0d8cc5cb5a30c7c6531c51bf1d53595a443fcfe8a9d36eaea9f4ef548ae96d2",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ai408-ds-s005",
+          "derivation": "数组下标 1..9：12,18,25,33,41,56,68,79,90。low=1, high=9，mid=floor((1+9)/2)=5，比较 a[5]=41；33<41，high=4。low=1, high=4，mid=floor((1+4)/2)=2，比较 a[2]=18；33>18，low=3。low=3, high=4，mid=floor((3+4)/2)=3，比较 a[3]=25；33>25，low=4。low=4, high=4，mid=4，比较 a[4]=33，查找成功。比较序列 41,18,25,33。",
+          "optionChecks": [
+            "A: 41,18,25,33，与推导一致，成立",
+            "B: 41,25,33，遗漏第二次比较 18，不成立",
+            "C: 41,18,33，遗漏第三次比较 25，不成立",
+            "D: 25,33，起始比较错误，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s005",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ai408-ds-s006",
+      "questionVersion": 1,
+      "contentHash": "77483c211ba825c7919f52a0c27b9cd04c5bd639863b8cd03d8d816b87afb9c0",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，故无唯一正确选项。",
+        "result": {
+          "id": "ai408-ds-s006",
+          "derivation": "序列 5,3,8,1,9,2,7，基准 pivot=5。按常见 Lomuto 划分（从左扫描，小于基准者依次交换到前部）：扫描 3<5，交换到位置 1，得 3,5,8,1,9,2,7；扫描 1<5，交换到位置 2，得 3,1,8,5,9,2,7；扫描 2<5，交换到位置 3，得 3,1,2,5,9,8,7；最后将基准 5 放到分界位置 4，得 3,1,2,5,9,8,7。该结果不在选项中。若按 Hoare/双指针划分，可得 2,3,1,5,9,8,7（选项 A）；若按“小于基准者保持原相对顺序、大于等于者保持原相对顺序”的稳定划分，可得 3,1,2,5,8,9,7，也不在选项中。因此题目未指定划分算法，存在多解，无唯一正确选项。",
+          "optionChecks": [
+            "A: 2,3,1,5,9,8,7，对应 Hoare/双指针划分结果，成立但非唯一",
+            "B: 1,3,2,5,9,8,7，不符合常见划分结果，不成立",
+            "C: 2,1,3,5,9,8,7，不符合常见划分结果，不成立",
+            "D: 1,2,3,5,9,8,7，不符合常见划分结果，不成立"
+          ],
+          "finalAnswer": -1,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，故无唯一正确选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，无唯一正确选项; 标准答案为 A（Hoare/双指针划分结果），但 independent 指出 Lomuto 划分得到 3,1,2,5,9,8,7，不在选项中，故 independent 与标准答案实质不一致; 解析采用双指针划分但未说明划分算法约定，且推导过程表述混乱（如“2已用”“1已用”等描述不严谨），教学上不可发布",
+        "result": {
+          "id": "ai408-ds-s006",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，无唯一正确选项",
+            "标准答案为 A（Hoare/双指针划分结果），但 independent 指出 Lomuto 划分得到 3,1,2,5,9,8,7，不在选项中，故 independent 与标准答案实质不一致",
+            "解析采用双指针划分但未说明划分算法约定，且推导过程表述混乱（如“2已用”“1已用”等描述不严谨），教学上不可发布"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，故无唯一正确选项。",
+        "semantic:题目未指定快速排序划分算法（Lomuto、Hoare 或稳定划分），不同划分得到不同结果，无唯一正确选项; 标准答案为 A（Hoare/双指针划分结果），但 independent 指出 Lomuto 划分得到 3,1,2,5,9,8,7，不在选项中，故 independent 与标准答案实质不一致; 解析采用双指针划分但未说明划分算法约定，且推导过程表述混乱（如“2已用”“1已用”等描述不严谨），教学上不可发布"
+      ]
+    },
+    {
+      "id": "ai408-ds-s007",
+      "questionVersion": 1,
+      "contentHash": "166fd780b44ab32c6b0c66afc863875541fb2bf9b6a9fbd21764a9a3fe483edd",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s007",
+          "derivation": "外层 i 取 1,2,4,...,2^k，共约 log2(n)+1 次。内层每次执行 i 次，总次数为 1+2+4+...+2^k，其中 2^k≤n<2^(k+1)。等比数列和为 2^(k+1)-1，且 2^k≤n<2^(k+1)，故总次数在 n 到 2n-1 之间，即 Θ(n)，因此时间复杂度为 O(n)。",
+          "optionChecks": [
+            "A: O(n)，与推导一致，成立",
+            "B: O(n log n)，高估，不成立",
+            "C: O(log n)，仅计外层次数，不成立",
+            "D: O(n²)，高估，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s008",
+      "questionVersion": 2,
+      "contentHash": "112b670f151960451dfcdf087e60949be84e6663b91ab03bb564f20d64cbd454",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": 1116,
+        "computedIndex": 0,
+        "reason": "行优先偏移 (3×8+5)×4+1000=1116",
+        "checker": "deterministic_array_address"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s008",
+          "derivation": "按行优先存储，二维数组 A[0..5][0..7] 的列数为 8。元素 A[i][j] 的地址为 base + (i*8 + j)*4。代入 i=3, j=5：偏移元素数 = 3*8+5 = 29，字节偏移 = 29*4 = 116，地址 = 1000+116 = 1116。",
+          "optionChecks": [
+            "A: 1116，与计算结果一致，正确",
+            "B: 1144，对应偏移 144 字节即 36 个元素，不等于 29，错误",
+            "C: 1152，对应偏移 152 字节即 38 个元素，不等于 29，错误",
+            "D: 1140，对应偏移 140 字节即 35 个元素，不等于 29，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s009",
+      "questionVersion": 1,
+      "contentHash": "5382fea4c0d1b5adef62f647a98d6ee7d5288cad5b9d2cffba85424540f4697e",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s009",
+          "derivation": "后序序列 DEBFCA 的最后一个元素 A 是根。中序序列 DBEAFC 中，A 左侧为 DBE，右侧为 FC，因此左子树有 3 个结点，右子树有 2 个结点。后序中前 3 个 DEB 属于左子树，接下来 2 个 FC 属于右子树。左子树：后序 DEB 的根为 B，中序 DBE 中 B 左为 D、右为 E，故左子树先序为 BDE。右子树：后序 FC 的根为 C，中序 FC 中 C 左为 F、右为空，故右子树先序为 CF。整体先序为 A + BDE + CF = ABDECF。",
+          "optionChecks": [
+            "A: ABDECF，与推导结果一致，正确",
+            "B: ABDEFC，右子树顺序错误，C 应在 F 前，错误",
+            "C: ABCDEF，与中序/后序结构不符，错误",
+            "D: ABDCEF，左子树顺序错误，E 应在 D 后且 C 不属于左子树，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s010",
+      "questionVersion": 1,
+      "contentHash": "ae41ef2ea69b61c91b2341fdd51b62793d83dee0349607e8ecb96c16e245fe1e",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s010",
+          "derivation": "无向图的每条边在邻接表中会在两个端点的边表中各出现一次，因此边结点总数为 2e。顶点结点数为 n，但题目问的是边结点总数。",
+          "optionChecks": [
+            "A: n，这是顶点结点数，不是边结点数，错误",
+            "B: e，这是边数，但邻接表中每条边出现两次，错误",
+            "C: 2e，每条无向边对应两个边结点，正确",
+            "D: n+e，混淆了顶点结点与边结点，错误"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s012",
+      "questionVersion": 2,
+      "contentHash": "e2fc9cf76e04c0e7dd4f0ec9447e94db2972c0acff046065b71fffeb1e16a4c9",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目要求选出不可能的输出序列，但四个选项均可由合法栈操作实现，故无正确选项；若必须选一项，题目条件或选项有误。",
+        "result": {
+          "id": "ai408-ds-s012",
+          "derivation": "栈的入栈序列为 1,2,3,4,5，输出序列记为 a1,a2,a3,a4,a5，且 a2=3。由于 3 在第二个输出位置，必须先入栈 1、2、3，然后弹出 3，故 a1=3。此时栈中为 [1,2]（2 在栈顶），尚未入栈的元素为 4,5。后续输出必须满足：2 可在 4、5 入栈前或后弹出，但 1 必须在 2 之后弹出，且 4 必须在 5 之前弹出（若 5 先于 4 弹出，则 5 必须先入栈，而 4 尚未入栈，违反入栈顺序）。逐项检查：A: 3,2,1,4,5，栈操作为 push1,push2,push3,pop3,pop2,pop1,push4,pop4,push5,pop5，合法。B: 3,2,4,5,1，push1,push2,push3,pop3,pop2,push4,pop4,push5,pop5,pop1，合法。C: 3,4,2,5,1，push1,push2,push3,pop3,push4,pop4,pop2,push5,pop5,pop1，合法。D: 3,4,5,2,1，push1,push2,push3,pop3,push4,push5,pop5,pop4,pop2,pop1，合法。因此四个选项均可实现，题目所问“哪一个不可能”无正确选项。",
+          "optionChecks": [
+            "A: 3,2,1,4,5 可由 push1,push2,push3,pop3,pop2,pop1,push4,pop4,push5,pop5 实现，可能。",
+            "B: 3,2,4,5,1 可由 push1,push2,push3,pop3,pop2,push4,pop4,push5,pop5,pop1 实现，可能。",
+            "C: 3,4,2,5,1 可由 push1,push2,push3,pop3,push4,pop4,pop2,push5,pop5,pop1 实现，可能。",
+            "D: 3,4,5,2,1 可由 push1,push2,push3,pop3,push4,push5,pop5,pop4,pop2,pop1 实现，可能。"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目要求选出不可能的输出序列，但四个选项均可由合法栈操作实现，故无正确选项；若必须选一项，题目条件或选项有误。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案标注为 C（索引2），但经模拟，C 序列 3,4,2,5,1 可由 push1,push2,push3,pop3,push4,pop4,pop2,push5,pop5,pop1 合法实现，四个选项均可实现，题目无正确选项; 解析自相矛盾：先模拟 C 可行，又强行断言 C 不可能，推导不成立; independent 正确指出四个选项均合法、无正确选项，与标准答案实质不一致",
+        "result": {
+          "id": "ai408-ds-s012",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案标注为 C（索引2），但经模拟，C 序列 3,4,2,5,1 可由 push1,push2,push3,pop3,push4,pop4,pop2,push5,pop5,pop1 合法实现，四个选项均可实现，题目无正确选项",
+            "解析自相矛盾：先模拟 C 可行，又强行断言 C 不可能，推导不成立",
+            "independent 正确指出四个选项均合法、无正确选项，与标准答案实质不一致"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目要求选出不可能的输出序列，但四个选项均可由合法栈操作实现，故无正确选项；若必须选一项，题目条件或选项有误。",
+        "semantic:标准答案标注为 C（索引2），但经模拟，C 序列 3,4,2,5,1 可由 push1,push2,push3,pop3,push4,pop4,pop2,push5,pop5,pop1 合法实现，四个选项均可实现，题目无正确选项; 解析自相矛盾：先模拟 C 可行，又强行断言 C 不可能，推导不成立; independent 正确指出四个选项均合法、无正确选项，与标准答案实质不一致"
+      ]
+    },
+    {
+      "id": "ai408-ds-s013",
+      "questionVersion": 2,
+      "contentHash": "ea42c6bf98a2537603d96dfb7a01fde95eb162c72125473e6220e0ed650aeb9e",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s013",
+          "derivation": "完全二叉树有 n=100 个结点。设叶子结点数为 n0，度为 2 的结点数为 n2，度为 1 的结点数为 n1。由二叉树性质 n0=n2+1。又 n=n0+n1+n2=100。完全二叉树中，n1 只能为 0 或 1，取决于 n 的奇偶性：n=100 为偶数，故 n1=1。于是 n0+n2=99，且 n0=n2+1，解得 n2=49，n0=50。也可用公式：叶子数 = ceil(n/2) = ceil(100/2)=50。",
+          "optionChecks": [
+            "A: 49，与计算结果 50 不符，错误。",
+            "B: 50，与计算结果一致，正确。",
+            "C: 51，与计算结果 50 不符，错误。",
+            "D: 52，与计算结果 50 不符，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408-ds-s014",
+      "questionVersion": 2,
+      "contentHash": "982022ff65dd63321b5ba7b36f30dc9260c6b1522770c84eb28c9a95cf46735c",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408-ds-s014",
+          "derivation": "DFS 递归实现中，每次递归调用对应沿一条边进入一个尚未访问的顶点。递归深度等于当前 DFS 路径上的顶点数。最坏情况下，图可以是一条包含 n 个顶点的路径（或链），DFS 从一端出发，依次访问 n 个顶点，递归深度达到 n。因此最大递归深度为 O(n)。边数 e 不影响递归深度上界，因为递归深度受顶点数限制；O(e)、O(n+e)、O(n log e) 均不是递归深度的紧确界。",
+          "optionChecks": [
+            "A: O(n)，递归深度最多为顶点数 n，正确。",
+            "B: O(e)，递归深度由顶点数限制，不是 e，错误。",
+            "C: O(n+e)，这是 DFS 总时间复杂度，不是递归深度，错误。",
+            "D: O(n log e)，无此上界，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
