@@ -85,7 +85,11 @@ def review_batch(batch, solved):
         return [
             {'role': 'system', 'content': ('你是独立审校人。对照题目、全部选项、标准答案、解析和独立解题结果，'
                                            '实质核对推导与数值，不能只看选项下标。检查解析是否与答案一致、'
-                                           '是否有未落实的修题提示、干扰项是否合理、知识点是否匹配。只输出 JSON。')},
+                                           '是否有未落实的修题提示、干扰项是否合理、知识点是否匹配。'
+                                           '若 independent 带有 programVerified=true，表示该题的可计算部分已由可信'
+                                           '参数化求解器独立计算（programVerification.computed 为数值基准）；'
+                                           '此时不要自行重算或质疑程序算术，重点核对标准答案、解析、参考文本'
+                                           '是否与程序结果一致，并判断教学可发布性。只输出 JSON。')},
             {'role': 'user', 'content': ('请逐题判断：independent 与标准答案是否实质一致；解析是否一致；'
                                          '教学上是否可发布。输出 {"reviews":[{"id":"...",'
                                          '"semantic":"consistent|inconsistent|uncertain",'
@@ -128,6 +132,28 @@ def pre_rejected(q):
                               (['deterministic:' + str(deterministic.get('reason'))] if deterministic.get('status') == 'fail' else [])}
 
 
+def program_verification(question):
+    """Return program-verified independent evidence for calculable questions.
+
+    For questions carrying a parameterised verification block the audited values
+    are computed by trusted code in backend/xueya/exam_verifiers.py.  That program
+    result is the independent solve: language models repeatedly mis-executed such
+    calculations (hash probes, FIFO simulation, banker matrices), so the second
+    model is only asked to review textual consistency and teaching quality.
+    """
+    deterministic = deterministic_check(question)
+    if deterministic.get('status') != 'pass':
+        return None
+    if not isinstance(question.get('verification'), dict) or not question['verification'].get('checks'):
+        return None
+    checks = deterministic.get('checks') or []
+    if not checks:
+        return None
+    return {'programVerified': True,
+            'note': '由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准',
+            'checks': checks}
+
+
 def process_batch(batch):
     rejected = []
     eligible = []
@@ -139,8 +165,18 @@ def process_batch(batch):
             eligible.append(q)
     if not eligible:
         return rejected
-    solved_record = solve_batch(eligible)
-    solved = {item.get('id'): item for item in solved_record.get('answers') or [] if isinstance(item, dict)}
+    solved = {}
+    llm_batch = []
+    for q in eligible:
+        program = program_verification(q)
+        if program:
+            solved[q.get('id')] = program
+        else:
+            llm_batch.append(q)
+    if llm_batch:
+        solved_record = solve_batch(llm_batch)
+        solved.update({item.get('id'): item for item in solved_record.get('answers') or []
+                       if isinstance(item, dict)})
     review_record = review_batch(eligible, solved)
     reviews = {item.get('id'): item for item in review_record.get('reviews') or [] if isinstance(item, dict)}
     output = list(rejected)
@@ -151,6 +187,8 @@ def process_batch(batch):
         independent_status = 'ok'; independent_reason = ''
         if not isinstance(independent, dict):
             independent_status, independent_reason = 'missing', 'independent solve missing'
+        elif independent.get('programVerified'):
+            independent_status, independent_reason = 'ok', ''
         elif independent.get('unique') is False or (independent.get('ambiguities') or []):
             independent_status, independent_reason = 'ambiguous', '; '.join(str(x) for x in (independent.get('ambiguities') or []))[:300]
         elif not independent_answer_matches(q, independent):

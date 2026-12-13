@@ -16,6 +16,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from .exam_verifiers import verify_question as _verify_parameterised
+
 AUDIT_VERSION = 'qa-v2.0'
 RULES_VERSION = 'rules-2026-12-13'
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
@@ -255,7 +257,23 @@ def deterministic_binary_search(question):
             'reason': '按题目明确的中位取整约定计算出的比较序列为 ' + expected}
 
 
-DETERMINISTIC_CHECKS = (deterministic_insertion, deterministic_array_address, deterministic_binary_search)
+def deterministic_verification(question):
+    """Run the question's own parameterised verification specification.
+
+    Only questions carrying an explicit 'verification' block are affected; all
+    other questions keep the previous template checkers unchanged.  A malformed
+    or mismatching specification fails closed instead of being ignored.
+    """
+    spec = question.get('verification')
+    if not isinstance(spec, dict) or not spec.get('checks'):
+        return None
+    result = _verify_parameterised(question)
+    result['checker'] = 'deterministic_verification'
+    return result
+
+
+DETERMINISTIC_CHECKS = (deterministic_verification, deterministic_insertion,
+                        deterministic_array_address, deterministic_binary_search)
 
 
 def deterministic_check(question):
