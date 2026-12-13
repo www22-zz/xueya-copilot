@@ -1,22 +1,22 @@
 {
   "task": "task-22 R5 五套 AI 原创预生成卷",
   "paperIndex": 2,
-  "attempt": 1,
+  "attempt": 2,
   "runTag": "r5-pre-20261213",
-  "operationId": "r5-pre-20261213-p02-a1",
-  "requestId": "ai-exam-request-a77799553880da716e1e8a1555444dff983ffd9a",
+  "operationId": "r5-pre-20261213-p02-a2",
+  "requestId": "ai-exam-request-52e63b10f71f71430a1815e32d7d41d521214ae6",
   "status": "failed",
-  "startedAt": "2026-12-13T18:45:27+0800",
-  "finishedAt": "2026-12-13T18:59:36+0800",
-  "elapsedSeconds": 849.2,
+  "startedAt": "2026-12-13T21:05:21+0800",
+  "finishedAt": "2026-12-13T21:19:49+0800",
+  "elapsedSeconds": 868.5,
   "database": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
   "deliveryDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
   "model": "deepseek-v4.1-flash",
   "baseUrl": "https://opencode.ai/inference/go/openai/v1",
   "owner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
   "request": {
-    "requestId": "ai-exam-request-a77799553880da716e1e8a1555444dff983ffd9a",
-    "operationId": "r5-pre-20261213-p02-a1",
+    "requestId": "ai-exam-request-52e63b10f71f71430a1815e32d7d41d521214ae6",
+    "operationId": "r5-pre-20261213-p02-a2",
     "status": "failed",
     "stage": "failed",
     "stageLabel": "生成失败",
@@ -30,11 +30,11 @@
       "generationMode": "realtime-ai-original"
     },
     "progress": {
-      "approved": 42,
+      "approved": 43,
       "total": 47,
-      "audited": 43,
-      "evaluations": 50,
-      "percent": 89
+      "audited": 44,
+      "evaluations": 52,
+      "percent": 91
     },
     "slots": [
       {
@@ -67,7 +67,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "position": 5,
@@ -75,7 +75,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "position": 6,
@@ -107,7 +107,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "position": 10,
@@ -123,7 +123,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "position": 12,
@@ -227,7 +227,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "position": 25,
@@ -235,7 +235,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "position": 26,
@@ -243,7 +243,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 2
+        "attempts": 0
       },
       {
         "position": 27,
@@ -275,7 +275,7 @@
         "type": "single",
         "points": 2,
         "status": "approved",
-        "attempts": 0
+        "attempts": 1
       },
       {
         "position": 31,
@@ -371,14 +371,14 @@
         "type": "short",
         "points": 10,
         "status": "approved",
-        "attempts": 1
+        "attempts": 0
       },
       {
         "position": 43,
         "subject": "计算机组成原理",
         "type": "short",
         "points": 10,
-        "status": "rejected-retry-pending",
+        "status": "approved",
         "attempts": 1
       },
       {
@@ -386,8 +386,8 @@
         "subject": "计算机组成原理",
         "type": "short",
         "points": 13,
-        "status": "pending",
-        "attempts": 0
+        "status": "exhausted",
+        "attempts": 5
       },
       {
         "position": 45,
@@ -414,64 +414,68 @@
         "attempts": 0
       }
     ],
-    "jobId": "6cd0269d-006c-43c9-a69e-99ae78cbd7d4",
+    "jobId": "0e8a3fff-4a79-4658-b09b-f666a2dd7e8d",
     "paperId": null,
     "error": {
-      "code": "AI_TIMEOUT",
-      "reason": "provider-call-failed:TimeoutError",
-      "positions": [],
-      "at": "2026-12-13T10:59:34.854Z",
+      "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+      "reason": "槽位 44 连续 5 轮审核未通过（44:semantic:semantic-or-teaching-failed），整卷不发布",
+      "positions": [
+        44
+      ],
+      "at": "2026-12-13T13:19:48.129Z",
       "auditVersion": "qa-v2.0"
     },
     "usage": {
-      "modelCalls": 172,
-      "completedCalls": 171,
+      "modelCalls": 170,
+      "completedCalls": 169,
       "failedCalls": 1,
-      "promptTokens": 123394,
-      "completionTokens": 60315,
-      "totalTokens": 183709,
-      "amount": 0.05074669,
+      "promptTokens": 140264,
+      "completionTokens": 71683,
+      "totalTokens": 211947,
+      "amount": 0.05994747,
       "amountStatus": "reported",
-      "listCost": 0.05074669,
+      "listCost": 0.05994747,
       "cost": 0.0,
-      "allowance": 0.00010783,
+      "allowance": 0.00029871,
       "billingSource": "go",
-      "completedQuestions": 42,
+      "completedQuestions": 43,
       "purposeCounts": {
-        "generate": 28,
-        "independent-solve": 100,
-        "semantic-review": 44
+        "generate": 30,
+        "independent-solve": 83,
+        "semantic-review": 57
       }
     },
-    "createdAt": "2026-12-13T10:45:27.736Z",
-    "updatedAt": "2026-12-13T10:59:34.854Z",
-    "finishedAt": "2026-12-13T10:59:34.854Z"
+    "createdAt": "2026-12-13T13:05:21.265Z",
+    "updatedAt": "2026-12-13T13:19:48.129Z",
+    "finishedAt": "2026-12-13T13:19:48.129Z"
   },
   "usage": {
-    "modelCalls": 172,
-    "completedCalls": 171,
+    "modelCalls": 170,
+    "completedCalls": 169,
     "failedCalls": 1,
-    "promptTokens": 123394,
-    "completionTokens": 60315,
-    "totalTokens": 183709,
-    "amount": 0.05074669,
+    "promptTokens": 140264,
+    "completionTokens": 71683,
+    "totalTokens": 211947,
+    "amount": 0.05994747,
     "amountStatus": "reported",
-    "listCost": 0.05074669,
+    "listCost": 0.05994747,
     "cost": 0.0,
-    "allowanceLast": 0.00010783,
+    "allowanceLast": 0.00029871,
     "billingSource": "go",
-    "completedQuestions": 42,
+    "completedQuestions": 43,
     "purposeCounts": {
-      "generate": 28,
-      "independent-solve": 100,
-      "semantic-review": 44
+      "generate": 30,
+      "independent-solve": 83,
+      "semantic-review": 57
     }
   },
   "error": {
-    "code": "AI_TIMEOUT",
-    "reason": "provider-call-failed:TimeoutError",
-    "positions": [],
-    "at": "2026-12-13T10:59:34.854Z",
+    "code": "AI_EXAM_AUDIT_RETRY_EXHAUSTED",
+    "reason": "槽位 44 连续 5 轮审核未通过（44:semantic:semantic-or-teaching-failed），整卷不发布",
+    "positions": [
+      44
+    ],
+    "at": "2026-12-13T13:19:48.129Z",
     "auditVersion": "qa-v2.0"
   },
   "checks": null,

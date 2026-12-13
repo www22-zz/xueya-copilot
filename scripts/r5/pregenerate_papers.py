@@ -28,6 +28,8 @@ Usage:
   python scripts/r5/pregenerate_papers.py --papers 1 --max-wait 3600
   python scripts/r5/pregenerate_papers.py --papers 2,3
   python scripts/r5/pregenerate_papers.py --status
+  python scripts/r5/pregenerate_papers.py --report-only
+  python scripts/r5/pregenerate_papers.py --papers 1 --exam-only
 
 Resume semantics: the manifest (.tmp/r5-pregenerated/manifest.json) records every
 request per paper. A later invocation with the same --papers resumes a non-succeeded
@@ -402,26 +404,32 @@ class PaperRun:
         write_json(WORK_DIR / 'last-run.json', self.evidence)
 
     def _usage_totals(self):
+        """Sum every real attempt recorded in the manifest (retries included)."""
         totals = {'modelCalls': 0, 'promptTokens': 0, 'completionTokens': 0,
                   'totalTokens': 0, 'listCost': 0.0, 'cost': 0.0,
-                  'allowanceLast': None, 'papers': 0, 'amountStatus': 'unknown'}
+                  'allowanceLast': None, 'papers': 0, 'attempts': 0,
+                  'requests': 0, 'amountStatus': 'unknown'}
+        papers_with_calls = set()
         for index in range(1, TARGET_PAPERS + 1):
-            evidence = read_json(EVIDENCE_DIR / ('paper-%02d.json' % index)) or {}
-            usage = evidence.get('usage') or {}
-            if not usage.get('modelCalls'):
-                continue
-            totals['papers'] += 1
-            totals['modelCalls'] += int(usage.get('modelCalls') or 0)
-            totals['promptTokens'] += int(usage.get('promptTokens') or 0)
-            totals['completionTokens'] += int(usage.get('completionTokens') or 0)
-            totals['totalTokens'] += int(usage.get('totalTokens') or 0)
-            if usage.get('listCost') is not None:
-                totals['listCost'] = round(totals['listCost'] + float(usage['listCost']), 12)
-                totals['amountStatus'] = 'reported'
-            if usage.get('cost') is not None:
-                totals['cost'] = round(totals['cost'] + float(usage['cost']), 12)
-            if usage.get('allowanceLast') is not None:
-                totals['allowanceLast'] = usage['allowanceLast']
+            for entry in self.attempts(index):
+                totals['attempts'] += 1
+                usage = entry.get('usage') or {}
+                if not usage.get('modelCalls'):
+                    continue
+                totals['requests'] += 1
+                papers_with_calls.add(index)
+                totals['modelCalls'] += int(usage.get('modelCalls') or 0)
+                totals['promptTokens'] += int(usage.get('promptTokens') or 0)
+                totals['completionTokens'] += int(usage.get('completionTokens') or 0)
+                totals['totalTokens'] += int(usage.get('totalTokens') or 0)
+                if usage.get('listCost') is not None:
+                    totals['listCost'] = round(totals['listCost'] + float(usage['listCost']), 12)
+                    totals['amountStatus'] = 'reported'
+                if usage.get('cost') is not None:
+                    totals['cost'] = round(totals['cost'] + float(usage['cost']), 12)
+                if usage.get('allowanceLast') is not None:
+                    totals['allowanceLast'] = usage['allowanceLast']
+        totals['papers'] = len(papers_with_calls)
         return totals
 
     def _run_papers(self):
@@ -723,7 +731,8 @@ class PaperRun:
         evidence = {'task': 'task-22 R5 五套 AI 原创预生成卷',
                     'paperIndex': index, 'attempt': attempt.get('attempt'),
                     'runTag': self.run_tag, 'operationId': attempt.get('operationId'),
-                    'requestId': request_id, 'status': status,
+                    'requestId': request_id, 'paperId': snapshot.get('paperId'),
+                    'status': status,
                     'startedAt': attempt.get('createdAt'), 'finishedAt': now_text(),
                     'elapsedSeconds': attempt.get('elapsedSeconds'),
                     'database': str(DB_PATH), 'deliveryDatabase': str(DELIVERY_DB),
@@ -1090,10 +1099,18 @@ class PaperRun:
         add('## 0. 结论摘要（真实完成数）')
         add('')
         add('- 目标：5 套；真实完成并通过整卷校验：**%d 套**。' % len(completed))
-        add('- 未完成/失败的套如实记录原因；未伪造任何完成。')
+        unfinished = [item['index'] for item in papers if item['index'] not in
+                      [done['index'] for done in completed]]
+        add('- 未完成套号：%s；失败/未开始原因逐套见第 3 节，未伪造任何完成。'
+            % (', '.join(str(index) for index in unfinished) or '无'))
+        last_run = read_json(WORK_DIR / 'last-run.json') or {}
+        add('- 最近一次生成运行：status=%s；startedAt=%s；finishedAt=%s；stoppedBy=%s。'
+            % (last_run.get('status'), last_run.get('startedAt'),
+               last_run.get('finishedAt'),
+               json.dumps(last_run.get('stoppedBy'), ensure_ascii=False)))
         add('')
-        add('| 套号 | 状态 | operationId | requestId | paperId | 47题/150分 | 逐题审核 approved | owner 私有 | 用时(s) | 模型调用 | 总 token | list_cost | allowance(末次) |')
-        add('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+        add('| 套号 | 尝试 | 状态 | operationId | requestId | paperId | 47题/150分 | 逐题审核 approved | owner 私有 | 用时(s) | 模型调用 | 总 token | list_cost | allowance(末次) |')
+        add('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
         for item in papers:
             index = item['index']
             evidence = item['evidence'] or {}
@@ -1105,8 +1122,8 @@ class PaperRun:
             approved = checks.get('auditsApproved')
             if approved is None:
                 approved = (request.get('progress') or {}).get('approved')
-            add('| %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
-                index, status,
+            add('| %d | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+                index, len(self.attempts(index)), status,
                 evidence.get('operationId') or last.get('operationId') or '-',
                 evidence.get('requestId') or last.get('requestId') or '-',
                 evidence.get('paperId') or request.get('paperId') or last.get('paperId') or '-',
@@ -1204,15 +1221,30 @@ class PaperRun:
                 progress = request.get('progress') or {}
                 add('- 未完成进度：approved %s/47；不发布部分卷（后端保证）。'
                     % progress.get('approved'))
+            attempts = self.attempts(index)
+            if len(attempts) > 1:
+                add('- 尝试历史（每次新尝试都是真实付费请求，逐次如实记录）：')
+                for entry in attempts:
+                    add('  - 第 %s 次（%s）：status=%s；operationId=%s；requestId=%s；'
+                        'paperId=%s；模型调用=%s；listCost=%s；error=%s'
+                        % (entry.get('attempt'), entry.get('createdAt'),
+                           entry.get('status'), entry.get('operationId'),
+                           entry.get('requestId'), entry.get('paperId'),
+                           (entry.get('usage') or {}).get('modelCalls'),
+                           (entry.get('usage') or {}).get('listCost'),
+                           json.dumps(entry.get('error'), ensure_ascii=False)[:300]))
             add('- 证据文件：docs/redesign/第二轮整改/R4_证据/r5/pregenerated/paper-%02d.json。'
                 % index)
             add('')
         add('## 4. 真实 API 用量与计费')
         add('')
         totals = self._usage_totals()
-        add('- 有调用记录的套数：%d；累计模型调用：%s 次；prompt tokens：%s；completion tokens：%s；'
+        add('- 真实请求次数（含重试/新尝试）：%d 次；其中产生模型调用的尝试：%d 次，'
+            '覆盖套数：%d 套。'
+            % (totals['attempts'], totals['requests'], totals['papers']))
+        add('- 全部尝试累计模型调用：%s 次；prompt tokens：%s；completion tokens：%s；'
             'total tokens：%s。'
-            % (totals['papers'], totals['modelCalls'], totals['promptTokens'],
+            % (totals['modelCalls'], totals['promptTokens'],
                totals['completionTokens'], totals['totalTokens']))
         if totals.get('amountStatus') == 'reported':
             add('- list_cost 合计：%s；billed cost 合计：%s（OpenCode Go 订阅覆盖时 cost=0）；'
@@ -1230,8 +1262,10 @@ class PaperRun:
         add('  立即停止整套运行并保存证据，不自动重试付费调用。')
         add('- 连续 %d 套失败（审核重试耗尽等）：停止并如实报告。'
             % self.args.max_consecutive_failures)
-        add('- 本轮停止原因：%s。'
-            % json.dumps(self.evidence.get('stoppedBy'), ensure_ascii=False))
+        last_run = read_json(WORK_DIR / 'last-run.json') or {}
+        add('- 最近一次生成运行停止原因：%s。'
+            % json.dumps(last_run.get('stoppedBy'), ensure_ascii=False))
+        add('- 每个真实尝试的失败原因见第 3 节“尝试历史”；所有新尝试均为显式付费重试，不是自动重试。')
         add('')
         add('## 6. 精确续跑命令')
         add('')
@@ -1278,6 +1312,53 @@ class PaperRun:
         REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
         REPORT_PATH.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
+    # --------------------------------------------------------------- exam only
+    def run_exam_only(self):
+        """Real open/answer/submit validation for already succeeded papers.
+
+        Deliberately starts the app with start_jobs=False: no generation job can be
+        queued/recovered, so this cannot pay for a model call or disturb a finished run.
+        """
+        database_action = copy_database(fresh=False)
+        config = dataclasses.replace(load_config(), data_dir=DB_DIR, catalog_enabled=True)
+        if not config.api_key:
+            print('BLOCKED: api_key missing')
+            return 5
+        app = create_app(config, start_jobs=False)
+        with TestClient(app, base_url='http://127.0.0.1') as client:
+            db = app.state.platform.db
+            if not schema_ready(db):
+                apply_schema(db)
+            username, token, owner = self._ensure_account(client)
+            self.client = client
+            self.headers = {'X-Xueya-Token': token}
+            self.owner = owner
+            print('database=' + str(DB_PATH) + ' (' + database_action + ') account=' + username,
+                  flush=True)
+            checked = 0
+            for index in self.args.papers:
+                path = EVIDENCE_DIR / ('paper-%02d.json' % index)
+                evidence = read_json(path) or {}
+                paper_id = evidence.get('paperId') or \
+                    (evidence.get('request') or {}).get('paperId')
+                if evidence.get('status') != 'succeeded' or not paper_id:
+                    print('paper %d: skipped (status=%s paperId=%s)'
+                          % (index, evidence.get('status'), paper_id), flush=True)
+                    continue
+                result = self._exam_check(paper_id, index)
+                evidence['exam'] = result
+                evidence.setdefault('examChecks', []).append(
+                    {'at': now_text(), 'result': result})
+                write_json(path, evidence)
+                checked += 1
+                print('paper %d: exam-check %s score=%s/%s'
+                      % (index, 'ok' if result.get('ok') else 'FAILED',
+                         (result.get('submit') or {}).get('score'),
+                         (result.get('submit') or {}).get('maxScore')), flush=True)
+            self.write_report()
+            print('exam-only done, checked=%d, report=%s' % (checked, REPORT_PATH), flush=True)
+        return 0
+
     # ------------------------------------------------------------------ status
     def status(self):
         print('runTag=' + str(self.run_tag))
@@ -1287,7 +1368,9 @@ class PaperRun:
             last = self.last_attempt(index) or {}
             print('paper %d: evidence.status=%s paperId=%s requestId=%s manifest.status=%s'
                   ' checks.passed=%s' % (
-                      index, evidence.get('status'), evidence.get('paperId'),
+                      index, evidence.get('status'),
+                      evidence.get('paperId')
+                      or (evidence.get('request') or {}).get('paperId'),
                       evidence.get('requestId') or last.get('requestId'),
                       last.get('status'), (evidence.get('checks') or {}).get('passed')))
         return 0
@@ -1321,6 +1404,12 @@ def parse_args(argv=None):
     parser.add_argument('--preflight', action='store_true',
                         help='only check DB/config/account; no request, no model call')
     parser.add_argument('--status', action='store_true', help='read-only progress view')
+    parser.add_argument('--report-only', action='store_true',
+                        help='regenerate the markdown report from existing evidence only '
+                             '(no app, no DB connection, no model call)')
+    parser.add_argument('--exam-only', action='store_true',
+                        help='run the real open/answer/submit report validation on already '
+                             'succeeded papers (no model call, jobs disabled)')
     options = parser.parse_args(argv)
     indexes = []
     for part in str(options.papers).replace(' ', '').split(','):
@@ -1350,8 +1439,14 @@ def main(argv=None):
     runner = PaperRun(options)
     if options.status:
         return runner.status()
+    if options.report_only:
+        runner.write_report()
+        print('report=' + str(REPORT_PATH))
+        return 0
     if options.preflight:
         return runner.preflight()
+    if options.exam_only:
+        return runner.run_exam_only()
     return runner.run()
 
 
