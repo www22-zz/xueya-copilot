@@ -1,0 +1,162 @@
+{
+  "deliveryDb": ".tmp/delivery/db/workspace.sqlite",
+  "sha256": "36649ca2b95651b06b5b9dbe4c2868bdfd20cf1bab6d6fe0f116695da32f93ba",
+  "counts": {
+    "course:active": 1434,
+    "course:quarantined": 57,
+    "exam408:active": 375,
+    "exam408:quarantined": 65,
+    "versions": 4146,
+    "publications:published": 1809,
+    "publications:quarantined": 122,
+    "gate": "qa-v2.0"
+  },
+  "selectedDbStateBeforeIntegration": {
+    "ai408b-co-s0279": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0284": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0293": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0296": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0308": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0314": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-co-s0292": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408-co-s023": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0177": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0093": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0098": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0162": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0202": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0259": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0204": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ai408b-ds-s0150": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c02-n4-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c03-n5-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c03-n6-q1": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c04-n4-q1": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c04-n6-q1": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c05-n2-q5": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c05-n4-q3": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "co-c05-n5-q3": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c01-n6-q1": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c02-n6-q9": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c03-n1-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c04-n1-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c05-n1-q12": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c05-n3-q6": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c07-n2-q5": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c07-n2-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c07-n4-q4": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c08-n6-q1": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c09-n3-q2": {
+      "status": "quarantined",
+      "version": 1
+    },
+    "ds-c10-n6-q2": {
+      "status": "quarantined",
+      "version": 1
+    }
+  },
+  "shaRecheckEqual": true,
+  "generatedAt": "2026-12-13T21:32:34+0800"
+}
