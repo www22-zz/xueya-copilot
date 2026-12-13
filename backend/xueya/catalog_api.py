@@ -77,6 +77,18 @@ def install_catalog(app):
         authorize(request)
         return success(**repo().node(owner(request), node_id))
 
+    @router.get('/favorites')
+    async def favorites(request: Request):
+        authorize(request)
+        return success(**repo().favorites(owner(request)))
+
+    @router.post('/favorites')
+    async def toggle_favorite(request: Request):
+        authorize(request)
+        value = await json_body(request, 4096)
+        return success(**repo().toggle_favorite(owner(request),
+                                                value.get('nodeId'), value.get('favorite')))
+
     @router.get('/review')
     async def review(request: Request):
         authorize(request)
@@ -134,6 +146,11 @@ def install_catalog(app):
             entries = [item for item in entries if item.get('year') == year]
         return success(version=value.get('version'), years=value.get('years'), sourcePolicy=value.get('sourcePolicy'),
                        entries=entries)
+
+    @router.get('/exam-frequency')
+    async def exam_frequency(request: Request):
+        authorize(request)
+        return success(**repo().exam_frequency())
 
     @router.get('/exam/questions')
     async def exam_pool(request: Request):

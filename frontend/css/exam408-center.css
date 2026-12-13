@@ -528,3 +528,9 @@ body.e4-sitting-active .e4-root.e4-sit { padding-bottom: 0; }
   .e4-ai-row { flex-direction: column; }
   .e4-ai-row-actions { width: 100%; }
 }
+/* Owner-scoped catalog favorites + index-level verified exam frequency. */
+.e4-btn.is-fav { border-color: rgba(230, 189, 115, .6); color: var(--e4-amber); }
+.e4-topic-freq { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 5px; }
+.e4-topic-freq li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--e4-line); padding-bottom: 4px; font-size: 12.5px; }
+.e4-topic-freq li span { min-width: 0; overflow-wrap: anywhere; }
+.e4-topic-freq li small { flex: none; color: var(--e4-muted); font-size: 11.5px; }

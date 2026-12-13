@@ -344,6 +344,12 @@ html[data-theme=dark] .ccv-rich .table-scroll th{background:#202a3d}
 .ccv-goals ul{margin:0;padding-left:20px;font-size:13px;line-height:1.8;color:var(--stitch-on-surface-variant)}
 .ccv-relations{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;border-top:1px solid var(--stitch-outline-variant);padding-top:12px}
 .ccv-relations>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ccv-iconbtn.is-on{border-color:#f6c453;color:#f6c453;background:rgba(246,196,83,.12)}
+.ccv-iconbtn.is-on:hover{border-color:#f6c453;color:#f6c453}
+.ccv-freq{border-top:1px solid var(--stitch-outline-variant);padding-top:12px}
+.ccv-freq h4{margin:0 0 6px;font-size:12.5px;color:var(--stitch-primary)}
+.ccv-freq p{margin:0;font-size:12.5px;line-height:1.8}
+.ccv-freq strong{color:var(--stitch-on-surface)}
 .ccv-node-practice{display:grid;gap:12px}
 .ccv-node-practice__meta{margin:0;font-size:12.5px;line-height:1.7;color:var(--stitch-on-surface-variant)}
 .ccv-node-practice__list{display:grid;gap:7px;margin:0;padding:0;list-style:none}

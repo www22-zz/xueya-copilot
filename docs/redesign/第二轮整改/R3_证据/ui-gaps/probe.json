@@ -1,0 +1,106 @@
+{
+  "cards": [
+    "ds-c01",
+    "ds-c02",
+    "ds-c03",
+    "ds-c04",
+    "ds-c05",
+    "ds-c06",
+    "ds-c07",
+    "ds-c08",
+    "ds-c09",
+    "ds-c10",
+    "ds-c07-n1",
+    "ds-c07-n2",
+    "ds-c07-n3",
+    "ds-c07-n4",
+    "ds-c07-n5",
+    "ds-c07-n6"
+  ],
+  "freqBtn": {
+    "hidden": false,
+    "title": "已核验真题索引的 topic 聚合（仅元数据，非官方大纲/考频）",
+    "text": "query_stats索引考频"
+  },
+  "badges": [
+    {
+      "tag": "SPAN",
+      "cls": "session-bubble-badge badge-chat",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "rect",
+      "cls": "csm2-seq-badge",
+      "text": ""
+    },
+    {
+      "tag": "text",
+      "cls": "csm2-count csm2-badge",
+      "text": "★ 频5"
+    }
+  ],
+  "counts": [
+    "4题",
+    "6题",
+    "4题",
+    "4题",
+    "★ 频5",
+    "5题",
+    "4题"
+  ],
+  "leaf": "<g data-csm2-key=\"node:ds-c07-n4\" class=\"csm2-card csm2-leaf is-unstarted\" transform=\"translate(836 278)\" role=\"button\" tabindex=\"0\" data-csm2-node=\"ds-c07-n4\" aria-label=\"B 树与 B+ 树，掌握状态：未学习，4 道练习，已收藏，已核验索引出现 5 次（仅索引级），按 Enter 打开知识点详情\"><rect width=\"300\" height=\"50\" rx=\"11\"></rect><circle class=\"csm2-status-dot\" cx=\"15\" cy=\"25\" r=\"4\" aria-hidden=\"true\"></circle><text class=\"csm2-title\" x=\"28\" y=\"22\">B 树与 B+ 树</text><text class=\"csm2-sub\" x=\"28\" y=\"40\">○ 未学习 · 4 道练习</text><text class=\"csm2-count\" x=\"286\" y=\"29\" text-anchor=\"end\">4题</text><text class=\"csm2-count csm2-badge\" x=\"286\" y=\"16\" text-anchor=\"end\" fill=\"#f6c453\">★ 频5</text><title>B 树与 B+ 树（已收藏）（已核验索引 5 次，仅索引元数据）</title></g>",
+  "banner": {
+    "hidden": false,
+    "text": "info\n索引考频来自 137 条已核验真题索引的 topic 聚合（仅元数据，不含题面）；按名称匹配到 7 个章节/知识点，未匹配考点不显示考频。syllabus_mappings 为空，不提供官方大纲范围。"
+  },
+  "freqFetch": {
+    "ok": false,
+    "status": 403,
+    "nodes": 0
+  }
+}

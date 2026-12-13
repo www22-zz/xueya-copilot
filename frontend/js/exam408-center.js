@@ -79,6 +79,7 @@
       graph: null, questions: [], courseCounts: {}, typeFilter: '', questionIndex: 0,
       detail: null, detailId: '', detailLoading: '', detailError: '',
       result: null, resultQuestionId: '', reviewItem: null,
+      favorites: [], favoriteAvailable: true, favoriting: false, indexStats: null,
       openChapters: {}, treeOpen: true, filtersOpen: false
     },
     papers: {
@@ -527,6 +528,7 @@
           '<td>' + escapeHtml(typeLabel(entry.type)) + '</td>' +
           '<td>' + escapeHtml(entry.points) + ' 分</td>' +
           '<td>' + (entry.verification === 'verified_index' ? chip('已核验索引', 'ok') : chip('仅索引·未核验', 'muted')) + '</td>' +
+          '<td>' + (entry.verification === 'verified_index' ? escapeHtml(entry.subject || '') + (entry.topic ? ' · ' + escapeHtml(entry.topic) : '') : '—') + '</td>' +
           '<td class="e4-source-cell">' + (source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">原站</a>' : '—') +
           (answers ? ' · <a href="' + answers + '" target="_blank" rel="noopener noreferrer">答案页</a>' : '') + '</td>' +
           '<td>' + chip('不可作答', 'red') + '</td></tr>';
@@ -535,7 +537,7 @@
     function section(title, note, list) {
       if (!list.length) return '';
       return '<section class="e4-panel"><div class="e4-panel-head"><h2>' + escapeHtml(title) + '</h2><span class="e4-meta">' + escapeHtml(note) + '</span></div>' +
-        '<div class="e4-table-wrap"><table class="e4-table"><thead><tr><th>题号</th><th>题型</th><th>分值</th><th>核验状态</th><th>来源</th><th>可用状态</th></tr></thead>' +
+        '<div class="e4-table-wrap"><table class="e4-table"><thead><tr><th>题号</th><th>题型</th><th>分值</th><th>核验状态</th><th>科目 / 主题</th><th>来源</th><th>可用状态</th></tr></thead>' +
         '<tbody>' + rows(list) + '</tbody></table></div></section>';
     }
     target.innerHTML = '<div class="e4-root">' +
@@ -576,12 +578,14 @@
       apiGet('/api/learning/space/catalog/courses'),
       apiGet('/api/learning/space/catalog/mastery'),
       apiGet('/api/learning/space/catalog/review').catch(function () { return { questions: [], count: 0 }; }),
-      apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/graph')
+      apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/graph'),
+      apiGet('/api/learning/space/catalog/exam-frequency').catch(function () { return null; }),
+      apiGet('/api/learning/space/catalog/favorites').catch(function () { return { favorites: [], available: false }; })
     ].concat(courseQuestionRequests)).then(function (values) {
       if (!guard(token)) return;
       var counts = {}, lists = {};
       SUBJECTS.forEach(function (item, index) {
-        var payload = values[4 + index] || { questions: [] };
+        var payload = values[6 + index] || { questions: [] };
         lists[item.id] = payload.questions || [];
         counts[item.id] = lists[item.id].length;
       });
@@ -590,6 +594,10 @@
       state.special.review = values[2];
       state.special.courseId = cid;
       state.special.graph = values[3];
+      state.special.indexStats = values[4] || null;
+      state.special.favorites = (values[5] && values[5].favorites) || [];
+      state.special.favoriteAvailable = !!(values[5] && values[5].available);
+      state.special.favoriting = false;
       state.special.questions = lists[cid] || [];
       state.special.courseCounts = counts;
       state.special.detail = null;
@@ -659,6 +667,47 @@
   function specialReviewForCourse() {
     var list = (state.special.review && state.special.review.questions) || [];
     return list.filter(function (item) { return item.courseId === state.special.courseId; });
+  }
+  function specialSubjectFrequency() {
+    var subjects = (state.special.indexStats && state.special.indexStats.subjects) || [];
+    for (var i = 0; i < subjects.length; i += 1) {
+      if (subjects[i].courseId === state.special.courseId) return subjects[i];
+    }
+    return null;
+  }
+  function specialNodeFrequency(nodeId) {
+    if (!nodeId || !state.special.indexStats) return null;
+    if (!specialSubjectFrequency()) return null;
+    var record = (state.special.indexStats.nodes || {})[nodeId];
+    if (record) return { mapped: true, count: number(record.count), years: record.years || [], topics: record.topics || [] };
+    return { mapped: false };
+  }
+  function specialFavoritesForCourse() {
+    return (state.special.favorites || []).filter(function (item) { return item.courseId === state.special.courseId; });
+  }
+  function isSpecialFavorite(nodeId) {
+    return (state.special.favorites || []).some(function (item) { return item.nodeId === nodeId; });
+  }
+  function toggleSpecialFavorite(nodeId) {
+    if (!nodeId || state.special.favoriting) return;
+    if (!state.special.favoriteAvailable) { toast('收藏功能需先迁移数据库（catalog schema v5）。'); return; }
+    var want = !isSpecialFavorite(nodeId);
+    state.special.favoriting = true;
+    postJson('/api/learning/space/catalog/favorites', { nodeId: nodeId, favorite: want }).then(function (value) {
+      state.special.favoriting = false;
+      var list = (state.special.favorites || []).filter(function (item) { return item.nodeId !== nodeId; });
+      if (value.favorited) {
+        var node = specialCurrentNode();
+        list.unshift({ nodeId: nodeId, courseId: state.special.courseId, courseName: subjectNameOfCourse(state.special.courseId),
+                       title: node ? node.title : nodeId, level: node ? node.level : 1, favoritedAt: new Date().toISOString() });
+      }
+      state.special.favorites = list;
+      renderSpecial();
+      toast(value.favorited ? '已收藏该考点（仅本人可见）' : '已取消收藏');
+    }).catch(function (error) {
+      state.special.favoriting = false;
+      toast('收藏未保存：' + (error.message || '未知错误'));
+    });
   }
   function resetSpecialDetail() {
     state.special.detail = null;
@@ -757,6 +806,39 @@
     }
     var courseGraphHref = '#space/learn/' + encodeURIComponent(courseId) + '/graph' + (selectedNode ? '/' + encodeURIComponent(selectedNode.id) : '');
 
+    var nodeFrequency = selectedNode ? specialNodeFrequency(selectedNode.id) : null;
+    var subjectFrequency = specialSubjectFrequency();
+    var favoriteSelected = selectedNode ? isSpecialFavorite(selectedNode.id) : false;
+    var courseFavorites = specialFavoritesForCourse();
+    var frequencyHtml = '';
+    if (state.special.indexStats && subjectFrequency) {
+      var topTopics = subjectFrequency.topics.slice(0, 5).map(function (item) {
+        return '<li><span>' + escapeHtml(item.topic) + '</span><small>' + number(item.count) + ' 次 · ' +
+          (item.nodeId ? '已映射课程考点' : '未映射') + '</small></li>';
+      }).join('');
+      var currentNodeFrequency = nodeFrequency
+        ? (nodeFrequency.mapped
+          ? '<p class="e4-meta">当前考点在已核验索引出现 <strong>' + number(nodeFrequency.count) + '</strong> 次' +
+            (nodeFrequency.years.length ? '（' + escapeHtml(nodeFrequency.years.join('、')) + '）' : '') + '。</p>'
+          : '<p class="e4-meta">当前考点未映射到已核验索引：暂无考频（空态），不推断数字。</p>')
+        : '';
+      frequencyHtml = currentNodeFrequency +
+        (topTopics ? '<ul class="e4-topic-freq">' + topTopics + '</ul>' : '') +
+        '<p class="e4-meta">按 topic 聚合自 ' + number(state.special.indexStats.verifiedEntries) +
+        ' 条 verified_index 元数据；仅索引级核验，不含题面，不等同官方大纲/考频。syllabus_mappings 为空，不提供官方考纲范围。</p>';
+    } else if (state.special.indexStats) {
+      frequencyHtml = '<p class="e4-meta">exam408 索引中没有可归属于本科目的已核验元数据，不显示考频。</p>';
+    } else {
+      frequencyHtml = '<p class="e4-meta">索引级考频暂不可用（接口读取失败）；不显示推断考频。syllabus_mappings 为空，不提供官方考纲范围。</p>';
+    }
+    var favoritesHtml = !state.special.favoriteAvailable
+      ? '<p class="e4-meta">catalog 收藏表尚未迁移（schema v5）；当前不显示收藏状态，也不伪造收藏。</p>'
+      : (courseFavorites.length
+        ? '<div class="e4-wrong-list">' + courseFavorites.slice(0, 6).map(function (item) {
+          return '<button type="button" class="e4-wrong-item" data-e4-fav-node="' + escapeHtml(item.nodeId) + '">' +
+            '<span class="e4-wrong-title">' + escapeHtml(item.title) + '</span><span class="e4-meta">已收藏 · 点击定位</span></button>';
+        }).join('') + '</div>'
+        : '<p class="e4-meta">还没有收藏本考点的知识点；在“当前考点”点击 ☆ 收藏，收藏仅本人可见。</p>');
     var reviewItems = specialReviewForCourse();
     var reviewHtml = reviewItems.length ? '<div class="e4-wrong-list">' + reviewItems.slice(0, 5).map(function (item) {
       return '<button type="button" class="e4-wrong-item" data-e4-review="' + escapeHtml(item.questionId) + '">' +
@@ -793,16 +875,20 @@
             (selectedNode ? '<h3 class="e4-side-title">' + escapeHtml(selectedNode.title) + '</h3>' +
               '<p class="e4-meta">' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(subject.name) + ' · ' + number(specialNodeQuestions(selectedNode.id).length) + ' 道课程题</p>' +
               '<p class="e4-meta">' + escapeHtml(masteryLine) + '</p>' +
-              '<div class="e4-inline-actions"><a class="e4-btn" href="' + courseGraphHref + '">打开知识图谱</a>' +
+              '<div class="e4-inline-actions">' +
+              '<button type="button" class="e4-btn e4-btn-small' + (favoriteSelected ? ' is-fav' : '') + '" data-e4-favorite="' + escapeHtml(selectedNode.id) + '" aria-pressed="' + favoriteSelected + '"' + (state.special.favoriteAvailable ? '' : ' disabled') + '>' + (favoriteSelected ? '★ 已收藏' : '☆ 收藏考点') + '</button>' +
+              '<a class="e4-btn" href="' + courseGraphHref + '">打开知识图谱</a>' +
               '<a class="e4-btn" href="#space/learn/' + encodeURIComponent(courseId) + '">课程主页</a></div>'
               : '<p class="e4-meta">从左侧选择考点开始训练。</p>') +
           '</section>' +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>考频与范围</h2>' + chip('暂未接入', 'muted') + '</div>' +
-            '<p class="e4-meta">syllabus_mappings 为空，平台没有已核验的真题考频数据，因此不显示考频或“高频”标签；当前训练范围是已发布原创题，不等同于真题考频。</p>' +
+          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>考频与范围</h2>' +
+            (state.special.indexStats ? chip('索引级 ' + number(state.special.indexStats.verifiedEntries) + ' 条', 'info') : chip('暂未接入', 'muted')) + '</div>' +
+            frequencyHtml +
           '</section>' +
           '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>错题</h2><span class="e4-meta">' + reviewItems.length + ' 条</span></div>' + reviewHtml + '</section>' +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>收藏</h2>' + chip('未接通', 'muted') + '</div>' +
-            '<p class="e4-meta">catalog 知识点收藏 API 尚未接通；不显示伪造的收藏状态。</p></section>' +
+          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>收藏</h2>' +
+            (state.special.favoriteAvailable ? '<span class="e4-meta">' + courseFavorites.length + ' 条</span>' : chip('需迁移', 'muted')) + '</div>' +
+            favoritesHtml + '</section>' +
         '</aside>' +
       '</div></div>';
     bindSpecial();
@@ -912,6 +998,11 @@
     });
     target.querySelectorAll('[data-e4-node]').forEach(function (button) {
       button.onclick = function () { setSpecialNode(button.dataset.e4Node); };
+    });
+    var favoriteButton = target.querySelector('[data-e4-favorite]');
+    if (favoriteButton) favoriteButton.onclick = function () { toggleSpecialFavorite(favoriteButton.getAttribute('data-e4-favorite')); };
+    target.querySelectorAll('[data-e4-fav-node]').forEach(function (button) {
+      button.onclick = function () { setSpecialNode(button.getAttribute('data-e4-fav-node')); };
     });
     target.querySelectorAll('[data-e4-type-filter]').forEach(function (button) {
       button.onclick = function () {

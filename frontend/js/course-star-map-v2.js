@@ -27,7 +27,12 @@
     var mastery = opts.mastery || {};
     var onOpenNode = typeof opts.onOpenNode === 'function' ? opts.onOpenNode : function () {};
     var syllabusReady = !!opts.syllabusReady;
-    var syllabusNote = opts.syllabusNote || '考纲范围数据未接入：syllabus_mappings 为空，无法按考纲范围筛选或标注重点；当前仅按课程结构展示，不伪造考纲标记。';
+    var syllabusNote = opts.syllabusNote || '考纲范围数据未接入：syllabus_mappings 为空，无法按官方考纲筛选；不伪造考纲标记。408 四门课程可在“索引考频”查看已核验真题索引的 topic 聚合（仅元数据）。';
+    var favoriteIds = Object.create(null);
+    (Array.isArray(opts.favorites) ? opts.favorites : []).forEach(function (id) { favoriteIds[String(id)] = true; });
+    var favoriteAvailable = opts.favoriteAvailable !== false;
+    var frequency = opts.frequency && opts.frequency.available ? opts.frequency : null;
+    var frequencyNodes = (frequency && frequency.nodes) || {};
 
     var byId = Object.create(null), kids = Object.create(null), order = [];
     nodes.forEach(function (node) {
@@ -47,7 +52,7 @@
     }
 
     var storageKey = dataKey('course-star-map-v2:' + courseId);
-    var state = { path: [], view: null, mastery: opts.masteryOn !== false, syllabus: false, focusId: '', search: '' };
+    var state = { path: [], view: null, mastery: opts.masteryOn !== false, syllabus: false, frequency: false, focusId: '', search: '' };
     try {
       var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
       if (saved) {
@@ -66,6 +71,7 @@
       '      <button type="button" class="csm2-btn" data-csm2-fit>适应画布</button>',
       '      <button type="button" class="csm2-btn csm2-toggle" data-csm2-mastery aria-pressed="true"><span class="material-symbols-outlined" aria-hidden="true">track_changes</span>掌握状态</button>',
       '      <button type="button" class="csm2-btn csm2-toggle" data-csm2-syllabus aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">rule</span>考纲范围</button>',
+      '      <button type="button" class="csm2-btn csm2-toggle" data-csm2-frequency aria-pressed="false" hidden><span class="material-symbols-outlined" aria-hidden="true">query_stats</span>索引考频</button>',
       '    </div>',
       '    <div class="csm2-search">',
       '      <span class="material-symbols-outlined csm2-search-icon" aria-hidden="true">search</span>',
@@ -103,6 +109,7 @@
     var live = scope.querySelector('[data-csm2-live]');
     var masteryButton = scope.querySelector('[data-csm2-mastery]');
     var syllabusButton = scope.querySelector('[data-csm2-syllabus]');
+    var frequencyButton = scope.querySelector('[data-csm2-frequency]');
     var results = [];
     var activeResult = -1;
     var saveTimer = 0;
@@ -221,6 +228,12 @@
       var parts = [node.title || ''];
       if (state.mastery) parts.push('掌握状态：' + status.label);
       if (stats.q) parts.push(stats.q + ' 道练习');
+      if (favoriteAvailable && favoriteIds[node.id]) parts.push('已收藏');
+      if (state.frequency) {
+        var record = frequencyNodes[node.id];
+        if (record) parts.push('已核验索引出现 ' + record.count + ' 次（仅索引级）');
+        else parts.push('未映射到已核验索引');
+      }
       if (hasKids(node.id)) {
         parts.push('共 ' + rollup(node.id).total + ' 个知识点');
         parts.push(state.path.indexOf(node.id) >= 0 ? '已展开，按 Enter 收起' : '按 Enter 展开下一级');
@@ -252,6 +265,12 @@
       }
       var seqNumber = mode === 'chapter' && node.parent_id == null ? chapterNumber(node.id) : '';
       var textX = seqNumber ? 40 : 28;
+      var favorite = favoriteAvailable && !!favoriteIds[node.id];
+      var frequencyRecord = state.frequency ? frequencyNodes[node.id] : null;
+      var badge = (favorite ? '★' : '') + (frequencyRecord ? (favorite ? ' ' : '') + '频' + frequencyRecord.count : '');
+      var badgeMarkup = badge
+        ? '<text class="csm2-count csm2-badge" x="' + (w - 14) + '" y="16" text-anchor="end" fill="#f6c453">' + escapeHTML(badge) + '</text>'
+        : '';
       var lead = seqNumber
         ? '<rect class="csm2-seq-badge" x="10" y="' + (h / 2 - 11) + '" width="22" height="22" rx="7" aria-hidden="true"/><text class="csm2-seq" x="21" y="' + (h / 2 + 4) + '" text-anchor="middle" aria-hidden="true">' + escapeHTML(seqNumber) + '</text>'
         : '<circle class="csm2-status-dot" cx="15" cy="' + (h / 2) + '" r="4" aria-hidden="true"/>';
@@ -261,7 +280,10 @@
         '<text class="csm2-title" x="' + textX + '" y="22">' + escapeHTML(title) + '</text>' +
         '<text class="csm2-sub" x="' + textX + '" y="40">' + escapeHTML(sub) + '</text>' +
         right +
-        '<title>' + escapeHTML(node.title || '') + (expandable ? '（' + (expanded ? '收起' : '展开') + '）' : '') + '</title>' +
+        badgeMarkup +
+        '<title>' + escapeHTML(node.title || '') + (favorite ? '（已收藏）' : '') +
+        (frequencyRecord ? '（已核验索引 ' + frequencyRecord.count + ' 次，仅索引元数据）' : '') +
+        (expandable ? '（' + (expanded ? '收起' : '展开') + '）' : '') + '</title>' +
         '</g>';
     }
 
@@ -442,6 +464,48 @@
       live.textContent = '';
       setTimeout(function () { live.textContent = text; }, 20);
     }
+    function setToggle(button, on) {
+      if (!button) return;
+      button.setAttribute('aria-pressed', String(on));
+      button.classList.toggle('is-on', on);
+    }
+    function setBanner(text) {
+      if (!banner) return;
+      banner.hidden = false;
+      banner.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">info</span><span>' + escapeHTML(text) + '</span>';
+    }
+    function hideBanner() {
+      if (!banner) return;
+      banner.hidden = true;
+      banner.innerHTML = '';
+    }
+    function toggleSyllabus() {
+      state.syllabus = !state.syllabus;
+      if (state.syllabus) state.frequency = false;
+      setToggle(syllabusButton, state.syllabus);
+      setToggle(frequencyButton, state.frequency);
+      if (state.syllabus) {
+        setBanner(syllabusReady ? '考纲范围筛选已启用。' : syllabusNote);
+        announce('已打开考纲范围说明：当前考纲数据未接入');
+      } else if (!state.frequency) {
+        hideBanner();
+      }
+      draw();
+    }
+    function toggleFrequency() {
+      if (!frequency) return;
+      state.frequency = !state.frequency;
+      if (state.frequency) state.syllabus = false;
+      setToggle(frequencyButton, state.frequency);
+      setToggle(syllabusButton, state.syllabus);
+      if (state.frequency) {
+        setBanner(frequency.note || '索引考频来自已核验真题索引的 topic 聚合，仅元数据，不含题面。');
+        announce('已显示索引级考频，仅元数据');
+      } else if (!state.syllabus) {
+        hideBanner();
+      }
+      draw();
+    }
 
     function toggleNode(id) {
       var node = byId[id];
@@ -543,17 +607,8 @@
         announce(state.mastery ? '已显示真实掌握状态' : '已隐藏掌握状态');
         return;
       }
-      if (event.target.closest('[data-csm2-syllabus]')) {
-        state.syllabus = !state.syllabus;
-        syllabusButton.setAttribute('aria-pressed', String(state.syllabus));
-        syllabusButton.classList.toggle('is-on', state.syllabus);
-        banner.hidden = !state.syllabus;
-        if (state.syllabus) {
-          banner.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">info</span><span>' + escapeHTML(syllabusReady ? '考纲范围筛选已启用。' : syllabusNote) + '</span>';
-          announce('已打开考纲范围说明：当前考纲数据未接入');
-        }
-        return;
-      }
+      if (event.target.closest('[data-csm2-syllabus]')) { toggleSyllabus(); return; }
+      if (event.target.closest('[data-csm2-frequency]')) { toggleFrequency(); return; }
       if (event.target.closest('[data-csm2-search-clear]')) {
         searchInput.value = ''; state.search = ''; searchClear.hidden = true; hideResults(); searchInput.focus({ preventScroll: true }); return;
       }
@@ -636,6 +691,13 @@
     masteryButton.classList.toggle('is-on', state.mastery);
     syllabusButton.setAttribute('aria-pressed', 'false');
     if (!syllabusReady) syllabusButton.setAttribute('title', '考纲范围数据未接入（空态）');
+    if (frequencyButton) {
+      frequencyButton.hidden = !frequency;
+      setToggle(frequencyButton, false);
+      frequencyButton.title = frequency
+        ? '已核验真题索引的 topic 聚合（仅元数据，非官方大纲/考频）'
+        : '本课程暂无已核验真题索引';
+    }
 
     draw();
     focusNode(state.focusId);
@@ -651,6 +713,11 @@
       focusNode: focusNode,
       locate: function (id) { locate(id, false); return elementFor(id); },
       refreshMastery: function (nextMastery) { mastery = nextMastery || {}; draw(); },
+      refreshFavorites: function (nextFavorites) {
+        favoriteIds = Object.create(null);
+        (Array.isArray(nextFavorites) ? nextFavorites : []).forEach(function (id) { favoriteIds[String(id)] = true; });
+        draw();
+      },
       getState: function () { return { path: state.path.slice(), view: state.view ? state.view.slice() : null }; }
     };
     if (current) current.destroy();

@@ -8,17 +8,30 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from .account_scope import account_owner
 from .common import AppError, digest, dumps, identifier, require, utc_now
 from .objective_questions import TYPES as OBJECTIVE_TYPES, grade as grade_objective
 
-CATALOG_VERSION = 4
+CATALOG_VERSION = 5
+FAVORITES_SCHEMA_VERSION = 5
 SCHEMA_FILE = Path(__file__).with_name('sql') / '004_catalog.sql'
 SCHEMA_UPGRADE_FILE = Path(__file__).with_name('sql') / '005_catalog_ownership.sql'
 SCHEMA_EXAM_FILE = Path(__file__).with_name('sql') / '006_catalog_exam.sql'
 SCHEMA_AUDIT_FILE = Path(__file__).with_name('sql') / '007_question_audit.sql'
+SCHEMA_FAVORITES_FILE = Path(__file__).with_name('sql') / '008_catalog_favorites.sql'
+EXAM_INDEX_FILE = Path(__file__).with_name('data') / 'redesign' / 'exam408-index.json'
+# 408 published verified-index subject names -> catalog course ids.
+EXAM_408_COURSES = (
+    ('数据结构', 'course-data-structures'),
+    ('计算机组成原理', 'course-computer-organization'),
+    ('操作系统', 'course-operating-system'),
+    ('计算机网络', 'course-computer-network'),
+)
+EXAM_INDEX_NOTE = ('仅索引级核验：题号/题型/分值/科目/topic 来自 exam408-index 的 verified_index '
+                   '元数据，不含真题题面与答案，也不等同于官方大纲或官方考频。')
 AUDIT_GATE_KEY = 'qa:gate-version'
 SCHEMA_META_KEY = 'catalog:schema-version'
 # Only server-written fields from server-owned records may confirm a legacy owner.
@@ -81,9 +94,78 @@ def apply_schema(db) -> dict:
             for statement in _statements(SCHEMA_AUDIT_FILE):
                 db.execute(statement)
                 applied.append(statement)
+        if version < FAVORITES_SCHEMA_VERSION:
+            for statement in _statements(SCHEMA_FAVORITES_FILE):
+                db.execute(statement)
+                applied.append(statement)
         db.execute('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
                    (SCHEMA_META_KEY, dumps({'version': CATALOG_VERSION, 'appliedAt': utc_now()})))
     return {'version': CATALOG_VERSION, 'statements': len(applied), 'ready': schema_ready(db)}
+
+
+_MATCH_PUNCTUATION = frozenset('()[]{}（）【】「」《》〈〉,，、。.．:：;；!！?？·•・-—_/\\\'"“”‘’+＋=＝')
+_MATCH_PARTICLES = '的'
+
+
+def _normalize_match_text(value):
+    """Normalize a syllabus/verified-index topic or a node title for name matching."""
+    text = unicodedata.normalize('NFKC', str(value or '')).lower()
+    text = ''.join(char for char in text if not char.isspace() and char not in _MATCH_PUNCTUATION)
+    return text.replace(_MATCH_PARTICLES, '')
+
+
+def _match_tokens(value):
+    parts = re.split(r'[与和]', str(value or ''))
+    return sorted(token for token in (_normalize_match_text(part) for part in parts) if token)
+
+
+def _topic_node_candidates(query, tokens, nodes):
+    scored = []
+    for node in nodes:
+        title = _normalize_match_text(node.get('title'))
+        if not title:
+            continue
+        score = 0
+        if query == title:
+            score = 3
+        elif len(tokens) >= 2 and tokens == _match_tokens(node.get('title')):
+            score = 2
+        elif len(query) >= 2 and query in title:
+            score = 1
+        elif len(title) >= 3 and title in query and len(title) * 2 >= len(query):
+            score = 1
+        if score:
+            scored.append((score, title, node))
+    if not scored:
+        return []
+    best = max(item[0] for item in scored)
+    top = [item for item in scored if item[0] == best]
+    if len(top) == 1:
+        return [top[0][2]]
+    # Ambiguous containment: only accept the one candidate whose title starts with the topic.
+    starts = [item for item in top if item[1].startswith(query)]
+    if len(starts) == 1:
+        return [starts[0][2]]
+    return []
+
+
+def _match_topic_node(topic, nodes):
+    """Map one verified-index topic to at most one course node by normalized name.
+
+    Matching is deliberately conservative (exact, connector-order-insensitive, or a
+    whole-name containment). Ambiguous topics stay unmapped instead of being guessed.
+    Leaves are preferred; a unique chapter match is only used when no leaf matches.
+    """
+    query = _normalize_match_text(topic)
+    if not query:
+        return None
+    leaves = [node for node in nodes if int(node.get('level') or 0) >= 1]
+    hits = _topic_node_candidates(query, _match_tokens(topic), leaves)
+    if hits:
+        return hits[0]
+    chapters = [node for node in nodes if int(node.get('level') or 0) == 0]
+    hits = _topic_node_candidates(query, _match_tokens(topic), chapters)
+    return hits[0] if hits else None
 
 
 class CatalogRepository:
@@ -92,7 +174,11 @@ class CatalogRepository:
 
     # ------------------------------------------------------------------ schema
     def ensure_schema(self):
-        require(schema_ready(self.db), 'CATALOG_SCHEMA_NOT_APPLIED')
+        # A v4 delivery snapshot keeps every pre-favorites feature working; only the new
+        # owner-scoped favorites stay unavailable until the explicit v5 migration is run
+        # (favorites methods return available=False / CATALOG_FAVORITES_NOT_MIGRATED).
+        version = _catalog_version(self.db)
+        require(version in (FAVORITES_SCHEMA_VERSION - 1, CATALOG_VERSION), 'CATALOG_SCHEMA_NOT_APPLIED')
         return self
 
     # -------------------------------------------------------------- identities
@@ -473,7 +559,13 @@ class CatalogRepository:
             if not self._node_visible(owner_id, left, cache) or not self._node_visible(owner_id, right, cache):
                 continue
             edges.append(edge)
-        return {'course': course, 'nodes': nodes, 'edges': edges}
+        favorites = []
+        favorite_available = self.favorites_supported()
+        if favorite_available and nodes:
+            rows = self.db.all('SELECT node_id FROM catalog_favorites WHERE owner_id=? ORDER BY node_id', (owner_id,))
+            favorites = [row['node_id'] for row in rows if row['node_id'] in visible_ids]
+        return {'course': course, 'nodes': nodes, 'edges': edges,
+                'favorites': favorites, 'favoriteAvailable': favorite_available}
 
     def node(self, owner_id, node_id):
         row = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (node_id,))
@@ -487,9 +579,15 @@ class CatalogRepository:
             right = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (edge['to_node'],))
             if left and right and self._node_visible(owner_id, left, cache) and self._node_visible(owner_id, right, cache):
                 relations.append(edge)
-        linked = self.db.all("SELECT q.id,q.current_version,v.type,v.prompt,v.topic,v.review_status,v.license_status FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE q.status='active' AND q.id IN (SELECT question_id FROM question_knowledge WHERE node_id=? AND question_version=q.current_version) ORDER BY q.id",
+        # The visibility/owner/version/content_hash columns are required by _question_allowed
+        # and publication_ok; omitting them made every node question look forbidden.
+        linked = self.db.all("SELECT q.id,q.current_version,v.version AS version,v.type,v.prompt,v.topic,v.difficulty,"
+                             "v.review_status,v.license_status,v.content_hash,q.visibility,q.owner_id "
+                             "FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
+                             "WHERE q.status='active' AND q.id IN (SELECT question_id FROM question_knowledge "
+                             "WHERE node_id=? AND question_version=q.current_version) ORDER BY q.id",
                              (node_id,))
-        questions = [{key: item[key] for key in ('id', 'type', 'current_version', 'prompt', 'topic')}
+        questions = [{key: item[key] for key in ('id', 'type', 'current_version', 'prompt', 'topic', 'difficulty')}
                      for item in linked if self._question_allowed(owner_id, item)]
         resources = []
         for item in self.db.all("SELECT id,kind,source_id,document_id,anchor,permission FROM resource_links WHERE node_id=? ORDER BY id", (node_id,)):
@@ -505,7 +603,121 @@ class CatalogRepository:
                     if source is not None and source['owner_id'] not in (None, owner_id):
                         continue
                 resources.append(item)
-        return {'node': row, 'relations': relations, 'questions': questions, 'resources': resources}
+        return {'node': row, 'relations': relations, 'questions': questions, 'resources': resources,
+                'favorited': self.is_favorite(owner_id, node_id),
+                'favoriteAvailable': self.favorites_supported()}
+
+    # --------------------------------------------------------------- favorites
+    def favorites_supported(self):
+        return _catalog_version(self.db) >= FAVORITES_SCHEMA_VERSION
+
+    def is_favorite(self, owner_id, node_id):
+        if not self.favorites_supported():
+            return False
+        return self.db.one('SELECT 1 AS x FROM catalog_favorites WHERE owner_id=? AND node_id=?',
+                           (owner_id, node_id)) is not None
+
+    def favorites(self, owner_id):
+        """Owner-scoped catalog node favorites; never crosses accounts."""
+        if not self.favorites_supported():
+            return {'favorites': [], 'available': False, 'reason': 'CATALOG_FAVORITES_NOT_MIGRATED'}
+        rows = self.db.all('SELECT node_id,course_id,created_at FROM catalog_favorites WHERE owner_id=? '
+                           'ORDER BY created_at DESC, node_id', (owner_id,))
+        output = []
+        cache = {}
+        for row in rows:
+            node = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (row['node_id'],))
+            if node is None:
+                continue
+            course = self.db.one('SELECT * FROM course_catalog WHERE id=?', (node['course_id'],))
+            if course is None or not self._course_visible(owner_id, course):
+                continue
+            if not self._node_visible(owner_id, node, cache):
+                continue
+            output.append({'nodeId': node['id'], 'courseId': node['course_id'], 'courseName': course['name'],
+                           'title': node['title'], 'level': node['level'], 'summary': node['summary'],
+                           'favoritedAt': row['created_at']})
+        return {'favorites': output, 'available': True}
+
+    def toggle_favorite(self, owner_id, node_id, favorite):
+        """Idempotently add/remove one owner's favorite after a live visibility check."""
+        require(self.favorites_supported(), 'CATALOG_FAVORITES_NOT_MIGRATED')
+        node_id = identifier(node_id)
+        require(type(favorite) is bool, 'INVALID_FAVORITE')
+        node = self.db.one('SELECT * FROM knowledge_nodes WHERE id=?', (node_id,))
+        require(node is not None, 'NODE_NOT_FOUND')
+        require(self._node_visible(owner_id, node), 'NODE_FORBIDDEN')
+        self.course(owner_id, node['course_id'])
+        with self.db.transaction():
+            if favorite:
+                self.db.execute('INSERT INTO catalog_favorites(owner_id,node_id,course_id,created_at) VALUES(?,?,?,?) '
+                                'ON CONFLICT(owner_id,node_id) DO NOTHING',
+                                (owner_id, node_id, node['course_id'], utc_now()))
+            else:
+                self.db.execute('DELETE FROM catalog_favorites WHERE owner_id=? AND node_id=?', (owner_id, node_id))
+        return {'nodeId': node_id, 'favorited': bool(favorite), 'favoriteAvailable': True}
+
+    # ------------------------------------------------------- verified exam index
+    def exam_frequency(self):
+        """Aggregate the real verified_index metadata by 408 subject/topic.
+
+        Only metadata is used (no question text, no fabricated syllabus or frequency);
+        topics that cannot be name-mapped to a course node stay explicitly unmapped.
+        """
+        require(EXAM_INDEX_FILE.is_file(), 'EXAM_INDEX_NOT_BUILT')
+        value = json.loads(EXAM_INDEX_FILE.read_text(encoding='utf-8'))
+        entries = value.get('entries') or []
+        verified = [item for item in entries
+                    if item.get('verification') == 'verified_index' and item.get('subject') and item.get('topic')]
+        year_list = sorted({str(item.get('year')) for item in verified if item.get('year')})
+        subjects = []
+        nodes = {}
+        topic_total = mapped_topics = 0
+        for subject, course_id in EXAM_408_COURSES:
+            subject_entries = [item for item in verified if item.get('subject') == subject]
+            node_rows = self.db.all('SELECT id,parent_id,title,level FROM knowledge_nodes WHERE course_id=? '
+                                    'ORDER BY level, id', (course_id,))
+            topics = {}
+            for item in subject_entries:
+                topics.setdefault(item['topic'], []).append(str(item.get('year')))
+            topic_rows = []
+            subject_mapped = 0
+            for topic, topic_years in topics.items():
+                topic_total += 1
+                match = _match_topic_node(topic, node_rows)
+                row = {'topic': topic, 'count': len(topic_years), 'years': sorted(set(topic_years)),
+                       'nodeId': match['id'] if match else None, 'nodeTitle': match['title'] if match else None}
+                if match:
+                    mapped_topics += 1
+                    subject_mapped += 1
+                    bucket = nodes.setdefault(match['id'], {'nodeId': match['id'], 'courseId': course_id,
+                                                            'subject': subject, 'count': 0, 'years': [],
+                                                            'topics': []})
+                    bucket['count'] += len(topic_years)
+                    bucket['years'].extend(topic_years)
+                    bucket['topics'].append({'topic': topic, 'count': len(topic_years),
+                                             'years': sorted(set(topic_years))})
+                topic_rows.append(row)
+            topic_rows.sort(key=lambda item: (-item['count'], item['topic']))
+            subjects.append({'subject': subject, 'courseId': course_id,
+                             'verifiedEntries': len(subject_entries), 'topicCount': len(topics),
+                             'mappedTopicCount': subject_mapped,
+                             'years': sorted({str(item.get('year')) for item in subject_entries if item.get('year')}),
+                             'topics': topic_rows})
+        for bucket in nodes.values():
+            bucket['years'] = sorted(set(bucket['years']))
+            bucket['topics'].sort(key=lambda item: (-item['count'], item['topic']))
+        return {'generatedAt': utc_now(),
+                'source': {'file': 'backend/xueya/data/redesign/exam408-index.json',
+                           'version': value.get('version'), 'policy': value.get('sourcePolicy'),
+                           'verification': 'verified_index'},
+                'verifiedEntries': len(verified), 'totalEntries': len(entries), 'years': year_list,
+                'note': EXAM_INDEX_NOTE,
+                'mappingNote': '按 topic 与课程章节/知识点标题做规范化名称匹配（精确、连接词顺序无关或完整包含）；'
+                               '匹配不唯一或无法匹配时不映射，不推断考频。',
+                'coverage': {'topics': topic_total, 'mappedTopics': mapped_topics,
+                             'unmappedTopics': topic_total - mapped_topics, 'mappedNodes': len(nodes)},
+                'subjects': subjects, 'nodes': nodes}
 
     def course_questions(self, owner_id, course_id):
         course = self.course(owner_id, course_id)

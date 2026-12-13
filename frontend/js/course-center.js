@@ -1,7 +1,8 @@
 /* 学涯 · 课程中心（R3 重构版）
    页面：课程书架 / 课程主页（概览·知识星轨·章节练习·课程资料）/ 知识点详情弹窗。
    数据全部来自真实 catalog API 与真实作答记录；掌握状态只用已提交作答；
-   考纲/收藏等未接通能力显示明确空态，不伪造数据，不调用付费 AI。
+   收藏走 catalog owner 隔离 API（真实表/状态），408 四门课程展示已核验真题索引的 topic 考频（仅元数据）；
+   考纲范围（syllabus_mappings 为空）显示明确空态，不伪造数据，不调用付费 AI。
    挂载契约：window.XueyaCourseCenter.mount(el, parts) / unmount()。 */
 (function (root) {
   'use strict';
@@ -30,7 +31,8 @@
     materials: null, materialsLoading: false, materialsError: '',
     nodeModal: null, nodeDetail: null, nodeDetailError: '', nodeTab: 'quick', nodeSources: null, nodeSourcesLoading: false,
     focusNodeRequest: '', pendingPractice: null, resolving: false,
-    last: null, starMap: null, programming: null, programmingError: ''
+    last: null, starMap: null, programming: null, programmingError: '',
+    favorites: [], favoritesAvailable: true, favoriting: false, examFrequency: null
   };
   var ASSETS = { css: false, promise: null };
 
@@ -227,6 +229,7 @@
     S.questionLoading = false; S.questionError = ''; S.attempt = null; S.submitting = false;
     S.materials = null; S.materialsLoading = false; S.materialsError = '';
     S.programming = null; S.programmingError = ''; S._programmingLoading = false;
+    S.favorites = []; S.favoritesAvailable = true; S.favoriting = false; S.examFrequency = null;
     S.nodeModal = null; S.nodeDetail = null; S.nodeDetailError = '';
     S.nodeSources = null; S.nodeSourcesLoading = false; S.nodeTab = 'quick';
     S.focusNodeRequest = ''; S.pendingPractice = null; S.resolving = false;
@@ -270,6 +273,7 @@
       S.questions = null; S.questionsError = ''; S.questionsLoading = false;
       S.chapterFilter = ''; S.nodeFilter = ''; S.currentQuestionId = ''; S.attempt = null;
       S.materials = null; S.programming = null; S.programmingError = '';
+      S.favorites = []; S.favoritesAvailable = true; S.favoriting = false; S.examFrequency = null;
     }
     if (tabChanged) {
       if (route.tab !== 'practice') { S.currentQuestionId = ''; S.attempt = null; }
@@ -513,7 +517,8 @@
     Promise.all([
       api('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/graph'),
       api('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/progress').catch(function () { return { questionCount: 0, attempted: 0, mastered: 0, latest: [] }; }),
-      api('/api/learning/space/catalog/mastery').catch(function () { return { courses: [] }; })
+      api('/api/learning/space/catalog/mastery').catch(function () { return { courses: [] }; }),
+      api('/api/learning/space/catalog/exam-frequency').catch(function () { return null; })
     ]).then(function (values) {
       if (token !== S.token || !S.mounted) return;
       S.courseLoading = false;
@@ -521,6 +526,9 @@
       S.graph = values[0];
       S.progress = values[1] || {};
       S.masteryAll = values[2] || { courses: [] };
+      S.favorites = (values[0].favorites || []).map(String);
+      S.favoritesAvailable = values[0].favoriteAvailable !== false;
+      S.examFrequency = values[3] || null;
       S.masteryCourse = findMastery(courseId);
       S._nodeById = null; S._masteryNodes = null; S._nodeOrder = null;
       rememberVisit({ course: courseId, courseName: S.course.name, tab: S.tab });
@@ -543,6 +551,37 @@
       S.progress = values[0] || S.progress;
       if (values[1]) { S.masteryAll = values[1]; S.masteryCourse = findMastery(courseId); S._masteryNodes = null; }
     });
+  }
+  function favoriteSet() {
+    var map = {};
+    (S.favorites || []).forEach(function (id) { map[String(id)] = true; });
+    return map;
+  }
+  function examSubjectFrequency() {
+    var subjects = (S.examFrequency && S.examFrequency.subjects) || [];
+    for (var i = 0; i < subjects.length; i += 1) if (subjects[i].courseId === S.courseId) return subjects[i];
+    return null;
+  }
+  function examNodeFrequency(node) {
+    if (!node || !S.examFrequency) return null;
+    if (!examSubjectFrequency()) return null; // only the four 408 courses carry verified-index metadata
+    var record = (S.examFrequency.nodes || {})[node.id];
+    if (record) {
+      return { mapped: true, count: record.count, years: record.years || [], topics: record.topics || [],
+               verifiedEntries: S.examFrequency.verifiedEntries };
+    }
+    return { mapped: false, verifiedEntries: S.examFrequency.verifiedEntries };
+  }
+  function examFrequencyForMap() {
+    var subject = examSubjectFrequency();
+    if (!subject || !S.examFrequency) return null;
+    var map = {};
+    var all = S.examFrequency.nodes || {};
+    Object.keys(all).forEach(function (id) { if (all[id].courseId === S.courseId) map[id] = all[id]; });
+    return { available: true, nodes: map, verifiedEntries: S.examFrequency.verifiedEntries,
+             note: '索引考频来自 ' + S.examFrequency.verifiedEntries + ' 条已核验真题索引的 topic 聚合（仅元数据，不含题面）；' +
+               '按名称匹配到 ' + Object.keys(map).length + ' 个章节/知识点，未匹配考点不显示考频。' +
+               'syllabus_mappings 为空，不提供官方大纲范围。' };
   }
   function ensureQuestions() {
     if (S.questions) return Promise.resolve(S.questions);
@@ -767,7 +806,7 @@
   /* ----------------------------------------------------------- graph tab */
   function graphTabMarkup() {
     return '<section class="ccv-graph-wrap"><div class="ccv-graph-host" data-ccv-graph-host>' + loadingState('正在加载知识星轨…') + '</div>' +
-      '<p class="ccv-hint">星轨初始只显示课程根节点与一级章；点击章节逐层展开，点击知识点打开宽详情弹窗（不挤压画布）。掌握状态来自真实作答，考纲范围数据未接入时显示明确空态。</p></section>';
+      '<p class="ccv-hint">星轨初始只显示课程根节点与一级章；点击章节逐层展开，点击知识点打开宽详情弹窗（不挤压画布）。掌握状态来自真实作答，★ 为本人真实收藏；408 四门课程可开启“索引考频”（仅已核验真题索引元数据，非官方大纲）；考纲范围数据未接入时显示明确空态。</p></section>';
   }
   function mountGraph() {
     if (!S.host || S.tab !== 'graph' || !S.graph) return;
@@ -788,6 +827,9 @@
           return map;
         })(),
         syllabusReady: false,
+        favorites: S.favorites.slice(),
+        favoriteAvailable: S.favoritesAvailable,
+        frequency: examFrequencyForMap(),
         onOpenNode: function (nodeId, origin) { openNodeModal(nodeId, origin); },
         onPractice: function (nodeId) { openPractice(nodeId, ''); }
       });
@@ -1180,7 +1222,7 @@
     return '<div class="ccv-materials"><section class="ccv-panel"><div class="ccv-panel__head"><h2>课程资料与来源</h2><span class="ccv-muted">按知识点资源关联读取</span></div>' +
       sources + '<p class="ccv-hint">课程正文位于各知识点详情（快速理解 / 深入学习）；这里列出本课程知识点关联的来源与许可状态。</p></section>' +
       '<section class="ccv-panel"><div class="ccv-panel__head"><h2>编程实践</h2><span class="ccv-muted">代码阅读与离线验证，不执行不可信代码</span></div>' + programming + '</section>' +
-      '<section class="ccv-panel ccv-panel--note"><h2>资料边界</h2><p class="ccv-muted">平台课程资料只读，个人资料默认私有；课程与 408 场景分开统计。未接入的能力（如 catalog 收藏、考纲范围）会在界面明确标注为空态，不伪造。</p>' +
+      '<section class="ccv-panel ccv-panel--note"><h2>资料边界</h2><p class="ccv-muted">平台课程资料只读，个人资料默认私有；课程与 408 场景分开统计。知识点收藏已接通 catalog owner 隔离接口（仅本人可见）；408 四门课程显示已核验索引 topic 考频（仅元数据）；官方考纲范围仍未接入，界面显示明确空态，不伪造。</p>' +
       '<div class="ccv-inline-actions"><a class="ccv-btn" href="#space/knowledge">打开个人资料库</a><a class="ccv-btn" href="#space/materials">旧资料学习页（兼容入口）</a></div></section></div>';
   }
   function loadMaterials() {
@@ -1307,12 +1349,22 @@
     try { goals = JSON.parse(node.goals_json || '[]'); } catch (error) { goals = []; }
     var status = nodeStatus(node.id);
     var stats = nodeStats(node.id);
+    var freq = examNodeFrequency(node);
+    var freqHtml = '';
+    if (freq) {
+      freqHtml = '<div class="ccv-freq"><h4>索引考频（408）</h4>' + (freq.mapped
+        ? '<p class="ccv-muted">在 ' + freq.verifiedEntries + ' 条已核验真题索引中出现 <strong>' + freq.count + '</strong> 次' +
+          (freq.years.length ? '（' + esc(freq.years.join('、')) + '）' : '') +
+          '。仅索引级元数据，不含题面，不等同官方大纲或官方考频。</p>'
+        : '<p class="ccv-muted">该知识点未映射到 ' + freq.verifiedEntries + ' 条已核验真题索引：暂无考频（空态），不推断数字。</p>') + '</div>';
+    }
     return '<div class="ccv-node-quick">' +
       '<div class="ccv-node-quick__meta">' + statusChip(status) + '<span class="ccv-badge">' + esc(node.level === 0 ? '章节' : '第 ' + (node.level + 1) + ' 层知识点') + '</span>' +
       '<span class="ccv-muted">已作答 ' + stats.attempted + ' / ' + stats.questionCount + ' 题 · 已掌握 ' + stats.mastered + ' 题</span></div>' +
       '<div class="ccv-rich rich-content">' + (node.content_l1 ? rich(node.content_l1) : '<p>' + esc(node.summary || '该知识点暂无快速理解正文。') + '</p>') + '</div>' +
       (goals.length ? '<div class="ccv-goals"><h4>学习目标</h4><ul>' + goals.map(function (goal) { return '<li>' + esc(goal) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="ccv-relations"><div><h4>前置知识</h4>' + relationChips(detail, 'pre') + '</div><div><h4>后续知识</h4>' + relationChips(detail, 'post') + '</div></div>' +
+      freqHtml +
       '</div>';
   }
   function renderNodeModal() {
@@ -1325,9 +1377,22 @@
     modal.querySelector('[data-ccv-modal-title]').textContent = node.title || '知识点详情';
     var crumb = modal.querySelector('[data-ccv-modal-crumb]');
     if (crumb) crumb.innerHTML = esc(S.course ? S.course.name : '课程') + ' <span aria-hidden="true">/</span> ' + esc(chapterTitleOf(node.id || '') || '章节') + ' <span aria-hidden="true">/</span> 知识点';
+    var favoriteOn = !!(S.nodeDetail && S.nodeDetail.node && S.nodeDetail.node.id === node.id && S.nodeDetail.favorited);
+    var starAvailable = S.favoritesAvailable && (!S.nodeDetail || S.nodeDetail.favoriteAvailable !== false);
+    var favoriteChip = starAvailable
+      ? '<span class="ccv-badge ccv-badge--ghost">' + (favoriteOn ? '已收藏' : '未收藏') + '</span>'
+      : '<span class="ccv-badge ccv-badge--ghost" title="收藏功能需数据库迁移（catalog schema v5）">收藏需迁移</span>';
     var meta = modal.querySelector('[data-ccv-modal-meta]');
-    if (meta) meta.innerHTML = statusChip(status) + '<span class="ccv-badge">' + esc(LEVEL_LABEL(node)) + '</span><span class="ccv-muted">' + stats.attempted + ' / ' + stats.questionCount + ' 题已作答</span>' +
-      '<span class="ccv-badge ccv-badge--ghost" title="catalog 收藏接口未接通">收藏未接通</span>';
+    if (meta) meta.innerHTML = statusChip(status) + '<span class="ccv-badge">' + esc(LEVEL_LABEL(node)) + '</span><span class="ccv-muted">' + stats.attempted + ' / ' + stats.questionCount + ' 题已作答</span>' + favoriteChip;
+    var star = modal.querySelector('[data-ccv-modal-star]');
+    if (star) {
+      star.disabled = !starAvailable;
+      star.setAttribute('aria-pressed', String(favoriteOn));
+      star.classList.toggle('is-on', favoriteOn);
+      star.textContent = favoriteOn ? '★' : '☆';
+      star.setAttribute('aria-label', starAvailable ? (favoriteOn ? '取消收藏该知识点' : '收藏该知识点') : '收藏功能需数据库迁移');
+      star.title = starAvailable ? (favoriteOn ? '取消收藏（保存到本人账号）' : '收藏该知识点（保存到本人账号）') : '收藏功能需数据库迁移（catalog schema v5）';
+    }
     var tabs = modal.querySelector('[data-ccv-modal-tablist]');
     if (tabs) tabs.innerHTML = modalTabMarkup(S.nodeTab);
     var body = modal.querySelector('[data-ccv-modal-body]');
@@ -1352,7 +1417,7 @@
       '<header class="ccv-modal__head"><div class="ccv-modal__head-main"><p class="ccv-breadcrumb" data-ccv-modal-crumb></p>' +
       '<h2 class="ccv-modal__title" id="ccv-modal-title" data-ccv-modal-title>' + esc(node.title) + '</h2>' +
       '<div class="ccv-modal__meta" data-ccv-modal-meta></div></div>' +
-      '<div class="ccv-modal__head-actions"><button type="button" class="ccv-iconbtn" data-ccv-modal-star aria-pressed="false" aria-label="收藏知识点（catalog 收藏接口未接通）" title="catalog 收藏接口未接通，本版本不伪造收藏状态" disabled>☆</button>' +
+      '<div class="ccv-modal__head-actions"><button type="button" class="ccv-iconbtn" data-ccv-modal-star aria-pressed="false" aria-label="收藏该知识点" title="收藏该知识点">☆</button>' +
       '<button type="button" class="ccv-iconbtn" data-ccv-modal-close aria-label="关闭知识点详情" title="关闭（Esc）">×</button></div></header>' +
       '<div data-ccv-modal-tablist></div>' +
       '<div class="ccv-modal__body" data-ccv-modal-body>' + loadingState('正在读取知识点…') + '</div>' +
@@ -1409,6 +1474,8 @@
     var overlay = document.querySelector('[data-ccv-modal-overlay]');
     if (!overlay) return;
     overlay.querySelectorAll('[data-ccv-modal-close]').forEach(function (button) { button.onclick = function () { closeNodeModal(); }; });
+    var starButton = overlay.querySelector('[data-ccv-modal-star]');
+    if (starButton) starButton.onclick = function () { toggleNodeFavorite(); };
     overlay.querySelectorAll('[data-ccv-modal-tab]').forEach(function (button) {
       button.onclick = function () {
         S.nodeTab = button.dataset.ccvModalTab;
@@ -1443,6 +1510,27 @@
     });
     var retry = overlay.querySelector('[data-ccv-modal-retry]');
     if (retry) retry.onclick = function () { var modal = S.nodeModal; closeNodeModal(true); if (modal) openNodeModal(modal.nodeId, modal.origin, modal.initialTab); };
+  }
+  function toggleNodeFavorite() {
+    var nodeId = S.nodeModal ? S.nodeModal.nodeId : '';
+    if (!nodeId || S.favoriting) return;
+    if (!S.favoritesAvailable) { toast('收藏功能需先迁移数据库（catalog schema v5）。'); return; }
+    var favoriteOn = !!(S.nodeDetail && S.nodeDetail.node && S.nodeDetail.node.id === nodeId && S.nodeDetail.favorited);
+    var want = !favoriteOn;
+    S.favoriting = true;
+    post('/api/learning/space/catalog/favorites', { nodeId: nodeId, favorite: want }).then(function (value) {
+      S.favoriting = false;
+      if (S.nodeDetail && S.nodeDetail.node && S.nodeDetail.node.id === nodeId) S.nodeDetail.favorited = !!value.favorited;
+      var set = favoriteSet();
+      if (value.favorited) set[nodeId] = true; else delete set[nodeId];
+      S.favorites = Object.keys(set);
+      if (S.nodeModal && S.nodeModal.nodeId === nodeId) renderNodeModal();
+      if (S.starMap && typeof S.starMap.refreshFavorites === 'function') S.starMap.refreshFavorites(S.favorites);
+      toast(value.favorited ? '已收藏该知识点（仅本人可见）' : '已取消收藏');
+    }).catch(function (error) {
+      S.favoriting = false;
+      toast('收藏未保存：' + (error.message || '未知错误'));
+    });
   }
   function closeNodeModal(immediate) {
     var overlay = document.querySelector('[data-ccv-modal-overlay]');
