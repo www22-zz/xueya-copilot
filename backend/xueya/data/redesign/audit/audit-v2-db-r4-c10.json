@@ -1,0 +1,622 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:59:25+0800",
+  "total": 12,
+  "approved": 12,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "db-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "5a17dd0b33ba4c6d55955a497bef160e1a73945952cdc6dc58ffa4373aff3c55",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n01-q1",
+          "derivation": "SQLite 的典型架构是无服务端（serverless）的嵌入式数据库，数据库通常是一个磁盘文件，由应用程序直接链接库访问。其写事务在数据库层面串行化：同一时刻通常只有一个写者，适合嵌入式、本地和读多写少场景。WAL 模式改善读写并发（读者读旧快照、写者追加 WAL），但写者仍然串行，不能任意多个写事务同时提交。SQLite 支持完整事务、回滚和崩溃恢复。因此只有 A 正确。",
+          "optionChecks": [
+            "A: 正确。无服务端、单文件存储、写事务串行、适合嵌入式与本地应用，符合 SQLite 机制。",
+            "B: 错误。SQLite 不是客户端/服务器数据库，不需要独立服务进程；也不适合高并发写入的互联网后端。",
+            "C: 错误。WAL 模式允许读写并发，但写事务仍串行，同一时刻通常只有一个写者，不适合写密集在线交易系统。",
+            "D: 错误。SQLite 支持事务、回滚和原子提交，并非只适合只读配置数据。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "74080db289e4503a70caed7fe6d14622747bcac4bf8f328d73739033d1ce2e52",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n01-q2",
+          "derivation": "SQLite 默认的回滚日志模式中，写事务会阻塞读者。开启 WAL（Write-Ahead Logging，预写式日志）模式后，写操作追加到独立的 WAL 文件，读者继续读取数据库旧快照，因此读操作不会被写操作阻塞。",
+          "optionChecks": [],
+          "finalAnswer": "WAL",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "5cad5020dbe1a53d95cb307f85a0ea3905aa96a80f938020a857a44caa30d955",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n01-q3",
+          "derivation": "逐项分析 SQLite WAL 模式：WAL 通过追加写日志并让读者读取一致快照，使读与写可并发，读者一般不被写者阻塞；但写者仍唯一，写事务串行化，应短事务快速提交；WAL 内容需 checkpoint 合并回主库，checkpoint 过少会导致 WAL 文件增长；WAL 依赖共享内存与文件锁，不适合放在 NFS 等网络文件系统上供多主机同时访问，SQLite 官方也明确不建议网络文件系统。因此 A、B、C 正确，D 错误。",
+          "optionChecks": [
+            "A: 正确。WAL 下读者读取数据库快照，通常不会因写者持锁而阻塞，读写可并发。",
+            "B: 正确。WAL 仍只允许一个写者，多个写事务需串行化，短事务可减少写锁占用。",
+            "C: 正确。checkpoint 将 WAL 中修改合并回主数据库文件，checkpoint 过少会使 WAL 持续增大。",
+            "D: 错误。WAL 模式不能安全地放在 NFS 上供多台主机同时访问，跨主机锁与共享内存机制不可靠。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "08a38bfb18e22b78dd8866549c7554ecfd6637fec0abc291f86b5064935fc100",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n02-q1",
+          "type": "single",
+          "prompt": "在 PostgreSQL 中用两个会话验证行锁等待：会话 A 执行 BEGIN; UPDATE accounts SET balance = balance - 100 WHERE id = 1; 但未提交；随后会话 B 执行 UPDATE accounts SET balance = balance + 100 WHERE id = 1;。下列判断正确的是：",
+          "options": [
+            "会话 B 被阻塞，等待会话 A 提交或回滚；A 提交后 B 才能继续，这体现行级排他锁的互斥",
+            "会话 B 立即成功，因为 PostgreSQL 默认不对行加任何锁，只做 MVCC 快照读",
+            "会话 B 立即报唯一约束错误，因为同一行不能被两个会话更新",
+            "会话 A 的未提交修改对会话 B 立即可见，因此 B 会读到扣款后的新余额"
+          ],
+          "derivation": "PostgreSQL 的 UPDATE 会对被更新行加行级排他锁。会话 A 更新 id=1 后未提交，锁一直持有；会话 B 再更新同一行时需获得该行的排他锁，因此被阻塞，直到 A 提交或回滚。A 提交后 B 才能继续。MVCC 只保证读快照，不意味着写写不互斥；未提交修改对其他会话也不可见。故 A 正确，B、C、D 错误。",
+          "optionChecks": [
+            "A: 正确。B 等待 A 的行级排他锁释放，A 提交或回滚后 B 才能继续。",
+            "B: 错误。PostgreSQL 的 UPDATE 会加行锁，写写同一行会互斥，并非立即成功。",
+            "C: 错误。同一行可被不同事务先后更新，不会因更新同一行报唯一约束错误。",
+            "D: 错误。A 未提交的修改对 B 不可见，B 不会读到扣款后的新余额。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "987d4eb712481b9eb1084f1796119a23f7803e57481fe83cbe159875eb800dfc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n03-q1",
+          "derivation": "逐项分析：A 项指出逻辑备份以 SQL 语句或数据文件形式导出，便于跨版本迁移和选择性恢复；物理备份复制数据文件，恢复速度快，并可配合归档日志做时间点恢复。该描述符合数据库备份恢复的基本原理，正确。B 项称逻辑备份只能恢复整个数据库、无法选择只恢复某张表或某些数据，这与逻辑备份通常可按对象或数据条件恢复的事实相反，错误。C 项称物理备份不需要连续归档日志也能恢复到任意时间点，错误；没有 WAL 归档时通常只能恢复到备份结束点，不能恢复到任意时间点。D 项称备份完成后无需验证，只要文件存在就一定能恢复成功，错误；备份文件可能损坏、不完整或与恢复环境不兼容，必须验证。因此正确选项为 A。",
+          "optionChecks": [
+            "A: 正确。逻辑备份便于跨版本迁移与选择性恢复；物理备份恢复快，配合归档日志可做时间点恢复。",
+            "B: 错误。逻辑备份并非只能整库恢复，通常可选择表或数据恢复。",
+            "C: 错误。物理备份要恢复到任意时间点需要连续归档日志/WAL，不能省略归档配置。",
+            "D: 错误。备份文件存在不等于可恢复，必须进行恢复验证。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "802747bc75e5eb89127c7770b5cd77a776de9e868eafc33f5bc8677d43f48ad9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n03-q2",
+          "derivation": "题目描述的是利用基础备份和持续归档的 WAL 日志，将数据库恢复到过去某一指定时刻状态的技术，即时间点恢复（Point-In-Time Recovery），其英文缩写为 PITR。",
+          "optionChecks": [],
+          "finalAnswer": "PITR",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "d726476f9776abd8ef4b0faf544a8c065b8965e0e33a7eaaa10a9af43364d892",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n02-q2",
+          "derivation": "SQL 标准中可避免同一事务内多次查询看到不同数据快照（即避免不可重复读）的隔离级别是“可重复读”（Repeatable Read）。PostgreSQL 默认隔离级别为 Read Committed；若要求同一事务内多次查询看到同一份数据快照，应请求 REPEATABLE READ。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "可重复读",
+            "Repeatable Read",
+            "REPEATABLE READ"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "d71853d4037aa2062e33df9b844fee251de8125d52d871fae82af05883015bf9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n02-q3",
+          "derivation": "（1）会话 A 先 BEGIN 并对目标账户行执行 UPDATE，此时该行被加上行级排他锁且事务未结束；会话 B 再 BEGIN 并对同一行执行 UPDATE，B 会因等待 A 持有的行锁而阻塞。判断 B 是否在等待：观察 B 的客户端是否迟迟不返回；在另一管理会话中查询 pg_stat_activity，可见 B 的 state 为 active 且 wait_event_type 为 Lock（或 wait_event 为 transactionid/row lock 等相关等待），并可结合 pg_locks 查看 B 在等待该行对应的锁；也可在 B 端设置 statement_timeout 观察其超时。\n（2）若 A 执行 ROLLBACK，A 对行的修改撤销并释放行锁，B 的 UPDATE 获得锁后继续执行，基于回滚后的原数据完成更新；若 A 执行 COMMIT，A 的修改提交并释放锁，B 的 UPDATE 在 Read Committed 下会重新读取已提交的新行版本并据此更新（可能覆盖或基于新值计算，取决于 UPDATE 表达式），不会看到 A 未提交的数据。\n（3）此类实验依赖真实数据库的锁等待、事务可见性和并发时序，必须在可控制、可复现、可回滚的本地实例上进行；付费云实例可能限制超级用户权限、连接数、锁观察视图或产生费用与副作用，且不可随意回滚/重置；编造测试数据无法验证真实并发行为，结论不可复核。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 会话 A：BEGIN; UPDATE accounts SET balance = balance - 100 WHERE id = 1;（不提交）。2. 会话 B：BEGIN; UPDATE accounts SET balance = balance + 100 WHERE id = 1; 此时 B 应阻塞。3. 在管理会话查询 pg_stat_activity，定位 B 的 pid，观察 state=active 且 wait_event_type=Lock（wait_event 为 transactionid 等）；查询 pg_locks 可见 B 在等待行锁/事务锁。4. 可对 B 设置 statement_timeout 验证其因锁等待超时。",
+              "answer": "A 先 BEGIN 并 UPDATE 目标行且不结束事务；B 再 BEGIN 并 UPDATE 同一行会阻塞；通过 pg_stat_activity 的 wait_event_type=Lock（及 pg_locks）或客户端不返回/超时判断 B 在等待。"
+            },
+            "p2": {
+              "steps": "A 执行 ROLLBACK 时释放行锁并撤销修改，B 获得锁后基于原数据继续 UPDATE；A 执行 COMMIT 时释放锁并提交修改，B 在 Read Committed 下重新读取已提交的新行版本后继续 UPDATE，不会读到未提交数据。",
+              "answer": "A ROLLBACK：B 解除等待并基于回滚后的原数据完成 UPDATE；A COMMIT：B 解除等待，在 Read Committed 下重新读取已提交的新版本并完成 UPDATE。"
+            },
+            "p3": {
+              "steps": "并发锁实验需要真实事务、锁等待和可回滚环境；本地实例可自由重置、观察系统视图且无费用和权限限制。云实例可能限制权限/视图、产生费用或影响共享资源；编造数据不能复现真实并发与锁行为，结论不可验证。",
+              "answer": "因为实验依赖真实锁等待与事务可见性，需可控制、可复现、可回滚且可观察系统视图的环境；云实例可能有权限/费用/副作用限制，编造数据无法验证真实并发行为。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "cc4c2f949c933d699fdd75fa9deea9fede54c21013dda994d4e7a7fc2572d758",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n03-q3",
+          "derivation": "逐项判断：A：SQLite 的 .backup 命令与 VACUUM INTO 都会在数据库连接层面生成一致性副本；直接复制文件属于物理复制，若复制期间有写事务，可能得到撕裂/不一致副本，因此需确保无写事务（或使用备份 API/命令）。A 正确。B：pg_dump 是逻辑备份，支持 plain SQL、custom、directory、tar 等格式；pg_restore 用于将非 plain 格式（如 custom）恢复到目标库，plain 格式通常用 psql 恢复。B 正确。C：迁移前比对 schema（表、列类型、约束、索引）是必要实践，默认值、字符集、时区差异确实可能导致数据错误或迁移失败。C 正确。D：正在写入时直接复制 SQLite 主数据库文件不能保证一致性，还可能需要处理 WAL/journal 等，因此“无需任何额外措施”错误。D 错误。正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确。.backup 与 VACUUM INTO 可生成一致副本；直接复制文件需避免并发写事务。",
+            "B: 正确。pg_dump 为逻辑备份，可输出 SQL 文本或自定义格式；pg_restore 可恢复自定义格式。",
+            "C: 正确。迁移前应比对 schema，默认值、字符集、时区差异可能引发数据错误。",
+            "D: 错误。正在写入时直接复制 SQLite 文件不保证一致性，需要额外措施。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "928016870436281252a584cca10cc35bd14f2e8a7338949865d7d3ad322c794b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n04-q1",
+          "derivation": "A：先通过 log_min_duration_statement 等慢查询日志定位耗时 SQL，再用 EXPLAIN (ANALYZE, BUFFERS) 获取实际执行计划、实际行数、估算行数与缓冲区命中情况，据此加索引或改写查询，并对比优化前后耗时，是标准且正确的定位优化流程。B：给所有列建索引会增大写放大、占用空间、增加优化器选择成本，查询并非一定更快，错误。C：EXPLAIN 的估算行数可能因统计信息不准而偏离实际，不能仅凭估算判断性能问题，应结合 ANALYZE 实际执行与 BUFFERS，错误。D：WHERE 条件有列不保证走索引；是否走索引取决于选择率、统计信息、表达式、类型转换、索引可用性等，必须检查执行计划，错误。最终选 A，下标 0。",
+          "optionChecks": [
+            "A: 正确。慢查询日志定位 + EXPLAIN (ANALYZE, BUFFERS) 分析 + 针对性优化并对比耗时。",
+            "B: 错误。索引并非越多越快，会增加写开销和优化成本。",
+            "C: 错误。估算行数可能不准，不能替代实际执行分析。",
+            "D: 错误。WHERE 中有列不保证使用索引，需检查执行计划。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "562de94da6d7581a71a5e747a6f7319870110eaa31c895660429d9010685baf5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n04-q2",
+          "derivation": "SQLite 的 EXPLAIN QUERY PLAN 输出中，SCAN 表示对表进行顺序扫描（全表扫描），SEARCH 表示利用索引进行查找。若某表对应 SCAN 而非 SEARCH，通常说明该查询对该表做了全表扫描，可考虑为该表的过滤列或连接列建立索引。",
+          "optionChecks": [],
+          "finalAnswer": "扫描",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "5b3c94e07fc2e70450ed05797f310d20ea315d82dff32d7f78ea1764d40a7183",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c10-n04-q3",
+          "derivation": "（1）Seq Scan 顺序扫描整表，逐行读取并过滤，适合返回大量行或选择性差的谓词；Index Scan 先通过索引定位满足条件的行，再回表取数据，适合高选择性谓词。该查询过滤 customer_id=42，但 customer_id 取值较分散，若该值命中行数较多（计划显示 rows=1500，loops=1），优化器可能估算走索引回表成本高于顺序扫描；也可能缺少 customer_id 索引、统计信息过期导致估算偏差、或表很小/缓存全表等。\n（2）优化：更新统计信息（ANALYZE orders 或 VACUUM ANALYZE orders）；为 customer_id 建立索引（CREATE INDEX ON orders(customer_id)），若查询只取少量列可考虑覆盖索引；SQL 写法上避免对过滤列使用函数或隐式类型转换，保持谓词可索引，必要时用 EXPLAIN (ANALYZE, BUFFERS) 对比。验证：比较优化前后 EXPLAIN (ANALYZE, BUFFERS) 的执行时间、实际行数、是否由 Seq Scan 变为 Index Scan/Bitmap Index Scan，并测量实际耗时。\n（3）SQLite 中用 EXPLAIN QUERY PLAN <SQL>；若输出出现 SEARCH ... USING INDEX/COVERING INDEX 表示命中索引，若为 SCAN 表示全表扫描。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "Seq Scan 顺序读取整表所有行再过滤；Index Scan 通过索引定位候选行再回表。未走索引可能因为：customer_id 选择性不高、命中行数较多使索引回表成本高；缺少索引；统计信息过期；谓词不可索引（函数/类型转换）；表较小或全表扫描更便宜。",
+              "answer": "Seq Scan 为全表顺序扫描，Index Scan 为索引定位后回表；未走索引可能因选择性差、缺索引、统计信息过期、谓词不可索引或成本估算认为全表扫描更优。"
+            },
+            "p2": {
+              "steps": "1) ANALYZE/VACUUM ANALYZE 更新统计信息；2) 为 customer_id 建索引，必要时覆盖索引；3) 改写 SQL 避免对列使用函数或隐式转换。用 EXPLAIN (ANALYZE, BUFFERS) 对比执行计划与实际耗时、行数、扫描方式。",
+              "answer": "更新统计信息、建立 customer_id 索引、保持谓词可索引；用 EXPLAIN (ANALYZE, BUFFERS) 对比优化前后计划与实际耗时。"
+            },
+            "p3": {
+              "steps": "执行 EXPLAIN QUERY PLAN <查询>；观察输出：SEARCH ... USING INDEX/COVERING INDEX 表示命中索引，SCAN 表示全表扫描。",
+              "answer": "用 EXPLAIN QUERY PLAN 查看，出现 SEARCH ... USING INDEX/COVERING INDEX 即命中索引，SCAN 为全表扫描。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

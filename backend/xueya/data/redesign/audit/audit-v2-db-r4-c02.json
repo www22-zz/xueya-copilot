@@ -1,0 +1,759 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:29+0800",
+  "total": 15,
+  "approved": 11,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "db-c02-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "53c2a4397b815f555ee512189136bfc66681f5cf0283223023b7a7e0b60e20de",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c02-n01-q1",
+          "derivation": "给定 R(A,B,C,D)，F={A→B, B→C, A→D}。先求属性闭包：A+ = A,B,C,D（由 A→B 得 B，由 B→C 得 C，由 A→D 得 D），所以 A 是超键；A 的任一真子集为空集，空集闭包为空，不能决定全部属性，因此 A 是候选键。B+ = B,C，不能决定 A、D，所以 B 不是超键，更不是候选键。{A,B} 含候选键 A，不是最小超键，因此不是候选键。B→A 不成立，因为 B+ 不含 A。故只有 A 是候选键，且不存在其他候选键。",
+          "optionChecks": [
+            "A: 错误。A 是候选键，但 B 不是候选键，因此“A 和 B 都是候选键”不成立。",
+            "B: 正确。A 是候选键；B 不是候选键，因为 B+={B,C}，不能唯一确定 A（也不能确定 D）。",
+            "C: 错误。{A,B} 不是候选键；A→B 说明 B 可由 A 决定，但候选键要求最小超键，{A,B} 含候选键 A，不是最小。",
+            "D: 错误。B→A 不成立，B+ 不含 A，因此 B 不是候选键。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案设为下标0，即选项A“A 和 B 都是候选键，且 R 中不存在其他候选键”；但解析明确论证 B 不是候选键，只有 A 是候选键，因此标准答案与解析自相矛盾。; 独立解题结果 finalAnswer=1，对应选项B“A 是候选键，B 不是候选键，因为 B→C 不能唯一确定 A”，与解析结论一致；标准答案下标0错误。; 选项A本身错误：B+={B,C}，B 不能决定 A、D，B 不是候选键，故“A 和 B 都是候选键”不成立。; 解析末句“因此正确答案为下标 0”与解析正文“B 不是候选键”矛盾，属于答案标注错误，不是教学可接受的干扰项设计。",
+        "result": {
+          "id": "db-c02-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案设为下标0，即选项A“A 和 B 都是候选键，且 R 中不存在其他候选键”；但解析明确论证 B 不是候选键，只有 A 是候选键，因此标准答案与解析自相矛盾。",
+            "独立解题结果 finalAnswer=1，对应选项B“A 是候选键，B 不是候选键，因为 B→C 不能唯一确定 A”，与解析结论一致；标准答案下标0错误。",
+            "选项A本身错误：B+={B,C}，B 不能决定 A、D，B 不是候选键，故“A 和 B 都是候选键”不成立。",
+            "解析末句“因此正确答案为下标 0”与解析正文“B 不是候选键”矛盾，属于答案标注错误，不是教学可接受的干扰项设计。"
+          ],
+          "correctedAnswer": 1
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案设为下标0，即选项A“A 和 B 都是候选键，且 R 中不存在其他候选键”；但解析明确论证 B 不是候选键，只有 A 是候选键，因此标准答案与解析自相矛盾。; 独立解题结果 finalAnswer=1，对应选项B“A 是候选键，B 不是候选键，因为 B→C 不能唯一确定 A”，与解析结论一致；标准答案下标0错误。; 选项A本身错误：B+={B,C}，B 不能决定 A、D，B 不是候选键，故“A 和 B 都是候选键”不成立。; 解析末句“因此正确答案为下标 0”与解析正文“B 不是候选键”矛盾，属于答案标注错误，不是教学可接受的干扰项设计。"
+      ]
+    },
+    {
+      "id": "db-c02-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "9795a561fca061357a758d9b2886b9e955aec84e2eb64a8b6353956f4b901371",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n01-q2",
+          "derivation": "题目描述的是外键（foreign key）的定义：关系 R 的属性 F 的取值必须等于另一关系 S 的某个候选键的取值，或为空（当 F 允许空值时），则 F 为 R 的外键。",
+          "optionChecks": [],
+          "finalAnswer": "外键",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "41184714456187095578192a0c0bcfea62b9363ce6ceaf527ffeeda1f67b7aaf",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n01-q3",
+          "derivation": "由给定函数依赖 Sno→Sname、Sno→Age、Sno→Dept 可知 Sno 能唯一决定元组中所有属性，因此 Sno 是候选键；又题设规定 Sno 为主键，且没有其他属性或属性组能决定全部属性，故候选键为 Sno。完整性约束包括：实体完整性要求主键 Sno 非空且唯一；参照完整性在本题未给出外键，故无外键约束；用户定义完整性要求 Age 在 15~30 之间。插入 Sno 为 NULL 的元组会违反实体完整性，DBMS 拒绝插入。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "函数依赖集为 {Sno→Sname, Sno→Age, Sno→Dept}。Sno 的闭包包含 Sname、Age、Dept，即 Sno+ = {Sno,Sname,Age,Dept}，能决定全部属性；且题设明确 Sno 为主键。因此候选键是 Sno。",
+              "answer": "候选键为 Sno。因为 Sno 能函数决定 Sname、Age、Dept，即能唯一标识 Student 中的每个元组。"
+            },
+            "p2": {
+              "steps": "关系完整性通常包括实体完整性、参照完整性和用户定义完整性。本题中主键为 Sno，故需实体完整性；未给出外键，故无参照完整性约束；题设规定 Age 取值 15~30，属于用户定义完整性。",
+              "answer": "应施加两类完整性约束：(1) 实体完整性：主键 Sno 不能为 NULL，且取值唯一；(2) 用户定义完整性：Age 的取值必须在 15 到 30 之间。本题未给出外键，因此无参照完整性约束。"
+            },
+            "p3": {
+              "steps": "Sno 是主键，主键属性受实体完整性约束，不能取 NULL。插入 Sno 为 NULL 的元组会违反实体完整性。",
+              "answer": "数据库会拒绝该插入操作，因为 Sno 是主键，主键不能为 NULL，插入违反实体完整性约束。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "b218cbccba66a7b3be1b7b333ae6025fcf9b83ee320a9bbb8a2bd9794b636515",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n02-q1",
+          "derivation": "S 通过外键 F 引用 R 的主键 K，并设置 ON DELETE CASCADE。删除 R 中被 S 引用的元组时，级联删除规则要求自动删除 S 中所有 F 值等于被删 K 值的元组，而不是拒绝删除、置 NULL 或置默认值。",
+          "optionChecks": [
+            "A: 错误。ON DELETE CASCADE 不会拒绝删除，而是级联处理。",
+            "B: 正确。级联删除会删除 S 中所有引用该 K 值的元组。",
+            "C: 错误。置 NULL 对应 ON DELETE SET NULL，不是 CASCADE。",
+            "D: 错误。置默认值对应 ON DELETE SET DEFAULT，不是 CASCADE。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "9d4b6e3e304bb1526dbb2d997d9c5140c883638dc106681c8526e38695eba399",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n02-q2",
+          "derivation": "标准 SQL 外键的 ON DELETE 违约处理动作中，CASCADE 表示当被引用表 S 中某元组被删除时，自动删除引用表 R 中所有引用该元组的外键对应元组。因此应填 CASCADE。",
+          "optionChecks": [],
+          "finalAnswer": "CASCADE",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "24c77d9c30bdcf184493c11e40bd535fb31accd39332c9b338fd50510d9d43d1",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n02-q3",
+          "derivation": "逐项判断：A 正确，主键约束要求主键属性非空且唯一；B 错误，NOT NULL 只限制空值，不会自动成为主键；C 正确，按 SQL 标准 CHECK 约束在插入/更新时求值，FALSE 拒绝，UNKNOWN 视为通过；D 错误，外键属性可为 NULL（除非另有 NOT NULL 约束），且 NULL 不要求在被引用表中存在匹配元组。因此正确项为 A、C。",
+          "optionChecks": [
+            "A: 正确，主键要求非空且任意两元组主键值不同",
+            "B: 错误，NOT NULL 不自动成为主键",
+            "C: 正确，CHECK 为 FALSE 拒绝，UNKNOWN 按通过处理",
+            "D: 错误，外键属性允许为 NULL，NULL 不要求存在匹配元组"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "b37995541d18dfd119f642fa3e4b0372a757ec5e28bbccd0d4b1cec4287eb54f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n03-q1",
+          "derivation": "关系 R 与 S 同构，交运算 R∩S 返回同时属于 R 和 S 的元组。题目直接给出 R 与 S 恰有 2 个公共元组，因此 |R∩S|=2。R 有 5 个元组、S 有 3 个元组只用于说明公共元组数不超过 min(5,3)=3，与已知 2 不矛盾。",
+          "optionChecks": [
+            "A: 2，正确，等于公共元组数。",
+            "B: 3，错误，3 是 S 的元组总数，不是交集大小。",
+            "C: 5，错误，5 是 R 的元组总数。",
+            "D: 8，错误，8 是两关系元组数之和，不是交集。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "351ee5797031b33873ec8aa7b01b47faad3f11ef871e83dbb9120b49048b505c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n03-q2",
+          "derivation": "差运算 R−S 返回属于 R 但不属于 S 的元组。已知 R 与 S 无公共元组，即 R∩S=∅，所以 R 中每个元组都不在 S 中，全部保留。R 有 4 个元组，因此结果元组数为 4。属性数均为 3 且同构，满足差运算前提。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "ddc27bb5e4af30cfb042e177e4114720375ebd50a9eee64c05fc6e0df94ec1f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c02-n04-q2",
+          "derivation": "除法 R÷S 的定义：结果关系模式为 R 的属性去掉 S 的属性，即 X。对每个候选 x，要求 S 中所有 y 都满足 (x,y)∈R。S(Y)={y1,y2}。检查 x=a：R 中有 (a,y1),(a,y2)，覆盖 S 的全部 Y 值，故 a 属于结果。检查 x=b：R 中只有 (b,y1)，缺少 (b,y2)，故 b 不属于结果。因此结果为 {(a)}。",
+          "optionChecks": [],
+          "finalAnswer": "{(a)}",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "983276d9dd965279269acdbc7edfd99a0f9f32ca8675d3e5496a0843410c3328",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n04-q3",
+          "derivation": "R(A,B)={(1,x),(1,y),(2,x)}，S(B,C)={(x,10),(y,20)}。自然连接按公共属性 B 等值匹配并去掉重复的 B：R 中 (1,x) 匹配 S 的 (x,10) 得 (1,x,10)；(1,y) 匹配 (y,20) 得 (1,y,20)；(2,x) 匹配 (x,10) 得 (2,x,10)。共 3 个元组，模式 {A,B,C}。θ 连接条件 R.B=S.B 的结果与自然连接相同（公共属性仅 B），共 3 个元组，不超过 6。左外连接保留 R 的全部元组：三个 R 元组均能在 S 中找到匹配，因此结果仍为 3 个元组，且没有 C 为 NULL 的元组。逐项判断：A 正确；B 错误（应为 3 个）；C 正确（3≤6）；D 错误（应为 3 个且无 NULL）。",
+          "optionChecks": [
+            "A: 正确。自然连接模式为 {A,B,C}，共 3 个属性。",
+            "B: 错误。自然连接结果为 {(1,x,10),(1,y,20),(2,x,10)}，共 3 个元组，不是 4 个。",
+            "C: 正确。θ 连接条件 R.B=S.B 的结果为 3 个元组，不超过 6。",
+            "D: 错误。左外连接保留 R 的全部元组，且每个 R 元组均有匹配，结果为 3 个元组，无 C 为 NULL 的元组。"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "759737444266492687ecfa1b267a791d389039ae0fceaf521917f508bfee77a6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n03-q3",
+          "derivation": "(1) 由题意 |R|=6，|S|=4，|R∩S|=2。并集大小 |R∪S|=|R|+|S|-|R∩S|=6+4-2=8。差集 R−S 是 R 中不属于 S 的元组，故 |R−S|=|R|-|R∩S|=6-2=4。交集大小题给为 2。\n(2) T=σ_{B>50}(R)，题给 |T|=4。U=π_{A,C}(T)，投影后属性集为 {A,C}。又题给 T 中所有 (A,C) 组合互不相同，因此投影不产生重复消除，|U|=|T|=4。\n(3) V=σ_{B>50}(π_{A,B,C}(R))。由于 π_{A,B,C}(R) 只是把 R 的全部属性投影出来，关系模式仍为 (A,B,C)，且 R 的元组互不相同，所以 π_{A,B,C}(R)=R，从而 V=σ_{B>50}(R)=T，故 |V|=|T|=4。",
+          "optionChecks": [],
+          "finalAnswer": "(1) |R∪S|=8，|R−S|=4，|R∩S|=2；(2) |T|=4，U 的属性集为 {A,C}，|U|=4；(3) 相等，|V|=|T|=4，因为 π_{A,B,C}(R)=R，故 V=T。",
+          "parts": {
+            "p1": {
+              "steps": "|R|=6，|S|=4，|R∩S|=2。|R∪S|=6+4-2=8；|R−S|=|R|-|R∩S|=6-2=4；|R∩S|=2。",
+              "answer": "|R∪S|=8，|R−S|=4，|R∩S|=2"
+            },
+            "p2": {
+              "steps": "T=σ_{B>50}(R)，已知 |T|=4。U=π_{A,C}(T)，属性集为 {A,C}。T 中 (A,C) 组合互不相同，投影无重复，故 |U|=4。",
+              "answer": "|T|=4；U 的属性集为 {A,C}；|U|=4"
+            },
+            "p3": {
+              "steps": "π_{A,B,C}(R) 投影出 R 的全部属性，且 R 的元组互不相同，因此 π_{A,B,C}(R)=R。于是 V=σ_{B>50}(R)=T，|V|=|T|=4。",
+              "answer": "相等，|V|=|T|=4；因为 π_{A,B,C}(R)=R，所以 V=T。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "6433d617bee78a417fadf80ccb0a31eaf5bf27a6a553c4b59a0e20415a63a5ea",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n04-q1",
+          "derivation": "关系除法的定义：R(X,Y)÷S(Y) 的结果模式为 X，包含所有这样的 X 值 x，使得对 S 中的每一个 Y 值 y，都有 (x,y)∈R。\n本题 R={(a,y1),(a,y2),(b,y1)}，S={y1,y2}。\n对 x=a：R 中有 (a,y1) 和 (a,y2)，覆盖 S 的全部 Y 值，所以 a 属于结果。\n对 x=b：R 中只有 (b,y1)，缺少 (b,y2)，所以 b 不属于结果。\n因此 R÷S 的结果模式为 X，元组集合为 {a}，共 1 个元组。\n逐项检查：\nA：结果模式应为 X 而不是 Y，错误。\nB：结果模式为 X，含 1 个元组 {a}，正确。\nC：b 不满足覆盖 S 中全部 Y 值，错误。\nD：a 同时与 y1、y2 组合出现，结果非空，错误。",
+          "optionChecks": [
+            "A: 错误，除法结果模式为 X，不是 Y。",
+            "B: 正确，结果为 {a}，模式为 X，含 1 个元组。",
+            "C: 错误，b 缺少与 y2 的组合，不应出现在结果中。",
+            "D: 错误，a 同时与 y1、y2 组合出现，结果非空。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "6358af74aa9879cbdd5b643a9cbd676232edb84245b7dbef1ac3e3a61bd70493",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n05-q1",
+          "derivation": "元组关系演算中，{t | ¬R(t)} 的自由元组变量 t 只出现在否定原子公式 ¬R(t) 中，没有正原子公式限定 t 的取值范围。按元组演算的安全性要求，这样的表达式是不安全的：t 可取自整个论域，而数据库论域通常视为有限但查询语义若按所有可能元组理解则可能涉及无限全集，因此结果无意义/不被允许。选项A错误，因为关系代数与（安全）元组演算等价，但该查询不安全，不能等价转换；选项C错误，元组演算可以处理否定原子公式，只是需安全约束；选项D错误，差运算 R 减全集不是该查询的语义，且全集并非 R。故正确为B。",
+          "optionChecks": [
+            "A: 错误。等价性只对安全表达式成立，本查询不安全。",
+            "B: 正确。未加范围限制时需列出全集中不属于 R 的元组，全集无限导致结果无意义。",
+            "C: 错误。元组关系演算允许否定原子公式，问题在于安全性。",
+            "D: 错误。该查询不是 R 减全集，也不等价于空关系。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "e69cce0507ee47770fb83c78d64320d33cdc5ee0e155a6012c6926244329f7ac",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c02-n05-q2",
+          "derivation": "域关系演算的安全条件要求自由域变量出现在正原子公式中，以保证结果有限。安全关系代数、安全元组关系演算与安全域关系演算三者表达能力等价，这一经典结论称为 Codd 定理（Codd 的等价性定理）。",
+          "optionChecks": [],
+          "finalAnswer": "Codd 定理",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c02-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "8422cc933beb48ef6a8700d6d245c5e2d0877fde0f7cb016ae1adee5224f26a8",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c02-n05-q3",
+          "derivation": "该查询要求找出这样的学生 s：s 是 Student 元组，并且对论域中的每个对象 c，若 c 是 Course 元组，则存在 SC 元组 sc，使得 sc 的 Sno 等于 s 的 Sno 且 sc 的 Cno 等于 c 的 Cno。形式化地：{s | Student(s) ∧ ∀c(¬Course(c) ∨ ∃sc(SC(sc) ∧ sc[Sno]=s[Sno] ∧ sc[Cno]=c[Cno]))}。其中 ∀c(¬Course(c) ∨ P(c)) 等价于 ∀c(Course(c) → P(c))，即只对课程元组要求 P(c) 成立；非课程对象被 ¬Course(c) 豁免。若写成 ∀c(Course(c) ∧ P(c))，则要求论域中每个对象 c 都既是课程又满足 P(c)，这通常不可能成立，且语义完全错误。外层 Student(s) 限定结果 s 必须是学生元组，并给出 s[Sno] 供内层关联；内层 ∃sc(...) 表示对当前课程 c，该学生存在一条选课记录，从而表达“该学生选修了课程 c”。缺少外层 Student(s) 会失去学生身份约束，可能把非学生对象纳入结果；缺少内层 ∃sc(...) 则无法表达选课事实，只能得到空集或错误结果。域关系演算中，元组变量 s 对应域变量 sno、sname、sage，c 对应 cno、cname，sc 对应 sc_sno、sc_cno、sc_grade；查询可写为 {sno,sname,sage | Student(sno,sname,sage) ∧ ∀cno(¬Course(cno,cname) ∨ ∃sc_sno,sc_cno,sc_grade(SC(sc_sno,sc_cno,sc_grade) ∧ sc_sno=sno ∧ sc_cno=cno))}（cname 需在 Course 中约束或作为存在变量处理）。安全条件要求公式中出现的自由变量和存在/全称量词约束的变量取值来自论域中的常量或关系属性值；具体地，sno、sname、sage 受 Student 约束，cno、cname 受 Course 约束，sc_sno、sc_cno、sc_grade 受 SC 约束，从而保证结果有限且可计算。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "∀c(¬Course(c) ∨ P(c)) 等价于 ∀c(Course(c) → P(c))，作用是把全称量词限制在课程元组上：对每个课程 c 要求 P(c) 成立，非课程对象自动满足。不能写成 ∀c(Course(c) ∧ P(c))，因为那会要求论域中每个对象都是课程且都满足 P(c)，语义错误且通常为空。",
+            "p2": "外层 Student(s) 限定结果必须是学生元组，并提供 s[Sno] 用于关联；内层 ∃sc(SC(sc) ∧ sc[Sno]=s[Sno] ∧ sc[Cno]=c[Cno]) 表示该学生存在选修课程 c 的记录。缺少外层会失去学生身份约束；缺少内层则无法表达选课事实，查询结果错误。",
+            "p3": "域关系演算中元组变量 s 对应域变量 sno、sname、sage，c 对应 cno、cname，sc 对应 sc_sno、sc_cno、sc_grade；用这些域变量替换元组分量并保持等式约束。安全条件体现为所有自由域变量和量词约束的域变量都必须取值于论域中的常量或关系属性值，如 sno/sname/sage 受 Student 约束，cno/cname 受 Course 约束，sc_* 受 SC 约束，从而保证结果有限。"
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

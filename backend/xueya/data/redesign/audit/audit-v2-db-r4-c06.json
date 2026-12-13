@@ -1,0 +1,786 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:56:24+0800",
+  "total": 15,
+  "approved": 11,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "db-c06-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "bb4068c3862af202c8a7a914c3fcda5c745f58b57cc90f2c02eea141e427797d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n01-q1",
+          "derivation": "逻辑计划只描述“做什么”，用关系代数等价变换（谓词下推、投影消除等）优化；具体“怎么做”（索引扫描/全表扫描、哈希连接/嵌套循环等算法与访问路径）在物理计划阶段依据统计信息和代价模型选定。因此B正确。A错误：访问路径属于物理计划/执行阶段决策，不是逻辑计划生成阶段已固定。C错误：现代执行器可采用流水线（pipeline）逐元组传递，不要求每个算子先全部物化临时表。D错误：物理计划生成需要代价估算，且执行器按所选物理计划执行，并非逻辑计划确定后无需代价估算。",
+          "optionChecks": [
+            "A: 错误。逻辑计划阶段不选定索引扫描或全表扫描，访问路径属于物理计划阶段。",
+            "B: 正确。逻辑优化做等价变换，物理计划阶段为算子选算法与访问路径。",
+            "C: 错误。选择与投影可通过流水线执行，不必全部物化临时表。",
+            "D: 错误。物理计划生成依赖统计信息与代价估算，不能跳过。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "81f9c9272c8ad5c250cc6c057b1ed6257e62d28dbebcdb61d3827875d87e7c99",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c06-n01-q2",
+          "derivation": "题干已区分前端分析、逻辑计划生成、物理计划生成；所问执行机制是算子逐元组向下游传递、中间结果无需落盘，这正是流水线执行（pipeline execution），也称流水线方式/流水线执行机制。",
+          "optionChecks": [],
+          "finalAnswer": "流水线执行",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c06-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "f76acb7c5127b51867ebd23ed960dd8e96d4bade1e5210516daed198a7472da1",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n01-q3",
+          "derivation": "逐项分析查询处理流程中的各阶段性质。A：逻辑计划生成把语法树/查询树转换为关系代数表达式树，逻辑计划只表达“做什么”，不绑定存储结构、索引和具体算法，正确。B：谓词下推、投影消除、连接重排都是逻辑优化中的等价变换，保持查询结果不变，正确。C：物理计划生成负责为逻辑算子选择具体实现算法，如扫描选择全表扫描或索引扫描，正确。D：逻辑计划确定后，物理计划仍需选择执行算法与执行方式（如流水/阻塞、是否物化），执行方式并未完全确定，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。逻辑计划用关系代数表达语义，与存储结构和索引无关。",
+            "B: 正确。谓词下推、投影消除、连接重排均为保持结果等价的逻辑优化规则。",
+            "C: 正确。物理计划阶段为逻辑算子选择具体算法，包括扫描方式选择。",
+            "D: 错误。逻辑计划确定后仍需物理计划决定执行算法及流水/阻塞等方式。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "332cc229217532b34f7b09249d3418a08ebe083aedab81e3e21a8ea12eb63ce0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n02-q1",
+          "type": "single",
+          "prompt": "设关系 R 有 10000 页，关系 S 有 50 页，可用内存缓冲区 M = 102 页，现要计算 R 与 S 的等值连接（连接键为等值条件）。若采用块嵌套循环连接（外表按 M−2 页分块，每块读入后扫描一次内表），则该算法的 I/O 代价（以页为单位，按 B(R)×B(S)÷(M−2) 计）最接近下列哪个值？",
+          "options": [
+            "约 500000 页",
+            "约 50000 页",
+            "约 5000 页",
+            "约 500 页"
+          ],
+          "derivation": "按题目给定公式：I/O 代价 = B(R)×B(S)/(M−2)。其中 B(R)=10000，B(S)=50，M−2=100。计算得 10000×50/100 = 500000/100 = 5000 页。因此最接近 5000 页，对应选项 C（下标 2）。",
+          "optionChecks": [
+            "A: 约 500000 页，等于未除以 M−2 的 B(R)×B(S)，不符合给定公式。",
+            "B: 约 50000 页，数量级不符。",
+            "C: 约 5000 页，与 10000×50/100=5000 一致，正确。",
+            "D: 约 500 页，数量级不符。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "b8f15c8bfff2dcf5a5d9df605bed5bfb081dd8fe4693f27158fe2086a9110bcf",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n03-q1",
+          "derivation": "按列独立假设，等值谓词 A=100 的选择率约为 1/NDV(A)=1/200，B=200 的选择率约为 1/NDV(B)=1/500。联合选择率=1/200×1/500=1/100000。表 R 有 100000 行，因此输出行数估计=100000×(1/100000)=1 行。",
+          "optionChecks": [
+            "A: 约 1 行，与计算 100000/(200×500)=1 一致，成立。",
+            "B: 约 10 行，相当于选择率 1/10000，不符合独立假设公式，不成立。",
+            "C: 约 100 行，相当于选择率 1/1000，不成立。",
+            "D: 约 1000 行，相当于选择率 1/100，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "6dfd80ecfc5631b48afae397185569650b0843689a567bc46e9c2e4d8a96ba65",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n03-q2",
+          "derivation": "等值谓词 C=7 的选择率按公式估计为 1/NDV(C)=1/250。表共 10000 行，因此 σ_{C=7} 的输出行数估计=10000×(1/250)=40 行。",
+          "optionChecks": [],
+          "finalAnswer": "40",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "8653b8759e454b0c97eb98dfb04081b9f643abab90d7c68de9d1d129b7297e71",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c06-n02-q2",
+          "derivation": "块嵌套循环连接将外表按内存可容纳的块大小（M−2 页）分块读入，每读入一块外表块后完整扫描一次内表。这样内表被重复扫描的次数由外表总页数降为外表分块数，即约 ceil(B(R)/(M−2)) 次，而不是简单嵌套循环中对外表每一行都扫描一次内表。因此其降低代价的核心机制是：将外表分块读入内存，使内表只需按外表块数重复扫描，从而减少内表扫描次数。",
+          "optionChecks": [],
+          "finalAnswer": "将外表分块读入内存，减少内表扫描次数",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c06-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "d19f61b5fc732045dce5250089996eb4b7c60d4a9ef724bc129c4b98198b3806",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n02-q3",
+          "derivation": "已知 B(R)=10000，B(S)=200，M=52，故 M−2=50。块嵌套循环连接代价公式为 B(outer)+ceil(B(outer)/(M−2))×B(inner)。若 R 作外表：10000+ceil(10000/50)×200=10000+200×200=50000 页。若 S 作外表：200+ceil(200/50)×10000=200+4×10000=40200 页。因此选择 S 作外表代价更低，为 40200 页。哈希连接单趟完成条件通常要求较小关系（构建关系）的页数不超过可用内存页数，即 B(S)≤M。这里 B(S)=200，M=52，200>52，因此不满足单趟完成条件。若满足单趟条件，代价形式为 B(R)+B(S)（读入两个关系各一次，构建哈希表并探测）。对于非等值范围连接 R.a<S.b，哈希连接通常不适用，因为哈希只支持等值匹配；块嵌套循环连接可处理任意连接条件，因此应选择块嵌套循环连接（或排序归并连接等支持范围条件的算法），理由是其能直接处理非等值范围谓词。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "（1）选择 S 作外表，代价为 40200 页。",
+            "（2）不满足单趟完成条件，因为 B(S)=200>M=52；若满足，单趟哈希连接代价为 B(R)+B(S)。",
+            "（3）应选择块嵌套循环连接（或排序归并连接等支持非等值条件的算法），因为哈希连接通常只适用于等值连接，不能直接处理 R.a<S.b 这类范围连接。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "M−2=50。R 作外表：B(R)+ceil(B(R)/50)×B(S)=10000+ceil(10000/50)×200=10000+200×200=50000。S 作外表：B(S)+ceil(B(S)/50)×B(R)=200+ceil(200/50)×10000=200+4×10000=40200。比较得 S 作外表代价更低。",
+              "answer": "选择 S 作外表，最低代价为 40200 页。"
+            },
+            "p2": {
+              "steps": "单趟哈希连接要求构建关系（较小关系）能全部放入内存，即 B(S)≤M。此处 B(S)=200，M=52，200>52，故不满足单趟条件。若满足单趟条件，读入 R 和 S 各一次，代价为 B(R)+B(S)。",
+              "answer": "不满足单趟完成条件（200>52）；满足时单趟哈希连接代价为 B(R)+B(S)。"
+            },
+            "p3": {
+              "steps": "R.a<S.b 是非等值范围连接，哈希连接依赖等值匹配，通常不能直接使用。块嵌套循环连接对连接条件没有等值限制，可逐块比较满足范围谓词的元组，因此应选择块嵌套循环连接；排序归并连接也可用于范围连接。",
+              "answer": "应选择块嵌套循环连接（或排序归并连接），因为哈希连接通常只适用于等值连接，不能直接处理非等值范围连接。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "2a0b86bb9921bfb0a15e8e07ee6d2888ca920b1e12ddabbf82fe025e8c42f463",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n03-q3",
+          "derivation": "逐项判断：A 等深直方图按分位数划分，使每桶元组数近似相等；等宽直方图按取值区间等宽划分，故 A 正确。B 若上游选择操作行数估计被高估为实际值的 10 倍，下游扫描代价通常与输入行数近似线性相关，因此代价估计也约放大 10 倍；这是误差传播的典型结论，B 正确。C 表 R 有 100000 页，单页 I/O 成本为 1，全表扫描需读取全部页，代价为 100000×1=100000，C 正确。D 排序输入 B=1024 页，代价按 B×log₂(B)×CPU 成本，CPU 成本取 1，则 1024×log₂(1024)×1=1024×10=10240，不是 102400，D 错误。因此正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确。等深直方图各桶元组数大致相等；等宽直方图各桶取值区间宽度相等。",
+            "B: 正确。下游扫描代价对输入行数近似线性，行数高估 10 倍会使代价估计约放大 10 倍。",
+            "C: 正确。全表扫描 100000 页，单页 I/O 成本 1，总代价 100000。",
+            "D: 错误。1024×log₂(1024)×1=1024×10=10240，而非 102400。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "95e6d7cc7cdccfd12402a4567c36b6d705b8e0cd31aa455e9d0f1cbf66dac341",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n04-q1",
+          "derivation": "左深树中，每个内部连接节点至少有一个右孩子是基关系，整体连接顺序由基关系的排列决定。n=3 时，把 R、S、T 的不同排列都视为不同计划，计划数为 3! = 6。对应左深树形如 ((R⋈S)⋈T)、((R⋈T)⋈S)、((S⋈R)⋈T)、((S⋈T)⋈R)、((T⋈R)⋈S)、((T⋈S)⋈R)。因此答案为 6，对应选项下标 0。",
+          "optionChecks": [
+            "A: 正确。3! = 6 个左深树计划。",
+            "B: 错误。12 不是 3 个关系的排列数。",
+            "C: 错误。24 不是 3 个关系的排列数。",
+            "D: 错误。48 不是 3 个关系的排列数。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "6d2cfd1dc7ba2c962905b60e4ef6c92de5ac63506349425beeb891eab77923fa",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目为填空，未限定教材术语；上述表述均指同一启发式规则，通常标准答案为“选择下推”或“谓词下推”。",
+        "result": {
+          "id": "db-c06-n04-q2",
+          "derivation": "题目描述的是把只涉及连接左侧关系 R 的过滤条件 σ_c 从 σ_c(R ⋈ S) 下推到 R 一侧，改写为 σ_c(R) ⋈ S。该等价变换属于查询优化中的“选择（过滤）下推”或“谓词下推”规则；由于条件只涉及 R 的属性，也称“选择运算下推/选择提前”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "选择下推",
+            "谓词下推",
+            "选择运算下推",
+            "过滤条件下推"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目为填空，未限定教材术语；上述表述均指同一启发式规则，通常标准答案为“选择下推”或“谓词下推”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目为填空，未限定教材术语；上述表述均指同一启发式规则，通常标准答案为“选择下推”或“谓词下推”。"
+      ]
+    },
+    {
+      "id": "db-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "288086964e51bdb7f2a77abb9e073d3558847172c6cde4137ea037ccd0a04181",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n04-q3",
+          "derivation": "（1）左深树计划总数按关系排列数计算：n=4 时为 4! = 4×3×2×1 = 24。全部二叉树形（含 bushy 树）按公式 (2(n-1))!/(n-1)! 计算：n=4 时为 (2×3)!/3! = 6!/3! = 720/6 = 120。\n（2）动态规划自底向上枚举关系子集，复杂度 O(3^n)。n=4 时 3^4 = 81，表示子集枚举规模为常数级 81 量级；更直观地，非空子集数为 2^4-1=15，而 O(3^n) 是考虑子集划分/连接组合的渐近上界。top-k 剪枝对每个关系子集只保留代价最小的前 k 个计划，避免保留全部候选计划，从而降低空间和时间开销，使较大 n 时仍可实用；但可能剪掉最终最优计划，因此是启发式近似。\n（3）启发式规则（如谓词下推）基于等价变换，通常能减少中间结果、降低代价，但规则应用顺序和是否应用会影响计划空间；它只保证变换等价，不保证在全部可行计划中代价最小。现代优化器通常先用启发式规则做逻辑重写和搜索空间裁剪，再用基于代价的优化（动态规划/自底向上枚举、top-k 剪枝等）在候选物理计划中选择代价最小者，即“启发式+代价模型”结合。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "左深树计划总数 = n!；n=4 时 4! = 4×3×2×1 = 24。全部二叉树形数 = (2(n-1))!/(n-1)!；n=4 时 = 6!/3! = 720/6 = 120。",
+              "answer": "左深树计划总数为 24；全部二叉树形总数为 120。"
+            },
+            "p2": {
+              "steps": "O(3^n) 在 n=4 时为 3^4=81，即子集枚举规模为 81 量级（非空子集数为 15，3^n 为组合枚举的渐近量级）。top-k 剪枝对每个子集只保留代价最小的前 k 个计划，减少候选计划数量与动态规划状态，降低时间和空间复杂度；代价是可能丢失全局最优计划。",
+              "answer": "n=4 时 O(3^n) 估算为 3^4=81 量级；top-k 剪枝为每个子集仅保留前 k 个最优计划以控制搜索空间，属于可能牺牲最优性的启发式剪枝。"
+            },
+            "p3": {
+              "steps": "启发式规则只做等价逻辑变换（如谓词下推），可减少中间结果，但规则选择、应用顺序及物理实现仍影响总代价，且规则本身不比较所有候选计划的代价，故不能保证全局最优。现代优化器一般先做启发式逻辑重写与搜索空间裁剪，再基于代价模型和统计信息，用动态规划等搜索候选计划并选代价最小者。",
+              "answer": "启发式规则保证等价性和通常有益，但不保证全局代价最优；现代优化器采用“启发式重写/剪枝 + 基于代价的搜索与选择”相结合。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "9b6e43beac6e41335b1a063914e30db97e9a3de6d8d53a2a908733e5fc08af19",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n05-q1",
+          "derivation": "EXPLAIN ANALYZE 显示最外层 Nested Loop 的外层子节点为 Seq Scan orders（100 万行），内层子节点为 Index Scan 且 loops=100 万，说明执行器对外层每一行都执行一次内层索引扫描，即 Nested Loop 以 100 万行的大表作为外层驱动表，内层每次只返回 1 行。Nested Loop 的代价近似为 外层行数 × 内层单次代价；当外层很大而内层每次只返回少量行时，通常应交换连接顺序，让小结果集作为外层，从而减少内层探测次数。该计划最可能反映连接顺序不当。逐项检查：A 正确，直接对应 loops=100 万且外层为百万行 Seq Scan 的现象；B 不成立，统计信息过时可能影响行数估计，但题中内层 Index Scan 每次仅返回 1 行且 loops 与外层行数一致，核心问题是连接顺序而非索引可用性误判；C 不成立，外层 Seq Scan 是 Nested Loop 的外层输入，缺少 WHERE 条件不是该计划结构所反映的主要问题，且内层仍使用索引；D 不成立，投影消除与 Nested Loop 外层/内层选择及 loops 数量无直接关系。",
+          "optionChecks": [
+            "A: 正确。外层为 100 万行 Seq Scan，内层 Index Scan 被重复执行 100 万次，符合连接顺序不当、应让小结果集作外层的判断。",
+            "B: 不成立。统计信息过时不是由 loops=100 万直接反映的主要问题，且内层索引扫描确实可用。",
+            "C: 不成立。缺少 WHERE 条件不是该 Nested Loop 计划所反映的核心问题。",
+            "D: 不成立。SELECT 列表投影与连接顺序和 loops 数量无直接关系。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "8979106801253d75bd4a120330a58520a4fcd00f8aaca043cc0b4572578c5ae1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c06-n05-q2",
+          "derivation": "PostgreSQL 的 EXPLAIN 代价模型使用抽象代价单位，以顺序读取一个数据页的代价为基准（通常 seq_page_cost=1.0），不是毫秒。因此 cost=15.00..450.00 的单位是抽象代价单位/页读取基准代价。",
+          "optionChecks": [],
+          "finalAnswer": "抽象代价单位（以页读取为基准，非毫秒）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c06-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "e6003f5f14bcddb2e498f84496accff4f988cecee82b2e2d105a58a30ca8d288",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n05-q3",
+          "derivation": "计划为 Nested Loop，外层是 orders 全表 Seq Scan（2000000 行），内层是 customers_pkey 上的 Index Scan，loops=2000000，即对 orders 的每一行都执行一次内层索引查找。由于 customers 只有 500 行且 region 无索引，正确策略应先用 region 过滤 customers（实际 60 行，估计 300 行），再以这 60 行作为外层，对 orders.customer_id 上的 B-tree 索引做内层查找，最多约 60 次索引扫描，而不是 2000000 次。当前计划把过滤条件 c.region='East' 下推到内层，但内层仍按主键逐行查找，导致 200 万次 loops；同时统计信息严重过时，估计 region='East' 为 300 行而实际 60 行，使优化器对连接选择率和代价估计失真。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 两处最显著问题：① Nested Loop 内层对 customers 执行 Index Scan using customers_pkey，loops=2000000，即对 orders 的 200 万行每行都做一次主键索引查找，造成 200 万次内层循环；证据为内层节点 actual rows=1、loops=2000000，Nested Loop actual rows=1180000、actual time≈9850ms。② 外层对 orders 做 Seq Scan 且未先过滤，actual rows=2000000、cost 0.00..38000.00，随后才在 Nested Loop 中与 customers 连接；同时 customers.region 无索引且统计信息过时（估计 300 行、实际 60 行），导致连接顺序和选择率估计错误。\n(2) customers 应作外层：先对 customers 按 region='East' 过滤，实际仅 60 行（估计 300 行），再以这 60 行逐行到 orders.customer_id 的 B-tree 索引中查找匹配行。若 customers 作内层，则外层 orders 的每一行都会触发一次内层查找，loops=2000000，内层 Index Scan 的启动/查找代价被放大 200 万倍；而作外层时 loops 仅为 60（或估计 300），代价放大约 3.3 万倍地降低。\n(3) 优化建议：① 在 customers(region) 上建索引（或对 region 建部分索引/表达式索引），使过滤 customers 可走 Index Scan/Bitmap Index Scan，快速得到约 60 行外层结果；② 更新 customers 表统计信息（ANALYZE customers），使 region='East' 选择率从错误的 300/500 修正为 60/500，促使优化器选择 customers 作外层；③ 在 orders(customer_id) 上已有 B-tree 索引，应让连接方向改为 customers 外层、orders 内层 Index Scan using orders_customer_id_idx，loops 从 2000000 降为约 60；④ 可考虑改写查询或使用 CTE/子查询先物化 region='East' 的 customers 小结果集，再与 orders 做 Nested Loop，确保小表驱动大表。",
+          "parts": {
+            "p1": {
+              "steps": "观察计划：Nested Loop 的 actual rows=1180000、actual time=9850ms；其左子节点 Seq Scan on orders actual rows=2000000、cost=0.00..38000.00；右子节点 Index Scan using customers_pkey actual rows=1、loops=2000000。内层 loops 等于外层行数，说明对 orders 每行执行一次 customers 主键查找。另 customers.region 无索引且统计估计 300 行、实际 60 行，说明过滤选择率估计严重过时。",
+              "answer": "问题一：内层 customers_pkey Index Scan 的 loops=2000000，即 200 万次主键查找；问题二：orders 全表 Seq Scan 作为外层且未先过滤，actual rows=2000000，同时 customers.region 无索引、统计信息过时（估计 300 行、实际 60 行），导致连接顺序与选择率错误。"
+            },
+            "p2": {
+              "steps": "Nested Loop 总代价近似为外层扫描代价 + 外层行数 × 内层单次代价。当前外层 orders 有 2000000 行，内层每次 Index Scan 虽单次代价很小（cost 0.00..0.05），但 loops=2000000 使其被放大 200 万倍。若 customers 作外层，先过滤 region='East' 得实际 60 行（估计 300 行），则内层 loops 仅为 60（或 300），对 orders.customer_id 索引查找的次数从 200 万降到约 60，代价放大机制被消除。",
+              "answer": "customers 应先按 region 过滤成小结果集（实际 60 行）作外层，再对 orders.customer_id 索引做内层查找；当前 orders 作外层有 2000000 行，使内层 customers_pkey Index Scan 的 loops=2000000，单次查找代价被放大 200 万倍，故应交换连接顺序。"
+            },
+            "p3": {
+              "steps": "建议一：CREATE INDEX ON customers(region)，使 customers 过滤走索引，快速得到约 60 行外层结果；建议二：ANALYZE customers 更新统计信息，修正 region='East' 估计行数，使优化器倾向小表作外层；建议三：利用已有 orders(customer_id) 索引，将连接改为 customers 外层、orders 内层 Index Scan，loops 从 2000000 降为约 60；建议四：用子查询/CTE 先物化 region='East' 的 customers 再连接，强制小表驱动。",
+              "answer": "至少两条：① 在 customers(region) 建索引，使 customers 过滤节点由 Seq Scan 变为 Index Scan/Bitmap Index Scan；② 执行 ANALYZE customers 更新统计信息，修正 region 选择率，使优化器选择 customers 作外层；③ 连接方向改为 customers 外层、orders 内层走 orders(customer_id) 索引，loops 由 2000000 降至约 60。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

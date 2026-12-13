@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T10:11:15.346Z",
-  "baseUrl": "http://127.0.0.1:54469",
+  "generatedAt": "2026-12-13T10:12:45.913Z",
+  "baseUrl": "http://127.0.0.1:53963",
   "database": ".tmp/r2-accept/db/workspace.sqlite",
-  "durationSeconds": 0.59,
+  "durationSeconds": 0.61,
   "steps": [
     {
       "name": "catalog-status",
@@ -10,13 +10,13 @@
       "detail": {
         "status": 200,
         "counts": {
-          "course_catalog": 7,
-          "knowledge_nodes": 429,
-          "questions": 1781,
-          "question_versions": 3787,
+          "course_catalog": 8,
+          "knowledge_nodes": 489,
+          "questions": 1931,
+          "question_versions": 4087,
           "papers": 21,
           "attempts": 331,
-          "content_sources": 27
+          "content_sources": 32
         }
       }
     },
@@ -270,7 +270,7 @@
       "ok": true,
       "detail": {
         "score": 98,
-        "submittedAt": "2026-12-13T10:11:15.024Z"
+        "submittedAt": "2026-12-13T10:12:45.584Z"
       }
     },
     {

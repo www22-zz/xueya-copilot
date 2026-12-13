@@ -1,0 +1,312 @@
+{
+  "generatedAt": "2026-12-13",
+  "courseJson": "backend\\xueya\\data\\redesign\\courses\\database.json",
+  "course": {
+    "id": "course-database",
+    "name": "数据库",
+    "category": "计算机核心课程",
+    "description": "面向计算机专业本科与工程实践的数据库系统课程：数据库系统概论、关系模型与关系代数、SQL、数据库设计与规范化、存储与索引、查询处理与优化、事务与并发控制、恢复技术、数据库体系结构与新形态、数据库工程实践。共 10 章 50 个知识节点，每个节点含 L1 直观定义与 L2 原理推导，练习覆盖单选、多选、填空、简答计算四类题型；数据库不在 408 考纲内，属通用扩展课程。",
+    "kind": "platform_course",
+    "visibility": "public",
+    "status": "published",
+    "sourceRef": "{\"outline\": \"05-database.json\", \"outlineVersion\": \"2026.12-r4.1\", \"license\": \"original\", \"generator\": \"r4-db-content-agent\"}",
+    "exam408": {
+      "covered": false,
+      "note": "数据库不在 408 考纲内，属扩展课程；不占用 408 题量目标。"
+    }
+  },
+  "outline": {
+    "file": "docs/redesign/第二轮整改/课程大纲/courses/05-database.json",
+    "id": "course-database",
+    "version": "2026.12-r4.1",
+    "generatedAt": "2026-12-13",
+    "chapters": 10,
+    "nodes": 50
+  },
+  "chapters": 10,
+  "leafNodes": 50,
+  "questionsTotal": 150,
+  "byType": {
+    "single": 50,
+    "fill": 50,
+    "short": 25,
+    "multiple": 25
+  },
+  "reviewStatus": {
+    "approved_v2": 150
+  },
+  "leafMinQuestions": 3,
+  "leafMaxQuestions": 3,
+  "leavesUnder3": {},
+  "leavesWithTypeMix": 50,
+  "typeMixPerLeaf": {
+    "db-c01-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c01-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c01-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c01-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c02-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c02-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c05-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c05-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c06-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c06-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c08-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c10-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c10-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c10-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c10-n04": [
+      "fill",
+      "short",
+      "single"
+    ]
+  },
+  "quarantinedCount": 0,
+  "auditSummary": {
+    "approvedQuestions": 150,
+    "plannedQuestions": 150,
+    "rejectedNotPublished": 0,
+    "missingReport": [],
+    "leafNodes": 50,
+    "coverageGapsUnder3": {},
+    "byType": {
+      "single": 50,
+      "fill": 50,
+      "short": 25,
+      "multiple": 25
+    },
+    "verifier": "deepseek-v4.1-flash (qa-v2.0 independent+semantic)",
+    "auditReport": "backend/xueya/data/redesign/audit/audit-v2-db-r4-final.json",
+    "structuralFailures": []
+  }
+}

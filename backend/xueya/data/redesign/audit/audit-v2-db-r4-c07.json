@@ -1,0 +1,960 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:57:29+0800",
+  "total": 18,
+  "approved": 14,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "db-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "aba00a48ed0601c25914f1d664b4f1d2d40ed3c5b1e15eb7f2541afe04191f46",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n01-q1",
+          "derivation": "T1 修改 A 的余额后未提交，T2 读到该未提交值，随后 T1 回滚，因此 T2 读到的是最终不存在的值，这是典型的脏读（dirty read）。ACID 中隔离性用于控制并发事务之间的可见性，通常由并发控制机制（如两阶段锁、MVCC 等）保证；外键、主键、完整性约束属于完整性约束，不负责隔离级别。逐项看：A 正确指出脏读及隔离性的保证机制；B 错，不可重复读是同一事务两次读同一数据得到不同值，且共享锁不能“彻底避免”该现象；C 错，幻读是同一查询条件返回行集变化，主键不能消除幻读；D 错，T1 回滚后其修改不会持久可见，现象本身是隔离性问题而非原子性未保证。",
+          "optionChecks": [
+            "A: 正确。T2 读到 T1 未提交值，属于脏读；隔离性由锁或 MVCC 等并发控制机制保证，而非外键或完整性约束。",
+            "B: 错误。该现象不是不可重复读；在 T1 上加共享锁也不能彻底避免不可重复读，且共享锁与写锁的兼容性需具体分析。",
+            "C: 错误。该现象不是幻读；建立主键不能消除幻读。",
+            "D: 错误。T1 回滚后其修改不会对 T2 持久可见；该现象说明隔离性不足，而不是原子性未被保证。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "7bfc439d637aeef4d13d6d25fd68862c4d59d0da8727638ce973d8fc8c2e6130",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n01-q2",
+          "derivation": "SQL 标准四个隔离级别按限制从弱到强为：READ UNCOMMITTED、READ COMMITTED、REPEATABLE READ、SERIALIZABLE。READ UNCOMMITTED 允许脏读；READ COMMITTED 不允许脏读，但允许不可重复读和幻读；REPEATABLE READ 不允许脏读和不可重复读，但标准中仍允许幻读；SERIALIZABLE 三者都不允许。因此“既允许不可重复读又允许幻读、但不允许脏读”的级别是 READ COMMITTED（读已提交）。",
+          "optionChecks": [],
+          "finalAnswer": "READ COMMITTED",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "fb7a883fb728f00904fa0337d9c49a3e8068d6a747df2262bada67ec918cc7d6",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n01-q3",
+          "derivation": "逐项分析：A，原子性通过日志的撤销恢复保证，持久性通过日志重做与检查点等恢复机制保证，正确。B，隔离性由锁、时间戳、MVCC 等并发控制机制保证；外键是完整性约束，不能自动提供事务隔离，正确。C，ACID 的一致性指事务把数据库从一个一致状态带到另一个一致状态，需要完整性约束、触发器、应用逻辑等共同维护，并非仅靠 DBMS 单独保证，正确。D，SQL 标准中 REPEATABLE READ 禁止脏读和不可重复读，但允许幻读；说三种异常都被允许错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。原子性依赖日志撤销，持久性依赖日志重做/检查点等恢复机制。",
+            "B: 正确。隔离性由两阶段锁或 MVCC 等并发控制保证，外键约束不自动提供隔离性。",
+            "C: 正确。一致性需完整性约束、触发器与应用逻辑共同维护，不是 DBMS 单独保证。",
+            "D: 错误。标准 REPEATABLE READ 至少禁止脏读和不可重复读，并非三种异常都允许。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "81151f76fb7b5d519142d514a546a92a01e643dc593d5d3ec3d7f236c0e9eda4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c07-n02-q1",
+          "derivation": "调度 S = R1(x), R2(x), W1(x), W2(x)。冲突操作是不同事务对同一数据项的至少一个写操作。R1(x) 与 W2(x) 冲突且 R1 在前，得边 T1→T2；R2(x) 与 W1(x) 冲突且 R2 在前，得边 T2→T1。优先图含 T1→T2 与 T2→T1，形成环 T1→T2→T1，故不冲突可串行化。选项 C 正确。",
+          "optionChecks": [
+            "A: 错误。优先图有环，不能等价于串行序 T1→T2。",
+            "B: 错误。优先图有环，不能等价于串行序 T2→T1。",
+            "C: 正确。R1(x) 与 W2(x) 产生 T1→T2，R2(x) 与 W1(x) 产生 T2→T1，优先图存在环。",
+            "D: 错误。优先图实际存在 T2→T1 的边，且不冲突可串行化的原因是存在环，不是缺少该边。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析错误：调度 S=R1(x),R2(x),W1(x),W2(x) 中，R1(x) 与 W2(x) 冲突得边 T1→T2，R2(x) 与 W1(x) 冲突得边 T2→T1，优先图存在环 T1→T2→T1，故 S 不冲突可串行化。; 解析声称 W1(x) 与 R2(x) 构成冲突对得 T1→T2，但 R2(x) 在 W1(x) 之前，边方向应为 T2→T1；解析还遗漏了 R2(x) 与 W1(x) 这对冲突，导致错误结论。; 选项 0 错误，正确选项应为 2（C）。; independent 的推导与选项检查正确，但与标准答案及解析矛盾，需按 independent 修正答案与解析。",
+        "result": {
+          "id": "db-c07-n02-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析错误：调度 S=R1(x),R2(x),W1(x),W2(x) 中，R1(x) 与 W2(x) 冲突得边 T1→T2，R2(x) 与 W1(x) 冲突得边 T2→T1，优先图存在环 T1→T2→T1，故 S 不冲突可串行化。",
+            "解析声称 W1(x) 与 R2(x) 构成冲突对得 T1→T2，但 R2(x) 在 W1(x) 之前，边方向应为 T2→T1；解析还遗漏了 R2(x) 与 W1(x) 这对冲突，导致错误结论。",
+            "选项 0 错误，正确选项应为 2（C）。",
+            "independent 的推导与选项检查正确，但与标准答案及解析矛盾，需按 independent 修正答案与解析。"
+          ],
+          "correctedAnswer": 2
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析错误：调度 S=R1(x),R2(x),W1(x),W2(x) 中，R1(x) 与 W2(x) 冲突得边 T1→T2，R2(x) 与 W1(x) 冲突得边 T2→T1，优先图存在环 T1→T2→T1，故 S 不冲突可串行化。; 解析声称 W1(x) 与 R2(x) 构成冲突对得 T1→T2，但 R2(x) 在 W1(x) 之前，边方向应为 T2→T1；解析还遗漏了 R2(x) 与 W1(x) 这对冲突，导致错误结论。; 选项 0 错误，正确选项应为 2（C）。; independent 的推导与选项检查正确，但与标准答案及解析矛盾，需按 independent 修正答案与解析。"
+      ]
+    },
+    {
+      "id": "db-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "fa96fe93e4e12d409ec70aec3ef94ff10cedd8f71f25190f242a64367d614af0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n03-q1",
+          "derivation": "意向锁用于在表级快速判断行级锁冲突。表级相容性矩阵中：IS 与 IS、IX、S、SIX 均相容（IS 与 X 不相容）；IX 与 IS、IX 相容（IX 与 S、X 不相容）。T1 因对某行加 X 锁而持有表级 IX 锁，T2 请求表级 IS 锁，IX 与 IS 相容，故表级 IS 申请可立即获准。但表级意向锁相容不代表行级锁相容：若 T2 随后要读 T1 已加 X 锁的同一行，行级 X 与 S 冲突，T2 仍需等待 T1 释放该行锁。逐项：A 错，IX 与 IS 相容；B 正确，表级相容且行级仍需等待；C 错，行级 X 与表级 IS 本身不直接冲突，且表述因果错误；D 错，T1 持有的是表级 IX 而非表级排他锁。",
+          "optionChecks": [
+            "A: 错误。表级 IX 与 IS 相容，不应拒绝。",
+            "B: 正确。表级 IX 与 IS 相容，允许加 IS；但若访问同一行，行级 X 与 S 冲突，仍需等待 T1 释放行锁。",
+            "C: 错误。行级 X 锁与表级 IS 锁并非直接不相容；表级 IS 只是意向，真正冲突发生在行级。",
+            "D: 错误。T1 持有表级 IX 锁，不是表级排他锁，T2 可加 IS。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "c3918380794014ef39a2932c5ac5f58271f750c8c47cdc67df76ded2aa825cf7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n03-q2",
+          "derivation": "意向锁相容性矩阵中，表级 S 锁与表级 IX 锁不相容：IX 表示事务将对表内某些行加排他锁，若允许表级 S 与 IX 同时存在，则表级 S 可能读取到这些行，与行级 X 冲突，因此表级 S 申请必须等待 IX 释放。表级 S 与 IS 相容，与 S 相容，与 SIX、X 也不相容，但题干“该锁表示事务将对表内某些行加排他锁”明确指向 IX。",
+          "optionChecks": [],
+          "finalAnswer": "IX",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "49ae8c3cad971c295920477b8c71fc0cebe34bd4cbaf8d0afded7e89ba413ed2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n02-q2",
+          "derivation": "优先图判定法：对调度构造优先图，节点为事务；若两个事务存在冲突操作且其中一个操作在调度中先于另一个，则连一条有向边。若优先图中存在有向环，说明不存在与调度冲突等价的串行调度，因此该调度不冲突可串行化。",
+          "optionChecks": [],
+          "finalAnswer": "不冲突可串行化",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "74791c993b1ca3e1b2e45aadabecf71a77764b86e6e9e7256c8f0bff8bba7983",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n02-q3",
+          "derivation": "调度 S = R1(a), R2(a), W2(a), R3(b), W1(a), W3(b)。冲突操作指不同事务对同一数据项且至少一个为写操作。逐对检查：T1 与 T2 在 a 上冲突，S 中 R1(a) 先于 W2(a)，故 T1→T2；T1 与 T3 在 b 上冲突，S 中 R3(b) 先于 W3(b)，而 T1 不访问 b，故无 T1-T3 冲突；T2 与 T3 分别访问 a、b，无冲突。优先图只有边 T1→T2，无环，故 S 冲突可串行化，等价串行序为 T1,T2,T3。将 W2(a) 与 R3(b) 交换得 S' = R1(a), R2(a), R3(b), W2(a), W1(a), W3(b)。此时 T1 与 T2 在 a 上冲突：R1(a) 先于 W2(a)，仍 T1→T2；T1 与 T3 在 b 上冲突：R3(b) 先于 W3(b)，但 T1 不访问 b，无冲突；T2 与 T3 无冲突。优先图仍只有 T1→T2，无环，S' 冲突可串行化，等价串行序为 T1,T2,T3。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "冲突对定义：不同事务、同一数据项、至少一个写操作。S 中操作序列为 R1(a), R2(a), W2(a), R3(b), W1(a), W3(b)。检查 a：T1 的 R1(a)、W1(a) 与 T2 的 R2(a)、W2(a) 均冲突；其中 R1(a) 在 W2(a) 前，W1(a) 在 W2(a) 后，故冲突对为 (R1(a), W2(a)) 和 (W2(a), W1(a))，方向均为 T1→T2。检查 b：只有 T3 访问 b，无跨事务冲突。T1 与 T3、T2 与 T3 无共同数据项，无冲突。",
+              "answer": "冲突对：(R1(a), W2(a)) 与 (W2(a), W1(a))，均产生 T1→T2；无其他冲突对。"
+            },
+            "p2": {
+              "steps": "优先图节点为 T1,T2,T3。由冲突对得边 T1→T2。T1 与 T3 无共同数据项，T2 与 T3 无共同数据项，故无其他边。图无环，因此 S 冲突可串行化。拓扑序为 T1,T2,T3，故等价串行序为 T1,T2,T3。",
+              "answer": "优先图：T1→T2，T3 孤立；无环，S 冲突可串行化，等价串行序 T1,T2,T3。"
+            },
+            "p3": {
+              "steps": "交换 W2(a) 与 R3(b) 得 S' = R1(a), R2(a), R3(b), W2(a), W1(a), W3(b)。冲突检查：a 上 T1 与 T2 冲突，R1(a) 先于 W2(a)，W2(a) 先于 W1(a)，仍得 T1→T2；b 上仅 T3 访问，无跨事务冲突；T1/T2 与 T3 无共同数据项。优先图仍为 T1→T2，无环，故 S' 冲突可串行化，等价串行序 T1,T2,T3。",
+              "answer": "S' 冲突可串行化，等价串行序 T1,T2,T3。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案/解析与独立解题结果实质矛盾：解析称由冲突对得 T1→T2 与 T2→T1 两条反向边构成环，故不冲突可串行化；但按调度 S=R1(a),R2(a),W2(a),R3(b),W1(a),W3(b)，a 上冲突对为 (R1(a),W2(a)) 与 (W2(a),W1(a))，均产生 T1→T2，优先图只有 T1→T2，无环，S 冲突可串行化，等价串行序 T1,T2,T3。; p1 答案与解析矛盾：p1 正确列出冲突对并得 T1→T2，但解析却称存在 T2→T1 反向边，推导不成立。; p2 结论错误：解析称有环、不冲突可串行化；实际无环、冲突可串行化，等价串行序 T1,T2,T3。; p",
+        "result": {
+          "id": "db-c07-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案/解析与独立解题结果实质矛盾：解析称由冲突对得 T1→T2 与 T2→T1 两条反向边构成环，故不冲突可串行化；但按调度 S=R1(a),R2(a),W2(a),R3(b),W1(a),W3(b)，a 上冲突对为 (R1(a),W2(a)) 与 (W2(a),W1(a))，均产生 T1→T2，优先图只有 T1→T2，无环，S 冲突可串行化，等价串行序 T1,T2,T3。",
+            "p1 答案与解析矛盾：p1 正确列出冲突对并得 T1→T2，但解析却称存在 T2→T1 反向边，推导不成立。",
+            "p2 结论错误：解析称有环、不冲突可串行化；实际无环、冲突可串行化，等价串行序 T1,T2,T3。",
+            "p3 结论错误：解析称交换后环仍在、结论不变；实际 S' 仍只有 T1→T2，无环，冲突可串行化，等价串行序 T1,T2,T3。",
+            "解析中“易错点”与本题实际结构不符，且未落实任何修题提示，教学上会误导学生。"
+          ],
+          "correctedAnswer": "p1：冲突对为 (R1(a), W2(a)) 与 (W2(a), W1(a))，均产生 T1→T2；无其他冲突对。p2：优先图仅含边 T1→T2，T3 孤立，无环，S 冲突可串行化，等价串行序 T1,T2,T3。p3：S'=R1(a),R2(a),R3(b),W2(a),W1(a),W3(b)，优先图仍仅含 T1→T2，无环，S' 冲突可串行化，等价串行序 T1,T2,T3。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案/解析与独立解题结果实质矛盾：解析称由冲突对得 T1→T2 与 T2→T1 两条反向边构成环，故不冲突可串行化；但按调度 S=R1(a),R2(a),W2(a),R3(b),W1(a),W3(b)，a 上冲突对为 (R1(a),W2(a)) 与 (W2(a),W1(a))，均产生 T1→T2，优先图只有 T1→T2，无环，S 冲突可串行化，等价串行序 T1,T2,T3。; p1 答案与解析矛盾：p1 正确列出冲突对并得 T1→T2，但解析却称存在 T2→T1 反向边，推导不成立。; p2 结论错误：解析称有环、不冲突可串行化；实际无环、冲突可串行化，等价串行序 T1,T2,T3。; p"
+      ]
+    },
+    {
+      "id": "db-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "c12dbe976ca40c972c6a6209c4d5bd953f51b13a8a563ceb3c52f44ed08c58d9",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n03-q3",
+          "derivation": "逐项分析：A 项，2PL 的核心是每个事务的加锁阶段（增长期）和解锁阶段（收缩期）在时间上分离，一旦开始解锁就不能再申请新锁；它并不限制事务总共持有多少把锁，因此 A 正确。B 项，若所有事务都遵守 2PL，则任何满足该协议的调度都是冲突可串行化的，这是 2PL 的基本定理，因此 B 正确。C 项，严格 2PL 要求事务持有的 S 锁和 X 锁都保持到事务提交或回滚后才释放，从而避免脏读和级联回滚，因此 C 正确。D 项，2PL 只保证冲突可串行化，并不避免死锁；例如两个事务交叉申请对方持有的锁即可形成死锁，因此 D 错误。正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。2PL 的两阶段指增长期只加锁、收缩期只解锁，与锁总数无关。",
+            "B: 正确。所有事务遵守 2PL 的调度必为冲突可串行化。",
+            "C: 正确。严格 2PL 在事务结束前不释放任何锁，可避免级联回滚。",
+            "D: 错误。2PL 不能完全避免死锁。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9c1fa4c048fa72330a049fce91c1185cee10602322ab957b2f1f24a449807a2a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n04-q1",
+          "type": "single",
+          "prompt": "在时间戳排序协议中，数据项 x 的当前状态为 TS_R(x)=15，TS_W(x)=20。事务 T 的时间戳 TS(T)=18，T 请求对 x 执行写操作。按照协议规则，T 的这次写请求应当如何处理？",
+          "options": [
+            "允许写入，并将 TS_W(x) 更新为 18",
+            "回滚 T，因为 TS_R(x)=15 虽小于 18，但 TS_W(x)=20 大于 18",
+            "允许写入，并将 TS_W(x) 更新为 20",
+            "回滚 T，因为 TS_R(x)=15 大于 18"
+          ],
+          "derivation": "时间戳排序协议中，事务 T 对数据项 x 执行写操作需满足：TS(T) ≥ TS_R(x) 且 TS(T) ≥ TS_W(x)。本题 TS(T)=18，TS_R(x)=15，TS_W(x)=20。因为 TS(T)=18 < TS_W(x)=20，说明已有更年轻的事务写过 x，T 的写已过时，故应回滚 T。A 项错误，因为不满足 TS(T) ≥ TS_W(x)，不能允许写入。B 项正确，指出了 TS_W(x)=20 大于 18 这一回滚原因。C 项错误，不能允许写入，且 TS_W(x) 不应更新为 20。D 项错误，TS_R(x)=15 并不大于 18，回滚理由不对。最终选 B。",
+          "optionChecks": [
+            "A: 错误。TS(T)=18 < TS_W(x)=20，不允许写入。",
+            "B: 正确。因 TS_W(x)=20 > TS(T)=18，T 的写请求过时，应回滚 T。",
+            "C: 错误。不能允许写入，且无需将 TS_W(x) 更新为 20。",
+            "D: 错误。TS_R(x)=15 小于 18，不是回滚理由。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "44d30d4d133d4dfef2e9235f2f1a60d5a9cd4ee9d333614d19d1fee95316aec6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n04-q2",
+          "derivation": "MVCC 快照可见性判断中，元组版本是否对事务 S 可见，需要看插入该版本的事务 xmin 是否已提交且其提交发生在 S 的快照之前，同时还要看使该版本失效的事务 xmax 是否已提交且其提交发生在 S 的快照之前。题目给出：xmin 对应事务已提交，xmax 对应事务尚未提交。由于 xmax 尚未提交，该删除/更新对 S 的快照而言尚未生效，因此该元组版本仍然有效，对 S 可见。",
+          "optionChecks": [],
+          "finalAnswer": "可见",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "08517e56dc434476f7a8451d35471524f50eec4fe2776f9554221620b4d47f38",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n04-q3",
+          "derivation": "时间戳排序协议规则：对写操作 W(T,x)，若 TS(T) < TS_R(x)，则 T 要写的版本已被更晚时间戳的事务读过，T 必须回滚；否则允许写，并令 TS_W(x)=max(TS_W(x), TS(T))。对读操作 R(T,x)，若 TS(T) < TS_W(x)，则 T 要读的版本已被更晚时间戳的事务写过，T 必须回滚；否则允许读，并令 TS_R(x)=max(TS_R(x), TS(T))。初始 TS_R(x)=8，TS_W(x)=5。按顺序执行：T1 写 x，TS(T1)=6；T2 读 x，TS(T2)=9；T3 写 x，TS(T3)=7。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "T1 写 x：检查 TS(T1)=6 与 TS_R(x)=8。因为 6 < 8，说明 x 的当前版本已被时间戳为 8 的事务读过，而 T1 的时间戳更早，若允许 T1 写会破坏可串行化，因此协议不允许 T1 写 x，T1 应回滚。触发回滚的条件是 TS(T) < TS_R(x)，即 TS(T1)=6 < TS_R(x)=8。",
+              "answer": "不允许；触发回滚条件为 TS(T1) < TS_R(x)，即 6 < 8，T1 回滚。"
+            },
+            "p2": {
+              "steps": "T2 读 x：检查 TS(T2)=9 与 TS_W(x)=5。因为 9 ≥ 5，T2 要读的版本没有被更晚时间戳的事务写过，协议允许 T2 读 x。执行后更新 TS_R(x)=max(8,9)=9。",
+              "answer": "允许；执行后 TS_R(x)=9。"
+            },
+            "p3": {
+              "steps": "T3 写 x：此时 TS_R(x)=9，TS_W(x)=5。检查 TS(T3)=7 与 TS_R(x)=9。因为 7 < 9，说明 x 的当前版本已被时间戳为 9 的事务读过，而 T3 的时间戳更早，若允许 T3 写会破坏可串行化，因此协议不允许 T3 写 x，T3 应回滚。触发回滚的条件是 TS(T) < TS_R(x)，即 TS(T3)=7 < TS_R(x)=9。",
+              "answer": "不允许；触发回滚条件为 TS(T3) < TS_R(x)，即 7 < 9，T3 回滚。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "a3d1434ca1922e2f20fcf02c4266fb8ed61904d7d1786b163ac70350775e8a27",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n05-q1",
+          "derivation": "快照隔离下，事务 A 与 B 各自基于同一快照读到甲、乙均在岗。A 将甲标记下班，B 将乙标记下班，二者修改的是不同数据行，因此不会产生同一行的写-写冲突，数据库不会检测出写冲突而回滚。两事务均可提交，最终甲、乙均下班，导致“同一科室至少保留一名医生在岗”被违反。该现象是两个事务分别读取重叠数据集合、又分别写入不同行造成的写偏斜（write skew），是快照隔离允许而串行化隔离应禁止的异常。",
+          "optionChecks": [
+            "A: 错误。两事务写不同行，快照隔离不会检测到写冲突，也不会因此回滚。",
+            "B: 正确。两事务均成功提交，最终无人在岗，违反规则，属于写偏斜异常。",
+            "C: 错误。快照隔离下 B 基于自身快照读取，不会因 A 已提交而看到甲下班并回滚；且写不同行不触发写冲突。",
+            "D: 错误。该执行结果不能等价于任一串行顺序：串行执行时第二个事务会看到第一个事务的结果，从而不会把最后一名在岗医生标记下班。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "0cae0279742eaaa89b38f9e2e46fb0d9f6ece3090431382297a113dd650209c1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n05-q2",
+          "derivation": "SQL 标准四个隔离级别中：READ UNCOMMITTED 允许脏读；READ COMMITTED 禁止脏读但允许不可重复读和幻读；REPEATABLE READ 禁止脏读和不可重复读，但按 SQL 标准仍允许幻读；SERIALIZABLE 禁止脏读、不可重复读和幻读。因此符合“禁止脏读与不可重复读、但按标准仍允许幻读”的级别是 REPEATABLE READ（可重复读）。",
+          "optionChecks": [],
+          "finalAnswer": "REPEATABLE READ（可重复读）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "8eb5b365b0ed0138f1aad27c9d648345511ce04ab4674317d6454b49ca875242",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n05-q3",
+          "derivation": "逐项依据 SQL 标准隔离级别与并发异常定义判断。A：读已提交（Read Committed）禁止脏读，但允许不可重复读和幻读，正确。B：快照隔离（Snapshot Isolation）通过快照避免不可重复读和幻读，但两个事务写不同行时可能产生写偏斜（write skew），正确。C：串行化隔离级别要求事务执行效果等价于某个串行执行，即等价于可串行化调度，能禁止脏读、不可重复读和幻读，正确。D：SQL 标准中可重复读级别允许幻读，只有串行化级别完全禁止幻读，因此“完全禁止幻读且与串行化相同”错误。正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。读已提交禁止脏读，但不可重复读与幻读仍可能发生。",
+            "B: 正确。快照隔离防止不可重复读与幻读，但写不同行时仍可能写偏斜。",
+            "C: 正确。串行化等价于可串行化调度，禁止脏读、不可重复读与幻读。",
+            "D: 错误。SQL 标准可重复读允许幻读，与串行化对幻读的保证不同。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "45176e921138ffa661ea852e41373df7abb95fb488032755f796b2e5b1b12e21",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n06-q1",
+          "type": "single",
+          "prompt": "某数据库系统采用基于等待图的死锁检测机制。当前活动事务集合为 {T1, T2, T3, T4}，等待图中的边为：(T1,T2)、(T2,T3)、(T3,T4)、(T4,T2)。此时 T5 请求对 T2 已持有的数据项加锁而进入等待。系统在加边 (T5,T2) 后立即执行一次环检测。下列关于本次检测结果与处理的叙述，正确的是：",
+          "options": [
+            "图中存在唯一一个环 T2→T3→T4→T2，应从环上选择一个事务回滚以消除死锁",
+            "图中存在唯一一个环 T1→T2→T3→T4→T1，应选择等待时间最短的事务回滚",
+            "加边后图中无环，因此不存在死锁，T5 可继续等待而不必回滚任何事务",
+            "图中存在两个环，系统应同时回滚 T2 与 T5 两个事务才能消除死锁"
+          ],
+          "parts": {},
+          "derivation": "等待图原有边为 T1→T2、T2→T3、T3→T4、T4→T2。加入 T5 等待 T2 的边 T5→T2 后，图中环为 T2→T3→T4→T2，且该环唯一；T1→T2 进入该环但 T1 不在环上，T5→T2 进入该环但 T5 不在环上。因此存在死锁，应回滚环上某个事务以打破环。A 正确。B 错在环描述错误（T1→T2→T3→T4→T1 并不存在，因为 T4 不指向 T1）。C 错在加边后确有环。D 错在只有一个环，且通常回滚环上一个事务即可，不必同时回滚 T2 与 T5。",
+          "optionChecks": [
+            "A: 正确。唯一环为 T2→T3→T4→T2，回滚环上任一事务可消除该死锁。",
+            "B: 错误。不存在 T1→T2→T3→T4→T1 的环。",
+            "C: 错误。加入 T5→T2 后存在环 T2→T3→T4→T2。",
+            "D: 错误。只有一个环，且无需同时回滚 T2 与 T5。"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "2af8cbd8df1fe33be3d02e3e3fc3014dfd875415d43b5e4b566bc64df64e0cc4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c07-n06-q2",
+          "derivation": "题目描述的是通过规定所有事务按统一全局顺序（如数据页 ID 升序）申请锁，使资源申请形成全序，从而不可能出现循环等待。该策略破坏的是死锁四个必要条件中的“循环等待”条件，因此属于预防死锁中的“破坏循环等待条件”策略，也常称为有序资源分配法/资源有序分配法。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "破坏循环等待条件",
+            "有序资源分配法",
+            "资源有序分配法"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为“死锁预防/预防/死锁预防策略”，而独立解题结果为“破坏循环等待条件/有序资源分配法/资源有序分配法”，二者虽同属预防死锁范畴，但具体表述不一致。; 题干问“这种预防策略属于______策略”，标准答案填“死锁预防”与题干已给出的“预防死锁”语义重复，未落到具体策略名称；独立答案“破坏循环等待条件/有序资源分配法”更贴合题意。; 解析称“属于事前破坏死锁必要条件的预防（prevention）策略”，与标准答案“死锁预防”一致，但与独立答案的具体策略名称不一致，存在答案与解析未完全对齐的问题。",
+        "result": {
+          "id": "db-c07-n06-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为“死锁预防/预防/死锁预防策略”，而独立解题结果为“破坏循环等待条件/有序资源分配法/资源有序分配法”，二者虽同属预防死锁范畴，但具体表述不一致。",
+            "题干问“这种预防策略属于______策略”，标准答案填“死锁预防”与题干已给出的“预防死锁”语义重复，未落到具体策略名称；独立答案“破坏循环等待条件/有序资源分配法”更贴合题意。",
+            "解析称“属于事前破坏死锁必要条件的预防（prevention）策略”，与标准答案“死锁预防”一致，但与独立答案的具体策略名称不一致，存在答案与解析未完全对齐的问题。"
+          ],
+          "correctedAnswer": [
+            "破坏循环等待条件",
+            "有序资源分配法",
+            "资源有序分配法"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为“死锁预防/预防/死锁预防策略”，而独立解题结果为“破坏循环等待条件/有序资源分配法/资源有序分配法”，二者虽同属预防死锁范畴，但具体表述不一致。; 题干问“这种预防策略属于______策略”，标准答案填“死锁预防”与题干已给出的“预防死锁”语义重复，未落到具体策略名称；独立答案“破坏循环等待条件/有序资源分配法”更贴合题意。; 解析称“属于事前破坏死锁必要条件的预防（prevention）策略”，与标准答案“死锁预防”一致，但与独立答案的具体策略名称不一致，存在答案与解析未完全对齐的问题。"
+      ]
+    },
+    {
+      "id": "db-c07-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "3750e3b9385335593d48e426845ab4a7615ef22b78bc36cef6fe8a44a167ba58",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题面未显式给出三个事务操作的交错时间线，只按 T1、T2、T3 分行列出操作；本解按题面书写顺序理解为 T1 的三个操作先执行，然后 T2 的三个操作，然后 T3 的三个操作。若实际调度是其他交错方式，冲突对先后关系及可串行化结论可能改变。",
+        "result": {
+          "id": "db-c07-n06-q3",
+          "derivation": "先按题面给出的操作序列确定调度 S 的实际执行顺序。题面写为：T1: R(A), W(A), R(B)；T2: R(B), W(B), W(C)；T3: R(C), W(C), R(A)。若按三个事务的操作交错顺序理解为 T1 的 R(A),W(A),R(B)，然后 T2 的 R(B),W(B),W(C)，然后 T3 的 R(C),W(C),R(A)，则冲突对及依赖方向如下：A 上 T1 写后 T3 读，故 T1→T3；B 上 T1 读后 T2 写，故 T1→T2；C 上 T2 写后 T3 读，故 T2→T3。依赖图无环，冲突可串行化，等价串行顺序可为 T1,T2,T3。对于 p3，将 T3 的 R(C),W(C) 移到 T2 的 W(C) 之前，其余顺序不变，则 C 上变为 T3 写后 T2 写，依赖方向变为 T3→T2；同时原有 A 上 T1→T3、B 上 T1→T2 仍成立，于是依赖图含 T1→T3→T2，且 T1→T2，仍无环，因此新调度仍冲突可串行化，等价串行顺序可为 T1,T3,T2。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "冲突操作必须针对同一数据项且至少一个为写。按题面顺序：1）A 上 T1 的 W(A) 在 T3 的 R(A) 之前，构成冲突对 W1(A) 与 R3(A)，先后为 T1 先、T3 后；2）B 上 T1 的 R(B) 在 T2 的 W(B) 之前，构成冲突对 R1(B) 与 W2(B)，先后为 T1 先、T2 后；3）C 上 T2 的 W(C) 在 T3 的 R(C) 之前，构成冲突对 W2(C) 与 R3(C)，先后为 T2 先、T3 后。其余同数据项操作如 T1 的 R(A) 与 W(A) 属于同一事务内部，不构成事务间冲突对；T2 的 W(B) 与 T1 的 R(B) 已按实际先后计入；T3 的 W(C) 与 T2 的 W(C) 也构成冲突对，按题面顺序为 T2 的 W(C) 先、T3 的 W(C) 后。因此全部事务间冲突对为：W1(A)-R3(A)（T1→T3）、R1(B)-W2(B)（T1→T2）、W2(C)-R3(C)（T2→T3）、W2(C)-W3(C)（T2→T3）。",
+              "answer": "冲突对：W1(A) 与 R3(A)，T1 先于 T3；R1(B) 与 W2(B)，T1 先于 T2；W2(C) 与 R3(C)，T2 先于 T3；W2(C) 与 W3(C)，T2 先于 T3。"
+            },
+            "p2": {
+              "steps": "由冲突对得到事务依赖边：A 上 T1→T3；B 上 T1→T2；C 上 T2→T3。依赖图为 T1→T2、T1→T3、T2→T3，是一个有向无环图。因此调度 S 冲突可串行化。拓扑序为 T1,T2,T3，故一个等价串行调度顺序是 T1→T2→T3。",
+              "answer": "冲突可串行化；等价串行顺序：T1, T2, T3。"
+            },
+            "p3": {
+              "steps": "将 T3 的 R(C),W(C) 移到 T2 的 W(C) 之前，其余操作顺序不变。此时 C 上 T3 的 W(C) 先于 T2 的 W(C)，产生依赖 T3→T2；A 上仍有 T1 的 W(A) 先于 T3 的 R(A)，依赖 T1→T3；B 上仍有 T1 的 R(B) 先于 T2 的 W(B)，依赖 T1→T2。依赖边为 T1→T3、T3→T2、T1→T2，无环。因此新调度仍冲突可串行化，等价串行顺序可为 T1,T3,T2。",
+              "answer": "仍冲突可串行化；理由：新依赖图为 T1→T3、T3→T2、T1→T2，无环，等价串行顺序可为 T1,T3,T2。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题面未显式给出三个事务操作的交错时间线，只按 T1、T2、T3 分行列出操作；本解按题面书写顺序理解为 T1 的三个操作先执行，然后 T2 的三个操作，然后 T3 的三个操作。若实际调度是其他交错方式，冲突对先后关系及可串行化结论可能改变。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "题面未显式给出三个事务操作的交错时间线，独立解题也指出该歧义；但按题面分行书写顺序理解，标准解析与独立解题在冲突对、依赖图、可串行化结论及等价串行序上实质一致。",
+            "p1中独立解题补充了W2(C)-W3(C)冲突对，标准解析虽未逐项列出该对，但依赖边T2→T3已涵盖，结论一致。",
+            "p3中独立解题与标准解析均得出新调度仍冲突可串行化、等价串行序T1,T3,T2，结论一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题面未显式给出三个事务操作的交错时间线，只按 T1、T2、T3 分行列出操作；本解按题面书写顺序理解为 T1 的三个操作先执行，然后 T2 的三个操作，然后 T3 的三个操作。若实际调度是其他交错方式，冲突对先后关系及可串行化结论可能改变。"
+      ]
+    }
+  ]
+}
