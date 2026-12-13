@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13T18:15:07+08:00",
+  "generatedAt": "2026-12-13T18:50:08+08:00",
   "totals": {
     "questions": 1931,
-    "versions": 4087,
-    "audits": 1976,
-    "published": 1750,
-    "quarantined": 181,
+    "versions": 4146,
+    "audits": 2035,
+    "published": 1809,
+    "quarantined": 122,
     "courses": 8,
     "leaves": 413,
     "attempts": 331,
@@ -14,7 +14,7 @@
   "publishedByScene": [
     {
       "scene": "course",
-      "n": 1375
+      "n": 1434
     },
     {
       "scene": "exam408",
@@ -100,7 +100,7 @@
     {
       "subject": "数据结构",
       "type": "single",
-      "n": 282
+      "n": 321
     },
     {
       "subject": "机器学习",
@@ -150,7 +150,7 @@
     {
       "subject": "计算机组成原理",
       "type": "multiple",
-      "n": 19
+      "n": 20
     },
     {
       "subject": "计算机组成原理",
@@ -160,7 +160,7 @@
     {
       "subject": "计算机组成原理",
       "type": "single",
-      "n": 180
+      "n": 199
     },
     {
       "subject": "计算机网络",
@@ -200,13 +200,13 @@
       "id": "course-computer-organization",
       "name": "计算机组成原理",
       "leaves": 46,
-      "questions": 149
+      "questions": 169
     },
     {
       "id": "course-data-structures",
       "name": "数据结构",
       "leaves": 64,
-      "questions": 212
+      "questions": 251
     },
     {
       "id": "course-database",
@@ -332,16 +332,16 @@
     }
   ],
   "api": {
-    "uncachedCalls": 1742,
-    "promptTokens": 1744001,
-    "completionTokens": 861213,
-    "listCostUsd": 0.28956804,
-    "allowanceUsd": 0.17382657,
+    "uncachedCalls": 1809,
+    "promptTokens": 1800597,
+    "completionTokens": 881770,
+    "listCostUsd": 0.31039164,
+    "allowanceUsd": 0.18632073,
     "models": {
       "mimo-v2.6-flash": 139,
       "mimo-v2.6-pro": 710,
       "mimo-v2.6-pro-ultraspeed": 14,
-      "deepseek-v4.1-flash": 879
+      "deepseek-v4.1-flash": 946
     },
     "currency": "USD",
     "note": "OpenCode Go subscription: billed cost 0, list_cost/allowance reported by gateway; legacy MiMo calls lack pricing (unknown)."
