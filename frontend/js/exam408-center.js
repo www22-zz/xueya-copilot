@@ -81,7 +81,14 @@
       result: null, resultQuestionId: '', reviewItem: null,
       openChapters: {}, treeOpen: true, filtersOpen: false
     },
-    papers: { exams: null, templates: null, gaps: null, creating: false, error: '' },
+    papers: {
+      exams: null, templates: null, gaps: null, creating: false, error: '',
+      ai: {
+        requests: [], unavailable: false, error: '', createError: '', actionError: '',
+        operationId: '', creating: false, selectedId: '', detail: null, detailError: '',
+        canceling: '', pollTimer: null, pollGen: 0
+      }
+    },
     exam: {
       paper: null, answers: {}, marked: {}, deadline: 0, timer: null, saveTimer: null,
       dirty: false, saving: false, savedAt: null, saveError: '', currentPos: 0,
@@ -201,6 +208,7 @@
   /* --------------------------------------------------------------- 路由入口 */
   function mount(el, pieces) {
     target = el; mounted = true; seq += 1;
+    stopAiPolling();
     leaveSitting();
     stopExamClock();
     state.exam = {
@@ -220,6 +228,7 @@
   }
   function unmount() {
     mounted = false; seq += 1;
+    stopAiPolling();
     if (state.exam.timer) { clearInterval(state.exam.timer); state.exam.timer = null; }
     if (state.exam.saveTimer) { clearTimeout(state.exam.saveTimer); state.exam.saveTimer = null; }
     if (state.exam.paper && state.exam.dirty && !state.exam.expired && !state.exam.submitting) {
@@ -994,17 +1003,37 @@
   /* ------------------------------------------------------------ 4. 模拟考试 */
   function openPapersRoute() {
     currentRetry = openPapersRoute;
+    stopAiPolling();
     var token = ++seq;
     setLoading('正在读取模拟试卷…');
     Promise.all([
       apiGet('/api/learning/space/catalog/exams'),
-      apiGet('/api/learning/space/catalog/exams/ai/templates').catch(function () { return { templates: [] }; })
+      apiGet('/api/learning/space/catalog/exams/ai/templates').catch(function () { return { templates: [] }; }),
+      apiGet('/api/learning/space/catalog/exams/ai/requests').then(function (value) {
+        return { requests: (value && value.requests) || [] };
+      }).catch(function (error) {
+        return { requests: [], error: error };
+      })
     ]).then(function (values) {
       if (!guard(token)) return;
+      var ai = state.papers.ai;
+      ai.requests = [];
+      ai.unavailable = false; ai.error = ''; ai.createError = ''; ai.actionError = '';
+      ai.operationId = ''; ai.creating = false; ai.selectedId = '';
+      ai.detail = null; ai.detailError = ''; ai.canceling = '';
       state.papers.exams = values[0].exams || [];
       state.papers.templates = values[1].templates || [];
       state.papers.error = '';
+      if (values[2].error) {
+        ai.unavailable = true;
+        ai.error = aiRequestError(values[2].error);
+      } else {
+        ai.requests = values[2].requests || [];
+      }
+      var active = firstActiveAiRequest();
+      if (active) ai.selectedId = active.requestId;
       renderPapers();
+      if (active) loadAiDetail(active.requestId);
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
   function renderPapers() {
@@ -1014,7 +1043,8 @@
     var ready = standards.filter(function (exam) { return exam.status === 'ready'; }).length;
     var running = standards.filter(function (exam) { return exam.status === 'running'; }).length;
     var submitted = standards.filter(function (exam) { return exam.status === 'submitted'; }).length;
-    function paperRow(exam) {
+    var ai = state.papers.ai, aiActiveCount = (ai.requests || []).filter(isAiActive).length;
+    function paperRow(exam, tag) {
       var action = '进入考试', href = '#space/exam408/paper/' + encodeURIComponent(exam.id);
       if (exam.status === 'submitted') { action = '查看报告'; href = '#space/exam408/report/' + encodeURIComponent(exam.id); }
       else if (exam.status === 'running') { action = '继续考试'; }
@@ -1022,7 +1052,7 @@
       var score = exam.status === 'submitted' && exam.score != null ? '得分 ' + number(exam.score) + ' / ' + number(exam.total_score) : '';
       var actionHtml = href ? '<a class="e4-btn' + (exam.status === 'running' ? ' e4-btn-primary' : '') + '" href="' + href + '">' + action + '</a>' : chip(action, 'muted');
       return '<li class="e4-paper-row">' +
-        '<div class="e4-paper-main"><div class="e4-paper-title"><span>' + (exam.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷') + '</span>' + chip(paperStatusLabel(exam.status), paperStatusTone(exam.status)) + '</div>' +
+        '<div class="e4-paper-main"><div class="e4-paper-title"><span>' + (tag || (exam.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷')) + '</span>' + chip(paperStatusLabel(exam.status), paperStatusTone(exam.status)) + '</div>' +
         '<span class="e4-meta">' + escapeHtml(shortId(exam.id)) + ' · ' + number(exam.total_score) + ' 分 · ' + number(exam.duration_minutes) + ' 分钟' + (score ? ' · ' + escapeHtml(score) : '') + '</span>' +
         '<span class="e4-meta">' + escapeHtml(fmtDateTime(exam.submitted_at || exam.created_at)) + '</span></div>' + actionHtml + '</li>';
     }
@@ -1048,9 +1078,11 @@
         metric('待开考', ready + ' 套', '已组卷、未开始计时', 'blue') +
         metric('进行中', running + ' 套', '服务器时间继续计时', 'warn') +
         metric('已交卷', submitted + ' 套', '报告为真实判分结果', 'ok') +
+        metric('实时 AI 原创卷', aiActiveCount ? aiActiveCount + ' 个进行中' : (ai.requests.length ? ai.requests.length + ' 条请求' : '可创建'), '实时命题 · 真实阶段每 2 秒刷新', 'violet') +
       '</div>' +
       (state.papers.error ? '<div class="e4-banner e4-banner-error" role="alert"><div><strong>组卷失败</strong><p>' + escapeHtml(state.papers.error) + '</p></div></div>' : '') +
       gapsHtml +
+      aiSectionHtml() +
       '<div class="e4-papers-grid">' +
         '<section class="e4-panel"><div class="e4-panel-head"><h2>标准模拟卷</h2><span class="e4-meta">由服务端按 v2 蓝图从已发布题池组卷</span></div>' +
           (standards.length ? '<ul class="e4-paper-list">' + standards.map(paperRow).join('') + '</ul>'
@@ -1063,14 +1095,20 @@
             '<li>修改自动保存，也可手动保存；交卷前不展示答案与解析，考试期间关闭 AI 解题辅助。</li>' +
             '<li>客观题程序判分；综合题交卷后记为待评，不虚构分数，AI 参考评分须单独触发并标注。</li></ul>' +
           '</section>' +
-          '<section class="e4-panel"><div class="e4-panel-head"><h2>AI 原创卷</h2>' + chip('暂不可用', 'muted') + '</div>' +
-            (templates.length ? '<p class="e4-meta">存在 ' + templates.length + ' 套已审核 AI 原创卷模板。</p>' : '<p class="e4-meta">暂无已审核且可开的 AI 原创卷；旧 AI 卷已隔离，不作为新考试依据。</p>') +
-            (aiCopies.length ? '<h3 class="e4-subhead">历史个人副本</h3><ul class="e4-paper-list">' + aiCopies.map(paperRow).join('') + '</ul>' : '') +
+          '<section class="e4-panel"><div class="e4-panel-head"><h2>AI 原创卷模板 / 历史副本</h2>' + chip(templates.length ? templates.length + ' 套模板' : '无可用模板', templates.length ? 'violet' : 'muted') + '</div>' +
+            '<p class="e4-meta">预生成 AI 模板是历史离线生成、审核后入库的卷；实时 AI 原创卷不读取也不复用这些模板，两者互不替代。</p>' +
+            (templates.length ? '<p class="e4-meta">存在 ' + templates.length + ' 套已审核的预生成 AI 模板。</p>' : '<p class="e4-meta">当前没有已审核的预生成 AI 模板；旧 AI 卷已隔离，不作为新考试依据。</p>') +
+            (aiCopies.length ? '<h3 class="e4-subhead">我的 AI 原创卷副本</h3><ul class="e4-paper-list">' + aiCopies.map(function (exam) {
+              var realtime = false, list = ai.requests || [];
+              for (var i = 0; i < list.length; i += 1) if (list[i].paperId === exam.id) { realtime = true; break; }
+              return paperRow(exam, realtime ? '实时生成 AI 原创卷' : '历史 AI 原创卷副本');
+            }).join('') + '</ul>' : '<p class="e4-meta">还没有个人 AI 原创卷副本；实时命题完成后会自动出现在这里。</p>') +
           '</section>' +
         '</aside>' +
       '</div></div>';
     var create = target.querySelector('[data-e4-create]');
     if (create) create.onclick = createStandardExam;
+    bindAiEvents();
   }
   function createStandardExam() {
     if (state.papers.creating) return;
@@ -1102,6 +1140,403 @@
       state.papers.error = error.message || '组卷请求失败';
       renderPapers();
     });
+  }
+  /* ------------------------------------------------ 4b. 实时 AI 原创卷（R5） */
+  var AI_STATUS = {
+    queued: { label: '排队中', tone: 'muted' },
+    running: { label: '生成中', tone: 'info' },
+    cancelling: { label: '取消中', tone: 'warn' },
+    succeeded: { label: '已生成', tone: 'ok' },
+    failed: { label: '生成失败', tone: 'red' },
+    cancelled: { label: '已取消', tone: 'muted' }
+  };
+  function aiStatusMeta(status) {
+    return AI_STATUS[status] || { label: status ? String(status) : '未知状态', tone: 'muted' };
+  }
+  function isAiActive(request) {
+    return !!request && ['queued', 'running', 'cancelling'].indexOf(request.status) >= 0;
+  }
+  function aiState() { return state.papers.ai; }
+  function aiRetries(request) {
+    var progress = (request && request.progress) || {};
+    return Math.max(0, number(progress.evaluations) - number(progress.audited));
+  }
+  function aiSlotCounts(request) {
+    var counts = { pending: 0, approved: 0, retryPending: 0, exhausted: 0 };
+    ((request && request.slots) || []).forEach(function (slot) {
+      if (slot.status === 'approved') counts.approved += 1;
+      else if (slot.status === 'rejected-retry-pending') counts.retryPending += 1;
+      else if (slot.status === 'exhausted') counts.exhausted += 1;
+      else counts.pending += 1;
+    });
+    return counts;
+  }
+  function findAiRequest(requestId) {
+    var list = aiState().requests || [];
+    for (var i = 0; i < list.length; i += 1) if (list[i].requestId === requestId) return list[i];
+    return null;
+  }
+  function upsertAiRequest(request) {
+    if (!request || !request.requestId) return;
+    var list = aiState().requests || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].requestId === request.requestId) { list[i] = request; return; }
+    }
+    list.unshift(request);
+  }
+  function firstActiveAiRequest() {
+    var list = aiState().requests || [];
+    for (var i = 0; i < list.length; i += 1) if (isAiActive(list[i])) return list[i];
+    return null;
+  }
+  function aiSelected() {
+    var ai = aiState();
+    if (ai.detail && ai.detail.requestId === ai.selectedId) return ai.detail;
+    return findAiRequest(ai.selectedId);
+  }
+  function aiRequestError(error) {
+    var code = error && error.code;
+    if (code === 'AI_EXAM_REQUEST_NOT_FOUND') return '请求不存在或已过期：服务端没有当前账号名下的这条记录。';
+    if (code === 'AUTH_REQUIRED' || code === 'LOGIN_REQUIRED'
+      || /AUTH_REQUIRED|LOGIN_REQUIRED|登录状态/.test(String((error && error.message) || ''))) {
+      return '登录状态已失效，请刷新页面重新登录。';
+    }
+    if (code === 'AI_EXAM_INVALID_OPERATION_ID') return 'operationId 不合法，请重新创建。';
+    if (code === 'INVALID_REQUEST') return '请求参数不合法：服务端拒绝了本次请求。';
+    if (code === 'AI_EXAM_JOB_UNAVAILABLE' || code === 'PLATFORM_DISABLED') return '服务端任务队列未启用，暂时无法创建实时命题任务。';
+    return friendlyError((error && error.message) || '请求失败');
+  }
+  function aiPaperLink(request) {
+    if (!request || !request.paperId) return null;
+    var paper = null, exams = state.papers.exams || [];
+    for (var i = 0; i < exams.length; i += 1) if (exams[i].id === request.paperId) { paper = exams[i]; break; }
+    var base = '#space/exam408/paper/' + encodeURIComponent(request.paperId);
+    if (paper && paper.status === 'submitted') {
+      return { href: '#space/exam408/report/' + encodeURIComponent(request.paperId), label: '查看考试报告', note: '该试卷已交卷，报告为真实判分结果。' };
+    }
+    if (paper && paper.status === 'running') return { href: base, label: '继续考试', note: '该试卷已开考，服务器仍在计时。' };
+    if (paper && paper.status !== 'ready') {
+      return { href: base, label: '打开试卷', note: '试卷当前状态：' + paperStatusLabel(paper.status) };
+    }
+    return { href: base, label: '进入考试', note: paper ? '个人实时原创卷已就绪。' : '试卷由本请求实时生成。' };
+  }
+  function aiListRow(request) {
+    var ai = aiState(), meta = aiStatusMeta(request.status), progress = request.progress || {};
+    var slots = aiSlotCounts(request), retries = aiRetries(request);
+    var selected = request.requestId === ai.selectedId;
+    var stage = request.stageLabel || request.stage || '';
+    var failure = '';
+    if (request.status === 'failed' && request.error) {
+      failure = '<span class="e4-ai-row-error">失败原因：' + escapeHtml(String(request.error.reason || request.error.code || '服务端未返回原因')) + '</span>';
+    }
+    var actions = '';
+    if (isAiActive(request)) {
+      var canceling = ai.canceling === request.requestId || request.status === 'cancelling';
+      actions = '<button type="button" class="e4-btn e4-btn-small" data-e4-ai-cancel="' + escapeHtml(request.requestId) + '"' + (ai.canceling === request.requestId ? ' disabled' : '') + '>' + (canceling ? '正在取消…' : '取消请求') + '</button>';
+    } else if (request.status === 'succeeded') {
+      var link = aiPaperLink(request);
+      if (link) actions = '<a class="e4-btn e4-btn-small e4-btn-primary" href="' + link.href + '">' + escapeHtml(link.label) + '</a>';
+    }
+    return '<li class="e4-ai-row' + (selected ? ' is-selected' : '') + '">' +
+      '<button type="button" class="e4-ai-row-main" data-e4-ai-select="' + escapeHtml(request.requestId) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        '<span class="e4-ai-row-top">' + chip(meta.label, meta.tone) +
+          (stage ? '<span class="e4-ai-row-stage">' + escapeHtml(stage) + '</span>' : '') +
+          '<span class="e4-meta">完成 ' + number(progress.approved) + ' / ' + number(progress.total) + '</span>' +
+          '<span class="e4-meta">重试 ' + retries + ' 次</span>' +
+          (slots.retryPending ? '<span class="e4-meta">待重试槽位 ' + slots.retryPending + '</span>' : '') +
+          (slots.exhausted ? '<span class="e4-chip e4-chip-red">重试耗尽 ' + slots.exhausted + ' 槽位</span>' : '') +
+        '</span>' +
+        '<span class="e4-ai-row-meta"><span class="e4-meta">创建 ' + escapeHtml(fmtDateTime(request.createdAt)) + ' · 更新 ' + escapeHtml(fmtDateTime(request.updatedAt)) + '</span>' + failure + '</span>' +
+      '</button>' +
+      (actions ? '<div class="e4-ai-row-actions">' + actions + '</div>' : '') +
+    '</li>';
+  }
+  function aiListHtml() {
+    var ai = aiState(), list = ai.requests || [];
+    if (!list.length) {
+      return '<p class="e4-ai-hint e4-meta">' + (ai.unavailable
+        ? '实时命题接口不可用，未读取到请求。'
+        : '还没有实时 AI 原创卷请求；点击上方按钮创建，创建后会在这里显示真实状态、阶段、完成数量、重试与失败原因。') + '</p>';
+    }
+    return '<ul class="e4-ai-list">' + list.map(aiListRow).join('') + '</ul>';
+  }
+  function aiMetric(label, value, note) {
+    return '<div class="e4-ai-metric"><span class="e4-meta">' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong>' + (note ? '<small class="e4-meta">' + escapeHtml(note) + '</small>' : '') + '</div>';
+  }
+  function aiDetailHtml() {
+    var ai = aiState();
+    if (!ai.selectedId) return '<p class="e4-ai-hint e4-meta">选择上方任一请求，查看服务端返回的真实阶段、完成数量、重试次数与失败原因。</p>';
+    if (ai.detailError) {
+      return '<div class="e4-banner e4-banner-error" role="alert"><div><strong>请求详情读取失败</strong><p>' + escapeHtml(ai.detailError) + '</p></div></div>' +
+        '<button type="button" class="e4-btn e4-btn-small" data-e4-ai-detail-retry="' + escapeHtml(ai.selectedId) + '">重新读取</button>';
+    }
+    var request = aiSelected();
+    if (!request) return '<p class="e4-ai-hint e4-meta">正在读取服务端真实进度…</p>';
+    var status = aiStatusMeta(request.status);
+    var progress = request.progress || {}, blueprint = request.blueprint || {}, usage = request.usage || {};
+    var slots = aiSlotCounts(request), retries = aiRetries(request);
+    var total = number(progress.total) || number(blueprint.questionCount);
+    var stage = request.stageLabel || request.stage || '等待服务端阶段';
+    var tone = request.status === 'succeeded' ? 'e4-bar-green' : request.status === 'failed' ? 'e4-bar-warn' : '';
+    var errorHtml = '';
+    if (request.error) {
+      errorHtml = '<div class="e4-ai-error" role="alert"><strong>失败原因</strong><p>' + escapeHtml(String(request.error.reason || request.error.code || '服务端未返回原因')) + '</p>' +
+        '<p class="e4-meta">错误码 ' + escapeHtml(String(request.error.code || '—')) +
+        (Array.isArray(request.error.positions) && request.error.positions.length ? ' · 涉及槽位 ' + escapeHtml(request.error.positions.join(',')) : '') +
+        (request.error.at ? ' · ' + escapeHtml(fmtDateTime(request.error.at)) : '') + '</p></div>';
+    }
+    var action = '';
+    if (request.status === 'succeeded') {
+      var link = aiPaperLink(request);
+      if (link) action = '<div class="e4-ai-detail-actions"><a class="e4-btn e4-btn-primary" href="' + link.href + '">' + escapeHtml(link.label) + '</a><span class="e4-meta">' + escapeHtml(link.note) + '</span></div>';
+      else action = '<p class="e4-meta">请求已完成，但响应未提供 paperId，暂不能进入考试。</p>';
+    } else if (isAiActive(request)) {
+      var canceling = ai.canceling === request.requestId || request.status === 'cancelling';
+      action = '<div class="e4-ai-detail-actions"><button type="button" class="e4-btn" data-e4-ai-cancel="' + escapeHtml(request.requestId) + '"' + (ai.canceling === request.requestId ? ' disabled' : '') + '>' + (canceling ? '正在取消…' : '取消本次实时命题') + '</button>' +
+        '<span class="e4-meta">每 2 秒自动刷新真实进度；离开页面后停止刷新，后台任务继续运行。</span></div>';
+    } else if (request.status === 'failed') {
+      action = '<p class="e4-meta">失败任务不发布任何部分试卷；如需继续，请重新创建新的实时命题请求。</p>';
+    } else if (request.status === 'cancelled') {
+      action = '<p class="e4-meta">任务已取消，未发布任何试卷；已产生的模型调用仍计入后台账本。</p>';
+    }
+    var usageText = '模型调用 ' + number(usage.modelCalls) + ' 次（完成 ' + number(usage.completedCalls) + ' / 失败 ' + number(usage.failedCalls) + ' 次）';
+    if (usage.promptTokens != null || usage.completionTokens != null) usageText += ' · token ' + number(usage.promptTokens) + ' + ' + number(usage.completionTokens);
+    var blueprintText = blueprint.questionCount
+      ? 'v' + String(blueprint.version || '?') + ' · ' + number(blueprint.questionCount) + ' 题 / ' + number(blueprint.totalScore) + ' 分 / ' + number(blueprint.durationMinutes) + ' 分钟'
+      : '—';
+    return '<div class="e4-ai-detail-inner">' +
+      '<div class="e4-ai-detail-head"><div><h3>实时命题详情</h3>' +
+        '<p class="e4-meta">请求 ' + escapeHtml(String(request.requestId || '—')) + '</p>' +
+        '<p class="e4-meta">operationId ' + escapeHtml(String(request.operationId || '—')) + ' · 任务 ' + escapeHtml(String(request.jobId || '—')) + '</p></div>' +
+        '<div>' + chip(status.label, status.tone) + '</div></div>' +
+      '<p class="e4-ai-stage-line"><span class="e4-ai-stage-label">当前阶段</span><strong>' + escapeHtml(stage) + '</strong>' +
+        '<span class="e4-meta">' + (isAiActive(request) ? '自动刷新中' : '已结束') + '</span></p>' +
+      progressBar(number(progress.percent), tone) +
+      '<p class="e4-meta">已完成 ' + number(progress.approved) + ' / ' + total + (total ? '（' + number(progress.percent) + '%）' : '') +
+        ' · 审核评估 ' + number(progress.evaluations) + ' 次 · 已完成重试 ' + retries + ' 次' +
+        (slots.retryPending ? ' · 待重试槽位 ' + slots.retryPending : '') + (slots.exhausted ? ' · 重试耗尽槽位 ' + slots.exhausted : '') + '</p>' +
+      '<div class="e4-ai-detail-metrics">' +
+        aiMetric('蓝图', blueprintText, blueprint.generationMode === 'realtime-ai-original' ? '实时原创模式' : '服务端未标注生成模式') +
+        aiMetric('模型账本', usageText, '金额状态 ' + (usage.amountStatus === 'unknown' ? '未知（不虚构金额）' : String(usage.amountStatus || '未提供'))) +
+        aiMetric('时间', fmtDateTime(request.createdAt) + ' 创建', (request.finishedAt ? '完成于 ' + fmtDateTime(request.finishedAt) : '更新于 ' + fmtDateTime(request.updatedAt))) +
+      '</div>' + errorHtml + action + '</div>';
+  }
+  function aiCreateNote() {
+    var ai = aiState();
+    if (ai.unavailable) return '服务端未启用实时 AI 命题接口，当前不可创建。';
+    if (ai.creating) return '正在提交幂等请求，请稍候…';
+    if (firstActiveAiRequest()) return '已有实时命题任务进行中；完成或取消后才能创建新任务，避免重复计费。';
+    return 'operationId 幂等：提交失败后重试不会重复创建或重复计费；真实生成会消耗模型调用（账本金额未知）。每 2 秒刷新真实进度，离开页面后停止刷新，后台任务继续。';
+  }
+  function aiSectionHtml() {
+    var ai = aiState(), list = ai.requests || [], active = firstActiveAiRequest();
+    return '<section class="e4-panel e4-ai-section" data-e4-ai-section aria-labelledby="e4-ai-title">' +
+      '<div class="e4-panel-head"><h2 id="e4-ai-title">实时 AI 原创卷</h2><div class="e4-ai-head-chips">' +
+        chip('R5 实时命题', 'violet') + chip('服务端后台任务', 'info') + chip('真实进度 · 可取消', 'muted') + '</div></div>' +
+      '<p class="e4-ai-lead">点击「创建实时 AI 原创卷」后，服务端会在当前账号下建立幂等命题任务，按 v2 蓝图分批实时命制整卷；每道题先经过结构校验、确定性校验、独立求解与语义审校，全部通过才在同一事务内发布为个人试卷。本区域只展示服务端返回的真实阶段、完成数量、重试与失败原因，不模拟进度、不写死题数。</p>' +
+      '<div class="e4-ai-kinds">' +
+        '<div class="e4-ai-kind"><strong>标准模拟卷</strong><span>从已审核发布的 v2 题池按蓝图直接组卷，秒级完成；不实时生成题目，也不消耗命题模型调用。</span></div>' +
+        '<div class="e4-ai-kind"><strong>预生成 AI 模板</strong><span>历史离线生成、审核后入库的模板卷；当前无可用模板，本功能不读取、不复用它们。</span></div>' +
+        '<div class="e4-ai-kind is-live"><strong>实时 AI 原创卷（本区域）</strong><span>按蓝图实时命题、逐题四层审核，失败不发布整卷；有真实 token 消耗（账本金额未知，不虚构），可取消并查看真实失败原因。</span></div>' +
+      '</div>' +
+      '<div class="e4-ai-create-row">' +
+        '<button type="button" class="e4-btn e4-btn-primary" data-e4-ai-create' + (ai.creating || active || ai.unavailable ? ' disabled' : '') + '>' +
+          (ai.creating ? '正在创建实时命题任务…' : (active ? '实时命题进行中…' : '创建实时 AI 原创卷')) + '</button>' +
+        '<p class="e4-ai-create-note e4-meta" data-e4-ai-create-note>' + escapeHtml(aiCreateNote()) + '</p>' +
+      '</div>' +
+      (ai.createError ? '<div class="e4-banner e4-banner-error" role="alert"><div><strong>创建失败</strong><p>' + escapeHtml(ai.createError) + '</p></div></div>' : '') +
+      (ai.actionError ? '<div class="e4-banner e4-banner-error" role="alert"><div><strong>操作失败</strong><p>' + escapeHtml(ai.actionError) + '</p></div></div>' : '') +
+      (ai.unavailable && !ai.createError ? '<div class="e4-banner e4-banner-warn" role="status"><div><strong>实时命题接口不可用</strong><p>' + escapeHtml(ai.error || '服务端未启用该接口，当前只显示已读取到的历史请求。') + '</p></div></div>' : '') +
+      '<div class="e4-ai-body">' +
+        '<div class="e4-ai-list-head"><h3>我的实时命题请求</h3><span class="e4-meta">共 ' + list.length + ' 条 · 按服务端更新时间排序</span></div>' +
+        '<div data-e4-ai-list>' + aiListHtml() + '</div>' +
+        '<div class="e4-ai-detail" data-e4-ai-detail>' + aiDetailHtml() + '</div>' +
+      '</div></section>';
+  }
+  function renderAiPanels() {
+    if (!target) return;
+    var ai = aiState();
+    var list = target.querySelector('[data-e4-ai-list]');
+    if (list) list.innerHTML = aiListHtml();
+    var detail = target.querySelector('[data-e4-ai-detail]');
+    if (detail) detail.innerHTML = aiDetailHtml();
+    var create = target.querySelector('[data-e4-ai-create]');
+    if (create) {
+      var active = firstActiveAiRequest();
+      create.disabled = !!(ai.creating || active || ai.unavailable);
+      create.textContent = ai.creating ? '正在创建实时命题任务…' : (active ? '实时命题进行中…' : '创建实时 AI 原创卷');
+    }
+    var note = target.querySelector('[data-e4-ai-create-note]');
+    if (note) note.textContent = aiCreateNote();
+    bindAiEvents();
+  }
+  function bindAiEvents() {
+    if (!target) return;
+    var create = target.querySelector('[data-e4-ai-create]');
+    if (create) create.onclick = createAiExam;
+    target.querySelectorAll('[data-e4-ai-select]').forEach(function (button) {
+      button.onclick = function () { selectAiRequest(button.getAttribute('data-e4-ai-select')); };
+    });
+    target.querySelectorAll('[data-e4-ai-cancel]').forEach(function (button) {
+      button.onclick = function () { cancelAiExam(button.getAttribute('data-e4-ai-cancel')); };
+    });
+    target.querySelectorAll('[data-e4-ai-detail-retry]').forEach(function (button) {
+      button.onclick = function () { loadAiDetail(button.getAttribute('data-e4-ai-detail-retry')); };
+    });
+  }
+  function createAiExam() {
+    var ai = aiState();
+    if (ai.creating || firstActiveAiRequest()) return;
+    if (!ai.operationId) ai.operationId = 'e4ai-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    ai.creating = true; ai.createError = ''; ai.actionError = '';
+    renderAiPanels();
+    postJson('/api/learning/space/catalog/exams/ai/requests', { operationId: ai.operationId, note: '前端实时 AI 原创卷' })
+      .then(function (value) {
+        if (!mounted) return;
+        var request = (value && value.request) || null;
+        ai.creating = false;
+        if (!request || !request.requestId) {
+          ai.createError = '服务端未返回请求记录，请重试。';
+          renderAiPanels();
+          return;
+        }
+        ai.operationId = '';
+        ai.selectedId = request.requestId;
+        ai.detail = request;
+        upsertAiRequest(request);
+        renderPapers();
+        if (isAiActive(request)) startAiPolling();
+        toast('已提交实时命题任务，由服务端真实生成');
+      }).catch(function (error) {
+        if (!mounted) return;
+        ai.creating = false;
+        ai.createError = aiRequestError(error) + '（可重试；重试会复用同一 operationId，服务端幂等，不会重复创建或重复计费）';
+        renderAiPanels();
+      });
+  }
+  function applyAiDetail(request) {
+    var ai = aiState();
+    ai.detail = request;
+    ai.unavailable = false;
+    ai.detailError = '';
+    upsertAiRequest(request);
+    renderAiPanels();
+  }
+  function stopAiPolling() {
+    var ai = aiState();
+    if (ai.pollTimer) { clearTimeout(ai.pollTimer); ai.pollTimer = null; }
+    ai.pollGen = number(ai.pollGen) + 1;
+  }
+  function startAiPolling() {
+    var ai = aiState();
+    if (!mounted || !ai.selectedId || ai.pollTimer) return;
+    var gen = ai.pollGen;
+    ai.pollTimer = setTimeout(function () {
+      ai.pollTimer = null;
+      pollAiTick(gen);
+    }, 2000);
+  }
+  function pollAiTick(gen) {
+    var ai = aiState();
+    if (!mounted || gen !== ai.pollGen) return;
+    var requestId = ai.selectedId;
+    if (!requestId) return;
+    apiGet('/api/learning/space/catalog/exams/ai/requests/' + encodeURIComponent(requestId)).then(function (value) {
+      if (!mounted || gen !== ai.pollGen || ai.selectedId !== requestId) return;
+      var request = value.request;
+      applyAiDetail(request);
+      if (isAiActive(request)) startAiPolling();
+      else finishAiTerminal(request);
+    }).catch(function (error) {
+      if (!mounted || gen !== ai.pollGen || ai.selectedId !== requestId) return;
+      if (error && error.code === 'AI_EXAM_REQUEST_NOT_FOUND') {
+        ai.detail = null;
+        ai.detailError = aiRequestError(error);
+        renderAiPanels();
+        stopAiPolling();
+        return;
+      }
+      ai.detailError = aiRequestError(error) + '；将自动重试。';
+      renderAiPanels();
+      startAiPolling();
+    });
+  }
+  function finishAiTerminal(request) {
+    if (!mounted) return;
+    if (request.status === 'succeeded') {
+      toast('实时 AI 原创卷已生成');
+      apiGet('/api/learning/space/catalog/exams').then(function (value) {
+        if (!mounted) return;
+        state.papers.exams = value.exams || [];
+        renderPapers();
+      }).catch(function () { renderAiPanels(); });
+      return;
+    }
+    if (request.status === 'failed') toast('实时命题失败：' + String((request.error && request.error.reason) || '服务端未返回原因'));
+    else if (request.status === 'cancelled') toast('已取消实时命题任务');
+    // A terminal request must refresh the page-level metrics/button note, not only the panels.
+    renderPapers();
+  }
+  function loadAiDetail(requestId) {
+    if (!requestId) return;
+    var ai = aiState();
+    ai.selectedId = requestId;
+    stopAiPolling();
+    var gen = ai.pollGen;
+    apiGet('/api/learning/space/catalog/exams/ai/requests/' + encodeURIComponent(requestId)).then(function (value) {
+      if (!mounted || gen !== ai.pollGen || ai.selectedId !== requestId) return;
+      var request = value.request;
+      applyAiDetail(request);
+      if (isAiActive(request)) startAiPolling();
+    }).catch(function (error) {
+      if (!mounted || gen !== ai.pollGen || ai.selectedId !== requestId) return;
+      ai.detail = null;
+      ai.detailError = aiRequestError(error);
+      renderAiPanels();
+      if (!(error && error.code === 'AI_EXAM_REQUEST_NOT_FOUND')) startAiPolling();
+    });
+  }
+  function selectAiRequest(requestId) {
+    if (!requestId) return;
+    var ai = aiState();
+    ai.selectedId = requestId;
+    ai.detail = findAiRequest(requestId);
+    ai.detailError = '';
+    ai.canceling = '';
+    ai.actionError = '';
+    stopAiPolling();
+    renderAiPanels();
+    loadAiDetail(requestId);
+  }
+  function cancelAiExam(requestId) {
+    if (!requestId) return;
+    var ai = aiState();
+    if (ai.canceling) return;
+    ai.canceling = requestId;
+    ai.actionError = '';
+    renderAiPanels();
+    postJson('/api/learning/space/catalog/exams/ai/requests/' + encodeURIComponent(requestId) + '/cancel', {})
+      .then(function (value) {
+        if (!mounted) return;
+        ai.canceling = '';
+        var request = (value && value.request) || null;
+        if (!request) {
+          ai.actionError = '服务端未返回取消结果，请稍后重试。';
+          renderAiPanels();
+          return;
+        }
+        applyAiDetail(request);
+        if (isAiActive(request)) startAiPolling();
+        else if (request.status === 'cancelled') {
+          toast('已取消实时命题任务');
+          renderPapers();
+        }
+      }).catch(function (error) {
+        if (!mounted) return;
+        ai.canceling = '';
+        ai.actionError = '取消失败：' + aiRequestError(error);
+        renderAiPanels();
+      });
   }
   function openPaperRoute(paperId) {
     currentRetry = function () { openPaperRoute(paperId); };
