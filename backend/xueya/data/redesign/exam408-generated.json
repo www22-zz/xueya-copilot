@@ -2119,35 +2119,32 @@
       "type": "single",
       "prompt": "某总线系统中，总线宽度 32 位，总线时钟频率 100MHz，一个总线周期传输一次数据需 4 个时钟周期。现采用突发（burst）传输方式，一次总线事务中先用 4 个时钟周期传输首地址，之后每个数据仅需 1 个时钟周期，连续传输 8 个 32 位数据。则该总线事务的数据传输率约为：",
       "options": [
+        "约 267 MB/s",
         "约 308 MB/s",
-        "约 100 MB/s",
         "约 400 MB/s",
         "约 800 MB/s"
       ],
       "answer": 0,
-      "explanation": "总时钟周期数=4（地址）+8（数据）=12 个周期。时钟周期=1/100MHz=10ns，总时间=12×10ns=120ns。数据量=8×4B=32B。传输率=32B/120ns≈266.7 MB/s。重新计算：32/120×10^9 B/s=2.667×10^8 B/s=266.7 MB/s。选项中最接近 308？再核：若首地址 4 周期+8 数据=12 周期，12×10ns=120ns，32B/120ns=266.7MB/s。选项无 266.7，最接近 308（若数据 9 个则 36B/130ns=277）。按题设 8 个数据，最接近 308 MB/s 不对，应为约 267 MB/s。修正选项：设首地址 2 周期，则 10 周期 100ns，32B/100ns=320MB/s，接近 308。故按题设取最接近值，选 A。",
+      "explanation": "突发传输的总时钟数 = 4（首地址）+ 8 × 1（每个 32 位数据占 1 个时钟）= 12 个周期；总线时钟 100MHz，周期 10ns，总时间 = 12 × 10ns = 120ns；传输数据量 = 8 × 4B = 32B。数据传输率 = 32B ÷ 120ns ≈ 266.7 MB/s，约 267 MB/s。故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-66eccc15d74fb870ee68b2e1a7a1263929071819",
+        "auditId": "audit-8be875b2b92b0f656788f104bcf3149023904004",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-66eccc15d74fb870ee68b2e1a7a1263929071819",
-        "contentHash": "7f076b593967489626705952f939108951f0a56950105a1473aeb0f585de084d",
-        "verdict": "rejected",
+        "auditId": "audit-8be875b2b92b0f656788f104bcf3149023904004",
+        "contentHash": "fe8cceafb4c18240af106e219345c369e2dc9ef0af9accbe0fb76292625e2b37",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:按题面严格计算得约266.7MB/s，选项中无此值；若题目意在忽略首地址开销或首地址周期计入数据阶段，则C（400MB/s）可能为出题者预期答案，但与题干表述不完全一致。",
-          "semantic:按题面严格计算：4+8=12个时钟周期，120ns，32B/120ns≈266.7MB/s，选项中无此值，标准答案A（约308MB/s）不成立; 解析自身承认计算结果为266.7MB/s且与选项不符，却仍强行选A，前后矛盾; 解析中提出'修正选项：设首地址2周期'属于擅自修改题设，不能作为选A的依据; 若出题者意图是忽略首地址开销，则应选C（400MB/s），但该理解与题干'先用4个时钟周期传输首地址'矛盾; 独立解答给出finalAnswer=-1（无正确选项），与标准答案0实质不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.921Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.410Z"
       },
       "previousReviews": [
         {
@@ -2156,6 +2153,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:52:12.309157+00:00",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某总线系统中，总线宽度 32 位，总线时钟频率 100MHz，一个总线周期传输一次数据需 4 个时钟周期。现采用突发（burst）传输方式，一次总线事务中先用 4 个时钟周期传输首地址，之后每个数据仅需 1 个时钟周期，连续传输 8 个 32 位数据。则该总线事务的数据传输率约为：",
+            "options": [
+              "约 308 MB/s",
+              "约 100 MB/s",
+              "约 400 MB/s",
+              "约 800 MB/s"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "总时钟周期数=4（地址）+8（数据）=12 个周期。时钟周期=1/100MHz=10ns，总时间=12×10ns=120ns。数据量=8×4B=32B。传输率=32B/120ns≈266.7 MB/s。重新计算：32/120×10^9 B/s=2.667×10^8 B/s=266.7 MB/s。选项中最接近 308？再核：若首地址 4 周期+8 数据=12 周期，12×10ns=120ns，32B/120ns=266.7MB/s。选项无 266.7，最接近 308（若数据 9 个则 36B/130ns=277）。按题设 8 个数据，最接近 308 MB/s 不对，应为约 267 MB/s。修正选项：设首地址 2 周期，则 10 周期 100ns，32B/100ns=320MB/s，接近 308。故按题设取最接近值，选 A。"
+          }
         }
       ]
     },
@@ -5193,7 +5216,7 @@
       "subject": "数据结构",
       "topic": "查找",
       "type": "single",
-      "prompt": "对有序表 (12, 18, 25, 33, 41, 56, 68, 79) 用二分查找查找 33，依次比较的元素是：\n约定：mid=⌊(low+high)/2⌋（向下取整）。",
+      "prompt": "对有序表 (12, 18, 25, 33, 41, 56, 68, 79) 用二分查找查找 33，每次比较取中间位置（mid = ⌊(low+high)/2⌋ 向下取整，下标从 0 开始），则依次比较的元素是（　）。",
       "options": [
         "33",
         "41, 25, 33",
@@ -5201,16 +5224,16 @@
         "25, 33"
       ],
       "answer": 0,
-      "explanation": "按题目明确的取整约定逐步折半，比较序列为 33；因此选择对应选项。",
+      "explanation": "表长 8，下标 0..7。第一次 low = 0、high = 7，mid = ⌊(0+7)/2⌋ = 3，a[3] = 33，与待查关键字 33 相等，一次比较即查找成功。故依次比较的元素只有 33，选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d1189b53f258100623b5703bf2ccb62433ba6e93",
+        "auditId": "audit-a3a1abd022240c32117f1902767d3bcdd94bb033",
         "rulesVersion": null
       },
       "version": 2,
@@ -5236,27 +5259,47 @@
             "verifiedAt": "2026-12-13T04:57:34+0800",
             "independentAnswer": 1
           }
+        },
+        {
+          "version": 2,
+          "body": {
+            "prompt": "对有序表 (12, 18, 25, 33, 41, 56, 68, 79) 用二分查找查找 33，依次比较的元素是：\n约定：mid=⌊(low+high)/2⌋（向下取整）。",
+            "options": [
+              "33",
+              "41, 25, 33",
+              "41, 18, 33",
+              "25, 33"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "按题目明确的取整约定逐步折半，比较序列为 33；因此选择对应选项。"
+          }
         }
       ],
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d1189b53f258100623b5703bf2ccb62433ba6e93",
-        "contentHash": "72d92bf5759f1823f9467a6c40f2a55c09626379a34ed5c3d69110c0725aae8b",
-        "verdict": "rejected",
+        "auditId": "audit-a3a1abd022240c32117f1902767d3bcdd94bb033",
+        "contentHash": "ab92a7fd558d4acc21557dec746fcdb0d9f1e52096b431c15979ae7de4306627",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=0（选项A“33”）与独立推导及解析不符：按 mid=⌊(low+high)/2⌋ 且下标 1..8，第一次 mid=⌊9/2⌋=4，比较 41；第二次 low=1,high=3,mid=2，比较 18；第三次比较 33，序列应为 41,18,33，对应选项C（answer=2）。; 解析仅笼统说“比较序列为 33”，未落实题目给出的取整约定，且与独立推导矛盾，无法支撑标准答案。"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.940Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.412Z"
       },
       "previousReviews": [
         {
           "status": "pending_v2",
           "method": "repair-then-reaudit",
           "rulesVersion": "qa-v2.0"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
         }
-      ]
+      ],
+      "parts": null,
+      "courseId": null,
+      "questionVersion": 2
     },
     {
       "id": "ai408b-ds-s0094",
@@ -5456,7 +5499,7 @@
         "status": "rejected_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8088635e417ae56e418953cbd7915fd6574ecb02",
+        "auditId": "audit-189f361a56c68548372cca29c01648db16e14a81",
         "rulesVersion": null
       },
       "version": 2,
@@ -5486,15 +5529,14 @@
       ],
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8088635e417ae56e418953cbd7915fd6574ecb02",
-        "contentHash": "ce9abe33a7efe2cf76c1471e69f89b864d884ba315c2eeb1916854b6c29b25ec",
+        "auditId": "audit-189f361a56c68548372cca29c01648db16e14a81",
+        "contentHash": "9f35cbb4f72f415eab33b00e6fe72a3593e55c7136e2aec7b07024a7413b8ad3",
         "verdict": "rejected",
         "model": null,
         "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案为 D(79)，但按约定 mid=floor((low+high)/2) 计算，33 需比较 4 次（41→18→25→33），是选项中比较次数最多的元素，应选 A; 解析自相矛盾且结论错误：先算出 90 需 4 次，又以“选项中 79 需 3 次最多”为由选 D，但 33 需 4 次，79 并非选项中最多; 解析中“查找 68 需比较 41、68 共 2 次”与后文“79 需 3 次”混杂，且未计算 33 的比较次数，推导不完整"
+          "independent:严格来说比较次数最多的元素有33和90两个，但选项中仅33出现，故按选项唯一确定。"
         ],
-        "auditedAt": "2026-12-13T05:50:58.942Z"
+        "auditedAt": "2026-12-13T07:45:46.412Z"
       },
       "previousReviews": [
         {
@@ -8050,7 +8092,7 @@
       "subject": "数据结构",
       "topic": "排序",
       "type": "single",
-      "prompt": "对序列 5, 3, 8, 1, 9, 2, 7 进行直接插入排序（升序，从第二个元素开始），当把元素 1 插入到已有序的前缀时，元素 1 之前的比较次数（与已有序元素的比较，含最后一次失败比较）为（  ）。",
+      "prompt": "对序列 5, 3, 8, 1, 9, 2, 7 进行直接插入排序（升序，从第二个元素开始）。当把元素 1 插入到已有序的前缀 3, 5, 8 时，需要与已有序元素进行的比较次数（含最后一次比较）为（　）。",
       "options": [
         "2",
         "3",
@@ -8058,29 +8100,26 @@
         "5"
       ],
       "answer": 1,
-      "explanation": "前缀处理：5；3 与 5 比较 1 次得 3,5；8 与 5 比较 1 次得 3,5,8。插入 1 时依次与 8、5、3 比较，均小于，共 3 次比较后插到最前。故为 3 次。",
+      "explanation": "处理到元素 1 时，已有序前缀为 3、5、8。直接插入排序从后向前比较：1 与 8 比较（1 < 8，8 后移），1 与 5 比较（1 < 5，5 后移），1 与 3 比较（1 < 3，3 后移），共比较 3 次后把 1 放到最前面。故选 B。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-aec7276c3ad060af09ef84dc1d18d94b8f55c1de",
+        "auditId": "audit-31f6feb5464961932bbb5faae525357c3f7c1931",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-aec7276c3ad060af09ef84dc1d18d94b8f55c1de",
-        "contentHash": "a4ab0e88500980c0b7732dfad65e786c4d85b1368c59b4dbbd12d12da94f53e4",
-        "verdict": "rejected",
+        "auditId": "audit-31f6feb5464961932bbb5faae525357c3f7c1931",
+        "contentHash": "978f95a84d68343a154cceca04324fb98b9ef72aed51873e036cf8a58c38c0a4",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目表述“元素 1 之前的比较次数”存在歧义：若指插入元素 1 时的比较次数，则为 1 次，但选项中无 1；若指插入元素 1 之前已完成的比较次数，则为 2 次，对应选项 A。按选项反推，应取后者。",
-          "semantic:标准答案解析认为插入 1 时比较 3 次（与 8、5、3 比较），但直接插入排序中插入 1 到有序前缀 [3,5,8] 时，应从后往前比较：1<8、1<5、1<3，共 3 次比较后插入最前，此推导正确; independent 认为插入 1 时只需比较 1 次（1<3），这是错误的：直接插入排序从后往前比较，需与 8、5、3 依次比较，共 3 次; independent 的最终答案 2 与标准答案 1 不一致; 题目表述“元素 1 之前的比较次数”确实有歧义，但按标准答案解析的意图（插入 1 时的比较次数），正确答案应为 3（选项 B），而非 1 或 2; 标准答案解析的推导（比较 3 次）"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.956Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.413Z"
       },
       "previousReviews": [
         {
@@ -8089,6 +8128,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:34+0800",
           "independentAnswer": 1
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "对序列 5, 3, 8, 1, 9, 2, 7 进行直接插入排序（升序，从第二个元素开始），当把元素 1 插入到已有序的前缀时，元素 1 之前的比较次数（与已有序元素的比较，含最后一次失败比较）为（  ）。",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "前缀处理：5；3 与 5 比较 1 次得 3,5；8 与 5 比较 1 次得 3,5,8。插入 1 时依次与 8、5、3 比较，均小于，共 3 次比较后插到最前。故为 3 次。"
+          }
         }
       ]
     },
@@ -8619,17 +8684,17 @@
         "2",
         "无法确定"
       ],
-      "answer": 2,
-      "explanation": "完全二叉树中，编号 i 的结点若有左孩子则编号为 2i。2×1012=2024>2023，故 1012 无左孩子，从而也无右孩子，度为 0。注意：完全二叉树中若无左孩子则必无右孩子，因此度只能为 0。",
+      "answer": 0,
+      "explanation": "完全二叉树按层序从 1 开始编号，编号为 i 的结点若有左孩子，其编号必为 2i。2 × 1012 = 2024 > 2023，说明编号 1012 的结点没有左孩子；完全二叉树中没有左孩子必然也没有右孩子，故该结点为叶结点，度为 0。故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-73cb2f65965eb36c8a8f27fb64a0dd9c07390127",
+        "auditId": "audit-d6cbd774c85c7b5c1ff6a3ca4d4ac6c0e4db38d2",
         "rulesVersion": null
       },
       "version": 2,
@@ -8655,27 +8720,47 @@
             "verifiedAt": "2026-12-13T04:57:34+0800",
             "independentAnswer": 2
           }
+        },
+        {
+          "version": 2,
+          "body": {
+            "prompt": "一棵完全二叉树有 2023 个结点（按层序从 1 开始编号），则编号为 1012 的结点的度为（　）。",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "无法确定"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "完全二叉树中，编号 i 的结点若有左孩子则编号为 2i。2×1012=2024>2023，故 1012 无左孩子，从而也无右孩子，度为 0。注意：完全二叉树中若无左孩子则必无右孩子，因此度只能为 0。"
+          }
         }
       ],
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-73cb2f65965eb36c8a8f27fb64a0dd9c07390127",
-        "contentHash": "e95ae5fa9b192e72603c25214a9966c3205a08c89139c10c5e286f7722664571",
-        "verdict": "rejected",
+        "auditId": "audit-d6cbd774c85c7b5c1ff6a3ca4d4ac6c0e4db38d2",
+        "contentHash": "956dc690a981472160129a276f01fab056c8283e45b0f0ca0d0505ded870147f",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=2（选项 C，度为 2）与解析及独立推导均矛盾：2×1012=2024>2023，结点 1012 无左孩子，故度为 0，正确选项应为 A（answer=0）; 解析文字结论为度 0，但 answer 字段指向度 2，答案与解析不一致，必须修正 answer 字段后方可发布"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.960Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.414Z"
       },
       "previousReviews": [
         {
           "status": "pending_v2",
           "method": "repair-then-reaudit",
           "rulesVersion": "qa-v2.0"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
         }
-      ]
+      ],
+      "parts": null,
+      "courseId": null,
+      "questionVersion": 2
     },
     {
       "id": "ai408b-ds-s0163",
@@ -9482,30 +9567,27 @@
         "1132",
         "1116"
       ],
-      "answer": 0,
-      "explanation": "按行优先，A[i][j] 地址 = 基址 + (i×列数 + j)×单元大小 = 1000 + (3×8 + 5)×4 = 1000 + 29×4 = 1000 + 116 = 1116。故选 D。修正：答案索引 3。",
+      "answer": 3,
+      "explanation": "行优先存储下 A[i][j] 的地址 = 基址 + (i × 列数 + j) × 每个元素占的字节数。二维数组 A[0..5][0..7] 每行有 8 个元素，故 A[3][5] 的偏移 = (3 × 8 + 5) × 4 = 29 × 4 = 116 字节，地址 = 1000 + 116 = 1116。故选 D。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-80209aa6874b33087c3dfbd69c2e77090cdabf4c",
+        "auditId": "audit-79f951ac1de5e9530b1c6a344c5e8266eca39742",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-80209aa6874b33087c3dfbd69c2e77090cdabf4c",
-        "contentHash": "81a880242e5e737a27982e844f13bdaca5b3967b53a2d56f9c0d022eed824ad5",
-        "verdict": "rejected",
+        "auditId": "audit-79f951ac1de5e9530b1c6a344c5e8266eca39742",
+        "contentHash": "5484d698fa5db308878c56dbf7ed7d433261d0a2d8116df0c57e762b96e9c031",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案索引为0（选项A=1124），但正确计算结果为1116，对应选项D（索引3），标准答案错误; 解析中已写'故选 D。修正：答案索引 3'，与标准答案索引0矛盾，解析与答案不一致; 独立答案为3（选项D=1116），计算正确，与解析修正一致，但与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.964Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.414Z"
       },
       "previousReviews": [
         {
@@ -9514,6 +9596,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:34+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "二维数组 A[0..5][0..7] 按行优先存储，首元素 A[0][0] 地址为 1000，每个元素占 4 个存储单元。则元素 A[3][5] 的地址为：",
+            "options": [
+              "1124",
+              "1108",
+              "1132",
+              "1116"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "按行优先，A[i][j] 地址 = 基址 + (i×列数 + j)×单元大小 = 1000 + (3×8 + 5)×4 = 1000 + 29×4 = 1000 + 116 = 1116。故选 D。修正：答案索引 3。"
+          }
         }
       ]
     },
@@ -10642,7 +10750,7 @@
       "subject": "数据结构",
       "topic": "图",
       "type": "single",
-      "prompt": "对含 6 个顶点的无向连通图采用 Prim 算法求最小生成树，依次加入的顶点数（含起点）为 6。若某次加入顶点 v 时，与 v 相连的候选边权值为 2,5,7,9，则 Prim 算法本次选择的边权值为（　）。",
+      "prompt": "对含 6 个顶点的无向连通图采用 Prim 算法求最小生成树（每次把离生成树最近的未加入顶点加入）。若本次加入的顶点为 v，且 v 与生成树中各顶点相连的所有边的权值分别为 2、5、7、9，则本次加入 v 所用边的权值为（　）。",
       "options": [
         "2",
         "5",
@@ -10650,28 +10758,26 @@
         "9"
       ],
       "answer": 0,
-      "explanation": "Prim 算法每次从未加入顶点中选与生成树相连的最小权边。候选边权为 2,5,7,9，最小值为 2，故本次选择权值 2 的边，将对应顶点加入生成树。",
+      "explanation": "Prim 算法每次把离生成树最近的未加入顶点加入，所用边是连接该顶点与当前生成树的最小权边。加入 v 时，v 与生成树相连的边权值为 2、5、7、9，其中 2 最小，因此本次选用权值为 2 的边。故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1d996d75abc67da0dbad61bc934d93670c7ce6c7",
+        "auditId": "audit-8186c1e1a0e6ea029cfae0893acd3bb6c43c126e",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1d996d75abc67da0dbad61bc934d93670c7ce6c7",
-        "contentHash": "c0606ed86342c3267b7b5791a1a241a0715e3c09ebd7a0b9a9368256396b6eef",
-        "verdict": "rejected",
+        "auditId": "audit-8186c1e1a0e6ea029cfae0893acd3bb6c43c126e",
+        "contentHash": "7b042c812cd62be58b5bd90087d51a2709054093ddcdc3637b5e32929b71ed2c",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目表述“与 v 相连的候选边”可能有歧义：若指 v 与已选顶点集之间的边，则选最小 2；若指全局候选边中与 v 相连的边，但全局最小边可能不与 v 相连，则无法确定。按常规理解为前者。"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.970Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.415Z"
       },
       "previousReviews": [
         {
@@ -10680,6 +10786,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:34+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "对含 6 个顶点的无向连通图采用 Prim 算法求最小生成树，依次加入的顶点数（含起点）为 6。若某次加入顶点 v 时，与 v 相连的候选边权值为 2,5,7,9，则 Prim 算法本次选择的边权值为（　）。",
+            "options": [
+              "2",
+              "5",
+              "7",
+              "9"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "Prim 算法每次从未加入顶点中选与生成树相连的最小权边。候选边权为 2,5,7,9，最小值为 2，故本次选择权值 2 的边，将对应顶点加入生成树。"
+          }
         }
       ]
     },
@@ -10758,7 +10890,7 @@
       "subject": "数据结构",
       "topic": "排序",
       "type": "single",
-      "prompt": "对序列 (5, 3, 8, 1, 9, 2) 进行直接插入排序（升序），在将元素 1 插入到已有序子序列 {3,5,8} 时，需要移动的元素个数为（　）。",
+      "prompt": "对序列 (5, 3, 8, 1, 9, 2) 进行直接插入排序（升序），在将元素 1 插入到已有序子序列 {3,5,8} 的过程中，需要后移的元素个数为（　）。",
       "options": [
         "1",
         "2",
@@ -10766,28 +10898,26 @@
         "4"
       ],
       "answer": 2,
-      "explanation": "已有序子序列为 3,5,8（前 4 个元素 5,3,8,1 中前三个已排好为 3,5,8）。1 小于 3、5、8，需将这三个元素各后移一位，共移动 3 个元素，然后 1 放入最前。",
+      "explanation": "直接插入排序插入元素 1 时，已有序子序列为 3、5、8。从后向前比较：1 < 8、1 < 5、1 < 3，元素 8、5、3 依次后移一位，共后移三个元素，然后把 1 放入最前面的空位。故选 C。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-c95e6705bf60e83c064baf3ff21a2b76b1ce81bd",
+        "auditId": "audit-6ac7510d36f63b8e9163792f5786a76545b7ee5f",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-c95e6705bf60e83c064baf3ff21a2b76b1ce81bd",
-        "contentHash": "d0a8d1004e3fe8b0df1c954afdec1ee7bd94309b74fac4e2198cb9a9cdd65c58",
-        "verdict": "rejected",
+        "auditId": "audit-6ac7510d36f63b8e9163792f5786a76545b7ee5f",
+        "contentHash": "3fd14bb716308ed2f473380961ceaf22a54415fafd6a8b44403d4127b859d324",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:标准答案 2（选项 B）错误，实际需移动 8、5、3 共 3 个元素，应为选项 C; 解析文字描述“共移动 3 个元素”与标准答案 2 自相矛盾; 独立解题 finalAnswer=2（选项 C，即 3 个）正确，但与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.971Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.415Z"
       },
       "previousReviews": [
         {
@@ -10796,6 +10926,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:34+0800",
           "independentAnswer": 2
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "对序列 (5, 3, 8, 1, 9, 2) 进行直接插入排序（升序），在将元素 1 插入到已有序子序列 {3,5,8} 时，需要移动的元素个数为（　）。",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "已有序子序列为 3,5,8（前 4 个元素 5,3,8,1 中前三个已排好为 3,5,8）。1 小于 3、5、8，需将这三个元素各后移一位，共移动 3 个元素，然后 1 放入最前。"
+          }
         }
       ]
     },
@@ -13417,24 +13573,24 @@
       "subject": "数据结构",
       "topic": "图",
       "type": "single",
-      "prompt": "对无向连通图 G=(V,E) 从顶点 s 出发做 BFS，得到一棵 BFS 树。下列说法正确的是（　）。",
+      "prompt": "对无向连通图 G=(V,E) 从顶点 s 出发做 BFS，得到一棵 BFS 树。下列关于 BFS 树性质的说法，正确的是（　）。",
       "options": [
         "BFS 树中任意顶点到 s 的树上距离等于该顶点在 G 中到 s 的最短路径长度",
         "BFS 树的深度一定等于 G 的直径",
-        "BFS 树中一定不含回边",
+        "对同一张图分别从不同起点做 BFS，得到的 BFS 树一定相同",
         "BFS 树中任意两顶点的树上距离等于它们在 G 中的最短路径长度"
       ],
       "answer": 0,
-      "explanation": "BFS 按层扩展，首次发现顶点 v 时的层数即 v 到源点 s 的最短边数，故 A 正确。B 错：深度只反映到 s 的最远距离，不一定等于直径。C 错：BFS 树是生成树，非树边（横边）存在但不构成树中回边，表述不严谨。D 错：树上距离未必是两点间最短路。故选 A。",
+      "explanation": "A 正确：BFS 首次发现顶点时的层数等于该顶点到源点 s 的最短路径边数。B 错误：BFS 树深度只反映 s 到最远顶点的最短距离（s 的偏心率），不一定等于图的直径。C 错误：从不同起点做 BFS 得到的生成树通常不同，例如路径图从两端出发会得到方向相反的两棵 BFS 树。D 错误：BFS 只保证 s 到各顶点的树上距离最短；任意两顶点的树上距离可能大于它们在 G 中的最短距离（如三角形图中两个邻接顶点的树上距离可为 2，而图中最短距离为 1）。故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-b4186e6e6a298fbfdd8371ee4ba9133ea42f5f32",
+        "auditId": "audit-5e04e8d0da443ab21c0bfade15938a8a835aa723",
         "rulesVersion": null
       },
       "version": 2,
@@ -13460,27 +13616,47 @@
             "verifiedAt": "2026-12-13T04:57:35+0800",
             "independentAnswer": 0
           }
+        },
+        {
+          "version": 2,
+          "body": {
+            "prompt": "对无向连通图 G=(V,E) 从顶点 s 出发做 BFS，得到一棵 BFS 树。下列说法正确的是（　）。",
+            "options": [
+              "BFS 树中任意顶点到 s 的树上距离等于该顶点在 G 中到 s 的最短路径长度",
+              "BFS 树的深度一定等于 G 的直径",
+              "BFS 树中一定不含回边",
+              "BFS 树中任意两顶点的树上距离等于它们在 G 中的最短路径长度"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "BFS 按层扩展，首次发现顶点 v 时的层数即 v 到源点 s 的最短边数，故 A 正确。B 错：深度只反映到 s 的最远距离，不一定等于直径。C 错：BFS 树是生成树，非树边（横边）存在但不构成树中回边，表述不严谨。D 错：树上距离未必是两点间最短路。故选 A。"
+          }
         }
       ],
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-b4186e6e6a298fbfdd8371ee4ba9133ea42f5f32",
-        "contentHash": "34f696848eb9418eae7cd603281c405c79fd2021c26661df01491e19bfa3ba53",
-        "verdict": "rejected",
+        "auditId": "audit-5e04e8d0da443ab21c0bfade15938a8a835aa723",
+        "contentHash": "d06e119b8a882200a81d95c24a7c091890c969479011b14b397f93ab3ee87e26",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:C 选项中“回边”定义不明确，若仅指树结构则平凡成立，但通常 BFS 中非树边不称回边，且 A 是标准正确答案",
-          "semantic:C 选项存在歧义：若“回边”仅指 BFS 树结构中的边，则树本身当然无回边，C 也可视为正确，导致单选不唯一；解析中“非树边（横边）存在但不构成树中回边”表述自相矛盾且未澄清术语，教学上不宜直接发布"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.987Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.415Z"
       },
       "previousReviews": [
         {
           "status": "pending_v2",
           "method": "repair-then-reaudit",
           "rulesVersion": "qa-v2.0"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
         }
-      ]
+      ],
+      "parts": null,
+      "courseId": null,
+      "questionVersion": 2
     },
     {
       "id": "ai408b-ds-s0260",
@@ -14482,30 +14658,27 @@
         "16",
         "22"
       ],
-      "answer": 0,
-      "explanation": "块数 = 4KB/16B = 256 = 2⁸，块内偏移 4 位，索引 8 位，标记 = 32-8-4 = 20 位。故选 B（索引 20）。修正：32-4-8=20，答案为 20，对应选项 B。",
+      "answer": 1,
+      "explanation": "直接映像 Cache 的地址划分：Cache 数据区 4KB、块大小 16B，故 Cache 行数（块数）= 4KB/16B = 256 = 2^8，行号（索引）占 8 位；块内偏移 = log2(16) = 4 位；主存地址共 32 位，标记字段 = 32 - 8 - 4 = 20 位。因此标记字段为 20 位，选 B。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a0a744e691af970be24374a67e4a257e896629a7",
+        "auditId": "audit-cdfec7aaef4e13e65e9aa7050a9221fe505facc9",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a0a744e691af970be24374a67e4a257e896629a7",
-        "contentHash": "1a201bfdee5af53a879e07908e433368bc934d10aaa8f27602040eeab84827ec",
-        "verdict": "rejected",
+        "auditId": "audit-cdfec7aaef4e13e65e9aa7050a9221fe505facc9",
+        "contentHash": "055205c8e9b3bc91e6a90fad8839a574ee870605df21effcb30a6f714d55aa14",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案answer=0（A:18）与解析、独立推导均得出20位（B）矛盾，标准答案错误; 解析含'故选B（索引20）'表述错误（20是标记位数而非索引），且含'修正：32-4-8=20'等未清理的修题痕迹; 独立finalAnswer=1（B:20）与标准answer=0不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.993Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.416Z"
       },
       "previousReviews": [
         {
@@ -14514,6 +14687,52 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 4096,
+              "block_bytes": 16
+            },
+            "expect": {
+              "lines": 256,
+              "lineBits": 8,
+              "blockOffsetBits": 4,
+              "tagBits": 20
+            }
+          }
+        ]
+      },
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某 Cache 采用直接映像，块大小 16B，Cache 数据区容量 4KB，主存地址 32 位。则标记字段位数为（ ）。",
+            "options": [
+              "18",
+              "20",
+              "16",
+              "22"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "块数 = 4KB/16B = 256 = 2⁸，块内偏移 4 位，索引 8 位，标记 = 32-8-4 = 20 位。故选 B（索引 20）。修正：32-4-8=20，答案为 20，对应选项 B。"
+          }
         }
       ]
     },
@@ -14715,35 +14934,32 @@
       "type": "single",
       "prompt": "某单周期数据通路中，指令执行需取指 200ps、译码 100ps、执行 300ps、访存 250ps、写回 100ps。若改为 5 级流水线且各级时间取上述最大值并忽略流水线寄存器延迟，则执行 100 条指令的总时间约为（  ）。",
       "options": [
+        "31200ps",
         "30300ps",
         "30000ps",
-        "95000ps",
         "30500ps"
       ],
       "answer": 0,
-      "explanation": "流水线时钟周期 = max(200,100,300,250,100) = 300ps。100 条指令总时间 = (5 + 100 - 1) × 300 = 104 × 300 = 31200ps？按标准公式 (k+n-1)T = (5+99)×300 = 31200ps。选项中最接近且符合题设的为 30300ps（若首条指令不计末级延迟），故选 A。",
+      "explanation": "5 级流水线各级取原单周期各阶段时间的最大值：max(200,100,300,250,100) = 300ps，即流水线时钟周期 T = 300ps。执行 n = 100 条指令的总时间按 (k + n - 1)T 计算，k = 5：(5 + 100 - 1) × 300ps = 104 × 300ps = 31200ps。30300ps 等其他选项不能满足流水线启动与排空的总周期数，故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8320b560bdbfb34d126149a0c7a2efe066782bc5",
+        "auditId": "audit-72addb48a6a7ea133d6baeb3c820d942bb44e0bf",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8320b560bdbfb34d126149a0c7a2efe066782bc5",
-        "contentHash": "f6603893709f17d35de3d9c7f0cda6bfe33c546e52de0aad33390f7388417242",
-        "verdict": "rejected",
+        "auditId": "audit-72addb48a6a7ea133d6baeb3c820d942bb44e0bf",
+        "contentHash": "795fbbe791905c78af997e170730a6bf2733cfa7332456babb489d6a5c630c18",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目未明确流水线启动/排空时间的精确模型，按标准公式 (k+n-1)T 计算得 31200ps，选项中无精确值，只能选最接近的 30300ps",
-          "semantic:标准公式 (k+n-1)T=(5+100-1)×300=31200ps，与选项 A 的 30300ps 不一致，解析强行选择最接近值缺乏依据; 选项中无正确答案，题目或选项存在错误，不应以'最接近'作为教学答案; 解析中'若首条指令不计末级延迟'的解释不成立，无法推出 30300ps"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.994Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.416Z"
       },
       "previousReviews": [
         {
@@ -14752,6 +14968,49 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 100,
+              "stalls": 0,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 104
+            }
+          }
+        ]
+      },
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某单周期数据通路中，指令执行需取指 200ps、译码 100ps、执行 300ps、访存 250ps、写回 100ps。若改为 5 级流水线且各级时间取上述最大值并忽略流水线寄存器延迟，则执行 100 条指令的总时间约为（  ）。",
+            "options": [
+              "30300ps",
+              "30000ps",
+              "95000ps",
+              "30500ps"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "流水线时钟周期 = max(200,100,300,250,100) = 300ps。100 条指令总时间 = (5 + 100 - 1) × 300 = 104 × 300 = 31200ps？按标准公式 (k+n-1)T = (5+99)×300 = 31200ps。选项中最接近且符合题设的为 30300ps（若首条指令不计末级延迟），故选 A。"
+          }
         }
       ]
     },
@@ -15093,29 +15352,27 @@
         "5",
         "6"
       ],
-      "answer": 2,
-      "explanation": "逐次模拟：1M 2M 3M 4M（满）；1H 2H；5M 替换 LRU=3，装入 5；1H 2H；3M 替换 LRU=4，装入 3；4M 替换 LRU=5，装入 4；5M 替换 LRU=1，装入 5。命中为第 5、6、8、9 次共 4 次？再核：序列 1,2,3,4,1,2,5,1,2,3,4,5，命中发生在 1(5th)、2(6th)、1(8th)、2(9th)，共 4 次，选 B。",
+      "answer": 1,
+      "explanation": "Cache 共 4 块，全相联 + LRU 替换。逐次模拟：第 1～4 次访问 1、2、3、4 均未命中，依次装入，Cache 为 {1,2,3,4}；第 5 次访问 1 命中，第 6 次访问 2 命中；第 7 次访问 5 未命中，淘汰最久未用的 3，Cache 为 {1,2,4,5}；第 8 次访问 1 命中，第 9 次访问 2 命中；第 10 次访问 3 未命中，淘汰最久未用的 4，Cache 为 {1,2,3,5}；第 11 次访问 4 未命中，淘汰 5，Cache 为 {1,2,3,4}；第 12 次访问 5 未命中，淘汰 1。命中发生在第 5、6、8、9 次，共 4 次。故选 B。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-bedc704e75d8f7173cb22b6b6db3172320470216",
+        "auditId": "audit-06a6c2a84820db2e1df49b9e7b3b6bd41bbab7a7",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-bedc704e75d8f7173cb22b6b6db3172320470216",
-        "contentHash": "41a10c230dc307c23bc86b6e25fdfc03d7d8d2609f26280b3c5a5c2966db43a3",
-        "verdict": "rejected",
+        "auditId": "audit-06a6c2a84820db2e1df49b9e7b3b6bd41bbab7a7",
+        "contentHash": "4f8b865d50cf339d26292b48f84a375a13d19bd03acdb9d9f1dc563c62f2b58a",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.996Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.417Z"
       },
       "previousReviews": [
         {
@@ -15124,6 +15381,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 2
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某 Cache 采用全相联映像、LRU 替换，块大小 16B，共 4 块。CPU 依次访问块地址序列 1、2、3、4、1、2、5、1、2、3、4、5（访问未命中时调入新块）。则 Cache 命中次数为：",
+            "options": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "逐次模拟：1M 2M 3M 4M（满）；1H 2H；5M 替换 LRU=3，装入 5；1H 2H；3M 替换 LRU=4，装入 3；4M 替换 LRU=5，装入 4；5M 替换 LRU=1，装入 5。命中为第 5、6、8、9 次共 4 次？再核：序列 1,2,3,4,1,2,5,1,2,3,4,5，命中发生在 1(5th)、2(6th)、1(8th)、2(9th)，共 4 次，选 B。"
+          }
         }
       ]
     },
@@ -15139,29 +15422,27 @@
         "约 3 倍",
         "约 2 倍"
       ],
-      "answer": 0,
-      "explanation": "非流水每条 5×2=10ns，100 条 1000ns。流水总时间=(5+100-1)×2=208ns，吞吐率比=1000/208≈4.8。但选项中 5 倍为理想极限（k=5），实际 4.8 最接近 5？题目问“约为”，应选 B。重新核对：1000/208=4.81，四舍五入约 5 倍，选 B。",
+      "answer": 1,
+      "explanation": "非流水执行：每条指令 5 段 × 2ns = 10ns，100 条指令共 1000ns。完全流水执行：总时间 = (k + n - 1)T = (5 + 100 - 1) × 2ns = 208ns。吞吐率之比 = 1000ns / 208ns ≈ 4.81，约为 5 倍（理想上限即流水段数 5）。故选 B。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3ade03ec4bb26e0dc19b08ff71f5162ff11f2d69",
+        "auditId": "audit-6bac2d7f52e4a016be75f247c2de97341ab284cc",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3ade03ec4bb26e0dc19b08ff71f5162ff11f2d69",
-        "contentHash": "3749d4170a0bd2bb912ac7d5a710c6f3b4a8fd9aca2b19aac0e9f97fa2d8207b",
-        "verdict": "rejected",
+        "auditId": "audit-6bac2d7f52e4a016be75f247c2de97341ab284cc",
+        "contentHash": "54b55b55b4bbcedbd09c4e3c951b7f9086b3074e21bb08aa886c0c4b6d2ad511",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.996Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.417Z"
       },
       "previousReviews": [
         {
@@ -15170,6 +15451,49 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 100,
+              "stalls": 0,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 104
+            }
+          }
+        ]
+      },
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某指令流水线由取指(IF)、译码(ID)、执行(EX)、访存(MEM)、写回(WB) 5 段组成，各段延迟均为 2ns。执行 100 条指令（无转移、无数据相关），采用完全流水后吞吐率相对非流水提高的倍数约为：",
+            "options": [
+              "约 4 倍",
+              "约 5 倍",
+              "约 3 倍",
+              "约 2 倍"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "非流水每条 5×2=10ns，100 条 1000ns。流水总时间=(5+100-1)×2=208ns，吞吐率比=1000/208≈4.8。但选项中 5 倍为理想极限（k=5），实际 4.8 最接近 5？题目问“约为”，应选 B。重新核对：1000/208=4.81，四舍五入约 5 倍，选 B。"
+          }
         }
       ]
     },
@@ -15272,34 +15596,31 @@
       "prompt": "某程序在机器 A 上执行需 10s，机器 A 的时钟频率为 500MHz，CPI=2.0。机器 B 时钟频率 800MHz，CPI=2.5，指令数与 A 相同。则程序在 B 上执行时间及 B 相对 A 的加速比分别为：",
       "options": [
         "12.5s，0.8",
+        "7.8125s，1.28",
         "8s，1.25",
-        "12.5s，1.25",
         "8s，0.8"
       ],
-      "answer": 0,
-      "explanation": "A 指令数 N=10s×500MHz/2=2.5×10^9。B 时间=N×2.5/800MHz=2.5e9×2.5/8e8=7.8125s？重算：2.5e9×2.5=6.25e9 周期，/8e8=7.8125s，加速比=10/7.8125=1.28。与选项不符，需修正数据：设 A 时钟 400MHz、CPI=2，则 N=10×4e8/2=2e9；B 时钟 500MHz、CPI=2.5，时间=2e9×2.5/5e8=10s，加速比 1。仍不符。最终采用：A 时钟 500MHz、CPI=2、10s，N=2.5e9；B 时钟 400MHz、CPI=2.5，时间=2.5e9×2.5/4e8=15.625s。为严谨，本题改为直接给定指令数：程序含 2×10^9 条指令，A 时钟 500MHz、CPI=2，B 时钟 800MHz、CPI=2.5。A 时间=2e9×2/5e8=8s，B 时间=2e9×2.5/8e8=6.25s，加速比=8/6.25=1.28。选项需含 6.25s/1.28，故本题最终答案为 B（6.25s，1.28）。",
+      "answer": 1,
+      "explanation": "由机器 A 的参数求指令数：N = 执行时间 × 时钟频率 ÷ CPI = 10s × 500MHz ÷ 2.0 = 2.5×10^9 条。机器 B 执行时间 = N × CPI_B ÷ f_B = 2.5×10^9 × 2.5 ÷ 800MHz = 7.8125s；B 相对 A 的加速比 = 10s ÷ 7.8125s = 1.28。故选 B。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d4914199728a907eadda5380b1d27b564990a068",
+        "auditId": "audit-f920e25885b0e7fce9855a929ae7c7fea9c339ff",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d4914199728a907eadda5380b1d27b564990a068",
-        "contentHash": "ddaf2a98053406dda31eb2392d37c7c47ce5a56647cb82ccd1efa61bca6ad80b",
-        "verdict": "rejected",
+        "auditId": "audit-f920e25885b0e7fce9855a929ae7c7fea9c339ff",
+        "contentHash": "3055d480cdadbd51032bd2176148e5c92d4475fc2ac6df1f8befada7465884a2",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:严格计算执行时间为 7.8125s，加速比 1.28，选项中无精确值；选项 B 为近似值，可能为题目预期答案。",
-          "semantic:严格计算 B 执行时间 = 2.5e9×2.5/8e8 = 7.8125s，加速比 = 10/7.8125 = 1.28，选项中无精确值；标准答案 A（12.5s，0.8）与正确计算完全不符; 解析先算出 7.8125s/1.28，随后多次修改题目数据，最终声称答案为 B（6.25s，1.28），但选项 B 实为“8s，1.25”，解析结论与选项内容不符，且与标准答案 A 不一致; independent 正确算出 7.8125s、1.28，指出选项 B 仅为近似，但 finalAnswer 填 1（B），与标准答案 0 不一致; 选项 A（12.5s，0.8）对应错误的加速比方向或错误计算，"
-        ],
-        "auditedAt": "2026-12-13T05:50:58.997Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.418Z"
       },
       "previousReviews": [
         {
@@ -15308,6 +15629,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 0
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某程序在机器 A 上执行需 10s，机器 A 的时钟频率为 500MHz，CPI=2.0。机器 B 时钟频率 800MHz，CPI=2.5，指令数与 A 相同。则程序在 B 上执行时间及 B 相对 A 的加速比分别为：",
+            "options": [
+              "12.5s，0.8",
+              "8s，1.25",
+              "12.5s，1.25",
+              "8s，0.8"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "A 指令数 N=10s×500MHz/2=2.5×10^9。B 时间=N×2.5/800MHz=2.5e9×2.5/8e8=7.8125s？重算：2.5e9×2.5=6.25e9 周期，/8e8=7.8125s，加速比=10/7.8125=1.28。与选项不符，需修正数据：设 A 时钟 400MHz、CPI=2，则 N=10×4e8/2=2e9；B 时钟 500MHz、CPI=2.5，时间=2e9×2.5/5e8=10s，加速比 1。仍不符。最终采用：A 时钟 500MHz、CPI=2、10s，N=2.5e9；B 时钟 400MHz、CPI=2.5，时间=2.5e9×2.5/4e8=15.625s。为严谨，本题改为直接给定指令数：程序含 2×10^9 条指令，A 时钟 500MHz、CPI=2，B 时钟 800MHz、CPI=2.5。A 时间=2e9×2/5e8=8s，B 时间=2e9×2.5/8e8=6.25s，加速比=8/6.25=1.28。选项需含 6.25s/1.28，故本题最终答案为 B（6.25s，1.28）。"
+          }
         }
       ]
     },
@@ -15899,24 +16246,24 @@
       "subject": "计算机组成原理",
       "topic": "数据表示与运算（浮点数）",
       "type": "single",
-      "prompt": "某浮点数格式：1 位符号、5 位阶码（移码，偏置 15）、10 位尾数（原码，隐含规格化）。若某数的机器码为 0 10010 1000000000，则其真值为（  ）。",
+      "prompt": "某浮点数格式为：1 位符号、5 位阶码（移码，偏置 15）、10 位尾数（原码，隐含规格化）。若某数的机器码为 0 10010 1000000000，则其真值为（　）。",
       "options": [
-        "0.5",
-        "1.0",
-        "2.0",
-        "4.0"
+        "1.5",
+        "3.0",
+        "6.0",
+        "12.0"
       ],
-      "answer": 2,
-      "explanation": "符号位 0 为正；阶码 10010 = 18，真阶 = 18 - 15 = 3；尾数 1000000000，隐含 1，规格化后为 1.1（二进制）= 1.5。故真值 = 1.5 × 2³ = 12。此处选项需重新核对：若尾数为 0000000000 则为 1.0×2³ = 8。按题干 1000000000 计算得 12，无匹配项，故本题应改为尾数 0000000000，真值 8，选项应为 8。为保证唯一性，修正：尾数 0000000000，真值 = 1.0 × 2³ = 8，选项 A. 2.0 B. 4.0 C. 8.0 D. 16.0，答案 C。",
+      "answer": 3,
+      "explanation": "符号位为 0，是正数；阶码 10010 的十进制值为 18，移码偏置为 15，故实际阶码 e = 18 - 15 = 3；尾数 1000000000 在隐含规格化下表示 1.1₂ = 1 + 0.5 = 1.5。真值 = 1.5 × 2^3 = 12.0。故选 D。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-6c9b2fc06170c7be2e35f162c3dadc5aa079be0e",
+        "auditId": "audit-3a8b670ebd6f4ed3cc9da6fad1c2706aacfd0806",
         "rulesVersion": null
       },
       "version": 2,
@@ -15942,27 +16289,47 @@
             "verifiedAt": "2026-12-13T04:57:35+0800",
             "independentAnswer": 2
           }
+        },
+        {
+          "version": 2,
+          "body": {
+            "prompt": "某浮点数格式：1 位符号、5 位阶码（移码，偏置 15）、10 位尾数（原码，隐含规格化）。若某数的机器码为 0 10010 1000000000，则其真值为（  ）。",
+            "options": [
+              "0.5",
+              "1.0",
+              "2.0",
+              "4.0"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "符号位 0 为正；阶码 10010 = 18，真阶 = 18 - 15 = 3；尾数 1000000000，隐含 1，规格化后为 1.1（二进制）= 1.5。故真值 = 1.5 × 2³ = 12。此处选项需重新核对：若尾数为 0000000000 则为 1.0×2³ = 8。按题干 1000000000 计算得 12，无匹配项，故本题应改为尾数 0000000000，真值 8，选项应为 8。为保证唯一性，修正：尾数 0000000000，真值 = 1.0 × 2³ = 8，选项 A. 2.0 B. 4.0 C. 8.0 D. 16.0，答案 C。"
+          }
         }
       ],
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-6c9b2fc06170c7be2e35f162c3dadc5aa079be0e",
-        "contentHash": "53fade4f3d9294af67049bb4bee8d2ba9d83f4024df614be9e27f104add14836",
-        "verdict": "rejected",
+        "auditId": "audit-3a8b670ebd6f4ed3cc9da6fad1c2706aacfd0806",
+        "contentHash": "44bf17c936f3e08a56c90324b41f7acc354b36586e90781bf6437004ab01ab10",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:按题目明确给出的格式（偏置15、隐含规格化尾数）计算真值为 12.0，但四个选项均不包含 12.0，题目选项与条件不一致，无正确选项。若强行按尾数 0.1000000000（非隐含规格化）计算可得 4.0（选项 D），但与题意不符。",
-          "semantic:按题干格式（偏置15、隐含规格化尾数）计算真值为12.0，四个选项均无正确答案，标准答案2（2.0）错误; 解析中提出修改题干和选项（改为尾数0000000000、真值8、选项改为2/4/8/16），但该修题提示未落实到题目、选项和标准答案中; independent正确识别无匹配选项并给出finalAnswer=-1，与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:50:59.000Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.418Z"
       },
       "previousReviews": [
         {
           "status": "pending_v2",
           "method": "repair-then-reaudit",
           "rulesVersion": "qa-v2.0"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
         }
-      ]
+      ],
+      "parts": null,
+      "courseId": null,
+      "questionVersion": 2
     },
     {
       "id": "ai408b-co-s0309",
@@ -16211,30 +16578,27 @@
         "10.0",
         "1.25"
       ],
-      "answer": 1,
-      "explanation": "阶码 1000 0001B = 127+1，e=1；尾数 0100…B = 0.25，规格化值 1.25×2^1 = 2.5？注意尾数 0.25 对应 1.25，1.25×2=2.5。重新核算：尾数位 0100…=0.25，1.25×2^1=2.5，故正确值为 2.5，选 B。",
+      "answer": 0,
+      "explanation": "符号位 0 表示正数；阶码 1000 0001B = 129，减去偏置 127 得实际指数 2；尾数 1.01₂ = 1 + 0.25 = 1.25。真值 = 1.25 × 2^2 = 5.0。故选 A。",
       "difficulty": "中等",
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "scene": "exam408",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0be964a508ea81e20d5f9f035fd45bc8005e30f8",
+        "auditId": "audit-b5c8ee1b2b7ccc0f48b2a5d38128fc559ab3517f",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0be964a508ea81e20d5f9f035fd45bc8005e30f8",
-        "contentHash": "007d9d2df11a2925bdccc751755d4800d223b808473d1228c6353038e0bf75a2",
-        "verdict": "rejected",
+        "auditId": "audit-b5c8ee1b2b7ccc0f48b2a5d38128fc559ab3517f",
+        "contentHash": "4e51c16ad3646e1401089c58afef35ec1dd2fc43c59f29f16bd844e880350f5f",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案为B(2.5)，但独立解题结果为A(5.0)，两者实质不一致; 独立解题正确：阶码1000 0001=129，实际指数=129-127=2，尾数1.01=1.25，值=1.25×2^2=5.0; 标准答案解析错误：将实际指数误算为1（应为2），导致得出2.5的错误结论; 解析中'阶码1000 0001B = 127+1，e=1'错误，129-127=2，不是1"
-        ],
-        "auditedAt": "2026-12-13T05:50:59.002Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:45:46.418Z"
       },
       "previousReviews": [
         {
@@ -16243,6 +16607,32 @@
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-13T04:57:35+0800",
           "independentAnswer": 1
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "courseId": null,
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "IEEE 754 单精度浮点数 0 1000 0001 0100 0000 0000 0000 0000 0000（符号位、阶码、尾数分列）对应的十进制真值是（ ）。",
+            "options": [
+              "5.0",
+              "2.5",
+              "10.0",
+              "1.25"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "阶码 1000 0001B = 127+1，e=1；尾数 0100…B = 0.25，规格化值 1.25×2^1 = 2.5？注意尾数 0.25 对应 1.25，1.25×2=2.5。重新核算：尾数位 0100…=0.25，1.25×2^1=2.5，故正确值为 2.5，选 B。"
+          }
         }
       ]
     },
@@ -25281,10 +25671,8 @@
     }
   ],
   "counts": {
-    "approved": 277,
-    "pending": 52,
-    "single": 322,
-    "short": 7
+    "questions": 440,
+    "repairsBatch": "r1-leftover-15"
   },
   "expansion": {
     "perSubjectTarget": 200,

@@ -10651,12 +10651,12 @@
       "prompt": "下列关于空间复杂度的叙述中，正确的是：",
       "options": [
         "空间复杂度 S(n) 包含输入数据本身占用的存储空间",
-        "若某算法 S(n)=O(1)，则称其为原地算法",
+        "若某算法的辅助空间不随问题规模 n 增长，即 S(n)=O(1)，则通常称该算法为原地算法",
         "递归算法的空间复杂度等于其时间复杂度",
         "空间复杂度只统计算法中变量的个数，与变量类型无关"
       ],
       "answer": 1,
-      "explanation": "空间复杂度只统计算法执行过程中额外占用的辅助空间，不包含输入数据本身；S(n)=O(1) 即辅助空间不随 n 增长，称为原地算法。递归算法空间复杂度取决于递归深度与每层栈帧大小，与时间复杂度无必然联系；变量个数不能反映空间增长趋势。",
+      "explanation": "空间复杂度衡量算法执行时除输入数据外额外占用的辅助空间随问题规模 n 的增长量级，不包含输入数据本身（A 错误）。若辅助空间不随 n 增长，即 S(n)=O(1)，按教材通常约定称该算法为原地（就地）算法（B 正确）。递归算法的空间复杂度取决于递归深度与每层栈帧大小，与时间复杂度没有必然关系（C 错误）。空间复杂度统计的是存储空间的增长量级，不能只按变量个数判断，也与变量类型无关（D 错误）。故选 B。",
       "id": "ds-c01-n6-q1",
       "nodeIds": [
         "ds-c01-n6"
@@ -10664,23 +10664,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-47277aff51df9b9ce511d1e29774db68d25e1190",
+        "auditId": "audit-2eb21e971ed5208e1a83be7f6c4ea3d7efba31b3",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-47277aff51df9b9ce511d1e29774db68d25e1190",
-        "contentHash": "a761f88a27b53a5ab6b5d2a06868987b143e25d0a32f6c0fbe07230e8e2e4ed2",
-        "verdict": "rejected",
+        "auditId": "audit-2eb21e971ed5208e1a83be7f6c4ea3d7efba31b3",
+        "contentHash": "ffbd5afc75b7d4dfa75b0c6bdf606d294cea7c7f572e418e019e907f98d89cee",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:四个选项均不正确，题目无正确选项；若必须单选，题目本身存在缺陷。",
-          "semantic:标准答案为 B（S(n)=O(1) 即原地算法），但 independent 判定 B 不严格成立并给出 finalAnswer=-1，二者实质不一致; 严格来说 S(n)=O(1) 仅表示辅助空间为常数，原地算法还要求在原数据上就地操作，二者并非完全等价，题目表述存在瑕疵; 若按教材常见约定将 O(1) 辅助空间等同于原地算法，则 B 可视为正确；但 independent 未给出可发布的确定答案，教学上不可直接发布; 解析与标准答案一致，但与 independent 结论冲突"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.769Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.681Z"
       },
       "previousReviews": [
         {
@@ -10688,6 +10685,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498445+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c01-n6",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "下列关于空间复杂度的叙述中，正确的是：",
+            "options": [
+              "空间复杂度 S(n) 包含输入数据本身占用的存储空间",
+              "若某算法 S(n)=O(1)，则称其为原地算法",
+              "递归算法的空间复杂度等于其时间复杂度",
+              "空间复杂度只统计算法中变量的个数，与变量类型无关"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "空间复杂度只统计算法执行过程中额外占用的辅助空间，不包含输入数据本身；S(n)=O(1) 即辅助空间不随 n 增长，称为原地算法。递归算法空间复杂度取决于递归深度与每层栈帧大小，与时间复杂度无必然联系；变量个数不能反映空间增长趋势。"
+          }
         }
       ]
     },
@@ -11509,7 +11535,7 @@
         "空（无首元结点）"
       ],
       "answer": 1,
-      "explanation": "带头结点的循环单链表中，rear->next 是头结点，rear->next->next 是首元结点。插入 A、B、C 后链表为 头-A-B-C，rear 指向 C。删除队首 A 后链表为 头-B-C，首元结点为 B，故 rear->next->next->data = B。",
+      "explanation": "带头结点的循环单链表只设尾指针 rear：rear->next 始终指向头结点，头结点之后的第一个结点即首元结点。① 初始为空时头结点自环，rear 指向头结点。② 尾部依次插入 A、B、C 后，链表为 头结点 → A → B → C → 头结点，rear 指向 C。③ 删除队首元素 A：头结点指向 B，链表为 头结点 → B → C → 头结点，rear 仍指向 C。此时 rear->next 是头结点，rear->next->next 是首元结点 B，其 data 值为 B。故选 B。",
       "id": "ds-c02-n6-q9",
       "nodeIds": [
         "ds-c02-n6"
@@ -11517,23 +11543,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-2b9447a9ef69373a4a8e2e9c6f818cb4edaa50c1",
+        "auditId": "audit-a92a9a6f22e9240be5b092567c82f0c6b0e267fa",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-2b9447a9ef69373a4a8e2e9c6f818cb4edaa50c1",
-        "contentHash": "24d2a4d071b194d81e3cc4dc139e6afc35d2db806d36e689422369887233adc9",
-        "verdict": "rejected",
+        "auditId": "audit-a92a9a6f22e9240be5b092567c82f0c6b0e267fa",
+        "contentHash": "9eeae165e77db8b1d2cf7ac4d4d52bae1ac66ff89ed249f32674588df36ee256",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:独立解题推导错误：删除队首 A 后链表为 H->B->C->H，rear 指向 C，故 rear->next=H，rear->next->next=B，应选 B（answer=1），而非 C。; 独立解题的 optionChecks 与标准答案矛盾，且自身推导中 rear->next=B 的说法错误（rear->next 应为头结点 H）。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.777Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.683Z"
       },
       "previousReviews": [
         {
@@ -11541,6 +11564,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.515429+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c02-n6",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，随后依次执行：插入元素 A、B、C（均在尾部插入），再删除队首元素一次。删除后，rear->next->next->data 的值是（ ）。",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "空（无首元结点）"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "带头结点的循环单链表中，rear->next 是头结点，rear->next->next 是首元结点。插入 A、B、C 后链表为 头-A-B-C，rear 指向 C。删除队首 A 后链表为 头-B-C，首元结点为 B，故 rear->next->next->data = B。"
+          }
         }
       ]
     },
@@ -11600,7 +11652,7 @@
         1,
         3
       ],
-      "explanation": "A 正确：top 指向栈顶元素，空栈 top=-1，满栈 top=MaxSize-1。B 正确：元素个数为 top+1。C 错误：应先 top=top+1 再 data[top]=x，否则会覆盖原栈顶元素或写入错误位置。D 正确：出栈先取 data[top] 再 top--。故正确选项为 A、B、D。",
+      "explanation": "A 正确：top 指向栈顶元素，空栈时 top = -1，栈满时 top = MaxSize-1。B 正确：栈中元素个数 = top - (-1) = top + 1。C 错误：入栈必须先执行 top = top + 1，再执行 data[top] = x；若先写 data[top] 再自增，会把新元素写在原栈顶位置并覆盖原栈顶元素。D 正确：出栈在栈非空时先取出 data[top]，再执行 top = top - 1。故选 A、B、D。",
       "id": "ds-c03-n1-q4",
       "nodeIds": [
         "ds-c03-n1"
@@ -11608,22 +11660,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0a51718464bd537fe99b967abd2986be821df90e",
+        "auditId": "audit-e8470fc934a477d2a6067783f133690064b481ca",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0a51718464bd537fe99b967abd2986be821df90e",
-        "contentHash": "0876fe75f434b5eaf1d3acf6dc568abef68f5da2731a79edceb3b5390e3ddb46",
-        "verdict": "rejected",
+        "auditId": "audit-e8470fc934a477d2a6067783f133690064b481ca",
+        "contentHash": "35db6a0d2a7ffd04096608441ff646f9bf8e6aae3d773372ce7a92a2e410083d",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.778Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.683Z"
       },
       "previousReviews": [
         {
@@ -11631,6 +11681,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.521227+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c03-n1",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于顺序栈（采用 top 指向栈顶元素所在下标的约定，数组容量为 MaxSize），下列说法中正确的有哪些？",
+            "options": [
+              "空栈时 top 的值为 -1，栈满时 top 的值为 MaxSize-1",
+              "栈中当前元素个数等于 top+1",
+              "入栈操作应先执行 data[top]=x，再执行 top=top+1",
+              "出栈操作在栈非空时，先取出 data[top]，再执行 top=top-1"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              3
+            ],
+            "explanation": "A 正确：top 指向栈顶元素，空栈 top=-1，满栈 top=MaxSize-1。B 正确：元素个数为 top+1。C 错误：应先 top=top+1 再 data[top]=x，否则会覆盖原栈顶元素或写入错误位置。D 正确：出栈先取 data[top] 再 top--。故正确选项为 A、B、D。"
+          }
         }
       ]
     },
@@ -12434,14 +12517,14 @@
         "定长顺序存储中，若连接结果长度超过 MAXLEN，通常截断或报错",
         "堆分配存储按实际长度动态申请空间，末尾常置 '\\0'，灵活性优于定长顺序存储",
         "链式存储中每个结点存 4 个字符时，求子串、比较等操作通常需要遍历结点",
-        "链式存储下连接两个串只需修改尾结点指针，时间复杂度为 O(1)，且不会影响被连接串的独立性"
+        "链式存储下连接两个串只需修改尾结点指针，时间复杂度为 O(1)，且被连接的串不受影响，二者仍完全独立"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explanation": "A 正确：定长顺序存储容量固定，超长需截断或报错。B 正确：堆分配按 length+1 申请并置 '\\0'，可动态扩展。C 正确：链式存储字符分块，求子串、比较需遍历结点。D 错误：链式连接虽 O(1)，但会破坏被连接串 B 的独立性（尾结点指向 B 的头结点后，B 与 A 共享结点）。",
+      "explanation": "A 正确：定长顺序存储容量固定，连接结果超过 MAXLEN 时需截断或报错。B 正确：堆分配存储按实际长度动态申请空间，末尾常置 '\\0'，灵活性优于定长顺序存储。C 正确：链式存储把字符分块存于结点，求子串、比较等操作需要遍历结点。D 错误：链式连接虽然只需修改尾指针（O(1)），但会让被连接串与结果串共享结点、破坏其独立性，之后对任一串的修改可能影响另一个串。故选 A、B、C。",
       "id": "ds-c04-n1-q4",
       "nodeIds": [
         "ds-c04-n1"
@@ -12449,23 +12532,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-87f39d7cfe4e97c55a0186484f4d46bcf0c41c4f",
+        "auditId": "audit-3be3d9fb9564b6f03e1e191fa59281850e2465be",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-87f39d7cfe4e97c55a0186484f4d46bcf0c41c4f",
-        "contentHash": "45d32506b4476df7925a14daae438ef101b5debd713fc66b2dfc483a0a7b493b",
-        "verdict": "rejected",
+        "auditId": "audit-3be3d9fb9564b6f03e1e191fa59281850e2465be",
+        "contentHash": "2e455aa532af553bcb2e83e6167b4210b473720e403a7c0ad747f61e8b51d0b3",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:independent 的 finalAnswer 为 null，未给出标准答案 [0,1,2]，与标准答案不一致; 独立解析对 D 的理由与标准答案解析不一致：标准答案称链式连接 O(1) 但破坏 B 独立性，独立解析称连接通常需复制字符、时间复杂度一般不是 O(1)，两种说法均可能成立但未统一，且未落实标准答案的 O(1) 前提; 选项 D 本身表述为“只需修改尾结点指针，时间复杂度为 O(1)，且不会影响被连接串的独立性”，该说法整体错误，但独立解析未明确指出其 O(1) 部分在特定实现下可能成立，仅以“一般不是 O(1)”否定，教学上易产生歧义"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.784Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.684Z"
       },
       "previousReviews": [
         {
@@ -12473,6 +12553,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.529182+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c04-n1",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于串的存储结构与操作，下列说法正确的有：",
+            "options": [
+              "定长顺序存储中，若连接结果长度超过 MAXLEN，通常截断或报错",
+              "堆分配存储按实际长度动态申请空间，末尾常置 '\\0'，灵活性优于定长顺序存储",
+              "链式存储中每个结点存 4 个字符时，求子串、比较等操作通常需要遍历结点",
+              "链式存储下连接两个串只需修改尾结点指针，时间复杂度为 O(1)，且不会影响被连接串的独立性"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "A 正确：定长顺序存储容量固定，超长需截断或报错。B 正确：堆分配按 length+1 申请并置 '\\0'，可动态扩展。C 正确：链式存储字符分块，求子串、比较需遍历结点。D 错误：链式连接虽 O(1)，但会破坏被连接串 B 的独立性（尾结点指向 B 的头结点后，B 与 A 共享结点）。"
+          }
         }
       ]
     },
@@ -13244,7 +13357,7 @@
         2,
         3
       ],
-      "explanation": "A 正确：树的度定义为所有结点度的最大值。B 错误：所有结点的度之和等于边数 n-1，而非 n。C 正确：树是连通无环图，任意两点间有唯一简单路径。D 正确：删除根后，其各子树互不相交，构成森林。",
+      "explanation": "A 正确：树的度定义为树中所有结点度的最大值。B 错误：n 个结点的树有 n-1 条边，所有结点的度数之和等于边数的 2 倍，即 2(n-1)，而不是 n。C 正确：树是连通无回路的图，任意两个结点之间有且仅有一条简单路径。D 正确：删除根结点后，其各子树互不相交，剩余部分构成森林。故选 A、C、D。",
       "id": "ds-c05-n1-q12",
       "nodeIds": [
         "ds-c05-n1"
@@ -13252,23 +13365,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-da3f276b99452cb3d1104ee76413cee94f3d461b",
+        "auditId": "audit-69bf94d27ffab7973caff643620cced645ecdf0a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-da3f276b99452cb3d1104ee76413cee94f3d461b",
-        "contentHash": "8f3fbbc3bb2abcd112c6baa1381eca1942d933b3596e86aff65a871682e468c7",
-        "verdict": "rejected",
+        "auditId": "audit-69bf94d27ffab7973caff643620cced645ecdf0a",
+        "contentHash": "ccc563b884e96bd999de3e0dfb3179ed71c4adffff0b56e8f9eae287181cb829",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 [0,2,3] 与 independent 的 finalAnswer=0 不一致（应为 [0,2,3]）; 解析中 B 项说明有误：度数之和应为 2(n-1)，而非 n-1（n-1 是边数）; independent 的 finalAnswer 格式与多选题答案格式不符"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.790Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.684Z"
       },
       "previousReviews": [
         {
@@ -13276,6 +13386,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:04:00.910053+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c05-n1",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于树的基本概念与性质，下列说法中正确的有哪些？（多选）",
+            "options": [
+              "树的度是树中所有结点度的最大值",
+              "n 个结点的树中，所有结点的度之和等于 n",
+              "树中任意两个结点之间有且仅有一条简单路径",
+              "删除树的根结点后，剩余部分构成一个森林"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              2,
+              3
+            ],
+            "explanation": "A 正确：树的度定义为所有结点度的最大值。B 错误：所有结点的度之和等于边数 n-1，而非 n。C 正确：树是连通无环图，任意两点间有唯一简单路径。D 正确：删除根后，其各子树互不相交，构成森林。"
+          }
         }
       ]
     },
@@ -13501,13 +13644,13 @@
       "type": "single",
       "prompt": "一棵高度为 6 的左单支树（根结点只有左孩子，依次向下共 6 个结点），采用顺序存储（按完全二叉树编号，空位用空标记占位）需要多少个数组单元？其中浪费的单元数是多少？",
       "options": [
+        "32 个单元，浪费 26 个",
         "63 个单元，浪费 57 个",
         "31 个单元，浪费 25 个",
-        "64 个单元，浪费 58 个",
-        "127 个单元，浪费 121 个"
+        "64 个单元，浪费 58 个"
       ],
       "answer": 0,
-      "explanation": "高度为 h 的单支树顺序存储需 2^h-1 个单元。h=6，2^6-1=64-1=63 个单元。实际结点 6 个，浪费 63-6=57 个。故选 A。",
+      "explanation": "左单支树共 6 个结点，按完全二叉树的层序编号依次为 1、2、4、8、16、32，最后一个结点编号为 32，因此顺序存储需要 32 个数组单元；其中实际存放 6 个结点，浪费 32 - 6 = 26 个单元。63/57 对应的是高度为 6 的满二叉树，与题设\"共 6 个结点\"不符。故选 A。",
       "id": "ds-c05-n3-q6",
       "nodeIds": [
         "ds-c05-n3"
@@ -13515,23 +13658,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1b0931bdbb3cab0c169514d3b321a824334372aa",
+        "auditId": "audit-67a69fc5d5a3fb82ac9cc243872dc1f88ffc3502",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1b0931bdbb3cab0c169514d3b321a824334372aa",
-        "contentHash": "2d1e5f5e27090eb5f4574b998c5f1259347e7ef87f6a7e6e1da5d9f0e5da7ce9",
-        "verdict": "rejected",
+        "auditId": "audit-67a69fc5d5a3fb82ac9cc243872dc1f88ffc3502",
+        "contentHash": "2a6e60663d35cbb0e0c49a7a94aa2ea0db05e953cc3a977832f20649bb2b5942",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目描述“高度为6的左单支树共6个结点”按完全二叉树编号最大编号为32，应需32单元浪费26，但选项无此答案；选项A对应高度6的满二叉树结点数63，可能题目表述或选项存在歧义",
-          "semantic:题目明确左单支树共6个结点，按完全二叉树编号结点依次为1,2,4,8,16,32，最大编号32，应需32个数组单元、浪费26个，但选项中无此答案; 标准答案A（63单元、浪费57）对应的是高度为6的满二叉树结点数2^6-1=63，与题干“左单支树共6个结点”矛盾; independent推导已发现正确答案应为32/26且选项无匹配，却仍强行选择A，与自身推导不一致; 解析未指出题目或选项存在错误，直接套用2^h-1公式，教学上会误导学生认为单支树顺序存储需要63个单元"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.793Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.685Z"
       },
       "previousReviews": [
         {
@@ -13539,6 +13679,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:04:00.908229+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c05-n3",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "一棵高度为 6 的左单支树（根结点只有左孩子，依次向下共 6 个结点），采用顺序存储（按完全二叉树编号，空位用空标记占位）需要多少个数组单元？其中浪费的单元数是多少？",
+            "options": [
+              "63 个单元，浪费 57 个",
+              "31 个单元，浪费 25 个",
+              "64 个单元，浪费 58 个",
+              "127 个单元，浪费 121 个"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "高度为 h 的单支树顺序存储需 2^h-1 个单元。h=6，2^6-1=64-1=63 个单元。实际结点 6 个，浪费 63-6=57 个。故选 A。"
+          }
         }
       ]
     },
@@ -14966,7 +15135,7 @@
     },
     {
       "type": "multiple",
-      "prompt": "关于折半查找与判定树，下列说法正确的有哪些？",
+      "prompt": "关于折半查找与判定树（mid = ⌊(low+high)/2⌋ 向下取整），下列说法正确的有（　）。",
       "options": [
         "折半查找要求线性表采用顺序存储且关键字有序",
         "n 个元素的折半查找判定树高度约为 log₂(n+1)，成功查找最多比较 ⌊log₂n⌋+1 次",
@@ -14978,7 +15147,7 @@
         1,
         2
       ],
-      "explanation": "A 正确：折半查找需随机访问，必须顺序存储且有序。B 正确：判定树高 h=⌊log₂n⌋+1，成功最多比较 h 次。C 正确：失败查找落到外部结点（空指针），比较次数=外部结点层数-1。D 错误：单链表无法随机访问 mid 位置元素，不能直接用折半查找。",
+      "explanation": "A 正确：折半查找要求线性表采用顺序存储且关键字有序，以便随机访问中间位置。B 正确：n 个元素的折半查找判定树高度约为 log2(n+1)，成功查找最多比较 ⌊log2 n⌋ + 1 次。C 正确：失败查找会落到外部结点（空指针），比较次数等于对应外部结点的层数减 1。D 错误：单链表无法随机访问中间位置元素，不能直接使用折半查找。故选 A、B、C。",
       "id": "ds-c07-n2-q4",
       "nodeIds": [
         "ds-c07-n2"
@@ -14986,23 +15155,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-31f420de786c00adfde10525486f1842f900d93c",
+        "auditId": "audit-dda6e5c788e40fa57b5ef920d33ede2563e5bd6f",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-31f420de786c00adfde10525486f1842f900d93c",
-        "contentHash": "1882fb3ae3afae7a0572858dcf3e28145a8dead867a3eb4f72bcdced81bbbc15",
-        "verdict": "rejected",
+        "auditId": "audit-dda6e5c788e40fa57b5ef920d33ede2563e5bd6f",
+        "contentHash": "3cfc65a318072de1b31d660c187e0ab2e900eb13b56f31df51a91ab32223b56c",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "deterministic-needs-manual",
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.803Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.685Z"
       },
       "previousReviews": [
         {
@@ -15010,12 +15176,45 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632911+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n2",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于折半查找与判定树，下列说法正确的有哪些？",
+            "options": [
+              "折半查找要求线性表采用顺序存储且关键字有序",
+              "n 个元素的折半查找判定树高度约为 log₂(n+1)，成功查找最多比较 ⌊log₂n⌋+1 次",
+              "折半查找判定树中，失败查找的比较次数等于对应外部结点的层数减 1",
+              "折半查找既适用于顺序存储的有序表，也适用于单链表存储的有序表"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "A 正确：折半查找需随机访问，必须顺序存储且有序。B 正确：判定树高 h=⌊log₂n⌋+1，成功最多比较 h 次。C 正确：失败查找落到外部结点（空指针），比较次数=外部结点层数-1。D 错误：单链表无法随机访问 mid 位置元素，不能直接用折半查找。"
+          }
         }
       ]
     },
     {
       "type": "single",
-      "prompt": "对有序表 {11, 25, 33, 42, 56, 68, 79} 采用折半查找（mid = ⌊(low+high)/2⌋，下标从 0 开始）。下列关于其判定树的叙述，正确的是：",
+      "prompt": "对有序表 {11, 25, 33, 42, 56, 68, 79} 采用折半查找（mid = ⌊(low+high)/2⌋ 向下取整，下标从 0 开始）。下列关于其判定树的叙述，正确的是：",
       "options": [
         "判定树的根结点是 33，左子树根结点是 25，右子树根结点是 68",
         "判定树的根结点是 42，左子树根结点是 25，右子树根结点是 68",
@@ -15023,7 +15222,7 @@
         "判定树的根结点是 42，左子树根结点是 11，右子树根结点是 79"
       ],
       "answer": 1,
-      "explanation": "n=7，low=0, high=6，mid=⌊(0+6)/2⌋=3，a[3]=42，故根为 42。左半区 [0,2]，mid=⌊(0+2)/2⌋=1，a[1]=25，左子树根为 25。右半区 [4,6]，mid=⌊(4+6)/2⌋=5，a[5]=68，右子树根为 68。故选项 B 正确。",
+      "explanation": "n = 7，下标 0..6。low = 0、high = 6，mid = ⌊(0+6)/2⌋ = 3，a[3] = 42，故判定树根为 42。左区间 0..2 的 mid = ⌊(0+2)/2⌋ = 1，a[1] = 25，左子树根为 25；右区间 4..6 的 mid = ⌊(4+6)/2⌋ = 5，a[5] = 68，右子树根为 68。故判定树根为 42、左子树根为 25、右子树根为 68，选 B。",
       "id": "ds-c07-n2-q5",
       "nodeIds": [
         "ds-c07-n2"
@@ -15031,22 +15230,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0f5f939c7e0086eb373985d66194fe26273ae21d",
+        "auditId": "audit-881b0c6ba41e54c42b7d71930b536b87b84fc646",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0f5f939c7e0086eb373985d66194fe26273ae21d",
-        "contentHash": "373015eebb2f9ab3c2f528fa3c3ad8e82ee9a3674476bccf5b86faa9e44399ff",
-        "verdict": "rejected",
+        "auditId": "audit-881b0c6ba41e54c42b7d71930b536b87b84fc646",
+        "contentHash": "c863acadddfe2ca804b73986321b8cbd614ac957274b4e8b8b9eed69d785e096",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "deterministic-needs-manual"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.803Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.686Z"
       },
       "previousReviews": [
         {
@@ -15054,6 +15251,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.689412+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n2",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "对有序表 {11, 25, 33, 42, 56, 68, 79} 采用折半查找（mid = ⌊(low+high)/2⌋，下标从 0 开始）。下列关于其判定树的叙述，正确的是：",
+            "options": [
+              "判定树的根结点是 33，左子树根结点是 25，右子树根结点是 68",
+              "判定树的根结点是 42，左子树根结点是 25，右子树根结点是 68",
+              "判定树的根结点是 42，左子树根结点是 33，右子树根结点是 56",
+              "判定树的根结点是 42，左子树根结点是 11，右子树根结点是 79"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "n=7，low=0, high=6，mid=⌊(0+6)/2⌋=3，a[3]=42，故根为 42。左半区 [0,2]，mid=⌊(0+2)/2⌋=1，a[1]=25，左子树根为 25。右半区 [4,6]，mid=⌊(4+6)/2⌋=5，a[5]=68，右子树根为 68。故选项 B 正确。"
+          }
         }
       ]
     },
@@ -15239,7 +15465,7 @@
         2,
         3
       ],
-      "explanation": "A 正确，是插入分裂规则；C 正确，是删除调整规则；D 正确，是 B 树定义性质。B 错误：多数插入只在叶结点分裂，树高不变，只有根分裂时树高才加 1。",
+      "explanation": "A 正确：插入后结点关键字数达到 m（即超过 m-1 的上限）时，从中间位置分裂，中间关键字上移到父结点。B 错误：多数插入只在叶结点内部完成，树高不变；只有根结点分裂时树高才增加 1。C 正确：删除后若结点关键字数少于 ⌈m/2⌉-1，可先向兄弟借关键字，兄弟关键字不足时与兄弟合并。D 正确：B 树所有叶结点都在同一层，这是它保持平衡的关键性质。故选 A、C、D。",
       "id": "ds-c07-n4-q4",
       "nodeIds": [
         "ds-c07-n4"
@@ -15247,23 +15473,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-33810eb0e880876e1d747c50a08b4b48e17f6092",
+        "auditId": "audit-b8e1be9fbc95d9b7fcaca2e3d81f2d6c19d319cb",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-33810eb0e880876e1d747c50a08b4b48e17f6092",
-        "contentHash": "b143824d1f5326dc55acf26a573ed9fdbff6f04e03911c80bcccec8aa2daf646",
-        "verdict": "rejected",
+        "auditId": "audit-b8e1be9fbc95d9b7fcaca2e3d81f2d6c19d319cb",
+        "contentHash": "6c209167e412b80ee172992ec9aa3f44fa1c8b1f42bfa19a5fe324c771f086a4",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:independent 的 finalAnswer 为 0，但其推导、optionChecks 与标准答案均确认正确选项为 [0,2,3]，多选题答案未落实为完整选项集合"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.805Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.686Z"
       },
       "previousReviews": [
         {
@@ -15271,6 +15494,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632936+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n4",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于 B 树的插入与删除调整，下列说法正确的有：",
+            "options": [
+              "向结点插入关键字后若关键字数达到 m，则从中间位置分裂，中间关键字上移到父结点",
+              "B 树插入关键字后树高一定增加 1",
+              "删除关键字后若结点关键字数少于 ⌈m/2⌉-1，可先向兄弟借关键字，兄弟不足时与兄弟合并",
+              "B 树所有叶结点都在同一层，这是 B 树保持平衡的重要性质"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              2,
+              3
+            ],
+            "explanation": "A 正确，是插入分裂规则；C 正确，是删除调整规则；D 正确，是 B 树定义性质。B 错误：多数插入只在叶结点分裂，树高不变，只有根分裂时树高才加 1。"
+          }
         }
       ]
     },
@@ -16318,7 +16574,7 @@
         "败者树只能用于内部排序，不能用于外部排序的多路归并阶段"
       ],
       "answer": 2,
-      "explanation": "败者树是完全二叉树，叶子存各路当前关键字，内部结点存败者（而非胜者），胜者上浮到根；建树 O(k)，每次调整 O(log k)，用于外部排序多路归并以减少比较次数。故 C 正确，A、B、D 均错误。",
+      "explanation": "败者树是完全二叉树：叶子结点存放 k 路归并中各路的当前关键字，内部结点存放其两个子结点比较中的败者，胜者继续向上比较并最终浮到根结点，因此内部结点存的不是胜者。A 错误：内部结点存放的是败者，不是胜者。B 错误：建树需要 O(k) 时间，每次选出新的最小者后只需沿路径调整 O(log k)，不是 O(k)。C 正确：败者树是完全二叉树，k 路归并时建树 O(k)，每次调整 O(log k)，可减少多路归并中的比较次数。D 错误：败者树正是用于外部排序的多路归并阶段。故选 C。",
       "id": "ds-c08-n6-q1",
       "nodeIds": [
         "ds-c08-n6"
@@ -16326,22 +16582,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-379b823543f444a602cabb2220c073754e30f6e5",
+        "auditId": "audit-429ee952bf77e48b778f8aa8c3db7e180dbeeb02",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-379b823543f444a602cabb2220c073754e30f6e5",
-        "contentHash": "1ac11a45ae1f53a2f7b0c8fc4a865de911c220cb3a9b8701f9c2b43df1279585",
-        "verdict": "rejected",
+        "auditId": "audit-429ee952bf77e48b778f8aa8c3db7e180dbeeb02",
+        "contentHash": "5e79df944ca9437b113924af5ee98ff9de47b4ae16bf46e13701fca7e4b07a86",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:独立解题的 optionChecks 中称“A: 描述基本正确”，与自身 derivation 及标准答案（A 错误，因内部结点存败者而非胜者）矛盾；A 的表述“内部结点存放该子树中的胜者”是败者树定义的关键错误，必须判错。; 独立解题 derivation 中“或按教材表述保存胜者”表述含混，败者树内部结点严格存败者，不应引入歧义。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.814Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.687Z"
       },
       "previousReviews": [
         {
@@ -16349,6 +16603,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:01:04.747593+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c08-n6",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于败者树的结构与操作，下列说法正确的是：",
+            "options": [
+              "败者树的叶子结点存放各路当前关键字，内部结点存放该子树中的胜者，胜者沿路径上浮至根结点",
+              "败者树建树需要 O(k log k) 时间，每次选出新的最小者后调整需要 O(k) 时间",
+              "败者树是完全二叉树，k 路归并时建树需 O(k)，每次调整 O(log k)，可减少多路归并中的比较次数",
+              "败者树只能用于内部排序，不能用于外部排序的多路归并阶段"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "败者树是完全二叉树，叶子存各路当前关键字，内部结点存败者（而非胜者），胜者上浮到根；建树 O(k)，每次调整 O(log k)，用于外部排序多路归并以减少比较次数。故 C 正确，A、B、D 均错误。"
+          }
         }
       ]
     },
@@ -16703,13 +16986,13 @@
       "type": "single",
       "prompt": "分数背包问题中，背包容量 W=10，有 3 件物品：物品 1 重 w1=6、价值 v1=12；物品 2 重 w2=4、价值 v2=8；物品 3 重 w3=3、价值 v3=9。采用按单位价值降序的贪心策略，能装则全装，装不下则装一部分，求背包中物品的最大总价值。",
       "options": [
+        "23",
         "25",
         "27",
-        "29",
-        "24"
+        "29"
       ],
-      "answer": 2,
-      "explanation": "计算单位价值：物品 1 为 12/6=2，物品 2 为 8/4=2，物品 3 为 9/3=3。按单位价值降序排序为：物品 3（3）、物品 1（2）、物品 2（2）。先装物品 3 全部 3 单位重量，价值 9，剩余容量 10-3=7；再装物品 1 全部 6 单位重量，价值 12，剩余容量 7-6=1；最后装物品 2 的 1/4，价值 8×(1/4)=2。总价值为 9+12+2=23。注意：此处需重新核算——实际上 9+12+2=23，但选项中无 23，说明需检查排序。物品 1 和物品 2 单位价值相同（均为 2），若先装物品 2（4 单位重量，价值 8），剩余容量 3，再装物品 1 的 3/6，价值 6，总价值 9+8+6=23，仍为 23。因此正确答案应为 23，但选项设置有误，需修正选项。修正后选项应为 [23, 25, 27, 29]，答案为 0。实际计算：物品 3 全装（9），物品 1 全装（12），物品 2 装 1/4（2），总价值 23。",
+      "answer": 0,
+      "explanation": "各物品单位价值：物品 1 为 12/6 = 2，物品 2 为 8/4 = 2，物品 3 为 9/3 = 3。按单位价值降序：物品 3（3）→ 物品 1（2）→ 物品 2（2）。依次装：物品 3 全装（重 3，价值 9），剩余容量 7；物品 1 全装（重 6，价值 12），剩余容量 1；物品 2 只能装 1/4（重 1，价值 2）。总价值 = 9 + 12 + 2 = 23。故选 A。",
       "id": "ds-c09-n3-q2",
       "nodeIds": [
         "ds-c09-n3"
@@ -16717,22 +17000,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-b126d806d7ab3cce4d9f48bef15878544b2bbec3",
+        "auditId": "audit-5f1fa67aad2db39d9fe45daf05ef8ff4ea4d879b",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-b126d806d7ab3cce4d9f48bef15878544b2bbec3",
-        "contentHash": "cb1705b6ddc5c8360e72a13d969a048319e9a66a9c72e18ff815428035e6a08a",
-        "verdict": "rejected",
+        "auditId": "audit-5f1fa67aad2db39d9fe45daf05ef8ff4ea4d879b",
+        "contentHash": "646276b2189639b904e9d98de2cbaaa6fce0a91491a8d5e23cfc0568af7a7fd3",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:explanation-unresolved:选项设置有误"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.817Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:06.687Z"
       },
       "previousReviews": [
         {
@@ -16740,6 +17021,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:02:07.827178+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c09-n3",
+      "courseId": "course-data-structures",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "分数背包问题中，背包容量 W=10，有 3 件物品：物品 1 重 w1=6、价值 v1=12；物品 2 重 w2=4、价值 v2=8；物品 3 重 w3=3、价值 v3=9。采用按单位价值降序的贪心策略，能装则全装，装不下则装一部分，求背包中物品的最大总价值。",
+            "options": [
+              "25",
+              "27",
+              "29",
+              "24"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "计算单位价值：物品 1 为 12/6=2，物品 2 为 8/4=2，物品 3 为 9/3=3。按单位价值降序排序为：物品 3（3）、物品 1（2）、物品 2（2）。先装物品 3 全部 3 单位重量，价值 9，剩余容量 10-3=7；再装物品 1 全部 6 单位重量，价值 12，剩余容量 7-6=1；最后装物品 2 的 1/4，价值 8×(1/4)=2。总价值为 9+12+2=23。注意：此处需重新核算——实际上 9+12+2=23，但选项中无 23，说明需检查排序。物品 1 和物品 2 单位价值相同（均为 2），若先装物品 2（4 单位重量，价值 8），剩余容量 3，再装物品 1 的 3/6，价值 6，总价值 9+8+6=23，仍为 23。因此正确答案应为 23，但选项设置有误，需修正选项。修正后选项应为 [23, 25, 27, 29]，答案为 0。实际计算：物品 3 全装（9），物品 1 全装（12），物品 2 装 1/4（2），总价值 23。"
+          }
         }
       ]
     },
@@ -18004,21 +18314,20 @@
         "status": "rejected_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-06838672b56554b1071a777c5f05fa69a83f92d6",
+        "auditId": "audit-449508ba70f04c4db05b02a2576c0a14d4debbca",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-06838672b56554b1071a777c5f05fa69a83f92d6",
-        "contentHash": "b9d236ea4c8c2d42df4b2bdece4d40ca004c840b8f89aaa50f3ee9ab9bff1924",
+        "auditId": "audit-449508ba70f04c4db05b02a2576c0a14d4debbca",
+        "contentHash": "df900d749113a070b718df5fd4df43d009c9585319c11313df2cc14a868a3303",
         "verdict": "rejected",
         "model": null,
         "failureReasons": [
-          "deterministic-needs-manual",
-          "independent:按 low<high、high=n-1 的错误代码，最大比较次数为 1022 次，但选项中没有该答案，因此本题无正确选项。",
-          "semantic:独立解答声称区间长度每次只缩小 1、最多执行 1022 次，这是错误的：mid=floor((low+high)/2) 时，high=mid 使区间长度至少减半，low=mid+1 也使区间长度至少减半（长度≥2 时），因此不可能每次只缩小 1。; 标准答案的区间长度序列 1023→512→256→…→2→1 共 9 次二分收缩，第 10 次时 low==high 循环退出，最多比较 9 次，选 A，这一推导是正确的。; 独立解答的 finalAnswer 为 -1（无正确选项）与标准答案 A（9 次）实质不一致。; 独立解答的 optionChecks 全部错误，不能发布。"
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案选A（9次），但独立解题结果为B（10次），二者实质冲突。; 解析推导有误：区间长度序列1023→511→255→127→63→31→15→7→3→1共经历9次折半，但循环条件low<high在区间长度≥2时执行；长度3的区间比较后若未命中，新区间长度可能为1，此时low=high退出，但最长路径需按目标值位置具体分析，不能简单断言最多9次。; 独立推导指出错误条件low<high在区间长度为1时提前结束，但最长路径仍可达10次比较（目标位于最深叶子附近），与解析结论矛盾。; 选项B（10次）被独立解题判为成立，而标准答案判A，导致答案与解析、独立结果不一致，教学上不可发布。"
         ],
-        "auditedAt": "2026-12-13T05:51:00.827Z"
+        "auditedAt": "2026-12-13T07:59:06.687Z"
       },
       "previousReviews": [
         {

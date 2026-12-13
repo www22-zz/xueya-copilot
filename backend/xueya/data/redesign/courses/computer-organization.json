@@ -7993,7 +7993,7 @@
         1,
         2
       ],
-      "explanation": "A 正确：就近舍入在 ties 时取偶数尾数，保证统计无偏。B 正确：朝 +∞ 舍入向上取整，结果偏大或不变，不会小于真实值。C 正确：朝 0 即截断，直接丢弃低位，实现简单但误差单向累积。D 错误：朝 -∞ 舍入向下取整，结果应不大于真实值，而非不小于。",
+      "explanation": "A 正确：就近舍入（ties to even）在丢弃位恰好为一半时向偶数尾数取整，可使舍入误差在统计上无偏。B 正确：朝 +∞ 舍入总是取不小于真实值的可表示数，故结果不小于真实值。C 正确：朝 0 舍入即直接截断多余低位，硬件实现最简单，但误差方向单一、会累积。D 错误：朝 -∞ 舍入是向下取整，结果应不大于真实值，而不是不小于真实值。故选 A、B、C。",
       "id": "co-c02-n4-q4",
       "nodeIds": [
         "co-c02-n4"
@@ -8001,22 +8001,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-92a73230ec434d102cdc0edde60dec08ac04277b",
+        "auditId": "audit-aab6fdc242766cadca3f6b92724dc79e323b71b9",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-92a73230ec434d102cdc0edde60dec08ac04277b",
-        "contentHash": "53bd056a55c147833a44ed25fd3126c5f3ad39671fc5e1b3fe72f1502d637175",
-        "verdict": "rejected",
+        "auditId": "audit-aab6fdc242766cadca3f6b92724dc79e323b71b9",
+        "contentHash": "e4f51dbc4b5ba315499c1e134669a90274f5bbe50fef91fc401ca871fcf7ebaa",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.787Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.693Z"
       },
       "previousReviews": [
         {
@@ -8024,6 +8022,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T21:21:46.846695+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c02-n4",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于 IEEE 754 定义的四种舍入模式，下列说法正确的有（　）",
+            "options": [
+              "就近舍入（ties to even）在丢弃位恰好为一半时向偶数尾数取整，统计上无偏",
+              "朝 +∞ 舍入的结果总是不小于真实值",
+              "朝 0 舍入即直接截断丢弃低位，实现最简单，但误差单向累积",
+              "朝 -∞ 舍入的结果总是不小于真实值"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "A 正确：就近舍入在 ties 时取偶数尾数，保证统计无偏。B 正确：朝 +∞ 舍入向上取整，结果偏大或不变，不会小于真实值。C 正确：朝 0 即截断，直接丢弃低位，实现简单但误差单向累积。D 错误：朝 -∞ 舍入向下取整，结果应不大于真实值，而非不小于。"
+          }
         }
       ]
     },
@@ -8927,7 +8958,7 @@
       "options": [
         "N=1 时组相联退化为直接映射，每组只有 1 行，主存块只能放在唯一确定的行",
         "组数 G = 行数 C / N，N 越大则组数越少，同一主存块可放置的候选行越多，冲突缺失率通常越低",
-        "FIFO 替换算法只需为每组维护一个轮转指针（约 1 位/行），硬件开销小于 LRU",
+        "FIFO 替换算法只需为每组维护一个轮转指针（约 log2N 位/组），不必记录组内各行的访问历史，硬件开销小于 LRU",
         "LRU 在任意访问序列下都是命中率最高的替换算法"
       ],
       "answer": [
@@ -8935,7 +8966,7 @@
         1,
         2
       ],
-      "explanation": "A：N=1 即直接映射，组数=行数，每组 1 行，映射唯一，正确。B：G=C/N，N 增大则组数减少、组内候选行增多，冲突率下降，正确。C：FIFO 只需轮转指针，开销小于需记录组内访问顺序的 LRU，正确。D：LRU 仅对特定访问模式（如栈式访问）最优，并非任意序列下最优（如循环扫描大于 Cache 容量的块时 FIFO/随机可能更优），错误。故选 ABC。",
+      "explanation": "A 正确：N = 1 时每组只有 1 行，组数等于行数，即直接映射，主存块位置唯一。B 正确：组数 G = C/N，N 增大则组数减少、组内候选行增多，冲突缺失率通常下降。C 正确：FIFO 为每组维护一个轮转指针即可，开销约 log2N 位/组，不需要记录组内各行的访问顺序，硬件开销小于 LRU。D 错误：LRU 并非任意访问序列下命中率最高，例如循环访问超过 Cache 容量的块序列时，LRU 会反复失效，可能劣于随机或 FIFO 策略。故选 A、B、C。",
       "id": "co-c03-n5-q4",
       "nodeIds": [
         "co-c03-n5"
@@ -8943,23 +8974,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-aa73bafef1db9b43c3f2d98cab328f75ab910abb",
+        "auditId": "audit-f8bb3068e10bae09109a96fdf58d13bb557590dd",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-aa73bafef1db9b43c3f2d98cab328f75ab910abb",
-        "contentHash": "5e250fa988c19395edd97bc5360a41ae36988318c22cd0b5e3b2bd8ef73e9d2f",
-        "verdict": "rejected",
+        "auditId": "audit-f8bb3068e10bae09109a96fdf58d13bb557590dd",
+        "contentHash": "26fede6590dde8ea16302c1e8fcd73010f7f692fa491158d07b643bd223d067d",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:选项 C 的表述“约 1 位/行”与 FIFO 轮转指针的实际开销（约 log2(N) 位/组）不符，independent 判定 C 错误，而标准答案包含 C，二者实质不一致; 标准答案 [0,1,2] 与解析“故选 ABC”一致，但解析未识别 C 中“1 位/行”的表述错误，导致答案错误; independent 的最终答案 [0,1] 与标准答案 [0,1,2] 不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.795Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.695Z"
       },
       "previousReviews": [
         {
@@ -8967,6 +8995,39 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T21:21:47.057958+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c03-n5",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于 N 路组相联 Cache 的结构与替换，下列说法正确的有（多选）：",
+            "options": [
+              "N=1 时组相联退化为直接映射，每组只有 1 行，主存块只能放在唯一确定的行",
+              "组数 G = 行数 C / N，N 越大则组数越少，同一主存块可放置的候选行越多，冲突缺失率通常越低",
+              "FIFO 替换算法只需为每组维护一个轮转指针（约 1 位/行），硬件开销小于 LRU",
+              "LRU 在任意访问序列下都是命中率最高的替换算法"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "A：N=1 即直接映射，组数=行数，每组 1 行，映射唯一，正确。B：G=C/N，N 增大则组数减少、组内候选行增多，冲突率下降，正确。C：FIFO 只需轮转指针，开销小于需记录组内访问顺序的 LRU，正确。D：LRU 仅对特定访问模式（如栈式访问）最优，并非任意序列下最优（如循环扫描大于 Cache 容量的块时 FIFO/随机可能更优），错误。故选 ABC。"
+          }
         }
       ]
     },
@@ -9068,12 +9129,12 @@
       "prompt": "某系统页大小为 4KB，TLB 命中率 h_t=0.95，缺页率 h_p=0.001，TLB 访问时间 t_tlb=10ns，主存访存时间 t_mem=80ns，缺页处理时间 t_page=5ms。按公式 EAT = h_t·(t_tlb + t_mem) + (1−h_t)·[(1−h_p)·(t_tlb + 2·t_mem) + h_p·(t_tlb + t_page + t_mem)] 计算，有效访问时间 EAT 约为多少？",
       "options": [
         "约 116.5 ns",
-        "约 166.5 ns",
+        "约 344 ns",
         "约 5000 ns",
         "约 100 ns"
       ],
       "answer": 1,
-      "explanation": "EAT = 0.95×(10+80) + 0.05×[0.999×(10+160) + 0.001×(10+5×10^6+80)] = 0.95×90 + 0.05×[0.999×170 + 0.001×5000090] = 85.5 + 0.05×[169.83 + 5000.09] = 85.5 + 0.05×5169.92 = 85.5 + 258.5 ≈ 344 ns。重新核算：0.001×5000090=5000.09，0.999×170=169.83，和为5169.92，乘0.05得258.5，加85.5得344ns。选项中无344，修正选项应为约344ns——此处按给定选项最接近的计算：实际正确答案为约344ns，对应选项需调整。按题目给定选项，正确计算结果为344ns，故本题选项设置为：约344ns为正确项。",
+      "explanation": "按题给公式逐项代入。TLB 命中（概率 0.95）时访问时间 = t_tlb + t_mem = 10 + 80 = 90ns，贡献 0.95 × 90 = 85.5ns。TLB 未命中（概率 0.05）时：未缺页（0.999）的访问时间 = t_tlb + 2 × t_mem = 10 + 160 = 170ns；缺页（0.001）的访问时间 = t_tlb + t_page + t_mem = 10 + 5×10^6 + 80 = 5000090ns。故未命中部分 = 0.05 × [0.999 × 170 + 0.001 × 5000090] = 0.05 × [169.83 + 5000.09] = 0.05 × 5169.92 ≈ 258.5ns。EAT ≈ 85.5 + 258.5 = 344ns。故选 B。",
       "options_note": "",
       "id": "co-c03-n6-q1",
       "nodeIds": [
@@ -9082,23 +9143,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3b668b7c6a87a122b1c21f3ace102e24f8b053f7",
+        "auditId": "audit-2cc5dd36e7384104e0a31a508303caa251ab5393",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3b668b7c6a87a122b1c21f3ace102e24f8b053f7",
-        "contentHash": "3ec3703f56d88f72e7a41c622732bbc2a56cdd969b269b3eea15308dde6fb0e3",
-        "verdict": "rejected",
+        "auditId": "audit-2cc5dd36e7384104e0a31a508303caa251ab5393",
+        "contentHash": "1f6b71afad5cfce5108d77e2c5d9e1a3e1f2584f909e9433c4b2b456e245639a",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:按题给公式与参数精确计算 EAT≈343.996 ns，四个选项均不正确；选项 B 约 166.5 ns 只有在把 h_p 解释为命中率（即缺页率 0.001）或把 t_page 改为约 5us 时才成立，题目条件与选项不一致。",
-          "semantic:标准答案为选项B（约166.5ns），但按题给公式和参数精确计算EAT≈344ns，四个选项均不正确; 解析自身计算得344ns并承认选项中无此值，与标准答案B矛盾; independent正确识别无正确选项（finalAnswer=-1），与标准答案不一致; 题目条件与选项不匹配，需修正选项或参数"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.796Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.696Z"
       },
       "previousReviews": [
         {
@@ -9106,6 +9164,35 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T21:21:47.057981+00:00"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c03-n6",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某系统页大小为 4KB，TLB 命中率 h_t=0.95，缺页率 h_p=0.001，TLB 访问时间 t_tlb=10ns，主存访存时间 t_mem=80ns，缺页处理时间 t_page=5ms。按公式 EAT = h_t·(t_tlb + t_mem) + (1−h_t)·[(1−h_p)·(t_tlb + 2·t_mem) + h_p·(t_tlb + t_page + t_mem)] 计算，有效访问时间 EAT 约为多少？",
+            "options": [
+              "约 116.5 ns",
+              "约 166.5 ns",
+              "约 5000 ns",
+              "约 100 ns"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "EAT = 0.95×(10+80) + 0.05×[0.999×(10+160) + 0.001×(10+5×10^6+80)] = 0.95×90 + 0.05×[0.999×170 + 0.001×5000090] = 85.5 + 0.05×[169.83 + 5000.09] = 85.5 + 0.05×5169.92 = 85.5 + 258.5 ≈ 344 ns。重新核算：0.001×5000090=5000.09，0.999×170=169.83，和为5169.92，乘0.05得258.5，加85.5得344ns。选项中无344，修正选项应为约344ns——此处按给定选项最接近的计算：实际正确答案为约344ns，对应选项需调整。按题目给定选项，正确计算结果为344ns，故本题选项设置为：约344ns为正确项。"
+          }
         }
       ]
     },
@@ -9500,15 +9587,15 @@
     },
     {
       "type": "single",
-      "prompt": "某指令系统中，一条指令的执行过程依次经历取指周期、间址周期、执行周期。若某条指令在执行周期内又需要访问主存取操作数，则该指令的完整指令周期包含的阶段数为（　）。",
+      "prompt": "某指令系统中，一条指令的执行过程依次经历取指周期、间址周期、执行周期（不考虑中断周期）。若某条指令在执行周期内又需要访问主存取操作数，则该指令的完整指令周期包含的阶段数为（　）。",
       "options": [
         "2个",
         "3个",
         "4个",
         "5个"
       ],
-      "answer": 2,
-      "explanation": "指令周期由取指、间址、执行、中断等阶段组成。该指令依次经历取指周期、间址周期、执行周期，共3个阶段；执行周期内访问主存取操作数仍属于执行周期内部的操作，不额外增加阶段，故共3个阶段。",
+      "answer": 1,
+      "explanation": "指令周期由若干机器周期组成。题设该指令依次经历取指周期、间址周期、执行周期，共 3 个阶段；执行周期内访问主存取操作数属于执行周期内部的操作，不会再单独构成一个新的阶段，题目也不考虑中断周期。故阶段数为 3，选 B。",
       "nodeIds": [
         "co-c04-n4"
       ],
@@ -9516,28 +9603,55 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-fdd8029038dafdd9ca5a4b930bebdc7944dd9966",
+        "auditId": "audit-642d5f595c92473ca44845931472b09c6d806e62",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-fdd8029038dafdd9ca5a4b930bebdc7944dd9966",
-        "contentHash": "8764b830715a6a1e6708c1c69f3050f38490401a7f1c16d6679c3c0a4f8c0d4c",
-        "verdict": "rejected",
+        "auditId": "audit-642d5f595c92473ca44845931472b09c6d806e62",
+        "contentHash": "ed1b5629825159ecfc709befa9a46fcb85d8df650945e254e440907caeaa9ec8",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.799Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.696Z"
       },
       "previousReviews": [
         {
           "status": "approved",
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c04-n4",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某指令系统中，一条指令的执行过程依次经历取指周期、间址周期、执行周期。若某条指令在执行周期内又需要访问主存取操作数，则该指令的完整指令周期包含的阶段数为（　）。",
+            "options": [
+              "2个",
+              "3个",
+              "4个",
+              "5个"
+            ],
+            "parts": null,
+            "answer": 2,
+            "explanation": "指令周期由取指、间址、执行、中断等阶段组成。该指令依次经历取指周期、间址周期、执行周期，共3个阶段；执行周期内访问主存取操作数仍属于执行周期内部的操作，不额外增加阶段，故共3个阶段。"
+          }
         }
       ]
     },
@@ -9748,15 +9862,15 @@
     },
     {
       "type": "single",
-      "prompt": "在指令系统设计中，若某处理器的寄存器数量从 8 个增加到 16 个，指令字长固定为 32 位，且指令中寄存器字段位数等于 log2(寄存器数量) 向上取整，其余位用于立即数字段，则立即数字段的位数变化是：",
+      "prompt": "在指令系统设计中，若某处理器的寄存器数量从 8 个增加到 16 个，指令字长固定为 32 位，指令中只含寄存器字段和立即数字段，且寄存器字段位数等于 log2(寄存器数量) 向上取整，其余位均用于立即数字段，则立即数字段的位数变化是（　）。",
       "options": [
         "从 29 位减少到 28 位",
         "从 29 位减少到 27 位",
         "从 28 位减少到 27 位",
         "从 30 位减少到 29 位"
       ],
-      "answer": 1,
-      "explanation": "8 个寄存器需 3 位编码，立即数字段 = 32 - 3 = 29 位；16 个寄存器需 4 位编码，立即数字段 = 32 - 4 = 28 位。因此立即数字段从 29 位减少到 28 位，寻址范围减半。选项 A 正确。",
+      "answer": 0,
+      "explanation": "8 个寄存器需要 ⌈log2 8⌉ = 3 位编码，16 个寄存器需要 ⌈log2 16⌉ = 4 位编码。指令字长固定为 32 位，立即数字段位数 = 32 - 寄存器字段位数：原来为 32 - 3 = 29 位，后来为 32 - 4 = 28 位。故立即数字段从 29 位减少到 28 位，选 A。",
       "id": "co-c04-n6-q1",
       "nodeIds": [
         "co-c04-n6"
@@ -9764,28 +9878,55 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-4d86bcce9051a389a8591c84f0b16c8b2e8fe243",
+        "auditId": "audit-2a58ed17b9023b16d42b5a114bd1fd086a18e52a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-4d86bcce9051a389a8591c84f0b16c8b2e8fe243",
-        "contentHash": "d6a0a38ec4776ab4a780fa2a61a981deead7158f50bfb67487c8a82e6bf35d4d",
-        "verdict": "rejected",
+        "auditId": "audit-2a58ed17b9023b16d42b5a114bd1fd086a18e52a",
+        "contentHash": "6427f4a7e393aa421da328588b5db8588be6a5078bb3db97e63e98000d891c23",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.801Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.696Z"
       },
       "previousReviews": [
         {
           "status": "approved",
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c04-n6",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "在指令系统设计中，若某处理器的寄存器数量从 8 个增加到 16 个，指令字长固定为 32 位，且指令中寄存器字段位数等于 log2(寄存器数量) 向上取整，其余位用于立即数字段，则立即数字段的位数变化是：",
+            "options": [
+              "从 29 位减少到 28 位",
+              "从 29 位减少到 27 位",
+              "从 28 位减少到 27 位",
+              "从 30 位减少到 29 位"
+            ],
+            "parts": null,
+            "answer": 1,
+            "explanation": "8 个寄存器需 3 位编码，立即数字段 = 32 - 3 = 29 位；16 个寄存器需 4 位编码，立即数字段 = 32 - 4 = 28 位。因此立即数字段从 29 位减少到 28 位，寻址范围减半。选项 A 正确。"
+          }
         }
       ]
     },
@@ -10097,7 +10238,7 @@
     },
     {
       "type": "single",
-      "prompt": "某单周期 CPU 的参数为：t_pcq=20ps、t_imem=200ps、t_rf_read=100ps、t_alu=150ps、t_dmem=200ps、t_rf_setup=50ps、t_mux=20ps。则该 CPU 的最大时钟频率约为多少？",
+      "prompt": "某单周期 CPU 的参数为：t_pcq=20ps、t_imem=200ps、t_rf_read=100ps、t_alu=150ps、t_dmem=200ps、t_rf_setup=50ps。其中多路选择器的延迟 t_mux=20ps 只出现在非关键路径上，不计入取数指令（lw）的关键路径。则该 CPU 的最大时钟频率约为多少？",
       "options": [
         "1.39 GHz",
         "2.50 GHz",
@@ -10105,7 +10246,7 @@
         "0.71 GHz"
       ],
       "answer": 0,
-      "explanation": "lw 指令的关键路径延迟 T = t_pcq + t_imem + t_rf_read + t_alu + t_dmem + t_rf_setup + t_mux = 20+200+100+150+200+50+20 = 740ps。f_max = 1/740ps ≈ 1.35 GHz。注意题干给出的 720ps 计算中未含 t_pcq，按完整公式为 740ps，1/740ps≈1.35GHz，最接近选项为 1.39 GHz（对应 720ps）。此处按题干示例的 720ps 口径：T=720ps，f=1/720ps≈1.39GHz。",
+      "explanation": "lw 指令的关键路径为：PC 更新 t_pcq → 取指 t_imem → 读寄存器 t_rf_read → ALU 计算地址 t_alu → 访存读数据 t_dmem → 写回寄存器建立时间 t_rf_setup。总延迟 T = 20 + 200 + 100 + 150 + 200 + 50 = 720ps。最大时钟频率 f = 1/T = 1/720ps ≈ 1.39GHz。多路选择器 t_mux 只出现在非关键路径上，不影响该关键路径。故选 A。",
       "id": "co-c05-n2-q5",
       "nodeIds": [
         "co-c05-n2"
@@ -10113,29 +10254,55 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9ed314b7b721804fdcdd67fa54233df7cb66d902",
+        "auditId": "audit-64b44c7b62ee7ad27c8530e3e4ea7272f3093718",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9ed314b7b721804fdcdd67fa54233df7cb66d902",
-        "contentHash": "9e878cdfc08c94e265660b6170b09f499e8b1300a4ba6e3339f12977f029b1ae",
-        "verdict": "rejected",
+        "auditId": "audit-64b44c7b62ee7ad27c8530e3e4ea7272f3093718",
+        "contentHash": "4dd32882c702de71bd94e8d5a999ffdf6df565f416dc2c3e57c5e71c614f1cf6",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目未明确给出写回寄存器的建立时间是否包含在 t_rf_setup 中，也未说明是否需要额外的时钟偏移；按常规单周期数据通路模型，将 t_rf_setup 视为写回建立时间，得到 720ps。若采用其他路径或额外延迟，结果可能不同。",
-          "semantic:解析与独立推导不一致：解析先按含 t_mux 的 740ps 算得约 1.35GHz，再改用 720ps 口径得 1.39GHz，自相矛盾且未说明 t_mux 是否应计入关键路径。; 独立推导未计入 t_mux=20ps，但题干明确给出该参数，关键路径应为 20+200+100+150+200+50+20=740ps，f≈1.35GHz，与选项 1.39GHz 不符，题目选项与参数不匹配。; 解析中出现“题干给出的 720ps 计算”等表述，但题干并未给出 720ps，属于残留的修题痕迹。"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.804Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.697Z"
       },
       "previousReviews": [
         {
           "status": "approved",
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n2",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "某单周期 CPU 的参数为：t_pcq=20ps、t_imem=200ps、t_rf_read=100ps、t_alu=150ps、t_dmem=200ps、t_rf_setup=50ps、t_mux=20ps。则该 CPU 的最大时钟频率约为多少？",
+            "options": [
+              "1.39 GHz",
+              "2.50 GHz",
+              "1.11 GHz",
+              "0.71 GHz"
+            ],
+            "parts": null,
+            "answer": 0,
+            "explanation": "lw 指令的关键路径延迟 T = t_pcq + t_imem + t_rf_read + t_alu + t_dmem + t_rf_setup + t_mux = 20+200+100+150+200+50+20 = 740ps。f_max = 1/740ps ≈ 1.35 GHz。注意题干给出的 720ps 计算中未含 t_pcq，按完整公式为 740ps，1/740ps≈1.35GHz，最接近选项为 1.39 GHz（对应 720ps）。此处按题干示例的 720ps 口径：T=720ps，f=1/720ps≈1.39GHz。"
+          }
         }
       ]
     },
@@ -10357,7 +10524,7 @@
         0,
         2
       ],
-      "explanation": "A 正确：流水线的核心是重叠执行以提高吞吐率。B 错误：流水线不减少单条指令的总延迟，只是提高吞吐率。C 正确：流水线吞吐率受限于最慢阶段，各阶段应均衡。D 错误：指令数很少时，流水线建立时间占比大，加速比明显下降。",
+      "explanation": "A 正确：流水线让多条指令重叠执行，提高的是吞吐率。B 错误：流水线不能缩短单条指令从取指到写回的总延迟，流水寄存器还会带来额外延迟。C 正确：流水线时钟周期由最慢阶段决定，各阶段耗时应尽量均衡。D 错误：指令数很少时，流水线启动与排空开销占比大，加速比明显低于指令数很多时。故选 A、C。",
       "nodeIds": [
         "co-c05-n4"
       ],
@@ -10365,28 +10532,58 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a49ab9c91690ea0add4d55008ec6e1ddd33e87fa",
+        "auditId": "audit-a3ec80efe59abf9249473328262805f6208298d9",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a49ab9c91690ea0add4d55008ec6e1ddd33e87fa",
-        "contentHash": "c525c8158b21dce91c8016afbeb6374a91aa89447fd5544bab588ce0bbdec74d",
-        "verdict": "rejected",
+        "auditId": "audit-a3ec80efe59abf9249473328262805f6208298d9",
+        "contentHash": "2a395a578569ed63463ef7c5c5c86dd256d1fc5c338112784bd11204f6c56c3c",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.806Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.697Z"
       },
       "previousReviews": [
         {
           "status": "approved",
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n4",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于流水线基本原理，下列说法正确的有（ ）",
+            "options": [
+              "流水线通过让多条指令重叠执行来提高吞吐率",
+              "流水线可以缩短单条指令的执行延迟（从取指到写回的总时间）",
+              "流水线各阶段耗时应尽量均衡，否则会受最慢阶段限制",
+              "流水线在指令数很少时也能获得与指令数很多时相同的加速比"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              2
+            ],
+            "explanation": "A 正确：流水线的核心是重叠执行以提高吞吐率。B 错误：流水线不减少单条指令的总延迟，只是提高吞吐率。C 正确：流水线吞吐率受限于最慢阶段，各阶段应均衡。D 错误：指令数很少时，流水线建立时间占比大，加速比明显下降。"
+          }
         }
       ]
     },
@@ -10445,7 +10642,7 @@
         1,
         2
       ],
-      "explanation": "A 正确：结构冒险即资源冲突。B 正确：RAW 是最常见的数据冒险，转发可直接把结果送到需要的阶段。C 正确：这些都是常见的控制冒险解决技术。D 错误：增加级数不能消除冒险，反而可能加剧冒险。",
+      "explanation": "A 正确：结构冒险源于多条指令在同一时钟周期争用同一硬件资源（如单端口存储器）。B 正确：RAW（写后读）是最常见的数据冒险，可用转发（旁路）技术解决。C 正确：控制冒险可用分支预测、延迟槽、提前计算分支目标等方法缓解。D 错误：增加流水线级数不能消除冒险，反而可能加重数据冒险与控制冒险。故选 A、B、C。",
       "nodeIds": [
         "co-c05-n5"
       ],
@@ -10453,28 +10650,59 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d6d68dc7eb0e4d639d16204c5f1aca6ebdde7633",
+        "auditId": "audit-a202863dafb0eede4421d19402124f8bae04e768",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-d6d68dc7eb0e4d639d16204c5f1aca6ebdde7633",
-        "contentHash": "8ebac7347d4081c49d50f3984bbb9c30d846152368d583a3bb172b36b755313d",
-        "verdict": "rejected",
+        "auditId": "audit-a202863dafb0eede4421d19402124f8bae04e768",
+        "contentHash": "bc3c31d868783748094d3e35e1d7761b7d14a059c6e5541217ee299c31581f9c",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:01.807Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:59:07.698Z"
       },
       "previousReviews": [
         {
           "status": "approved",
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro"
+        },
+        {
+          "status": "pending_apply",
+          "method": "r1-leftover-course-approved",
+          "auditVersion": "qa-v2.0"
+        }
+      ],
+      "parts": null,
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n5",
+      "courseId": "course-computer-organization",
+      "version": 2,
+      "questionVersion": 2,
+      "previousVersions": [
+        {
+          "version": 1,
+          "body": {
+            "prompt": "关于流水线冒险及其解决技术，下列说法正确的有（ ）",
+            "options": [
+              "结构冒险源于多条指令在同一时钟周期争用同一硬件资源",
+              "数据冒险中的 RAW（写后读）可通过转发（旁路）技术解决",
+              "控制冒险可通过分支预测、延迟槽或提前计算分支目标来缓解",
+              "所有冒险都可以仅通过增加流水线级数来消除"
+            ],
+            "parts": null,
+            "answer": [
+              0,
+              1,
+              2
+            ],
+            "explanation": "A 正确：结构冒险即资源冲突。B 正确：RAW 是最常见的数据冒险，转发可直接把结果送到需要的阶段。C 正确：这些都是常见的控制冒险解决技术。D 错误：增加级数不能消除冒险，反而可能加剧冒险。"
+          }
         }
       ]
     },

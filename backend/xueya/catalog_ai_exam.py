@@ -412,8 +412,11 @@ class CatalogAiExamService:
         require(platform is not None, 'PLATFORM_DISABLED')
         self._register_job()
         require(JOB_TYPE in platform.jobs.handlers, 'AI_EXAM_JOB_UNAVAILABLE')
-        scope = platform.scope('course-default')
-        require(scope.user_id == owner, 'AUTH_SCOPE_MISMATCH')
+        # Internal/job-queue calls may happen outside a request scope (e.g. a
+        # cross-device resume script). The owner is already authenticated by the
+        # caller; never substitute the ambient default account for it.
+        scope = Scope(user_id=owner, course_id='course-default')
+        platform.repo.require_course(scope)
         key = 'ai-exam:%d:%s' % (int(segment), digest([owner, operation_id])[:40])
         return platform.jobs.submit(owner, {
             'type': JOB_TYPE, 'courseId': scope.course_id, 'resource': 'cpu',
