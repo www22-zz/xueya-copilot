@@ -310,7 +310,23 @@ def independent_answer_matches(question, independent):
         independent = independent['result']
     qtype = question.get('type')
     if qtype in ('single', 'fill'):
-        return _answer_equal(qtype, question.get('answer'), independent.get('finalAnswer'))
+        if _answer_equal(qtype, question.get('answer'), independent.get('finalAnswer')):
+            return True
+        if qtype == 'fill':
+            # Some solvers put the accepted text under a small-question answer instead
+            # of finalAnswer; accept that evidence too (still an independent derivation).
+            parts = independent.get('parts') or {}
+            values = []
+            if isinstance(parts, dict):
+                for part in parts.values():
+                    if isinstance(part, dict):
+                        for key in ('answer', 'finalAnswer', 'value'):
+                            if part.get(key) not in (None, ''):
+                                values.append(part[key])
+                    elif part not in (None, ''):
+                        values.append(part)
+            return any(_answer_equal('fill', question.get('answer'), value) for value in values)
+        return False
     if qtype == 'multiple':
         return _answer_equal('multiple', question.get('answer'), independent.get('finalAnswer'))
     if qtype == 'short':
