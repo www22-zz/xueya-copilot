@@ -2,6 +2,7 @@
 
 > 作用域：`frontend/js/exam408-center.js`、`frontend/css/exam408-center.css`、证据 `docs/redesign/第二轮整改/R3_证据/exam408-v2/`。
 > 分支：`remediation/r1-r6-20261213`。未 commit、未切换分支、未 push。其它 Agent 的课程域文件与后端文件均未改动。
+> 2026-12-13 18:31 已用交付库最新快照完成**最终视觉验收刷新**（exam408-final，53/53 检查），见 §9。
 
 ## 1. 本轮实际改动
 
@@ -94,3 +95,69 @@
 
 - 最终视觉验收与集成：本任务未 commit，请 lead 统一集成/提交；如需我按新基线重新采集某张图或调整视觉密度，告知即可。
 - 若要展示 v2 报告中的 AI 参考评分状态，需要额外授权真实模型调用预算；当前按“未发起”交付。
+## 9. 最终视觉验收刷新（exam408-final · task-21 · 2026-12-13 18:31）
+
+> 旧证据 exam408-v2/（54 项检查、42 张图、v2 paper paper-9ff9f29bde3cf2ef7eed3b4bda98c33fa09bcf91）**保留作历史对照、未删除**；本节用最新交付库一致性快照重跑同一套 408/考试域验收，脚本已 tracked 到 scripts/r3/final_exam_evidence.py。
+
+### 9.1 环境与快照指纹
+
+| 项 | 值 |
+|---|---|
+| 隔离服务 | http://127.0.0.1:4186 ，XUEYA_DATA_DIR=.tmp/r3-final/db-exam ，XUEYA_CATALOG_ENABLED=1 ，MIMO_API_KEY 置空（付费调用 0） |
+| 数据来源 | .tmp/delivery/db/workspace.sqlite 的 SQLite backup API 一致性快照（交付库本身未修改） |
+| 快照时间 / 源 mtime | capturedAt 2026-12-13T18:16:34+0800 / sourceMtime 2026-12-13T18:12:44+0800 |
+| 快照 sha256 | 4bab1445a1fd3c8304fac5c79eea9d7eb86616b5e373cd3ba58fafc5c1249cdd（15626240 bytes） |
+| 快照 catalog 计数 | courses 8 / knowledge_nodes 489 / questions 1931 / published 1750 / quarantined 181 / papers 21 |
+| 账号 | r3exam（隔离副本注册）；空态账号 r3empty-final |
+| 脚本 | scripts/r3/final_exam_evidence.py |
+| 结果 | docs/redesign/第二轮整改/R3_证据/exam408-final/result.json + 41 张 PNG |
+| 重跑步骤 | 1) .venv\Scripts\python.exe -X utf8 .tmp\r3-final\snapshot_db.py；2) .tmp\r3-final\serve.py start --data-dir .tmp/r3-final/db-exam --port 4186；3) 跑本脚本；4) .tmp\r3-final\serve.py stop --data-dir .tmp/r3-final/db-exam |
+
+### 9.2 结果（脚本原始输出）
+
+~~~
+.venv\Scripts\python.exe -X utf8 scripts/r3/final_exam_evidence.py
+→ {"summary": {"checks": 53, "passed": 53, "failed": 0},
+   "screenshots": 41, "pageErrors": 0, "consoleErrors": 0,
+   "expectedNetworkConsole": 1, "overflow": 0, "external": 0}
+~~~
+
+- **53/53 检查通过**；0 pageerror；0 非预期 console error（错误态测试主动中断 /mastery 产生的 1 条 net::ERR_FAILED 单独记入 expectedNetworkConsoleErrors）；41 张截图均为 0 横向溢出。
+- 真实 v2 47 题标准卷（UI「生成标准模拟卷」按钮 → POST /api/learning/space/catalog/exams 真实生成）：
+  - paper id **paper-10492285fe680b4dff9a8c74c3802f912da92132**，47 题 / 150 分 / 180 分钟 / blueprintVersion=2；
+  - 分值序列 40×2 分 + 41–47 = 13/10/10/13/8/7/9（合计 150）；
+  - 分节「第 1–40 题 单项选择 80 分」「第 41–47 题 综合应用 70 分」在考前确认页真实呈现；
+  - 试卷快照 47 行全部含 body_snapshot（版本/分值/答案快照完整）。
+- 真实操作链：开考（沉浸模式 body.e4-sitting-active、服务器计时 03:00:00）→ 作答 12 道单选 → 自动保存「已保存 18:32:16」→ 已答 12 → 标记 2 题 → 综合题 41/42 小问作答（3 个 textarea）→ 自动保存 → 单题模式 → 刷新续考（剩余 02:59:46、已答 14、标记 2、草稿保留）→ 交卷确认（“已答 14 / 47 题”“综合题待评”）→ 报告。
+- 真实报告（API 与页面一致）：score **4 / 150**，objectiveScore **4 / 80**（程序判分），subjectiveScore 0，pendingPoints **70**，scoringMode=pending，四科分布 数据结构 2/45、计算机组成原理 2/45、操作系统 0/35、计算机网络 0/25（各科 pending 数与分值真实）；报告页标注 paper id · 47 题 / 150 分 / 180 分钟 · 蓝图 v2；AI 参考评分显示“未发起”，逐题失分 45 题需复核。
+- 三视口 1440×900 / 1664×915 / 1280×800 覆盖：408 首页、历年真题年份、真题年份二级、考点专项树、模拟考试列表、考前确认、沉浸整卷、考试报告；另含专项作答前/筛选展开/作答解析/筛选空态/专项多选、作答与保存、综合题长题、综合题自动保存、单题模式、刷新续考、交卷确认、报告逐题失分、错误态可重试、新账号真实空态（首页/学情/模拟考试/专项）。
+
+### 9.3 与旧版 exam408-v2 证据的差异
+
+| 项 | exam408-v2（旧，保留） | exam408-final（本轮） |
+|---|---|---|
+| 快照 | 早期交付库（v2 题池刚补齐，published 634） | 18:16 快照（published 1750 / quarantined 181 / 8 门课程） |
+| 真题索引 | 846 个题号 / 18 年 | 846 个题号 / 18 年（未变） |
+| 408 可作答计数 | 634（旧口径） | **1152**（/exam/questions 口径：exam408 375 + 4 门 408 课程题 777） |
+| v2 paper | paper-9ff9f29b…（47/150/180） | paper-10492285fe…（47/150/180，蓝图 v2，分值序列一致） |
+| 报告 | score 8 / 150，objective 8 / 80 | score 4 / 150，objective 4 / 80（随机作答不同属正常） |
+| 检查 / 截图 | 54 / 42 | **53 / 41**（空态文案与筛选空态改为真实可复现路径） |
+| 专项空态 | 固定无题考点 ds-c01-n4 | 当前所有叶节点均有题；改为「考点存在但无多选」的真实筛选空态 ds-c01-n1 |
+| 脚本 | .tmp/r3-exam-ui/tools/final_evidence.py（临时） | scripts/r3/final_exam_evidence.py（tracked、参数化） |
+
+### 9.4 本轮发现的问题（不改 frontend，交 lead 决定是否派修）
+
+1. **408 首页「考点专项练习」卡片口径混用（真实 UI 缺陷，影响“4 门课程”说法）**：卡片 meta 渲染为「4 门课程 · 417 个考点 · 1375 道课程题」，其中 417/1375 来自 /mastery 的全部 8 门可见课程（含 ML/DL/AI Agent/数据库），与“4 门课程”文案不一致。
+   - 证据：新版-01-408首页-1440x900.png；代码定位 frontend/js/exam408-center.js renderHome：nodeCount += (course.nodes||[]).length、courseCount += course.questionCount 遍历 (mastery.courses||[])（全部 8 门），而前缀写死 SUBJECTS.length + ' 门课程 · '。
+   - 建议修复（下轮，不在本卡写作用域）：mastery.courses.filter(c => SUBJECTS.some(s => s.id === c.courseId)) 后再求和，或把文案改成“全部课程”。
+2. v2 试卷 status 字段：脚本在“生成后立即”读取为 ready（交卷后由 report.status=submitted 记录；同一 result.json 的 report 段为 submitted），不是缺陷，重跑/复核时可对照 report 段。
+3. 408 可作答计数 1152 是 /exam/questions 的聚合口径（含 4 门 408 课程题），不是 exam408 独立题池 375；页面“408 题池 · 已发布并通过审核”说明与后端口径一致，但阅读者容易误认为 1152 全是 exam408 真题池题。建议在文档/页面注明口径（不改后端）。
+
+### 9.5 未完成 / 已知限制（最终版）
+
+1. 历年真题只有 846 条索引（题面/答案无授权），可作答真题 0；页面已明确标注。
+2. 考点专项能作答的是课程原创题；408 题池题目仅在整卷考试中作答（后端禁止单独 attempt 旁路）。
+3. catalog 知识点收藏 API 未接通；考频 syllabus_mappings 为空：均按“暂未接入/未接通”空态展示。
+4. AI 参考评分未触发（付费；本轮服务空 key、预算 0），报告“未发起/综合题待评”。
+5. 交付库仍在被其他 Agent 写入（r1-course-quarantine 修复课程隔离题）；本节证据对应 18:16 快照，**最终冻结快照后需按 lead 通知重跑**（脚本已参数化，约 3–5 分钟），预期 published/quarantined 小幅变化、章节结构与 408 题池不受影响。
+6. 旧 legacy 10 分卷与旧版基线截图仅作历史对照，不作为本轮最终验收。

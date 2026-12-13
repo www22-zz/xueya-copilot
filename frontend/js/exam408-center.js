@@ -307,7 +307,11 @@
     var poolCount = poolTotal(data.pool);
     var reviewList = (data.review && data.review.questions) || [];
     var courseCount = 0, nodeCount = 0, attemptedTotal = 0;
+    var subjectCourseIds = SUBJECTS.map(function (subject) { return subject.id; });
     (mastery.courses || []).forEach(function (course) {
+      // This card describes the four 408 subjects; unrelated courses (database,
+      // machine-learning, ...) must not be aggregated into the 408 counters.
+      if (subjectCourseIds.indexOf(course.courseId || course.id) < 0) return;
       courseCount += number(course.questionCount);
       nodeCount += (course.nodes || []).length;
       attemptedTotal += number(course.attempted);
@@ -402,7 +406,7 @@
       }) +
       '<div class="e4-metrics">' +
         metric('真题索引', entries.length + ' 个题号', years.length + ' 年（' + (years[0] || '') + '–' + (years[years.length - 1] || '') + '）· 仅索引', 'amber') +
-        metric('可作答原创题', poolCount + ' 道', '408 题池 · 已发布并通过审核', 'violet') +
+        metric('可作答原创题', poolCount + ' 道', '408 题池及 4 门课程题 · 已发布并通过审核', 'violet') +
         metric('真题可作答', '0 道', '无题面/答案授权，不伪造可作答', 'red') +
       '</div>' +
       '<section class="e4-features" aria-label="408 四个入口">' + featuresHtml + '</section>' +

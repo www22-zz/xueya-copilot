@@ -2,7 +2,7 @@
 
 > 范围：课程书架、课程主页、知识星轨、知识点详情弹窗、章节练习、课程资料。
 > 408/考试/报告由 r3-exam-ui 负责，不在本记录内。
-> 状态：实现与自动化验收完成；未 commit，由 lead 集成。
+> 状态：实现与自动化验收完成；2026-12-13 18:26 已用交付库最新快照（8 门课程）完成**最终视觉验收刷新**（见 §11）；未 commit，由 lead 集成。
 
 ## 1. 改动文件（严格在写作用域内）
 
@@ -83,8 +83,8 @@
 
 ## 6. 测试与结果
 
-### 浏览器验收（真实 Edge + Playwright，隔离服务 127.0.0.1:4183 + 隔离 DB 副本）
-脚本：`.tmp/r3-course-ui/accept.py`（临时目录，不提交）。
+### 浏览器验收（第一版：真实 Edge + Playwright，隔离服务 127.0.0.1:4183 + 隔离 DB 副本，旧 4 课程数据）
+脚本：`.tmp/r3-course-ui/accept.py`（临时目录，不提交；已被 §11 的最终脚本取代为准）。
 ```
 .venv\Scripts\python.exe .tmp/r3-course-ui/accept.py
 → {"summary": {"total": 83, "passed": 83, "failed": 0},
@@ -101,7 +101,7 @@ node scripts/test.js --frontend
 → ℹ tests 77  ℹ pass 77  ℹ fail 0
 ```
 
-### 证据
+### 证据（第一版基线，保留作历史对照）
 `docs/redesign/第二轮整改/R3_证据/course-v2/`（41 张 PNG + `result.json`）：
 - 书架 1440/1664/1280、搜索、继续学习条、浅色主题
 - 课程主页概览 1440/1664/1280、1440 全页、知识点弹窗
@@ -142,3 +142,71 @@ node scripts/test.js --frontend
 4. **详情弹窗暗色公式/代码块白底白字**：全局 `.rich-content` 的代码块/公式块背景为浅色，暗色主题下不可读；在 `ccv-rich` 内按主题 token 重新着色（含 light/dark）。
 5. **1280 抽屉遮挡工具栏**：右辅助栏在窄屏以抽屉展开后覆盖“辅助栏”按钮；在抽屉内加“收起”按钮，键盘/点击均可关闭。
 6. **并行样式冲突**：新课程中心样式统一 `ccv-` 前缀避免与 408 域冲突，并在 CSS 末尾保留旧 `cc-` 最小兼容块。
+## 11. 最终视觉验收刷新（course-final · task-21 · 2026-12-13 18:26）
+
+> 前序证据 「R3_证据/course-v2/」 基于旧 4 课程数据（DS 60 叶 / 122 题）。交付库在 R4 后已扩到 8 门课程，本节用**最新交付库一致性快照**重跑同一套浏览器验收并补齐新课程覆盖，旧目录**保留作历史对照、未删除**。
+
+### 11.1 环境与快照指纹（可复核）
+
+| 项 | 值 |
+|---|---|
+| 分支 | remediation/r1-r6-20261213（未 commit / 未切分支 / 未 push） |
+| 隔离服务 | http://127.0.0.1:4185 ，XUEYA_DATA_DIR=.tmp/r3-final/db ，XUEYA_CATALOG_ENABLED=1 ，MIMO_API_KEY 置空（付费调用 0） |
+| 数据来源 | .tmp/delivery/db/workspace.sqlite 的 **SQLite backup API 一致性快照**（交付库本身未修改） |
+| 快照时间 / 源 mtime | capturedAt 2026-12-13T18:16:34+0800 / sourceMtime 2026-12-13T18:12:44+0800 |
+| 快照 sha256 | 4bab1445a1fd3c8304fac5c79eea9d7eb86616b5e373cd3ba58fafc5c1249cdd（15626240 bytes） |
+| 快照 catalog 计数 | courses 8（public+published）/ knowledge_nodes 489 / questions 1931 / published 1750 / quarantined 181 / papers 21 |
+| 账号 | r3final（仅在隔离副本注册；独立于交付库已有账号） |
+| 脚本 | scripts/r3/final_course_evidence.py（tracked、参数化复用；检查项全部来自真实接口，不写死课程数/章节数） |
+| 结果 | docs/redesign/第二轮整改/R3_证据/course-final/result.json + 52 张 PNG |
+| 重跑步骤 | 1) .venv\Scripts\python.exe -X utf8 .tmp\r3-final\snapshot_db.py（一致性快照+指纹）；2) .tmp\r3-final\serve.py start --data-dir .tmp/r3-final/db --port 4185；3) 跑本脚本；4) .tmp\r3-final\serve.py stop --data-dir .tmp/r3-final/db |
+
+### 11.2 快照内课程数字（接口事实，页面逐项核对）
+
+| 课程 | 章节 | 知识点（叶） | 课程题 | 书架卡片数字核对 |
+|---|---|---|---|---|
+| 数据结构 DS | 10 | 64 | 212 | 通过 10 章 · 64 个知识点 |
+| 计算机组成原理 CO | 7 | 46 | 149 | 通过 7 章 · 46 个知识点 |
+| 操作系统 OS | 10 | 55 | 211 | 通过 10 章 · 55 个知识点 |
+| 计算机网络 CN | 10 | 52 | 205 | 通过 10 章 · 52 个知识点 |
+| 机器学习 ML | 10 | 49 | 155 | 通过 10 章 · 49 个知识点 |
+| 深度学习 DL | 10 | 49 | 147 | 通过 10 章 · 49 个知识点 |
+| AI Agent | 9 | 48 | 146 | 通过 9 章 · 48 个知识点 |
+| 数据库 DB | 10 | 50 | 150 | 通过 10 章 · 50 个知识点 |
+
+8 张书架卡片全部渲染，数字与 /courses/{id}/graph、/courses/{id}/progress 接口一致；408 题池 375 道（published 合计 1750 = 1375 课程题 + 375 题池）。
+
+### 11.3 结果（脚本原始输出）
+
+~~~
+.venv\Scripts\python.exe -X utf8 scripts/r3/final_course_evidence.py
+→ {"summary": {"total": 102, "passed": 102, "failed": 0},
+   "screenshots": 52, "pageErrors": 0, "consoleErrors": 0,
+   "expectedNetworkConsole": 3, "external": 0,
+   "facts": {"courses": 8, "dsQuestions": 212}}
+~~~
+
+- **102/102 检查通过**（旧版 83 项，新增 19 项：8 门书架 / 5 门必需课程 / 8 张卡片数字对照 / OS·CN·ML 课程页 10 章与星轨展开 / 搜索无匹配空态 / 继续学习条动态断言 / 数据完整性等）。0 pageerror、0 非预期 console error（错误态测试的 3 条网络 404/ERR_FAILED 单独记入 expectedNetworkConsoleErrors）、0 外网请求、52 张截图全部 scrollWidth-clientWidth<=1（无横向溢出）。
+- 三视口 1440×900 / 1664×915 / 1280×800；另含 light 主题截图。
+- 真实交互覆盖：书架搜索/分类/继续学习、DS+OS+CN+ML 课程主页章节清单、知识星轨初始/一级展开/切换分支/缩放/适应/滚轮/掌握开关/考纲空态/搜索定位/搜索无匹配、详情弹窗 4 个 tab、Enter/Esc 键盘与焦点归还、深链定位、三栏练习（作答前不泄答案→提交后真实判分+解析）、多选与长题干、辅助栏/章节树收起、1280 抽屉、课程资料、课程不存在/书架读取失败错误态与重试、旧路由与侧栏/小涯回归。
+
+### 11.4 与第一版（course-v2）证据的差异
+
+| 项 | course-v2（旧，保留为历史对照） | course-final（本节，最终） |
+|---|---|---|
+| 数据 | 交付库 12-13 早期快照，4 门课程 | 18:16 快照，**8 门**课程（含 ML/DL/AI Agent/数据库） |
+| DS 知识点 / 题数 | 60 叶 / 122 题 | **64 叶 / 212 题** |
+| 课程页覆盖 | 仅 DS | DS + **OS/CN/ML** 各 10 章页与星轨展开 |
+| 空态 | 「知识点暂无配题」真实空态（ds-c01-n4） | 该空态**已不可复现**（8 门课程 489 节点全部叶节点有题，接口核对 0 缺口）；改为“数据完整性 0 缺口”检查 + 书架/星轨搜索无匹配空态截图 |
+| 检查 / 截图 | 83 / 41 | **102 / 52** |
+| 脚本 | .tmp/r3-course-ui/accept.py（临时） | scripts/r3/final_course_evidence.py（tracked、参数化） |
+
+### 11.5 未完成 / 已知限制（最终版）
+
+1. catalog **知识点收藏 / 考频 / 考纲范围** 接口仍未接通：详情弹窗显示“收藏未接通”，星轨考纲范围显示“未接入”空态，未伪造数据。
+2. 课程题 difficulty/topic 在交付库中为空：练习页如实显示“难度未标注”。
+3. 课程图只有“根→章→知识点”两层；逐层展开支持更深层级，但当前数据无第 3 层可截图。
+4. 旧「知识点暂无配题」空态在当前数据下不可复现（所有叶节点已有题）；如后续再出现无题叶节点，脚本会自动回到真实空态截图路径。
+5. AI 伴学/提示/评分需外部付费模型：本轮服务以空 key 启动、预算 0，未触发；UI 明确提示“未启用自动调用，也不会伪造提示内容”。
+6. 交付库仍在被其他 Agent 写入（r1-course-quarantine 修复隔离题等）。本节证据对应 18:16 快照；**最终冻结快照确定后需按 lead 通知重跑**（脚本已参数化，预计 5–8 分钟），届时 published/quarantined 与个别课程题数可能小幅变化（章节结构不变）。
+7. 旧错题本入口变化：侧栏「错题本」#space/review 已由 R6 统一错题/掌握闭环 UI（practice-view.js）接管；课程域概览仍显示来自 /mastery 的“待巩固知识”，两者都基于真实作答，但课程页内不再内嵌旧错题列表（R6 记录 §10.4 的既定 fallback）。
