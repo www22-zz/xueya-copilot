@@ -115,7 +115,560 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return `<h1 class="visually-hidden">错题本</h1><nav class="wrong-area-tabs" aria-label="错题分类">${Object.entries(labels).map(([key,label])=>`<a href="#space/review/${key}" aria-current="${reviewArea()===key?'page':'false'}">${label}</a>`).join('')}</nav>`;
   }
 
-  function hot100Toolbar(){
+  /* ---------------------------------------------------------------------------
+     R6 unified learning loop: 错题本 / 学情 with real data only.
+       GET  /api/learning/space/catalog/learning-loop/review?scene=all|course|exam408
+       GET  /api/learning/space/catalog/learning-loop/summary
+       GET  /api/learning/space/catalog/learning-loop/weak-points
+       POST /api/learning/space/catalog/learning-loop/retry {questionIds,operationId}
+       POST /api/learning/space/catalog/attempts (the existing catalog submit path)
+     Answers/explanations render only when the server includes them (R1 publication
+     gate passed, not quarantined, no running exam). Nothing is prefilled or invented.
+     --------------------------------------------------------------------------- */
+  const LL_PREFIX='/api/learning/space/catalog/learning-loop';
+  const LL_SCENES=[['all','全部'],['course','课程练习'],['exam408','408 考试']];
+  const LL_TYPE_LABEL={single:'单选',multiple:'多选',fill:'填空',boolean:'判断',short:'综合应用',code:'代码'};
+  const LL_SKIP_TEXT={QUESTION_NOT_FOUND:'题体已不存在（仅保留历史作答），不可复练。',QUESTION_UNAVAILABLE:'当前版本未通过发布门禁或对当前账号不可见，暂不可复练。',QUESTION_QUARANTINED:'该题已被 R1 质量门禁隔离（保留历史，不提供答案），不可复练。',ACTIVE_EXAM_QUESTION:'该题在运行中的考试内，考试结束前答案不可见、不可复练。',INVALID_ANSWER:'作答格式无效，请重新选择。',STALE_QUESTION_VERSION:'题目版本已更新，请刷新错题本后重新复练。',IDEMPOTENCY_CONFLICT:'复练请求冲突（同一 operationId 对应不同题目），请重新发起。'};
+  const ll={loaded:false,loading:false,error:'',errorCode:'',scene:'all',review:null,summary:null,weak:null,mastery:null,selectedId:null,retry:null,retryQuestionId:null,retryLoading:false,retryAnswers:{},retrySubmitting:false,notice:null,lastResult:null};
+  function llAvailable(){return Boolean(window.XueyaPlatform&&window.XueyaPlatform.available);}
+  function llText(value){return value==null?'':String(value);}
+  function llTypeLabel(type){return LL_TYPE_LABEL[type]||'题目';}
+  function llSceneLabel(scene){for(const pair of LL_SCENES)if(pair[0]===scene)return pair[1];return scene||'—';}
+  function llOutcomeText(outcome){if(outcome==='wrong')return '错误';if(outcome==='mastered')return '正确';if(outcome==='unresolved')return '待判分';return outcome?String(outcome):'未知';}
+  function llFetch(path,options){return window.XueyaPlatform.spaceFetch(path,options).then(function(response){return response.json();});}
+  function llItems(){return ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];}
+  function llCurrentRetryQuestion(){const value=ll.retry&&ll.retry.result;return value&&Array.isArray(value.questions)&&value.questions.length?value.questions[0]:null;}
+  function llErrorMessage(error){
+    const code=error&&error.code?String(error.code):'';
+    if(!llAvailable())return '本机服务未连接：学习闭环数据来自本地服务端真实记录，请启动服务后刷新页面。';
+    if(code==='SERVICE_UNAVAILABLE')return '本地服务未就绪，请刷新页面后重试。';
+    if(code==='LOGIN_REQUIRED'||code==='AUTH_REQUIRED')return '登录已失效：请重新登录后查看自己的真实错题与学情。';
+    if(code==='CATALOG_SCHEMA_NOT_APPLIED'||code==='PLATFORM_DISABLED')return '当前本地服务未启用 catalog 学习闭环（需以 XUEYA_CATALOG_ENABLED=1 启动）。';
+    if(code==='NOT_FOUND')return '当前本地服务版本尚未提供 learning-loop 接口，请更新后端后重试。';
+    return '学习闭环数据读取失败'+(code?'（'+code+'）':'')+'：'+(error&&error.message?error.message:'未知错误')+'。可点击刷新重试。';
+  }
+  async function llLoad(force){
+    if(ll.loading)return;
+    if(ll.loaded&&!force)return;
+    if(!llAvailable()){
+      ll.loaded=true;ll.loading=false;ll.errorCode='OFFLINE';ll.error=llErrorMessage(null);
+      if(root&&root.isConnected)render();
+      return;
+    }
+    ll.loading=true;ll.error='';ll.errorCode='';
+    if(root&&root.isConnected)render();
+    const sceneQuery=ll.scene==='all'?'':'?scene='+encodeURIComponent(ll.scene);
+    try{
+      const responses=await Promise.all([
+        llFetch(LL_PREFIX+'/review'+sceneQuery),
+        llFetch(LL_PREFIX+'/summary'),
+        llFetch(LL_PREFIX+'/weak-points'),
+        llFetch(LL_PREFIX+'/mastery').catch(function(){return null;})
+      ]);
+      const review=responses[0];
+      const summary=responses[1];
+      const weak=responses[2];
+      const mastery=responses[3];
+      if(!review||review.ok!==true)throw Object.assign(new Error('review 接口未返回 ok'),{code:review&&review.error});
+      ll.review=review;
+      ll.summary=summary&&summary.ok?summary:null;
+      ll.weak=weak&&weak.ok?weak:null;
+      ll.mastery=mastery&&mastery.ok?mastery:null;
+      ll.loaded=true;
+      if(ll.selectedId&&!llItems().some(function(item){return item.questionId===ll.selectedId;}))ll.selectedId=null;
+    }catch(error){
+      ll.loaded=true;ll.errorCode=error&&error.code?String(error.code):'';ll.error=llErrorMessage(error);
+    }finally{
+      ll.loading=false;
+      if(root&&root.isConnected)render();
+    }
+  }
+  function llBadges(item){
+    let html='';
+    const scenes=Array.isArray(item.scenes)?item.scenes:[];
+    for(const scene of scenes)html+='<span class="ll-badge ll-badge-scene">'+e(llSceneLabel(scene))+'</span>';
+    if(item.questionAvailable===false)html+='<span class="ll-badge ll-badge-history">历史记录</span>';
+    if(item.quarantined)html+='<span class="ll-badge ll-badge-quarantine">已隔离</span>';
+    if(item.answerHidden)html+='<span class="ll-badge ll-badge-hidden">考试中 · 答案隐藏</span>';
+    if(item.contentChanged)html+='<span class="ll-badge">题面已修订</span>';
+    if(item.retryable)html+='<span class="ll-badge ll-badge-retry">可复练</span>';
+    return html;
+  }
+  function llScreenTitle(item){
+    const prompt=llText(item.prompt).trim();
+    if(prompt)return prompt.length>68?prompt.slice(0,68)+'…':prompt;
+    return '历史记录 · '+item.questionId;
+  }
+  function llStat(label,value){
+    const numeric=typeof value==='number'?value:null;
+    return '<div class="ll-stat'+(numeric===0?' is-zero':'')+'"><b>'+(numeric==null?'—':String(numeric))+'</b><span>'+e(label)+'</span></div>';
+  }
+  function llHeader(){
+    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1><p class="ll-sub">统一错题视图 · 场景页签 · 真实作答与 R1 发布门禁；所有数字来自本地服务端记录</p></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled':'')+'>'+(ll.loading?'正在同步…':'刷新真实数据')+'</button></div></header>';
+  }
+  function llWeakPanel(){
+    const data=ll.weak;
+    if(!data)return '';
+    const courses=Array.isArray(data.courses)?data.courses.filter(function(course){return Array.isArray(course.nodes);}):[];
+    if(!courses.length)return '<div class="ll-weak"><h3>薄弱知识点（真实错题证据）</h3><p class="ll-muted">暂无课程节点数据（不伪造学习进度）。</p></div>';
+    const weakCourses=courses.filter(function(course){return Number(course.weakNodes||0)>0;});
+    const rest=courses.filter(function(course){return !(Number(course.weakNodes||0)>0);});
+    let html='<div class="ll-weak"><h3>薄弱知识点（真实错题证据）</h3>';
+    if(!weakCourses.length)html+='<p class="ll-muted">暂无薄弱知识点：当前没有真实错题证据。未练习节点保持“未学习”，不计算百分比。</p>';
+    weakCourses.forEach(function(course){
+      const nodes=(Array.isArray(course.nodes)?course.nodes:[]).filter(function(node){return node.status==='weak';}).slice(0,4);
+      html+='<div class="ll-weak-course"><div class="ll-weak-head"><strong>'+e(course.name||course.courseId)+'</strong><span>薄弱 '+Number(course.weakNodes||0)+' · 未学习 '+Number(course.unlearnedNodes||0)+'（不计算百分比） · 已掌握 '+Number(course.masteredNodes||0)+'</span></div><ul>';
+      nodes.forEach(function(node){
+        const accuracy=node.accuracy==null?'—':Math.round(Number(node.accuracy)*100)+'%';
+        html+='<li>'+e(node.title||node.nodeId)+' · 真实错误 '+Number(node.wrongCount||0)+' 次 · 已作答 '+Number(node.attempted||0)+' 题 · 正确率 '+accuracy+'</li>';
+      });
+      html+='</ul></div>';
+    });
+    if(rest.length){
+      html+='<p class="ll-muted">其余 '+rest.length+' 门课程暂无薄弱知识点（未学习节点不显示百分比）：'+rest.map(function(course){return e(course.name||course.courseId)+' 未学习 '+Number(course.unlearnedNodes||0);}).join('；')+'。</p>';
+    }
+    html+='</div>';
+    return html;
+  }
+  function llMasteryPercent(value){
+    if(value==null)return '—';
+    return Math.round(Number(value)*100)+'%';
+  }
+  function llMasteryPanel(){
+    const data=ll.mastery;
+    if(!data)return '';
+    const courses=Array.isArray(data.courses)?data.courses:[];
+    const subjects=Array.isArray(data.subjects)?data.subjects:[];
+    if(!courses.length&&!subjects.length)return '';
+    let html='<details class="ll-mastery"><summary>课程 / 科目掌握画像（GET /mastery 真实数据）</summary><div class="ll-mastery-body"><div class="ll-mastery-scroll"><table class="ll-mastery-table"><caption>课程（数字与 CatalogRepository.mastery 逐字段一致）</caption><thead><tr><th>课程</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
+    courses.forEach(function(course){
+      html+='<tr><td>'+e(course.name||course.courseId)+'</td><td>'+Number(course.questionCount||0)+'</td><td>'+Number(course.attempted||0)+'</td><td>'+Number(course.mastered||0)+'</td><td>'+llMasteryPercent(course.accuracy)+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    if(subjects.length){
+      html+='<table class="ll-mastery-table"><caption>408 科目画像（按题面 subject 聚合）</caption><thead><tr><th>科目</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
+      subjects.forEach(function(subject){
+        html+='<tr><td>'+e(subject.subject||'')+'</td><td>'+Number(subject.questionCount||0)+'</td><td>'+Number(subject.attempted||0)+'</td><td>'+Number(subject.mastered||0)+'</td><td>'+llMasteryPercent(subject.accuracy)+'</td></tr>';
+      });
+      html+='</tbody></table>';
+    }
+    html+='</div><p class="ll-muted">只统计可见且通过发布门禁的当前版本题；未作答课程/科目的正确率保持“—”（不计算百分比），quarantined 题不计入掌握。</p></div></details>';
+    return html;
+  }
+  function llSummaryPanel(){
+    if(ll.summary&&ll.summary.summary){
+      const s=ll.summary.summary;
+      const attempts=s.attempts&&typeof s.attempts==='object'?s.attempts:{};
+      let html='<section class="ll-panel ll-summary"><h2>学习闭环概览</h2><div class="ll-stats">';
+      html+=llStat('真实作答',attempts.total);
+      html+=llStat('去重题目',attempts.distinctQuestions);
+      html+=llStat('真实错题',s.wrongQuestions);
+      html+=llStat('待复练',s.reviewPending);
+      html+=llStat('待判分作答',s.unresolvedAttempts);
+      html+=llStat('已掌握节点',s.masteredNodes);
+      html+=llStat('已学习节点',s.learnedNodes);
+      html+=llStat('未学习节点',s.unlearnedNodes);
+      if(Number(s.quarantinedHistorical))html+=llStat('隔离历史',s.quarantinedHistorical);
+      if(Number(s.activeExamQuestions))html+=llStat('考试中隐藏',s.activeExamQuestions);
+      html+='</div>';
+      html+='<p class="ll-muted">口径：作答与错题来自 catalog 真实 attempts（每题取最近一次作答）；待判分单独统计，不伪造成错题；掌握画像只统计可见且过发布门禁的题；未学习节点不计算百分比；考试进行中隐藏答案。</p>';
+      if(Number(attempts.total)===0)html+='<p class="ll-note ll-note-info">当前账号尚未有真实作答记录，统计保持为 0，不预填任何进度。</p>';
+      html+=llWeakPanel();
+      html+=llMasteryPanel();
+      html+='</section>';
+      return html;
+    }
+    if(ll.error)return '';
+    let html='<section class="ll-panel"><p class="ll-muted" role="status">'+(ll.loading?'正在读取真实学习闭环统计…':'学习闭环统计尚未加载，点击“刷新真实数据”重试。')+'</p>';
+    if(ll.loaded&&!ll.summary&&!ll.loading)html+='<p class="ll-note ll-note-warn">统计接口未返回数据（/summary）。错题列表仍按真实 review 数据显示。</p>';
+    html+='</section>';
+    return html;
+  }
+  function llTabs(){
+    const sceneCounts=ll.review&&ll.review.sceneCounts?ll.review.sceneCounts:null;
+    let html='<div class="ll-tabs" role="tablist" aria-label="错题场景">';
+    for(const pair of LL_SCENES){
+      const scene=pair[0];
+      const count=sceneCounts&&typeof sceneCounts[scene]==='number'?sceneCounts[scene]:null;
+      const active=ll.scene===scene;
+      html+='<button type="button" role="tab" aria-selected="'+active+'" class="ll-tab'+(active?' is-active':'')+'" data-action="ll-scene" data-scene="'+scene+'"><span>'+pair[1]+'</span><b class="ll-tab-count">'+(count==null?'—':String(count))+'</b></button>';
+    }
+    html+='</div>';
+    return html;
+  }
+  function llCounterText(){
+    const counts=ll.review&&ll.review.counts?ll.review.counts:null;
+    if(!counts)return '';
+    const history=llItems().filter(function(item){return item.questionAvailable===false;}).length;
+    const parts=['当前场景 '+llItems().length+' 条','待复练 '+Number(counts.retryable||0),'已隔离 '+Number(counts.quarantined||0),'考试中隐藏 '+Number(counts.answerHidden||0),'历史合并 '+Number(counts.legacyMerged||0)];
+    if(history)parts.push('题体缺失历史 '+history);
+    if(Number(counts.legacyOnly||0))parts.push('旧错题本仅历史 '+Number(counts.legacyOnly||0));
+    return '<div class="ll-counters">'+parts.map(function(part){return '<span>'+e(part)+'</span>';}).join('')+'</div>';
+  }
+  function llEmptyPanel(){
+    const counts=ll.review&&ll.review.counts?ll.review.counts:null;
+    if(!counts)return '';
+    if(Number(counts.all)===0){
+      return '<div class="ll-empty" role="status"><h2>暂无真实错题记录</h2><p>当前账号在 catalog 中没有“最近一次作答被判错”的题目。待判分作答单独计入待判分，不伪造成错题。</p><p class="ll-muted">完成课程练习或 408 考试后，这里会自动出现真实错题与可复练入口；未练习节点保持未学习，不预填百分比。</p><a class="text-link" href="#space/courses">去课程学习 →</a></div>';
+    }
+    return '<div class="ll-empty" role="status"><h2>该场景暂无真实错题</h2><p>'+e(llSceneLabel(ll.scene))+'场景当前没有最近一次作答为错的题目；请切换“全部”查看其他真实记录。</p></div>';
+  }
+  function llEnsureSelection(){
+    const items=llItems();
+    if(ll.selectedId&&items.some(function(item){return item.questionId===ll.selectedId;}))return;
+    ll.selectedId=items.length?items[0].questionId:null;
+    ll.retry=null;ll.retryAnswers={};
+  }
+  function llSelectedItem(){
+    const items=llItems();
+    for(const item of items)if(item.questionId===ll.selectedId)return item;
+    return null;
+  }
+  function llResultText(result){
+    if(!result)return '';
+    const outcome=result.outcome;
+    if(outcome==='correct')return '回答正确';
+    if(outcome==='wrong')return '本次仍为错误（错题统计已更新）';
+    if(outcome==='pending')return '已提交，等待判分（单独计为待判分）';
+    return llOutcomeText(outcome);
+  }
+  function llRow(item){
+    const active=item.questionId===ll.selectedId;
+    let meta=llBadges(item);
+    if(Number(item.wrongCount||0)>0)meta+='<span class="ll-row-fact">真实错误 '+Number(item.wrongCount||0)+' 次</span>';
+    if(Number(item.attemptCount||0)>0)meta+='<span class="ll-row-fact">作答 '+Number(item.attemptCount||0)+' 次</span>';
+    return '<li role="option" aria-selected="'+active+'"><button type="button" class="ll-row'+(active?' is-active':'')+'" data-action="ll-select" data-id="'+e(item.questionId)+'"><span class="ll-row-id">'+e(item.questionId)+'</span><span class="ll-row-title">'+e(llScreenTitle(item))+'</span><span class="ll-row-meta">'+meta+'</span></button></li>';
+  }
+  function llItemNotes(item){
+    let html='';
+    if(item.quarantined){
+      let reasons='';
+      const quarantine=item.quarantine;
+      if(quarantine&&Array.isArray(quarantine.failureReasons)&&quarantine.failureReasons.length){
+        reasons='<ul>'+quarantine.failureReasons.map(function(reason){return '<li>'+e(llText(reason))+'</li>';}).join('')+'</ul>';
+      }
+      html+='<div class="ll-note ll-note-danger"><strong>已隔离</strong><p>'+e(llText(item.correctionNote)||'该历史题未通过 R1 质量门禁，已隔离且不再提供标准答案；历史作答与错题记录保留，不被静默删除。')+'</p>'+reasons+'</div>';
+    }
+    if(item.answerHidden)html+='<div class="ll-note ll-note-warn"><strong>考试进行中，答案暂不可见</strong><p>该题位于运行中的考试内，按服务端规则隐藏答案、解析与复练入口，防止考试泄题。</p></div>';
+    if(item.questionAvailable===false)html+='<div class="ll-note ll-note-info"><strong>历史记录（题体已不存在）</strong><p>'+e(llText(item.recoveryNote)||'该题在 catalog 中已无版本快照，仅保留真实历史作答记录，未静默删除；不可复练，也不计入掌握。')+'</p></div>';
+    if(item.contentChanged&&item.revisionNote)html+='<div class="ll-note ll-note-info"><strong>题面已修订</strong><p>'+e(llText(item.revisionNote))+'</p></div>';
+    else if(!item.quarantined&&item.publicationStatus&&item.publicationStatus!=='published')html+='<div class="ll-note ll-note-warn"><strong>当前版本未发布</strong><p>发布状态：'+e(llText(item.publicationStatus))+'；答案与复练按服务端门禁为准。</p></div>';
+    if(item.legacyOnly)html+='<div class="ll-note ll-note-info"><strong>旧错题本历史</strong><p>'+e(llText(item.recoveryNote)||'旧错题本记录，保留原 ID 与来源，不进入新题库复练。')+'</p></div>';
+    return html;
+  }
+  function llOptions(item,revealAnswer){
+    const options=Array.isArray(item.options)?item.options:[];
+    if(!options.length)return '';
+    const correctIndexes=[];
+    if(typeof item.answer==='number')correctIndexes.push(item.answer);
+    else if(Array.isArray(item.answer))item.answer.forEach(function(value){if(typeof value==='number')correctIndexes.push(value);});
+    let html='<ol class="ll-options">';
+    options.forEach(function(option,index){
+      const correct=revealAnswer!==false&&item.answer!==undefined&&correctIndexes.indexOf(index)>=0;
+      html+='<li class="ll-option'+(correct?' is-correct':'')+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span><span>'+e(llText(option))+'</span>'+(correct?'<span class="ll-option-tag">标准答案</span>':'')+'</li>';
+    });
+    html+='</ol>';
+    return html;
+  }
+  function llAttemptFacts(item){
+    let html='<dl class="ll-facts">';
+    html+='<div><dt>真实错误</dt><dd>'+Number(item.wrongCount||0)+' 次</dd></div>';
+    html+='<div><dt>作答次数</dt><dd>'+Number(item.attemptCount||0)+' 次</dd></div>';
+    html+='<div><dt>最近错误</dt><dd>'+e(llText(item.lastWrongAt)||'—')+'</dd></div>';
+    html+='<div><dt>题目版本</dt><dd>作答 v'+e(llText(item.attemptedVersion==null?'—':item.attemptedVersion))+' · 当前 v'+e(llText(item.currentVersion==null?'—':item.currentVersion))+'</dd></div>';
+    const last=item.lastAttempt;
+    if(last)html+='<div><dt>最近作答</dt><dd>'+e(llText(last.createdAt)||'—')+' · '+e(llSceneLabel(last.scene))+' · '+(last.score==null?'未判分':e(String(last.score))+' / '+e(String(last.maxScore==null?'—':last.maxScore)))+' · '+e(llOutcomeText(last.outcome))+'</dd></div>';
+    html+='</dl>';
+    const stats=item.sceneStats&&typeof item.sceneStats==='object'?item.sceneStats:{};
+    Object.keys(stats).forEach(function(scene){
+      const row=stats[scene]||{};
+      html+='<p class="ll-scene-stat">'+e(llSceneLabel(scene))+'：作答 '+Number(row.attempts||0)+' 次 · 最近结果 '+e(llOutcomeText(row.outcome))+' · '+(row.score==null?'未判分':e(String(row.score))+' / '+e(String(row.maxScore==null?'—':row.maxScore)))+'</p>';
+    });
+    return html;
+  }
+  function llAnswerText(item){
+    const answer=item.answer;
+    const options=Array.isArray(item.options)?item.options:[];
+    if(typeof answer==='boolean')return answer?'正确':'错误';
+    if(typeof answer==='number'&&options.length)return String.fromCharCode(65+answer)+'. '+llText(options[answer]);
+    if(Array.isArray(answer)&&options.length)return answer.map(function(index){return String.fromCharCode(65+Number(index));}).join('、');
+    if(Array.isArray(answer))return answer.join('；');
+    return llText(answer);
+  }
+  function llAnswer(item){
+    if(item.answer===undefined&&!item.explanation)return '';
+    let html='<section class="ll-answer"><h3>标准答案与解析</h3>';
+    if(item.answer!==undefined)html+='<p><strong>标准答案：</strong>'+e(llAnswerText(item))+'</p>';
+    if(item.explanation)html+='<p class="ll-explanation">'+e(llText(item.explanation))+'</p>';
+    html+='</section>';
+    return html;
+  }
+  function llBlankCount(prompt){
+    const text=llText(prompt);let count=0;let from=0;
+    while(true){const index=text.indexOf('____',from);if(index<0)break;count+=1;from=index+4;}
+    return Math.max(1,count);
+  }
+  function llRetryPanel(){
+    const question=llCurrentRetryQuestion();
+    if(!question)return '';
+    const answers=ll.retryAnswers||{};
+    const canSubmitScene=question.scene==='course'||question.scene==='algorithm';
+    let html='<section class="ll-retry"><div class="ll-retry-head"><h3>复练 · 真实作答</h3><span class="ll-badge ll-badge-retry">operationId '+e(llText(ll.retry.operationId).slice(0,8))+'…</span><span class="ll-badge">'+(question.version==null?'':'v'+e(String(question.version)))+'</span></div>';
+    html+='<p class="ll-muted">题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口，成功后自动刷新错题本与真实统计。</p>';
+    html+='<p class="ll-prompt">'+e(llText(question.prompt))+'</p>';
+    html+=llRetryOptions(question,answers);
+    if(!canSubmitScene)html+='<p class="ll-note ll-note-warn">该题场景为“'+e(llSceneLabel(question.scene))+'”，当前 catalog/attempts 只接受 course/algorithm 场景的作答，服务端会拒绝本次提交；请等待后端补充该场景的复练作答入口。</p>';
+    html+='<div class="ll-retry-actions"><button type="button" class="button button-blue button-small" data-action="ll-retry-submit"'+(ll.retrySubmitting||!canSubmitScene?' disabled':'')+'>'+(ll.retrySubmitting?'正在提交…':'提交复练作答')+'</button><button type="button" class="button button-outline button-small" data-action="ll-retry-cancel"'+(ll.retrySubmitting?' disabled':'')+'>取消复练</button></div>';
+    html+='</section>';
+    return html;
+  }
+  function llRetryOptions(question,answers){
+    const type=question.type;
+    const stored=answers[question.questionId];
+    if(type==='boolean'){
+      let html='<div class="ll-retry-options">';
+      html+='<button type="button" class="practice-option'+(stored===true?' is-chosen':'')+'" data-action="ll-pick" data-value="true">正确</button>';
+      html+='<button type="button" class="practice-option'+(stored===false?' is-chosen':'')+'" data-action="ll-pick" data-value="false">错误</button>';
+      html+='</div>';
+      return html;
+    }
+    const options=Array.isArray(question.options)?question.options:[];
+    if(options.length){
+      const chosen=type==='multiple'?(Array.isArray(stored)?stored:[]):stored;
+      let html='<div class="ll-retry-options">';
+      options.forEach(function(option,index){
+        const active=type==='multiple'?chosen.indexOf(index)>=0:chosen===index;
+        html+='<button type="button" class="practice-option'+(active?' is-chosen':'')+'" data-action="ll-pick" data-index="'+index+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span> '+e(llText(option))+'</button>';
+      });
+      html+='</div>';
+      return html;
+    }
+    if(type==='fill'){
+      const blanks=llBlankCount(question.prompt);
+      const current=Array.isArray(stored)?stored:[];
+      let html='<div class="practice-fill">';
+      for(let index=0;index<blanks;index+=1)html+='<input class="form-field" data-ll-fill="'+index+'" aria-label="第 '+(index+1)+' 空" placeholder="第 '+(index+1)+' 空" value="'+e(llText(current[index]))+'">';
+      html+='</div>';
+      return html;
+    }
+    if(Array.isArray(question.parts)&&question.parts.length){
+      const parts=stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{};
+      let html='<div class="ll-parts">';
+      question.parts.forEach(function(part){
+        html+='<label class="ll-part"><span>'+e(llText(part.label)||llText(part.id))+'（'+Number(part.points||0)+' 分）</span><textarea class="form-field" rows="3" data-ll-part="'+e(String(part.id))+'">'+e(llText(parts[part.id]))+'</textarea></label>';
+      });
+      html+='</div>';
+      html+='<p class="ll-muted">主观题提交后由服务端记录为待判分状态，不计错题、不伪造得分。</p>';
+      return html;
+    }
+    return '<textarea class="form-field" rows="4" data-ll-part="" placeholder="写出你的作答（提交后进入待判分，不计错题）">'+e(llText(stored))+'</textarea>';
+  }
+  function llRetryAction(item){
+    if(ll.retryLoading&&ll.retryQuestionId===item.questionId)return '<div class="ll-retry-ready"><p class="ll-muted" role="status">正在向服务端申请公开题体…</p></div>';
+    if(item.retryable)return '<div class="ll-retry-ready"><button type="button" class="button button-blue button-small" data-action="ll-retry" data-id="'+e(item.questionId)+'"'+(ll.retryLoading?' disabled':'')+'>复练这道题</button><span class="ll-muted">复练通过 learning-loop/retry 获取不含答案的公开题体，再用既有 catalog/attempts 真实提交。</span></div>';
+    return '<p class="ll-muted">'+e(llRetryBlockedText(item))+'</p>';
+  }
+  function llRetryBlockedText(item){
+    if(item.quarantined)return '该题已被 R1 门禁隔离，仅保留真实历史，不提供答案与复练。';
+    if(item.answerHidden)return '考试进行中，答案暂不可见，考试结束后再复练。';
+    if(item.questionAvailable===false)return '历史题在 catalog 中已无题体，保留记录但不可复练、不计入掌握。';
+    if(item.publicationStatus&&item.publicationStatus!=='published')return '当前版本未通过发布门禁（'+llText(item.publicationStatus)+'），暂不可复练。';
+    return '该题当前不可复练（真实记录保留）。';
+  }
+  function llDetail(item){
+    if(!item)return '<p class="ll-muted">请选择左侧错题查看真实记录。</p>';
+    const title=llText(item.prompt).trim()||('历史记录 · '+item.questionId);
+    let html='<header class="ll-detail-head"><h2>'+e(title)+'</h2><p class="ll-detail-meta"><span class="ll-row-id">'+e(item.questionId)+'</span>'+llBadges(item)+'<span class="ll-badge">'+e(llTypeLabel(item.type))+'</span>'+(item.subject?'<span class="ll-badge">'+e(llText(item.subject))+'</span>':'')+(item.nodeTitle?'<span class="ll-badge">'+e(llText(item.nodeTitle))+'</span>':'')+'</p></header>';
+    html+=llItemNotes(item);
+    const retryActive=Boolean(ll.retry&&ll.retry.questionId===item.questionId);
+    html+=llOptions(item,!retryActive);
+    html+=llAttemptFacts(item);
+    if(!retryActive)html+=llAnswer(item);
+    if(retryActive)html+=llRetryPanel();
+    else html+=llRetryAction(item);
+    return html;
+  }
+  function llReviewPanel(){
+    const tabs=llTabs();
+    let notice='';
+    if(ll.notice)notice='<div class="ll-notice ll-notice-'+e(ll.notice.kind||'info')+'" role="status">'+e(llText(ll.notice.text))+'</div>';
+    if(ll.lastResult)notice+='<div class="ll-notice ll-notice-success" role="status">复练已记录：'+e(llResultText(ll.lastResult))+'</div>';
+    if(ll.loading&&!ll.review)return '<section class="ll-panel">'+tabs+'<p class="ll-muted" role="status">正在读取真实错题记录…</p></section>';
+    if(ll.error)return '<section class="ll-panel">'+tabs+notice+'<div class="ll-error" role="alert"><strong>真实数据读取失败</strong><p>'+e(ll.error)+'</p><p class="ll-muted">接口：GET '+e(LL_PREFIX)+'/review | /summary | /weak-points</p><button type="button" class="button button-outline button-small" data-action="ll-refresh">重试</button></div></section>';
+    if(!ll.review)return '<section class="ll-panel">'+tabs+'<p class="ll-muted">尚未读取错题数据。</p></section>';
+    const items=llItems();
+    if(!items.length)return '<section class="ll-panel">'+tabs+notice+llEmptyPanel()+'</section>';
+    return '<section class="ll-review-body">'+tabs+notice+llCounterText()+'<div class="ll-split"><div class="ll-list-pane"><ul class="ll-list" role="listbox" aria-label="统一错题列表">'+items.map(llRow).join('')+'</ul></div><div class="ll-detail">'+llDetail(llSelectedItem())+'</div></div></section>';
+  }
+  function renderLearningLoop(){
+    if(!root)return;
+    llEnsureSelection();
+    const listPane=root.querySelector('.ll-list-pane');
+    const detailPane=root.querySelector('.ll-detail');
+    const listScroll=listPane?listPane.scrollTop:0;
+    const detailScroll=detailPane?detailPane.scrollTop:0;
+    const masteryOpen=Boolean(root.querySelector('.ll-mastery')&&root.querySelector('.ll-mastery').open);
+    const active=root.contains(document.activeElement)?document.activeElement:null;
+    let focusSelector=null,focusStart=null,focusEnd=null;
+    if(active&&active.dataset){
+      if(active.dataset.llFill!==undefined){focusSelector='[data-ll-fill="'+active.dataset.llFill+'"]';focusStart=active.selectionStart;focusEnd=active.selectionEnd;}
+      else if(active.dataset.llPart!==undefined){focusSelector='[data-ll-part="'+active.dataset.llPart+'"]';focusStart=active.selectionStart;focusEnd=active.selectionEnd;}
+    }
+    root.innerHTML='<div class="practice-module ll-module practice-review">'+llHeader()+llSummaryPanel()+llReviewPanel()+'</div>';
+    const nextList=root.querySelector('.ll-list-pane');
+    const nextDetail=root.querySelector('.ll-detail');
+    const nextMastery=root.querySelector('.ll-mastery');
+    if(nextMastery)nextMastery.open=masteryOpen;
+    if(nextList)nextList.scrollTop=listScroll;
+    if(nextDetail)nextDetail.scrollTop=detailScroll;
+    if(focusSelector){
+      const field=root.querySelector(focusSelector);
+      if(field){try{field.focus({preventScroll:true});if(focusStart!=null&&typeof field.setSelectionRange==='function')field.setSelectionRange(focusStart,focusEnd);}catch(error){}}
+    }
+  }
+  function llPick(payload){
+    const question=llCurrentRetryQuestion();
+    if(!question)return;
+    const id=question.questionId;
+    if(payload.value!==undefined){ll.retryAnswers[id]=payload.value==='true';render();return;}
+    const index=Number(payload.index);
+    if(question.type==='multiple'){
+      const chosen=Array.isArray(ll.retryAnswers[id])?ll.retryAnswers[id].slice():[];
+      const position=chosen.indexOf(index);
+      if(position>=0)chosen.splice(position,1);else chosen.push(index);
+      chosen.sort(function(a,b){return a-b;});
+      ll.retryAnswers[id]=chosen;
+    }else ll.retryAnswers[id]=index;
+    render();
+  }
+  function llRetryInput(el){
+    const question=llCurrentRetryQuestion();
+    if(!question)return;
+    const id=question.questionId;
+    if(el.dataset.llFill!==undefined){
+      const blanks=Array.isArray(ll.retryAnswers[id])?ll.retryAnswers[id].slice():[];
+      blanks[Number(el.dataset.llFill)]=el.value;
+      ll.retryAnswers[id]=blanks;
+      return;
+    }
+    if(el.dataset.llPart!==undefined){
+      const parts=ll.retryAnswers[id]&&typeof ll.retryAnswers[id]==='object'&&!Array.isArray(ll.retryAnswers[id])?ll.retryAnswers[id]:{};
+      parts[el.dataset.llPart]=el.value;
+      ll.retryAnswers[id]=parts;
+    }
+  }
+  function llCollectRetryAnswer(question){
+    const value=ll.retryAnswers[question.questionId];
+    if(question.type==='single'){if(typeof value!=='number')return {ok:false,message:'请先选择一个选项'};return {ok:true,value:value};}
+    if(question.type==='multiple'){if(!Array.isArray(value)||!value.length)return {ok:false,message:'请至少选择一个选项'};return {ok:true,value:value};}
+    if(question.type==='boolean'){if(typeof value!=='boolean')return {ok:false,message:'请选择正确或错误'};return {ok:true,value:value};}
+    if(question.type==='fill'){
+      const blanks=llBlankCount(question.prompt);
+      const list=Array.isArray(value)?value:[];
+      for(let index=0;index<blanks;index+=1)if(!llText(list[index]).trim())return {ok:false,message:'请填写所有空格'};
+      return {ok:true,value:list.map(function(item){return llText(item).trim();})};
+    }
+    if(Array.isArray(question.parts)&&question.parts.length){
+      const parts=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+      const clean={};
+      for(const part of question.parts){
+        const text=llText(parts[part.id]).trim();
+        if(!text)return {ok:false,message:'请填写每个小问的作答'};
+        clean[part.id]=text;
+      }
+      return {ok:true,value:clean};
+    }
+    const text=llText(value).trim();
+    if(!text)return {ok:false,message:'请先填写作答内容'};
+    return {ok:true,value:text};
+  }
+  async function llStartRetry(questionId){
+    if(ll.retryLoading||!questionId)return;
+    if(!llAvailable()){toast('本机服务未连接，无法发起复练');return;}
+    ll.retryLoading=true;ll.retryQuestionId=questionId;ll.notice=null;
+    if(root&&root.isConnected)render();
+    try{
+      const operationId=crypto.randomUUID();
+      const value=await llFetch(LL_PREFIX+'/retry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questionIds:[questionId],operationId:operationId})});
+      if(!value||value.ok!==true)throw Object.assign(new Error('复练请求未完成'),{code:value&&value.error});
+      const questions=Array.isArray(value.questions)?value.questions:[];
+      if(!questions.length){
+        const skipped=Array.isArray(value.skipped)&&value.skipped.length?value.skipped[0]:null;
+        const reason=skipped&&skipped.reason?skipped.reason:'QUESTION_UNAVAILABLE';
+        throw Object.assign(new Error(LL_SKIP_TEXT[reason]||'该题当前不可复练'),{code:reason});
+      }
+      ll.retry={operationId:operationId,questionId:questionId,result:value};
+      ll.retryAnswers={};
+      ll.selectedId=questionId;
+      ll.notice=null;
+    }catch(error){
+      const reason=error&&error.code?error.code:'';
+      ll.notice={kind:'error',text:(LL_SKIP_TEXT[reason]||error.message||'复练请求未完成')+(reason&&!LL_SKIP_TEXT[reason]?'（'+reason+'）':'')};
+      toast(ll.notice.text);
+    }finally{
+      ll.retryLoading=false;ll.retryQuestionId=null;
+      if(root&&root.isConnected)render();
+    }
+  }
+  async function llSubmitRetry(){
+    if(ll.retrySubmitting||!ll.retry)return;
+    const question=llCurrentRetryQuestion();
+    if(!question)return;
+    const collected=llCollectRetryAnswer(question);
+    if(!collected.ok){toast(collected.message);return;}
+    if(!llAvailable()){toast('本机服务未连接，作答未提交');return;}
+    ll.retrySubmitting=true;
+    if(root&&root.isConnected)render();
+    try{
+      const operationId=crypto.randomUUID();
+      const body={questionId:question.questionId,scene:(question.scene==='algorithm'?'algorithm':'course'),answer:collected.value,operationId:operationId};
+      if(typeof question.version==='number')body.questionVersion=question.version;
+      const value=await llFetch('/api/learning/space/catalog/attempts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!value||value.ok!==true)throw Object.assign(new Error(value&&value.error?String(value.error):'提交未完成'),{code:value&&value.error});
+      const attempt=value.attempt||{};
+      let outcome='pending';
+      if(attempt.grading_status==='graded')outcome=Number(attempt.score)>=Number(attempt.max_score==null?1:attempt.max_score)?'correct':'wrong';
+      else if(attempt.grading_status==='self-assessed')outcome='self-assessed';
+      ll.lastResult={questionId:question.questionId,outcome:outcome,score:attempt.score,maxScore:attempt.max_score,gradingStatus:attempt.grading_status,createdAt:attempt.created_at};
+      ll.retry=null;ll.retryAnswers={};ll.notice=null;
+      toast(outcome==='correct'?'复练作答已记录：回答正确':outcome==='wrong'?'复练作答已记录：本次仍为错误，错题统计已更新':'复练作答已提交：等待判分，单独计为待判分');
+      ll.loaded=false;
+      await llLoad(true);
+    }catch(error){
+      const code=error&&error.code?String(error.code):'';
+      const mapped=LL_SKIP_TEXT[code]||error.message||code||'未知错误';
+      ll.notice={kind:'error',text:'复练作答提交失败：'+mapped};
+      if(code==='IDEMPOTENCY_CONFLICT')ll.retry=null;
+      toast(ll.notice.text);
+    }finally{
+      ll.retrySubmitting=false;
+      if(root&&root.isConnected)render();
+    }
+  }
+  function llAct(action,payload){
+    try{
+      if(action==='ll-refresh'){ll.loaded=false;void llLoad(true);return;}
+      if(action==='ll-scene'){
+        const scene=payload.scene;
+        if(!scene||scene===ll.scene)return;
+        ll.scene=scene;ll.selectedId=null;ll.retry=null;ll.retryAnswers={};ll.loaded=false;
+        void llLoad(true);
+        return;
+      }
+      if(action==='ll-select'){
+        const id=payload.id;
+        if(!id)return;
+        ll.selectedId=id;
+        if(ll.retry&&ll.retry.questionId!==id){ll.retry=null;ll.retryAnswers={};}
+        render();
+        return;
+      }
+      if(action==='ll-retry'){void llStartRetry(payload.id);return;}
+      if(action==='ll-pick'){llPick(payload);return;}
+      if(action==='ll-retry-cancel'){ll.retry=null;ll.retryAnswers={};if(root&&root.isConnected)render();return;}
+      if(action==='ll-retry-submit'){void llSubmitRetry();return;}
+    }catch(error){toast(error.message||'操作未完成');}
+  }  function hot100Toolbar(){
     const f=filters();
     const pending=store.pendingOps;
     const syncText=pending?'待同步'+(pending?` · ${pending}`:''):(client.online?'已同步':'本机服务未连接');
@@ -665,6 +1218,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   function render(){
     if(!root?.isConnected)return;
+    if(view==='review'){renderLearningLoop();return;}
     if(view!=='review'&&entry!=='practice'){root.innerHTML=entry==='materials'?window.XueyaPracticeHub.materials():window.XueyaPracticeHub.home();return;}
     if(root.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;ensureSelected();const focused=root.contains(document.activeElement)?document.activeElement:null;
     const filterName=focused?.dataset.filter,focusSelector=filterName?`[data-filter="${filterName}"]`:focused?.hasAttribute('data-written')?`[data-written="${focused.dataset.written}"]`:focused?.hasAttribute('data-self-score')?`[data-self-score="${focused.dataset.selfScore}"]`:focused?.hasAttribute('data-note')?'[data-note]':focused?.hasAttribute('data-fill')?'[data-fill]':focused?.hasAttribute('data-short')?'[data-short]':null;
@@ -696,6 +1250,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function answer(value){const q=current();if(!q||revealed)return;const correct=store.judgeAnswer(q,value);const op=store.push('answer',q.id,{result:correct?'correct':'wrong',questionType:q.type,selected:value});attempt={answer:value,correct,opId:op.opId};revealed=true;if(!correct)toast('已自动加入错题本');flushOps();render();}
   function act(action,payload={}){
     const q=current(),id=payload.id||q?.id;
+    if(action.indexOf('ll-')===0){llAct(action,payload);return;}
     try{
       if(action==='hot-topic'){filters().tag=payload.topic||'';resetSelection();render();return;}
       if(action==='toggle-whiteboard'){
@@ -822,6 +1377,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   function handleInput(event){
     const el=event.target;
+    if(el.dataset.llFill!==undefined||el.dataset.llPart!==undefined){llRetryInput(el);return true;}
     if(el.dataset.fixedAiAnswer!==undefined){
       ui.fixedAiDrafts||={};
       if(current())ui.fixedAiDrafts[current().id]=el.value;
@@ -892,6 +1448,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(switched){flushWritten();flushNote();clearTransient();}root=node;view=nextView;
     entry=nextView==='review'?'practice':params.page==='materials'?'materials':params.category?'practice':'hub';
     if(nextView==='review'){ui.reviewArea=['materials','algorithms','exams'].includes(params.area)?params.area:'materials';}
+    if(nextView==='review'&&!ll.loaded&&!ll.loading)void llLoad(true);
     const category=params.category;requestedQuestionId=params.questionId||null;
     if(category&&category!==ui.category){ui.category=category;clearTransient();}
     if(switched)ui.detailFullscreen=false;
