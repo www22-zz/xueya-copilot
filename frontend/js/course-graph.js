@@ -51,7 +51,7 @@
     const cacheKey = scopedKey(course);
     let data, signature = '', subject = '', filter = '', search = '';
     let expanded = {1: '', 2: '', 3: ''};
-    let viewport, favorites = new Map(), pop = null, submitting = false, pendingJump = '', enterTimer;
+    let viewport, favorites = new Map(), pop = null, submitting = false, pendingJump = '';
     let concepts = new Map(), themes = new Map(), children = new Map(), subjects = [];
     const stateKey = (window.XueyaDataKey || ((k) => k))('course-graph-view:' + course);
     try { const old = JSON.parse(sessionStorage.getItem(stateKey) || '{}');
@@ -273,6 +273,51 @@
       return rows;
     }
 
+    function updateCanvasMarkup(mapBox, markup) {
+      const template = document.createElement('template');
+      template.innerHTML = markup;
+      const nextSvg = template.content.querySelector('.cg-star-map');
+      const svg = mapBox.querySelector('.cg-star-map');
+      const keyOf = element => element.dataset.cgKey
+        || element.dataset.cgParent || element.dataset.cgNode || element.classList[0];
+      const enter = element => {
+        if (element.matches('.cg-star-root, .cg-chapter, .cg-theme, .cg-leaf, .cg-star-rail')) {
+          element.classList.add('cg-enter');
+          element.addEventListener('animationend', () => element.classList.remove('cg-enter'), {once: true});
+        }
+      };
+      if (!svg) {
+        Array.from(nextSvg.children).forEach(enter);
+        mapBox.append(template.content);
+        return;
+      }
+
+      const existing = new Map(Array.from(svg.children, element => [keyOf(element), element]));
+      const nextElements = Array.from(nextSvg.children);
+      const nextKeys = new Set(nextElements.map(keyOf));
+      existing.forEach((element, key) => {
+        if (!nextKeys.has(key)) element.remove();
+      });
+      let previous = null;
+      for (const next of nextElements) {
+        const key = keyOf(next);
+        const current = existing.get(key);
+        const element = current || next;
+        if (current) {
+          for (const {name, value} of next.attributes) {
+            const updated = name === 'class' && current.classList.contains('cg-enter') ? value + ' cg-enter' : value;
+            if (current.getAttribute(name) !== updated) current.setAttribute(name, updated);
+          }
+          if (current.innerHTML !== next.innerHTML) current.innerHTML = next.innerHTML;
+        } else {
+          enter(element);
+        }
+        const insertionPoint = previous ? previous.nextElementSibling : svg.firstElementChild;
+        if (element !== insertionPoint) svg.insertBefore(element, insertionPoint);
+        previous = element;
+      }
+    }
+
     function drawCanvas() {
       const mapBox = target.querySelector('[data-cg-map]');
       if (!mapBox) return;
@@ -284,12 +329,12 @@
       const connect = (x1, y1, x2, y2) => { const bend = (x1 + x2) / 2; return `M${x1} ${y1} C${bend} ${y1},${bend} ${y2},${x2} ${y2}`; };
       const rootY = H / 2, rootX = colX[0], rootW = colW[0];
       const rails = [];
-      documents().forEach((d, i) => rails.push({d: connect(rootX + rootW, rootY, colX[1], yOf(0, i)), on: expanded[1] === d.id}));
+      rows[0].forEach((d, i) => rails.push({id: d.id, d: connect(rootX + rootW, rootY, colX[1], yOf(0, i)), on: expanded[1] === d.id}));
       for (let depth = 1; depth <= 3; depth++) {
         const parentId = [expanded[1], expanded[2], expanded[3]][depth - 1];
         if (!parentId) continue;
         const parentY = depth === 1 ? yOf(0, documents().findIndex(d => d.id === parentId)) : yOf(depth - 1, rows[depth - 1].findIndex(n => n.id === parentId));
-        rows[depth].forEach((n, i) => rails.push({d: connect(colX[depth] + colW[depth], parentY, colX[depth + 1], yOf(depth, i)), on: depth < 3 && expanded[depth + 1] === n.id}));
+        rows[depth].forEach((n, i) => rails.push({id: n.id, d: connect(colX[depth] + colW[depth], parentY, colX[depth + 1], yOf(depth, i)), on: depth < 3 && expanded[depth + 1] === n.id}));
       }
       const docSub = d => {
         const kids = children.get(d.id) || [];
@@ -308,11 +353,12 @@
         const ratingText = rating ? '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' · ' : '';
         return `<g class="cg-leaf${favorites.has(n.id)?' is-favorited':''}" style="--i:${i}" transform="translate(${x} ${y-22})" tabindex="0" role="button" aria-label="${e(n.label)}，${rating ? `参考难度 ${rating}/5 星，` : ''}${fixed+material}道关联题，打开题目窗口" data-cg-node="${e(n.id)}"><rect width="${w}" height="44" rx="12"/><circle cx="16" cy="22" r="4"/>${favorites.has(n.id)?`<text class="cg-leaf-star" x="${w-30}" y="27">★</text>`:''}<text x="30" y="19">${e(clip(n.label,20))}</text><text class="cg-star-sub" x="30" y="36">${ratingText}${fixed}道固定练习 · ${material}道资料题</text><title>${e(n.label)}</title></g>`;
       };
-      mapBox.innerHTML = `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(subject)} · ${documents().length}份资料 · 逐层展开</span></div>
+      const firstDraw = !mapBox.firstElementChild;
+      updateCanvasMarkup(mapBox, `<div class="cg-nebula"><div class="cg-nebula-heading"><span>✦ 知识星轨</span><span>${e(subject)} · ${documents().length}份资料 · 逐层展开</span></div>
         <svg class="cg-star-map" role="group" aria-label="${e(subject)}知识图谱">
         <defs><linearGradient id="cg-rail"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
         <g class="cg-stars" aria-hidden="true">${Array.from({length:65},(_,i)=>`<circle cx="${(i*173+31)%W}" cy="${(i*97+17)%H}" r="${i%3===0?1.4:.7}"/>`).join('')}</g>
-        ${rails.map((r,i)=>`<path class="cg-star-rail${r.on?' is-active':''}" d="${r.d}" pathLength="1" style="--i:${i}"/>${r.on?`<path class="cg-star-flow" d="${r.d}"/>`:''}`).join('')}
+        ${rails.map((r,i)=>`<path data-cg-key="rail:${e(r.id)}" class="cg-star-rail${r.on?' is-active':''}" d="${r.d}" pathLength="1" style="--i:${i}"/>${r.on?`<path data-cg-key="flow:${e(r.id)}" class="cg-star-flow" d="${r.d}"/>`:''}`).join('')}
         <g class="cg-star-root" transform="translate(${rootX} ${rootY - 40})" role="img" aria-label="${e(subject)}">
           <title>${e(subject)}</title><rect width="${rootW}" height="80" rx="18"/>
           <text x="${rootW / 2}" y="30" class="cg-star-sub" text-anchor="middle">课程主题</text>
@@ -321,13 +367,7 @@
         ${rows[1].map((n,i)=>nodeMarkup(n,2,colX[2],colW[2],yOf(1,i),i)).join('')}
         ${rows[2].map((n,i)=>nodeMarkup(n,3,colX[3],colW[3],yOf(2,i),i)).join('')}
         ${rows[3].map((n,i)=>nodeMarkup(n,4,colX[4],colW[4],yOf(3,i),i)).join('')}
-        </svg><p class="cg-star-footer">点击资料或主题展开一级 · 点击知识点打开题目窗口 · 滚轮以指针为中心缩放 · 空白处拖动平移</p></div>`;
-      const nebula = mapBox.querySelector('.cg-nebula');
-      if (nebula) {
-        nebula.classList.add('cg-enter');
-        clearTimeout(enterTimer);
-        enterTimer = setTimeout(() => nebula.classList.remove('cg-enter'), 2000);
-      }
+        </svg><p class="cg-star-footer">点击资料或主题展开一级 · 点击知识点打开题目窗口 · 滚轮以指针为中心缩放 · 空白处拖动平移</p></div>`);
       const bind = (selector, action) => mapBox.querySelectorAll(selector).forEach(el => {
         el.onclick = () => action(el);
         el.onkeydown = ev => {if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();action(el);}};
@@ -350,11 +390,6 @@
         const scale = viewport[2] / Math.max(rect.width, 1);
         return {x: viewport[0] + (event.clientX - rect.left) * scale, y: viewport[1] + (event.clientY - rect.top) * scale};
       };
-      svg.addEventListener('wheel', event => {
-        event.preventDefault();
-        const point = pointerPoint(event);
-        zoomAt(event.deltaY < 0 ? 0.9 : 1 / 0.9, point.x, point.y);
-      }, {passive: false});
       target.querySelectorAll('[data-cg-zoom]').forEach(b => b.onclick = () => {
         zoomAt(Number(b.dataset.cgZoom), viewport[0] + viewport[2] / 2, viewport[1] + viewport[3] / 2);
       });
@@ -368,6 +403,12 @@
         viewport = [minX - pad, minY - pad, Math.min(maxX - minX + pad * 2, W * 2.4), maxY - minY + pad * 2];
         applyView();
       };
+      if (!firstDraw) return;
+      svg.addEventListener('wheel', event => {
+        event.preventDefault();
+        const point = pointerPoint(event);
+        zoomAt(event.deltaY < 0 ? 0.9 : 1 / 0.9, point.x, point.y);
+      }, {passive: false});
       let drag = null;
       svg.addEventListener('pointerdown', event => {
         if (event.button !== 0 || event.target.closest('[role="button"]')) return;
