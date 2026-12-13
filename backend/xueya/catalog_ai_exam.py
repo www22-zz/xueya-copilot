@@ -128,6 +128,9 @@ _SOLVE_SYSTEM = (
     '只有在题目条件确实不足、存在多个同样成立的答案或没有正确答案时才记录 ambiguities；'
     '不要因为解题犹豫、担心超纲或表述风格就把可确定作答的题标为 ambiguous；'
     '必须使用题干中给出的全部数据与限制，不得只给选项下标。\n'
+    '综合题硬性要求：parts 必须使用输入题目 parts 的 id 原样作为键（例如 p1/p2/p3），'
+    '每个输入 id 都必须出现且值为非空字符串（含推导步骤与明确结论）；不得改用 1/2/3 等键，'
+    '也不得省略任何小问。\n'
     '只输出 JSON：{"answers":[{"position":1,"derivation":"完整推导","optionChecks":["A: ..."],'
     '"finalAnswer":0,"parts":{"p1":{"steps":"...","answer":"..."}},"unique":true,"ambiguities":[]}]}'
 )
@@ -766,15 +769,18 @@ class CatalogAiExamService:
         limit = 1 if slots[pending[0]]['type'] == 'comprehensive' else BATCH_SIZE
         return list(pending[:limit])
 
-    def _call_timeout(self):
+    def _call_timeout(self, purpose='audit'):
         budget = current_budget.get()
         if budget is None:
-            return MAX_CALL_TIMEOUT
+            return MAX_CALL_TIMEOUT if purpose == 'generate' else 60
         try:
             remaining = budget.remaining()
         except AppError:
             return 20
-        return max(15, min(MAX_CALL_TIMEOUT, (remaining - 20) / 4))
+        if purpose == 'generate':
+            # Generation runs first in a batch and may legitimately take long.
+            return max(30, min(MAX_CALL_TIMEOUT, remaining - 60))
+        return max(15, min(60, (remaining - 20) / 3))
 
     @staticmethod
     def _all_approved(state):
@@ -909,9 +915,40 @@ class CatalogAiExamService:
             return None, 'independent:missing'
         if independent.get('unique') is False or independent.get('ambiguities'):
             return None, 'independent:ambiguous'
+        if question.get('type') == 'short':
+            independent = self._normalise_short_parts(question, independent)
         if not independent_answer_matches(question, independent):
             return None, 'independent:mismatch'
         return independent, ''
+
+    @staticmethod
+    def _normalise_short_parts(question, independent):
+        """Map solver part keys onto the exact rubric ids before comparing.
+
+        Only key formatting is normalised (p1/P1/1); every part must still carry a
+        non-empty independent answer, so the semantic gate is unchanged.
+        """
+        expected = [str(part.get('id')) for part in question.get('parts') or []
+                    if isinstance(part, dict) and part.get('id')]
+        raw = independent.get('parts')
+        if not expected or not isinstance(raw, dict):
+            return independent
+        lowered = {str(key).strip().lower(): value for key, value in raw.items()}
+        normalized = {}
+        for part_id in expected:
+            value = raw.get(part_id)
+            if value is None:
+                value = lowered.get(part_id.strip().lower())
+            if value is None:
+                digits = re.sub(r'\D', '', part_id)
+                if digits:
+                    for key, candidate in lowered.items():
+                        if re.sub(r'\D', '', key) == digits:
+                            value = candidate
+                            break
+            if value is not None:
+                normalized[part_id] = value
+        return {**independent, 'parts': normalized}
 
     def _review_messages(self, prepared):
         questions = []
@@ -1220,7 +1257,7 @@ class CatalogAiExamService:
         try:
             response = await self.provider.generate(
                 messages, scope=Scope(user_id=owner, course_id=course_id),
-                temperature=temperature, timeout=self._call_timeout(),
+                temperature=temperature, timeout=self._call_timeout(purpose),
                 max_output_tokens=max_output_tokens,
                 response_format={'type': 'json_object'}, thinking={'type': 'disabled'})
         except asyncio.CancelledError:

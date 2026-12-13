@@ -1,16 +1,10 @@
 {
-  "at": "2026-12-13T18:59:43+0800",
-  "elapsedSeconds": 1170.8,
-  "status": "failed",
-  "stage": "failed",
-  "approved": 43,
-  "audited": 44,
-  "paperId": null,
-  "error": {
-    "code": "AI_TIMEOUT",
-    "reason": "provider-call-failed:TimeoutError",
-    "positions": [],
-    "at": "2026-12-13T10:59:39.355Z",
-    "auditVersion": "qa-v2.0"
-  }
+  "at": "2026-12-13T21:22:43+0800",
+  "elapsedSeconds": 761.6,
+  "status": "succeeded",
+  "stage": "succeeded",
+  "approved": 47,
+  "audited": 47,
+  "paperId": "paper-ai-realtime-9c6c3562c1f78fbe4efa2096464f9818f33f",
+  "error": null
 }

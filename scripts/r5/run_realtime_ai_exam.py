@@ -129,16 +129,21 @@ def usage_of(rows):
 
 
 class RealtimeExamRunner:
-    def __init__(self, *, mode, max_wait, poll_interval, smoke_batches):
+    def __init__(self, *, mode, max_wait, poll_interval, smoke_batches,
+                 resume=False, request_id=None, max_resumes=2):
         self.mode = mode
         self.max_wait = max_wait
         self.poll_interval = poll_interval
         self.smoke_batches = smoke_batches
+        self.resume = bool(resume)
+        self.request_id = request_id
+        self.max_resumes = max(0, int(max_resumes))
         self.evidence = {
             'mode': mode, 'startedAt': now_text(), 'database': str(DB_DIR / 'workspace.sqlite'),
             'deliveryDatabase': str(DELIVERY_DB),
             'steps': [], 'poll': [], 'status': 'running',
             'amount': None, 'amountStatus': 'unknown',
+            'resumed': self.resume,
         }
         suffix = 'real-path' if mode == 'full' else 'smoke'
         self.evidence_path = EVIDENCE_DIR / (suffix + '.json')
@@ -178,7 +183,18 @@ class RealtimeExamRunner:
             return 1
 
     def _run(self):
-        database = copy_database()
+        if self.resume:
+            database = DB_DIR / 'workspace.sqlite'
+            if not database.exists():
+                self.evidence['status'] = 'blocked'
+                self.evidence['error'] = {'type': 'ResumeDatabaseMissing',
+                                          'message': 'controle resume database not found: ' + str(database)}
+                self.save()
+                return 3
+            self.evidence['resumedFrom'] = {'database': str(database),
+                                            'requestId': self.request_id}
+        else:
+            database = copy_database()
         base = load_config()
         config = dataclasses.replace(base, data_dir=DB_DIR, catalog_enabled=True)
         self.evidence['model'] = config.model
@@ -194,7 +210,8 @@ class RealtimeExamRunner:
             self.save()
             print('MIMO_API_KEY missing; real path was not executed', flush=True)
             return 3
-        self.step('copy-database', database=str(database), ok=database.exists())
+        self.step('resume-database' if self.resume else 'copy-database',
+                  database=str(database), ok=database.exists())
         app = create_app(config, start_jobs=True)
         with TestClient(app, base_url='http://127.0.0.1') as client:
             return self._run_inside(client, app)
@@ -211,6 +228,9 @@ class RealtimeExamRunner:
         self.evidence['before'] = {'publicFixedQuestions': public_before,
                                    'questions': questions_before, 'papers': papers_before}
         self.step('install-service', jobType='ai-exam-generate', schemaReady=schema_ready(db))
+
+        if self.resume:
+            return self._resume_inside(client, app, db, public_before, papers_before)
 
         username = 'r5-live-' + time.strftime('%H%M%S')
         register = client.post('/api/account/register',
@@ -302,6 +322,114 @@ class RealtimeExamRunner:
         self.evidence['cost'] = usage.get('cost')
         self.evidence['allowance'] = usage.get('allowance')
         self.evidence['billingSources'] = usage.get('billingSources')
+
+    # -------------------------------------------------------------------- resume
+    def _resume_inside(self, client, app, db, public_before, papers_before):
+        from backend.xueya.account_scope import account_owner
+        row = None
+        if self.request_id:
+            row = db.one('SELECT * FROM generation_requests WHERE id=?', (self.request_id,))
+        else:
+            row = db.one('SELECT * FROM generation_requests ORDER BY updated_at DESC LIMIT 1')
+        if row is None:
+            self.evidence['status'] = 'failed'
+            self.evidence['error'] = {'type': 'ResumeRequestMissing',
+                                      'message': 'no generation request in the resume database'}
+            self.save()
+            return 1
+        request_id = row['id']
+        owner = row['owner_id']
+        username = None
+        for meta_row in db.all("SELECT value FROM meta WHERE key='local-account-v1' "
+                               "OR key LIKE 'account-v2:%'"):
+            try:
+                record = json.loads(meta_row['value'])
+            except (ValueError, TypeError):
+                continue
+            if (isinstance(record, dict) and isinstance(record.get('username'), str)
+                    and account_owner(record) == owner):
+                username = record['username']
+                break
+        if username is None:
+            self.evidence['status'] = 'failed'
+            self.evidence['error'] = {'type': 'ResumeAccountMissing',
+                                      'message': 'no account matches request owner'}
+            self.save()
+            return 1
+        login = client.post('/api/account/login',
+                            json={'username': username, 'password': ISOLATED_PASSWORD})
+        if login.status_code != 200:
+            self.evidence['status'] = 'failed'
+            self.evidence['error'] = {'type': 'ResumeLoginFailed', 'message': login.text[:500]}
+            self.save()
+            return 1
+        token = client.get('/api/platform/bootstrap').json().get('token')
+        headers = {'X-Xueya-Token': token}
+        self.evidence['account'] = username
+        self.evidence['requestId'] = request_id
+        self.step('resume-login', httpStatus=login.status_code, username=username,
+                  requestId=request_id)
+        url = CATALOG + '/exams/ai/requests/' + request_id
+        snapshot = client.get(url, headers=headers).json()['request']
+        self.step('resume-state', status=snapshot['status'],
+                  approved=snapshot['progress']['approved'],
+                  errorCode=(snapshot.get('error') or {}).get('code'))
+        if self.poll_log.exists():
+            self.poll_log.unlink()
+        started = time.time()
+        resumes = 0
+        retried_error_at = None
+        terminal = ('succeeded', 'failed', 'cancelled')
+        while time.time() - started < self.max_wait:
+            response = client.get(url, headers=headers)
+            if response.status_code != 200:
+                self.step('poll-error', httpStatus=response.status_code,
+                          body=response.text[:200])
+                time.sleep(self.poll_interval)
+                continue
+            snapshot = response.json()['request']
+            elapsed = time.time() - started
+            record = {'at': now_text(), 'elapsedSeconds': round(elapsed, 1),
+                      'status': snapshot['status'], 'stage': snapshot['stage'],
+                      'approved': snapshot['progress']['approved'],
+                      'audited': snapshot['progress']['audited'],
+                      'paperId': snapshot.get('paperId'),
+                      'error': (snapshot.get('error') or {}).get('code')
+                               if snapshot.get('error') else None}
+            self.evidence['poll'].append(record)
+            append_jsonl(self.poll_log, record)
+            self.checkpoint(snapshot, elapsed)
+            print(json.dumps(record, ensure_ascii=False), flush=True)
+            if snapshot['status'] in terminal:
+                if snapshot['status'] == 'failed' and resumes < self.max_resumes:
+                    error = snapshot.get('error') or {}
+                    error_at = error.get('at')
+                    if error_at != retried_error_at and snapshot.get('jobId'):
+                        retried_error_at = error_at
+                        resumes += 1
+                        retry_response = client.post('/api/platform/jobs/retry',
+                                                     headers=headers,
+                                                     json={'id': snapshot['jobId']})
+                        job_status = (retry_response.json().get('job') or {}).get('status')
+                        self.step('resume-retry', httpStatus=retry_response.status_code,
+                                  attempt=resumes, errorCode=error.get('code'),
+                                  jobStatus=job_status)
+                        time.sleep(3)
+                        continue
+                break
+            time.sleep(self.poll_interval)
+        else:
+            self.evidence['status'] = 'timeout'
+            self.evidence['checkpoint'] = {'elapsedSeconds': round(time.time() - started, 1),
+                                           'lastSnapshot': snapshot}
+            self.save()
+            print('RESUME TIMEOUT after ' + str(self.max_wait) + 's', flush=True)
+            return 3
+        self.evidence['resumeAttempts'] = resumes
+        if self.mode == 'smoke':
+            return self._finish_smoke(client, db, headers, url, snapshot, started)
+        return self._finish_full(client, db, headers, url, snapshot, started,
+                                 public_before, papers_before)
 
     # --------------------------------------------------------------------- smoke
     def _finish_smoke(self, client, db, headers, url, snapshot, started):
@@ -579,10 +707,17 @@ def main(argv=None):
     parser.add_argument('--max-wait', type=float, default=5400)
     parser.add_argument('--poll-interval', type=float, default=5.0)
     parser.add_argument('--smoke-batches', type=int, default=1)
+    parser.add_argument('--resume', action='store_true',
+                        help='continue the latest/last request in the existing .tmp/r5/db copy')
+    parser.add_argument('--request-id', default='')
+    parser.add_argument('--max-resumes', type=int, default=2)
     options = parser.parse_args(argv)
     return RealtimeExamRunner(mode=options.mode, max_wait=options.max_wait,
                               poll_interval=options.poll_interval,
-                              smoke_batches=options.smoke_batches).run()
+                              smoke_batches=options.smoke_batches,
+                              resume=options.resume,
+                              request_id=options.request_id or None,
+                              max_resumes=options.max_resumes).run()
 
 
 if __name__ == '__main__':
