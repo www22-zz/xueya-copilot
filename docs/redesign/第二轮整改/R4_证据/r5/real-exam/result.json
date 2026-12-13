@@ -1,0 +1,2123 @@
+{
+  "task": "task-24 R5 真实 AI 卷考试全链路复核",
+  "generatedAt": "2026-12-13T21:32:49+0800",
+  "durationSeconds": 2.2,
+  "branch": "remediation/r1-r6-20261213",
+  "environment": {
+    "cwd": "C:\\Users\\24210\\Desktop\\web",
+    "database": {
+      "source": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+      "examCopy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-real-exam\\db\\workspace.sqlite",
+      "sourceAccess": "read-only SQLite URI (mode=ro) + sqlite3 backup",
+      "sourceTouched": false,
+      "deliveryTouched": false
+    },
+    "textModel": "deepseek-v4.1-flash",
+    "paidModelCalls": 0,
+    "provider": "NoModel (any generate() raises; the exam path needs no model)",
+    "server": {
+      "kind": "uvicorn",
+      "host": "127.0.0.1",
+      "catalogEnabled": true,
+      "startJobs": false,
+      "startJobsReason": "the copied pregen DB may hold the background run's in-flight generation job; not replaying it here while the exam path does not use the job queue"
+    }
+  },
+  "account": {
+    "username": "r5-pregenerated",
+    "dataOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+  },
+  "paper": {
+    "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+    "evidence": "paper-01.json",
+    "mode": "ai_original",
+    "questionCount": 47,
+    "totalPoints": 150.0,
+    "totalScore": 150.0,
+    "blueprintVersion": 2,
+    "requestId": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+    "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+  },
+  "exam": {
+    "expected": {
+      "wrongPositions": [
+        39,
+        40
+      ],
+      "correctObjectiveQuestions": 38,
+      "objectiveScore": 76.0,
+      "subjectiveScore": 55.0,
+      "score": 131.0,
+      "maxScore": 150.0,
+      "selfScores": {
+        "aiq-f1b61a77f394db664fb9bd4ba39e33b0": 13.0,
+        "aiq-a25394c69547e6aa8802b0bee00cab5b": 8.0,
+        "aiq-e3905e214633fffa9476358932fd0cdc": 10.0,
+        "aiq-7452ab45ff7c81bc9b6876a02cbcbb0c": 11.0,
+        "aiq-40437ef3d887127c5954b38948916345": 6.0,
+        "aiq-945c346f58d09a3a56b8f2b9a7bbe091": 0.0,
+        "aiq-e0d845a82aacd58cbee22b8f7f48f53c": 7.0
+      },
+      "partCounts": {
+        "41": 3,
+        "42": 3,
+        "43": 3,
+        "44": 3,
+        "45": 3,
+        "46": 3,
+        "47": 3
+      }
+    },
+    "flow": {
+      "start": {
+        "remainingSeconds": 10800,
+        "deadline": 1797179568,
+        "startedAt": 1797168768
+      },
+      "refresh": {
+        "remainingSeconds": 10800,
+        "deadline": 1797179568
+      },
+      "partialSave": {
+        "draftCount": 4,
+        "positions": [
+          1,
+          2,
+          3
+        ],
+        "shortPosition": 41
+      },
+      "negativeChecks": [
+        {
+          "name": "invalid-option-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "INVALID_EXAM_ANSWER"
+          }
+        },
+        {
+          "name": "unknown-question-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "QUESTION_NOT_IN_EXAM"
+          }
+        },
+        {
+          "name": "invalid-short-answer-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "INVALID_EXAM_ANSWER"
+          }
+        },
+        {
+          "name": "self-score-above-points-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "INVALID_SELF_SCORE"
+          }
+        },
+        {
+          "name": "self-score-negative-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "INVALID_SELF_SCORE"
+          }
+        },
+        {
+          "name": "self-score-on-objective-rejected",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "error": "INVALID_SELF_SCORE"
+          }
+        },
+        {
+          "name": "rejected-submits-roll-back",
+          "ok": true,
+          "detail": {
+            "paperStatus": "running",
+            "attempts": 0,
+            "resultJson": null
+          }
+        },
+        {
+          "name": "second-answer-path-blocked-during-exam",
+          "ok": true,
+          "detail": {
+            "status": 403,
+            "error": "EXAM_ANSWER_FORBIDDEN"
+          }
+        }
+      ],
+      "browser": {
+        "skipped": true,
+        "reason": "--no-browser"
+      },
+      "fullAnswers": {
+        "savedCount": 47,
+        "nonEmpty": true,
+        "wrongPositions": [
+          39,
+          40
+        ],
+        "redacted": "answer values are not copied into evidence"
+      },
+      "submit": {
+        "score": 131,
+        "maxScore": 150,
+        "objectiveScore": 76,
+        "subjectiveScore": 55,
+        "pendingPoints": 0,
+        "scoringMode": "self-assessment",
+        "submittedAt": "2026-12-13T13:32:48.917Z",
+        "blueprintVersion": 2,
+        "secondsUsed": 0,
+        "deadline": 1797179568,
+        "subjectStats": {
+          "数据结构": {
+            "score": 43,
+            "maxScore": 45,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 13
+          },
+          "计算机组成原理": {
+            "score": 43,
+            "maxScore": 45,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 13
+          },
+          "操作系统": {
+            "score": 26,
+            "maxScore": 35,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 12
+          },
+          "计算机网络": {
+            "score": 19,
+            "maxScore": 25,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 9
+          }
+        },
+        "questions": [
+          {
+            "position": 1,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 2,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 3,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 4,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 5,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 6,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 7,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 8,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 9,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 10,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 11,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 12,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 13,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 14,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 15,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 16,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 17,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 18,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 19,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 20,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 21,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 22,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 23,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 24,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 25,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 26,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 27,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 28,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 29,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 30,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 31,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 32,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 33,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 34,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 35,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 36,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 37,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 38,
+            "type": "single",
+            "points": 2.0,
+            "score": 2,
+            "status": "graded",
+            "correct": true
+          },
+          {
+            "position": 39,
+            "type": "single",
+            "points": 2.0,
+            "score": 0,
+            "status": "graded",
+            "correct": false
+          },
+          {
+            "position": 40,
+            "type": "single",
+            "points": 2.0,
+            "score": 0,
+            "status": "graded",
+            "correct": false
+          },
+          {
+            "position": 41,
+            "type": "short",
+            "points": 13.0,
+            "score": 13,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 42,
+            "type": "short",
+            "points": 10.0,
+            "score": 8,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 43,
+            "type": "short",
+            "points": 10.0,
+            "score": 10,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 44,
+            "type": "short",
+            "points": 13.0,
+            "score": 11,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 45,
+            "type": "short",
+            "points": 8.0,
+            "score": 6,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 46,
+            "type": "short",
+            "points": 7.0,
+            "score": 0,
+            "status": "self-assessed",
+            "correct": null
+          },
+          {
+            "position": 47,
+            "type": "short",
+            "points": 9.0,
+            "score": 7,
+            "status": "self-assessed",
+            "correct": null
+          }
+        ]
+      },
+      "expected": {
+        "objectiveScore": 76.0,
+        "subjectiveScore": 55.0,
+        "score": 131.0,
+        "maxScore": 150.0
+      },
+      "postSubmit": {
+        "answersVisible": 47,
+        "rubricForComprehensive": 7,
+        "repeatSubmitIdempotent": true,
+        "restartRejected": true
+      },
+      "pendingPaper": {
+        "paperId": "paper-0fc79f67fc2351169c7059b96da5a42543ea832d",
+        "scoringMode": "pending",
+        "score": 80,
+        "maxScore": 150,
+        "objectiveScore": 80,
+        "pendingPoints": 70,
+        "pendingQuestions": 7,
+        "subjectStats": {
+          "数据结构": {
+            "score": 22,
+            "maxScore": 45,
+            "pending": 2,
+            "pendingPoints": 23,
+            "questionCount": 13
+          },
+          "计算机组成原理": {
+            "score": 22,
+            "maxScore": 45,
+            "pending": 2,
+            "pendingPoints": 23,
+            "questionCount": 13
+          },
+          "操作系统": {
+            "score": 20,
+            "maxScore": 35,
+            "pending": 2,
+            "pendingPoints": 15,
+            "questionCount": 12
+          },
+          "计算机网络": {
+            "score": 16,
+            "maxScore": 25,
+            "pending": 1,
+            "pendingPoints": 9,
+            "questionCount": 9
+          }
+        }
+      }
+    }
+  },
+  "db": {
+    "before": {
+      "paper": {
+        "id": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "blueprintId": "blueprint-408-standard-v2",
+        "mode": "ai_original",
+        "status": "ready",
+        "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+        "totalScore": 150.0,
+        "durationMinutes": 180,
+        "createdAt": "2026-12-13T13:05:16.761Z",
+        "submittedAt": null,
+        "startedAt": null,
+        "deadline": null,
+        "revision": 1,
+        "blueprintVersion": 2,
+        "auditGateVersion": "qa-v2.0",
+        "realtime": true,
+        "templateReused": false,
+        "generationMode": "realtime-ai-original",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "sourceRequestId": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+        "sourceUsage": {
+          "modelCalls": 148,
+          "promptTokens": 119080,
+          "completionTokens": 57413,
+          "amount": 0.0490357,
+          "amountStatus": "reported",
+          "listCost": 0.0490357,
+          "cost": 0.0,
+          "allowance": 0.00015858,
+          "billingSource": "go"
+        },
+        "slotCount": 47,
+        "questionCount": 47,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "points": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          13.0,
+          10.0,
+          10.0,
+          13.0,
+          8.0,
+          7.0,
+          9.0
+        ],
+        "totalPoints": 150.0,
+        "uniqueQuestionIds": 47,
+        "uniquePrompts": 47,
+        "subjectScores": {
+          "数据结构": 45.0,
+          "计算机组成原理": 45.0,
+          "操作系统": 35.0,
+          "计算机网络": 25.0
+        }
+      },
+      "questionBodiesWithStoredReference": 0,
+      "paperAnswers": 47,
+      "paperResponses": 0,
+      "publicPool": {
+        "questionsTotal": 1978,
+        "publicFixedQuestions": 1931,
+        "questionPublications": 1931,
+        "papers": 22,
+        "attempts": 331
+      },
+      "questions": {
+        "rows": 47,
+        "personal": 47,
+        "ownerMatched": 47,
+        "sceneExam408": 47,
+        "approvedVersions": 47,
+        "auditsApproved": 47,
+        "auditVersions": [
+          "qa-v2.0"
+        ],
+        "auditFailureReasons": 0,
+        "reviewsApprovedV2": 47,
+        "publications": 0
+      },
+      "attempts": {
+        "count": 0,
+        "uniqueQuestions": 0,
+        "uniqueIdempotencyKeys": 0,
+        "scoreSum": 0,
+        "maxScoreSum": 0,
+        "gradingMethods": {},
+        "gradingStatuses": {}
+      },
+      "request": {
+        "id": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+        "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+        "status": "succeeded",
+        "segments": 30,
+        "blueprintVersion": 2
+      }
+    },
+    "after": {
+      "paper": {
+        "id": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "blueprintId": "blueprint-408-standard-v2",
+        "mode": "ai_original",
+        "status": "submitted",
+        "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+        "totalScore": 150.0,
+        "durationMinutes": 180,
+        "createdAt": "2026-12-13T13:05:16.761Z",
+        "submittedAt": "2026-12-13T13:32:48.917Z",
+        "startedAt": 1797168768,
+        "deadline": 1797179568,
+        "revision": 6,
+        "blueprintVersion": 2,
+        "auditGateVersion": "qa-v2.0",
+        "realtime": true,
+        "templateReused": false,
+        "generationMode": "realtime-ai-original",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "sourceRequestId": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+        "sourceUsage": {
+          "modelCalls": 148,
+          "promptTokens": 119080,
+          "completionTokens": 57413,
+          "amount": 0.0490357,
+          "amountStatus": "reported",
+          "listCost": 0.0490357,
+          "cost": 0.0,
+          "allowance": 0.00015858,
+          "billingSource": "go"
+        },
+        "slotCount": 47,
+        "questionCount": 47,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "points": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          13.0,
+          10.0,
+          10.0,
+          13.0,
+          8.0,
+          7.0,
+          9.0
+        ],
+        "totalPoints": 150.0,
+        "uniqueQuestionIds": 47,
+        "uniquePrompts": 47,
+        "subjectScores": {
+          "数据结构": 45.0,
+          "计算机组成原理": 45.0,
+          "操作系统": 35.0,
+          "计算机网络": 25.0
+        }
+      },
+      "questionBodiesWithStoredReference": 0,
+      "paperAnswers": 47,
+      "paperResponses": 47,
+      "publicPool": {
+        "questionsTotal": 1978,
+        "publicFixedQuestions": 1931,
+        "questionPublications": 1931,
+        "papers": 23,
+        "attempts": 425
+      },
+      "questions": {
+        "rows": 47,
+        "personal": 47,
+        "ownerMatched": 47,
+        "sceneExam408": 47,
+        "approvedVersions": 47,
+        "auditsApproved": 47,
+        "auditVersions": [
+          "qa-v2.0"
+        ],
+        "auditFailureReasons": 0,
+        "reviewsApprovedV2": 47,
+        "publications": 0
+      },
+      "attempts": {
+        "count": 47,
+        "uniqueQuestions": 47,
+        "uniqueIdempotencyKeys": 47,
+        "scoreSum": 131.0,
+        "maxScoreSum": 150.0,
+        "gradingMethods": {
+          "deterministic-v1": 40,
+          "self-assessment-v1": 7
+        },
+        "gradingStatuses": {
+          "graded": 40,
+          "self-assessed": 7
+        }
+      },
+      "request": {
+        "id": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+        "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+        "status": "succeeded",
+        "segments": 30,
+        "blueprintVersion": 2
+      },
+      "result": {
+        "score": 131,
+        "maxScore": 150,
+        "objectiveScore": 76,
+        "subjectiveScore": 55,
+        "pendingPoints": 0,
+        "scoringMode": "self-assessment",
+        "settledAfterDeadline": false,
+        "submittedAt": "2026-12-13T13:32:48.917Z",
+        "questionCount": 47,
+        "scoreSum": 131.0,
+        "maxSum": 150.0,
+        "capOk": true,
+        "conserved": true,
+        "scoreMismatch": null
+      }
+    }
+  },
+  "serverState": {
+    "paidModelCalls": 0,
+    "httpCallCount": 34
+  },
+  "recheck": {
+    "generatedAt": "2026-12-13T21:35:44+0800",
+    "sourceDatabase": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+    "snapshot": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-real-exam\\db\\recheck-20261213-213543.sqlite",
+    "sourceAccess": "read-only SQLite URI (mode=ro) + sqlite3 backup",
+    "waitSecondsRequested": 0,
+    "waitedSeconds": 0.0,
+    "succeededPaperCount": 2,
+    "passed": true,
+    "papers": [
+      {
+        "evidence": "paper-01.json",
+        "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "sourceDbStatus": "ready",
+        "requestId": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685",
+        "operationId": "r5-pre-20261213-p01-a2",
+        "finishedAt": "2026-12-13T21:05:21+0800",
+        "elapsedSeconds": 718.2,
+        "staticEvidence": {
+          "passed": true,
+          "failures": [],
+          "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "ownerPrivate": true,
+          "auditsApproved": 47
+        },
+        "sourceDbContract": {
+          "passed": true,
+          "failures": [],
+          "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+          "status": "ready",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "ownerPrivate": true,
+          "auditsApproved": 47,
+          "approvedVersions": 47,
+          "auditVersions": [
+            "qa-v2.0"
+          ],
+          "publicPoolUntouched": true,
+          "generationRequestStatus": "succeeded",
+          "accountOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+        },
+        "dbSnapshot": {
+          "status": "ready",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "totalScore": 150.0,
+          "uniqueQuestionIds": 47,
+          "subjectScores": {
+            "数据结构": 45.0,
+            "计算机组成原理": 45.0,
+            "操作系统": 35.0,
+            "计算机网络": 25.0
+          },
+          "questions": {
+            "rows": 47,
+            "personal": 47,
+            "ownerMatched": 47,
+            "sceneExam408": 47,
+            "approvedVersions": 47,
+            "auditsApproved": 47,
+            "auditVersions": [
+              "qa-v2.0"
+            ],
+            "auditFailureReasons": 0,
+            "reviewsApprovedV2": 47,
+            "publications": 0
+          },
+          "paperAnswers": 47,
+          "paperResponses": 0,
+          "sourceRequestId": "ai-exam-request-15b4d47c70130109d3102ae7859b2f39af8d7685"
+        }
+      },
+      {
+        "evidence": "paper-03.json",
+        "paperId": "paper-ai-realtime-28d4e071cfcf1f8a8d2f01d4ebb5223c9e67",
+        "sourceDbStatus": "ready",
+        "requestId": "ai-exam-request-61046f25d93f64f91ac960678e80ce68c918327b",
+        "operationId": "r5-pre-20261213-p03-a1",
+        "finishedAt": "2026-12-13T21:33:58+0800",
+        "elapsedSeconds": 849.0,
+        "staticEvidence": {
+          "passed": true,
+          "failures": [],
+          "paperId": "paper-ai-realtime-28d4e071cfcf1f8a8d2f01d4ebb5223c9e67",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "ownerPrivate": true,
+          "auditsApproved": 47
+        },
+        "sourceDbContract": {
+          "passed": true,
+          "failures": [],
+          "paperId": "paper-ai-realtime-28d4e071cfcf1f8a8d2f01d4ebb5223c9e67",
+          "status": "ready",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "ownerPrivate": true,
+          "auditsApproved": 47,
+          "approvedVersions": 47,
+          "auditVersions": [
+            "qa-v2.0"
+          ],
+          "publicPoolUntouched": true,
+          "generationRequestStatus": "succeeded",
+          "accountOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+        },
+        "dbSnapshot": {
+          "status": "ready",
+          "questionCount": 47,
+          "totalPoints": 150.0,
+          "totalScore": 150.0,
+          "uniqueQuestionIds": 47,
+          "subjectScores": {
+            "数据结构": 45.0,
+            "计算机组成原理": 45.0,
+            "操作系统": 35.0,
+            "计算机网络": 25.0
+          },
+          "questions": {
+            "rows": 47,
+            "personal": 47,
+            "ownerMatched": 47,
+            "sceneExam408": 47,
+            "approvedVersions": 47,
+            "auditsApproved": 47,
+            "auditVersions": [
+              "qa-v2.0"
+            ],
+            "auditFailureReasons": 0,
+            "reviewsApprovedV2": 47,
+            "publications": 0
+          },
+          "paperAnswers": 47,
+          "paperResponses": 0,
+          "sourceRequestId": "ai-exam-request-61046f25d93f64f91ac960678e80ce68c918327b"
+        }
+      }
+    ],
+    "stillGenerating": {
+      "evidenceNotSucceeded": [
+        {
+          "evidence": "paper-02.json",
+          "status": "failed",
+          "paperIndex": 2,
+          "error": "AI_EXAM_AUDIT_RETRY_EXHAUSTED"
+        }
+      ],
+      "manifestInFlight": [
+        {
+          "paperIndex": "4",
+          "status": "queued",
+          "operationId": "r5-pre-20261213-p04-a1"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "pregen-db-copied-readonly",
+      "ok": true,
+      "detail": {
+        "source": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+        "examCopy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-real-exam\\db\\workspace.sqlite",
+        "bytes": 137629696,
+        "sourceAccess": "read-only SQLite URI (mode=ro) + sqlite3 backup; never written"
+      }
+    },
+    {
+      "name": "account-configured",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "configured": true
+      }
+    },
+    {
+      "name": "login-required-before-login",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "login-owner",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "error": null
+      }
+    },
+    {
+      "name": "bootstrap-token",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "owner-scope",
+      "ok": true,
+      "detail": {
+        "username": "r5-pregenerated",
+        "dataOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+      }
+    },
+    {
+      "name": "catalog-enabled",
+      "ok": true,
+      "detail": {
+        "schemaVersion": 4,
+        "counts": {
+          "course_catalog": 8,
+          "knowledge_nodes": 489,
+          "questions": 1978,
+          "question_versions": 4134,
+          "papers": 22,
+          "attempts": 331,
+          "content_sources": 32
+        }
+      }
+    },
+    {
+      "name": "baseline-47-150-owner-private-47-approved",
+      "ok": true,
+      "detail": {
+        "passed": true,
+        "failures": [],
+        "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "status": "ready",
+        "questionCount": 47,
+        "totalPoints": 150.0,
+        "ownerPrivate": true,
+        "auditsApproved": 47,
+        "approvedVersions": 47,
+        "auditVersions": [
+          "qa-v2.0"
+        ],
+        "publicPoolUntouched": true,
+        "generationRequestStatus": "succeeded",
+        "accountOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+      }
+    },
+    {
+      "name": "baseline-paper-ready-in-source",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "name": "baseline-public-pool-recorded",
+      "ok": true,
+      "detail": {
+        "questionsTotal": 1978,
+        "publicFixedQuestions": 1931,
+        "questionPublications": 1931,
+        "papers": 22,
+        "attempts": 331
+      }
+    },
+    {
+      "name": "baseline-stored-reference-material",
+      "ok": true,
+      "detail": {
+        "questionBodiesWithStoredReference": 0
+      }
+    },
+    {
+      "name": "preload-40-single-7-comprehensive",
+      "ok": true,
+      "detail": {
+        "singles": 40,
+        "comprehensive": 7
+      }
+    },
+    {
+      "name": "preload-points-150",
+      "ok": true,
+      "detail": 150.0
+    },
+    {
+      "name": "preload-single-answers-usable",
+      "ok": true,
+      "detail": {
+        "sample": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "preload-comprehensive-parts",
+      "ok": true,
+      "detail": [
+        {
+          "position": 41,
+          "parts": 3
+        },
+        {
+          "position": 42,
+          "parts": 3
+        },
+        {
+          "position": 43,
+          "parts": 3
+        },
+        {
+          "position": 44,
+          "parts": 3
+        },
+        {
+          "position": 45,
+          "parts": 3
+        },
+        {
+          "position": 46,
+          "parts": 3
+        },
+        {
+          "position": 47,
+          "parts": 3
+        }
+      ]
+    },
+    {
+      "name": "preload-unique-question-ids",
+      "ok": true,
+      "detail": 47
+    },
+    {
+      "name": "detail-http",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "detail-ready-ai-original",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "mode": "ai_original"
+      }
+    },
+    {
+      "name": "detail-47-questions-150-points",
+      "ok": true,
+      "detail": {
+        "questions": 47,
+        "sumPoints": 150.0,
+        "totalScore": 150.0
+      }
+    },
+    {
+      "name": "detail-blueprint-v2",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "detail-positions-1..47",
+      "ok": true,
+      "detail": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "detail-question-types",
+      "ok": true,
+      "detail": [
+        "single",
+        "single",
+        "single"
+      ]
+    },
+    {
+      "name": "detail-no-answer-material-before submit",
+      "ok": true,
+      "detail": {
+        "extraKeys": [],
+        "dbStoredReferenceBodies": 0
+      }
+    },
+    {
+      "name": "detail-no-answers-result-draft",
+      "ok": true,
+      "detail": {
+        "answers": 0,
+        "savedAnswers": 0,
+        "remainingSeconds": null
+      }
+    },
+    {
+      "name": "other-account-created",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "error": null
+      }
+    },
+    {
+      "name": "cross-account-detail-forbidden",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cross-account-start-forbidden",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cross-account-answers-forbidden",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cross-account-submit-forbidden",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cross-account-report-forbidden",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "cross-account-list-excludes-paper",
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "paperListed": false
+      }
+    },
+    {
+      "name": "anonymous-rejected",
+      "ok": true,
+      "detail": {
+        "status": 401,
+        "error": "LOGIN_REQUIRED"
+      }
+    },
+    {
+      "name": "start-http-running",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "paperStatus": "running"
+      }
+    },
+    {
+      "name": "start-180-minute-clock",
+      "ok": true,
+      "detail": 10800
+    },
+    {
+      "name": "start-no-answers-visible",
+      "ok": true,
+      "detail": {
+        "answers": 0,
+        "savedAnswers": 0
+      }
+    },
+    {
+      "name": "db-deadline-is-180-minutes",
+      "ok": true,
+      "detail": {
+        "startedAt": 1797168768,
+        "deadline": 1797179568,
+        "delta": 10800
+      }
+    },
+    {
+      "name": "db-remaining-matches-response",
+      "ok": true,
+      "detail": {
+        "remainingSeconds": 10800,
+        "clockDelta": 10799.2939016819
+      }
+    },
+    {
+      "name": "refresh-is-resume-not-restart",
+      "ok": true,
+      "detail": {
+        "deadlineBefore": 1797179568,
+        "deadlineAfter": 1797179568,
+        "remainingBefore": 10800,
+        "remainingAfter": 10800
+      }
+    },
+    {
+      "name": "refresh-detail-still-running-empty",
+      "ok": true,
+      "detail": {
+        "status": "running",
+        "savedAnswers": 0
+      }
+    },
+    {
+      "name": "partial-save-http",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "partial-save-persisted",
+      "ok": true,
+      "detail": {
+        "savedCount": 4
+      }
+    },
+    {
+      "name": "partial-save-keeps-answers-hidden",
+      "ok": true,
+      "detail": {
+        "answers": 0
+      }
+    },
+    {
+      "name": "refresh-keeps-partial-drafts",
+      "ok": true,
+      "detail": {
+        "refreshedCount": 4
+      }
+    },
+    {
+      "name": "draft-upsert-overwrites",
+      "ok": true,
+      "detail": {
+        "position": 1,
+        "newValue": 1,
+        "savedCount": 4
+      }
+    },
+    {
+      "name": "invalid-option-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "INVALID_EXAM_ANSWER"
+      }
+    },
+    {
+      "name": "unknown-question-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "QUESTION_NOT_IN_EXAM"
+      }
+    },
+    {
+      "name": "invalid-short-answer-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "INVALID_EXAM_ANSWER"
+      }
+    },
+    {
+      "name": "self-score-above-points-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "INVALID_SELF_SCORE"
+      }
+    },
+    {
+      "name": "self-score-negative-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "INVALID_SELF_SCORE"
+      }
+    },
+    {
+      "name": "self-score-on-objective-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "INVALID_SELF_SCORE"
+      }
+    },
+    {
+      "name": "rejected-submits-roll-back",
+      "ok": true,
+      "detail": {
+        "paperStatus": "running",
+        "attempts": 0,
+        "resultJson": null
+      }
+    },
+    {
+      "name": "second-answer-path-blocked-during-exam",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "EXAM_ANSWER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "expected-scores-computed",
+      "ok": true,
+      "detail": {
+        "objectiveScore": 76.0,
+        "subjectiveScore": 55.0,
+        "score": 131.0,
+        "maxScore": 150.0,
+        "wrongPositions": [
+          39,
+          40
+        ]
+      }
+    },
+    {
+      "name": "full-answer-save-http",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "full-answer-all-47-drafts",
+      "ok": true,
+      "detail": {
+        "savedCount": 47
+      }
+    },
+    {
+      "name": "full-answer-values-round-trip",
+      "ok": true,
+      "detail": {
+        "savedCount": 47
+      }
+    },
+    {
+      "name": "full-draft-non-empty",
+      "ok": true,
+      "detail": {
+        "shortAnswered": 7
+      }
+    },
+    {
+      "name": "refresh-keeps-full-drafts",
+      "ok": true,
+      "detail": {
+        "refreshedCount": 47
+      }
+    },
+    {
+      "name": "pre-submit-answers-still-hidden",
+      "ok": true,
+      "detail": {
+        "answers": 0,
+        "result": null
+      }
+    },
+    {
+      "name": "submit-http",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "paperStatus": "submitted"
+      }
+    },
+    {
+      "name": "submit-47-question-results",
+      "ok": true,
+      "detail": 47
+    },
+    {
+      "name": "submit-score-conservation",
+      "ok": true,
+      "detail": {
+        "score": 131.0,
+        "objective": 76.0,
+        "subjective": 55.0,
+        "expected": 131.0
+      }
+    },
+    {
+      "name": "submit-objective-subjective-scores",
+      "ok": true,
+      "detail": {
+        "objective": 76.0,
+        "subjective": 55.0
+      }
+    },
+    {
+      "name": "submit-maxscore-150-pending-zero",
+      "ok": true,
+      "detail": {
+        "maxScore": 150,
+        "pendingPoints": 0
+      }
+    },
+    {
+      "name": "submit-scoring-mode-self-assessment",
+      "ok": true,
+      "detail": {
+        "scoringMode": "self-assessment",
+        "settledAfterDeadline": false,
+        "blueprintVersion": 2
+      }
+    },
+    {
+      "name": "submit-no-score-mismatch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "submit-objective-grading-discriminates",
+      "ok": true,
+      "detail": {
+        "correctCount": 38,
+        "deliberatelyWrongPositions": [
+          39,
+          40
+        ]
+      }
+    },
+    {
+      "name": "submit-per-question-caps",
+      "ok": true,
+      "detail": {
+        "capsOk": true
+      }
+    },
+    {
+      "name": "submit-comprehensive-self-assessed",
+      "ok": true,
+      "detail": {
+        "selfScores": [
+          13.0,
+          8.0,
+          10.0,
+          11.0,
+          6.0,
+          0.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "name": "submit-subject-stats-conserved",
+      "ok": true,
+      "detail": {
+        "stats": {
+          "数据结构": {
+            "score": 43,
+            "maxScore": 45,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 13
+          },
+          "计算机组成原理": {
+            "score": 43,
+            "maxScore": 45,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 13
+          },
+          "操作系统": {
+            "score": 26,
+            "maxScore": 35,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 12
+          },
+          "计算机网络": {
+            "score": 19,
+            "maxScore": 25,
+            "pending": 0,
+            "pendingPoints": 0,
+            "questionCount": 9
+          }
+        }
+      }
+    },
+    {
+      "name": "db-paper-submitted",
+      "ok": true,
+      "detail": {
+        "status": "submitted"
+      }
+    },
+    {
+      "name": "db-result-conserved",
+      "ok": true,
+      "detail": {
+        "score": 131,
+        "maxScore": 150,
+        "objectiveScore": 76,
+        "subjectiveScore": 55,
+        "pendingPoints": 0,
+        "scoringMode": "self-assessment",
+        "settledAfterDeadline": false,
+        "submittedAt": "2026-12-13T13:32:48.917Z",
+        "questionCount": 47,
+        "scoreSum": 131.0,
+        "maxSum": 150.0,
+        "capOk": true,
+        "conserved": true,
+        "scoreMismatch": null
+      }
+    },
+    {
+      "name": "db-attempts-47-unique",
+      "ok": true,
+      "detail": {
+        "count": 47,
+        "uniqueQuestions": 47,
+        "uniqueIdempotencyKeys": 47,
+        "scoreSum": 131.0,
+        "maxScoreSum": 150.0,
+        "gradingMethods": {
+          "deterministic-v1": 40,
+          "self-assessment-v1": 7
+        },
+        "gradingStatuses": {
+          "graded": 40,
+          "self-assessed": 7
+        }
+      }
+    },
+    {
+      "name": "db-attempt-grading-methods",
+      "ok": true,
+      "detail": {
+        "gradingMethods": {
+          "deterministic-v1": 40,
+          "self-assessment-v1": 7
+        },
+        "gradingStatuses": {
+          "graded": 40,
+          "self-assessed": 7
+        }
+      }
+    },
+    {
+      "name": "post-submit-answers-visible",
+      "ok": true,
+      "detail": {
+        "answers": 47
+      }
+    },
+    {
+      "name": "post-submit-rubric-visible",
+      "ok": true,
+      "detail": {
+        "shortRubrics": 7,
+        "singleRubricsNone": true
+      }
+    },
+    {
+      "name": "post-submit-result-exposed",
+      "ok": true,
+      "detail": {
+        "resultMatchesSubmit": true
+      }
+    },
+    {
+      "name": "report-http",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "resultMatchesSubmit": true
+      }
+    },
+    {
+      "name": "list-shows-submitted-score",
+      "ok": true,
+      "detail": {
+        "id": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "mode": "ai_original",
+        "status": "submitted",
+        "total_score": 150.0,
+        "duration_minutes": 180,
+        "created_at": "2026-12-13T13:05:16.761Z",
+        "updated_at": "2026-12-13T13:32:48.917Z",
+        "submitted_at": "2026-12-13T13:32:48.917Z",
+        "score": 131
+      }
+    },
+    {
+      "name": "repeat-submit-idempotent",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "score": 131
+      }
+    },
+    {
+      "name": "repeat-submit-no-double-count",
+      "ok": true,
+      "detail": {
+        "attemptsBefore": 47,
+        "attemptsAfter": 47,
+        "scoreSumBefore": 131.0,
+        "scoreSumAfter": 131.0,
+        "revisionBefore": 6,
+        "revisionAfter": 6
+      }
+    },
+    {
+      "name": "restart-after-submit-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "EXAM_ALREADY_STARTED"
+      }
+    },
+    {
+      "name": "save-after-submit-rejected",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "error": "EXAM_NOT_STARTED"
+      }
+    },
+    {
+      "name": "cross-account-report-forbidden-after-submit",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "error": "PAPER_FORBIDDEN"
+      }
+    },
+    {
+      "name": "pending-paper-created",
+      "ok": true,
+      "detail": {
+        "paperId": "paper-0fc79f67fc2351169c7059b96da5a42543ea832d",
+        "questionCount": 47
+      }
+    },
+    {
+      "name": "pending-paper-started",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "pending-paper-objective-saved",
+      "ok": true,
+      "detail": {
+        "answered": 40
+      }
+    },
+    {
+      "name": "pending-submit-http",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "pending-scoring-mode",
+      "ok": true,
+      "detail": {
+        "scoringMode": "pending",
+        "pendingPoints": 70,
+        "expectedPending": 70.0
+      }
+    },
+    {
+      "name": "pending-conservation",
+      "ok": true,
+      "detail": {
+        "score": 80,
+        "objectiveScore": 80,
+        "pendingQuestions": 7
+      }
+    },
+    {
+      "name": "pending-subject-stats",
+      "ok": true,
+      "detail": {
+        "pending": 7,
+        "pendingPoints": 70.0
+      }
+    },
+    {
+      "name": "pending-repeat-submit-idempotent",
+      "ok": true,
+      "detail": {
+        "score": 80
+      }
+    },
+    {
+      "name": "pending-report-matches",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "db-after-contract-unchanged",
+      "ok": true,
+      "detail": {
+        "passed": true,
+        "failures": [],
+        "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+        "status": "submitted",
+        "questionCount": 47,
+        "totalPoints": 150.0,
+        "ownerPrivate": true,
+        "auditsApproved": 47,
+        "approvedVersions": 47,
+        "auditVersions": [
+          "qa-v2.0"
+        ],
+        "publicPoolUntouched": true,
+        "generationRequestStatus": "succeeded",
+        "accountOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+      }
+    },
+    {
+      "name": "public-pool-untouched-by-exam",
+      "ok": true,
+      "detail": {
+        "before": {
+          "questionsTotal": 1978,
+          "publicFixedQuestions": 1931,
+          "questionPublications": 1931,
+          "papers": 22,
+          "attempts": 331
+        },
+        "after": {
+          "questionsTotal": 1978,
+          "publicFixedQuestions": 1931,
+          "questionPublications": 1931,
+          "papers": 23,
+          "attempts": 425
+        }
+      }
+    },
+    {
+      "name": "ai-questions-stay-owner-private",
+      "ok": true,
+      "detail": {
+        "rows": 47,
+        "personal": 47,
+        "ownerMatched": 47,
+        "sceneExam408": 47,
+        "approvedVersions": 47,
+        "auditsApproved": 47,
+        "auditVersions": [
+          "qa-v2.0"
+        ],
+        "auditFailureReasons": 0,
+        "reviewsApprovedV2": 47,
+        "publications": 0
+      }
+    }
+  ],
+  "failures": [],
+  "notes": [
+    {
+      "at": "2026-12-13T21:32:48+0800",
+      "text": "browser phase disabled by --no-browser"
+    }
+  ],
+  "passed": true,
+  "error": null,
+  "recheckUpdatedAt": "2026-12-13T21:35:44+0800"
+}

@@ -1,0 +1,3 @@
+[2026-12-13T21:32:47+0800] exam paper: paper-ai-realtime-596acba697c93a213a43352351126b314931 (paper-01.json)
+[2026-12-13T21:32:47+0800] uvicorn ready at http://127.0.0.1:54600 (catalog_enabled=True, start_jobs=False)
+[2026-12-13T21:32:48+0800] logged in as r5-pregenerated owner=account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8

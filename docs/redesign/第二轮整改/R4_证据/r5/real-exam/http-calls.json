@@ -1,0 +1,517 @@
+{
+  "generatedAt": "2026-12-13T21:32:49+0800",
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/account/status",
+      "status": 200,
+      "elapsedMs": 46.0,
+      "note": "登录前账号状态",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/login",
+      "status": 200,
+      "elapsedMs": 71.5,
+      "note": "登录 r5-pregenerated",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/platform/bootstrap",
+      "status": 200,
+      "elapsedMs": 397.5,
+      "note": "平台引导令牌（登录后）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/status",
+      "status": 200,
+      "elapsedMs": 12.2,
+      "note": "登录后账号状态",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/status",
+      "status": 200,
+      "elapsedMs": 38.2,
+      "note": "catalog 状态",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 200,
+      "elapsedMs": 17.0,
+      "note": "开考前试卷详情",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/start",
+      "status": 200,
+      "elapsedMs": 18.1,
+      "note": "开考",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/start",
+      "status": 200,
+      "elapsedMs": 16.3,
+      "note": "刷新续考（再次 start）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 200,
+      "elapsedMs": 16.5,
+      "note": "刷新后试卷详情",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 200,
+      "elapsedMs": 18.4,
+      "note": "保存部分答案",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 200,
+      "elapsedMs": 19.0,
+      "note": "刷新验证草稿",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 200,
+      "elapsedMs": 17.6,
+      "note": "覆盖已存草稿（upsert）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 400,
+      "elapsedMs": 11.5,
+      "note": "非法单选下标",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "INVALID_EXAM_ANSWER"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 400,
+      "elapsedMs": 10.5,
+      "note": "本卷外题目",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "QUESTION_NOT_IN_EXAM"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 400,
+      "elapsedMs": 11.2,
+      "note": "非法小问答案类型",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "INVALID_EXAM_ANSWER"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 400,
+      "elapsedMs": 11.9,
+      "note": "self-score-above-points-rejected",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "INVALID_SELF_SCORE"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 400,
+      "elapsedMs": 13.2,
+      "note": "self-score-negative-rejected",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "INVALID_SELF_SCORE"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 400,
+      "elapsedMs": 11.2,
+      "note": "self-score-on-objective-rejected",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "INVALID_SELF_SCORE"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/attempts",
+      "status": 403,
+      "elapsedMs": 11.3,
+      "note": "考试期间另一作答路径",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "EXAM_ANSWER_FORBIDDEN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 200,
+      "elapsedMs": 20.1,
+      "note": "全量非空作答（40 单选 + 41-47 小问）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 200,
+      "elapsedMs": 17.0,
+      "note": "全量草稿后刷新",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 200,
+      "elapsedMs": 24.9,
+      "note": "交卷（小问自评分）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 200,
+      "elapsedMs": 23.6,
+      "note": "交卷后试卷详情（答案可见性）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/report",
+      "status": 200,
+      "elapsedMs": 21.2,
+      "note": "考试报告",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams",
+      "status": 200,
+      "elapsedMs": 11.7,
+      "note": "本账号试卷列表",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 200,
+      "elapsedMs": 21.3,
+      "note": "重复交卷（幂等，第二次自评改为 0）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/start",
+      "status": 400,
+      "elapsedMs": 11.6,
+      "note": "交卷后再次开考",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "EXAM_ALREADY_STARTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 400,
+      "elapsedMs": 11.6,
+      "note": "交卷后保存答案",
+      "expectedStatus": [
+        400
+      ],
+      "ok": true,
+      "error": "EXAM_NOT_STARTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams",
+      "status": 200,
+      "elapsedMs": 30.3,
+      "note": "创建标准卷（pending 评分状态校验）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-0fc79f67fc2351169c7059b96da5a42543ea832d/start",
+      "status": 200,
+      "elapsedMs": 18.1,
+      "note": "pending 标准卷开考",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-0fc79f67fc2351169c7059b96da5a42543ea832d/answers",
+      "status": 200,
+      "elapsedMs": 18.5,
+      "note": "pending 标准卷客观题作答",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-0fc79f67fc2351169c7059b96da5a42543ea832d/submit",
+      "status": 200,
+      "elapsedMs": 23.5,
+      "note": "交卷但不提交自评（pending）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-0fc79f67fc2351169c7059b96da5a42543ea832d/submit",
+      "status": 200,
+      "elapsedMs": 22.7,
+      "note": "pending 卷重复交卷（幂等）",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-0fc79f67fc2351169c7059b96da5a42543ea832d/report",
+      "status": 200,
+      "elapsedMs": 21.8,
+      "note": "pending 卷报告",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "account": "other",
+      "method": "POST",
+      "path": "/api/account/register",
+      "status": 200,
+      "elapsedMs": 95.6,
+      "note": "注册跨账号验证账号",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "account": "other",
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931",
+      "status": 403,
+      "elapsedMs": 2.0,
+      "note": "跨账号拒绝-detail",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    },
+    {
+      "account": "other",
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/start",
+      "status": 403,
+      "elapsedMs": 1.4,
+      "note": "跨账号拒绝-start",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    },
+    {
+      "account": "other",
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/answers",
+      "status": 403,
+      "elapsedMs": 1.5,
+      "note": "跨账号拒绝-answers",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    },
+    {
+      "account": "other",
+      "method": "POST",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/submit",
+      "status": 403,
+      "elapsedMs": 1.6,
+      "note": "跨账号拒绝-submit",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    },
+    {
+      "account": "other",
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/report",
+      "status": 403,
+      "elapsedMs": 1.3,
+      "note": "跨账号拒绝-report",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    },
+    {
+      "account": "other",
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams",
+      "status": 200,
+      "elapsedMs": 1.6,
+      "note": "跨账号试卷列表",
+      "expectedStatus": [
+        200
+      ],
+      "ok": true,
+      "error": null
+    },
+    {
+      "account": "other",
+      "method": "GET",
+      "path": "/api/learning/space/catalog/exams/paper-ai-realtime-596acba697c93a213a43352351126b314931/report",
+      "status": 403,
+      "elapsedMs": 1.7,
+      "note": "跨账号读取报告（交卷后）",
+      "expectedStatus": [
+        403
+      ],
+      "ok": true,
+      "error": "PAPER_FORBIDDEN"
+    }
+  ]
+}
