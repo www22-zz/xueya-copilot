@@ -1,0 +1,352 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:21:39+0800",
+  "total": 4,
+  "approved": 1,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "os-c05-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "29e6b4dbb11154bc5305d838ffff5d1fa98cac227e78c32ab7611fb763d9c496",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p2",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  7,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  3,
+                  1
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                1,
+                3,
+                4,
+                0,
+                2
+              ],
+              "work": [
+                10,
+                5,
+                7
+              ],
+              "finish": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                0,
+                0,
+                2
+              ],
+              "trialSafe": false,
+              "trialSequence": []
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p2",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    7,
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    2
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    3,
+                    1
+                  ]
+                ],
+                "safe": true,
+                "sequence": [
+                  1,
+                  3,
+                  4,
+                  0,
+                  2
+                ],
+                "work": [
+                  10,
+                  5,
+                  7
+                ],
+                "finish": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "unsafe",
+                "trialAvailable": [
+                  0,
+                  0,
+                  2
+                ],
+                "trialSafe": false,
+                "trialSequence": []
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c05-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "b8221d5584f79a65e73c30fd6e69f4e3e02d6f1e5bb9e56eb1da953b186fa4e1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c05-n04-q4",
+          "derivation": "死锁检测算法（资源分配图化简法）的基本思想是：反复寻找当前仍可获得足够资源、因而能够运行完成并释放其占用资源的进程，消去该进程的全部请求边和分配边；若所有进程最终都能被消去，则系统当前不存在死锁。若经过反复化简后，仍有进程无法消去，说明这些进程彼此等待，无法获得所需资源而完成，即系统中存在死锁（这些未消去的进程构成死锁进程集合）。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 反复寻找可完成进程并消去其请求边和分配边。\\n2. 若所有进程均可消去，则无死锁。\\n3. 若仍有进程无法消去，则这些进程相互等待，构成死锁。",
+              "answer": "死锁"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c05-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "953f58961b400873efb89a85f490b9244755aeecc49a8f02ac0980d95afa5612",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c05-n01-q4",
+          "derivation": "死锁的四个必要条件是互斥、占有并等待、不可剥夺、循环等待。给资源统一编号并规定进程按编号递增顺序申请资源，可避免形成资源申请环路，因此破坏的是循环等待条件。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 回顾死锁四个必要条件：互斥、占有并等待、不可剥夺、循环等待。\\n2. 统一编号并按递增顺序申请资源，使进程的资源申请关系形成偏序，不可能出现循环等待。\\n3. 因此该策略破坏的是循环等待条件。",
+              "answer": "循环等待"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c05-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "78cf50f47e9202d4f3762d89c0b119035e91f6cf889b1a93b6d582013a0d4112",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c05-n02-q4",
+          "derivation": "进程运行前一次性申请全部资源，运行期间不再申请新资源，意味着进程不会在持有部分资源的同时等待其他资源，从而破坏“占有并等待”条件。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 占有并等待条件指进程持有某些资源，同时等待获取其他资源。\\n2. 一次性申请全部资源后，进程要么获得全部资源开始运行，要么不获得任何资源而等待，不会出现持有部分资源又等待其他资源的情况。\\n3. 因此该策略破坏的是占有并等待条件。",
+              "answer": "占有并等待"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6279 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": null,
+  "model": null,
+  "generatedAt": "2026-12-13T16:42:20+0800",
+  "total": 113,
+  "approved": 113,
+  "rejected": 0,
+  "sourceBatches": [
+    {
+      "file": "audit-v2-os-r4-c01.json",
+      "generatedAt": "2026-12-13T16:19:33+0800",
+      "total": 7,
+      "approved": 2
+    },
+    {
+      "file": "audit-v2-os-r4-c02.json",
+      "generatedAt": "2026-12-13T16:20:12+0800",
+      "total": 9,
+      "approved": 2
+    },
+    {
+      "file": "audit-v2-os-r4-c03.json",
+      "generatedAt": "2026-12-13T16:20:44+0800",
+      "total": 10,
+      "approved": 3
+    },
+    {
+      "file": "audit-v2-os-r4-c04.json",
+      "generatedAt": "2026-12-13T16:21:29+0800",
+      "total": 11,
+      "approved": 2
+    },
+    {
+      "file": "audit-v2-os-r4-c05.json",
+      "generatedAt": "2026-12-13T16:21:39+0800",
+      "total": 4,
+      "approved": 1
+    },
+    {
+      "file": "audit-v2-os-r4-c06.json",
+      "generatedAt": "2026-12-13T16:22:10+0800",
+      "total": 9,
+      "approved": 3
+    },
+    {
+      "file": "audit-v2-os-r4-c07.json",
+      "generatedAt": "2026-12-13T16:23:15+0800",
+      "total": 15,
+      "approved": 10
+    },
+    {
+      "file": "audit-v2-os-r4-c08.json",
+      "generatedAt": "2026-12-13T16:24:23+0800",
+      "total": 18,
+      "approved": 9
+    },
+    {
+      "file": "audit-v2-os-r4-c09.json",
+      "generatedAt": "2026-12-13T16:25:36+0800",
+      "total": 18,
+      "approved": 15
+    },
+    {
+      "file": "audit-v2-os-r4-c10.json",
+      "generatedAt": "2026-12-13T16:26:28+0800",
+      "total": 12,
+      "approved": 10
+    },
+    {
+      "file": "audit-v2-os-r4-rerun-01.json",
+      "generatedAt": "2026-12-13T16:33:43+0800",
+      "total": 56,
+      "approved": 48
+    },
+    {
+      "file": "audit-v2-os-r4-rerun-02.json",
+      "generatedAt": "2026-12-13T16:39:15+0800",
+      "total": 8,
+      "approved": 4
+    },
+    {
+      "file": "audit-v2-os-r4-rerun-03.json",
+      "generatedAt": "2026-12-13T16:40:54+0800",
+      "total": 4,
+      "approved": 3
+    },
+    {
+      "file": "audit-v2-os-r4-rerun-04.json",
+      "generatedAt": "2026-12-13T16:41:52+0800",
+      "total": 1,
+      "approved": 1
+    }
+  ],
+  "byTypeVerdict": {
+    "fill:approved": 53,
+    "short:approved": 25,
+    "single:approved": 29,
+    "multiple:approved": 6
+  },
+  "questions": [
+    {
+      "id": "os-c01-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "4710961285831a5c637bccde746b2c6a0e2fc440be71ca316f7cb2c73b692e79",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n01-q4",
+          "derivation": "操作系统四大资源管理功能通常表述为：处理机管理、存储器管理、文件管理和设备管理。设备管理负责管理I/O设备及其控制器、驱动程序，完成设备分配、缓冲管理、设备独立性等。因此空缺处应填“设备”。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 回顾操作系统资源管理功能的标准分类：处理机管理、存储器管理、文件管理、设备管理。\\n2. 题干已列出前三项，第四项为设备管理。",
+              "answer": "设备"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "03be64f2104278fcb764bd0b53e76b19fd8e2a422081d17776c187404938d0f9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "derivation": "程序状态字（Program Status Word）用于保存处理器状态，包括当前运行模式（内核态/用户态）、条件码、中断允许位等。其标准英文缩写为 PSW。",
+          "optionChecks": [],
+          "finalAnswer": "PSW",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n02-q5",
+      "questionVersion": 1,
+      "contentHash": "cb0e04a689941ef5ed237b1b0fa9ee2d24d6d24a0a3bc8242e6a70a776a77965",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n02-q5",
+          "derivation": "（1）用户态进入内核态必须经由硬件定义的受控入口，典型三类是：①系统调用（syscall）：用户程序主动请求内核服务，例如 Linux x86-64 的 write() 通过 syscall 指令进入内核；②异常/陷阱（exception/trap）：程序执行中发生异常或执行陷阱指令，例如除零异常、缺页异常，或 int3 断点；③中断（interrupt）：外部设备或时钟异步打断用户程序，例如时钟中断、键盘中断。三者都由硬件保存现场并跳转到内核预设的入口地址，随后由内核处理并按约定返回用户态。\n（2）关中断、修改页表基址等属于特权指令，只能在内核态执行。用户程序若直接执行，CPU 检测到当前特权级低于指令要求的特权级，会触发保护异常（如 x86 的 #GP），不执行该指令，转入内核异常处理程序；操作系统通常终止该进程或进行相应处理，从而保护系统完整性。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "列出三类受控入口并各举一例：系统调用（如 Linux write()）、异常/陷阱（如除零异常或 int3）、中断（如时钟中断）。",
+              "answer": "系统调用（如 write()）、异常/陷阱（如除零异常或 int3）、中断（如时钟中断）。"
+            },
+            "p2": {
+              "steps": "特权指令只能在内核态执行；用户态执行时 CPU 检测特权级不足，触发保护异常（如 #GP），不执行指令，转入内核异常处理，通常终止进程。",
+              "answer": "用户态执行特权指令会触发保护异常（如 #GP），指令不执行，转入内核异常处理，通常终止该进程。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n02-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "fbd5c6412c68b02a707f2a1dbfa099e5f8f0754cbb441df890d3986059c63fdc",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n03-q4",
+          "derivation": "系统调用执行时，用户态程序通过约定的寄存器（如 x86 的 eax）传递系统调用号。内核需要根据该编号找到对应的系统调用处理函数（内核服务例程），因此内核中维护一张系统调用号到处理函数地址的映射表，通常称为系统调用表（system call table，如 Linux 的 sys_call_table）。内核通过查询该表完成分派。",
+          "optionChecks": [],
+          "finalAnswer": "系统调用表",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "690017fbfd7a4a7f18c12f2d61a8bad3e89a088d45ba844ff4a265d4adb2d781",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n05-q4",
+          "derivation": "多道批处理系统中，内存同时驻留多道作业，当一道作业因 I/O 等待而不能继续占用 CPU 时，调度另一道作业运行，使 CPU 与 I/O 设备尽量并行工作。这种让多道作业交替占用 CPU 与设备的程序组织技术称为多道程序设计（multiprogramming）技术。题干句式为“多道____技术”，故空缺处填“程序设计”。",
+          "optionChecks": [],
+          "finalAnswer": "程序设计",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n03-q5",
+      "questionVersion": 1,
+      "contentHash": "5b001a60977acef96b3446150bed2265389bbe136105ae87e1d9395ec7dbc2bf",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n03-q5",
+          "derivation": "（1）按事件来源分类：中断来自 CPU 外部异步事件；系统调用是用户程序主动请求内核服务；异常是 CPU 执行指令时因内部原因同步发生、需内核处理的事件。P 执行访存指令时发现页不在内存，是该指令执行过程中同步触发的缺页，因此属于异常，具体是缺页异常（page fault），属于故障（fault）类异常，处理后重新执行触发异常的指令。（2）完整流程：① CPU 执行访存指令，MMU 查页表发现有效位为 0（页不在内存），产生缺页异常；② CPU 保存必要现场（如异常返回地址、状态寄存器等），从用户态切换到内核态，跳转到缺页异常处理程序；③ 内核根据异常地址、进程页表等判断是否为合法访问（地址是否在进程地址空间、权限是否匹配），非法则终止进程；④ 合法时确定所需页面在外存（交换区/文件）中的位置；⑤ 若无空闲物理页框，按置换算法选择牺牲页，若牺牲页被修改则先写回外存；⑥ 分配物理页框，必要时将所需页面从外存读入；⑦ 更新页表项（有效位置 1，填入物理页框号及访问/修改位等），必要时刷新 TLB；⑧ 恢复现场，返回用户态，重新执行同一条访存指令，此时命中页表完成访存。（3）相同点：二者都由用户态进入内核态，都需保存现场、切换到内核栈、执行内核代码，完成后返回用户态继续执行。不同点：read() 是用户程序主动通过陷入/系统调用指令（如 syscall/int）进入内核，属于系统调用，入口是系统调用处理程序，参数经约定寄存器/栈传递；缺页是执行访存指令时由 CPU/MMU 同步触发的异常，属于异常，入口是缺页异常处理程序，异常地址等由硬件提供，且处理后重新执行触发异常的指令，而系统调用通常从系统调用返回后继续执行后续指令。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "区分中断、异常、系统调用的来源与触发方式；缺页由当前访存指令同步触发，故为异常；异常按 Intel 分类为故障（fault），处理后重执行该指令。",
+              "answer": "属于异常，具体为缺页异常（page fault），属于故障（fault）类异常。"
+            },
+            "p2": {
+              "steps": "按硬件触发→内核入口→合法性检查→定位外存页面→分配/置换物理页框→读入页面→更新页表/TLB→恢复现场→重执行指令的顺序展开。",
+              "answer": "MMU 查页表发现页无效并触发缺页异常；CPU 保存现场并进入内核；内核检查访问合法性；定位外存页面；必要时置换并写回牺牲页；分配页框并读入页面；更新页表项并刷新 TLB；恢复现场返回用户态，重新执行同一条访存指令。"
+            },
+            "p3": {
+              "steps": "比较进入内核的触发方式、入口、参数来源、返回后执行位置。",
+              "answer": "相同点：都从用户态陷入内核态，保存现场、执行内核代码后返回用户态。不同点：read() 是用户主动执行陷入/系统调用指令进入系统调用处理程序，返回后执行后续指令；缺页是访存指令执行中由硬件同步触发的异常，进入缺页异常处理程序，处理后重新执行触发异常的同一条指令。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n03-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c01-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "9a5e34b1993c631533240eacb0052279f7da8cd845df5bb825806ceb8a39655d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c01-n04-q4",
+          "derivation": "题目描述的结构特征是：内核只保留进程调度、基本内存管理、进程间通信等最基本机制；文件系统、设备驱动等作为用户态服务进程运行。这正是微内核（microkernel）结构的定义。微内核将尽可能多的功能移出内核，以用户态服务进程形式实现，通过 IPC 通信，从而提高可靠性、可扩展性和可移植性。",
+          "optionChecks": [],
+          "finalAnswer": "微内核",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c01-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n01-q5",
+      "questionVersion": 1,
+      "contentHash": "3263f18d774664555cb61be38126ac52ef75b27d263694ef5a2c0aee3bbc6049",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n01-q5",
+          "derivation": "进程实体由程序段、数据段和进程控制块（Process Control Block）组成。进程控制块是进程存在的唯一标志，其英文缩写为 PCB。题目要求只填英文缩写，因此答案为 PCB。",
+          "optionChecks": [],
+          "finalAnswer": "PCB",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n01-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n02-q5",
+      "questionVersion": 1,
+      "contentHash": "b667719f4290593ddaed12ccf0e4f2ed18bd263e57f42b75e90007f753c53a60",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n02-q5",
+          "derivation": "五态模型中，运行态进程因自身请求某事件（如 I/O）而无法继续执行时，会由运行态直接转换为阻塞态。请求读取磁盘文件并等待其完成属于进程主动等待 I/O 完成，因此运行态直接转为阻塞态。时间片用完转为就绪态；等待事件发生由阻塞态转为就绪态；更高优先级进程出现通常使运行进程转为就绪态。",
+          "optionChecks": [
+            "A: 时间片用完后，进程仍具备运行条件，只是让出 CPU，应由运行态转为就绪态，错误。",
+            "B: 进程请求读取磁盘文件并等待其完成，属于等待 I/O 事件，运行态直接转为阻塞态，正确。",
+            "C: 等待的事件已经发生，是阻塞态转为就绪态的事件，不是运行态转为阻塞态，错误。",
+            "D: 就绪队列出现更高优先级进程时，当前运行进程通常被抢占并转为就绪态，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n02-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n02-q6",
+      "questionVersion": 1,
+      "contentHash": "dd4265fe9327dcf4fdd632667c671e2c7c3b939fa3a5a4dee661d3044d2504a2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n02-q6",
+          "derivation": "进程三态模型中，就绪态表示进程已具备运行条件、只等待 CPU；运行态表示进程正在 CPU 上执行；阻塞态表示进程因等待某事件（如 I/O 完成）而暂时不能运行。题目明确进程正在等待 I/O 操作完成、暂时无法运行，符合阻塞态定义。",
+          "optionChecks": [
+            "就绪态: 不成立，就绪进程不等待 I/O，只等待 CPU",
+            "运行态: 不成立，进程暂时无法运行，未占用 CPU",
+            "阻塞态: 成立，等待 I/O 完成属于等待事件"
+          ],
+          "finalAnswer": "阻塞",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n02-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "9bbe6b6e717771d8275079f24e14e195cb6687e8a85fa5aa65395e964777c08d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n03-q4",
+          "derivation": "fork() 成功时创建一个子进程。在父进程中 fork() 返回子进程的 PID（正整数）；在子进程中 fork() 返回 0；失败时返回 -1。题目问子进程中的返回值，因此为 0。",
+          "optionChecks": [],
+          "finalAnswer": "0",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "e339dcdb9e7d4d1d7fa696fb707b836f418756a93fe926dedd267b5737b97f17",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n04-q4",
+          "derivation": "用户级线程由用户空间线程库调度，内核只把整个进程视为一个执行单位。当某个用户级线程执行阻塞式系统调用时，该系统调用会阻塞其所在的整个进程，进程内其他用户级线程也无法继续执行（除非线程库采用特殊机制，但题干所述标准模型下如此）。因此空格应填“整个进程”。",
+          "optionChecks": [],
+          "finalAnswer": "整个进程",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "1ab565e3193a628a0736b6401c034492f91c8b12668cacd7617df51d63f3d0f1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n05-q4",
+          "derivation": "（1）匿名管道通过内核中的管道缓冲区传递数据：写进程把数据写入管道，内核缓冲，读进程再从管道读出，数据要经过用户空间与内核空间之间的复制（至少一次复制），是面向字节流的通信通道。共享内存则把同一物理内存区域映射到多个进程的地址空间，进程直接读写该内存，数据无需经过内核中转或复制，因此路径更短、速度更快。匿名管道之所以能用于有亲缘关系的进程，是因为管道创建时在父进程中生成一对文件描述符（读端、写端），父进程 fork 后子进程继承这两个文件描述符，从而父子（或兄弟）进程通过继承的描述符访问同一管道；匿名管道没有文件系统中的名字，无法由无亲缘关系的进程通过路径打开，所以通常只适用于有亲缘关系的进程。\n（2）共享内存只提供共享的存储区域，本身不提供互斥、原子性或顺序保证。多个进程可能同时读写同一内存单元，产生竞态条件（race condition），例如两个进程同时执行“读-修改-写”操作时结果不确定；此外还可能出现一个进程写到一半、另一个进程读到不一致数据，或读写顺序与预期不符。因此必须配合信号量、互斥锁、条件变量等同步机制，保证临界区互斥、操作原子性以及进程间的可见性与顺序。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 匿名管道：数据写入内核管道缓冲区，再由读进程读出，涉及用户空间与内核空间之间的数据复制，是字节流通道。\n2. 共享内存：同一物理内存映射到多个进程地址空间，进程直接读写，无内核中转和复制，路径更短。\n3. 匿名管道在创建时生成读/写文件描述符，fork 后子进程继承这些描述符，因此父子/兄弟等有亲缘关系的进程可访问同一管道；匿名管道无文件系统路径名，无亲缘关系进程无法打开。",
+              "answer": "管道经内核缓冲区复制数据，共享内存直接读写共享物理内存；匿名管道的文件描述符经 fork 继承，故适用于有亲缘关系的进程。"
+            },
+            "p2": {
+              "steps": "1. 共享内存仅提供存储，不提供互斥、原子性和顺序保证。\n2. 多进程并发读写会产生竞态条件，读-修改-写可能交错，导致结果不确定或读到不一致数据。\n3. 因此需用信号量、互斥锁等同步机制保证临界区互斥、操作原子性和可见性/顺序。",
+              "answer": "共享内存不提供互斥与原子性，多进程并发访问会产生竞态，必须配合信号量、互斥锁等同步机制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "fd3cf4859c892f488996821190273bd55aab8b0b713791200b4c52d140e6496b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n06-q1",
+          "derivation": "设初始进程为 P0。第一次 fork() 后，P0 与子进程 P1 共 2 个进程。由于两次调用之间没有 wait，P0 和 P1 都继续执行第二次 fork()：P0 产生 P2，P1 产生 P3。因此最终共有 4 个进程。也可用公式：连续执行 n 次 fork() 且无 wait，进程总数为 2^n；n=2 时为 4。",
+          "optionChecks": [
+            "A: 2 个——错误，只计第一次 fork 产生的进程，遗漏第二次 fork 的结果。",
+            "B: 3 个——错误，第二次 fork 由两个现存进程分别执行，各产生一个子进程，总数应为 4。",
+            "C: 4 个——正确，2^2=4。",
+            "D: 8 个——错误，8=2^3，对应三次 fork，而题中只有两次。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "229d1bb07df230a57208593e41a69cd4b0b968a76a04728a7619588e96c2b477",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "derivation": "（1）fork 后父子进程共享同一打开文件描述符，文件偏移量属于打开文件描述，因此两个 write 各写 1 字节，文件长度为 2 字节。（2）fork 后父子进程调度顺序不确定，且未使用 O_APPEND，write 的偏移量竞争导致字符顺序不确定。（3）第一次 fork 产生 2 个进程；每个进程再 fork 一次，共产生 4 个进程；每个进程写 1 字节，最多写入 4 字节。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "fork 创建子进程，子进程继承父进程的文件描述符 fd，二者共享同一打开文件描述及文件偏移量。父进程写入 1 字节，子进程写入 1 字节，共写入 2 字节。",
+              "answer": "2 字节；因为父子进程各执行一次 write，每次写 1 字节。"
+            },
+            "p2": {
+              "steps": "fork 后父子进程的执行调度顺序不确定；未使用 O_APPEND，write 按当前文件偏移量写入，偏移量竞争导致写入顺序不确定。",
+              "answer": "不确定；父子进程调度顺序不确定，且未使用 O_APPEND，写入顺序取决于调度和偏移量竞争。"
+            },
+            "p3": {
+              "steps": "第一次 fork 后有 2 个进程；每个进程再 fork 一次，共产生 4 个进程；每个进程写 1 字节，最多写入 4 字节。",
+              "answer": "4 字节"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c02-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "30c6a0e12a4e074f07240950c0077bfffa2ecfb594c13b993ed78137165f890e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c02-n06-q3",
+          "derivation": "子进程终止后，若父进程尚未调用 wait() 回收其退出状态，该子进程的 PCB 仍留在系统中，这种已终止但未被回收的进程称为僵尸进程。孤儿进程是指父进程先于子进程终止、被 init/PID 1 收养的进程，与题意不符。",
+          "optionChecks": [
+            "A: 不适用（本题为填空题，无选项）"
+          ],
+          "finalAnswer": "僵尸",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c02-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n01-q5",
+      "questionVersion": 1,
+      "contentHash": "b5b1e1944b7d6cd342f3d8c7af94f604af2aa5c15590b15b3681fbb1dca01af5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n01-q5",
+          "derivation": "带权周转时间定义为周转时间与服务时间之比，即 W = T / S。周转时间 T 包含等待时间和服务时间，因此分母应为服务时间，而不是等待时间。",
+          "optionChecks": [
+            "服务时间: 正确，符合带权周转时间定义 W=T/S。",
+            "等待时间: 错误，等待时间不是带权周转时间的分母。"
+          ],
+          "finalAnswer": "服务时间",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n01-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "42f9c023aa87121130c176e98e89c79a93317db3e6d966ee15e5bc55d1ab795a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n02-q4",
+          "derivation": "三个作业同时到达，按 FCFS 顺序执行。P1 完成时间为 5 ms，周转时间 T1=5 ms；P2 完成时间为 5+2=7 ms，周转时间 T2=7 ms；P3 完成时间为 7+8=15 ms，周转时间 T3=15 ms。平均周转时间=(5+7+15)/3=27/3=9 ms。",
+          "optionChecks": [],
+          "finalAnswer": "9",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "7a1868eebbe9d62f0272895504880938ec9a936a65a2b8b5411d3bb336542fca",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n03-q4",
+          "derivation": "时间片轮转调度中，时间片过小会使进程在时间片耗尽时频繁被剥夺 CPU。每次调度切换都需要保存当前进程的 CPU 寄存器、程序计数器等现场，并恢复下一个进程的现场，这属于进程上下文切换。因此增加的是上下文切换次数，而不是页面切换次数。",
+          "optionChecks": [
+            "上下文: 正确，符合时间片过小导致频繁保存/恢复现场的后果",
+            "页面: 错误，页面切换与内存页面置换相关，不是时间片轮转调度的直接后果"
+          ],
+          "finalAnswer": "上下文",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "45123bc018d728550defab70176929a32273280880178017c452a2ae5490ac78",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n04-q4",
+          "derivation": "速率单调调度（RMS）是一种静态优先级调度算法，其规则是任务周期越短，执行频率越高，因此赋予越高的优先级，以保证高频率任务能够及时完成。",
+          "optionChecks": [
+            "高: 正确，周期越短优先级越高",
+            "低: 错误，与 RMS 的优先级分配规则相反"
+          ],
+          "finalAnswer": "高",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "07661309fa653500a0fd3b7fd93436688e788cb70a5b77d448a4e66a085ef2b6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n05-q1",
+          "derivation": "处理器亲和性指调度器尽量让线程保持在之前运行的 CPU 上。线程在某 CPU 上运行后，其代码、数据及页表项会进入该 CPU 的私有缓存和 TLB；迁移到其他 CPU 会使这些缓存/TLB 内容失效或需要重新加载，增加访存开销。因此亲和性的主要目的是提高缓存与 TLB 命中率，而不是追求负载完全均衡、创建顺序或限制 CPU 数量。",
+          "optionChecks": [
+            "A: 错误。负载均衡是调度器的另一目标，亲和性反而可能使负载不完全相同。",
+            "B: 正确。保持在原 CPU 可利用已有缓存和 TLB 内容，提高命中率。",
+            "C: 错误。调度不保证按创建顺序执行，且与亲和性无关。",
+            "D: 错误。亲和性不等于限制进程只能使用一个 CPU，多处理器系统中进程可使用多个 CPU。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "c29a159170a1b4e7d996708f80532f53486e8c185550e900162e26c4cad3ce44",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n05-q2",
+          "type": "fill",
+          "prompt": "多个处理器共享同一个就绪队列时，调度器从同一队列取出任务分配，其优点是负载能够自动____（填“均衡”或“集中”）。",
+          "derivation": "多个处理器共享同一个就绪队列时，各处理器从同一队列取任务执行。当某个处理器空闲时，可以从队列中取出待运行任务，从而把工作分配给空闲处理器，避免任务在各处理器之间分配不均。因此这种机制的优点是负载能够自动均衡，而不是集中。",
+          "optionChecks": [],
+          "finalAnswer": "均衡",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "3531a71753ad4f1b6f1e70d15fab48d792f88ee84469c39cfc4130aa58ec4edd",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n05-q3",
+          "type": "multiple",
+          "prompt": "关于多处理器调度与并行加速，下列说法正确的有（ ）。",
+          "derivation": "逐项分析：A 错误，多核处理器只有在程序能够并行执行时才能加速，单线程程序通常不能自动利用多核；B 正确，Amdahl 定律表明串行部分会限制加速比上限；C 正确，不考虑超线程时，同一时刻物理上执行的线程数不超过物理核数；D 正确，线程迁移可能导致缓存失效，增加开销。",
+          "optionChecks": [
+            "A: 错误，多核不会自动加速单线程程序",
+            "B: 正确，Amdahl 定律说明串行部分限制加速比上限",
+            "C: 正确，不考虑超线程时同时执行线程数不超过核数",
+            "D: 正确，线程迁移可能因缓存失效增加开销"
+          ],
+          "finalAnswer": [
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "f2fa83ee4dbc766c5ceac6513d720b3612d5cc06fcf052a30e23d7ccecc34ef6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n06-q1",
+          "derivation": "（1）FCFS：P1(0-7)完成7，P2(7-11)完成11，P3(11-12)完成12。周转时间：P1=7，P2=9，P3=8，平均=(7+9+8)/3=8ms。\n（2）非抢占SJF：t=0只有P1，运行至7；t=7时P2、P3都已到达，选短的P3(1)，完成8；再P2(4)，完成12。周转：P1=7，P2=10，P3=4，平均=(7+10+4)/3=7ms。\n（3）SRTN：t=0-2 P1运行(剩5)；t=2 P2到达(剩4)<5，抢占P2；t=4 P3到达(剩1)<P2剩2，抢占P3，t=5完成；t=5 P2剩2<P1剩5，运行P2至7完成；t=7 P1剩5运行至12完成。完成时间：P1=12，P2=7，P3=5。周转：P1=12，P2=5，P3=1，平均=(12+5+1)/3=6ms。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "FCFS顺序P1→P2→P3。P1完成7，P2完成11，P3完成12。周转时间7、9、8，平均=24/3=8ms。",
+              "answer": "8 ms"
+            },
+            "p2": {
+              "steps": "非抢占SJF：t=0只有P1，运行至7；t=7时P2、P3均到达，选服务时间短的P3(1ms)完成于8；再P2(4ms)完成于12。周转时间P1=7，P2=10，P3=4，平均=21/3=7ms。",
+              "answer": "7 ms"
+            },
+            "p3": {
+              "steps": "SRTN：0-2 P1(剩5)；2-4 P2(剩2)；4-5 P3(剩1)完成；5-7 P2(剩2)完成；7-12 P1(剩5)完成。完成时间P1=12，P2=7，P3=5。周转时间12、5、1，平均=18/3=6ms。",
+              "answer": "6 ms"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "54de48b63cbd2e1b7a692dc801227f55a560cfe8a90669f5968b443ffe30cc47",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n06-q2",
+          "derivation": "三个进程到达时间均为0，服务时间分别为5、2、8 ms。非抢占式SJF按服务时间升序执行：P2(2 ms)、P1(5 ms)、P3(8 ms)。P2等待0 ms，P1等待2 ms，P3等待2+5=7 ms。平均等待时间=(0+2+7)/3=3 ms。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "82162214a03496d692013dd56cbdea4344f5d91efb34f180d91dc24833665c94",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n06-q3",
+          "derivation": "逐项分析：A 错误，抢占式调度可能使某些进程周转时间变大，例如长作业被反复抢占；B 正确，抢占式调度可让短作业或高优先级作业更快获得 CPU，缩短响应时间，但频繁切换增加上下文切换开销；C 错误，非抢占式调度也可能出现饥饿，例如短作业优先下长作业可能长期等待；D 错误，抢占式调度必须保存和恢复进程现场。",
+          "optionChecks": [
+            "A: 错误，抢占式调度不保证每个进程周转时间都不大于非抢占式调度，可能因抢占导致某些进程周转时间增大。",
+            "B: 正确，抢占式调度可缩短短作业或高优先级作业的响应时间，但会增加上下文切换开销。",
+            "C: 错误，非抢占式调度也可能出现饥饿，例如短作业优先下长作业可能长期等待。",
+            "D: 错误，抢占式调度需要保存和恢复进程现场。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "1b79dc227ecc734e22a6fbbf776428536b6a47f8640b126c4429241394c5abcf",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n01-q4",
+          "derivation": "临界区管理的四条准则通常表述为：空闲让进、忙则等待、有限等待、让权等待。其中“让权等待”要求进程在不能进入临界区时释放CPU，避免忙等。题目明确要求填“让权”或“忙等”，应填“让权”。",
+          "optionChecks": [],
+          "finalAnswer": "让权",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "29c32aa202753e6ec869d6a0c80cb9a393a4d7cb20d880c4d6e28e999df571f6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n02-q4",
+          "derivation": "Peterson 算法用于两个进程 i、j 互斥。进程 i 的进入区先声明自己想进入临界区：flag[i]=true；随后把 turn 赋值为另一进程 j，即 turn=j。这样若双方同时设置 flag[i]=flag[j]=true，则 turn 的最终值决定谁先让步：turn=j 表示进程 i 主动把优先权交给 j，进程 i 在 while(flag[j] && turn==j) 上等待；对称地，进程 j 执行 flag[j]=true; turn=i。因此空格应填 j。",
+          "optionChecks": [],
+          "finalAnswer": "j",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "f6fb293fafd718f72480437edf080baaa9fbf4ffa11a83c0bbdf0ba954b2b0e7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n03-q1",
+          "derivation": "TestAndSet（TSL）是一条处理器指令，其语义是原子地读取内存单元的旧值并将其置为 true。要实现互斥，关键在于“读旧值”和“写 true”之间不能被其他处理器或中断观察到中间状态，否则两个进程可能同时读到 false 而都进入临界区。这一原子性不能由用户程序中的锁保证（锁本身正是要用 TSL 实现，存在循环依赖）；也不能由操作系统调度器保证（调度器只决定进程何时运行，不能保证一条指令内部读写不被打断或在多核上不交错）；编译器插入的内存屏障只约束编译器/CPU 对内存访问的重排序与可见性，不能把两条普通读写合并成原子操作。TSL 的原子性由处理器硬件在指令执行期间保证（通常通过锁总线或缓存一致性协议实现），因此选 C。",
+          "optionChecks": [
+            "A: 错误。用户程序中的互斥锁正是依赖 TSL 等原子指令实现的，不能反过来保证 TSL 的原子性，否则形成循环依赖。",
+            "B: 错误。调度器只负责进程调度与切换，无法保证一条指令内部的读写操作不可分割，多核环境下更无法阻止其他处理器并发访问。",
+            "C: 正确。TSL 是处理器提供的原子指令，硬件保证其“读旧值并置 true”在指令执行期间不可分割。",
+            "D: 错误。内存屏障只限制内存访问的顺序和可见性，不能将普通读写操作变为原子操作。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "2132b1b5dcc1b1b72b7d8af831201d4877bc38ef11dd8699b436bedb0f9d48f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "derivation": "单处理器系统中，进程切换通常由时钟中断或其他中断触发。若进程在进入临界区前执行“关中断”，则在临界区执行期间中断被屏蔽，不会发生中断响应，因而不会因中断引发的调度而切换到其他进程；临界区结束后再执行“开中断”恢复中断。执行“开中断”不能阻止中断，反而允许中断发生，无法保证不被中断切换。",
+          "optionChecks": [
+            "关中断：正确，屏蔽中断可避免中断触发的进程切换",
+            "开中断：错误，允许中断响应，不能保证不被中断切换"
+          ],
+          "finalAnswer": "关中断",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "777f38f0ec6d44103078de971b4f74f3908c3a3c93cb419b023c288afeb58145",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n03-q3",
+          "derivation": "（1）设共享布尔变量 lock=false。进入区用 while(TSL(lock)) {}，TSL 原子地读取旧值并置 true：若旧值为 false，进程取得锁并进入临界区；若旧值为 true，进程把 lock 再置 true（无变化）并继续循环。退出区执行 lock=false。互斥性：TSL 对 lock 的读取与置 true 不可分割，因此不可能有两个进程同时观察到旧值 false，至多一个进程能从进入区通过；在临界区期间 lock 恒为 true，其他进程只能等待。空闲让进：若 lock=false，表示当前无进程持有锁，此时任一执行 TSL 的进程必然读到 false 并立即进入临界区，不会被阻塞；退出区置 false 后，等待者下一次 TSL 可取得锁。（2）关中断只影响执行该操作的处理器，不能阻止其他处理器执行临界区代码；多处理器上各 CPU 并行运行，关中断不能阻止其他 CPU 对共享数据的访问，故不能保证互斥。此外关中断还会屏蔽时钟等中断，影响系统响应，且不适合用户态进程。（3）忙等待时等待进程反复执行 TSL/测试，持续占用 CPU，消耗处理器时间、增加总线/缓存争用与能耗，并可能降低系统吞吐与响应性。适用于临界区很短、锁持有时间很短、处理器有空闲或等待时间很短的场景，如多核系统中的短临界区自旋锁；不适合长临界区、单处理器或 CPU 紧张、需公平/有界等待的场合。",
+          "optionChecks": [
+            "A: 无选项，本题为综合/简答题"
+          ],
+          "finalAnswer": "（1）lock=false；进入区 while(TSL(lock)) {}；退出区 lock=false。TSL 原子读旧值并置 true，故至多一个进程读到 false，保证互斥；lock=false 时等待者必能读到 false 并进入，保证空闲让进。（2）关中断只影响本处理器，不能阻止其他处理器访问共享数据，故多处理器上不能保证互斥。（3）忙等待浪费 CPU、增加总线/缓存争用和能耗；适用于临界区很短、锁持有时间短的多核短临界区自旋锁场景。",
+          "parts": {
+            "p1": {
+              "steps": "定义 lock=false。进入区：while(TSL(lock)) {}；退出区：lock=false。TSL 原子地返回旧值并置 true。若旧值 false，则唯一取得锁；若 true 则继续等待。临界区期间 lock=true，其他进程不能通过，故互斥。若 lock=false，任何 TSL 必读到 false 并立即进入，故空闲让进。",
+              "answer": "lock=false；进入区 while(TSL(lock)) {}；退出区 lock=false；互斥由 TSL 原子性保证，空闲让进由 lock=false 时 TSL 必读到 false 保证。"
+            },
+            "p2": {
+              "steps": "关中断仅屏蔽当前 CPU 的中断，不能阻止其他 CPU 执行临界区；多处理器并行访问共享数据，故不能互斥。",
+              "answer": "关中断只对本处理器有效，不能阻止其他处理器进入临界区，因此多处理器上不能保证互斥。"
+            },
+            "p3": {
+              "steps": "忙等待反复执行 TSL/测试，占用 CPU、增加总线与缓存争用、能耗和响应延迟；适用于临界区很短、锁持有时间短的多核自旋锁，不适合长临界区或 CPU 紧张场景。",
+              "answer": "主要代价是浪费 CPU、增加总线/缓存争用和能耗；适用于临界区很短、锁持有时间短的多核短临界区自旋锁场景。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "1ef3ec03132a05c434b5ad6a67db7fab2b79a5a7f1c84f167b35e82b5ddc2a28",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n04-q4",
+          "derivation": "记录型信号量（如 Dijkstra 的 P/V 或 wait/signal）中，S.value 表示可用资源数；当 value<0 时，其绝对值表示因申请资源而阻塞的进程数。当前 S=-3，故阻塞进程数为 |-3|=3。",
+          "optionChecks": [
+            "A: 无选项，本题为填空题"
+          ],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "5a9d01b3deb585323a7ac280bd6d754f426ec9c0292beb665f48fbb9c65fecc5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n05-q4",
+          "derivation": "条件变量的 signal 操作与信号量的 V 操作不同。信号量的 V 操作会增加信号量的值，即使当前没有进程在等待，这个增加也会被保存下来，后续的 P 操作可以直接通过。而条件变量的 signal 操作只负责唤醒正在该条件变量上等待的进程；如果没有进程在等待，signal 操作不产生任何效果，即被忽略，不会像信号量那样保存一个“信号”。因此填“被忽略”。",
+          "optionChecks": [],
+          "finalAnswer": "被忽略",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "fd719b848f26ad12df626f4c16bc84d561e4832fc78cd9e912b642d5e2ed270f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n06-q4",
+          "derivation": "有界缓冲区大小为 n，表示缓冲区共有 n 个空槽位。信号量 empty 用于表示“空缓冲区数量”，即当前可用的空槽位数。初始时缓冲区为空，所有 n 个槽位都是空的，因此 empty 的初值应为 n。",
+          "optionChecks": [],
+          "finalAnswer": "n",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n07-q3",
+      "questionVersion": 1,
+      "contentHash": "f7ea47bfbab39546d8f14af712902b1cde40d70860b580f7aa9cfaa762f3bea1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n07-q3",
+          "derivation": "两个进程以相反顺序申请两个互斥信号量，可能各持有一个并等待对方释放，形成循环等待，这是死锁的典型条件之一，因此填“死锁”。",
+          "optionChecks": [],
+          "finalAnswer": "死锁",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n07-q1",
+      "questionVersion": 1,
+      "contentHash": "cff5a675163a56172d4d47db12fd528272d67417a05b502f43248a2463f03982",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n07-q1",
+          "derivation": "采用经典信号量定义：P(S) 先执行 S=S-1，若 S<0 则调用进程阻塞；V(S) 先执行 S=S+1，若 S≤0 则唤醒一个等待进程。初值 S=1。第一次 P(S)：S=1-1=0，因 0≥0，P1 继续执行。第二次 P(S)：S=0-1=-1，因 -1<0，P1 被阻塞。因此阻塞时 S=-1。",
+          "optionChecks": [
+            "A: 1，错误；第一次 P 后已变为 0，第二次 P 后不可能仍为 1。",
+            "B: 0，错误；这是第一次 P 后的值，不是第二次 P 阻塞时的值。",
+            "C: -1，正确；第二次 P 执行 S=0-1=-1 后因 S<0 阻塞。",
+            "D: -2，错误；P1 只执行了两次 P，S 仅减少 2，从 1 变为 -1。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n07-q2",
+      "questionVersion": 1,
+      "contentHash": "fbca68b2224063479af101656cf5ad6dbeabdde48b6be2c06c77810cb88ed9da",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n07-q2",
+          "derivation": "采用记录型信号量语义：P(S)先执行S=S-1，若S<0则阻塞；V(S)先执行S=S+1，若S<=0则唤醒一个等待者。初始S1=1、S2=0。\n（1）A先执行完毕：P(S1)使S1=0；V(S2)使S2=1。此时A结束，S1=0、S2=1。若随后B执行，P(S2)使S2=0，V(S1)使S1=1，但题目问的是A先执行完毕时的值，故为S1=0、S2=1。\n（2）B先执行：P(S2)先将S2从0减为-1，因S2<0，B阻塞在S2等待队列。A执行P(S1)使S1=0，再执行V(S2)：S2由-1变为0，因S2<=0，唤醒B。B被唤醒后继续执行V(S1)：S1由0变为1。B最终能完成。\n（3）不会死锁。若A先执行，A完成后B可继续；若B先执行，B阻塞后A仍可执行并唤醒B。不存在双方互相等待的情形，因为A不等待S2，且A的V(S2)总能唤醒等待S2的B。",
+          "optionChecks": [
+            "（1）A先执行完毕后S1=0、S2=1",
+            "（2）B在P(S2)时S2变为-1并阻塞，由A的V(S2)唤醒，B最终能完成",
+            "（3）不会发生死锁，因为A不等待S2，且A的V(S2)总能唤醒B"
+          ],
+          "finalAnswer": "（1）S1=0，S2=1；（2）B阻塞，由A的V(S2)唤醒，B最终能完成；（3）不会死锁，因为A不等待S2，且A的V(S2)总能唤醒B。",
+          "parts": {
+            "p1": {
+              "steps": "A执行P(S1)：S1=1-1=0；A执行V(S2)：S2=0+1=1。A执行完毕时S1=0、S2=1。",
+              "answer": "S1=0，S2=1"
+            },
+            "p2": {
+              "steps": "B执行P(S2)：S2=0-1=-1，因S2<0，B阻塞。A执行P(S1)：S1=0；A执行V(S2)：S2=-1+1=0，因S2<=0，唤醒B。B被唤醒后执行V(S1)：S1=0+1=1。B最终能完成。",
+              "answer": "B阻塞，由A的V(S2)唤醒，B最终能完成"
+            },
+            "p3": {
+              "steps": "若A先执行，A完成后B可继续；若B先执行，B阻塞后A仍可执行并唤醒B。A不等待S2，故不存在循环等待，不会死锁。",
+              "answer": "不会死锁"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c05-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "29e6b4dbb11154bc5305d838ffff5d1fa98cac227e78c32ab7611fb763d9c496",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p2",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  7,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  3,
+                  1
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                1,
+                3,
+                4,
+                0,
+                2
+              ],
+              "work": [
+                10,
+                5,
+                7
+              ],
+              "finish": [
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                0,
+                0,
+                2
+              ],
+              "trialSafe": false,
+              "trialSequence": []
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p2",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    7,
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    2
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    3,
+                    1
+                  ]
+                ],
+                "safe": true,
+                "sequence": [
+                  1,
+                  3,
+                  4,
+                  0,
+                  2
+                ],
+                "work": [
+                  10,
+                  5,
+                  7
+                ],
+                "finish": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "unsafe",
+                "trialAvailable": [
+                  0,
+                  0,
+                  2
+                ],
+                "trialSafe": false,
+                "trialSequence": []
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c05-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "2487963ff3e6a5e8a4f8b2c05d3b4e5e19ff2aa4d4aa4e644fa1f6d50487aa6c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c05-n04-q4",
+          "derivation": "死锁检测算法的基本思想是：反复寻找当前可满足全部资源请求、因而能够运行完成并释放所持资源的进程，将其从资源分配图中消去；若所有进程都能被消去，则图中不存在死锁。若反复消去后仍有进程无法消去，说明这些进程相互等待、无法获得完成所需资源，即系统中存在死锁。",
+          "optionChecks": [],
+          "finalAnswer": "死锁",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c05-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "dae879ed74e1d060b997e4ed9fe6b9f3b1b418739c5c3f1995522f266bb63224",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c05-n01-q4",
+          "derivation": "死锁的四个必要条件是互斥、占有并等待、不可剥夺、循环等待。给资源统一编号并规定进程按编号递增顺序申请资源，可避免形成资源申请环路，因此破坏的是循环等待条件。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 回顾死锁四个必要条件：互斥、占有并等待、不可剥夺、循环等待。\\n2. 统一编号并按递增顺序申请资源，使进程的资源申请关系形成偏序，不可能出现循环等待。\\n3. 因此该策略破坏的是循环等待条件。",
+              "answer": "循环等待"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c05-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "3bb68e34a9959fe86111f3f821e002b16b3c92ced37ad01cb9e2ed5d1bab9d7e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c05-n02-q4",
+          "derivation": "进程运行前一次性申请全部资源，运行期间不再申请新资源，意味着进程不会在持有部分资源的同时等待其他资源，从而破坏“占有并等待”条件。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 占有并等待条件指进程持有某些资源，同时等待获取其他资源。\\n2. 一次性申请全部资源后，进程要么获得全部资源开始运行，要么不获得任何资源而等待，不会出现持有部分资源又等待其他资源的情况。\\n3. 因此该策略破坏的是占有并等待条件。",
+              "answer": "占有并等待"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c05-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "37b123868d19d5189d70fdaec810378c49fc6397513bec3121f5062f9be2ab74",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n03-q4",
+          "derivation": "单级页表中，逻辑地址空间被划分为若干大小相等的页，每个页对应一个页表项，用于记录该页的物理页框号等信息。因此页表项总数等于逻辑地址空间中页的数量，而不是页框（物理内存划分）或段（分段管理）的数量。",
+          "optionChecks": [],
+          "finalAnswer": "页",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "652380111aa86ff4eae76fefb83d24abd2e8b6a5dd964e9ef58d9da8dbbf8b80",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n04-q3",
+          "derivation": "地址转换时，先查 TLB。若 TLB 命中，直接得到页框号，无需再访问内存中的页表；随后根据形成的物理地址访问数据本身，需要 1 次内存访问。因此通常共访问内存 1 次。",
+          "optionChecks": [
+            "A: 0 次——错误，数据本身仍需从内存读取（除非另有缓存命中等额外条件，题目未给出）。",
+            "B: 1 次——正确，TLB 命中省去页表访问，仅访问目标数据 1 次。",
+            "C: 2 次——错误，这是 TLB 未命中时访问页表再访问数据的次数。",
+            "D: 3 次——错误，单级页表加 TLB 命中不需要 3 次内存访问。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "c56d99bbd344f9a7958061bca2332a893c9e0b184592e358b1141cfd7d188861",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n01-q4",
+          "derivation": "动态重定位时，指令中的逻辑地址保持不变，CPU每次访存时由专门的硬件部件将逻辑地址转换为物理地址。该部件称为内存管理单元（Memory Management Unit），英文缩写为MMU。",
+          "optionChecks": [],
+          "finalAnswer": "MMU",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "de9b2cf92e381d7163c80d349ceef193f3cf70797ca898d937650fd3cdb5732f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n02-q4",
+          "derivation": "动态分区分配中，内存被划分为若干大小不等的空闲区。经过多次分配与回收后，空闲区可能变得分散且尺寸较小，无法满足较大的分配请求，这种现象称为外部碎片（external fragmentation）。内部碎片是指已分配分区内部未被利用的空间，与题意不符。",
+          "optionChecks": [],
+          "finalAnswer": "外部",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "d8c919cf031cfba0fa40572ee9d3228b8dd408de775127fa635d5deb91c298d3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                1,
+                2
+              ],
+              "offsets": [
+                2603,
+                2655
+              ],
+              "offsetHex": [
+                "0xA2B",
+                "0xA5F"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                10
+              ],
+              "offsets": [
+                607
+              ],
+              "offsetHex": [
+                "0x25F"
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  1,
+                  2
+                ],
+                "offsets": [
+                  2603,
+                  2655
+                ],
+                "offsetHex": [
+                  "0xA2B",
+                  "0xA5F"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  10
+                ],
+                "offsets": [
+                  607
+                ],
+                "offsetHex": [
+                  "0x25F"
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "760d3efe330f5544eb7eeb4487bdf793a25403ed57a6c3224eb127c959bdee29",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n06-q2",
+          "derivation": "页面大小为 4 KB = 4096 字节 = 2^12 字节，因此页内偏移取逻辑地址的低 12 位。逻辑地址 0x2A5F 的二进制为 0010 1010 0101 1111，低 12 位为 1010 0101 1111，即 0xA5F。也可直接取 0x2A5F mod 0x1000 = 0xA5F。",
+          "optionChecks": [],
+          "finalAnswer": "0xA5F",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "f201957365f09cf2a3427facc39ed840118e8a43f08fc2a1e8eb876a288622aa",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n04-q4",
+          "derivation": "单级页表的地址转换过程：先访问内存中的页表，取出页框号，再访问目标数据所在的物理内存。因此，TLB 缺失时，完成一次逻辑地址到物理地址的转换需要访问内存中的页表 1 次（若目标数据访问也计入，则总共 2 次内存访问）。TLB 命中时，页表项已在 TLB 中，无需访问内存中的页表，因此与 TLB 缺失相比，减少的内存访问次数为 1 次。题目明确限定“单级页表”，故减少次数为 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "fb009d47b58b785ba8b3ff4bdbb6b2927612729e843c9d6448ab1b927f3a8bf4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n05-q4",
+          "derivation": "段页式存储管理中，逻辑地址先按段划分，再在段内按页划分。逻辑地址结构为：段号 + 段内页号 + 页内偏移。因此，段号与页内偏移之间的部分是“段内页号”，而不是“段内偏移”（段内偏移是段内页号与页内偏移的组合，不是独立字段）。",
+          "optionChecks": [],
+          "finalAnswer": "段内页号",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "b24788ba38694e467c5b965433fd2d23bae4bf9bde2056c7fc1ea4d8ba4ee166",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n06-q3",
+          "derivation": "32 位系统按字节编址，虚拟地址空间为 2^32 B。页面大小 4 KB = 2^12 B，因此页内偏移占 12 位，页号占 32-12=20 位。单级页表需要为每个可能的页号设置一个页表项，故页表项数为 2^20 个。每个页表项占 4 B，页表大小为 2^20 × 4 B = 2^22 B = 4 MB。也可按页表项数 2^20、每项 4 B 计算：1048576×4=4194304 B=4 MB。",
+          "optionChecks": [
+            "A: 4 KB 仅相当于一个页面大小，远小于 2^20 个页表项所需空间，错误。",
+            "B: 1 MB 对应 2^20 B，漏乘了每个页表项 4 B，错误。",
+            "C: 2^20 个页表项 × 4 B = 4 MB，正确。",
+            "D: 16 MB 对应 2^24 B，多算了 4 倍，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "a6ac77b3924d488fa9e85bf1d258f749285517327e4e7207cfdae04e79aa4c9e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n01-q1",
+          "derivation": "虚拟内存将程序的逻辑地址空间与物理内存解耦，允许程序地址空间大于物理内存，并通过请求调页/置换机制按需装入页面。其有效性依赖于程序执行时对指令和数据的访问并非均匀随机，而是集中在较小的工作集上，即局部性原理（时间局部性和空间局部性）。因此，缺页率可以保持在可接受水平，少量物理内存即可支撑较大的程序。逐项判断：A 仅说明磁盘容量较大，是实现虚拟存储的必要资源条件之一，但不是有效工作的根本依据；B 正确，局部性原理保证按需调页时访问集中、缺页不频繁；C CPU 速度与虚拟内存有效性无直接因果关系；D 页表不一定全部装入内存，现代系统可采用多级页表、倒排页表等，且该说法不是根本依据。",
+          "optionChecks": [
+            "A: 错误，磁盘容量大只是提供后备存储的条件，不能保证虚拟内存有效工作",
+            "B: 正确，局部性原理使程序访问集中于较小工作集，缺页率可控",
+            "C: 错误，CPU 速度不是虚拟内存有效工作的根本依据",
+            "D: 错误，页表不一定全部装入内存，且不是根本依据"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "3b960d4a128317a09070af7f9c1ebea1b62d4523b4826000f815296887d48289",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n01-q2",
+          "derivation": "程序在一段时间内只访问地址空间的一小部分，这一性质称为程序的局部性原理。局部性原理通常包括时间局部性和空间局部性，是虚拟内存按需调页能够保持较好性能的理论依据。",
+          "optionChecks": [],
+          "finalAnswer": "局部性",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "2454535c79491487e6c2d2ea67cc2978049ca7e6a235e01750d9bac34914eafa",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n01-q3",
+          "derivation": "（1）局部性原理分为时间局部性和空间局部性。时间局部性指刚被访问过的数据/指令很可能在不久后再次被访问；空间局部性指与刚被访问地址相邻的地址很可能随后被访问。例子：时间局部性——程序中的循环变量 i 在每次循环中反复读写；空间局部性——按顺序遍历数组 a[0],a[1],a[2],...，相邻元素地址连续。（2）虚拟内存机制：进程拥有远大于物理内存的虚拟地址空间，但并非所有页都同时装入物理内存；页表记录虚拟页到物理页框的映射及存在位，未装入的页驻留在磁盘（交换区/文件）中。访问未装入页时触发缺页异常，OS按需调入所需页（必要时置换出某页），从而让程序感觉拥有大容量内存。容量限制：虚拟地址空间大小受地址位数（如32位进程通常4GB）限制；实际可用虚拟内存还受磁盘交换空间大小、物理内存大小、OS实现及地址空间布局等限制。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 时间局部性：刚访问过的指令/数据近期可能再次访问。例：循环体中反复访问变量 i 或循环代码。2. 空间局部性：与刚访问地址相邻的地址近期可能被访问。例：顺序遍历数组 a[0],a[1],a[2],...，元素地址连续。",
+              "answer": "时间局部性：循环中反复访问变量 i；空间局部性：顺序遍历数组 a[0],a[1],a[2],...（相邻地址连续访问）。"
+            },
+            "p2": {
+              "steps": "1. 进程虚拟地址空间远大于物理内存，页表建立虚拟页到物理页框映射，存在位标识是否在内存。2. 未装入页存放在磁盘交换区/文件中，访问时触发缺页异常，OS按需调入所需页并可能置换出旧页，实现按需分页。3. 容量限制：虚拟地址空间受地址位数限制（如32位约4GB）；实际可用虚拟内存还受磁盘交换空间、物理内存、OS实现限制。",
+              "answer": "通过按需分页（页表映射+磁盘交换区+缺页调入）让程序使用大于物理内存的地址空间；虚拟内存容量受虚拟地址位数（地址空间大小）限制，实际可用还受磁盘交换空间、物理内存及OS实现限制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "8788bdc5cf79aadfbd756cfa62bbed3c5e3be35786fb1d5d37cef33adcbc128e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n02-q1",
+          "derivation": "缺页异常是CPU在执行指令过程中因访问的页不在内存（存在位=0）而产生的同步异常，属于故障（fault）类异常。故障类异常的特点是：异常发生在指令执行过程中，处理完成后重新执行引起异常的指令（因为该指令尚未完成）。缺页处理程序将所需页调入内存、更新页表后，返回到引起缺页的指令重新执行，此时页已在内存，指令可正常完成。外部中断是异步的、与当前指令无关；陷阱是主动陷入（如系统调用），返回到下一条指令；中止类异常是严重错误，不可恢复，终止进程。",
+          "optionChecks": [
+            "A: 外部中断；执行下一条指令 —— 错误。缺页是同步异常，不是外部中断；且应重新执行引起缺页的指令，不是执行下一条。",
+            "B: 故障类异常；重新执行引起缺页的指令 —— 正确。缺页属于fault，处理后重新执行该指令。",
+            "C: 陷阱类异常；从系统调用返回 —— 错误。缺页不是主动陷入的trap，也不是系统调用。",
+            "D: 中止类异常；终止该进程 —— 错误。缺页是可恢复的，不是abort。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "73c017b4af6506251be9fede5724c1aee1abd397b28bb2f33256c0ec65eaf495",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n03-q1",
+          "derivation": "Belady 异常指：在固定页面访问序列下，增加物理页框数反而使缺页次数增加。它不是所有置换算法都会出现的性质，而与算法是否满足“栈性质（stack property）”有关。若算法满足栈性质，则 n 个页框下的驻留页面集合是 n+1 个页框下驻留页面集合的子集，因此缺页次数随页框数增加单调不增，不可能出现 Belady 异常。OPT 与 LRU 都满足栈性质，故不会出现 Belady 异常。FIFO 不满足栈性质，存在经典反例：访问序列 1,2,3,4,1,2,5,1,2,3,4,5。3 个页框时 FIFO 缺页 9 次，4 个页框时 FIFO 缺页 10 次，页框增加而缺页增加，故 FIFO 可能出现 Belady 异常。",
+          "optionChecks": [
+            "A: OPT 满足栈性质，缺页次数随页框数增加单调不增，不会出现 Belady 异常，错误。",
+            "B: LRU 满足栈性质，不会出现 Belady 异常，错误。",
+            "C: FIFO 不满足栈性质，存在页框数增加而缺页次数增加的反例，正确。",
+            "D: OPT 与 LRU 不会出现 Belady 异常，因此“都可能出现”错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "b344cebd8ca2ff9233c69ad292fdc1d0cba11e594281496159c79ab7826328c6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "ad8871ac6a896e522a2476790b0af716d274e2b819f3a56247b51c15bb08ed97",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n02-q2",
+          "derivation": "页面置换算法需要判断页面近期是否被访问过。页表项中的访问位（reference bit，又称引用位）由硬件在页面被访问时置 1，Clock 等置换算法据此判断页面近期是否被访问，并近似实现 LRU。修改位（dirty bit）表示页面内容是否被写过，用于决定换出时是否需要写回磁盘，不能直接反映近期访问情况。因此应填“访问”。",
+          "optionChecks": [
+            "A: 访问——正确，访问位记录页面近期是否被访问，供 Clock 等算法使用。",
+            "B: 修改——错误，修改位记录页面是否被修改，用于换出时判断是否写回。"
+          ],
+          "finalAnswer": "访问",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "f1a36745a2cf83214239817350d9a9d5e5363eddc67af79cc0db8659f846e4f8",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n02-q3",
+          "derivation": "缺页异常发生时，CPU 产生缺页中断，操作系统接管处理。处理流程需区分内存是否有空闲物理块；修改位用于判断被淘汰页是否需要写回外存。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. CPU 访问某页，查页表发现该页不在内存（存在位为 0），触发缺页异常，保存断点和现场。\n2. 操作系统检查该访问是否合法（地址越界、权限是否匹配）；若非法则终止进程，否则继续。\n3. 在外存（对换区/文件）中定位所需页面。\n4. 检查内存中是否有空闲物理块：\n   - 若有空闲块：直接把所需页面从外存读入该空闲块。\n   - 若无空闲块：按页面置换算法（如 FIFO、LRU、Clock 等）选择一个牺牲页；若牺牲页的修改位为 1，先将其写回外存（或文件），再把所需页面读入该物理块；若修改位为 0，可直接覆盖，无需写回。\n5. 更新页表：为新调入页建立页框号与存在位=1 等映射信息；若发生置换，将被换出页的存在位置 0，并保留其外存地址。\n6. 更新相关数据结构（如空闲块表、TLB，必要时刷新 TLB 项）。\n7. 恢复现场，重新执行引发缺页的那条指令。",
+              "answer": "缺页处理按时间顺序为：保存现场→合法性检查→定位外存页面→检查内存是否已满；未满则直接调入空闲块，已满则按置换算法选牺牲页，必要时写回脏页后调入所需页→更新页表及相关结构→恢复现场并重新执行指令。"
+            },
+            "p2": {
+              "steps": "修改位（脏位）记录该页自调入内存后是否被写过。缺页处理中若需淘汰某页：修改位为 1 表示页内容与外存副本不一致，必须先写回外存再覆盖；修改位为 0 表示内容未变，可直接覆盖，省去写盘。\n若取消修改位：系统无法判断被淘汰页是否被修改过，只能对所有被淘汰页都写回外存（增加不必要的磁盘 I/O，降低性能），或者不写回而直接覆盖（会导致已修改数据丢失，破坏数据一致性）。",
+              "answer": "修改位用于判断被淘汰页是否需要写回外存，避免不必要的写盘；取消修改位会导致要么所有换出页都必须写回（I/O 开销增大、性能下降），要么可能丢失已修改数据（数据不一致）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "3e9d88bde7a86444e4bfaed06419060b31460790e21c2230c53bf041e636f358",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "3f5d66ccb3e4998bf5417bf870fadc8b445856b94f9bd49981a2645257aa5a1d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n04-q1",
+          "derivation": "抖动（thrashing）指进程实际使用的页面数超过分配给它的物理页框数，导致频繁缺页。系统不断在内存与外存之间换页，磁盘 I/O 队列很长，CPU 大部分时间等待页面调入，因此缺页率极高而 CPU 利用率反而下降。逐项判断：A 与抖动时磁盘繁忙、CPU 利用率下降的特征相反；B 准确描述抖动的典型表现；C 混淆概念，抖动不是内存泄漏，也不意味着置换算法失效；D 抖动时进程多处于阻塞态等待页面 I/O，而非全部就绪排队。",
+          "optionChecks": [
+            "A: 错误，抖动时磁盘忙于换页，CPU 利用率下降",
+            "B: 正确，缺页率极高，系统大部分时间用于换页，CPU 利用率下降",
+            "C: 错误，抖动不是内存泄漏，也不等于置换算法失效",
+            "D: 错误，进程多因等待页面 I/O 而阻塞"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "531959c4beab4ba8178feb29e92212c0ecf95549b1666215c62b031f70c7bada",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  1
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  5,
+                  4
+                ],
+                [
+                  3,
+                  5,
+                  2
+                ]
+              ],
+              "finalState": [
+                3,
+                5,
+                2
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    3,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5,
+                    4
+                  ],
+                  [
+                    3,
+                    5,
+                    2
+                  ]
+                ],
+                "finalState": [
+                  3,
+                  5,
+                  2
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "d1f6cae615c1f309c52ceeb47db005123e5c82f4fde4e329197efd56d0436e9e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n05-q2",
+          "derivation": "已知：访存时间 T = 100 ns，缺页处理时间 F = 10 ms = 10 × 10^6 ns = 10,000,000 ns，缺页率 p = 0.001。\\n按公式：EAT = (1-p) × T + p × F\\n= (1-0.001) × 100 + 0.001 × 10,000,000\\n= 0.999 × 100 + 10,000\\n= 99.9 + 10,000\\n= 10,099.9 ns\\n保留 1 位小数：10099.9 ns。",
+          "optionChecks": [
+            "A: 本题为填空题，无选项。"
+          ],
+          "finalAnswer": "10099.9",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "cdf82573805121deba4359da810eb63dc80639ba6bbf745cbcd422161746f068",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n04-q2",
+          "derivation": "工作集模型定义：进程在最近 Δ 次访存（或时间窗口 Δ）中所访问的页面集合，称为该进程的工作集（working set），用于刻画进程的局部性并指导页面调入。驻留集（resident set）是进程当前实际驻留在内存中的页面集合，由操作系统分配，不是由最近访存历史定义的集合。因此应填“工作集”。",
+          "optionChecks": [
+            "A: 工作集——正确，符合工作集模型定义。",
+            "B: 驻留集——错误，驻留集是当前驻留内存的页面集合，不是最近 Δ 次访存的页面集合。"
+          ],
+          "finalAnswer": "工作集",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "40bd64ec808df2c38462d83d07be3a54cea91c518a724c6cc62cfe00b4a168d1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n04-q3",
+          "derivation": "（1）可变分配+全局置换：系统不为每个进程固定分配物理页框数，而是根据进程的需要动态调整各进程占用的页框数；当某进程发生缺页时，可以从空闲页框中取页，也可以从其他进程当前占用的页框中按全局置换策略选取一页换出，因此各进程的驻留集大小会随系统负载和内存竞争情况变化。负面影响：一个进程的缺页可能抢占其他进程的页框，使其他进程的驻留集缩小、缺页率上升，甚至引发连锁缺页和抖动，导致各进程运行速度下降、系统吞吐率降低。\\n（2）直接措施：挂起（suspend）一个或多个进程，将其整个或部分移出内存，释放页框给正在运行的进程使用。原因：抖动的本质是同时驻留内存的进程过多，导致每个进程分到的页框太少、缺页率过高，CPU 利用率反而下降；挂起进程后，内存中的进程数减少，每个进程可获得的页框数增加，驻留集扩大，缺页率下降，CPU 利用率回升，从而缓解抖动。",
+          "optionChecks": [
+            "A: 本题为简答题，无选项。"
+          ],
+          "finalAnswer": "（1）可变分配+全局置换：系统不为每个进程固定分配物理页框数，而是根据进程的需要动态调整各进程占用的页框数；当某进程发生缺页时，可以从空闲页框中取页，也可以从其他进程当前占用的页框中按全局置换策略选取一页换出，因此各进程的驻留集大小会随系统负载和内存竞争情况变化。负面影响：一个进程的缺页可能抢占其他进程的页框，使其他进程的驻留集缩小、缺页率上升，甚至引发连锁缺页和抖动，导致各进程运行速度下降、系统吞吐率降低。\\n（2）直接措施：挂起（suspend）一个或多个进程，将其整个或部分移出内存，释放页框给正在运行的进程使用。原因：抖动的本质是同时驻留内存的进程过多，导致每个进程分到的页框太少、缺页率过高，CPU 利用率反而下降；挂起进程后，内存中的进程数减少，每个进程可获得的页框数增加，驻留集扩大，缺页率下降，CPU 利用率回升，从而缓解抖动。",
+          "parts": {
+            "p1": {
+              "steps": "1. 明确\"可变分配\"含义：不为每个进程固定分配页框数，而是根据进程需要动态调整各进程占用的页框数。\\n2. 明确\"全局置换\"含义：进程缺页时，可从空闲页框取页，也可从其他进程占用的页框中按全局置换策略选一页换出。\\n3. 综合工作方式：各进程驻留集大小随系统负载和内存竞争动态变化。\\n4. 负面影响：一个进程缺页可能抢占其他进程页框，使其他进程驻留集缩小、缺页率上升，甚至引发连锁缺页和抖动，导致各进程速度下降、系统吞吐率降低。",
+              "answer": "可变分配+全局置换：系统不为每个进程固定分配物理页框数，而是根据进程的需要动态调整各进程占用的页框数；当某进程发生缺页时，可以从空闲页框中取页，也可以从其他进程当前占用的页框中按全局置换策略选取一页换出，因此各进程的驻留集大小会随系统负载和内存竞争情况变化。负面影响：一个进程的缺页可能抢占其他进程的页框，使其他进程的驻留集缩小、缺页率上升，甚至引发连锁缺页和抖动，导致各进程运行速度下降、系统吞吐率降低。"
+            },
+            "p2": {
+              "steps": "1. 识别抖动本质：同时驻留内存的进程过多，每个进程分到的页框太少，缺页率过高，CPU 利用率反而下降。\\n2. 直接措施：挂起（suspend）一个或多个进程，将其移出内存，释放页框。\\n3. 原理：挂起后内存中进程数减少，每个进程可获得的页框数增加，驻留集扩大，缺页率下降，CPU 利用率回升，从而缓解抖动。",
+              "answer": "直接措施：挂起（suspend）一个或多个进程，将其整个或部分移出内存，释放页框给正在运行的进程使用。原因：抖动的本质是同时驻留内存的进程过多，导致每个进程分到的页框太少、缺页率过高，CPU 利用率反而下降；挂起进程后，内存中的进程数减少，每个进程可获得的页框数增加，驻留集扩大，缺页率下降，CPU 利用率回升，从而缓解抖动。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "495f166c14dd14f2708add5d42f9863f70861b58e0fe5656d581ae805ad4562e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c07-n05-q3",
+          "derivation": "设普通访存时间为 M，缺页处理时间为 F，缺页率为 p，则 EAT=(1-p)M+pF=M+p(F-M)。通常 F>M，因此 EAT 随 p 增大而增大，随 p 减小而趋近 M。逐项：A 错，p 越小 EAT 越接近普通访存时间 M，而非 F；B 对，固定 p 时 ∂EAT/∂F=p>0（p>0），F 越大 EAT 越大；C 错，EAT 明显依赖 p；D 错，p=1 时 EAT=F，而非 M。",
+          "optionChecks": [
+            "A: 错误。p→0 时 EAT→M（普通访存时间），不是缺页处理时间。",
+            "B: 正确。EAT=(1-p)M+pF，固定 p>0 时 F 越大 EAT 越大。",
+            "C: 错误。EAT=M+p(F-M)，与 p 有关。",
+            "D: 错误。p=1 时 EAT=F（缺页处理时间），不是普通访存时间。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "812426382097ee65c9b97a8d7ba8841f5412a473f042f3195206e3747f0a7eed",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q1",
+          "derivation": "打开文件时，操作系统根据路径名逐级解析目录，找到文件并建立进程打开文件表项（含文件控制信息、当前读写位置等）。之后的 read/write 只需通过文件描述符索引该表项，即可直接定位文件对象并复用已建立的内核数据结构，避免重复路径解析和目录查找。文件描述符本身不决定磁盘物理布局，也不提供互斥打开或加密功能。",
+          "optionChecks": [
+            "A: 错误。磁盘连续存放由文件系统分配策略决定，与使用文件描述符无关。",
+            "B: 正确。文件描述符直接索引打开文件表项，避免每次读写重新解析路径和目录，并复用内核表项。",
+            "C: 错误。同一文件可被多个进程或同一进程多次打开，文件描述符不保证独占。",
+            "D: 错误。文件描述符不提供加密功能。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "f30d86d24fc138b6c527cdb519df88ba82836b00fabf53e57079e9f48e3de1fb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "derivation": "文件打开后，文件读写位置（偏移量）初始为 0。第一次 read 成功读取 10 个字节，且恰好读满 10 个字节，因此读取区间为文件偏移 0 到 9，读取完成后文件偏移量前移 10，变为 10。第二次 read 从当前偏移量 10 开始，即文件内第 10 个字节位置（按题目从 0 起计）。",
+          "optionChecks": [
+            "0：错误，这是第一次 read 的起始位置",
+            "10：正确，第一次读取 10 字节后偏移量为 10"
+          ],
+          "finalAnswer": "10",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "e7255f7e71c7e2982b43f76a11e7cd8ef029c0793d6e73721373c2222a6f1f10",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "derivation": "（1）open：查找路径、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：检查权限和偏移量、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。（2）a）关闭文件不删除数据；b）删除文件时链接计数减 1；c）链接计数为 0 但仍有进程打开时，数据块不立即释放，待最后一个引用关闭后释放。",
+          "optionChecks": [
+            "A: 不适用（本题为简答题）"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "open：解析路径、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：检查权限和偏移量、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。",
+              "answer": "open：路径解析、权限检查、分配 inode、建立打开文件描述、初始化偏移量；read：权限和偏移量检查、读取数据块、更新偏移量；close：释放打开文件描述、减少引用计数、必要时释放资源。"
+            },
+            "p2": {
+              "steps": "a）关闭文件只释放打开文件描述，不删除数据；b）删除文件时链接计数减 1；c）链接计数为 0 但仍有进程打开时，数据块不立即释放，待最后一个引用关闭后释放。",
+              "answer": "a）不删除；b）链接计数减 1；c）不立即释放，待最后一个引用关闭后释放。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "bb7eead1ed722cc4f1bce3f57da429b45ddfa8f44744619e9f5fb928f1b3ad27",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q1",
+          "derivation": "需求是按记录号快速随机访问、记录定长且数量很大。流式文件没有记录定位语义；顺序文件适合顺序处理，按记录号定位通常需顺序扫描或顺序存储，随机访问不快；日志文件按时间组织，不能按记录号快速定位。索引文件为记录建立索引项，记录号可映射到存储地址，支持快速随机访问，最适合该需求。",
+          "optionChecks": [
+            "A: 无结构的流式文件按字节组织，不能按记录号快速定位，不合适。",
+            "B: 顺序文件适合顺序访问，按记录号随机访问通常需要扫描或顺序定位，不够快。",
+            "C: 索引文件通过索引表将记录号映射到存储位置，可快速随机访问，最合适。",
+            "D: 按时间排序的日志文件适合时间顺序处理，不能按记录号快速随机访问。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "e25df4bd14ba67b07a0b06bbb86793b19c2b6f644467a83ad7ca2becb7007259",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "derivation": "索引表已读入内存并常驻，因此查找记录时不需要访问磁盘读取索引表。索引表给出记录所在磁盘块号，随后只需访问该数据块一次，从块内取出目标记录。最坏情况下（记录位于任意一个数据块）也只需访问 1 个数据块。1000 条记录、每块 10 条，共 100 个数据块，但索引表常驻内存，故数据块访问次数为 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "dd071aee2f71d6a8b66c84fb317df031c650a686e537ff3c5734bb4ca9535ef1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q3",
+          "derivation": "分别比较三种逻辑结构，并分析树形目录的路径解析过程及线性表实现的性能问题。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "顺序文件：记录按关键字顺序或写入顺序连续存放，结构简单、存储密度高，适合批量顺序处理、全文件扫描；但按关键字随机查找需顺序扫描，效率低。索引文件：为记录建立索引表，索引项含关键字和记录地址，可快速随机查找；但需额外存储索引，且索引本身可能需要多级组织，适合随机访问频繁的场景。索引顺序文件：记录按关键字顺序存放，同时建立稀疏索引（如每块一个索引项），兼顾顺序处理和随机查找；查找时先查索引定位块，再在块内顺序查找，适合既需顺序处理又需随机查找、记录量较大的场景。",
+              "answer": "顺序文件适合顺序批量处理但随机查找慢；索引文件支持快速随机查找但有索引开销；索引顺序文件兼顾顺序处理与随机查找，适合记录量大且两种访问都有的场景。"
+            },
+            "p2": {
+              "steps": "绝对路径 /home/user/a.txt 从根目录开始解析：先读根目录，查找 home 得到其目录项（含 home 目录的物理位置）；再读 home 目录，查找 user；再读 user 目录，查找 a.txt，得到文件的物理位置（如 inode 或首块地址）。因此大致需解析根目录、home、user 三个目录，再访问 a.txt 的文件控制信息/数据。若目录采用线性表实现，每个目录内的目录项按线性表顺序存放，查找某目录项需逐项比较，平均比较次数约为表长的一半，最坏为表长；当目录项很多时，每次路径解析都要在多个目录中做线性查找，导致多次磁盘 I/O 和较多比较，故路径解析可能较慢。",
+              "answer": "需解析根目录、home、user 三个目录（再访问 a.txt）；线性表实现下目录项需逐项顺序查找，目录项多时比较次数和磁盘 I/O 增多，故路径解析可能较慢。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "30053e275e4d8c7a39d3d1fa3fe88b425bef53adc1800bd2a97e9b854f029d5b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n03-q1",
+          "derivation": "硬链接的本质是多个目录项（文件名）指向同一个 inode。A 与 B 共享同一 inode 和文件数据。删除 A 只是删除 A 对应的目录项，并将该 inode 的链接计数减 1；只有当链接计数降为 0 且没有进程打开该文件时，文件数据和 inode 才会被释放。因此 A 错误，B 正确。硬链接不是保存路径字符串的符号链接，C 错误。硬链接只能在同一文件系统（同一 inode 命名空间）内创建，不能跨文件系统，D 错误。",
+          "optionChecks": [
+            "A: 错误。删除 A 仅删除目录项并使链接计数减 1，数据不会立即释放，因为 B 仍指向同一 inode。",
+            "B: 正确。B 与 A 指向同一 inode，删除 A 后 B 仍可访问同一文件数据，inode 链接计数减 1。",
+            "C: 错误。保存路径字符串的是符号链接（软链接），硬链接是直接指向同一 inode 的目录项。",
+            "D: 错误。硬链接不能跨文件系统创建，跨文件系统只能用符号链接等方式。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "2cc4bdb687fcdd74e69e342b0c3d18ba1a65aedbbad4120a931d2c9407e31544",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n03-q2",
+          "derivation": "硬链接是在文件系统中为同一个inode创建一个新的目录项，多个目录项指向同一个inode。inode中的链接计数（link count）记录指向该inode的目录项数量（以及目录的子目录引用等）。创建硬链接时新增一个指向该inode的目录项，因此链接计数增加1。",
+          "optionChecks": [],
+          "finalAnswer": "增加",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "62d9530ad9f475670db7790790222d7f7f95dcc27e111a46d8316762508f1d7c",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n03-q3",
+          "derivation": "逐项判断：A：软链接（符号链接）本身是一个独立的文件，其数据内容保存的是目标文件的路径字符串，正确。B：目标文件删除后，硬链接仍指向同一 inode，只要还有链接计数，文件内容仍可访问；软链接则成为悬空链接，访问失败，二者行为不同，错误。C：ACL 可为具体用户或用户组分别设置读、写、执行等权限，粒度细于传统的三类用户权限位，正确。D：Unix 权限位按文件属主、同组用户和其他用户三类分别设置 rwx 权限，正确。因此正确选项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，软链接是独立文件，内容为目标路径",
+            "B: 错误，硬链接在目标删除后仍有效，软链接失效",
+            "C: 正确，ACL 支持按用户/用户组的细粒度权限",
+            "D: 正确，Unix 权限位分属主、同组、其他三类"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "c3347068f4be84d2fcee425405d89306d524e768ce2db51a7a1b2d24ac28ef38",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n04-q1",
+          "derivation": "inode 保存文件的元数据和数据块索引信息。文件大小、文件权限、数据块的索引指针（直接/间接索引）都保存在 inode 中。文件名保存在目录项（目录文件）中，用于将文件名映射到 inode 号，不保存在 inode 本身。因此不保存在 inode 中的是文件名。",
+          "optionChecks": [
+            "A: 文件大小保存在 inode 中",
+            "B: 文件权限保存在 inode 中",
+            "C: 文件名保存在目录项中，不在 inode 中",
+            "D: 数据块索引指针保存在 inode 中"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "c970dfa35da8068ff08d6e9fd12c8955cf8d1ed6b70a1ee443ff53eca750e98e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n04-q2",
+          "derivation": "一级间接索引块本身大小为 4 KB，即 4×1024 B=4096 B。每个磁盘块号（索引指针）占 4 B，因此该索引块可容纳 4096÷4=1024 个块号。每个块号指向一个 4 KB 数据块，故最多指向 1024 个数据块。",
+          "optionChecks": [],
+          "finalAnswer": "1024",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "0ecfc362c0491e0da503d2fd9595b76ee52bb66c81bd727ccd281519cf0bcc0b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n04-q3",
+          "derivation": "（1）块大小 4 KB，块号 4 B，故每个索引块含 4096÷4=1024 个指针。直接索引：12×4 KB=48 KB。一级间接：1024×4 KB=4096 KB=4 MB。二级间接：1024×1024×4 KB=4194304 KB=4096 MB=4 GB。合计 48 KB+4 MB+4 GB=4 GB+4 MB+48 KB=4144 MB+48 KB=4144×1024 KB+48 KB=4243536 KB；换算为 MB 为 4144 MB+48/1024 MB=4144.046875 MB，约 4.047 GB（或 4 GB+4 MB+48 KB）。只统计数据块，不含索引块。（2）线性目录：顺序扫描目录项，按文件名逐项比较；实现简单、空间开销小，但查找时间复杂度 O(n)，目录项多时慢。哈希目录：以文件名哈希值定位桶/槽，再在桶内比较；平均查找 O(1)，适合大目录，但需处理冲突、哈希函数与扩容，空间和实现复杂度较高。",
+          "optionChecks": [],
+          "finalAnswer": "（1）4 GB+4 MB+48 KB（约 4.047 GB）；（2）线性目录顺序扫描、实现简单但 O(n)；哈希目录按哈希定位、平均 O(1) 但需处理冲突且实现较复杂。",
+          "parts": {
+            "p1": {
+              "steps": "块大小=4 KB=4096 B；块号=4 B；每索引块指针数=4096/4=1024。直接：12×4 KB=48 KB；一级间接：1024×4 KB=4 MB；二级间接：1024×1024×4 KB=4 GB。合计=4 GB+4 MB+48 KB=4144.046875 MB≈4.047 GB。",
+              "answer": "4 GB+4 MB+48 KB（约 4.047 GB）"
+            },
+            "p2": {
+              "steps": "线性表：顺序扫描目录项并比较文件名，O(n) 查找，实现简单、空间小，但大目录慢。哈希表：对文件名哈希定位桶，桶内比较，平均 O(1)，适合大目录，但需处理冲突、哈希函数和扩容，空间与实现复杂度较高。",
+              "answer": "线性目录顺序扫描、实现简单但 O(n)；哈希目录按哈希定位、平均 O(1) 但需处理冲突且实现较复杂。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "58db375920a325e77ad1c3fa9f38015a88a281f3ac67a402c58d8bd578048d73",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n05-q1",
+          "derivation": "隐式链接分配把文件各盘块分散存放，每个盘块末尾保存指向下一盘块的指针。访问文件时必须从首块开始沿指针逐块查找，因此只能顺序访问；若要访问第 i 块，平均需查找约 i/2 个块，随机访问效率很低。此外，每个盘块中的指针占用该块的一部分存储空间，降低了有效存储容量。逐项判断：A 错误，隐式链接支持顺序访问；B 正确，准确概括了访问方式、随机访问效率和指针空间开销；C 错误，链接分配虽不产生外部碎片，但通常不会产生大量内部碎片，且这不是其主要缺点；D 错误，连续分配才要求文件占用连续空间，链接分配不要求。",
+          "optionChecks": [
+            "A: 错误，隐式链接分配支持顺序访问，只是不便于高效随机访问。",
+            "B: 正确，只能顺序访问，随机访问需沿指针逐块查找，效率低，且每块指针占用存储空间。",
+            "C: 错误，链接分配一般不产生大量内部碎片，且该表述不是其主要缺点。",
+            "D: 错误，要求连续磁盘空间是连续分配的特点，不是链接分配的特点。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "08bc5a63cb21591a6018099e0550cbc91a8700a3b8fec0b13948691003fa3283",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n05-q2",
+          "derivation": "位示图每块占 1 位，共 2^20 位。换算为字节：2^20 位 ÷ 8 = 2^17 字节。换算为 KB（按 1 KB = 1024 字节 = 2^10 字节）：2^17 ÷ 2^10 = 2^7 = 128 KB。题目要求填整数，故为 128。",
+          "optionChecks": [],
+          "finalAnswer": "128",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "202b39a3767a33b10402a3000e44ab1dc3a2bcd9ff4c480511d7a858ceae5b8b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n06-q2",
+          "derivation": "文件系统挂载时，需要指定目录树中一个已存在的目录作为其接入点，用户通过该目录的路径访问挂载文件系统中的文件。这个目录在操作系统术语中称为“挂载点”（mount point）。“根目录”是文件系统自身的顶层目录，不是挂载到宿主目录树上的那个目录，因此不符合题意。",
+          "optionChecks": [],
+          "finalAnswer": "挂载点",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "186af152a7dfe3901004b08a6a24f1033f6d064eb1f69c47c59f672e6de9edb5",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n06-q3",
+          "derivation": "逐项判断：A：VFS（虚拟文件系统）是操作系统内核中的一层抽象接口，向上为应用提供统一的 open/read/write 等系统调用，向下适配 ext4、NTFS、FAT 等具体文件系统，因此应用程序无需关心底层文件系统类型，正确。B：挂载（mount）是把一个文件系统的根目录关联到现有目录树的挂载点；挂载后访问挂载点路径会进入被挂载文件系统，挂载点目录在原文件系统中的原有内容被遮蔽（隐藏），卸载后恢复，正确。C：同一机器可同时挂载不同类型文件系统（如 ext4、proc、tmpfs、FAT），VFS 正是为屏蔽差异而存在，故“必须类型相同”错误。D：具体文件系统作为 VFS 的实现模块，必须实现 VFS 规定的操作集合（如 inode 读取、文件读写、目录操作等），正确。",
+          "optionChecks": [
+            "A: 正确，VFS 提供统一抽象接口，屏蔽底层文件系统差异。",
+            "B: 正确，挂载后挂载点原有内容被遮蔽，卸载后恢复。",
+            "C: 错误，不同类型的文件系统可共存并同时挂载。",
+            "D: 正确，具体文件系统必须实现 VFS 定义的操作接口。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "9e816e799e085d2cd3a9e3118d2aeb77f8dfd8838df4bcc65c1755272d6b95de",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n05-q3",
+          "derivation": "（1）成组链接法将空闲盘块按固定大小分组，每组的块号登记在下一组的空闲块中；系统在内存中保存当前组的块号表及剩余块数，分配时取表中块号，表空时把该块中登记的下一组块号调入内存，回收时反向入组。它适合大容量磁盘，是因为只需在内存中维护少量当前组信息，避免为海量空闲块建立并常驻庞大的位示图或空闲块表，空间开销小且分配回收效率较高。（2）块号 n=100，字长 32，字号=floor(100/32)=3，位号=100 mod 32=4。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 将空闲盘块按固定数量分组，每组的块号登记在下一组的空闲块中；内存中保存当前组的块号表和剩余块数。2. 分配时从当前组表中取一个空闲块号；若当前组用完，则把该空闲块中记录的下一组块号调入内存继续分配。3. 回收空闲块时将其块号登记到当前组，组满后可作为下一组的索引块。4. 大容量磁盘空闲块数量巨大，若全部登记在内存会占用过多空间；成组链接法只在内存保留当前组的少量信息，其余信息随空闲块保存在磁盘上，因此空间开销小、管理效率高。",
+              "answer": "成组链接法把空闲块分组，每组块号登记在下一组的空闲块中，内存仅保存当前组信息；分配/回收时按组调入或登记。它适合大容量磁盘，因为无需在内存中保存海量空闲块的完整位图或表，空间开销小且效率高。"
+            },
+            "p2": {
+              "steps": "字长 W=32，块号 n=100。字号 i=floor(n/W)=floor(100/32)=3；位号 j=n mod W=100-3*32=4。故对应第 3 字第 4 位。",
+              "answer": "字号 3，位号 4"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "ee1fdcbecccb73fa10143806d4fbcccb9eb889bfba0cdfddc00095f6c3dd51c3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n06-q1",
+          "derivation": "VFS 是操作系统内核中位于应用系统调用与具体文件系统之间的抽象层，定义统一的文件、目录、inode、超级块等对象和操作接口，使不同文件系统可被统一访问。逐项判断：A 描述的是具体文件系统/存储介质的职责；B 正是 VFS 的核心作用；C 分区与格式化属于磁盘管理工具或文件系统初始化职责；D VFS 不替代设备驱动，I/O 最终仍由块设备驱动完成。",
+          "optionChecks": [
+            "A: 错误，实际存储文件数据是具体文件系统和存储设备的职责，不是 VFS 的主要作用。",
+            "B: 正确，VFS 提供统一的调用接口和对象抽象，屏蔽不同具体文件系统的差异。",
+            "C: 错误，磁盘分区与格式化不属于 VFS 的职责。",
+            "D: 错误，VFS 不替代设备驱动程序，底层 I/O 仍由设备驱动完成。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "268a62357aeb4d4ee3653f7d1f5e03580eff353cdf28f6b246ce31f9fc1c8a46",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n01-q1",
+          "derivation": "逐项分析：A 错误，程序查询（轮询）方式下 CPU 启动 I/O 后需反复查询状态寄存器，不能转去执行其他程序。B 错误，中断方式下 CPU 仍需执行中断服务程序搬运数据，数据搬运并非完全由设备控制器完成。C 正确，DMA 方式下 CPU 仅进行初始化（设置内存地址、字节数、方向等）并在传输完成后处理中断，成块数据由 DMA 控制器直接在内存与设备间传送。D 错误，通道方式由通道执行通道程序管理 I/O，CPU 占用远低于程序查询方式。",
+          "optionChecks": [
+            "A: 错误，轮询方式 CPU 必须持续查询 I/O 状态，不能转去执行其他程序",
+            "B: 错误，中断方式下数据搬运仍由 CPU 在中断服务程序中完成",
+            "C: 正确，DMA 仅需 CPU 初始化和完成中断处理，成块数据由 DMA 控制器传送",
+            "D: 错误，通道方式 CPU 占用远低于程序查询方式"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "ca70be16a89f7f418a41d07869fdd38affcac3b245d23d7fa269043819618351",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n01-q2",
+          "derivation": "DMA（Direct Memory Access）允许 DMA 控制器在内存与 I/O 设备之间直接传送数据，CPU 只负责初始化和结束处理。DMA 以数据块为单位进行成块传输，而不是像中断方式那样由 CPU 逐字节/逐字搬运。",
+          "optionChecks": [],
+          "finalAnswer": "数据块",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "5e4c02822bcdbc8e08c9667dfee54f09cf4aa99b8d9748c9112b5bda1f89d21a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q2",
+          "derivation": "I/O 软件通常分为用户层 I/O 软件、设备独立性软件（设备无关性软件）、设备驱动程序和中断处理程序。用户程序使用逻辑设备名（如 /dev/printer 或逻辑设备号）提出 I/O 请求，设备独立性软件负责将逻辑设备名映射到具体的物理设备名（或设备驱动程序），并完成设备分配、保护、缓冲、错误处理等与具体设备无关的工作。设备驱动程序只接收已确定的物理设备/控制器并直接控制硬件，不负责逻辑名到物理名的映射。因此该转换由设备独立性软件层完成。",
+          "optionChecks": [],
+          "finalAnswer": "设备独立性软件",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "ddc2b6da28b0e359ce1e016070f3571b2ef7b9de5ceb308409697ff8e9622bae",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q3",
+          "derivation": "逐项判断：A 正确，用户层 I/O 软件包括 C 库等库函数以及 SPOOLing 等；B 正确，设备驱动程序是内核态软件，通过设备控制器的寄存器/命令与设备交互；C 错误，缓冲管理通常属于设备独立性软件（设备无关性软件）的职责，而非设备驱动程序；D 正确，中断处理程序保存被中断进程现场、处理中断并唤醒等待该 I/O 的进程。故正确选项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，用户层 I/O 软件包括库函数与 SPOOLing 等",
+            "B: 正确，设备驱动程序运行在内核态，直接与设备控制器交互",
+            "C: 错误，缓冲管理属于设备独立性软件的职责，不是设备驱动程序的职责",
+            "D: 正确，中断处理程序保存现场并唤醒等待 I/O 的进程"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "28cbc7f3185ee48fde050675b78b6d2a0a580a23241eb42b75aa32d54cb28025",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n01-q3",
+          "derivation": "数据量 1 MB = 1024×1024 字节 = 1,048,576 字节；块大小 4 KB = 4096 字节；块数 = 1,048,576 / 4096 = 256 块。CPU 主频 1 GHz，即每秒 10^9 个时钟周期，故 1 个时钟周期 = 10^-9 秒。\n（1）中断方式每字节一次中断：中断次数 = 1,048,576 次。每次 200 周期，总周期 = 1,048,576 × 200 = 209,715,200 周期。时间 = 209,715,200 / 10^9 = 0.2097152 秒 ≈ 0.21 秒。\n（2）DMA 方式每块一次中断：中断次数 = 256 次。每次 1000 周期，总周期 = 256 × 1000 = 256,000 周期。时间 = 256,000 / 10^9 = 0.000256 秒 = 0.256 毫秒。\n（3）中断方式 CPU 需为每个字节响应中断，约 104.9 万次中断、约 0.21 秒 CPU 时间，CPU 参与程度高；DMA 方式由 DMA 控制器完成块传输，CPU 仅在每块结束时响应一次中断，仅 256 次、约 0.256 毫秒，CPU 参与程度极低，可并行执行其他任务。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1 MB = 1,048,576 字节；每字节一次中断，故中断次数 = 1,048,576 次。总时钟周期 = 1,048,576 × 200 = 209,715,200。CPU 时间 = 209,715,200 / 10^9 = 0.2097152 秒 ≈ 0.21 秒。",
+              "answer": "中断次数 1,048,576 次；CPU 中断处理时间约 0.21 秒（精确 0.2097152 秒）"
+            },
+            "p2": {
+              "steps": "块数 = 1,048,576 / 4096 = 256 块；每块一次中断，故中断次数 = 256 次。总时钟周期 = 256 × 1000 = 256,000。CPU 时间 = 256,000 / 10^9 = 0.000256 秒 = 0.256 毫秒。",
+              "answer": "中断次数 256 次；CPU 中断处理时间约 0.256 毫秒"
+            },
+            "p3": {
+              "steps": "比较：中断方式约 1,048,576 次中断、约 0.21 秒 CPU 时间；DMA 方式仅 256 次中断、约 0.256 毫秒 CPU 时间。中断方式 CPU 逐字节参与，负担重；DMA 方式由 DMA 控制器成块传输，CPU 仅在每块结束时介入，负担极轻，可与其他任务并行。",
+              "answer": "中断方式 CPU 参与程度高（逐字节中断，约 0.21 秒）；DMA 方式 CPU 参与程度低（每块一次中断，约 0.256 毫秒），CPU 可并行执行其他任务"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "1da7d56c95f37239f28c42a09cb60170ea187d97e90b19f1f1b69d7091eb3252",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n02-q1",
+          "derivation": "I/O 软件四层通常为：用户层 I/O 软件、设备独立性软件、设备驱动程序、中断处理程序。设备独立性软件负责与设备无关的通用功能，包括逻辑设备名到物理设备名的映射、设备分配、缓冲管理、错误报告等；设备驱动程序负责具体设备的控制，如寄存器读写、命令序列、中断处理。逐项判断：A 属于设备驱动程序；B 属于设备独立性软件；C 属于设备驱动程序；D 属于中断处理程序（或驱动程序的中断处理部分），均不属于设备独立性软件。",
+          "optionChecks": [
+            "A: 直接读写设备控制器的寄存器是设备驱动程序的功能，不属于设备独立性软件，错误。",
+            "B: 把逻辑设备名映射为物理设备名并管理缓冲区是设备独立性软件的典型功能，正确。",
+            "C: 向设备控制器发出具体的读写命令序列是设备驱动程序的功能，不属于设备独立性软件，错误。",
+            "D: 处理设备传输完成的中断信号属于中断处理程序/驱动程序的功能，不属于设备独立性软件，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "5fe8325212339264bdcd85b3d8e08b8f761f236aff9871429443480f15b5a365",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q1",
+          "derivation": "缓冲（buffer）与缓存（cache）是两个不同概念。缓冲区用于在速度不同的两个部件或进程之间暂存数据，典型作用是缓和 CPU 与 I/O 设备的速度差异、平滑数据流、减少中断次数；缓存则保存近期使用数据的副本，利用局部性原理加速重复访问。逐项判断：A 错，缓冲并非只用于重复访问，常用于一次性数据的暂存与速度匹配；B 对，准确概括二者主要作用；C 错，缓冲可在内存、设备控制器等处，缓存也可在 CPU 内部（如 L1/L2/L3）或磁盘缓存等，位置并非固定；D 错，二者功能和设计目的不同，不能等价。",
+          "optionChecks": [
+            "A: 错误，缓冲的主要作用是暂存与速度匹配，并非只加速重复访问",
+            "B: 正确，缓冲解决速度不匹配，缓存保存副本以加速重复访问",
+            "C: 错误，缓冲和缓存的位置均不固定，缓存可在 CPU 内部，缓冲也可在内存或设备中",
+            "D: 错误，二者概念、目的和实现机制不同"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "776870f6ea43db8d5953ef0a73341302098b40a4e50c8d6e0b1aa3c427332cf2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q2",
+          "derivation": "题目描述的是在内存中开辟、用于缓和 CPU 与 I/O 设备速度差异并减少中断次数的暂存区域。该区域按批次暂存输入/输出数据，使 CPU 不必对每个字节或每个 I/O 操作都响应中断，这正是缓冲区（buffer）的定义。缓存（cache）强调保存数据副本以加速重复访问，不符合“减少中断次数、缓和速度差异”的描述。",
+          "optionChecks": [],
+          "finalAnswer": "缓冲区",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "c33b9ccd37764a50153d3507569500e2ee6e63f6bfabf684064488780ccd74c1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n03-q3",
+          "derivation": "按题设直接计算：单缓冲下每块占用缓冲区的总时间为输入时间与 CPU 处理时间之和；双缓冲下输入与处理并行，稳定吞吐由较慢阶段决定，因此每块平均时间为二者最大值。\n（1）输入 100 μs，处理 50 μs，单缓冲平均时间 = 100 + 50 = 150 μs。\n（2）双缓冲平均时间 = max(100, 50) = 100 μs。\n（3）处理时间改为 120 μs：单缓冲 = 100 + 120 = 220 μs；双缓冲 = max(100, 120) = 120 μs。",
+          "optionChecks": [],
+          "finalAnswer": "（1）150 μs；（2）100 μs；（3）单缓冲 220 μs，双缓冲 120 μs",
+          "parts": {
+            "p1": {
+              "steps": "单缓冲要求设备输入和 CPU 处理串行使用同一缓冲区，因此每块的平均处理时间为 100 μs + 50 μs = 150 μs。",
+              "answer": "150 μs"
+            },
+            "p2": {
+              "steps": "双缓冲允许输入与处理并行，流水线稳定后每块平均时间由较慢阶段决定，即 max(100 μs, 50 μs) = 100 μs。",
+              "answer": "100 μs"
+            },
+            "p3": {
+              "steps": "CPU 处理时间改为 120 μs 后，单缓冲为 100 μs + 120 μs = 220 μs；双缓冲为 max(100 μs, 120 μs) = 120 μs。",
+              "answer": "单缓冲 220 μs，双缓冲 120 μs"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "bf664936a01c970c04ef2d0325db3cc246bf707b3b2b3813ede9c531ad17eb58",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q1",
+          "derivation": "SPOOLing（Simultaneous Peripheral Operations On-Line，假脱机）通过磁盘上的输入井和输出井暂存数据，使 CPU 与设备能够并行工作；同时，它把独占型设备改造为逻辑上的共享虚拟设备，例如多个进程可将打印任务提交到输出井，由 SPOOLing 系统统一调度物理打印机。逐项判断如下。",
+          "optionChecks": [
+            "A: 错误。SPOOLing 的本质不是增加物理设备数量，而是利用磁盘缓冲和调度改善独占设备的使用方式。",
+            "B: 正确。输入井/输出井作为磁盘缓冲，配合预输入、缓输出和井管理，把独占设备改造成可共享的虚拟设备。",
+            "C: 错误。提高中断优先级只影响中断响应和调度，不能实现假脱机的设备虚拟化与共享。",
+            "D: 错误。设备驱动程序通常属于操作系统内核或受信任的系统组件，SPOOLing 并不把驱动程序移入用户态。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "e7b245d4fcde20794796892079e2eb2bac9cc7ff19e5e9efa22e93609e8356a8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q2",
+          "derivation": "SPOOLing（Simultaneous Peripheral Operations On-Line）利用磁盘上的输入井和输出井，把独占设备改造为可由多个进程共享使用的逻辑设备：各进程的 I/O 先写入井，再由专门的输出/输入进程按序与设备交互。因此它属于虚拟设备技术（也称虚拟设备技术/虚拟化独占设备技术）。",
+          "optionChecks": [],
+          "finalAnswer": "虚拟",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "f9fa9c8054aa410333181b20695feee7faef73d39924f45070af41d5d50eddf9",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n04-q3",
+          "derivation": "逐项判断：A 正确，独占设备同一时刻只能分配给一个进程；B 正确，共享设备允许多进程并发访问，但物理块/磁道等资源的使用需互斥排队；C 正确，静态分配在作业执行前一次性分配所需设备，可避免因设备请求导致的死锁，但设备在作业整个运行期间被占用，利用率低；D 错误，SPOOLing 的输入井和输出井位于磁盘上，需要磁盘空间，而非内存。",
+          "optionChecks": [
+            "A: 正确，独占设备一次只能分配给一个进程使用",
+            "B: 正确，共享设备可并发访问，但物理块使用需排队/互斥",
+            "C: 正确，静态分配在作业开始前一次性分配设备，可避免死锁但利用率较低",
+            "D: 错误，SPOOLing 的输出井位于磁盘上，需要磁盘空间"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "2e9f1dcbbe1a69f8bf59fb4e90ddaf527b599c823f69a3fcf85c310b18b79a72",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q1",
+          "derivation": "SSTF 每次选择距离当前磁头位置最近的请求。若请求持续到达，且新请求不断出现在当前磁头附近，则每次都会优先服务这些近处请求；距离较远的请求与当前磁头的距离始终不是最小，因而可能被无限推迟，形成饥饿。非抢占不是根本原因，因为即使允许抢占，SSTF 的选择规则仍可能持续偏向近处请求；磁头方向并非固定不变，SSTF 会根据最近请求改变方向；SSTF 只需当前等待队列，不需要预知未来请求序列。",
+          "optionChecks": [
+            "A: 错误。SSTF 通常按当前队列非抢占地选择请求，但非抢占本身不是饥饿的根本原因；即使可抢占，近处请求持续到达仍可能造成饥饿。",
+            "B: 正确。新到达的近处请求不断被优先选择，远处请求长期得不到服务，正是 SSTF 饥饿的根本原因。",
+            "C: 错误。SSTF 根据最近请求选择，磁头移动方向可以改变，并非固定不变。",
+            "D: 错误。SSTF 只需知道当前等待请求及其磁道号，不需要预知未来请求序列。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "7ce9e99c8275fe48fa3284ba6d20b145a5ee61791e9a8c00369ae2583460eeef",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q2",
+          "derivation": "初始磁头位置为 53。SSTF 每次选择距离当前磁头最近的请求：\n1. 53 到 65，距离 12；\n2. 65 到 67，距离 2；\n3. 67 到 37，距离 30；\n4. 37 到 14，距离 23；\n5. 14 到 98，距离 84；\n6. 98 到 122，距离 24；\n7. 122 到 124，距离 2；\n8. 124 到 183，距离 59。\n总距离为 12+2+30+23+84+24+2+59=236。",
+          "optionChecks": [],
+          "finalAnswer": "236",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "a98ec78ded9c04c719a98d85e8281a9e2c6dc669c80ef1051ca64bf29845cab9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "derivation": "（1）LOOK：初始磁头在53，方向为磁道号增大。先处理大于53的请求，按磁道号递增顺序为65、67、122、124、183；到达183后反向，再处理小于53的请求，按磁道号递减顺序为37、14。服务顺序为65、67、122、124、183、37、14。总移动距离为|53-65|+|65-67|+|67-122|+|122-124|+|124-183|+|183-37|+|37-14|=12+2+55+2+59+146+23=299。\n（2）SSTF每次选择离当前磁头最近的请求，可能使远处请求长期等待，存在饥饿风险；LOOK沿当前方向服务完该方向请求后反向，使请求按方向轮转，减少饥饿，公平性更好。C-SCAN在反向时不服务请求，而是快速回到磁盘起始端，再从起始端继续单向扫描，使各磁道请求的等待时间更均匀，进一步改善公平性。",
+          "optionChecks": [],
+          "finalAnswer": "（1）服务顺序：65、67、122、124、183、37、14；总移动距离：299。\n（2）LOOK比SSTF更公平，能减少远处请求长期等待或饥饿；C-SCAN通过单向扫描并快速回卷，使各磁道请求等待更均匀，进一步改善公平性。",
+          "parts": {
+            "p1": {
+              "steps": "初始位置53，方向增大。大于53的请求按递增顺序服务：65、67、122、124、183；到183后反向，服务小于53的请求：37、14。距离计算：12+2+55+2+59+146+23=299。",
+              "answer": "服务顺序：65、67、122、124、183、37、14；总移动距离：299。"
+            },
+            "p2": {
+              "steps": "SSTF按最近请求调度，可能使远端请求饥饿；LOOK按当前方向服务后反向，减少饥饿。C-SCAN反向不服务请求，快速回卷后单向扫描，使等待时间更均匀。",
+              "answer": "LOOK比SSTF更公平，减少饥饿；C-SCAN进一步使各磁道请求等待更均匀，改善公平性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "be33160404937f53a5b2770c352d3a17638b4c1e4508ceb226079a0c15ae1a55",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n06-q1",
+          "derivation": "闪存的写入以页为单位，但擦除以块为单位，且擦除后才能重新写入，因此不能像磁盘那样直接就地覆盖写。逐项判断：A 读写速度慢不是根本原因；B 正确；C SSD 有控制器；D SSD 无机械磁头。",
+          "optionChecks": [
+            "A: 错误，速度不是不能就地覆盖写的根本原因",
+            "B: 正确，擦除单位（块）大于写入单位（页），必须先擦除后写",
+            "C: 错误，SSD 有设备控制器",
+            "D: 错误，SSD 无机械磁头"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "995ba693bb2c90f366c3020ccf0a77c2459094495a942cc04e5ab44922cb2e4a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n06-q2",
+          "derivation": "负责将逻辑块地址映射到闪存物理页，并执行垃圾回收和磨损均衡的软件层是Flash Translation Layer，英文缩写为FTL。",
+          "optionChecks": [
+            "A: 无选项"
+          ],
+          "finalAnswer": "FTL",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c09-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "5f8036962dc862dc0cd7288dbaa51d59de1ed197b41d7389a1d488ddb60263c6",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n06-q3",
+          "derivation": "逐项判断：A 正确，磨损均衡通过均衡各块擦除次数避免局部块过早失效，从而延长寿命；B 正确，TRIM 告知 SSD 哪些逻辑块已删除/不再使用，使 SSD 可提前回收无效数据；C 错误，SSD 虽无机械寻道，但调度仍可能影响并发、队列深度、功耗等，不能说完全无意义；D 正确，闪存随机读通常无需机械寻道，延迟明显低于机械磁盘随机读。",
+          "optionChecks": [
+            "A: 正确，磨损均衡使擦除次数尽量均匀分布，延长 SSD 寿命",
+            "B: 正确，TRIM 通知 SSD 逻辑块不再使用，便于提前回收",
+            "C: 错误，SSD 无寻道不等于调度算法完全无意义",
+            "D: 正确，闪存随机读延迟通常明显低于机械磁盘随机读延迟"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "0b666d071e447f5dd61bb6d8f681450306357a07faa3f0b234abdd77d12777eb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q3",
+          "derivation": "题目描述同一进程内各线程共享地址空间、全局变量和堆，但各自拥有独立的栈、寄存器组和程序计数器。后进先出（LIFO）的存储区用于保存函数调用帧、局部变量和返回地址，这正是线程独立拥有的栈。寄存器组和程序计数器虽独立，但不是后进先出存储区；堆由进程共享；地址空间也是共享的。因此空格应填“栈”。",
+          "optionChecks": [],
+          "finalAnswer": "栈",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d2ca1d768862a0dbaad0832a7c8fabab0620d419f5d00afd995c3db8bcf3bad2",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n02-q1",
+          "derivation": "设 S1、S2 初值均为 1。A 执行 P(S1) 后 S1=0，B 执行 P(S2) 后 S2=0。随后 A 执行 P(S2) 被阻塞，B 执行 P(S1) 也被阻塞。两进程均等待对方持有的信号量，无法进入临界区，也无法执行 V 操作释放资源，形成循环等待。这是死锁而非饥饿：饥饿是某进程长期得不到调度或资源，而其他进程仍可推进；此处两个进程都永久阻塞。死锁必要条件包括互斥、占有并等待、不可剥夺、循环等待。修改方案是统一资源申请顺序，例如都先 P(S1) 再 P(S2)，释放时按相反顺序 V(S2)、V(S1)，即可破坏循环等待。",
+          "optionChecks": [],
+          "finalAnswer": "（1）不能继续推进，A 等待 S2、B 等待 S1，形成死锁；（2）属于死锁，满足互斥、占有并等待、不可剥夺、循环等待；（3）统一按 S1、S2 顺序申请，按 S2、S1 顺序释放。",
+          "parts": {
+            "p1": {
+              "steps": "A 执行 P(S1)：S1 由 1 变 0，A 获得 S1。B 执行 P(S2)：S2 由 1 变 0，B 获得 S2。A 接着执行 P(S2) 时 S2=0，A 阻塞；B 接着执行 P(S1) 时 S1=0，B 阻塞。由于双方都未执行 V 操作，S1、S2 永远保持 0，两个进程都不能进入临界区，也不能继续推进。",
+              "answer": "不能继续推进；A 等待 S2、B 等待 S1，二者互相阻塞，形成死锁状态。"
+            },
+            "p2": {
+              "steps": "饥饿是某进程长期得不到资源而其他进程仍可推进；本题中 A、B 均永久阻塞，系统状态不再变化，因此是死锁。死锁四个必要条件：互斥（S1、S2 为互斥信号量）、占有并等待（A 占 S1 等 S2，B 占 S2 等 S1）、不可剥夺（不能强制收回已获得的信号量）、循环等待（A→S2→B→S1→A）。",
+              "answer": "属于死锁；满足互斥、占有并等待、不可剥夺、循环等待四个必要条件（至少列出三个即可）。"
+            },
+            "p3": {
+              "steps": "让两个进程按相同顺序申请信号量，例如都先申请 S1 再申请 S2；释放时按相反顺序，即先 V(S2) 再 V(S1)。这样若 A 已获得 S1，B 会在 P(S1) 处等待而不会持有 S2，从而破坏循环等待条件。",
+              "answer": "统一申请顺序：A、B 均改为 P(S1); P(S2); 临界区; V(S2); V(S1);（或统一改为先 S2 后 S1，释放顺序相反）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "645bb8e7d76c060d73d3cb43f82f34094fa24920fb26cc8dafcd9d4d01321052",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q1",
+          "derivation": "（1）pipe(fd) 创建的管道有两个文件描述符：fd[0] 为读端，fd[1] 为写端。fork 后子进程继承两个端，父进程也保留两个端。若不关闭不用的端，会造成文件描述符泄漏；更重要的是，管道的 EOF 判定依赖“所有写端都已关闭”。父进程若保留 fd[0]，子进程关闭 fd[0] 后管道读端仍被父进程占用；子进程若保留 fd[1]，父进程关闭 fd[1] 后子进程仍持有写端，导致读端永远等不到 EOF。因此父子各自关闭不用的一端，既释放资源，又保证管道生命周期和 EOF 语义正确。\n\n（2）父进程 write(fd[1], \"HELLO\", 5) 写入 5 字节后关闭 fd[1]。子进程第一次 read(fd[0], buf, 5) 读到全部 5 字节，返回 n1=5。此时管道为空，且所有写端均已关闭，第二次 read 返回 0（EOF），故 n2=0。\n\n（3）若父进程 write 后不关闭 fd[1]，则子进程仍持有 fd[1]（虽然子进程已 close(fd[1])，但父进程的 fd[1] 仍打开），管道的写端引用计数不为 0，读端不会收到 EOF。子进程第二次 read 在管道为空时会阻塞等待新数据，而不是返回 0；只有当父进程关闭 fd[1] 或写入新数据后，read 才会返回。",
+          "optionChecks": [
+            "A: 不适用（简答题）",
+            "B: 不适用（简答题）",
+            "C: 不适用（简答题）",
+            "D: 不适用（简答题）"
+          ],
+          "finalAnswer": "（1）关闭不用的一端可释放文件描述符，并保证管道 EOF 语义正确：只有所有写端关闭后读端才返回 0，只有所有读端关闭后写端才可能收到 SIGPIPE/错误。（2）n1=5，n2=0。（3）子进程第二次 read 会阻塞等待，不会返回 0（EOF），因为父进程仍持有写端 fd[1]，管道写端未全部关闭。",
+          "parts": {
+            "p1": {
+              "steps": "pipe 创建 fd[0] 读端、fd[1] 写端；fork 后父子各继承两端。关闭不用端的原因：1) 释放文件描述符，避免泄漏；2) 保证管道 EOF 判定正确——读端只有在所有写端关闭后才返回 0，写端只有在所有读端关闭后才可能收到 SIGPIPE/错误。父进程关闭 fd[0]，子进程关闭 fd[1]，使管道生命周期正确。",
+              "answer": "关闭不用的一端可释放文件描述符，并保证管道 EOF 语义正确：只有所有写端关闭后读端才返回 0，只有所有读端关闭后写端才可能收到 SIGPIPE/错误。"
+            },
+            "p2": {
+              "steps": "父进程 write(fd[1], \"HELLO\", 5) 写入 5 字节后 close(fd[1])。子进程第一次 read(fd[0], buf, 5)：管道中有 5 字节，读满 5 字节，返回 n1=5。此时管道为空，且所有写端（父进程 fd[1] 已关闭，子进程 fd[1] 已关闭）均已关闭，第二次 read 返回 0 表示 EOF。",
+              "answer": "n1=5，n2=0"
+            },
+            "p3": {
+              "steps": "若父进程 write 后不关闭 fd[1]，则父进程仍持有写端 fd[1]，管道写端引用计数不为 0。子进程第二次 read 时管道为空，但因写端未全部关闭，read 不会返回 0（EOF），而是阻塞等待新数据。只有父进程关闭 fd[1] 或写入新数据后，read 才会返回。",
+              "answer": "子进程第二次 read 会阻塞等待，不会返回 0（EOF），因为父进程仍持有写端 fd[1]，管道写端未全部关闭。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "d2116dd7e95060a7611780d3506ffcb33774f4cecba0c1b9f5fe5c711e1e991f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q2",
+          "derivation": "fork 创建子进程时，子进程复制父进程的文件描述符表，但父子进程的文件描述符指向同一个打开文件描述（open file description），其中包含文件偏移量。因此父子进程共享同一个文件偏移量，任一方 read 都会推进该偏移量，另一方 read 从新的偏移量继续读取。\n\n选项 A：父子进程共享同一个文件偏移量，两次 read 从同一位置继续推进——正确。\n选项 B：父子进程各自拥有独立的文件偏移量——错误，fork 复制的是文件描述符表，不是打开文件描述，偏移量共享。\n选项 C：fork 之后父进程的文件偏移量被重置为 0——错误，fork 不改变文件偏移量。\n选项 D：子进程对文件的读取会覆盖父进程已读的数据——错误，read 不会覆盖数据，只是推进偏移量。",
+          "optionChecks": [
+            "A: 正确。fork 后父子进程的文件描述符指向同一个打开文件描述，共享文件偏移量，read 会推进该偏移量。",
+            "B: 错误。fork 复制文件描述符表，但打开文件描述（含偏移量）是共享的，不是各自独立。",
+            "C: 错误。fork 不会重置文件偏移量，父进程偏移量保持不变。",
+            "D: 错误。read 只读取数据并推进偏移量，不会覆盖已读数据。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "868996d4a096514f81bd9cc5c737d0b49cbaa617e28eadbf6cd1382b8768a2b4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n02-q2",
+          "derivation": "银行家算法中，安全状态的定义是：存在一个进程执行序列（安全序列），使得每个进程都能在有限时间内获得其最大需求并运行完成。若某时刻所有进程都能找到一个安全序列，则系统处于安全状态。安全状态的性质是：只要后续资源请求遵循银行家算法的分配规则，系统不会进入死锁。因此：A 正确，安全状态意味着不会发生死锁；B 错误，安全状态与死锁互斥，不可能同时存在安全序列又已发生死锁；C 错误，存在安全序列说明是安全状态，不是不安全状态；D 错误，安全序列是未来可完成的执行顺序，不代表所有进程当前已获得全部资源。",
+          "optionChecks": [
+            "A: 正确，安全状态保证系统不会发生死锁",
+            "B: 错误，安全状态与死锁互斥",
+            "C: 错误，存在安全序列说明是安全状态",
+            "D: 错误，安全序列是未来执行顺序，不代表当前已获全部资源"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "1d2231be9e83d89115c6c880de94e060ff988fc2cde59d8ac90f44532bf6d65e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n02-q3",
+          "derivation": "资源按序分配策略要求所有进程以相同的全局顺序申请资源。若资源编号为 R1<R2<...，进程只能先申请编号较小者，再申请编号较大者，即按编号递增顺序申请。这样资源分配图中不会形成“低编号资源等待高编号资源、高编号资源又等待低编号资源”的环路，从而破坏循环等待条件。若按递减顺序申请，同样可形成统一顺序，但题干明确要求在“递增”或“递减”中选择，教材标准表述为按编号递增顺序申请。",
+          "optionChecks": [
+            "递增：符合统一资源编号并按由小到大申请的循环等待预防策略。",
+            "递减：虽理论上也可形成统一顺序，但不是本题所要求的标准答案。"
+          ],
+          "finalAnswer": "递增",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "9d57215a613455eaffe9b1aa0aaa80be5afec8e46de00efa5403ecae87397522",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q3",
+          "derivation": "read 系统调用的典型数据路径是：内核先从磁盘/设备把数据读入内核地址空间中的缓冲区（内核缓冲区/页缓存），随后再把数据复制到用户进程提供的用户缓冲区。由于用户进程不能直接访问内核缓冲区，必须进行一次内核态到用户态的数据拷贝，因此空格应填“内核”。",
+          "optionChecks": [],
+          "finalAnswer": "内核",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "e5f5f7ed51869f33a1ab26eabb5463321427011b3fd0735290cea2006f2b9c30",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q1",
+          "derivation": "容器共享宿主机内核，不依赖硬件虚拟化或独立客户机内核。Linux 通过 namespace 隔离进程视图（PID、网络、挂载、用户等），通过 cgroups 限制和统计 CPU、内存、I/O 等资源，二者共同构成容器进程隔离与资源限制的基础。Hypervisor 用于虚拟机；BIOS/UEFI 是固件；页面置换和磁盘调度与容器隔离无关。",
+          "optionChecks": [
+            "A: 错误，Hypervisor 与硬件虚拟化用于虚拟机，不是容器在同一宿主内核上的主要机制。",
+            "B: 正确，namespace 提供隔离视图，cgroups 提供资源限制。",
+            "C: 错误，BIOS/UEFI 是启动固件，与容器隔离和资源限制无关。",
+            "D: 错误，页面置换和磁盘调度属于内存/IO 管理，不是容器隔离机制。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "e1b99ea122b5706e17ca87b76ebcdb873165d123d9e564d6f3cc5681d71e4860",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "derivation": "（1）read(fd,buf,n)进入内核后，先进行系统调用入口、参数与文件描述符检查，定位file/inode及文件偏移；按页缓存查找所需文件页，命中则直接从页缓存复制到用户缓冲区并更新访问信息，未命中则分配/读取页面，向块设备提交I/O，等待I/O完成，将数据放入页缓存，再复制到用户缓冲区，最后更新文件偏移并返回读取字节数。\n（2）数据不在页缓存时，进程发起I/O后进入阻塞/等待状态，让出CPU；I/O完成中断使进程变为就绪状态，等待调度器选中后进入运行状态，继续复制数据并返回。\n（3）stdio在用户态维护缓冲区，一次read读取较大块数据，后续getchar/fread等从缓冲区取数据，缓冲区耗尽才再次read，从而减少系统调用次数。主要减少系统调用陷入/返回及用户态-内核态切换开销，以及每次小数据量I/O的固定开销（也可概括为CPU开销和I/O开销）。",
+          "optionChecks": [
+            "A: 本题为简答题，无选项。"
+          ],
+          "finalAnswer": "（1）系统调用入口与参数检查→定位文件/偏移→查页缓存；命中则复制到用户缓冲区，未命中则分配页面、提交块设备I/O、等待完成、填充页缓存，再复制到用户缓冲区，更新偏移并返回。\n（2）运行态→阻塞态（等待I/O）→I/O完成后就绪态→被调度后运行态。\n（3）stdio用用户态缓冲区一次read读取较大块，后续从缓冲区读取，减少系统调用；主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。",
+          "parts": {
+            "p1": {
+              "steps": "系统调用入口、参数和fd检查；定位file/inode及偏移；查页缓存；命中则复制到用户缓冲区；未命中则分配页面、提交块设备I/O、等待完成、填充页缓存，再复制到用户缓冲区；更新偏移并返回。",
+              "answer": "系统调用入口与检查→定位文件/偏移→查页缓存→命中复制或未命中读块设备并填充页缓存→复制到用户缓冲区→更新偏移并返回。"
+            },
+            "p2": {
+              "steps": "缺页/缓存未命中时进程等待I/O，进入阻塞态；I/O完成后变为就绪态；调度器选中后进入运行态继续执行。",
+              "answer": "运行态→阻塞态→就绪态→运行态。"
+            },
+            "p3": {
+              "steps": "stdio在用户态维护缓冲区，一次read读取较大块，后续从缓冲区读取，缓冲区耗尽才再次read；减少系统调用次数，主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。",
+              "answer": "用户态缓冲区批量读取，减少read次数；主要减少系统调用/用户态-内核态切换开销和每次小I/O的固定开销。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "28d616ac1ead8b960b3eb5e5d1db8c54732da179d304472a56d72f2483a0a03f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q2",
+          "derivation": "系统调用开销不仅来自陷入指令本身，还包括用户态/内核态切换时的特权级切换、寄存器和现场保存恢复、系统调用分派、参数检查、内核处理，以及可能的用户/内核数据拷贝；当 I/O 未完成时还可能发生进程阻塞、唤醒和调度。因此 B 最完整。A、C 都只描述了部分来源，D 与系统调用实际机制不符。",
+          "optionChecks": [
+            "A: 错误。陷入指令只是入口，现场保存恢复、参数检查、内核处理、数据拷贝和调度等均可能产生开销。",
+            "B: 正确。覆盖特权级切换与现场保存、参数检查与内核处理、数据拷贝以及阻塞/唤醒等主要来源。",
+            "C: 错误。数据拷贝只是可能的开销之一，且并非所有系统调用都涉及大量拷贝。",
+            "D: 错误。系统调用涉及用户态到内核态切换，开销通常高于普通函数调用。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "33210d184869aaac0dee2c7ca887c48bc839d2c982c2743c4768e2960a42ba08",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q2",
+          "derivation": "题干指出容器与宿主共享同一个操作系统____，且容器内无法运行与宿主内核不同的操作系统。容器通过 namespace、cgroup 等机制隔离进程、网络、文件系统等资源，但不包含独立内核；虚拟机则通过 Hypervisor 虚拟硬件并运行各自独立的 Guest OS 内核。因此空缺处应填“内核”。",
+          "optionChecks": [],
+          "finalAnswer": "内核",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "f4a9a7158930aa078e3e35fdef98c5ec5806e67f00c258fd7dc4fa5399eecb0f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q3",
+          "derivation": "（1）虚拟机通过 Hypervisor 虚拟出独立硬件，每个虚拟机运行独立 Guest OS 内核，隔离性强但资源开销大、启动慢；容器共享宿主内核，通过 namespace、cgroup 等实现进程级隔离，资源开销小、启动快。（2）需要运行多个不同版本内核或不同操作系统时，应选择虚拟机；只需隔离多个同内核应用并追求高部署密度时，应选择容器。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "虚拟机：Hypervisor 虚拟硬件，每个 VM 运行独立 Guest OS 内核，隔离性强；资源开销大（需为每个 VM 分配内存、CPU、磁盘并运行完整 OS）；启动慢（需引导 Guest OS）。容器：共享宿主内核，通过 namespace、cgroup 等隔离进程、网络、文件系统等；资源开销小（无需独立 OS）；启动快（秒级甚至毫秒级）。",
+              "answer": "隔离机制：虚拟机通过 Hypervisor 虚拟硬件并运行独立 Guest OS 内核，隔离性强；容器共享宿主内核，通过 namespace、cgroup 等实现进程级隔离。资源开销：虚拟机大（每个 VM 需完整 OS 及独立资源分配），容器小（共享内核，仅隔离进程资源）。启动速度：虚拟机慢（需引导 Guest OS），容器快（无需引导内核）。"
+            },
+            "p2": {
+              "steps": "不同内核/不同操作系统场景：容器共享宿主内核，无法运行不同内核，故选虚拟机。同内核应用高密度部署场景：容器开销小、启动快、密度高，故选容器。",
+              "answer": "需要运行多个不同版本内核或不同操作系统时，优先选择虚拟机；只需隔离多个同内核应用并追求高部署密度时，优先选择容器。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
