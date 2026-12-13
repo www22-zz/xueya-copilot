@@ -110,7 +110,12 @@ class LearningPages:
         config = self.h.app.state.config
         audio_key = getattr(config, 'audio_api_key', '') or config.api_key
         speech = Speech(self.h, course) if audio_key else None
-        return MediaService(self.resolve_media, image_model=TrackedNativeModel(self.h, course, config.model) if config.api_key and MODELS.get(config.model, {}).get('image') else None,
+        image_key = getattr(config, 'image_api_key', '') or config.api_key
+        image_base = getattr(config, 'image_base_url', '') or config.base_url
+        image_model = getattr(config, 'image_model', 'mimo-v2.6-flash')
+        return MediaService(self.resolve_media,
+                            image_model=TrackedNativeModel(self.h, course, image_model, base_url=image_base, api_key=image_key)
+                            if image_key and MODELS.get(image_model, {}).get('image') else None,
                             asr=speech, tts=speech, cache=self.h.checkpoints)
 
     async def resolve_media(self, value, signal=None):

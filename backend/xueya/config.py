@@ -25,6 +25,10 @@ class Config:
     audio_api_key: str = ""
     audio_model: str = "mimo-v2.5-tts"
     asr_model: str = "mimo-v2.5-asr"
+    # Native image understanding/analysis uses the MiMo-native provider too.
+    image_base_url: str = ""
+    image_api_key: str = ""
+    image_model: str = "mimo-v2.6-flash"
     api_slots: int = 2
     platform_enabled: bool = True
     auto_import_demo: bool = False
@@ -128,6 +132,9 @@ def load_config() -> Config:
                   audio_api_key=env.get("MIMO_AUDIO_API_KEY", "") or env.get("MIMO_API_KEY", ""),
                   audio_model=env.get("MIMO_AUDIO_MODEL", Config.audio_model),
                   asr_model=env.get("MIMO_ASR_MODEL", Config.asr_model),
+                  image_base_url=env.get("MIMO_IMAGE_BASE_URL", "") or env.get("MIMO_AUDIO_BASE_URL", "") or env.get("MIMO_BASE_URL", Config.base_url),
+                  image_api_key=env.get("MIMO_IMAGE_API_KEY", "") or env.get("MIMO_AUDIO_API_KEY", "") or env.get("MIMO_API_KEY", ""),
+                  image_model=env.get("MIMO_IMAGE_MODEL", Config.image_model),
                   api_slots=max(1, min(8, int(env.get("API_MAX_CONCURRENT", 4)))),
                   platform_enabled=env.get("XUEYA_PLATFORM_ENABLED", "1") != "0",
                   auto_import_demo=env.get('XUEYA_AUTO_IMPORT_DEMO', '0') == '1',

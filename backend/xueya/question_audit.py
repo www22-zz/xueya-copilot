@@ -313,10 +313,22 @@ def independent_answer_matches(question, independent):
         if _answer_equal(qtype, question.get('answer'), independent.get('finalAnswer')):
             return True
         if qtype == 'fill':
-            # Some solvers put the accepted text under a small-question answer instead
-            # of finalAnswer; accept that evidence too (still an independent derivation).
-            parts = independent.get('parts') or {}
+            # Independent solvers often answer a fill-in with a list of accepted
+            # phrasings, or append a short parenthetical explanation. Accept those
+            # equivalent forms, but never a different term: a prefix only counts when
+            # the next character is punctuation/space (not part of a longer word).
+            def norm(value):
+                return re.sub(r'\s+', '', str(value or '')).lower().strip('。.,，；;')
+
+            accepted = question.get('answer')
+            accepted = accepted if isinstance(accepted, list) else [accepted]
             values = []
+            candidate = independent.get('finalAnswer')
+            if isinstance(candidate, list):
+                values.extend(candidate)
+            elif candidate not in (None, ''):
+                values.append(candidate)
+            parts = independent.get('parts') or {}
             if isinstance(parts, dict):
                 for part in parts.values():
                     if isinstance(part, dict):
@@ -325,7 +337,19 @@ def independent_answer_matches(question, independent):
                                 values.append(part[key])
                     elif part not in (None, ''):
                         values.append(part)
-            return any(_answer_equal('fill', question.get('answer'), value) for value in values)
+            for value in values:
+                text = norm(value)
+                for option in accepted:
+                    target = norm(option)
+                    if not target or not text:
+                        continue
+                    if text == target:
+                        return True
+                    if text.startswith(target):
+                        boundary = text[len(target)]
+                        if boundary in '（(：:，,。.;；、/ ':
+                            return True
+            return False
         return False
     if qtype == 'multiple':
         return _answer_equal('multiple', question.get('answer'), independent.get('finalAnswer'))
