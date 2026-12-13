@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T10:12:45.913Z",
-  "baseUrl": "http://127.0.0.1:53963",
+  "generatedAt": "2026-12-13T10:48:00.903Z",
+  "baseUrl": "http://127.0.0.1:60926",
   "database": ".tmp/r2-accept/db/workspace.sqlite",
   "durationSeconds": 0.61,
   "steps": [
@@ -13,7 +13,7 @@
           "course_catalog": 8,
           "knowledge_nodes": 489,
           "questions": 1931,
-          "question_versions": 4087,
+          "question_versions": 4146,
           "papers": 21,
           "attempts": 331,
           "content_sources": 32
@@ -270,7 +270,7 @@
       "ok": true,
       "detail": {
         "score": 98,
-        "submittedAt": "2026-12-13T10:12:45.584Z"
+        "submittedAt": "2026-12-13T10:48:00.554Z"
       }
     },
     {

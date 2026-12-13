@@ -1,0 +1,60 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:30:09+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "co-c03-n1-q3",
+      "questionVersion": 2,
+      "contentHash": "8bf3c9263bc667c44c63da97321c5b95865f9b20fa86dbe5d9de9037b2acd9b0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n1-q3",
+          "derivation": "设主存每位成本为 c，则 Cache 每位成本为 10c。当前方案成本 = Cache 成本 + 主存成本 = 1MB×10c + 1GB×c。若仅用 Cache 覆盖主存全部容量，则成本 = 1GB×10c。倍数为 (1GB×10c)/(1MB×10c + 1GB×c)。因 1GB=1024MB，分子=10240MB·c，分母=10MB·c+1024MB·c=1034MB·c，故倍数=10240/1034≈9.90，约等于 10 倍。",
+          "optionChecks": [
+            "A: 10 倍，正确，精确值约 9.90 倍，最接近 10 倍。",
+            "B: 约 1024 倍，错误，这是容量比而非成本比。",
+            "C: 约 10240 倍，错误，这是忽略当前方案中主存成本后的错误比值。",
+            "D: 约 100 倍，错误，与计算结果不符。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n1-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

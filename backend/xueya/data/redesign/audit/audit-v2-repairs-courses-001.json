@@ -1,0 +1,999 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:26:38+0800",
+  "total": 20,
+  "approved": 19,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "co-c01-n2-q1",
+      "questionVersion": 2,
+      "contentHash": "a056c9445a42a85e4949b5aa345e41f7682c96502dc4a01ef744e818e666f157",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n2-q1",
+          "derivation": "冯·诺依曼结构中，指令和数据都以二进制形式存放在同一主存中，CPU 取出的二进制串本身不能仅凭内容判断是数据还是指令。CPU 在取指阶段按 PC 取出的串按指令格式解释为指令；在执行阶段按操作数地址取出的串通常解释为数据。因此主要取决于 CPU 当前所处阶段及解释方式。",
+          "optionChecks": [
+            "A: 地址本身不能决定该串被解释为指令还是数据，同一地址内容在不同阶段可作不同解释，不成立。",
+            "B: 取指阶段按指令格式解释为指令，执行阶段取操作数时解释为数据，成立。",
+            "C: 奇偶性与该串是指令还是数据无关，不成立。",
+            "D: 冯·诺依曼结构主存统一存放指令和数据，是否只读不是决定因素，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n2-q2",
+      "questionVersion": 2,
+      "contentHash": "3fa54aa68214fa7f3d2576b03c41d3c0e255b2e87dc0bc2d0485132cc6233b8e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n2-q2",
+          "derivation": "主存按字节编址，每条指令固定占 4 字节。PC 当前值为 0x00000028，表示当前待执行指令的地址。该指令不是转移指令，因此执行后 PC 顺序增加 4 字节：0x00000028 + 0x4 = 0x0000002C。",
+          "optionChecks": [
+            "A: 0x00000029 只增加 1 字节，不符合固定 4 字节指令长度，不成立。",
+            "B: 0x0000002C 等于 0x28+4，成立。",
+            "C: 0x0000002A 增加 2 字节，不成立。",
+            "D: 0x00000030 增加 8 字节，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n4-q3",
+      "questionVersion": 2,
+      "contentHash": "c6123a675786c05a10cc072aa349031503183a3250ff4bece570d9474aba61b4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n4-q3",
+          "derivation": "执行时间 T = IC × CPI / f。机器 A：IC_A=4×10^6，CPI_A=2，f_A=2×10^9 Hz，故 T_A=(4×10^6×2)/(2×10^9)=4×10^{-3} s=4 ms。机器 B：IC_B=2×10^6，CPI_B=4，f_B=4×10^9 Hz，故 T_B=(2×10^6×4)/(4×10^9)=2×10^{-3} s=2 ms。MIPS = f/(CPI×10^6)。A：2×10^9/(2×10^6)=1000 MIPS；B：4×10^9/(4×10^6)=1000 MIPS，所以两机 MIPS 相同。执行时间 T_B<T_A，即机器 B 更短。",
+          "optionChecks": [
+            "A: 错误。机器 B 的 MIPS 并不更高，两机 MIPS 相同；虽然 B 执行时间更短，但理由错误。",
+            "B: 错误。两机 MIPS 相同，但执行时间不同，T_A=4 ms，T_B=2 ms。",
+            "C: 正确。两机 MIPS 均为 1000，且 T_B=2 ms < T_A=4 ms。",
+            "D: 错误。机器 A 执行时间更长，不是更短。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n4-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n3-q3",
+      "questionVersion": 2,
+      "contentHash": "da78583982acff79d3efc82e1da29027c2be6ff932f4961c11f90e624be41194",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n3-q3",
+          "derivation": "32 位单精度浮点数格式为 1 位符号位 S、8 位阶码 E、23 位尾数 M。给定二进制：0 10000101 11100000000000000000000。符号 S=0，为正数。阶码 E=10000101₂=133，偏置为 127，故实际指数 e=E-127=133-127=6。尾数 M=11100000000000000000000₂，隐含最高位 1，所以有效尾数为 1.111₂。于是数值 = 1.111₂ × 2^6。1.111₂ = 1 + 1/2 + 1/4 + 1/8 = 1.875。1.875×64=120.0。",
+          "optionChecks": [
+            "A: 124.0 错误，对应尾数或指数计算不符。",
+            "B: 120.0 正确，计算得 1.875×2^6=120。",
+            "C: 62.0 错误，相当于指数少 1 或尾数不同。",
+            "D: 126.0 错误，不符合给定尾数 111 的取值。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n3-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n6-q1",
+      "questionVersion": 2,
+      "contentHash": "ca6590d6c96cd2efb0ae8fe2e9164a6971d9765dba9301a563bac3525e763b38",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n6-q1",
+          "derivation": "8 位补码加法：01111111 + 00000001 = 10000000。结果非零，故 Z=0；结果最高位为 1，故 N=1。题目已给最高位向外进位 C_out=0，因此进位标志 C=0。溢出标志 V = C₇ XOR C_out = 1 XOR 0 = 1，表示 +127 加 +1 发生有符号溢出。因此正确组合为 Z=0，N=1，C=0，V=1。",
+          "optionChecks": [
+            "A: Z=0，N=1，C=0，V=1，与推导完全一致，成立。",
+            "B: C=1 与题给 C_out=0 矛盾，且 V=0 与 C₇ XOR C_out=1 矛盾，不成立。",
+            "C: 结果 10000000 非零，Z 应为 0；N 应为 1，不成立。",
+            "D: V 应为 1，不是 0，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n6-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n1-q3",
+      "questionVersion": 2,
+      "contentHash": "45764994f187e815df550686eb5f35b4a65c6ec451fd66e07e92f84fe9c88124",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确“当前方案”是否包含寄存器与 SSD 成本；按存储层次题常规只比较 Cache 与主存成本，且选项对应约 10 倍。",
+        "result": {
+          "id": "co-c03-n1-q3",
+          "derivation": "设主存每位成本为 c，则 Cache 每位成本为 10c。当前方案容量为 Cache 1MB + 主存 1GB。若仅用 Cache 覆盖主存全部容量，则需要 1GB 的 Cache，其成本为 1GB × 10c = 10 × (1GB × c)。当前方案成本为 1MB × 10c + 1GB × c = 10MB·c + 1GB·c。由于 1GB = 1024MB，当前成本 = (10 + 1024)MB·c = 1034MB·c；全 Cache 方案成本 = 10 × 1024MB·c = 10240MB·c。倍数为 10240/1034 ≈ 9.90，约 10 倍。若按“仅用 Cache 覆盖主存”与“当前 Cache+主存”比较，最接近 10 倍。",
+          "optionChecks": [
+            "A: 10 倍，与精确计算约 9.90 倍最接近，成立。",
+            "B: 约 1024 倍，数量级不符，不成立。",
+            "C: 约 10240 倍，这是全 Cache 成本相对“仅主存成本”的倍数，不是相对当前方案，不成立。",
+            "D: 约 100 倍，数量级不符，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未明确“当前方案”是否包含寄存器与 SSD 成本；按存储层次题常规只比较 Cache 与主存成本，且选项对应约 10 倍。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n1-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确“当前方案”是否包含寄存器与 SSD 成本；按存储层次题常规只比较 Cache 与主存成本，且选项对应约 10 倍。"
+      ]
+    },
+    {
+      "id": "co-c03-n2-q2",
+      "questionVersion": 2,
+      "contentHash": "5f4a3d5f9dd2215b1015bf2dff6192fb1c0c8fb72058594fada632ffaf90de3c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n2-q2",
+          "derivation": "容量为 256M×8bit，按字编址时字数为 256M=2^28，因此需要 28 位地址。DRAM 采用行、列地址分时复用，且行地址与列地址位数相同，所以行地址和列地址各为 28/2=14 位。地址引脚需要同时能传送行地址和列地址，故引脚数为 14 根。",
+          "optionChecks": [
+            "A: 12 根，对应总地址 24 位，容量不符，错误。",
+            "B: 14 根，行、列各 14 位，总地址 28 位，符合 256M 容量，正确。",
+            "C: 16 根，若行、列各 16 位则总地址 32 位，容量为 4G，不符，错误。",
+            "D: 28 根，这是总地址位数，不是复用后的引脚数，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n2-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n3-q3",
+      "questionVersion": 2,
+      "contentHash": "11c56cfcece3796ce344596117fcf43fb588e1b92949c8a634a0db6ef4790b38",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n3-q3",
+          "derivation": "4 片 8K×8bit 芯片组成 32K×8bit 主存，每片容量 8K=2^13，因此片内地址为 A12~A0，共 13 位。A14~A13 接 2-4 译码器，输出 Y0~Y3 分别对应 A14A13=00、01、10、11。Y2 对应 A14A13=10，即地址高两位为 10。该片占用地址范围从二进制 10 0000 0000 0000 0000 到 10 1111 1111 1111 1111，即 8000H~9FFFH。",
+          "optionChecks": [
+            "A: 4000H~5FFFH 对应 A14A13=01，即 Y1，不是 Y2，错误。",
+            "B: 6000H~7FFFH 对应 A14A13=01 且 A13=1 的区间，与译码分组不符，错误。",
+            "C: 8000H~9FFFH 对应 A14A13=10，即 Y2，正确。",
+            "D: A000H~BFFFH 对应 A14A13=10 且 A13=1 的区间，与译码分组不符，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n3-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n6-q2",
+      "questionVersion": 2,
+      "contentHash": "1605c9abb43ded1c69e987a91033bdedcb3a8468481079c77585cdf9bf111bda",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n6-q2",
+          "derivation": "页大小为 4KB=2^12，因此页内偏移占低 12 位。虚拟地址 VA=0x0001_2C8F，低 12 位偏移为 0xC8F（因为 0x2C8F & 0xFFF = 0xC8F）。TLB 命中给出 PPN=0x0B，物理地址 PA = (PPN << 12) | offset = 0x0B000 | 0xC8F = 0x0B0C8F。",
+          "optionChecks": [
+            "A: 0x0B2C8F 错误，它把虚拟页号部分 0x2 也拼入了物理地址，偏移应为 0xC8F 而不是 0x2C8F。",
+            "B: 0x012C8F 错误，未用 PPN=0x0B 替换页号。",
+            "C: 0x0B0C8F 正确，等于 (0x0B<<12)|0xC8F。",
+            "D: 0x2C8F0B 错误，字节/半字拼接方式错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n6-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n3-q2",
+      "questionVersion": 2,
+      "contentHash": "afc5346fc9e0b4e6d0752741eab41c78e831936adf449ffb66155c3dec906ae1",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n3-q2",
+          "derivation": "CISC 时间 = 指令数 × CPI × 时钟周期 = 1,000,000 × 8 × 0.5 ns = 4,000,000 ns。RISC 时间 = 4,000,000 × 2 × 0.5 ns = 4,000,000 ns。两者相等，所以 CISC 时间 : RISC 时间 = 1 : 1。",
+          "optionChecks": [
+            "A: 1 : 1 正确，两边执行时间均为 4,000,000 ns。",
+            "B: 1 : 2 错误，RISC 时间并非 CISC 的一半。",
+            "C: 2 : 1 错误，CISC 时间并非 RISC 的两倍。",
+            "D: 1 : 4 错误，比例计算不符。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n3-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n6-q2",
+      "questionVersion": 2,
+      "contentHash": "192427720abc119c3b5ba5ed8f5c063436b9f8a12df80b9639034f4ef42ff0d0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n6-q2",
+          "derivation": "总时钟周期数 = 指令数 × CPI。架构1：100000×1.0=100000 周期；架构2：125000×1.2=150000 周期。比值为 100000:150000=2:3。",
+          "optionChecks": [
+            "A: 1:1 不成立，两架构周期数不同",
+            "B: 4:5 不成立，计算得 2:3",
+            "C: 5:4 不成立，方向与数值均不符",
+            "D: 2:3 成立，100000:150000 化简为 2:3"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n6-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n2-q2",
+      "questionVersion": 2,
+      "contentHash": "7199437f9f456bfbbb5ea6ea6212522469e4ca38701b2ad686844255b370dbbc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n2-q2",
+          "derivation": "AMAT = 命中时间 + 缺失率 × 缺失代价。缺失率 = 1-h = 0.1，因此 AMAT = 2 ns + 0.1×40 ns = 2+4 = 6.0 ns。",
+          "optionChecks": [
+            "A: 5.8 ns 不成立，少算 0.2 ns",
+            "B: 6.0 ns 成立，2+0.1×40=6.0",
+            "C: 6.2 ns 不成立，多算 0.2 ns",
+            "D: 6.4 ns 不成立，多算 0.4 ns"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n2-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n5-q2",
+      "questionVersion": 2,
+      "contentHash": "cf8784b92d6a6eb5df57011f2129383f1fe7b557646346b0cb155d47b9f1b276",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n5-q2",
+          "derivation": "AMAT = 命中时间 + 缺失率 × 缺失代价。命中率 96%，故缺失率 = 4% = 0.04。原缺失代价 100 周期；写缓冲隐藏 30% 的缺失代价，因此有效缺失代价 = 100 × (1 - 0.30) = 70 周期。优化后 AMAT = 2 + 0.04 × 70 = 2 + 2.8 = 4.8 周期。",
+          "optionChecks": [
+            "A: 4.8 周期，与计算值 2 + 0.04×70 = 4.8 完全一致，成立。",
+            "B: 5.6 周期，对应未隐藏缺失代价时的 AMAT = 2 + 0.04×100 = 6.0 或错误隐藏比例，不成立。",
+            "C: 6.0 周期，为未采用写缓冲隐藏时的 AMAT，不成立。",
+            "D: 2.8 周期，仅为缺失部分 0.04×70，漏加命中时间 2 周期，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n5-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n6-q3",
+      "questionVersion": 2,
+      "contentHash": "f308638313489d4555256a1e00915319462a39323394cca0f6bba2bd65523866",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n6-q3",
+          "derivation": "阻塞式 Cache 的 AMAT = 命中时间 + 缺失率 × 缺失代价 = 1 + 0.04 × 120 = 1 + 4.8 = 5.8 周期。改用非阻塞 Cache 后可重叠 50% 的缺失停顿时间，即有效缺失代价 = 120 × (1 - 0.50) = 60 周期。优化后 AMAT = 1 + 0.04 × 60 = 1 + 2.4 = 3.4 周期。",
+          "optionChecks": [
+            "A: 5.0 周期，无对应正确计算，不成立。",
+            "B: 6.0 周期，无对应正确计算，不成立。",
+            "C: 3.4 周期，与 1 + 0.04×60 = 3.4 一致，成立。",
+            "D: 5.8 周期，为未采用非阻塞优化时的阻塞式 AMAT，不成立。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n6-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n5-q4",
+      "questionVersion": 2,
+      "contentHash": "7655886496074f0b391d0ca4edcc48b3b8bf067bc85b443d66eb4fe5ef6cf02e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n5-q4",
+          "derivation": "设 L1 缺失率为 2%。L1 缺失后访问 L2，L2 相对 L1 缺失的命中率为 99%，故 L2 缺失率为 1%。AMAT = L1命中时间 + L1缺失率 × [L2命中时间 + L2缺失率 × 主存代价] = 1 + 0.02 × [20 + 0.01 × 200] = 1 + 0.02 × 22 = 1.44 周期。",
+          "optionChecks": [
+            "A: 1.44 周期，与计算一致，成立。",
+            "B: 1.58 周期，不符合公式计算，不成立。",
+            "C: 1.60 周期，不符合公式计算，不成立。",
+            "D: 2.00 周期，不符合公式计算，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n5-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n1-q5",
+      "questionVersion": 2,
+      "contentHash": "f2e5be666a4f8dac8caf5ef6f66ebfb814946d1caa6b11418dd3155d5f27fffc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n1-q5",
+          "derivation": "取指后 PC 已更新为 0x0000_0014，即该分支指令的 PC+4。分支目标地址 = 分支指令 PC + 4 + 符号扩展并左移 2 位后的立即数 = 0x0000_0014 + 0x0000_000C = 0x0000_0020。条件成立，因此执行后 PC 取分支目标 0x0000_0020。",
+          "optionChecks": [
+            "A: 0x0000_0018，相当于只加 4 或错误使用偏移，不成立。",
+            "B: 0x0000_0020，等于 0x0000_0014 + 0x0000_000C，成立。",
+            "C: 0x0000_0014，为顺序执行地址，未采用分支目标，不成立。",
+            "D: 0x0000_000C，仅为偏移量，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n1-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n2-q2",
+      "questionVersion": 2,
+      "contentHash": "bf4af5dcc13b8c09d18b601aae686ae6085b80cd01e83653bd1a18214f112efe",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n2-q2",
+          "derivation": "变址寻址的有效地址 EA = 基址 A + 变址寄存器内容 IX。题中 IX=6 表示元素下标，即第 6 个元素；数组从 3000 起，每个元素占 4 字节，因此第 6 个元素相对基址的字节偏移为 6×4=24。故 EA=3000+24=3024。若把 IX 直接当字节偏移会得 3006，但题面明确 IX 表示元素下标且元素占 4 字节，故 3006 错误。",
+          "optionChecks": [
+            "A: 3006 错误，把 IX=6 直接当字节偏移，未乘元素大小 4。",
+            "B: 3024 正确，EA=3000+6×4=3024。",
+            "C: 3010 错误，无依据，既非按字节偏移也非按元素大小计算。",
+            "D: 2994 错误，方向错误，变址应加而非减。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n2-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n5-q6",
+      "questionVersion": 2,
+      "contentHash": "70dafc160bdffa11230d4254445d75afbb902503cd213ad8dd7876b57f17e6ac",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n5-q6",
+          "derivation": "题面已规定：逻辑运算由独立逻辑门直接实现，不经过加法器；逻辑运算时 C 与 V 被强制置 0，Z、N 仍按运算结果生成。执行 Op=010 为与运算，因此结果不进入加法器，不产生加法器进位链行为，C=0、V=0；Z 根据与运算结果是否全 0 正常生成，N 根据结果最高位生成。逐项看：A 说经过加法器且 C 可能为 1，与题设矛盾；B 说不过加法器、C 强制 0、Z 正常生成，符合；C 说 V 等于最高位进位 C4，与逻辑运算 V 强制 0 矛盾；D 说四个标志全部保持不变，与 Z、N 仍按结果生成矛盾。",
+          "optionChecks": [
+            "A: 错误。与运算不经过加法器，C 被强制置 0，不可能由与运算产生进位。",
+            "B: 正确。与运算由独立逻辑门实现，C 强制为 0，Z 仍按结果正常生成。",
+            "C: 错误。逻辑运算时 V 被强制置 0，不等于最高位进位 C4。",
+            "D: 错误。Z、N 仍按运算结果生成，并非四个标志全部保持不变。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n5-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c06-n4-q1",
+      "questionVersion": 2,
+      "contentHash": "c7f3634c0ea03e6651145888ac330484aee45a89c9c2fe1d5b17434fd450748d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c06-n4-q1",
+          "derivation": "外设每 1000 个时钟周期产生一次数据，即一次数据准备期间长度为 1000 个时钟周期。CPU 每 10 个时钟周期轮询一次，因此期间轮询次数为 1000/10=100 次。每次轮询固定耗时 1 个时钟周期，故轮询总耗时为 100 个时钟周期。轮询时间占比 = 100/1000 = 10%。",
+          "optionChecks": [
+            "A: 100% 不符合，轮询并非每个时钟周期都进行，且每次仅耗时 1 周期。",
+            "B: 10% 符合计算：100 次轮询 × 1 周期 / 1000 周期 = 10%。",
+            "C: 1% 不符合，若每 100 周期轮询一次才会得到约 1%。",
+            "D: 0.1% 不符合，数量级错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c06-n4-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n5-q4",
+      "questionVersion": 2,
+      "contentHash": "b9a331baee62785c032f9f56ad844bb30b9b04ead81bf34226dc1b4935b5a2ab",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n5-q4",
+          "derivation": "逐项判断：A 正确，Amdahl 定律固定总工作量，考察可加速部分比例对整体加速比的限制。B 正确，按公式 S=1/[(1-p)+p/k]，p=0.3、k=10，得 S=1/(0.7+0.03)=1/0.73≈1.3699≈1.37。C 错误，受串行部分限制，增加核数不能使整体加速比随核数线性无限增长；当核数趋于无穷时加速比上限为 1/(1-p)。D 正确，由 Amdahl 定律，占执行时间比例大的部分对整体加速比影响更显著，应优先优化。",
+          "optionChecks": [
+            "A: 正确，Amdahl 定律假设问题规模固定、总工作量不变。",
+            "B: 正确，计算得整体加速比约 1.37 倍。",
+            "C: 错误，存在串行瓶颈，加速比不能随核数线性增长。",
+            "D: 正确，优先优化执行时间占比大的部分收益更显著。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n5-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

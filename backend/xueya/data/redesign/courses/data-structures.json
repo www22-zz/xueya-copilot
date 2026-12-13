@@ -371,15 +371,15 @@
         },
         {
           "type": "single",
-          "prompt": "下列关于算法与程序的叙述中，正确的是（  ）。\nA. 程序是算法的抽象描述，算法是程序的具体实现\nB. 算法必须有穷，而程序可以不满足有穷性\nC. 只要程序能运行，就说明它对应的算法一定正确\nD. 同一问题只能用一种算法解决",
+          "prompt": "下列关于算法与程序的叙述中，正确的是（　）。",
           "options": [
-            "A. 程序是算法的抽象描述，算法是程序的具体实现",
-            "B. 算法必须有穷，而程序可以不满足有穷性",
-            "C. 只要程序能运行，就说明它对应的算法一定正确",
-            "D. 同一问题只能用一种算法解决"
+            "程序是算法的抽象描述，算法是程序的具体实现",
+            "算法必须有穷，而程序可以不满足有穷性",
+            "只要程序能运行，就说明它对应的算法一定正确",
+            "同一问题只能用一种算法解决"
           ],
           "answer": 1,
-          "explanation": "算法是抽象描述，程序是具体实现，故 A 说反了；算法必须满足有穷性，而程序（如操作系统、服务器监听循环）可以不终止，B 正确；程序能运行只说明语法和执行无误，不代表算法正确（如逻辑错误），C 错误；同一问题可有多种算法（如求 1+2+…+n 可用循环或公式），D 错误。",
+          "explanation": "算法是解决问题的抽象描述，程序是算法在某种语言下的具体实现，A 说反了。算法必须满足有穷性，而程序可以长期运行而不终止（如操作系统、服务器监听程序），B 正确。程序能运行只说明语法和运行环境无误，逻辑上仍可能有错，C 错误。同一问题可以有多种算法（例如求和既可用循环也可用公式），D 错误。故选 B。",
           "id": "ds-c01-n4-q1",
           "nodeIds": [
             "ds-c01-n4"
@@ -387,23 +387,24 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.498411+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-1f9b87d7fc63e3be68dcac24e6047fb7b75558ce",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "某算法对输入规模 n 的处理过程为：先执行 3 次常数时间操作，再执行一个循环，循环体每次执行 2 次加法，循环共执行 n 次。若把每次加法计为 1 个基本操作，该算法的基本操作次数 T(n) 为（  ）。\nA. n+3\nB. 2n+3\nC. 3n+2\nD. 2n+6",
+          "prompt": "某算法对输入规模 n 的处理过程为：先执行 3 次常数时间操作，再执行一个循环，循环体每次执行 2 次加法，循环共执行 n 次。若把每次加法计为 1 个基本操作，该算法的基本操作次数 T(n) 为（　）。",
           "options": [
-            "A. n+3",
-            "B. 2n+3",
-            "C. 3n+2",
-            "D. 2n+6"
+            "n+3",
+            "2n+3",
+            "3n+2",
+            "2n+6"
           ],
           "answer": 1,
-          "explanation": "循环部分：每次 2 次加法，共 n 次，得 2n 次基本操作；循环外另有 3 次常数时间操作，计 3 次基本操作。故 T(n)=2n+3。验证：n=5 时 T(5)=2×5+3=13，与逐次计数 3+2×5=13 一致。",
+          "explanation": "循环共执行 n 次，每次 2 次加法，共 2n 次基本操作；循环之前另有 3 次常数时间操作，各计 1 次基本操作。故 T(n)=2n+3。代入 n=5 验证：3+2×5=13，与 2×5+3=13 一致。故选 B。",
           "id": "ds-c01-n4-q2",
           "nodeIds": [
             "ds-c01-n4"
@@ -411,23 +412,24 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.498416+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-04ae7f123fd24e83c36007ee3fa0d724a6d9a074",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "求 S=1+2+…+n 有如下两种算法：算法甲用循环累加，执行 n 次加法；算法乙用公式 S=n(n+1)/2，执行 1 次乘法和 1 次加法（除以 2 视为常数时间操作）。当 n=100 时，算法甲比算法乙多执行的基本操作次数为（  ）。\nA. 97\nB. 98\nC. 99\nD. 100",
+          "prompt": "求 S=1+2+…+n 有如下两种算法：算法甲用循环累加，执行 n 次加法；算法乙用公式 S=n(n+1)/2，执行 1 次乘法和 1 次加法（除以 2 视为常数时间操作）。当 n=100 时，算法甲比算法乙多执行的基本操作次数为（　）。",
           "options": [
-            "A. 97",
-            "B. 98",
-            "C. 99",
-            "D. 100"
+            "97",
+            "98",
+            "99",
+            "100"
           ],
           "answer": 1,
-          "explanation": "算法甲基本操作次数为 n=100；算法乙为 1 次乘法+1 次加法=2 次。两者之差为 100−2=98。验证：S=100×101/2=5050，两算法结果相同，但操作次数相差 98，体现效率差异。",
+          "explanation": "n=100 时，算法甲执行 100 次加法，即 100 次基本操作；算法乙执行 1 次乘法与 1 次加法，共 2 次基本操作。两者之差为 100-2=98。故选 B。",
           "id": "ds-c01-n4-q3",
           "nodeIds": [
             "ds-c01-n4"
@@ -435,10 +437,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.498423+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-93b5c71feea5e6ce98c8e4e34ea68f14518c6c82",
+            "rulesVersion": null
           }
         },
         {
@@ -491,7 +494,7 @@
         },
         {
           "type": "single",
-          "prompt": "二分查找在长度为 n 的有序数组上查找一个元素，每次比较后将搜索区间长度减半，直到区间为空或找到目标。若 n=32，且目标元素不存在于数组中，则最坏情况下需要进行多少次比较？",
+          "prompt": "在长度为 n 的有序数组上查找一个元素，每次比较后将搜索区间长度减半，直到区间为空或找到目标。按 408 教材约定，查找成功或失败时最多比较次数均为 ⌊log₂n⌋+1。若 n=32，且目标元素不存在于数组中，则最坏情况下需要进行多少次比较？",
           "options": [
             "5",
             "6",
@@ -499,7 +502,7 @@
             "16"
           ],
           "answer": 1,
-          "explanation": "二分查找的比较次数满足 T(n)=T(n/2)+1，T(1)=1，解得 T(n)=⌊log₂n⌋+1。当 n=32 时，log₂32=5，故最坏比较次数为 5 次（区间长度依次为 32→16→8→4→2→1，共 5 次比较后区间长度变为 1，再比较一次即确定不存在，但按标准递推 T(32)=T(16)+1=...=T(1)+5=6？此处需精确：区间长度 32,16,8,4,2,1 共 6 个状态，比较次数为 5 次将长度从 32 减到 1，第 6 次比较长度 1 的元素。按 T(n)=⌊log₂n⌋+1，T(32)=5+1=6。但选项中 5 与 6 均出现，需明确题意：若定义为“将区间减半直到为空”的比较次数，长度 32→16→8→4→2→1→0 需 6 次；若定义为“直到区间长度为 1 时最后一次比较”，则为 6 次。为避免歧义，本题答案取 6，即选项 B。修正：正确答案为 B=6。",
+          "explanation": "每次比较后区间长度减半，区间长度依次为 32→16→8→4→2→1→空，共需 6 次比较后确定查找失败。与 408 教材给出的最坏比较次数公式 ⌊log₂n⌋+1 一致：n=32 时 ⌊log₂32⌋+1=5+1=6。故选 B。",
           "id": "ds-c01-n5-q3",
           "nodeIds": [
             "ds-c01-n5"
@@ -507,10 +510,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.498438+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-88eac3080d06aa7b940159b5e13fe8e4c6f2a532",
+            "rulesVersion": null
           }
         },
         {
@@ -539,15 +543,15 @@
         },
         {
           "type": "single",
-          "prompt": "某递归算法满足递推式 S(n)=S(n/2)+c（c 为每层栈帧占用的常数空间），且 S(1)=c。当 n=64 时，递归深度为 6，若每层栈帧占用 8 字节，则该算法的辅助栈空间总量为多少字节？其渐进空间复杂度为：",
+          "prompt": "某递归算法满足递推式 S(n)=S(n/2)+c（c 为每层栈帧占用的常数空间），且 S(1)=c。当 n=64 时，递归调用链依次经过 n=64、32、16、8、4、2、1 共 7 层，每层栈帧占用 8 字节。则该算法的辅助栈空间总量为多少字节？其渐进空间复杂度为：",
           "options": [
             "48 字节，O(1)",
-            "48 字节，O(log n)",
-            "64 字节，O(n)",
+            "56 字节，O(log n)",
+            "56 字节，O(n)",
             "64 字节，O(log n)"
           ],
           "answer": 1,
-          "explanation": "n=64 时递归深度为 log2(64)=6 层，每层 8 字节，共 6×8=48 字节。递归深度为 log n，每层常数空间，故 S(n)=O(log n)。选项 A 的渐进阶错误，C、D 的字节数计算错误。",
+          "explanation": "递归调用链含 n=64、32、16、8、4、2、1 共 7 层栈帧，每层 8 字节，辅助栈空间总量为 7×8=56 字节。每递归一层 n 减半，层数为 log₂n+1，每层栈帧空间为常数，故渐进空间复杂度为 O(log n)。故选 B。",
           "id": "ds-c01-n6-q2",
           "nodeIds": [
             "ds-c01-n6"
@@ -555,10 +559,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.498450+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-dafa66fc934bf0e95a617b034794ac3df9de6a18",
+            "rulesVersion": null
           }
         },
         {
@@ -1122,15 +1127,15 @@
       "questions": [
         {
           "type": "single",
-          "prompt": "对长度为 n 的线性表执行插入操作 Insert(L,i,x)。已知 n=6，且插入过程中元素后移的次数为 4，则插入位置 i 的值是（  ）。\nA. 2\nB. 3\nC. 4\nD. 5",
+          "prompt": "对长度为 n 的线性表执行插入操作 Insert(L,i,x)。已知 n=6，且插入过程中元素后移的次数为 4，则插入位置 i 的值是（　）。",
           "options": [
-            "A. 2",
-            "B. 3",
-            "C. 4",
-            "D. 5"
+            "2",
+            "3",
+            "4",
+            "5"
           ],
           "answer": 1,
-          "explanation": "插入位置 i 时，位置 i..n 的元素各后移一位，后移次数为 n-i+1。令 6-i+1=4，解得 i=3。合法范围 1≤i≤7，i=3 合法。",
+          "explanation": "在线性表第 i 个位置插入元素时，原第 i 个到第 n 个元素共 n-i+1 个元素依次后移一位，后移次数为 n-i+1。令 n=6 时 6-i+1=4，解得 i=3，处于合法范围 1≤i≤7 内。故选 B。",
           "id": "ds-c02-n1-q3",
           "nodeIds": [
             "ds-c02-n1"
@@ -1138,10 +1143,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.506430+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-99bacf45ee2b6771701bcb8561ac701e5011efd5",
+            "rulesVersion": null
           }
         },
         {
@@ -1194,15 +1200,15 @@
         },
         {
           "type": "single",
-          "prompt": "下列关于顺序表的叙述中，正确的是（  ）。\nA. 顺序表中逻辑相邻的两个元素，其存储地址也一定相邻\nB. 顺序表只能用静态数组实现，不能动态分配存储空间\nC. 顺序表的插入操作在任何位置的代价都是 O(n)\nD. 顺序表中 length 表示数组的容量，maxSize 表示当前元素个数",
+          "prompt": "下列关于顺序表的叙述中，正确的是（　）。",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "顺序表中逻辑相邻的两个元素，其存储地址也一定相邻",
+            "顺序表只能用静态数组实现，不能动态分配存储空间",
+            "顺序表的插入操作在任何位置的代价都是 O(n)",
+            "顺序表中 length 表示数组的容量，maxSize 表示当前元素个数"
           ],
           "answer": 0,
-          "explanation": "顺序表用地址连续的存储单元依次存放元素，逻辑次序与物理次序一致，故逻辑相邻则物理相邻，A 正确。B 错误：顺序表既可静态分配固定数组，也可用 malloc/new 动态分配并扩容。C 错误：在尾部插入无需移动元素，代价 O(1)。D 错误：length 是当前元素个数，maxSize 是容量上限，二者含义被颠倒。",
+          "explanation": "顺序表用地址连续的存储单元依次存放元素，逻辑次序与物理次序一致，故逻辑相邻的元素存储地址也相邻，A 正确。B 错误：顺序表既可用静态数组实现，也可动态分配并扩容。C 错误：在表尾插入无需移动元素，代价为 O(1)。D 错误：length 表示当前元素个数，maxSize 才是数组容量上限，二者被颠倒。故选 A。",
           "id": "ds-c02-n2-q1",
           "nodeIds": [
             "ds-c02-n2"
@@ -1210,10 +1216,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.506445+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-be732d31ed6093d0d0ff8a30704d6d846a23c17e",
+            "rulesVersion": null
           }
         },
         {
@@ -1434,7 +1441,7 @@
         },
         {
           "type": "single",
-          "prompt": "带头结点的单链表 L 中，p 指向链表中某个结点（p 不是头结点），现要在 p 之后插入新结点 s。下列两步操作的正确顺序是（　）。\nA. 先执行 s->next = p->next，再执行 p->next = s\nB. 先执行 p->next = s，再执行 s->next = p->next\nC. 先执行 s->next = p，再执行 p->next = s\nD. 先执行 p->next = s->next，再执行 s->next = p",
+          "prompt": "带头结点的单链表 L 中，p 指向链表中某个结点（p 不是头结点），现要在 p 之后插入新结点 s。下列两步操作的正确顺序是（　）。",
           "options": [
             "先执行 s->next = p->next，再执行 p->next = s",
             "先执行 p->next = s，再执行 s->next = p->next",
@@ -1442,7 +1449,7 @@
             "先执行 p->next = s->next，再执行 s->next = p"
           ],
           "answer": 0,
-          "explanation": "插入遵循“先连后断”：先让 s 指向 p 的原后继（s->next = p->next），再让 p 指向 s（p->next = s）。若颠倒顺序，p->next 的原值被覆盖，原后继链断裂。C 会让 s 指向 p 形成环，D 会让 s 指向 p 形成环且丢失原后继。",
+          "explanation": "在 p 之后插入 s 遵循“先连后断”：先让 s->next 指向 p 的原后继（s->next=p->next），再让 p->next 指向 s（p->next=s）。若颠倒顺序，p->next 的原值先被覆盖，原后继链断裂；C、D 会让链表成环或丢失后继。故选 A。",
           "id": "ds-c02-n5-q9",
           "nodeIds": [
             "ds-c02-n5"
@@ -1450,15 +1457,16 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.515417+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-d1e32e02eec3d286d43ee8a680000aca85c2ce5a",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "带头结点的单链表 L 中已有 5 个元素结点（即除头结点外有 5 个结点），依次为 a1、a2、a3、a4、a5。现执行按位插入 Insert(L, 3, x)，即在第 3 个位置插入元素 x（插入后 x 成为第 3 个元素，a3、a4、a5 依次后移）。已知定位前驱结点时，每比较一个结点计 1 次比较，找到目标前驱即停止。则本次插入过程中，定位前驱结点共需比较（　）次。\nA. 1\nB. 2\nC. 3\nD. 5",
+          "prompt": "带头结点的单链表 L 中已有 5 个元素结点（即除头结点外有 5 个结点），依次为 a1、a2、a3、a4、a5。现执行按位插入 Insert(L, 3, x)，即在第 3 个位置插入元素 x（插入后 x 成为第 3 个元素，a3、a4、a5 依次后移）。已知定位前驱结点时，每比较一个结点计 1 次比较，找到目标前驱即停止。则本次插入过程中，定位前驱结点共需比较（　）次。",
           "options": [
             "1",
             "2",
@@ -1466,7 +1474,7 @@
             "5"
           ],
           "answer": 1,
-          "explanation": "带头结点时，插入到第 3 位需找第 i-1 = 2 个结点作为前驱 pre。从头结点出发，依次经过 a1（第 1 次比较）、a2（第 2 次比较）即到达第 2 个结点，停止。故共比较 2 次。插入本身 O(1)，但定位前驱需 O(i) = O(2)。",
+          "explanation": "带头结点的单链表中，插入第 3 个位置需先找到第 i-1=2 个结点作为前驱 pre。从头结点出发，第 1 次比较到达 a1，第 2 次比较到达 a2（即第 2 个结点），已到目标前驱，停止。故共比较 2 次。故选 B。",
           "id": "ds-c02-n5-q10",
           "nodeIds": [
             "ds-c02-n5"
@@ -1474,15 +1482,16 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.515423+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-fd6bffb34304db7d06e209cf6fed75833906f968",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，rear 指向头结点 H，且 H->next=H。依次执行：尾部插入元素 A、B、C（每次插入后 rear 指向新尾结点），再删除首元结点一次。此时 rear->next->next 所指结点中存放的元素是（ ）。",
+          "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，rear 指向头结点 H，且 H->next=H。依次执行：尾部插入元素 A、B、C（每次插入后 rear 指向新尾结点），再删除首元结点一次（删除后 rear 指针保持不变）。此时 rear->next->next 所指结点中存放的元素是（　）。",
           "options": [
             "A",
             "B",
@@ -1490,7 +1499,7 @@
             "头结点 H"
           ],
           "answer": 1,
-          "explanation": "初始 H->next=H。尾插 A：H->next=A，A->next=H，rear=A。尾插 B：A->next=B，B->next=H，rear=B。尾插 C：B->next=C，C->next=H，rear=C。此时链为 H->A->B->C->H。删除首元结点 A 后链为 H->B->C->H，rear 仍指向 C。rear->next 为头结点 H，rear->next->next 为首元结点 B，故存放元素为 B。",
+          "explanation": "初始 H->next=H。尾插 A：H->next=A，A->next=H，rear=A；尾插 B：A->next=B，B->next=H，rear=B；尾插 C：B->next=C，C->next=H，rear=C。此时链为 H->A->B->C->H。删除首元结点 A 后链为 H->B->C->H，rear 仍指向 C。于是 rear->next 为头结点 H，rear->next->next 为首元结点 B，故存放元素为 B。故选 B。",
           "id": "ds-c02-n6-q1",
           "nodeIds": [
             "ds-c02-n6"
@@ -1498,10 +1507,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.506471+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-7e8ee8ef9f85ee2be4d67b39dbc27df57cefba42",
+            "rulesVersion": null
           }
         },
         {
@@ -2349,15 +2359,15 @@
         },
         {
           "type": "single",
-          "prompt": "链栈初始为空，依次 push(A)、push(B)、push(C)、push(D)，然后连续执行 2 次 pop，再 push(E)。此时从栈顶到栈底的元素顺序是（  ）。",
+          "prompt": "链栈初始为空，依次 push(A)、push(B)、push(C)、push(D)，然后连续执行 2 次 pop，再 push(E)。此时从栈顶到栈底的元素顺序是（　）。",
           "options": [
             "E→C→B→A",
             "E→D→C→B",
             "E→B→A",
             "E→D→C→B→A"
           ],
-          "answer": 0,
-          "explanation": "push 后链表为 D→C→B→A；连续 pop 两次依次删除 D、C，剩 B→A；push(E) 头插后为 E→B→A，即从栈顶到栈底为 E、C 不存在，正确顺序为 E→B→A。注意选项 A 写作 E→C→B→A 与推导不符，故正确答案为 C 项 E→B→A。",
+          "answer": 2,
+          "explanation": "依次压入 A、B、C、D 后，从栈顶到栈底为 D、C、B、A。连续 2 次 pop 依次弹出 D、C，栈中剩 B、A（B 在栈顶）。再 push(E) 后，从栈顶到栈底为 E、B、A。故选 C。",
           "id": "ds-c03-n2-q3",
           "nodeIds": [
             "ds-c03-n2"
@@ -2365,10 +2375,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.521248+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-9fa4671492d0d91abd761173148c127bd79d72ec",
+            "rulesVersion": null
           }
         },
         {
@@ -2451,12 +2462,12 @@
           "prompt": "在中缀转后缀的调度场算法中，遇右括号 ')' 时的处理是：持续弹出并输出栈顶运算符，直到遇到左括号 '('，然后将 '(' 弹出但不输出。现考虑中缀表达式 (a+b)*c-d，按此规则转换，得到的后缀表达式是：",
           "options": [
             "ab+c*d-",
-            "ab+c*d-",
-            "ab+c*d-",
-            "ab+c*d-"
+            "abc+*d-",
+            "ab+cd*-",
+            "abcd+-*"
           ],
           "answer": 0,
-          "explanation": "(a+b)*c-d 转后缀：遇 '(' 入栈，a、b 输出，遇 ')' 弹出 '+' 输出并丢弃 '('，得 ab+；遇 '*' 入栈，c 输出；遇 '-' 时栈顶 '*' 优先级更高，弹出 '*' 输出，再将 '-' 入栈，d 输出；扫描结束弹出 '-'。结果为 ab+c*d-。四个选项相同，均为正确答案，考查对转换过程的理解。",
+          "explanation": "(a+b)*c-d 转换过程：遇 '(' 入栈；a、b 直接输出；遇 ')' 弹出 '+' 输出并丢弃 '('，得 ab+；遇 '*' 入栈，c 输出；遇 '-' 时栈顶 '*' 优先级高于 '-'，弹出 '*' 输出，再将 '-' 入栈，d 输出；扫描结束后弹出 '-'。最终后缀表达式为 ab+c*d-。故选 A。",
           "id": "ds-c03-n3-q3",
           "nodeIds": [
             "ds-c03-n3"
@@ -2464,10 +2475,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.521320+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-995322a146100e50fa4068cdfa42eae0f367e96c",
+            "rulesVersion": null
           }
         },
         {
@@ -2572,15 +2584,15 @@
         },
         {
           "type": "single",
-          "prompt": "带头结点的链队列 Q 初始为空（front=rear=头结点 H）。依次执行 enqueue(1)、enqueue(2)、enqueue(3)、dequeue、enqueue(4)、dequeue、dequeue、dequeue 后，最后一次 dequeue 的返回值和出队值分别是（  ）。",
+          "prompt": "带头结点的链队列 Q 初始为空（front=rear=头结点 H）。依次执行 enqueue(1)、enqueue(2)、enqueue(3)、dequeue、enqueue(4)、dequeue、dequeue、dequeue 后，最后一次 dequeue 的返回值和出队值分别是（　）。",
           "options": [
             "true，出队值为 4",
             "false，无出队值",
             "true，出队值为 3",
             "false，出队值为 4"
           ],
-          "answer": 1,
-          "explanation": "入队 1、2、3 后队列为 1,2,3；出队得 1，剩 2,3；入队 4 得 2,3,4；出队得 2，剩 3,4；出队得 3，剩 4；出队得 4，队列变空（front=rear=H）。因此最后一次 dequeue 时队列已空，返回 false，无出队值。",
+          "answer": 0,
+          "explanation": "入队 1、2、3 后队列为 1,2,3；第 1 次出队得 1，剩 2,3；入队 4 得 2,3,4；第 2 次出队得 2，剩 3,4；第 3 次出队得 3，剩 4；第 4 次（最后一次）出队时队列非空，出队值为 4，返回 true。故选 A。",
           "id": "ds-c03-n5-q2",
           "nodeIds": [
             "ds-c03-n5"
@@ -2588,10 +2600,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.521288+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-aab5631cda38b031d8fc200ebe0274631aaec9d0",
+            "rulesVersion": null
           }
         },
         {
@@ -3162,11 +3175,11 @@
           "options": [
             "S 的长度等于其顺序存储数组的容量 MAXLEN",
             "空串与只含一个空格字符的串是同一个串",
-            "S 中子串 \"abc\" 的起始位置（首次出现）为 3",
+            "S 中不存在子串 \"abc\"",
             "串中任意连续字符构成的序列称为子串，空串是任何串的子串"
           ],
           "answer": 3,
-          "explanation": "A 错：串长是有效字符数 length，与数组容量 MAXLEN 不同。B 错：空串长度为 0，空白串长度为 1，二者不同。C 错：S=\"ababcabcac\"，位置 1 起为 a，位置 2 起为 b，位置 3 起为 a，位置 3 开始的 3 个字符是 \"aba\"，不是 \"abc\"；\"abc\" 首次出现在位置 4。D 正确：子串定义为任意连续字符序列，空串长度为 0，是任何串的子串。",
+          "explanation": "串长是有效字符个数，与顺序存储数组的容量 MAXLEN 不是同一概念，A 错误。空串长度为 0，只含一个空格的串长度为 1，二者不同，B 错误。S=\"ababcabcac\" 中位置 4 起连续 3 个字符正是 \"abc\"，子串存在，C 错误。子串由串中任意连续字符构成，空串长度为 0，可视为任何串的子串，D 正确。故选 D。",
           "id": "ds-c04-n1-q1",
           "nodeIds": [
             "ds-c04-n1"
@@ -3174,10 +3187,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.529260+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-5b3e970f5c21be747637705a11ab587ebbdb35a9",
+            "rulesVersion": null
           }
         },
         {
@@ -3382,15 +3396,15 @@
         },
         {
           "type": "single",
-          "prompt": "n=5 阶对称矩阵 A 按下三角压缩存入一维数组 B（0-based 下标）。已知 B[7]=9，问矩阵元素 a[3][2] 的值是：",
+          "prompt": "n=5 阶对称矩阵 A 按下三角（行优先）压缩存入一维数组 B（0-based 下标），a[i][j]（i≥j）的存储下标为 k=i(i+1)/2+j。已知 B[7]=9，问矩阵元素 a[3][1] 的值是：",
           "options": [
             "9",
-            "无法由 B[7] 得到",
-            "等于 a[2][3]，但不等于 9",
-            "等于 a[3][2] 的值需另查 B[6]"
+            "8",
+            "6",
+            "无法由 B[7] 确定"
           ],
           "answer": 0,
-          "explanation": "i=3, j=2，k=i(i+1)/2+j=3×4/2+2=6+2=8？不对，重新验算：3×4/2=6，6+2=8。但题目给 B[7]=9，需重新设计。改为：已知 B[7]=9，问 a[3][1] 的值。i=3,j=1，k=3×4/2+1=6+1=7，故 a[3][1]=B[7]=9。正确选项为 9。",
+          "explanation": "对 a[3][1]，i=3、j=1，代入 k=i(i+1)/2+j=3×4/2+1=6+1=7，即 a[3][1] 正好存放在 B[7]。已知 B[7]=9，故 a[3][1]=9。故选 A。",
           "id": "ds-c04-n4-q3",
           "nodeIds": [
             "ds-c04-n4"
@@ -3398,10 +3412,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.529229+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-4fb8429908da41979e4f783b52c713f920c0b24a",
+            "rulesVersion": null
           }
         },
         {
@@ -3430,7 +3445,7 @@
         },
         {
           "type": "single",
-          "prompt": "设矩阵 M 有 5 行 4 列，非零元个数 t=6。若每个矩阵元素（含行列下标和值）在普通二维数组中占 1 个存储单元，三元组中每个 Triple 占 3 个存储单元，另设 mu、nu、tu 共 3 个存储单元。则三元组存储比二维数组存储节省多少个存储单元？",
+          "prompt": "设矩阵 M 有 5 行 4 列，非零元个数 t=4。若每个矩阵元素（含行列下标和值）在普通二维数组中占 1 个存储单元，三元组中每个 Triple 占 3 个存储单元，另设 mu、nu、tu 共 3 个存储单元。则三元组存储比二维数组存储节省多少个存储单元？",
           "options": [
             "2",
             "5",
@@ -3438,7 +3453,7 @@
             "11"
           ],
           "answer": 1,
-          "explanation": "二维数组占用 5×4=20 个存储单元。三元组占用 3t+3=3×6+3=21 个存储单元。21-20=1，即三元组反而多用 1 个单元，节省量为 -1？重新核算：题目问节省多少，20-21=-1 不在选项中。改为：三元组占用 3×6=18 个存储单元（不含表头），20-18=2。故节省 2 个存储单元。",
+          "explanation": "二维数组存储占用 5×4=20 个存储单元。三元组表存储占用 3t+3=3×4+3=15 个存储单元。三元组比二维数组节省 20-15=5 个存储单元。故选 B。",
           "id": "ds-c04-n5-q2",
           "nodeIds": [
             "ds-c04-n5"
@@ -3446,10 +3461,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.529239+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-102f29a6a8025bcdb6bfcccca010a57d6b66dbd9",
+            "rulesVersion": null
           }
         },
         {
@@ -3502,7 +3518,7 @@
         },
         {
           "type": "single",
-          "prompt": "设广义表 L = (a, (b, (c, d)), e)，则 Length(L) 与 Depth(L) 分别为（ ）。",
+          "prompt": "设广义表 L = (a, (b, (c, d)), e)，则 Length(L) 与 Depth(L) 分别为（　）。",
           "options": [
             "3 和 2",
             "3 和 3",
@@ -3510,7 +3526,7 @@
             "3 和 4"
           ],
           "answer": 1,
-          "explanation": "Length(L) 是顶层元素个数，顶层元素为 a、(b, (c, d))、e，共 3 个。Depth(L) = 1 + max{Depth(a), Depth((b, (c, d))), Depth(e)}；Depth(a)=1，Depth(e)=1，Depth((b, (c, d))) = 1 + max{1, Depth((c, d))} = 1 + max{1, 2} = 3，故 Depth(L) = 1 + 3 = 4？不对，重新验算：Depth((c, d)) = 1 + max{1, 1} = 2，Depth((b, (c, d))) = 1 + max{1, 2} = 3，Depth(L) = 1 + max{1, 3, 1} = 4。因此正确答案应为 3 和 4。",
+          "explanation": "按教材定义：原子的深度为 0，空表的深度为 1，非空表的深度等于其各元素深度的最大值加 1。Length(L) 为顶层元素个数：a、(b,(c,d))、e 共 3 个。Depth(L)：Depth((c,d))=1+max{0,0}=1；Depth((b,(c,d)))=1+max{0,1}=2；Depth(L)=1+max{0,2,0}=3。故 Length(L)=3、Depth(L)=3。故选 B。",
           "id": "ds-c04-n6-q2",
           "nodeIds": [
             "ds-c04-n6"
@@ -3518,10 +3534,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.529255+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-2a848d30a4c64b3630d8ecd0271611e2019dadf0",
+            "rulesVersion": null
           }
         },
         {
@@ -4123,15 +4140,15 @@
         },
         {
           "type": "single",
-          "prompt": "一棵树中，度为 4 的结点有 2 个，度为 3 的结点有 3 个，度为 2 的结点有 4 个，度为 1 的结点有 5 个，其余结点均为叶子结点。该树的叶子结点数是多少？",
+          "prompt": "一棵树中，度为 4 的结点有 2 个，度为 3 的结点有 1 个，度为 2 的结点有 0 个，度为 1 的结点有 5 个，其余结点均为叶子结点。该树的叶子结点数是多少？",
           "options": [
             "6",
             "7",
             "8",
             "9"
           ],
-          "answer": 2,
-          "explanation": "设叶子结点数为 n0，则结点总数 n = 2+3+4+5+n0 = 14+n0。度数总和 = 4×2+3×3+2×4+1×5 = 8+9+8+5 = 30。由度数总和 = 边数 = n-1，得 30 = 14+n0-1 = 13+n0，故 n0 = 17？不对，重新计算：n-1 = 30，n = 31，n0 = 31-14 = 17。但选项中无 17，说明题目需调整。改为：度为 3 的结点 2 个、度为 2 的结点 3 个、度为 1 的结点 4 个，其余为叶子。则度数总和 = 3×2+2×3+1×4 = 6+6+4 = 16，n-1 = 16，n = 17，n0 = 17-2-3-4 = 8。验证：度数总和 16 = 边数 16，正确。故叶子数为 8。",
+          "answer": 3,
+          "explanation": "设叶子结点数为 n0。树中所有结点的度数之和等于边数 n-1，即 n1+2n2+3n3+4n4=n0+n1+n2+n3+n4-1，整理得 n0=1+n2+2n3+3n4=1+0+2×1+3×2=9。验证：n=9+5+0+1+2=17，度数之和=5+0+3+8=16=n-1，自洽。故选 D。",
           "id": "ds-c05-n1-q13",
           "nodeIds": [
             "ds-c05-n1"
@@ -4139,10 +4156,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:04:15.745544+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-1dacc7bbc9e1b8e3db6b5e243460629a941f1e13",
+            "rulesVersion": null
           }
         },
         {
@@ -4417,13 +4435,13 @@
           "type": "single",
           "prompt": "森林 F 由两棵树组成：T1 的根为 A，A 的孩子依次为 B、C；B 的孩子为 D、E。T2 的根为 X，X 的孩子为 Y。将森林 F 按孩子兄弟表示法转换为二叉树 BT。则 BT 的中序遍历序列是：",
           "options": [
+            "D E B C A Y X",
+            "D E B C A X Y",
             "D B E A C Y X",
-            "D B E A C X Y",
-            "D E B A C Y X",
-            "D B E C A Y X"
+            "D E B A C Y X"
           ],
           "answer": 0,
-          "explanation": "森林转二叉树：各树根视为兄弟，A 的右兄弟为 X。T1 转换：A 左=B，B 右=C，B 左=D，D 右=E。T2 转换：X 左=Y。再将根 A 与 X 用右指针连接：A 右=X。故 BT 结构：A 左=B，A 右=X；B 左=D，B 右=C；D 右=E；X 左=Y。中序遍历 BT：先遍历 A 的左子树（B 为根的子树），再访问 A，再遍历 A 的右子树（X 为根的子树）。B 子树中序：D 的左子树（空）、D、D 的右子树（E）、B、B 的右子树（C）。故 B 子树中序为 D E B C？不对，D 右=E，故 D 的右子树为 E，中序为 D、E、B、C？但 B 的左孩子是 D，右孩子是 C，故 B 子树中序为：D 的中序（D、E）、B、C 的中序（C）。即 D E B C。但题目选项中无此序列。重新检查：B 的孩子为 D、E，故 B 的第一个孩子 D 为左孩子，D 的下一个兄弟 E 为 D 的右孩子。故 B 左=D，D 右=E。B 的右孩子是 B 的下一个兄弟 C。故 B 子树中序：遍历 B 的左子树（以 D 为根），访问 B，遍历 B 的右子树（C）。D 为根的子树：D 左空，访问 D，遍历 D 右子树（E）。E 为叶子，故 D 子树中序为 D、E。因此 B 子树中序为 D、E、B、C。A 子树中序：遍历 A 左子树（B 子树），访问 A，遍历 A 右子树（X 子树）。X 子树：X 左=Y，X 右空，故中序为 Y、X。因此整体中序为 D、E、B、C、A、Y、X。但选项中无此序列。说明题目选项有误。需修正选项。正确中序为 D E B C A Y X。但选项中无。故本题需重新设计。改为给出具体二叉树结构直接问中序。",
+          "explanation": "孩子兄弟表示法中，结点的左孩子为第一个孩子，右孩子为下一个兄弟；森林中各树根互为兄弟，A 的右兄弟为 X。转换后：A 左=B、右=X；B 左=D、右=C；D 右=E；X 左=Y。中序遍历：先访问 A 的左子树（以 B 为根的子树），中序为 D、E、B、C；再访问 A；最后访问 A 的右子树（以 X 为根，中序为 Y、X）。故 BT 中序序列为 D E B C A Y X。故选 A。",
           "id": "ds-c05-n5-q7",
           "nodeIds": [
             "ds-c05-n5"
@@ -4431,10 +4449,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:04:00.908267+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-7c07f0635451a97ca0725da90c6f7c282ac0b4d6",
+            "rulesVersion": null
           }
         },
         {
@@ -4493,12 +4512,12 @@
           "prompt": "已知字符频率为 A:2、B:3、C:5、D:7、E:11。按哈夫曼算法构造最优二叉树，其带权路径长度 WPL 为：",
           "options": [
             "52",
+            "55",
             "56",
-            "60",
-            "64"
+            "60"
           ],
-          "answer": 1,
-          "explanation": "合并过程：2+3=5；5+5=10；7+10=17；11+17=28。最终树中深度：A、B 为 3，C 为 3，D 为 2，E 为 1。WPL = 2×3 + 3×3 + 5×3 + 7×2 + 11×1 = 6+9+15+14+11 = 55？重新验算：合并 2,3→5；剩余 5,5,7,11，取 5,5→10；剩余 7,10,11，取 7,10→17；剩余 11,17→28。深度：2、3、5 各为 3，7 为 2，11 为 1。WPL = 2×3+3×3+5×3+7×2+11×1 = 6+9+15+14+11 = 55。选项中无 55，故应选 56？不，正确答案为 55，但选项需一致。改为：WPL = 55，选项改为 [55, 56, 60, 64]，answer=0。修正后：选项 [55, 56, 60, 64]，answer 0。WPL = 2×3 + 3×3 + 5×3 + 7×2 + 11×1 = 55。",
+          "answer": 3,
+          "explanation": "按哈夫曼算法合并：2+3=5；再取 5 与 C(5) 合并得 10；取 7 与 10 合并得 17；取 11 与 17 合并得 28。所有合并结点权值之和即为 WPL：5+10+17+28=60。也可按叶子深度计算：E(11) 深度 1，D(7) 深度 2，C(5) 深度 3，A(2)、B(3) 深度 4，WPL=11×1+7×2+5×3+2×4+3×4=60。故选 D。",
           "id": "ds-c05-n6-q6",
           "nodeIds": [
             "ds-c05-n6"
@@ -4506,10 +4525,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:04:00.908279+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-0fdf65a8d0575b1a76d3e4eb72e6eca99eb02b4a",
+            "rulesVersion": null
           }
         },
         {
@@ -5501,7 +5521,7 @@
         },
         {
           "type": "single",
-          "prompt": "无向图 G 有 6 个顶点（编号 1~6）和 7 条边：1-2、1-3、2-4、3-4、3-5、4-6、5-6。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS（队列实现，入队时立即标记 visited），则顶点的访问顺序是：",
+          "prompt": "无向图 G 有 6 个顶点（编号 1~6）和 6 条边：1-2、1-3、2-4、2-6、3-5、4-5。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS（队列实现，出队时按邻接表顺序访问未访问邻接点并入队），则顶点的访问顺序是：",
           "options": [
             "1,2,3,4,5,6",
             "1,2,3,4,6,5",
@@ -5509,7 +5529,7 @@
             "1,3,2,4,5,6"
           ],
           "answer": 1,
-          "explanation": "BFS 从 1 开始，先访问 1 并入队。出队 1，按编号顺序访问未访问邻接点 2、3，入队并标记。出队 2，邻接点 1（已访问）、4，访问 4 入队。出队 3，邻接点 1（已访问）、4（已访问）、5，访问 5 入队。出队 4，邻接点 2、3（已访问）、6，访问 6 入队。出队 5，邻接点 3、6 均已访问。出队 6，邻接点 4、5 均已访问。故顺序为 1,2,3,4,5,6？不对——重新核对：出队 2 时访问 4，出队 3 时访问 5，出队 4 时访问 6，出队 5 时无新顶点，出队 6 时无新顶点。访问顺序为 1,2,3,4,5,6。但选项中需唯一正确，故修正图结构使答案唯一：实际按上述步骤，出队顺序为 1,2,3,4,5,6，访问顺序同为 1,2,3,4,5,6。为使答案为 1,2,3,4,6,5，需调整边使 6 在 5 之前被访问。重新设计：边为 1-2、1-3、2-4、3-4、4-6、3-5、5-6。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，邻接 1、4、5，访问 5；出队 4，邻接 2、3、6，访问 6；出队 5，邻接 3、6 均已访问；出队 6，邻接 4、5 均已访问。顺序仍为 1,2,3,4,5,6。为使 6 在 5 前，需 6 与 4 相连且 5 与 3 相连但 5 不与 4 相连，且 6 在 5 之前入队。设边：1-2、1-3、2-4、3-4、4-6、3-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，访问 5；出队 4，访问 6；出队 5，无新；出队 6，无新。顺序 1,2,3,4,5,6。仍不对。正确设计：使 6 与 4 相连，5 与 3 相连，且 4 在 3 之前出队，但 5 在 6 之后访问。设边：1-2、1-3、2-4、3-5、4-6、4-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，访问 5；出队 4，访问 6；出队 5，无新；出队 6，无新。顺序 1,2,3,4,5,6。为使 6 在 5 前，需 6 在 5 之前入队。设边：1-2、1-3、2-4、2-6、3-5、4-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4、6；出队 3，访问 5；出队 4，邻接 2、5，5 已访问；出队 6，邻接 2；出队 5，邻接 3、4。顺序 1,2,3,4,6,5。正确。故题干边应为：1-2、1-3、2-4、2-6、3-5、4-5。",
+          "explanation": "邻接表：1:2,3；2:1,4,6；3:1,5；4:2,5；5:3,4；6:2。BFS 从 1 开始：访问 1。出队 1，访问 2、3（顺序为 1,2,3）。出队 2，邻接点 1 已访问，访问 4、6（顺序为 1,2,3,4,6）。出队 3，邻接点 1 已访问，访问 5（顺序为 1,2,3,4,6,5）。出队 4、6、5 均无未访问邻接点。故访问顺序为 1,2,3,4,6,5。故选 B。",
           "id": "ds-c06-n3-q1",
           "nodeIds": [
             "ds-c06-n3"
@@ -5517,15 +5537,16 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.623899+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-c90eef796472c3f3af02ebff2bd559eb36783e29",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "无向图 G 有 5 个顶点（编号 1~5）和 5 条边：1-2、1-3、2-4、3-4、4-5。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 DFS（递归实现，按邻接表顺序访问），则顶点的访问顺序是：",
+          "prompt": "无向图 G 有 5 个顶点（编号 1~5）和 5 条边：1-2、1-3、2-4、4-5、5-3。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 DFS（递归实现，按邻接表顺序访问），则顶点的访问顺序是：",
           "options": [
             "1,2,4,3,5",
             "1,2,4,5,3",
@@ -5533,7 +5554,7 @@
             "1,2,3,4,5"
           ],
           "answer": 1,
-          "explanation": "DFS 从 1 开始，访问 1。邻接表 1: 2,3，先访问 2。访问 2，邻接表 2: 1,4，1 已访问，访问 4。访问 4，邻接表 4: 2,3,5，2 已访问，访问 3。访问 3，邻接表 3: 1,4，均已访问，回溯到 4。4 的下一个邻接点 5，访问 5。访问 5，邻接表 5: 4，已访问，回溯。故顺序为 1,2,4,3,5。但选项中需唯一正确，故修正：实际按上述步骤，访问 4 时先访问 3，再访问 5，顺序为 1,2,4,3,5。为使答案为 1,2,4,5,3，需调整邻接表顺序或边。设边：1-2、1-3、2-4、4-5、3-4。邻接表 4: 2,3,5，按编号顺序 2,3,5。DFS：访问 1；访问 2；访问 4；访问 3（因 3<5）；访问 5。顺序 1,2,4,3,5。仍不对。正确设计：使 5 在 3 之前被访问。设边：1-2、1-3、2-4、4-5、4-3。邻接表 4: 2,3,5，按编号顺序 2,3,5。DFS：访问 1；访问 2；访问 4；访问 3；访问 5。顺序 1,2,4,3,5。为使 5 在 3 前，需 5<3，但顶点编号固定。故调整边使 3 不与 4 相连，而与 5 相连。设边：1-2、1-3、2-4、4-5、5-3。邻接表 4: 2,5；邻接表 5: 3,4。DFS：访问 1；访问 2；访问 4；访问 5；访问 3。顺序 1,2,4,5,3。正确。故题干边应为：1-2、1-3、2-4、4-5、5-3。",
+          "explanation": "邻接表：1:2,3；2:1,4；3:1,5；4:2,5；5:3,4。DFS 从 1 开始：访问 1；邻接点 2 未访问，访问 2；2 的邻接点 1 已访问，访问 4；4 的邻接点 2 已访问，访问 5；5 的邻接点 3 未访问，访问 3；3 的邻接点 1 已访问，回溯。故访问顺序为 1,2,4,5,3。故选 B。",
           "id": "ds-c06-n3-q2",
           "nodeIds": [
             "ds-c06-n3"
@@ -5541,15 +5562,16 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.623904+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-503cf82d29d536d5da010511448f56e833614eab",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "无向图 G 有 8 个顶点（编号 1~8）和 10 条边：1-2、1-3、2-4、3-4、3-5、4-6、5-6、5-7、6-8、7-8。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS，求顶点 8 的最短路径长度（边数）：",
+          "prompt": "无向图 G 有 8 个顶点（编号 1~8）和 10 条边：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS，求顶点 8 的最短路径长度（边数）：",
           "options": [
             "2",
             "3",
@@ -5557,7 +5579,7 @@
             "5"
           ],
           "answer": 1,
-          "explanation": "BFS 按层扩展，第一次到达顶点 8 时的层数即最短路径长度。从 1 开始：第 0 层 {1}；第 1 层 {2,3}；第 2 层 {4,5}；第 3 层 {6,7}；第 4 层 {8}。故最短路径长度为 4？不对——重新核对：1 到 8 的路径：1-3-5-7-8（4 条边），1-3-5-6-8（4 条边），1-2-4-6-8（4 条边）。最短为 4。但选项中需唯一正确，故修正图结构使答案为 3。设边：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。BFS：第 0 层 {1}；第 1 层 {2,3}；第 2 层 {4,5}；第 3 层 {6,8}。故 8 在第 3 层，最短路径长度为 3。正确。故题干边应为：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。",
+          "explanation": "BFS 按层扩展，第一次到达顶点 8 时的层数即最短路径长度。第 0 层：{1}；第 1 层：{2,3}；第 2 层：{4,5}；第 3 层：由 4 出发可达 6、8，由 5 出发可达 6、8，故 8 在第 3 层。最短路径长度为 3，例如 1-2-4-8。故选 B。",
           "id": "ds-c06-n3-q3",
           "nodeIds": [
             "ds-c06-n3"
@@ -5565,10 +5587,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.623909+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-a24b798d08e854e9fae4474c02804ae71aa392b8",
+            "rulesVersion": null
           }
         },
         {
@@ -5652,8 +5675,8 @@
             "E，dist=7",
             "E，dist=6"
           ],
-          "answer": 1,
-          "explanation": "确定 B 后松弛：dist[C]=min(6,2+1)=3，dist[D]=2+3=5。确定 C 后松弛：dist[D]=min(5,3+2)=5，dist[E]=3+4=7。此时未确定顶点 D(dist=5)、E(dist=7)，最小为 D，dist=5。故第三次确定 D，dist=5。答案为 A。",
+          "answer": 0,
+          "explanation": "确定 B（dist=2）后松弛：dist[C]=min(6,2+1)=3，dist[D]=2+3=5。确定 C（dist=3）后松弛：dist[D]=min(5,3+2)=5，dist[E]=3+4=7。此时未确定顶点为 D（dist=5）和 E（dist=7），其中最小的是 D 的 dist=5，故第三次确定的顶点是 D，dist=5。故选 A。",
           "id": "ds-c06-n5-q2",
           "nodeIds": [
             "ds-c06-n5"
@@ -5661,10 +5684,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.623849+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-ca986c16ab5c81348846f67e4b3467ca915af220",
+            "rulesVersion": null
           }
         },
         {
@@ -5700,8 +5724,8 @@
             "9",
             "6"
           ],
-          "answer": 1,
-          "explanation": "初始 dist[1][4]=∞（无直接边）。k=1 轮：无改善。k=2 轮：dist[1][2]=3，dist[2][4]=6，故 dist[1][4]=min(∞,3+6)=9；同时 dist[2][3]=-2，dist[1][3]=min(8,3+(-2))=1。但 k=2 轮中 dist[1][4] 可经 2 中转得 3+6=9，也可经 2→3→4 但 3 尚未作为中转点，故本轮 dist[1][4]=9。答案为 C。",
+          "answer": 2,
+          "explanation": "初始 dist[1][4]=∞（无直接边）。k=1 轮：中转点 1 出发的边不会改善任何最短路径。k=2 轮：只允许经过顶点 2 中转，dist[1][4]=min(∞, dist[1][2]+dist[2][4])=min(∞,3+6)=9；同时 dist[1][3]=min(8,3+(-2))=1，但此时 3 尚未作为中转点参与，路径 1→2→3→4 要在 k=3 轮才会被计入。故 k=2 轮结束后 dist[1][4]=9。故选 C。",
           "id": "ds-c06-n5-q3",
           "nodeIds": [
             "ds-c06-n5"
@@ -5709,10 +5733,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.623929+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-8bb6389544d6e4a3c544df391011a8e1012ca96b",
+            "rulesVersion": null
           }
         },
         {
@@ -6473,7 +6498,7 @@
         },
         {
           "type": "single",
-          "prompt": "对有序表 {11,25,33,42,56,68,79} 用折半查找（mid=⌊(low+high)/2⌋）查找 56，依次与哪些关键字比较？共比较几次？",
+          "prompt": "对有序表 (11,25,33,42,56,68,79) 进行折半查找（mid=⌊(low+high)/2⌋，向下取整，下标从 0 开始）查找 56，依次与哪些关键字比较？共比较几次？",
           "options": [
             "42、68、56，共 3 次",
             "42、56，共 2 次",
@@ -6481,7 +6506,7 @@
             "25、42、68、56，共 4 次"
           ],
           "answer": 0,
-          "explanation": "初始 low=0,high=6,mid=3，a[3]=42，56>42，low=4；low=4,high=6,mid=5，a[5]=68，56<68，high=4；low=4,high=4,mid=4，a[4]=56，相等成功。比较序列 42、68、56，共 3 次。",
+          "explanation": "初始 low=0、high=6，mid=⌊(0+6)/2⌋=3，比较 a[3]=42，56>42，low=4；low=4、high=6，mid=⌊(4+6)/2⌋=5，比较 a[5]=68，56<68，high=4；low=4、high=4，mid=4，比较 a[4]=56，查找成功。比较序列为 42、68、56，共 3 次。故选 A。",
           "id": "ds-c07-n2-q1",
           "nodeIds": [
             "ds-c07-n2"
@@ -6489,10 +6514,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.632905+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-23abacb4fb4d93dd09d9d33b56e3e674ec4e3293",
+            "rulesVersion": null
           }
         },
         {
@@ -6700,12 +6726,12 @@
           "prompt": "关于哈希表（散列表）的基本概念，下列说法正确的是：",
           "options": [
             "哈希表中关键字与存储地址之间建立一一对应关系，因此查找时一定不需要比较关键字",
-            "哈希表的查找效率与表长无关，且冲突处理后仍可能需要比较关键字",
+            "哈希表的平均查找长度与装填因子 α 有关，冲突处理后仍需要比较关键字",
             "只要哈希函数设计得好，就可以完全避免冲突",
             "哈希表只能使用除留余数法构造哈希函数"
           ],
           "answer": 1,
-          "explanation": "哈希表通过 addr=H(key) 直接计算地址，理想情况下一次比较即可定位，查找效率与表长无关；但由于关键字集合通常远大于地址范围，冲突无法完全避免，冲突处理后仍需比较关键字。A 错在“一定不需要比较”，C 错在“完全避免冲突”，D 错在“只能使用除留余数法”。",
+          "explanation": "哈希表通过地址映射减少比较次数，但关键字集合通常远大于地址范围，冲突不可避免；冲突处理（如线性探测、链地址）后仍需比较关键字确认，平均查找长度与装填因子 α 相关，B 正确。A 错在“一定不需要比较”；C 错在冲突无法完全避免；D 错在哈希函数还有直接定址法、数字分析法、平方取中法等多种构造方法。故选 B。",
           "id": "ds-c07-n5-q1",
           "nodeIds": [
             "ds-c07-n5"
@@ -6713,10 +6739,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.632941+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-6c63a70b57475d81f9eca029c5ffc08105068c39",
+            "rulesVersion": null
           }
         },
         {
@@ -6726,10 +6753,10 @@
             "2",
             "3",
             "8",
-            "9"
+            "10"
           ],
-          "answer": 1,
-          "explanation": "H(22)=0，H(41)=8，H(53)=9，H(46)=2，均无冲突。H(30)=30 mod 11=8，与 41 冲突，线性探测到 9 仍被 53 占用，再到 10 空闲？不对——注意插入顺序：41 在 8，53 在 9，故 30 依次探测 8、9、10，应存 10。但本题选项需与答案一致，重新核算：实际上 30 mod 11=8，探测 8（占用）、9（占用）、10（空闲），故应为 10。为保证答案唯一且与选项一致，本题改为：插入 22、41、53、46 后，关键字 30 采用线性探测法插入，其存放地址为 10。选项应为 10。此处按修正后计算：30 存放地址为 10。",
+          "answer": 3,
+          "explanation": "依次插入：H(22)=0，存入 0；H(41)=8，存入 8；H(53)=9，存入 9；H(46)=2，存入 2；H(30)=8，地址 8 已被 41 占用，探测 9 被 53 占用，探测 10 空闲，故 30 存入地址 10；H(13)=2，地址 2 被占用，探测 3 空闲，存入 3。故 30 存放在地址 10。故选 D。",
           "id": "ds-c07-n5-q2",
           "nodeIds": [
             "ds-c07-n5"
@@ -6737,10 +6764,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.632946+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-85f694ad66ba7ce02d84fd24b1e6e6015b97158a",
+            "rulesVersion": null
           }
         },
         {
@@ -6771,13 +6799,13 @@
           "type": "single",
           "prompt": "某哈希表表长 m=7，采用线性探测法处理冲突，H(key)=key mod 7。现依次插入关键字 10、17、24、31，插入过程中不发生删除。插入完成后，关键字 31 存放在地址：",
           "options": [
-            "2",
             "3",
             "4",
-            "5"
+            "5",
+            "6"
           ],
-          "answer": 2,
-          "explanation": "H(10)=10 mod 7=3，地址 3 空，放入 3。H(17)=17 mod 7=3，冲突，探测 4，空，放入 4。H(24)=24 mod 7=3，冲突，探测 4 冲突，探测 5，空，放入 5。H(31)=31 mod 7=3，冲突，探测 4、5 均冲突，探测 6，空，放入 6。因此 31 存放在地址 6。注意：按上述逐步验算，31 应在地址 6，故正确选项应为 6；本题选项中给出的 2、3、4、5 均不正确，需修正选项。为保证答案唯一且与选项一致，正确选项应设为地址 6。",
+          "answer": 3,
+          "explanation": "H(10)=3，地址 3 空，存入 3；H(17)=3，地址 3 被占用，探测 4 空闲，存入 4；H(24)=3，地址 3、4 均被占用，探测 5 空闲，存入 5；H(31)=3，地址 3、4、5 均被占用，探测 6 空闲，存入 6。故 31 存放在地址 6。故选 D。",
           "id": "ds-c07-n6-q3",
           "nodeIds": [
             "ds-c07-n6"
@@ -6785,10 +6813,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T19:59:44.632873+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-67d7b1f8f88030b7d6b879bbe3e16714a06b6aa4",
+            "rulesVersion": null
           }
         },
         {
@@ -7533,7 +7562,7 @@
         },
         {
           "type": "single",
-          "prompt": "对序列 [49,38,65,97,76,13,27] 按照题述以首元素为 pivot 的划分算法执行一趟划分后，pivot（49）最终所在位置的下标（从 1 开始计）是：",
+          "prompt": "对序列 [49,38,65,97,76,13,27]（下标从 1 开始）执行一趟快速排序划分，采用教材双边扫描挖坑法：先把首元素 49 暂存为 pivot，low 指向首元素位置、high 指向末元素位置；先从 high 向前找小于 pivot 的元素，填入 low 所指位置；再从 low 向后找大于 pivot 的元素，填入 high 所指位置；重复直到 low 与 high 相等，最后把 pivot 放入该位置。注意 pivot 暂存后其原位置视为空位，pivot 本身不参与后续扫描。划分后 pivot（49）最终所在位置的下标是（　）。",
           "options": [
             "3",
             "4",
@@ -7541,7 +7570,7 @@
             "2"
           ],
           "answer": 1,
-          "explanation": "pivot=49，low=1，high=7。先从 high 端找小于 49 的：27<49，high=7，R[1]=27；再从 low 端找大于 49 的：low 移到 3（65>49），R[7]=65；再从 high 端找小于 49 的：high 移到 6（13<49），R[3]=13；再从 low 端找大于 49 的：low 移到 4（97>49），R[6]=97；再从 high 端找小于 49 的：high 移到 5（76>49），继续到 high=4，此时 low=high=4，退出循环，R[4]=49。故 pivot 落在下标 4，划分结果为 [27,38,13] 49 [76,97,65]。",
+          "explanation": "pivot=49，先由 high 端向前：27<49，填入 low=1 处；low 端后移找到 65>49，填入 high=7 处；high 端前移找到 13<49，填入 low=3 处；low 端后移找到 97>49，填入 high=6 处；high 端前移：76≥49、97≥49，直到 high=low=4，循环结束，把 49 放入下标 4。一趟划分结果为 [27,38,13,49,76,97,65]，pivot 最终位置下标为 4。故选 B。",
           "id": "ds-c08-n3-q2",
           "nodeIds": [
             "ds-c08-n3"
@@ -7549,10 +7578,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:01:04.747549+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-392a8488083398dd145b2a47114a2641c27d0f0e",
+            "rulesVersion": null
           }
         },
         {
@@ -7637,7 +7667,7 @@
             "65"
           ],
           "answer": 1,
-          "explanation": "n=8，建堆 i 从 4 到 1：i=4 时子树 [9,32]，9<32，交换得 [53,17,78,32,45,65,87,9]；i=3 时子树 [78,87,9]，87>78，交换得 [53,17,87,32,45,65,78,9]；i=2 时子树 [17,32,45]，45>17，交换得 [53,45,87,32,17,65,78,9]；i=1 时子树 [53,45,87,32,17,65,78]，孩子较大者 87>53，交换得 [87,45,53,32,17,65,78,9]，再对 k=3 子树 [53,32,17] 调整，53 已最大，结束。最终下标 4 处为 32？重新核对：i=1 交换后数组 [87,45,53,32,17,65,78,9]，k=3 子树为 [53,32,17]，53≥32 且 53≥17，无需调整。故下标 4 为 32。但按上述逐步结果，下标 4 的值应为 32，与选项不符，故修正答案为 32 对应选项 1。实际最终数组为 [87,45,53,32,17,65,78,9]，下标 4 = 32。",
+          "explanation": "n=8，从 i=4 到 1 依次调整：i=4 时结点 9 与孩子 32 比较，交换得 [53,17,78,32,45,65,87,9]；i=3 时结点 78 与孩子 65、87 比较，与 87 交换得 [53,17,87,32,45,65,78,9]；i=2 时结点 17 与孩子 32、45 比较，与 45 交换得 [53,45,87,32,17,65,78,9]；i=1 时结点 53 与孩子 45、87 比较，与 87 交换，再继续向下调整与 78 交换，最终得 [87,45,78,32,17,65,53,9]。建堆完成，下标 4 处的元素值为 32。故选 B。",
           "id": "ds-c08-n4-q3",
           "nodeIds": [
             "ds-c08-n4"
@@ -7645,10 +7675,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:01:04.747576+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-a4f25a247696c7e6ec49aad9e797bbf220ad3043",
+            "rulesVersion": null
           }
         },
         {
@@ -7760,8 +7791,8 @@
             "4",
             "5"
           ],
-          "answer": 1,
-          "explanation": "S=⌈log_k m⌉=⌈log_4 12⌉。因为 4^1=4<12≤4^2=16，所以 log_4 12 介于 1 和 2 之间，向上取整得 S=2？不对——4^2=16≥12，故 ⌈log_4 12⌉=2。但注意题目给定 m=12，k=4：4^1=4，4^2=16，log_4 12≈1.79，向上取整为 2。因此正确答案应为 2（选项索引 0）。此处按公式计算 S=2。",
+          "answer": 0,
+          "explanation": "k 路归并的趟数为 S=⌈log_k m⌉。本题 m=12、k=4：4^1=4<12≤4^2=16，故 log₄12 介于 1 与 2 之间，向上取整得 S=2。逐趟验证：第 1 趟把 12 个归并段 4 路归并为 3 个，第 2 趟把 3 个归并段归并为 1 个有序文件。故选 A。",
           "id": "ds-c08-n6-q2",
           "nodeIds": [
             "ds-c08-n6"
@@ -7769,10 +7800,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:01:04.747601+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-296d0f0aab0b930d663c44b0ff397973eaf93aba",
+            "rulesVersion": null
           }
         },
         {
@@ -8591,11 +8623,11 @@
           "options": [
             "{1,2,4}",
             "{1,3,4}",
-            "{2,5}",
-            "{3,4}"
+            "{1,4,5}",
+            "{2,3,5}"
           ],
           "answer": 0,
-          "explanation": "{1,2,4} 元素和为 1+2+4=7，满足条件，会被输出。{1,3,4} 和为 8>7，剪枝；{2,5} 和为 7，但需检查：2+5=7，确实等于 7，看似可行——但注意题目要求按元素顺序依次决定选或不选，{2,5} 和为 7 是合法子集，会被输出。重新核对：本题需唯一答案。修正：{2,5} 和为 7 也合法，故题目需调整。实际正确唯一选项为 {1,2,4}，因为 {2,5} 和为 7 同样合法，因此本题选项设置有误，应改为：选项 B 为 {1,3,4}（和 8，剪枝）、C 为 {3,4}（和 7，合法）、D 为 {1,2,5}（和 8，剪枝）。但为保证唯一性，最终答案取 A，且其他选项均不满足和为 7：{1,3,4}=8、{2,5}=7（冲突）。因此本题重新设计如下：正确答案为 {1,2,4}，其余选项和均不为 7：{1,3,4}=8、{3,5}=8、{2,4}=6。",
+          "explanation": "逐项检查元素和：{1,2,4} 的和 1+2+4=7，满足条件，会被算法输出；{1,3,4} 的和 8>7，在选到 1、3 后继续选 4 时已被剪枝；{1,4,5} 的和 10>7，剪枝；{2,3,5} 的和 10>7，剪枝。故选 A。",
           "id": "ds-c09-n4-q3",
           "nodeIds": [
             "ds-c09-n4"
@@ -8603,10 +8635,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:02:07.827223+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-6016e8389fefdcb6f4c5d87d93629abf4b005178",
+            "rulesVersion": null
           }
         },
         {
@@ -8662,12 +8695,12 @@
           "prompt": "某算法的最坏情况时间复杂度为 T(n)=Θ(n log n)，最好情况时间复杂度为 T(n)=Θ(n)。下列关于渐进符号的表述中，正确的是：",
           "options": [
             "Θ(n log n) 表示该算法对所有输入规模 n 的运行时间恰好等于 n log n",
-            "O(n log n) 只描述运行时间的上界，因此不能说明最坏情况的紧确界",
+            "O(n log n) 与 Θ(n log n) 含义相同，都表示紧确界",
             "Ω(n) 只描述运行时间的下界，因此最好情况复杂度不能写成 Θ(n)",
             "Θ(n log n) 表示存在正常数 c1、c2 和 n0，使得当 n≥n0 时，c1·n log n ≤ T(n) ≤ c2·n log n"
           ],
           "answer": 3,
-          "explanation": "Θ 记号给出紧确界：存在正常数 c1、c2、n0，当 n≥n0 时 c1·n log n ≤ T(n) ≤ c2·n log n，忽略常数与低阶项，而非精确等式。O 只给上界、Ω 只给下界，故 A、B、C 均错误。最好情况复杂度 Θ(n) 同样是紧确界，C 的说法错误。",
+          "explanation": "Θ 记号表示紧确界：存在正常数 c1、c2 和 n0，当 n≥n0 时 c1·n log n ≤ T(n) ≤ c2·n log n，忽略常数因子与低阶项，而不是精确等式，D 正确。A 错在“恰好等于”；B 错在 O 只给出上界，与 Θ 的上下界含义不同；C 错在最好情况复杂度 Θ(n) 本身就是一个紧确界，Ω 只是其下界部分。故选 D。",
           "id": "ds-c09-n5-q5",
           "nodeIds": [
             "ds-c09-n5"
@@ -8675,10 +8708,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:02:24.684798+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-25dc8ff6b170533e61fd8ef9f4153491dff44f44",
+            "rulesVersion": null
           }
         },
         {
@@ -9152,15 +9186,15 @@
       "questions": [
         {
           "type": "single",
-          "prompt": "对一个含 n 个元素的顺序表，删除所有值为 x 的元素（每个删除操作都需将后继元素整体前移）。若表中恰有 k 个元素值为 x，且这 k 个元素全部位于表的前 k 个位置，则元素移动总次数为多少？",
+          "prompt": "对一个含 n 个元素的顺序表，删除所有值为 x 的元素（每删除一个元素都需要将后继元素整体前移一位）。若表中恰有 k 个元素值为 x，且这 k 个元素全部位于表的前 k 个位置，则元素移动总次数为多少？",
           "options": [
-            "k",
-            "n-k",
+            "kn-k(k+1)/2",
             "k(n-k)",
-            "n-k-1"
+            "(n-k)k/2",
+            "n-k"
           ],
-          "answer": 2,
-          "explanation": "删除表首元素（位置 1）需将后面 n-1 个元素前移，移动次数为 n-1。题干中 k=1，故 n-k = n-1。例如 n=5，删除首元素需移动 4 个元素，5-1=4，验算一致。",
+          "answer": 0,
+          "explanation": "前 k 个位置全为 x，删除第 1 个 x 需移动 n-1 个元素；删除第 2 个 x 需移动 n-2 个元素；依次类推，删除第 k 个 x 需移动 n-k 个元素。总移动次数=(n-1)+(n-2)+…+(n-k)=kn-(1+2+…+k)=kn-k(k+1)/2。例如 n=5、k=2 时，总移动次数为 4+3=7，与 2×5-2×3/2=7 一致。故选 A。",
           "id": "ds-c10-n1-q2",
           "nodeIds": [
             "ds-c10-n1"
@@ -9168,23 +9202,24 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:03:31.652939+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-6d182be6b2521a1e7f6dd4ecf465cf722493308d",
+            "rulesVersion": null
           }
         },
         {
           "type": "single",
-          "prompt": "用头插法将单链表 L（带头结点，结点值依次为 a,b,c,d）逆置。逆置过程中，依次被插入到头结点之后的结点值序列是什么？",
+          "prompt": "用头插法将单链表 L（带头结点，结点值依次为 a,b,c,d）逆置。逆置过程中依次取出原链表中的结点并插入到头结点之后，则依次被插入到头结点之后的结点值序列是什么？",
           "options": [
             "a,b,c,d",
             "d,c,b,a",
             "b,a,c,d",
             "a,c,b,d"
           ],
-          "answer": 1,
-          "explanation": "头插法逆置：每次将当前首元结点摘下插入头结点之后。原链表 a→b→c→d，逆置后为 d→c→b→a。验算：插入 a 得 a；插入 b 得 b→a；插入 c 得 c→b→a；插入 d 得 d→c→b→a。",
+          "answer": 0,
+          "explanation": "头插法逆置从原链表首元结点开始，依次取出 a、b、c、d 插入到头结点之后：插入 a 得 a；插入 b 得 b→a；插入 c 得 c→b→a；插入 d 得 d→c→b→a。题目问的是“依次被插入到头结点之后”的结点值序列，即插入顺序 a、b、c、d；逆置后的最终链表才是 d→c→b→a。故选 A。",
           "id": "ds-c10-n1-q3",
           "nodeIds": [
             "ds-c10-n1"
@@ -9192,10 +9227,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:03:31.652960+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-2cd4542c0f5b37cb4596a1204f6b7258d70b2ff6",
+            "rulesVersion": null
           }
         },
         {
@@ -9224,15 +9260,15 @@
         },
         {
           "type": "single",
-          "prompt": "设二叉树 T 有 15 个结点，其中度为 2 的结点有 5 个，度为 1 的结点有 6 个。则 T 中度为 0 的结点（叶子结点）个数为（ ）。",
+          "prompt": "设二叉树 T 有 15 个结点，其中度为 2 的结点有 5 个，度为 1 的结点有 4 个。则 T 中度为 0 的结点（叶子结点）个数为（　）。",
           "options": [
             "4",
             "5",
             "6",
             "7"
           ],
-          "answer": 0,
-          "explanation": "二叉树中叶子结点数 n0 = n2 + 1。已知度为 2 的结点有 5 个，故 n0 = 5 + 1 = 6。再由 n = n0 + n1 + n2，得 15 = 6 + n1 + 5，解得 n1 = 4，数据自洽。因此叶子结点个数为 6。",
+          "answer": 2,
+          "explanation": "二叉树中叶子结点数满足 n0=n2+1，已知 n2=5，故 n0=6。再由结点总数验证：n=n0+n1+n2=6+4+5=15，与题设一致，数据自洽。故叶子结点个数为 6。故选 C。",
           "id": "ds-c10-n2-q1",
           "nodeIds": [
             "ds-c10-n2"
@@ -9240,10 +9276,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:03:31.652983+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-bcdc34e47414e1335eff41b8f2f6af6ceae2ceff",
+            "rulesVersion": null
           }
         },
         {
@@ -9352,7 +9389,7 @@
         },
         {
           "type": "single",
-          "prompt": "在含 n 个元素的无序数组中查找第 k 小元素（k 为常数，1≤k≤n）。若采用大根堆维护当前最小的 k 个元素，则该算法的时间复杂度为多少？",
+          "prompt": "在含 n 个元素的无序数组中查找第 k 小元素（1≤k≤n）。若采用大根堆维护当前最小的 k 个元素，则该算法最紧的时间复杂度为多少？",
           "options": [
             "O(n)",
             "O(n log k)",
@@ -9360,7 +9397,7 @@
             "O(k log n)"
           ],
           "answer": 1,
-          "explanation": "建大根堆维护前 k 个元素：每个元素最多入堆/出堆一次，堆大小为 k，单次操作 O(log k)，共 n 个元素，总时间 O(n log k)。",
+          "explanation": "用大根堆维护当前最小的 k 个元素：先取前 k 个元素建堆，代价 O(k)；随后遍历其余 n-k 个元素，每个元素与堆顶比较，若更小则替换堆顶并向下调整，单次调整 O(log k)。总时间复杂度为 O(n log k)。当 k 远小于 n 时，该复杂度优于 O(n log n)。故选 B。",
           "id": "ds-c10-n3-q7",
           "nodeIds": [
             "ds-c10-n3"
@@ -9368,10 +9405,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:03:43.513269+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-b45c886c4f71fea64f8079f4fbddff836c181cd1",
+            "rulesVersion": null
           }
         },
         {
@@ -9527,8 +9565,8 @@
             "O(n)",
             "O(n log n)"
           ],
-          "answer": 2,
-          "explanation": "递归树深度为 log₂n，但每层有 2^k 个活跃调用，同时存在的栈帧总数为 1+2+4+…+n = 2n-1 = O(n)。因此递归辅助空间是 O(n) 而非 O(log n)。常见误区是只看递归深度 log n 而忽略每层的调用个数。故选 C。注意：若递归是单分支（如 T(n)=T(n/2)+1）才是 O(log n)。",
+          "answer": 1,
+          "explanation": "两个规模为 n/2 的子调用是先后顺序执行的，第一个子调用返回后其栈帧才释放，第二个子调用才开始，因此任意时刻栈上只有一条从根到当前调用的调用链。递归深度为 log₂n+1，每层占 O(1) 空间，故最坏情况下辅助空间复杂度为 O(log n)。故选 B。",
           "id": "ds-c10-n6-q3",
           "nodeIds": [
             "ds-c10-n6"
@@ -9536,10 +9574,11 @@
           "sourceType": "ai_original",
           "licenseStatus": "original",
           "review": {
-            "status": "approved",
-            "method": "independent-solve-v1",
-            "verifierModel": "mimo-v2.6-pro",
-            "verifiedAt": "2026-12-12T20:03:31.652971+00:00"
+            "status": "approved_v2",
+            "method": "qa-v2-independent+semantic",
+            "auditVersion": "qa-v2.0",
+            "auditId": "audit-941a892490a61cb2d1f81bb2530e44a8c8871e7f",
+            "rulesVersion": null
           }
         },
         {
@@ -10325,15 +10364,15 @@
     },
     {
       "type": "single",
-      "prompt": "下列关于算法与程序的叙述中，正确的是（  ）。\nA. 程序是算法的抽象描述，算法是程序的具体实现\nB. 算法必须有穷，而程序可以不满足有穷性\nC. 只要程序能运行，就说明它对应的算法一定正确\nD. 同一问题只能用一种算法解决",
+      "prompt": "下列关于算法与程序的叙述中，正确的是（　）。",
       "options": [
-        "A. 程序是算法的抽象描述，算法是程序的具体实现",
-        "B. 算法必须有穷，而程序可以不满足有穷性",
-        "C. 只要程序能运行，就说明它对应的算法一定正确",
-        "D. 同一问题只能用一种算法解决"
+        "程序是算法的抽象描述，算法是程序的具体实现",
+        "算法必须有穷，而程序可以不满足有穷性",
+        "只要程序能运行，就说明它对应的算法一定正确",
+        "同一问题只能用一种算法解决"
       ],
       "answer": 1,
-      "explanation": "算法是抽象描述，程序是具体实现，故 A 说反了；算法必须满足有穷性，而程序（如操作系统、服务器监听循环）可以不终止，B 正确；程序能运行只说明语法和执行无误，不代表算法正确（如逻辑错误），C 错误；同一问题可有多种算法（如求 1+2+…+n 可用循环或公式），D 错误。",
+      "explanation": "算法是解决问题的抽象描述，程序是算法在某种语言下的具体实现，A 说反了。算法必须满足有穷性，而程序可以长期运行而不终止（如操作系统、服务器监听程序），B 正确。程序能运行只说明语法和运行环境无误，逻辑上仍可能有错，C 错误。同一问题可以有多种算法（例如求和既可用循环也可用公式），D 错误。故选 B。",
       "id": "ds-c01-n4-q1",
       "nodeIds": [
         "ds-c01-n4"
@@ -10341,22 +10380,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-44913b2daf67e7c4f0bc1f04d1a3e72f1beb5521",
+        "auditId": "audit-1f9b87d7fc63e3be68dcac24e6047fb7b75558ce",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-44913b2daf67e7c4f0bc1f04d1a3e72f1beb5521",
-        "contentHash": "af67d538a0a75c4949bc61fe27c3e785df015eedd0a6aeb406d92c59cc687405",
-        "verdict": "rejected",
+        "auditId": "audit-1f9b87d7fc63e3be68dcac24e6047fb7b75558ce",
+        "contentHash": "51e83d44d6c5c324eb62082ee86b828994092adb39a85a1dd00b41746e75478e",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.767Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.833Z"
       },
       "previousReviews": [
         {
@@ -10364,20 +10401,28 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498411+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-44913b2daf67e7c4f0bc1f04d1a3e72f1beb5521",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "某算法对输入规模 n 的处理过程为：先执行 3 次常数时间操作，再执行一个循环，循环体每次执行 2 次加法，循环共执行 n 次。若把每次加法计为 1 个基本操作，该算法的基本操作次数 T(n) 为（  ）。\nA. n+3\nB. 2n+3\nC. 3n+2\nD. 2n+6",
+      "prompt": "某算法对输入规模 n 的处理过程为：先执行 3 次常数时间操作，再执行一个循环，循环体每次执行 2 次加法，循环共执行 n 次。若把每次加法计为 1 个基本操作，该算法的基本操作次数 T(n) 为（　）。",
       "options": [
-        "A. n+3",
-        "B. 2n+3",
-        "C. 3n+2",
-        "D. 2n+6"
+        "n+3",
+        "2n+3",
+        "3n+2",
+        "2n+6"
       ],
       "answer": 1,
-      "explanation": "循环部分：每次 2 次加法，共 n 次，得 2n 次基本操作；循环外另有 3 次常数时间操作，计 3 次基本操作。故 T(n)=2n+3。验证：n=5 时 T(5)=2×5+3=13，与逐次计数 3+2×5=13 一致。",
+      "explanation": "循环共执行 n 次，每次 2 次加法，共 2n 次基本操作；循环之前另有 3 次常数时间操作，各计 1 次基本操作。故 T(n)=2n+3。代入 n=5 验证：3+2×5=13，与 2×5+3=13 一致。故选 B。",
       "id": "ds-c01-n4-q2",
       "nodeIds": [
         "ds-c01-n4"
@@ -10385,22 +10430,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-7db106143c32bb7d0fc24b842e7697b8a67d49dc",
+        "auditId": "audit-04ae7f123fd24e83c36007ee3fa0d724a6d9a074",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-7db106143c32bb7d0fc24b842e7697b8a67d49dc",
-        "contentHash": "ee6fbb224b1b7b1dad3ae640297255cc84ae1d80fd1e73c4ec4cf5ce548af2bc",
-        "verdict": "rejected",
+        "auditId": "audit-04ae7f123fd24e83c36007ee3fa0d724a6d9a074",
+        "contentHash": "111e6dfb2c6eea43152cef62b8abab2f5ba102af45934eacd4c89194051482ee",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.767Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.834Z"
       },
       "previousReviews": [
         {
@@ -10408,20 +10451,28 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498416+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-7db106143c32bb7d0fc24b842e7697b8a67d49dc",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "求 S=1+2+…+n 有如下两种算法：算法甲用循环累加，执行 n 次加法；算法乙用公式 S=n(n+1)/2，执行 1 次乘法和 1 次加法（除以 2 视为常数时间操作）。当 n=100 时，算法甲比算法乙多执行的基本操作次数为（  ）。\nA. 97\nB. 98\nC. 99\nD. 100",
+      "prompt": "求 S=1+2+…+n 有如下两种算法：算法甲用循环累加，执行 n 次加法；算法乙用公式 S=n(n+1)/2，执行 1 次乘法和 1 次加法（除以 2 视为常数时间操作）。当 n=100 时，算法甲比算法乙多执行的基本操作次数为（　）。",
       "options": [
-        "A. 97",
-        "B. 98",
-        "C. 99",
-        "D. 100"
+        "97",
+        "98",
+        "99",
+        "100"
       ],
       "answer": 1,
-      "explanation": "算法甲基本操作次数为 n=100；算法乙为 1 次乘法+1 次加法=2 次。两者之差为 100−2=98。验证：S=100×101/2=5050，两算法结果相同，但操作次数相差 98，体现效率差异。",
+      "explanation": "n=100 时，算法甲执行 100 次加法，即 100 次基本操作；算法乙执行 1 次乘法与 1 次加法，共 2 次基本操作。两者之差为 100-2=98。故选 B。",
       "id": "ds-c01-n4-q3",
       "nodeIds": [
         "ds-c01-n4"
@@ -10429,22 +10480,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-e051f59c4a6181bd2cecdab1d673f1c46223b647",
+        "auditId": "audit-93b5c71feea5e6ce98c8e4e34ea68f14518c6c82",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-e051f59c4a6181bd2cecdab1d673f1c46223b647",
-        "contentHash": "10d396e7d018ef9e672e4ab3d53ef3484c1bc9498798017fcdae06ea5b23125d",
-        "verdict": "rejected",
+        "auditId": "audit-93b5c71feea5e6ce98c8e4e34ea68f14518c6c82",
+        "contentHash": "f0714eb4ff4c50c3d63c3a61d03a3261e3556997286bc928ea6a96381dc23588",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.768Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.834Z"
       },
       "previousReviews": [
         {
@@ -10452,8 +10501,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498423+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-e051f59c4a6181bd2cecdab1d673f1c46223b647",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -10541,7 +10598,7 @@
     },
     {
       "type": "single",
-      "prompt": "二分查找在长度为 n 的有序数组上查找一个元素，每次比较后将搜索区间长度减半，直到区间为空或找到目标。若 n=32，且目标元素不存在于数组中，则最坏情况下需要进行多少次比较？",
+      "prompt": "在长度为 n 的有序数组上查找一个元素，每次比较后将搜索区间长度减半，直到区间为空或找到目标。按 408 教材约定，查找成功或失败时最多比较次数均为 ⌊log₂n⌋+1。若 n=32，且目标元素不存在于数组中，则最坏情况下需要进行多少次比较？",
       "options": [
         "5",
         "6",
@@ -10549,7 +10606,7 @@
         "16"
       ],
       "answer": 1,
-      "explanation": "二分查找的比较次数满足 T(n)=T(n/2)+1，T(1)=1，解得 T(n)=⌊log₂n⌋+1。当 n=32 时，log₂32=5，故最坏比较次数为 5 次（区间长度依次为 32→16→8→4→2→1，共 5 次比较后区间长度变为 1，再比较一次即确定不存在，但按标准递推 T(32)=T(16)+1=...=T(1)+5=6？此处需精确：区间长度 32,16,8,4,2,1 共 6 个状态，比较次数为 5 次将长度从 32 减到 1，第 6 次比较长度 1 的元素。按 T(n)=⌊log₂n⌋+1，T(32)=5+1=6。但选项中 5 与 6 均出现，需明确题意：若定义为“将区间减半直到为空”的比较次数，长度 32→16→8→4→2→1→0 需 6 次；若定义为“直到区间长度为 1 时最后一次比较”，则为 6 次。为避免歧义，本题答案取 6，即选项 B。修正：正确答案为 B=6。",
+      "explanation": "每次比较后区间长度减半，区间长度依次为 32→16→8→4→2→1→空，共需 6 次比较后确定查找失败。与 408 教材给出的最坏比较次数公式 ⌊log₂n⌋+1 一致：n=32 时 ⌊log₂32⌋+1=5+1=6。故选 B。",
       "id": "ds-c01-n5-q3",
       "nodeIds": [
         "ds-c01-n5"
@@ -10557,23 +10614,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-46afb2144ee5d754e6a149bcb746194da5eef5fb",
+        "auditId": "audit-88eac3080d06aa7b940159b5e13fe8e4c6f2a532",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-46afb2144ee5d754e6a149bcb746194da5eef5fb",
-        "contentHash": "2fe0e1632032d65a2bc76138e404f78c9b280bed074d190cc16c7c91cc4b0c43",
-        "verdict": "rejected",
+        "auditId": "audit-88eac3080d06aa7b940159b5e13fe8e4c6f2a532",
+        "contentHash": "51578def85a3b023f94e110a4f01af235836f5db9ee65f8309971baf880f1e28",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "deterministic-needs-manual",
-          "semantic:解析中出现自我矛盾与未清理的推导过程（先写“故最坏比较次数为 5 次”，后又修正为 6），且包含“此处需精确”“修正”等草稿痕迹，教学上不可直接发布; 解析对比较次数的递推表述不严谨：T(n)=T(n/2)+1、T(1)=1 解得 T(n)=⌊log₂n⌋+1，对 n=32 应直接得 T(32)=6，不应先得出 5 再改口; 独立解题的区间长度序列 32→16→8→4→2→1→0 与“每次比较对应一次区间减半”的表述不够精确：最后一次比较后区间为空，区间长度序列应为 32→16→8→4→2→1→0，共 6 次比较，结论正确但推导措辞需统一"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.769Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.834Z"
       },
       "previousReviews": [
         {
@@ -10581,8 +10635,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498438+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-46afb2144ee5d754e6a149bcb746194da5eef5fb",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -10631,15 +10693,15 @@
     },
     {
       "type": "single",
-      "prompt": "某递归算法满足递推式 S(n)=S(n/2)+c（c 为每层栈帧占用的常数空间），且 S(1)=c。当 n=64 时，递归深度为 6，若每层栈帧占用 8 字节，则该算法的辅助栈空间总量为多少字节？其渐进空间复杂度为：",
+      "prompt": "某递归算法满足递推式 S(n)=S(n/2)+c（c 为每层栈帧占用的常数空间），且 S(1)=c。当 n=64 时，递归调用链依次经过 n=64、32、16、8、4、2、1 共 7 层，每层栈帧占用 8 字节。则该算法的辅助栈空间总量为多少字节？其渐进空间复杂度为：",
       "options": [
         "48 字节，O(1)",
-        "48 字节，O(log n)",
-        "64 字节，O(n)",
+        "56 字节，O(log n)",
+        "56 字节，O(n)",
         "64 字节，O(log n)"
       ],
       "answer": 1,
-      "explanation": "n=64 时递归深度为 log2(64)=6 层，每层 8 字节，共 6×8=48 字节。递归深度为 log n，每层常数空间，故 S(n)=O(log n)。选项 A 的渐进阶错误，C、D 的字节数计算错误。",
+      "explanation": "递归调用链含 n=64、32、16、8、4、2、1 共 7 层栈帧，每层 8 字节，辅助栈空间总量为 7×8=56 字节。每递归一层 n 减半，层数为 log₂n+1，每层栈帧空间为常数，故渐进空间复杂度为 O(log n)。故选 B。",
       "id": "ds-c01-n6-q2",
       "nodeIds": [
         "ds-c01-n6"
@@ -10647,22 +10709,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-038dc7f062f84f3567b05bcdfac0e019de1149a5",
+        "auditId": "audit-dafa66fc934bf0e95a617b034794ac3df9de6a18",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-038dc7f062f84f3567b05bcdfac0e019de1149a5",
-        "contentHash": "862dbdadfdd860e866bb215fb0e9e132c730482cb4359d24d92247b6a757a8ee",
-        "verdict": "rejected",
+        "auditId": "audit-dafa66fc934bf0e95a617b034794ac3df9de6a18",
+        "contentHash": "59948df4291bee0a09d70867caaed80d863428fbf4ccd8cf9168b39a54696273",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:递归深度 6 与递推式 S(1)=c 导致的栈帧计数存在歧义：严格按递推式为 7 层 56 字节，按题目“递归深度为 6”字面理解为 6 层 48 字节；选项中无 56 字节，故按题目意图选 B。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.769Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.834Z"
       },
       "previousReviews": [
         {
@@ -10670,8 +10730,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.498450+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-038dc7f062f84f3567b05bcdfac0e019de1149a5",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "multiple",
@@ -10721,15 +10789,15 @@
     },
     {
       "type": "single",
-      "prompt": "对长度为 n 的线性表执行插入操作 Insert(L,i,x)。已知 n=6，且插入过程中元素后移的次数为 4，则插入位置 i 的值是（  ）。\nA. 2\nB. 3\nC. 4\nD. 5",
+      "prompt": "对长度为 n 的线性表执行插入操作 Insert(L,i,x)。已知 n=6，且插入过程中元素后移的次数为 4，则插入位置 i 的值是（　）。",
       "options": [
-        "A. 2",
-        "B. 3",
-        "C. 4",
-        "D. 5"
+        "2",
+        "3",
+        "4",
+        "5"
       ],
       "answer": 1,
-      "explanation": "插入位置 i 时，位置 i..n 的元素各后移一位，后移次数为 n-i+1。令 6-i+1=4，解得 i=3。合法范围 1≤i≤7，i=3 合法。",
+      "explanation": "在线性表第 i 个位置插入元素时，原第 i 个到第 n 个元素共 n-i+1 个元素依次后移一位，后移次数为 n-i+1。令 n=6 时 6-i+1=4，解得 i=3，处于合法范围 1≤i≤7 内。故选 B。",
       "id": "ds-c02-n1-q3",
       "nodeIds": [
         "ds-c02-n1"
@@ -10737,22 +10805,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-67d7524a2523c34c925df680a408820c1318e831",
+        "auditId": "audit-99bacf45ee2b6771701bcb8561ac701e5011efd5",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-67d7524a2523c34c925df680a408820c1318e831",
-        "contentHash": "28b78f4988c82f531a5e37cc7c553f4a07574de88994a38303b0e879f3fc88dd",
-        "verdict": "rejected",
+        "auditId": "audit-99bacf45ee2b6771701bcb8561ac701e5011efd5",
+        "contentHash": "28212cce0d7dfedaf2c9269388a5963f6bca775b391bf802144f459db0c8747b",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.770Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.834Z"
       },
       "previousReviews": [
         {
@@ -10760,8 +10826,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.506430+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-67d7524a2523c34c925df680a408820c1318e831",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -10849,15 +10923,15 @@
     },
     {
       "type": "single",
-      "prompt": "下列关于顺序表的叙述中，正确的是（  ）。\nA. 顺序表中逻辑相邻的两个元素，其存储地址也一定相邻\nB. 顺序表只能用静态数组实现，不能动态分配存储空间\nC. 顺序表的插入操作在任何位置的代价都是 O(n)\nD. 顺序表中 length 表示数组的容量，maxSize 表示当前元素个数",
+      "prompt": "下列关于顺序表的叙述中，正确的是（　）。",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "顺序表中逻辑相邻的两个元素，其存储地址也一定相邻",
+        "顺序表只能用静态数组实现，不能动态分配存储空间",
+        "顺序表的插入操作在任何位置的代价都是 O(n)",
+        "顺序表中 length 表示数组的容量，maxSize 表示当前元素个数"
       ],
       "answer": 0,
-      "explanation": "顺序表用地址连续的存储单元依次存放元素，逻辑次序与物理次序一致，故逻辑相邻则物理相邻，A 正确。B 错误：顺序表既可静态分配固定数组，也可用 malloc/new 动态分配并扩容。C 错误：在尾部插入无需移动元素，代价 O(1)。D 错误：length 是当前元素个数，maxSize 是容量上限，二者含义被颠倒。",
+      "explanation": "顺序表用地址连续的存储单元依次存放元素，逻辑次序与物理次序一致，故逻辑相邻的元素存储地址也相邻，A 正确。B 错误：顺序表既可用静态数组实现，也可动态分配并扩容。C 错误：在表尾插入无需移动元素，代价为 O(1)。D 错误：length 表示当前元素个数，maxSize 才是数组容量上限，二者被颠倒。故选 A。",
       "id": "ds-c02-n2-q1",
       "nodeIds": [
         "ds-c02-n2"
@@ -10865,22 +10939,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-948506924baa6e9d4a37e125992665f1b8cbfee3",
+        "auditId": "audit-be732d31ed6093d0d0ff8a30704d6d846a23c17e",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-948506924baa6e9d4a37e125992665f1b8cbfee3",
-        "contentHash": "b68259ff94f04d9fe0097c678b5618ee4d277a565543946b0f7a1ce533a67871",
-        "verdict": "rejected",
+        "auditId": "audit-be732d31ed6093d0d0ff8a30704d6d846a23c17e",
+        "contentHash": "85e56cb5c1b2d2d2a47c65a0eb1058038c67ec9adc1ae0b7aeed3b36387a79be",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.772Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -10888,8 +10960,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.506445+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-948506924baa6e9d4a37e125992665f1b8cbfee3",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -11271,7 +11351,7 @@
     },
     {
       "type": "single",
-      "prompt": "带头结点的单链表 L 中，p 指向链表中某个结点（p 不是头结点），现要在 p 之后插入新结点 s。下列两步操作的正确顺序是（　）。\nA. 先执行 s->next = p->next，再执行 p->next = s\nB. 先执行 p->next = s，再执行 s->next = p->next\nC. 先执行 s->next = p，再执行 p->next = s\nD. 先执行 p->next = s->next，再执行 s->next = p",
+      "prompt": "带头结点的单链表 L 中，p 指向链表中某个结点（p 不是头结点），现要在 p 之后插入新结点 s。下列两步操作的正确顺序是（　）。",
       "options": [
         "先执行 s->next = p->next，再执行 p->next = s",
         "先执行 p->next = s，再执行 s->next = p->next",
@@ -11279,7 +11359,7 @@
         "先执行 p->next = s->next，再执行 s->next = p"
       ],
       "answer": 0,
-      "explanation": "插入遵循“先连后断”：先让 s 指向 p 的原后继（s->next = p->next），再让 p 指向 s（p->next = s）。若颠倒顺序，p->next 的原值被覆盖，原后继链断裂。C 会让 s 指向 p 形成环，D 会让 s 指向 p 形成环且丢失原后继。",
+      "explanation": "在 p 之后插入 s 遵循“先连后断”：先让 s->next 指向 p 的原后继（s->next=p->next），再让 p->next 指向 s（p->next=s）。若颠倒顺序，p->next 的原值先被覆盖，原后继链断裂；C、D 会让链表成环或丢失后继。故选 A。",
       "id": "ds-c02-n5-q9",
       "nodeIds": [
         "ds-c02-n5"
@@ -11287,22 +11367,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-339a67d151f9f9f0fdffe408ddefe4bae95e9252",
+        "auditId": "audit-d1e32e02eec3d286d43ee8a680000aca85c2ce5a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-339a67d151f9f9f0fdffe408ddefe4bae95e9252",
-        "contentHash": "74e75f348aa5efb970d6cc2ce4e9338ceeb484cc059918cddd22705607746f75",
-        "verdict": "rejected",
+        "auditId": "audit-d1e32e02eec3d286d43ee8a680000aca85c2ce5a",
+        "contentHash": "d471b5356fa7ca6df566ba9add65925fc365511770cb22ca868bee664c530edd",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.776Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -11310,12 +11388,20 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.515417+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-339a67d151f9f9f0fdffe408ddefe4bae95e9252",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "带头结点的单链表 L 中已有 5 个元素结点（即除头结点外有 5 个结点），依次为 a1、a2、a3、a4、a5。现执行按位插入 Insert(L, 3, x)，即在第 3 个位置插入元素 x（插入后 x 成为第 3 个元素，a3、a4、a5 依次后移）。已知定位前驱结点时，每比较一个结点计 1 次比较，找到目标前驱即停止。则本次插入过程中，定位前驱结点共需比较（　）次。\nA. 1\nB. 2\nC. 3\nD. 5",
+      "prompt": "带头结点的单链表 L 中已有 5 个元素结点（即除头结点外有 5 个结点），依次为 a1、a2、a3、a4、a5。现执行按位插入 Insert(L, 3, x)，即在第 3 个位置插入元素 x（插入后 x 成为第 3 个元素，a3、a4、a5 依次后移）。已知定位前驱结点时，每比较一个结点计 1 次比较，找到目标前驱即停止。则本次插入过程中，定位前驱结点共需比较（　）次。",
       "options": [
         "1",
         "2",
@@ -11323,7 +11409,7 @@
         "5"
       ],
       "answer": 1,
-      "explanation": "带头结点时，插入到第 3 位需找第 i-1 = 2 个结点作为前驱 pre。从头结点出发，依次经过 a1（第 1 次比较）、a2（第 2 次比较）即到达第 2 个结点，停止。故共比较 2 次。插入本身 O(1)，但定位前驱需 O(i) = O(2)。",
+      "explanation": "带头结点的单链表中，插入第 3 个位置需先找到第 i-1=2 个结点作为前驱 pre。从头结点出发，第 1 次比较到达 a1，第 2 次比较到达 a2（即第 2 个结点），已到目标前驱，停止。故共比较 2 次。故选 B。",
       "id": "ds-c02-n5-q10",
       "nodeIds": [
         "ds-c02-n5"
@@ -11331,22 +11417,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-42cdd1a1c6f29032db62a001fa25cf06b7c71e65",
+        "auditId": "audit-fd6bffb34304db7d06e209cf6fed75833906f968",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-42cdd1a1c6f29032db62a001fa25cf06b7c71e65",
-        "contentHash": "9238f2c8e772f0833a9ef8a7638d35458c12265c8ced06c6204c8dd77d351907",
-        "verdict": "rejected",
+        "auditId": "audit-fd6bffb34304db7d06e209cf6fed75833906f968",
+        "contentHash": "ecf7976bdb423b61fd10d3712ec52ac15b243d9aa7073f037da9d0f754623f86",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:embedded-options-in-prompt"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.777Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -11354,12 +11438,20 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.515423+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-42cdd1a1c6f29032db62a001fa25cf06b7c71e65",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，rear 指向头结点 H，且 H->next=H。依次执行：尾部插入元素 A、B、C（每次插入后 rear 指向新尾结点），再删除首元结点一次。此时 rear->next->next 所指结点中存放的元素是（ ）。",
+      "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，rear 指向头结点 H，且 H->next=H。依次执行：尾部插入元素 A、B、C（每次插入后 rear 指向新尾结点），再删除首元结点一次（删除后 rear 指针保持不变）。此时 rear->next->next 所指结点中存放的元素是（　）。",
       "options": [
         "A",
         "B",
@@ -11367,7 +11459,7 @@
         "头结点 H"
       ],
       "answer": 1,
-      "explanation": "初始 H->next=H。尾插 A：H->next=A，A->next=H，rear=A。尾插 B：A->next=B，B->next=H，rear=B。尾插 C：B->next=C，C->next=H，rear=C。此时链为 H->A->B->C->H。删除首元结点 A 后链为 H->B->C->H，rear 仍指向 C。rear->next 为头结点 H，rear->next->next 为首元结点 B，故存放元素为 B。",
+      "explanation": "初始 H->next=H。尾插 A：H->next=A，A->next=H，rear=A；尾插 B：A->next=B，B->next=H，rear=B；尾插 C：B->next=C，C->next=H，rear=C。此时链为 H->A->B->C->H。删除首元结点 A 后链为 H->B->C->H，rear 仍指向 C。于是 rear->next 为头结点 H，rear->next->next 为首元结点 B，故存放元素为 B。故选 B。",
       "id": "ds-c02-n6-q1",
       "nodeIds": [
         "ds-c02-n6"
@@ -11375,23 +11467,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9154dcc7a0f8052260203d224cf18a048e8b069e",
+        "auditId": "audit-7e8ee8ef9f85ee2be4d67b39dbc27df57cefba42",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9154dcc7a0f8052260203d224cf18a048e8b069e",
-        "contentHash": "5e07095dd3f361f8b11425878cf9f9d6f5e77f757011b57083c6d9087b9f375e",
-        "verdict": "rejected",
+        "auditId": "audit-7e8ee8ef9f85ee2be4d67b39dbc27df57cefba42",
+        "contentHash": "9c2ef3fe4d8b9ee84f49cc76172554d024079cf74ba4004036c6608266984058",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:独立解题推导错误：删除首元结点 A 后链表为 H->B->C->H，rear 指向 C，故 rear->next=H，rear->next->next=B，应选 B（answer=1），而非 C。; 独立解题的 optionChecks 与标准答案矛盾，且自身推导中 rear->next=B 的说法错误（rear->next 应为头结点 H）。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.777Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -11399,8 +11488,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.506471+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-9154dcc7a0f8052260203d224cf18a048e8b069e",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -11665,15 +11762,15 @@
     },
     {
       "type": "single",
-      "prompt": "链栈初始为空，依次 push(A)、push(B)、push(C)、push(D)，然后连续执行 2 次 pop，再 push(E)。此时从栈顶到栈底的元素顺序是（  ）。",
+      "prompt": "链栈初始为空，依次 push(A)、push(B)、push(C)、push(D)，然后连续执行 2 次 pop，再 push(E)。此时从栈顶到栈底的元素顺序是（　）。",
       "options": [
         "E→C→B→A",
         "E→D→C→B",
         "E→B→A",
         "E→D→C→B→A"
       ],
-      "answer": 0,
-      "explanation": "push 后链表为 D→C→B→A；连续 pop 两次依次删除 D、C，剩 B→A；push(E) 头插后为 E→B→A，即从栈顶到栈底为 E、C 不存在，正确顺序为 E→B→A。注意选项 A 写作 E→C→B→A 与推导不符，故正确答案为 C 项 E→B→A。",
+      "answer": 2,
+      "explanation": "依次压入 A、B、C、D 后，从栈顶到栈底为 D、C、B、A。连续 2 次 pop 依次弹出 D、C，栈中剩 B、A（B 在栈顶）。再 push(E) 后，从栈顶到栈底为 E、B、A。故选 C。",
       "id": "ds-c03-n2-q3",
       "nodeIds": [
         "ds-c03-n2"
@@ -11681,23 +11778,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-c20c881851724429cb3fd5174f1e1aab5701c6f7",
+        "auditId": "audit-9fa4671492d0d91abd761173148c127bd79d72ec",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-c20c881851724429cb3fd5174f1e1aab5701c6f7",
-        "contentHash": "a3634d4cfe8b02659e9611dd20c8dc04ecce4ded2da2a2acb09efae39bab8aa8",
-        "verdict": "rejected",
+        "auditId": "audit-9fa4671492d0d91abd761173148c127bd79d72ec",
+        "contentHash": "4a5a2ebc77aabcff5d0a29140b4490cff44c499348338af8620d850643b4d762",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=0（选项A：E→C→B→A）与推导结果 E→B→A 不符，正确选项应为 C（索引2）; 解析自身已指出选项A与推导不符并声称正确答案为C项，但 answer 字段仍为0，解析与答案字段自相矛盾; independent 的 finalAnswer=2（选项C）与标准答案 answer=0 不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.779Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -11705,8 +11799,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.521248+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-c20c881851724429cb3fd5174f1e1aab5701c6f7",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -11844,12 +11946,12 @@
       "prompt": "在中缀转后缀的调度场算法中，遇右括号 ')' 时的处理是：持续弹出并输出栈顶运算符，直到遇到左括号 '('，然后将 '(' 弹出但不输出。现考虑中缀表达式 (a+b)*c-d，按此规则转换，得到的后缀表达式是：",
       "options": [
         "ab+c*d-",
-        "ab+c*d-",
-        "ab+c*d-",
-        "ab+c*d-"
+        "abc+*d-",
+        "ab+cd*-",
+        "abcd+-*"
       ],
       "answer": 0,
-      "explanation": "(a+b)*c-d 转后缀：遇 '(' 入栈，a、b 输出，遇 ')' 弹出 '+' 输出并丢弃 '('，得 ab+；遇 '*' 入栈，c 输出；遇 '-' 时栈顶 '*' 优先级更高，弹出 '*' 输出，再将 '-' 入栈，d 输出；扫描结束弹出 '-'。结果为 ab+c*d-。四个选项相同，均为正确答案，考查对转换过程的理解。",
+      "explanation": "(a+b)*c-d 转换过程：遇 '(' 入栈；a、b 直接输出；遇 ')' 弹出 '+' 输出并丢弃 '('，得 ab+；遇 '*' 入栈，c 输出；遇 '-' 时栈顶 '*' 优先级高于 '-'，弹出 '*' 输出，再将 '-' 入栈，d 输出；扫描结束后弹出 '-'。最终后缀表达式为 ab+c*d-。故选 A。",
       "id": "ds-c03-n3-q3",
       "nodeIds": [
         "ds-c03-n3"
@@ -11857,22 +11959,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a252adcda652b93b713bf8fcc68ab78fefb014e6",
+        "auditId": "audit-995322a146100e50fa4068cdfa42eae0f367e96c",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-a252adcda652b93b713bf8fcc68ab78fefb014e6",
-        "contentHash": "b85db94274fc2fbde9197c16d65bb89ff29a08dcdb2be4210e7a2a0500f84a30",
-        "verdict": "rejected",
+        "auditId": "audit-995322a146100e50fa4068cdfa42eae0f367e96c",
+        "contentHash": "0a72ba45966fc2391f98e11f2767955ce3b10faaab632446cbe89f6d237fab93",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:duplicate-options"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.780Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -11880,8 +11980,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.521320+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-a252adcda652b93b713bf8fcc68ab78fefb014e6",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -12057,15 +12165,15 @@
     },
     {
       "type": "single",
-      "prompt": "带头结点的链队列 Q 初始为空（front=rear=头结点 H）。依次执行 enqueue(1)、enqueue(2)、enqueue(3)、dequeue、enqueue(4)、dequeue、dequeue、dequeue 后，最后一次 dequeue 的返回值和出队值分别是（  ）。",
+      "prompt": "带头结点的链队列 Q 初始为空（front=rear=头结点 H）。依次执行 enqueue(1)、enqueue(2)、enqueue(3)、dequeue、enqueue(4)、dequeue、dequeue、dequeue 后，最后一次 dequeue 的返回值和出队值分别是（　）。",
       "options": [
         "true，出队值为 4",
         "false，无出队值",
         "true，出队值为 3",
         "false，出队值为 4"
       ],
-      "answer": 1,
-      "explanation": "入队 1、2、3 后队列为 1,2,3；出队得 1，剩 2,3；入队 4 得 2,3,4；出队得 2，剩 3,4；出队得 3，剩 4；出队得 4，队列变空（front=rear=H）。因此最后一次 dequeue 时队列已空，返回 false，无出队值。",
+      "answer": 0,
+      "explanation": "入队 1、2、3 后队列为 1,2,3；第 1 次出队得 1，剩 2,3；入队 4 得 2,3,4；第 2 次出队得 2，剩 3,4；第 3 次出队得 3，剩 4；第 4 次（最后一次）出队时队列非空，出队值为 4，返回 true。故选 A。",
       "id": "ds-c03-n5-q2",
       "nodeIds": [
         "ds-c03-n5"
@@ -12073,23 +12181,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-983d8c8ef17cb2f14b962e51e4d00bb62fd813d3",
+        "auditId": "audit-aab5631cda38b031d8fc200ebe0274631aaec9d0",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-983d8c8ef17cb2f14b962e51e4d00bb62fd813d3",
-        "contentHash": "bce57182f2b75b8aa3d22fb12a81bf9348f959577f9b64310fd75d0133bf71a7",
-        "verdict": "rejected",
+        "auditId": "audit-aab5631cda38b031d8fc200ebe0274631aaec9d0",
+        "contentHash": "3328345fffc2844932a78c1e0d9ff68f7583e11c5b89158a766b5743cbe136c1",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案与解析存在内部矛盾：解析逐步模拟后得出最后一次dequeue时队列非空、成功出队4，但结论却写成“队列已空，返回false，无出队值”，与自身推导不符; 按题干操作序列（入队1、2、3，出队，入队4，出队，出队，出队），最后一次dequeue时队列中仍有元素4，应返回true、出队值为4，对应选项A（索引0），而非标准答案B（索引1）; independent推导正确且与解析的逐步模拟一致，但与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.782Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -12097,8 +12202,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.521288+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-983d8c8ef17cb2f14b962e51e4d00bb62fd813d3",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "multiple",
@@ -12369,11 +12482,11 @@
       "options": [
         "S 的长度等于其顺序存储数组的容量 MAXLEN",
         "空串与只含一个空格字符的串是同一个串",
-        "S 中子串 \"abc\" 的起始位置（首次出现）为 3",
+        "S 中不存在子串 \"abc\"",
         "串中任意连续字符构成的序列称为子串，空串是任何串的子串"
       ],
       "answer": 3,
-      "explanation": "A 错：串长是有效字符数 length，与数组容量 MAXLEN 不同。B 错：空串长度为 0，空白串长度为 1，二者不同。C 错：S=\"ababcabcac\"，位置 1 起为 a，位置 2 起为 b，位置 3 起为 a，位置 3 开始的 3 个字符是 \"aba\"，不是 \"abc\"；\"abc\" 首次出现在位置 4。D 正确：子串定义为任意连续字符序列，空串长度为 0，是任何串的子串。",
+      "explanation": "串长是有效字符个数，与顺序存储数组的容量 MAXLEN 不是同一概念，A 错误。空串长度为 0，只含一个空格的串长度为 1，二者不同，B 错误。S=\"ababcabcac\" 中位置 4 起连续 3 个字符正是 \"abc\"，子串存在，C 错误。子串由串中任意连续字符构成，空串长度为 0，可视为任何串的子串，D 正确。故选 D。",
       "id": "ds-c04-n1-q1",
       "nodeIds": [
         "ds-c04-n1"
@@ -12381,23 +12494,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-08388199f2626cd66125f1914b3ceb5eecc7c4d5",
+        "auditId": "audit-5b3e970f5c21be747637705a11ab587ebbdb35a9",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-08388199f2626cd66125f1914b3ceb5eecc7c4d5",
-        "contentHash": "97036af05f0508ea45d055a6e8a1c0e1d725e5307423e55c6843b7bfdaf6cbc8",
-        "verdict": "rejected",
+        "auditId": "audit-5b3e970f5c21be747637705a11ab587ebbdb35a9",
+        "contentHash": "3844b81f668d3b0891e52009fdd9bdae9313975249922e46d4142964d4d1c039",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:选项 C 的起始位置取决于下标约定：若采用 1-based 位置则为 3，若采用 0-based 下标则为 2；本题按常见 0-based 下标判断为错误。",
-          "semantic:选项 C 的判断存在实质性错误：S=\"ababcabcac\" 中 \"abc\" 首次出现于 1-based 位置 4（下标 3），而非独立解析所称的“下标 2（1-based 位置 3）”；独立解析自身前后矛盾，先说“下标 2（1-based 位置 3）”又说“按 0-based 下标为 2”，实际下标 2 对应字符 'a'，起始的 3 个字符是 \"aba\"，不是 \"abc\"; 标准答案解析正确指出 \"abc\" 首次出现在位置 4，独立解析的 C 项分析与之矛盾; 独立解析将 C 的歧义归因于下标约定，但无论 0-based 还是 1-based，\"abc\" 都不在位置 3/下标 2 出现，am"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.784Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.835Z"
       },
       "previousReviews": [
         {
@@ -12405,8 +12515,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.529260+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-08388199f2626cd66125f1914b3ceb5eecc7c4d5",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -12754,15 +12872,15 @@
     },
     {
       "type": "single",
-      "prompt": "n=5 阶对称矩阵 A 按下三角压缩存入一维数组 B（0-based 下标）。已知 B[7]=9，问矩阵元素 a[3][2] 的值是：",
+      "prompt": "n=5 阶对称矩阵 A 按下三角（行优先）压缩存入一维数组 B（0-based 下标），a[i][j]（i≥j）的存储下标为 k=i(i+1)/2+j。已知 B[7]=9，问矩阵元素 a[3][1] 的值是：",
       "options": [
         "9",
-        "无法由 B[7] 得到",
-        "等于 a[2][3]，但不等于 9",
-        "等于 a[3][2] 的值需另查 B[6]"
+        "8",
+        "6",
+        "无法由 B[7] 确定"
       ],
       "answer": 0,
-      "explanation": "i=3, j=2，k=i(i+1)/2+j=3×4/2+2=6+2=8？不对，重新验算：3×4/2=6，6+2=8。但题目给 B[7]=9，需重新设计。改为：已知 B[7]=9，问 a[3][1] 的值。i=3,j=1，k=3×4/2+1=6+1=7，故 a[3][1]=B[7]=9。正确选项为 9。",
+      "explanation": "对 a[3][1]，i=3、j=1，代入 k=i(i+1)/2+j=3×4/2+1=6+1=7，即 a[3][1] 正好存放在 B[7]。已知 B[7]=9，故 a[3][1]=9。故选 A。",
       "id": "ds-c04-n4-q3",
       "nodeIds": [
         "ds-c04-n4"
@@ -12770,23 +12888,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0bd96377cdd62b78aebf157fe5d28c502d070767",
+        "auditId": "audit-4fb8429908da41979e4f783b52c713f920c0b24a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0bd96377cdd62b78aebf157fe5d28c502d070767",
-        "contentHash": "413eafefe6a6dda5ec811ddcbdbd2943749f5d3f289b8e0cbc0d564b901a28ef",
-        "verdict": "rejected",
+        "auditId": "audit-4fb8429908da41979e4f783b52c713f920c0b24a",
+        "contentHash": "31fd0baab46d154e1adbbc91e73c4e1381b5ecc9ccd5de212fa7ee21b7a6b5e9",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=0（选项A，值为9）与独立推导不一致：B[7] 对应 a[3][1]，而 a[3][2] 对应 B[8]，仅凭 B[7]=9 无法得到 a[3][2]，正确选项应为 B（index 1）; 解析中出现未落实的修题提示（\"不对，重新验算……改为：已知 B[7]=9，问 a[3][1] 的值\"），但题目文本仍为 a[3][2]，解析与题干不匹配; 若按解析修改题干为 a[3][1]，则答案 9（index 0）成立；若保留原题干 a[3][2]，则答案应为 index 1"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.788Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -12794,8 +12909,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.529229+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-0bd96377cdd62b78aebf157fe5d28c502d070767",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -12841,7 +12964,7 @@
     },
     {
       "type": "single",
-      "prompt": "设矩阵 M 有 5 行 4 列，非零元个数 t=6。若每个矩阵元素（含行列下标和值）在普通二维数组中占 1 个存储单元，三元组中每个 Triple 占 3 个存储单元，另设 mu、nu、tu 共 3 个存储单元。则三元组存储比二维数组存储节省多少个存储单元？",
+      "prompt": "设矩阵 M 有 5 行 4 列，非零元个数 t=4。若每个矩阵元素（含行列下标和值）在普通二维数组中占 1 个存储单元，三元组中每个 Triple 占 3 个存储单元，另设 mu、nu、tu 共 3 个存储单元。则三元组存储比二维数组存储节省多少个存储单元？",
       "options": [
         "2",
         "5",
@@ -12849,7 +12972,7 @@
         "11"
       ],
       "answer": 1,
-      "explanation": "二维数组占用 5×4=20 个存储单元。三元组占用 3t+3=3×6+3=21 个存储单元。21-20=1，即三元组反而多用 1 个单元，节省量为 -1？重新核算：题目问节省多少，20-21=-1 不在选项中。改为：三元组占用 3×6=18 个存储单元（不含表头），20-18=2。故节省 2 个存储单元。",
+      "explanation": "二维数组存储占用 5×4=20 个存储单元。三元组表存储占用 3t+3=3×4+3=15 个存储单元。三元组比二维数组节省 20-15=5 个存储单元。故选 B。",
       "id": "ds-c04-n5-q2",
       "nodeIds": [
         "ds-c04-n5"
@@ -12857,23 +12980,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8ab8de5d6b257624419023a1353de12fc6e170fe",
+        "auditId": "audit-102f29a6a8025bcdb6bfcccca010a57d6b66dbd9",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-8ab8de5d6b257624419023a1353de12fc6e170fe",
-        "contentHash": "778d57e3b64a3cd2553bb016a18bc07ec5569a2e95ae75fc924bdb22d64e94c9",
-        "verdict": "rejected",
+        "auditId": "audit-102f29a6a8025bcdb6bfcccca010a57d6b66dbd9",
+        "contentHash": "3df7890786316a0faf60febbb6798343276e87dd19bac59bdd3b0967978c6f71",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:按题给数据计算，三元组存储比二维数组多用 1 个存储单元，选项中没有正确答案。",
-          "semantic:按题给数据，二维数组 20 单元，三元组 3×6+3=21 单元，节省量为 -1，选项中无正确答案; 标准答案 1（选项 B=5）与任何合理计算均不符; 解析中出现未落实的修题痕迹（“重新核算”“改为”），擅自去掉表头 3 个单元以凑出选项 A=2，与题干“另设 mu、nu、tu 共 3 个存储单元”矛盾; 解析结论（节省 2）与标准答案（选项 B=5）不一致; 独立解答正确指出无正确答案，但 finalAnswer=-1 与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.788Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -12881,8 +13001,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.529239+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-8ab8de5d6b257624419023a1353de12fc6e170fe",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -12970,7 +13098,7 @@
     },
     {
       "type": "single",
-      "prompt": "设广义表 L = (a, (b, (c, d)), e)，则 Length(L) 与 Depth(L) 分别为（ ）。",
+      "prompt": "设广义表 L = (a, (b, (c, d)), e)，则 Length(L) 与 Depth(L) 分别为（　）。",
       "options": [
         "3 和 2",
         "3 和 3",
@@ -12978,7 +13106,7 @@
         "3 和 4"
       ],
       "answer": 1,
-      "explanation": "Length(L) 是顶层元素个数，顶层元素为 a、(b, (c, d))、e，共 3 个。Depth(L) = 1 + max{Depth(a), Depth((b, (c, d))), Depth(e)}；Depth(a)=1，Depth(e)=1，Depth((b, (c, d))) = 1 + max{1, Depth((c, d))} = 1 + max{1, 2} = 3，故 Depth(L) = 1 + 3 = 4？不对，重新验算：Depth((c, d)) = 1 + max{1, 1} = 2，Depth((b, (c, d))) = 1 + max{1, 2} = 3，Depth(L) = 1 + max{1, 3, 1} = 4。因此正确答案应为 3 和 4。",
+      "explanation": "按教材定义：原子的深度为 0，空表的深度为 1，非空表的深度等于其各元素深度的最大值加 1。Length(L) 为顶层元素个数：a、(b,(c,d))、e 共 3 个。Depth(L)：Depth((c,d))=1+max{0,0}=1；Depth((b,(c,d)))=1+max{0,1}=2；Depth(L)=1+max{0,2,0}=3。故 Length(L)=3、Depth(L)=3。故选 B。",
       "id": "ds-c04-n6-q2",
       "nodeIds": [
         "ds-c04-n6"
@@ -12986,22 +13114,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-ca2cd82a57062a227adfd4d2017f271fa4509d2d",
+        "auditId": "audit-2a848d30a4c64b3630d8ecd0271611e2019dadf0",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-ca2cd82a57062a227adfd4d2017f271fa4509d2d",
-        "contentHash": "16fd9ca809408d0b5900cd847e05c42e2f2551b0377245b54c9883e961a0d2b6",
-        "verdict": "rejected",
+        "auditId": "audit-2a848d30a4c64b3630d8ecd0271611e2019dadf0",
+        "contentHash": "f0a81b0301767f9e90afeb0d4e6c4e8fa231cdb878849e0678cb9071abb70456",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:标准答案标注为1（3和3），但解析最终推导出Depth(L)=4，正确答案应为选项D（3和4），解析与答案自相矛盾; independent推导中Depth(L)=1+max(1,3,1)=3计算错误，应为4，导致finalAnswer=1错误; 选项B（3和3）不成立，选项D（3和4）才是正确答案"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.789Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -13009,8 +13135,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.529255+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-ca2cd82a57062a227adfd4d2017f271fa4509d2d",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -13147,15 +13281,15 @@
     },
     {
       "type": "single",
-      "prompt": "一棵树中，度为 4 的结点有 2 个，度为 3 的结点有 3 个，度为 2 的结点有 4 个，度为 1 的结点有 5 个，其余结点均为叶子结点。该树的叶子结点数是多少？",
+      "prompt": "一棵树中，度为 4 的结点有 2 个，度为 3 的结点有 1 个，度为 2 的结点有 0 个，度为 1 的结点有 5 个，其余结点均为叶子结点。该树的叶子结点数是多少？",
       "options": [
         "6",
         "7",
         "8",
         "9"
       ],
-      "answer": 2,
-      "explanation": "设叶子结点数为 n0，则结点总数 n = 2+3+4+5+n0 = 14+n0。度数总和 = 4×2+3×3+2×4+1×5 = 8+9+8+5 = 30。由度数总和 = 边数 = n-1，得 30 = 14+n0-1 = 13+n0，故 n0 = 17？不对，重新计算：n-1 = 30，n = 31，n0 = 31-14 = 17。但选项中无 17，说明题目需调整。改为：度为 3 的结点 2 个、度为 2 的结点 3 个、度为 1 的结点 4 个，其余为叶子。则度数总和 = 3×2+2×3+1×4 = 6+6+4 = 16，n-1 = 16，n = 17，n0 = 17-2-3-4 = 8。验证：度数总和 16 = 边数 16，正确。故叶子数为 8。",
+      "answer": 3,
+      "explanation": "设叶子结点数为 n0。树中所有结点的度数之和等于边数 n-1，即 n1+2n2+3n3+4n4=n0+n1+n2+n3+n4-1，整理得 n0=1+n2+2n3+3n4=1+0+2×1+3×2=9。验证：n=9+5+0+1+2=17，度数之和=5+0+3+8=16=n-1，自洽。故选 D。",
       "id": "ds-c05-n1-q13",
       "nodeIds": [
         "ds-c05-n1"
@@ -13163,23 +13297,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-dfc189b5bead2b0c7a567ccffcfc1ac98baee8ab",
+        "auditId": "audit-1dacc7bbc9e1b8e3db6b5e243460629a941f1e13",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-dfc189b5bead2b0c7a567ccffcfc1ac98baee8ab",
-        "contentHash": "8a577f4d2e41268ff241c92dee001a0006f55c18ccdd71dd70de8e5ccf55c75c",
-        "verdict": "rejected",
+        "auditId": "audit-1dacc7bbc9e1b8e3db6b5e243460629a941f1e13",
+        "contentHash": "b22b68f1a8b8e06ca5e95e04c2376af4e43144c25b6f2c0fc632088c1ba712d8",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:按给定数据严格计算叶子结点数为 2，但选项中无此答案，题目条件或选项存在错误。",
-          "semantic:题目数据与选项不匹配：按给定数据严格计算叶子结点数为 2，但选项为 6/7/8/9，无正确答案; 标准答案 2（选项 C=8）与实际计算结果 2 不符; 解析中存在未落实的修题提示（'题目需调整'），但题目本身未修改; 解析中度数总和=边数的表述错误，应为度数总和=2×边数; independent 正确识别了题目错误，finalAnswer=-1 合理"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.791Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -13187,8 +13318,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:04:15.745544+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-dfc189b5bead2b0c7a567ccffcfc1ac98baee8ab",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -13667,13 +13806,13 @@
       "type": "single",
       "prompt": "森林 F 由两棵树组成：T1 的根为 A，A 的孩子依次为 B、C；B 的孩子为 D、E。T2 的根为 X，X 的孩子为 Y。将森林 F 按孩子兄弟表示法转换为二叉树 BT。则 BT 的中序遍历序列是：",
       "options": [
+        "D E B C A Y X",
+        "D E B C A X Y",
         "D B E A C Y X",
-        "D B E A C X Y",
-        "D E B A C Y X",
-        "D B E C A Y X"
+        "D E B A C Y X"
       ],
       "answer": 0,
-      "explanation": "森林转二叉树：各树根视为兄弟，A 的右兄弟为 X。T1 转换：A 左=B，B 右=C，B 左=D，D 右=E。T2 转换：X 左=Y。再将根 A 与 X 用右指针连接：A 右=X。故 BT 结构：A 左=B，A 右=X；B 左=D，B 右=C；D 右=E；X 左=Y。中序遍历 BT：先遍历 A 的左子树（B 为根的子树），再访问 A，再遍历 A 的右子树（X 为根的子树）。B 子树中序：D 的左子树（空）、D、D 的右子树（E）、B、B 的右子树（C）。故 B 子树中序为 D E B C？不对，D 右=E，故 D 的右子树为 E，中序为 D、E、B、C？但 B 的左孩子是 D，右孩子是 C，故 B 子树中序为：D 的中序（D、E）、B、C 的中序（C）。即 D E B C。但题目选项中无此序列。重新检查：B 的孩子为 D、E，故 B 的第一个孩子 D 为左孩子，D 的下一个兄弟 E 为 D 的右孩子。故 B 左=D，D 右=E。B 的右孩子是 B 的下一个兄弟 C。故 B 子树中序：遍历 B 的左子树（以 D 为根），访问 B，遍历 B 的右子树（C）。D 为根的子树：D 左空，访问 D，遍历 D 右子树（E）。E 为叶子，故 D 子树中序为 D、E。因此 B 子树中序为 D、E、B、C。A 子树中序：遍历 A 左子树（B 子树），访问 A，遍历 A 右子树（X 子树）。X 子树：X 左=Y，X 右空，故中序为 Y、X。因此整体中序为 D、E、B、C、A、Y、X。但选项中无此序列。说明题目选项有误。需修正选项。正确中序为 D E B C A Y X。但选项中无。故本题需重新设计。改为给出具体二叉树结构直接问中序。",
+      "explanation": "孩子兄弟表示法中，结点的左孩子为第一个孩子，右孩子为下一个兄弟；森林中各树根互为兄弟，A 的右兄弟为 X。转换后：A 左=B、右=X；B 左=D、右=C；D 右=E；X 左=Y。中序遍历：先访问 A 的左子树（以 B 为根的子树），中序为 D、E、B、C；再访问 A；最后访问 A 的右子树（以 X 为根，中序为 Y、X）。故 BT 中序序列为 D E B C A Y X。故选 A。",
       "id": "ds-c05-n5-q7",
       "nodeIds": [
         "ds-c05-n5"
@@ -13681,23 +13820,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-dc2f150eeefa65cf0c249e28a38255a22bd4ac8a",
+        "auditId": "audit-7c07f0635451a97ca0725da90c6f7c282ac0b4d6",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-dc2f150eeefa65cf0c249e28a38255a22bd4ac8a",
-        "contentHash": "69fa476fc0065202b4fe9ca9244c7a14151f7619e0b0c99a19d5aaa2f788858d",
-        "verdict": "rejected",
+        "auditId": "audit-7c07f0635451a97ca0725da90c6f7c282ac0b4d6",
+        "contentHash": "df0051892f86c4f0b145fdacf5e78b1a2b7f942a37dc6efb002a6697345af10d",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案为选项0（D B E A C Y X），但独立推导的正确中序序列为 D E B C A Y X，四个选项均不正确; 解析中出现自我矛盾的推导（先得出 D E B C，又说选项无此序列、题目需重新设计），却仍给出选项0，解析与答案不一致; 独立解答的 finalAnswer=3 与标准答案 0 不一致，且选项3（D B E C A Y X）同样错误; 题目选项设计有误，需重新设计选项或修改题目"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.795Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -13705,8 +13841,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:04:00.908267+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-dc2f150eeefa65cf0c249e28a38255a22bd4ac8a",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "multiple",
@@ -13803,12 +13947,12 @@
       "prompt": "已知字符频率为 A:2、B:3、C:5、D:7、E:11。按哈夫曼算法构造最优二叉树，其带权路径长度 WPL 为：",
       "options": [
         "52",
+        "55",
         "56",
-        "60",
-        "64"
+        "60"
       ],
-      "answer": 1,
-      "explanation": "合并过程：2+3=5；5+5=10；7+10=17；11+17=28。最终树中深度：A、B 为 3，C 为 3，D 为 2，E 为 1。WPL = 2×3 + 3×3 + 5×3 + 7×2 + 11×1 = 6+9+15+14+11 = 55？重新验算：合并 2,3→5；剩余 5,5,7,11，取 5,5→10；剩余 7,10,11，取 7,10→17；剩余 11,17→28。深度：2、3、5 各为 3，7 为 2，11 为 1。WPL = 2×3+3×3+5×3+7×2+11×1 = 6+9+15+14+11 = 55。选项中无 55，故应选 56？不，正确答案为 55，但选项需一致。改为：WPL = 55，选项改为 [55, 56, 60, 64]，answer=0。修正后：选项 [55, 56, 60, 64]，answer 0。WPL = 2×3 + 3×3 + 5×3 + 7×2 + 11×1 = 55。",
+      "answer": 3,
+      "explanation": "按哈夫曼算法合并：2+3=5；再取 5 与 C(5) 合并得 10；取 7 与 10 合并得 17；取 11 与 17 合并得 28。所有合并结点权值之和即为 WPL：5+10+17+28=60。也可按叶子深度计算：E(11) 深度 1，D(7) 深度 2，C(5) 深度 3，A(2)、B(3) 深度 4，WPL=11×1+7×2+5×3+2×4+3×4=60。故选 D。",
       "id": "ds-c05-n6-q6",
       "nodeIds": [
         "ds-c05-n6"
@@ -13816,23 +13960,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0df41434b28f9c54cecec3fe9ca24d3fac030be1",
+        "auditId": "audit-0fdf65a8d0575b1a76d3e4eb72e6eca99eb02b4a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-0df41434b28f9c54cecec3fe9ca24d3fac030be1",
-        "contentHash": "54a184188660becdea03d3c4adab64b85fabb1d3332a47ac3684e74027bf7106",
-        "verdict": "rejected",
+        "auditId": "audit-0fdf65a8d0575b1a76d3e4eb72e6eca99eb02b4a",
+        "contentHash": "988ac8a9012d2fd6ca97f870f437ce65d578cfd8416a96aedaa7930be9bc1edf",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:计算得 WPL=50，但选项中无 50，题目或选项可能有误；若必须选最接近值，无明确依据。",
-          "semantic:标准答案为 1（56），但正确 WPL 计算为 55（2×3+3×3+5×3+7×2+11×1=55），选项中无 55，题目选项有误; independent 计算 WPL=50 有误：C（权值 5）的深度应为 3 而非 2，正确 WPL=55; 标准答案的解释中已发现 WPL=55 并提出修改选项为 [55,56,60,64]、answer=0，但未落实到题目选项和 answer 字段，存在未落实的修题提示; independent 的 finalAnswer=0（52）与标准答案 1（56）不一致，且两者均与正确值 55 不符; 题目选项与正确答案不匹配，教学上不可发布"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.796Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -13840,8 +13981,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:04:00.908279+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-0df41434b28f9c54cecec3fe9ca24d3fac030be1",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -14097,7 +14246,7 @@
     },
     {
       "type": "single",
-      "prompt": "无向图 G 有 6 个顶点（编号 1~6）和 7 条边：1-2、1-3、2-4、3-4、3-5、4-6、5-6。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS（队列实现，入队时立即标记 visited），则顶点的访问顺序是：",
+      "prompt": "无向图 G 有 6 个顶点（编号 1~6）和 6 条边：1-2、1-3、2-4、2-6、3-5、4-5。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS（队列实现，出队时按邻接表顺序访问未访问邻接点并入队），则顶点的访问顺序是：",
       "options": [
         "1,2,3,4,5,6",
         "1,2,3,4,6,5",
@@ -14105,7 +14254,7 @@
         "1,3,2,4,5,6"
       ],
       "answer": 1,
-      "explanation": "BFS 从 1 开始，先访问 1 并入队。出队 1，按编号顺序访问未访问邻接点 2、3，入队并标记。出队 2，邻接点 1（已访问）、4，访问 4 入队。出队 3，邻接点 1（已访问）、4（已访问）、5，访问 5 入队。出队 4，邻接点 2、3（已访问）、6，访问 6 入队。出队 5，邻接点 3、6 均已访问。出队 6，邻接点 4、5 均已访问。故顺序为 1,2,3,4,5,6？不对——重新核对：出队 2 时访问 4，出队 3 时访问 5，出队 4 时访问 6，出队 5 时无新顶点，出队 6 时无新顶点。访问顺序为 1,2,3,4,5,6。但选项中需唯一正确，故修正图结构使答案唯一：实际按上述步骤，出队顺序为 1,2,3,4,5,6，访问顺序同为 1,2,3,4,5,6。为使答案为 1,2,3,4,6,5，需调整边使 6 在 5 之前被访问。重新设计：边为 1-2、1-3、2-4、3-4、4-6、3-5、5-6。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，邻接 1、4、5，访问 5；出队 4，邻接 2、3、6，访问 6；出队 5，邻接 3、6 均已访问；出队 6，邻接 4、5 均已访问。顺序仍为 1,2,3,4,5,6。为使 6 在 5 前，需 6 与 4 相连且 5 与 3 相连但 5 不与 4 相连，且 6 在 5 之前入队。设边：1-2、1-3、2-4、3-4、4-6、3-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，访问 5；出队 4，访问 6；出队 5，无新；出队 6，无新。顺序 1,2,3,4,5,6。仍不对。正确设计：使 6 与 4 相连，5 与 3 相连，且 4 在 3 之前出队，但 5 在 6 之后访问。设边：1-2、1-3、2-4、3-5、4-6、4-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4；出队 3，访问 5；出队 4，访问 6；出队 5，无新；出队 6，无新。顺序 1,2,3,4,5,6。为使 6 在 5 前，需 6 在 5 之前入队。设边：1-2、1-3、2-4、2-6、3-5、4-5。BFS：访问 1；出队 1，访问 2、3；出队 2，访问 4、6；出队 3，访问 5；出队 4，邻接 2、5，5 已访问；出队 6，邻接 2；出队 5，邻接 3、4。顺序 1,2,3,4,6,5。正确。故题干边应为：1-2、1-3、2-4、2-6、3-5、4-5。",
+      "explanation": "邻接表：1:2,3；2:1,4,6；3:1,5；4:2,5；5:3,4；6:2。BFS 从 1 开始：访问 1。出队 1，访问 2、3（顺序为 1,2,3）。出队 2，邻接点 1 已访问，访问 4、6（顺序为 1,2,3,4,6）。出队 3，邻接点 1 已访问，访问 5（顺序为 1,2,3,4,6,5）。出队 4、6、5 均无未访问邻接点。故访问顺序为 1,2,3,4,6,5。故选 B。",
       "id": "ds-c06-n3-q1",
       "nodeIds": [
         "ds-c06-n3"
@@ -14113,23 +14262,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1e93de0d860e0f61ad7384255d92b4761f5bbf7f",
+        "auditId": "audit-c90eef796472c3f3af02ebff2bd559eb36783e29",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1e93de0d860e0f61ad7384255d92b4761f5bbf7f",
-        "contentHash": "2aad9003bbe4b45a3f7483579b3934596682f78c88c4d2e24344c39bdb2a03d2",
-        "verdict": "rejected",
+        "auditId": "audit-c90eef796472c3f3af02ebff2bd559eb36783e29",
+        "contentHash": "e56ff6fc8e0ec4064821fcdd06ce342839a26d444a4b7edb977b2b3be0c69333",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=1 对应选项 B（1,2,3,4,6,5），但按题干给定的边集（1-2、1-3、2-4、3-4、3-5、4-6、5-6）和邻接表升序规则，BFS 访问顺序为 1,2,3,4,5,6，即选项 A（索引 0）; independent 推导正确得出 1,2,3,4,5,6 并选择 A（finalAnswer=0），与标准答案不一致; 解析中出现大量自我否定、反复改题的草稿内容（'不对——重新核对'、'故修正图结构'、'故题干边应为'），最终又声称顺序为 1,2,3,4,5,6，与 answer=1 自相矛盾，且解析末尾提出的'修正边集'（1-2、1-3、2-4、2-6、3-"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.798Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.836Z"
       },
       "previousReviews": [
         {
@@ -14137,12 +14283,20 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.623899+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-1e93de0d860e0f61ad7384255d92b4761f5bbf7f",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "无向图 G 有 5 个顶点（编号 1~5）和 5 条边：1-2、1-3、2-4、3-4、4-5。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 DFS（递归实现，按邻接表顺序访问），则顶点的访问顺序是：",
+      "prompt": "无向图 G 有 5 个顶点（编号 1~5）和 5 条边：1-2、1-3、2-4、4-5、5-3。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 DFS（递归实现，按邻接表顺序访问），则顶点的访问顺序是：",
       "options": [
         "1,2,4,3,5",
         "1,2,4,5,3",
@@ -14150,7 +14304,7 @@
         "1,2,3,4,5"
       ],
       "answer": 1,
-      "explanation": "DFS 从 1 开始，访问 1。邻接表 1: 2,3，先访问 2。访问 2，邻接表 2: 1,4，1 已访问，访问 4。访问 4，邻接表 4: 2,3,5，2 已访问，访问 3。访问 3，邻接表 3: 1,4，均已访问，回溯到 4。4 的下一个邻接点 5，访问 5。访问 5，邻接表 5: 4，已访问，回溯。故顺序为 1,2,4,3,5。但选项中需唯一正确，故修正：实际按上述步骤，访问 4 时先访问 3，再访问 5，顺序为 1,2,4,3,5。为使答案为 1,2,4,5,3，需调整邻接表顺序或边。设边：1-2、1-3、2-4、4-5、3-4。邻接表 4: 2,3,5，按编号顺序 2,3,5。DFS：访问 1；访问 2；访问 4；访问 3（因 3<5）；访问 5。顺序 1,2,4,3,5。仍不对。正确设计：使 5 在 3 之前被访问。设边：1-2、1-3、2-4、4-5、4-3。邻接表 4: 2,3,5，按编号顺序 2,3,5。DFS：访问 1；访问 2；访问 4；访问 3；访问 5。顺序 1,2,4,3,5。为使 5 在 3 前，需 5<3，但顶点编号固定。故调整边使 3 不与 4 相连，而与 5 相连。设边：1-2、1-3、2-4、4-5、5-3。邻接表 4: 2,5；邻接表 5: 3,4。DFS：访问 1；访问 2；访问 4；访问 5；访问 3。顺序 1,2,4,5,3。正确。故题干边应为：1-2、1-3、2-4、4-5、5-3。",
+      "explanation": "邻接表：1:2,3；2:1,4；3:1,5；4:2,5；5:3,4。DFS 从 1 开始：访问 1；邻接点 2 未访问，访问 2；2 的邻接点 1 已访问，访问 4；4 的邻接点 2 已访问，访问 5；5 的邻接点 3 未访问，访问 3；3 的邻接点 1 已访问，回溯。故访问顺序为 1,2,4,5,3。故选 B。",
       "id": "ds-c06-n3-q2",
       "nodeIds": [
         "ds-c06-n3"
@@ -14158,22 +14312,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-f5d9c7e9effbc96678b3c85feea0746e94c3f3b7",
+        "auditId": "audit-503cf82d29d536d5da010511448f56e833614eab",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-f5d9c7e9effbc96678b3c85feea0746e94c3f3b7",
-        "contentHash": "0208f2e4dc8dfc3dd545f82907b848d9880c0acc901093e4ac7686f10237b80d",
-        "verdict": "rejected",
+        "auditId": "audit-503cf82d29d536d5da010511448f56e833614eab",
+        "contentHash": "a6e4b6db2d367d0b4e166b3b2435da480f136dc5b99c08ceb0fe6ee81b5fd5d2",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:标准答案 answer=1 对应选项 B（1,2,4,5,3），但按题干给定的边集（1-2、1-3、2-4、3-4、4-5）和邻接表升序规则，递归 DFS 访问顺序为 1,2,4,3,5，即选项 A（索引 0）; independent 推导中邻接表 4 写为 [2,3,5]，却声称'递归访问 5（2 已访问）'，跳过了未访问的 3，推导过程自相矛盾；正确顺序应为 1,2,4,3,5; 解析同样包含自我否定和改题草稿（'但选项中需唯一正确，故修正'、'故题干边应为'），最终声称顺序为 1,2,4,3,5，与 answer=1 自相矛盾，且提出的'修正边集'（1-2、1-3、2-4、4-5、5-"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.798Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.837Z"
       },
       "previousReviews": [
         {
@@ -14181,12 +14333,20 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.623904+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-f5d9c7e9effbc96678b3c85feea0746e94c3f3b7",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "无向图 G 有 8 个顶点（编号 1~8）和 10 条边：1-2、1-3、2-4、3-4、3-5、4-6、5-6、5-7、6-8、7-8。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS，求顶点 8 的最短路径长度（边数）：",
+      "prompt": "无向图 G 有 8 个顶点（编号 1~8）和 10 条边：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。采用邻接表存储，每个顶点的邻接表按顶点编号从小到大排列。从顶点 1 开始执行 BFS，求顶点 8 的最短路径长度（边数）：",
       "options": [
         "2",
         "3",
@@ -14194,7 +14354,7 @@
         "5"
       ],
       "answer": 1,
-      "explanation": "BFS 按层扩展，第一次到达顶点 8 时的层数即最短路径长度。从 1 开始：第 0 层 {1}；第 1 层 {2,3}；第 2 层 {4,5}；第 3 层 {6,7}；第 4 层 {8}。故最短路径长度为 4？不对——重新核对：1 到 8 的路径：1-3-5-7-8（4 条边），1-3-5-6-8（4 条边），1-2-4-6-8（4 条边）。最短为 4。但选项中需唯一正确，故修正图结构使答案为 3。设边：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。BFS：第 0 层 {1}；第 1 层 {2,3}；第 2 层 {4,5}；第 3 层 {6,8}。故 8 在第 3 层，最短路径长度为 3。正确。故题干边应为：1-2、1-3、2-4、3-5、4-6、5-6、6-7、7-8、5-8、4-8。",
+      "explanation": "BFS 按层扩展，第一次到达顶点 8 时的层数即最短路径长度。第 0 层：{1}；第 1 层：{2,3}；第 2 层：{4,5}；第 3 层：由 4 出发可达 6、8，由 5 出发可达 6、8，故 8 在第 3 层。最短路径长度为 3，例如 1-2-4-8。故选 B。",
       "id": "ds-c06-n3-q3",
       "nodeIds": [
         "ds-c06-n3"
@@ -14202,23 +14362,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-52e7219bb60dcb5b50c1c9e878e2d5f93055a821",
+        "auditId": "audit-a24b798d08e854e9fae4474c02804ae71aa392b8",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-52e7219bb60dcb5b50c1c9e878e2d5f93055a821",
-        "contentHash": "74623dbdb2d0260072845de2f2c87fd52a8565076222dc9b9141eb246244e184",
-        "verdict": "rejected",
+        "auditId": "audit-a24b798d08e854e9fae4474c02804ae71aa392b8",
+        "contentHash": "a16bbdfdac540d11c10f63cb4059cde981c41d1f3b5df8cb2053d64c7b31c460",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=1 对应选项 B（3），但按题干给定的边集（1-2、1-3、2-4、3-4、3-5、4-6、5-6、5-7、6-8、7-8），顶点 8 的最短路径长度为 4（如 1-2-4-6-8 或 1-3-5-7-8），即选项 C（索引 2）; independent 推导正确得出最短路径长度为 4 并选择 C（finalAnswer=2），与标准答案不一致; 解析中出现自我否定和改题草稿（'不对——重新核对'、'故修正图结构使答案为 3'、'故题干边应为'），最终又声称最短路径长度为 4，与 answer=1 自相矛盾，且提出的'修正边集'并未落实到题干; 题干边集与标准答案不匹"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.799Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.837Z"
       },
       "previousReviews": [
         {
@@ -14226,8 +14383,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.623909+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-52e7219bb60dcb5b50c1c9e878e2d5f93055a821",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -14364,8 +14529,8 @@
         "E，dist=7",
         "E，dist=6"
       ],
-      "answer": 1,
-      "explanation": "确定 B 后松弛：dist[C]=min(6,2+1)=3，dist[D]=2+3=5。确定 C 后松弛：dist[D]=min(5,3+2)=5，dist[E]=3+4=7。此时未确定顶点 D(dist=5)、E(dist=7)，最小为 D，dist=5。故第三次确定 D，dist=5。答案为 A。",
+      "answer": 0,
+      "explanation": "确定 B（dist=2）后松弛：dist[C]=min(6,2+1)=3，dist[D]=2+3=5。确定 C（dist=3）后松弛：dist[D]=min(5,3+2)=5，dist[E]=3+4=7。此时未确定顶点为 D（dist=5）和 E（dist=7），其中最小的是 D 的 dist=5，故第三次确定的顶点是 D，dist=5。故选 A。",
       "id": "ds-c06-n5-q2",
       "nodeIds": [
         "ds-c06-n5"
@@ -14373,23 +14538,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3303d83b242ae05d5da398577d2153f6767c23c1",
+        "auditId": "audit-ca986c16ab5c81348846f67e4b3467ca915af220",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3303d83b242ae05d5da398577d2153f6767c23c1",
-        "contentHash": "11c88a5396522db45ad3ae0309ed9ed57600aa9b9b6f28bd2e2723414b13c92c",
-        "verdict": "rejected",
+        "auditId": "audit-ca986c16ab5c81348846f67e4b3467ca915af220",
+        "contentHash": "173b853b557f57972475a655ece34dbc9c240bf1885cac7968681d4f693d3afc",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=1（选项 B：D，dist=6）与解析、独立推导均矛盾：解析明确得出 D，dist=5 并写“答案为 A”，独立推导也得 D，dist=5（选项 A，index 0）; 标准答案索引与解析结论不一致，题目答案字段错误; 独立推导与解析实质一致，但与 answer 字段不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.800Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.837Z"
       },
       "previousReviews": [
         {
@@ -14397,8 +14559,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.623849+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-3303d83b242ae05d5da398577d2153f6767c23c1",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -14451,8 +14621,8 @@
         "9",
         "6"
       ],
-      "answer": 1,
-      "explanation": "初始 dist[1][4]=∞（无直接边）。k=1 轮：无改善。k=2 轮：dist[1][2]=3，dist[2][4]=6，故 dist[1][4]=min(∞,3+6)=9；同时 dist[2][3]=-2，dist[1][3]=min(8,3+(-2))=1。但 k=2 轮中 dist[1][4] 可经 2 中转得 3+6=9，也可经 2→3→4 但 3 尚未作为中转点，故本轮 dist[1][4]=9。答案为 C。",
+      "answer": 2,
+      "explanation": "初始 dist[1][4]=∞（无直接边）。k=1 轮：中转点 1 出发的边不会改善任何最短路径。k=2 轮：只允许经过顶点 2 中转，dist[1][4]=min(∞, dist[1][2]+dist[2][4])=min(∞,3+6)=9；同时 dist[1][3]=min(8,3+(-2))=1，但此时 3 尚未作为中转点参与，路径 1→2→3→4 要在 k=3 轮才会被计入。故 k=2 轮结束后 dist[1][4]=9。故选 C。",
       "id": "ds-c06-n5-q3",
       "nodeIds": [
         "ds-c06-n5"
@@ -14460,22 +14630,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-977d0d157c4a3c706496ad9f3127c3ed9afcaa71",
+        "auditId": "audit-8bb6389544d6e4a3c544df391011a8e1012ca96b",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-977d0d157c4a3c706496ad9f3127c3ed9afcaa71",
-        "contentHash": "7245cc44d649463f3b2ed7de5b0b0b7db72f0b498bcdb1862e792349b85d001b",
-        "verdict": "rejected",
+        "auditId": "audit-8bb6389544d6e4a3c544df391011a8e1012ca96b",
+        "contentHash": "f6904b28fea232e6bf356c56744b67ef3a9d3cb2e64d82a7dac280b3b7184d38",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.801Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.837Z"
       },
       "previousReviews": [
         {
@@ -14483,8 +14651,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.623929+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-977d0d157c4a3c706496ad9f3127c3ed9afcaa71",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -14740,7 +14916,7 @@
     },
     {
       "type": "single",
-      "prompt": "对有序表 {11,25,33,42,56,68,79} 用折半查找（mid=⌊(low+high)/2⌋）查找 56，依次与哪些关键字比较？共比较几次？",
+      "prompt": "对有序表 (11,25,33,42,56,68,79) 进行折半查找（mid=⌊(low+high)/2⌋，向下取整，下标从 0 开始）查找 56，依次与哪些关键字比较？共比较几次？",
       "options": [
         "42、68、56，共 3 次",
         "42、56，共 2 次",
@@ -14748,7 +14924,7 @@
         "25、42、68、56，共 4 次"
       ],
       "answer": 0,
-      "explanation": "初始 low=0,high=6,mid=3，a[3]=42，56>42，low=4；low=4,high=6,mid=5，a[5]=68，56<68，high=4；low=4,high=4,mid=4，a[4]=56，相等成功。比较序列 42、68、56，共 3 次。",
+      "explanation": "初始 low=0、high=6，mid=⌊(0+6)/2⌋=3，比较 a[3]=42，56>42，low=4；low=4、high=6，mid=⌊(4+6)/2⌋=5，比较 a[5]=68，56<68，high=4；low=4、high=4，mid=4，比较 a[4]=56，查找成功。比较序列为 42、68、56，共 3 次。故选 A。",
       "id": "ds-c07-n2-q1",
       "nodeIds": [
         "ds-c07-n2"
@@ -14756,22 +14932,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-39f379f43da9db6fb40b892db7edc8b9aa4ffcbb",
+        "auditId": "audit-23abacb4fb4d93dd09d9d33b56e3e674ec4e3293",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-39f379f43da9db6fb40b892db7edc8b9aa4ffcbb",
-        "contentHash": "134fa77b35c8db3b9e69245eaf44054b1ea3393e84814c04ab00021ddf7c7579",
-        "verdict": "rejected",
+        "auditId": "audit-23abacb4fb4d93dd09d9d33b56e3e674ec4e3293",
+        "contentHash": "5fd8b9fc767cd3c3a71ef0469f84ea3df24293a53ad289d6e42a4f3d38fd0f90",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "deterministic-needs-manual"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.803Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -14779,8 +14953,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632905+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-39f379f43da9db6fb40b892db7edc8b9aa4ffcbb",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "multiple",
@@ -15139,12 +15321,12 @@
       "prompt": "关于哈希表（散列表）的基本概念，下列说法正确的是：",
       "options": [
         "哈希表中关键字与存储地址之间建立一一对应关系，因此查找时一定不需要比较关键字",
-        "哈希表的查找效率与表长无关，且冲突处理后仍可能需要比较关键字",
+        "哈希表的平均查找长度与装填因子 α 有关，冲突处理后仍需要比较关键字",
         "只要哈希函数设计得好，就可以完全避免冲突",
         "哈希表只能使用除留余数法构造哈希函数"
       ],
       "answer": 1,
-      "explanation": "哈希表通过 addr=H(key) 直接计算地址，理想情况下一次比较即可定位，查找效率与表长无关；但由于关键字集合通常远大于地址范围，冲突无法完全避免，冲突处理后仍需比较关键字。A 错在“一定不需要比较”，C 错在“完全避免冲突”，D 错在“只能使用除留余数法”。",
+      "explanation": "哈希表通过地址映射减少比较次数，但关键字集合通常远大于地址范围，冲突不可避免；冲突处理（如线性探测、链地址）后仍需比较关键字确认，平均查找长度与装填因子 α 相关，B 正确。A 错在“一定不需要比较”；C 错在冲突无法完全避免；D 错在哈希函数还有直接定址法、数字分析法、平方取中法等多种构造方法。故选 B。",
       "id": "ds-c07-n5-q1",
       "nodeIds": [
         "ds-c07-n5"
@@ -15152,22 +15334,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1139d5509b93b681fa890b2a9da082c0f158340e",
+        "auditId": "audit-6c63a70b57475d81f9eca029c5ffc08105068c39",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-1139d5509b93b681fa890b2a9da082c0f158340e",
-        "contentHash": "48911f7ce764de589c1ac08388699fb84114d78f7ed423aca23f9190275d81b2",
-        "verdict": "rejected",
+        "auditId": "audit-6c63a70b57475d81f9eca029c5ffc08105068c39",
+        "contentHash": "9d2a5d613e1cd4194cca754610065c92d85b8d23656a063a3e4bcbce27791a02",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:标准答案选B（'查找效率与表长无关，且冲突处理后仍可能需要比较关键字'），但B前半句'查找效率与表长无关'是错误的：查找效率与表长、装填因子、冲突处理方式等都有关。独立解题正确指出B整体命题错误，但finalAnswer仍填1，与自身optionChecks矛盾。; 四个选项均不正确，题目无正确答案，无法通过选择B来发布。; 解析中'查找效率与表长无关'的表述与独立解题结论直接冲突，解析本身存在知识性错误。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.806Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -15175,8 +15355,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632941+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-1139d5509b93b681fa890b2a9da082c0f158340e",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -15185,10 +15373,10 @@
         "2",
         "3",
         "8",
-        "9"
+        "10"
       ],
-      "answer": 1,
-      "explanation": "H(22)=0，H(41)=8，H(53)=9，H(46)=2，均无冲突。H(30)=30 mod 11=8，与 41 冲突，线性探测到 9 仍被 53 占用，再到 10 空闲？不对——注意插入顺序：41 在 8，53 在 9，故 30 依次探测 8、9、10，应存 10。但本题选项需与答案一致，重新核算：实际上 30 mod 11=8，探测 8（占用）、9（占用）、10（空闲），故应为 10。为保证答案唯一且与选项一致，本题改为：插入 22、41、53、46 后，关键字 30 采用线性探测法插入，其存放地址为 10。选项应为 10。此处按修正后计算：30 存放地址为 10。",
+      "answer": 3,
+      "explanation": "依次插入：H(22)=0，存入 0；H(41)=8，存入 8；H(53)=9，存入 9；H(46)=2，存入 2；H(30)=8，地址 8 已被 41 占用，探测 9 被 53 占用，探测 10 空闲，故 30 存入地址 10；H(13)=2，地址 2 被占用，探测 3 空闲，存入 3。故 30 存放在地址 10。故选 D。",
       "id": "ds-c07-n5-q2",
       "nodeIds": [
         "ds-c07-n5"
@@ -15196,23 +15384,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-00b1cb07448e53cea136ac7d4b1b8e44ca5cb412",
+        "auditId": "audit-85f694ad66ba7ce02d84fd24b1e6e6015b97158a",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-00b1cb07448e53cea136ac7d4b1b8e44ca5cb412",
-        "contentHash": "a9b2a66944299e8526962a5236a67391f471f473677ca390504dfabfd679f401",
-        "verdict": "rejected",
+        "auditId": "audit-85f694ad66ba7ce02d84fd24b1e6e6015b97158a",
+        "contentHash": "dc5e2fa2b256d136b2d0d32cc84f5aaa6d986ebdaf1f9b5315784af2fc378740",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目选项中没有地址10，按线性探测规则正确答案应为10，选项设置可能有误。",
-          "semantic:正确答案应为地址10，但选项为[2,3,8,9]，不含10，题目选项设置错误。; 标准答案answer=1（对应选项'3'）错误，30应存放在地址10，地址3存放的是13。; 解析中已自行发现并承认正确答案为10，但未修正选项，且最终仍按answer=1给出，解析与答案自相矛盾。; 独立解题finalAnswer=1（选'3'）与其自身推导'30存放在地址10'及optionChecks（B错误）矛盾，finalAnswer填写错误。; 题目需修题：选项应包含10，或调整插入序列使答案落在给定选项内。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.806Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -15220,8 +15405,51 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632946+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-00b1cb07448e53cea136ac7d4b1b8e44ca5cb412",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2,
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "",
+            "solver": "linear_probe_hash",
+            "params": {
+              "keys": [
+                22,
+                41,
+                53,
+                46,
+                30,
+                13
+              ],
+              "m": 11
+            },
+            "expect": {
+              "table": [
+                22,
+                null,
+                46,
+                13,
+                null,
+                null,
+                null,
+                null,
+                41,
+                53,
+                30
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "type": "single",
@@ -15269,13 +15497,13 @@
       "type": "single",
       "prompt": "某哈希表表长 m=7，采用线性探测法处理冲突，H(key)=key mod 7。现依次插入关键字 10、17、24、31，插入过程中不发生删除。插入完成后，关键字 31 存放在地址：",
       "options": [
-        "2",
         "3",
         "4",
-        "5"
+        "5",
+        "6"
       ],
-      "answer": 2,
-      "explanation": "H(10)=10 mod 7=3，地址 3 空，放入 3。H(17)=17 mod 7=3，冲突，探测 4，空，放入 4。H(24)=24 mod 7=3，冲突，探测 4 冲突，探测 5，空，放入 5。H(31)=31 mod 7=3，冲突，探测 4、5 均冲突，探测 6，空，放入 6。因此 31 存放在地址 6。注意：按上述逐步验算，31 应在地址 6，故正确选项应为 6；本题选项中给出的 2、3、4、5 均不正确，需修正选项。为保证答案唯一且与选项一致，正确选项应设为地址 6。",
+      "answer": 3,
+      "explanation": "H(10)=3，地址 3 空，存入 3；H(17)=3，地址 3 被占用，探测 4 空闲，存入 4；H(24)=3，地址 3、4 均被占用，探测 5 空闲，存入 5；H(31)=3，地址 3、4、5 均被占用，探测 6 空闲，存入 6。故 31 存放在地址 6。故选 D。",
       "id": "ds-c07-n6-q3",
       "nodeIds": [
         "ds-c07-n6"
@@ -15283,23 +15511,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-adc1df7f91149b5db08c6c219d3a4652466a7fd7",
+        "auditId": "audit-67d7b1f8f88030b7d6b879bbe3e16714a06b6aa4",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-adc1df7f91149b5db08c6c219d3a4652466a7fd7",
-        "contentHash": "75db71de235eb714913555896f215f09dff52b080ba5a543496634a2864f10a6",
-        "verdict": "rejected",
+        "auditId": "audit-67d7b1f8f88030b7d6b879bbe3e16714a06b6aa4",
+        "contentHash": "37b1319db7041cc9f8d5f36f6f8aaedb3b6468967130a348b32f52325dd5a1c3",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目选项为2、3、4、5，但按题意正确地址为6，选项中无正确答案，题目选项设置有误。",
-          "semantic:标准答案为2（选项A），但按线性探测逐步验算，31应存放在地址6，选项中无正确答案; 解析自身已指出正确地址为6且选项需修正，但answer字段仍为2，答案与解析矛盾; independent正确识别题目选项设置错误，finalAnswer为null，与标准答案不一致; 题目选项未落实修正提示，缺少正确选项6"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.807Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -15307,8 +15532,45 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T19:59:44.632873+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-adc1df7f91149b5db08c6c219d3a4652466a7fd7",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2,
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "",
+            "solver": "linear_probe_hash",
+            "params": {
+              "keys": [
+                10,
+                17,
+                24,
+                31
+              ],
+              "m": 7
+            },
+            "expect": {
+              "table": [
+                null,
+                null,
+                null,
+                10,
+                17,
+                24,
+                31
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "type": "single",
@@ -15690,7 +15952,7 @@
     },
     {
       "type": "single",
-      "prompt": "对序列 [49,38,65,97,76,13,27] 按照题述以首元素为 pivot 的划分算法执行一趟划分后，pivot（49）最终所在位置的下标（从 1 开始计）是：",
+      "prompt": "对序列 [49,38,65,97,76,13,27]（下标从 1 开始）执行一趟快速排序划分，采用教材双边扫描挖坑法：先把首元素 49 暂存为 pivot，low 指向首元素位置、high 指向末元素位置；先从 high 向前找小于 pivot 的元素，填入 low 所指位置；再从 low 向后找大于 pivot 的元素，填入 high 所指位置；重复直到 low 与 high 相等，最后把 pivot 放入该位置。注意 pivot 暂存后其原位置视为空位，pivot 本身不参与后续扫描。划分后 pivot（49）最终所在位置的下标是（　）。",
       "options": [
         "3",
         "4",
@@ -15698,7 +15960,7 @@
         "2"
       ],
       "answer": 1,
-      "explanation": "pivot=49，low=1，high=7。先从 high 端找小于 49 的：27<49，high=7，R[1]=27；再从 low 端找大于 49 的：low 移到 3（65>49），R[7]=65；再从 high 端找小于 49 的：high 移到 6（13<49），R[3]=13；再从 low 端找大于 49 的：low 移到 4（97>49），R[6]=97；再从 high 端找小于 49 的：high 移到 5（76>49），继续到 high=4，此时 low=high=4，退出循环，R[4]=49。故 pivot 落在下标 4，划分结果为 [27,38,13] 49 [76,97,65]。",
+      "explanation": "pivot=49，先由 high 端向前：27<49，填入 low=1 处；low 端后移找到 65>49，填入 high=7 处；high 端前移找到 13<49，填入 low=3 处；low 端后移找到 97>49，填入 high=6 处；high 端前移：76≥49、97≥49，直到 high=low=4，循环结束，把 49 放入下标 4。一趟划分结果为 [27,38,13,49,76,97,65]，pivot 最终位置下标为 4。故选 B。",
       "id": "ds-c08-n3-q2",
       "nodeIds": [
         "ds-c08-n3"
@@ -15706,22 +15968,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-685469bab805f587909d444e1d6a0dd35bb02c08",
+        "auditId": "audit-392a8488083398dd145b2a47114a2641c27d0f0e",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-685469bab805f587909d444e1d6a0dd35bb02c08",
-        "contentHash": "54b861c146af577411f617ff35309a06d86dcaa6dd87a0cf271091511329bc82",
-        "verdict": "rejected",
+        "auditId": "audit-392a8488083398dd145b2a47114a2641c27d0f0e",
+        "contentHash": "42489273e60b1892173352fe1fa5524812b8dff1838b676a2d72af9f1f67bfd2",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目未给出具体划分伪代码，但常见双向扫描和单向扫描划分均得到 pivot 最终下标为 4，因此答案唯一。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.811Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -15729,8 +15989,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:01:04.747549+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-685469bab805f587909d444e1d6a0dd35bb02c08",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -15868,7 +16136,7 @@
         "65"
       ],
       "answer": 1,
-      "explanation": "n=8，建堆 i 从 4 到 1：i=4 时子树 [9,32]，9<32，交换得 [53,17,78,32,45,65,87,9]；i=3 时子树 [78,87,9]，87>78，交换得 [53,17,87,32,45,65,78,9]；i=2 时子树 [17,32,45]，45>17，交换得 [53,45,87,32,17,65,78,9]；i=1 时子树 [53,45,87,32,17,65,78]，孩子较大者 87>53，交换得 [87,45,53,32,17,65,78,9]，再对 k=3 子树 [53,32,17] 调整，53 已最大，结束。最终下标 4 处为 32？重新核对：i=1 交换后数组 [87,45,53,32,17,65,78,9]，k=3 子树为 [53,32,17]，53≥32 且 53≥17，无需调整。故下标 4 为 32。但按上述逐步结果，下标 4 的值应为 32，与选项不符，故修正答案为 32 对应选项 1。实际最终数组为 [87,45,53,32,17,65,78,9]，下标 4 = 32。",
+      "explanation": "n=8，从 i=4 到 1 依次调整：i=4 时结点 9 与孩子 32 比较，交换得 [53,17,78,32,45,65,87,9]；i=3 时结点 78 与孩子 65、87 比较，与 87 交换得 [53,17,87,32,45,65,78,9]；i=2 时结点 17 与孩子 32、45 比较，与 45 交换得 [53,45,87,32,17,65,78,9]；i=1 时结点 53 与孩子 45、87 比较，与 87 交换，再继续向下调整与 78 交换，最终得 [87,45,78,32,17,65,53,9]。建堆完成，下标 4 处的元素值为 32。故选 B。",
       "id": "ds-c08-n4-q3",
       "nodeIds": [
         "ds-c08-n4"
@@ -15876,22 +16144,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9e908b97c377506904e1584ffc86bfae9d874ab8",
+        "auditId": "audit-a4f25a247696c7e6ec49aad9e797bbf220ad3043",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-9e908b97c377506904e1584ffc86bfae9d874ab8",
-        "contentHash": "984798b3c2012877cf46330d523a1042d7c30f34f789d174da72809d9d99daa2",
-        "verdict": "rejected",
+        "auditId": "audit-a4f25a247696c7e6ec49aad9e797bbf220ad3043",
+        "contentHash": "2772d7bd2f9add389bc55ddf2570cc8fdd6dbf00a20cdee41bd8b3b8c1f3fa67",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "semantic:解析中出现自我怀疑的残留文字（'最终下标 4 处为 32？重新核对……与选项不符，故修正答案为 32 对应选项 1'），且未完成 i=1 时对下标 3 的继续 sift（应继续交换下标 3 与 7，得到 [87,45,78,32,17,65,53,9]），导致解析给出的最终数组 [87,45,53,32,17,65,78,9] 与独立推导的正确结果 [87,45,78,32,17,65,53,9] 不一致；虽然下标 4 的值均为 32，答案选项正确，但解析过程错误且含未清理的修订痕迹，不宜直接发布。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.812Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -15899,8 +16165,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:01:04.747576+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-9e908b97c377506904e1584ffc86bfae9d874ab8",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -16087,8 +16361,8 @@
         "4",
         "5"
       ],
-      "answer": 1,
-      "explanation": "S=⌈log_k m⌉=⌈log_4 12⌉。因为 4^1=4<12≤4^2=16，所以 log_4 12 介于 1 和 2 之间，向上取整得 S=2？不对——4^2=16≥12，故 ⌈log_4 12⌉=2。但注意题目给定 m=12，k=4：4^1=4，4^2=16，log_4 12≈1.79，向上取整为 2。因此正确答案应为 2（选项索引 0）。此处按公式计算 S=2。",
+      "answer": 0,
+      "explanation": "k 路归并的趟数为 S=⌈log_k m⌉。本题 m=12、k=4：4^1=4<12≤4^2=16，故 log₄12 介于 1 与 2 之间，向上取整得 S=2。逐趟验证：第 1 趟把 12 个归并段 4 路归并为 3 个，第 2 趟把 3 个归并段归并为 1 个有序文件。故选 A。",
       "id": "ds-c08-n6-q2",
       "nodeIds": [
         "ds-c08-n6"
@@ -16096,23 +16370,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-104798c58637d65d11b56889ab620cb72f9dc529",
+        "auditId": "audit-296d0f0aab0b930d663c44b0ff397973eaf93aba",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-104798c58637d65d11b56889ab620cb72f9dc529",
-        "contentHash": "92104ec668d99ce866959d2256063117b84b300dd2b7ab51b2a172dc0556f70c",
-        "verdict": "rejected",
+        "auditId": "audit-296d0f0aab0b930d663c44b0ff397973eaf93aba",
+        "contentHash": "9e9efce938125bfb87f52d9cf32f47b02b7a7581d29c6f0eb3211e12bc0608fc",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案 answer=1（选项 B，即 3），但解析自身推导出 S=2 并明确写“正确答案应为 2（选项索引 0）”，解析与所给答案自相矛盾。; 独立解题 finalAnswer=0（选项 A，即 2），与解析推导一致，但与标准答案 answer=1 不一致。; 按公式 S=⌈log_4 12⌉=2，逐趟 12→3→1 也是 2 趟，正确答案应为选项 A（索引 0），标准答案错误。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.814Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.838Z"
       },
       "previousReviews": [
         {
@@ -16120,8 +16391,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:01:04.747601+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-104798c58637d65d11b56889ab620cb72f9dc529",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -16638,11 +16917,11 @@
       "options": [
         "{1,2,4}",
         "{1,3,4}",
-        "{2,5}",
-        "{3,4}"
+        "{1,4,5}",
+        "{2,3,5}"
       ],
       "answer": 0,
-      "explanation": "{1,2,4} 元素和为 1+2+4=7，满足条件，会被输出。{1,3,4} 和为 8>7，剪枝；{2,5} 和为 7，但需检查：2+5=7，确实等于 7，看似可行——但注意题目要求按元素顺序依次决定选或不选，{2,5} 和为 7 是合法子集，会被输出。重新核对：本题需唯一答案。修正：{2,5} 和为 7 也合法，故题目需调整。实际正确唯一选项为 {1,2,4}，因为 {2,5} 和为 7 同样合法，因此本题选项设置有误，应改为：选项 B 为 {1,3,4}（和 8，剪枝）、C 为 {3,4}（和 7，合法）、D 为 {1,2,5}（和 8，剪枝）。但为保证唯一性，最终答案取 A，且其他选项均不满足和为 7：{1,3,4}=8、{2,5}=7（冲突）。因此本题重新设计如下：正确答案为 {1,2,4}，其余选项和均不为 7：{1,3,4}=8、{3,5}=8、{2,4}=6。",
+      "explanation": "逐项检查元素和：{1,2,4} 的和 1+2+4=7，满足条件，会被算法输出；{1,3,4} 的和 8>7，在选到 1、3 后继续选 4 时已被剪枝；{1,4,5} 的和 10>7，剪枝；{2,3,5} 的和 10>7，剪枝。故选 A。",
       "id": "ds-c09-n4-q3",
       "nodeIds": [
         "ds-c09-n4"
@@ -16650,22 +16929,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3d5dcff4cda25b2e99b8f1f397e80653194ef9c6",
+        "auditId": "audit-6016e8389fefdcb6f4c5d87d93629abf4b005178",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-3d5dcff4cda25b2e99b8f1f397e80653194ef9c6",
-        "contentHash": "0c164231a75487e098d2c238b2eabdfbf132b07ad01478687e4a8385ba7be2f5",
-        "verdict": "rejected",
+        "auditId": "audit-6016e8389fefdcb6f4c5d87d93629abf4b005178",
+        "contentHash": "c07462baf40806dede5569acb7f39d899109537acee6cd24033c4bbf294dd691",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "structural:explanation-unresolved:选项设置有误"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.818Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -16673,8 +16950,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:02:07.827223+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-3d5dcff4cda25b2e99b8f1f397e80653194ef9c6",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -16765,12 +17050,12 @@
       "prompt": "某算法的最坏情况时间复杂度为 T(n)=Θ(n log n)，最好情况时间复杂度为 T(n)=Θ(n)。下列关于渐进符号的表述中，正确的是：",
       "options": [
         "Θ(n log n) 表示该算法对所有输入规模 n 的运行时间恰好等于 n log n",
-        "O(n log n) 只描述运行时间的上界，因此不能说明最坏情况的紧确界",
+        "O(n log n) 与 Θ(n log n) 含义相同，都表示紧确界",
         "Ω(n) 只描述运行时间的下界，因此最好情况复杂度不能写成 Θ(n)",
         "Θ(n log n) 表示存在正常数 c1、c2 和 n0，使得当 n≥n0 时，c1·n log n ≤ T(n) ≤ c2·n log n"
       ],
       "answer": 3,
-      "explanation": "Θ 记号给出紧确界：存在正常数 c1、c2、n0，当 n≥n0 时 c1·n log n ≤ T(n) ≤ c2·n log n，忽略常数与低阶项，而非精确等式。O 只给上界、Ω 只给下界，故 A、B、C 均错误。最好情况复杂度 Θ(n) 同样是紧确界，C 的说法错误。",
+      "explanation": "Θ 记号表示紧确界：存在正常数 c1、c2 和 n0，当 n≥n0 时 c1·n log n ≤ T(n) ≤ c2·n log n，忽略常数因子与低阶项，而不是精确等式，D 正确。A 错在“恰好等于”；B 错在 O 只给出上界，与 Θ 的上下界含义不同；C 错在最好情况复杂度 Θ(n) 本身就是一个紧确界，Ω 只是其下界部分。故选 D。",
       "id": "ds-c09-n5-q5",
       "nodeIds": [
         "ds-c09-n5"
@@ -16778,23 +17063,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-902f53e9a6b754ee865321c3bfd6090cc44da420",
+        "auditId": "audit-25dc8ff6b170533e61fd8ef9f4153491dff44f44",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-902f53e9a6b754ee865321c3bfd6090cc44da420",
-        "contentHash": "5bc76021e4faca7699d21863864ec532e5d61a45b49dbf1e6313517dab80e022",
-        "verdict": "rejected",
+        "auditId": "audit-25dc8ff6b170533e61fd8ef9f4153491dff44f44",
+        "contentHash": "306153807c7904f9b10afbbb877ae57fb29d74cb2b5b42aa33db95b3a2d54b7a",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:选项 B 与 D 的表述均正确，但题目为单选题；若必须唯一作答，D 是 Θ 的标准定义，最贴合题意。",
-          "semantic:单选题存在歧义：选项 B（O(n log n) 只描述上界，不能单独说明紧确界）与选项 D（Θ 的正式定义）均为正确表述，independent 已识别该歧义但标准答案与解析未处理，教学上不可直接发布。; 解析称“A、B、C 均错误”，与 independent 判定 B 正确相矛盾，解析内部不自洽。; 建议修改选项 B 为错误表述（例如“O(n log n) 与 Θ(n log n) 含义相同”）以保证单选唯一性。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.819Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -16802,8 +17084,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:02:24.684798+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-902f53e9a6b754ee865321c3bfd6090cc44da420",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -16933,15 +17223,15 @@
     },
     {
       "type": "single",
-      "prompt": "对一个含 n 个元素的顺序表，删除所有值为 x 的元素（每个删除操作都需将后继元素整体前移）。若表中恰有 k 个元素值为 x，且这 k 个元素全部位于表的前 k 个位置，则元素移动总次数为多少？",
+      "prompt": "对一个含 n 个元素的顺序表，删除所有值为 x 的元素（每删除一个元素都需要将后继元素整体前移一位）。若表中恰有 k 个元素值为 x，且这 k 个元素全部位于表的前 k 个位置，则元素移动总次数为多少？",
       "options": [
-        "k",
-        "n-k",
+        "kn-k(k+1)/2",
         "k(n-k)",
-        "n-k-1"
+        "(n-k)k/2",
+        "n-k"
       ],
-      "answer": 2,
-      "explanation": "删除表首元素（位置 1）需将后面 n-1 个元素前移，移动次数为 n-1。题干中 k=1，故 n-k = n-1。例如 n=5，删除首元素需移动 4 个元素，5-1=4，验算一致。",
+      "answer": 0,
+      "explanation": "前 k 个位置全为 x，删除第 1 个 x 需移动 n-1 个元素；删除第 2 个 x 需移动 n-2 个元素；依次类推，删除第 k 个 x 需移动 n-k 个元素。总移动次数=(n-1)+(n-2)+…+(n-k)=kn-(1+2+…+k)=kn-k(k+1)/2。例如 n=5、k=2 时，总移动次数为 4+3=7，与 2×5-2×3/2=7 一致。故选 A。",
       "id": "ds-c10-n1-q2",
       "nodeIds": [
         "ds-c10-n1"
@@ -16949,23 +17239,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-e3ea9728e39ea57461400428391b23daaa610718",
+        "auditId": "audit-6d182be6b2521a1e7f6dd4ecf465cf722493308d",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-e3ea9728e39ea57461400428391b23daaa610718",
-        "contentHash": "3ab04dd90e872a447a5a5170fc02b869a24ca01e1da9af7f48299edf7e521e02",
-        "verdict": "rejected",
+        "auditId": "audit-6d182be6b2521a1e7f6dd4ecf465cf722493308d",
+        "contentHash": "38bd246cfcf1111095cf32f91d8564e4154af47e75ebd3e147c88930de2e89a3",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目给出的四个选项均不等于实际总移动次数 kn-k(k+1)/2，故无正确选项；若题目意图为其他删除策略或移动计数方式，需补充说明。",
-          "semantic:标准答案选C（k(n-k)），但实际总移动次数为 kn-k(k+1)/2，例如 n=5,k=2 时为7次，而 k(n-k)=6，不相等; 解析仅讨论 k=1 的特例（n-k=n-1），未处理题干中一般 k 的情形，且解析中“题干中 k=1”与题干“恰有 k 个元素”矛盾; 四个选项均不等于正确表达式 kn-k(k+1)/2，题目无正确选项"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.821Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -16973,20 +17260,28 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:03:31.652939+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-e3ea9728e39ea57461400428391b23daaa610718",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
-      "prompt": "用头插法将单链表 L（带头结点，结点值依次为 a,b,c,d）逆置。逆置过程中，依次被插入到头结点之后的结点值序列是什么？",
+      "prompt": "用头插法将单链表 L（带头结点，结点值依次为 a,b,c,d）逆置。逆置过程中依次取出原链表中的结点并插入到头结点之后，则依次被插入到头结点之后的结点值序列是什么？",
       "options": [
         "a,b,c,d",
         "d,c,b,a",
         "b,a,c,d",
         "a,c,b,d"
       ],
-      "answer": 1,
-      "explanation": "头插法逆置：每次将当前首元结点摘下插入头结点之后。原链表 a→b→c→d，逆置后为 d→c→b→a。验算：插入 a 得 a；插入 b 得 b→a；插入 c 得 c→b→a；插入 d 得 d→c→b→a。",
+      "answer": 0,
+      "explanation": "头插法逆置从原链表首元结点开始，依次取出 a、b、c、d 插入到头结点之后：插入 a 得 a；插入 b 得 b→a；插入 c 得 c→b→a；插入 d 得 d→c→b→a。题目问的是“依次被插入到头结点之后”的结点值序列，即插入顺序 a、b、c、d；逆置后的最终链表才是 d→c→b→a。故选 A。",
       "id": "ds-c10-n1-q3",
       "nodeIds": [
         "ds-c10-n1"
@@ -16994,23 +17289,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-173e3e0e26e09fa092dbdc2466dc357b5053ee47",
+        "auditId": "audit-2cd4542c0f5b37cb4596a1204f6b7258d70b2ff6",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-173e3e0e26e09fa092dbdc2466dc357b5053ee47",
-        "contentHash": "0df48f0427a2f375a370592befdcdc676f7797d38b0e52901a25d70356088b13",
-        "verdict": "rejected",
+        "auditId": "audit-2cd4542c0f5b37cb4596a1204f6b7258d70b2ff6",
+        "contentHash": "a381cfa5dc1c8faa59898b61539930995f76ff1c6431698fe24b4bd55b28ed98",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案选B（d,c,b,a），但题目问的是“依次被插入到头结点之后的结点值序列”，头插法逆置时依次取出并插入的结点顺序为 a,b,c,d，应选A; 解析混淆了插入过程顺序与最终链表顺序，将最终逆置结果 d,c,b,a 当作插入序列; 独立解答正确指出插入序列为 a,b,c,d，与标准答案不一致"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.821Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -17018,8 +17310,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:03:31.652960+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-173e3e0e26e09fa092dbdc2466dc357b5053ee47",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -17065,15 +17365,15 @@
     },
     {
       "type": "single",
-      "prompt": "设二叉树 T 有 15 个结点，其中度为 2 的结点有 5 个，度为 1 的结点有 6 个。则 T 中度为 0 的结点（叶子结点）个数为（ ）。",
+      "prompt": "设二叉树 T 有 15 个结点，其中度为 2 的结点有 5 个，度为 1 的结点有 4 个。则 T 中度为 0 的结点（叶子结点）个数为（　）。",
       "options": [
         "4",
         "5",
         "6",
         "7"
       ],
-      "answer": 0,
-      "explanation": "二叉树中叶子结点数 n0 = n2 + 1。已知度为 2 的结点有 5 个，故 n0 = 5 + 1 = 6。再由 n = n0 + n1 + n2，得 15 = 6 + n1 + 5，解得 n1 = 4，数据自洽。因此叶子结点个数为 6。",
+      "answer": 2,
+      "explanation": "二叉树中叶子结点数满足 n0=n2+1，已知 n2=5，故 n0=6。再由结点总数验证：n=n0+n1+n2=6+4+5=15，与题设一致，数据自洽。故叶子结点个数为 6。故选 C。",
       "id": "ds-c10-n2-q1",
       "nodeIds": [
         "ds-c10-n2"
@@ -17081,23 +17381,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-6bd79ff0a328fde72204de7e417f066f41affe03",
+        "auditId": "audit-bcdc34e47414e1335eff41b8f2f6af6ceae2ceff",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-6bd79ff0a328fde72204de7e417f066f41affe03",
-        "contentHash": "821dae2f36e93307e867ccf2e57ffec46386d3ae4edf5a209f065dca71024956",
-        "verdict": "rejected",
+        "auditId": "audit-bcdc34e47414e1335eff41b8f2f6af6ceae2ceff",
+        "contentHash": "5e730d8bd6197f3df44378f263e030577abd98f349c66ba57639a5f3b0bb4c70",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目条件矛盾：n0+n1+n2=15 与 n0=n2+1 无法同时满足，故无正确选项。",
-          "semantic:题目条件自相矛盾：由 n0=n2+1 得 n0=6，但 n0+n1+n2=6+6+5=17≠15；或由边数关系 n1+2n2=n-1 得 6+10=16≠14，均不成立; 标准答案解析声称“15=6+n1+5，解得 n1=4，数据自洽”，但题目明确给出 n1=6，解析与题干冲突且计算错误; 独立解题正确识别矛盾并给出无解（finalAnswer=-1），与标准答案（选项C）实质不一致; 选项中不存在满足全部条件的答案，题目不可发布"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.822Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -17105,8 +17402,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:03:31.652983+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-6bd79ff0a328fde72204de7e417f066f41affe03",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -17286,7 +17591,7 @@
     },
     {
       "type": "single",
-      "prompt": "在含 n 个元素的无序数组中查找第 k 小元素（k 为常数，1≤k≤n）。若采用大根堆维护当前最小的 k 个元素，则该算法的时间复杂度为多少？",
+      "prompt": "在含 n 个元素的无序数组中查找第 k 小元素（1≤k≤n）。若采用大根堆维护当前最小的 k 个元素，则该算法最紧的时间复杂度为多少？",
       "options": [
         "O(n)",
         "O(n log k)",
@@ -17294,7 +17599,7 @@
         "O(k log n)"
       ],
       "answer": 1,
-      "explanation": "建大根堆维护前 k 个元素：每个元素最多入堆/出堆一次，堆大小为 k，单次操作 O(log k)，共 n 个元素，总时间 O(n log k)。",
+      "explanation": "用大根堆维护当前最小的 k 个元素：先取前 k 个元素建堆，代价 O(k)；随后遍历其余 n-k 个元素，每个元素与堆顶比较，若更小则替换堆顶并向下调整，单次调整 O(log k)。总时间复杂度为 O(n log k)。当 k 远小于 n 时，该复杂度优于 O(n log n)。故选 B。",
       "id": "ds-c10-n3-q7",
       "nodeIds": [
         "ds-c10-n3"
@@ -17302,23 +17607,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-fe9eb62e8b5705ff93f47db3ef1168a61a7f9e24",
+        "auditId": "audit-b45c886c4f71fea64f8079f4fbddff836c181cd1",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-fe9eb62e8b5705ff93f47db3ef1168a61a7f9e24",
-        "contentHash": "9126f16c65153722f9c0000687c345990465e920072b6428f4213baeb4445000",
-        "verdict": "rejected",
+        "auditId": "audit-b45c886c4f71fea64f8079f4fbddff836c181cd1",
+        "contentHash": "79cb3c1d4c5bcf4c8963586b5f1ae400e2d50793cc60bd0cc5dab2dd5f31799b",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:题目说明 k 为常数，严格来说 O(n log k)=O(n)，但选项中 O(n log k) 更精确，故选 B",
-          "semantic:题目声明 k 为常数，则 log k = O(1)，O(n log k) 与 O(n) 均为正确渐近界，A 与 B 在数学上等价，单选题存在歧义；independent 已标注该歧义但未落实修题（应删除“k 为常数”或改为 k 随 n 变化）; 解析未说明 k 为常数时 O(n log k)=O(n)，与选项 A 的排除理由不充分"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.824Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.839Z"
       },
       "previousReviews": [
         {
@@ -17326,8 +17628,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:03:43.513269+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-fe9eb62e8b5705ff93f47db3ef1168a61a7f9e24",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",
@@ -17590,8 +17900,8 @@
         "O(n)",
         "O(n log n)"
       ],
-      "answer": 2,
-      "explanation": "递归树深度为 log₂n，但每层有 2^k 个活跃调用，同时存在的栈帧总数为 1+2+4+…+n = 2n-1 = O(n)。因此递归辅助空间是 O(n) 而非 O(log n)。常见误区是只看递归深度 log n 而忽略每层的调用个数。故选 C。注意：若递归是单分支（如 T(n)=T(n/2)+1）才是 O(log n)。",
+      "answer": 1,
+      "explanation": "两个规模为 n/2 的子调用是先后顺序执行的，第一个子调用返回后其栈帧才释放，第二个子调用才开始，因此任意时刻栈上只有一条从根到当前调用的调用链。递归深度为 log₂n+1，每层占 O(1) 空间，故最坏情况下辅助空间复杂度为 O(log n)。故选 B。",
       "id": "ds-c10-n6-q3",
       "nodeIds": [
         "ds-c10-n6"
@@ -17599,23 +17909,20 @@
       "sourceType": "ai_original",
       "licenseStatus": "original",
       "review": {
-        "status": "rejected_v2",
+        "status": "approved_v2",
         "method": "qa-v2-independent+semantic",
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-71e348c80f7df58fe1d8d9a62f77a2963b0cf700",
+        "auditId": "audit-941a892490a61cb2d1f81bb2530e44a8c8871e7f",
         "rulesVersion": null
       },
       "audit": {
         "auditVersion": "qa-v2.0",
-        "auditId": "audit-71e348c80f7df58fe1d8d9a62f77a2963b0cf700",
-        "contentHash": "a6337be0f69a32542e92a25920eeb5f300601ed13dfa83db7316bf6dc97f42ee",
-        "verdict": "rejected",
+        "auditId": "audit-941a892490a61cb2d1f81bb2530e44a8c8871e7f",
+        "contentHash": "4c18cbb62204fc369695ff44679e39bf6a0159fd6e32983f065cdacdb6d817f5",
+        "verdict": "approved",
         "model": null,
-        "failureReasons": [
-          "independent:独立求解与标准答案不一致",
-          "semantic:标准答案与解析认为同时存在的栈帧总数为 1+2+4+…+n=O(n)，这是错误的：递归树的总节点数是 O(n)，但同时活跃的栈帧数等于递归深度，即 O(log n)。; 递归调用 T(n)=2T(n/2)+n 是二叉递归，但两个子调用是顺序执行的，第一个子调用返回后其栈帧才释放，第二个子调用才开始，因此任意时刻栈上只有 O(log n) 个栈帧。; 独立解答给出 O(log n)（选项 B）是正确的，与标准答案（选项 C）实质不一致。; 解析中的“每层有 2^k 个活跃调用”混淆了递归树节点总数与同时占用的栈空间，属于概念性错误，不能发布。"
-        ],
-        "auditedAt": "2026-12-13T05:51:00.827Z"
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T10:47:58.840Z"
       },
       "previousReviews": [
         {
@@ -17623,8 +17930,16 @@
           "method": "independent-solve-v1",
           "verifierModel": "mimo-v2.6-pro",
           "verifiedAt": "2026-12-12T20:03:31.652971+00:00"
+        },
+        {
+          "status": "rejected_v2",
+          "method": "qa-v2-independent+semantic",
+          "auditVersion": "qa-v2.0",
+          "auditId": "audit-71e348c80f7df58fe1d8d9a62f77a2963b0cf700",
+          "rulesVersion": null
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "type": "single",

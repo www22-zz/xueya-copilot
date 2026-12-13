@@ -1,0 +1,109 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:25:42+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "co-c01-n2-q1",
+      "questionVersion": 2,
+      "contentHash": "a056c9445a42a85e4949b5aa345e41f7682c96502dc4a01ef744e818e666f157",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n2-q1",
+          "derivation": "冯·诺依曼结构中，指令和数据都以二进制形式存放在同一主存中，CPU 取出的二进制串本身不能仅凭内容判断是数据还是指令。CPU 在取指阶段按 PC 取出的串按指令格式解释为指令；在执行阶段按操作数地址取出的串通常解释为数据。因此主要取决于 CPU 当前所处阶段及解释方式。",
+          "optionChecks": [
+            "A: 地址本身不能决定该串被解释为指令还是数据，同一地址内容在不同阶段可作不同解释，不成立。",
+            "B: 取指阶段按指令格式解释为指令，执行阶段取操作数时解释为数据，成立。",
+            "C: 奇偶性与该串是指令还是数据无关，不成立。",
+            "D: 冯·诺依曼结构主存统一存放指令和数据，是否只读不是决定因素，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n2-q2",
+      "questionVersion": 2,
+      "contentHash": "3fa54aa68214fa7f3d2576b03c41d3c0e255b2e87dc0bc2d0485132cc6233b8e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n2-q2",
+          "derivation": "主存按字节编址，每条指令固定占 4 字节。PC 当前值为 0x00000028，表示当前待执行指令的地址。该指令不是转移指令，因此执行后 PC 顺序增加 4 字节：0x00000028 + 0x4 = 0x0000002C。",
+          "optionChecks": [
+            "A: 0x00000029 只增加 1 字节，不符合固定 4 字节指令长度，不成立。",
+            "B: 0x0000002C 等于 0x28+4，成立。",
+            "C: 0x0000002A 增加 2 字节，不成立。",
+            "D: 0x00000030 增加 8 字节，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

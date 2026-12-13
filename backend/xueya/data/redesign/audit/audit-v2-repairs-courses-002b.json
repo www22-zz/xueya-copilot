@@ -1,0 +1,158 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:33:11+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ds-c08-n3-q2",
+      "questionVersion": 2,
+      "contentHash": "42489273e60b1892173352fe1fa5524812b8dff1838b676a2d72af9f1f67bfd2",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n3-q2",
+          "derivation": "序列下标1..7：a=[49,38,65,97,76,13,27]，pivot=49，low=1，high=7。\n1) 从high=7向前找小于49的元素：a[7]=27<49，将27填入low=1，得[27,38,65,97,76,13,27]，low=1处已填，low右移为2。\n2) 从low=2向后找大于49的元素：a[2]=38<49，low=3；a[3]=65>49，将65填入high=7，得[27,38,65,97,76,13,65]，high左移为6。\n3) 从high=6向前找小于49的元素：a[6]=13<49，将13填入low=3，得[27,38,13,97,76,13,65]，low右移为4。\n4) 从low=4向后找大于49的元素：a[4]=97>49，将97填入high=6，得[27,38,13,97,76,97,65]，high左移为5。\n5) 从high=5向前找小于49的元素：a[5]=76>49，high=4；此时low=4，high=4，扫描停止。\n6) 将pivot=49放入位置4，得[27,38,13,49,76,97,65]。\n因此pivot最终下标为4。检查选项：A(3)错误；B(4)正确；C(5)错误；D(2)错误。",
+          "optionChecks": [
+            "A: 下标3对应元素13，不是pivot最终位置，错误",
+            "B: 下标4对应元素49，符合挖坑法最终落位，正确",
+            "C: 下标5对应元素76，不是pivot最终位置，错误",
+            "D: 下标2对应元素38，不是pivot最终位置，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n3-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c01-n5-q3",
+      "questionVersion": 2,
+      "contentHash": "51578def85a3b023f94e110a4f01af235836f5db9ee65f8309971baf880f1e28",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n5-q3",
+          "derivation": "题目给定按 408 教材约定：查找成功或失败时最多比较次数均为 ⌊log₂n⌋+1。n=32 时，⌊log₂32⌋+1=⌊5⌋+1=6。因此目标不存在时，最坏情况下需要 6 次比较。逐项检查：A 的 5 是 log₂32，不是题目约定公式；B 的 6 符合公式；C 的 32 是数组长度，不是比较次数；D 的 16 是 n/2，不是比较次数。",
+          "optionChecks": [
+            "A: 5 不符合 ⌊log₂32⌋+1=6",
+            "B: 6 符合公式，正确",
+            "C: 32 是元素个数，不是比较次数",
+            "D: 16 是 n/2，不是比较次数"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n5-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c04-n6-q2",
+      "questionVersion": 2,
+      "contentHash": "f0a81b0301767f9e90afeb0d4e6c4e8fa231cdb878849e0678cb9071abb70456",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n6-q2",
+          "derivation": "广义表 L=(a,(b,(c,d)),e)。Length(L) 是顶层元素个数：顶层依次为 a、子表 (b,(c,d))、e，共 3 个，所以 Length(L)=3。Depth(L) 按原子深度为 0、空表深度为 1 的常见教材约定计算：a 和 e 深度为 0；子表 (b,(c,d)) 中，b 深度为 0，子表 (c,d) 深度为 1，因此 (b,(c,d)) 的深度为 1+1=2；整个 L 的深度为 1+2=3。所以 Depth(L)=3。逐项检查：A 的 3 和 2 深度错误；B 的 3 和 3 正确；C 的 2 和 3 长度错误；D 的 3 和 4 深度错误。",
+          "optionChecks": [
+            "A: Length=3 正确，但 Depth=2 错误",
+            "B: Length=3、Depth=3 均正确",
+            "C: Length=2 错误，Depth=3 正确",
+            "D: Length=3 正确，但 Depth=4 错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n6-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
