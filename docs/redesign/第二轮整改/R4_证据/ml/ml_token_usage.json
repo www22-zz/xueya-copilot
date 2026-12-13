@@ -1,0 +1,80 @@
+{
+ "baselineBytes": 291074,
+ "logBytesNow": 1021921,
+ "buckets": {
+  "generation": {
+   "calls": 13,
+   "cachedCalls": 1,
+   "promptTokens": 21109,
+   "completionTokens": 14809,
+   "totalTokens": 35918,
+   "gatewayListCost": null,
+   "gatewayAllowance": null,
+   "byStage": {
+    "gen": 14
+   },
+   "byModel": {
+    "mimo-v2.6-pro-ultraspeed": 14
+   }
+  },
+  "audit": {
+   "calls": 182,
+   "cachedCalls": 0,
+   "promptTokens": 161856,
+   "completionTokens": 71513,
+   "totalTokens": 233369,
+   "gatewayListCost": 0.06686633,
+   "gatewayAllowance": 0.04011979,
+   "byStage": {
+    "solve": 91,
+    "review": 91
+   },
+   "byModel": {
+    "deepseek-v4.1-flash": 182
+   }
+  },
+  "probe": {
+   "calls": 4,
+   "cachedCalls": 0,
+   "promptTokens": 67,
+   "completionTokens": 33,
+   "totalTokens": 100,
+   "gatewayListCost": 0.00002476,
+   "gatewayAllowance": 0.00005775,
+   "byStage": {
+    "probe": 1,
+    "balance-probe": 1,
+    "model-probe": 2
+   },
+   "byModel": {
+    "mimo-v2.6-pro-ultraspeed": 1,
+    "deepseek-v4.1-flash": 2,
+    "mimo-v2.6-pro": 1
+   }
+  },
+  "other": {
+   "calls": 751,
+   "cachedCalls": 0,
+   "promptTokens": 655773,
+   "completionTokens": 316898,
+   "totalTokens": 972671,
+   "gatewayListCost": 0.19266338,
+   "gatewayAllowance": 0.11564091,
+   "byStage": {
+    "content": 10,
+    "solve": 355,
+    "review": 356,
+    "qgen": 28,
+    "opencode-json": 1,
+    "probe2": 1
+   },
+   "byModel": {
+    "mimo-v2.6-flash": 38,
+    "mimo-v2.6-pro": 116,
+    "deepseek-v4.1-flash": 597
+   }
+  }
+ },
+ "billing": "gateway usage.opencode.list_cost（如存在）；实际应付金额以供应商账单为准，未返回价格时记 unknown",
+ "note": "audit 仅统计 purpose 含本任务题 id 或 --ids-file 指定 id 的 qa2: 调用"
+}

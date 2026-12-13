@@ -1,0 +1,781 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:23+0800",
+  "total": 15,
+  "approved": 12,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "ml-c06-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "2ac2a968be1e02716cfbc6a2010f0a8e8969f2ef2bf770de8c78f6bd20a6982e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n01-q1",
+          "derivation": "朴素贝叶斯的核心假设是：在给定类别 y 的条件下，各特征 x_j 相互条件独立，即 P(x_1,...,x_n|y)=∏_j P(x_j|y)。这一假设使联合条件概率可分解，从而大幅减少参数估计与计算复杂度。",
+          "optionChecks": [
+            "A: 正确。正是“给定类别后特征条件独立”的假设，即“朴素”一词所指。",
+            "B: 错误。先验概率通常仍需从训练数据中估计（如类频率），朴素假设并不取消先验估计。",
+            "C: 错误。参数数量多少不是“朴素”假设的定义；且该比较并非朴素贝叶斯命名的依据。",
+            "D: 错误。朴素贝叶斯是监督学习方法，训练需要标签。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "e435c193ed56586ecbe4d8608d044c714f479a1d48e6a59aac90da17233304d2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c06-n01-q2",
+          "derivation": "拉普拉斯平滑对每个特征取值计数加 α，并对分母中该特征所有可能取值各加 α 以保持概率归一化。设第 j 个特征有 K_j 个可能取值，则 P(x_j=v|y)=(count(x_j=v,y)+α)/(count(y)+α·K_j)。题干已说明分母中的量是该特征的取值个数，因此空格应填该特征取值个数（常记为 K_j 或 |V_j|）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "该特征的取值个数",
+            "K_j",
+            "|V_j|"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c06-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "09a684505380d99baece26341b46adcbe01032a91df35468e89f250e850134ba",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n01-q3",
+          "type": "short",
+          "derivation": "（1）朴素贝叶斯基于贝叶斯公式与属性条件独立假设。给定样本 x=(x_1,...,x_d)，类别集合为 C，分类决策为：ŷ = argmax_{c∈C} P(c|x) = argmax_{c∈C} [P(c) P(x|c)] / P(x) = argmax_{c∈C} P(c) P(x|c)。在朴素假设下 P(x|c)=∏_{j=1}^d P(x_j|c)，故 ŷ = argmax_{c∈C} P(c) ∏_{j=1}^d P(x_j|c)。实际计算常取对数，因为多个概率相乘容易数值下溢，且对数将乘积变为求和、计算更稳定；由于对数函数单调递增，argmax 结果不变：ŷ = argmax_{c∈C} [log P(c) + Σ_{j=1}^d log P(x_j|c)]。\n（2）拉普拉斯平滑用于解决训练集中某些类别-特征取值组合未出现导致条件概率估计为 0 的问题；在朴素贝叶斯中，一个零概率会使整个连乘（或对数中的负无穷）主导决策，造成过拟合与零概率偏差。对离散特征的条件概率，设特征 j 有 K_j 个可能取值，则 P_λ(x_j=a|c)= [N_{c,j,a}+λ] / [N_c + λ K_j]，其中 N_{c,j,a} 为类别 c 下特征 j 取值为 a 的样本数，N_c 为类别 c 的样本数；常取 λ=1，即拉普拉斯平滑。类别先验也可平滑：P_λ(c)=[N_c+λ]/[N+λ|C|]。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "（1）ŷ=argmax_c P(c)∏_j P(x_j|c)；取对数后 ŷ=argmax_c[logP(c)+Σ_j logP(x_j|c)]，取对数可避免连乘下溢并化乘为加，且不改变 argmax。",
+            "（2）拉普拉斯平滑解决零概率问题；P(x_j=a|c)=(N_{c,j,a}+1)/(N_c+K_j)，其中 K_j 为特征 j 的取值数；先验可写为 P(c)=(N_c+1)/(N+|C|)。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "由贝叶斯公式 P(c|x)∝P(c)P(x|c)，在属性条件独立假设下 P(x|c)=∏_j P(x_j|c)，故决策为 ŷ=argmax_c P(c)∏_j P(x_j|c)。取对数得 ŷ=argmax_c[logP(c)+Σ_j logP(x_j|c)]。取对数原因：概率连乘数值易下溢；对数单调递增不改变最优类别；乘积转求和便于计算。",
+              "answer": "ŷ=argmax_c P(c)∏_j P(x_j|c)=argmax_c[logP(c)+Σ_j logP(x_j|c)]；取对数避免数值下溢并化乘为加，且保持 argmax 不变。"
+            },
+            "p2": {
+              "steps": "零概率问题：若某 P(x_j=a|c)=0，则整个 P(x|c)=0，导致该类别被完全排除。拉普拉斯平滑对每个特征取值计数加 1：P(x_j=a|c)=(N_{c,j,a}+1)/(N_c+K_j)，其中 K_j 为该特征可能取值数；类别先验可类似平滑为 P(c)=(N_c+1)/(N+|C|)。",
+              "answer": "拉普拉斯平滑解决零概率问题；公式 P(x_j=a|c)=(N_{c,j,a}+1)/(N_c+K_j)，先验 P(c)=(N_c+1)/(N+|C|)。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "08debb0fe0976212df18a0a4a8af555231307177fde1f147cfa26649ae05c157",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n02-q1",
+          "type": "single",
+          "derivation": "贝叶斯网络用有向无环图表示变量间的条件依赖关系，并规定联合分布可分解为各节点在父节点给定下的条件概率乘积：P(X_1,...,X_n)=∏_{i=1}^n P(X_i|Pa(X_i))。逐项判断：A 错，有向边表示条件依赖/影响关系，不必然是可解释的因果关系；B 对，这是贝叶斯网络的核心分解性质；C 错，贝叶斯网络不允许有向环，但两个变量可以互相影响，例如通过共同父节点或更复杂结构表示相关性；D 错，给定父节点时节点只与其非后代节点在其余条件下满足局部马尔可夫性质，并非与所有其它变量条件独立。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。有向边表示条件依赖或影响，不必然表示严格因果关系。",
+            "B: 正确。联合分布可分解为每个节点在父节点条件下的条件概率之乘积。",
+            "C: 错误。贝叶斯网络不允许有向环，但可通过共同父节点等结构表示两个变量互相影响。",
+            "D: 错误。给定父节点只保证节点与其非后代节点在相应条件下独立，并非与所有其它变量条件独立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "e7b280fa7a8b739b92249d6e1a3e9a3f19d43802093fad7bbef4f71d909de96b",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n02-q2",
+          "derivation": "逐项考察贝叶斯网络中的 d-分离规则。链式 A→B→C：路径 A-B-C 在给定 B 时被阻断，因此 A 与 C 在给定 B 下条件独立，A 正确。分叉 A←B→C：路径 A-B-C 在给定 B 时被阻断，因此 A 与 C 在给定 B 下条件独立，B 正确。对撞 A→B←C：未给定 B 时，对撞节点 B 未激活，路径 A-B-C 被阻断，因此 A 与 C 独立，C 正确。对撞结构在给定 B 或其后代后，对撞节点被激活，路径 A-B-C 打开，A 与 C 一般不再独立，D 错误。贝叶斯网络的边数没有“一定少于变量个数”的限制；例如完全有向无环图在 n 个变量时可有 n(n-1)/2 条边，当 n≥4 时边数可超过变量数，E 错误。",
+          "optionChecks": [
+            "A: 正确。链式结构给定中间节点 B 后阻断路径，A 与 C 条件独立。",
+            "B: 正确。分叉结构给定共同原因 B 后阻断路径，A 与 C 条件独立。",
+            "C: 正确。对撞结构未给定对撞节点 B 时路径被阻断，A 与 C 独立。",
+            "D: 错误。对撞结构给定 B 或其后代会打开路径，A 与 C 一般不再独立。",
+            "E: 错误。边数不一定少于变量个数，完全 DAG 可有很多边。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "ba1d42053e7a7b8f2fa5b8fab94441faebd3ae8470cce8eb172dba95a1aeb446",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c06-n02-q3",
+          "derivation": "贝叶斯网络的联合分布按有向无环图分解为各节点在其父节点取值条件下的条件概率乘积，即 P(X1,...,Xn)=∏_i P(Xi | Pa(Xi))。因此空格应填“父节点”或“其父节点”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "父节点",
+            "其父节点"
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c06-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "dd43d144c9484cd08b2549d876811bd51951afcff56bb9fe07d41778c72c9f01",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n03-q1",
+          "derivation": "Viterbi 算法在 HMM 中通过动态规划递推，在给定观测序列 O 的条件下最大化联合概率 P(O,S)，等价于求使 P(S|O) 最大的隐状态序列 S，即解码问题。",
+          "optionChecks": [
+            "A: 这是前向算法（或前向-后向算法）解决的评估问题，不是 Viterbi。",
+            "B: 正确，Viterbi 用于求概率最大的隐状态序列。",
+            "C: 这是 Baum-Welch/EM 等学习问题，不是 Viterbi。",
+            "D: 这是按模型采样生成序列，不是 Viterbi 的用途。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "856cea092d15ed8b076c8325b4923e7a191cb19aa1307926d32cc9200e4943cd",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n03-q2",
+          "derivation": "HMM 解码问题中，给定观测序列求最可能隐状态序列的经典动态规划算法是 Viterbi 算法。",
+          "optionChecks": [],
+          "finalAnswer": "Viterbi",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "22741974811f3057024ea67711b9d6d224bf71d42c9bb08046a7e25086229045",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n03-q3",
+          "derivation": "（1）HMM 由状态转移、观测发射和初始状态三类参数描述。设状态序列为 z_{1:T}，观测序列为 x_{1:T}，参数为 A=[a_{ij}]（a_{ij}=P(z_t=j|z_{t-1}=i)）、B=[b_j(x_t)]（b_j(x_t)=P(x_t|z_t=j)）、π=[π_i]（π_i=P(z_1=i)）。按贝叶斯链式分解：P(x_{1:T},z_{1:T})=P(z_1)P(x_1|z_1)∏_{t=2}^T P(z_t|z_{t-1})P(x_t|z_t)=π_{z_1}b_{z_1}(x_1)∏_{t=2}^T a_{z_{t-1},z_t}b_{z_t}(x_t)。（2）穷举所有状态路径需枚举 N^T 条路径，每条路径计算 O(T)，总复杂度 O(TN^T)；前向算法利用动态规划递推 α_t(j)=b_j(x_t)∑_i α_{t-1}(i)a_{ij}，每时刻 O(N^2)，总复杂度 O(TN^2)，避免指数爆炸。Viterbi 求的是整条状态序列的联合最大（等价于最大后验路径）argmax_{z_{1:T}}P(z_{1:T}|x_{1:T})，是全局最优路径；而“逐时刻取最大后验状态”是分别对每个 t 求 argmax_j P(z_t=j|x_{1:T})，得到的是逐点边缘最优，二者一般不同，逐点最优组合不保证是一条合法且全局概率最大的路径。",
+          "optionChecks": [],
+          "finalAnswer": "（1）参数：初始状态概率 π_i=P(z_1=i)，状态转移概率 a_{ij}=P(z_t=j|z_{t-1}=i)，观测发射概率 b_j(x_t)=P(x_t|z_t=j)；联合概率 P(x_{1:T},z_{1:T})=π_{z_1}b_{z_1}(x_1)∏_{t=2}^T a_{z_{t-1},z_t}b_{z_t}(x_t)。（2）穷举路径复杂度 O(TN^T)，前向算法 O(TN^2)，利用动态规划避免指数枚举；Viterbi 求整条状态序列的全局最大后验路径，逐时刻取最大后验状态是各时刻边缘最优，二者一般不等价。",
+          "parts": {
+            "p1": {
+              "steps": "定义 π、A、B 三类参数；按状态马尔可夫性与观测条件独立性展开联合分布。",
+              "answer": "π_i=P(z_1=i)，a_{ij}=P(z_t=j|z_{t-1}=i)，b_j(x_t)=P(x_t|z_t=j)；P(x_{1:T},z_{1:T})=π_{z_1}b_{z_1}(x_1)∏_{t=2}^T a_{z_{t-1},z_t}b_{z_t}(x_t)。"
+            },
+            "p2": {
+              "steps": "穷举 N^T 条路径，每条 O(T)，总 O(TN^T)；前向递推每步 O(N^2)，总 O(TN^2)。Viterbi 对整条路径联合最大化；逐时刻最大化是对每个 t 的边缘后验分别取最大。",
+              "answer": "前向算法将复杂度从 O(TN^T) 降为 O(TN^2)；Viterbi 返回全局最优状态路径，逐时刻取最大后验状态返回逐点边缘最优，二者一般不同。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "b8371377466e11790965c8008212d12f02c555e58fec9205c20d5c907535689d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n04-q1",
+          "derivation": "GMM 的 EM 中，E 步在给定当前参数下计算隐变量（样本来自哪个高斯成分）的后验概率，即责任度 γ_{ik}=π_k N(x_i|μ_k,Σ_k)/∑_{j=1}^K π_j N(x_i|μ_j,Σ_j)。均值、协方差和混合权重均在 M 步更新，因此只有 A 正确。",
+          "optionChecks": [
+            "A: 正确，E 步计算每个样本属于各高斯成分的后验概率（责任度）。",
+            "B: 错误，均值在 M 步更新。",
+            "C: 错误，协方差矩阵在 M 步更新。",
+            "D: 错误，混合权重 π_k 在 M 步更新。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "8ca88b9df3f285f67b4d3ceb0f3a8a0bbcf22278ee6421eb36b412b580e738f3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n05-q1",
+          "derivation": "判别式模型直接建模条件分布 p(y|x) 或判别函数，不建模输入分布；生成式模型建模联合分布 p(x,y)（或 p(x|y)p(y)）并可生成样本。逻辑回归直接建模 p(y|x)，属于判别式模型。朴素贝叶斯建模 p(x|y)p(y)，属于生成式模型。高斯混合模型建模 p(x)，属于生成式/概率密度模型。隐马尔可夫模型建模状态与观测的联合生成过程，属于生成式模型。因此只有逻辑回归符合。",
+          "optionChecks": [
+            "A: 逻辑回归直接建模 p(y|x)，属于判别式模型，成立。",
+            "B: 朴素贝叶斯建模 p(x|y)p(y)，属于生成式模型，不成立。",
+            "C: 高斯混合模型建模 p(x)，属于生成式模型，不成立。",
+            "D: 隐马尔可夫模型建模联合生成过程，属于生成式模型，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "f263823e1bb3e1fca5efd1e382f6c9b1f680793b8c4eb54de034367d8e581b7b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n05-q2",
+          "derivation": "在贝叶斯推断中，p(θ) 是在观测数据 D 之前对参数 θ 的分布，称为先验分布；p(θ|D) 是观测数据后得到的后验分布。因此空格应填“先验”。",
+          "optionChecks": [],
+          "finalAnswer": "先验",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "47ee88d71fbf33df1ab5bef0c6b025c7e660c390f1363de186442176ff15a4a7",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c06-n04-q2",
+          "derivation": "逐项分析：A 项，EM 的 E 步构造对数似然的下界，M 步最大化该下界，且下界在旧参数处与对数似然相等，因此新参数下观测数据对数似然不小于旧参数下的值，即每轮迭代后观测数据对数似然不会下降，正确。B 项，EM 是局部优化方法，通常只能保证收敛到局部最优或稳定点，结果依赖初始化，正确。C 项，GMM 的 EM 中后验责任度给出样本属于各高斯分量的概率，是软分配；K-means 将样本硬性分配给最近簇心，是硬分配，二者关系可概括为软分配与硬分配，正确。D 项，EM 的 M 步是最大化完整数据对数似然的期望（Q 函数），而不是最小化，正确。E 项，GMM 的协方差矩阵在无正则时可能因某分量只含少量样本或样本共线而奇异，实际实现常加正则项，因此“不加任何正则也不会奇异”错误。故正确项为 A、B、C、D。",
+          "optionChecks": [
+            "A: 正确。EM 的 E 步构造下界，M 步最大化下界，且下界在旧参数处等于原对数似然，故每轮观测对数似然不下降。",
+            "B: 正确。EM 一般只能保证局部收敛，结果依赖初始化。",
+            "C: 正确。GMM 的 EM 使用后验责任度做软分配，K-means 做硬分配。",
+            "D: 正确。M 步最大化完整数据对数似然的期望（Q 函数），不是最小化。",
+            "E: 错误。GMM 协方差矩阵不加正则时可能奇异，实际常需正则化。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为 [0,1,2]，但独立解题结果 finalAnswer 为 [0,1,2,3]，将 D 项判为正确，与标准答案实质冲突。; 解析明确写“D 错误：M 步是最大化，不是最小化”，而 D 项原文为“M 步是最大化完整数据对数似然的期望，而不是最小化”，该表述本身正确；解析对 D 的否定与题干语义不符，存在逻辑矛盾。; 独立推导中 D 项也判为正确，进一步说明标准答案与解析对 D 的处理不一致。; 若按标准答案 [0,1,2]，则 D 项被排除，但 D 项内容在 EM 理论中是正确的，属于答案错误而非干扰项设计问题。; E 项解析与独立推导一致，均判错误，无问题；A、B、C 三项一致。",
+        "result": {
+          "id": "ml-c06-n04-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为 [0,1,2]，但独立解题结果 finalAnswer 为 [0,1,2,3]，将 D 项判为正确，与标准答案实质冲突。",
+            "解析明确写“D 错误：M 步是最大化，不是最小化”，而 D 项原文为“M 步是最大化完整数据对数似然的期望，而不是最小化”，该表述本身正确；解析对 D 的否定与题干语义不符，存在逻辑矛盾。",
+            "独立推导中 D 项也判为正确，进一步说明标准答案与解析对 D 的处理不一致。",
+            "若按标准答案 [0,1,2]，则 D 项被排除，但 D 项内容在 EM 理论中是正确的，属于答案错误而非干扰项设计问题。",
+            "E 项解析与独立推导一致，均判错误，无问题；A、B、C 三项一致。"
+          ],
+          "correctedAnswer": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为 [0,1,2]，但独立解题结果 finalAnswer 为 [0,1,2,3]，将 D 项判为正确，与标准答案实质冲突。; 解析明确写“D 错误：M 步是最大化，不是最小化”，而 D 项原文为“M 步是最大化完整数据对数似然的期望，而不是最小化”，该表述本身正确；解析对 D 的否定与题干语义不符，存在逻辑矛盾。; 独立推导中 D 项也判为正确，进一步说明标准答案与解析对 D 的处理不一致。; 若按标准答案 [0,1,2]，则 D 项被排除，但 D 项内容在 EM 理论中是正确的，属于答案错误而非干扰项设计问题。; E 项解析与独立推导一致，均判错误，无问题；A、B、C 三项一致。"
+      ]
+    },
+    {
+      "id": "ml-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "12627bb9f20cfdfb4bd599962a179f90303f175f6c3df1dab3f73332d32a44eb",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n04-q3",
+          "derivation": "（1）设观测数据为 X，隐变量为 Z，参数为 θ。观测对数似然为 log p(X|θ)。对任意旧参数 θ^(t)，有 log p(X|θ) = log ∑_Z p(X,Z|θ) = log ∑_Z q(Z) [p(X,Z|θ)/q(Z)] ≥ ∑_Z q(Z) log [p(X,Z|θ)/q(Z)]，其中 q(Z) 为任意隐变量分布，等号在 q(Z)=p(Z|X,θ^(t)) 时成立。E 步固定 θ^(t)，令 q(Z)=p(Z|X,θ^(t))，计算完整数据对数似然的期望 Q(θ|θ^(t))=E_{Z|X,θ^(t)}[log p(X,Z|θ)]，此时下界在 θ^(t) 处与原对数似然相等。M 步最大化该下界，即 θ^(t+1)=argmax_θ Q(θ|θ^(t))。于是 log p(X|θ^(t+1)) ≥ Q(θ^(t+1)|θ^(t)) ≥ Q(θ^(t)|θ^(t)) = log p(X|θ^(t))，故每轮观测对数似然不下降。\n（2）相同点：二者都是迭代式聚类/参数估计方法，都需要初始化，都可能收敛到局部最优；GMM 在协方差趋于零且各分量等权、责任度趋于硬分配时退化为 K-means 式硬聚类。不同点：K-means 做硬分配，最小化簇内平方误差，假设簇近似球形且大小相近，对异常值和尺度敏感；GMM 是概率生成模型，用 EM 做软分配，估计各高斯分量的均值、协方差和混合权重，可建模椭球形、不同大小和方向的簇，并给出后验概率。适用情形：K-means 适合大规模数据、簇近似球形且计算资源有限时的快速聚类；GMM 适合需要概率解释、簇形状复杂或存在重叠、需要软分配和密度估计的场景。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "利用 Jensen 不等式构造对数似然下界：log p(X|θ) ≥ ∑_Z q(Z) log[p(X,Z|θ)/q(Z)]，等号当 q(Z)=p(Z|X,θ^(t))。E 步固定 θ^(t)，取 q(Z)=p(Z|X,θ^(t))，计算 Q(θ|θ^(t))=E_{Z|X,θ^(t)}[log p(X,Z|θ)]，使下界在 θ^(t) 处与原似然相等。M 步最大化 Q 函数得到 θ^(t+1)。由下界性质得 log p(X|θ^(t+1)) ≥ Q(θ^(t+1)|θ^(t)) ≥ Q(θ^(t)|θ^(t)) = log p(X|θ^(t))，故观测对数似然单调不降。",
+              "answer": "E 步：固定当前参数 θ^(t)，计算隐变量后验分布 p(Z|X,θ^(t))，构造完整数据对数似然的期望 Q(θ|θ^(t))，使对数似然下界在 θ^(t) 处与原似然相等。M 步：最大化 Q(θ|θ^(t)) 得到新参数 θ^(t+1)。由于新参数最大化下界，且旧参数处下界等于原似然，故每轮迭代观测对数似然不下降。"
+            },
+            "p2": {
+              "steps": "从分配方式、模型假设、目标函数、计算复杂度和适用场景比较。K-means 硬分配、最小化簇内平方误差、假设球形簇；GMM 软分配、最大化似然、可建模椭球簇并给出概率。二者均迭代、依赖初始化、可能局部最优。",
+              "answer": "相同点：均为迭代式方法，需初始化，可能收敛到局部最优；GMM 在特定极限下可退化为 K-means 式硬聚类。不同点：K-means 硬分配，最小化簇内平方误差，假设簇近似球形且大小相近，对异常值和尺度敏感；GMM 是概率生成模型，用 EM 软分配，估计均值、协方差和混合权重，可建模椭球形、不同大小和方向的簇，并给出后验概率。适用情形：K-means 适合大规模数据、簇近似球形且追求快速聚类；GMM 适合需要概率解释、簇形状复杂或重叠、需要软分配和密度估计的场景。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "48255e9118952a71d254ab3f9f05f075c0abfa54399f5329f50f976221f4f070",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n05-q3",
+          "derivation": "（1）设数据 D、参数 θ、先验 p(θ)、似然 p(D|θ)。MLE 最大化 p(D|θ)，等价于在均匀先验下取后验众数；MAP 最大化 p(θ|D)∝p(D|θ)p(θ)，即带先验/正则的众数估计；完整贝叶斯后验推断保留整个后验 p(θ|D)，预测时对 θ 积分（或求和）：p(x|D)=∫p(x|θ)p(θ|D)dθ。联系：三者都基于贝叶斯公式与似然；MLE 是 MAP 在均匀先验（或先验很弱、数据量很大）时的特例/极限；MAP 是后验的点估计（众数），完整贝叶斯是后验分布的整体使用。区别：MLE 只给点估计、无先验、易过拟合小数据；MAP 给点估计并引入先验作正则，但仍不表达后验不确定性；完整贝叶斯给不确定性量化与贝叶斯模型平均，计算通常更贵，且对先验敏感。\n（2）生成式模型建模联合分布 p(x,y)（或 p(x|y)p(y)），判别式模型直接建模 p(y|x) 或决策函数。数据量：小数据时生成式可借先验/结构、常更稳，但若生成假设错误会有偏；大数据时判别式通常因直接优化条件分布而精度更高。任务目标：若只需分类/预测且追求判别精度，选判别式；若需生成样本、处理缺失特征、做异常检测、半监督或需要类条件密度，选生成式。缺失数据：生成式可对缺失变量边缘化/用联合分布补全，天然适合缺失数据处理；判别式通常需先插补缺失特征，插补误差会影响判别，处理缺失不如生成式自然。实际可结合：数据少且需概率解释/缺失处理偏生成式，数据多且目标为判别预测偏判别式。",
+          "optionChecks": [],
+          "finalAnswer": "（1）MLE 最大化似然 p(D|θ)，是无先验/均匀先验下的点估计；MAP 最大化后验 p(θ|D)∝p(D|θ)p(θ)，是带先验（正则）的后验众数点估计；完整贝叶斯后验推断保留整个后验分布，预测时对参数积分并量化不确定性。联系：MLE 是 MAP 在均匀先验或大数据极限下的特例；MAP 是后验的点估计，完整贝叶斯使用整个后验。区别：MLE 无先验、易过拟合；MAP 引入先验但仍是点估计；完整贝叶斯计算更贵但可做不确定性量化与贝叶斯模型平均。（2）数据量小、需利用先验/结构或需生成与缺失处理时偏生成式；数据量大、目标为判别预测精度时偏判别式。任务目标为分类预测选判别式，需生成样本、异常检测、半监督或类条件密度选生成式。缺失数据方面生成式可对缺失变量边缘化、较自然；判别式通常需先插补，插补误差会影响结果。",
+          "parts": {
+            "p1": {
+              "steps": "写出 p(θ|D)∝p(D|θ)p(θ)。MLE：θ̂=argmax p(D|θ)；MAP：θ̂=argmax p(D|θ)p(θ)；完整贝叶斯：保留 p(θ|D)，预测 p(x|D)=∫p(x|θ)p(θ|D)dθ。比较先验、点估计/分布、计算成本与不确定性。",
+              "answer": "MLE 为无先验（或均匀先验）的似然最大化点估计；MAP 为带先验的后验众数点估计，可视为正则化 MLE；完整贝叶斯保留整个后验并积分预测，能量化不确定性但计算更贵。MLE 是 MAP 在均匀先验/大数据下的特例，MAP 是后验的点估计。"
+            },
+            "p2": {
+              "steps": "从联合分布 p(x,y) 与条件分布 p(y|x) 的建模差异出发，分别讨论数据量、任务目标、缺失数据三个角度，并给出取舍原则。",
+              "answer": "数据量小或需先验/结构时生成式较稳，大数据且追求判别精度时判别式通常更好；任务只需分类预测选判别式，需生成、异常检测、半监督或类条件密度选生成式；缺失数据生成式可边缘化处理更自然，判别式通常需先插补。实际常按目标与数据条件取舍或结合。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

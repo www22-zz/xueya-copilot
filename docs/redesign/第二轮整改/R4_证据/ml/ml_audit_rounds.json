@@ -1,0 +1,119 @@
+{
+ "rounds": [
+  {
+   "file": "audit-v2-ml-r4-c01.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:49:04+0800",
+   "total": 13,
+   "approved": 12,
+   "rejected": 1
+  },
+  {
+   "file": "audit-v2-ml-r4-c02.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:49:57+0800",
+   "total": 15,
+   "approved": 13,
+   "rejected": 2
+  },
+  {
+   "file": "audit-v2-ml-r4-c03.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:50:53+0800",
+   "total": 18,
+   "approved": 16,
+   "rejected": 2
+  },
+  {
+   "file": "audit-v2-ml-r4-c04.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:51:48+0800",
+   "total": 15,
+   "approved": 13,
+   "rejected": 2
+  },
+  {
+   "file": "audit-v2-ml-r4-c05.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:52:27+0800",
+   "total": 12,
+   "approved": 11,
+   "rejected": 1
+  },
+  {
+   "file": "audit-v2-ml-r4-c06.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:53:23+0800",
+   "total": 15,
+   "approved": 12,
+   "rejected": 3
+  },
+  {
+   "file": "audit-v2-ml-r4-c07.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:54:17+0800",
+   "total": 18,
+   "approved": 16,
+   "rejected": 2
+  },
+  {
+   "file": "audit-v2-ml-r4-c08.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:55:28+0800",
+   "total": 21,
+   "approved": 20,
+   "rejected": 1
+  },
+  {
+   "file": "audit-v2-ml-r4-c09.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:56:23+0800",
+   "total": 15,
+   "approved": 15,
+   "rejected": 0
+  },
+  {
+   "file": "audit-v2-ml-r4-c10.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:57:03+0800",
+   "total": 13,
+   "approved": 13,
+   "rejected": 0
+  },
+  {
+   "file": "audit-v2-ml-r4-final.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T18:01:44+0800",
+   "total": 155,
+   "approved": 155,
+   "rejected": 0
+  },
+  {
+   "file": "audit-v2-ml-r4-fix-01.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:58:26+0800",
+   "total": 15,
+   "approved": 14,
+   "rejected": 1
+  },
+  {
+   "file": "audit-v2-ml-r4-fix-02.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:58:52+0800",
+   "total": 1,
+   "approved": 1,
+   "rejected": 0
+  },
+  {
+   "file": "audit-v2-ml-r4-pilot.json",
+   "model": "deepseek-v4.1-flash",
+   "generatedAt": "2026-12-13T17:47:56+0800",
+   "total": 4,
+   "approved": 2,
+   "rejected": 2
+  }
+ ],
+ "finalReport": "audit-v2-ml-r4-final.json",
+ "finalApproved": 155,
+ "finalRejected": 0
+}

@@ -1,0 +1,669 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:57:03+0800",
+  "total": 13,
+  "approved": 13,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ml-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "d3a3fcabf8bcb39a17b31bc30eba5094b708583dc8b246f783635ced7d63057b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n01-q3",
+          "derivation": "强化学习中的探索-利用权衡（exploration-exploitation trade-off）：智能体既要尝试未知动作以获取可能更优策略的信息（探索），又要选择当前估计收益最高的动作以最大化即时/长期回报（利用）。题干“探索未知动作与____已知好动作之间进行权衡”中，与“探索”对应的标准术语是“利用”，即利用已知好动作。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "利用",
+            "exploitation",
+            "利用已知好动作"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "bb30e4b13b55dcd81ce0f9b33caf97bc4ca32ef0e65f71a5b7552a38d6aacac9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n02-q1",
+          "type": "single",
+          "prompt": "在迁移学习实践中，“预训练-微调”流程通常指：",
+          "options": [
+            "先在源任务/源域上训练模型，再用目标任务的小数据微调部分或全部参数",
+            "在目标任务上从随机初始化开始从头训练",
+            "只使用目标数据训练，不使用源任务知识",
+            "把源模型参数固定为常数后不再训练任何层"
+          ],
+          "derivation": "“预训练-微调”是迁移学习的典型流程：先在数据充足的源任务/源域上预训练模型以获得通用表示，然后将模型迁移到目标任务，并用目标任务数据（通常较少）对部分或全部参数进行微调。逐项检查：A 完全符合该定义；B 是从头训练，不属于迁移学习；C 不使用源任务知识，与迁移学习相悖；D 固定全部参数且不再训练任何层，属于特征提取/冻结而非微调（且“固定为常数后不再训练任何层”排除了微调）。因此正确选项为 A。",
+          "optionChecks": [
+            "A: 正确，先源域预训练，再用目标域小数据微调部分或全部参数，符合预训练-微调流程",
+            "B: 错误，随机初始化从头训练不使用源任务知识，不是迁移学习",
+            "C: 错误，仅用目标数据且不用源知识，与迁移学习定义矛盾",
+            "D: 错误，冻结全部参数不训练任何层属于固定特征提取，不是微调"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "acf926e7d18610dc4eefc6bff0e4bf03355a5a68e6a6398e852dd0e18402711c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n01-q1",
+          "derivation": "MDP 中智能体通过与环境交互获得奖励序列，学习目标是选择策略使期望折扣回报（return）最大化，即最大化 E[Σ_t γ^t r_t]（常写作 G_t=Σ_{k=0}∞ γ^k R_{t+k+1} 的期望）。逐项检查：A 正是期望折扣回报最大化，正确；B 最小化即时奖励与目标相反；C 状态数是环境建模属性，不是学习目标；D 强化学习通常无监督标签，最大化标签数量无意义。因此唯一正确选项为 A。",
+          "optionChecks": [
+            "A: 正确，符合 MDP 的期望折扣回报最大化目标",
+            "B: 错误，目标不是最小化即时奖励",
+            "C: 错误，状态数不是学习目标",
+            "D: 错误，强化学习不依赖监督标签数量"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "66aa3b1503a1ebea693f716713f0d48e022cfd42bf563c2297a112994aad4e2e",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n01-q2",
+          "derivation": "逐项判断：A 正确，有限 MDP 通常由状态集、动作集、转移概率、奖励函数和折扣因子描述；B 正确，Q^π(s,a)=E_π[G_t|S_t=s,A_t=a]，即先执行 a 后按 π 行动的期望回报；C 正确，ε-贪心以概率 ε 随机探索、以 1-ε 利用当前最优动作；D 错误，强化学习一般没有每个时刻的监督式标准答案标签，只有奖励信号；E 错误，γ 越小越短视、越不重视长期回报，γ 越大越重视长期回报。正确项为 A、B、C，升序下标数组为 [0,1,2]。",
+          "optionChecks": [
+            "A: 正确，MDP 的标准组成包括状态、动作、转移概率、奖励与折扣因子",
+            "B: 正确，Q^π(s,a) 的定义正是先执行 a 后按 π 行动的期望回报",
+            "C: 正确，ε-贪心以小概率 ε 随机选动作以平衡探索与利用",
+            "D: 错误，强化学习通常没有监督学习式标准答案标签",
+            "E: 错误，γ 越小表示越不重视长期回报"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "8bd618afbd63189c3d0fceb0d7eff7f1c5f9c717d8fcf3cc169ea0912e071da7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n03-q1",
+          "derivation": "在观察性数据中，处理分配通常不是随机化的，接受处理组与未接受处理组在基线特征、选择机制等方面可能系统不同。直接比较两组结果均值，其差异 = 处理组的平均潜在结果（处理下） - 对照组的平均潜在结果（对照下），但因果效应需要比较同一总体在两种干预下的潜在结果。由于组间不可比，直接差异会混入混淆（选择）偏差，不能直接解释为处理因果效应。",
+          "optionChecks": [
+            "A: 正确。观察性数据中处理组与对照组可能存在系统差异，直接均值差包含混淆/选择偏差，不能直接解释为因果效应。",
+            "B: 错误。无偏平均因果效应通常需要随机化或可识别性假设（如无混淆、正性等），直接比较不保证无偏。",
+            "C: 错误。偏差不仅来自随机误差，还包括系统性混淆/选择偏差。",
+            "D: 错误。解释为因果效应需要假设，不能无需任何假设直接解释。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "b13170ffcc84cf50264636488c0dcc1ff65d5dc134e4b4629170295c06d4bacf",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n03-q2",
+          "derivation": "潜在结果框架中，对同一个体，个体因果效应定义为处理下的潜在结果与对照下的潜在结果之差，即 Y(1)-Y(0)。因此空格应填“差”。",
+          "optionChecks": [],
+          "finalAnswer": "差",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "745f7d4d72846373820ca8b384fd53fb93e332dc829d72ecbff72d58f5c7829a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n02-q2",
+          "derivation": "逐项判断：A：域适应通常假设源域与目标域共享标签函数/条件分布 P(y|x) 或任务关系，而边缘/特征分布 P(x) 不同，因此“特征分布不同但标签关系相同”是域适应的典型设定，正确。B：伪标签（self-training）用已在有标签数据上训练的模型对无标签数据预测，取高置信度样本赋予伪标签并加入训练，描述正确。C：当源域与目标域差异过大、共享知识弱时，迁移可能引入不相关或冲突信息，导致负迁移，性能下降，正确。D：在包含验证集的全部数据上生成伪标签会造成验证集信息泄漏，使验证结果偏乐观并影响模型选择；伪标签应仅基于训练数据/无标签训练数据生成，验证集保持独立，错误。E：使用预训练模型不必然提升性能；若领域/任务差异大、微调不当或数据分布不匹配，可能无提升甚至负迁移，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。域适应处理源域与目标域特征/边缘分布不同而标签关系（条件分布或任务）相同或相近的情形。",
+            "B: 正确。伪标签方法用已训练模型给无标签数据生成高置信度伪标签，再与有标签数据共同训练。",
+            "C: 正确。源域与目标域差异过大、共享知识不足时可能发生负迁移，效果反而变差。",
+            "D: 错误。在包含验证集的全部数据上生成伪标签会造成验证集信息泄漏，破坏独立评估。",
+            "E: 错误。使用预训练模型不保证提升；领域不匹配或微调不当可能导致无提升甚至负迁移。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "c0094c57abce2321bd367550ff2040163c34b60379063cfe1ec1815f717affa1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n02-q3",
+          "derivation": "（1）预训练-微调：先在大规模（源域/通用）数据上训练或采用已有预训练模型学习通用表示；再在目标任务的有标签数据上替换/调整任务头，并以较小学习率微调部分或全部参数；最后在独立验证集上评估与选模。适用条件：源域与目标任务存在可迁移的共享表示/知识，目标数据有限但输入模态与预训练模型匹配，且允许使用预训练权重。主要风险：领域/任务差异大导致负迁移；微调数据过少或学习率过大导致过拟合/灾难性遗忘；预训练数据与目标分布不一致、数据泄漏或预训练权重许可/公平性问题；全量微调计算成本高。\n（2）伪标签半监督步骤：用有标签训练集训练初始模型；对无标签数据预测，按置信度阈值或类别平衡策略筛选高置信度样本生成伪标签；将伪标签样本与有标签数据合并（可加权）重新训练；可迭代多轮并逐步放宽阈值/加入更多样本；在独立验证集上评估。风险点：错误伪标签被放大（确认偏差）；置信度校准不佳导致高置信度错误；类别不平衡被强化；阈值过严/过松；无标签数据与测试分布不一致；验证集或测试集参与伪标签生成造成信息泄漏；迭代次数过多导致过拟合伪标签。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 在大规模源域/通用数据上预训练（或加载已有预训练模型），学习通用特征表示。2. 在目标任务上构建/替换任务头，用目标有标签数据训练任务头。3. 以较小学习率微调部分或全部骨干参数，并在独立验证集上早停、调参和选模。适用条件：源域与目标任务存在可迁移共享知识；输入模态/结构兼容；目标标注数据有限但足以微调；预训练权重可用且无数据泄漏。主要风险：领域差异大导致负迁移；过拟合与灾难性遗忘；学习率/微调范围不当；预训练与目标分布不匹配；计算与存储成本；许可、隐私和公平性风险。",
+              "answer": "流程：源域/大规模数据预训练通用表示→目标任务替换/训练任务头→用目标有标签数据以小学习率微调部分或全部参数→独立验证集评估选模。适用条件：源域与目标任务有可迁移共享知识、输入模态兼容、目标数据有限但可微调、预训练权重可用。主要风险：负迁移、过拟合/灾难性遗忘、微调策略不当、分布不匹配、数据泄漏与许可/公平性问题。"
+            },
+            "p2": {
+              "steps": "1. 用有标签训练数据训练初始模型。2. 对无标签数据预测类别概率，按置信度阈值、类别平衡等策略筛选高置信度样本。3. 给筛选样本赋予伪标签，与有标签数据合并（可加权）训练新模型。4. 可迭代重复预测-筛选-再训练，并在独立验证集评估。风险点：错误伪标签放大与确认偏差；置信度未校准；类别不平衡加剧；阈值选择不当；无标签数据分布偏移；验证/测试数据参与伪标签生成造成信息泄漏；迭代过多过拟合伪标签。",
+              "answer": "步骤：有标签数据训练初始模型→对无标签数据预测并筛选高置信度样本生成伪标签→伪标签与有标签数据合并（可加权）再训练→可迭代并在独立验证集评估。风险点：错误伪标签放大/确认偏差、置信度校准不足、类别不平衡、阈值不当、分布偏移、验证或测试集信息泄漏、迭代过拟合。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "174974547d4cd8d3ad9e7cdb2d5e0e239e5eab5524c148115ea04a4ae38b96b3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n04-q1",
+          "derivation": "表示学习的核心是让模型从原始数据中自动学习对下游任务有用的中间表示（特征），从而减少人工设计特征（特征工程）的依赖。逐项检查：A 正确描述该动机；B 表示学习仍需要数据和领域知识，'完全不需要'错误；C 表示学习不限于小规模表格数据，错误；D 训练后必须评估，'无需评估即可上线'错误。",
+          "optionChecks": [
+            "A: 正确，自动学习有用中间表示并减少人工特征工程依赖，符合表示学习核心动机",
+            "B: 错误，表示学习仍依赖数据与领域知识，不能完全不需要",
+            "C: 错误，表示学习并非只适用于小规模表格数据",
+            "D: 错误，任何模型上线前都需要评估，表示学习也不例外"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "1b58c7e8fc6805e1d54b420e33aa7a488f94381230f37d84722fdad7d35fd0ed",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n04-q2",
+          "derivation": "逐项判断：A 经典机器学习中的损失函数、正则化、优化、评估、偏差-方差等是共同基础语言，正确；B 在小数据表格任务上深度模型未必优于树模型或线性模型，正确；C 本课程为经典机器学习，深度学习的具体训练技术如反向传播、GPU 训练等不展开，正确；D 通过虚构 GPU 大规模训练实验来证明前沿模型性能不符合课程定位，错误；E 深度模型并非在任何数据规模与任务上都必然优于经典模型，错误。正确项为 A、B、C，升序下标数组为 [0,1,2]。",
+          "optionChecks": [
+            "A: 正确，经典机器学习提供损失函数、正则化、优化、评估与偏差-方差等共同语言",
+            "B: 正确，小数据表格任务上深度模型未必优于树模型或线性模型",
+            "C: 正确，深度学习具体训练技术（反向传播、GPU 训练等）在本课程中不展开",
+            "D: 错误，课程不应通过虚构实验证明前沿模型性能",
+            "E: 错误，深度模型并非在任何数据规模与任务上都必然优于经典模型"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "cd24b1a55e441030f7dd526d3a3ee0d17efa221369ae1a7ff00d73a1a213a58b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n03-q3",
+          "derivation": "（1）RCT 通过随机分配处理 T，使 T 与潜在结果 (Y(1),Y(0)) 及所有基线混淆因素独立，从而处理组与对照组在期望上可比。平均因果效应 ATE=E[Y(1)-Y(0)]=E[Y(1)|T=1]-E[Y(0)|T=0]=E[Y|T=1]-E[Y|T=0]，其中第二个等号由随机化保证。因此组间结果差异可识别平均因果效应。\n（2）观察性数据因果推断通常需要：一致性/稳定单位处理值假设、条件可忽略性（无未测混淆，给定协变量后处理与潜在结果独立）、重叠/正值性（各协变量层中接受处理概率在 0 到 1 之间）、以及 SUTVA（无干扰、处理版本唯一）。常见方法：倾向得分匹配/加权（如 IPW）、回归调整、双重稳健估计、工具变量、断点回归、双重差分等；列举两种即可。",
+          "optionChecks": [],
+          "finalAnswer": "（1）随机化使处理分配与潜在结果及基线混淆因素独立，处理组和对照组在期望上可比，故组间结果均值差等于平均因果效应。（2）关键假设：一致性/SUTVA、条件可忽略性（无未测混淆）、重叠/正值性；常用方法：倾向得分匹配或IPW、回归调整（也可答双重稳健、工具变量、断点回归、双重差分等）。",
+          "parts": {
+            "p1": {
+              "steps": "设 T 为处理，Y(1),Y(0) 为潜在结果。RCT 随机分配 T，故 T 独立于 (Y(1),Y(0)) 和基线协变量。于是 E[Y(1)|T=1]=E[Y(1)]，E[Y(0)|T=0]=E[Y(0)]。观测结果 Y=TY(1)+(1-T)Y(0)，所以 E[Y|T=1]-E[Y|T=0]=E[Y(1)]-E[Y(0)]=ATE。",
+              "answer": "随机化保证处理组与对照组在潜在结果上期望可比，组间结果均值差可识别平均因果效应。"
+            },
+            "p2": {
+              "steps": "观察性数据中处理非随机，需要假设：一致性（观测结果等于对应处理下的潜在结果）、条件可忽略性（控制协变量后无未测混淆）、重叠性（每个协变量层都有正的处理/对照概率）、SUTVA（无干扰且处理版本唯一）。常用方法包括倾向得分匹配、逆概率加权 IPW、回归调整、双重稳健估计、工具变量、断点回归、双重差分等。",
+              "answer": "关键假设：一致性/SUTVA、条件可忽略性（无未测混淆）、重叠/正值性。常用方法：倾向得分匹配或IPW、回归调整（亦可答双重稳健、工具变量、断点回归、双重差分等）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "f5d09bbe9a903642e5ec1d552879d1420916028adbb7b6822d7ce10a3e4630a6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n03-q4",
+          "derivation": "（1）混淆变量同时影响处理（是否使用新功能/是否被暴露）和结果（留存），若不加控制会造成处理与结果之间的虚假关联；控制混淆变量有助于阻断后门路径。对撞变量是同时受处理（或原因）和结果（或另一原因）影响的变量，控制它会人为打开一条关联路径，引入选择偏差或碰撞偏差。因此“回归中控制越多变量越好”错误：控制混淆变量有益，但控制对撞变量、处理后的中介变量或结果的后代变量会引入偏差；变量选择应基于因果图而非数量。\n（2）A/B 测试设计要点包括：明确实验单位与目标人群；定义处理/对照及唯一干预；选择与业务目标一致的指标（主指标、护栏指标）；随机分组并保证组间可比；样本量与统计功效计算；实验时长与新奇效应/季节性问题；避免污染与干扰（SUTVA）；预设分析方案与多重比较校正；监控数据质量与伦理合规；结果解释时报告效应量、置信区间和不确定性。",
+          "optionChecks": [],
+          "finalAnswer": "（1）混淆变量同时影响处理和结果，需控制以阻断后门路径；对撞变量是处理与结果（或其它原因）的共同结果，控制它会打开非因果路径、引入碰撞偏差。因此不能盲目控制越多变量越好，应依据因果图选择协变量，避免控制对撞变量、中介变量和结果的后代变量。（2）A/B 测试需明确：实验单位与目标人群、处理与对照定义、主指标与护栏指标、随机分组与组间可比性、样本量与统计功效、实验时长、污染/干扰控制、预设分析方案与多重比较校正、数据质量与伦理、结果报告效应量与置信区间。",
+          "parts": {
+            "p1": {
+              "steps": "混淆变量 C 满足 C→T 且 C→Y（或与二者相关），不控制 C 时 T 与 Y 的关联混入 C 的影响；控制 C 可阻断后门路径。对撞变量 B 满足 T→B←Y（或其它原因指向 B），控制 B 会条件化共同结果，使 T 与 Y 产生虚假关联。故变量控制应基于因果图：控制混淆变量，不控制对撞变量、处理后的中介变量及结果的后代变量。",
+              "answer": "混淆变量同时影响处理与结果，控制它可消除混淆；对撞变量是处理与结果的共同结果，控制它会引入碰撞偏差。因此“控制越多越好”错误，应按因果图选择协变量。"
+            },
+            "p2": {
+              "steps": "A/B 测试设计应明确：实验单位（用户/会话等）和目标人群；处理组与对照组的干预定义；主指标、辅助指标和护栏指标；随机分配机制与组间平衡检查；样本量和最小可检测效应/统计功效；实验持续时间及新奇效应、季节效应；避免组间污染和网络干扰；预先注册分析方案、多重比较校正；数据质量监控与伦理合规；最终报告效应量、置信区间和决策建议。",
+              "answer": "需明确实验单位与目标人群、处理/对照定义、主指标与护栏指标、随机分组与平衡性、样本量与统计功效、实验时长、污染与干扰控制、预设分析方案与多重比较校正、数据质量与伦理，以及结果报告方式。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "6de91e9b16bfb564ea8a2cbfd70a16347ff045958f4dae560e8a8d1515499912",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c10-n04-q3",
+          "derivation": "题目描述“通过多层非线性变换从原始输入中自动学习中间特征”，即由模型自动完成特征提取与表示学习，而不是依赖人工设计特征。这类方法在概念上属于表示学习（representation learning）；深度学习是表示学习的一种典型实现。因此空格应填“表示”。",
+          "optionChecks": [],
+          "finalAnswer": "表示",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

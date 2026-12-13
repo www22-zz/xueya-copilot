@@ -1,0 +1,771 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:51:48+0800",
+  "total": 15,
+  "approved": 13,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ml-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "6b834d4749a5658573b924d90bc475a8ea41c5586c51a187f07ccda0430bb9e6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n01-q1",
+          "derivation": "正例比例 p=3/5=0.6，负例比例 1-p=2/5=0.4。信息熵 H(D)=-p log₂p-(1-p)log₂(1-p)。代入给定近似值：H(D)=-(0.6)(-0.737)-(0.4)(-1.322)=0.4422+0.5288=0.971。因此约为 0.971。",
+          "optionChecks": [
+            "A: 0.971，与计算值 0.971 一致，成立。",
+            "B: 0.722，不等于 0.971，不成立。",
+            "C: 1.000，仅当正负比例各 0.5 时熵为 1，本题比例 0.6/0.4，不成立。",
+            "D: 0.500，与计算值不符，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "5e00cfbd81f8674bf3fcd8854ccfd9cc796d7ebcac8dece40834cbbcb0542bc3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n01-q2",
+          "derivation": "CART 决策树用于分类时以基尼指数（Gini index）作为不纯度度量，每次划分选择使划分后各子集基尼指数按样本数加权平均最小的特征与切分点。因此空格应填“基尼指数”或“Gini 指数”。",
+          "optionChecks": [],
+          "finalAnswer": "基尼指数",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "c0ce4749569e798995cf854df281839ebf3b00fab4f2a5927f1bdf88d7983e86",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n01-q3",
+          "type": "short",
+          "derivation": "（1）设训练集 D 的经验熵为 H(D)=-∑_k p_k log_2 p_k，其中 p_k 为第 k 类样本在 D 中的比例。按离散特征 A 的取值把 D 划分为若干子集 D_v，则条件熵为 H(D|A)=∑_v (|D_v|/|D|) H(D_v)。信息增益定义为 Gain(D,A)=H(D)-H(D|A)。它偏好取值较多的特征，是因为 A 的取值越多，D 被划分得越细，各子集 D_v 的类别纯度通常越高，H(D_v) 越小，从而 H(D|A) 往往越小、信息增益越大；极端地，若每个取值只对应一个样本，则 H(D|A)=0，信息增益达到最大，但这并不代表该特征有好的泛化能力。因此信息增益会系统性偏向取值数多的特征。\n（2）对连续特征，CART 类算法先把该特征在训练集上的取值排序，取相邻不同取值的中点作为候选划分点；对每个候选点把样本分为“≤阈值”和“>阈值”两部分，计算划分后的不纯度下降（分类树用基尼指数，回归树用平方误差），选择使不纯度下降最大（或加权不纯度最小）的候选点作为该特征的最优划分点，再与其他特征的最优划分比较。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Gain(D,A)=H(D)-H(D|A)，其中 H(D)=-∑_k p_k log_2 p_k，H(D|A)=∑_v (|D_v|/|D|)H(D_v)；信息增益偏好取值较多的特征，因为取值越多划分越细，子集纯度通常越高、条件熵越小，信息增益越大，极端情况下每个取值只含一个样本时条件熵为 0、信息增益最大。（2）CART 对连续特征先排序，取相邻不同取值的中点作为候选划分点，逐一计算划分后的不纯度下降（分类用基尼指数，回归用平方误差），选择不纯度下降最大（或加权不纯度最小）的候选点作为最优划分点。",
+          "parts": {
+            "p1": {
+              "steps": "定义经验熵 H(D)=-∑_k p_k log_2 p_k；按特征 A 的取值 v 划分得到子集 D_v，定义条件熵 H(D|A)=∑_v (|D_v|/|D|)H(D_v)；信息增益 Gain(D,A)=H(D)-H(D|A)。取值多的特征会把数据划分得更细，各子集类别更纯，H(D_v) 更小，故 H(D|A) 更小、信息增益更大；极端情形每个取值只含一个样本时 H(D|A)=0，信息增益最大，因此偏好取值多的特征。",
+              "answer": "Gain(D,A)=H(D)-H(D|A)，H(D)=-∑_k p_k log_2 p_k，H(D|A)=∑_v (|D_v|/|D|)H(D_v)；因取值越多划分越细、子集纯度越高、条件熵越小，信息增益越大，故偏好取值较多的特征。"
+            },
+            "p2": {
+              "steps": "对连续特征在训练集上的取值排序，取相邻不同取值的中点作为候选划分点；对每个候选点按“≤阈值/＞阈值”二分，计算划分后的不纯度下降（分类树用基尼指数，回归树用平方误差），选不纯度下降最大（或加权不纯度最小）的候选点作为该特征的最优划分点，再与其他特征比较。",
+              "answer": "先排序，取相邻不同取值的中点为候选划分点，逐一计算划分后的不纯度下降（分类用基尼指数，回归用平方误差），选择不纯度下降最大（或加权不纯度最小）的候选点。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "a0c9c0b3a166224e03c79fa682c0807e1e6911e13be1c21b91fdf7a333dd136d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n02-q1",
+          "type": "single",
+          "derivation": "预剪枝是在树生长过程中提前停止划分，后剪枝是先让树充分生长，再自底向上考察内部节点，用验证集判断是否把子树替换为叶节点。后剪枝通常保留更多分支，欠拟合风险较小，泛化效果通常更好；其计算代价通常高于预剪枝，因为要先长满树再逐节点回剪。两种剪枝的判据都应使用验证集性能，而不是训练集误差。逐项检查：A 把预剪枝说成“先长满再自底向上剪枝”，错误；B 描述后剪枝的流程与泛化优势，正确；C 说以训练集误差为判据，错误；D 说后剪枝计算代价通常低于预剪枝，错误。",
+          "optionChecks": [
+            "A: 错误。预剪枝是在生长过程中提前停止，不是先长满再自底向上剪枝。",
+            "B: 正确。后剪枝先长满树，再用验证集自底向上判断是否把子树替换为叶节点，泛化效果通常更好。",
+            "C: 错误。两种剪枝都应以验证集性能为判据，而非训练集误差。",
+            "D: 错误。后剪枝通常计算代价高于预剪枝。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "611f9d4b227daee3daa234000a2e68951cc8e5aed21e0a1c10faa43503514aab",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n03-q1",
+          "derivation": "随机森林以 Bagging 为基础：每棵树使用自助采样（bootstrap）得到的训练子集，从而引入样本层面的随机性。其额外引入的随机化发生在节点分裂：不是在所有特征中选最优划分，而是先随机选出一个特征子集，再仅在该子集中选择最优划分。这降低了树之间的相关性，是随机森林区别于普通 Bagging 的关键。",
+          "optionChecks": [
+            "A: 错误。随机森林不对训练样本标签随机翻转；标签翻转会引入错误监督信息，不是其机制。",
+            "B: 正确。每个节点分裂时只从随机选出的特征子集中选择最优划分，即特征随机化。",
+            "C: 错误。随机森林不会随机丢弃已训练好的树；预测时通常对所有树的结果进行聚合。",
+            "D: 错误。随机森林的每棵树通常不设置不同学习率；学习率不是其额外随机化机制。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "2fa47ba48aeff35e9e308a3f3ff2f42aa4016e975dbd8273e081c1524ce8e345",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c04-n03-q2",
+          "derivation": "自助采样时，每个样本每次以 1/n 的概率被抽中；对含 n 个样本的训练集，某样本未被某棵树抽中的概率为 (1-1/n)^n，当 n 较大时约趋于 e^{-1}≈0.368。这些未被该树抽中的样本称为袋外（Out-of-Bag, OOB）样本，可用于估计该树的泛化误差。",
+          "optionChecks": [],
+          "finalAnswer": "袋外（Out-of-Bag，OOB）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "cfb203a71f9a63868fbbeacabec7c9a3e94dc5446ba5b8bf5135cc2ddcf1d369",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n02-q2",
+          "derivation": "决策树过拟合表现为训练误差很低而泛化误差高，通常对应模型复杂度过高、方差过大。控制过拟合的常用手段是降低模型复杂度或进行剪枝。逐项分析：A 限制最大深度 max_depth 直接限制树的生长层数，降低模型复杂度，能有效控制过拟合；B 提高叶节点最小样本数 min_samples_leaf 使叶节点需要更多样本才允许划分，抑制对噪声的拟合，能有效控制过拟合；C 使用代价复杂度剪枝参数 ccp_alpha 做后剪枝，通过惩罚复杂度剪去弱分支，能有效控制过拟合；D 增大学习率以加快收敛是提升模型或优化过程的训练速度，与决策树结构复杂度控制无直接关系，不能有效控制决策树过拟合；E 依据训练集误差来选择剪枝参数，训练集误差通常随复杂度增加而单调下降，会偏向选择更复杂、更过拟合的树，不能有效控制过拟合，应使用验证集或交叉验证选择。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 限制 max_depth 降低树复杂度，可有效控制过拟合，成立",
+            "B: 提高 min_samples_leaf 抑制叶节点过细划分，可有效控制过拟合，成立",
+            "C: ccp_alpha 后剪枝通过复杂度惩罚剪枝，可有效控制过拟合，成立",
+            "D: 增大学习率是优化/训练速度相关参数，不能直接控制决策树过拟合，不成立",
+            "E: 用训练集误差选剪枝参数会偏向复杂模型，不能有效控制过拟合，不成立"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "65434ebbb99a43a96f2a31d9dfb1c8950975d8a403ea17a896874fbaa704f03f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n02-q3",
+          "derivation": "训练准确率 0.99 远高于验证准确率 0.78，说明模型在训练集上拟合很好但在未见数据上泛化差，是典型过拟合。从偏差-方差角度，训练误差很低意味着偏差较小；训练与验证差距大意味着方差较大，模型对训练样本扰动敏感。预剪枝在树生长过程中提前停止分裂，例如限制最大深度、最小叶节点样本数、最小分裂样本数、最小不纯度下降等；实现简单、训练和预测快，但可能过早停止而欠拟合，且贪心停止可能错过后续有益分裂。后剪枝先让树充分生长，再自底向上用验证集或复杂度惩罚剪去不能提升泛化的子树，例如代价复杂度剪枝 ccp_alpha；通常泛化更好，但计算开销更大，且依赖验证集划分，存在剪枝不足或过度剪枝风险。可执行调参方案：划分训练/验证集或采用交叉验证；先训练未剪枝树观察基线；对 max_depth、min_samples_leaf、min_samples_split、min_impurity_decrease 等预剪枝参数做网格搜索，以验证集或交叉验证准确率/F1 选择；再在较充分生长的树上对 ccp_alpha 用交叉验证做后剪枝搜索，选择验证指标最优且复杂度适中的参数；最后在独立测试集上评估，避免用训练误差选择参数。",
+          "optionChecks": [],
+          "finalAnswer": "（1）训练准确率 0.99、验证准确率 0.78，训练与验证差距大，属于高方差、低偏差的过拟合诊断；模型对训练数据拟合过强，泛化能力不足。（2）预剪枝在生长过程中提前停止分裂，如限制 max_depth、提高 min_samples_leaf、设置 min_samples_split 或不纯度下降阈值；风险是可能过早停止导致欠拟合，且贪心停止可能错过后续有益分裂。后剪枝先充分生长再剪枝，如用 ccp_alpha 做代价复杂度剪枝；风险是计算开销较大、依赖验证集，可能剪枝不足或过度剪枝。调参方案：用交叉验证网格搜索 max_depth、min_samples_leaf、min_samples_split 等预剪枝参数，再对 ccp_alpha 做后剪枝交叉验证搜索，以验证集准确率/F1 选择参数，最后用独立测试集评估，不用训练集误差选参。",
+          "parts": {
+            "p1": {
+              "steps": "比较训练准确率 0.99 与验证准确率 0.78，差距约 0.21，训练集表现远好于验证集。低训练误差对应较小偏差，大泛化差距对应较大方差，因此诊断为高方差过拟合。",
+              "answer": "高方差、低偏差的过拟合：模型过度拟合训练数据，泛化能力不足。"
+            },
+            "p2": {
+              "steps": "预剪枝在树构建过程中提前停止分裂，通过 max_depth、min_samples_leaf、min_samples_split、min_impurity_decrease 等限制复杂度；优点是简单快速，风险是过早停止造成欠拟合。后剪枝先让树充分生长，再依据验证集或复杂度惩罚剪去弱子树，如 ccp_alpha；优点是通常泛化更好，风险是计算开销大、依赖验证集且可能剪枝不当。调参方案：交叉验证网格搜索预剪枝参数，再对 ccp_alpha 做后剪枝搜索，以验证指标选参并用独立测试集评估。",
+              "answer": "预剪枝在生长中提前停止，风险是欠拟合；后剪枝先充分生长再剪枝，风险是计算开销大和依赖验证集。方案：交叉验证网格搜索 max_depth、min_samples_leaf、min_samples_split 等预剪枝参数，再搜索 ccp_alpha 做后剪枝，以验证集准确率/F1 选参，最后用独立测试集评估。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "a17d6d5c8bb97fd9238a975ed4c6d86ace646d9aff4391feb601d3f5ebaa4508",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n04-q2",
+          "derivation": "逐项分析：A：GBDT 的通用框架是在第 t 轮用回归树拟合当前模型 F_{t-1}(x) 的损失函数负梯度 -[∂L(y,F)/∂F]_{F=F_{t-1}}，因此正确。B：当损失为平方损失 L=(1/2)(y-F)^2 时，负梯度为 y-F，即残差，因此正确。C：Boosting 的基学习器通常是弱学习器（如浅树/树桩），通过串行组合降低偏差；使用过深、过复杂的树容易过拟合且削弱 Boosting 的逐步修正优势，因此错误。D：学习率（shrinkage）越小，每棵树对模型更新贡献越小，通常需要更多树才能达到同等拟合程度，因此正确。E：Boosting 各基学习器依赖前一轮模型/残差，必须串行训练；Bagging 的基学习器可并行，因此错误。正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。GBDT 每轮新树拟合当前模型损失函数的负梯度。",
+            "B: 正确。平方损失下负梯度等于残差 y−F(x)。",
+            "C: 错误。Boosting 基学习器通常应为弱学习器/浅树，而非尽量复杂的深树。",
+            "D: 正确。学习率越小，通常需要越多树才能达到同等拟合程度。",
+            "E: 错误。Boosting 基学习器串行依赖，不能像 Bagging 那样完全并行训练。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "f0ffd738c8f3eea514e1fe6be9fedd55ca588023f16032c6a1bc51ef027b01e3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n04-q3",
+          "derivation": "（1）AdaBoost 中，若第 t 个弱学习器错误率为 ε_t，则其权重 α_t = (1/2) ln((1-ε_t)/ε_t)。当 ε_t<1/2 时 α_t>0，错误率越小 α_t 越大；错误率接近 1/2 时 α_t 接近 0；错误率大于 1/2 时权重为负（实际算法通常要求弱学习器优于随机猜测）。样本权重更新为 w_{t+1,i} ∝ w_{t,i} exp(-α_t y_i h_t(x_i))，分错样本权重增大、分对样本权重减小，使后续弱学习器更关注之前分错的困难样本，并通过加权组合提升整体精度。（2）梯度提升中学习率（shrinkage）ν 控制每棵树的贡献，更新为 F_t=F_{t-1}+ν h_t。ν 越小，单棵树影响越小，通常需要更多树才能达到同等训练拟合程度；ν 越大则单棵树影响越大，但过大会导致欠平滑/过拟合风险。实际应联合调节学习率与树数量（如较小学习率配较多树），并通过验证集早停：当验证损失不再下降或开始上升时停止加树，以避免过拟合、节省训练成本。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "设第 t 轮弱学习器错误率为 ε_t，AdaBoost 权重 α_t=(1/2)ln((1-ε_t)/ε_t)。ε_t 越小，α_t 越大；ε_t=1/2 时 α_t=0。样本权重按 w_{t+1,i}∝w_{t,i}exp(-α_t y_i h_t(x_i)) 更新，分错样本权重增大、分对样本权重减小，使后续学习器聚焦困难样本。",
+              "answer": "α_t=(1/2)ln((1-ε_t)/ε_t)，错误率越小权重越大；样本权重更新使分错样本权重增大、分对样本权重减小，后续弱学习器更关注困难样本。"
+            },
+            "p2": {
+              "steps": "梯度提升更新 F_t=F_{t-1}+ν h_t，ν 为学习率。ν 越小，每棵树贡献越小，通常需要越多树才能达到同等拟合程度；ν 越大单棵树影响越大。应联合调节 ν 与树数量，并用验证集早停：验证损失不再下降时停止加树，防止过拟合并节省计算。",
+              "answer": "学习率越小通常需越多树，二者应联合调节；早停是在验证损失不再改善时停止增加树，以避免过拟合和节省训练成本。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "429b6eff1eb0b5325ca0a6ca38de181bc16a597f9786d4249cdba45b17c1abec",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n03-q3",
+          "derivation": "（1）Bagging 对训练集做有放回自助采样，训练多个基学习器后平均（或投票）。对独立同分布、方差为 σ² 的 B 个基学习器，简单平均的方差为 σ²/B；若两两相关系数为 ρ，则平均后方差为 ρσ²+(1-ρ)σ²/B。因此 Bagging 主要通过降低方差提升稳定性，对偏差通常改善有限；当基学习器之间相关性 ρ 较高时，方差下界约为 ρσ²，继续增加基学习器数量带来的收益迅速饱和，降方差效果受限。随机森林在 Bagging 基础上进一步对特征随机子采样，目的就是降低树之间相关性，从而获得更大集成收益。\n（2）OOB（Out-of-Bag）估计：对每个样本，用那些自助采样中未抽到该样本的基学习器组成“袋外”预测，再汇总得到该样本的 OOB 预测，用全体样本的 OOB 预测计算误差/评分，作为泛化误差的近似估计。注意事项：每个样本的 OOB 预测只能由未使用该样本的训练树给出；不同样本可用树数不同，需正确聚合（分类常用投票/概率平均，回归常用平均）；OOB 估计依赖自助采样与基学习器数量，样本量小或树数少时波动较大；它评估的是当前训练流程与超参数下的泛化性能，不能替代独立测试集用于最终无偏评估，且若数据存在时间/分组结构，普通 OOB 可能泄漏信息。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Bagging 通过自助采样训练多个基学习器并平均/投票，主要降低方差、提高稳定性；若基学习器两两相关系数为 ρ、方差为 σ²，平均后方差为 ρσ²+(1-ρ)σ²/B，相关性越高，方差下界 ρσ² 越大，增加基学习器数量的收益越早饱和，因此随机森林通过特征随机化降低树间相关性以增强收益。（2）OOB 估计是用未抽到某样本的基学习器对该样本做袋外预测并汇总计算的泛化误差近似；需注意仅用未使用该样本的树预测、正确聚合不同样本可用树数不同的结果、样本量/树数少时波动大，且不能完全替代独立测试集，并注意数据分组或时间结构导致的泄漏。",
+          "parts": {
+            "p1": {
+              "steps": "设 B 个基学习器方差均为 σ²、两两相关系数为 ρ。独立时平均方差 σ²/B；相关时平均方差为 ρσ²+(1-ρ)σ²/B。Bagging 主要降方差而非显著降偏差；ρ 越大，第二项随 B 增大而消失后剩余 ρσ²，收益饱和。随机森林的特征随机子采样降低 ρ，从而提升集成收益。",
+              "answer": "Bagging 主要降低方差、提升稳定性；基学习器相关性越高，平均后方差下界越大，增加学习器数量的收益越早饱和；随机森林通过特征随机化降低相关性来增强收益。"
+            },
+            "p2": {
+              "steps": "对每个样本，收集自助采样中未包含该样本的树，用这些树的预测投票/平均得到 OOB 预测，再在全体样本上计算 OOB 误差。注意只用未使用该样本的树、不同样本可用树数不同需正确聚合、样本量或树数少时估计波动大、不能替代独立测试集，并警惕分组/时间结构造成的信息泄漏。",
+              "answer": "OOB 估计是用袋外基学习器对每个样本做预测并汇总得到的泛化误差近似；需注意仅用未使用该样本的树、正确聚合、样本量/树数少时波动大、不能完全替代独立测试集，并注意数据分组或时间结构导致的泄漏。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "0c12426c7e871af5e9979db83b834feba7231cfd4fb9808389f553b072acbb2c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n04-q1",
+          "derivation": "AdaBoost 每轮根据当前弱学习器的加权错误率计算学习器权重 α_t，并更新样本权重：w_{t+1,i} ∝ w_{t,i} exp(-α_t y_i h_t(x_i))。因此被当前学习器分错的样本（y_i h_t(x_i)<0）权重被放大，被分对的样本权重被缩小，使后续学习器更关注难分样本。逐项检查：A 方向相反，错误；B 与公式一致，正确；C 权重会更新，错误；D 不是随机重新分配，错误。",
+          "optionChecks": [
+            "A: 错误，分错样本权重应增大而非减小",
+            "B: 正确，分错样本权重增大、分对样本权重减小",
+            "C: 错误，样本权重会随指数损失更新",
+            "D: 错误，权重按错误情况确定性更新，不是按编号随机分配"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "a4de254efc6c4a1b0ca7fa865875fb59a9ea83f9abb794200f6f06c58e811f3c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n05-q1",
+          "derivation": "随机森林通过对多棵高方差、低偏差的深树做 bagging 并随机选特征，主要降低方差；梯度提升通过逐步拟合残差/负梯度，串行地降低偏差（同时需控制过拟合）。因此 B 正确。A 错：随机森林主要降方差而非降偏差。C 错：三者超参数体系不同（树深/叶数、森林的树数与采样比例、Boosting 的学习率/轮数/子采样等），不能共用一套。D 错：梯度提升各棵树依赖前一轮残差，必须串行训练，不能像随机森林那样并行。",
+          "optionChecks": [
+            "A: 错误，随机森林主要降低方差，不是降低偏差",
+            "B: 正确，梯度提升主要降低偏差，随机森林主要降低方差",
+            "C: 错误，三者调参重点不同，不能共用一套超参数",
+            "D: 错误，梯度提升树串行训练，不能像随机森林并行"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "8a6c8cc6a72630427c279917948d55a5bd4170ff0719179885f8928fb5b91a5a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "derivation": "公平比较模型时，除交叉验证划分相同外，还应保证评价标准/评估指标一致，并报告训练成本与稳定性。因此空格应填“评价指标”（或“评估指标/评价标准”）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "评价指标",
+            "评估指标",
+            "评价标准"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c04-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "acead7dd8b5788b2ff6f08da300f0a2c730dcadd93c2b6eaa3bbb636962ad616",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n05-q3",
+          "derivation": "（1）偏差-方差角度：单棵深树容量大、训练偏差低，但对训练样本扰动敏感，方差高，易过拟合；随机森林通过自助采样和随机特征子集训练多棵树并平均/投票，主要降低方差，偏差通常与单棵深树相近或略高；梯度提升以加法模型逐轮拟合残差/负梯度，主要降低偏差，若轮数过多或学习率过大也会增大方差，需早停与正则化。（2）公平比较实验：固定同一数据划分（训练/验证/测试，必要时交叉验证），统一预处理与缺失值处理，统一评价指标（回归用RMSE/MAE/R2，分类用Accuracy/F1/AUC等），在相同验证集上分别调参（随机森林调树数、最大深度、叶节点最小样本、特征采样比例；梯度提升调学习率、树数、最大深度、子采样比例、正则项；单棵深树调最大深度、叶节点最小样本、剪枝参数），使用相同调参预算与搜索空间规模，记录训练时间、预测时间、内存/模型大小与推理成本，最终在独立测试集上报告均值与标准差并做统计显著性检验。",
+          "optionChecks": [],
+          "finalAnswer": "（1）单棵深树：低偏差、高方差；随机森林：主要降方差，偏差与深树相近或略高；梯度提升：主要降偏差，需控制轮数与学习率以防方差增大。（2）固定数据划分与预处理，统一指标，在相同验证集和相同调参预算下分别调参，记录训练/预测时间与模型大小，在独立测试集上报告均值、标准差并做显著性检验。",
+          "parts": {
+            "p1": {
+              "steps": "分别从模型容量、集成方式和平均/加法效应分析偏差与方差：深树容量大偏差低但方差高；随机森林通过bagging与特征随机化平均多棵树，主要降低方差；梯度提升通过逐轮拟合负梯度降低偏差，轮数过多会增大方差。",
+              "answer": "单棵深树低偏差高方差；随机森林主要降低方差；梯度提升主要降低偏差，需正则化与早停控制方差。"
+            },
+            "p2": {
+              "steps": "1）固定同一训练/验证/测试划分或统一交叉验证；2）统一预处理与评价指标；3）在相同验证集和相同调参预算下分别调参；4）记录训练时间、预测时间、内存/模型大小；5）在独立测试集上报告指标均值与标准差，并做统计显著性检验。",
+              "answer": "固定划分与预处理，统一指标，相同验证集和调参预算分别调参，记录训练/预测时间与模型大小，在独立测试集上报告均值、标准差并做显著性检验。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
