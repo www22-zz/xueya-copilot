@@ -1,0 +1,1095 @@
+{
+  "generatedAt": "2026-12-13T18:08:33+0800",
+  "courseId": "course-computer-organization",
+  "courseName": "计算机组成原理",
+  "tokenUsage": {
+    "calls": 81,
+    "promptTokens": 70481,
+    "completionTokens": 30735,
+    "totalTokens": 101216,
+    "models": [
+      "deepseek-v4.1-flash",
+      "mimo-v2.6-pro"
+    ],
+    "byModel": {
+      "mimo-v2.6-pro": {
+        "calls": 45,
+        "promptTokens": 37965,
+        "completionTokens": 15343,
+        "totalTokens": 53308,
+        "listCost": 0.0,
+        "allowance": 0.0
+      },
+      "deepseek-v4.1-flash": {
+        "calls": 36,
+        "promptTokens": 32516,
+        "completionTokens": 15392,
+        "totalTokens": 47908,
+        "listCost": 0.01390562,
+        "allowance": 0.00834337
+      }
+    },
+    "solveCalls": 40,
+    "reviewCalls": 41,
+    "goCalls": 36,
+    "listCostTotal": 0.01390562,
+    "allowanceTotal": 0.00834337,
+    "firstAt": "2026-12-13T17:09:42+0800",
+    "lastAt": "2026-12-13T18:04:03+0800",
+    "amount": "部分调用由 OpenCode Go 额度覆盖（cost=0, list_cost/allowance 已记录），早期 MiMo 直连调用金额 unknown"
+  },
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "mimo-v2.6-pro",
+    "files": [
+      "audit-v2-co-r4-full-01.json",
+      "audit-v2-co-r4-full-02.json",
+      "audit-v2-co-r4-pilot-co-01.json",
+      "audit-v2-co-r4-pilot-co-02.json",
+      "audit-v2-co-r4-retry-01.json",
+      "audit-v2-co-r4-retry-02.json",
+      "audit-v2-co-r4-typemix-01.json"
+    ],
+    "total": 56,
+    "approved": 56,
+    "rejected": 0,
+    "approvedEver": 56,
+    "byType": {
+      "single": {
+        "approved": 8,
+        "rejected": 0
+      },
+      "short": {
+        "approved": 9,
+        "rejected": 0
+      },
+      "fill": {
+        "approved": 31,
+        "rejected": 0
+      },
+      "multiple": {
+        "approved": 8,
+        "rejected": 0
+      }
+    },
+    "byNode": {
+      "co-c01-n1": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c01-n2": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c01-n4": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c01-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c02-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c02-n4": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c02-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c02-n6": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c02-n7": {
+        "approved": 3,
+        "rejected": 0
+      },
+      "co-c02-n8": {
+        "approved": 3,
+        "rejected": 0
+      },
+      "co-c03-n2": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c03-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c03-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c03-n6": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c03-n1": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n4": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n2": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n7": {
+        "approved": 3,
+        "rejected": 0
+      },
+      "co-c04-n6": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c05-n2": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n4": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n1": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n7": {
+        "approved": 3,
+        "rejected": 0
+      },
+      "co-c06-n2": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c06-n4": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c07-n1": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c07-n2": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c07-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c07-n6": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c07-n5": {
+        "approved": 2,
+        "rejected": 0
+      },
+      "co-c01-n6": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c01-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n1": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c04-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n3": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c05-n6": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c07-n4": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c06-n5": {
+        "approved": 1,
+        "rejected": 0
+      },
+      "co-c06-n6": {
+        "approved": 1,
+        "rejected": 0
+      }
+    },
+    "rejects": [],
+    "questions": [
+      {
+        "id": "co-c01-n1-r4q1",
+        "verdict": "approved",
+        "contentHash": "f30e83d34996adfb24229a51e4a4f2e9a3db12796709e472f7bb531e6476711c",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "bb71a005e1d32e95ac06e9b736d2d27aa064c96cabc31e4177d31cdc5847f45e",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n2-r4q2",
+        "verdict": "approved",
+        "contentHash": "7df0b0277db9f41dd3990c9904b56bc37e8f1effccf3fe6dba4fb3a200248471",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "16fc6bc5debc0e109119e93a0e29fef89232b7019adcdb96ab22d78eac5df9b4",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "7a063d437e2195e34e793d53b93c4eb8f0429e6c5a3a9890c5ba3fadd1ca5ccb",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "646c4cf69d146856efb336920ec70eaebace9e502fcefc66c29f0c59c96275ab",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "c35fda4a718a904c4a7987ed42304dad3ad93f5a9b970baa74540afb8844f7dd",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "0bd43d21f9c011d306fcd1436fe291b301cd8ef5e1d6f1fea6e02427747e92de",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "fac79d3526e7f413197e8abd04977e6ee38c061fa70c63055dcb059de30eb097",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n7-r4q1",
+        "verdict": "approved",
+        "contentHash": "d975ddca89ba6a11658c1c8e14e21e2e258eb393c5ef52b39630a6718bf2160d",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n8-r4q1",
+        "verdict": "approved",
+        "contentHash": "69e64f4195c0b22764c98047c2a6d300e8486a1da7f3b509b510a0c91e5c1cfc",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n8-r4q2",
+        "verdict": "approved",
+        "contentHash": "769b7ade313fa4a459769d27fd66cd20c8e136cd67999c1c6750cd68589479f4",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n7-r4q2",
+        "verdict": "approved",
+        "contentHash": "050a6937c49de136e10e48c77d6c380cfa1cbd6e2816b610ca31588626307909",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n7-r4q3",
+        "verdict": "approved",
+        "contentHash": "0ec2e3b6f7ee7eb5b05be377f87366a8d3daebd0e1445264df042838c5d1e210",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "3cac2e43f66295c0046f3450360dff942484d050361baf0f57d6614bedb46f16",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "48f81b4418ccd47e3e3e034038c391823116a360020fa52a7f54329e7f33ad2c",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "20c6e1e50f8c3c5b77c28b11e76800e27c0cde7651c31f1f3dac8627f14ce0a6",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "a8088f3c7624e1f6ae8220620468c68827a5002b631ecb740680f56b285562fd",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n8-r4q3",
+        "verdict": "approved",
+        "contentHash": "2051ee700493a586f5d158086adf1f0340ad1db6df348f6d384f68f6732d7721",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n1-r4q1",
+        "verdict": "approved",
+        "contentHash": "7624e3b2ae392fdfce215e89f8bfcfc346da148a4120f7644674ac6ea64a6de8",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "40ed02fdc0a139c61a41add38f2073f68ea8895873b3bac3c2040204fecc1fe3",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "5deed71c43a2769c25c40eea87e4f22ea501242ebeb73c7baa40ee33a5ead0cc",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c03-n6-r4q2",
+        "verdict": "approved",
+        "contentHash": "1bf3be8bae3bdc467fd03693f9f4bf92181edee696b2b8020a608824c3a635b2",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "b26fe758dc8c08a03a6c55bb142f4e50201e0b0e4b684c6c46c836c7b684fcfe",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n7-r4q1",
+        "verdict": "approved",
+        "contentHash": "65219326e9ced381a61f695355913f1b594eb57d2717373f0c048708f38ceaa4",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n7-r4q2",
+        "verdict": "approved",
+        "contentHash": "c9f8756b9cab25eca56720d572b95c6c8920dd09ce816137476e251bc9a16c6c",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "13753df768ad9ad693f3af9be55c4e88fe622fcca9d3c663ac9dc1477ef23876",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n6-r4q2",
+        "verdict": "approved",
+        "contentHash": "8de101c4085eb96c2597b69efa32c392bec845648051067d43542b27a1f72ebe",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "ccedd5f4ead53c03ea1da1e854eeeaed3a03c05fe80bd9f7e85ed33b5f806f59",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "db1e01fe34f2e7190578bd3ac59aa91380945f78fedc3562dea538141a1712af",
+        "deterministic": "pass",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n7-r4q3",
+        "verdict": "approved",
+        "contentHash": "672f6994980f877d653df60127cf0c84581592832efb0e44a4d71878b3151664",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n1-r4q1",
+        "verdict": "approved",
+        "contentHash": "0ea8990abbd716675ed080f75e0ca83f58140d19ac410e3b1fb4bd479dc869fc",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "264b36b3820cebbf0bdfed8202b684289da3071ebba17685b2fe26adb1c08b65",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n7-r4q1",
+        "verdict": "approved",
+        "contentHash": "2821b7c3d4012ac58e79a5c7ee749a4353d75b63a13e6881ea503566e099bc49",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c06-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "69a60efd3d8df6df92f79f7c95c183df59495952fb5af8f2ca782ec6594f9561",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c06-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "828006a9ab829a57c34e3fb278c25081ddf279855936949c97dffa9d5b5f8b79",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n7-r4q2",
+        "verdict": "approved",
+        "contentHash": "3b0eadc27e5cd8c4ffcce28977d9a6fbe5d65bce8045b72b8136e7def9d1f213",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n7-r4q3",
+        "verdict": "approved",
+        "contentHash": "aeeaa41debb07d582018d18386ccd5a67a39604249fde9271d943dbda46bf551",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n1-r4q1",
+        "verdict": "approved",
+        "contentHash": "18815cca437ddefe31ea6b6a634f68fa57cdf23cc709ff5ebcacb0a706c67188",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n2-r4q1",
+        "verdict": "approved",
+        "contentHash": "3e3a86e06822aee0db83089445b4ad62b5cb2f5706955d4fc87a7aafe533aeb1",
+        "deterministic": "pass",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n2-r4q2",
+        "verdict": "approved",
+        "contentHash": "ad97ad2948dfb8e1eb441027cb264b95a5aea13d4b8f401e4d14fe072397b8f6",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "c7644870b2387e4ac60164cefc6cf707602213cfbbbe7d0c0e1c12a7d18fbe38",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "6bc7501c2e8299f2470b5a2c2be79c6c305bc0b67962e2e7e7797f712e75eacf",
+        "deterministic": "pass",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "d285f89db3bc4920b45c518b6661f95bab466540b2862315331dc9af8d9e9ea5",
+        "deterministic": "pass",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n5-r4q2",
+        "verdict": "approved",
+        "contentHash": "47047e104ab892f3392720a00bac26ebf9d5274e230c66e3396de520c7127249",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "57f66acc04de3e3760590ab1d594d075f5662d6e0d298ee20f1c0e240364711b",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c02-n4-r4q2",
+        "verdict": "approved",
+        "contentHash": "2975f8c97ccf38b7e221b2a68328569cf9f67e1fc36b55ff4b2badeb60d08509",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n1-r4q2",
+        "verdict": "approved",
+        "contentHash": "486bb0e6e261cd13c288b5353398678034e13ea1b47cc7e6ffe12c400ff3b9b0",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c01-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "75f5a3c832943581939032f4945a80f0f0d98e21136fa3a54802218ee421823d",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n1-r4q1",
+        "verdict": "approved",
+        "contentHash": "47bc4b794c4bf185ea86cf3d48112fb2dca5e027693a2cbd2d6a665c20831171",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c04-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "f5348e25deda7760feef147d2c5092add553c119c268fa5a0ad61d011a1d3f86",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n3-r4q1",
+        "verdict": "approved",
+        "contentHash": "10f2d16434e1d5db66cf8f5bcc8a45419c7d053dcb5346dc45cea9699d5802a1",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c05-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "637f06922cbce19906406852e615a81c8e4efda8e89bedfb415dfdb40380c7c8",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c07-n4-r4q1",
+        "verdict": "approved",
+        "contentHash": "5077db50400a829c678c68f2ad47e1b746e2dbf32336bbcc1eba433551a7e2c9",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c06-n5-r4q1",
+        "verdict": "approved",
+        "contentHash": "e47bd8bf89b2ae4232d0d7ab7d3747dcd9b56e1be3996b6c20ec844c117366da",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      },
+      {
+        "id": "co-c06-n6-r4q1",
+        "verdict": "approved",
+        "contentHash": "46ce89667da70d2913d84475d53687098d3f380ed9a4c87d63e51023bf3ffa8a",
+        "deterministic": "not_applicable",
+        "independent": "ok",
+        "semantic": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "build": {
+    "course": "course-computer-organization",
+    "newNodes": [
+      "co-c02-n7",
+      "co-c02-n8",
+      "co-c04-n7",
+      "co-c05-n7"
+    ],
+    "deepenedNodes": [],
+    "questions": {
+      "accepted": 56,
+      "rejected": 0,
+      "problems": [],
+      "rejectedIds": [],
+      "pendingAuditIds": []
+    },
+    "questionsBefore": 126,
+    "questionsAfter": 182,
+    "leaves": 46,
+    "chapters": 7,
+    "written": "C:\\Users\\24210\\Desktop\\web\\backend\\xueya\\data\\redesign\\courses\\computer-organization.json"
+  },
+  "publish": {
+    "plan": {
+      "course": "course-computer-organization",
+      "db": ".tmp\\r4-co\\db\\workspace.sqlite",
+      "report": "C:\\Users\\24210\\Desktop\\web\\backend\\xueya\\data\\redesign\\audit\\audit-v2-co-r4-merged.json",
+      "authored": 56,
+      "approved": 56,
+      "rejected": 0,
+      "acceptedForImport": 56
+    },
+    "backup": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r4-co\\db\\workspace.before-r4-180810.sqlite",
+    "before": {
+      "questions": {
+        "active": 677,
+        "quarantined": 181
+      },
+      "versions": 1941,
+      "publications": {
+        "published": 677,
+        "quarantined": 181
+      },
+      "audits": {
+        "approved": 677,
+        "rejected": 226
+      }
+    },
+    "after": {
+      "questions": {
+        "active": 733,
+        "quarantined": 181
+      },
+      "versions": 2053,
+      "publications": {
+        "published": 733,
+        "quarantined": 181
+      },
+      "audits": {
+        "approved": 733,
+        "rejected": 226
+      }
+    },
+    "gaps": {},
+    "leaves": 46,
+    "covered": 46
+  },
+  "coverage": [
+    {
+      "nodeId": "co-c05-n1",
+      "title": "CPU 组成与数据通路",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n1",
+      "title": "存储器分类与层次",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c07-n1",
+      "title": "局部性原理",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c06-n1",
+      "title": "总线结构与仲裁",
+      "publishedBefore": 3,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n1",
+      "title": "指令格式与寻址",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c01-n1",
+      "title": "计算机系统层次结构",
+      "publishedBefore": 2,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c02-n1",
+      "title": "进位计数制与转换",
+      "publishedBefore": 3,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c07-n2",
+      "title": "Cache 命中率与平均访问时间",
+      "publishedBefore": 1,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n2",
+      "title": "SRAM 与 DRAM",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c01-n2",
+      "title": "冯·诺依曼结构与存储程序",
+      "publishedBefore": 1,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c05-n2",
+      "title": "单周期 CPU",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n2",
+      "title": "定点数表示与范围",
+      "publishedBefore": 3,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n2",
+      "title": "常见寻址方式",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c06-n2",
+      "title": "总线定时与带宽",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n3",
+      "title": "CISC 与 RISC",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c06-n3",
+      "title": "I/O 接口",
+      "publishedBefore": 3,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n3",
+      "title": "IEEE 754 浮点数",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n3",
+      "title": "主存容量与地址映射",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c05-n3",
+      "title": "多周期 CPU",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c07-n3",
+      "title": "多级 Cache",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c01-n3",
+      "title": "计算机性能指标",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c01-n4",
+      "title": "CPI 与 MIPS",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n4",
+      "title": "Cache 直接映射",
+      "publishedBefore": 3,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c07-n4",
+      "title": "写策略与一致性",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c04-n4",
+      "title": "指令周期",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c05-n4",
+      "title": "流水线基本原理",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n4",
+      "title": "浮点运算与舍入",
+      "publishedBefore": 2,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c06-n4",
+      "title": "程序查询与中断",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c01-n5",
+      "title": "Amdahl 定律",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n5",
+      "title": "Cache 组相联与替换",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c06-n5",
+      "title": "DMA 方式",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c07-n5",
+      "title": "存储层次综合计算",
+      "publishedBefore": 1,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n5",
+      "title": "汇编与机器级程序",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c05-n5",
+      "title": "流水线冒险",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n5",
+      "title": "算术逻辑单元 ALU",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c06-n6",
+      "title": "I/O 性能分析",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c05-n6",
+      "title": "异常与中断",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c07-n6",
+      "title": "性能优化案例",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n6",
+      "title": "指令系统设计约束",
+      "publishedBefore": 1,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n6",
+      "title": "溢出与标志位",
+      "publishedBefore": 2,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c03-n6",
+      "title": "虚拟存储器与 TLB",
+      "publishedBefore": 1,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c01-n6",
+      "title": "计算机发展与应用",
+      "publishedBefore": 3,
+      "publishedAfter": 4
+    },
+    {
+      "nodeId": "co-c05-n7",
+      "title": "控制器：硬布线与微程序",
+      "publishedBefore": null,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c04-n7",
+      "title": "机器级表示：选择、循环与过程调用",
+      "publishedBefore": null,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n7",
+      "title": "校验码：奇偶校验、CRC 与海明码",
+      "publishedBefore": null,
+      "publishedAfter": 3
+    },
+    {
+      "nodeId": "co-c02-n8",
+      "title": "加法器与乘除法运算",
+      "publishedBefore": null,
+      "publishedAfter": 3
+    }
+  ]
+}

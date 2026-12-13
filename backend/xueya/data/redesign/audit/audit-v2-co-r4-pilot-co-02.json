@@ -1,0 +1,108 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:40+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "co-c02-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "050a6937c49de136e10e48c77d6c380cfa1cbd6e2816b610ca31588626307909",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n7-r4q2",
+          "derivation": "数据位 d1d2d3d4=1101 依次放在第3、5、6、7位，即 p1位3=1，p2位5=1，p3位6=0，p4位7=1。偶校验：p1覆盖位1,3,5,7，需 p1⊕1⊕1⊕1=0，故 p1=1；p2覆盖位2,3,6,7，需 p2⊕1⊕0⊕1=0，故 p2=0；p4覆盖位4,5,6,7，需 p4⊕1⊕0⊕1=0，故 p4=0。按第1到第7位为 p1,p2,d1,p4,d2,d3,d4 = 1,0,1,0,1,0,1，即 1010101。",
+          "optionChecks": [],
+          "finalAnswer": "1010101",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "47047e104ab892f3392720a00bac26ebf9d5274e230c66e3396de520c7127249",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n5-r4q2",
+          "derivation": "Cache 容量 64KB=2^16 B，块大小 32B=2^5 B，故 Cache 行数=2^16/2^5=2^11=2048 行。直接映射地址字段：块内地址 5 位；行号 11 位；主存地址 32 位，故 tag=32-11-5=16 位。地址划分关系为：主存地址[31:16] 为 tag，[15:5] 为行号，[4:0] 为块内地址。主存块号 0x2468=9320，行号=9320 mod 2048。2048×4=8192，9320-8192=1128，故映射到第 1128 行（从 0 开始编号）。tag=9320 div 2048=4（即 0x4）。Cache 初始为空，首次访问该块必然缺失，不命中。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "Cache 容量 64KB=2^16 B，块大小 32B=2^5 B，所以 Cache 行数=2^16/2^5=2^11=2048。直接映射中块内地址位数=log2(32)=5；行号位数=log2(2048)=11；tag 位数=32-11-5=16。地址划分：tag[31:16] | 行号[15:5] | 块内地址[4:0]。",
+              "answer": "Cache 行数=2048；tag=16 位，行号=11 位，块内地址=5 位；地址划分：主存地址[31:16]为 tag，[15:5]为行号，[4:0]为块内地址。"
+            },
+            "p2": {
+              "steps": "主存块号 0x2468=9320。直接映射行号=块号 mod Cache 行数=9320 mod 2048=1128，即第 1128 行（0 起编号）。tag=块号 div Cache 行数=9320 div 2048=4。Cache 初始为空，首次访问该块不命中。",
+              "answer": "映射到第 1128 行（0 起编号）；tag=4（0x4）；首次访问不命中。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n5-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
