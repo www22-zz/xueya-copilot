@@ -1,0 +1,1531 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T15:39:04+0800",
+  "total": 7,
+  "approved": 7,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4-408-c41",
+      "questionVersion": 1,
+      "contentHash": "f4b6ade7dfac21ef273429d80749258d7ab16ef6da2778141c442fd1e97e50c0",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                12,
+                7,
+                3,
+                1,
+                9,
+                8,
+                15,
+                25,
+                31,
+                40
+              ],
+              "sum": 151,
+              "count": 10,
+              "complete": false
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                12,
+                7,
+                3,
+                1,
+                9,
+                8,
+                15,
+                25,
+                31,
+                40
+              ],
+              "sum": 151,
+              "count": 10,
+              "complete": false
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  12,
+                  7,
+                  3,
+                  1,
+                  9,
+                  8,
+                  15,
+                  25,
+                  31,
+                  40
+                ],
+                "sum": 151,
+                "count": 10,
+                "complete": false
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  12,
+                  7,
+                  3,
+                  1,
+                  9,
+                  8,
+                  15,
+                  25,
+                  31,
+                  40
+                ],
+                "sum": 151,
+                "count": 10,
+                "complete": false
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c41",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c42",
+      "questionVersion": 1,
+      "contentHash": "3ec6fd905145416e98a78cd4453d46f079918b12c760cd907f3581da463997ed",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c42",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c43",
+      "questionVersion": 1,
+      "contentHash": "c9985104328469dd615f348f92a6cd02beae1937717970c60e92f5305dc471b7",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 512,
+              "blockOffsetBits": 6,
+              "lineBits": 9,
+              "tagBits": 17,
+              "tagArrayBits": 9728,
+              "tagArrayBytes": 1216
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "bus_block_time",
+            "ok": true,
+            "computed": {
+              "cycles": 42500,
+              "ns": 425000.0,
+              "ms": 0.425,
+              "fillCycles": 34000
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "amat_ns",
+            "ok": true,
+            "computed": {
+              "fillNs": 170.0,
+              "averageMissPenaltyNs": 292.5,
+              "amatNs": 15.850000000000001
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 512,
+                "blockOffsetBits": 6,
+                "lineBits": 9,
+                "tagBits": 17,
+                "tagArrayBits": 9728,
+                "tagArrayBytes": 1216
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "bus_block_time",
+              "ok": true,
+              "computed": {
+                "cycles": 42500,
+                "ns": 425000.0,
+                "ms": 0.425,
+                "fillCycles": 34000
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "amat_ns",
+              "ok": true,
+              "computed": {
+                "fillNs": 170.0,
+                "averageMissPenaltyNs": 292.5,
+                "amatNs": 15.850000000000001
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c43",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c44",
+      "questionVersion": 1,
+      "contentHash": "817b79427aefe0bdee6746577a8e7f1d12aa619b3b4d05df7dad2acf3358cb72",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 13051904,
+              "hex": "0x00C72800"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 2359820388,
+              "hex": "0x8CA80064"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 270663684,
+              "hex": "0x10220004"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 11
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "performance",
+            "ok": true,
+            "computed": {
+              "beforeCycles": 1600000000.0,
+              "beforeSeconds": 0.8,
+              "afterSeconds": 0.75,
+              "speedup": 1.0666666666666667
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 13051904,
+                "hex": "0x00C72800"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 2359820388,
+                "hex": "0x8CA80064"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 270663684,
+                "hex": "0x10220004"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 11
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "performance",
+              "ok": true,
+              "computed": {
+                "beforeCycles": 1600000000.0,
+                "beforeSeconds": 0.8,
+                "afterSeconds": 0.75,
+                "speedup": 1.0666666666666667
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c44",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c45",
+      "questionVersion": 1,
+      "contentHash": "158e0d6ca757ad2b8cad0efc9d44aeaf1757944faf46ee7c4298623b2e915aff",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                1,
+                2,
+                1,
+                3,
+                2,
+                4,
+                1,
+                3,
+                5,
+                2
+              ],
+              "offsets": [
+                2620,
+                2880,
+                2620,
+                3160,
+                2880,
+                3424,
+                2620,
+                3160,
+                3696,
+                2880
+              ],
+              "offsetHex": [
+                "0xA3C",
+                "0xB40",
+                "0xA3C",
+                "0xC58",
+                "0xB40",
+                "0xD60",
+                "0xA3C",
+                "0xC58",
+                "0xE70",
+                "0xB40"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 7,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  1,
+                  5
+                ]
+              ],
+              "finalState": [
+                2,
+                1,
+                5
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 5,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                2,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  1,
+                  2,
+                  1,
+                  3,
+                  2,
+                  4,
+                  1,
+                  3,
+                  5,
+                  2
+                ],
+                "offsets": [
+                  2620,
+                  2880,
+                  2620,
+                  3160,
+                  2880,
+                  3424,
+                  2620,
+                  3160,
+                  3696,
+                  2880
+                ],
+                "offsetHex": [
+                  "0xA3C",
+                  "0xB40",
+                  "0xA3C",
+                  "0xC58",
+                  "0xB40",
+                  "0xD60",
+                  "0xA3C",
+                  "0xC58",
+                  "0xE70",
+                  "0xB40"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 7,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    1,
+                    5
+                  ]
+                ],
+                "finalState": [
+                  2,
+                  1,
+                  5
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 5,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c45",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c46",
+      "questionVersion": 1,
+      "contentHash": "30892c273558a10d505ccd085fd2d333ac885367491a9c41b1ec0faa9af89406",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "safe": false,
+              "sequence": [],
+              "work": [
+                2,
+                1,
+                2,
+                0
+              ],
+              "finish": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "exceeds-available"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                2,
+                0,
+                1,
+                0
+              ],
+              "trialSafe": false,
+              "trialSequence": []
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    3,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                "safe": false,
+                "sequence": [],
+                "work": [
+                  2,
+                  1,
+                  2,
+                  0
+                ],
+                "finish": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "exceeds-available"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "unsafe",
+                "trialAvailable": [
+                  2,
+                  0,
+                  1,
+                  0
+                ],
+                "trialSafe": false,
+                "trialSequence": []
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c46",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c47",
+      "questionVersion": 1,
+      "contentHash": "cb04eb5122d6458685a1ae2a2225ac59472b5aa831767fb6370fa6a04c23fc37",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.10.0",
+              "broadcast": "192.168.10.63",
+              "first": "192.168.10.1",
+              "last": "192.168.10.62",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.10.64",
+              "broadcast": "192.168.10.127",
+              "first": "192.168.10.65",
+              "last": "192.168.10.126",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "rtt_ms",
+            "ok": true,
+            "computed": {
+              "dataSendMs": 0.12,
+              "ackSendMs": 0.0032,
+              "dataArrivalMs": 5.12,
+              "ackArrivalMs": 5.0032,
+              "rttMs": 10.1232
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tcp_slow_start",
+            "ok": true,
+            "computed": {
+              "cwndBySegment": {
+                "1": 1,
+                "2": 2,
+                "3": 2,
+                "4": 3,
+                "5": 3
+              },
+              "inflightBySegment": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 1,
+                "5": 2
+              },
+              "inflightAfterSegment": {
+                "1": 1,
+                "2": 1,
+                "3": 2,
+                "4": 2,
+                "5": 3
+              },
+              "cwndAtFinalSegment": 3,
+              "inflightAfterFinalSegment": 3
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.10.0",
+                "broadcast": "192.168.10.63",
+                "first": "192.168.10.1",
+                "last": "192.168.10.62",
+                "hosts": 62,
+                "mask": "255.255.255.192",
+                "prefix": 26
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p1",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.10.64",
+                "broadcast": "192.168.10.127",
+                "first": "192.168.10.65",
+                "last": "192.168.10.126",
+                "hosts": 62,
+                "mask": "255.255.255.192",
+                "prefix": 26
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "rtt_ms",
+              "ok": true,
+              "computed": {
+                "dataSendMs": 0.12,
+                "ackSendMs": 0.0032,
+                "dataArrivalMs": 5.12,
+                "ackArrivalMs": 5.0032,
+                "rttMs": 10.1232
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "tcp_slow_start",
+              "ok": true,
+              "computed": {
+                "cwndBySegment": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 2,
+                  "4": 3,
+                  "5": 3
+                },
+                "inflightBySegment": {
+                  "1": 0,
+                  "2": 0,
+                  "3": 1,
+                  "4": 1,
+                  "5": 2
+                },
+                "inflightAfterSegment": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 2,
+                  "4": 2,
+                  "5": 3
+                },
+                "cwndAtFinalSegment": 3,
+                "inflightAfterFinalSegment": 3
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c47",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

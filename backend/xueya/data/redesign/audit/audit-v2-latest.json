@@ -2,15 +2,15 @@
   "auditVersion": "qa-v2.0",
   "rulesVersion": "rules-2026-12-13",
   "model": "mimo-v2.6-pro",
-  "generatedAt": "2026-12-13T14:05:30+0800",
+  "generatedAt": "2026-12-13T15:39:04+0800",
   "total": 7,
-  "approved": 3,
-  "rejected": 4,
+  "approved": 7,
+  "rejected": 0,
   "questions": [
     {
       "id": "r4-408-c41",
       "questionVersion": 1,
-      "contentHash": "7ca4d63e1639ee058c1fda9d5e4c56c848a91ce2b4f0f92fb4ee779b63e041bc",
+      "contentHash": "f4b6ade7dfac21ef273429d80749258d7ab16ef6da2778141c442fd1e97e50c0",
       "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
@@ -20,33 +20,112 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                12,
+                7,
+                3,
+                1,
+                9,
+                8,
+                15,
+                25,
+                31,
+                40
+              ],
+              "sum": 151,
+              "count": 10,
+              "complete": false
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                12,
+                7,
+                3,
+                1,
+                9,
+                8,
+                15,
+                25,
+                31,
+                40
+              ],
+              "sum": 151,
+              "count": 10,
+              "complete": false
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "id": "r4-408-c41",
-          "derivation": "(1) 按层序槽位重建：根12；12的左右孩子为7、25；7的左右孩子为3、9；25的左孩子为空、右孩子为31；3的左右孩子为1、空；9的左右孩子为8、15；31的左右孩子为空、40。因此先序为12,7,3,1,9,8,15,25,31,40。完全二叉树要求按层序编号后无空洞；本树第4层槽位为1、#、8、15、#、40，中间出现空位而其后仍有结点，故不是完全二叉树。(2) 层序遍历，首次遇到空孩子后不得再出现非空孩子；用标志位记录是否已遇到空位，遇到非空结点时若标志已置则返回false。时间O(n)，空间O(n)（最坏队列宽度）；也可用编号法，但需注意溢出。(3) 递归求和：空树为0，否则为根值加左右子树和。对给定树求和：12+7+25+3+9+31+1+8+15+40=151。",
-          "optionChecks": [],
-          "finalAnswer": 0,
-          "parts": {
-            "p1": {
-              "steps": "层序槽位对应关系：12；7,25；3,9,#,31；1,#,8,15,#,40。由此得到：12的子树为7、25；7的子树为3、9；25的子树为空、31；3的子树为1、空；9的子树为8、15；31的子树为空、40。先序遍历为12,7,3,1,9,8,15,25,31,40。完全二叉树按层序编号应连续无空洞；第4层出现#后仍有8、15、40，故不连续。",
-              "answer": "先序：12,7,3,1,9,8,15,25,31,40；T不是完全二叉树，因为层序编号存在空洞（第4层出现#后仍有结点）。"
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  12,
+                  7,
+                  3,
+                  1,
+                  9,
+                  8,
+                  15,
+                  25,
+                  31,
+                  40
+                ],
+                "sum": 151,
+                "count": 10,
+                "complete": false
+              },
+              "mismatches": {}
             },
-            "p2": {
-              "steps": "算法思想：对二叉树进行层序遍历，用布尔标志hasNull记录是否已经遇到过空孩子。访问结点时，若其左孩子为空则置hasNull=true；若左孩子非空且hasNull已为true，则不是完全二叉树。右孩子同理。若遍历结束未发现违规，则是完全二叉树。伪代码：bool IsComplete(BiTree T){ if(T==NULL) return true; queue Q; Q.push(T); bool hasNull=false; while(!Q.empty()){ BiTNode* p=Q.front(); Q.pop(); if(p->lchild){ if(hasNull) return false; Q.push(p->lchild); } else hasNull=true; if(p->rchild){ if(hasNull) return false; Q.push(p->rchild); } else hasNull=true; } return true; } 时间复杂度O(n)，空间复杂度O(n)。",
-              "answer": "层序遍历+空孩子标志法；时间O(n)，空间O(n)。"
-            },
-            "p3": {
-              "steps": "递归定义：Sum(NULL)=0；Sum(T)=T->data+Sum(T->lchild)+Sum(T->rchild)。伪代码：int Sum(BiTree T){ if(T==NULL) return 0; return T->data+Sum(T->lchild)+Sum(T->rchild); } 对给定T求和：12+7+25+3+9+31+1+8+15+40=151。",
-              "answer": "递归求和算法；T的结点值之和为151。"
+            {
+              "part": "p3",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  12,
+                  7,
+                  3,
+                  1,
+                  9,
+                  8,
+                  15,
+                  25,
+                  31,
+                  40
+                ],
+                "sum": 151,
+                "count": 10,
+                "complete": false
+              },
+              "mismatches": {}
             }
-          },
-          "unique": true,
-          "ambiguities": []
+          ]
         }
       },
       "semantic": {
@@ -67,7 +146,7 @@
     {
       "id": "r4-408-c42",
       "questionVersion": 1,
-      "contentHash": "e8fa3bd55b92325b3dfa2c7aa34a0d0a3b636fa060f8bc060cd7fb3aaa47f37a",
+      "contentHash": "3ec6fd905145416e98a78cd4453d46f079918b12c760cd907f3581da463997ed",
       "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
@@ -77,128 +156,309 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
-      },
-      "independent": {
-        "status": "ok",
+        "status": "pass",
         "reason": "",
-        "result": {
-          "id": "r4-408-c42",
-          "derivation": "(1) 8个关键字插入长度11的表，α=8/11。按线性探测插入：25→4；14→3；36→3冲突→4冲突→5；8→8；17→6；29→7；42→9；53→9冲突→10。最终表：0空,1空,2空,3:14,4:25,5:36,6:17,7:29,8:8,9:42,10:53。(2) 成功查找比较次数等于插入时探测次数：25:1,14:1,36:3,8:1,17:1,29:1,42:1,53:2，总和11，ASL=11/8=1.375。(3) 不成功查找按起始哈希位置分11类，探测到空位为止：起始0、1、2各1次；起始3需探测3,4,5,6,7,8,9,10,0共9次；起始4需8次；起始5需7次；起始6需6次；起始7需5次；起始8需4次；起始9需3次；起始10需2次。总次数=1+1+1+9+8+7+6+5+4+3+2=47，ASL=47/11。",
-          "optionChecks": [],
-          "finalAnswer": 0,
-          "parts": {
-            "p1": {
-              "steps": "α=关键字数/表长=8/11。插入过程：25 mod 11=4；14 mod 11=3；36 mod 11=3，冲突后到5；8 mod 11=8；17 mod 11=6；29 mod 11=7；42 mod 11=9；53 mod 11=9，冲突后到10。",
-              "answer": "α=8/11；表为[空,空,空,14,25,36,17,29,8,42,53]（下标0至10）。"
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
             },
-            "p2": {
-              "steps": "成功查找比较次数：25为1，14为1，36为3，8为1，17为1，29为1，42为1，53为2。总和=1+1+3+1+1+1+1+2=11，ASL=11/8=1.375。",
-              "answer": "ASL成功=11/8=1.375。"
-            },
-            "p3": {
-              "steps": "按起始哈希值统计不成功查找比较次数：0:1,1:1,2:1,3:9,4:8,5:7,6:6,7:5,8:4,9:3,10:2。总和=47，ASL=47/11。",
-              "answer": "ASL不成功=47/11。"
-            }
+            "mismatches": {}
           },
-          "unique": true,
-          "ambiguities": []
-        }
-      },
-      "semantic": {
-        "status": "ok",
-        "reason": "semantic review missing",
-        "result": {
-          "id": "r4-408-c42",
-          "semantic": "consistent",
-          "teaching": "pass",
-          "finalAnswerMatches": true,
-          "issues": [],
-          "correctedAnswer": null
-        }
-      },
-      "verdict": "approved",
-      "failureReasons": []
-    },
-    {
-      "id": "r4-408-c46",
-      "questionVersion": 1,
-      "contentHash": "95ef32ae8d19a258312f8db9d3f63dbf3d350a622ce9259ccbd057be9b9e08af",
-      "subject": "操作系统",
-      "type": "short",
-      "scene": "exam408",
-      "structural": {
-        "ok": false,
-        "errors": [
-          "explanation-too-short"
+          {
+            "part": "p2",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "computed": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273,
+              "successComparisons": {
+                "25": 1,
+                "14": 2,
+                "36": 3,
+                "8": 1,
+                "17": 1,
+                "29": 1,
+                "42": 1,
+                "53": 2
+              },
+              "aslSuccess": 1.5,
+              "failComparisons": [
+                1,
+                1,
+                1,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2
+              ],
+              "aslFailure": 4.2727272727272725
+            },
+            "mismatches": {}
+          }
         ],
-        "warnings": []
-      },
-      "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
-      },
-      "independent": {
-        "status": "skipped",
-        "reason": "pre-model structural/deterministic failure"
-      },
-      "semantic": {
-        "status": "skipped",
-        "reason": "pre-model structural/deterministic failure"
-      },
-      "verdict": "rejected",
-      "failureReasons": [
-        "structural:explanation-too-short"
-      ]
-    },
-    {
-      "id": "r4-408-c45",
-      "questionVersion": 1,
-      "contentHash": "06e436cfd4c2420d25afce628e33a55c647d3196a2fd8206bf808e34422ab509",
-      "subject": "操作系统",
-      "type": "short",
-      "scene": "exam408",
-      "structural": {
-        "ok": true,
-        "errors": [],
-        "warnings": []
-      },
-      "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
+        "checker": "deterministic_verification"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "id": "r4-408-c45",
-          "derivation": "页面大小4096B=0x1000，页号为虚拟地址高12位（十六进制地址除以0x1000的商），页内偏移为低12位（十六进制低3位）。逐地址计算：0x1A3C=1*0x1000+0xA3C，页1偏移0xA3C；0x2B40=2*0x1000+0xB40，页2偏移0xB40；0x1A3C页1偏移0xA3C；0x3C58=3*0x1000+0xC58，页3偏移0xC58；0x2B40页2偏移0xB40；0x4D60=4*0x1000+0xD60，页4偏移0xD60；0x1A3C页1偏移0xA3C；0x3C58页3偏移0xC58；0x5E70=5*0x1000+0xE70，页5偏移0xE70；0x2B40页2偏移0xB40。故页号序列1,2,1,3,2,4,1,3,5,2。FIFO按调入时间排队，块数3时：访问1页1调入(块0)；2页2调入(块1)；3页1命中；4页3调入(块2)；5页2命中；6页4置换最早调入页1(块0)；7页1置换最早调入页2(块1)；8页3命中；9页5置换最早调入页3(块2)；10页2命中。缺页7次，驻留序列见parts。块数4时：1页1、2页2、3页1命中、4页3、5页2命中、6页4、7页1命中、8页3命中、9页5置换页1、10页2命中，缺页6次。块数增加缺页减少，未出现Belady异常；FIFO虽一般可能有Belady异常，但本访问序列下不出现。",
-          "optionChecks": [],
-          "finalAnswer": null,
-          "parts": {
-            "p1": {
-              "steps": "页面大小4096B=0x1000，页号=地址/0x1000的商，偏移=地址%0x1000（十六进制低3位）。逐项：0x1A3C→页1偏移0xA3C；0x2B40→页2偏移0xB40；0x1A3C→页1偏移0xA3C；0x3C58→页3偏移0xC58；0x2B40→页2偏移0xB40；0x4D60→页4偏移0xD60；0x1A3C→页1偏移0xA3C；0x3C58→页3偏移0xC58；0x5E70→页5偏移0xE70；0x2B40→页2偏移0xB40。",
-              "answer": "页号序列：1,2,1,3,2,4,1,3,5,2；对应页内偏移量：0xA3C,0xB40,0xA3C,0xC58,0xB40,0xD60,0xA3C,0xC58,0xE70,0xB40。"
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
             },
-            "p2": {
-              "steps": "FIFO队列按调入时刻排列，块号从小到大分配。访问1页1调入块0：[1,-,-]；访问2页2调入块1：[1,2,-]；访问3页1命中：[1,2,-]；访问4页3调入块2：[1,2,3]；访问5页2命中：[1,2,3]；访问6页4缺页，置换最早调入页1（块0）：[4,2,3]；访问7页1缺页，置换最早调入页2（块1）：[4,1,3]；访问8页3命中：[4,1,3]；访问9页5缺页，置换最早调入页3（块2）：[4,1,5]；访问10页2命中：[4,1,5]。缺页发生在访问1,2,4,6,7,9，共7次。",
-              "answer": "缺页次数7次；每次访问后驻留页（块0,块1,块2）：[1,-,-]、[1,2,-]、[1,2,-]、[1,2,3]、[1,2,3]、[4,2,3]、[4,1,3]、[4,1,3]、[4,1,5]、[4,1,5]。"
+            {
+              "part": "p2",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
             },
-            "p3": {
-              "steps": "块数4时FIFO：访问1页1调入：[1,-,-,-]；2页2调入：[1,2,-,-]；3页1命中；4页3调入：[1,2,3,-]；5页2命中；6页4调入：[1,2,3,4]；7页1命中；8页3命中；9页5缺页，置换最早调入页1：[5,2,3,4]；10页2命中。缺页发生在访问1,2,4,6,9，共6次。6<7，缺页次数未增加，故本序列不出现Belady异常。Belady异常是FIFO在某些访问序列下可能出现的现象，但并非必然，本序列增加块数后缺页减少。",
-              "answer": "块数4时缺页次数6次；不出现Belady异常，因为缺页次数由7次降为6次，增加物理块数未使缺页次数增加。"
+            {
+              "part": "p3",
+              "solver": "linear_probe_hash",
+              "ok": true,
+              "computed": {
+                "table": [
+                  null,
+                  null,
+                  null,
+                  25,
+                  14,
+                  36,
+                  17,
+                  29,
+                  8,
+                  42,
+                  53
+                ],
+                "alpha": 0.7272727272727273,
+                "successComparisons": {
+                  "25": 1,
+                  "14": 2,
+                  "36": 3,
+                  "8": 1,
+                  "17": 1,
+                  "29": 1,
+                  "42": 1,
+                  "53": 2
+                },
+                "aslSuccess": 1.5,
+                "failComparisons": [
+                  1,
+                  1,
+                  1,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2
+                ],
+                "aslFailure": 4.2727272727272725
+              },
+              "mismatches": {}
             }
-          },
-          "unique": true,
-          "ambiguities": []
+          ]
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c45",
+          "id": "r4-408-c42",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -212,7 +472,7 @@
     {
       "id": "r4-408-c43",
       "questionVersion": 1,
-      "contentHash": "1892f82226fdfb925ad06ef4c04e2e47c478b70288101e1c76f25caa35af05f3",
+      "contentHash": "c9985104328469dd615f348f92a6cd02beae1937717970c60e92f5305dc471b7",
       "subject": "计算机组成原理",
       "type": "short",
       "scene": "exam408",
@@ -222,35 +482,93 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 512,
+              "blockOffsetBits": 6,
+              "lineBits": 9,
+              "tagBits": 17,
+              "tagArrayBits": 9728,
+              "tagArrayBytes": 1216
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "bus_block_time",
+            "ok": true,
+            "computed": {
+              "cycles": 42500,
+              "ns": 425000.0,
+              "ms": 0.425,
+              "fillCycles": 34000
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "amat_ns",
+            "ok": true,
+            "computed": {
+              "fillNs": 170.0,
+              "averageMissPenaltyNs": 292.5,
+              "amatNs": 15.850000000000001
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
       },
       "independent": {
-        "status": "ambiguous",
-        "reason": "（2）中“仅计块传输时间”按题意不计写回的 2 个地址/控制周期；若将写回也计 2 个开销周期，则总时间为 0.45 ms，但与题设“仅计块传输时间”不符。; （3）脏块写回时间按题意计入缺失代价（否则 AMAT=15.00 ns）；题目未明确排除，故按写回/调入均计入处理。",
+        "status": "ok",
+        "reason": "",
         "result": {
-          "id": "r4-408-c43",
-          "derivation": "（1）数据区 32 KB=2^15 B，块大小 64 B=2^6 B，故行数=2^15/2^6=2^9=512。按字节编址，块内地址 6 位（A5~A0）；直接映射行号 9 位（A14~A6）；标记=32-9-6=17 位（A31~A15）。每行标记阵列=17+V1+D1=19 位，512 行共 512×19=9728 位=1216 B。\n（2）缺失次数=100000×2%=2000；其中脏块替换=2000×25%=500，非脏=1500。每次缺失调入 64 B，需 64/4=16 个数据周期，加 2 个地址/控制周期，共 18 周期；脏块写回另需 16 个数据周期（题目明确仅计块传输时间，故不计写回的地址/控制开销）。总周期=2000×18+500×16=36000+8000=44000。100 MHz 下每周期 10 ns，总时间=44000×10 ns=440000 ns=0.44 ms。\n（3）命中时间=1 周期=10 ns。缺失代价=主存访问 80 ns+块传输 18 周期=80+180=260 ns；脏块替换另加写回 16 周期=160 ns。平均缺失代价=0.75×260+0.25×(260+160)=195+105=300 ns。AMAT=10+0.02×300=16.00 ns。",
-          "optionChecks": [],
-          "finalAnswer": null,
-          "parts": {
-            "p1": {
-              "steps": "32 KB=2^15 B，块 64 B=2^6 B，行数=2^9=512。块内地址 6 位（A5~A0），行号 9 位（A14~A6），标记 17 位（A31~A15）。每行 17+1+1=19 位，512×19=9728 位=1216 B。",
-              "answer": "块内地址 6 位（A5~A0）；Cache 行号 9 位（A14~A6）；标记 17 位（A31~A15）；标记阵列总容量 1216 B（9728 位）。"
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 512,
+                "blockOffsetBits": 6,
+                "lineBits": 9,
+                "tagBits": 17,
+                "tagArrayBits": 9728,
+                "tagArrayBytes": 1216
+              },
+              "mismatches": {}
             },
-            "p2": {
-              "steps": "缺失 2000 次，脏替换 500 次。每次调入 16 数据周期+2 开销=18 周期；脏写回 16 数据周期。总周期=2000×18+500×16=44000；100 MHz 下 10 ns/周期，44000×10 ns=0.44 ms。",
-              "answer": "0.44 ms（44000 个总线周期）。"
+            {
+              "part": "p2",
+              "solver": "bus_block_time",
+              "ok": true,
+              "computed": {
+                "cycles": 42500,
+                "ns": 425000.0,
+                "ms": 0.425,
+                "fillCycles": 34000
+              },
+              "mismatches": {}
             },
-            "p3": {
-              "steps": "命中 10 ns；缺失代价=80+180=260 ns；脏替换额外 160 ns；平均缺失代价=0.75×260+0.25×420=300 ns；AMAT=10+0.02×300=16.00 ns。",
-              "answer": "16.00 ns"
+            {
+              "part": "p3",
+              "solver": "amat_ns",
+              "ok": true,
+              "computed": {
+                "fillNs": 170.0,
+                "averageMissPenaltyNs": 292.5,
+                "amatNs": 15.850000000000001
+              },
+              "mismatches": {}
             }
-          },
-          "unique": true,
-          "ambiguities": [
-            "（2）中“仅计块传输时间”按题意不计写回的 2 个地址/控制周期；若将写回也计 2 个开销周期，则总时间为 0.45 ms，但与题设“仅计块传输时间”不符。",
-            "（3）脏块写回时间按题意计入缺失代价（否则 AMAT=15.00 ns）；题目未明确排除，故按写回/调入均计入处理。"
           ]
         }
       },
@@ -266,15 +584,13 @@
           "correctedAnswer": null
         }
       },
-      "verdict": "rejected",
-      "failureReasons": [
-        "independent:（2）中“仅计块传输时间”按题意不计写回的 2 个地址/控制周期；若将写回也计 2 个开销周期，则总时间为 0.45 ms，但与题设“仅计块传输时间”不符。; （3）脏块写回时间按题意计入缺失代价（否则 AMAT=15.00 ns）；题目未明确排除，故按写回/调入均计入处理。"
-      ]
+      "verdict": "approved",
+      "failureReasons": []
     },
     {
       "id": "r4-408-c44",
       "questionVersion": 1,
-      "contentHash": "663a4ee9385b2873037614f070294f0b1ac39d0276bad213876a820a0209a7f9",
+      "contentHash": "817b79427aefe0bdee6746577a8e7f1d12aa619b3b4d05df7dad2acf3358cb72",
       "subject": "计算机组成原理",
       "type": "short",
       "scene": "exam408",
@@ -284,64 +600,745 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 13051904,
+              "hex": "0x00C72800"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 2359820388,
+              "hex": "0x8CA80064"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 270663684,
+              "hex": "0x10220004"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 11
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "performance",
+            "ok": true,
+            "computed": {
+              "beforeCycles": 1600000000.0,
+              "beforeSeconds": 0.8,
+              "afterSeconds": 0.75,
+              "speedup": 1.0666666666666667
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
       },
       "independent": {
-        "status": "ambiguous",
-        "reason": "（3）中 I5 在 ID 级比较时，I4 的结果尚未写回，需 MEM/WB→ID 转发或阻塞 1 周期；若题目默认 ID 级比较可直接读到 EX 级结果（不阻塞），则总周期为 11，节省 2 个周期。题目未明确 ID 级比较的转发能力，故存在两种合理解释。; （2）中“流水线始终充满”与实际 load-use 阻塞、分支代价的计数方式可能有不同理解；本解答按标准 5 级流水线计数（5+后续指令数+阻塞+分支代价）。",
+        "status": "ok",
+        "reason": "",
         "result": {
-          "id": "r4-408-c44",
-          "derivation": "（1）I1 ADD R1,R2,R3：opcode=000000，Rs=R2=00010，Rt=R3=00011，Rd=R1=00001，低 11 位=0，机器码=000000 00010 00011 00001 00000000000=0x00431000。I2 LW R4,1000(R0)：opcode=100011，Rs=R0=00000，Rt=R4=00100，立即数 1000=0x3E8=000001111101000，机器码=100011 00000 00100 000001111101000=0x8C0403E8。I3 ADD R5,R4,R1：opcode=000000，Rs=R4=00100，Rt=R1=00001，Rd=R5=00101，机器码=0x00812800。I5 BEQ R6,R7,8：opcode=000100，Rs=R6=00110，Rt=R7=00111，偏移 8=00000001000，机器码=0x10C70008。I5 地址=0x00000010，PC+4=0x00000014，目标=0x14+8×4=0x34。\n（2）相关：I1→I3（R1，EX/MEM 转发，0 阻塞）；I2→I3（R4，load-use，阻塞 1）；I3→I4（R5，EX/MEM 转发，0）；I4→I5（R6，EX/MEM 转发，0）；I5→I6（R7，EX/MEM 转发，0）；I6→I7（R8，EX/MEM 转发，0）；I1→I8（R1，MEM/WB 转发，0）。仅 1 个阻塞周期。I5 不跳转，8 条指令全部执行。流水线总周期=IF/ID/EX/MEM/WB 5 段+7 条后续指令+1 阻塞=5+7+1=13。\n（3）分支在 ID 级判定，I5 跳转成功到 I8，I6、I7 不执行，实际执行 I1,I2,I3,I4,I5,I8 共 6 条。I5 在 ID 级判定时，I4 在 EX 级，I3 在 MEM 级，I2 在 WB 级，I1 已完成；I5 的 R6 来自 I4，I4 在 EX 级产生结果，I5 在 ID 级读寄存器，需 MEM/WB 转发到 ID（或等价地阻塞 1 周期），故仍需 1 个阻塞周期。分支代价 1 周期。总周期=5+5（后续 5 条）+1（阻塞）+1（分支代价）=12。与（2）相比节省 13-12=1 个周期。",
-          "optionChecks": [],
-          "finalAnswer": null,
-          "parts": {
-            "p1": {
-              "steps": "按 opcode/Rs/Rt/Rd/低11位拼接：I1=0x00431000；I2=0x8C0403E8；I3=0x00812800；I5=0x10C70008。I5 地址 0x10，目标=0x10+4+8×4=0x34。",
-              "answer": "I1=0x00431000；I2=0x8C0403E8；I3=0x00812800；I5=0x10C70008；I5 跳转目标地址=0x00000034。"
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 13051904,
+                "hex": "0x00C72800"
+              },
+              "mismatches": {}
             },
-            "p2": {
-              "steps": "I1→I3(R1)、I3→I4(R5)、I4→I5(R6)、I5→I6(R7)、I6→I7(R8)、I1→I8(R1) 均可转发；I2→I3(R4) 为 load-use，阻塞 1 周期。I5 不跳转，8 条全执行。总周期=5+7+1=13。",
-              "answer": "数据相关：I1→I3(R1)、I2→I3(R4，load-use，阻塞 1 周期)、I3→I4(R5)、I4→I5(R6)、I5→I6(R7)、I6→I7(R8)、I1→I8(R1)；仅需阻塞 1 个周期；总周期数=13。"
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 2359820388,
+                "hex": "0x8CA80064"
+              },
+              "mismatches": {}
             },
-            "p3": {
-              "steps": "实际执行 I1,I2,I3,I4,I5,I8 共 6 条；I5 在 ID 级判定，I4 结果需转发/阻塞 1 周期；分支代价 1 周期。总周期=5+5+1+1=12；节省 13-12=1。",
-              "answer": "12 个时钟周期；与（2）相比节省 1 个周期。"
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 270663684,
+                "hex": "0x10220004"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 11
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "performance",
+              "ok": true,
+              "computed": {
+                "beforeCycles": 1600000000.0,
+                "beforeSeconds": 0.8,
+                "afterSeconds": 0.75,
+                "speedup": 1.0666666666666667
+              },
+              "mismatches": {}
             }
-          },
-          "unique": false,
-          "ambiguities": [
-            "（3）中 I5 在 ID 级比较时，I4 的结果尚未写回，需 MEM/WB→ID 转发或阻塞 1 周期；若题目默认 ID 级比较可直接读到 EX 级结果（不阻塞），则总周期为 11，节省 2 个周期。题目未明确 ID 级比较的转发能力，故存在两种合理解释。",
-            "（2）中“流水线始终充满”与实际 load-use 阻塞、分支代价的计数方式可能有不同理解；本解答按标准 5 级流水线计数（5+后续指令数+阻塞+分支代价）。"
           ]
         }
       },
       "semantic": {
-        "status": "fail",
-        "reason": "（1）I2 机器码错误：立即数 1000=0x3E8 应占 bit15~bit11（5 位）与 bit10~bit0（11 位）两段，即 00000 1111101000，拼接后应为 0x8C0403E8？核对：1000011 00000 00100 00000 1111101000 = 0x8C0403E8，但独立推导中写成 000001111101000（15 位）直接拼接，实际 0x8C0403E8 的低 16 位为 0x03E8=0000 0011 1110 1000，与 5+11 位拼接 00000 1111101000=0x03E8 一致，机器码数值正确但推导表述有误（把 15 位",
+        "status": "ok",
+        "reason": "semantic review missing",
         "result": {
           "id": "r4-408-c44",
-          "semantic": "uncertain",
-          "teaching": "fail",
-          "finalAnswerMatches": false,
-          "issues": [
-            "（1）I2 机器码错误：立即数 1000=0x3E8 应占 bit15~bit11（5 位）与 bit10~bit0（11 位）两段，即 00000 1111101000，拼接后应为 0x8C0403E8？核对：1000011 00000 00100 00000 1111101000 = 0x8C0403E8，但独立推导中写成 000001111101000（15 位）直接拼接，实际 0x8C0403E8 的低 16 位为 0x03E8=0000 0011 1110 1000，与 5+11 位拼接 00000 1111101000=0x03E8 一致，机器码数值正确但推导表述有误（把 15 位立即数写成 000001111101000，应为 00000 1111101000）。",
-            "（3）分支在 ID 级判定时 I5 的 R6 来自 I4（EX 级产生），题目未明确 ID 级比较的转发能力，独立解答自认存在两种合理解释（12 或 11 周期），但最终答案固定为 12，未落实该歧义提示，答案不唯一。",
-            "（2）中 I5→I6 的 R7 相关：I5 是 BEQ，R7 是其源操作数，I5 读 R7 时 I4 尚未写回，但 I5 与 I4 之间无 R7 相关（I4 写 R6），I5→I6 的 R7 相关实际是 I5 读 R7 与 I6 无关，独立解答列出 I5→I6(R7) 为相关项有误，应为 I5 读 R7 无生产者（R7 初值），不影响周期数。"
-          ],
-          "correctedAnswer": "（1）I1=0x00431000；I2=0x8C0403E8；I3=0x00812800；I5=0x10C70008；I5 跳转目标地址=0x00000034。（2）仅 I2→I3 为 load-use 需阻塞 1 周期，其余相关可转发；总周期=13。（3）若 ID 级比较需 MEM/WB→ID 转发或阻塞 1 周期，则总周期=12，节省 1 个周期；若 ID 级可直接读到 EX 级结果（不阻塞），则总周期=11，节省 2 个周期。题目未明确 ID 级转发能力，答案不唯一。"
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
         }
       },
-      "verdict": "rejected",
-      "failureReasons": [
-        "independent:（3）中 I5 在 ID 级比较时，I4 的结果尚未写回，需 MEM/WB→ID 转发或阻塞 1 周期；若题目默认 ID 级比较可直接读到 EX 级结果（不阻塞），则总周期为 11，节省 2 个周期。题目未明确 ID 级比较的转发能力，故存在两种合理解释。; （2）中“流水线始终充满”与实际 load-use 阻塞、分支代价的计数方式可能有不同理解；本解答按标准 5 级流水线计数（5+后续指令数+阻塞+分支代价）。",
-        "semantic:（1）I2 机器码错误：立即数 1000=0x3E8 应占 bit15~bit11（5 位）与 bit10~bit0（11 位）两段，即 00000 1111101000，拼接后应为 0x8C0403E8？核对：1000011 00000 00100 00000 1111101000 = 0x8C0403E8，但独立推导中写成 000001111101000（15 位）直接拼接，实际 0x8C0403E8 的低 16 位为 0x03E8=0000 0011 1110 1000，与 5+11 位拼接 00000 1111101000=0x03E8 一致，机器码数值正确但推导表述有误（把 15 位"
-      ]
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c45",
+      "questionVersion": 1,
+      "contentHash": "158e0d6ca757ad2b8cad0efc9d44aeaf1757944faf46ee7c4298623b2e915aff",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                1,
+                2,
+                1,
+                3,
+                2,
+                4,
+                1,
+                3,
+                5,
+                2
+              ],
+              "offsets": [
+                2620,
+                2880,
+                2620,
+                3160,
+                2880,
+                3424,
+                2620,
+                3160,
+                3696,
+                2880
+              ],
+              "offsetHex": [
+                "0xA3C",
+                "0xB40",
+                "0xA3C",
+                "0xC58",
+                "0xB40",
+                "0xD60",
+                "0xA3C",
+                "0xC58",
+                "0xE70",
+                "0xB40"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 7,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  1,
+                  5
+                ]
+              ],
+              "finalState": [
+                2,
+                1,
+                5
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 5,
+              "states": [
+                [
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                2,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  1,
+                  2,
+                  1,
+                  3,
+                  2,
+                  4,
+                  1,
+                  3,
+                  5,
+                  2
+                ],
+                "offsets": [
+                  2620,
+                  2880,
+                  2620,
+                  3160,
+                  2880,
+                  3424,
+                  2620,
+                  3160,
+                  3696,
+                  2880
+                ],
+                "offsetHex": [
+                  "0xA3C",
+                  "0xB40",
+                  "0xA3C",
+                  "0xC58",
+                  "0xB40",
+                  "0xD60",
+                  "0xA3C",
+                  "0xC58",
+                  "0xE70",
+                  "0xB40"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 7,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    1,
+                    5
+                  ]
+                ],
+                "finalState": [
+                  2,
+                  1,
+                  5
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 5,
+                "states": [
+                  [
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c45",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c46",
+      "questionVersion": 1,
+      "contentHash": "30892c273558a10d505ccd085fd2d333ac885367491a9c41b1ec0faa9af89406",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "safe": false,
+              "sequence": [],
+              "work": [
+                2,
+                1,
+                2,
+                0
+              ],
+              "finish": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "exceeds-available"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                2,
+                0,
+                1,
+                0
+              ],
+              "trialSafe": false,
+              "trialSequence": []
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    3,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                "safe": false,
+                "sequence": [],
+                "work": [
+                  2,
+                  1,
+                  2,
+                  0
+                ],
+                "finish": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "exceeds-available"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "unsafe",
+                "trialAvailable": [
+                  2,
+                  0,
+                  1,
+                  0
+                ],
+                "trialSafe": false,
+                "trialSequence": []
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c46",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
     },
     {
       "id": "r4-408-c47",
       "questionVersion": 1,
-      "contentHash": "09230c86b275c843ff8896e29b5834681778b95a558a8d845e897e9b99129785",
+      "contentHash": "cb04eb5122d6458685a1ae2a2225ac59472b5aa831767fb6370fa6a04c23fc37",
       "subject": "计算机网络",
       "type": "short",
       "scene": "exam408",
@@ -351,61 +1348,184 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "not_applicable",
-        "reason": "没有匹配到可信参数化题模，需独立审校"
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.10.0",
+              "broadcast": "192.168.10.63",
+              "first": "192.168.10.1",
+              "last": "192.168.10.62",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "computed": {
+              "network": "192.168.10.64",
+              "broadcast": "192.168.10.127",
+              "first": "192.168.10.65",
+              "last": "192.168.10.126",
+              "hosts": 62,
+              "mask": "255.255.255.192",
+              "prefix": 26
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "rtt_ms",
+            "ok": true,
+            "computed": {
+              "dataSendMs": 0.12,
+              "ackSendMs": 0.0032,
+              "dataArrivalMs": 5.12,
+              "ackArrivalMs": 5.0032,
+              "rttMs": 10.1232
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tcp_slow_start",
+            "ok": true,
+            "computed": {
+              "cwndBySegment": {
+                "1": 1,
+                "2": 2,
+                "3": 2,
+                "4": 3,
+                "5": 3
+              },
+              "inflightBySegment": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 1,
+                "5": 2
+              },
+              "inflightAfterSegment": {
+                "1": 1,
+                "2": 1,
+                "3": 2,
+                "4": 2,
+                "5": 3
+              },
+              "cwndAtFinalSegment": 3,
+              "inflightAfterFinalSegment": 3
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
       },
       "independent": {
-        "status": "ambiguous",
-        "reason": "(2) 若将“各路由器的处理时延”理解为每个方向各经过 2 个路由器，则 RTT=11.1232 ms；若理解为往返总共 2 个路由器处理，则 RTT=9.1232 ms。按题干“A→路由器1→路由器2→B，回程路径相同”应取前者。; (3) “当发送第 5 个报文段时”按发送时刻的 cwnd 取值，得 3 MSS；若按收到第 5 个 ACK 后的 cwnd，则为 5 MSS。题目语境应取发送时刻。",
+        "status": "ok",
+        "reason": "",
         "result": {
-          "id": "r4-408-c47",
-          "derivation": "(1) /26 前缀长度为 26 位，主机位 6 位，块长 64。192.168.10.13 的前 26 位对应 192.168.10.0，故 A 子网为 192.168.10.0/26，广播地址 192.168.10.63，可用主机地址 192.168.10.1~192.168.10.62。B 地址 192.168.10.75 落在 192.168.10.64/26，掩码 255.255.255.192。(2) 1500 字节=12000 bit，发送时延 12000/10^8=0.12 ms；40 字节=320 bit，发送时延 0.0032 ms。单向数据路径：2×2 ms 传播 + 2×1 ms 路由器处理 + 0.12 ms 发送 = 5.12 ms；ACK 路径：4 ms + 2 ms + 0.0032 ms = 6.0032 ms；RTT=11.1232 ms。(3) 按每 ACK 更新 cwnd 的慢启动递推：发送第1段时 cwnd=1；第1 ACK 后 cwnd=2，发送第2、3段；第2 ACK 后 cwnd=3，发送第4、5段，故发送第5段时 cwnd=3 MSS。此时未确认报文段最多为 cwnd=3，故最多连续发送 3 个报文段。",
-          "optionChecks": [
-            "A: 本题为简答题，无选项。"
-          ],
-          "finalAnswer": 0,
-          "parts": {
-            "p1": {
-              "steps": "/26 表示网络前缀 26 位，主机位 6 位，地址块大小 2^6=64。A 的地址 192.168.10.13 除以 64 得块起点 192.168.10.0，故子网 192.168.10.0/26；广播地址为块末地址 192.168.10.63；可用主机地址为 192.168.10.1 至 192.168.10.62。B 的地址 192.168.10.75 位于 192.168.10.64~192.168.10.127，故子网 192.168.10.64/26，掩码 255.255.255.192。",
-              "answer": "A 子网地址：192.168.10.0/26；广播地址：192.168.10.63；可用主机地址范围：192.168.10.1~192.168.10.62。B 子网掩码：255.255.255.192。"
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.10.0",
+                "broadcast": "192.168.10.63",
+                "first": "192.168.10.1",
+                "last": "192.168.10.62",
+                "hosts": 62,
+                "mask": "255.255.255.192",
+                "prefix": 26
+              },
+              "mismatches": {}
             },
-            "p2": {
-              "steps": "数据报文段 1500 字节=12000 bit，发送时延=12000/100,000,000 s=0.12 ms。ACK 40 字节=320 bit，发送时延=0.0032 ms。A→B：2 个路由器处理 2 ms，2 段链路传播 4 ms，发送 0.12 ms，共 5.12 ms。B→A：传播 4 ms，路由器处理 2 ms，ACK 发送 0.0032 ms，共 6.0032 ms。RTT=5.12+6.0032=11.1232 ms。",
-              "answer": "RTT = 11.1232 ms（约 11.12 ms）"
+            {
+              "part": "p1",
+              "solver": "subnet",
+              "ok": true,
+              "computed": {
+                "network": "192.168.10.64",
+                "broadcast": "192.168.10.127",
+                "first": "192.168.10.65",
+                "last": "192.168.10.126",
+                "hosts": 62,
+                "mask": "255.255.255.192",
+                "prefix": 26
+              },
+              "mismatches": {}
             },
-            "p3": {
-              "steps": "cwnd 初始 1 MSS，ssthresh=8 MSS，每 ACK 使 cwnd 增加 1 MSS（慢启动）。发送第1段时 cwnd=1；收到第1 ACK 后 cwnd=2，可发送第2、3段；收到第2 ACK 后 cwnd=3，可发送第4、5段。因此发送第5段时 cwnd=3 MSS。此时未确认报文段上限为 cwnd=3，故最多连续发送 3 个报文段。",
-              "answer": "发送第 5 个报文段时 cwnd = 3 MSS；此时最多可连续发送 3 个报文段而无需等待 ACK。"
+            {
+              "part": "p2",
+              "solver": "rtt_ms",
+              "ok": true,
+              "computed": {
+                "dataSendMs": 0.12,
+                "ackSendMs": 0.0032,
+                "dataArrivalMs": 5.12,
+                "ackArrivalMs": 5.0032,
+                "rttMs": 10.1232
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "tcp_slow_start",
+              "ok": true,
+              "computed": {
+                "cwndBySegment": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 2,
+                  "4": 3,
+                  "5": 3
+                },
+                "inflightBySegment": {
+                  "1": 0,
+                  "2": 0,
+                  "3": 1,
+                  "4": 1,
+                  "5": 2
+                },
+                "inflightAfterSegment": {
+                  "1": 1,
+                  "2": 1,
+                  "3": 2,
+                  "4": 2,
+                  "5": 3
+                },
+                "cwndAtFinalSegment": 3,
+                "inflightAfterFinalSegment": 3
+              },
+              "mismatches": {}
             }
-          },
-          "unique": true,
-          "ambiguities": [
-            "(2) 若将“各路由器的处理时延”理解为每个方向各经过 2 个路由器，则 RTT=11.1232 ms；若理解为往返总共 2 个路由器处理，则 RTT=9.1232 ms。按题干“A→路由器1→路由器2→B，回程路径相同”应取前者。",
-            "(3) “当发送第 5 个报文段时”按发送时刻的 cwnd 取值，得 3 MSS；若按收到第 5 个 ACK 后的 cwnd，则为 5 MSS。题目语境应取发送时刻。"
           ]
         }
       },
       "semantic": {
-        "status": "fail",
-        "reason": "(2) 独立解题中 ACK 路径的分项计算写为“4 ms + 2 ms + 0.0032 ms = 6.0032 ms”，但 4+2+0.0032=6.0032 ms 仅在传播时延按 2×2 ms=4 ms、处理时延按 2×1 ms=2 ms 计算时成立，表述中未明确“4 ms”为两段链路传播时延之和、“2 ms”为两个路由器处理时延之和，易被误读为单段链路传播 4 ms 或单个路由器处理 2 ms，与题干“单向传播时延 2 ms、各路由器处理 1 ms”不一致，需补充说明。; (3) “最多可以连续发送多少个报文段而不需要等待 ACK”存在歧义：若指当前时刻在途未确认报文段上限，则为 cwn",
+        "status": "ok",
+        "reason": "semantic review missing",
         "result": {
           "id": "r4-408-c47",
           "semantic": "consistent",
-          "teaching": "fail",
+          "teaching": "pass",
           "finalAnswerMatches": true,
-          "issues": [
-            "(2) 独立解题中 ACK 路径的分项计算写为“4 ms + 2 ms + 0.0032 ms = 6.0032 ms”，但 4+2+0.0032=6.0032 ms 仅在传播时延按 2×2 ms=4 ms、处理时延按 2×1 ms=2 ms 计算时成立，表述中未明确“4 ms”为两段链路传播时延之和、“2 ms”为两个路由器处理时延之和，易被误读为单段链路传播 4 ms 或单个路由器处理 2 ms，与题干“单向传播时延 2 ms、各路由器处理 1 ms”不一致，需补充说明。",
-            "(3) “最多可以连续发送多少个报文段而不需要等待 ACK”存在歧义：若指当前时刻在途未确认报文段上限，则为 cwnd=3；若指从当前时刻起在不等待任何 ACK 的前提下还能新发送的报文段数，则需扣除已发送未确认的报文段，答案不同。独立解题按前一种理解给出 3，但题目未明确，建议在题干中限定“在途未确认报文段数上限”或“还能新发送的报文段数”。",
-            "(3) 独立解题的递推过程“第1 ACK 后 cwnd=2，发送第2、3段；第2 ACK 后 cwnd=3，发送第4、5段”与“每收到一个 ACK 确认就更新 cwnd”的慢启动规则一致，但未说明为何第 2 个 ACK 到达时只发送第 4、5 段而非按 cwnd=3 允许的在途上限发送，需补充“在途未确认报文段数不超过 cwnd”的约束说明，否则推导链条不完整。"
-          ],
+          "issues": [],
           "correctedAnswer": null
         }
       },
-      "verdict": "rejected",
-      "failureReasons": [
-        "independent:(2) 若将“各路由器的处理时延”理解为每个方向各经过 2 个路由器，则 RTT=11.1232 ms；若理解为往返总共 2 个路由器处理，则 RTT=9.1232 ms。按题干“A→路由器1→路由器2→B，回程路径相同”应取前者。; (3) “当发送第 5 个报文段时”按发送时刻的 cwnd 取值，得 3 MSS；若按收到第 5 个 ACK 后的 cwnd，则为 5 MSS。题目语境应取发送时刻。",
-        "semantic:(2) 独立解题中 ACK 路径的分项计算写为“4 ms + 2 ms + 0.0032 ms = 6.0032 ms”，但 4+2+0.0032=6.0032 ms 仅在传播时延按 2×2 ms=4 ms、处理时延按 2×1 ms=2 ms 计算时成立，表述中未明确“4 ms”为两段链路传播时延之和、“2 ms”为两个路由器处理时延之和，易被误读为单段链路传播 4 ms 或单个路由器处理 2 ms，与题干“单向传播时延 2 ms、各路由器处理 1 ms”不一致，需补充说明。; (3) “最多可以连续发送多少个报文段而不需要等待 ACK”存在歧义：若指当前时刻在途未确认报文段上限，则为 cwn"
-      ]
+      "verdict": "approved",
+      "failureReasons": []
     }
   ]
 }

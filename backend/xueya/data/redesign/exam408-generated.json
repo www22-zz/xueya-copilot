@@ -16276,6 +16276,1155 @@
           "independentAnswer": 0
         }
       ]
+    },
+    {
+      "topic": "树/图算法设计：二叉树层序遍历与完全二叉树判定",
+      "prompt": "设二叉树 T 的结点值为整数，采用二叉链表存储，结点类型定义如下：\n\ntypedef struct BiTNode {\n    int data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\n已知 T 的层序遍历序列（空结点用 # 表示）为：\n\n12, 7, 25, 3, 9, #, 31, 1, #, 8, 15, #, 40\n\n即：第 1 层为 12；第 2 层为 7、25；第 3 层为 3、9、#、31；第 4 层为 1、#、8、15、#、40（其中 # 表示该位置无结点，其子结点位置不再列出）。\n\n请回答下列问题：\n\n(1) 根据上述层序序列，画出二叉树 T 的逻辑结构（或给出其先序遍历序列），并说明 T 是否为完全二叉树，给出判断理由。（5 分）\n\n(2) 设计一个算法，判断一棵二叉树是否为完全二叉树。要求：给出算法思想，并用 C/C++ 风格伪代码描述算法（可使用队列等辅助结构），并说明算法的时间复杂度和空间复杂度。（4 分）\n\n(3) 设计一个算法，求二叉树 T 中所有结点值之和（即求 T 中所有结点 data 域的累加和）。要求：给出算法思想与伪代码，并计算 T 的结点值之和。（4 分）",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 画出 T 的结构（或给出先序序列），并判断 T 是否为完全二叉树，说明理由",
+          "points": 5,
+          "reference": "根据层序序列（含 # 占位）：\n第1层：12\n第2层：7, 25\n第3层：3, 9, #, 31\n第4层：1, #, 8, 15, #, 40\n\n结构还原：\n- 12 的左孩子为 7，右孩子为 25。\n- 7 的左孩子为 3，右孩子为 9。\n- 25 的左孩子为空（#），右孩子为 31。\n- 3 的左孩子为 1，右孩子为空（#）。\n- 9 的左孩子为 8，右孩子为 15。\n- 31 的左孩子为空（#），右孩子为 40。\n\n先序遍历序列（根-左-右）：12, 7, 3, 1, 9, 8, 15, 25, 31, 40。\n\n判断：T 不是完全二叉树。\n理由：完全二叉树要求除最后一层外每层结点数达到最大，且最后一层结点都连续靠左。本树中，25 的左孩子为空但右孩子 31 存在（第 3 层出现空缺后又有结点），且第 4 层中 3 的右孩子位置为空、9 的两个孩子 8、15 之后 31 的右孩子 40 出现，结点在层序上不连续靠左，故不是完全二叉树。\n\n评分参考：结构还原正确 3 分；先序序列或结构图正确 1 分；判断结论与理由正确 1 分。",
+          "points_note": "5 分"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 设计判断二叉树是否为完全二叉树的算法，给出算法思想、伪代码及复杂度",
+          "points": 4,
+          "reference": "算法思想：对二叉树进行层序遍历（借助队列）。在遍历过程中，一旦遇到一个空结点（NULL），则其后所有结点都必须为空，才可能是完全二叉树；若在遇到空结点之后又遇到非空结点，则不是完全二叉树。\n\n伪代码：\nbool IsComplete(BiTree T) {\n    if (T == NULL) return true;\n    Queue Q; InitQueue(Q);\n    EnQueue(Q, T);\n    bool flag = false;  // 标记是否已遇到空结点\n    while (!IsEmpty(Q)) {\n        BiTNode *p = DeQueue(Q);\n        if (p == NULL) {\n            flag = true;\n        } else {\n            if (flag) return false;  // 已遇空结点后又出现非空结点\n            EnQueue(Q, p->lchild);\n            EnQueue(Q, p->rchild);\n        }\n    }\n    return true;\n}\n\n复杂度：时间复杂度 O(n)（n 为结点数，每个结点入队出队各一次）；空间复杂度 O(n)（队列最多存放一层结点，最坏为 O(n)）。\n\n评分参考：算法思想正确 1 分；伪代码正确（含队列、flag 标记、遇空后判非空）2 分；复杂度分析正确 1 分。",
+          "points_note": "4 分"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 设计求二叉树所有结点值之和的算法，给出算法思想、伪代码，并计算 T 的结点值之和",
+          "points": 4,
+          "reference": "算法思想：采用递归（后序遍历思想）：若树为空，返回 0；否则返回根结点值 + 左子树结点值之和 + 右子树结点值之和。\n\n伪代码：\nint Sum(BiTree T) {\n    if (T == NULL) return 0;\n    return T->data + Sum(T->lchild) + Sum(T->rchild);\n}\n\n（也可用非递归遍历累加，思路等价。）\n\nT 的结点值：12, 7, 25, 3, 9, 31, 1, 8, 15, 40（共 10 个结点）。\n求和：12+7=19；19+25=44；44+3=47；47+9=56；56+31=87；87+1=88；88+8=96；96+15=111；111+40=151。\n\n答案：结点值之和为 151。\n\n评分参考：算法思想正确 1 分；伪代码正确 2 分；求和结果正确 1 分。",
+          "points_note": "4 分"
+        }
+      ],
+      "explanation": "本题以给定的含空结点占位的层序序列构造一棵具体二叉树，考查：(1) 由层序序列还原二叉树结构、先序遍历及完全二叉树判定；(2) 完全二叉树判定算法的设计（层序遍历 + 标志位）及复杂度分析；(3) 二叉树结点值求和算法及具体计算。三小问相互独立，总分 5+4+4=13 分。",
+      "id": "r4-408-c41",
+      "questionVersion": 1,
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "points": 13,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-26fd1a362edf0155a2d48275df638cea1708d0b0",
+        "rulesVersion": null
+      },
+      "difficulty": "较难",
+      "answer": "（1）先序序列：12, 7, 3, 1, 9, 8, 15, 25, 31, 40；T 不是完全二叉树，因为按层序编号后存在空洞（25 的左孩子为空但右孩子 31 存在，第 4 层出现空位后仍有结点）。（2）层序遍历并在首次遇到空孩子后禁止再出现非空孩子即可判定，时间 O(n)、空间 O(n)。（3）递归求和：空树为 0，否则根值 + 左子树和 + 右子树和；T 的结点值之和为 151。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "params": {
+              "level": [
+                12,
+                7,
+                25,
+                3,
+                9,
+                null,
+                31,
+                1,
+                null,
+                8,
+                15,
+                null,
+                40
+              ]
+            },
+            "expect": {
+              "preorder": [
+                12,
+                7,
+                3,
+                1,
+                9,
+                8,
+                15,
+                25,
+                31,
+                40
+              ],
+              "complete": false
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "tree_from_level",
+            "params": {
+              "level": [
+                12,
+                7,
+                25,
+                3,
+                9,
+                null,
+                31,
+                1,
+                null,
+                8,
+                15,
+                null,
+                40
+              ]
+            },
+            "expect": {
+              "sum": 151
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-26fd1a362edf0155a2d48275df638cea1708d0b0",
+        "contentHash": "f4b6ade7dfac21ef273429d80749258d7ab16ef6da2778141c442fd1e97e50c0",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.100Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "topic": "查找/散列综合：装填因子、平均查找长度与索引结构计算",
+      "prompt": "设散列表表长 m = 11，散列函数为 H(key) = key mod 11，采用线性探测法处理冲突，且规定：若插入时发生冲突，则从 H(key) 开始依次探测 H(key)+1, H(key)+2, …（下标对 11 取模），插入到第一个空闲位置。\n\n依次插入关键字序列：25, 14, 36, 8, 17, 29, 42, 53。\n\n（1）（4 分）求插入全部关键字后散列表的装填因子 α，并给出最终散列表中各下标位置存放的关键字（空位置用“空”表示）。\n\n（2）（3 分）求在最终散列表上成功查找每个关键字的平均查找长度 ASL成功（比较次数定义为：与关键字比较一次计 1 次，直到找到为止）。\n\n（3）（3 分）若在最终散列表上进行不成功查找（即查找一个不在表中的关键字），采用与插入相同的探测顺序，求不成功查找的平均查找长度 ASL不成功（比较次数定义为：探测到空位置为止所比较的次数，探测到空位置时该次比较计 1 次）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "（1）装填因子与最终散列表",
+          "points": 4,
+          "reference": "插入过程（表长 11，下标 0~10）：\n- 25: H=25 mod 11=3 → 位置3。\n- 14: H=14 mod 11=3，冲突→4 → 位置4。\n- 36: H=36 mod 11=3，冲突→4，冲突→5 → 位置5。\n- 8: H=8 mod 11=8 → 位置8。\n- 17: H=17 mod 11=6 → 位置6。\n- 29: H=29 mod 11=7 → 位置7。\n- 42: H=42 mod 11=9 → 位置9。\n- 53: H=53 mod 11=9，冲突→10 → 位置10。\n最终散列表：\n0:空, 1:空, 2:空, 3:25, 4:14, 5:36, 6:17, 7:29, 8:8, 9:42, 10:53。\n装填因子 α = n/m = 8/11 ≈ 0.727。",
+          "explanation": "按线性探测规则逐个插入，记录每个关键字的最终位置，再由 n/m 得到装填因子。"
+        },
+        {
+          "id": "p2",
+          "label": "（2）成功查找平均查找长度",
+          "points": 3,
+          "reference": "成功查找各关键字比较次数（按最终表中位置计算）：\n- 25 在位置3，H=3，比较1次。\n- 14 在位置4，H=3，比较2次（3,4）。\n- 36 在位置5，H=3，比较3次（3,4,5）。\n- 17 在位置6，H=6，比较1次。\n- 29 在位置7，H=7，比较1次。\n- 8 在位置8，H=8，比较1次。\n- 42 在位置9，H=9，比较1次。\n- 53 在位置10，H=9，比较2次（9,10）。\n总比较次数 = 1+2+3+1+1+1+1+2 = 12。\nASL成功 = 12/8 = 1.5。",
+          "explanation": "对每个关键字按其散列地址开始的探测序列数出比较次数，求和后除以关键字个数。"
+        },
+        {
+          "id": "p3",
+          "label": "（3）不成功查找平均查找长度",
+          "points": 3,
+          "reference": "对每个可能的初始散列地址 H=0,1,…,10，按线性探测顺序探测直到遇到空位置，比较次数（含探测到空位置的那一次）：\n- H=0: 位置0为空 → 1次。\n- H=1: 位置1为空 → 1次。\n- H=2: 位置2为空 → 1次。\n- H=3: 3(25),4(14),5(36),6(17),7(29),8(8),9(42),10(53),0(空) → 9次。\n- H=4: 4,5,6,7,8,9,10,0(空) → 8次。\n- H=5: 5,6,7,8,9,10,0(空) → 7次。\n- H=6: 6,7,8,9,10,0(空) → 6次。\n- H=7: 7,8,9,10,0(空) → 5次。\n- H=8: 8,9,10,0(空) → 4次。\n- H=9: 9,10,0(空) → 3次。\n- H=10: 10,0(空) → 2次。\n总比较次数 = 1+1+1+9+8+7+6+5+4+3+2 = 47。\nASL不成功 = 47/11 ≈ 4.27。",
+          "explanation": "对每个初始散列地址模拟探测过程直到空位置，统计比较次数，求和后除以表长 11。"
+        }
+      ],
+      "explanation": "本题考查散列表的线性探测构造、装填因子、成功与不成功查找的平均查找长度计算，数据具体、计算过程可逐步复核。",
+      "id": "r4-408-c42",
+      "questionVersion": 1,
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "points": 10,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-83feb796d97dedfc0d8e69f346147f811dea577d",
+        "rulesVersion": null
+      },
+      "difficulty": "中等",
+      "answer": "（1）α = 8/11；最终散列表（下标 0~10）：空, 空, 空, 25, 14, 36, 17, 29, 8, 42, 53。（2）成功查找比较次数：25 为 1、14 为 2、36 为 3、8 为 1、17 为 1、29 为 1、42 为 1、53 为 2，总次数 12，ASL成功 = 12/8 = 1.5。（3）各初始散列地址的不成功查找比较次数依次为 1,1,1,9,8,7,6,5,4,3,2，总和 47，ASL不成功 = 47/11 ≈ 4.27。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "linear_probe_hash",
+            "params": {
+              "keys": [
+                25,
+                14,
+                36,
+                8,
+                17,
+                29,
+                42,
+                53
+              ],
+              "m": 11
+            },
+            "expect": {
+              "table": [
+                null,
+                null,
+                null,
+                25,
+                14,
+                36,
+                17,
+                29,
+                8,
+                42,
+                53
+              ],
+              "alpha": 0.7272727272727273
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "linear_probe_hash",
+            "params": {
+              "keys": [
+                25,
+                14,
+                36,
+                8,
+                17,
+                29,
+                42,
+                53
+              ],
+              "m": 11
+            },
+            "expect": {
+              "aslSuccess": 1.5
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "linear_probe_hash",
+            "params": {
+              "keys": [
+                25,
+                14,
+                36,
+                8,
+                17,
+                29,
+                42,
+                53
+              ],
+              "m": 11
+            },
+            "expect": {
+              "aslFailure": 4.2727272727272725
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-83feb796d97dedfc0d8e69f346147f811dea577d",
+        "contentHash": "3ec6fd905145416e98a78cd4453d46f079918b12c760cd907f3581da463997ed",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.100Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "id": "r4-408-c43",
+      "questionVersion": 1,
+      "subject": "计算机组成原理",
+      "topic": "Cache 地址映射、写回与平均访存时间计算",
+      "type": "short",
+      "scene": "exam408",
+      "points": 10,
+      "difficulty": "较难",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-80ca5d5e20d667a4edf84aa7684873fa68dce052",
+        "rulesVersion": null
+      },
+      "prompt": "某计算机主存地址为 32 位，按字节编址。Cache 采用直接映射方式，数据区容量为 32 KB，块大小为 64 B，采用写回（write-back）写策略和写分配（write-allocate）策略。Cache 标记阵列中每块除标记字段外，还设置 1 位有效位 V 和 1 位脏位 D。主存与 Cache 之间采用 32 位数据总线，总线时钟频率为 100 MHz，每个总线周期传输 4 B。块传输采用突发方式：每次块传输先占用 1 个总线周期传送地址与控制信号，随后连续占用 16 个总线周期传输 64 B 数据（每周期 4 B）。Cache 命中访问时间为 1 个时钟周期（时钟频率同为 100 MHz）。缺失处理约定如下：先等待 80 ns 的主存访问延迟，然后进行调入块传输；若被替换的块为脏块，则在调入块传输之前先进行写回块传输（写回块传输同样包含 1 个地址/控制周期和 16 个数据周期），写回不再额外计入主存访问延迟；忽略其他开销。平均访存时间按 AMAT = 命中时间 + 缺失率 × 平均缺失代价 计算（命中时间对每次访问都计入）。\n请回答下列问题：\n（1）（4 分）写出主存地址中块内地址、Cache 行号和标记字段的位数，并计算标记阵列（含有效位与脏位）的总容量（以字节为单位）。\n（2）（3 分）某程序段共执行 100000 次访存，Cache 缺失率为 2%，其中 25% 的缺失需要写回脏块。求处理全部缺失时，主存与 Cache 之间块传输所占用的总线周期总数及对应时间（ms）。\n（3）（3 分）求该 Cache 的平均访存时间 AMAT（ns）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "（1）地址位段划分与标记阵列容量（4 分）",
+          "points": 4,
+          "reference": "数据区容量 32 KB = 2^15 B，块大小 64 B = 2^6 B，故 Cache 行数 = 2^15 / 2^6 = 2^9 = 512。\n主存按字节编址、地址 32 位：块内地址 = log2(64) = 6 位（A5~A0）；行号 = log2(512) = 9 位（A14~A6）；标记 = 32 − 6 − 9 = 17 位（A31~A15）。\n每行标记阵列 = 17 位标记 + 1 位有效位 V + 1 位脏位 D = 19 位；\n总容量 = 512 × 19 = 9728 位 = 9728 / 8 = 1216 B。"
+        },
+        {
+          "id": "p2",
+          "label": "（2）缺失处理的总线周期总数与时间（3 分）",
+          "points": 3,
+          "reference": "缺失次数 = 100000 × 2% = 2000 次；其中脏块缺失 = 2000 × 25% = 500 次。\n每次调入块传输 = 1 个地址/控制周期 + 16 个数据周期 = 17 个总线周期。\n调入块传输总线周期 = 2000 × 17 = 34000；写回块传输总线周期 = 500 × 17 = 8500。\n总线周期总数 = 34000 + 8500 = 42500 个。\n总线时钟 100 MHz，即 1 个周期 = 10 ns，故总时间 = 42500 × 10 ns = 425000 ns = 0.425 ms。"
+        },
+        {
+          "id": "p3",
+          "label": "（3）平均访存时间 AMAT（3 分）",
+          "points": 3,
+          "reference": "命中时间 = 1 个时钟周期 = 10 ns。\n一次缺失的调入块传输时间 = 17 × 10 ns = 170 ns；脏块额外写回块传输 = 170 ns。\n平均缺失代价 = 80 ns（主存访问延迟）+ 170 ns（调入）+ 25% × 170 ns（写回）= 80 + 170 + 42.5 = 292.5 ns。\nAMAT = 命中时间 + 缺失率 × 平均缺失代价 = 10 + 0.02 × 292.5 = 10 + 5.85 = 15.85 ns。"
+        }
+      ],
+      "explanation": "本题考查直接映射 Cache 的地址划分、标记阵列容量、块传输总线时间与平均访存时间计算。关键约定：主存地址 32 位、按字节编址；行数 = 数据区容量 / 块大小；块传输固定为 1 个地址/控制周期加 16 个数据周期；写回只在脏块被替换时发生，且写回不再额外计主存访问延迟。计算 AMAT 时先按脏块比例求平均缺失代价，再叠加缺失率影响。",
+      "answer": "（1）块内地址 6 位、行号 9 位、标记 17 位；标记阵列总容量 = 512 × 19 位 = 9728 位 = 1216 B。（2）调入 34000 个总线周期、写回 8500 个总线周期，合计 42500 个总线周期，对应 0.425 ms。（3）平均缺失代价 292.5 ns，AMAT = 10 + 0.02 × 292.5 = 15.85 ns。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 32768,
+              "block_bytes": 64
+            },
+            "expect": {
+              "lines": 512,
+              "blockOffsetBits": 6,
+              "lineBits": 9,
+              "tagBits": 17,
+              "tagArrayBits": 9728,
+              "tagArrayBytes": 1216
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "bus_block_time",
+            "params": {
+              "misses": 2000,
+              "dirty_misses": 500
+            },
+            "expect": {
+              "cycles": 42500,
+              "ns": 425000,
+              "ms": 0.425
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "amat_ns",
+            "params": {
+              "hit_ns": 10,
+              "miss_rate": 0.02,
+              "memory_ns": 80,
+              "fill_cycles": 17,
+              "clock_mhz": 100,
+              "dirty_ratio": 0.25
+            },
+            "expect": {
+              "averageMissPenaltyNs": 292.5,
+              "amatNs": 15.85
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-80ca5d5e20d667a4edf84aa7684873fa68dce052",
+        "contentHash": "c9985104328469dd615f348f92a6cd02beae1937717970c60e92f5305dc471b7",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.100Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "id": "r4-408-c44",
+      "questionVersion": 1,
+      "subject": "计算机组成原理",
+      "topic": "指令编码、流水线与 CPU 性能综合",
+      "type": "short",
+      "scene": "exam408",
+      "points": 13,
+      "difficulty": "较难",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-91df6184e5e08f094fa5395d10e75f031db93816",
+        "rulesVersion": null
+      },
+      "prompt": "某 RISC 处理器采用 32 位定长指令，按字节编址。指令格式为：opcode 字段 bit31~bit26（6 位），Rs 字段 bit25~bit21（5 位），Rt 字段 bit20~bit16（5 位），Rd 字段 bit15~bit11（5 位），imm 字段 bit10~bit0（11 位，带符号数，符号扩展后参与地址计算）。指令编码约定：ADD 的 opcode = 000000，使用 Rd 为目的寄存器、Rs 与 Rt 为源寄存器，imm 字段填 0；LW 的 opcode = 100011，使用 Rt 为目的寄存器、Rs 为基址寄存器，imm 为无符号字节偏移；BEQ 的 opcode = 000100，比较 Rs 与 Rt，转移目标地址 = 当前指令地址 + 4 + (符号扩展(imm) << 2)，imm 为相对偏移（以字为单位）。\n该处理器采用 5 级流水线（IF、ID、EX、MEM、WB），各流水段执行时间均为 1 个时钟周期；无结构冒险；相邻指令的数据冒险可通过转发解决（EX/MEM→EX、MEM/WB→EX），但 load-use 冒险必须停顿 1 个周期；分支在 ID 段判定，采用“总是预测不跳转”的静态预测，预测错误时冲刷已取入的 2 条指令（共多耗 2 个周期）。时钟频率为 2 GHz。\n请回答下列问题：\n（1）（5 分）写出下列三条指令的 32 位机器码（十六进制，共 8 位十六进制数）：\nI1（地址 0x00000000）：ADD R5, R6, R7\nI2（地址 0x00000004）：LW R8, 100(R5)\nI3（地址 0x00000100）：BEQ R1, R2, 目标地址 0x00000114\n（2）（4 分）对下列指令序列，在“分支均预测正确、仅 load-use 冒险停顿 1 周期、其余数据冒险均由转发解决”的约定下，求从 I1 开始取指到最后一条指令 I6 完成写回（WB）段结束所需的总时钟周期数。指令序列：\nI1：LW R1, 0(R2)\nI2：ADD R3, R1, R4\nI3：SUB R5, R3, R4\nI4：AND R6, R5, R3\nI5：OR R7, R6, R5\nI6：XOR R8, R7, R6\n（3）（4 分）某程序 P 共 10^9 条指令，在该处理器上平均 CPI = 1.6，其中因 load-use 停顿与分支预测错误造成的平均停顿合计为 0.4 CPI。若改进分支预测后平均停顿合计减少 0.1 CPI（其余条件不变），分别求改进前后程序 P 的执行时间（s）以及改进带来的加速比（保留 4 位小数）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "（1）三条指令的机器码（5 分）",
+          "points": 5,
+          "reference": "I1 ADD R5,R6,R7：opcode=000000，Rs=R6=00110，Rt=R7=00111，Rd=R5=00101，imm=00000000000；拼接得 0000 0000 1100 0111 0010 1000 0000 0000 = 0x00C72800。\nI2 LW R8,100(R5)：opcode=100011，Rs=R5=00101，Rt=R8=01000，Rd=00000，imm=100=00001100100；拼接得 1000 1100 1010 1000 0000 0000 0110 0100 = 0x8CA80064。\nI3 BEQ R1,R2,0x114：当前地址 0x00000100，目标 = 0x100 + 4 + (imm << 2) = 0x114，故 imm = 4 = 00000000100；opcode=000100，Rs=00001，Rt=00010，Rd=00000；拼接得 0001 0000 0010 0010 0000 0000 0000 0100 = 0x10220004。"
+        },
+        {
+          "id": "p2",
+          "label": "（2）流水线执行周期数（4 分）",
+          "points": 4,
+          "reference": "6 条指令在 5 级流水线中理想执行周期数 = 5 + (6 − 1) = 10。\n数据相关分析：I1 为 LW，I2 使用 I1 写回的 R1，构成 load-use 冒险，必须停顿 1 个周期（第 4 个周期为停顿周期，I2 的 EX 段从第 5 个周期开始）；I2→I3（R3）、I3→I4（R5）、I4→I5（R6）、I5→I6（R7）均可由转发解决，不再停顿；分支均预测正确，无冲刷代价。\n逐周期时序（每项按 IF/ID/EX/MEM/WB 五个流水段所在周期给出）：\nI1：1/2/3/4/5\nI2：2/3/5/6/7（第 4 周期 load-use 停顿，I2 停在 ID 段，第 5 周期进入 EX）\nI3：3/5/6/7/8\nI4：5/6/7/8/9\nI5：6/7/8/9/10\nI6：7/8/9/10/11\n最后一条指令 I6 的 WB 段在第 11 个周期结束，因此总时钟周期数 = 10 + 1 = 11。"
+        },
+        {
+          "id": "p3",
+          "label": "（3）执行时间与加速比（4 分）",
+          "points": 4,
+          "reference": "改进前：CPI = 1.6，时钟周期 = 1 / (2×10^9) s；执行周期数 = 10^9 × 1.6 = 1.6×10^9；执行时间 = 1.6×10^9 / (2×10^9) s = 0.8 s。\n改进后：CPI = 1.6 − 0.1 = 1.5；执行周期数 = 1.5×10^9；执行时间 = 1.5×10^9 / (2×10^9) s = 0.75 s。\n加速比 = 改进前时间 / 改进后时间 = 0.8 / 0.75 = 1.0667（保留 4 位小数）。"
+        }
+      ],
+      "explanation": "本题考查指令格式与机器码编码、5 级流水线的数据冒险处理以及基于 CPI 的执行时间与加速比计算。编码时按字段位宽拼接并注意立即数的符号扩展与字地址比例；流水线周期数先算理想情况（5 + 指令数 − 1），再按约定只计入 load-use 停顿；性能部分用“执行时间 = 指令数 × CPI / 时钟频率”计算前后时间，加速比为两时间之比。",
+      "answer": "（1）I1 = 0x00C72800；I2 = 0x8CA80064；I3 = 0x10220004。（2）理想 10 个周期，load-use 停顿 1 个周期，共 11 个时钟周期。（3）改进前 0.8 s，改进后 0.75 s，加速比 = 0.8 / 0.75 ≈ 1.0667。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 0,
+              "rs": 6,
+              "rt": 7,
+              "rd": 5,
+              "imm": 0
+            },
+            "expect": {
+              "hex": "0x00C72800"
+            }
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 35,
+              "rs": 5,
+              "rt": 8,
+              "rd": 0,
+              "imm": 100
+            },
+            "expect": {
+              "hex": "0x8CA80064"
+            }
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "params": {
+              "opcode": 4,
+              "rs": 1,
+              "rt": 2,
+              "rd": 0,
+              "imm": 4
+            },
+            "expect": {
+              "hex": "0x10220004"
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 6,
+              "stalls": 1
+            },
+            "expect": {
+              "cycles": 11
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "performance",
+            "params": {
+              "instruction_count": 1000000000,
+              "clock_hz": 2000000000,
+              "cpi_before": 1.6,
+              "cpi_after": 1.5
+            },
+            "expect": {
+              "beforeSeconds": 0.8,
+              "afterSeconds": 0.75,
+              "speedup": 1.0666666666666667
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-91df6184e5e08f094fa5395d10e75f031db93816",
+        "contentHash": "817b79427aefe0bdee6746577a8e7f1d12aa619b3b4d05df7dad2acf3358cb72",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.101Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "topic": "虚拟内存页面置换与缺页/地址转换",
+      "prompt": "某计算机系统按字节编址，采用请求分页虚拟存储管理，页面大小为 4 KB（4096 B），主存物理块（页框）数为 3，初始时所有物理块均为空。页表项中包含有效位、物理块号等字段，采用 FIFO 页面置换算法，且页面调入主存的时刻即视为占用物理块的时刻。已知某进程依次访问的虚拟地址（十六进制）序列为：\n0x1A3C, 0x2B40, 0x1A3C, 0x3C58, 0x2B40, 0x4D60, 0x1A3C, 0x3C58, 0x5E70, 0x2B40。\n（1）将上述虚拟地址序列转换为页号序列（页号 = 虚拟地址 ÷ 4096 的商，用十进制表示），并说明每个页号对应的页内偏移量（用十六进制表示）。\n（2）采用 FIFO 页面置换算法，求整个访问序列结束时的缺页次数，并给出每次访问后主存中驻留的页号（按物理块号从小到大排列，空块用“-”表示）。\n（3）若将物理块数增加到 4，仍采用 FIFO 算法，求缺页次数，并判断是否出现 Belady 异常（即物理块数增加后缺页次数反而增加），简要说明理由。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "（1）页号与页内偏移量",
+          "points": 3,
+          "reference": "页面大小 4096 B = 0x1000，故页号 = 虚拟地址高 12 位（十六进制地址右移 3 个十六进制位），页内偏移 = 低 12 位（即十六进制地址的后 3 位）。\n逐个转换：\n0x1A3C → 页号 1，偏移 0xA3C\n0x2B40 → 页号 2，偏移 0xB40\n0x1A3C → 页号 1，偏移 0xA3C\n0x3C58 → 页号 3，偏移 0xC58\n0x2B40 → 页号 2，偏移 0xB40\n0x4D60 → 页号 4，偏移 0xD60\n0x1A3C → 页号 1，偏移 0xA3C\n0x3C58 → 页号 3，偏移 0xC58\n0x5E70 → 页号 5，偏移 0xE70\n0x2B40 → 页号 2，偏移 0xB40\n页号序列为：1, 2, 1, 3, 2, 4, 1, 3, 5, 2（十进制）。\n答案：页号序列 1,2,1,3,2,4,1,3,5,2；对应偏移量依次为 0xA3C, 0xB40, 0xA3C, 0xC58, 0xB40, 0xD60, 0xA3C, 0xC58, 0xE70, 0xB40。"
+        },
+        {
+          "id": "p2",
+          "label": "（2）FIFO 缺页次数与驻留页",
+          "points": 3,
+          "reference": "物理块数 3，FIFO（先进先出，按调入顺序淘汰最早调入的页）。逐次访问（页号序列 1,2,1,3,2,4,1,3,5,2）：\n1) 访问页 1：缺页，调入块 0。驻留：[1, -, -]\n2) 访问页 2：缺页，调入块 1。驻留：[1, 2, -]\n3) 访问页 1：命中。驻留：[1, 2, -]\n4) 访问页 3：缺页，调入块 2。驻留：[1, 2, 3]\n5) 访问页 2：命中。驻留：[1, 2, 3]\n6) 访问页 4：缺页，淘汰最早调入的页 1（块 0），调入块 0。驻留：[4, 2, 3]\n7) 访问页 1：缺页，淘汰最早调入的页 2（块 1），调入块 1。驻留：[4, 1, 3]\n8) 访问页 3：命中。驻留：[4, 1, 3]\n9) 访问页 5：缺页，淘汰最早调入的页 3（块 2），调入块 2。驻留：[4, 1, 5]\n10) 访问页 2：缺页，淘汰最早调入的页 4（块 0），调入块 0。驻留：[2, 1, 5]\n缺页次数 = 7（命中 3 次：第 3、5、8 次访问）。\n答案：缺页次数 7；最终驻留页（块 0,1,2）为 2, 1, 5。"
+        },
+        {
+          "id": "p3",
+          "label": "（3）块数为 4 时的缺页次数与 Belady 异常",
+          "points": 2,
+          "reference": "物理块数 4，FIFO，页号序列 1,2,1,3,2,4,1,3,5,2：\n1) 页 1：缺页，调入。驻留：[1,-,-,-]\n2) 页 2：缺页，调入。驻留：[1,2,-,-]\n3) 页 1：命中。\n4) 页 3：缺页，调入。驻留：[1,2,3,-]\n5) 页 2：命中。\n6) 页 4：缺页，调入。驻留：[1,2,3,4]\n7) 页 1：命中。\n8) 页 3：命中。\n9) 页 5：缺页，淘汰最早调入的页 1。驻留：[5,2,3,4]\n10) 页 2：命中。\n缺页次数 = 5。\n与块数 3 时的 7 次相比，缺页次数减少，未出现 Belady 异常。\n答案：块数 4 时缺页次数 5；不出现 Belady 异常，因为缺页次数随物理块数增加而减少（7 → 5）。"
+        }
+      ],
+      "explanation": "本题考查请求分页系统中的地址转换（页号/页内偏移划分）与 FIFO 页面置换算法的执行过程，并通过对比不同物理块数下的缺页次数理解 Belady 异常。解题关键：（1）页面大小 4 KB，十六进制地址低 3 位为页内偏移，高位为页号；（2）FIFO 按调入顺序淘汰，需记录每次调入顺序，注意命中时不改变调入顺序；（3）比较块数 3 与 4 的缺页次数判断 Belady 异常。总分 3+3+2 = 8 分。",
+      "id": "r4-408-c45",
+      "questionVersion": 1,
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "points": 8,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fe832a8d4c396ff5fa2451bb138d4d47daba9c8e",
+        "rulesVersion": null
+      },
+      "difficulty": "中等",
+      "answer": "（1）页号序列：1, 2, 1, 3, 2, 4, 1, 3, 5, 2；对应页内偏移量依次为 0xA3C, 0xB40, 0xA3C, 0xC58, 0xB40, 0xD60, 0xA3C, 0xC58, 0xE70, 0xB40。（2）物理块数为 3 时，FIFO 缺页次数为 7，最终驻留页（块 0,1,2）为 2, 1, 5。（3）物理块数为 4 时，FIFO 缺页次数为 5；缺页次数由 7 降为 5，本访问序列不出现 Belady 异常。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "params": {
+              "sequence": [
+                6716,
+                11072,
+                6716,
+                15448,
+                11072,
+                19808,
+                6716,
+                15448,
+                24176,
+                11072
+              ],
+              "page_size": 4096
+            },
+            "expect": {
+              "pages": [
+                1,
+                2,
+                1,
+                3,
+                2,
+                4,
+                1,
+                3,
+                5,
+                2
+              ],
+              "offsets": [
+                2620,
+                2880,
+                2620,
+                3160,
+                2880,
+                3424,
+                2620,
+                3160,
+                3696,
+                2880
+              ]
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                1,
+                2,
+                1,
+                3,
+                2,
+                4,
+                1,
+                3,
+                5,
+                2
+              ],
+              "frames": 3
+            },
+            "expect": {
+              "misses": 7,
+              "finalState": [
+                2,
+                1,
+                5
+              ]
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                1,
+                2,
+                1,
+                3,
+                2,
+                4,
+                1,
+                3,
+                5,
+                2
+              ],
+              "frames": 4
+            },
+            "expect": {
+              "misses": 5,
+              "finalState": [
+                5,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-fe832a8d4c396ff5fa2451bb138d4d47daba9c8e",
+        "contentHash": "158e0d6ca757ad2b8cad0efc9d44aeaf1757944faf46ee7c4298623b2e915aff",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.101Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "topic": "进程同步/调度/银行家算法综合",
+      "prompt": "某系统有 4 类资源 R1、R2、R3、R4，可用资源向量 Available = (2, 1, 2, 0)。系统中有 5 个进程 P0~P4，其最大需求矩阵 Max 和当前已分配矩阵 Allocation 如下（行顺序为 P0~P4，列顺序为 R1~R4）：\nMax = [[4,2,1,2],[3,3,2,2],[2,4,1,3],[5,2,2,1],[1,1,3,2]]\nAllocation = [[1,1,0,1],[2,1,1,1],[1,2,1,0],[2,1,1,0],[1,0,2,1]]\n请回答下列问题（各小问相互独立，均基于上述初始状态）：\n(1) 计算 Need 矩阵，并判断当前系统状态是否安全。若安全，给出一个安全序列。\n(2) 若进程 P2 提出请求 Request2 = (1, 1, 0, 1)，系统能否立即分配？请给出判断过程。\n(3) 若进程 P4 提出请求 Request4 = (0, 1, 1, 0)，系统能否立即分配？请给出判断过程。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 计算 Need 矩阵并判断系统安全性（3 分）",
+          "points": 3,
+          "reference": "Need = Max - Allocation：\nP0: (4,2,1,2)-(1,1,0,1) = (3,1,1,1)\nP1: (3,3,2,2)-(2,1,1,1) = (1,2,1,1)\nP2: (2,4,1,3)-(1,2,1,0) = (1,2,0,3)\nP3: (5,2,2,1)-(2,1,1,0) = (3,1,1,1)\nP4: (1,1,3,2)-(1,0,2,1) = (0,1,1,1)\nWork = Available = (2,1,2,0)。\nP0 Need=(3,1,1,1) > Work=(2,1,2,0)（R1 不足），不可执行。\nP1 Need=(1,2,1,1) > Work（R2 不足），不可执行。\nP2 Need=(1,2,0,3) > Work（R2 不足），不可执行。\nP3 Need=(3,1,1,1) > Work（R1 不足），不可执行。\nP4 Need=(0,1,1,1) ≤ Work=(2,1,2,0)？R4: 1 > 0，不可执行。\n所有进程的 Need 均不能被 Work 满足，故当前状态不安全（无安全序列）。",
+          "explanation": "(1) 通过 Need = Max - Allocation 逐行相减得到 Need 矩阵；再用银行家算法安全性检查：Work 初始为 Available，逐个寻找 Need ≤ Work 的进程，若找不到则状态不安全。本题中 Work=(2,1,2,0)，R4 可用为 0，而所有进程的 R4 需求均 ≥1，故无进程可执行，状态不安全。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) P2 请求 (1,1,0,1) 能否分配（2 分）",
+          "points": 2,
+          "reference": "Request2 = (1,1,0,1)。\n第一步：Request2 ≤ Need2 = (1,2,0,3)？(1,1,0,1) ≤ (1,2,0,3) 成立。\n第二步：Request2 ≤ Available = (2,1,2,0)？R4: 1 > 0，不成立。\n故不能立即分配，P2 需等待。",
+          "explanation": "(2) 银行家算法请求处理第一步检查 Request ≤ Need，第二步检查 Request ≤ Available。本题 Available 的 R4 分量为 0，而 Request2 的 R4 分量为 1，超过可用资源，因此直接拒绝（阻塞），无需进入安全性检查。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) P4 请求 (0,1,1,0) 能否分配（2 分）",
+          "points": 2,
+          "reference": "Request4 = (0,1,1,0)。\n第一步：Request4 ≤ Need4 = (0,1,1,1)？成立。\n第二步：Request4 ≤ Available = (2,1,2,0)？(0,1,1,0) ≤ (2,1,2,0) 成立。\n第三步：试探分配后 Available' = (2,1,2,0)-(0,1,1,0) = (2,0,1,0)，Allocation4' = (1,0,2,1)+(0,1,1,0) = (1,1,3,1)，Need4' = (0,1,1,1)-(0,1,1,0) = (0,0,0,1)。\n安全性检查：Work = (2,0,1,0)。\nP0 Need=(3,1,1,1) > Work（R1 不足）。\nP1 Need=(1,2,1,1) > Work（R2 不足）。\nP2 Need=(1,2,0,3) > Work（R2 不足）。\nP3 Need=(3,1,1,1) > Work（R1 不足）。\nP4 Need'=(0,0,0,1) > Work（R4 不足）。\n无进程可执行，试探分配后状态不安全，故不能立即分配，P4 需等待。",
+          "explanation": "(3) Request4 满足 ≤Need 且 ≤Available，进入试探分配与安全性检查。试探分配后 Work=(2,0,1,0)，R2 可用为 0、R4 可用为 0，而所有进程的 Need 在 R2 或 R4 上仍有需求（P4 的 R4 需求为 1），无法找到可执行进程，故状态不安全，撤销分配，P4 等待。"
+        }
+      ],
+      "id": "r4-408-c46",
+      "questionVersion": 1,
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "points": 7,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b6da44c740dfa44e3fc0ecc82037b184bcf1cbce",
+        "rulesVersion": null
+      },
+      "difficulty": "较难",
+      "explanation": "本题考查银行家算法的两个方向：安全性检查与资源请求处理。安全性检查以 Work = Available 为初始工作向量，反复寻找 Need ≤ Work 的进程执行并回收其 Allocation；本题 Available = (2,1,2,0)，R4 可用为 0，而所有进程对 R4 的 Need 均至少为 1，因此没有任何进程可执行，当前状态不安全，不存在安全序列。请求处理先检查 Request ≤ Need 与 Request ≤ Available，再试探分配并重新做安全性检查；P2 的请求在第二步因 R4 超过可用资源被拒绝，P4 的请求虽通过前两步检查，但试探分配后仍找不到可执行进程，状态不安全，故撤消试探分配并令 P4 等待。三个小问相互独立，均基于题给的初始状态。",
+      "answer": "（1）Need 矩阵为 P0(3,1,1,1)、P1(1,2,1,1)、P2(1,2,0,3)、P3(3,1,1,1)、P4(0,1,1,1)；由于 Available 的 R4 分量为 0 且所有进程的 R4 需求均 ≥ 1，没有进程能满足 Need ≤ Work，故当前状态不安全，不存在安全序列。（2）P2 的 Request2 = (1,1,0,1) ≤ Need2，但 R4 需求 1 > Available 的 R4 分量 0，不能立即分配，P2 等待。（3）P4 的 Request4 = (0,1,1,0) 同时满足 ≤ Need4 与 ≤ Available，试探分配后 Available' = (2,0,1,0)、Need4' = (0,0,0,1)，仍无进程可执行，安全性检查不通过，故不能立即分配，P4 等待。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "params": {
+              "available": [
+                2,
+                1,
+                2,
+                0
+              ],
+              "maximum": [
+                [
+                  4,
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  2,
+                  1
+                ]
+              ]
+            },
+            "expect": {
+              "need": [
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "safe": false,
+              "sequence": []
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "banker_request",
+            "params": {
+              "available": [
+                2,
+                1,
+                2,
+                0
+              ],
+              "maximum": [
+                [
+                  4,
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  2,
+                  1
+                ]
+              ],
+              "process": 2,
+              "request": [
+                1,
+                1,
+                0,
+                1
+              ]
+            },
+            "expect": {
+              "granted": false,
+              "reason": "exceeds-available"
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "params": {
+              "available": [
+                2,
+                1,
+                2,
+                0
+              ],
+              "maximum": [
+                [
+                  4,
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  2,
+                  1
+                ]
+              ],
+              "process": 4,
+              "request": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "expect": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                2,
+                0,
+                1,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-b6da44c740dfa44e3fc0ecc82037b184bcf1cbce",
+        "contentHash": "30892c273558a10d505ccd085fd2d333ac885367491a9c41b1ec0faa9af89406",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.101Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
+    },
+    {
+      "id": "r4-408-c47",
+      "questionVersion": 1,
+      "subject": "计算机网络",
+      "topic": "子网划分、往返时延与 TCP 慢启动综合",
+      "type": "short",
+      "scene": "exam408",
+      "points": 9,
+      "difficulty": "较难",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-77296b6388a958b8a39b51c861d7787b7adfba32",
+        "rulesVersion": null
+      },
+      "prompt": "某公司的 IPv4 网络使用前缀长度 26 的子网划分。主机 A 的 IP 地址为 192.168.10.13/26，主机 B 的 IP 地址为 192.168.10.75/26；A 与 B 位于不同子网，通过两台路由器 R1、R2 互联：数据从 A 出发依次经过链路 A→R1、R1→R2、R2→B。每条链路的单向传播时延均为 1 ms，每台路由器的处理时延均为 1 ms，所有链路带宽均为 100 Mb/s；忽略排队时延。\nTCP 采用慢启动：初始拥塞窗口 cwnd = 1 MSS，慢启动门限 ssthresh = 8 MSS；每收到一个确认cwnd 增加 1 MSS（尚未达到 ssthresh）；接收方每收到一个报文段立即发送确认（忽略延迟确认），发送方在途未确认报文段数不超过 cwnd；初始时没有已发送未确认的报文段。\n请回答下列问题：\n（1）（3 分）求主机 A 所在子网的网络地址、广播地址、可用主机地址范围和可用主机数；并写出主机 B 所在子网的网络地址与子网掩码。\n（2）（3 分）主机 A 向主机 B 发送一个长度为 1500 B 的 IP 数据报（含 IP 首部）；主机 B 收到后立即返回一个长度为 40 B 的 IP 数据报承载的 TCP 确认报文段（含 IP 首部与 TCP 首部）。求从主机 A 开始发送该数据报，到主机 A 收到确认报文段为止的总时间（ms，保留 4 位小数）。\n（3）（3 分）该 TCP 连接从第 1 个报文段开始按序号依次发送：只要在途未确认报文段数小于 cwnd，发送方就连续发送后续报文段；同一轮连续发送期间不处理新到达的确认；每收到一个确认（每确认一个报文段）将 cwnd 增加 1 MSS。问：发送第 5 个报文段时 cwnd 的值是多少 MSS？发送完第 5 个报文段后、处理下一个确认之前，在途未确认的报文段数是多少？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "（1）子网地址与可用主机范围（3 分）",
+          "points": 3,
+          "reference": "/26 表示网络前缀 26 位、主机位 6 位，每个子网包含 2^6 = 64 个地址。\nA 的地址 192.168.10.13 落在 192.168.10.0/26：网络地址 192.168.10.0，广播地址 192.168.10.63，可用主机地址范围 192.168.10.1~192.168.10.62，可用主机数 62。\nB 的地址 192.168.10.75 落在 192.168.10.64/26：网络地址 192.168.10.64，子网掩码 255.255.255.192。"
+        },
+        {
+          "id": "p2",
+          "label": "（2）发送数据报到收到确认的总时间（3 分）",
+          "points": 3,
+          "reference": "数据报 1500 B = 12000 bit，发送时延 = 12000 / (100×10^6) s = 0.12 ms。\nA→B 单向：3 段链路传播时延 3 × 1 ms = 3 ms；2 台路由器处理时延 2 × 1 ms = 2 ms；发送时延 0.12 ms；合计 0.12 + 3 + 2 = 5.12 ms。\n确认报文 40 B = 320 bit，发送时延 = 320 / (100×10^6) s = 0.0032 ms；B→A 单向 = 0.0032 + 3 + 2 = 5.0032 ms。\n总时间 = 5.12 + 5.0032 = 10.1232 ms。"
+        },
+        {
+          "id": "p3",
+          "label": "（3）慢启动窗口与在途报文段（3 分）",
+          "points": 3,
+          "reference": "初始 cwnd = 1 MSS，且初始在途未确认报文段数为 0。\n发送第 1 个报文段（发送时 cwnd = 1），随后收到其确认，cwnd 增加 1 变为 2。\n在途为 0、cwnd = 2：连续发送第 2、3 个报文段；此时发送第 3 个报文段时 cwnd = 2。\n收到第 2 个报文段的确认后，cwnd 变为 3；此时在途未确认为第 3 个报文段（1 个），小于 cwnd = 3，故连续发送第 4、5 个报文段。\n因此发送第 5 个报文段时 cwnd = 3 MSS；发送完第 5 个报文段后、处理下一个确认之前，在途未确认的报文段为第 3、4、5 个，共 3 个。"
+        }
+      ],
+      "explanation": "本题考查子网划分、数据报往返时延的分解计算以及 TCP 慢启动窗口演进。子网按前缀长度确定块大小与网络/广播地址；时延按“发送时延 + 传播时延 + 路由器处理时延”分别计算去程与回程；慢启动中每收到一个确认 cwnd 加 1 MSS，发送方只有在途未确认数小于 cwnd 时才能继续发送，据此可唯一确定发送第 5 个报文段时的窗口与在途数。",
+      "answer": "（1）A 子网：192.168.10.0/26，广播 192.168.10.63，可用主机 192.168.10.1~192.168.10.62，共 62 个；B 子网：192.168.10.64/26，掩码 255.255.255.192。（2）去程 5.12 ms，回程 5.0032 ms，总时间 10.1232 ms。（3）发送第 5 个报文段时 cwnd = 3 MSS；发送完第 5 个报文段后、处理下一个确认前，在途未确认报文段数为 3。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "params": {
+              "ip": "192.168.10.13",
+              "prefix": 26
+            },
+            "expect": {
+              "network": "192.168.10.0",
+              "broadcast": "192.168.10.63",
+              "first": "192.168.10.1",
+              "last": "192.168.10.62",
+              "hosts": 62
+            }
+          },
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "params": {
+              "ip": "192.168.10.75",
+              "prefix": 26
+            },
+            "expect": {
+              "network": "192.168.10.64",
+              "mask": "255.255.255.192"
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "rtt_ms",
+            "params": {
+              "data_bytes": 1500,
+              "ack_bytes": 40,
+              "bandwidth_bps": 100000000,
+              "propagation_ms": 1.0,
+              "links": 3,
+              "routers": 2,
+              "router_ms": 1.0
+            },
+            "expect": {
+              "dataSendMs": 0.12,
+              "ackSendMs": 0.0032,
+              "dataArrivalMs": 5.12,
+              "ackArrivalMs": 5.0032,
+              "rttMs": 10.1232
+            }
+          },
+          {
+            "part": "p3",
+            "solver": "tcp_slow_start",
+            "params": {
+              "initial_cwnd": 1,
+              "ssthresh": 8,
+              "max_segment": 5
+            },
+            "expect": {
+              "cwndAtFinalSegment": 3,
+              "inflightAfterFinalSegment": 3
+            }
+          }
+        ]
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "auditId": "audit-77296b6388a958b8a39b51c861d7787b7adfba32",
+        "contentHash": "cb04eb5122d6458685a1ae2a2225ac59472b5aa831767fb6370fa6a04c23fc37",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "auditedAt": "2026-12-13T07:39:43.101Z"
+      },
+      "previousReviews": [
+        {
+          "status": "candidate_v2",
+          "method": "qa-v2-pending-apply"
+        }
+      ]
     }
   ],
   "rejected": [
