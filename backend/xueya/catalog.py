@@ -566,9 +566,14 @@ class CatalogRepository:
                 'mastered': mastered, 'latest': list(latest.values())}
 
     def review_questions(self, owner_id, *, limit=100):
+        # Latest attempt per question with a stable tie-break: two attempts can share
+        # the same millisecond timestamp, so the highest rowid must win deterministically.
         rows = self.db.all("SELECT a.* FROM attempts a JOIN questions q ON q.id=a.question_id "
-                           "JOIN (SELECT question_id,MAX(created_at) m FROM attempts WHERE owner_id=? GROUP BY question_id) latest "
-                           "ON latest.question_id=a.question_id AND latest.m=a.created_at WHERE a.owner_id=? ORDER BY a.created_at DESC LIMIT ?",
+                           "WHERE a.owner_id=? AND a.rowid IN ("
+                           "  SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER ("
+                           "    PARTITION BY question_id ORDER BY created_at DESC, rowid DESC) rn "
+                           "    FROM attempts WHERE owner_id=?) WHERE rn=1)"
+                           " ORDER BY a.created_at DESC, a.rowid DESC LIMIT ?",
                            (owner_id, owner_id, int(max(1, min(500, limit)))))
         active = set()
         username = self._exam_username(owner_id)
