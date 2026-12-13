@@ -40,15 +40,15 @@ def _question_value(course, item):
 
 
 def leaf_published_coverage(db, repo, course_id):
-    rows = db.all('SELECT q.id,v.review_status,v.content_hash,v.version,q.current_version,q.visibility,'
-                  'qk.node_id FROM questions q '
+    # Course question versions may predate the courseId/topic metadata repair, so the
+    # course is resolved through question_knowledge -> knowledge_nodes, not v.course_id.
+    rows = db.all('SELECT DISTINCT q.id,q.current_version,v.content_hash,qk.node_id FROM questions q '
                   'JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version '
-                  'LEFT JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=q.current_version '
-                  "WHERE v.course_id=? AND q.status='active' AND v.review_status='approved'", (course_id,))
+                  'JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=q.current_version '
+                  'JOIN knowledge_nodes k ON k.id=qk.node_id '
+                  "WHERE k.course_id=? AND q.status='active' AND v.review_status='approved'", (course_id,))
     coverage = {}
     for row in rows:
-        if row.get('node_id') is None:
-            continue
         if not repo.publication_ok(row['id'], row['current_version'], row['content_hash']):
             continue
         coverage[row['node_id']] = coverage.get(row['node_id'], 0) + 1
