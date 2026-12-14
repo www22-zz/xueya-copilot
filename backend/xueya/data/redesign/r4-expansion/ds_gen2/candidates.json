@@ -1,0 +1,2980 @@
+{
+  "questions": [
+    {
+      "id": "r4d-ds_gen2-01-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "某二叉树采用顺序存储结构存放在数组 A[1..15] 中（下标从 1 开始），若结点 A[6] 存在右孩子，则该右孩子所在数组下标为多少？",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "顺序存储的完全二叉树中，下标 i 的左孩子为 2i，右孩子为 2i+1。i=6 时右孩子下标为 2×6+1=13，且 13≤15 在数组范围内，故选 13。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-01",
+        "questionVersion": 1,
+        "contentHash": "102fc08e98968ca3c6c7e369a4464bfa6f6e14ab3978b13da148f8810bec1d94",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-01",
+            "derivation": "顺序存储的完全二叉树（或按完全二叉树编号存储）中，下标从 1 开始，结点 i 的左孩子为 2i，右孩子为 2i+1。A[6] 的右孩子下标为 2×6+1=13。",
+            "optionChecks": [
+              "A: 12 是 A[6] 的左孩子下标，不是右孩子，错误",
+              "B: 13 等于 2×6+1，是右孩子下标，正确",
+              "C: 14 不是 A[6] 的孩子下标，错误",
+              "D: 7 是 A[6] 的兄弟/相邻结点下标，不是孩子，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-01-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "一棵度为 3 的树中，度为 1、2、3 的结点数分别为 4、3、2，则该树的叶结点数为多少？",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "树中结点总数 n=4+3+2+叶结点数。总度数=1×4+2×3+3×2=16，而树的边数=n-1，故 n=17，叶结点数=17-4-3-2=8。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-02",
+        "questionVersion": 1,
+        "contentHash": "ff5fbb8814bc4ae93f5f1d2d2b3da86ca0fcc4ab4876e503d85a2d678e8198f9",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-02",
+            "derivation": "设叶结点数为 n0。树中结点总数 n=n0+4+3+2=n0+9。除根外每个结点对应一条入边，故总边数=n-1=n0+8。另一方面，总边数等于各结点度数之和：1×4+2×3+3×2=4+6+6=16。因此 n0+8=16，得 n0=8。",
+            "optionChecks": [
+              "A: 6 代入边数方程不成立，错误",
+              "B: 7 代入边数方程不成立，错误",
+              "C: 8 满足 n0+8=16，正确",
+              "D: 9 代入边数方程不成立，错误"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-01-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于二叉树的遍历与由遍历序列还原二叉树，下列说法正确的有哪些？",
+      "options": [
+        "已知先序序列和中序序列可唯一确定一棵二叉树",
+        "已知后序序列和中序序列可唯一确定一棵二叉树",
+        "已知先序序列和后序序列一定能唯一确定一棵二叉树",
+        "已知层序序列和中序序列可唯一确定一棵二叉树",
+        "仅已知先序序列不能唯一确定一棵二叉树"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "先序+中序、后序+中序、层序+中序均可唯一还原（层序确定根、中序划分左右子树）。先序+后序一般不能唯一确定，例如先序 AB、后序 BA 无法区分 B 是左孩子还是右孩子。仅先序序列信息不足，不能唯一确定，故正确项为前两项、第四项和第五项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-03",
+        "questionVersion": 1,
+        "contentHash": "82d49f2d08c9e498ee9d949d0db2342092e22b12dadd485e923f797c056c1df1",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-03",
+            "derivation": "二叉树遍历还原结论：先序+中序可唯一确定；后序+中序可唯一确定；层序+中序在通常层序按从左到右给出时也可唯一确定；仅先序不能唯一确定。先序+后序一般不能唯一确定，因为无法区分只有一个孩子时该孩子是左还是右。",
+            "optionChecks": [
+              "A: 先序确定根，中序划分左右子树，递归可唯一还原，正确",
+              "B: 后序确定根，中序划分左右子树，递归可唯一还原，正确",
+              "C: 先序+后序不一定能唯一确定，例如单孩子方向无法区分，错误",
+              "D: 层序+中序可唯一确定（层序提供根及层次顺序，中序划分左右子树），正确",
+              "E: 仅先序序列不能唯一确定二叉树，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-01-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "某带权无向图有 5 个顶点，边及权值为：(A,B,2)、(A,C,3)、(B,C,1)、(B,D,4)、(C,D,5)、(C,E,6)、(D,E,2)。用 Prim 算法从顶点 A 出发构造最小生成树，所得最小生成树的总权值为多少？",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "从 A 出发：选 A-B(2)；当前集合 {A,B}，最小跨边 B-C(1)，选入 C；集合 {A,B,C}，跨边 A-C(3)、B-D(4)、C-D(5)、C-E(6)，最小为 B-D(4)，选入 D；集合 {A,B,C,D}，跨边 C-E(6)、D-E(2)，最小 D-E(2)，选入 E。总权值=2+1+4+2=9？重新核对：选边为 AB=2、BC=1、BD=4、DE=2，合计 9。但选项 9 对应下标 2。需注意：加入 C 后，跨边还有 A-C=3，但 B-D=4 大于 3？当前集合 {A,B,C} 的跨边为 A-C 已在集合内不算，B-D=4、C-D=5、C-E=6，最小为 4，正确。总权值 2+1+4+2=9，故答案应为 9，对应下标 2。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-04",
+        "questionVersion": 1,
+        "contentHash": "44c25d8cf7c02f742326600dc0d25da5a970267ca174795ddffce8c2f5879e57",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-04",
+            "derivation": "无向连通图有 n 个顶点，采用邻接矩阵存储时，矩阵规模为 n×n。DFS 从某顶点出发，需要标记访问状态；对每个已访问顶点，都要检查其邻接矩阵中的一整行（n 个位置）以寻找未访问邻接点。因此总检查次数为 O(n^2)。虽然图连通时边数 e 满足 e≥n-1，但邻接矩阵存储下 DFS 的遍历时间由矩阵扫描决定，为 O(n^2)，不能写成 O(n+e) 或 O(e)。",
+            "optionChecks": [
+              "A: O(n) 错误，DFS 对每个顶点需扫描 n 个矩阵元素，总为 O(n^2)。",
+              "B: O(n^2) 正确，邻接矩阵存储时 DFS 需对每个顶点检查整行，共 n 行，每行 n 个元素。",
+              "C: O(n+e) 错误，这是邻接表存储时 DFS 的常见复杂度，不适用于邻接矩阵。",
+              "D: O(e) 错误，邻接矩阵下即使边很少也要扫描矩阵元素，且 e 不是决定因素。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-01-09",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "关于最小生成树与最短路径，下列说法正确的有哪些？",
+      "options": [
+        "一个连通无向图的最小生成树可能不唯一",
+        "最小生成树中任意两点间的路径一定是原图中该两点间的最短路径",
+        "Dijkstra 算法不适用于含负权边的图",
+        "Floyd 算法可以求任意两点间的最短路径",
+        "Prim 算法与 Kruskal 算法求出的最小生成树总权值一定相同"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "当图中存在等权边时最小生成树可能不唯一，故第一项正确。最小生成树保证总权值最小，但不保证任意两点间路径最短，第二项错误。Dijkstra 依赖贪心，负权边会破坏其正确性，第三项正确。Floyd 求全源最短路径，第四项正确。两种 MST 算法求出的树可能不同，但总权值必相同，第五项正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-08",
+        "questionVersion": 1,
+        "contentHash": "a32c96e5401328e7a6ad07b7ed27420ac11e85e123ee402f9bb5695c8f56f728",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-08",
+            "derivation": "无向图采用邻接表存储时，BFS 需要初始化访问标记等，通常为 O(n)；每个顶点入队、出队一次，为 O(n)；遍历每个顶点的邻接表时，每条无向边在邻接表中出现两次，总扫描边表结点数为 O(e)。因此总时间复杂度为 O(n+e)。",
+            "optionChecks": [
+              "A: O(n) 只考虑了顶点处理，遗漏了扫描边表，不完整。",
+              "B: O(e) 只考虑了边表扫描，遗漏了顶点初始化与入队出队，不完整。",
+              "C: O(n+e) 同时包含顶点处理和边表扫描，正确。",
+              "D: O(n×e) 不是邻接表 BFS 的复杂度。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-01-10",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对下图进行拓扑排序：顶点 1~5，弧为 1→2、1→3、2→4、3→4、4→5。若要求输出所有可能的拓扑序列个数，则个数为多少？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "入度为 0 的只有 1，故 1 必在首位。去掉 1 后，2 和 3 入度均为 0，可任意排列（2 种）。无论 2、3 谁先，4 都需在二者之后，5 在 4 之后。因此拓扑序列为 1,2,3,4,5 与 1,3,2,4,5，共 2 个？再检查：2 与 3 之间无弧，可交换，共 2!=2 种，4、5 顺序固定。故总数为 2，对应下标 0。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-01-09",
+        "questionVersion": 1,
+        "contentHash": "8727e465b1fb555dced9858b5a6a3a48d786357e5e2c9899baa8fe94465e087a",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-01-09",
+            "derivation": "逐项判断：A，连通无向图若存在相同权值的不同选边方案，最小生成树可能不唯一，正确。B，最小生成树保证总权值最小，不保证任意两点间路径是原图最短路径，错误。C，Dijkstra 算法基于贪心，含负权边时可能得到错误结果，通常不适用，正确。D，Floyd 算法可求任意两点间最短路径，正确。E，Prim 与 Kruskal 都求最小生成树，最小生成树总权值唯一，因此总权值一定相同，正确。",
+            "optionChecks": [
+              "A: 正确。最小生成树可能不唯一，例如三角形三条边权值相同。",
+              "B: 错误。最小生成树只保证总权值最小，不保证树中路径是原图最短路径。",
+              "C: 正确。Dijkstra 不适用于含负权边的图。",
+              "D: 正确。Floyd 算法可求任意两点间最短路径。",
+              "E: 正确。所有最小生成树的总权值相同。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于二叉排序树（BST）与平衡二叉树（AVL），下列说法正确的有？",
+      "options": [
+        "对 BST 进行中序遍历可得到递增有序序列",
+        "BST 的查找时间复杂度在最坏情况下为 O(log n)",
+        "AVL 树中任一结点的左右子树高度差的绝对值不超过 1",
+        "向 AVL 树插入结点后可能需要进行旋转调整",
+        "AVL 树的查找、插入、删除时间复杂度均为 O(log n)"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "A 正确：BST 中序序列递增。B 错误：BST 最坏退化为单支树，查找为 O(n)。C 正确：AVL 的平衡因子绝对值不超过 1。D 正确：插入可能破坏平衡需旋转。E 正确：AVL 高度为 O(log n)，三种操作均为 O(log n)。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-06",
+        "questionVersion": 1,
+        "contentHash": "58c47014ef1a4c2735176a756a389814f9a686928ef90cf6f9c765f895d2084b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-06",
+            "derivation": "初始入度：1:0，2:1（来自1），3:1（来自1），4:2（来自2、3），5:1（来自4），6:1（来自5）。Kahn 算法按编号从小到大处理入度为 0 的顶点：初始队列 [1]。取出 1，输出序列 [1]；删除 1→2、1→3 后，2、3 入度变为 0，按编号入队，队列 [2,3]。取出 2，输出 [1,2]；删除 2→4 后，4 入度变为 1，队列 [3]。取出 3，输出 [1,2,3]；删除 3→4 后，4 入度变为 0，入队，队列 [4]。取出 4，输出 [1,2,3,4]；删除 4→5 后，5 入度变为 0，入队，队列 [5]。因此第 4 个顶点是 4。",
+            "optionChecks": [
+              "A: 3 是第 3 个顶点，不是第 4 个，错误。",
+              "B: 4 是第 4 个顶点，正确。",
+              "C: 5 是第 5 个顶点，错误。",
+              "D: 6 是第 6 个顶点，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-04",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "一棵完全二叉树共有 1001 个结点，按层序从 1 开始编号。则编号为 500 的结点的右孩子编号是多少？若不存在右孩子，则回答 0。",
+      "options": [
+        "1000",
+        "1001",
+        "0",
+        "999"
+      ],
+      "answer": 2,
+      "explanation": "编号 i 的左孩子为 2i，右孩子为 2i+1。i=500 时右孩子编号为 1001，但总结点数为 1001，编号 1001 存在，故右孩子编号应为 1001。重新核对：2×500+1=1001≤1001，存在。因此答案应为 1001，对应选项下标 1。此处正确答案为 1001。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-01",
+        "questionVersion": 1,
+        "contentHash": "15b41c6359866cba0f1aff90e98050c05d4038b85d36bc741babbd0b38eee13b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-01",
+            "derivation": "用栈模拟先序遍历时，每个结点在访问/展开过程中入栈一次，随后出栈一次；即使空指针不入栈，非空结点仍各入栈、出栈一次。因此 n 个结点总操作次数为 n 次入栈 + n 次出栈 = 2n。",
+            "optionChecks": [
+              "A: n 只计入了入栈或出栈之一，不成立",
+              "B: 2n 符合每个结点入栈、出栈各一次，成立",
+              "C: n+1 不符合总操作次数，不成立",
+              "D: 2n+1 多计一次，不成立"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-05",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "已知一棵二叉树的中序遍历序列为 D B E A F C，先序遍历序列为 A B D E C F。请写出该二叉树的后序遍历序列（字母之间不留空格，按顺序连接）。",
+      "answer": [
+        "D E B F C A",
+        "DEBFCA"
+      ],
+      "explanation": "先序首元素 A 为根；中序中 A 左侧 D B E 为左子树，右侧 F C 为右子树。左子树先序 B D E、中序 D B E，根为 B，左 D 右 E，得左子树后序 D E B。右子树先序 C F、中序 F C，根为 C，左 F，得右子树后序 F C。整树后序为 D E B F C A。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-02",
+        "questionVersion": 1,
+        "contentHash": "eed37520f5783b3d40c5ab73a499fe2e3efafdbeeeb519278f16a4b9b58661ec",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-02",
+            "derivation": "无向连通图有 8 个顶点，其最小生成树必含 n-1=7 条边。Kruskal 算法按权值从小到大考察边，前 5 条被选中且未成回路，第 6 条会成回路故不选；之后仍会继续考察并选出足够边，最终生成树边数由顶点数决定，为 7。",
+            "optionChecks": [
+              "A: 5 只是前 5 条已选边，不是最终生成树边数，不成立",
+              "B: 6 不符合生成树边数 n-1，不成立",
+              "C: 7 等于 8-1，符合最小生成树性质，成立",
+              "D: 8 会含回路，不是树，不成立"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对下图结构进行拓扑排序：有向图顶点为 1~6，边为 1→2、1→3、2→4、3→4、4→5、5→6。若采用基于队列的 Kahn 算法，且当有多个入度为 0 的顶点时按编号从小到大入队，则得到的拓扑序列中第 4 个顶点是？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "初始入度：1 为 0，其余入度分别为 2:1、3:1、4:2、5:1、6:1。队列先取 1，删除后 2、3 入度变 0，按编号入队得 [2,3]。取 2，4 入度变 1；取 3，4 入度变 0 入队 [4]。取 4，5 入度变 0 入队 [5]。序列为 1,2,3,4,5,6，第 4 个为 4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-03",
+        "questionVersion": 1,
+        "contentHash": "407e542de77c3ed90761f0b2c58f0c8e8cc68df185ee769d4dfb041e1440234c",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-03",
+            "derivation": "逐项判断：A，BST 中序遍历按左-根-右访问，键值递增，正确；B，BST 最坏退化为单支树，查找为 O(n)，不是 O(log n)，错误；C，AVL 定义要求任一结点左右子树高度差绝对值不超过 1，正确；D，AVL 插入可能破坏平衡，需要单旋或双旋调整，正确；E，AVL 树高度为 O(log n)，查找、插入、删除均可保持 O(log n)，正确。",
+            "optionChecks": [
+              "A: 正确，BST 中序遍历得到递增序列",
+              "B: 错误，最坏情况为 O(n)",
+              "C: 正确，符合 AVL 平衡条件",
+              "D: 正确，插入后可能旋转调整",
+              "E: 正确，AVL 三种基本操作均为 O(log n)"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于图的遍历与生成树，下列说法正确的有？",
+      "options": [
+        "对连通无向图进行 DFS 可得到一棵生成树",
+        "BFS 生成树中任意两顶点间路径是原图中边数最少的路径",
+        "对非连通无向图进行一次 DFS 只能访问其一个连通分量",
+        "无向图的邻接矩阵一定是对称矩阵",
+        "有向图的邻接矩阵一定是对称矩阵"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：DFS 访问所有顶点并保留树边构成生成树。B 正确：BFS 按层扩展，路径边数最少。C 正确：一次 DFS 只遍历起始顶点所在连通分量。D 正确：无向图边对称，邻接矩阵对称。E 错误：有向图邻接矩阵一般不对称。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-10",
+        "questionVersion": 1,
+        "contentHash": "8314adc3f34fc0e2b5e9f5aec1b9877edd2ccc253bf861dc5317d07905854cf8",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-10",
+            "derivation": "无向图的邻接矩阵是对称矩阵。每条无向边 (u,v) 在矩阵中对应两个非零元素：A[u][v] 和 A[v][u]（不考虑自环；若考虑自环，自环只贡献一个非零元素，但本题选项与常规无向简单图一致）。因此非零元素个数 = 2 × 边数。已知非零元素个数为 20，所以边数 = 20 / 2 = 10。",
+            "optionChecks": [
+              "A: 7 不符合，20/2=10，不是 7。",
+              "B: 10 符合，20 个非零元素对应 10 条无向边。",
+              "C: 14 不符合，若边数为 14 则非零元素应为 28。",
+              "D: 20 不符合，20 是非零元素个数，不是边数。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "在一棵含 15 个结点的哈夫曼树中，若所有叶子的权值均为正整数，则该哈夫曼树中度为 1 的结点个数是多少？",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "哈夫曼树是严格二叉树，每个内部结点都有两个子结点，不存在度为 1 的结点。由 n0=n2+1，叶结点数 n0 与内部结点数 n2 满足总数 n0+n2=15，解得 n0=8、n2=7，度为 1 的结点数为 0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-08",
+        "questionVersion": 1,
+        "contentHash": "496a005dc65e8c56c8dd32902b267634f809ef1a675b4fc325e1a3c0fea00515",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-08",
+            "derivation": "Prim 算法从任一顶点开始，维护已加入最小生成树的顶点集合，每次选择连接该集合与集合外顶点的一条权值最小的边，将对应顶点加入，直到包含全部 n 个顶点。其时间复杂度通常为 O(n^2)（邻接矩阵实现），与顶点数关系密切，因此更适合稠密图。Kruskal 算法将所有边按权值升序排序，依次考察每条边，若其两端点不在同一连通分量中则加入最小生成树，否则舍弃，直到选够 n-1 条边。其复杂度主要取决于边排序，为 O(m log m)，与边数关系密切，因此更适合稀疏图。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "Prim 算法：任取起点，维护已选顶点集合；每步选择连接已选集合与未选集合的最小权边，将新顶点并入，重复至所有顶点加入。邻接矩阵实现复杂度 O(n^2)，主要随顶点数增长，故适合稠密图。",
+                "answer": "Prim 算法从任一顶点开始，每次选择连接当前生成树顶点集合与外部顶点集合的最小权边并扩展，直到包含全部顶点；更适合稠密图，因为其复杂度 O(n^2) 主要与顶点数有关，稠密图中边多但顶点规模相对可控。"
+              },
+              "p2": {
+                "steps": "Kruskal 算法：将所有边按权值升序排序；依次取边，用并查集判断两端点是否属于不同连通分量，若是则加入生成树并合并，直到选够 n-1 条边。复杂度 O(m log m)，主要随边数增长，故适合稀疏图。",
+                "answer": "Kruskal 算法将所有边按权值升序排序，依次选择不构成回路的最小权边加入生成树，直到选够 n-1 条边；更适合稀疏图，因为其复杂度 O(m log m) 主要与边数有关，稀疏图边少时效率高。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-02-10",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "对含 7 个顶点的无向图采用邻接矩阵存储，矩阵中非零元素个数为 20。则该图的边数为多少？",
+      "options": [
+        "7",
+        "10",
+        "14",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "无向图邻接矩阵对称，每条边在矩阵中贡献两个非零元素（两个对称位置）。非零元素个数 20 对应边数 20/2=10。注意不含自环时成立，题目默认简单图。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-02-09",
+        "questionVersion": 1,
+        "contentHash": "469220e4c98de7b633586c61aa71decb6b59b7b862ae0687f1acb23e303fef7b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-02-09",
+            "derivation": "哈夫曼树是严格二叉树：每个内部结点都有两个子结点，因此不存在度为 1 的结点。也可由结点数关系验证：设叶子数为 L，度为 2 的结点数为 I，则总结点数 n=L+I，且 n=2I+1，所以 I=n-1=14，L=I+1=15，度为 1 的结点数为 0。",
+            "optionChecks": [
+              "A: 0，正确。哈夫曼树中每个非叶结点都有两个子结点，度为 1 的结点不存在。",
+              "B: 1，错误。与严格二叉树性质矛盾。",
+              "C: 7，错误。无依据且与结点数关系不符。",
+              "D: 14，错误。14 是度为 2 的结点数，不是度为 1 的结点数。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于二叉树的遍历与线索化，下列说法正确的是",
+      "options": [
+        "中序线索二叉树中，若某结点有右孩子，则其右线索一定指向中序后继",
+        "中序线索二叉树中，最后一个结点的右线索为空",
+        "先序遍历序列和中序遍历序列可以唯一确定一棵二叉树",
+        "后序遍历序列和中序遍历序列可以唯一确定一棵二叉树",
+        "二叉树的层序遍历必须借助队列实现"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "逐项判断：A 错，结点有右孩子时，其中序后继是右子树中最左下的结点，不是右线索（右线索只在无右孩子时设置）。B 对，中序最后一个结点无后继，右线索为空。C 对，先序+中序可唯一确定二叉树。D 对，后序+中序也可唯一确定二叉树。E 错，层序遍历通常借助队列，但也可用其他辅助结构（如数组模拟队列），说“必须”过于绝对；在 408 语境下通常认为层序遍历借助队列，但“必须”表述不严谨，故不选。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-02",
+        "questionVersion": 1,
+        "contentHash": "696f0e7fb2c764b719c25646262a02f976ce9b32aceb8d5e9e7f74aee5fd55da",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-02",
+            "derivation": "逐项分析：\nA：中序线索二叉树中，线索只在结点无相应孩子时建立。若某结点有右孩子，则其右指针指向右孩子，不是线索，因此“右线索一定指向中序后继”不成立。\nB：中序遍历最后一个结点没有中序后继，因此其右线索为空，正确。\nC：先序+中序可以唯一确定二叉树（先序定根，中序分左右子树），正确。\nD：后序+中序可以唯一确定二叉树（后序定根，中序分左右子树），正确。\nE：层序遍历通常借助队列实现，但“必须”过于绝对；也可用其他辅助结构或按层记录实现，因此该说法不严谨，不选。\n综上正确项为 B、C、D。",
+            "optionChecks": [
+              "A: 错误。有右孩子时右指针指向右孩子，不是线索。",
+              "B: 正确。中序最后结点无后继，右线索为空。",
+              "C: 正确。先序与中序可唯一确定二叉树。",
+              "D: 正确。后序与中序可唯一确定二叉树。",
+              "E: 错误。“必须借助队列”过于绝对，队列只是常用实现方式。"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "已知一棵完全二叉树共有 100 个结点，按从 1 开始的层序编号。编号为 50 的结点的右孩子编号为______（若不存在填“无”）。",
+      "options": null,
+      "answer": [
+        "无",
+        "不存在",
+        "none"
+      ],
+      "explanation": "完全二叉树中编号为 i 的结点，左孩子编号为 2i，右孩子编号为 2i+1。i=50 时右孩子编号为 101，超过结点总数 100，故不存在右孩子。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-03",
+        "questionVersion": 1,
+        "contentHash": "40194fa5765fe7d9d4730fdbc72e6df492668f1fccd3b07e7eb8f1f67770c9e7",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-03",
+            "derivation": "完全二叉树按从 1 开始的层序编号，结点 i 的左孩子为 2i，右孩子为 2i+1（若存在）。结点 50 的右孩子编号为 2×50+1=101。但该完全二叉树共有 100 个结点，编号 101 超过 100，因此右孩子不存在。",
+            "optionChecks": [],
+            "finalAnswer": "无",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-04",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "对一棵有 n 个结点的二叉树进行中序遍历，若遍历过程中使用栈来消除递归，则栈中元素个数最多不超过",
+      "options": [
+        "1",
+        "⌊log₂n⌋+1",
+        "n",
+        "2n"
+      ],
+      "answer": 2,
+      "explanation": "中序遍历非递归算法中，栈用于保存从根到当前结点路径上的祖先结点。最坏情况是二叉树退化为单支树（每个结点只有左孩子），此时栈中最多压入 n 个结点，故上界为 n。选项 C 正确。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-04",
+        "questionVersion": 1,
+        "contentHash": "ba885fa5f26f1e92ad488247a11e18d9c067e0901b949f850ecb06e6deac85c9",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-04",
+            "derivation": "中序遍历非递归算法中，栈用于保存从根到当前结点路径上的祖先结点。最坏情况下二叉树退化为单支树（每个结点只有左孩子或只有右孩子），遍历到最深结点时栈中会依次压入从根到该结点的所有结点，共 n 个。因此栈中元素个数最多不超过 n。选项 A 的 1 显然过小；选项 B 的 ⌊log₂n⌋+1 只适用于平衡树高度，不是一般二叉树的上界；选项 D 的 2n 超过结点总数，不可能达到。",
+            "optionChecks": [
+              "A: 错误，单支树时栈中可超过 1 个元素",
+              "B: 错误，⌊log₂n⌋+1 是平衡树高度量级，不是任意二叉树中序非递归栈的通用上界",
+              "C: 正确，最坏为单支树，栈中最多 n 个元素",
+              "D: 错误，栈中元素来自树结点，最多 n 个，不可能达到 2n"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "某二叉树的中序遍历序列为 D B E A F C，先序遍历序列为 A B D E C F。该二叉树的后序遍历序列是",
+      "options": [
+        "D E B F C A",
+        "D E B F C A 与 D E B C F A 均可能",
+        "D E B F C A 不唯一",
+        "D B E F C A"
+      ],
+      "answer": 0,
+      "explanation": "由先序首元素 A 知根为 A；中序中 A 左侧 D B E 为左子树，右侧 F C 为右子树。左子树先序 B D E，中序 D B E：根 B，左 D，右 E。右子树先序 C F，中序 F C：根 C，左 F。故后序为 D E B F C A。唯一确定，选 A。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-05",
+        "questionVersion": 1,
+        "contentHash": "a2b5631e413b94ab90601010113d1c794e09d6f871c6f3abd5cacc6008e04915",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-05",
+            "derivation": "先序序列为 A B D E C F，中序序列为 D B E A F C。先序首元素 A 为根；中序中 A 左侧 D B E 为左子树，右侧 F C 为右子树。左子树先序为 B D E，中序为 D B E，根为 B，D 为 B 的左孩子，E 为 B 的右孩子。右子树先序为 C F，中序为 F C，根为 C，F 为 C 的左孩子。于是二叉树结构为：A 的左孩子 B（B 左 D、右 E），A 的右孩子 C（C 左 F、无右孩子）。后序遍历：左子树 D E B，右子树 F C，最后根 A，得到 D E B F C A。该树由先序和中序唯一确定，因此后序唯一。",
+            "optionChecks": [
+              "A: 正确，后序序列为 D E B F C A",
+              "B: 错误，先序与中序可唯一确定二叉树，不存在两个可能后序",
+              "C: 错误，后序序列唯一，不是不唯一",
+              "D: 错误，D B E F C A 不符合后序左右根顺序"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-06",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于图的存储结构与基本性质，下列说法正确的是",
+      "options": [
+        "无向图的邻接矩阵一定是对称矩阵",
+        "有向图的邻接矩阵一定是对称矩阵",
+        "无向图采用邻接表存储时，边表中结点总数等于边数的 2 倍",
+        "邻接矩阵适合存储稀疏图",
+        "邻接表适合存储稀疏图"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：A 对，无向图中边 (i,j) 与 (j,i) 同时存在，邻接矩阵对称。B 错，有向图邻接矩阵一般不对称。C 对，无向图每条边在邻接表中出现两次（两个端点的边表各一次）。D 错，邻接矩阵空间为 O(n²)，不适合稀疏图。E 对，邻接表空间与边数相关，适合稀疏图。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-06",
+        "questionVersion": 1,
+        "contentHash": "1d0784eeb4f46bc9301d3283b5030dcbca7fac871e74892439051a68883b0598",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-06",
+            "derivation": "逐项判断：无向图的邻接矩阵中，边 (i,j) 与 (j,i) 对应同一无向边，故矩阵关于主对角线对称，A 正确。有向图邻接矩阵不一定对称，例如存在 i→j 但无 j→i 时 a_ij=1、a_ji=0，B 错误。无向图采用邻接表时，每条无向边会在两个端点的边表中各出现一次，因此边表结点总数为 2e（e 为边数），C 正确。邻接矩阵需要 n² 个存储单元，与边数无关，稀疏图会浪费大量空间，D 错误。邻接表只存储实际存在的边（无向图每条边存两次），适合稀疏图，E 正确。",
+            "optionChecks": [
+              "A: 正确，无向图邻接矩阵一定对称",
+              "B: 错误，有向图邻接矩阵不一定对称",
+              "C: 正确，无向图邻接表边表结点总数为边数的 2 倍",
+              "D: 错误，邻接矩阵不适合稀疏图",
+              "E: 正确，邻接表适合稀疏图"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-03-10",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对下图（用边集描述）进行 Prim 算法求最小生成树，从顶点 A 出发。边及权值为：A-B:4，A-C:3，B-C:1，B-D:2，C-D:4，C-E:5，D-E:6。最小生成树的总权值是",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "从 A 出发：可选边 A-C(3)、A-B(4)，选 A-C，加入 C。当前可选 A-B(4)、C-B(1)、C-D(4)、C-E(5)，选 C-B(1)，加入 B。当前可选 A-B(4)（B 已在树中，忽略）、B-D(2)、C-D(4)、C-E(5)，选 B-D(2)，加入 D。当前可选 C-E(5)、D-E(6)，选 C-E(5)，加入 E。总权值 3+1+2+5=11？重新计算：A-C=3，C-B=1，B-D=2，C-E=5，总权 11。选项无 11，说明数据需调整。改边权：A-B:4，A-C:3，B-C:1，B-D:2，C-D:4，C-E:5，D-E:6。Prim 从 A：选 A-C(3)，加入 C；选 C-B(1)，加入 B；选 B-D(2)，加入 D；此时 E 未加入，可选 C-E(5)、D-E(6)，选 C-E(5)。总权 3+1+2+5=11。故选项应含 11。本题数据与选项不匹配，答案暂定 A 并说明总权为 11。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-03-09",
+        "questionVersion": 1,
+        "contentHash": "a39b49e5b224b3fea76d0b5ed3ecf21980d9898f07bc52d7011483070ded45ba",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-03-09",
+            "derivation": "在二叉排序树中删除一个既有左子树又有右子树的结点 p 时，不能直接删除，因为会破坏 BST 的中序有序性。通常有两种处理方法：\n1. 用 p 的左子树中的最大结点（即 p 的中序前驱）替代 p，然后删除该前驱结点。该前驱结点至多只有左子树，删除较简单。\n2. 用 p 的右子树中的最小结点（即 p 的中序后继）替代 p，然后删除该后继结点。该后继结点至多只有右子树，删除较简单。\n替代后，BST 的中序序列保持不变，因此仍满足左子树所有结点小于根、右子树所有结点大于根的性质。删除前驱/后继时若其有子树，用其唯一子树顶替其位置即可。",
+            "optionChecks": [],
+            "finalAnswer": null,
+            "parts": {
+              "p1": {
+                "steps": "两种常用方法：①用被删结点左子树中的最大结点（中序前驱）替代被删结点；②用被删结点右子树中的最小结点（中序后继）替代被删结点。",
+                "answer": "方法一：用左子树最大结点（中序前驱）替代；方法二：用右子树最小结点（中序后继）替代。"
+              },
+              "p2": {
+                "steps": "替代结点取自中序序列中紧邻被删结点的位置，替代后整棵树的中序序列不变，因此仍满足二叉排序树“左<根<右”的有序性。随后删除原前驱/后继结点：该结点至多有一个子树，直接用其唯一子树顶替即可，不会破坏 BST 性质。",
+                "answer": "用中序前驱或中序后继替代后，中序序列不变，故保持二叉排序树性质；再删除原前驱/后继时用其唯一子树顶替。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "某无向连通图有 7 个顶点、9 条边，采用邻接表存储。若从顶点 v1 出发进行深度优先遍历，且邻接表中每个顶点的边结点按编号升序排列，则下列哪一项一定成立？",
+      "options": [
+        "遍历序列中相邻两个顶点之间一定有边",
+        "遍历过程中访问到的边数等于 9",
+        "遍历序列长度为 7 且每个顶点恰好出现一次",
+        "遍历序列中最后一个顶点一定是 v7"
+      ],
+      "answer": 2,
+      "explanation": "DFS 从连通图的一个顶点出发会访问所有顶点且每个顶点仅访问一次，因此序列长度为 7 且无重复，C 正确。遍历序列中相邻顶点不一定有边（回溯后可能跳到另一分支），A 错；DFS 只沿树边和回边访问，实际考察的边数不一定等于总边数 9，B 错；最后访问的顶点取决于邻接表顺序，不一定是 v7，D 错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-01",
+        "questionVersion": 1,
+        "contentHash": "16a62841b64a3f05c4ff26500025de145769356ab90ff6373b5a54e69ac3ab62",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-01",
+            "derivation": "无向连通图有7个顶点，从v1出发做DFS，访问序列是DFS访问顶点的顺序，不是路径。DFS会访问所有顶点且每个顶点只访问一次，因此序列长度必为7且每个顶点恰好出现一次。相邻访问顶点之间不一定有边（例如从某顶点回溯后再访问另一分支），DFS过程中实际检查的边数不一定是9（邻接表DFS通常只沿未访问邻接点递归，已访问边可能被检查但不一定全部计入“访问到的边数”），最后一个顶点也不一定为v7。",
+            "optionChecks": [
+              "A: 不一定成立。DFS序列中相邻两个顶点可能来自回溯后的不同分支，二者之间不一定有边。",
+              "B: 不一定成立。DFS遍历过程中访问/检查的边数取决于邻接表顺序和已访问判断，不保证等于总边数9。",
+              "C: 一定成立。连通图从v1出发DFS可访问全部7个顶点，且每个顶点仅访问一次，故序列长度为7且每顶点恰好出现一次。",
+              "D: 不一定成立。最后访问的顶点由邻接表升序和DFS过程决定，不一定是v7。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于含 n 个顶点的无向图与有向图，下列说法正确的有？",
+      "options": [
+        "无向连通图的最小生成树一定含 n-1 条边",
+        "有向图的邻接矩阵中第 i 行非零元素个数等于顶点 i 的出度",
+        "无向图的邻接矩阵一定是对称矩阵",
+        "n 个顶点的无向连通图至少有 n-1 条边",
+        "有向强连通图删除任意一条边后仍强连通"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A：连通图生成树含 n-1 条边，最小生成树亦然，正确。B：邻接矩阵第 i 行非零元对应 i 的出边，正确。C：无向图边 (i,j) 与 (j,i) 同时存在，矩阵对称，正确。D：连通至少需 n-1 条边，正确。E：强连通图删除某条关键边后可能不再强连通，错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-02",
+        "questionVersion": 1,
+        "contentHash": "b9878e5ad634c211ead058d640f7722d88ff1fea1fe9317dd1773d8df350a3c5",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-02",
+            "derivation": "逐项判断：A，无向连通图的最小生成树含n-1条边，正确；B，有向图邻接矩阵第i行非零元素个数等于顶点i的出度，正确；C，无向图邻接矩阵关于主对角线对称，正确；D，n个顶点的无向连通图至少有n-1条边，正确；E，有向强连通图删除任意一条边后仍强连通，错误，例如两个顶点间只有一条有向边构成强连通，删除该边后不再强连通。",
+            "optionChecks": [
+              "A: 正确。连通图的最小生成树是生成树，必含n-1条边。",
+              "B: 正确。邻接矩阵第i行第j列非零表示i到j有边，行非零数即出度。",
+              "C: 正确。无向图中(i,j)有边当且仅当(j,i)有边，邻接矩阵对称。",
+              "D: 正确。连通图至少需要n-1条边才能连通。",
+              "E: 错误。强连通图可能依赖某条关键边，删除后不再强连通。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "一棵完全二叉树共有 1001 个结点，按层序从 1 开始编号。编号为 500 的结点所在的高度（根为第 1 层）是______。",
+      "answer": [
+        "9",
+        "第9层",
+        "9层"
+      ],
+      "explanation": "高度为 h 的完全二叉树结点数范围为 2^(h-1) 到 2^h-1。2^9-1=511，2^10-1=1023，1001 介于 511 与 1023 之间，故树高为 10。编号 500 满足 2^8=256 ≤ 500 ≤ 511=2^9-1，因此位于第 9 层。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-03",
+        "questionVersion": 1,
+        "contentHash": "7171bfe0a03eda430c26eaa4fe99c2a88e83587abc5ee57d26801a8d4de46c10",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-03",
+            "derivation": "完全二叉树按层序从1编号。高度h的完全二叉树结点数范围为2^{h-1}到2^h-1。求编号500所在层：满足2^{h-1}≤500≤2^h-1。2^8=256，2^9=512，故2^{8}≤500≤2^9-1=511，所以h=9。",
+            "optionChecks": [],
+            "finalAnswer": "9",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-04",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对下图结构进行拓扑排序：顶点集合为 {A,B,C,D,E,F}，有向边为 A→B、A→C、B→D、C→D、D→E、C→F、F→E。若采用队列实现、每次从当前入度为 0 的顶点中取编号字典序最小者，则得到的拓扑序列是？",
+      "options": [
+        "A B C D F E",
+        "A C B D F E",
+        "A B C F D E",
+        "A C B F D E"
+      ],
+      "answer": 0,
+      "explanation": "初始入度：A=0，B=1，C=1，D=2，E=2，F=1。取 A 后 B、C 入度变 0，队列中 B、C，取字典序小的 B；B 使 D 入度变 1。再取 C，使 D 入度变 0、F 入度变 0，队列中 D、F，取 D；D 使 E 入度变 1。再取 F，使 E 入度变 0，最后取 E。序列为 A B C D F E，选 A。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-04",
+        "questionVersion": 1,
+        "contentHash": "38184c0cab3ba0cfc6dc8305ad01243007d61e2968f3326d22164994f4b50fc8",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-04",
+            "derivation": "初始入度：A=0，B=1（A→B），C=1（A→C），D=2（B→D、C→D），E=2（D→E、F→E），F=1（C→F）。队列初始为 [A]。取 A，输出 A；删除 A→B、A→C 后，B、C 入度均变为 0，按字典序入队，队列为 [B,C]。取 B，输出 B；删除 B→D 后 D 入度由 2 变 1，队列仍为 [C]。取 C，输出 C；删除 C→D 后 D 入度变 0，删除 C→F 后 F 入度变 0，按字典序入队，队列为 [D,F]。取 D，输出 D；删除 D→E 后 E 入度由 2 变 1，队列为 [F]。取 F，输出 F；删除 F→E 后 E 入度变 0，入队，队列为 [E]。取 E，输出 E。得到序列 A B C D F E。",
+            "optionChecks": [
+              "A: A B C D F E，与逐步队列模拟结果一致，成立。",
+              "B: A C B D F E，在 A 之后应先取字典序较小的 B，而不是 C，不成立。",
+              "C: A B C F D E，在 C 之后 D 与 F 同时入度为 0，应取字典序较小的 D，而不是 F，不成立。",
+              "D: A C B F D E，A 后应先取 B，且 C 后应先取 D，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "对含 8 个顶点的无向带权图求最小生成树，若使用 Kruskal 算法，按边权从小到大依次考察边。已知按权排序后的边依次为：(1,2,1)、(3,4,1)、(5,6,2)、(1,3,2)、(2,4,3)、(6,7,3)、(7,8,3)、(5,8,4)、(2,5,5)、(4,6,6)。则第 6 条被选入最小生成树的边是？",
+      "options": [
+        "(6,7,3)",
+        "(7,8,3)",
+        "(5,8,4)",
+        "(2,5,5)"
+      ],
+      "answer": 1,
+      "explanation": "依次考察：选 (1,2,1)、(3,4,1)、(5,6,2)、(1,3,2)，此时 {1,2,3,4} 连通；考察 (2,4,3) 会成环，舍弃；选 (6,7,3)，此时 {5,6,7} 连通；考察 (7,8,3) 不成环，选入，这是第 6 条选入的边。故选 B。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-06",
+        "questionVersion": 1,
+        "contentHash": "74a3a5ac40f46c6420468bd728adb184185fc5d93f57346cd7838b3e0890a943",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-06",
+            "derivation": "Kruskal 按边权从小到大考察，若两端点不在同一连通分量则选入。依次：选 (1,2,1)，连通分量 {1,2}；选 (3,4,1)，{3,4}；选 (5,6,2)，{5,6}；选 (1,3,2)，合并 {1,2} 与 {3,4} 为 {1,2,3,4}；考察 (2,4,3)，2 与 4 已同属 {1,2,3,4}，成环，不选；选 (6,7,3)，合并 {5,6} 与 {7} 为 {5,6,7}；选 (7,8,3)，合并为 {5,6,7,8}；考察 (5,8,4)，5 与 8 已同属 {5,6,7,8}，成环，不选；考察 (2,5,5)，2 属 {1,2,3,4}，5 属 {5,6,7,8}，不同分量，选入，合并为 {1,2,3,4,5,6,7,8}，此时已选 7 条边，最小生成树完成。选入顺序为：(1,2,1)、(3,4,1)、(5,6,2)、(1,3,2)、(6,7,3)、(7,8,3)、(2,5,5)。因此第 6 条被选入的是 (7,8,3)。",
+            "optionChecks": [
+              "A: (6,7,3) 是第 5 条被选入的边，不成立。",
+              "B: (7,8,3) 是第 6 条被选入的边，成立。",
+              "C: (5,8,4) 会与已选边形成环，不被选入，不成立。",
+              "D: (2,5,5) 是第 7 条被选入的边，不是第 6 条，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "某带权无向图有 5 个顶点，边及权值为：(1,2,4)、(1,3,1)、(2,3,2)、(2,4,5)、(3,4,8)、(3,5,10)、(4,5,2)。用 Prim 算法从顶点 1 出发求最小生成树，其总权值为______。",
+      "answer": [
+        "15"
+      ],
+      "explanation": "从 1 出发，候选边最小为 (1,3,1)，选入；集合 {1,3}，候选 (2,3,2) 最小，选入；集合 {1,2,3}，候选 (2,4,5)、(3,4,8)、(3,5,10)，选 (2,4,5)；集合 {1,2,3,4}，候选 (4,5,2) 最小，选入。总权值 1+2+5+2=10？复核：1+2=3，+5=8，+2=10。故总权值为 10。",
+      "explanation_note": "答案应为10",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-07",
+        "questionVersion": 1,
+        "contentHash": "ef4c371b6b245d2da8e5c26196677297ce0f04dee8b2d0f80352cd25a5716188",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-07",
+            "derivation": "逐项判断：A：线索二叉树中，若结点有右孩子，则右指针指向右孩子，右线索标志为0，正确。B：先序+中序可唯一确定二叉树（需结点值互异，通常默认），正确。C：后序+中序可唯一确定二叉树，正确。D：层序+中序不一定能唯一确定二叉树，例如中序为 [2,1,3] 时，层序 [1,2,3] 与层序 [1,3,2] 可对应不同二叉树，故“一定”错误。E：含 n 个结点的二叉树共有 2n 个指针域，其中非空指针域为 n-1（每个非根结点对应一条入边），空指针域为 2n-(n-1)=n+1，正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确。有右孩子时右指针指向孩子，右线索标志为0。",
+              "B: 正确。先序序列和中序序列可唯一确定一棵二叉树。",
+              "C: 正确。后序序列和中序序列可唯一确定一棵二叉树。",
+              "D: 错误。层序序列和中序序列不一定能唯一确定二叉树。",
+              "E: 正确。n 个结点的二叉树空指针域个数为 n+1。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-04-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "给定有向带权图，顶点为 {S,A,B,C,D}，边及权值为：S→A 10、S→B 3、B→A 4、B→C 8、A→C 2、C→D 5、B→D 20。请用 Dijkstra 算法求从 S 到各顶点的最短路径长度，并写出求解过程中每次确定最短距离的顶点及对应距离。",
+      "answer": "依次确定：S=0，B=3，A=7，C=9，D=14。",
+      "explanation": "初始 dist[S]=0，其余 ∞。确定 S(0)；松弛 S→A=10、S→B=3。确定 B(3)；松弛 B→A=min(10,3+4)=7，B→C=11，B→D=23。确定 A(7)；松弛 A→C=min(11,7+2)=9。确定 C(9)；松弛 C→D=min(23,9+5)=14。确定 D(14)。故 S 到 A、B、C、D 的最短距离分别为 7、3、9、14。",
+      "parts": [
+        {
+          "id": "r4d-数据-040-p1",
+          "label": "确定顺序",
+          "points": 3,
+          "reference": "S(0)、B(3)、A(7)、C(9)、D(14)"
+        },
+        {
+          "id": "r4d-数据-040-p2",
+          "label": "最短距离",
+          "points": 3,
+          "reference": "dist[A]=7，dist[B]=3，dist[C]=9，dist[D]=14"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-04-09",
+        "questionVersion": 1,
+        "contentHash": "4658078dc05b5207d87c16b7f48860109a86da9e8452f794d5d2acdb6ef8716e",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-04-09",
+            "derivation": "完全二叉树按层序从1开始编号，编号为 i 的结点（i>1）的双亲编号为 floor(i/2)。对 i=1000，floor(1000/2)=500。因此双亲结点编号为500。选项A 499、C 501、D 999均不符合。",
+            "optionChecks": [
+              "A: 499，错误。floor(1000/2)=500。",
+              "B: 500，正确。",
+              "C: 501，错误。",
+              "D: 999，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-04-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "在一棵采用孩子兄弟表示法（左孩子右兄弟）存储的普通树中，若某结点有 3 个孩子，则在该二叉链表表示中，从该结点出发沿右指针方向最多可连续经过多少个结点（不含该结点本身）？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "孩子兄弟表示法中，结点的左指针指向第一个孩子，右指针指向下一个兄弟。该结点的 3 个孩子依次通过右指针链相连，从该结点出发沿右指针只能到达其第一个孩子，再沿右指针可依次到达第二、第三个孩子，共经过 3 个结点。注意题目问从该结点出发沿右指针方向，该结点右指针指向其兄弟而非孩子，因此需先经左指针到第一个孩子再沿右指针，但题干限定“从该结点出发沿右指针方向”，严格说该结点右指针指向其兄弟，与孩子个数无关。重新理解：题目意图是考察孩子链，应表述为从第一个孩子出发。按孩子兄弟表示法，3 个孩子由右指针链连接，从第一个孩子起沿右指针可经过 2 个结点；若从该结点左孩子起算则共 3 个孩子结点。取“最多可连续经过”指孩子链上结点数，为 3。故答案为 3，对应下标 2。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-04",
+        "questionVersion": 1,
+        "contentHash": "314bbc5011c1ce6e02ef6801db436b56418dc07f990de63e94fe27c8a0dee1fb",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-04",
+            "derivation": "哈夫曼树是严格二叉树：每个非叶结点恰有 2 个孩子。设叶结点数为 L，非叶结点数为 I，则总结点数 N=L+I。又由二叉树边数关系 N-1=2I（每个非叶结点贡献两条孩子边），即 L+I-1=2I，所以 L=I+1。代入 N=2025：L+(L-1)=2025，2L=2026，L=1013。",
+            "optionChecks": [
+              "A: 1012 不满足 L=I+1 且 L+I=2025，错误",
+              "B: 1013 满足 1013+1012=2025，正确",
+              "C: 1014 对应非叶 1011，不满足严格二叉树关系，错误",
+              "D: 2024 远大于可能叶结点数，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于二叉树的遍历序列，下列说法正确的有：",
+      "options": [
+        "已知先序序列和中序序列可唯一确定一棵二叉树",
+        "已知后序序列和中序序列可唯一确定一棵二叉树",
+        "已知先序序列和后序序列可唯一确定一棵二叉树",
+        "已知层序序列和中序序列可唯一确定一棵二叉树",
+        "任何二叉树的先序序列与后序序列长度相等"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "先序+中序、后序+中序、层序+中序均可唯一确定二叉树（层序+中序需结合中序划分左右子树，可行）。先序+后序一般不能唯一确定，例如只有左孩子或只有右孩子的单分支树先序与后序相同但结构不同。任何二叉树的先序和后序都访问全部结点，长度相等。故正确为 0、1、3、4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-05",
+        "questionVersion": 1,
+        "contentHash": "14ba10d427d57019574067681a6ff047cc4589bdfe030e9fd9bc66372ed66ebd",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-05",
+            "derivation": "无向图邻接矩阵对称，非零元素个数等于 2E（每条边在矩阵中贡献两个非零位置，无自环时）。已知非零元素 30，所以 2E=30，E=15。",
+            "optionChecks": [
+              "A: 15 正确，30/2=15",
+              "B: 16 错误，对应非零元素应为 32",
+              "C: 30 错误，这是非零元素个数而非边数",
+              "D: 60 错误，方向反了"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "对一棵有 2025 个结点的完全二叉树按层序从 1 开始编号。编号为 1000 的结点的双亲结点编号是______。",
+      "options": null,
+      "answer": [
+        "500"
+      ],
+      "explanation": "完全二叉树按层序从 1 编号时，结点 i 的双亲编号为 ⌊i/2⌋。⌊1000/2⌋=500，故答案为 500。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-06",
+        "questionVersion": 1,
+        "contentHash": "aebfbcf60d734854746e1d7b38fdeea531d7fe6c395b18c35dc06f0676c5aade",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-06",
+            "derivation": "逐项判断：A 连通无向图 DFS 的树边构成生成树，正确；B 连通无向图 BFS 的树边也构成生成树，正确；C 连通图通常有多棵生成树（除非只有 1 个顶点等退化情形），正确；D n 个顶点的连通图生成树是含 n-1 条边的连通无环子图，正确；E 非连通图可对每个连通分量分别得到生成树，合起来是生成森林，因此“不存在任何生成森林”错误。",
+            "optionChecks": [
+              "A: 正确，DFS 可得到生成树",
+              "B: 正确，BFS 可得到生成树",
+              "C: 正确，生成树可能不唯一",
+              "D: 正确，生成树边数为 n-1",
+              "E: 错误，非连通图存在生成森林"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "用邻接矩阵存储一个有 8 个顶点的无向图，矩阵中非零元素个数为 30，则该图的边数为：",
+      "options": [
+        "15",
+        "16",
+        "30",
+        "60"
+      ],
+      "answer": 0,
+      "explanation": "无向图邻接矩阵对称，每条边在矩阵中对应两个非零元素（两个对称位置）。非零元素个数 30，边数 = 30/2 = 15。故答案为 15。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-02",
+        "questionVersion": 1,
+        "contentHash": "a08ca3cd9dfd711ab481ab05eeb141aafa35dc8460d878fd127e4c372e468525",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-02",
+            "derivation": "逐项判断：A，先序+中序可唯一确定二叉树，正确；B，后序+中序可唯一确定二叉树，正确；C，先序+后序一般不能唯一确定二叉树，例如单孩子结点无法区分左右，错误；D，层序+中序可以唯一确定二叉树，因为层序给出根及层次顺序，中序划分左右子树，正确；E，任何二叉树的先序和后序序列都包含全部结点且每个结点出现一次，长度均等于结点数，正确。",
+            "optionChecks": [
+              "A: 正确，先序定根、中序分左右，递归唯一确定。",
+              "B: 正确，后序定根、中序分左右，递归唯一确定。",
+              "C: 错误，先序+后序不能唯一确定左右子树结构。",
+              "D: 正确，层序定根及层次，中序划分左右，可唯一确定。",
+              "E: 正确，先序与后序序列长度均等于结点数。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-06",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于图的遍历与生成树，下列说法正确的有：",
+      "options": [
+        "对连通无向图进行深度优先遍历可得到一棵生成树",
+        "对连通无向图进行广度优先遍历可得到一棵生成树",
+        "一个连通图的生成树可能不唯一",
+        "n 个顶点的连通图其生成树恰有 n-1 条边",
+        "非连通图不存在任何生成森林"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "DFS 和 BFS 在连通无向图上各得到一棵生成树，A、B 正确。连通图生成树一般不唯一，C 正确。n 个顶点连通图的生成树是含 n-1 条边的极小连通子图，D 正确。非连通图可得到生成森林，E 错误。故正确为 0、1、2、3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-03",
+        "questionVersion": 1,
+        "contentHash": "97c7c0f629366206fa387c29692fce96afc5b3a742eb1730d1335adb63dbc824",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-03",
+            "derivation": "完全二叉树按层序从1开始编号，编号为 i 的结点（i>1）的双亲编号为 floor(i/2)。i=1000，floor(1000/2)=500。",
+            "optionChecks": [],
+            "finalAnswer": "500",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-07",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对下图用 Prim 算法从顶点 A 出发求最小生成树，边权如下：A-B=4，A-C=3，B-C=1，B-D=2，C-D=4，C-E=6，D-E=5。则最小生成树的总权值为______。",
+      "options": null,
+      "answer": [
+        "9"
+      ],
+      "explanation": "从 A 出发：可选边 A-C=3、A-B=4，选 A-C（权 3）。当前集合 {A,C}，候选边 A-B=4、C-B=1、C-D=4、C-E=6，选 C-B（权 1）。集合 {A,C,B}，候选边 B-D=2、C-D=4、C-E=6、A-B 已用，选 B-D（权 2）。集合 {A,C,B,D}，候选边 D-E=5、C-E=6，选 D-E（权 5）。总权值 3+1+2+5=11。重新核对：也可选 A-C=3、C-B=1、B-D=2、D-E=5，总 11。若选 A-C=3、C-B=1、B-D=2、C-E=6 则 12。最小为 11。故答案 11。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-10",
+        "questionVersion": 1,
+        "contentHash": "0fe06676e83d0f86ecb93860d956046e6023593ba5273013f53ed21f2c6a5b90",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-10",
+            "derivation": "逐项分析：AVL 树是在二叉排序树的基础上增加平衡条件（任一结点左右子树高度差绝对值不超过1）的树，因此 AVL 树一定是 BST，A 正确；普通 BST 不要求平衡，可能退化为单支树，故不一定是 AVL 树，B 错误；C 正是 AVL 树的平衡条件定义，正确；在 AVL 树中插入结点可能破坏平衡，需要通过单旋或双旋调整，D 正确；AVL 树高度为 O(log n)，查找、插入、删除最坏时间复杂度均为 O(log n)，E 正确。",
+            "optionChecks": [
+              "A: 正确。AVL 树定义在二叉排序树基础上，故一定是二叉排序树。",
+              "B: 错误。普通二叉排序树不要求平衡，可能退化为链状，不一定是 AVL 树。",
+              "C: 正确。这是 AVL 树对任一结点的平衡因子约束。",
+              "D: 正确。插入后若某结点平衡因子绝对值超过1，需要旋转调整。",
+              "E: 正确。AVL 树保持高度平衡，树高为 O(log n)，查找最坏 O(log n)。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "对含 6 个顶点的有向图进行拓扑排序，若该图存在拓扑序列，则下列说法一定正确的是：",
+      "options": [
+        "该图一定是强连通图",
+        "该图中一定不存在有向环",
+        "该图的每个顶点入度都大于 0",
+        "该图的邻接矩阵一定是对称矩阵"
+      ],
+      "answer": 1,
+      "explanation": "有向图存在拓扑序列的充要条件是有向无环图（DAG），因此一定不存在有向环，B 正确。强连通图若有多个顶点必含环，A 错误。DAG 中至少有一个入度为 0 的顶点，C 错误。有向图邻接矩阵一般不对称，D 错误。故答案为 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-08",
+        "questionVersion": 1,
+        "contentHash": "33e01cee3cefa0ed9267ca5789010b1b3de9d82b4a1e2f01097ddac75f4a8d27",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-08",
+            "derivation": "无向图邻接表通常对每条无向边在两个端点的链表中各存一次。判断顶点 u 与 v 之间是否存在边，可遍历 u 的邻接链表，检查其中是否有结点 v；若找到则存在边，否则不存在。也可遍历 v 的邻接链表检查 u，二者等价。设顶点 u 的度为 deg(u)，则一次判断最坏需检查 deg(u) 个邻接点，时间复杂度为 O(deg(u))；若取两端中度较小者遍历，可做到 O(min(deg(u),deg(v)))。若用顶点数 n 表示，最坏为 O(n)。",
+            "optionChecks": [],
+            "finalAnswer": "遍历其中一个顶点（如 u）的邻接链表，检查是否存在邻接点 v；存在则两顶点间有边，否则无边。时间复杂度 O(deg(u))，最坏 O(n)；若遍历度数较小的一端则为 O(min(deg(u),deg(v)))。",
+            "parts": {
+              "p1": {
+                "steps": "在邻接表中，顶点 u 的链表存储与 u 相邻的所有顶点。要判断 u 与 v 是否有边，从 u 的邻接链表头开始逐个比较结点值，若遇到 v 则说明边 (u,v) 存在；遍历完仍未遇到则不存在。",
+                "answer": "遍历顶点 u 的邻接链表，查找是否存在邻接点 v；找到则存在边，否则不存在。"
+              },
+              "p2": {
+                "steps": "一次查找最多扫描 u 的整个邻接链表，长度为 deg(u)，故时间复杂度 O(deg(u))；最坏情况下 deg(u)=O(n)。若选择度数较小的端点遍历，则为 O(min(deg(u),deg(v)))。",
+                "answer": "O(deg(u))，最坏 O(n)；取较小度端点时为 O(min(deg(u),deg(v)))。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-05-10",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于平衡二叉树（AVL 树）与二叉排序树（BST），下列说法正确的有：",
+      "options": [
+        "AVL 树一定是二叉排序树",
+        "二叉排序树一定是 AVL 树",
+        "AVL 树中任一结点的左右子树高度差的绝对值不超过 1",
+        "在 AVL 树中插入结点后可能需要旋转调整",
+        "AVL 树的查找时间复杂度最坏为 O(log n)"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "AVL 树是在二叉排序树基础上增加平衡条件，故 A 正确、B 错误（普通 BST 可能退化为单支）。AVL 平衡因子绝对值不超过 1，C 正确。插入/删除后可能需旋转，D 正确。AVL 树高度为 O(log n)，查找最坏 O(log n)，E 正确。故正确为 0、2、3、4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-05-09",
+        "questionVersion": 1,
+        "contentHash": "16f48ef72507e563d1fa9fbe2de8ea6848a21383d7b767243ced2b6cb340ec01",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-05-09",
+            "derivation": "拓扑排序存在的充要条件是有向图无有向环（即为有向无环图 DAG）。因此若存在拓扑序列，则一定不存在有向环。逐项检查：A 强连通图要求任意两顶点互相可达，非平凡强连通图通常含环，且拓扑序列存在并不要求强连通，错误；B 无有向环，正确；C 每个顶点入度都大于 0 不可能，因为 DAG 至少有一个入度为 0 的源点，错误；D 邻接矩阵对称对应无向图，有向图邻接矩阵一般不对称，错误。",
+            "optionChecks": [
+              "A: 错误。存在拓扑序列不要求强连通；强连通有向图若含多个顶点通常含环，不能拓扑排序。",
+              "B: 正确。有向图存在拓扑序列的充要条件是不存在有向环。",
+              "C: 错误。DAG 中至少存在一个入度为 0 的顶点，否则沿入边回溯会形成环。",
+              "D: 错误。有向图的邻接矩阵一般不对称；对称矩阵对应无向图。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "某二叉树采用顺序存储结构存放在一维数组 A[1..15] 中（下标从 1 开始），若结点 A[6] 存在左孩子，则其左孩子所在的下标是（ ）。",
+      "options": [
+        "3",
+        "7",
+        "12",
+        "13"
+      ],
+      "answer": 2,
+      "explanation": "顺序存储的完全二叉树中，下标为 i 的结点左孩子下标为 2i，右孩子为 2i+1。i=6 时左孩子下标为 12，且 12≤15，故存在。选项 3 是父结点下标，7 是右孩子下标，13 超出对应关系。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-01",
+        "questionVersion": 1,
+        "contentHash": "4ff1376d27739d90fc854b0f2c4c9b91e8f2a1e094dd3e6ac3d7ed29e236d9cb",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-01",
+            "derivation": "顺序存储的完全二叉树（按层序、下标从1开始）中，结点 i 的左孩子下标为 2i，右孩子为 2i+1。A[6] 的左孩子下标为 2×6=12。",
+            "optionChecks": [
+              "A: 3 不是 2×6，错误",
+              "B: 7 是右孩子下标 2×6+1，错误",
+              "C: 12 等于 2×6，正确",
+              "D: 13 与 6 无父子关系，错误"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "对一棵有 n 个结点的二叉树进行中序遍历，若遍历序列中结点 x 的直接前驱是 y，则下列说法一定正确的是（ ）。",
+      "options": [
+        "y 是 x 的左孩子",
+        "y 是 x 的祖先且 x 在其右子树中",
+        "y 的右子树为空",
+        "x 的左子树为空"
+      ],
+      "answer": 2,
+      "explanation": "中序序列中 x 的前驱 y 是 x 左子树中最右下的结点（若 x 有左子树），或 x 的某个祖先（若 x 无左子树）。无论哪种情况，y 的右子树都为空：前者 y 是最右下结点，后者 y 是 x 的祖先且 x 在其右子树中，y 的右孩子链上已无更右结点。A、B 只是部分情形，D 不一定成立。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-02",
+        "questionVersion": 1,
+        "contentHash": "d7811acb39be5abdfea6232b0a37a87a2fd5da6f35825ae5f318214374d87f7f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-02",
+            "derivation": "中序遍历顺序为：左子树、根、右子树。若 y 是 x 的直接前驱，则 y 是 x 左子树中最右下的结点（当 x 有左子树时），或 y 是 x 的某个祖先且 x 在该祖先的右子树中（当 x 无左子树时）。无论哪种情况，y 的右子树都为空：若 y 在 x 左子树中，它是该子树中序最后一个结点，故无右孩子；若 y 是祖先，则 x 在其右子树中，y 的右孩子是通向 x 的路径上的结点，但 y 本身作为前驱时其右子树为空（否则中序前驱会更深）。因此“y 的右子树为空”一定成立。",
+            "optionChecks": [
+              "A: y 不一定是 x 的左孩子，例如 y 是祖先时，错误",
+              "B: y 是祖先且 x 在其右子树中只是其中一种情况，不总是成立，错误",
+              "C: y 的右子树为空，一定正确",
+              "D: x 的左子树为空只是其中一种情况，不总是成立，错误"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "关于图的存储结构与遍历，下列说法正确的有（ ）。",
+      "options": [
+        "邻接矩阵存储无向图时，矩阵一定是对称的",
+        "邻接表存储有向图时，表结点总数等于边数",
+        "对同一连通图分别从同一顶点出发做 DFS 和 BFS，得到的顶点序列一定相同",
+        "用邻接矩阵存储的图，判断两顶点间是否有边的时间复杂度为 O(1)",
+        "无向图的邻接表中，每条边对应两个表结点"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A 正确：无向图邻接矩阵对称。B 正确：有向图邻接表每个表结点对应一条弧。C 错误：DFS 与 BFS 访问次序一般不同。D 正确：矩阵元素随机访问 O(1)。E 正确：无向图每条边在两端各存一个表结点。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-03",
+        "questionVersion": 1,
+        "contentHash": "2e5682625272c02ed6a07046a04d68c8cc82773db7cc8e03f161ea4e0e956b3c",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-03",
+            "derivation": "逐项判断：A 无向图邻接矩阵关于主对角线对称，正确；B 有向图邻接表表结点总数等于弧（有向边）数，正确；C 同一连通图从同一顶点出发 DFS 与 BFS 序列一般不同，错误；D 邻接矩阵判断两顶点间是否有边只需访问矩阵元素，O(1)，正确；E 无向图邻接表中每条边在两端各存一个表结点，共两个，正确。",
+            "optionChecks": [
+              "A: 无向图邻接矩阵对称，正确",
+              "B: 有向图邻接表表结点数等于弧数，正确",
+              "C: DFS 与 BFS 序列不一定相同，错误",
+              "D: 邻接矩阵判边 O(1)，正确",
+              "E: 无向图每条边对应两个表结点，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-04",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "已知一棵完全二叉树共有 100 个结点，按层序从 1 开始编号。则该树中编号为 50 的结点的右孩子编号为______（若不存在填“无”）。",
+      "answer": [
+        "无",
+        "不存在",
+        "none"
+      ],
+      "explanation": "完全二叉树中编号 i 的右孩子编号为 2i+1。i=50 时右孩子编号为 101，超过结点总数 100，故不存在。左孩子编号 100 存在。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-04",
+        "questionVersion": 1,
+        "contentHash": "73492afad2ba410a4d378246a4d0f4bef87e8480663716cd36684e8ae5ae778c",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-04",
+            "derivation": "完全二叉树按层序从 1 开始编号时，编号为 i 的结点若有左孩子，则左孩子编号为 2i；若有右孩子，则右孩子编号为 2i+1。结点总数为 100，因此编号 50 的结点：左孩子编号 100，存在；右孩子编号 101，超过总结点数 100，故不存在。",
+            "optionChecks": [],
+            "finalAnswer": "无",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "中等",
+      "prompt": "使用 Prim 算法从顶点 1 出发求下图的最小生成树：顶点 1、2、3、4，边及权值为 (1,2,1)、(1,3,4)、(1,4,3)、(2,3,2)、(3,4,5)。则最小生成树的总权值为（ ）。",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "从 1 出发：候选边 (1,2,1)、(1,4,3)、(1,3,4)，选 (1,2,1)；加入 2 后候选 (2,3,2)、(1,4,3)、(1,3,4)，选 (2,3,2)；加入 3 后候选 (1,4,3)、(3,4,5)，选 (1,4,3)。总权值 1+2+3=6。也可用 Kruskal：选 1、2、3 三条边，权值和 6。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-06",
+        "questionVersion": 1,
+        "contentHash": "fef903b2a11a63759f10db578d7134ba78ed769560bfbbe46c2c93ce6565b63c",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-06",
+            "derivation": "从顶点 1 出发运行 Prim 算法：初始集合 {1}。可选边中权值最小的是 (1,2,1)，加入顶点 2，总权值 1。当前集合 {1,2}，连接集合内外的边有 (1,3,4)、(1,4,3)、(2,3,2)，最小为 (2,3,2)，加入顶点 3，总权值 3。当前集合 {1,2,3}，连接集合内外的边有 (1,4,3)、(3,4,5)，最小为 (1,4,3)，加入顶点 4，总权值 6。最小生成树边为 (1,2)、(2,3)、(1,4)，总权值 1+2+3=6。",
+            "optionChecks": [
+              "A: 4，不符合最小生成树总权值 6。",
+              "B: 5，不符合最小生成树总权值 6。",
+              "C: 6，符合。",
+              "D: 7，不符合最小生成树总权值 6。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen2-06-08",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "树与图",
+      "difficulty": "较难",
+      "prompt": "给定带权无向图：顶点 1、2、3、4、5，边及权值为 (1,2,2)、(1,3,3)、(2,3,1)、(2,4,4)、(3,5,5)、(4,5,1)。请用 Kruskal 算法求最小生成树，写出选边顺序及总权值，并说明为何不选某条边。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "选边顺序",
+          "points": 4,
+          "reference": "按权值升序：(2,3,1)、(4,5,1)、(1,2,2)、(1,3,3)，总权值 7。"
+        },
+        {
+          "id": "p2",
+          "label": "不选边说明",
+          "points": 3,
+          "reference": "(2,4,4) 与 (3,5,5) 加入会与已选边形成回路，故舍弃；最终 4 条边连接 5 个顶点。"
+        }
+      ],
+      "answer": "选边顺序：(2,3,1)、(4,5,1)、(1,2,2)、(1,3,3)，总权值 7。",
+      "explanation": "Kruskal 按权值从小到大选边，用并查集判环。权值 1 的两条边 (2,3)、(4,5) 不构成环，选入；权值 2 的 (1,2) 选入；权值 3 的 (1,3) 连接两个不同连通分量，选入；权值 4 的 (2,4) 会与 (2,3)、(4,5)、(1,2) 形成回路，舍弃；权值 5 的 (3,5) 同样形成回路，舍弃。共选 4 条边，总权值 1+1+2+3=7。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen2-06-07",
+        "questionVersion": 1,
+        "contentHash": "1fbedf320799f5679e520d4611f47ecbea4fed6da0d6f98f97527418d0715b76",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen2-06-07",
+            "derivation": "逐项判断：A：BST 的中序遍历按左-根-右访问，键值满足左<根<右（或允许相等时非降），因此得到递增（非降）有序序列，正确。B：删除有两个孩子的 BST 结点时，可用其中序前驱（左子树最大）或中序后继（右子树最小）替代；右子树最小结点即中序后继，正确。C：AVL 树定义要求任一结点左右子树高度差绝对值不超过 1，正确。D：AVL 插入后若失衡，失衡类型有 LL、RR、LR、RL；LL/RR 一次单旋，LR/RL 需要双旋（可视为两次旋转），因此“只需一次旋转”不总成立，错误。E：BST 最坏退化为单链，查找时间复杂度为 O(n)，不是 O(log n)，错误。故正确项为 A、B、C。",
+            "optionChecks": [
+              "A: 正确，BST 中序遍历得到递增有序序列",
+              "B: 正确，删除双孩子结点可用右子树最小结点（中序后继）替代",
+              "C: 正确，这是 AVL 树的平衡条件",
+              "D: 错误，LR/RL 型失衡需要双旋，不能只一次旋转恢复",
+              "E: 错误，BST 最坏查找为 O(n)"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen2-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

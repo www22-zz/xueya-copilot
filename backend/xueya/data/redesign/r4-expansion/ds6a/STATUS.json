@@ -1,0 +1,73 @@
+{
+  "task": "task-29 / R4-expansion 408 数据结构小批 ds6a",
+  "agent": "content-ds6a",
+  "branch": "handoff/xueya-v2-exact",
+  "status": "stopped_by_lead_before_audit",
+  "stoppedAt": "2026-12-14T10:10:00+08:00",
+  "reason": "Lead 连续指示停止当前批次、保存已生成候选后结束；main Agent 改用小批直接生成，不要重复调用 API。",
+  "apiCalls": 0,
+  "auditRun": false,
+  "auditOutputCreated": false,
+  "auditCommandNotRun": ".venv\\Scripts\\python.exe -X utf8 -m scripts.audit_questions_v2 --source custom --file backend/xueya/data/redesign/r4-expansion/ds6a/candidates-preaudit.json --batch-size 2 --workers 2 --out backend/xueya/data/redesign/r4-expansion/ds6a/audit-v2-ds6a-01.json",
+  "artifacts": {
+    "candidatesPreaudit": "backend/xueya/data/redesign/r4-expansion/ds6a/candidates-preaudit.json",
+    "candidates": null,
+    "auditReport": null,
+    "summary": null,
+    "statusFile": "backend/xueya/data/redesign/r4-expansion/ds6a/STATUS.json"
+  },
+  "candidates": {
+    "count": 10,
+    "ids": [
+      "ds6a-l01",
+      "ds6a-l02",
+      "ds6a-l03",
+      "ds6a-l04",
+      "ds6a-s01",
+      "ds6a-s02",
+      "ds6a-s03",
+      "ds6a-q01",
+      "ds6a-q02",
+      "ds6a-q03"
+    ],
+    "byType": {
+      "single": 3,
+      "multiple": 2,
+      "fill": 3,
+      "short": 2
+    },
+    "byTopic": {
+      "线性表": 4,
+      "栈": 3,
+      "队列": 3
+    },
+    "byDifficulty": {
+      "简单": 1,
+      "中等": 7,
+      "较难": 2
+    },
+    "sourceType": "ai_original",
+    "licenseStatus": "original",
+    "scene": "exam408",
+    "version": 1
+  },
+  "localValidation": {
+    "kind": "offline structural_check + deterministic_check（无网络、无模型调用）",
+    "parts": "10/10 structural.ok=true, errors/warnings 为空；deterministic=not_applicable（无参数化题模）",
+    "answerKeysLocallyChecked": {
+      "ds6a-l03 (三次逆置中间序列)": "CBAJIHGFED（整体逆置后 DEFGHIJABC 校验通过）",
+      "ds6a-s01 (顺序栈操作后栈内容)": "a,b,f（出栈输出 c,e,d,g）",
+      "ds6a-s02 (中缀转后缀运算符栈最大深度)": "6（后缀 ABCDE-*+F/-）",
+      "ds6a-s03 (递归栈帧)": "最大深度 5，f(0) 3 次、f(1) 5 次，f(5)=32",
+      "ds6a-q01 (不带头结点链队列指针)": "front=NULL，rear=NULL",
+      "ds6a-q03 (队列模拟约瑟夫)": "出列顺序 3,6,9,2,7,1,8,5,10,4；最后一个 4",
+      "ds6a-l04 (顺序表去重)": "最终 (2,5,8,9)；删除值依次 2,5,2,8,5"
+    }
+  },
+  "notDone": [
+    "未运行 qa-v2.0 真实审核（audit-v2-ds6a-01.json 不存在）",
+    "未生成 candidates.json（仅保留 approved 的最终候选）",
+    "未生成 SUMMARY.json（审核统计）"
+  ],
+  "nextOwnerNote": "candidates-preaudit.json 可直接作为 audit_questions_v2 --source custom 的输入；审核时按 lead 指定的小批方式执行，本 Agent 不再调用模型 API。"
+}

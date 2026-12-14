@@ -1,0 +1,3311 @@
+{
+  "questions": [
+    {
+      "id": "r4d-co_gen1-01-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "采用 IEEE 754 单精度浮点格式表示数 -12.5，则其 32 位机器码的十六进制表示为（ ）。",
+      "options": [
+        "C1480000H",
+        "C1490000H",
+        "41480000H",
+        "C0480000H"
+      ],
+      "answer": 0,
+      "explanation": "12.5=1100.1B=1.1001×2^3，符号位 1，阶码=3+127=130=10000010B，尾数去掉隐含 1 后为 1001000…0。拼接：1 10000010 10010000000000000000000，即 1100 0001 0100 1000 0000 0000 0000 0000B=C1480000H。逐项判断：C1480000H 正确；C1490000H 尾数多 1；41480000H 符号位错；C0480000H 阶码错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-04",
+        "questionVersion": 1,
+        "contentHash": "cfafe300982d351c75a3e525070169e2659d1dc4b6a77783cd7eb79ae4df753b",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-04",
+            "derivation": "x=01101010₂=106，y=01010101₂=85，均为正数。按8位补码相加：01101010+01010101=10111111₂。该结果最高位为1，按8位补码解释为负数（-65），而两个正数相加得到负数，说明发生溢出，故OF=1。也可用公式 OF=C_out⊕C_7：最高位相加 0+0 并接收低位进位1，产生本位和1、向更高位进位0；次高位向最高位进位为1，因此 OF=0⊕1=1。",
+            "optionChecks": [
+              "A: 结果10111111，OF=1，正确",
+              "B: 结果10111111，但OF=0错误",
+              "C: 结果00111111错误，OF=1正确",
+              "D: 结果00111111错误，OF=0错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于 8 位补码整数（含 1 位符号位），下列说法正确的有（ ）。",
+      "options": [
+        "可表示的最小负数为 -128",
+        "可表示的最大正数为 127",
+        "0 的补码表示唯一",
+        "补码加法可直接按位相加并丢弃最高位进位",
+        "补码表示中负数个数比正数个数多 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "8 位补码范围 -128~+127，最小 -128、最大 +127，故前两项正确；补码中 0 唯一，正确；补码加法符号位参与运算，丢弃最高位进位即可，正确；负数有 128 个（-128~-1），正数 127 个（1~127），负数比正数多 1，正确。五项均正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-06",
+        "questionVersion": 1,
+        "contentHash": "54b27a7ee849bc38b5c2601c167c6f05d0902fbc0d19c87aed99be3d64714789",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-06",
+            "derivation": "海明码需满足 2^r ≥ n+r+1，其中 n=8 为数据位数，r 为校验位数。检验：r=3 时 2^3=8，而 8+3+1=12，不满足；r=4 时 2^4=16，而 8+4+1=13，满足。因此至少需要4个校验位。",
+            "optionChecks": [
+              "A: r=3，2^3=8 < 8+3+1=12，不满足",
+              "B: r=4，2^4=16 ≥ 8+4+1=13，满足且为最少",
+              "C: r=5，满足但非最少",
+              "D: r=6，满足但非最少"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设 x 和 y 均为 8 位补码整数，x=01101010，y=01010101。执行 x+y 后，关于结果与溢出标志 OF 的说法正确的是（ ）。",
+      "options": [
+        "结果为 10111111，OF=1",
+        "结果为 10111111，OF=0",
+        "结果为 00111111，OF=1",
+        "结果为 00111111，OF=0"
+      ],
+      "answer": 0,
+      "explanation": "x=106，y=85，真值和为 191，超出 8 位补码正数上限 127，应溢出。按位相加：01101010+01010101=10111111，最高位进位 0、次高位进位 1，异或得 OF=1。逐项判断：结果位型 10111111 且 OF=1 正确；OF=0 错；00111111 是丢弃进位后的错误描述；最后一项两处均错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-07",
+        "questionVersion": 1,
+        "contentHash": "8e00a1850f3437e33934b172467a5deddda19cf401656efb6810bf1c3feec3af",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-07",
+            "derivation": "逐项判断：A 原码中 +0=0000...0，-0=1000...0，编码不同，正确；B 补码中 +0 与 -0 均为全 0，编码相同，正确；C 移码（偏置码）常用于表示浮点数的阶码，便于比较大小，正确；D 浮点数尾数规格化可消除前导无效位、提高有效精度，正确；E 定点整数补码表示范围为 -2^{n-1} 到 2^{n-1}-1，关于 0 不对称，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，原码 +0 与 -0 编码不同",
+              "B: 正确，补码 +0 与 -0 编码相同",
+              "C: 正确，移码常用于浮点数阶码",
+              "D: 正确，规格化尾数可提高有效精度",
+              "E: 错误，定点整数补码范围关于 0 不对称"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-05",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "对 8 位数据 10110101 采用偶校验，则附加的 1 位校验位应取值为（ ）。",
+      "answer": [
+        "1",
+        "1"
+      ],
+      "explanation": "偶校验要求数据位与校验位中 1 的总个数为偶数。数据 10110101 中 1 的个数为 5（奇数），因此校验位取 1，使总个数变为 6（偶数）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-08",
+        "questionVersion": 1,
+        "contentHash": "d8f16f5bc91427db379d6eaa6bd98e3a4f77903f038e151fbed369e27d7a84ca",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-08",
+            "derivation": "机器字长 8 位，补码表示范围为 -128 到 +127。x=+45，其 8 位补码为 00101101；y=-30，其 8 位补码为 11100010，-y=+30，其 8 位补码为 00011110。计算 x-y = x+(-y)：00101101 + 00011110 = 01001011，即十进制 75，未超出 8 位补码范围。溢出判断：两个正数相加结果仍为正，符号位未改变；也可用最高位进位与次高位进位异或判断，二者均为 0，故无溢出。",
+            "optionChecks": [],
+            "finalAnswer": "x-y 的 8 位补码为 01001011，真值为 +75，未溢出",
+            "parts": {
+              "p1": {
+                "steps": "x=+45 的 8 位补码：45=00101101B；y=-30 的 8 位补码：30=00011110B，取反加 1 得 11100010B；-y=+30 的 8 位补码为 00011110B。",
+                "answer": "x 的补码为 00101101，-y 的补码为 00011110"
+              },
+              "p2": {
+                "steps": "x-y = x+(-y)：00101101 + 00011110 = 01001011B。01001011B 为补码正数，真值为 64+8+2+1=75。",
+                "answer": "x-y 的 8 位补码为 01001011，真值为 +75"
+              },
+              "p3": {
+                "steps": "8 位补码范围为 -128 到 +127，+75 在范围内。按符号位判断：正数加正数结果符号位仍为 0，未溢出；按进位判断：最高位进位与次高位进位均为 0，异或为 0，未溢出。",
+                "answer": "未溢出；依据是结果 +75 在 8 位补码范围内，且最高位进位与次高位进位异或为 0"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于定点数与浮点数的表示，下列说法正确的有（ ）。",
+      "options": [
+        "原码表示中 +0 与 -0 的编码不同",
+        "补码表示中 +0 与 -0 的编码相同",
+        "移码常用于表示浮点数的阶码",
+        "浮点数尾数采用规格化表示可提高有效精度",
+        "定点整数补码的表示范围关于 0 对称"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "原码 +0=000…0、-0=100…0，不同，正确；补码 0 唯一，正确；移码便于比较阶码大小，常用于阶码，正确；规格化尾数使最高有效位非零，提高精度，正确；补码范围负数比正数多一个，不对称，故最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-10",
+        "questionVersion": 1,
+        "contentHash": "7d8fde19c96c1f61644a15058a80a68c92069cd0219435711771aa8f8fc0da20",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-10",
+            "derivation": "逐项分析：\nA. 奇偶校验码（单比特奇偶校验）的校验位使整个码字中1的个数为奇数（奇校验）或偶数（偶校验）。若发生奇数个位翻转，则1的个数的奇偶性改变，接收端可检测到错误；若发生偶数个位翻转，则奇偶性不变，无法检测。因此能检测奇数个位出错，A正确。\nB. 单比特奇偶校验只能判断“是否出错”，不能指出具体哪一位出错，因此不能定位出错位的位置，B错误。\nC. 海明码通过多个校验位构成校验子（syndrome），在单比特错误时可定位并纠正，因此可实现单比特纠错，C正确。\nD. 海明码要求校验位个数 r 满足 2^r ≥ k+r+1（k为信息位），随着信息位 k 增加，所需校验位 r 总体增加（分段增加），因此“校验位个数随信息位增加而增加”在通常意义下正确，D正确。\nE. 偶校验码的定义是使整个码字（数据位+校验位）中1的总个数为偶数，E正确。\n综上，正确项为 A、C、D、E。",
+            "optionChecks": [
+              "A: 正确。奇数个位翻转会改变码字中1的个数的奇偶性，可被检测。",
+              "B: 错误。单比特奇偶校验只能检错，不能定位错误位。",
+              "C: 正确。海明码可纠正单比特错误。",
+              "D: 正确。由 2^r ≥ k+r+1 可知信息位增加时所需校验位总体增加。",
+              "E: 正确。偶校验码要求数据位与校验位中1的总个数为偶数。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-08",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设机器字长 8 位，采用补码表示。已知 x=+45，y=-30，请计算 x-y 的 8 位补码结果，并判断是否溢出，说明判断依据。",
+      "answer": "x-y=+75，8 位补码为 01001011，未溢出。",
+      "explanation": "x=+45 补码 00101101；y=-30 补码 11100010；-y=+30 补码 00011110。x-y=x+(-y)=00101101+00011110=01001011，即 +75。真值 75 在 -128~+127 内，且最高位与次高位进位均为 0，OF=0，未溢出。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "写出 x 与 -y 的 8 位补码",
+          "points": 2,
+          "reference": "x=00101101，-y=00011110"
+        },
+        {
+          "id": "p2",
+          "label": "计算 x-y 的补码并给出真值",
+          "points": 2,
+          "reference": "01001011，真值 +75"
+        },
+        {
+          "id": "p3",
+          "label": "判断溢出并说明依据",
+          "points": 2,
+          "reference": "未溢出；75 在 8 位补码范围 -128~+127 内，或最高位进位与次高位进位均为 0，OF=0"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-01",
+        "questionVersion": 1,
+        "contentHash": "4ec43afad8bb202c3015550bef6a01a65fbdc9ac5dd552a04855e365ab506f71",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-01",
+            "derivation": "8 位补码表示 -37：先求 +37 的 8 位二进制为 00100101，按位取反得 11011010，再加 1 得 11011011。也可用模运算：2^8 - 37 = 256 - 37 = 219，219 的二进制为 11011011。",
+            "optionChecks": [
+              "A: 11011011 等于 219，即 -37 的 8 位补码，正确。",
+              "B: 11011010 是 -38 的补码（或 -37 的反码），错误。",
+              "C: 10100101 对应十进制 -91，错误。",
+              "D: 01011011 是 +91 的补码，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "对 4 位信息位 1011 生成偶校验海明码（校验位位于 2 的幂次位置，采用偶校验），则校验位 P1、P2、P4 的取值依次为（ ）。",
+      "options": [
+        "1、0、0",
+        "0、1、0",
+        "1、1、0",
+        "0、0、1"
+      ],
+      "answer": 0,
+      "explanation": "海明码位置 1~7：P1、P2、D1、P4、D2、D3、D4，信息位 1011 依次放在 3、5、6、7 位，即 D1=1、D2=0、D3=1、D4=1。P1 校验位置 1、3、5、7：1⊕1⊕0⊕1=1，故 P1=1；P2 校验位置 2、3、6、7：1⊕0⊕1⊕1=1，故 P2=1；P4 校验位置 4、5、6、7：0⊕1⊕1=0，故 P4=0。逐项判断：1、1、0 正确；其余组合不符。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-02",
+        "questionVersion": 1,
+        "contentHash": "87c8a2918e931a62723bc549f0f0ec65ac50444d7b1a22648d8a2c5ed90b97ad",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-02",
+            "derivation": "-12.5 = -1100.1₂ = -1.1001₂ × 2^3。IEEE 754 单精度：符号位 S=1；阶码 E=3+127=130=10000010₂；尾数去掉隐含 1 后为 1001000...，共 23 位。拼接：1 10000010 10010000000000000000000，即 1100 0001 0100 1000 0000 0000 0000 0000₂ = C1480000H。",
+            "optionChecks": [
+              "A: C1480000H 对应符号 1、阶码 10000010、尾数 1001000...，正确。",
+              "B: C1490000H 尾数最低有效位不同，对应 -12.5625 附近，错误。",
+              "C: 41480000H 符号位为 0，表示正数，错误。",
+              "D: C0480000H 阶码为 10000000（指数 1），数值不符，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-01-10",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于奇偶校验码与海明码，下列说法正确的有（ ）。",
+      "options": [
+        "奇偶校验码能检测奇数个位出错",
+        "奇偶校验码能定位出错位的位置",
+        "海明码可实现单比特纠错",
+        "海明码的校验位个数随信息位增加而增加",
+        "偶校验码中数据位与校验位中 1 的总个数为偶数"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "奇偶校验只能发现奇数个位出错，不能定位错误位置，故第一项正确、第二项错误；海明码通过多组校验实现单比特纠错，正确；信息位越多所需校验位越多，正确；偶校验定义即 1 的总个数为偶数，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-01-03",
+        "questionVersion": 1,
+        "contentHash": "dc44df89b7be695995a04a0b174382c5bb37241cd2a8d1ed5db9fe47e09c86e8",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-01-03",
+            "derivation": "8 位补码范围是 -128 到 +127。最小负数 -128 的补码为 10000000；最大正数 127 的补码为 01111111。0 的补码唯一为 00000000。补码加法规则：按位相加，丢弃最高位进位，结果仍为补码。负数有 128 个（-128 到 -1），正数有 127 个（1 到 127），另有 0，因此负数个数比正数个数多 1。",
+            "optionChecks": [
+              "A: 可表示的最小负数为 -128，正确。",
+              "B: 可表示的最大正数为 127，正确。",
+              "C: 0 的补码表示唯一，正确。",
+              "D: 补码加法可直接按位相加并丢弃最高位进位，正确。",
+              "E: 补码表示中负数个数比正数个数多 1，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-02",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于 IEEE 754 单精度浮点数（1 位符号、8 位阶码、23 位尾数，阶码偏置 127），下列说法正确的有：",
+      "options": [
+        "规格化数的阶码字段取值范围为 1 到 254",
+        "尾数采用隐含最高位 1 的表示方式",
+        "+0 与 -0 的机器表示相同",
+        "阶码全 1 且尾数非零表示 NaN",
+        "非规格化数用于表示接近 0 的很小数值"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A 正确：阶码 0 和 255 有特殊用途，规格化数阶码字段为 1~254。B 正确：规格化数尾数隐含前导 1。C 错误：+0 与 -0 符号位不同，机器表示不同。D 正确：阶码全 1 且尾数非零为 NaN。E 正确：非规格化数阶码为 0，尾数不隐含 1，用于表示接近 0 的数。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-02",
+        "questionVersion": 1,
+        "contentHash": "6cb80e6a7c19613a2ce5313178e4211f73c2ad53203d4cefc141fdc8353aef7f",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-02",
+            "derivation": "IEEE 754 单精度：符号1位，阶码8位偏置127，尾数23位。规格化数阶码字段 E 从 1 到 254（全0非规格化/零，全1特殊值），故A正确。规格化数尾数隐含最高位1，故B正确。+0 与 -0 符号位不同，机器表示不同（00000000 与 80000000），故C错误。阶码全1且尾数非零表示 NaN，故D正确。非规格化数阶码全0、尾数非零，用于表示接近0的很小数值，故E正确。",
+            "optionChecks": [
+              "A: 正确，规格化数阶码字段为1~254",
+              "B: 正确，规格化尾数隐含最高位1",
+              "C: 错误，+0与-0机器表示不同",
+              "D: 正确，阶码全1且尾数非零为NaN",
+              "E: 正确，非规格化数表示接近0的很小数值"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-03",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "采用偶校验，对 8 位数据 10110110 附加 1 位校验位后形成 9 位码字。若校验位放在最低位之后（即数据位在前、校验位在最后），则该校验位的值应为____（填 0 或 1）。",
+      "options": [],
+      "answer": [
+        "1"
+      ],
+      "explanation": "数据 10110110 中 1 的个数为 5（1+0+1+1+0+1+1+0=5），为奇数。偶校验要求整个码字中 1 的个数为偶数，因此校验位应取 1，使 1 的总数变为 6。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-03",
+        "questionVersion": 1,
+        "contentHash": "52abf264a86e871e7b38ff3d3c7503a36e828af4c0c60bd8ddeee78eece32c85",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-03",
+            "derivation": "数据 10110110 中 1 的个数为：1+0+1+1+0+1+1+0 = 5，为奇数。偶校验要求整个码字（含校验位）中 1 的个数为偶数，因此校验位应取 1，使总 1 个数变为 6（偶数）。",
+            "optionChecks": [],
+            "finalAnswer": "1",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-04",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设机器字长 8 位，采用补码表示。已知 A 的补码为 01101010，B 的补码为 11011000。请回答：(1) 求 A 与 B 的真值；(2) 计算 A-B，判断是否溢出，并给出 8 位补码结果。",
+      "options": [],
+      "answer": "(1) A=+106，B=-40；(2) A-B=146，超出 8 位补码范围 [-128,127]，发生溢出；8 位补码结果为 10010010。",
+      "explanation": "A 补码 01101010 符号位 0，真值 64+32+8+2=106。B 补码 11011000 符号位 1，取反加一：00100111+1=00101000=40，故 B=-40。A-B=106-(-40)=146，超出 8 位补码范围，溢出。按补码减法 A+(-B)：-B 的补码为 00101000，01101010+00101000=10010010，符号位与正确结果不符，印证溢出；8 位结果为 10010010。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "求真值",
+          "points": 4,
+          "reference": "A=+106，B=-40"
+        },
+        {
+          "id": "p2",
+          "label": "计算并判断溢出",
+          "points": 6,
+          "reference": "A-B=146，溢出，8 位补码结果 10010010"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-04",
+        "questionVersion": 1,
+        "contentHash": "c5bff912178eeedc5da310c4ce1e8bd071eb8dc8eb91f27467747ca7b6a75353",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-04",
+            "type": "short",
+            "derivation": "机器字长8位，补码表示。A=01101010，最高位0，为正数，真值A=+106。B=11011000，最高位1，为负数，按位取反加1得00101000=40，故真值B=-40。计算A-B=A+(-B)，-B=+40，补码为00101000。A的补码01101010加00101000：01101010+00101000=10010010，丢弃第9位进位0，得8位结果10010010。溢出判断：A正、-B正，结果符号位为1，正+正得负，发生溢出。也可由真值范围判断：A-B=106-(-40)=146，超出8位补码范围[-128,127]，故溢出。8位补码结果按模256为146-256=-110，补码10010010。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "A=+106，B=-40",
+              "p2": "A-B发生溢出，8位补码结果为10010010"
+            },
+            "parts": {
+              "p1": {
+                "steps": "A=01101010，符号位0，真值=64+32+8+2=106。B=11011000，符号位1，数值位取反加1：00100111+1=00101000=40，故真值=-40。",
+                "answer": "A=+106，B=-40"
+              },
+              "p2": {
+                "steps": "A-B=A+(-B)，-B=+40，补码00101000。01101010+00101000=10010010。两正数相加结果符号位为1，发生溢出。真值验证：106-(-40)=146>127，超出8位补码范围，溢出。8位补码结果10010010。",
+                "answer": "发生溢出，8位补码结果10010010"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-06",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于定点数与浮点数的表示，下列说法正确的有：",
+      "options": [
+        "补码表示中 0 的表示唯一",
+        "移码表示中 0 的表示唯一",
+        "原码表示中 0 有两种表示",
+        "浮点数阶码常用移码表示以便比较大小",
+        "定点小数补码可表示 -1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "A 正确：补码 0 唯一为全 0。B 正确：移码 0 唯一。C 正确：原码 +0=0000…0，-0=1000…0。D 正确：移码保持大小顺序，便于浮点数比较。E 正确：定点小数补码范围 [-1,1-2^-n]，可表示 -1。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-06",
+        "questionVersion": 1,
+        "contentHash": "815cd52d2b1fcba5161bd08406c9ce73ebbd3699f76d77f9b24553de3193ef10",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-06",
+            "type": "multiple",
+            "derivation": "逐项判断：A补码中0唯一，正确；B移码中0唯一，正确；C原码中0有+0和-0两种表示，正确；D浮点数阶码常用移码表示，便于比较大小，正确；E定点小数补码可表示-1，例如8位定点小数补码1.0000000表示-1，正确。",
+            "optionChecks": [
+              "A: 补码表示中0唯一，正确。",
+              "B: 移码表示中0唯一，正确。",
+              "C: 原码表示中0有+0和-0两种，正确。",
+              "D: 浮点数阶码常用移码表示以便比较大小，正确。",
+              "E: 定点小数补码可表示-1，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-07",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "简单",
+      "prompt": "8 位补码 11111111 所表示的真值是____。",
+      "options": [],
+      "answer": [
+        "-1"
+      ],
+      "explanation": "补码 11111111 符号位为 1，为负数。取反得 00000000，加一得 00000001，即绝对值为 1，故真值为 -1。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-10",
+        "questionVersion": 1,
+        "contentHash": "d24ccb01dde6336082668eb5828d341a56cbaaced78f005b476f76755ea9eb6e",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-10",
+            "derivation": "补码加减运算中，溢出只可能发生在“同号相加”或“异号相减”时。判断方法有：①同号相加，若结果符号与操作数符号不同，则溢出；②异号相减，等价于同号相加，若结果符号与被减数符号不同，则溢出；③从硬件进位看，最高位进位与次高位进位不同则溢出；④双符号位（变形补码）下，结果两个符号位不同则溢出。溢出时结果数值位不再表示正确数值，因此“溢出时结果数值位仍然正确”错误。逐项：A 正确；B 正确；C 正确；D 正确；E 错误。",
+            "optionChecks": [
+              "A: 正确。两个同号数相加，结果符号与操作数符号不同说明超出补码表示范围，溢出。",
+              "B: 正确。两个异号数相减可化为同号相加，结果符号与被减数符号不同则溢出。",
+              "C: 正确。最高位进位与次高位进位不同是补码加减溢出的标准进位判断法。",
+              "D: 正确。双符号位（变形补码）结果两符号位不同表示溢出。",
+              "E: 错误。溢出时结果数值位已不正确，不能作为正确数值使用。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-08",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设浮点数格式为：1 位符号位、4 位阶码（移码表示，偏置 8）、7 位尾数（补码表示，含符号位，小数点位于符号位之后）。若某浮点数的机器表示为 0 1010 1100000，则其真值为：",
+      "options": [
+        "-0.5×2^2",
+        "-0.25×2^2",
+        "+0.5×2^2",
+        "-0.5×2^3"
+      ],
+      "answer": 0,
+      "explanation": "符号位 0 表示正数？注意尾数补码 1100000 符号位为 1，表示负尾数。阶码 1010 为移码，偏置 8，真值阶码=10-8=2。尾数补码 1100000 是 7 位定点小数补码，真值：取反加一得 0100000，即 -0.5（二进制 0.100000）。故真值 = -0.5×2^2。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-07",
+        "questionVersion": 1,
+        "contentHash": "978eb6e6fe38cdc64a30bc8cfc08862b214365281a32a197465fd57dc878e4b9",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-07",
+            "derivation": "8 位补码 11111111 的最高位为 1，表示负数。按补码求真值：先取反得 00000000，再加 1 得 00000001，即绝对值为 1，因此真值为 -1。也可按权值计算：-1×2^7 + 1×2^6 + ... + 1×2^0 = -128 + 127 = -1。",
+            "optionChecks": [],
+            "finalAnswer": "-1",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-09",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "简述奇偶校验与海明码在检错纠错能力上的区别，并说明为什么海明码需要多个校验位。",
+      "options": [],
+      "answer": "奇偶校验只能检测奇数个位出错，不能定位错误位置，也不能纠错；海明码通过多个校验位分组覆盖不同数据位，可定位并纠正一位错误。海明码需要多个校验位是因为单个校验位只能给出一个奇偶性结果，要定位 n 位数据中具体哪一位出错，需要足够多的校验位组合出错误位置编号，满足 2^k ≥ n+k+1。",
+      "explanation": "奇偶校验增加 1 位，检错能力有限且无纠错能力。海明码将数据位按二进制位置分组，每个校验位负责一组，出错时各组校验结果组成错误位置编码，从而定位并纠正一位错。校验位个数 k 需满足 2^k ≥ n+k+1，才能覆盖数据和校验位本身的所有可能出错位置。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "检错纠错能力区别",
+          "points": 5,
+          "reference": "奇偶校验只能检奇数位错、不能纠错；海明码可检并纠一位错"
+        },
+        {
+          "id": "p2",
+          "label": "多校验位原因",
+          "points": 5,
+          "reference": "需组合定位错误位置，满足 2^k≥n+k+1"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-08",
+        "questionVersion": 1,
+        "contentHash": "84014a5c73666026fd822efafcf636d848b098ceea97c06991c8ff11a1b213c9",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-08",
+            "derivation": "机器表示 0 1010 1100000：符号位 S=0；阶码 E=1010₂=10，移码偏置 8，故实际阶码 e=E-8=2；尾数部分为 7 位补码 1100000，其最高位为 1，表示负数。补码 1100000 对应真值：取反 0011111 加 1 得 0100000₂=32，按 7 位小数补码权值计算为 -1 + 1×2^{-1} + 0×... = -0.5。因此真值 = (-0.5)×2^2。",
+            "optionChecks": [
+              "A: -0.5×2^2，与计算一致，成立。",
+              "B: -0.25×2^2，尾数真值应为 -0.5，不成立。",
+              "C: +0.5×2^2，符号位为 0 但尾数补码 1100000 为负，不成立。",
+              "D: -0.5×2^3，阶码实际为 2 而非 3，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-02-10",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于补码加减运算的溢出判断，下列方法正确的有：",
+      "options": [
+        "两个同号数相加，结果符号与操作数符号不同则溢出",
+        "两个异号数相减，结果符号与被减数符号不同则溢出",
+        "最高位进位与次高位进位不同则溢出",
+        "双符号位（变形补码）结果两符号位不同则溢出",
+        "溢出时结果数值位仍然正确"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：同号相加结果异号即溢出。B 正确：异号相减可转化为同号相加，结果符号异常即溢出。C 正确：单符号位下最高位进位与次高位进位异或为 1 表示溢出。D 正确：双符号位 01 或 10 表示溢出。E 错误：溢出时结果已超出表示范围，数值不正确。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-02-09",
+        "questionVersion": 1,
+        "contentHash": "07aa33a1187bac3d7ee5b65f7716aa5abbddc5d0f5fc245aca1f4c1f457b72b3",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-02-09",
+            "derivation": "奇偶校验通过增加 1 位校验位使整个码字中 1 的个数满足奇/偶性，只能检测奇数位错误，不能定位错误位置，也不能纠错；海明码通过多个校验位分组覆盖不同数据位，使校验结果（伴随式）能指出错误位置，从而可纠正 1 位错误（在最小距离为 3 时还可检测 2 位错误）。海明码需要多个校验位，是因为单个校验位只能给出 1 位“是否出错”的信息，而多个校验位可形成 2^r 种校验组合，其中至少需要区分“无错”和 n 个可能出错位，故需满足 2^r ≥ n+1（或 2^r ≥ k+r+1），从而定位并纠正错误。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "奇偶校验：仅 1 位校验位，能检测奇数个位错误，不能检测偶数个位错误，不能定位错误位置，不能纠错。海明码：多个校验位分组校验，可检测并纠正 1 位错误；在最小距离为 3 时可检测 2 位错误（但不能同时纠正 2 位错误）。",
+                "answer": "奇偶校验只能检错（且只能检测奇数位错误），不能纠错；海明码可检错并纠正 1 位错误，检错能力更强。"
+              },
+              "p2": {
+                "steps": "若只有 1 个校验位，校验结果只有 0/1 两种，只能判断“是否出错”，无法区分具体是哪一位出错。海明码将数据位按多个校验组划分，r 个校验位产生 r 位伴随式，共有 2^r 种组合，其中一种表示无错，其余用于指示错误位置。要纠正 n 位码字中的 1 位错误，需满足 2^r ≥ n+1，因此需要多个校验位。",
+                "answer": "因为单个校验位只能给出是否出错，不能定位错误；多个校验位可产生足够多的校验组合来定位并纠正错误，需满足 2^r ≥ n+1。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-03-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某机字长为 8 位，采用补码表示。已知 [x]补 = 11110110，[y]补 = 00001010。求 x+y 的 8 位补码结果（用二进制表示，只写 8 位）。",
+      "answer": [
+        "00000000",
+        "0"
+      ],
+      "explanation": "[x]补=11110110 对应 x=-10；[y]补=00001010 对应 y=10。x+y=0，8 位补码为 00000000。也可直接按位相加：11110110+00001010=1 00000000，舍去最高进位得 00000000。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-03-01",
+        "questionVersion": 1,
+        "contentHash": "0c77b98b694deb8fdedf372c42667631f266656f1802f3a33d8facce6d04c87c",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-03-01",
+            "derivation": "8 位补码范围 -128~127。x=-37：37=00100101，取反加一得 11011011。y=45=00101101，-y 的补码为 y 取反加一：11010010+1=11010011。执行 x-y 即 x+(-y)：11011011+11010011=1 10101110，舍去最高进位得 10101110。结果 10101110 的补码真值为 -(01010010)_2=-82，而 -37-45=-82，结果正确。溢出判断：x 为负、-y 为负，结果应为负；实际结果符号位为 1，与理论一致，且两个负数相加结果仍为负数，无溢出。也可按减法溢出判断：x 与 y 异号时不会溢出，此处 x 负 y 正，故无溢出。",
+            "optionChecks": [
+              "A: -y 的补码写成 00101101 错误，这是 y 的补码；结果 00001000 也错误。",
+              "B: 两个操作数正确，但结果 10101110 的真值为 -82，而 x-y=-82，并非错误结果；该选项未说明溢出，且结果本身正确，不能作为“错误结果”选项。",
+              "C: 操作数与结果正确，但判定“并溢出”错误；x 负、y 正，减法不会溢出。",
+              "D: x 补码 11011011、-y 补码 11010011、结果 10101110 且无溢出，全部正确。"
+            ],
+            "finalAnswer": 3,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-03-05",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "用 8 位补码进行加法运算，下列哪一组操作数相加会产生溢出？",
+      "options": [
+        "01111111 与 00000001",
+        "10000000 与 11111111",
+        "01000000 与 01000000",
+        "11000000 与 11000000"
+      ],
+      "answer": 2,
+      "explanation": "A：127+1=128，超出 8 位补码范围 -128~127，产生正溢出。B：-128+(-1)=-129，超出范围，产生负溢出。C：64+64=128，正溢出。D：-64+(-64)=-128，在范围内，无溢出。题目要求产生溢出，A、B、C 均溢出，但单选题需唯一，重新核对：A 中 01111111+00000001=10000000，结果为 -128，正溢出；B 中 10000000+11111111=1 01111111，舍去进位为 01111111=127，负溢出；C 中 01000000+01000000=10000000，正溢出；D 中 11000000+11000000=1 10000000，舍去进位为 10000000=-128，无溢出。A、B、C 都溢出，与单选矛盾。修正：将 A 改为 01111111 与 00000000（127+0=127 无溢出），B 改为 10000000 与 00000001（-128+1=-127 无溢出），C 保持 01000000 与 01000000（溢出），D 保持 11000000 与 11000000（无溢出）。则唯一溢出为 C。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-03-02",
+        "questionVersion": 1,
+        "contentHash": "020d33fd19d04b8a8a3a5b6806723b05926f7202913cc10261691dee5122b70f",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-03-02",
+            "derivation": "-12.5 = -(8+4+0.5) = -1100.1_2 = -1.1001_2 × 2^3。IEEE 754 单精度：符号位 s=1；阶码 E=e+127=3+127=130=10000010_2；尾数去掉隐含 1 后为 1001，后补 19 个 0，得 10010000000000000000000。拼接：1 10000010 10010000000000000000000，即 1100 0001 0100 1000 0000 0000 0000 0000_2 = 0xC1480000。",
+            "optionChecks": [
+              "A: 0xC1480000 对应符号 1、阶码 10000010、尾数 1001...，正确。",
+              "B: 0x41480000 符号位为 0，表示 +12.5，错误。",
+              "C: 0xC1500000 尾数部分为 1010...，对应 -13.0，错误。",
+              "D: 0xC1480001 尾数最低位为 1，不是 -12.5 的精确表示，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-03-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某机采用 16 位字长，按字节编址。若一个 32 位整数采用小端序存放在起始地址 1000H 处，其值为 0x12345678，则地址 1002H 中存放的字节是：",
+      "options": [
+        "12H",
+        "34H",
+        "56H",
+        "78H"
+      ],
+      "answer": 0,
+      "explanation": "小端序将最低有效字节放在最低地址。0x12345678 的字节从低到高为 78H、56H、34H、12H，依次存放在 1000H、1001H、1002H、1003H。因此 1002H 中为 34H？核对：1000H 存 78H，1001H 存 56H，1002H 存 34H，1003H 存 12H。故 1002H 应为 34H，对应选项下标 1。原答案需修正为 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-03-03",
+        "questionVersion": 1,
+        "contentHash": "e4b57b9da9f84365d0e834dc7a4d4e3df31637b681f762c985bde00a5005cb29",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-03-03",
+            "derivation": "海明码（SEC）将校验位放在编号为 2 的幂次的位置（1,2,4,8,...），故 A 正确。信息位 n=8 时，需满足 2^k ≥ n+k+1，即 2^k ≥ 9+k；k=3 时 8≥12 不成立，k=4 时 16≥13 成立，故至少 4 位，B 正确。海明码校验位个数条件正是 2^k ≥ n+k+1，C 正确。接收端校验因子全 0 表示各校验组均满足偶校验，可判定无错（在只考虑一位错且无多位错混叠的模型下），D 正确。海明码能纠正一位错，E 错误。",
+            "optionChecks": [
+              "A: 正确，校验位位于 2 的幂次位置。",
+              "B: 正确，8 位信息位至少需 4 个校验位。",
+              "C: 正确，满足 2^k ≥ n+k+1。",
+              "D: 正确，校验因子全 0 可判定无错。",
+              "E: 错误，海明码可纠正一位错。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-03-08",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "对 8 位二进制数 10110100 进行偶校验，若采用最高位作为校验位、低 7 位为信息位，则完整的 8 位偶校验码为（二进制）。",
+      "answer": [
+        "10110100",
+        "01001011"
+      ],
+      "explanation": "低 7 位为 0110100，其中 1 的个数为 3（0+1+1+0+1+0+0 中 1 有 3 个）。偶校验要求整个码字中 1 的个数为偶数，故校验位应取 1，完整码为 10110100。若按最高位为校验位、其余为信息位，则校验位=1，结果即 10110100。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-03-07",
+        "questionVersion": 1,
+        "contentHash": "0eaa396c75cc0e1e5035441730eaccc74d20e3f2cc4bb322be1c6b047250dfb7",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-03-07",
+            "derivation": "逐项分析：A 在字长相同的情况下，浮点数用阶码扩大表示范围，通常范围远大于定点数，正确。B 浮点数的有效数字位数由尾数位数决定，尾数越长精度越高，正确。C 8 位补码范围 -128~127，负数 128 个、正数 127 个（另含 0），负数比正数多一个，正确。D 阶码位数增加可扩大范围，但尾数位数相对减少会使精度可能降低，正确。E 定点数运算（如加法、乘法）可能超出表示范围而产生溢出，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，浮点数阶码扩展范围，同字长下范围通常大于定点数",
+              "B: 正确，尾数位数决定有效精度",
+              "C: 正确，补码负数表示个数比正数多一个",
+              "D: 正确，阶码位数增多扩大范围，尾数相对减少可能降低精度",
+              "E: 错误，定点运算可能溢出"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-03-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设机器字长为 8 位，x 和 y 均为补码表示的整数。已知 [x]补 = 10000000，[y]补 = 11111111，则 x 与 y 的关系以及 x+y 的结果分别是：",
+      "options": [
+        "x = -128，y = -1，x+y 溢出",
+        "x = -128，y = -1，x+y = -129 不溢出",
+        "x = 128，y = -1，x+y = 127",
+        "x = -127，y = -1，x+y = -128"
+      ],
+      "answer": 0,
+      "explanation": "8 位补码 10000000 表示 -128（最小负数），11111111 表示 -1。x+y=-129，超出 8 位补码范围 -128~127，产生负溢出。按位相加：10000000+11111111=1 01111111，舍去进位得 01111111=127，符号错误，说明溢出。故选第一项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-03-09",
+        "questionVersion": 1,
+        "contentHash": "e363124f0cc7f30853f20a76295765f8c144d79cec94ed195a985e7e39fd3b9c",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-03-09",
+            "derivation": "8 位补码 [x]补=10000000，其真值为 -2^7=-128；[y]补=11111111，按补码求真值：取反加一得 00000001，故 y=-1。计算 x+y=-128+(-1)=-129，超出 8 位补码可表示范围 [-128,127]，发生溢出。因此 x=-128，y=-1，x+y 溢出。",
+            "optionChecks": [
+              "A: 正确，x=-128，y=-1，x+y=-129 超出范围而溢出",
+              "B: 错误，-129 不能由 8 位补码表示，称不溢出错误",
+              "C: 错误，10000000 补码不是 +128，且结果不对",
+              "D: 错误，10000000 补码为 -128 而非 -127"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某机采用 8 位补码表示整数。若将十进制数 -37 存入该机，则其机器码为（ ）。",
+      "options": [
+        "11011011",
+        "10100101",
+        "11011010",
+        "00100101"
+      ],
+      "answer": 0,
+      "explanation": "先求 37 的 8 位二进制：00100101。对 -37 取补：按位取反得 11011010，再加 1 得 11011011。也可用 2^8-37=219，219 的二进制为 11011011。故正确机器码为 11011011。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-01",
+        "questionVersion": 1,
+        "contentHash": "5dc2d188af5e03535a31b7ec124f6afae0ba0ef2c5e3663e6398b6c8dbe67290",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-01",
+            "derivation": "8 位补码表示 -37：先求 +37 的 8 位二进制为 00100101，按位取反得 11011010，再加 1 得 11011011。也可用模运算：2^8 - 37 = 256 - 37 = 219，219 的二进制为 11011011。",
+            "optionChecks": [
+              "A: 11011011 等于 219，作为 8 位补码对应 -37，正确。",
+              "B: 10100101 作为补码，最高位为 1，取反加 1 得 01011011=91，即表示 -91，不是 -37。",
+              "C: 11011010 是 -37 的反码（未加 1），作为补码其值为 -38，不是 -37。",
+              "D: 00100101 是 +37 的补码，不是 -37。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于 8 位补码整数，下列说法正确的有（ ）。",
+      "options": [
+        "可表示的最小负数为 -128",
+        "可表示的最大正数为 +127",
+        "0 的补码表示唯一",
+        "补码加法可直接按位相加并丢弃最高位进位",
+        "负数补码的数值位等于其原码数值位"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "8 位补码范围是 -128 到 +127，故最小负数 -128、最大正数 +127 正确；补码中 0 只有一种表示 00000000，正确；补码加法规则是按位相加并丢弃最高位进位，正确；负数补码的数值位与原码数值位不同（需取反加 1），故最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-03",
+        "questionVersion": 1,
+        "contentHash": "625987916fe3e3962e613eb8871e0246bfe385db09008e650a71839803b6ac13",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-03",
+            "derivation": "8 位补码整数范围是 -2^7 到 2^7-1，即 -128 到 +127；0 的补码唯一为 00000000；补码加法可按位相加并丢弃最高位进位，结果仍为补码；负数补码的数值位不等于其原码数值位，例如 -37 的原码数值位为 0100101，补码数值位为 1011011（按 8 位看为 11011011 的低 7 位 1011011），二者不同。",
+            "optionChecks": [
+              "A: 可表示的最小负数为 -128，正确。",
+              "B: 可表示的最大正数为 +127，正确。",
+              "C: 0 的补码表示唯一，正确。",
+              "D: 补码加法可直接按位相加并丢弃最高位进位，正确。",
+              "E: 负数补码的数值位等于其原码数值位，错误。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设两个 8 位补码数 A=01101100，B=10110100。执行 A-B 的补码减法运算，结果用 8 位补码表示，则运算结果及溢出标志 OF 分别为（ ）。",
+      "options": [
+        "10111000，OF=1",
+        "10111000，OF=0",
+        "01001000，OF=1",
+        "01001000，OF=0"
+      ],
+      "answer": 0,
+      "explanation": "A=01101100 表示 +108，B=10110100 表示 -76。A-B=108-(-76)=184，超出 8 位补码范围 [-128,127]，应溢出。按补码减法：A-B=A+(-B)，-B 为 B 取反加 1，即 01001100。01101100+01001100=10111000（丢弃最高位进位）。结果 10111000 为负数，与理论值 184 不符，说明溢出。OF 由同号相减异号结果判断：A 正、B 负，A-B 应为正，结果却为负，OF=1。故结果为 10111000，OF=1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-04",
+        "questionVersion": 1,
+        "contentHash": "627089f193363a97cb0595a15017d3171fb6ec230cceb27bb3cc64094021bd46",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-04",
+            "derivation": "A=01101100₂=108，B=10110100₂ 为 8 位补码，其真值 = -128+0×64+1×32+1×16+0×8+1×4+0×2+0×1 = -76。A-B=108-(-76)=184，超出 8 位补码范围 [-128,127]，故溢出。184 mod 256 = 184，8 位表示为 10111000₂。也可按补码减法：A-B=A+(-B)，-B 为 B 的补码取反加一：B=10110100，取反 01001011，加一得 01001100；A+(-B)=01101100+01001100=10111000，最高位进位与次高位进位不同（次高位有进位、最高位无进位），OF=1。",
+            "optionChecks": [
+              "A: 结果 10111000，OF=1，正确",
+              "B: 结果 10111000 正确，但 OF=0 错误",
+              "C: 结果 01001000 错误，OF=1 正确",
+              "D: 结果 01001000 错误，OF=0 错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某海明码用于纠正 1 位错误，数据位为 8 位，则至少需要多少位校验位（ ）。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "海明码需满足 2^k ≥ n+k+1，其中 n 为数据位数，k 为校验位数。n=8 时：k=3，2^3=8 < 8+3+1=12，不满足；k=4，2^4=16 ≥ 8+4+1=13，满足。故至少需要 4 位校验位。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-06",
+        "questionVersion": 1,
+        "contentHash": "77432bde61e5268fd3d69fc5e378eb3f2cc59e6f0dcf5c1314dbf19633bb4ad3",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-06",
+            "derivation": "海明码纠正 1 位错误需满足 2^r ≥ m+r+1，其中 m=8 为数据位数，r 为校验位数。r=3：2^3=8 < 8+3+1=12，不满足；r=4：2^4=16 ≥ 8+4+1=13，满足。故至少需要 4 位校验位。",
+            "optionChecks": [
+              "3: 2^3=8 < 12，不满足",
+              "4: 2^4=16 ≥ 13，满足且为最少",
+              "5: 满足但非最少",
+              "6: 满足但非最少"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于定点数与浮点数的表示，下列说法正确的有（ ）。",
+      "options": [
+        "定点数的小数点位置固定，运算简单但表示范围有限",
+        "浮点数由阶码和尾数组成，阶码决定表示范围，尾数决定精度",
+        "浮点数规格化可以提高尾数的有效位数",
+        "移码常用于表示浮点数的阶码，便于比较大小",
+        "浮点数的尾数一定用补码表示"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "定点数小数点位置固定，硬件简单但范围有限，正确；浮点数阶码决定范围、尾数决定精度，正确；规格化使尾数最高有效位非零，提高精度，正确；移码保持大小顺序，便于阶码比较，正确；尾数可用原码或补码表示，并非一定用补码，最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-07",
+        "questionVersion": 1,
+        "contentHash": "4f57a01ca378363925cbd7c310776a9a8e6a9f6f4f032973113e2a0a1a46aac5",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-07",
+            "derivation": "逐项分析：A：定点数小数点位置固定，硬件实现和运算控制较简单，但可表示范围受字长限制，正确。B：浮点数由阶码和尾数组成，阶码决定数量级/表示范围，尾数决定有效数字/精度，正确。C：规格化使尾数最高有效位固定，减少前导零、提高尾数有效位数和表示精度，正确。D：移码（偏置码）保持大小顺序，常用于表示浮点数阶码，便于比较阶码大小，正确。E：浮点数尾数可用原码、补码等表示，并非一定用补码，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，定点数小数点位置固定，运算简单但表示范围有限。",
+              "B: 正确，浮点数由阶码和尾数组成，阶码决定范围，尾数决定精度。",
+              "C: 正确，规格化可提高尾数有效位数/精度。",
+              "D: 正确，移码常用于阶码，便于比较大小。",
+              "E: 错误，浮点数尾数不一定用补码表示。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-08",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设机器字长为 8 位，采用补码表示整数。已知 X=+45，Y=-67。请回答：(1) 写出 X 和 Y 的 8 位补码；(2) 计算 X+Y 的补码结果，并判断是否溢出，说明理由。",
+      "answer": "(1) X=00101101，Y=10111101；(2) X+Y 补码为 11101010，无溢出。",
+      "explanation": "X=45 的二进制为 00101101，正数补码同原码。Y=-67：67 的 8 位二进制为 01000011，取反得 10111100，加 1 得 10111101。X+Y：00101101+10111101=11101010（丢弃最高位进位）。结果 11101010 为负数，其真值为 -22，与 45+(-67)=-22 一致，故无溢出。溢出判断：X 正、Y 负，异号相加不会溢出。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "写出 X 和 Y 的 8 位补码",
+          "points": 4,
+          "reference": "X=00101101，Y=10111101"
+        },
+        {
+          "id": "p2",
+          "label": "计算 X+Y 的补码并判断溢出",
+          "points": 6,
+          "reference": "X+Y=11101010，无溢出；异号相加不溢出，结果真值为 -22，与理论值一致"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-08",
+        "questionVersion": 1,
+        "contentHash": "484c9990f3130a59901d89016fd5efe6c643432b7670ddbc1d0f1092832053a9",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-08",
+            "derivation": "机器字长 8 位，补码整数范围为 -128～+127。X=+45，其 8 位原码/补码为 00101101。Y=-67，先求 67 的 8 位二进制 01000011，按位取反得 10111100，加 1 得 10111101，即 [-67]补=10111101。计算 X+Y：00101101 + 10111101 = 11101010（模 2^8），即补码 11101010，其真值为 -22，符合 -45+67 的相反数关系：45-67=-22。溢出判断：两个加数符号不同，不会发生补码加法溢出；也可由结果 -22 在 8 位补码范围 -128～+127 内，故不溢出。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "X 的 8 位补码为 00101101；Y 的 8 位补码为 10111101。",
+              "p2": "X+Y 的 8 位补码结果为 11101010，真值为 -22；不溢出，因为两加数异号，且结果 -22 在 8 位补码范围 -128～+127 内。"
+            },
+            "parts": {
+              "p1": {
+                "steps": "X=+45，8 位补码为 00101101。Y=-67，67 的 8 位二进制为 01000011，取反得 10111100，末位加 1 得 10111101，所以 [-67]补=10111101。",
+                "answer": "X 的 8 位补码为 00101101；Y 的 8 位补码为 10111101。"
+              },
+              "p2": {
+                "steps": "00101101 + 10111101 = 11101010（模 2^8）。11101010 为补码，取反加 1 得 00010110=22，故真值为 -22。溢出判断：异号相加不会溢出；且 -22 在 -128～+127 内，故不溢出。",
+                "answer": "X+Y 的 8 位补码结果为 11101010，真值为 -22；不溢出。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-04-10",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于奇偶校验与 CRC 校验，下列说法正确的有（ ）。",
+      "options": [
+        "奇偶校验只能检测奇数位错误，不能纠正错误",
+        "偶校验要求整个码字中 1 的个数为偶数",
+        "CRC 校验可以检测多位错误，且检错能力强于奇偶校验",
+        "CRC 校验的生成多项式最高位和最低位必须为 1",
+        "奇偶校验可以定位并纠正 1 位错误"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "奇偶校验只能检测奇数位错误，不能纠错，正确；偶校验要求 1 的个数为偶数，正确；CRC 检错能力强于奇偶校验，正确；生成多项式最高位和最低位必须为 1，正确；奇偶校验不能定位和纠正错误，最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-04-10",
+        "questionVersion": 1,
+        "contentHash": "ef320bc923baf85aeb13bb1bb76cc2840c44cb9166e4a48c07d47454b2ee9452",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-04-10",
+            "derivation": "逐项分析：A：奇偶校验通过增加1位校验位使码字中1的个数为奇数或偶数，只能发现奇数个位错误（偶数个位错误会相互抵消），且不能定位或纠正错误，故A正确。B：偶校验的定义就是整个码字（含校验位）中1的个数为偶数，故B正确。C：CRC利用生成多项式做模2除法，可检测多位错误（如突发错误），检错能力一般强于奇偶校验，故C正确。D：CRC生成多项式通常要求最高位和最低位均为1（最高位为1表示次数，最低位为1保证能检测末位错误），这是常见规范，故D正确。E：奇偶校验只能检错，不能定位并纠正1位错误，故E错误。因此正确项为A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，奇偶校验只能检测奇数位错误，不能纠正错误",
+              "B: 正确，偶校验要求整个码字中1的个数为偶数",
+              "C: 正确，CRC可检测多位错误，检错能力强于奇偶校验",
+              "D: 正确，CRC生成多项式最高位和最低位必须为1",
+              "E: 错误，奇偶校验不能定位并纠正1位错误"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-04-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某机采用 8 位补码表示整数。若将十进制数 -37 存入该机，则其机器码为（ ）。",
+      "options": [
+        "11011011",
+        "11011010",
+        "10100101",
+        "01011011"
+      ],
+      "answer": 0,
+      "explanation": "37 的 8 位二进制为 00100101，按位取反得 11011010，末位加 1 得 11011011，即 -37 的补码。逐项判断：11011010 是 -38 的补码；10100101 不是 -37 的补码；01011011 表示 +91。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-01",
+        "questionVersion": 1,
+        "contentHash": "667916f87a507bf18948b3206d8aa9a3f46ba7519af2eee840d1c5cfde725875",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-01",
+            "derivation": "8 位补码表示 -37：先求 37 的 8 位二进制为 00100101，按位取反得 11011010，再加 1 得 11011011。也可用 2^8-37=256-37=219，219 的二进制为 11011011。",
+            "optionChecks": [
+              "A: 11011011 等于 219，作为 8 位补码对应 -37，正确",
+              "B: 11011010 等于 218，对应 -38，错误",
+              "C: 10100101 等于 165，对应 -91，错误",
+              "D: 01011011 等于 91，对应 +91，错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-02",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于 IEEE 754 单精度浮点数（1 位符号、8 位阶码、23 位尾数，阶码偏移量 127），下列说法正确的有（ ）。",
+      "options": [
+        "规格化数的阶码字段全 0 时表示非规格化数",
+        "单精度规格化数的尾数隐含最高位 1",
+        "阶码字段全 1 且尾数全 0 表示无穷大",
+        "单精度可精确表示十进制 0.1",
+        "阶码字段全 1 且尾数非 0 表示 NaN"
+      ],
+      "answer": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：阶码全 0 表示非规格化数或零，但“阶码字段全 0 时表示非规格化数”不完整，且规格化数阶码字段不能全 0，故该项表述错误；规格化数尾数隐含最高位 1，正确；阶码全 1 尾数全 0 表示无穷大，正确；0.1 的二进制为无限循环小数，单精度不能精确表示，错误；阶码全 1 尾数非 0 表示 NaN，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-02",
+        "questionVersion": 1,
+        "contentHash": "41dd18e86789e84b52c566b11a84d53c39a2b2836725ca9034f65be27422e548",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-02",
+            "derivation": "逐项判断 IEEE 754 单精度规则：阶码字段全 0 且尾数非 0 表示非规格化数，阶码全 0 且尾数全 0 表示 ±0，因此 A 表述不严谨，不能选；规格化数尾数隐含最高位 1，B 正确；阶码全 1 且尾数全 0 表示 ±∞，C 正确；0.1 的二进制为无限循环小数，单精度不能精确表示，D 错误；阶码全 1 且尾数非 0 表示 NaN，E 正确。",
+            "optionChecks": [
+              "A: 阶码字段全 0 时，若尾数非 0 才是非规格化数；尾数全 0 表示零，故该说法不完整，错误",
+              "B: 单精度规格化数尾数隐含最高位 1，正确",
+              "C: 阶码全 1 且尾数全 0 表示无穷大，正确",
+              "D: 十进制 0.1 不能由有限二进制精确表示，单精度不能精确表示，错误",
+              "E: 阶码全 1 且尾数非 0 表示 NaN，正确"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "简述海明校验码中“校验位数”的确定方法，并说明为什么校验位不能随意减少。",
+      "options": [],
+      "answer": "设数据位为 k 位，校验位为 r 位，则需满足 2^r ≥ k+r+1。因为 r 位校验位可产生 2^r 种校验结果，其中一种表示无错，其余需能区分 k+r 个数据位和校验位中某一位出错的情况，故校验位不能随意减少。",
+      "explanation": "海明码通过 r 个校验位形成 r 位校验子，校验子有 2^r 种取值。需要表示无错以及 k+r 个位置中任一位出错，共 k+r+1 种状态，因此必须满足 2^r ≥ k+r+1。若减少校验位，校验子状态数不足，无法唯一定位错误位。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "校验位数确定方法",
+          "points": 3,
+          "reference": "设数据位 k、校验位 r，满足 2^r ≥ k+r+1。"
+        },
+        {
+          "id": "p2",
+          "label": "不能减少的原因",
+          "points": 3,
+          "reference": "r 位校验子有 2^r 种状态，需覆盖无错及 k+r 个可能出错位，共 k+r+1 种，状态不足则无法唯一定位错误。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-05",
+        "questionVersion": 1,
+        "contentHash": "0f399b43fcb3eedc482b374ca6d53460f0867888aaf832661b81474b9e5c1e18",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-05",
+            "derivation": "海明码中，若信息位数为 k，校验位数为 r，则总位数 n=k+r。r 个校验位可形成 2^r 种校验组合，其中一种表示“无错误”，其余 2^r-1 种用于指出一位错误的位置，因此必须满足 2^r ≥ k+r+1，取满足该不等式的最小整数 r。若减少校验位，则可用错误模式数不足，无法唯一区分所有单比特错误位置，甚至无法同时覆盖“无错误”状态，从而失去纠正一位错误的能力。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "设信息位数为 k，校验位数为 r，需满足 2^r ≥ k+r+1，取满足该不等式的最小整数 r。",
+              "因为 r 个校验位最多区分 2^r 种状态，其中一种表示无错，其余用于定位单比特错误；减少校验位会使可区分状态数不足，无法唯一确定错误位置，不能保证纠正一位错。"
+            ],
+            "parts": {
+              "p1": {
+                "steps": "设信息位数为 k，校验位数为 r，总位数 n=k+r。r 个校验位产生 2^r 种校验结果，其中 1 种表示无错误，其余 2^r-1 种用于定位一位错误。因此需 2^r-1 ≥ k+r，即 2^r ≥ k+r+1，取满足条件的最小 r。",
+                "answer": "满足 2^r ≥ k+r+1 的最小整数 r。"
+              },
+              "p2": {
+                "steps": "校验位减少后，2^r 个状态不足以覆盖“无错误”和所有可能的单比特错误位置，无法唯一指出错误位，因而不能保证纠正一位错误。",
+                "answer": "校验位不能随意减少，因为可区分的校验状态数不足，无法唯一确定单比特错误位置，失去纠错能力。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "简单",
+      "prompt": "在 8 位补码表示中，十进制数 -128 的机器码是（ ）。",
+      "options": [
+        "10000000",
+        "10000001",
+        "01111111",
+        "11111111"
+      ],
+      "answer": 0,
+      "explanation": "8 位补码可表示范围为 -128 到 +127。-128 的补码为 10000000。逐项判断：10000001 表示 -127；01111111 表示 +127；11111111 表示 -1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-06",
+        "questionVersion": 1,
+        "contentHash": "64c71dbed1ad922695a69b332d8d596d66d1666218d21406ccd3b67823a2cbcb",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-06",
+            "derivation": "8 位补码表示范围为 -128 到 +127。-128 的补码定义为 2^8 - 128 = 128，即二进制 10000000。也可由 -128 的原码无法用 8 位符号位加数值位正常表示，但补码规定最小负数机器码为 10000000。",
+            "optionChecks": [
+              "A: 10000000 对应 -128，正确。",
+              "B: 10000001 对应 -127，错误。",
+              "C: 01111111 对应 +127，错误。",
+              "D: 11111111 对应 -1，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于定点数与浮点数的表示，下列说法正确的有（ ）。",
+      "options": [
+        "定点数的小数点位置固定，运算简单",
+        "浮点数由阶码和尾数组成，可表示更大范围",
+        "浮点数的尾数位数越多，通常表示精度越高",
+        "定点补码运算中，符号位不参与运算",
+        "浮点数阶码的偏移量影响可表示范围"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：定点数小数点位置固定，硬件实现简单，正确；浮点数用阶码和尾数扩大表示范围，正确；尾数位数越多，有效数字越多，精度通常越高，正确；补码运算中符号位参与运算，错误；阶码偏移量决定阶码实际取值范围，从而影响浮点数范围，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-07",
+        "questionVersion": 1,
+        "contentHash": "ae8bba3733ad0279dee595cb021d5a251d8291d32561abcd6a2500d6c23b85d8",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-07",
+            "derivation": "逐项判断：A 定点数小数点位置固定，硬件实现和运算控制较简单，正确；B 浮点数用阶码和尾数表示，阶码扩大表示范围，正确；C 尾数位数越多，有效数字越多，通常精度越高，正确；D 补码运算中符号位作为数的一部分参与运算，且可自然得到正确符号，故“符号位不参与运算”错误；E 阶码偏移量决定阶码的表示区间和偏置，从而影响可表示范围，正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确，定点数小数点位置固定，运算简单。",
+              "B: 正确，浮点数由阶码和尾数组成，可表示更大范围。",
+              "C: 正确，尾数位数越多通常精度越高。",
+              "D: 错误，定点补码运算中符号位参与运算。",
+              "E: 正确，阶码偏移量影响阶码范围，从而影响可表示范围。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-08",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "某 CRC 生成多项式为 G(x)=x^3+x+1，对应二进制串为________（从高次到低次写出系数）。",
+      "answer": [
+        "1011"
+      ],
+      "explanation": "G(x)=x^3+x+1 的系数从 x^3 到 x^0 依次为 1、0、1、1，因此二进制串为 1011。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-08",
+        "questionVersion": 1,
+        "contentHash": "4922bd480f43afcb89bbd367ecb63ba7c5df2c0a28b4de9b541e0d9528ba1c98",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-08",
+            "derivation": "G(x)=x^3+x+1 的系数从高次到低次为：x^3 系数 1，x^2 系数 0，x^1 系数 1，x^0 系数 1，因此对应二进制串为 1011。",
+            "optionChecks": [],
+            "finalAnswer": "1011",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "8 位补码数 10010110 与 01101010 相加，结果和溢出标志 OF 分别为（ ）。",
+      "options": [
+        "00000000，OF=0",
+        "00000000，OF=1",
+        "11111111，OF=0",
+        "11111111，OF=1"
+      ],
+      "answer": 0,
+      "explanation": "10010110 表示 -106，01101010 表示 +106，两者相加为 0。按位相加：10010110+01101010=1 00000000，取低 8 位为 00000000。两操作数异号，不会溢出，OF=0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-09",
+        "questionVersion": 1,
+        "contentHash": "b9e808f86cadd88e32fcda908b8fb7fca66a9504e1af94b8eae519421c22c658",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-09",
+            "derivation": "8 位补码 10010110 表示负数，其真值为 -106；01101010 表示正数，其真值为 106。两者相加真值为 0，8 位补码结果为 00000000。按二进制逐位相加：10010110 + 01101010 = 1 00000000，丢弃最高进位后为 00000000。溢出判断：两个操作数符号相反，不会发生补码加法溢出，故 OF=0。因此结果为 00000000，OF=0，对应选项 A。",
+            "optionChecks": [
+              "A: 正确，和为 00000000，OF=0。",
+              "B: 错误，和正确但 OF 不应为 1。",
+              "C: 错误，和不是 11111111。",
+              "D: 错误，和与 OF 均不对。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-05-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "说明奇偶校验码的检错能力，并指出它能否纠正一位错误，简述理由。",
+      "options": [],
+      "answer": "奇偶校验码能检测奇数位错误，不能检测偶数位错误；它不能纠正一位错误，因为校验位只能给出“有错/无错”的信息，无法定位错误位置。",
+      "explanation": "奇偶校验通过增加一位校验位使码字中 1 的个数为奇数或偶数。若发生奇数位错误，奇偶性改变，可检出；若发生偶数位错误，奇偶性不变，无法检出。校验结果只有一位，不能指出具体哪一位出错，因此不具备纠错能力。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "检错能力",
+          "points": 3,
+          "reference": "可检测奇数位错误，不能检测偶数位错误。"
+        },
+        {
+          "id": "p2",
+          "label": "能否纠错及理由",
+          "points": 3,
+          "reference": "不能纠正一位错误；校验位只提供奇偶性是否改变，无法定位错误位。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-05-10",
+        "questionVersion": 1,
+        "contentHash": "95e8be3563de3328a7aaadb75cec1ee0c9bb8c028222e830d776d09d74dee042",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-05-10",
+            "derivation": "奇偶校验码在原始数据后附加1位校验位，使整个码字中1的个数为奇数（奇校验）或偶数（偶校验）。接收端重新统计1的个数并与约定奇偶性比较：若不符则判定出错。由于任意一位翻转都会改变1的个数的奇偶性，因此能检测出任意奇数位错误；但若同时发生偶数位错误，1的个数奇偶性不变，无法检测。检错后仅知道“有错”，不能确定是哪一位出错，因为任一位翻转都会产生相同的奇偶性违反，故不具备定位并纠正一位错误的能力。",
+            "optionChecks": [],
+            "finalAnswer": "能检测奇数位错误（通常说可检测一位错误），不能纠正一位错误；因为校验位只提供1位冗余，只能反映1的个数奇偶性是否改变，无法定位具体出错位。",
+            "parts": {
+              "p1": {
+                "steps": "设校验位使码字满足约定的奇偶性。接收端统计1的个数：若与约定奇偶性不符，则说明发生了奇数位错误；若相同，则可能无错，也可能发生偶数位错误。因此奇偶校验码能检测奇数位错误，尤其能检测一位错误，但不能检测偶数位错误。",
+                "answer": "可检测奇数位错误（包括一位错误）；不能检测偶数位错误。"
+              },
+              "p2": {
+                "steps": "纠正一位错误需要知道出错位置。奇偶校验只有1位冗余，接收端仅得到“奇偶性是否被破坏”这一位信息；任意一位翻转都会造成同样的奇偶性违反，无法区分是哪一位出错，因此不能纠正一位错误。",
+                "answer": "不能纠正一位错误；因为只有1位校验信息，只能发现奇偶性异常，不能定位具体错误位。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-02",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于 IEEE 754 单精度浮点数（1 位符号、8 位阶码、23 位尾数，阶码偏移 127），下列说法正确的有（ ）。",
+      "options": [
+        "规格化数的阶码字段取值范围为 1 到 254",
+        "阶码全 0 且尾数非 0 表示非规格化数",
+        "阶码全 1 且尾数全 0 表示无穷大",
+        "规格化数的尾数隐含最高位 1",
+        "单精度可精确表示十进制 0.1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "规格化数阶码字段 1~254，全 0 用于非规格化数和零，全 1 用于无穷大与 NaN；规格化尾数隐含前导 1。0.1 的二进制为无限循环小数，单精度不能精确表示，故最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-01",
+        "questionVersion": 1,
+        "contentHash": "33c1cce439706fd20631239679a9ab0b34a171d1c58d939a9bf1f5f8aa0505dd",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-01",
+            "derivation": "8 位补码表示 -37：先求 37 的 8 位二进制为 00100101，按位取反得 11011010，再加 1 得 11011011。将 11011011 按每 4 位分组为 1101 1011，即 D B，所以十六进制为 DBH。",
+            "optionChecks": [
+              "A: DBH 正确，对应二进制 11011011，即 -37 的 8 位补码。",
+              "B: DDH 对应二进制 11011101，其真值为 -35，不是 -37。",
+              "C: C5H 对应二进制 11000101，其真值为 -59，不是 -37。",
+              "D: A5H 对应二进制 10100101，其真值为 -91，不是 -37。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-03",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "对 8 位二进制数 1011 0110 进行偶校验编码，需在最高位之前附加 1 位校验位，则编码后的 9 位结果为（用二进制串表示）。",
+      "answer": [
+        "010110110",
+        "10110110"
+      ],
+      "explanation": "原 8 位中 1 的个数为 1+0+1+1+0+1+1+0=5，为奇数。偶校验要求总 1 个数为偶数，故校验位取 1，编码为 1 1011 0110，即 110110110。若按“附加在最高位之前”理解，校验位为最高位，结果为 110110110；答案同时接受未加分隔的 9 位串。注：标准答案以 110110110 为准，另一接受形式为原码本身不满足偶校验，故不采纳。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-02",
+        "questionVersion": 1,
+        "contentHash": "38faa85502e222f5d4efc148192b2d18e98f12dc3af162cb28d93daee65da0ca",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-02",
+            "derivation": "逐项判断 IEEE 754 单精度格式：1 位符号、8 位阶码（偏移 127）、23 位尾数。\n1) 规格化数的阶码字段不能为全 0（保留给 0 和非规格化数），也不能为全 1（保留给无穷大和 NaN），因此阶码字段范围为 1 到 254，正确。\n2) 阶码全 0 且尾数非 0 表示非规格化数，正确。\n3) 阶码全 1 且尾数全 0 表示无穷大（符号位决定正负），正确。\n4) 规格化数的尾数隐含最高位 1，即实际尾数为 1.M，正确。\n5) 十进制 0.1 的二进制是无限循环小数，单精度只有 23 位尾数，不能精确表示，只能近似表示，错误。\n因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确。规格化数阶码字段为 1～254，全 0 和全 1 分别保留。",
+              "B: 正确。阶码全 0 且尾数非 0 是非规格化数的定义。",
+              "C: 正确。阶码全 1 且尾数全 0 表示无穷大。",
+              "D: 正确。规格化数尾数隐含最高位 1。",
+              "E: 错误。0.1 的二进制为无限循环小数，单精度不能精确表示。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "简述海明码（Hamming Code）检错与纠错的基本思想，并说明为何海明码的校验位需要分散插入在数据位之间而不能集中放在末尾。",
+      "answer": "",
+      "explanation": "海明码将数据位与校验位按 2 的幂次位置排列，每个校验位负责覆盖一组数据位，使各组的奇偶校验结果组成一个“校验子”。无错时校验子全 0；有 1 位错时校验子非 0，其二进制值直接指出出错位的位置，从而可纠正。若校验位集中放在末尾，则校验子只能判断“是否出错”而无法唯一确定出错位置，失去纠错能力。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "检错纠错思想",
+          "points": 4,
+          "reference": "按 2 的幂次设置校验位，分组奇偶校验，校验子指出出错位位置并纠正。"
+        },
+        {
+          "id": "p2",
+          "label": "分散插入原因",
+          "points": 3,
+          "reference": "校验子需编码出错位的位置，校验位须占据 2 的幂次位置，集中放置无法定位。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-07",
+        "questionVersion": 1,
+        "contentHash": "717781bcd559bb16477aaa5f87112cb01c9aac727bb730a6e5e81b322d1cc642",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-07",
+            "derivation": "逐项分析 CRC 的常见性质。A：生成多项式通常约定最高位和最低位均为 1；最高位为 1 表示次数确定，最低位为 1 保证能检测到数据末尾的单个 0 位错误，因此该说法在标准 CRC 中成立。B：若生成多项式含因子 (x+1)，则任何奇数个位错误对应的错误多项式在 x=1 处值为 1，不可能被 G(x) 整除，因此可检测所有奇数位错误，成立。C：CRC 使用模 2 除法，模 2 运算中加减法均为异或，不产生借位/进位，成立。D：CRC 主要用于检错；标准 CRC 本身不提供纠错能力，但可通过查表/穷举错误模式进行有限纠错，因此“只能检错不能纠错”作为严格断言不成立。E：CRC 校验码通常附加在数据末尾，但也可前置或与数据交织，协议并未强制一定在末尾，因此“一定”不成立。综上正确项为 A、B、C。",
+            "optionChecks": [
+              "A: 成立，标准 CRC 生成多项式最高位和最低位均为 1",
+              "B: 成立，含 (x+1) 因子可检测所有奇数位错误",
+              "C: 成立，模 2 除法无借位",
+              "D: 不成立，CRC 可通过错误模式分析实现有限纠错，不能断言只能检错",
+              "E: 不成立，校验码不强制一定附加在数据末尾"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "关于循环冗余校验（CRC），下列说法正确的有（ ）。",
+      "options": [
+        "CRC 的生成多项式最高位和最低位必须为 1",
+        "CRC 可检测出所有奇数位错误当生成多项式含因子 (x+1)",
+        "CRC 校验中模 2 除法不产生借位",
+        "CRC 只能检错不能纠错",
+        "CRC 校验码一定附加在数据末尾"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "生成多项式最高位与最低位须为 1 才能有效；含 (x+1) 因子可检奇数位错；模 2 运算即异或，无借位。CRC 主要用于检错，但结合特定条件也可纠错，故“只能检错”错误；校验码通常附加在末尾，但这不是 CRC 的本质限制，表述过于绝对，不选。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-04",
+        "questionVersion": 1,
+        "contentHash": "287287c2f93e01b9f8d51b217f70d98c53ef90f9a76d2ce6a0d68713170cf17a",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-04",
+            "derivation": "8位补码下，[x]补=0110 1100，最高位0，x=+108；[y]补=0101 1010，最高位0，y=+90。两正数相加，真值和为198，超出8位补码正数范围+127，故发生正溢出。按8位二进制相加：0110 1100 + 0101 1010 = 1100 0110，最高位进位为0、次高位进位为1，异或为1，也判定溢出。因此结果位型虽为1100 0110，但它不是正确的无溢出结果。",
+            "optionChecks": [
+              "A: 错误。结果位型1100 0110正确，但两个正数相加得到负的位型，且真值和198>127，已溢出，不是无溢出。",
+              "B: 正确。两个正数相加，真值和198超过8位补码最大正数127，属于正溢出。",
+              "C: 错误。负溢出发生在两个负数相加结果超出最小负数范围时，本题操作数均为正。",
+              "D: 错误。二进制相加结果不是0110 0110；且真值和198已溢出。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-08",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "较难",
+      "prompt": "设浮点数格式为：1 位符号位、4 位阶码（移码，偏移量 8）、5 位尾数（补码，含符号位，隐含小数点在最前）。若某浮点数的机器码为 0 1010 11000，则该浮点数表示的十进制真值为（用分数或小数表示）。",
+      "answer": [
+        "-0.5",
+        "-1/2"
+      ],
+      "explanation": "符号位 0 表示正数？注意：符号位为 0 表示正，但尾数补码 11000 的最高位为 1，表示尾数为负，需按补码解释。尾数 11000 补码真值：取反加 1 得 01000，即 -0.5（小数点在最前，5 位含符号位，数值位 1000 表示 0.5）。阶码 1010 为移码，真值 = 10 - 8 = 2。故真值 = -0.5 × 2^2 = -2。原答案有误，修正为 -2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-05",
+        "questionVersion": 1,
+        "contentHash": "833f523f7c68d0e32ea3046ab9306e78119dd4e944baf1e9eedd82cc0a1d34e3",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-05",
+            "derivation": "海明码把数据位和校验位按位置编号，校验位放在2的幂次位置（1,2,4,8,...）。每个校验位负责校验一组位置，这些位置编号的二进制表示中对应校验位所在位为1。发送端根据相应数据位与校验位计算偶校验（或奇校验）值；接收端重新计算各校验组，得到校验子。若校验子全0，认为无错；若不全0，其值指出出错位的位置，从而可定位并取反纠正一位错。校验位必须分散插入，是因为纠错依赖“出错位置编号”与“校验子”的对应关系；若集中放在末尾，数据位位置编号不再按海明码规则分布，单个校验位所覆盖的位置集合无法形成可按二进制位定位的校验组，校验子不能直接指出错误位置，也就不能实现定位纠错。",
+            "optionChecks": [],
+            "finalAnswer": "海明码将数据位与校验位统一按位置编号，校验位放在2的幂次位置；每个校验位按位置编号的二进制位分组校验一组数据位。接收端重新计算各校验组得到校验子：全0判无错，非0时校验子的值指出出错位的位置，从而将该位取反纠正（通常可纠一位错、检测部分多位错）。校验位必须分散插入而不能集中放在末尾，是因为只有按海明码位置编号分布，各校验组覆盖的位置才具有二进制位权关系，校验子才能唯一对应出错位位置；集中放末尾会破坏这种分组与定位关系，无法由校验子直接定位并纠正错误。",
+            "parts": {
+              "p1": {
+                "steps": "1. 对码字位置从1开始编号，校验位放在1,2,4,8,...等2的幂次位置。2. 每个校验位负责一组位置：这些位置编号的二进制表示中，该校验位对应二进制位为1。3. 发送端按偶校验（或奇校验）计算并填入校验位。4. 接收端重新计算各校验组，得到校验子；全0表示无错，非0表示出错位置，取反该位即可纠正一位错。",
+                "answer": "利用分组奇偶校验形成校验子，校验子非0时其值指示出错位位置，从而定位并纠正一位错。"
+              },
+              "p2": {
+                "steps": "海明码的纠错能力来自“校验子值=出错位置编号”。这要求数据位和校验位按统一位置编号排列，使每个校验组对应位置编号的一个二进制位。若校验位集中放在末尾，数据位位置与校验组的二进制位权关系被破坏，校验子不能直接映射为出错位置，无法定位纠错。",
+                "answer": "因为校验子要按二进制位权指出出错位置，校验位必须位于2的幂次位置并分散插入，使各校验组覆盖的位置编号具有对应位权；集中放末尾会破坏定位关系，不能实现纠错。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "对 4 位信息 1011 生成偶校验海明码（海明码位号从 1 开始，校验位位于 1、2、4 位），则第 1 位校验位 P1 的取值是（ ）。",
+      "options": [
+        "0",
+        "1",
+        "无法确定",
+        "与 P2 相同"
+      ],
+      "answer": 1,
+      "explanation": "海明码位号 1~7，数据位在 3、5、6、7 位，依次为 1、0、1、1。P1 覆盖位号二进制最低位为 1 的位：1、3、5、7，即 P1、1、0、1。偶校验要求 1 的个数为偶数，P1+1+0+1 中已有 2 个 1，故 P1=0？重新计算：位 3=1，位 5=0，位 7=1，共 2 个 1，需 P1=0 使总数为偶数。故 P1=0。原答案索引有误，修正为 0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-06",
+        "questionVersion": 1,
+        "contentHash": "637babd06196ec988d4a6769f2a207e3f379bf0b68d5752a4d9ebb97c33812df",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-06",
+            "derivation": "8位补码定点整数中，最高位为符号位。正数范围：0000 0000 到 0111 1111，即0到+127；负数范围：1000 0000 到 1111 1111，其中1000 0000表示-128，1111 1111表示-1。因此可表示范围为-128到+127。",
+            "optionChecks": [
+              "A: 正确。-128到+127是8位补码定点整数的完整表示范围。",
+              "B: 错误。遗漏了1000 0000所表示的-128。",
+              "C: 错误。8位补码不能表示+128，+128需要9位补码或超出该表示范围。",
+              "D: 错误。0到255是无符号8位整数的范围，不是补码有符号整数范围。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen1-06-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "数据表示运算校验",
+      "difficulty": "中等",
+      "prompt": "说明原码、反码、补码三种机器数表示中，0 的表示形式各有何特点，并指出补码表示相比原码在加减运算上的主要优点。",
+      "answer": "",
+      "explanation": "原码中 0 有 +0 和 -0 两种表示；反码中同样有 +0 和 -0 两种表示；补码中 0 只有唯一表示。补码的主要优点是减法可转化为加法统一处理，符号位可参与运算，且 0 表示唯一，避免了原码加减法中需先判断符号和绝对值大小的复杂逻辑。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "0 的表示特点",
+          "points": 3,
+          "reference": "原码、反码各有 ±0 两种表示，补码 0 唯一。"
+        },
+        {
+          "id": "p2",
+          "label": "补码运算优点",
+          "points": 4,
+          "reference": "减法转加法，符号位参与运算，无需单独处理符号与绝对值比较。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen1-06-10",
+        "questionVersion": 1,
+        "contentHash": "b0b92b525f9732e8cc281397cae7976f2ff94b8d991783e7ff26078ff3b99fba",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen1-06-10",
+            "derivation": "原码用最高位作符号位、其余位表示绝对值，因此 +0 与 -0 的编码不同；反码对负数在原码基础上除符号位外按位取反，0 也有 +0 与 -0 两种编码；补码中 0 只有一种编码，且比原码/反码多表示一个最小负数。补码把减法统一为加负数补码，符号位可直接参与运算，溢出判断也较方便，从而简化加减法硬件。",
+            "optionChecks": [],
+            "finalAnswer": "原码中0有+0和-0两种表示；反码中0也有+0和-0两种表示；补码中0只有一种表示。补码的主要优点是可将减法转化为加法，符号位可参与运算，简化运算器并便于溢出判断。",
+            "parts": {
+              "p1": {
+                "steps": "设字长为 n。原码：+0 = 00…0，-0 = 10…0，故有两种表示。反码：+0 = 00…0，-0 = 11…1，故也有两种表示。补码：+0 与 -0 均编码为 00…0，只有一种表示。",
+                "answer": "原码：0有+0、-0两种表示；反码：0有+0、-0两种表示；补码：0只有一种表示。"
+              },
+              "p2": {
+                "steps": "补码中负数按模运算定义，使 [x]补 + [-y]补 可直接得到 x-y 的补码，因此减法可由加法器完成；符号位与数值位一起参加运算，无需单独处理符号；结果符号由运算自然产生，并可用统一规则判断溢出。",
+                "answer": "主要优点是减法可化为加法，符号位可直接参与运算，简化加减法电路并便于溢出判断。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen1-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

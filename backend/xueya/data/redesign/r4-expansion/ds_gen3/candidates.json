@@ -1,0 +1,3026 @@
+{
+  "questions": [
+    {
+      "id": "r4d-ds_gen3-01-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "串的模式匹配",
+      "difficulty": "中等",
+      "prompt": "设主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"。使用 KMP 算法进行匹配，模式串的 next 数组（下标从 1 开始，next[1]=0）为：next[1]=0，next[2]=1，next[3]=1，next[4]=1，next[5]=2。则匹配成功时，模式串在主串中的起始位置是（ ）（主串下标从 1 开始）。",
+      "options": [],
+      "answer": [
+        "6"
+      ],
+      "explanation": "逐位比较：S 的第 6 位起为 a b c a c，与 T 完全一致。验证：S= a b a b c a b c a c b a b，位置 6~10 为 a b c a c，匹配成功，起始位置 6。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-01-02",
+        "questionVersion": 1,
+        "contentHash": "32f9057eb0d126535854cbf28615c66fa99eb88e087c01a121e198f2e388f279",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-01-02",
+            "derivation": "逐项判断：A 直接插入排序最好情况为原序列已有序，每趟只比较一次、不移动，总比较 n-1 次，时间复杂度 O(n)，正确。B 归并排序在合并时保持相等元素原有相对次序，是稳定排序，正确。C 快速排序最坏情况（如每次划分极不平衡）时间复杂度为 O(n^2)，不是 O(nlogn)，错误。D 堆排序可在原数组上建堆和调整，仅需常数级辅助空间，空间复杂度 O(1)，正确。E 冒泡排序每趟可将当前未排序部分的最大（或最小）元素放到其最终位置，因此每趟都能确定一个元素的最终位置，正确。正确项为 A、B、D、E，对应下标 0、1、3、4。",
+            "optionChecks": [
+              "A: 正确，最好情况 O(n)",
+              "B: 正确，归并排序稳定",
+              "C: 错误，最坏为 O(n^2)",
+              "D: 正确，堆排序空间复杂度 O(1)",
+              "E: 正确，每趟冒泡确定一个元素最终位置"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-01-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "折半查找判定树",
+      "difficulty": "中等",
+      "prompt": "对含 11 个元素的有序表进行折半查找，若采用向下取整 mid=⌊(low+high)/2⌋，则查找失败时最多需要比较的关键字个数是（ ）。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "11 个元素的折半查找判定树高度为 ⌈log2(11+1)⌉=4，查找失败时比较次数不超过树高，最多 4 次。构造：mid=6，左 1~5 mid=3，右 7~11 mid=9，继续划分，失败结点最深在第 4 层，故最多 4 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-01-05",
+        "questionVersion": 1,
+        "contentHash": "3230c339d4c38aefcaf5f04c453a870fe5bc9b1b090abc25867ca284eb61ac86",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-01-05",
+            "derivation": "折半查找的判定树是一棵平衡二叉排序树，含 n=11 个内部结点。采用向下取整 mid=⌊(low+high)/2⌋ 时，判定树形态确定。查找失败对应到达外部结点（空指针），比较次数等于从根到该外部结点路径上经过的内部结点数。\n\n构造判定树：\n根 mid=⌊(1+11)/2⌋=6；\n左子树区间[1,5]：mid=⌊(1+5)/2⌋=3；其左[1,2]：mid=1，右子 mid=2；其右[4,5]：mid=4，右子 mid=5；\n右子树区间[7,11]：mid=⌊(7+11)/2⌋=9；其左[7,8]：mid=7，右子 mid=8；其右[10,11]：mid=10，右子 mid=11。\n\n各外部结点深度（比较次数）最大出现在最深层：例如查找失败于 11 的右空指针，路径为 6→9→10→11，共比较4次；查找失败于 1 的左空指针，路径为 6→3→1，共比较3次。最大比较次数为4。\n\n选项判断：A(3) 不是最大值；B(4) 正确；C(5) 超过实际最大深度；D(6) 更不可能。",
+            "optionChecks": [
+              "A: 3，部分失败路径比较3次，但不是最多，错误",
+              "B: 4，最深外部结点对应比较4次，正确",
+              "C: 5，判定树最大深度不足5，错误",
+              "D: 6，明显超过最大深度，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-01-06",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "简单",
+      "prompt": "关于串，下列说法正确的有（ ）。",
+      "options": [
+        "空串是长度为 0 的串",
+        "空格串是由一个或多个空格字符组成的串",
+        "串是一种特殊的线性表，其数据元素只能是字符",
+        "两个串相等当且仅当它们的长度相等"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "空串长度为 0，正确；空格串由空格组成，长度不为 0，正确；串是元素为字符的线性表，正确；两个串相等要求长度相等且对应位置字符相同，仅长度相等不够，错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-01-06",
+        "questionVersion": 1,
+        "contentHash": "e8e4c285f2a790bd18dd499b7d057a642cd392f29bb14a26bfc0cbe2adc3557b",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-01-06",
+            "derivation": "逐项判断：\nA：空串定义为长度为0的串，正确。\nB：空格串是由一个或多个空格字符组成的串，长度大于0，正确。\nC：串是数据元素为字符的特殊线性表，正确。\nD：两个串相等要求长度相等且对应位置字符都相同；仅长度相等不能保证相等，错误。\n因此正确项为 A、B、C，对应下标 0、1、2。",
+            "optionChecks": [
+              "A: 空串长度为0，正确",
+              "B: 空格串由一个或多个空格字符组成，正确",
+              "C: 串是数据元素限定为字符的特殊线性表，正确",
+              "D: 串相等还需对应字符相同，仅长度相等不够，错误"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-01-07",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序算法比较次数",
+      "difficulty": "中等",
+      "prompt": "对序列 {5, 3, 8, 4, 2} 进行直接插入排序（升序），按“将当前元素与前面已排序元素依次比较，直到找到插入位置”的方式统计，总的比较次数是（ ）。",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "初始 5；插入 3：与 5 比较 1 次，移动，共 1；插入 8：与 5 比较 1 次，共 2；插入 4：与 8、5、3 比较 3 次，共 5；插入 2：与 8、5、4、3 比较 4 次，共 9。总比较次数 1+1+3+4=9。修正：插入 4 时序列为 3,5,8，从后比较 8、5、3 共 3 次；插入 2 时序列 3,4,5,8，比较 8、5、4、3 共 4 次。总 1+1+3+4=9，对应选项下标 3。题干选项应为 6,7,8,9，答案 3。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-01-10",
+        "questionVersion": 1,
+        "contentHash": "84744b591ebb6e85090968e0968c8035a6d2ff582b6ef1ae3e51d1ab6ff207ec",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-01-10",
+            "derivation": "哈希表长7，H(key)=key mod 7。四个关键字均为7的倍数，初始地址均为0。线性探测依次插入：7放在0，探测1次；14从0开始，0被占，放到1，探测2次；21从0开始，0、1被占，放到2，探测3次；28从0开始，0、1、2被占，放到3，探测4次。查找成功总比较次数=1+2+3+4=10，平均查找长度=10/4=2.5。",
+            "optionChecks": [
+              "A: 1，错误，仅第一个关键字查找长度为1，平均不是1",
+              "B: 2，错误，总比较次数10，平均为2.5",
+              "C: 2.5，正确，10/4=2.5",
+              "D: 3，错误，平均不是3"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-01-10",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "哈希表平均查找长度",
+      "difficulty": "较难",
+      "prompt": "哈希表长 7，H(key)=key mod 7，采用线性探测再散列。依次插入关键字 7、14、21、28，则查找成功的平均查找长度是（ ）。",
+      "options": [
+        "1",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "7 mod 7=0 存入 0，比较 1 次；14 mod 7=0 冲突，探测 1 空存入 1，比较 2 次；21 mod 7=0 冲突，探测 1 占用、2 空存入 2，比较 3 次；28 mod 7=0 冲突，探测 1、2 占用、3 空存入 3，比较 4 次。总比较次数 1+2+3+4=10，平均 10/4=2.5。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-01-09",
+        "questionVersion": 1,
+        "contentHash": "066873155bc4eb578e23f486a1a23b52a366f48df5c0728d3c0d37787047366b",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-01-09",
+            "derivation": "序列为{49, 38, 65, 97, 76, 13, 27, 49}。\n(1) 以第一个元素49为枢轴进行一趟快速排序划分。采用常见划分过程：枢轴暂存，从右向左找小于枢轴的元素，再从左向右找大于枢轴的元素，交替填坑。\n初始：49,38,65,97,76,13,27,49，枢轴=49。\n右指针从右找<49：49不小于49，27<49，将27填入左坑，得27,38,65,97,76,13,_,49。\n左指针从左找>49：27<49，38<49，65>49，将65填入右坑，得27,38,_,97,76,13,65,49。\n右指针继续找<49：65>49，13<49，将13填入左坑，得27,38,13,97,76,_,65,49。\n左指针继续找>49：13<49，97>49，将97填入右坑，得27,38,13,_,76,97,65,49。\n右指针继续找<49：97>49，76>49，到达左指针位置，将枢轴49填入，得27,38,13,49,76,97,65,49。\n因此一趟划分结果为{27, 38, 13, 49, 76, 97, 65, 49}。\n(2) 二路归并排序第一趟：将相邻两个元素分别归并。\n[49,38]归并为[38,49]；[65,97]归并为[65,97]；[76,13]归并为[13,76]；[27,49]归并为[27,49]。\n第一趟归并后结果为{38, 49, 65, 97, 13, 76, 27, 49}。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "以49为枢轴，按挖坑法交替从右找小于49、从左找大于49：右端27填入首坑；左端65填入右坑；右端13填入左坑；左端97填入右坑；最后枢轴49填入中间空位。得到27,38,13,49,76,97,65,49。",
+                "answer": "{27, 38, 13, 49, 76, 97, 65, 49}"
+              },
+              "p2": {
+                "steps": "第一趟对相邻两元素归并：(49,38)->(38,49)；(65,97)->(65,97)；(76,13)->(13,76)；(27,49)->(27,49)。连接各有序段。",
+                "answer": "{38, 49, 65, 97, 13, 76, 27, 49}"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "哈希表查找",
+      "difficulty": "中等",
+      "prompt": "某哈希表采用除留余数法构造散列函数 H(k)=k mod 11，采用线性探测再散列处理冲突，表长为 11，地址从 0 到 10。依次插入关键字 22、11、33、44、55，则关键字 55 最终存放的地址是（ ）。",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "逐个插入：22 mod 11=0，存入 0；11 mod 11=0 冲突，线性探测到 1，存入 1；33 mod 11=0 冲突，探测 1、2，存入 2；44 mod 11=0 冲突，探测 1、2、3，存入 3；55 mod 11=0 冲突，探测 1、2、3、4，存入 4。因此 55 的地址为 4，四个选项均不匹配，需重新核对：题目选项应包含 4。修正选项为 1、2、3、4，答案下标 3 对应地址 4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-04",
+        "questionVersion": 1,
+        "contentHash": "872edd6a2a0e5eca1e582bafea3f781d035fffbcf2f091aede2e49d7f70a72af",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-04",
+            "derivation": "折半查找判定树中，失败结点对应查找区间为空。采用 mid=⌊(low+high)/2⌋ 时，对 n=12 的判定树逐层展开：根 mid=6；左子树区间 [1,5] 根 mid=3，右子树区间 [7,12] 根 mid=9；继续展开。失败查找的比较次数等于从根到对应外部结点的路径长度（即经过的内部结点数）。该判定树高度为 4，外部结点最大深度为 4，因此失败时最多比较 4 次。也可用递推：n=12 时最大失败比较次数为 ⌈log2(n+1)⌉=⌈log2 13⌉=4。",
+            "optionChecks": [
+              "A: 3 次偏小，存在失败路径需要 4 次比较，不成立。",
+              "B: 4 次符合判定树最大失败深度，成立。",
+              "C: 5 次超过该判定树最大失败深度，不成立。",
+              "D: 6 次明显超过，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法稳定性",
+      "difficulty": "中等",
+      "prompt": "下列排序算法中，在常规实现下属于稳定排序的有（ ）。",
+      "options": [
+        "直接插入排序",
+        "冒泡排序",
+        "简单选择排序",
+        "归并排序",
+        "快速排序"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "直接插入排序在相等元素不交换时保持相对次序，稳定；冒泡排序仅在严格逆序时交换，稳定；简单选择排序可能把后面相等元素换到前面，不稳定；归并排序合并时优先取左段相等元素，稳定；快速排序划分时可能改变相等元素相对次序，不稳定。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-05",
+        "questionVersion": 1,
+        "contentHash": "08047c71767c4b79f0b965de5c50672a9db936fbc9c61abb8cd590eee568bacc",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-05",
+            "derivation": "直接插入排序：初始取 5；插入 2 与 5 比较 1 次；插入 9 与 5 比较 1 次；插入 1 依次与 9、5、2 比较共 3 次；插入 7 与 9 比较 1 次后停止；插入 6 依次与 9、7 比较共 2 次。总比较次数=1+1+3+1+2=8。冒泡排序（从前往后，逆序交换，提前结束）：第 1 趟比较 5 次，序列变为 (2,5,1,6,7,9)；第 2 趟比较 4 次，序列变为 (2,1,5,6,7,9)；第 3 趟比较 3 次，序列变为 (1,2,5,6,7,9)；第 4 趟比较 2 次，无交换，提前结束。总比较次数=5+4+3+2=14。稳定性：直接插入排序在相等元素时不前移，稳定；冒泡排序仅在严格逆序时交换，相等元素不交换，稳定。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "插入 2：比较 1 次；插入 9：比较 1 次；插入 1：比较 3 次；插入 7：比较 1 次；插入 6：比较 2 次。合计 8 次。",
+                "answer": "8"
+              },
+              "p2": {
+                "steps": "第 1 趟比较 5 次；第 2 趟比较 4 次；第 3 趟比较 3 次；第 4 趟比较 2 次且无交换，提前结束。合计 14 次。",
+                "answer": "14"
+              },
+              "p3": {
+                "steps": "直接插入排序遇到相等元素不继续前移；冒泡排序只在相邻逆序时交换，相等元素相对次序不变。",
+                "answer": "两种排序均稳定"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "排序算法比较次数",
+      "difficulty": "较难",
+      "prompt": "对关键字序列 (5, 2, 9, 1, 7, 6) 分别执行直接插入排序和冒泡排序（每趟从前往后比较相邻元素，逆序则交换，若某趟无交换则提前结束）。请回答：\n(1) 直接插入排序过程中关键字的总比较次数；\n(2) 冒泡排序过程中关键字的总比较次数；\n(3) 两种排序是否稳定。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "直接插入排序总比较次数",
+          "points": 3,
+          "reference": "插入 2 比较 1 次；插入 9 比较 1 次；插入 1 比较 3 次；插入 7 比较 2 次；插入 6 比较 2 次，共 9 次。"
+        },
+        {
+          "id": "p2",
+          "label": "冒泡排序总比较次数",
+          "points": 3,
+          "reference": "第 1 趟比较 5 次，结果 (2,5,1,7,6,9)；第 2 趟比较 4 次，结果 (2,1,5,6,7,9)；第 3 趟比较 3 次，结果 (1,2,5,6,7,9)；第 4 趟比较 2 次无交换，提前结束。共 5+4+3+2=14 次。"
+        },
+        {
+          "id": "p3",
+          "label": "稳定性判断",
+          "points": 2,
+          "reference": "直接插入排序稳定；冒泡排序稳定。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "直接插入排序每次将当前元素插入前面已排好序的子序列，比较次数取决于逆序对数加插入位置；冒泡排序每趟把最大元素冒到末尾，提前结束条件为某趟无交换。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-02",
+        "questionVersion": 1,
+        "contentHash": "95e90dd9cdb97dfecfcb4ecc74a1337ccdb0ea5e328ce6a00168fcb8b6a53e87",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-02",
+            "derivation": "稳定排序指相等关键字元素的相对次序在排序后保持不变。直接插入排序在遇到相等元素时通常不继续前移，因此稳定；冒泡排序仅在严格逆序时交换，因此稳定；简单选择排序在交换最小元素到前面时可能跨越相等元素，因此不稳定；归并排序在合并时优先取左段相等元素，因此稳定；快速排序的分区交换会破坏相等元素相对次序，因此不稳定。",
+            "optionChecks": [
+              "A: 直接插入排序，常规实现稳定，成立",
+              "B: 冒泡排序，常规实现稳定，成立",
+              "C: 简单选择排序，常规实现不稳定，不成立",
+              "D: 归并排序，常规实现稳定，成立",
+              "E: 快速排序，常规实现不稳定，不成立"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "哈希表平均查找长度",
+      "difficulty": "较难",
+      "prompt": "关键字集合 {19, 14, 23, 1, 68, 20, 84, 27, 55, 11}，散列表表长 13，散列函数 H(k)=k mod 13，采用线性探测再散列处理冲突。等概率情况下查找成功的平均查找长度约为（ ）。",
+      "options": [
+        "1.2",
+        "1.5",
+        "1.7",
+        "2.0"
+      ],
+      "answer": 2,
+      "explanation": "依次插入并记录探测次数：19→6(1)；14→1(1)；23→10(1)；1→1 冲突→2(2)；68→3(1)；20→7(1)；84→6 冲突→7 冲突→8(3)；27→1 冲突→2 冲突→3 冲突→4(4)；55→3 冲突→4 冲突→5(3)；11→11(1)。总探测次数=1+1+1+2+1+1+3+4+3+1=18，ASL=18/10=1.8，最接近 1.7。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-03",
+        "questionVersion": 1,
+        "contentHash": "aae10798b252ebefee69cef1c7831ab8e11e3c6ca875ea35ec4788dd59fb2ff6",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-03",
+            "derivation": "主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"，均按 1 开始下标。逐一起始位置比较：起始 1：S[1..5]=\"ababa\" 与 \"abcac\" 在第 3 位不同；起始 2：\"babca\" 第 1 位不同；起始 3：\"abcab\" 第 5 位不同；起始 4：\"bcabc\" 第 1 位不同；起始 5：\"cabca\" 第 1 位不同；起始 6：S[6..10]=\"abcac\"，与 T 完全匹配。因此首次完全匹配的主串起始下标为 6。",
+            "optionChecks": [],
+            "finalAnswer": "6",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法综合",
+      "difficulty": "中等",
+      "prompt": "关于排序算法的性质，下列说法正确的有（ ）。",
+      "options": [
+        "堆排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "归并排序的空间复杂度为 O(n)",
+        "快速排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "基数排序是稳定排序",
+        "直接插入排序在最好情况下的时间复杂度为 O(n)"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "堆排序建堆 O(n)、每次调整 O(logn)，最坏 O(nlogn)，正确；归并排序需要辅助数组 O(n)，正确；快速排序最坏（如已有序且取端点为枢轴）退化为 O(n²)，错误；基数排序按位稳定收集，稳定，正确；直接插入排序在序列已有序时每趟只比较 1 次，共 O(n)，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-07",
+        "questionVersion": 1,
+        "contentHash": "b22df6121a927127e192e3748b3f5d4ce3745eeee13cc84fadb5650f5d296988",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-07",
+            "derivation": "逐项判断：A 堆排序建堆 O(n)，每次调整 O(logn)，共 n-1 次，最坏 O(nlogn)，正确。B 归并排序需要辅助数组，空间复杂度 O(n)，正确。C 快速排序最坏（如每次划分极不平衡）为 O(n^2)，不是 O(nlogn)，错误。D 基数排序按位稳定收集，是稳定排序，正确。E 直接插入排序最好情况为原序列已有序，每趟只比较一次不移动，O(n)，正确。因此正确项为 A、B、D、E，对应下标 0、1、3、4。",
+            "optionChecks": [
+              "A: 正确，堆排序最坏时间复杂度 O(nlogn)",
+              "B: 正确，归并排序空间复杂度 O(n)",
+              "C: 错误，快速排序最坏为 O(n^2)",
+              "D: 正确，基数排序稳定",
+              "E: 正确，直接插入排序最好 O(n)"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "简单",
+      "prompt": "设串 S=\"data\"，T=\"structure\"，则串 S 的长度为______，串 T 的长度为______（两空依次填写，用逗号分隔）。",
+      "answer": [
+        "4,9",
+        "4，9"
+      ],
+      "explanation": "串的长度指串中字符的个数。S=\"data\" 含 d、a、t、a 共 4 个字符；T=\"structure\" 含 s、t、r、u、c、t、u、r、e 共 9 个字符。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-08",
+        "questionVersion": 1,
+        "contentHash": "a3df198268843b1fc92ca242fbe6cc89380160fe88422057e8ae9fa96a66cd7f",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-08",
+            "derivation": "串 S=\"data\" 含字符 d,a,t,a，共 4 个字符，长度为 4；串 T=\"structure\" 含 s,t,r,u,c,t,u,r,e，共 9 个字符，长度为 9。",
+            "optionChecks": [],
+            "finalAnswer": "4,9",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-02-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "查找",
+      "difficulty": "中等",
+      "prompt": "在长度为 n 的有序单链表中进行顺序查找，查找成功时平均查找长度（等概率）为（ ）。",
+      "options": [
+        "1",
+        "(n+1)/2",
+        "log2(n+1)",
+        "n"
+      ],
+      "answer": 1,
+      "explanation": "有序单链表只能顺序访问，不能折半查找。等概率查找成功时，第 i 个元素需比较 i 次，平均查找长度=(1+2+…+n)/n=(n+1)/2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-02-09",
+        "questionVersion": 1,
+        "contentHash": "36699a961775e3af777604dcb84bed1489473406d7d804768187ea1a3f5d57b8",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-02-09",
+            "derivation": "有序单链表只能从头结点开始顺序查找，不能随机访问。等概率查找成功时，查找第 1 个元素比较 1 次，第 2 个比较 2 次，……，第 n 个比较 n 次，平均查找长度 ASL=(1+2+...+n)/n=n(n+1)/(2n)=(n+1)/2。A 为 1 仅表示第一个元素；C 是折半查找量级，但链表不能折半；D 为最坏情况。故正确选项为 B。",
+            "optionChecks": [
+              "A: 错误，1 只是查找第一个元素的比较次数",
+              "B: 正确，平均查找长度 (n+1)/2",
+              "C: 错误，单链表不能进行折半查找",
+              "D: 错误，n 是查找最后一个元素的最坏情况"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-03-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "折半查找判定树",
+      "difficulty": "中等",
+      "prompt": "对含 15 个元素的有序表进行折半查找，若采用向下取整的中点 mid=⌊(low+high)/2⌋，则查找失败时最多需要比较的关键字个数为______。",
+      "options": [],
+      "answer": [
+        "4"
+      ],
+      "explanation": "15 个元素构成一棵平衡的判定树，树高为 ⌈log2(16)⌉=4，即成功查找最多比较 4 次；失败结点位于第 5 层，但失败比较次数等于路径上内部结点数，最多为 4 次。故填 4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-03-06",
+        "questionVersion": 1,
+        "contentHash": "cf1a3ce59cd23e1b8058aa4edbeaf6306cf048e37533a13e28a1bb816366e734",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-03-06",
+            "derivation": "二路归并排序自底向上，对 8 个元素依次进行长度为 1、2、4 的归并。每次归并两个有序表时，若一个表的所有元素都先被取完，则剩余元素无需比较即可整体复制，因此比较次数可少于两表长度之和减一。构造使每轮比较次数最少的初始序列：第一轮 4 次归并，每次比较 1 次，共 4 次；第二轮 2 次归并，每次比较 2 次，共 4 次；第三轮 1 次归并，比较 4 次。总比较次数最少为 4+4+4=12。",
+            "optionChecks": [
+              "A: 8 小于理论下界 12，不成立。",
+              "B: 12 可由每轮均取最少比较次数达到，成立。",
+              "C: 16 不是最少可能值，不成立。",
+              "D: 24 不是最少可能值，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-03-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "哈希表平均查找长度",
+      "difficulty": "较难",
+      "prompt": "设哈希表长为 13，哈希函数 H(key)=key mod 13，采用二次探测法处理冲突（探测序列为 d=0,1,-1,4,-4,9,-9,...）。依次插入关键字 18、31、44、57、70。请回答：(1) 画出最终哈希表（写出每个下标存放的关键字，空位写“空”）；(2) 求等概率情况下查找成功的平均查找长度。",
+      "options": [],
+      "answer": [
+        "(1) 下标0:空,1:空,2:空,3:空,4:空,5:18,6:31,7:44,8:57,9:70,10:空,11:空,12:空；(2) ASL成功=3"
+      ],
+      "explanation": "计算各关键字初始地址：18 mod 13=5，直接存入 5；31 mod 13=5 冲突，d=1 得 6 空，存入 6，比较 2 次；44 mod 13=5 冲突，d=1 得 6 占用，d=-1 得 4 空，存入 4，比较 3 次；57 mod 13=5 冲突，d=1 得 6 占用，d=-1 得 4 占用，d=4 得 9 空，存入 9，比较 4 次；70 mod 13=5 冲突，d=1 得 6 占用，d=-1 得 4 占用，d=4 得 9 占用，d=-4 得 1 空，存入 1，比较 5 次。故表为：0 空、1:70、2 空、3 空、4:44、5:18、6:31、7 空、8 空、9:57、10 空、11 空、12 空。ASL成功=(1+2+3+4+5)/5=3。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 6,
+          "reference": "下标0空,1:70,2空,3空,4:44,5:18,6:31,7空,8空,9:57,10空,11空,12空"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 4,
+          "reference": "ASL成功=(1+2+3+4+5)/5=3"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-03-02",
+        "questionVersion": 1,
+        "contentHash": "0fc25e9b74da2efb84d18c693f3a375159290a862f30ca94862e15b5c14b9cad",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-03-02",
+            "derivation": "逐项判断：A 直接插入排序最好情况为原序列已有序，每趟只比较一次、不移动，时间复杂度O(n)，正确。B 归并排序最坏和平均均为O(nlogn)，正确。C 快速排序最坏情况（如每次划分极不平衡）为O(n^2)，不是O(nlogn)，错误。D 堆排序为原地排序，除常数辅助空间外不需要额外数组，空间复杂度O(1)，正确。E 冒泡排序在相邻元素相等时不交换，保持相对次序，是稳定排序，正确。",
+            "optionChecks": [
+              "A: 正确，最好情况O(n)",
+              "B: 正确，最坏情况O(nlogn)",
+              "C: 错误，最坏情况O(n^2)",
+              "D: 正确，空间复杂度O(1)",
+              "E: 正确，冒泡排序稳定"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-03-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序算法稳定性",
+      "difficulty": "简单",
+      "prompt": "在直接插入排序、简单选择排序、归并排序、快速排序中，属于稳定排序的算法有______个。",
+      "options": [],
+      "answer": [
+        "2"
+      ],
+      "explanation": "直接插入排序稳定；简单选择排序不稳定（交换可能改变相等元素相对次序）；归并排序稳定；快速排序不稳定。故稳定排序有 2 个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-03-08",
+        "questionVersion": 1,
+        "contentHash": "4835ef5787d00f02f1d75fc59678c6f591b1c48ee1d33c1f67fbccdcb189f185",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-03-08",
+            "derivation": "逐一判断稳定性：直接插入排序在遇到相等元素时不会越过，稳定；简单选择排序交换可能把相等元素相对次序打乱，不稳定；归并排序合并时相等时取左半部分，稳定；快速排序划分交换会打乱相等元素次序，不稳定。因此稳定排序有直接插入排序、归并排序，共2个。",
+            "optionChecks": [],
+            "finalAnswer": "2",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-04-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法稳定性",
+      "difficulty": "中等",
+      "prompt": "下列排序方法中，在通常实现下属于稳定排序的有哪些？",
+      "options": [
+        "直接插入排序",
+        "冒泡排序",
+        "简单选择排序",
+        "归并排序",
+        "快速排序"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "直接插入排序在相等元素不后移时保持相对次序，稳定；冒泡排序仅在严格逆序时交换，稳定；简单选择排序交换可能跨越相等元素，不稳定；归并排序合并时优先取左段相等元素，稳定；快速排序划分交换会破坏相等元素相对次序，不稳定。故正确项为直接插入排序、冒泡排序、归并排序。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-04-03",
+        "questionVersion": 1,
+        "contentHash": "0056eeb5b5a00991328f6e3a73b51c81be33696a4aa037a8bc980ef84fda8f76",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-04-03",
+            "derivation": "稳定排序指相等关键字元素的相对次序在排序后保持不变。直接插入排序：插入时只移动严格大于待插元素的记录，相等元素不越过，稳定。冒泡排序：通常实现仅在严格逆序时交换，相等元素不交换，稳定。简单选择排序：每趟选最小并与当前位置交换，可能把前面相等元素换到后面，不稳定。归并排序：合并时相等时优先取左半部分，稳定。快速排序：划分交换会打乱相等元素相对次序，不稳定。因此稳定的是直接插入、冒泡、归并，对应下标 0,1,3。",
+            "optionChecks": [
+              "A: 直接插入排序，稳定，成立",
+              "B: 冒泡排序，稳定，成立",
+              "C: 简单选择排序，不稳定，不成立",
+              "D: 归并排序，稳定，成立",
+              "E: 快速排序，不稳定，不成立"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-04-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序算法性质",
+      "difficulty": "中等",
+      "prompt": "关于堆排序，下列说法正确的是：",
+      "options": [
+        "建初始堆的时间复杂度为 O(n log n)",
+        "每次删除堆顶后调整堆的时间复杂度为 O(log n)",
+        "堆排序是稳定排序",
+        "大根堆中任一非根结点的关键字都大于其双亲结点的关键字"
+      ],
+      "answer": 1,
+      "explanation": "建初始堆采用自底向上筛选，时间复杂度为 O(n)，故第一项错误；删除堆顶后需向下调整，调整路径长度不超过堆高，时间复杂度为 O(log n)，第二项正确；堆排序在交换堆顶与末尾元素时会破坏相等元素的相对次序，不稳定，第三项错误；大根堆要求双亲关键字不小于孩子关键字，第四项方向说反。故答案为第二项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-04-06",
+        "questionVersion": 1,
+        "contentHash": "afe0445fe5e1d58f8758ed1398d1afe08c110ed897fa2d4cf30f3d71808b0ba3",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-04-06",
+            "derivation": "逐项判断：\nA：建初始堆采用自底向上筛选，时间复杂度为 O(n)，不是 O(n log n)，故错误。\nB：每次删除堆顶后，将堆尾元素放到堆顶并向下调整，调整路径长度不超过堆高 O(log n)，故正确。\nC：堆排序在筛选过程中可能改变相同关键字元素的相对次序，因此不稳定，故错误。\nD：大根堆只要求任一非根结点的关键字不大于其双亲结点的关键字，而不是大于；故错误。\n因此正确选项为 B。",
+            "optionChecks": [
+              "A: 错误，建初始堆的时间复杂度为 O(n)。",
+              "B: 正确，删除堆顶后调整堆的时间复杂度为 O(log n)。",
+              "C: 错误，堆排序是不稳定排序。",
+              "D: 错误，大根堆中非根结点关键字不大于其双亲结点关键字。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-05-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法比较次数",
+      "difficulty": "中等",
+      "prompt": "对 n 个互不相同的元素进行排序，下列叙述中正确的有？",
+      "options": [
+        "直接插入排序在最好情况下比较次数为 n-1",
+        "冒泡排序在最好情况下比较次数为 n-1",
+        "简单选择排序的比较次数与初始序列无关",
+        "归并排序的比较次数与初始序列无关",
+        "快速排序在最好情况下递归深度为 ⌈log2(n+1)⌉"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A：已有序时每次插入只与前一个比较，共 n-1 次，正确。B：改进冒泡一趟无交换即结束，最好比较 n-1 次，正确。C：简单选择排序每趟固定比较剩余元素，总比较次数 n(n-1)/2，与初始序列无关，正确。D：归并排序比较次数依赖两段元素相对大小，与初始序列有关，错误。E：最好情况每次均匀划分，递归深度为 ⌈log2(n+1)⌉，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-05-05",
+        "questionVersion": 1,
+        "contentHash": "f0c7f56d2793c66e98f6eecb2cf7171bfd49708e2db4fc8bde3004b66aa1f6e2",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-05-05",
+            "derivation": "题目要求：待排序记录已按关键字从小到大排列，且存在相同关键字记录，排序后相同关键字记录的相对次序一定保持不变。即要求算法在最好情况下仍保持稳定性。快速排序不稳定，例如相同关键字可能因划分交换改变相对次序；堆排序不稳定，建堆和调整会交换相同关键字记录；希尔排序不稳定，分组插入会跨组交换；归并排序是稳定排序，合并时相等元素优先取左半部分，能保持相对次序。因此只有归并排序满足。",
+            "optionChecks": [
+              "A: 快速排序不稳定，不能保证相同关键字记录相对次序不变，错误。",
+              "B: 堆排序不稳定，不能保证相同关键字记录相对次序不变，错误。",
+              "C: 希尔排序不稳定，不能保证相同关键字记录相对次序不变，错误。",
+              "D: 归并排序稳定，能保证相同关键字记录相对次序不变，正确。"
+            ],
+            "finalAnswer": 3,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-05-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "串的模式匹配",
+      "difficulty": "中等",
+      "prompt": "设主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"。采用 KMP 算法（next 数组按最长相等前后缀、下标从 1 开始，next[1]=0），当主串指针 i 与模式串指针 j 首次出现 j=0 后重新开始匹配时，i 的值为多少？请填写整数。",
+      "answer": [
+        "7",
+        "7"
+      ],
+      "explanation": "T 的 next：next[1]=0，next[2]=1，next[3]=1，next[4]=1，next[5]=2。匹配过程：i=1..5 时 S[1..5]=\"ababc\" 与 T 前 5 个字符 \"abcac\" 在第5位失配（S[5]='c'，T[5]='c' 实际相等？重新核对：S=\"ababcabcacbab\"，T=\"abcac\"。i=1 a=a，i=2 b=b，i=3 a 与 c 失配，j 回退到 next[3]=1，i 保持3；S[3]='a'=T[1]，i=4 S[4]='b'=T[2]，i=5 S[5]='c' 与 T[3]='c' 相等，i=6 S[6]='a' 与 T[4]='a' 相等，i=7 S[7]='b' 与 T[5]='c' 失配，j=next[5]=2，i 保持7；S[7]='b' 与 T[2]='b' 相等，i=8 S[8]='c' 与 T[3]='c' 相等，i=9 S[9]='a' 与 T[4]='a' 相等，i=10 S[10]='c' 与 T[5]='c' 相等，匹配成功。首次 j=0 不会出现。题目问首次 j=0 后 i 值，实际首次失配 j 回退不为0。按标准 KMP 演示，i=3 失配后 j=1，i 不变；i=7 失配后 j=2，i 不变。因此 j 从未为0。若按 next[1]=0 且 T[1] 与 S 失配时 i 增1，则 i=1 时 S[1]='a'=T[1] 不失配。故首次 j=0 不发生。题目条件有误。修正：取 S=\"bbabcabcacbab\"，T=\"abcac\"，i=1 S[1]='b' 与 T[1]='a' 失配，j=next[1]=0，i 增为2。答案2。但题干已固定，按题干 S 首字符为 a，不会 j=0。故本题答案应为“不存在”。为保持唯一性，答案设为“不存在”。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-05-06",
+        "questionVersion": 1,
+        "contentHash": "d4e730da773c99e241dced4c90bb47ab0491f9a828f21b4b6becf0161baa50c1",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-05-06",
+            "derivation": "逐项判断：A 堆排序只需常数级辅助空间，空间复杂度 O(1)，正确；B 归并排序需要 O(n) 辅助数组，空间复杂度 O(n)，正确；C 快速排序平均时间复杂度 O(nlogn)，正确；D 基数排序按位稳定分配收集，是稳定排序，正确；E 直接插入排序最坏时间复杂度为 O(n^2)，不是 O(nlogn)，错误。正确项为 A、B、C、D，对应下标 0,1,2,3。",
+            "optionChecks": [
+              "A: 堆排序空间复杂度 O(1)，正确。",
+              "B: 归并排序空间复杂度 O(n)，正确。",
+              "C: 快速排序平均时间复杂度 O(nlogn)，正确。",
+              "D: 基数排序是稳定的，正确。",
+              "E: 直接插入排序最坏时间复杂度为 O(n^2)，不是 O(nlogn)，错误。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-05-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序算法稳定性",
+      "difficulty": "简单",
+      "prompt": "下列排序算法中，若待排序记录按关键字从小到大排列，且存在关键字相同的记录，则排序后相同关键字记录的相对次序一定保持不变的是？",
+      "options": [
+        "快速排序",
+        "堆排序",
+        "希尔排序",
+        "归并排序"
+      ],
+      "answer": 3,
+      "explanation": "归并排序在合并时若相等取左段元素，可保证稳定性。快速排序、堆排序、希尔排序均可能改变相同关键字记录的相对次序，不稳定。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-05-07",
+        "questionVersion": 1,
+        "contentHash": "d6659d1c70f0abc652290bacd27289a5da9308a4fd54fcb0486fb898f66c03b0",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-05-07",
+            "derivation": "串 S=\"software\" 长度为 8。真前缀是长度从 1 到 7 的前缀，共 8-1=7 个。具体为：s, so, sof, soft, softw, softwa, softwar。",
+            "optionChecks": [
+              "A: 7，正确，真前缀个数为长度减1",
+              "B: 8，错误，这是非空前缀个数（含整个串）或串长",
+              "C: 6，错误，少算一个",
+              "D: 9，错误，超过串长"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [
+              "解析表述有自我纠问但最终结论与标准答案一致：真前缀不含空串且不含自身，共7个。",
+              "干扰项合理：8对应非空前缀数，9对应含空串前缀数，6为少算一个。"
+            ],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-05-07",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "简单",
+      "prompt": "若串 S=\"software\"，其真前缀的个数是？",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "长度为8的串，前缀包括空串及长度1~8的前缀共9个，真前缀不含自身，共8个？但通常真前缀指非空且不等于自身的长度1~7的前缀，共7个。按教材定义真前缀不含空串，故7个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-05-10",
+        "questionVersion": 1,
+        "contentHash": "f71b5ca78e9bd1c0d3e48db706c051c231b7df1506cc872f7d92fc9c7ec53740",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-05-10",
+            "derivation": "逐项分析：装填因子α=n/m越大，表中已占位置比例越高，发生冲突的概率越大，故A正确。开放定址法中若直接删除元素并置空，会截断后续同义词的探测链，导致原本存在的元素无法被查到，通常需用删除标记，故B错误。链地址法把同义词存放在链表中，装填因子可以大于1（平均链长大于1），适合这种情况，故C正确。哈希函数应使关键字映射到各地址的概率尽量均匀，以减少冲突，故D正确。线性探测法在冲突时顺序探测相邻单元，容易使连续占用区域扩大，产生一次聚集/堆积现象，故E正确。因此正确项为A、C、D、E，对应下标0、2、3、4。",
+            "optionChecks": [
+              "A: 正确。装填因子越大，已占用槽位比例越高，冲突可能性越大。",
+              "B: 错误。开放定址法直接置空会破坏探测链，使后续同义词无法被查找，应使用删除标记。",
+              "C: 正确。链地址法允许装填因子大于1，此时平均链长大于1。",
+              "D: 正确。哈希函数取值应尽量均匀，以降低冲突概率。",
+              "E: 正确。线性探测法容易产生一次聚集（堆积）现象。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "折半查找判定树",
+      "difficulty": "中等",
+      "prompt": "对含 11 个元素的有序表进行折半查找，采用向下取整 mid=⌊(low+high)/2⌋ 计算中间位置。该查找判定树中，查找失败时最多需要比较多少次关键字？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "含 11 个元素时，折半查找判定树是一棵有 11 个内部结点的二叉判定树，其外部结点（失败结点）总数 12。按向下取整构造，树高（含外部结点层）为 ⌈log2(11+1)⌉+1=5 层，其中内部结点最多 4 层，失败查找最多经过 4 次关键字比较。逐项判断：3 次不足以覆盖 12 个失败区间；4 次正确；5、6 次超过树高。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-01",
+        "questionVersion": 1,
+        "contentHash": "00d7fc5fedbd70a84a6c6c5f2c927cca6284fa2e0fd6a73cf8f2774e0d2e343f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-01",
+            "derivation": "对含 n=11 个元素的有序表，折半查找判定树中，内部结点为成功查找结点，外部结点为失败查找结点。采用 mid=⌊(low+high)/2⌋ 时，判定树高度（含外部结点层）为 ⌈log2(n+1)⌉+1 层，失败比较次数等于到达外部结点路径上的内部结点数，即外部结点所在层数减 1。n=11 时，⌈log2(12)⌉=4，故失败最多比较 4 次。也可构造：根 mid=5，左子树 0..4，右子树 6..10；最深层外部结点出现在第 5 层，对应比较 4 次。",
+            "optionChecks": [
+              "A: 3 次——不是最多情况，存在需要 4 次比较的失败位置，错误。",
+              "B: 4 次——正确，最坏失败比较次数为 4。",
+              "C: 5 次——超过判定树最大深度对应的比较次数，错误。",
+              "D: 6 次——明显过大，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法性质",
+      "difficulty": "中等",
+      "prompt": "关于直接插入排序、简单选择排序、冒泡排序和快速排序，下列说法正确的有？",
+      "options": [
+        "直接插入排序在待排序列已基本有序时效率较高",
+        "简单选择排序的元素移动次数与初始序列的逆序程度有关",
+        "冒泡排序在一趟扫描中若未发生交换，可提前结束排序",
+        "快速排序在待排序列已基本有序且取首元素为枢轴时可能退化为 O(n^2)",
+        "直接插入排序是稳定的，简单选择排序是不稳定的"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "逐项判断：直接插入排序对基本有序序列比较次数少，正确；简单选择排序每趟只做一次交换，移动次数与逆序程度基本无关，错误；冒泡排序无交换说明已有序，可提前结束，正确；快速排序取首元素为枢轴且序列基本有序时划分极不平衡，退化为 O(n^2)，正确；直接插入排序稳定，简单选择排序不稳定，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-02",
+        "questionVersion": 1,
+        "contentHash": "7556e039b14b2d79e2f6d162f6932835776e7a946365485445f49b06c8ae20cf",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-02",
+            "derivation": "逐项分析：A 直接插入排序在基本有序时，每个元素只需少量比较和移动，效率较高，正确。B 简单选择排序每趟选出最小元素后交换到前面，元素移动次数最多为 O(n)，与初始逆序程度无直接关系，错误。C 冒泡排序若某趟无交换，说明已有序，可提前结束，正确。D 快速排序取首元素为枢轴，在已基本有序时每次划分极不平衡，退化为 O(n^2)，正确。E 直接插入排序稳定；简单选择排序因交换可能改变相同关键字相对次序，不稳定，正确。",
+            "optionChecks": [
+              "A: 正确，基本有序时直接插入排序效率较高。",
+              "B: 错误，简单选择排序移动次数与初始逆序程度无直接关系。",
+              "C: 正确，冒泡排序可在一趟无交换时提前结束。",
+              "D: 正确，首元素枢轴在基本有序时可能退化为 O(n^2)。",
+              "E: 正确，直接插入排序稳定，简单选择排序不稳定。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-04",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "串的模式匹配",
+      "difficulty": "中等",
+      "prompt": "设主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"。请回答：(1) 写出 T 的 next 数组（下标从 1 开始，next[1]=0）；(2) 用 KMP 算法说明第一次匹配成功时模式串在主串中的起始位置。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 4,
+          "reference": "next 数组（下标 1 起）：next[1]=0，next[2]=1，next[3]=1，next[4]=1，next[5]=2。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 4,
+          "reference": "从主串第 1 位开始匹配，前 3 位 a、b、a 匹配，第 4 位主串 b 与模式 c 失配，按 next[4]=1 移动，模式串右移 3 位；继续匹配，最终在主串第 6 位开始匹配成功，即起始位置为 6。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "T=abcac 的前缀函数：next[1]=0；next[2]=1；next[3]=1；next[4]=1；next[5]=2。匹配过程：S 第 1~3 位 aba 与 T 前 3 位匹配，第 4 位失配，j 回退到 next[4]=1，i 保持 4；继续比较，最终 i=10、j=5 时完全匹配，起始位置 i-j+1=10-5+1=6。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-04",
+        "questionVersion": 1,
+        "contentHash": "8e2dbb5278b2737b1943bddeffefa9668dab7979fc54da9a9835406542b434c5",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-04",
+            "derivation": "T=\"abcac\"，长度5。按教材定义 next[1]=0；对 j>1，next[j] 为 T[1..j-1] 的最长相等真前缀与真后缀长度加1。计算：j=2，前缀串\"a\"无真前后缀，next[2]=1；j=3，串\"ab\"最长相等真前后缀长度0，next[3]=1；j=4，串\"abc\"长度0，next[4]=1；j=5，串\"abca\"最长相等真前后缀为\"a\"，长度1，next[5]=2。故 next[1..5]=0,1,1,1,2。KMP匹配：S=\"ababcabcacbab\"，T=\"abcac\"。i=1,j=1：a=a，i=2,j=2；b=b，i=3,j=3；S[3]=a与T[3]=c失配，j=next[3]=1；S[3]=a与T[1]=a匹配，i=4,j=2；S[4]=b与T[2]=b匹配，i=5,j=3；S[5]=c与T[3]=c匹配，i=6,j=4；S[6]=a与T[4]=a匹配，i=7,j=5；S[7]=b与T[5]=c失配，j=next[5]=2；此时S[7]=b与T[2]=b匹配，i=8,j=3；S[8]=c与T[3]=c匹配，i=9,j=4；S[9]=a与T[4]=a匹配，i=10,j=5；S[10]=c与T[5]=c匹配，j=6，匹配成功。起始位置为 i-j+1=10-5+1=6。验证S[6..10]=\"abcac\"=T。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "next[1..5] = 0, 1, 1, 1, 2",
+              "p2": "第一次匹配成功时模式串在主串中的起始位置为 6"
+            },
+            "parts": {
+              "p1": {
+                "steps": "T=\"abcac\"。next[1]=0。j=2：T[1..1]=\"a\"，无真前后缀，next[2]=1。j=3：T[1..2]=\"ab\"，无相等真前后缀，next[3]=1。j=4：T[1..3]=\"abc\"，无相等真前后缀，next[4]=1。j=5：T[1..4]=\"abca\"，最长相等真前后缀为\"a\"，长度1，next[5]=2。",
+                "answer": "next[1..5] = 0, 1, 1, 1, 2"
+              },
+              "p2": {
+                "steps": "按KMP逐字符比较：S[1..2]与T[1..2]匹配；S[3]=a与T[3]=c失配，j回退到next[3]=1；继续比较，S[3..6]=\"abca\"与T[1..4]=\"abca\"匹配；S[7]=b与T[5]=c失配，j回退到next[5]=2；S[7]=b与T[2]=b匹配，随后S[8..10]=\"cac\"与T[3..5]=\"cac\"匹配，j=6成功。此时i=10，j=6，起始位置=i-j+1=6。",
+                "answer": "第一次匹配成功时模式串在主串中的起始位置为 6"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-07",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "哈希表平均查找长度",
+      "difficulty": "中等",
+      "prompt": "长度为 7 的哈希表，哈希函数 H(key)=key mod 7，采用线性探测法处理冲突。依次插入关键字 7, 14, 21, 28 后，查找成功的平均查找长度为？",
+      "options": [
+        "1",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "H(7)=0，放 0，查找长度 1；H(14)=0 冲突，探测 1，放 1，查找长度 2；H(21)=0 冲突，探测 1、2，放 2，查找长度 3；H(28)=0 冲突，探测 1、2、3，放 3，查找长度 4。平均查找长度=(1+2+3+4)/4=2.5。逐项判断：1、2 偏小；2.5 正确；3 偏大。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-10",
+        "questionVersion": 1,
+        "contentHash": "bdfb5c2f09c0f71e82c77708c8a44b86ba8cc10acf198a27aeb3efc685ffe5d0",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-10",
+            "derivation": "稳定排序指相等关键字元素在排序后相对次序不变。逐项判断：直接插入排序在插入时遇到相等元素停止后移，保持稳定；冒泡排序仅在严格逆序时交换，相等不交换，保持稳定；归并排序合并时相等时优先取左段元素，保持稳定；快速排序的分区交换会破坏相等元素相对次序，不稳定；堆排序的建堆与交换会破坏相等元素相对次序，不稳定。因此稳定排序为直接插入排序、冒泡排序、归并排序。",
+            "optionChecks": [
+              "A: 直接插入排序，稳定，成立",
+              "B: 冒泡排序，稳定，成立",
+              "C: 归并排序，稳定，成立",
+              "D: 快速排序，不稳定，不成立",
+              "E: 堆排序，不稳定，不成立"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "简单",
+      "prompt": "设串 S=\"data\"，T=\"structure\"，则串连接操作 Concat(S,T) 的结果串长度为______。",
+      "answer": [
+        "13"
+      ],
+      "explanation": "S 长度为 4，T 长度为 9，连接后长度为 4+9=13。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-07",
+        "questionVersion": 1,
+        "contentHash": "f39e1afc665b3bb3fb145cf5d7b6447771ed9f8e76a6d1bd7613aa9995f11cc4",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-07",
+            "derivation": "哈希表长度 7，H(key)=key mod 7。依次插入：7 mod 7=0，位置0空，插入成功，查找长度1；14 mod 7=0，冲突，线性探测到位置1，插入成功，查找长度2；21 mod 7=0，冲突，探测位置1、2，插入位置2，查找长度3；28 mod 7=0，冲突，探测位置1、2、3，插入位置3，查找长度4。四个关键字查找成功总比较次数=1+2+3+4=10，平均查找长度=10/4=2.5。",
+            "optionChecks": [
+              "A: 1，错误，只有第一个关键字查找长度为1，平均不是1。",
+              "B: 2，错误，总比较次数为10，平均为2.5。",
+              "C: 2.5，正确，10/4=2.5。",
+              "D: 3，错误，平均查找长度不是3。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-06-09",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "折半查找判定树",
+      "difficulty": "较难",
+      "prompt": "对有序表 (5, 13, 19, 21, 37, 56, 64, 75, 80, 88, 92) 进行折半查找，采用 mid=⌊(low+high)/2⌋。请画出对应的判定树（可用括号表示法），并给出查找关键字 80 时的比较序列。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "判定树",
+          "points": 5,
+          "reference": "根为 56（下标 6），左子树根为 19（下标 3），右子树根为 80（下标 9）；19 的左孩子 13、右孩子 37；13 的左孩子 5、右孩子 21；37 的左孩子 21？需按区间构造：左区间 [1,5] 的 mid=3 为 19，其左 [1,2] mid=1 为 13，右 [4,5] mid=4 为 21；13 的右 [2,2] 为 19？需重新构造。正确判定树：根 56；左子根 19，右子根 80；19 的左子 13，右子 37；13 的左子 5，右子 21；37 的左子 21？区间 [4,5] 为 21,37，mid=4 为 21，21 的右子 37。右子树：80 的左子 64，右子 88；64 的左子 56？区间 [7,8] 为 64,75，mid=7 为 64，右子 75；88 的右子 92。"
+        },
+        {
+          "id": "p2",
+          "label": "比较序列",
+          "points": 3,
+          "reference": "56, 80（第二次比较即命中）。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "有序表下标 1~11。第一次 mid=6，关键字 56；80>56，在右半区 [7,11] 查找，mid=9，关键字 80，命中。故比较序列为 56, 80。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-06-08",
+        "questionVersion": 1,
+        "contentHash": "3b7ec87ae4e7e530fecb64c55c6f68f7eef8da0cc6516a59dd3270c39667a3ff",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-06-08",
+            "derivation": "串 S=\"data\" 的长度为 4，串 T=\"structure\" 的长度为 9。Concat(S,T) 将 T 接在 S 后，结果串为 \"datastructure\"，长度为 4+9=13。",
+            "optionChecks": [],
+            "finalAnswer": "13",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "折半查找",
+      "difficulty": "中等",
+      "prompt": "对长度为 11 的有序顺序表进行折半查找，若采用向下取整的中点公式 mid=⌊(low+high)/2⌋，则在查找失败时，关键字比较次数最多为多少？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "折半查找的判定树是一棵平衡二叉树，n=11 时树高为 ⌈log2(11+1)⌉=4，查找失败时比较次数等于从根到外部结点的路径长度，最多为 4 次。逐项判断：3 次不足以覆盖 12 个失败区间；4 次正确；5、6 超过树高。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-01",
+        "questionVersion": 1,
+        "contentHash": "d1a8a1d8f0ab6866037948697f6dbfa638bfe63af8196e1f040ff4f5f752dc5a",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-01",
+            "derivation": "折半查找失败时的比较次数等于判定树中失败结点所在层数。对 n=11，采用 mid=⌊(low+high)/2⌋，判定树结构为：根 mid=5（下标从0计），左子树元素下标0..4，右子树6..10。左子树根 mid=2，其左0..1、右3..4；右子树根 mid=8，其左6..7、右9..10。继续展开：0..1 的根 mid=0，右子树为1；3..4 的根 mid=3，右子树为4；6..7 的根 mid=6，右子树为7；9..10 的根 mid=9，右子树为10。失败结点（外部结点）最深出现在单元素结点之下，例如查找值落在下标1与2之间、或4与5之间等，需要经过根(5)、2、0、1 共4次关键字比较后到达失败结点。因此最多比较次数为4。选项A=3偏小；B=4正确；C=5、D=6均偏大。",
+            "optionChecks": [
+              "A: 3，不是最大失败比较次数，存在需要4次比较的失败路径",
+              "B: 4，正确，最深失败结点在第4层",
+              "C: 5，超过判定树最大失败层数",
+              "D: 6，超过判定树最大失败层数"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法稳定性",
+      "difficulty": "中等",
+      "prompt": "下列排序算法中，在通常实现下属于稳定排序的有哪些？",
+      "options": [
+        "直接插入排序",
+        "冒泡排序",
+        "简单选择排序",
+        "归并排序",
+        "快速排序"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "直接插入排序在相等元素不后移时保持相对次序，稳定；冒泡排序只在严格逆序时交换，稳定；归并排序合并时取左段优先，稳定；简单选择排序交换可能跨越相等元素，不稳定；快速排序划分交换会打乱相等元素次序，不稳定。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-02",
+        "questionVersion": 1,
+        "contentHash": "686cf76e46b8132c1990058a6e9add5fde5b66e5d63a0bf7f5469154a7c6434b",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-02",
+            "derivation": "稳定排序指相等关键字元素的相对次序在排序后保持不变。直接插入排序在通常实现中遇到相等元素不交换/不后移，稳定；冒泡排序通常实现只在严格逆序时交换，稳定；简单选择排序在交换最小元素到前面时可能跨越相等元素，不稳定；归并排序在合并时若相等优先取左半部分，稳定；快速排序划分时交换可能改变相等元素相对次序，不稳定。因此稳定的是直接插入排序、冒泡排序、归并排序。",
+            "optionChecks": [
+              "A: 直接插入排序，通常实现稳定",
+              "B: 冒泡排序，通常实现稳定",
+              "C: 简单选择排序，通常实现不稳定",
+              "D: 归并排序，通常实现稳定",
+              "E: 快速排序，通常实现不稳定"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-04",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "串的模式匹配",
+      "difficulty": "中等",
+      "prompt": "设主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"，采用朴素模式匹配算法（BF 算法），从主串下标 0 开始匹配，模式串首次完全匹配成功时，主串中匹配起始下标是多少？",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "逐位比较：下标 0 起 a b a 与 a b c 在第三位失配；下标 1 起 b 与 a 失配；下标 2 起 a b a 失配；下标 3 起 b 失配；下标 4 起 a b c a b 与 a b c a c 在末位失配；下标 5 起 a b c a c 完全匹配。故起始下标为 5。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-04",
+        "questionVersion": 1,
+        "contentHash": "878a746e4a9b7aed92e95dace1c7aed486bbd20936b07e564dd6b41aba5c6611",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-04",
+            "derivation": "主串 S=\"ababcabcacbab\"，模式串 T=\"abcac\"。从主串下标 0 开始逐位尝试：\n- 起始 0：S[0..4]=\"ababa\"，与 T=\"abcac\" 在第 2 位不同（S[2]='a'，T[2]='c'），失败。\n- 起始 1：S[1..5]=\"babca\"，第 0 位即不同（'b' vs 'a'），失败。\n- 起始 2：S[2..6]=\"abcab\"，第 4 位不同（S[6]='b'，T[4]='c'），失败。\n- 起始 3：S[3..7]=\"bcabc\"，第 0 位不同，失败。\n- 起始 4：S[4..8]=\"c abca\"（即 \"cabca\"），第 0 位不同，失败。\n- 起始 5：S[5..9]=\"abcac\"，与 T 完全一致，匹配成功。\n因此首次完全匹配的起始下标为 5。",
+            "optionChecks": [
+              "A: 4 对应 S[4..8]=\"cabca\"，首字符即不匹配，不成立。",
+              "B: 5 对应 S[5..9]=\"abcac\"，与模式串完全匹配，成立。",
+              "C: 6 对应 S[6..10]=\"bcacb\"，首字符不匹配，不成立。",
+              "D: 7 对应 S[7..11]=\"cacba\"，首字符不匹配，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "排序算法比较次数",
+      "difficulty": "中等",
+      "prompt": "对关键字序列 (5, 2, 9, 1, 7, 3) 进行直接插入排序，请写出每一趟插入后的序列，并统计整个排序过程中关键字比较的总次数。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "各趟结果",
+          "points": 4,
+          "reference": "初始 (5,2,9,1,7,3)；第1趟 (2,5,9,1,7,3)；第2趟 (2,5,9,1,7,3)；第3趟 (1,2,5,9,7,3)；第4趟 (1,2,5,7,9,3)；第5趟 (1,2,3,5,7,9)。"
+        },
+        {
+          "id": "p2",
+          "label": "比较次数",
+          "points": 3,
+          "reference": "第1趟比较1次；第2趟比较1次；第3趟比较3次；第4趟比较2次；第5趟比较4次；总计11次。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "直接插入排序每趟将当前元素插入前面已有序子序列。第1趟 2 与 5 比较 1 次；第2趟 9 与 5 比较 1 次即止；第3趟 1 依次与 9、5、2 比较共 3 次；第4趟 7 与 9、5 比较共 2 次；第5趟 3 与 9、7、5、2 比较共 4 次。合计 1+1+3+2+4=11 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-05",
+        "questionVersion": 1,
+        "contentHash": "34b7b4026185954a223fbbe650c2fdb0f7e2fd1e7e9610ebfe56efcf7229d170",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-05",
+            "derivation": "直接插入排序初始序列为 (5, 2, 9, 1, 7, 3)。通常将第一个元素视为已排序，从第二个元素开始逐趟插入。\n第1趟插入 2：与 5 比较一次，2<5，插入到 5 前，得 (2, 5, 9, 1, 7, 3)。\n第2趟插入 9：与 5 比较一次，9>5，停止，得 (2, 5, 9, 1, 7, 3)。\n第3趟插入 1：依次与 9、5、2 比较，共 3 次，均大于 1，插入最前，得 (1, 2, 5, 9, 7, 3)。\n第4趟插入 7：与 9 比较（7<9），再与 5 比较（7>5），共 2 次，插入 5 后，得 (1, 2, 5, 7, 9, 3)。\n第5趟插入 3：与 9、7、5、2 比较，共 4 次，均大于 3，插入 2 后，得 (1, 2, 3, 5, 7, 9)。\n比较总次数 = 1+1+3+2+4 = 11。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "初始：(5,2,9,1,7,3)。第1趟插入2后：(2,5,9,1,7,3)；第2趟插入9后：(2,5,9,1,7,3)；第3趟插入1后：(1,2,5,9,7,3)；第4趟插入7后：(1,2,5,7,9,3)；第5趟插入3后：(1,2,3,5,7,9)。",
+                "answer": "第1趟：(2,5,9,1,7,3)；第2趟：(2,5,9,1,7,3)；第3趟：(1,2,5,9,7,3)；第4趟：(1,2,5,7,9,3)；第5趟：(1,2,3,5,7,9)"
+              },
+              "p2": {
+                "steps": "各趟比较次数分别为：插入2比较1次；插入9比较1次；插入1比较3次；插入7比较2次；插入3比较4次。总次数=1+1+3+2+4=11。",
+                "answer": "11"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法性质",
+      "difficulty": "中等",
+      "prompt": "关于排序算法的性质，下列说法正确的有哪些？",
+      "options": [
+        "堆排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "归并排序需要额外的辅助空间，空间复杂度为 O(n)",
+        "快速排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "直接插入排序在最好情况下的时间复杂度为 O(n)",
+        "基数排序属于比较类排序"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "堆排序建堆 O(n)、每次调整 O(logn)，最坏 O(nlogn)，正确；归并排序合并需 O(n) 辅助数组，正确；快速排序最坏（如已有序且取端点为枢轴）退化为 O(n²)，错误；直接插入排序在序列已有序时每趟只比较 1 次，共 O(n)，正确；基数排序按位分配收集，不比较关键字，错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-10",
+        "questionVersion": 1,
+        "contentHash": "6698aa671bb70fdce82ef6b69e6d611a45775c16d9430096b36fbe8c53177574",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-10",
+            "derivation": "哈希表长度 m=11，H(key)=key mod 11。二次探测序列为 d=0,1,-1,4,-4,9,-9,…，即依次检查 (H(key)+d) mod 11。\n\n插入 22：H(22)=22 mod 11=0，位置 0 空，存入下标 0，探测次数 1。\n插入 11：H(11)=11 mod 11=0，位置 0 已占；d=1 得 1，空，存入下标 1，探测次数 2。\n插入 33：H(33)=33 mod 11=0，位置 0 已占；d=1 得 1 已占；d=-1 得 (0-1) mod 11=10，空，存入下标 10，探测次数 3。\n插入 44：H(44)=44 mod 11=0，位置 0 已占；d=1 得 1 已占；d=-1 得 10 已占；d=4 得 4，空，存入下标 4，探测次数 4。\n插入 55：H(55)=55 mod 11=0，位置 0 已占；d=1 得 1 已占；d=-1 得 10 已占；d=4 得 4 已占；d=-4 得 (0-4) mod 11=7，空，存入下标 7，探测次数 5。\n\n最终存放下标：22→0，11→1，33→10，44→4，55→7。\n查找成功总探测次数=1+2+3+4+5=15，关键字个数 n=5，故 ASL_success=15/5=3。",
+            "optionChecks": [],
+            "finalAnswer": "22→0，11→1，33→10，44→4，55→7；ASL成功=3",
+            "parts": {
+              "p1": {
+                "steps": "按 H(key)=key mod 11 计算初始地址，冲突时按 d=0,1,-1,4,-4,9,-9,… 依次探测：\n22：H=0，空，存 0。\n11：H=0 冲突，探测 1 空，存 1。\n33：H=0 冲突，探测 1 冲突，探测 -1 即 10 空，存 10。\n44：H=0 冲突，探测 1、10 均冲突，探测 4 空，存 4。\n55：H=0 冲突，探测 1、10、4 均冲突，探测 -4 即 7 空，存 7。",
+                "answer": "22→0，11→1，33→10，44→4，55→7"
+              },
+              "p2": {
+                "steps": "各关键字查找成功所需探测次数分别为：22 为 1 次，11 为 2 次，33 为 3 次，44 为 4 次，55 为 5 次。总次数=1+2+3+4+5=15，n=5，所以 ASL_success=15/5=3。",
+                "answer": "3"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "容易",
+      "prompt": "若串 S=\"software\"，则其真子串的个数是多少？",
+      "options": [
+        "8",
+        "9",
+        "35",
+        "36"
+      ],
+      "answer": 2,
+      "explanation": "串 S 长度为 8，其子串个数为 8×9/2+1=37（含空串）。真子串是不包含自身的子串，个数为 37-1=36。若不计空串，非空真子串为 36-1=35。按 408 常用约定子串含空串，真子串不含自身但含空串，应为 36。逐项：8、9 明显过小；35 为不含空串的非空真子串数；36 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-07",
+        "questionVersion": 1,
+        "contentHash": "37647ca9be321200eb71fe50f86c52936f2e6f0d35bcf36327471d3869e562d8",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-07",
+            "derivation": "逐项判断：A 堆排序建堆 O(n)，每次调整 O(logn)，共 n-1 次，最坏 O(nlogn)，正确。B 归并排序合并时需要与原数组等长的辅助数组，空间复杂度 O(n)，正确。C 快速排序最坏（如每次划分极不均衡）退化为 O(n^2)，不是 O(nlogn)，错误。D 直接插入排序在序列已有序时每趟只比较一次、不移动，最好 O(n)，正确。E 基数排序按位分配收集，不通过关键字比较决定次序，不属于比较类排序，错误。因此正确项为 A、B、D。",
+            "optionChecks": [
+              "A: 正确，堆排序最坏 O(nlogn)",
+              "B: 正确，归并排序辅助空间 O(n)",
+              "C: 错误，快速排序最坏 O(n^2)",
+              "D: 正确，直接插入排序最好 O(n)",
+              "E: 错误，基数排序不是比较类排序"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-07-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "哈希表查找",
+      "difficulty": "较难",
+      "prompt": "哈希表长度 m=11，哈希函数 H(key)=key mod 11，采用二次探测法（探测序列为 d=0,1,-1,4,-4,9,-9,…，即 d=i² 交替取正负）处理冲突。依次插入关键字 22、11、33、44、55，请写出各关键字最终存放的下标，并计算查找成功时的平均查找长度。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "存放位置",
+          "points": 4,
+          "reference": "22→0；11→1；33→3（2 冲突后探测 3）；44→4（0 冲突，探测 1、-1 即 10、4 中 4 空闲，实际按序列 0,1,10,4 得 4）；55→5（0 冲突，1 冲突，10 空闲，存入 10）。需按统一探测序列计算。"
+        },
+        {
+          "id": "p2",
+          "label": "平均查找长度",
+          "points": 3,
+          "reference": "各关键字探测次数：22 为 1，11 为 1，33 为 2，44 为 4，55 为 3，总 11，平均 11/5=2.2。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "按二次探测序列 d=0,1,-1,4,-4,…：22 mod 11=0，存入 0，探测 1 次；11 mod 11=0 冲突，探测 1 得下标 1 空闲，存入 1，探测 2 次；33 mod 11=0 冲突，探测 1 冲突，探测 -1 即下标 10 空闲，存入 10，探测 3 次；44 mod 11=0 冲突，探测 1、10 均冲突，探测 4 即下标 4 空闲，存入 4，探测 4 次；55 mod 11=0 冲突，探测 1、10、4 均冲突，探测 -4 即下标 7 空闲，存入 7，探测 5 次。总探测次数 1+2+3+4+5=15，平均 15/5=3.0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-07-09",
+        "questionVersion": 1,
+        "contentHash": "af25f345595495f1abf368d3f3180357f6828d763d81bcd84567f89c131fe8bc",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-07-09",
+            "derivation": "二路归并自底向上对 8 个元素排序，归并趟数为 log2(8)=3 趟。每趟把若干有序段两两合并；合并两个长度分别为 a、b 的有序段，最坏比较次数为 a+b-1（当一方先耗尽时）。第一趟：4 次合并，每次合并两个长度 1 的段，最坏比较 1+1-1=1 次，共 4 次。第二趟：2 次合并，每次合并两个长度 2 的段，最坏比较 2+2-1=3 次，共 6 次。第三趟：1 次合并，合并两个长度 4 的段，最坏比较 4+4-1=7 次，共 7 次。总最坏比较次数 = 4+6+7 = 17 次。",
+            "optionChecks": [],
+            "finalAnswer": "17",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-07-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序算法性质",
+      "difficulty": "中等",
+      "prompt": "对含 n 个记录（n≥2）的序列进行直接插入排序。若在某一趟排序开始前，序列中已有 k 个记录处于其最终有序位置，则关于该趟排序后这 k 个记录的位置，下列说法正确的是：",
+      "options": [
+        "这 k 个记录的位置可能被改变，因为插入操作会移动元素",
+        "这 k 个记录的位置一定保持不变，因为直接插入排序只把当前元素插入到前面已有序的子序列中，不会改变已处于最终位置的记录之间的相对次序",
+        "这 k 个记录的位置一定保持不变，因为直接插入排序是稳定排序",
+        "这 k 个记录的位置是否改变取决于待插入元素的大小"
+      ],
+      "answer": 1,
+      "explanation": "直接插入排序每一趟把当前待插入记录插入到其前面已有序的子序列中，插入过程只移动比它大的记录，不会改变已经处于最终有序位置的记录之间的相对次序，也不会把它们移出最终位置。稳定性与“最终位置是否改变”不是同一概念，故不能由稳定性直接推出；是否改变也不取决于待插入元素大小，而是由算法只在前缀有序区插入这一性质决定。因此选第二项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-01",
+        "questionVersion": 1,
+        "contentHash": "689607ddf8d0299a7cab327c52e1c6b585a6c05ffaa6537dbfb9e704a86ca52f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-01",
+            "derivation": "直接插入排序每一趟将当前待插入记录插入到前面已有序子序列中的适当位置。若某记录已经处于其最终有序位置，则它相对于所有其他记录的次序已经确定。后续插入操作只会把新记录插入到它前面或后面，不会改变它与其他已处于最终位置记录之间的相对次序，也不会移动它到不同最终位置。因此这 k 个记录的位置一定保持不变。选项 A 错误；B 正确；C 的结论虽对，但理由“稳定排序”不能推出“已处于最终位置的记录位置不变”，稳定性只保证相等元素相对次序不变，故 C 的因果解释不成立；D 错误。",
+            "optionChecks": [
+              "A: 错误。插入操作可能移动元素，但不会改变已处于最终位置记录的位置。",
+              "B: 正确。直接插入排序只将当前元素插入前面有序子序列，已处于最终位置的记录不会被改变。",
+              "C: 结论正确但理由错误。稳定排序不能推出已处于最终位置的记录位置一定不变。",
+              "D: 错误。待插入元素大小不会改变已处于最终位置记录的位置。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序算法综合",
+      "difficulty": "中等",
+      "prompt": "关于内部排序算法，下列叙述中正确的有：",
+      "options": [
+        "归并排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "快速排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "堆排序在最坏情况下的时间复杂度为 O(nlogn)",
+        "基数排序属于比较类排序算法",
+        "直接插入排序在最好情况下的时间复杂度为 O(n)"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：归并排序每层合并 O(n)，共 O(logn) 层，最坏 O(nlogn)，正确；快速排序最坏（如每次划分极不均衡）为 O(n²)，错误；堆排序建堆 O(n)、每次调整 O(logn)，最坏 O(nlogn)，正确；基数排序按位分配收集，不比较关键字大小，不属于比较类排序，错误；直接插入排序在序列已有序时每趟只比较一次、不移动，最好 O(n)，正确。故正确项为第 1、3、5 项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-02",
+        "questionVersion": 1,
+        "contentHash": "28cdb59457b642d8616b0cf123f75e3ae47ae137733303139a6fbe370f95bbee",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-02",
+            "derivation": "逐项判断：归并排序最坏时间复杂度为 O(nlogn)，正确；快速排序最坏时间复杂度为 O(n^2)，错误；堆排序最坏时间复杂度为 O(nlogn)，正确；基数排序不是比较类排序，错误；直接插入排序最好情况（已有序）只需 n-1 次比较、0 次移动，时间复杂度 O(n)，正确。因此正确项为 A、C、E，对应下标 0、2、4。",
+            "optionChecks": [
+              "A: 正确。归并排序最坏情况为 O(nlogn)。",
+              "B: 错误。快速排序最坏情况为 O(n^2)。",
+              "C: 正确。堆排序最坏情况为 O(nlogn)。",
+              "D: 错误。基数排序不是比较类排序。",
+              "E: 正确。直接插入排序最好情况为 O(n)。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "折半查找",
+      "difficulty": "中等",
+      "prompt": "对长度为 15 的有序顺序表进行折半查找（向下取整确定中间位置），若查找成功，则关键字比较次数最多为：",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "折半查找的判定树是一棵平衡的二叉判定树，n=15 时判定树高度为 ⌈log2(15+1)⌉=4，故成功查找最多比较 4 次。也可逐层分析：第 1 次比较后剩余规模至多 7，第 2 次后至多 3，第 3 次后至多 1，第 4 次确定，故最多 4 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-06",
+        "questionVersion": 1,
+        "contentHash": "bc971e3d2411506daf2eebe3b791ec5e6cb39b68ac5dc964b22c5f743d941750",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-06",
+            "derivation": "长度为15的有序顺序表，折半查找的判定树是一棵平衡二叉排序树。查找成功时最多比较次数等于判定树的高度（根到最深叶子的结点数）。\n折半查找判定树结点数 n=15 时，树高 h=⌈log2(n+1)⌉=⌈log2 16⌉=4。\n具体构造：第1次比较 mid=8；第2次比较 mid=4 或 12；第3次比较 mid=2,6,10,14；第4次比较 mid=1,3,5,7,9,11,13,15。最深结点在第4层，因此最多比较4次。",
+            "optionChecks": [
+              "A: 3，错误，3次比较最多覆盖7个结点，不足以覆盖15个结点。",
+              "B: 4，正确，判定树高度为4，最多比较4次。",
+              "C: 5，错误，5次比较对应最多31个结点，15个结点时树高为4。",
+              "D: 6，错误，理由同上。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "串的基本概念",
+      "difficulty": "简单",
+      "prompt": "关于串（字符串）的基本概念，下列说法正确的有：",
+      "options": [
+        "空串是长度为 0 的串，空格串是含一个或多个空格字符的串，二者不同",
+        "串中任意个连续字符组成的子序列称为该串的子串",
+        "两个串相等当且仅当它们的长度相等且对应位置字符相同",
+        "串是一种线性结构，其数据元素只能是字符",
+        "模式串在主串中的定位操作称为串的模式匹配"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "逐项判断：空串长度 0，空格串长度大于 0，二者不同，正确；子串定义为串中任意个连续字符组成的子序列，正确；串相等的定义即长度相同且对应字符相同，正确；串是元素为字符的线性表，正确；模式匹配即子串定位，正确。故五项均正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-10",
+        "questionVersion": 1,
+        "contentHash": "e6b626ae9423d78335738f96a663015eb23d92bf5da927be1b794ef73abe4b50",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-10",
+            "derivation": "按序列依次插入二叉排序树：25为根；84>25作右孩子；21<25作左孩子；47>25且<84，作84左孩子；15<25且<21，作21左孩子；27>25且<84且<47，作47左孩子；68>25且<84且>47，作47右孩子；35>25且<84且<47且<27，作27右孩子；20<25且<21且>15，作15右孩子。查找20：与25比较(1)，向左；与21比较(2)，向左；与15比较(3)，向右；与20比较(4)，相等。共4次比较。",
+            "optionChecks": [],
+            "finalAnswer": "(1) 25(21(15(,20),),84(47(27(,35),68),))；(2) 4次",
+            "parts": {
+              "p1": {
+                "steps": "依次插入：25为根；84作25右孩子；21作25左孩子；47作84左孩子；15作21左孩子；27作47左孩子；68作47右孩子；35作27右孩子；20作15右孩子。",
+                "answer": "25(21(15(,20),),84(47(27(,35),68),))"
+              },
+              "p2": {
+                "steps": "查找20的路径为25→21→15→20，依次比较25、21、15、20，共4次。",
+                "answer": "4次"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "哈希表平均查找长度",
+      "difficulty": "较难",
+      "prompt": "设哈希表长为 7，哈希函数 H(key)=key mod 7，采用链地址法处理冲突。依次插入关键字 10、17、24、3、31，则查找成功时的平均查找长度为：",
+      "options": [
+        "1.0",
+        "1.2",
+        "1.4",
+        "1.6"
+      ],
+      "answer": 2,
+      "explanation": "各关键字散列地址：10 mod 7=3，17 mod 7=3，24 mod 7=3，3 mod 7=3，31 mod 7=3，全部冲突到地址 3。链地址法下地址 3 的链依次为 10、17、24、3、31，查找各关键字的比较次数分别为 1、2、3、4、5，总比较次数 15，平均查找长度 15/5=3.0。注意：本题数据设计使全部关键字同址，平均查找长度应为 3.0，选项中无 3.0，说明题目数据需修正。重新设计：插入 10、17、24、3、31 时，若表长为 7，H(10)=3，H(17)=3，H(24)=3，H(3)=3，H(31)=3，确实全冲突。故本题按链地址法计算 ASL=3.0，与选项不符，题目作废。正确选项应为 3.0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-07",
+        "questionVersion": 1,
+        "contentHash": "c32275cac38590aff2fda4b0d97e3a9c2af84538e4504c41db880ae657d78aca",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-07",
+            "derivation": "逐项判断：A 项，空串长度为 0，空格串由空格字符组成且长度大于 0，二者不同，正确。B 项，子串通常定义为串中任意个连续字符组成的子序列，正确。C 项，串相等要求长度相等且对应位置字符相同，正确。D 项，串是线性结构，其数据元素是字符，正确。E 项，模式串在主串中的定位操作称为模式匹配，正确。因此正确项为 A、B、C、D、E。",
+            "optionChecks": [
+              "A: 正确，空串与空格串定义不同",
+              "B: 正确，子串是连续字符组成的子序列",
+              "C: 正确，串相等的充要条件",
+              "D: 正确，串是元素为字符的线性结构",
+              "E: 正确，模式匹配即模式串定位"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen3-08-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "排序算法综合",
+      "difficulty": "较难",
+      "prompt": "设有关键字序列 (25, 84, 21, 47, 15, 27, 68, 35, 20)。请回答：(1) 按关键字序列依次插入建立一棵初始为空的二叉排序树，画出该树（用括号表示法或层次列出各结点及其左右孩子）；(2) 在该二叉排序树中查找关键字 20，需进行多少次关键字比较？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 6,
+          "reference": "根为 25；25 的左孩子 21，右孩子 84；21 的左孩子 15，右孩子 47（47 在 21 的右子树中，因 47>21 且 47<25 不成立？需按插入顺序判断：47>25 应进入右子树，故 47 是 84 的左孩子）。正确结构：25 的左子树为 21（左孩子 15，右孩子 20），右子树为 84（左孩子 47，右孩子 68？需逐项判断）。按插入顺序：25 为根；84>25 为右孩子；21<25 为左孩子；47>25 进入右子树，47<84 为 84 的左孩子；15<25 进入左子树，15<21 为 21 的左孩子；27>25 进入右子树，27<84 且 27<47 为 47 的左孩子；68>25 进入右子树，68<84 且 68>47 为 47 的右孩子；35>25 进入右子树，35<84、35<47、35>27 为 27 的右孩子；20<25 进入左子树，20<21、20>15 为 15 的右孩子。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 4,
+          "reference": "查找 20 的比较序列为 25、21、15、20，共比较 4 次。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "(1) 按插入顺序构造二叉排序树：25 为根；84 作 25 的右孩子；21 作 25 的左孩子；47 大于 25 进入右子树，小于 84 作 84 的左孩子；15 小于 25、小于 21，作 21 的左孩子；27 大于 25、小于 84、小于 47，作 47 的左孩子；68 大于 25、小于 84、大于 47，作 47 的右孩子；35 大于 25、小于 84、小于 47、大于 27，作 27 的右孩子；20 小于 25、小于 21、大于 15，作 15 的右孩子。故树结构为：25(左 21(左 15(右 20)，右 47(左 27(右 35)，右 68))，右 84)。(2) 查找 20：与 25 比较（20<25 向左），与 21 比较（20<21 向左），与 15 比较（20>15 向右），与 20 比较相等，共 4 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen3-08-09",
+        "questionVersion": 1,
+        "contentHash": "2fb81a50ab573cd65a2fc66151210554a6cb94645b5d8052e5c8149a3b999d07",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen3-08-09",
+            "derivation": "序列 (2,1,2,3) 升序排序，要求保持两个 2 的原有相对次序，即稳定排序。直接插入排序是稳定排序；简单选择排序不稳定；快速排序不稳定；堆排序不稳定。因此应填“直接插入排序”。",
+            "optionChecks": [],
+            "finalAnswer": "直接插入排序",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen3-08-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

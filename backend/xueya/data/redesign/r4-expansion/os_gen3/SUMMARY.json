@@ -1,0 +1,9 @@
+{
+  "subject": "操作系统",
+  "domain": "文件系统IO与调度综合",
+  "prefix": "os_gen3",
+  "targetApproved": 20,
+  "approved": 24,
+  "rejected": 6,
+  "generatedAt": "2026-12-14T10:12:15+0800"
+}

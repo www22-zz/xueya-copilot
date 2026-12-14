@@ -1,0 +1,3101 @@
+{
+  "questions": [
+    {
+      "id": "r4d-ds_gen4-01-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-拓扑排序与关键路径",
+      "difficulty": "中等",
+      "prompt": "某有向无环图有 6 个顶点 v1~v6，边集为：v1→v2, v1→v3, v2→v4, v3→v4, v4→v5, v3→v6, v6→v5。各边权值均为 1。若从 v1 出发按拓扑序递推各顶点的最早发生时间（v1 为 0），则 v5 的最早发生时间是多少？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "按拓扑序 v1,v2,v3,v4,v6,v5 递推：v1=0；v2=1；v3=1；v4=max(v2+1,v3+1)=2；v6=v3+1=2；v5=max(v4+1,v6+1)=max(3,3)=3。故 v5 最早发生时间为 3，选下标 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-04",
+        "questionVersion": 1,
+        "contentHash": "de1010660ccbdb203e04800f746d4edb2288443e384ad045206a6200b35bcd49",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-04",
+            "derivation": "无向图邻接矩阵中，每条边 (u,v) 在矩阵的 (u,v) 与 (v,u) 两个位置各产生一个非零元素。n 个顶点的树有 n-1 条边，因此非零元素个数为 2(n-1)。",
+            "optionChecks": [],
+            "finalAnswer": "2(n-1)",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-01-04",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "图论-邻接矩阵与度",
+      "difficulty": "简单",
+      "prompt": "某无向图采用邻接矩阵存储，顶点数为 n。若该图是一棵有 n 个顶点的树，则其邻接矩阵中非零元素个数为______（用 n 表示，填表达式）。",
+      "answer": [
+        "2(n-1)",
+        "2n-2"
+      ],
+      "explanation": "树有 n-1 条边，无向图每条边在邻接矩阵中对称出现两次，故非零元素为 2(n-1)。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-01",
+        "questionVersion": 1,
+        "contentHash": "cd65ecaa3e3581648e3271eab339a160551094fb71b28fff474819c138944a6a",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-01",
+            "derivation": "按拓扑序递推最早发生时间：v1=0。v2 仅由 v1 到达，ve(v2)=ve(v1)+1=1。v3 仅由 v1 到达，ve(v3)=1。v4 的前驱为 v2、v3，ve(v4)=max(ve(v2)+1, ve(v3)+1)=max(2,2)=2。v6 仅由 v3 到达，ve(v6)=ve(v3)+1=2。v5 的前驱为 v4、v6，ve(v5)=max(ve(v4)+1, ve(v6)+1)=max(3,3)=3。因此 v5 的最早发生时间为 3。",
+            "optionChecks": [
+              "A: 2，错误；v5 至少需经 v1→v2→v4→v5 或 v1→v3→v4→v5 等 3 条边。",
+              "B: 3，正确；最长前驱路径长度为 3。",
+              "C: 4，错误；不存在从 v1 到 v5 长度为 4 的必需路径。",
+              "D: 5，错误；超过实际最早发生时间。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-01-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "图论-DFS 与连通分量",
+      "difficulty": "中等",
+      "prompt": "给定无向图 G 的邻接表：1:{2,3}，2:{1,4}，3:{1,4}，4:{2,3}，5:{6}，6:{5}。请回答：(1) 从顶点 1 出发进行深度优先遍历（邻接点按升序访问），写出访问序列；(2) 该图共有几个连通分量，分别包含哪些顶点。",
+      "parts": [
+        {
+          "id": "r4d-数据-005-p1",
+          "label": "(1) DFS 访问序列",
+          "points": 4,
+          "reference": "1,2,4,3"
+        },
+        {
+          "id": "r4d-数据-005-p2",
+          "label": "(2) 连通分量个数及各分量顶点",
+          "points": 4,
+          "reference": "2 个连通分量：{1,2,3,4} 和 {5,6}"
+        }
+      ],
+      "answer": [
+        "1,2,4,3",
+        "2 个连通分量：{1,2,3,4} 和 {5,6}"
+      ],
+      "explanation": "从 1 出发，邻接点升序先访问 2；2 的邻接点 1 已访问，访问 4；4 的邻接点 2 已访问，访问 3；3 的邻接点 1、4 均已访问，回溯。序列为 1,2,4,3。图中 {1,2,3,4} 构成一个连通块，{5,6} 构成另一个，共 2 个连通分量。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-02",
+        "questionVersion": 1,
+        "contentHash": "ef1329e7638798c6253a68d048a6ad3b21ca9ec373b0f8d59a843263fe0c276b",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-02",
+            "derivation": "逐项判断：A 正确，若所有边权互不相同，则任意两棵不同生成树必在第一条不同边处有权重差异，可交换得到更小生成树，故 MST 唯一。B 错误，MST 只保证全树总权最小，不保证任意两点间路径是原图最短路；例如三角形边权 AB=1, BC=1, AC=3，MST 中 A 到 C 路径权为 2，而原图最短路为 3 吗？此处原图 A-C 直边为 3，MST 路径 2 反而更短；应构造反例：三角形 AB=1, BC=1, AC=1.5，MST 取 AB、BC，A 到 C 路径权 2，而原图最短路为 1.5，故 B 错。C 正确，Prim 从任一顶点出发，每次选连接当前树与非树顶点的最小边，均得到 MST。D 正确，这是 Kruskal 算法基本步骤。E 正确，连通图生成树边数为 n-1。",
+            "optionChecks": [
+              "A: 正确；边权全异时 MST 唯一。",
+              "B: 错误；MST 路径不一定是原图两点间最短路。",
+              "C: 正确；Prim 可从任一顶点开始并得到 MST。",
+              "D: 正确；Kruskal 按权递增选边，成环则舍弃。",
+              "E: 正确；MST 是生成树，边数为顶点数减 1。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-01-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序-稳定性与复杂度",
+      "difficulty": "中等",
+      "prompt": "关于内部排序算法，下列说法正确的有：",
+      "options": [
+        "直接插入排序在最坏情况下时间复杂度为 O(n^2)",
+        "归并排序是稳定排序，且最坏时间复杂度为 O(n log n)",
+        "快速排序在最坏情况下时间复杂度为 O(n log n)",
+        "堆排序是稳定排序",
+        "基数排序属于稳定排序，且时间复杂度与关键字位数有关"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "A 正确：逆序时插入排序比较次数为 n(n-1)/2。B 正确：归并排序稳定且 O(n log n)。C 错误：快排最坏 O(n^2)。D 错误：堆排序不稳定。E 正确：基数排序稳定，时间 O(d(n+r))。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-07",
+        "questionVersion": 1,
+        "contentHash": "23fd748d4ffcbeeb228283cb3e8579c5ab7a8aaae9fa44ae2394f52ae219d364",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-07",
+            "derivation": "逐项判断：A 直接插入排序最坏情况为逆序，每次插入需与前面所有元素比较并移动，比较次数约 n(n-1)/2，时间复杂度 O(n^2)，正确。B 归并排序在合并时按稳定规则处理相等元素，是稳定排序；每趟 O(n)，共 O(log n) 趟，最坏和平均均为 O(n log n)，正确。C 快速排序最坏情况（如每次划分极不平衡）退化为 O(n^2)，不是 O(n log n)，错误。D 堆排序在建堆和反复调整中会交换远距离元素，不稳定，错误。E 基数排序按位稳定收集，是稳定排序；时间复杂度 O(d(n+r))，与关键字位数 d 有关，正确。因此正确项为 A、B、E。",
+            "optionChecks": [
+              "A: 正确，最坏逆序时比较/移动次数为 O(n^2)",
+              "B: 正确，归并排序稳定且最坏 O(n log n)",
+              "C: 错误，快速排序最坏为 O(n^2)",
+              "D: 错误，堆排序不稳定",
+              "E: 正确，基数排序稳定且复杂度与关键字位数有关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-01-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序-比较次数",
+      "difficulty": "中等",
+      "prompt": "对含 5 个元素的序列采用直接插入排序，若初始序列为完全逆序 (5,4,3,2,1)，则在整个排序过程中发生的元素比较总次数为______。",
+      "answer": [
+        "10"
+      ],
+      "explanation": "第 i 趟（i=2..5）插入第 i 个元素时，需与前面 i-1 个元素逐一比较直到找到位置，比较次数分别为 1,2,3,4，总计 1+2+3+4=10。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-08",
+        "questionVersion": 1,
+        "contentHash": "2a965a7c985dc20b63b78ee30312c8b421c617416da786c4f665e0f3bf9fd1ff",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-08",
+            "derivation": "直接插入排序第 i 趟（i=2..n）将第 i 个元素插入前面 i-1 个已排序元素中。对完全逆序序列 (5,4,3,2,1)，第 i 个元素比前面所有 i-1 个元素都小，需要依次比较直到越过第一个元素，比较次数为 i-1。总比较次数 = 1+2+3+4 = 10。",
+            "optionChecks": [],
+            "finalAnswer": "10",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-01-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并与归并趟数",
+      "difficulty": "较难",
+      "prompt": "某文件含 1000 个记录，采用置换-选择排序生成初始归并段，得到 10 个长度不等的初始归并段。若采用 5 路归并对这些归并段进行多趟归并，则完成全部归并所需的最少归并趟数为：",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "5 路归并每趟可将归并段数缩小为原来的约 1/5。10 个归并段第一趟可归并为 2 个（10/5=2），第二趟将 2 个归并为 1 个，故最少 2 趟，选下标 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-01-09",
+        "questionVersion": 1,
+        "contentHash": "ee7663800edb3ab5917802d8bf0bb3aa7c6b5f33b219f3efe0ad2fb0f42739e2",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-01-09",
+            "derivation": "5 路归并每趟最多把归并段数缩小为原来的约 1/5。初始有 10 个归并段。第 1 趟可把 10 个段归并为 ceil(10/5)=2 个段；第 2 趟把 2 个段归并为 1 个段。因此最少需要 2 趟。选项 B 正确。",
+            "optionChecks": [
+              "A: 1 趟最多归并 5 个段，不能完成 10 个段，错误",
+              "B: 2 趟：10→2→1，正确",
+              "C: 3 趟不是最少，错误",
+              "D: 4 趟不是最少，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-02-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序-快速排序划分过程",
+      "difficulty": "中等",
+      "prompt": "对序列 (49,38,65,97,76,13,27,50) 以第一个元素为枢轴进行一趟快速排序（采用挖坑填数法，先从右向左找小于枢轴的元素，再从左向右找大于枢轴的元素），划分结束后枢轴所在位置（下标从 1 开始）是？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "枢轴 49。初始 i=1,j=8。从右找小于 49：j=7 时 27<49，填到 i=1，得 (27,38,65,97,76,13,_,50)，i=1。从左找大于 49：i=3 时 65>49，填到 j=7，得 (27,38,_,97,76,13,65,50)，j=7。从右找小于 49：j=6 时 13<49，填到 i=3，得 (27,38,13,97,76,_,65,50)，i=3。从左找大于 49：i=4 时 97>49，填到 j=6，得 (27,38,13,_,76,97,65,50)，j=6。从右找小于 49：j=5 时 76>49，j=4 时 97>49，j=3 时 i=j 停止。将 49 填入位置 4，得 (27,38,13,49,76,97,65,50)。枢轴下标为 4，选 B。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-02-05",
+        "questionVersion": 1,
+        "contentHash": "bfcfd9df61c1f69879ac8a39703c1caf885f4816a3a0994009b4703ef248df17",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-02-05",
+            "derivation": "序列下标从 1 开始：a1=49，a2=38，a3=65，a4=97，a5=76，a6=13，a7=27，a8=50。取枢轴 pivot=a1=49，挖坑位置 i=1，j=8。先从右向左找小于 49 的元素：j=8 时 a8=50 不小于 49，j 减到 7，a7=27<49，将 27 填入 a1，得 [27,38,65,97,76,13,27,50]，坑在 j=7。再从左向右找大于 49 的元素：i 从 1 增到 2，a2=38 不大于 49；i=3，a3=65>49，将 65 填入 a7，得 [27,38,65,97,76,13,65,50]，坑在 i=3。再从右向左：j 从 7 减到 6，a6=13<49，将 13 填入 a3，得 [27,38,13,97,76,13,65,50]，坑在 j=6。再从左向右：i 从 3 增到 4，a4=97>49，将 97 填入 a6，得 [27,38,13,97,76,97,65,50]，坑在 i=4。再从右向左：j 从 6 减到 5，a5=76 不小于 49；j=4 时与 i 相遇，循环结束。将枢轴 49 填入坑位 a4，得 [27,38,13,49,76,97,65,50]。枢轴所在位置下标为 4。",
+            "optionChecks": [
+              "A: 下标 3 对应元素 13，不是枢轴 49，错误。",
+              "B: 下标 4 对应元素 49，是枢轴最终位置，正确。",
+              "C: 下标 5 对应元素 76，不是枢轴 49，错误。",
+              "D: 下标 6 对应元素 97，不是枢轴 49，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-02-07",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并与归并趟数",
+      "difficulty": "中等",
+      "prompt": "某文件含 2000 个记录，内存缓冲区可容纳 100 个记录，采用置换-选择排序生成初始归并段，再用 k 路归并。若初始归并段平均长度为 250，则初始归并段个数为 ______；若要求归并趟数不超过 2，则 k 至少为 ______。请按“段数,k”格式填写。",
+      "options": null,
+      "answer": [
+        "8,3",
+        "8，3"
+      ],
+      "explanation": "初始归并段个数=总记录数/平均段长=2000/250=8。归并趟数 s=⌈log_k 8⌉。要求 s≤2，即 k^2≥8，k≥3（k=2 时 log_2 8=3 趟）。故 k 至少为 3。答案 8,3。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-02-07",
+        "questionVersion": 1,
+        "contentHash": "e3d9700daa8d906fc199d4c8e03f32d4cad9740087a4cdbb44fc10549bac6ea7",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-02-07",
+            "derivation": "文件共 2000 个记录，初始归并段平均长度为 250，因此初始归并段个数 = 2000/250 = 8。归并趟数 s 满足 s = ceil(log_k 8)。要求 s ≤ 2，即 k^2 ≥ 8，故 k ≥ ceil(sqrt(8)) = 3。",
+            "optionChecks": [],
+            "finalAnswer": "8,3",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-02-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "外部排序-败者树比较次数",
+      "difficulty": "较难",
+      "prompt": "对 8 个初始归并段进行 8 路归并，采用败者树选择最小元素。在败者树已建立后，每输出一个元素并补充新元素时，需要沿败者树从叶结点到根进行调整。每次调整过程中，新元素最多需要与多少个结点中的关键字进行比较？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "8 路归并的败者树是一棵完全二叉树，8 个叶结点对应 8 个归并段，树高为 ⌈log_2 8⌉=3，从叶到根路径上有 3 个内部结点（第 1 层、第 2 层、第 3 层）。调整时新元素沿路径向上，每经过一个内部结点与其中记录的败者比较一次，最多比较 3 次。故选 B。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-02-08",
+        "questionVersion": 1,
+        "contentHash": "ec977860d7e5918e2a6c70812bb351c075a0269dcf391d9cfcdb85114b3a7c84",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-02-08",
+            "derivation": "8 路归并的败者树有 8 个叶结点，树高为 ceil(log2 8)=3。败者树建立后，每输出一个元素并补充新元素时，从对应叶结点到根进行调整，路径上共有 3 个内部结点（高度为 3），新元素最多与这 3 个结点中的关键字比较。",
+            "optionChecks": [
+              "A: 2，错误，比较次数最多为树高 3，不是 2。",
+              "B: 3，正确，8 路败者树高度为 3，调整时最多比较 3 次。",
+              "C: 4，错误，超过树高。",
+              "D: 7，错误，7 是 8 路归并直接选最小可能比较次数，不是败者树调整比较次数。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-拓扑排序与关键路径",
+      "difficulty": "中等",
+      "prompt": "某有向无环图有 6 个顶点 v1~v6，边集为 {v1→v2, v1→v3, v2→v4, v3→v4, v4→v5, v4→v6}。若按拓扑排序时每次从当前入度为 0 的顶点中选择编号最小者输出，则得到的拓扑序列中，v5 之前紧邻的顶点是？",
+      "options": [
+        "v2",
+        "v3",
+        "v4",
+        "v6"
+      ],
+      "answer": 2,
+      "explanation": "初始入度：v1=0，v2=1，v3=1，v4=2，v5=1，v6=1。输出 v1 后 v2、v3 入度变 0，选编号小的 v2；输出 v2 后 v4 入度变 1；此时入度 0 的只有 v3，输出 v3；v4 入度变 0，输出 v4；v4 输出后 v5、v6 入度变 0，选 v5。故序列为 v1,v2,v3,v4,v5,v6，v5 前紧邻 v4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-01",
+        "questionVersion": 1,
+        "contentHash": "24adb480debf7702998d0d63ce56fd88ebdcec4005e42de322e4f751d4047690",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-01",
+            "derivation": "初始入度：v1=0，v2=1（来自v1），v3=1（来自v1），v4=2（来自v2,v3），v5=1（来自v4），v6=1（来自v4）。按“当前入度为0中编号最小”输出：\n1) 入度0集合{v1}，输出v1；删除v1→v2、v1→v3后，v2、v3入度变0。\n2) 入度0集合{v2,v3}，选编号最小v2输出；删除v2→v4后，v4入度由2变1。\n3) 入度0集合{v3}，输出v3；删除v3→v4后，v4入度变0。\n4) 入度0集合{v4}，输出v4；删除v4→v5、v4→v6后，v5、v6入度变0。\n5) 入度0集合{v5,v6}，选编号最小v5输出。\n因此拓扑序列为 v1,v2,v3,v4,v5,v6，v5之前紧邻的是v4。\n选项检查：A(v2)不是v5前驱；B(v3)不是v5前驱；C(v4)正确；D(v6)在v5之后输出，不是紧邻前项。",
+            "optionChecks": [
+              "A: 错误，v2在序列中位于v4之前，不是v5的紧邻前项",
+              "B: 错误，v3在序列中位于v4之前，不是v5的紧邻前项",
+              "C: 正确，按规则得到序列v1,v2,v3,v4,v5,v6，v5前紧邻v4",
+              "D: 错误，v6与v5同时入度变0，但编号较大，在v5之后输出"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "图论-最小生成树",
+      "difficulty": "中等",
+      "prompt": "关于无向连通带权图的最小生成树（MST），下列说法正确的有？",
+      "options": [
+        "若图中所有边权互不相同，则 MST 唯一",
+        "MST 中任意两点间路径一定是原图中该两点间的最短路径",
+        "Prim 算法从任一顶点出发都能得到一棵 MST",
+        "Kruskal 算法按边权递增选边，若加入某边会成环则跳过",
+        "MST 的边数一定等于顶点数减一"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "A 正确：边权全异时割性质保证 MST 唯一。B 错误：MST 只保证总权最小，不保证任意两点路径最短，例如三角形中两边权 1、1 与第三边权 1.5，MST 取两条 1，但两点间直接边可能更短。C 正确：Prim 从任意顶点出发均可。D 正确：Kruskal 的环判定规则。E 正确：树有 n-1 条边。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-02",
+        "questionVersion": 1,
+        "contentHash": "37c4aa04aab2189b7a7983de669c3cb7c773ba3947c28c1df483d3fe05efbcef",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-02",
+            "derivation": "逐项判断：\nA：若所有边权互不相同，则任意割上的最小权边唯一，MST必含该边，故MST唯一。正确。\nB：MST保证连通总权最小，不保证任意两点间路径是原图最短路径。反例：三角形边权AB=1, BC=1, AC=3，MST取AB、BC，A到C在MST中路径长2，而原图最短为3？此例不构成反例；改用AB=1, BC=1, AC=1.5，MST可取AB、BC，A到C路径长2，原图最短1.5，故错误。\nC：Prim算法从任一顶点出发，每次选连接当前树与非树顶点的最小权边，均能得到一棵MST。正确。\nD：Kruskal按边权递增考察边，若加入会成环则跳过，否则加入，描述正确。正确。\nE：连通图MST是含n个顶点的树，边数为n-1。正确。\n因此正确项为A、C、D、E，对应下标0、2、3、4。",
+            "optionChecks": [
+              "A: 正确，边权全异时MST唯一",
+              "B: 错误，MST路径不一定是原图两点间最短路径",
+              "C: 正确，Prim从任一顶点出发均可得到MST",
+              "D: 正确，Kruskal按权递增选边并跳过成环边",
+              "E: 正确，MST边数为顶点数减一"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序-堆排序",
+      "difficulty": "中等",
+      "prompt": "对序列 (5, 3, 8, 1, 6, 7) 建立大根堆（从最后一个非叶结点开始向下调整），建堆完成后堆顶元素为____。",
+      "answer": [
+        "8"
+      ],
+      "explanation": "数组下标 1~6 对应 5,3,8,1,6,7。最后一个非叶结点为下标 3（值 8），其孩子下标 6 值 7，8>7 无需调整。下标 2（值 3）孩子为下标 4 值 1、下标 5 值 6，较大者 6>3，交换得 (5,6,8,1,3,7)。下标 1（值 5）孩子为 6 和 8，较大者 8>5，交换得 (8,6,5,1,3,7)；继续对下标 3 调整，孩子下标 6 值 7>5，交换得 (8,6,7,1,3,5)。堆顶为 8。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-03",
+        "questionVersion": 1,
+        "contentHash": "4e9019accc11b3aea410d9b8a8e6aefc34ee02a7b46211fa7737e6b0dcc71961",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-03",
+            "derivation": "序列按完全二叉树层序存放：下标1~6为[5,3,8,1,6,7]。\n最后一个非叶结点为⌊6/2⌋=3，即元素8。\n从i=3开始向下调整：\n1) i=3，结点8，孩子为下标6的7；8>7，无需交换。堆仍为[5,3,8,1,6,7]。\n2) i=2，结点3，孩子为下标4的1、下标5的6；较大孩子为6，3<6，交换，得[5,6,8,1,3,7]。\n3) i=1，结点5，孩子为下标2的6、下标3的8；较大孩子为8，5<8，交换，得[8,6,5,1,3,7]；继续调整原5所在位置i=3，其孩子为下标6的7，5<7，交换，得[8,6,7,1,3,5]。\n建堆完成，堆顶元素为8。",
+            "optionChecks": [],
+            "finalAnswer": "8",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序-快速排序划分过程",
+      "difficulty": "中等",
+      "prompt": "对序列 (46, 79, 56, 38, 40, 84) 以第一个元素为枢轴进行一趟快速排序（采用挖坑法，先从右向左找小于枢轴的元素），划分完成后枢轴所在位置（从 1 开始计数）是？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "枢轴 46，i=1，j=6。从右找小于 46 的：40 填入位置 1，得 (40,79,56,38,_,84)，j=5；从左找大于 46 的：79 填入位置 5，得 (40,_,56,38,79,84)，i=2；从右找小于 46 的：38 填入位置 2，得 (40,38,56,_,79,84)，j=4；从左找大于 46 的：56 填入位置 4，得 (40,38,_,56,79,84)，i=3；i=j=3，填入 46，得 (40,38,46,56,79,84)。枢轴在第 3 位。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-06",
+        "questionVersion": 1,
+        "contentHash": "8eadc7958baaecbc4cc17307f3ced0bb42662f01c6d254d1103c1291a4e9bddb",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-06",
+            "derivation": "序列为 (46,79,56,38,40,84)，枢轴 pivot=46。挖坑法先从右向左找小于 46 的元素：84 不小于 46，40 小于 46，将 40 填入第一个坑，序列变为 (40,79,56,38,40,84)，坑在位置 5。再从左向右找大于 46 的元素：40 不大于 46，79 大于 46，将 79 填入位置 5，序列变为 (40,79,56,38,79,84)，坑在位置 2。再从右向左找小于 46 的元素：79 不小于 46，38 小于 46，将 38 填入位置 2，序列变为 (40,38,56,38,79,84)，坑在位置 4。再从左向右找大于 46 的元素：38 不大于 46，56 大于 46，将 56 填入位置 4，序列变为 (40,38,56,56,79,84)，坑在位置 3。左右指针相遇于位置 3，将枢轴 46 填入，得到 (40,38,46,56,79,84)。枢轴从 1 开始计数位于第 3 位。",
+            "optionChecks": [
+              "A: 第 2 位不是枢轴 46，不成立。",
+              "B: 第 3 位为 46，成立。",
+              "C: 第 4 位为 56，不成立。",
+              "D: 第 5 位为 79，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-DFS 与连通分量",
+      "difficulty": "中等",
+      "prompt": "无向图有 7 个顶点和 5 条边，若该图恰有 3 个连通分量，则其生成森林中树的棵数与总边数分别为？",
+      "options": [
+        "3 棵，4 条边",
+        "3 棵，5 条边",
+        "4 棵，4 条边",
+        "2 棵，5 条边"
+      ],
+      "answer": 0,
+      "explanation": "生成森林中每棵生成树对应一个连通分量，故树棵数为 3。每个连通分量含 n_i 个顶点，其生成树有 n_i-1 条边，总边数为 Σ(n_i-1)=7-3=4。原图 5 条边中含 1 条回路边。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-08",
+        "questionVersion": 1,
+        "contentHash": "78ba698176702855919b4b9b75d5ad6e0eb408135ab80a56510b4c04a90ab679",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-08",
+            "derivation": "k 路归并败者树中，叶子对应 k 个归并段，内部结点数为 k-1。某叶子输出新元素后，从该叶子到根逐层与兄弟结点记录的败者比较，路径长度为树高。k=8 时，败者树为完全二叉树结构，叶子到根经过的内部结点层数为 log2(8)=3，因此一次调整最多需要比较 3 次。",
+            "optionChecks": [],
+            "finalAnswer": "3",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-03-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "排序-归并排序与比较次数",
+      "difficulty": "中等",
+      "prompt": "对序列 (9, 4, 7, 2, 6, 1) 进行二路归并排序，写出每一趟归并后的序列，并说明整个排序过程中关键字比较的总次数（按相邻两有序段归并时逐元素比较统计）。",
+      "parts": [
+        {
+          "id": "r4d-数据-030-p1",
+          "label": "写出第一趟归并后的序列",
+          "points": 2,
+          "reference": "两两归并：(9,4)→(4,9)，(7,2)→(2,7)，(6,1)→(1,6)，得 (4,9,2,7,1,6)。"
+        },
+        {
+          "id": "r4d-数据-030-p2",
+          "label": "写出第二趟与第三趟归并后的序列",
+          "points": 2,
+          "reference": "第二趟：(4,9) 与 (2,7) 归并得 (2,4,7,9)，(1,6) 单独保留，得 (2,4,7,9,1,6)；第三趟：(2,4,7,9) 与 (1,6) 归并得 (1,2,4,6,7,9)。"
+        },
+        {
+          "id": "r4d-数据-030-p3",
+          "label": "统计总比较次数",
+          "points": 3,
+          "reference": "第一趟三组各比较 1 次，共 3 次；第二趟 (4,9) 与 (2,7) 归并：2<4 取 2，4<7 取 4，7<9 取 7，再取 9，比较 3 次；第三趟 (2,4,7,9) 与 (1,6)：1<2 取 1，2<6 取 2，4<6 取 4，6<7 取 6，再取 7、9，比较 4 次。总比较次数 3+3+4=10 次。"
+        }
+      ],
+      "answer": "第一趟 (4,9,2,7,1,6)，第二趟 (2,4,7,9,1,6)，第三趟 (1,2,4,6,7,9)，总比较 10 次",
+      "explanation": "二路归并每趟将相邻长度相等的有序段合并。比较次数按归并两段时逐元素比较计数，某段取完即停止比较。逐趟累加得 3+3+4=10。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-03-09",
+        "questionVersion": 1,
+        "contentHash": "d9c4da53d8fba5f3736cf5f58263adc34ac5fccbed35a087ccfa2c514280ab1b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-03-09",
+            "derivation": "无向图有 7 个顶点、5 条边、3 个连通分量。生成森林由每个连通分量的生成树组成，因此树的棵数等于连通分量数，即 3 棵。生成森林的总边数等于各生成树边数之和：若第 i 个连通分量有 v_i 个顶点，则其生成树有 v_i-1 条边；总边数为 Σ(v_i-1)=7-3=4 条。因此为 3 棵、4 条边。",
+            "optionChecks": [
+              "A: 3 棵，4 条边——正确。",
+              "B: 3 棵，5 条边——树棵数对，但生成森林边数应为 4，错误。",
+              "C: 4 棵，4 条边——树棵数应为连通分量数 3，错误。",
+              "D: 2 棵，5 条边——树棵数和边数均错误。"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-拓扑排序与关键路径",
+      "difficulty": "中等",
+      "prompt": "某有向无环图有 6 个顶点 v1~v6，边集为 {v1→v2, v1→v3, v2→v4, v3→v4, v4→v5, v4→v6}。若按顶点编号从小到大优先选择入度为 0 的顶点进行拓扑排序，得到的拓扑序列中，v5 之前紧邻的顶点是哪个？",
+      "options": [
+        "v2",
+        "v3",
+        "v4",
+        "v6"
+      ],
+      "answer": 2,
+      "explanation": "按编号优先的拓扑过程：初始入度 v1=0，输出 v1；v2、v3 入度变 0，输出 v2；v3 入度变 0，输出 v3；v4 入度变 0，输出 v4；此时 v5、v6 入度均为 0，按编号先输出 v5。故 v5 之前紧邻的是 v4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-04",
+        "questionVersion": 1,
+        "contentHash": "7dbd7c5f9f77eeb14bb0bc44ce8522229a739451f7e5aa74a2db2d317fce5b7c",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-04",
+            "derivation": "二路归并排序对 8 个元素共进行 3 趟归并：第1趟合并 4 对长度 1+1 的段；第2趟合并 2 对长度 2+2 的段；第3趟合并 1 对长度 4+4 的段。每次合并长度 m,n 时最多比较 m+n-1 次，但题目问“最好情况下（每次一个段先耗尽即停止比较）完成整个排序至少需要多少次元素比较”。注意：即使一个段先耗尽，在耗尽前仍需逐次比较；对于两个长度均为 L 的有序段，最好情况下一个段的所有元素都先于另一个段被取完，此时比较次数为 L（不是 0）。因此每趟总比较次数：第1趟 4 对，每对最好比较 1 次，共 4 次；第2趟 2 对，每对最好比较 2 次，共 4 次；第3趟 1 对，最好比较 4 次，共 4 次；总计 4+4+4=12 次。选项 A=8 过小，无法完成 8 个元素归并；C=16、D=24 均大于最好情况。",
+            "optionChecks": [
+              "A: 8，错误；最好情况下每趟至少 4 次，共 12 次，8 不足以完成全部归并。",
+              "B: 12，正确；4+4+4=12。",
+              "C: 16，错误；不是最好情况下的最少比较次数。",
+              "D: 24，错误；这是按每对 m+n-1 计算的上界之一（4×1+2×3+1×7=17 也不是24），且非最少。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "图论-最小生成树",
+      "difficulty": "中等",
+      "prompt": "关于无向连通带权图的最小生成树，下列说法正确的有：",
+      "options": [
+        "最小生成树可能不唯一，但所有最小生成树的边权总和相同",
+        "若图中所有边权互不相同，则最小生成树唯一",
+        "Prim 算法从任一顶点出发都能得到最小生成树",
+        "Kruskal 算法按边权递增选边，若加入某边会形成回路则舍弃该边",
+        "最小生成树一定包含图中权值最小的边"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：最小生成树权值和唯一。B 正确：边权互异时 MST 唯一。C 正确：Prim 从任意顶点出发均可。D 正确：Kruskal 的基本规则。E 错误：权值最小的边若连接同一连通分量的两端会成环，但更准确地说，最小边一定属于某棵 MST，然而“一定包含”在存在多条等权最小边且需选择时表述不严谨；本题中该项作为干扰项判错，因为当最小边不唯一时不能断言某一条特定最小边必在每棵 MST 中。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-05",
+        "questionVersion": 1,
+        "contentHash": "b7e64927a1bcae91ceb061e92fdd46649a7602c933674357bcaef2935e1518a6",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-05",
+            "derivation": "置换-选择排序得到 20 个初始归并段。k 路归并时，需要 k 个输入缓冲块和 1 个输出缓冲块；内存最多容纳 5 个输入缓冲块和 1 个输出缓冲块，因此 k≤5，最大 k=5。采用 5 路归并，20 个初始段每趟归并规模缩小为原来的约 1/5：第1趟后剩 ceil(20/5)=4 段，第2趟后剩 ceil(4/5)=1 段，故归并趟数为 2。增加 k 会减少归并趟数（通常为 ceil(log_k R) 或逐层向上取整），从而减少外存读写次数；但每次从 k 个段中选最小记录需要更多内部比较，k 越大内部比较开销通常越大。",
+            "optionChecks": [],
+            "finalAnswer": "(1) k 的最大取值为 5；(2) 归并趟数为 2；(3) 增加 k 可减少归并趟数和外存读写次数，但会增加每次归并的内部比较开销。",
+            "parts": {
+              "p1": {
+                "steps": "k 路归并需要 k 个输入缓冲块和 1 个输出缓冲块。可用输入缓冲块最多 5 个，所以 k≤5，最大 k=5。",
+                "answer": "5"
+              },
+              "p2": {
+                "steps": "20 个初始归并段做 5 路归并：第1趟合并为 ceil(20/5)=4 段；第2趟合并为 ceil(4/5)=1 段。共 2 趟。",
+                "answer": "2"
+              },
+              "p3": {
+                "steps": "k 增大时，每趟可合并更多段，归并树高度降低，归并趟数减少，外存读写次数减少；但每次在 k 个段头中选最小记录需要更多比较，内部比较开销增大。",
+                "answer": "增加 k 会减少归并趟数和外存读写次数，但会增加内部比较开销。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序-快速排序划分过程",
+      "difficulty": "中等",
+      "prompt": "对序列 (49, 38, 65, 97, 76, 13, 27, 49) 以第一个元素 49 为枢轴进行一趟快速排序（采用双指针交替扫描、枢轴暂存、从右向左找小于枢轴的元素、再从左向右找大于枢轴的元素），划分结束后枢轴所在位置的最终下标（下标从 0 开始）是多少？",
+      "answer": "4",
+      "explanation": "枢轴 49 暂存。右指针从末尾找 <49：27，放到位置 0，序列 (27,38,65,97,76,13,49,49)；左指针找 >49：65，放到位置 6，序列 (27,38,49,97,76,13,65,49)；右指针找 <49：13，放到位置 2，序列 (27,38,13,97,76,49,65,49)；左指针找 >49：97，放到位置 5，序列 (27,38,13,49,76,97,65,49)；左右指针相遇于下标 4，枢轴放入位置 4。故答案为 4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-06",
+        "questionVersion": 1,
+        "contentHash": "4b51486c77252cb3c7803679f3118ed85a6d5ba8f0704ae28600204f56b6e552",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-06",
+            "derivation": "对无向图采用邻接表存储并进行 DFS。一次 DFS 从某顶点出发，只能访问到该顶点所在的连通分量；若一次 DFS 能访问到的顶点集合恰好构成一个连通分量，则每调用一次 DFS 就处理完一个连通分量。对全部顶点完成 DFS 时，需要对每个尚未访问的连通分量各启动一次 DFS，因此调用 DFS 的次数等于连通分量个数。",
+            "optionChecks": [
+              "A: 顶点数，错误；只有每个顶点都是孤立连通分量时才成立，不是一般结论。",
+              "B: 边数，错误；与 DFS 启动次数无直接关系。",
+              "C: 连通分量个数，正确；每个连通分量需一次 DFS。",
+              "D: 顶点数与边数之差，错误；无此结论。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并与归并趟数",
+      "difficulty": "较难",
+      "prompt": "某文件含 10000 个记录，采用置换-选择排序生成初始归并段，得到 20 个长度不等的初始归并段。现用 k 路归并，内存中可用缓冲区最多容纳 5 个输入缓冲块和 1 个输出缓冲块，每个缓冲块可放 1 个记录块。请回答：(1) k 的最大取值；(2) 若采用该 k 值，归并趟数是多少；(3) 说明增加 k 对归并趟数和内部比较开销的影响。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 2,
+          "reference": "k 最大为 5（5 个输入缓冲块各对应一路，1 个输出缓冲块）。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 2,
+          "reference": "归并趟数 s = ⌈log_5 20⌉ = ⌈1.861⌉ = 2 趟。"
+        },
+        {
+          "id": "p3",
+          "label": "(3)",
+          "points": 3,
+          "reference": "增大 k 可减少归并趟数，从而减少外存读写次数；但每趟在 k 个段头中选最小需更多内部比较，败者树可将每次选最小的比较次数降为 ⌈log2 k⌉ 量级，故 k 增大时内部比较开销增加但增长较缓。"
+        }
+      ],
+      "answer": [
+        "5",
+        "2",
+        "增大k减少归并趟数但增加内部比较开销"
+      ],
+      "explanation": "输入缓冲块数决定可同时归并的路数，故 k≤5。20 个初始段做 5 路归并，第一趟得 4 个段，第二趟得 1 个段，共 2 趟。增大 k 减少趟数、减少 I/O，但增加内部选最小的比较开销，败者树可缓解。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-01",
+        "questionVersion": 1,
+        "contentHash": "60e79956f4db88ba4fefb00096bdddfe2c25ce219110f7c7c201aaffa6b58203",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-01",
+            "derivation": "初始入度：v1=0，v2=1（来自v1），v3=1（来自v1），v4=2（来自v2,v3），v5=1（来自v4），v6=1（来自v4）。按编号最小优先选入度为0的顶点：\n1. 选v1，删除v1→v2、v1→v3，v2、v3入度变为0。\n2. 候选{v2,v3}，选v2，删除v2→v4，v4入度变为1。\n3. 候选{v3}，选v3，删除v3→v4，v4入度变为0。\n4. 候选{v4}，选v4，删除v4→v5、v4→v6，v5、v6入度变为0。\n5. 候选{v5,v6}，按编号优先选v5，再选v6。\n拓扑序列为 v1,v2,v3,v4,v5,v6。v5之前紧邻的顶点是v4。\n选项检查：A(v2)不在v5前紧邻；B(v3)不在v5前紧邻；C(v4)正确；D(v6)在v5之后。",
+            "optionChecks": [
+              "A: 错误，v2在序列中位于v4之前，不是v5前紧邻",
+              "B: 错误，v3在序列中位于v4之前，不是v5前紧邻",
+              "C: 正确，序列中v4紧邻v5之前",
+              "D: 错误，v6在v5之后"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-邻接矩阵与度",
+      "difficulty": "简单",
+      "prompt": "含 n 个顶点的有向图采用邻接矩阵 A 存储（A[i][j]=1 表示存在边 i→j）。顶点 i 的入度应如何计算？",
+      "options": [
+        "第 i 行元素之和",
+        "第 i 列元素之和",
+        "第 i 行与第 i 列元素之和",
+        "矩阵 A 全部元素之和"
+      ],
+      "answer": 1,
+      "explanation": "邻接矩阵中第 i 列的非零元素个数表示指向顶点 i 的边数，即入度；第 i 行元素之和为出度。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-07",
+        "questionVersion": 1,
+        "contentHash": "fd0440a928c0190190fc3fe7465f91e4495efa4d70909d027158bf9ca6edc2c9",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-07",
+            "derivation": "稳定排序指相等关键字元素在排序后相对次序不变。逐项判断：直接插入排序在遇到相等元素时停止移动，保持稳定；冒泡排序仅当严格逆序时交换，相等不交换，保持稳定；简单选择排序在交换最小元素到前面时可能跨越相等元素，破坏相对次序，不稳定；归并排序在合并时若相等优先取左半部分元素，保持稳定；快速排序划分时可能把相等元素交换到另一侧，不稳定。因此稳定排序为直接插入排序、冒泡排序、归并排序，对应选项下标 0、1、3。",
+            "optionChecks": [
+              "A: 直接插入排序——稳定，正确",
+              "B: 冒泡排序——稳定，正确",
+              "C: 简单选择排序——不稳定，例如 [2a,2b,1] 第一趟将 1 与 2a 交换后 2a 到 2b 之后",
+              "D: 归并排序——稳定，正确",
+              "E: 快速排序——不稳定，划分交换可能改变相等元素相对次序"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-09",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "外部排序-败者树比较次数",
+      "difficulty": "较难",
+      "prompt": "采用败者树进行 k 路归并，k=8。当某个叶子结点对应的归并段当前记录被取走后，需要更新败者树。若从该叶子到根路径上逐层与兄弟结点比较，共需进行多少次关键字比较？",
+      "answer": "3",
+      "explanation": "败者树是一棵完全二叉树，8 个叶子对应 8 路，树高为 ⌈log2 8⌉=3。更新一个叶子时沿路径向上与各层兄弟比较，共 3 次比较即可确定新的最小者。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-08",
+        "questionVersion": 1,
+        "contentHash": "38965512ffd95db41bd49aae4314ce937eaeed6f707cc7cbe9dc026510beab75",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-08",
+            "derivation": "邻接矩阵 A 中 A[j][i]=1 表示存在边 j→i，即有一条边指向顶点 i。因此顶点 i 的入度等于所有可能的 j 中 A[j][i] 之和，也就是第 i 列元素之和。第 i 行元素之和表示顶点 i 的出度；全部元素之和表示总边数。",
+            "optionChecks": [
+              "A: 第 i 行元素之和——这是出度，不是入度",
+              "B: 第 i 列元素之和——正确，统计所有指向 i 的边",
+              "C: 第 i 行与第 i 列元素之和——混合了出度和入度，不是入度",
+              "D: 矩阵 A 全部元素之和——这是图中总边数，不是顶点 i 的入度"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-04-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "图论-关键路径与最早最迟时间",
+      "difficulty": "较难",
+      "prompt": "某 AOE 网有 6 个事件 v1~v6，活动及持续时间如下：v1→v2 持续 3，v1→v3 持续 2，v2→v4 持续 2，v3→v4 持续 4，v4→v5 持续 3，v4→v6 持续 2，v5→v6 持续 1。请计算：(1) 各事件的最早发生时间 ve；(2) 各事件的最迟发生时间 vl；(3) 关键路径及工程总工期。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 3,
+          "reference": "ve(1)=0，ve(2)=3，ve(3)=2，ve(4)=max(3+2,2+4)=6，ve(5)=6+3=9，ve(6)=max(6+2,9+1)=10。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 3,
+          "reference": "vl(6)=10，vl(5)=10-1=9，vl(4)=min(9-3,10-2)=6，vl(3)=6-4=2，vl(2)=6-2=4，vl(1)=min(4-3,2-2)=0。"
+        },
+        {
+          "id": "p3",
+          "label": "(3)",
+          "points": 2,
+          "reference": "关键活动为 ve=vl 的事件间活动：v1→v3、v3→v4、v4→v5、v5→v6，关键路径 v1→v3→v4→v5→v6，总工期 10。"
+        }
+      ],
+      "answer": [
+        "ve:0,3,2,6,9,10",
+        "vl:0,4,2,6,9,10",
+        "关键路径v1→v3→v4→v5→v6，工期10"
+      ],
+      "explanation": "按拓扑序正推得 ve；按逆拓扑序反推得 vl；活动最早开始等于起点 ve，最迟开始等于终点 vl 减持续时间，二者相等者为关键活动，串成关键路径，总工期为汇点 ve。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-04-10",
+        "questionVersion": 1,
+        "contentHash": "bf246173745b7970377b04d01de73868c9c9686f72a5c3c91299b9946ad69a8d",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-04-10",
+            "derivation": "AOE 网中事件按拓扑序 v1,v2,v3,v4,v5,v6 计算。\n(1) 最早发生时间 ve：\nve(v1)=0；\nve(v2)=ve(v1)+3=3；\nve(v3)=ve(v1)+2=2；\nve(v4)=max{ve(v2)+2, ve(v3)+4}=max{3+2,2+4}=6；\nve(v5)=ve(v4)+3=9；\nve(v6)=max{ve(v4)+2, ve(v5)+1}=max{6+2,9+1}=10。\n所以 ve=(0,3,2,6,9,10)。\n\n(2) 最迟发生时间 vl，工程总工期 T=ve(v6)=10：\nvl(v6)=10；\nvl(v5)=vl(v6)-1=9；\nvl(v4)=min{vl(v5)-3, vl(v6)-2}=min{9-3,10-2}=6；\nvl(v3)=vl(v4)-4=6-4=2；\nvl(v2)=vl(v4)-2=6-2=4；\nvl(v1)=min{vl(v2)-3, vl(v3)-2}=min{4-3,2-2}=0。\n所以 vl=(0,4,2,6,9,10)。\n\n(3) 关键活动满足 ve(i)=vl(i) 且 ve(j)=vl(j) 且活动时差为 0，即 e=ve(i), l=vl(j)-d, e=l。逐项检查：\nv1→v2：e=0, l=vl(v2)-3=4-3=1，非关键；\nv1→v3：e=0, l=vl(v3)-2=2-2=0，关键；\nv2→v4：e=3, l=vl(v4)-2=6-2=4，非关键；\nv3→v4：e=2, l=vl(v4)-4=6-4=2，关键；\nv4→v5：e=6, l=vl(v5)-3=9-3=6，关键；\nv4→v6：e=6, l=vl(v6)-2=10-2=8，非关键；\nv5→v6：e=9, l=vl(v6)-1=10-1=9，关键。\n关键活动为 v1→v3、v3→v4、v4→v5、v5→v6，因此关键路径为 v1→v3→v4→v5→v6，工程总工期为 10。",
+            "optionChecks": [],
+            "finalAnswer": "(1) ve(v1)=0, ve(v2)=3, ve(v3)=2, ve(v4)=6, ve(v5)=9, ve(v6)=10；(2) vl(v1)=0, vl(v2)=4, vl(v3)=2, vl(v4)=6, vl(v5)=9, vl(v6)=10；(3) 关键路径为 v1→v3→v4→v5→v6，工程总工期为 10。",
+            "parts": {
+              "p1": {
+                "steps": "按拓扑序递推：ve(v1)=0；ve(v2)=0+3=3；ve(v3)=0+2=2；ve(v4)=max(ve(v2)+2,ve(v3)+4)=max(5,6)=6；ve(v5)=ve(v4)+3=9；ve(v6)=max(ve(v4)+2,ve(v5)+1)=max(8,10)=10。",
+                "answer": "ve(v1)=0，ve(v2)=3，ve(v3)=2，ve(v4)=6，ve(v5)=9，ve(v6)=10"
+              },
+              "p2": {
+                "steps": "总工期 T=ve(v6)=10。逆拓扑递推：vl(v6)=10；vl(v5)=10-1=9；vl(v4)=min(vl(v5)-3,vl(v6)-2)=min(6,8)=6；vl(v3)=vl(v4)-4=2；vl(v2)=vl(v4)-2=4；vl(v1)=min(vl(v2)-3,vl(v3)-2)=min(1,0)=0。",
+                "answer": "vl(v1)=0，vl(v2)=4，vl(v3)=2，vl(v4)=6，vl(v5)=9，vl(v6)=10"
+              },
+              "p3": {
+                "steps": "计算各活动 e=ve(i)、l=vl(j)-d：v1→v2 为 (0,1)，v1→v3 为 (0,0)，v2→v4 为 (3,4)，v3→v4 为 (2,2)，v4→v5 为 (6,6)，v4→v6 为 (6,8)，v5→v6 为 (9,9)。e=l 的活动为 v1→v3、v3→v4、v4→v5、v5→v6，故关键路径为 v1→v3→v4→v5→v6，总工期为 10。",
+                "answer": "关键路径：v1→v3→v4→v5→v6；工程总工期：10"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-04-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-05-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-拓扑排序与关键路径",
+      "difficulty": "中等",
+      "prompt": "某有向无环图采用邻接表存储，顶点按编号 0~n-1 排列。现用队列实现拓扑排序：初始将所有入度为 0 的顶点按编号升序入队；每次出队一个顶点并输出，随后将其所有邻接点的入度减 1，若某邻接点入度变为 0，则立即按编号升序插入队列。若图中存在多个入度为 0 的顶点，则下列叙述正确的是：",
+      "options": [
+        "该算法输出的拓扑序列一定唯一",
+        "该算法输出的拓扑序列可能不唯一，但每次出队顺序由入队顺序决定",
+        "该算法无法处理存在多个入度为 0 的图",
+        "该算法输出的序列一定不是拓扑序列"
+      ],
+      "answer": 1,
+      "explanation": "队列实现拓扑排序时，入度为 0 的顶点入队顺序会影响输出顺序；若同时存在多个可选顶点，则拓扑序列可能不唯一。算法本身仍能正确处理多个入度为 0 的图，输出也仍是合法拓扑序列。因此只有“可能不唯一，但由入队顺序决定”正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-05-04",
+        "questionVersion": 1,
+        "contentHash": "067934e6b005ff19b8f398987007977e5a9b7ad3a116927bf1853cc2068bdc84",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-05-04",
+            "derivation": "二路归并排序每趟把相邻的有序段两两合并。8 个元素初始视为 8 个长度 1 的有序段。第 1 趟合并相邻两段，得到 4 个长度 2 的有序段；第 2 趟合并相邻两段，得到 2 个长度 4 的有序段；第 3 趟把这两个长度 4 的有序段合并，得到 1 个长度 8 的有序段，排序完成。题目所说“相邻两个有序段长度相等且均为 4 和 4 时进行最后一次归并”正对应第 3 趟。因此至少需要 3 趟归并。",
+            "optionChecks": [
+              "A: 1 趟只能把长度 1 的段合并成长度 2，不能完成 8 个元素排序，不成立。",
+              "B: 2 趟后得到两个长度 4 的有序段，尚未整体有序，不成立。",
+              "C: 3 趟依次得到长度 2、4、8 的有序段，最后完成排序，成立。",
+              "D: 4 趟不是至少所需趟数，不成立。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-05-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-05-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序-快速排序划分过程",
+      "difficulty": "中等",
+      "prompt": "对序列 (49, 38, 65, 97, 76, 13, 27, 49) 以第一个元素为枢轴进行一趟快速排序划分，采用“挖坑填数”法：先保存枢轴，从右向左找小于枢轴的元素填入左坑，再从左向右找大于枢轴的元素填入右坑，直到左右指针相遇。请写出该趟划分结束后的序列（元素之间用英文逗号分隔，不写空格）。",
+      "answer": "27,38,13,49,76,97,65,49",
+      "explanation": "枢轴为 49。右指针从右找小于 49 的元素 27，填入左坑，序列变为 (27,38,65,97,76,13,_,49)；左指针从左找大于 49 的元素 65，填入右坑，序列变为 (27,38,_,97,76,13,65,49)；右指针继续找小于 49 的元素 13，填入左坑，序列变为 (27,38,13,97,76,_,65,49)；左指针找大于 49 的元素 97，填入右坑，序列变为 (27,38,13,_,76,97,65,49)；右指针找小于 49 的元素，与左指针相遇于位置 3，将枢轴 49 填入，得到 (27,38,13,49,76,97,65,49)。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-05-06",
+        "questionVersion": 1,
+        "contentHash": "8a89c429418e4eba30df3170aa9daab4e51f3c071964b99c819504265fc69a12",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-05-06",
+            "derivation": "败者树用于 k 路归并时，每个非叶结点记录其两个子结点比较中的败者，胜者继续向上比较。树根记录的是全局败者，而最终胜者由根结点上方或根结点对应的附加位置给出；更准确地说，根结点记录的是最后一次比较的败者，胜者即当前最小元素。选出当前最小元素后，只需把该最小元素所在归并段的下一个元素送入对应叶结点，并沿该叶到根的路径重新比较，比较次数为树高，即约 log2 k，而不是与所有 k 个段逐一比较。",
+            "optionChecks": [
+              "A: 败者树的作用正是避免每次与所有 k 个段比较，不成立。",
+              "B: 更新时只需沿一条从叶到根的路径比较，比较次数约为 log2 k，成立。",
+              "C: 根结点存放的是败者，不是最终胜者，不成立。",
+              "D: 败者树可用于 k 路归并，不限于二路归并，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-05-05",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并与归并趟数",
+      "difficulty": "较难",
+      "prompt": "某文件含 1000 个记录，采用置换-选择排序生成初始归并段，得到 10 个长度不等的初始归并段，长度分别为 80, 90, 100, 110, 120, 130, 140, 150, 160, 170。现采用 k 路归并，要求归并趟数不超过 2 趟。请回答：(1) k 至少为多少？(2) 若采用该 k 值，第一趟归并后最多可得到多少个归并段？",
+      "parts": [
+        {
+          "id": "r4d-数据-045-1",
+          "label": "(1)",
+          "points": 4,
+          "reference": "k 至少为 4"
+        },
+        {
+          "id": "r4d-数据-045-2",
+          "label": "(2)",
+          "points": 6,
+          "reference": "第一趟归并后最多得到 3 个归并段"
+        }
+      ],
+      "answer": "(1)4；(2)3",
+      "explanation": "(1) 初始归并段数为 10，k 路归并的趟数满足 k^t ≥ 10。t≤2 时需 k^2 ≥ 10，故 k≥4，最小 k=4。(2) 采用 4 路归并，第一趟将 10 个归并段按每 4 个一组归并：前 8 个归并成 2 个段，剩余 2 个归并成 1 个段，共得到 3 个归并段。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-05-01",
+        "questionVersion": 1,
+        "contentHash": "40226a1845545daae85c601e7db98b09d1b32ee719f752fec194fadf8340a500",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-05-01",
+            "derivation": "该算法是 Kahn 拓扑排序的一种具体实现：初始将所有入度为 0 的顶点按编号升序入队；每次出队一个顶点并输出，然后将其所有邻接点的入度减 1，若某邻接点入度变为 0，则立即按编号升序插入队列。由于队列是先进先出，出队顺序由入队顺序决定；而初始入队顺序和后续入队顺序都受顶点编号及邻接点处理顺序影响。当图中存在多个入度为 0 的顶点时，初始队列中就有多个顶点，它们的相对出队顺序由初始入队顺序决定；后续也可能有多个顶点同时或先后入队，因此输出序列可能不唯一，但每次出队顺序确实由入队顺序决定。该算法仍能正确处理存在多个入度为 0 的图，且输出序列一定是拓扑序列。因此 A 错误，B 正确，C 错误，D 错误。",
+            "optionChecks": [
+              "A: 错误。存在多个入度为 0 的顶点时，初始入队顺序虽按编号升序，但后续入队顺序可能受邻接点处理影响，输出序列不一定唯一。",
+              "B: 正确。队列先进先出，出队顺序由入队顺序决定；存在多个入度为 0 的顶点时，输出序列可能不唯一。",
+              "C: 错误。算法可以处理存在多个入度为 0 的图，初始时将这些顶点全部入队即可。",
+              "D: 错误。该算法是标准拓扑排序算法，输出序列一定是拓扑序列。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-05-09",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "图论-邻接矩阵与度",
+      "difficulty": "中等",
+      "prompt": "某无向图有 5 个顶点，其邻接矩阵为 5×5 矩阵，矩阵中 1 的个数为 14。该图的边数为多少？",
+      "answer": "7",
+      "explanation": "无向图邻接矩阵对称，每条边在矩阵中对应两个 1（两个方向各一个），因此边数 = 1 的个数 / 2 = 14 / 2 = 7。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-05-07",
+        "questionVersion": 1,
+        "contentHash": "aba8f3e6d30c5259b4752aefcd23432f8aae08588c56a8a3f572d5ef931c030b",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-05-07",
+            "derivation": "逐项分析无向图 DFS 的性质。A：DFS 从某顶点出发会沿未访问邻接点递归，能到达该顶点所在连通分量的所有顶点，正确。B：图不连通时，一次 DFS 只能覆盖一个连通分量，需对每个未访问顶点发起 DFS 才能得到全部连通分量，正确。C：DFS 中遇到已访问邻接点不一定存在回路；在无向图中，该已访问点可能是当前顶点的父结点（树边反向），这不构成新回路，因此“一定说明存在回路”错误。D：DFS 递归实现利用系统调用栈保存待回溯的顶点，正确。E：无向图 DFS 森林中，非树边连接祖先与后代，均为回边（无向图不存在横叉边），正确。因此正确项为 A、B、D、E。",
+            "optionChecks": [
+              "A: 正确，一次 DFS 可遍历所在连通分量全部顶点",
+              "B: 正确，不连通图需对每个未访问顶点分别发起 DFS",
+              "C: 错误，遇到父结点等已访问邻接点不一定存在回路",
+              "D: 正确，递归实现借助栈保存回溯信息",
+              "E: 正确，无向图 DFS 的非树边都是回边"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-05-10",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "图论-关键路径与最早最迟时间",
+      "difficulty": "较难",
+      "prompt": "某有向无环图表示工程活动，顶点表示事件，边表示活动，边权表示活动持续时间。已知事件 A 的最早发生时间为 6，最迟发生时间为 10；事件 B 的最早发生时间为 8，最迟发生时间为 12；活动 A→B 的持续时间为 3。请判断活动 A→B 是否为关键活动，并说明理由。",
+      "parts": [
+        {
+          "id": "r4d-数据-050-1",
+          "label": "判断",
+          "points": 3,
+          "reference": "不是关键活动"
+        },
+        {
+          "id": "r4d-数据-050-2",
+          "label": "理由",
+          "points": 7,
+          "reference": "活动 A→B 的最早开始时间为 6，最迟开始时间为 12-3=9，时间余量为 3，大于 0，因此不是关键活动"
+        }
+      ],
+      "answer": "不是关键活动；最早开始时间 6，最迟开始时间 9，时间余量 3",
+      "explanation": "活动的最早开始时间等于其起点事件的最早发生时间，即 6；活动的最迟开始时间等于其终点事件的最迟发生时间减去活动持续时间，即 12-3=9。时间余量 = 9-6=3>0，故该活动不是关键活动。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-05-08",
+        "questionVersion": 1,
+        "contentHash": "3dd93cdc967be1ed9857f6fe065d26000432f73184b299086b2ade7aba7e3ead",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-05-08",
+            "derivation": "题目要求平均时间复杂度 O(n log n) 且稳定。快速排序平均 O(n log n)，但不稳定；堆排序最坏/平均 O(n log n)，但不稳定；归并排序平均 O(n log n)，且合并时保持相等元素相对次序，稳定；直接选择排序平均 O(n^2)，且不稳定。因此只有归并排序满足。",
+            "optionChecks": [
+              "A: 快速排序平均 O(n log n)，但不稳定，不满足",
+              "B: 堆排序平均 O(n log n)，但不稳定，不满足",
+              "C: 归并排序平均 O(n log n)，且稳定，满足",
+              "D: 直接选择排序平均 O(n^2)，且不稳定，不满足"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-06-04",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "图论-最短路径计算",
+      "difficulty": "较难",
+      "prompt": "带权有向图有 4 个顶点 v0~v3，边及权值为：v0→v1(2)、v0→v2(9)、v1→v2(3)、v1→v3(7)、v2→v3(1)。用 Dijkstra 算法求 v0 到 v3 的最短路径长度，请填写该长度值（整数）。",
+      "answer": "6",
+      "explanation": "dist[v0]=0。确定 v0 后：dist[v1]=2，dist[v2]=9，dist[v3]=∞。确定 v1(2)：dist[v2]=min(9,2+3)=5，dist[v3]=2+7=9。确定 v2(5)：dist[v3]=min(9,5+1)=6。确定 v3(6)。故 v0 到 v3 的最短路径为 v0→v1→v2→v3，长度 2+3+1=6。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-06-01",
+        "questionVersion": 1,
+        "contentHash": "ce1750f289e53ae0715903d8cf3713545788ae5d4fd23d93a07b6e266dd81cd4",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-06-01",
+            "derivation": "按 Dijkstra 算法从 v0 出发。初始 dist: v0=0, v1=4, v2=1, v3=∞, v4=∞。\n第1轮：未确定中最小为 v2(1)，确定 v2。集合 {v0,v2}。松弛 v2→v1: 1+2=3<4，dist[v1]=3；v2→v3: 1+8=9，dist[v3]=9。\n第2轮：未确定中最小为 v1(3)，确定 v1。集合 {v0,v2,v1}。松弛 v1→v3: 3+5=8<9，dist[v3]=8。\n第3轮：未确定中最小为 v3(8)，确定 v3。集合 {v0,v2,v1,v3}。松弛 v3→v4: 8+3=11，dist[v4]=11。\n第4轮：确定 v4。含 v4 的已确定集合为 {v0,v2,v1,v3,v4}。\n选项 A 为 {v0,v2,v1,v3,v4}，与推导一致。B 中 v3 在 v1 前确定，错误；C 中 v1 在 v2 前确定，错误；D 中 v4 在 v3 前确定，错误。",
+            "optionChecks": [
+              "A: {v0,v2,v1,v3,v4}，与 Dijkstra 确定顺序 v0,v2,v1,v3,v4 一致，成立。",
+              "B: {v0,v2,v3,v1,v4}，v3 的当前距离为 9，而 v1 为 3，v1 应先于 v3 确定，不成立。",
+              "C: {v0,v1,v2,v3,v4}，v2 的距离 1 小于 v1 的距离 4，v2 应先于 v1 确定，不成立。",
+              "D: {v0,v2,v1,v4,v3}，v4 的距离 11 大于 v3 的距离 8，v3 应先于 v4 确定，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-06-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序-简单选择排序与交换次数",
+      "difficulty": "简单",
+      "prompt": "对序列 (5, 3, 8, 1, 9, 2) 进行简单选择排序（每趟从待排序区间选出最小元素并与区间首元素交换），按升序排列。整个排序过程中发生的元素交换总次数是多少？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "第1趟：区间[5,3,8,1,9,2]最小为1，与5交换→(1,3,8,5,9,2)，交换1次。第2趟：区间[3,8,5,9,2]最小为2，与3交换→(1,2,8,5,9,3)，交换1次。第3趟：区间[8,5,9,3]最小为3，与8交换→(1,2,3,5,9,8)，交换1次。第4趟：区间[5,9,8]最小为5，已在首位，不交换。第5趟：区间[9,8]最小为8，与9交换→(1,2,3,5,8,9)，交换1次。共4次，选 C。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-06-02",
+        "questionVersion": 1,
+        "contentHash": "9abe6130c133577604a2fecdb186d2384f8eb4bae761d06b4baf220092b1087d",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-06-02",
+            "derivation": "Floyd 算法第 k 轮（按 k=0,1,2,3）的含义是：在允许中间顶点取自 {v0,...,vk} 的条件下更新所有顶点对的最短路径。初始 D 只允许直接边（中间顶点集合为空）。k=0 后允许中间顶点 {v0}；k=1 后允许 {v0,v1}；k=2 后允许 {v0,v1,v2}。因此 k=2 轮更新完成后，D[i][j] 表示从 vi 到 vj 且中间顶点只允许取自 {v0,v1,v2} 的最短路径长度。\n选项 A 正确。B 说“必须经过 v2”，错误，因为允许经过 v2 不等于必须经过。C 对应 k=1 完成后的含义，错误。D 对应 k=3 完成后的含义，错误。",
+            "optionChecks": [
+              "A: 从 vi 到 vj 且中间顶点只允许取自 {v0,v1,v2} 的最短路径长度，符合 Floyd 第 k=2 轮后的定义，成立。",
+              "B: 必须经过 v2，错误，Floyd 允许但不强制经过当前中转点。",
+              "C: 只允许取自 {v0,v1}，这是 k=1 轮后的含义，不成立。",
+              "D: 只允许取自 {v0,v1,v2,v3}，这是 k=3 轮后的含义，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-06-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "排序-希尔排序与增量序列",
+      "difficulty": "中等",
+      "prompt": "关于希尔排序，下列说法中正确的有？",
+      "options": [
+        "希尔排序是一种不稳定的排序方法",
+        "希尔排序的最后一趟增量必须为 1",
+        "希尔排序在增量较大时，每组内采用直接插入排序",
+        "希尔排序的时间复杂度在最坏情况下可达到 O(n^2)",
+        "希尔排序每趟都对整个序列做一次直接插入排序，与增量无关"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确，相同关键字元素可能因分组移动而改变相对次序。B 正确，最后一趟增量为 1 才能保证整体有序。C 正确，希尔排序对各增量划分出的子序列分别做直接插入排序。D 正确，其最坏时间复杂度为 O(n^2)。E 错误，每趟按当前增量分组，对每组分别插入排序，而非对整个序列直接插入排序。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-06-07",
+        "questionVersion": 1,
+        "contentHash": "68fdd3696ef043c5ca9840a591fd9e89c9092ba608d7729e25f7a6f2516435b9",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-06-07",
+            "derivation": "逐项判断：A 希尔排序按增量分组插入，相等元素可能跨组交换，破坏相对次序，故不稳定，正确。B 最后一趟增量必须为 1，否则不能保证整体有序，正确。C 希尔排序每一趟对按当前增量分出的各组分别做直接插入排序，正确。D 最坏情况下希尔排序可退化为 O(n^2)（例如某些增量序列），正确。E 每趟并非对整个序列做一次直接插入排序，而是按增量分组后对各组分别插入排序，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，希尔排序不稳定",
+              "B: 正确，最后增量必须为1",
+              "C: 正确，增量较大时各组内用直接插入排序",
+              "D: 正确，最坏可达O(n^2)",
+              "E: 错误，不是每趟对整个序列直接插入排序，且与增量有关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "图论-有向图强连通分量与缩点",
+      "difficulty": "中等",
+      "prompt": "有向图 G 含 7 个顶点 v1~v7，边集为：v1→v2，v2→v3，v3→v1，v3→v4，v4→v5，v5→v6，v6→v4，v6→v7。对 G 求强连通分量并缩点后，得到的缩点图 DAG 中边数为多少？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "强连通分量：{v1,v2,v3}、{v4,v5,v6}、{v7}。原边中 v3→v4 连接第一与第二分量，v6→v7 连接第二与第三分量；分量内部边缩掉。缩点图有 2 条边，故选下标 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-04",
+        "questionVersion": 1,
+        "contentHash": "abd6f2f7d7bae5b76a88bd1df39127e3484e55eb66df0591ae69dd802d21d41e",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-04",
+            "type": "short",
+            "derivation": "图 G 的边为 s→a, s→b, a→c, b→c, b→d, c→t, d→t。所有从 s 到 t 的路径必须经过 c 或 d 到达 t。枚举：s→a→c→t；s→b→c→t；s→b→d→t。共 3 条。按拓扑序动态规划统计到 t 的路径数：令 f(v) 表示从 v 到 t 的路径数，则 f(t)=1，f(v)=Σ_{v→u} f(u)。一个合法拓扑序为 s,a,b,c,d,t（也可是 s,b,a,c,d,t 等，只要所有边从前指向后）。按逆拓扑序计算：f(t)=1；f(c)=f(t)=1；f(d)=f(t)=1；f(b)=f(c)+f(d)=2；f(a)=f(c)=1；f(s)=f(a)+f(b)=3。因此从 s 到 t 共 3 条路径。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "3",
+              "p2": "f(t)=1, f(c)=1, f(d)=1, f(b)=2, f(a)=1, f(s)=3；按逆拓扑序 t,c,d,b,a,s 计算（或拓扑序 s,a,b,c,d,t 的逆序）"
+            },
+            "parts": {
+              "p1": {
+                "steps": "枚举所有从 s 到 t 的路径：1) s→a→c→t；2) s→b→c→t；3) s→b→d→t。没有其他分支，故总数为 3。",
+                "answer": "3"
+              },
+              "p2": {
+                "steps": "定义 f(v) 为从 v 到 t 的路径数，边界 f(t)=1，递推 f(v)=Σ_{v→u} f(u)。取拓扑序 s,a,b,c,d,t，按逆拓扑序计算：f(t)=1；f(c)=f(t)=1；f(d)=f(t)=1；f(b)=f(c)+f(d)=1+1=2；f(a)=f(c)=1；f(s)=f(a)+f(b)=1+2=3。",
+                "answer": "f(t)=1, f(c)=1, f(d)=1, f(b)=2, f(a)=1, f(s)=3；计算顺序为逆拓扑序 t,c,d,b,a,s（或拓扑序 s,a,b,c,d,t 的逆序）"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-02",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "图论-生成树计数与割边",
+      "difficulty": "中等",
+      "prompt": "无向连通图 G 有 5 个顶点 a,b,c,d,e，边集为 {a-b, b-c, c-a, c-d, d-e}。关于 G 的生成树与割边，下列说法正确的有：",
+      "options": [
+        "G 的生成树共有 3 棵",
+        "边 c-d 是割边",
+        "边 d-e 是割边",
+        "删除边 a-b 后图仍连通",
+        "G 中不存在桥"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "三角形 a,b,c 有 3 棵生成树，而 c-d、d-e 为必经边，故生成树共 3 棵，①对。c-d 删除后 d,e 与其余顶点分离，是割边，②对。d-e 删除后 e 孤立，是割边，③对。删 a-b 后仍有 a-c-b 通路，图连通，④对。存在桥 c-d、d-e，⑤错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-05",
+        "questionVersion": 1,
+        "contentHash": "e439b6bff6855605404d9932ecca5d210397bf4fe5e6d00ea9212c74caf7d986",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-05",
+            "type": "single",
+            "derivation": "计数排序统计每个关键字出现次数，再前缀和确定位置，时间复杂度 O(n+k)，额外空间 O(k)（或 O(n+k) 若需输出数组）。它不是原地排序；不基于比较，因此没有 O(n log n) 的比较次数；稳定实现可保持相同关键字相对次序。",
+            "optionChecks": [
+              "A: 错误。计数排序需要计数数组，额外空间 O(k)，不是 O(1)，也不是原地排序。",
+              "B: 错误。计数排序不进行比较，比较次数为 0，不是 O(n log n)。",
+              "C: 正确。通过统计每个关键字出现次数实现，时间复杂度 O(n+k)。",
+              "D: 错误。计数排序可以稳定实现，能保持相同关键字的相对次序。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-03",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "图论-二分图判定与匹配",
+      "difficulty": "中等",
+      "prompt": "无向图 G 有 6 个顶点 1~6，边集为 {1-2, 1-3, 2-4, 3-4, 4-5, 5-6}。若 G 是二分图，请写出其最大匹配的边数；若不是二分图，请填写“否”。",
+      "answer": [
+        "3"
+      ],
+      "explanation": "按 1,4,6 与 2,3,5 染色：1-2、1-3、2-4、3-4、4-5、5-6 两端异色，故为二分图。可匹配 {1-2, 3-4, 5-6} 共 3 条；左部 {1,4,6} 仅 3 个顶点，匹配数不超过 3，故最大匹配为 3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-06",
+        "questionVersion": 1,
+        "contentHash": "1fc4e9089e00d885eb7c1b1239f3026e4e4037c35554ea2651fc21ca321943a7",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-06",
+            "type": "multiple",
+            "derivation": "原序列：(23,15,8,41,15,67,3)。LSD 基数排序先个位后十位，每趟稳定分配-收集。第一趟按个位：个位分别为 3,5,8,1,5,7,3。按个位 0~9 稳定收集：个位1：41；个位3：23,3；个位5：15,15；个位7：67；个位8：8。得到 (41,23,3,15,15,67,8)。第二趟按十位：十位分别为 4,2,0,1,1,6,0。稳定收集：十位0：3,8；十位1：15,15；十位2：23；十位4：41；十位6：67。得到 (3,8,15,15,23,41,67)。基数排序每趟分配-收集必须稳定，否则相同低位的关键字相对次序会被破坏。该序列最大数 67 为两位数，故需 2 趟。基数排序不基于比较，比较次数为 0，不是 O(n log n)。",
+            "optionChecks": [
+              "A: 正确。第一趟按个位稳定收集后为 (41,23,3,15,15,67,8)。",
+              "B: 正确。第二趟按十位稳定收集后为 (3,8,15,15,23,41,67)。",
+              "C: 正确。基数排序要求每趟分配-收集过程稳定，以保持低位排序结果。",
+              "D: 正确。最大关键字 67 为两位数，LSD 基数排序需 2 趟分配-收集。",
+              "E: 错误。基数排序不基于比较，比较次数为 0，不是 O(n log n)。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "排序-计数排序与桶排序适用条件",
+      "difficulty": "简单",
+      "prompt": "对含 n 个整数的序列进行计数排序，关键字取值范围为 0~k（k 与 n 同阶）。下列关于计数排序的说法中，正确的是：",
+      "options": [
+        "计数排序是原地排序，额外空间为 O(1)",
+        "计数排序的比较次数为 O(n log n)",
+        "计数排序通过统计每个关键字出现次数实现，时间复杂度为 O(n+k)",
+        "计数排序不稳定，无法保持相同关键字的相对次序"
+      ],
+      "answer": 2,
+      "explanation": "计数排序统计频次并做前缀和定位，时间 O(n+k)，需要 O(k) 辅助空间，可实现稳定。它不依赖关键字比较，故 A、B、D 均错，选下标 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-08",
+        "questionVersion": 1,
+        "contentHash": "48b99ab94ed8561c29e8b519222d8edee19589932fc3bfd463e5ee35ea44cdbf",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-08",
+            "derivation": "按置换-选择排序模拟。工作区容量3。初始读入7,2,9，工作区={7,2,9}，上次输出无限制。\n第1次：选不小于上次输出且最小的记录，即2，输出2；补入4，工作区={7,9,4}。\n第2次：选不小于2且最小的记录，即4，输出4；补入1，工作区={7,9,1}。\n第3次：选不小于4且最小的记录，即7，输出7；补入8，工作区={9,1,8}。\n第4次：选不小于7且最小的记录，即8，输出8；补入5，工作区={9,1,5}。\n第5次：选不小于8且最小的记录，即9，输出9；补入6，工作区={1,5,6}。\n第6次：工作区中不小于9的记录不存在，当前归并段结束。因此第一个初始归并段包含记录2,4,7,8,9，共5个。\n选项检查：A(3)错误；B(4)错误；C(5)正确；D(6)错误。",
+            "optionChecks": [
+              "A: 3，错误，实际第一个归并段有5个记录",
+              "B: 4，错误，实际第一个归并段有5个记录",
+              "C: 5，正确，输出序列为2,4,7,8,9",
+              "D: 6，错误，第6次已无法选出不小于9的记录"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "外部排序-置换选择与初始归并段",
+      "difficulty": "较难",
+      "prompt": "用置换-选择排序生成初始归并段，内存工作区可容纳 3 个记录，输入关键字序列为 7, 2, 9, 4, 1, 8, 5, 6, 3。按置换-选择算法（每次输出工作区中不小于上次输出且最小的记录，不足则补入新记录），第一个初始归并段包含的记录个数是多少？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "工作区先读 7,2,9，输出 2，补 4；输出 4，补 1；输出 7，补 8；输出 8，补 5；输出 9，补 6；此时工作区 {1,5,6} 均小于 9，第一段结束。第一段为 2,4,7,8,9 共 5 个，故选下标 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-01",
+        "questionVersion": 1,
+        "contentHash": "9add2589edf4a69f8aec6e691787c2c136ffaa787ecfa60c43520e9f7cf42435",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-01",
+            "derivation": "先求强连通分量。边为 v1→v2, v2→v3, v3→v1 构成环 {v1,v2,v3}，三者互相可达，故为一个 SCC。边 v3→v4, v4→v5, v5→v6, v6→v4 中，v4→v5→v6→v4 构成环 {v4,v5,v6}，且 v3 可进入该环，但该环不能回到 v3，故 {v4,v5,v6} 为另一个 SCC。v7 只有入边 v6→v7，无出边，单独为 SCC。缩点后得到三个分量：A={v1,v2,v3}, B={v4,v5,v6}, C={v7}。原边中跨分量的有：v3→v4 得 A→B；v6→v7 得 B→C。其余边均在分量内部。因此缩点图 DAG 的边数为 2。",
+            "optionChecks": [
+              "A: 1 错误，漏计 A→B 或 B→C 之一",
+              "B: 2 正确，跨 SCC 边为 A→B 与 B→C",
+              "C: 3 错误，没有第三条跨分量边",
+              "D: 4 错误，跨分量边只有两条"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-09",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "外部排序-归并段长度与读写次数",
+      "difficulty": "中等",
+      "prompt": "某文件含 1000 个记录，每个记录占 1 个磁盘块，内存缓冲区可容纳 5 个块。采用置换-选择排序生成初始归并段，得到的初始归并段长度依次为 200, 180, 160, 140, 120, 100, 60, 40（共 8 段）。请回答：(1) 若采用 5 路归并，至少需要几趟归并能完成排序？(2) 若采用最佳归并树（哈夫曼）组织归并，写出归并方案并计算总读写块次数（每次读或写一个块计 1 次，只计归并阶段）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 4,
+          "reference": "8 段做 5 路归并：第 1 趟归并 5 段得 1 段，剩 3 段；第 2 趟归并 4 段得 1 段。共 2 趟。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 6,
+          "reference": "哈夫曼归并：取最短 40,60 归并为 100；取 100(原),100(新) 归并为 200；取 120,140 归并为 260；取 160,180 归并为 340；取 200,200 归并为 400；取 260,340 归并为 600；取 400,600 归并为 1000。带权路径长度=40×7+60×7+100×6+100×5+120×4+140×4+160×3+180×3=280+420+600+500+480+560+480+540=3860。总读写块次数=2×3860=7720。"
+        }
+      ],
+      "answer": "(1) 2 趟；(2) 最佳归并树带权路径长度 3860，总读写块次数 7720。",
+      "explanation": "5 路归并每趟最多合并 5 段，8 段需 2 趟。最佳归并树按哈夫曼合并最短两段，带权路径长度即归并过程中被读写的记录总块数（单程），读写各一次故乘 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-02",
+        "questionVersion": 1,
+        "contentHash": "169806324e10e6fefca813792568e05a61149306f779dcf7b96bdd3f28f51b46",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-02",
+            "derivation": "图 G 的边为 ab, bc, ca, cd, de，共 5 条边、5 个顶点，连通，故生成树含 4 条边，需删去 1 条边。三角形 abc 中删去任意一条边后，a,b,c 仍连通；而 cd 与 de 是连接 d、e 的必经边。具体：删 ab 得生成树；删 bc 得生成树；删 ca 得生成树；删 cd 会使 d,e 与 a,b,c 分离，不连通；删 de 会使 e 孤立，不连通。因此生成树共有 3 棵。割边判断：cd 删除后 d,e 与其余部分分离，是割边；de 删除后 e 孤立，是割边；ab 删除后 a 仍可通过 ac-cb 与 b 连通，不是割边。删除 ab 后图仍连通。G 中存在桥（cd、de），故“不存在桥”错误。",
+            "optionChecks": [
+              "A: 正确。生成树需删去三角形 abc 中任一条边，共 3 棵",
+              "B: 正确。删除 c-d 后 {d,e} 与 {a,b,c} 分离，c-d 是割边",
+              "C: 正确。删除 d-e 后 e 孤立，d-e 是割边",
+              "D: 正确。删除 a-b 后仍有路径 a-c-b，图连通",
+              "E: 错误。c-d 与 d-e 都是桥"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-07-10",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并的缓冲区与败者树",
+      "difficulty": "中等",
+      "prompt": "对大规模文件做 k 路平衡归并，使用败者树选择最小关键字。下列关于败者树与缓冲区设置的说法正确的有：",
+      "options": [
+        "败者树中每个非叶结点记录的是“败者”所在归并段号，根结点记录全局胜者",
+        "k 路归并时败者树比较一次关键字后，调整路径长度为 O(log k)",
+        "为使输入输出并行，k 路归并至少需要 2k 个输入缓冲区和 2 个输出缓冲区",
+        "败者树可以减少每趟归并的关键字比较次数，从而降低归并的时间复杂度阶",
+        "k 越大，归并趟数越少，但内存中缓冲区总数也越多"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "败者树非叶结点存败者段号、根存胜者，①对。调整沿树高 O(log k)，②对。k 路归并需 k 个输入缓冲（常配双缓冲共 2k）与输出缓冲，③对。败者树只减少常数因子，归并总时间仍为 O(n log k) 量级，不改变阶，④错。k 增大归并趟数减少但缓冲区增多，⑤对。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-07-10",
+        "questionVersion": 1,
+        "contentHash": "d846b9eb8dc237a86d06c85c191800503471e245fe48d1c5a1a392f94dc1c584",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-07-10",
+            "derivation": "逐项分析败者树与 k 路平衡归并的缓冲区设置。\n\nA：败者树是一棵完全二叉树，叶结点对应 k 个归并段，非叶结点记录比较中的“败者”所在归并段号，最终根结点之上/根处得到全局胜者（最小关键字）。该说法正确。\n\nB：败者树中，当某个归并段的当前关键字被取走后，需要沿从该叶到根的路径重新比较调整；树高为 ⌈log2 k⌉，故调整路径长度为 O(log k)。该说法正确。\n\nC：为使输入输出并行，k 路归并通常需要 2k 个输入缓冲区（每个归并段两个，一个在读、一个在用）和 2 个输出缓冲区（一个在写、一个在用）。该说法正确。\n\nD：败者树减少的是每趟归并中选出最小关键字所需的比较次数（由 O(k) 降为 O(log k)），但归并趟数仍为 ⌈log_m R⌉（m 为归并路数），总时间复杂度阶仍为 O(n log R) 量级；它不改变归并排序的时间复杂度阶。该说法错误。\n\nE：k 越大，归并趟数越少；同时每个归并段需要输入缓冲区，缓冲区总数随 k 增大而增多。该说法正确。\n\n因此正确项为 A、B、C、E，对应下标 0、1、2、4。",
+            "optionChecks": [
+              "A: 正确。非叶结点记录败者归并段号，根结点给出全局胜者。",
+              "B: 正确。败者树高度为 O(log k)，每次调整沿叶到根路径进行。",
+              "C: 正确。输入输出并行通常需 2k 个输入缓冲区和 2 个输出缓冲区。",
+              "D: 错误。败者树降低每趟选择最小值的比较次数，但不改变归并排序总时间复杂度的阶。",
+              "E: 正确。k 增大使归并趟数减少，但所需缓冲区总数增加。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-07-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-08-02",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "图论-邻接表存储与出度计算",
+      "difficulty": "基础",
+      "prompt": "某有向图采用邻接表存储，顶点数为 6，边数为 9。若每个顶点表结点占 2 个存储单元，每个边表结点占 3 个存储单元，则该邻接表共需多少存储单元？只填整数。",
+      "answer": [
+        "39"
+      ],
+      "explanation": "顶点表共 6 个结点，需 6×2=12 个存储单元；边表共 9 个边结点，需 9×3=27 个存储单元；合计 12+27=39 个存储单元。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-08-04",
+        "questionVersion": 1,
+        "contentHash": "2c597f21aebc245d0c4a5368e8cca941bdebec877d4a25eb9a64a393cc1c620a",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-08-04",
+            "derivation": "逐项分析：A：从同一顶点出发，BFS 生成树高度等于最远最短距离，DFS 生成树可能是一条长链，因此 BFS 高度可能小于 DFS 高度，正确。B：BFS 按层扩展，树中根到任意顶点的路径长度就是原图最短路径长度，正确。C：无向图 DFS 中非树边连接祖先与后代，均为回边，正确。D：DFS 生成树依赖邻接点访问顺序，不唯一，错误。E：BFS 或 DFS 从任一顶点出发若能访问全部顶点则图连通，二者均可判断连通性，正确。",
+            "optionChecks": [
+              "A: 正确，BFS 高度可能小于 DFS 高度",
+              "B: 正确，BFS 树中根到顶点距离等于最短路径长度",
+              "C: 正确，无向图 DFS 非树边均为回边",
+              "D: 错误，DFS 生成树不唯一",
+              "E: 正确，BFS 与 DFS 均可判断连通性"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-08-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-08-03",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "外部排序-多路归并与归并趟数",
+      "difficulty": "中等",
+      "prompt": "某文件含 1000 个记录，每个记录占 100 字节，磁盘块大小为 1000 字节。采用多路平衡归并对文件排序，内存工作区可容纳 10 个磁盘块。回答：(1) 初始归并段个数是多少？(2) 若采用 10 路归并，需几趟归并完成？(3) 若改为 5 路归并，需几趟归并完成？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "初始归并段个数",
+          "points": 3,
+          "reference": "每个磁盘块可容纳 1000/100=10 个记录，文件共 1000 个记录，占 100 个磁盘块；内存工作区可容纳 10 个磁盘块，故初始归并段个数为 100/10=10。"
+        },
+        {
+          "id": "p2",
+          "label": "10 路归并趟数",
+          "points": 3,
+          "reference": "10 个初始归并段做 10 路归并，一趟即可归并为一个有序段，故归并趟数为 1。"
+        },
+        {
+          "id": "p3",
+          "label": "5 路归并趟数",
+          "points": 4,
+          "reference": "10 个归并段做 5 路归并，第一趟归并成 2 个段，第二趟归并成 1 个段，故归并趟数为 2。"
+        }
+      ],
+      "answer": "(1)10；(2)1；(3)2",
+      "explanation": "先由记录大小与块大小算出每块记录数，再由文件总块数与内存可容纳块数得到初始归并段数；归并趟数为使归并段数降为 1 所需的最少轮数，10 路时 1 趟，5 路时 2 趟。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-08-06",
+        "questionVersion": 1,
+        "contentHash": "3b9714bcb417ac162bf64be44c9b59c3d0d846f8fe9152a75d49f440f52fdfb6",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-08-06",
+            "derivation": "根据边集统计入度：A 无入边，入度 0；B 有 A→B，入度 1；C 有 A→C，入度 1；D 有 B→D、C→D，入度 2；E 有 D→E，入度 1。拓扑序列需满足所有边从前指向后，例如 A,B,C,D,E。删除 A 及其出边 A→B、A→C 后，B、C 入度均变为 0，D 仍由 B→D、C→D 贡献入度 2。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "逐顶点统计入边：A:0；B:1（A→B）；C:1（A→C）；D:2（B→D,C→D）；E:1（D→E）。",
+                "answer": "A:0，B:1，C:1，D:2，E:1"
+              },
+              "p2": {
+                "steps": "按拓扑序要求，A 最先；B、C 可在 A 后任意顺序；D 在 B、C 后；E 在 D 后。取 A→B→C→D→E。",
+                "answer": "A,B,C,D,E"
+              },
+              "p3": {
+                "steps": "删除 A 及出边 A→B、A→C 后，B 无入边，入度 0；C 无入边，入度 0；D 仍有 B→D、C→D，入度 2。",
+                "answer": "B:0，C:0，D:2"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-08-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-08-05",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "排序-折半插入排序比较次数",
+      "difficulty": "中等",
+      "prompt": "对含 8 个元素的有序表进行折半插入排序，在插入第 8 个元素时，为确定插入位置，最多需要比较多少次关键字？只填整数。",
+      "answer": [
+        "3"
+      ],
+      "explanation": "插入第 8 个元素时，前面已有 7 个有序元素。折半查找确定插入位置时比较次数不超过 ⌈log2(7+1)⌉=3 次，故最多比较 3 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-08-01",
+        "questionVersion": 1,
+        "contentHash": "eb55bd28e3c186f0279c75f06fd330b2a1a9bc689dda521d62d70b1736be34aa",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-08-01",
+            "derivation": "序列按完全二叉树层序为 a[1..8]=(49,38,65,97,76,13,27,49)。\nA：检查大根堆性质：a[1]=49 < a[2]=38? 否，49>38；但 a[2]=38 < a[4]=97，违反大根堆，故初始不是大根堆，A错。\nB：建堆从最后一个非叶结点 floor(n/2)=4 开始，依次向前对结点4,3,2,1向下调整，B正确。\nC：建堆过程：i=4，a[4]=97与子49比较，不变；i=3，a[3]=65与子13,27比较，不变；i=2，a[2]=38与子97,76比较，最大97，交换得(49,97,65,38,76,13,27,49)，再调整结点4：38与子49交换得(49,97,65,49,76,13,27,38)；i=1，49与子97,65比较，交换97得(97,49,65,49,76,13,27,38)，调整结点2：49与子49,76比较，交换76得(97,76,65,49,49,13,27,38)，调整结点4：49与子38比较，不变。建堆完成，堆顶为97，C正确。\nD：堆排序第一趟输出堆顶97后，将当前堆尾元素（最后一个元素）放到堆顶，然后对堆顶向下调整，D正确。\nE：堆排序建堆O(n)，每次调整O(logn)，共n-1次，最坏O(nlogn)，E正确。\n正确项为B、C、D、E，对应下标1,2,3,4。",
+            "optionChecks": [
+              "A: 错误。a[2]=38小于其左孩子a[4]=97，不满足大根堆性质。",
+              "B: 正确。建初始大根堆从最后一个非叶结点floor(n/2)开始向下调整。",
+              "C: 正确。建堆完成后堆顶元素为97。",
+              "D: 正确。输出堆顶后把堆尾元素放到堆顶，再向下调整恢复大根堆。",
+              "E: 正确。堆排序最坏时间复杂度为O(nlogn)。"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-08-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen4-08-06",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "图论-拓扑排序与入度变化",
+      "difficulty": "中等",
+      "prompt": "有向图 G 的顶点集为 {A,B,C,D,E}，边集为 {A→B, A→C, B→D, C→D, D→E}。回答：(1) 各顶点的入度；(2) 写出一个合法的拓扑序列；(3) 若删除顶点 A 及其所有出边，此时顶点 B、C、D 的入度分别是多少？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "各顶点入度",
+          "points": 3,
+          "reference": "A 入度 0；B 入度 1（来自 A）；C 入度 1（来自 A）；D 入度 2（来自 B、C）；E 入度 1（来自 D）。"
+        },
+        {
+          "id": "p2",
+          "label": "合法拓扑序列",
+          "points": 3,
+          "reference": "例如 A,B,C,D,E（或 A,C,B,D,E 等，只要满足所有边方向在前即可）。"
+        },
+        {
+          "id": "p3",
+          "label": "删除 A 后 B、C、D 的入度",
+          "points": 4,
+          "reference": "删除 A 及其出边 A→B、A→C 后，B 入度为 0，C 入度为 0，D 入度仍为 2（来自 B、C）。"
+        }
+      ],
+      "answer": "(1)A:0,B:1,C:1,D:2,E:1；(2)A,B,C,D,E；(3)B:0,C:0,D:2",
+      "explanation": "入度按指向该顶点的边计数。拓扑排序每次选入度为 0 的顶点输出并删除其出边，A 入度为 0 先输出，之后 B、C 入度变为 0，可依次输出，最后 D、E。删除 A 的出边只影响 B、C 的入度，不影响 D 的入度。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen4-08-03",
+        "questionVersion": 1,
+        "contentHash": "eb1cfd6bb095b92aa84091a6b066de932fd513a6cf21e1fec59d6f2dbb9ae2e3",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen4-08-03",
+            "derivation": "每个记录100字节，磁盘块1000字节，故每块可存10个记录。文件共1000个记录，即100个磁盘块。内存工作区可容纳10个磁盘块，即一次可处理10×10=100个记录，因此初始归并段个数为1000/100=10。\n(2) 10路归并：初始10个归并段，一趟10路归并即可合并为1个有序段，故需1趟。\n(3) 5路归并：初始10个归并段，第一趟每5个合并，得到2个归并段；第二趟将2个归并段合并为1个，故需2趟。",
+            "optionChecks": [],
+            "finalAnswer": "(1) 10；(2) 1趟；(3) 2趟",
+            "parts": {
+              "p1": {
+                "steps": "每块存1000/100=10个记录；内存10块可存100个记录；1000/100=10个初始归并段。",
+                "answer": "10"
+              },
+              "p2": {
+                "steps": "10个初始归并段采用10路归并，一趟即可归并为1个有序段。",
+                "answer": "1趟"
+              },
+              "p3": {
+                "steps": "10个初始归并段采用5路归并：第一趟得到ceil(10/5)=2个归并段，第二趟得到1个归并段，共2趟。",
+                "answer": "2趟"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen4-08-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

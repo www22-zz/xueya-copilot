@@ -1,0 +1,9 @@
+{
+  "subject": "操作系统",
+  "domain": "进程线程调度同步死锁",
+  "prefix": "os_gen1",
+  "targetApproved": 40,
+  "approved": 42,
+  "rejected": 38,
+  "generatedAt": "2026-12-14T10:05:20+0800"
+}

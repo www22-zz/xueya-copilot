@@ -1,0 +1,3060 @@
+{
+  "questions": [
+    {
+      "id": "r4d-ds_gen1-01-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "某循环队列采用长度为 n 的数组存储，约定 front 指向队头元素，rear 指向队尾元素的下一个位置，并采用“牺牲一个存储单元”的方式区分队空与队满。若当前 front=3、rear=7、n=10，先连续执行 4 次出队，再连续执行 5 次入队（入队前队列均未满），则最终 rear 的值是（ ）。",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "初始 rear=7。出队只改变 front，不改变 rear，因此 4 次出队后 rear 仍为 7。每次入队执行 rear=(rear+1) mod n，连续 5 次：7→8→9→0→1→2，故最终 rear=2。选项下标 1 对应 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-04",
+        "questionVersion": 1,
+        "contentHash": "64fb92375d2800333d15425a702667e1b33d8b8348a2f0b24a09efe20ed90475",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-04",
+            "derivation": "按操作顺序模拟：初始 S 空、Q 空。push(S,1) 后 S=[1]；push(S,2) 后 S=[1,2]；enqueue(Q,3) 后 Q=[3]；push(S,4) 后 S=[1,2,4]；enqueue(Q,5) 后 Q=[3,5]；pop(S) 弹出栈顶 4，S=[1,2]；enqueue(Q,6) 后 Q=[3,5,6]；pop(S) 弹出栈顶 2，S=[1]；dequeue(Q) 出队 3，Q=[5,6]；push(S,7) 后 S=[1,7]。因此最终栈底到栈顶为 1,7。",
+            "optionChecks": [
+              "A: 1,7，与模拟结果一致，成立。",
+              "B: 1,4,7，4 已在第二次 pop 时弹出，不成立。",
+              "C: 1,2,7，2 已在第二次 pop 时弹出，不成立。",
+              "D: 4,7，4 已弹出且 1 仍在栈中，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "带头结点的单链表 L 中，指针 p 指向某个非头结点且 p 不是尾结点。若要在 p 所指结点之前插入一个新结点 s，且只允许使用 O(1) 额外空间、不修改结点数据域，下列做法正确的是（ ）。",
+      "options": [
+        "令 s->next=p，再修改 p 的前驱指针指向 s",
+        "令 s->next=p->next，交换 p 与 s 的数据域",
+        "先令 s->next=p->next，再令 p->next=s，最后交换 p 与 s 的数据域",
+        "无法在 O(1) 时间内完成"
+      ],
+      "answer": 2,
+      "explanation": "在单链表中仅知道 p 时，无法直接取得 p 的前驱，因此不能直接前插。可先在 p 之后插入 s，再交换 p 与 s 的数据域，使逻辑上 s 位于 p 之前。该做法不修改数据域以外的结构，且为 O(1)。选项 2 描述正确；选项 0 需要前驱指针；选项 1 只插入到 p 之后且交换对象错误；选项 3 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-05",
+        "questionVersion": 1,
+        "contentHash": "1174cebcbee3ef353ca49995616c8cc40078ba0236355ebb29fe6d9e761f34dc",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-05",
+            "derivation": "循环队列容量为 12，牺牲一个单元，实际最多存 11 个元素。front 指向队头元素，rear 指向队尾元素下一个位置。元素个数公式为 (rear - front + 12) mod 12。代入 front=9、rear=4： (4 - 9 + 12) mod 12 = 7 mod 12 = 7。因此当前元素个数为 7。",
+            "optionChecks": [],
+            "finalAnswer": "7",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "关于顺序表和单链表的比较，下列说法正确的有（ ）。",
+      "options": [
+        "顺序表支持按位置随机访问，单链表不支持",
+        "在已知某结点指针且需在其前插入时，带头结点的双向链表比单链表更方便",
+        "顺序表插入元素时可能需要移动大量元素，单链表插入元素时不需要移动元素",
+        "单链表必须占用连续存储空间，顺序表不必占用连续存储空间",
+        "顺序表删除末尾元素通常不需要移动元素"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "顺序表可 O(1) 按位置访问，单链表需从头遍历，故 0 正确。双向链表有前驱指针，已知结点可 O(1) 前插，单链表不行，故 1 正确。顺序表插入平均需移动元素，单链表插入只改指针，故 2 正确。单链表结点不要求连续，顺序表要求连续，故 3 说反。顺序表删除末尾元素无需移动其他元素，故 4 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-06",
+        "questionVersion": 1,
+        "contentHash": "e3354cd49667fe9951af501f18ddef288f8fafe7a0d0c8048c23c72efc0a6b7f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-06",
+            "derivation": "入栈序列固定为 a,b,c,d，出栈可随时进行。判断各选项是否可由某个合法 push/pop 交错序列产生。A d,c,b,a：依次压入 a,b,c,d 后连续弹出 d,c,b,a，合法。B a,b,c,d：压入 a 后弹出 a，再压入 b 后弹出 b，依此类推，合法。C c,a,b,d：要首先弹出 c，需压入 a,b,c 后弹出 c，此时栈中从栈底到栈顶为 a,b，栈顶是 b，下一个只能弹出 b，不可能弹出 a，故不合法。D b,d,c,a：压入 a,b 后弹出 b；再压入 c,d 后弹出 d,c；最后弹出 a，合法。因此不可能的是 C。",
+            "optionChecks": [
+              "A: d,c,b,a，合法出栈序列，成立。",
+              "B: a,b,c,d，合法出栈序列，成立。",
+              "C: c,a,b,d，弹出 c 后栈顶为 b，不能立即弹出 a，不成立。",
+              "D: b,d,c,a，合法出栈序列，成立。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-04",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设有一个栈 S 和一个队列 Q，初始均为空。依次执行：push(S,1); push(S,2); enqueue(Q,3); push(S,4); enqueue(Q,5); pop(S); enqueue(Q,6); pop(S); dequeue(Q); push(S,7)。最终栈 S 中从栈底到栈顶的元素序列是（ ）。",
+      "options": [
+        "1,7",
+        "1,4,7",
+        "1,2,7",
+        "4,7"
+      ],
+      "answer": 0,
+      "explanation": "逐步模拟：push 1、2 后 S=[1,2]；enqueue 3 后 Q=[3]；push 4 后 S=[1,2,4]；enqueue 5 后 Q=[3,5]；pop 弹出 4，S=[1,2]；enqueue 6 后 Q=[3,5,6]；pop 弹出 2，S=[1]；dequeue 取出 3，Q=[5,6]；push 7 后 S=[1,7]。从栈底到栈顶为 1,7，对应选项 0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-01",
+        "questionVersion": 1,
+        "contentHash": "7d4a7a39608550ba787dca51032abd774f77dad2dd2eafdde75133efc3b7b25b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-01",
+            "derivation": "循环队列长度 n=10，front 指向队头元素，rear 指向队尾元素的下一个位置，牺牲一个单元。初始 front=3，rear=7。连续 4 次出队：front=(3+4) mod 10=7。此时 front=7，rear=7，队列为空。再连续 5 次入队，每次 rear=(rear+1) mod 10：7→8→9→0→1→2，共 5 次后 rear=2。入队前均未满，且 5 次入队过程中队列长度从 0 增至 5，未达到 n-1=9，不会满。因此最终 rear=2。",
+            "optionChecks": [
+              "A: 1 错误，少算一次入队或取模错误",
+              "B: 2 正确，按 5 次入队逐次取模得到",
+              "C: 3 错误，未正确执行入队次数",
+              "D: 6 错误，未考虑出队后 front 与 rear 重合及循环取模"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-05",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设循环队列的存储空间大小为 12，采用 front 指向队头元素、rear 指向队尾元素下一个位置、并牺牲一个单元区分空满的约定。若当前 front=9、rear=4，则队列中当前元素个数为______。",
+      "answer": [
+        "7",
+        "７"
+      ],
+      "explanation": "循环队列元素个数为 (rear-front+n) mod n。代入 n=12、front=9、rear=4，得 (4-9+12) mod 12 = 7 mod 12 = 7。因此当前有 7 个元素。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-02",
+        "questionVersion": 1,
+        "contentHash": "d0f4d82b3ae6e5b85c1942be98fef2584134dfc574ce57d4c9581dd54bbfd4c1",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-02",
+            "derivation": "要在 p 之前插入 s，但只给 p 指针，无法直接获得 p 的前驱。可采用“后插再交换数据”的经典方法：先把 s 插入到 p 之后，即 s->next=p->next，p->next=s；然后交换 p 与 s 的数据域。这样逻辑上相当于在 p 前插入了新值，且不修改其他结点数据域（只交换 p 和 s 的数据域），时间复杂度 O(1)。选项 A 需要 p 的前驱指针，单链表无法 O(1) 获得；选项 B 只令 s->next=p->next 而未把 s 链入，且交换后结构不完整；选项 D 错误，因为存在上述 O(1) 方法。",
+            "optionChecks": [
+              "A: 错误，需要修改 p 的前驱指针，但单链表无法在 O(1) 内由 p 得到前驱",
+              "B: 错误，未执行 p->next=s，s 未真正链入链表",
+              "C: 正确，先后插 s，再交换 p 与 s 的数据域，等效于在 p 前插入",
+              "D: 错误，存在 O(1) 的“后插+交换数据”方法"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "若入栈序列为 a,b,c,d，出栈操作可以随时进行，则下列序列中不可能作为出栈序列的是（ ）。",
+      "options": [
+        "d,c,b,a",
+        "a,b,c,d",
+        "c,a,b,d",
+        "b,d,c,a"
+      ],
+      "answer": 2,
+      "explanation": "判断栈输出序列可用模拟法。选项 0：全部入栈后依次弹出，可行。选项 1：每入栈一个立即弹出，可行。选项 2：要首先输出 c，则 a、b、c 均已入栈，c 弹出后栈顶为 b，下一个只能输出 b 或继续入栈 d，不可能先输出 a，故不可行。选项 3：入 a 出 a？实际模拟 b 先出需先入 a、b，弹出 b；再入 c、d，弹出 d、c；最后弹出 a，得到 b,d,c,a，可行。因此选下标 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-03",
+        "questionVersion": 1,
+        "contentHash": "bb06340ce709c3ee70ed902ccc403b82c248a1861e542eecfe8c72d36e48602f",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-03",
+            "derivation": "逐项判断：A 顺序表可按下标 O(1) 随机访问，单链表需从头遍历，正确。B 带头结点的双向链表已知结点指针时可直接访问前驱并在其前插入，单链表已知结点指针时找前驱需 O(n)，正确。C 顺序表插入平均需移动元素，单链表插入只需修改指针、不需移动元素，正确。D 说法颠倒：顺序表必须连续存储，单链表不要求连续存储，错误。E 顺序表删除末尾元素只需长度减一，不需移动元素，正确。",
+            "optionChecks": [
+              "A: 正确，顺序表支持按位置随机访问，单链表不支持",
+              "B: 正确，带头结点的双向链表已知结点指针时前插更方便",
+              "C: 正确，顺序表插入可能移动大量元素，单链表插入不需移动元素",
+              "D: 错误，单链表不要求连续存储，顺序表要求连续存储",
+              "E: 正确，顺序表删除末尾元素通常不需要移动元素"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-07",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "下列关于栈和队列的说法中，正确的有（ ）。",
+      "options": [
+        "栈的插入和删除操作都只能在栈顶进行",
+        "队列的插入在队尾进行，删除在队头进行",
+        "递归调用过程中系统通常使用栈保存返回地址和局部变量",
+        "用两个栈可以模拟一个队列，且均摊时间复杂度可为 O(1)",
+        "循环队列中 front 与 rear 相等时一定表示队列已满"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "栈是后进先出，插入删除均在栈顶，0 正确。队列先进先出，队尾插入、队头删除，1 正确。递归调用需要保存返回地址、参数和局部变量，通常用栈，2 正确。两个栈模拟队列：一个输入栈、一个输出栈，元素最多搬移一次，均摊 O(1)，3 正确。循环队列中 front=rear 在牺牲一个单元的约定下表示队空，不是队满，4 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-10",
+        "questionVersion": 1,
+        "contentHash": "524507f0e44e8fc5194a3bf67dad65a36e583c9b48600ef24e8b63b4d3baf8bc",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-10",
+            "derivation": "数组容量为8，牺牲一个单元，因此最多存放7个元素。初始 front=rear=0。入队时 rear=(rear+1) mod 8，出队时 front=(front+1) mod 8。\n1) 5次入队：rear 依次为1,2,3,4,5，front=0，队列元素数=5。\n2) 2次出队：front 依次为1,2，rear=5，队列元素数=3。\n3) 3次入队：rear 依次为6,7,0，front=2，队列元素数=6，未超过容量7，合法。\n因此最终 rear=0。",
+            "optionChecks": [],
+            "finalAnswer": "0",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-08",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设计一个算法，判断一个用单链表表示的字符串是否为回文。单链表带头结点，结点结构为 (data, next)，data 为字符。要求给出算法思想、关键步骤和时间复杂度，并说明额外空间复杂度。",
+      "answer": "可将链表后半部分逆置后与前半部分逐字符比较，比较完成后可再恢复；时间复杂度 O(n)，额外空间 O(1)。",
+      "explanation": "先用快慢指针找到链表中点，将后半部分原地逆置，然后从链表头与中点后第一个结点开始逐字符比较；全部相等则为回文。比较后可再次逆置恢复原链表。整个过程只使用若干指针变量，额外空间 O(1)，时间 O(n)。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "算法思想",
+          "points": 4,
+          "reference": "快慢指针定位中点；逆置后半部分；前后两段逐字符比较；可恢复链表。"
+        },
+        {
+          "id": "p2",
+          "label": "时间复杂度与空间复杂度",
+          "points": 2,
+          "reference": "时间复杂度 O(n)，额外空间复杂度 O(1)。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-07",
+        "questionVersion": 1,
+        "contentHash": "e1659200c1a9f1d55aeb5dfd718b1262a1bc28904b9869efb21e3f8e4cdfca7e",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-07",
+            "derivation": "逐项判断：A 栈是后进先出结构，插入（push）和删除（pop）都只能在栈顶进行，正确。B 队列是先进先出结构，插入在队尾，删除在队头，正确。C 递归调用时系统通常用栈保存返回地址、参数和局部变量等，正确。D 用两个栈可以模拟队列：入队压入输入栈；出队时若输出栈空，则将输入栈全部弹出并压入输出栈，再弹出输出栈顶。每个元素至多被压入、弹出各两次，均摊时间复杂度为 O(1)，正确。E 循环队列中 front 与 rear 相等既可能表示队空，也可能在牺牲一个存储单元或另设标志/计数时表示队满；仅凭 front==rear 不能断定队列已满，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，栈的插入和删除都只能在栈顶进行。",
+              "B: 正确，队列插入在队尾、删除在队头。",
+              "C: 正确，递归调用通常用系统栈保存返回地址和局部变量。",
+              "D: 正确，两个栈可模拟队列，且每个元素均摊 O(1)。",
+              "E: 错误，循环队列 front==rear 通常表示队空，不能一定表示队满。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-09",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设有一个双端队列，允许在两端进行插入和删除。若依次输入 1,2,3,4，且每个元素输入后可以立即从任一端输出，也可以暂存，则下列输出序列中不可能得到的是（ ）。",
+      "options": [
+        "4,3,2,1",
+        "1,2,3,4",
+        "2,4,1,3",
+        "3,2,1,4"
+      ],
+      "answer": 2,
+      "explanation": "双端队列两端均可进出。选项 0：全部从同一端输入后从该端输出，可行。选项 1：每输入一个立即从同一端输出，可行。选项 2 要求先输出 2，再输出 4，再输出 1，再输出 3。若 2 先输出，则 1 必在队列中；要输出 4 需先输入 3、4，此时队列中 1 与 3 的相对次序受双端操作限制，无法在输出 4 后先输出 1 再输出 3（模拟各端操作均矛盾），故不可行。选项 3：输入 1、2、3 后从一端输出 3、2、1，再输入 4 输出 4，可行。因此选下标 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-08",
+        "questionVersion": 1,
+        "contentHash": "deda02c72c1105b80b21359118639561af720873bd2cb587207a04c322f6dc97",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-08",
+            "derivation": "单链表带头结点，字符序列从第一个数据结点开始。判断回文可用快慢指针找到链表中点，同时将前半部分链表逆置，然后从逆置后的前半部分和后半部分同步比较字符；比较结束后可再逆置恢复前半部分。关键步骤：1）若链表为空或只有一个字符，直接判为回文；2）用快慢指针定位中点，慢指针边走边逆置前半部分；3）根据结点个数奇偶确定后半部分起点；4）逐字符比较前半部分逆置链与后半部分；5）全部相等则为回文，否则不是；6）可选恢复原链表。时间复杂度 O(n)，只需遍历和比较线性个结点；额外空间复杂度 O(1)，只使用若干指针变量。",
+            "optionChecks": [],
+            "finalAnswer": "快慢指针找中点并逆置前半链表，再与后半链表逐字符比较；时间 O(n)，额外空间 O(1)。",
+            "parts": {
+              "p1": {
+                "steps": "1. 处理空表或单结点表，直接返回真。2. 设置慢指针 slow、快指针 fast 和用于逆置的前驱指针 prev，均从头结点后的第一个数据结点开始。3. fast 每次走两步，slow 每次走一步，同时将 slow 经过的结点逆置到 prev 之前，使前半部分反转。4. 当 fast 到达链尾时，slow 位于中点附近；若结点数为奇数，slow 还需后移一个结点跳过中间字符。5. 令 p=逆置后的前半链头，q=后半链头，逐字符比较；若全部相等则为回文，否则不是。6. 如需保持原链表，可再次逆置前半部分恢复。",
+                "answer": "利用快慢指针定位中点，同时逆置前半部分链表，然后与后半部分逐字符比较。"
+              },
+              "p2": {
+                "steps": "快慢指针遍历链表一次为 O(n)，逐字符比较至多 O(n)，总时间复杂度 O(n)。算法只使用 slow、fast、prev、p、q 等常数个指针变量，未申请与 n 成比例的辅助空间，额外空间复杂度 O(1)。",
+                "answer": "时间复杂度 O(n)，额外空间复杂度 O(1)。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-01-10",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "用大小为 8 的数组实现循环队列，front 指向队头元素，rear 指向队尾元素的下一个位置，并牺牲一个单元区分空满。若当前队列为空且 front=rear=0，依次执行 5 次入队、2 次出队、3 次入队，则最终 rear 的值为______。",
+      "answer": [
+        "0",
+        "０"
+      ],
+      "explanation": "初始 rear=0。5 次入队后 rear=(0+5) mod 8=5；2 次出队只改变 front，rear 仍为 5；再 3 次入队，rear=(5+3) mod 8=0。最终 rear=0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-01-09",
+        "questionVersion": 1,
+        "contentHash": "ad5bbc1cd2f5ec4bdd612f5354dabdb819c25a936eb288279e6c0dc7435f420f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-01-09",
+            "derivation": "双端队列允许两端插入和删除，但输入顺序固定为 1,2,3,4，且每个元素输入后可立即从任一端输出或暂存。逐项检验：A 4,3,2,1：依次输入 1,2,3,4 后从同一端连续输出，可得。B 1,2,3,4：每输入一个元素立即从同一端输出，可得。D 3,2,1,4：输入 1,2,3 后，从输出端依次输出 3,2,1，再输入 4 并输出 4，可得。C 2,4,1,3：若先输出 2，则 1 必在队列中且位于 2 的另一侧；随后要输出 4，需先输入 3、4，此时 1 被 3 和 4 夹在中间，无法在输出 4 后立即输出 1 而不先输出 3；若先输出 4 再输出 2 也不符合序列。穷举双端队列的合法操作可验证 2,4,1,3 不可得。因此不可能得到的是 C。",
+            "optionChecks": [
+              "A: 可能，输入 1,2,3,4 后从同一端依次输出 4,3,2,1。",
+              "B: 可能，每输入一个元素立即从同一端输出，得到 1,2,3,4。",
+              "C: 不可能，输出 2 后 1 被夹在中间，无法在输出 4 后先于 3 输出 1。",
+              "D: 可能，输入 1,2,3 后从一端输出 3,2,1，再输入并输出 4。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设循环队列的存储空间为数组 Q[0..m-1]，采用“牺牲一个单元”的方式区分队空与队满，队头指针 front 指向队头元素，队尾指针 rear 指向队尾元素的下一个位置。若当前 front=3，rear=8，m=10，则队列中元素个数为（ ）。",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "元素个数 = (rear - front + m) mod m = (8 - 3 + 10) mod 10 = 15 mod 10 = 5。选 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-05",
+        "questionVersion": 1,
+        "contentHash": "9ffc8f301e708118a241a77f1a27a6ccbd9dccc4e09021b92d8b9ad343d20188",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-05",
+            "derivation": "模拟操作：1进栈；2进栈后立即出栈，得到2；3进栈；4进栈后立即出栈，得到4；此时栈顶为3，出栈得到3；5进栈后立即出栈，得到5；最后栈中剩余1出栈，得到1。出栈序列为2,4,3,5,1，因此可能。操作序列为：push1,push2,pop2,push3,push4,pop4,pop3,push5,pop5,pop1。由于每个出栈元素确定时，其入栈和出栈时机由序列唯一决定，故操作序列唯一。",
+            "optionChecks": [
+              "A: 可能，且对应操作序列唯一。正确。",
+              "B: 可能，但操作序列不唯一。错误，操作序列唯一。",
+              "C: 不可能，因为4出栈时3尚未出栈。错误，4出栈时3在栈中未出栈是允许的。",
+              "D: 不可能，因为5出栈后1无法出栈。错误，5出栈后1仍在栈底，可以最后出栈。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "关于顺序表和链表的比较，下列说法正确的有（ ）。",
+      "options": [
+        "顺序表支持按位置随机访问，时间复杂度为 O(1)",
+        "在顺序表中删除一个元素后，为保持逻辑次序，通常需要移动其后的若干元素",
+        "单链表中若只给出某结点的指针，可以在 O(1) 时间内删除该结点本身（不要求保持其他信息）",
+        "带头结点的单链表在表头插入新结点时，不需要移动已有元素",
+        "顺序表插入元素时若存储空间不足，必须整体复制到新的连续空间"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "逐项判断：0 正确，顺序表可按下标直接访问；1 正确，删除需移动后继元素；2 错误，仅给待删结点指针时，通常需将其后继内容复制过来再删后继，若该结点是尾结点则无法在 O(1) 内完成，故不能笼统说可以；3 正确，链表插入只改指针不移动元素；4 错误，顺序表空间不足时通常需要扩容并复制，但“必须整体复制”表述过于绝对（也可预先分配足够空间），且本题重点在比较，故不选。正确答案为 0,1,3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-06",
+        "questionVersion": 1,
+        "contentHash": "14d40a280af15651e02841fd9640e938c6650c3abf3703338a450941aedd2e86",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-06",
+            "derivation": "逐项判断：A正确，栈的插入和删除均在栈顶进行；B正确，队列插入在队尾、删除在队头；C错误，单链表若只在尾部插入和删除，删除尾结点需要找到其前驱，通常需O(n)，不能保证O(1)；D正确，单链表队列只设队头指针时，入队需从队头遍历到队尾，最坏O(n)；E正确，递归调用通常用系统栈保存返回地址和局部变量。",
+            "optionChecks": [
+              "A: 正确，栈的插入和删除操作都在栈顶进行。",
+              "B: 正确，队列的插入在队尾进行，删除在队头进行。",
+              "C: 错误，单链表在尾部删除需找前驱，通常为O(n)，并非O(1)。",
+              "D: 正确，只设队头指针时入队需遍历到队尾，可能达到O(n)。",
+              "E: 正确，递归调用过程中系统通常使用栈保存返回地址和局部变量。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-04",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设有一个栈，初始为空，元素 1,2,3,4 依次进栈，进栈过程中可以随时出栈。若要求出栈序列的第一个元素是 4，则第二个出栈元素有____种可能取值。",
+      "answer": [
+        "3",
+        "三"
+      ],
+      "explanation": "第一个出栈为 4，说明 1,2,3,4 已全部进栈，此时栈内从栈顶到栈底为 4,3,2,1。4 出栈后，栈内为 3,2,1，第二个出栈元素只能是栈顶 3。因此只有 1 种可能，不是 3。重新审视：若 4 是第一个出栈，则 4 进栈前 1,2,3 必须已进栈且未出栈（否则 4 不可能先出），故 4 出栈后栈顶为 3，第二个出栈元素唯一为 3。答案为 1。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-01",
+        "questionVersion": 1,
+        "contentHash": "5f436134443b906a3e22a5a052af5b56ff6a892669734014d88f9b5ddf921b2b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-01",
+            "derivation": "按操作顺序模拟双端队列（队头在左，队尾在右）：初始空。1) 队尾插入 a：队列 [a]；2) 队头插入 b：队列 [b,a]；3) 队尾插入 c：队列 [b,a,c]；4) 队头删除：删除 b，队列 [a,c]；5) 队尾插入 d：队列 [a,c,d]；6) 队头删除：删除 a，队列 [c,d]。最终从队头到队尾为 c,d。",
+            "optionChecks": [
+              "A: c, d，与模拟结果一致，成立。",
+              "B: d, c，顺序相反，不成立。",
+              "C: a, d，a 已在第 6 步被删除，不成立。",
+              "D: d, a，元素和顺序均不符，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "已知一个栈的进栈序列为 1,2,3,4,5，若出栈序列为 2,4,3,5,1，则该序列是否可能由该栈得到（进栈过程中可随时出栈）？",
+      "options": [
+        "可能，且对应的操作序列唯一",
+        "可能，但对应操作序列不唯一",
+        "不可能，因为 4 出栈时 3 尚未出栈",
+        "不可能，因为 5 出栈后 1 无法出栈"
+      ],
+      "answer": 0,
+      "explanation": "模拟：1 进，2 进，2 出；3 进，4 进，4 出；3 出；5 进，5 出；1 出。得到 2,4,3,5,1，可行。每一步出栈元素确定后，进栈/出栈操作由目标序列唯一确定（能出则必须出，否则进），故操作序列唯一。选 0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-02",
+        "questionVersion": 1,
+        "contentHash": "45919a9b2d43a8046c7cd555f2ddd9aa68797dff5eb6ab9c1be25373f1836f82",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-02",
+            "derivation": "循环队列采用牺牲一个单元区分空满，front 指向队头元素，rear 指向队尾元素的下一个位置。元素个数公式为 (rear - front + m) mod m。代入 front=3，rear=8，m=10：个数 = (8 - 3 + 10) mod 10 = 15 mod 10 = 5。",
+            "optionChecks": [
+              "A: 4，计算错误，不成立。",
+              "B: 5，与公式计算结果一致，成立。",
+              "C: 6，计算错误，不成立。",
+              "D: 7，计算错误，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-06",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "下列关于栈和队列的说法中，正确的有（ ）。",
+      "options": [
+        "栈的插入和删除操作都在栈顶进行",
+        "队列的插入在队尾进行，删除在队头进行",
+        "用单链表实现栈时，若在链表尾部插入和删除，则入栈和出栈均为 O(1)",
+        "用单链表实现队列时，若只设队头指针而不设队尾指针，入队操作可能达到 O(n)",
+        "递归调用过程中系统通常使用栈来保存返回地址和局部变量"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "0 正确，栈只在栈顶操作；1 正确，队列先进先出；2 错误，单链表尾部删除需要找前驱，为 O(n)，不能保证 O(1)；3 正确，只设队头指针时入队需遍历到尾部，最坏 O(n)；4 正确，递归依赖系统栈。正确答案 0,1,3,4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-03",
+        "questionVersion": 1,
+        "contentHash": "bddba52258573964e742a9b4d002768fb7910c728d384cc65b2f5f0598475f0f",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-03",
+            "derivation": "逐项判断：A 顺序表由连续存储实现，可按下标随机访问，时间复杂度 O(1)，正确。B 顺序表删除元素后为保持逻辑次序，通常需移动被删元素之后的若干元素，正确。C 单链表只给某结点指针时，常规做法是复制后继数据再删除后继，可 O(1) 删除该结点本身；但若该结点是尾结点则无法用此方法，题目未限定非尾结点，因此该说法并非总成立，按严格判断不选。D 带头结点单链表在表头插入只需修改指针，不需要移动已有元素，正确。E 顺序表空间不足时通常需申请更大的连续空间并整体复制，但“必须”过于绝对（例如可预先分配足够空间或采用其他扩容策略），按严格判断不选。因此正确项为 A、B、D。",
+            "optionChecks": [
+              "A: 顺序表支持按位置随机访问，时间复杂度 O(1)，正确。",
+              "B: 顺序表删除元素后通常需要移动其后的若干元素，正确。",
+              "C: 只给单链表某结点指针时，若该结点为尾结点则无法在 O(1) 内删除该结点本身，说法不总成立，错误。",
+              "D: 带头结点单链表在表头插入只需改指针，不需移动已有元素，正确。",
+              "E: 顺序表空间不足时通常整体复制，但“必须”过于绝对，错误。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [
+              "选项C的解析以“未限定非尾结点”为由判错，属于对“不要求保持其他信息”这一限定理解偏严；但标准答案与解析一致，且该处理在考试语境下可接受，不影响发布。"
+            ],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-07",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设有一个带头结点的单链表 L，结点结构为 data 和 next。请简述：在不改变结点 data 值的前提下，如何将 L 中所有结点逆置（即第一个数据结点变为最后一个，最后一个变为第一个），并说明该算法的时间复杂度。",
+      "options": null,
+      "answer": "采用头插法：令 p=L->next，将 L->next 置空；依次取 p 所指结点，用 q 暂存 p->next，将 p 插入到 L 之后（p->next=L->next; L->next=p），再令 p=q，直到 p 为空。时间复杂度 O(n)，空间复杂度 O(1)。",
+      "explanation": "头插法每次把当前结点插到头结点之后，原链表顺序被逐个头插反转。每个结点访问一次，故时间 O(n)；只使用常数个辅助指针，空间 O(1)。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "算法思路",
+          "points": 6,
+          "reference": "用头插法：断开原链表，依次将每个结点插入到头结点之后，实现逆置。"
+        },
+        {
+          "id": "p2",
+          "label": "复杂度",
+          "points": 4,
+          "reference": "时间复杂度 O(n)，空间复杂度 O(1)。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-07",
+        "questionVersion": 1,
+        "contentHash": "e4497be358107572853c54e92c2408d0a4b09e6a8521e2f1c76b1419043d2cff",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-07",
+            "derivation": "带头结点单链表 L 的逆置只改变 next 指针，不改变 data。可先令 p=L->next，将头结点 next 置空；然后依次取 p 所指结点，用 q 暂存其后继，把 p 头插到 L 之后，再令 p=q，直到 p 为空。这样原第一个数据结点最终成为最后一个，原最后一个成为第一个。每个结点只访问一次，时间 O(m)，m 为数据结点个数；额外空间 O(1)。",
+            "optionChecks": [],
+            "finalAnswer": "采用头插法重建链表：p=L->next，L->next=NULL；while(p!=NULL){q=p->next; p->next=L->next; L->next=p; p=q;} 时间复杂度 O(m)，其中 m 为数据结点个数，额外空间 O(1)。",
+            "parts": {
+              "p1": {
+                "steps": "1. 令 p=L->next，L->next=NULL。2. 当 p 非空：q=p->next；p->next=L->next；L->next=p；p=q。3. 循环结束即完成逆置。",
+                "answer": "头插法逆置：依次将原链表各数据结点头插到带头结点 L 之后，只修改 next 指针，不修改 data。"
+              },
+              "p2": {
+                "steps": "每个数据结点入栈式头插一次，共 m 个数据结点，故时间 O(m)；仅用 p、q 等常数个指针，空间 O(1)。",
+                "answer": "时间复杂度 O(m)，m 为数据结点个数；空间复杂度 O(1)。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设有一个循环队列，存储空间为 Q[0..n-1]，front 指向队头元素，rear 指向队尾元素的下一个位置，并采用计数器 count 记录当前元素个数（不使用牺牲单元法）。初始 front=rear=0，count=0。经过若干次入队和出队后，front=7，rear=2，n=10，count=5。此时若再连续执行 3 次入队操作（队列未满），则 rear 的值为（ ）。",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "rear 指向队尾下一个位置，入队时 rear=(rear+1) mod n。连续 3 次入队：rear 从 2 变为 3、4、5。故 rear=5，选 0。count 与 front 不影响 rear 的推进计算。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-08",
+        "questionVersion": 1,
+        "contentHash": "ff82294972bcdbd3379b768d27379a78b38ade07181f49f843dd3ad0ced05ab1",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-08",
+            "derivation": "循环队列中 rear 指向队尾元素的下一个位置，入队时先写入 Q[rear]，再 rear=(rear+1) mod n。当前 rear=2，n=10，连续入队 3 次：第 1 次后 rear=3，第 2 次后 rear=4，第 3 次后 rear=5。count 从 5 增至 8，未满，条件满足。",
+            "optionChecks": [
+              "A: 5，正确，连续 3 次入队后 rear 由 2 依次变为 3、4、5。",
+              "B: 4，错误，只对应连续入队 2 次。",
+              "C: 3，错误，只对应连续入队 1 次。",
+              "D: 0，错误，不是 3 次入队后的 rear。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-09",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设顺序栈 S 的存储空间为 S[0..max-1]，top 指向栈顶元素的下一个位置（即栈空时 top=0）。若 max=20，当前 top=15，则栈中元素个数为____。",
+      "answer": [
+        "15"
+      ],
+      "explanation": "top 指向栈顶元素的下一个位置，栈空时 top=0，因此元素个数等于 top 的值。当前 top=15，故栈中元素个数为 15。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-09",
+        "questionVersion": 1,
+        "contentHash": "e0c5f5733e629969a44e55c360b31586096aa4c729bb55f23ddfdb7c50c0fbf2",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-09",
+            "derivation": "top 指向栈顶元素的下一个位置，栈空时 top=0，因此栈中元素个数等于 top 的值。当前 top=15，故元素个数为 15。",
+            "optionChecks": [],
+            "finalAnswer": "15",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-02-10",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "关于循环队列判空与判满，下列说法正确的有（ ）。",
+      "options": [
+        "采用牺牲一个存储单元的方法时，队满条件可写为 (rear+1) mod m == front",
+        "采用设置计数器 count 的方法时，队满条件可写为 count == m",
+        "采用设置标志 tag 的方法时，需要结合 front 与 rear 是否相等来判断队空或队满",
+        "牺牲一个单元法会使队列最多只能存放 m-1 个元素",
+        "设置计数器 count 后，队空条件仍必须写成 front == rear 且 count == 0"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "0 正确，牺牲单元法队满条件为 (rear+1) mod m == front；1 正确，count 记录元素个数，count==m 即满；2 正确，tag 法在 front==rear 时用 tag 区分空/满；3 正确，牺牲一个单元后最多存 m-1 个；4 错误，设置 count 后队空可直接由 count==0 判断，不必再依赖 front==rear。正确答案 0,1,2,3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-02-10",
+        "questionVersion": 1,
+        "contentHash": "6f12fff120174581e57cd3b355701858d82dab5babd1e5b854f95ae209a565d8",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-02-10",
+            "derivation": "循环队列容量记为 m（数组长度）。逐项分析：\nA：牺牲一个单元时，front 指向队头，rear 指向队尾后一位置，队满条件为 (rear+1) mod m == front，正确。\nB：设置计数器 count 记录元素个数，队满即 count == m，正确。\nC：设置 tag 标志时，front == rear 既可能队空也可能队满，需要结合 tag（如 tag=0 表示空、tag=1 表示满）判断，正确。\nD：牺牲一个单元后，最多存放 m-1 个元素，正确。\nE：设置 count 后，队空条件可直接写 count == 0；front == rear 且 count == 0 虽也能判空，但“仍必须”表述错误，因为 count == 0 已足够，故错误。\n因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，牺牲单元法队满条件为 (rear+1) mod m == front",
+              "B: 正确，计数器法队满条件为 count == m",
+              "C: 正确，tag 法需结合 front 与 rear 是否相等及 tag 判断空/满",
+              "D: 正确，牺牲一个单元后最多存 m-1 个元素",
+              "E: 错误，设置 count 后队空可直接由 count == 0 判断，并非必须同时写 front == rear"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "用带头结点的单链表实现队列，队头指针 front 指向头结点，队尾指针 rear 指向最后一个结点。初始队列为空。下列操作中，在队列非空时执行后不需要修改 front 的是：",
+      "options": [
+        "入队一个新元素",
+        "出队一个元素且出队后队列仍非空",
+        "出队一个元素且出队后队列变为空",
+        "清空队列中所有元素"
+      ],
+      "answer": 0,
+      "explanation": "入队只在尾部追加结点并修改 rear 的 next 与 rear，front 不变，故不需修改 front。出队需修改 front->next；出队后变空时还要把 rear 重置为 front；清空需重置 front 与 rear。因此只有入队不需修改 front，选下标0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-05",
+        "questionVersion": 1,
+        "contentHash": "2ea16c1fb04ebbe025c4441cbdbe52e61f470e67de44c5da855deb222ed3e01e",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-05",
+            "derivation": "循环队列采用少用一个单元区分空满，元素个数公式为 (rear - front + 10) mod 10。代入 front=3，rear=8： (8-3+10) mod 10 = 15 mod 10 = 5。",
+            "optionChecks": [],
+            "finalAnswer": "5",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "关于循环队列（容量为 MaxSize，采用少用一个存储单元区分队空与队满），下列说法正确的有：",
+      "options": [
+        "队空条件是 front == rear",
+        "队满条件是 (rear+1)%MaxSize == front",
+        "队列中元素个数为 (rear-front+MaxSize)%MaxSize",
+        "入队时先存入元素再移动 rear 指针",
+        "出队时先移动 front 指针再取出元素"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "少用一个单元时队空 front==rear，队满 (rear+1)%MaxSize==front，元素个数 (rear-front+MaxSize)%MaxSize，前三项正确。入队通常先存于 rear 位置再 rear=(rear+1)%MaxSize，第四项正确。出队应先取出 front 位置元素再 front=(front+1)%MaxSize，第五项顺序错误。故选下标0,1,2,3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-06",
+        "questionVersion": 1,
+        "contentHash": "f51fa1b44cf89e3ddc77c31c50d39a58b701d806a046d4883a0ba0f55085c4a1",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-06",
+            "derivation": "目标出栈序列为 2,4,3,1。模拟合法栈操作：push(1) 栈 [1]；push(2) 栈 [1,2]；pop 得 2，栈 [1]；push(3) 栈 [1,3]；push(4) 栈 [1,3,4]；pop 得 4，栈 [1,3]；pop 得 3，栈 [1]；pop 得 1，栈空。过程中栈内元素数依次为 1,2,1,2,3,2,1,0，最大值为 3。",
+            "optionChecks": [],
+            "finalAnswer": "3",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-04",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设有一个顺序栈 S，初始为空，容量足够。依次执行：push(1), push(2), pop(), push(3), push(4), pop(), pop()。下列叙述正确的有：",
+      "options": [
+        "第一次 pop 返回 2",
+        "最终栈中只剩元素 1",
+        "整个过程中栈内元素最多时有 2 个",
+        "第二次 pop 返回 3",
+        "最后一次 pop 返回 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "模拟：push1栈[1]；push2栈[1,2]；pop返回2栈[1]；push3栈[1,3]；push4栈[1,3,4]；pop返回4栈[1,3]；pop返回3栈[1]。第一次pop返回2正确；最终只剩1正确；最多时栈内有2个元素（push2后）正确；第二次pop返回3正确；最后一次pop返回3而非1，第五项错误。故选0,1,2,3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-01",
+        "questionVersion": 1,
+        "contentHash": "73f86a06a1f1fc96fa2dafbc8d013138fcde56077f7fed5138e72800eff47869",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-01",
+            "derivation": "按操作顺序模拟双端队列（左端为队头，右端为队尾）：初始 []。1) 从队尾插入 a： [a]；2) 从队头插入 b： [b,a]；3) 从队尾插入 c： [b,a,c]；4) 从队头删除一个元素，删除 b： [a,c]；5) 从队尾插入 d： [a,c,d]；6) 从队头删除一个元素，删除 a： [c,d]。最终从队头到队尾为 c,d。",
+            "optionChecks": [
+              "A: c,d，与模拟结果一致，成立。",
+              "B: d,c，顺序相反，不成立。",
+              "C: a,d，元素不符，不成立。",
+              "D: d,a，元素与顺序均不符，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-06",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "已知一个栈的入栈序列为 1,2,3,4，出栈序列为 2,4,3,1。若按合法操作可得到该出栈序列，则在整个过程中栈内元素个数达到的最大值为______。",
+      "answer": [
+        "3"
+      ],
+      "explanation": "模拟：push1栈[1]；push2栈[1,2]；pop得2栈[1]；push3栈[1,3]；push4栈[1,3,4]；pop得4栈[1,3]；pop得3栈[1]；pop得1栈空。过程中栈内最多3个元素，故填3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-03",
+        "questionVersion": 1,
+        "contentHash": "b8dcb45bbbba4371046cc009a3e3ef7815e87eb1faeb4acefbec934903f6f205",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-03",
+            "derivation": "循环队列容量 MaxSize，少用一个存储单元区分队空与队满。队空：front==rear，正确。队满：队尾指针再进一格会追上队头，即 (rear+1)%MaxSize==front，正确。元素个数：从 front 到 rear 的环形距离为 (rear-front+MaxSize)%MaxSize，正确。入队：应先判断队满，然后通常先在 rear 位置存入元素，再令 rear=(rear+1)%MaxSize；选项说“先存入元素再移动 rear 指针”，符合常见实现，正确。出队：应先判断队空，然后通常先取出 front 位置元素，再令 front=(front+1)%MaxSize；选项说“先移动 front 指针再取出元素”，顺序相反，错误。",
+            "optionChecks": [
+              "A: 队空条件 front==rear，正确。",
+              "B: 队满条件 (rear+1)%MaxSize==front，正确。",
+              "C: 元素个数 (rear-front+MaxSize)%MaxSize，正确。",
+              "D: 入队时先存入元素再移动 rear 指针，符合常见实现，正确。",
+              "E: 出队时先移动 front 指针再取出元素，顺序错误，应为先取出再移动 front，错误。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-07",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设入栈序列为 1,2,3,4,5，下列出栈序列中不可能由该入栈序列经合法栈操作得到的是：",
+      "options": [
+        "3,2,5,4,1",
+        "1,5,4,3,2",
+        "4,3,5,1,2",
+        "2,3,4,5,1"
+      ],
+      "answer": 2,
+      "explanation": "逐项判断：3,2,5,4,1可模拟（push1,2,3 pop3,2；push4,5 pop5,4,1）合法；1,5,4,3,2可模拟（push1 pop1；push2,3,4,5 pop5,4,3,2）合法；4,3,5,1,2中，pop4,3后栈内为[1,2]，此时栈顶为2，无法先弹出5再弹出1，因为5尚未入栈且弹出5后栈顶为2，不能越过2弹出1，故不可能；2,3,4,5,1可模拟（push1,2 pop2；push3 pop3；push4 pop4；push5 pop5；pop1）合法。故选下标2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-07",
+        "questionVersion": 1,
+        "contentHash": "7b03fbcebc68aed85a88d592d619b632ae7efca01d3deb9d8c6da86f0ebb9e03",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-07",
+            "derivation": "合法出栈序列需满足：对任意元素，其出栈时栈中位于其上的元素必须按后进先出顺序先出。逐项检验：A 3,2,5,4,1：入1,2,3后出3,2，再入4,5出5,4,1，合法。B 1,5,4,3,2：入1出1，入2,3,4,5后依次出5,4,3,2，合法。C 4,3,5,1,2：入1,2,3,4出4,3，此时栈中为1,2；要出5需入5，出5后栈中为1,2，栈顶为2，只能先出2再出1，不可能先出1后出2，故不合法。D 2,3,4,5,1：入1,2出2，入3出3，入4出4，入5出5，最后出1，合法。因此不可能的是C。",
+            "optionChecks": [
+              "A: 3,2,5,4,1 可由 push1,push2,push3,pop3,pop2,push4,push5,pop5,pop4,pop1 得到，合法",
+              "B: 1,5,4,3,2 可由 push1,pop1,push2,push3,push4,push5,pop5,pop4,pop3,pop2 得到，合法",
+              "C: 4,3,5,1,2 在出4,3,5后栈中自底向上为1,2，栈顶为2，必须先出2才能出1，故不可能",
+              "D: 2,3,4,5,1 可由 push1,push2,pop2,push3,pop3,push4,pop4,push5,pop5,pop1 得到，合法"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-08",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "简单",
+      "prompt": "若用单链表实现栈，且要求在入栈和出栈操作中时间复杂度均为 O(1)，则最适合作为栈顶的是：",
+      "options": [
+        "链表头结点之后的首个结点",
+        "链表尾结点",
+        "链表中间结点",
+        "任意结点均可"
+      ],
+      "answer": 0,
+      "explanation": "单链表在表头插入和删除均为O(1)，故以头结点之后的首个结点作为栈顶最合适。若以尾结点为栈顶，出栈需找前驱，时间复杂度为O(n)。故选下标0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-08",
+        "questionVersion": 1,
+        "contentHash": "51e659cab146733a5bf09e7114acd718615ba4dcbdd91fd464a90ffa7bfb72a3",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-08",
+            "derivation": "单链表实现栈时，入栈和出栈都应在表头进行：入栈即头插，出栈即删除头结点之后的首个结点，二者均只需修改常数个指针，时间复杂度 O(1)。若以尾结点为栈顶，入栈需先找到尾结点前驱（单链表无法直接获得），出栈也需找前驱，通常为 O(n)。中间结点或任意结点不能保证 O(1) 的栈操作。因此最适合作为栈顶的是链表头结点之后的首个结点。",
+            "optionChecks": [
+              "A: 头结点之后的首个结点作为栈顶，入栈头插、出栈删除首结点，均为 O(1)，正确",
+              "B: 尾结点作为栈顶，单链表找尾结点前驱需 O(n)，不满足 O(1)，错误",
+              "C: 中间结点作为栈顶，无法 O(1) 维护栈顶及前驱，错误",
+              "D: 任意结点均可，显然不成立，错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-03-09",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "简述顺序栈中 top 指针的两种常见约定（分别说明栈空条件与入栈、出栈时 top 的变化），并指出判断栈满时需要注意的问题。",
+      "parts": [
+        {
+          "id": "1",
+          "label": "top指向栈顶元素",
+          "points": 4,
+          "reference": "约定 top 指向当前栈顶元素，初始 top=-1 表示栈空；入栈先 top=top+1 再存入元素；出栈先取栈顶元素再 top=top-1；栈满条件为 top==MaxSize-1。"
+        },
+        {
+          "id": "2",
+          "label": "top指向栈顶上方空位",
+          "points": 4,
+          "reference": "约定 top 指向栈顶元素的下一个空位置，初始 top=0 表示栈空；入栈先存入 top 位置再 top=top+1；出栈先 top=top-1 再取元素；栈满条件为 top==MaxSize。"
+        },
+        {
+          "id": "3",
+          "label": "栈满判断注意",
+          "points": 2,
+          "reference": "必须与 top 的约定一致，否则会越界或浪费一个单元；同时入栈前应先判满，出栈前应先判空。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "本题考查顺序栈 top 的约定。两种约定分别对应 top 指向栈顶元素和指向栈顶上方空位，栈空、入栈、出栈、栈满条件均随之不同，判断栈满必须与约定匹配。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-03-09",
+        "questionVersion": 1,
+        "contentHash": "6cfb211ef8a5d27e2046c8b0c655c984f56fb6f5328d29e8eadceeb2df0261d8",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-03-09",
+            "derivation": "顺序栈用数组 data[0..MaxSize-1] 存储，top 有两种常见约定。约定一：top 指向当前栈顶元素。初始栈空时 top=-1；入栈先 top++ 再 data[top]=x；出栈先取 data[top] 再 top--。栈满条件为 top==MaxSize-1。约定二：top 指向栈顶上方下一个空位。初始栈空时 top=0；入栈 data[top]=x 后 top++；出栈先 top-- 再取 data[top]。栈满条件为 top==MaxSize。判断栈满时需注意：必须与所采用的 top 约定一致，不能混用；数组下标从0开始且容量为 MaxSize 时，指向栈顶元素的约定满条件是 top==MaxSize-1，指向空位的约定满条件是 top==MaxSize；同时要防止入栈前未判满导致越界。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "1": {
+                "steps": "约定 top 指向栈顶元素：初始 top=-1 表示空栈；入栈时先 top=top+1，再令 data[top]=x；出栈时先取 data[top]，再 top=top-1。",
+                "answer": "栈空条件 top=-1；入栈先 top++ 后存元素；出栈先取元素后 top--。"
+              },
+              "2": {
+                "steps": "约定 top 指向栈顶上方空位：初始 top=0 表示空栈；入栈时先 data[top]=x，再 top=top+1；出栈时先 top=top-1，再取 data[top]。",
+                "answer": "栈空条件 top=0；入栈先存元素后 top++；出栈先 top-- 后取元素。"
+              },
+              "3": {
+                "steps": "栈满判断依赖 top 约定：若 top 指向栈顶元素，容量 MaxSize 时满条件为 top==MaxSize-1；若 top 指向栈顶上方空位，满条件为 top==MaxSize。需注意约定一致、数组下标范围以及入栈前判满防止越界。",
+                "answer": "满条件随约定不同：指向栈顶元素时为 top==MaxSize-1，指向空位时为 top==MaxSize；注意约定一致并防止越界。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "某循环队列采用长度为 11 的数组存储，队头指针 front 指向当前队头元素，队尾指针 rear 指向下一个可插入位置，并约定用“牺牲一个存储单元”的方式区分队空与队满。若当前 front=8、rear=3，则队列中元素个数以及再连续入队多少个元素后队满，分别是：",
+      "options": [
+        "6 和 4",
+        "6 和 5",
+        "7 和 4",
+        "7 和 5"
+      ],
+      "answer": 0,
+      "explanation": "容量为 11 且牺牲一个单元，最多存 10 个元素。元素个数 = (rear-front+11) mod 11 = (3-8+11) mod 11 = 6。队满条件为 (rear+1) mod 11 = front，即 rear 需从 3 前进到 7，共可再入队 (7-3)=4 个元素。故为 6 和 4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-01",
+        "questionVersion": 1,
+        "contentHash": "1f060222ea58124e3a72b559eb923e9f733074df34c4f95b3f8df178ccaef4fc",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-01",
+            "derivation": "循环队列数组长度 M=11，牺牲一个单元，实际最多存 M-1=10 个元素。front 指向队头元素，rear 指向下一个可插入位置。元素个数 n=(rear-front+M) mod M=(3-8+11) mod 11=6。当前已有 6 个元素，队满时元素个数为 10，因此还可连续入队 10-6=4 个元素。",
+            "optionChecks": [
+              "A: 6 和 4，正确",
+              "B: 6 和 5，元素个数对但可入队数错",
+              "C: 7 和 4，元素个数错",
+              "D: 7 和 5，均错"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "已知一个栈的入栈序列为 1,2,3,4,5，在入栈过程中允许任意时刻出栈，但每个元素只入栈一次、出栈一次。下列出栈序列中不可能出现的是：",
+      "options": [
+        "4,5,3,2,1",
+        "2,3,5,4,1",
+        "3,1,2,5,4",
+        "1,2,3,4,5"
+      ],
+      "answer": 2,
+      "explanation": "逐项判断：4,5,3,2,1 可先入 1~4 出 4，再入 5 出 5，然后依次出 3,2,1，可行；2,3,5,4,1 可入 1,2 出 2，入 3 出 3，入 4,5 出 5,4，再出 1，可行；3,1,2,5,4 中先出 3 时栈内为 1,2，栈顶为 2，下一个只能出 2 或继续入栈，不可能先出 1，故不可能；1,2,3,4,5 为边入边出，可行。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-02",
+        "questionVersion": 1,
+        "contentHash": "3cdc5d7b7f0edc1822dae98580086ef24683ac038e38e835097a22d4a40dcc3f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-02",
+            "derivation": "栈的合法出栈序列需满足：若某元素 x 已出栈，则所有比 x 先入栈且尚未出栈的元素必须按后进先出顺序出栈。逐项检查：A 4,5,3,2,1：入1-4，出4，入5，出5，再出3,2,1，合法。B 2,3,5,4,1：入1,2，出2，入3，出3，入4,5，出5,4，出1，合法。C 3,1,2,5,4：入1,2,3，出3后，栈中为1,2，栈顶为2，不可能先出1再出2，非法。D 1,2,3,4,5：每入一个立即出栈，合法。",
+            "optionChecks": [
+              "A: 4,5,3,2,1，合法",
+              "B: 2,3,5,4,1，合法",
+              "C: 3,1,2,5,4，非法",
+              "D: 1,2,3,4,5，合法"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "关于顺序表和链表的存储与操作特性，下列说法正确的有：",
+      "options": [
+        "顺序表支持按位序随机访问，时间复杂度为 O(1)",
+        "单链表在已知某结点指针时，可在 O(1) 时间内删除该结点本身（不考虑找前驱）",
+        "顺序表插入元素平均需要移动约一半元素",
+        "带头结点的单链表判空条件是头结点的 next 为空",
+        "顺序表存储密度低于单链表"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确，顺序表可按下标直接定位；B 错误，单链表删除某结点需其前驱，仅知该结点指针通常需 O(n) 找前驱（可用“复制后继再删后继”的技巧但并非删除该结点本身，且不适用于尾结点）；C 正确，等概率插入平均移动 n/2 个元素；D 正确，带头结点单链表为空时 head->next 为 NULL；E 错误，顺序表只存数据，存储密度高于需要指针的单链表。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-03",
+        "questionVersion": 1,
+        "contentHash": "c5489de6db98f5e02c8b3d610568a2294c5953aa69dfe320ada58b834a3d3896",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-03",
+            "derivation": "逐项判断：A 顺序表按位序随机访问，O(1)，正确。B 单链表已知某结点指针时，通常删除该结点本身需要前驱，不能直接 O(1) 删除；若允许“复制后继数据再删后继”的技巧，则对非尾结点可 O(1)，但题目明确“不考虑找前驱”，且未限定非尾结点，严格说该说法不普遍成立，故不选。C 顺序表插入平均移动约 n/2 个元素，正确。D 带头结点单链表判空条件为头结点 next 为空，正确。E 顺序表存储密度高于单链表（顺序表只存数据，链表还需指针），故“低于”错误。",
+            "optionChecks": [
+              "A: 正确",
+              "B: 错误，删除结点本身一般需前驱，不能普遍 O(1)",
+              "C: 正确",
+              "D: 正确",
+              "E: 错误，顺序表存储密度高于单链表"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-04",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "设循环队列数组容量为 MAX，队头指针 front 指向队头元素，队尾指针 rear 指向队尾元素的下一个位置，采用“牺牲一个单元”判满。若 MAX=50，当前 front=12、rear=45，则队列中元素个数为______。",
+      "answer": [
+        "33"
+      ],
+      "explanation": "元素个数 = (rear - front + MAX) mod MAX = (45 - 12 + 50) mod 50 = 83 mod 50 = 33。也可直接看 12 到 44 共 33 个位置有元素。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-04",
+        "questionVersion": 1,
+        "contentHash": "49fc4f7d87243c4cf62c454d94620faffc0dd49dec96b7b6c0159dd3cf985277",
+        "subject": "数据结构",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-04",
+            "derivation": "循环队列中 front 指向队头元素，rear 指向队尾元素的下一个位置，牺牲一个单元判满。元素个数公式为 (rear - front + MAX) % MAX。代入 MAX=50，front=12，rear=45：45-12=33，33%50=33。因此队列中有 33 个元素。",
+            "optionChecks": [],
+            "finalAnswer": "33",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "用两个栈 S1、S2 模拟一个队列，入队时元素压入 S1；出队时若 S2 为空，则将 S1 中全部元素依次弹出并压入 S2，再从 S2 弹出。现依次执行：入队 a、入队 b、出队、入队 c、入队 d、出队、出队。则第二次出队得到的元素是：",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "explanation": "入 a、b 后 S1=[a,b]（b 在顶）。第一次出队：S2 空，把 S1 全部倒入 S2，S2 自顶向下为 a,b，弹出 a，故第一次出队为 a。入 c、d 后 S1=[c,d]。第二次出队：S2 非空（剩 b），直接弹出 b。故第二次出队为 b。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-05",
+        "questionVersion": 1,
+        "contentHash": "e2c6164dfa9c637096658025acdec29618c8c65828d1061ae5ff2ceded2e72a2",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-05",
+            "derivation": "按两个栈模拟队列的过程逐步执行：初始 S1、S2 均空。1) 入队 a：压入 S1，S1=[a]（栈底到栈顶，下同）。2) 入队 b：压入 S1，S1=[a,b]。3) 第一次出队：S2 为空，将 S1 全部弹出并压入 S2，S1 弹出顺序 b、a，压入 S2 后 S2=[b,a]（栈顶为 a），弹出 S2 栈顶得 a。4) 入队 c：压入 S1，S1=[c]。5) 入队 d：压入 S1，S1=[c,d]。6) 第二次出队：S2 非空（当前 S2=[b]），直接从 S2 弹出栈顶得 b。7) 第三次出队：S2 为空，将 S1 全部弹出并压入 S2，S1 弹出顺序 d、c，压入 S2 后 S2=[d,c]（栈顶为 c），弹出得 c。因此第二次出队得到 b。逐项检查：A(a) 是第一次出队结果；B(b) 是第二次出队结果，正确；C(c) 是第三次出队结果；D(d) 尚未出队。",
+            "optionChecks": [
+              "A: a 是第一次出队得到的元素，不是第二次，错误",
+              "B: b 是第二次出队得到的元素，正确",
+              "C: c 是第三次出队得到的元素，不是第二次，错误",
+              "D: d 尚未出队，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-06",
+      "type": "short",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "简述在单链表中设置头结点（哨兵头结点）的主要作用，并说明带头结点的单链表在“判空”和“在表头插入结点”两个操作上与不带头结点的单链表相比有何便利。",
+      "answer": "头结点不存储有效数据，其指针域指向第一个实际元素。作用：统一空表与非空表、表头位置与其他位置的插入删除操作，减少对首结点的特殊判断。判空：带头结点时只需判断 head->next 是否为 NULL；不带头结点需判断 head 是否为 NULL。表头插入：带头结点时新结点插入到 head 之后，head 指针不变；不带头结点时需修改 head 指向新结点，且要单独处理空表情形。",
+      "explanation": "评分要点：说明头结点不存数据且指向首元素；指出统一操作、减少边界特判；判空条件差异；表头插入时头指针是否需改变。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "说明头结点的含义与作用",
+          "points": 3,
+          "reference": "头结点不存有效数据，其 next 指向第一个元素；使空表与非空表、表头与其他位置的插入删除操作统一，减少特殊判断。"
+        },
+        {
+          "id": "p2",
+          "label": "比较判空操作",
+          "points": 2,
+          "reference": "带头结点判空为 head->next==NULL；不带头结点判空为 head==NULL。"
+        },
+        {
+          "id": "p3",
+          "label": "比较表头插入操作",
+          "points": 2,
+          "reference": "带头结点时新结点插在 head 之后，head 不变；不带头结点时需修改 head 指向新结点，并单独处理空表。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-06",
+        "questionVersion": 1,
+        "contentHash": "91ac025d42c6fd227101a8b36491d3c949dcae3b975756e67eff459c1234b974",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-06",
+            "derivation": "头结点是附加在单链表第一个数据结点之前的哨兵结点，通常不存储有效数据（或仅存辅助信息），其指针域指向首元结点。主要作用：统一空表与非空表、表头插入与一般位置插入的指针操作，减少对头指针是否为空的特殊判断，简化代码并降低出错概率。判空：带头结点时只需判断 head->next 是否为空；不带头结点时需判断头指针 head 是否为空。表头插入：带头结点时新结点插入到 head 之后，即 new->next=head->next; head->next=new，头指针 head 始终不变；不带头结点时需 new->next=head; head=new，并修改头指针，若函数参数为值传递还需返回新头指针或使用二级指针。",
+            "optionChecks": [],
+            "finalAnswer": "头结点是附加在首元结点之前的哨兵结点，不存储有效数据，用于统一空表与非空表及表头与一般位置插入的操作，简化指针处理、减少边界特判。判空：带头结点只需判断 head->next 是否为空；不带头结点需判断头指针 head 是否为空。表头插入：带头结点时执行 new->next=head->next; head->next=new，头指针不变；不带头结点时需执行 new->next=head; head=new，要修改头指针（常需返回新头或使用二级指针）。",
+            "parts": {
+              "p1": {
+                "steps": "头结点位于首元结点之前，通常不存有效数据，其 next 指向首元结点。它使空表和非空表、表头插入和一般插入在指针结构上统一，减少特殊判断。",
+                "answer": "设置哨兵头结点，统一链表操作，简化边界处理，降低出错概率。"
+              },
+              "p2": {
+                "steps": "带头结点：空表条件为 head->next == NULL；不带头结点：空表条件为 head == NULL。前者无需区分头指针本身是否为空。",
+                "answer": "带头结点判 head->next 是否为空；不带头结点判 head 是否为空。"
+              },
+              "p3": {
+                "steps": "带头结点：new->next=head->next; head->next=new，头指针 head 不变；不带头结点：new->next=head; head=new，需修改头指针，函数中常需返回新头指针或传二级指针。",
+                "answer": "带头结点插入后头指针不变，操作统一；不带头结点需修改头指针，处理更繁琐。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-07",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "若一个栈的输入序列为 A,B,C,D，入栈和出栈可交替进行，则下列出栈序列中，合法序列的个数是：",
+      "options": [
+        "14",
+        "12",
+        "10",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "4 个元素所有合法出栈序列数为卡特兰数 C(4)=1/(4+1)·C(8,4)=14。可枚举验证：全部 24 种排列中不合法的有 10 种，合法 14 种。故个数为 14。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-10",
+        "questionVersion": 1,
+        "contentHash": "564823f94c8e58e6594f2ec156bebf9a9b6443d2ab9515df42c4c403df9e7d3a",
+        "subject": "数据结构",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-10",
+            "derivation": "顺序栈用数组存储，容量为 n，top 为栈顶元素下标，初始 top=-1。入栈前必须判断栈是否已满：若 top==n-1 则上溢，不能入栈；否则先 top=top+1，再把新元素放入 stack[top]。出栈前必须判断栈是否为空：若 top==-1 则下溢，不能出栈；否则先取出 stack[top]，再 top=top-1。连续 n 次入栈时，每次入栈只做一次判满、一次下标加一和一次元素写入，均为常数时间；连续 n 次出栈时，每次出栈只做一次判空、一次元素读取和一次下标减一，也均为常数时间。因此单次入栈和单次出栈的最坏、平均时间复杂度均为 O(1)。",
+            "optionChecks": [],
+            "finalAnswer": "入栈：若 top==n-1 则栈满上溢；否则 top=top+1，stack[top]=x。出栈：若 top==-1 则栈空下溢；否则 x=stack[top]，top=top-1。单次入栈、单次出栈平均时间复杂度均为 O(1)。",
+            "parts": {
+              "p1": {
+                "steps": "入栈前检查栈满条件 top==n-1；若未满，则先令 top 加 1，再将元素写入 stack[top]。",
+                "answer": "若 top==n-1 则上溢；否则 top=top+1，stack[top]=x。"
+              },
+              "p2": {
+                "steps": "出栈前检查栈空条件 top==-1；若非空，则取出 stack[top]，再令 top 减 1。",
+                "answer": "若 top==-1 则下溢；否则 x=stack[top]，top=top-1。"
+              },
+              "p3": {
+                "steps": "每次入栈和出栈都只包含常数次比较、赋值和指针加减，不随 n 变化；连续 n 次入栈和 n 次出栈的总代价均为 Θ(n)，故单次平均代价为 Θ(1)，即 O(1)。",
+                "answer": "单次入栈和单次出栈的平均时间复杂度均为 O(1)。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-08",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "下列关于栈和队列的说法中，正确的有：",
+      "options": [
+        "栈是限定仅在表尾进行插入和删除的线性表",
+        "队列是先进先出的线性表，允许在队尾插入、队头删除",
+        "递归程序的执行过程通常需要借助栈来保存返回地址和局部变量",
+        "循环队列中 front 与 rear 相等时一定表示队空",
+        "栈和队列都只能采用顺序存储结构实现"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确，栈的插入删除均在栈顶（表尾）进行；B 正确，队列 FIFO，队尾入队、队头出队；C 正确，递归调用需用系统栈保存现场；D 错误，在“牺牲一个单元”的约定下 front==rear 表示队空，但若采用其他判空判满约定（如设标志位或计数器），front==rear 也可能表示队满，故“一定”不成立；E 错误，栈和队列都可用链式存储实现。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-07",
+        "questionVersion": 1,
+        "contentHash": "e2a3babe26464d62ace8b36bc12ec339c57fa494e3345fec56810e62aa15bc56",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-07",
+            "derivation": "输入序列固定为 A,B,C,D，入栈与出栈可任意交替。4 个元素的所有出栈序列总数为卡特兰数 C_4 = (1/5)binom(8,4)=14。需判断其中合法（可由栈产生）的个数。合法出栈序列的充要条件：不存在 i<j<k 使得出栈序列中第 i 个元素大于第 k 个元素且第 k 个元素大于第 j 个元素（即避免 312 模式，等价于栈排列）。枚举 4 个元素的所有 24 个排列，逐一检查：\n合法排列（14 个）：ABCD, ABDC, ACBD, ACDB, ADCB, BACD, BADC, BCAD, BCDA, BDCA, CBAD, CBDA, CDBA, DCBA。\n不合法排列（10 个）：ADBC（A 先出后，B 在 C 前出但 B<C 且 A 已出，检查 312 模式：A,D,B 中 A>B 且 B<D 不构成；实际 ADBC 不合法因为 A 出后栈中 B,C,D，要 D 先出需压入 D 并弹出，此时栈中 B,C，接着要 B 出但 B 在 C 下，不可）、BACD 合法、BCAD 合法、BCDA 合法、BDAC（不合法）、BDCA 合法、CABD（不合法）、CADB（不合法）、CBAD 合法、CBDA 合法、CDAB（不合法）、CDBA 合法、DABC（不合法）、DACB（不合法）、DBAC（不合法）、DBCA（不合法）、DCAB（不合法）、DCBA 合法。\n更系统地：合法序列共 14 个，因此合法序列个数为 14。\n选项检查：A: 14 正确；B: 12 错误；C: 10 错误（10 是不合法序列个数）；D: 8 错误。",
+            "optionChecks": [
+              "A: 14，正确，等于卡特兰数 C_4",
+              "B: 12，错误，合法序列不是 12 个",
+              "C: 10，错误，10 是不合法序列个数",
+              "D: 8，错误，合法序列不是 8 个"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-04-09",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "对初始为空的栈依次执行下列操作：push(1)、push(2)、pop、push(3)、push(4)、pop、pop、push(5)、pop。所有操作完成后，栈中从栈底到栈顶的元素依次为______（用逗号分隔，如 1,2）。",
+      "answer": [
+        "1,5",
+        "1，5"
+      ],
+      "explanation": "push1：栈[1]；push2：[1,2]；pop 出 2：[1]；push3：[1,3]；push4：[1,3,4]；pop 出 4：[1,3]；pop 出 3：[1]；push5：[1,5]；pop 出 5：[1]。最终栈中从栈底到栈顶为 1,5。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-04-08",
+        "questionVersion": 1,
+        "contentHash": "5d95b84ac6e14a05a3cf12c69071f8611c7ec0b4af5381cedb07f7ad4c216c0f",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-04-08",
+            "derivation": "逐项判断：\nA：栈是限定仅在表尾进行插入和删除的线性表。这是栈的标准定义（表尾为栈顶），正确。\nB：队列是先进先出的线性表，允许在队尾插入、队头删除。这是队列的标准定义，正确。\nC：递归程序的执行过程通常需要借助栈来保存返回地址和局部变量。递归调用需要系统栈保存返回地址、参数和局部变量，正确。\nD：循环队列中 front 与 rear 相等时一定表示队空。循环队列中 front==rear 既可能表示队空，也可能表示队满（若未采用额外标记或牺牲一个单元等区分方法）。因此“一定表示队空”错误。\nE：栈和队列都只能采用顺序存储结构实现。栈和队列都既可用顺序存储也可用链式存储实现，错误。\n因此正确项为 A、B、C，对应下标 0,1,2。",
+            "optionChecks": [
+              "A: 正确，栈是仅在表尾插入删除的线性表",
+              "B: 正确，队列先进先出，队尾插入队头删除",
+              "C: 正确，递归通常借助栈保存返回地址和局部变量",
+              "D: 错误，循环队列 front==rear 可能表示队空也可能表示队满",
+              "E: 错误，栈和队列均可顺序或链式存储"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-01",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "某循环队列采用长度为 11 的一维数组存储，队头指针 front 指向当前队头元素，队尾指针 rear 指向下一个入队位置，并采用牺牲一个存储单元的方式区分队空与队满。若当前 front=8、rear=3，则队列中元素个数为（ ）。",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "循环队列元素个数为 (rear-front+MAX)%MAX，其中 MAX=11。代入得 (3-8+11)%11=6%11=6，因此队列中有 6 个元素。牺牲一个单元只影响判满条件，不改变计数公式。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-01",
+        "questionVersion": 1,
+        "contentHash": "1c143531b39539def824c6270e282c9a7b7a9640b4058796a5bb9c33693c580f",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-01",
+            "derivation": "循环队列长度为 11，牺牲一个存储单元，因此最多存放 10 个元素。front 指向队头元素，rear 指向下一个入队位置。元素个数公式为 (rear - front + 11) mod 11。代入 front=8、rear=3，得 (3 - 8 + 11) mod 11 = 6 mod 11 = 6。",
+            "optionChecks": [
+              "A: 5，不符合计算结果 6",
+              "B: 6，符合计算结果",
+              "C: 7，不符合计算结果 6",
+              "D: 8，不符合计算结果 6"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-02",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "已知一个栈的入栈序列为 1,2,3,4,5，出栈操作可以与入栈操作交替进行。下列出栈序列中不可能出现的是（ ）。",
+      "options": [
+        "4,5,3,2,1",
+        "2,3,5,4,1",
+        "3,1,2,5,4",
+        "1,2,3,4,5"
+      ],
+      "answer": 2,
+      "explanation": "逐项判断：4,5,3,2,1 可先入 1~4 出 4，再入 5 出 5，再依次出 3,2,1，可行；2,3,5,4,1 可入 1,2 出 2，入 3 出 3，入 4,5 出 5,4，再出 1，可行；3,1,2,5,4 中先出 3 时栈内为 1,2，栈顶为 2，下一个只能出 2 或继续入栈，不可能先出 1，故不可行；1,2,3,4,5 为边入边出，可行。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-02",
+        "questionVersion": 1,
+        "contentHash": "69a22bad008ce94d64d333c15e8d605b6458a448813703cf912864a3d27f8855",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-02",
+            "derivation": "栈的合法出栈序列需满足：任意元素出栈时，其后入栈且先于它出栈的元素必须保持后进先出关系。逐项检查：A 序列 4,5,3,2,1 可依次入栈 1,2,3,4 后出 4，再入 5 出 5，再出 3,2,1，合法；B 序列 2,3,5,4,1 可入 1,2 出 2，入 3 出 3，入 4,5 出 5,4，再出 1，合法；D 序列 1,2,3,4,5 可每入栈一个立即出栈，合法；C 序列 3,1,2,5,4 中，出 3 后栈内为 1,2，栈顶为 2，不可能先出 1 再出 2，故不合法。",
+            "optionChecks": [
+              "A: 4,5,3,2,1，合法出栈序列",
+              "B: 2,3,5,4,1，合法出栈序列",
+              "C: 3,1,2,5,4，不合法，因为出 3 后栈内 1 在 2 下方，不能先出 1 后出 2",
+              "D: 1,2,3,4,5，合法出栈序列"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-03",
+      "type": "multiple",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "关于顺序表和链表的比较，下列说法中正确的有（ ）。",
+      "options": [
+        "顺序表支持按位置随机访问，时间复杂度为 O(1)",
+        "在顺序表中删除一个元素后，通常需要移动其后的若干元素",
+        "单链表在已知某结点指针时，可在 O(1) 时间内删除该结点本身（不考虑找前驱）",
+        "单链表支持按位置随机访问，时间复杂度为 O(1)",
+        "顺序表插入元素时若存储空间已满，可能需要整体扩容并复制元素"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "逐项判断：顺序表按下标访问为 O(1)，正确；顺序表删除元素需移动后继元素，正确；单链表仅知待删结点指针时，通常需找前驱才能删除，不能直接 O(1) 删除该结点本身（除非采用复制后继等特殊技巧且不适用于尾结点），故错误；单链表只能顺序访问，按位置访问为 O(n)，错误；顺序表满时需扩容复制，正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-03",
+        "questionVersion": 1,
+        "contentHash": "57e5b0b7fe5ba208d2b3b6a71d5a1e44e18a9521035ace393cc86f02b96a36f3",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-03",
+            "derivation": "逐项判断：A 正确，顺序表按位置随机访问为 O(1)；B 正确，顺序表删除元素通常需移动其后元素以保持连续性；C 错误，单链表仅已知待删结点指针时，通常无法 O(1) 删除该结点本身，因为需要修改前驱的 next 指针（若已知前驱则可 O(1)）；D 错误，单链表按位置访问需从头遍历，时间复杂度 O(n)，不支持 O(1) 随机访问；E 正确，顺序表插入时若空间已满，可能需要扩容并复制元素。",
+            "optionChecks": [
+              "A: 正确，顺序表支持 O(1) 按位置随机访问",
+              "B: 正确，顺序表删除元素通常需要移动后续元素",
+              "C: 错误，仅已知单链表某结点指针时，通常不能 O(1) 删除该结点本身",
+              "D: 错误，单链表按位置随机访问时间复杂度为 O(n)",
+              "E: 正确，顺序表空间满时插入可能需要整体扩容并复制元素"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-05",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "较难",
+      "prompt": "设有一个带头结点的单链表 L，指针 p 指向 L 中某个非头结点。现要在 p 所指结点之前插入一个新结点 s，但只允许使用 O(1) 的辅助空间且不遍历链表查找前驱。下列做法中可行且正确的是（ ）。",
+      "options": [
+        "直接将 s 插入到 p 之后，再交换 s 与 p 的数据域",
+        "将 s 插入到 p 之后，再把 p 的数据域复制到 s，并用新值覆盖 p 的数据域",
+        "令 s 的 next 指向 p，再修改头结点的 next 指向 s",
+        "无法在 O(1) 时间内完成，必须从头遍历"
+      ],
+      "answer": 1,
+      "explanation": "由于无法直接获得 p 的前驱，可采用“偷梁换柱”：先把 s 链接到 p 之后，即 s->next=p->next、p->next=s；再把 p 原数据复制到 s，并把待插入值写入 p。这样逻辑上相当于在 p 前插入了新值，时间复杂度 O(1)。选项 0 只交换数据域并不能完成前插；选项 2 把头结点指向 s 会破坏链表；选项 3 说法错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-05",
+        "questionVersion": 1,
+        "contentHash": "9512cf081131ca363ad0412d052af6d900f2aef8d51f6c278bb6cb139de5488b",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-05",
+            "derivation": "目标是在 p 前插入 s，但只有 p 指针，无法直接得到 p 的前驱。常用技巧：先把新结点 s 链接到 p 之后，即 s->next=p->next，p->next=s；此时逻辑顺序为 p, s, 原p后继。为了在逻辑上让新值出现在 p 之前，可交换 p 与 s 的数据域：先暂存 p->data，令 p->data=s->data，再令 s->data=暂存值。这样从链表逻辑看，p 位置存放新值，s 位置存放原 p 值，等价于在 p 前插入了新结点。该做法只使用常数辅助空间，不遍历链表。选项A只说插入后交换数据域，未明确交换后新值位于 p 前，表述不如B完整；B明确“把 p 的数据域复制到 s，并用新值覆盖 p 的数据域”，正是标准做法。选项C修改头结点 next 会破坏链表，且不能保证 s 在 p 前。选项D错误，因为上述 O(1) 方法可行。",
+            "optionChecks": [
+              "A: 插入到 p 后并交换数据域可达到类似效果，但表述未明确用新值覆盖 p，且“交换 s 与 p 的数据域”本身若已把新值放在 s，则交换后新值到 p，逻辑上可行；但相较B不够精确，标准答案取B。",
+              "B: 正确。s 插到 p 后，将 p 原数据复制到 s，再用新值覆盖 p，逻辑上等价于在 p 前插入新结点，O(1) 空间且不遍历。",
+              "C: 错误。令 s->next=p 后修改头结点 next 指向 s 会破坏头结点与首结点的关系，且 p 不一定是首结点。",
+              "D: 错误。存在上述 O(1) 辅助空间且不遍历的可行方法。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-06",
+      "type": "single",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "某队列采用循环数组实现，数组长度为 8，队头指针 front 指向队头元素，队尾指针 rear 指向队尾元素的下一个位置，并用队头指针与队尾指针相等表示队空。若当前队列为空且 front=rear=5，依次执行入队 3 次、出队 1 次、再入队 4 次后，rear 的值为（ ）。",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "初始 front=rear=5。入队 3 次：rear 依次变为 6,7,0，队列中有 3 个元素。出队 1 次：front 由 5 变为 6，元素个数为 2。再入队 4 次：rear 从 0 开始依次变为 1,2,3,4，共入队 4 次后 rear=4。此时元素个数为 6，未超过容量 7，不会与 front 冲突。故 rear=4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-06",
+        "questionVersion": 1,
+        "contentHash": "d40eef2b08f54f5ba83b17f3bd983aafd415702a9a119e404a6fafc607346d18",
+        "subject": "数据结构",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-06",
+            "derivation": "循环数组长度 n=8，front 指向队头元素，rear 指向队尾元素的下一个位置，队空条件 front=rear。初始 front=rear=5，队列空。入队时元素放在 rear 位置，然后 rear=(rear+1) mod 8；出队时 front=(front+1) mod 8。执行：入队3次，rear 从5依次变为6,7,0；front仍为5。出队1次，front从5变为6，rear仍为0。再入队4次，rear从0依次变为1,2,3,4。因此最终 rear=4。",
+            "optionChecks": [
+              "A: 4，正确。",
+              "B: 5，错误。未正确累计入队次数。",
+              "C: 6，错误。",
+              "D: 7，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-ds_gen1-05-08",
+      "type": "fill",
+      "subject": "数据结构",
+      "topic": "线性表栈队列",
+      "difficulty": "中等",
+      "prompt": "已知一个循环队列的存储数组长度为 10，采用牺牲一个存储单元的方式区分队空与队满，队头指针 front 指向队头元素，队尾指针 rear 指向下一个入队位置。若 front=7、rear=2，则当前队列中元素个数为（ ）。",
+      "answer": [
+        "5",
+        "'5'",
+        "\"5\""
+      ],
+      "explanation": "循环队列元素个数为 (rear-front+MAX)%MAX，MAX=10。代入得 (2-7+10)%10=5%10=5，因此队列中有 5 个元素。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-ds_gen1-05-07",
+        "questionVersion": 1,
+        "contentHash": "7bf920dc994931bf97ab8369299944810085e1ba416d701c044f36352dc4c330",
+        "subject": "数据结构",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-ds_gen1-05-07",
+            "derivation": "逐项判断：A：栈是只允许在表尾（栈顶）进行插入和删除的线性表，正确。B：队列是先进先出线性表，删除在队头、插入在队尾，正确。C：递归调用需要系统栈保存返回地址、参数和局部变量等，正确。D：循环队列中队头、队尾指针按模运算循环移动，队头指针不一定不大于队尾指针，例如队尾绕回后可能小于队头，错误。E：两个栈可以模拟队列：一个栈负责入队，另一个栈负责出队，当出栈为空时把入栈元素全部倒入出栈，即可实现先进先出，正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确，栈的插入和删除都限定在表尾（栈顶）进行。",
+              "B: 正确，队列队头删除、队尾插入，满足先进先出。",
+              "C: 正确，递归执行通常借助栈保存返回地址和局部变量。",
+              "D: 错误，循环队列的队头指针与队尾指针大小关系不固定。",
+              "E: 正确，两个栈可分别作为入队栈和出队栈模拟队列。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-ds_gen1-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

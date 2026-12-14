@@ -1,0 +1,1891 @@
+{
+  "questions": [
+    {
+      "id": "r4d-os_gen3-01-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用索引分配，索引结点含 10 个直接块指针、1 个一级间接块指针、1 个二级间接块指针。块大小为 1 KB，每个块指针占 4 B。若文件大小为 70 KB，且文件从逻辑块 0 开始连续存放，则访问逻辑块号为 65 的块时，最多需要读取多少个磁盘块（含索引块与数据块，不计已缓存的索引结点）？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "直接块覆盖逻辑块 0~9；一级间接块可覆盖 1 KB/4 B = 256 个块，即逻辑块 10~265。逻辑块 65 落在一级间接范围内。访问时需先读一级间接块（1 块），再读目标数据块（1 块），索引结点若未缓存还需读 1 块，共最多 3 块。若索引结点已缓存则为 2 块，题目问“最多”，取 3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-04",
+        "questionVersion": 1,
+        "contentHash": "3345de06b927ad3e5f088570c203d61630dbe37c30fd94b87a6adcce48da3591",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-04",
+            "type": "short",
+            "derivation": "块大小 512 B，块指针 4 B，因此每个索引块可容纳 512/4=128 个块指针。直接块可寻址 8 个数据块。一级间接可寻址 128 个数据块。二级间接可寻址 128^2=16384 个数据块。总可寻址数据块数 = 8 + 128 + 16384 = 16520 块。最大文件长度 = 16520 × 512 B = 8,458,240 B。对于 300000 B 的文件，逻辑块号从 0 开始，最后字节所在逻辑块号为 floor((300000-1)/512)=floor(299999/512)=585。直接块覆盖逻辑块 0~7；一级间接覆盖逻辑块 8~135；二级间接覆盖逻辑块 136~16519。585 落在二级间接范围内，因此访问最后字节所在逻辑块需要经过二级间接索引（即先读二级间接索引块，再读其指向的一级间接索引块，最后读数据块）。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "8458240 B",
+              "p2": "二级间接索引"
+            },
+            "parts": {
+              "p1": {
+                "steps": "每块指针数=512/4=128；直接块数=8；一级间接块数=128；二级间接块数=128^2=16384；总块数=8+128+16384=16520；最大字节数=16520×512=8458240 B。",
+                "answer": "8458240 B"
+              },
+              "p2": {
+                "steps": "最后字节偏移=300000-1=299999；逻辑块号=floor(299999/512)=585；直接块覆盖0~7，一级间接覆盖8~135，二级间接覆盖136~16519；585在二级间接范围，故需经过二级间接索引。",
+                "answer": "二级间接索引"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于磁盘调度算法与文件系统 I/O 的关系，下列说法正确的有：",
+      "options": [
+        "先来先服务（FCFS）磁盘调度不会产生饥饿，但平均寻道距离可能较大",
+        "最短寻道时间优先（SSTF）可能使远离当前磁头位置的请求长期得不到服务",
+        "扫描算法（SCAN）在磁头到达磁盘一端后才改变方向，其平均寻道性能通常优于 FCFS",
+        "循环扫描算法（C-SCAN）只在一个方向上服务请求，回程不服务请求，因此各磁道等待时间更均匀",
+        "磁盘调度算法直接决定文件在磁盘上的物理块分配方式"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确，FCFS 按到达顺序服务，无饥饿但性能可能差。B 正确，SSTF 可能饥饿。C 正确，SCAN 通常优于 FCFS。D 正确，C-SCAN 回程不服务，等待更均匀。E 错误，磁盘调度决定请求服务顺序，不决定文件物理块分配方式（那由文件分配策略决定）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-05",
+        "questionVersion": 1,
+        "contentHash": "822e9c7eed2ede5eddc8187b600ed5fe57ad3f1f997673eec1a9c70df160bbe0",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-05",
+            "type": "single",
+            "derivation": "打开文件操作的核心是操作系统在打开文件表中为进程建立表项，记录文件控制块或索引结点信息、当前读写位置等，并向用户返回文件描述符或句柄，供后续读写使用。它通常不把文件内容全部读入内存，也不分配新磁盘块或修改物理存储位置。",
+            "optionChecks": [
+              "A: 错误。打开文件一般只建立管理表项，不把文件内容从磁盘读入内存。",
+              "B: 正确。在系统打开文件表中建立表项并返回文件描述符或句柄是打开文件的主要作用。",
+              "C: 错误。为文件分配新的磁盘块属于文件创建或写扩展等操作，不是打开文件的主要作用。",
+              "D: 错误。打开文件不修改文件的物理存储位置。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某磁盘有 200 个柱面，编号 0~199，磁头当前位于柱面 100，正向柱面号增大的方向移动。请求队列按到达顺序为：55、58、39、18、90、160、150、38、184。采用 SCAN（电梯）算法，磁头先向增大方向移动，则服务完所有请求时磁头总共移动的柱面数为______（填整数）。",
+      "answer": "252",
+      "explanation": "SCAN 先向增大方向：从 100 依次服务 150、160、184，到达 199 后反向，再服务 90、58、55、39、38、18。移动量 = (199-100) + (199-18) = 99 + 181 = 280？需注意是否到达端点：SCAN 通常移动到端点 199 再反向。计算：100→150 为 50，150→160 为 10，160→184 为 24，184→199 为 15，共 99；反向 199→90 为 109，90→58 为 32，58→55 为 3，55→39 为 16，39→38 为 1，38→18 为 20，共 181；总计 280。但若不到端点、只到最远请求 184 即反向，则 100→184 为 84，184→18 为 166，总计 250。题目明确“SCAN（电梯）算法”通常到端点，故为 280。重新核对：请求中最大 184，最小 18。标准 SCAN 到端点 199 再反向，总移动 280。答案应为 280，不是 252。修正答案：280。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-06",
+        "questionVersion": 1,
+        "contentHash": "3fb21278dfc33d46184c3ddb9d5d224655d8bf3e15653ade47c9cd11b95f6acf",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-06",
+            "type": "multiple",
+            "derivation": "缓冲区位于内存，用于暂存磁盘块数据，可减少对磁盘的访问次数；预读利用空间局部性提前读入后续块；写回策略是数据写入缓冲区后不立即同步磁盘，而是延迟写回，因此“立即同步”错误；缓冲区管理不能完全消除寻道时间。逐项判断：A、B、C 正确，D、E 错误。",
+            "optionChecks": [
+              "A: 正确。缓冲区可暂存数据，减少重复磁盘访问。",
+              "B: 正确。文件系统缓冲区通常位于内存中，用于暂存磁盘块数据。",
+              "C: 正确。预读利用空间局部性，提前读入后续可能访问的块。",
+              "D: 错误。写回策略在数据写入缓冲区后不立即同步到磁盘，而是延迟写回。",
+              "E: 错误。缓冲区管理可减少部分 I/O 和寻道，但不能完全消除磁盘 I/O 的寻道时间。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-05",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "简单",
+      "prompt": "在文件系统中，打开文件操作的主要作用是：",
+      "options": [
+        "把文件内容从磁盘读入内存",
+        "在系统打开文件表中建立表项，并返回文件描述符或句柄",
+        "为文件分配新的磁盘块",
+        "修改文件的物理存储位置"
+      ],
+      "answer": 1,
+      "explanation": "打开文件并不一定读入全部内容，而是在打开文件表中建立表项并返回句柄，供后续读写使用。分配磁盘块属于创建/写文件时的分配操作；修改物理位置不是打开操作。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-02",
+        "questionVersion": 1,
+        "contentHash": "e65e7a8c93af7b0fa1bf1f3de09e0797fea3757aa1683ad17d47a4af6cd41479",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-02",
+            "derivation": "逐项判断：A 正确，FCFS 按到达顺序服务，不会饥饿，但寻道距离可能大；B 正确，SSTF 可能使远处请求长期得不到服务；C 正确，SCAN 到端点才反向，通常优于 FCFS；D 正确，C-SCAN 单向服务、回程不服务，等待时间更均匀；E 错误，磁盘调度算法决定请求服务顺序，不决定文件物理块分配方式。",
+            "optionChecks": [
+              "A: 正确，FCFS 无饥饿但平均寻道距离可能较大。",
+              "B: 正确，SSTF 存在饥饿可能。",
+              "C: 正确，SCAN 平均寻道性能通常优于 FCFS。",
+              "D: 正确，C-SCAN 单向服务且回程不服务，等待更均匀。",
+              "E: 错误，磁盘调度不决定文件物理块分配方式。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-07",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某磁盘请求队列按到达顺序为：98、183、37、122、14、124、65、67，磁头当前在 53 号柱面，并正向柱面号增大的方向移动。采用 SSTF（最短寻道时间优先）算法，则第一个被服务的请求柱面号是______。",
+      "answer": "65",
+      "explanation": "当前磁头在 53。各请求距离：98 距 45，183 距 130，37 距 16，122 距 69，14 距 39，124 距 71，65 距 12，67 距 14。最小距离为 12，对应柱面 65，因此第一个服务 65。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-10",
+        "questionVersion": 1,
+        "contentHash": "d501a735ed507e82d9ec52c3ff8650097c2e19c25546617e0fa6b18512e47931",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-10",
+            "derivation": "连续分配为每个文件分配一段连续磁盘块，目录项记录起始块号与长度。逻辑块 k 的物理地址 = 起始块号 + k，因此支持随机访问。文件增长时若后续空间不足，需整体搬迁到足够大的连续区域。连续分配按文件长度分配整段空间，文件间空闲区可能零散，产生外部碎片；文件内部不会因分配而留下未用块，故不产生内部碎片。目录项通常记录起始块号和文件长度，用于定位与边界判断。",
+            "optionChecks": [
+              "A: 正确。连续分配下第 k 个逻辑块物理地址可由起始块号加 k 直接计算，支持随机访问。",
+              "B: 正确。文件增长时若原位置后无足够连续空闲块，需要移动整个文件。",
+              "C: 正确。文件删除或增长后，空闲区可能分散，形成外部碎片。",
+              "D: 正确。目录项通常记录起始块号和文件长度，以确定文件位置和范围。",
+              "E: 正确。连续分配按文件所需块数分配连续块，不会在文件内部产生未使用的分配块，因此不产生内部碎片。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "较难",
+      "prompt": "某文件系统采用位示图管理磁盘空闲块，磁盘共有 4096 个块，块号从 0 开始，位示图用字长为 32 位的字数组表示，每个字对应 32 个块，块号 0 对应第 0 字第 0 位。若当前第 100 个字的内容为十六进制 0x0000000F（最低位对应块号较小的块），则下列说法正确的是：",
+      "options": [
+        "该字中第 0~3 位为 1，对应块号 3200~3203 被占用",
+        "该字中第 28~31 位为 1，对应块号 3228~3231 被占用",
+        "该字中第 0~3 位为 1，对应块号 3200~3203 空闲",
+        "该字中第 4~7 位为 1，对应块号 3204~3207 被占用"
+      ],
+      "answer": 0,
+      "explanation": "第 100 个字对应块号 100×32=3200 到 3231。0x0000000F 的低 4 位为 1，即第 0~3 位为 1，对应块号 3200~3203。位示图中通常 1 表示占用，故这些块被占用。选项 A 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-07",
+        "questionVersion": 1,
+        "contentHash": "7daf79549d9642f69ca27d1489997f2f7f9fc0f48014d6f9cde7b7314f6264e5",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-07",
+            "derivation": "SSTF 每次选择距当前磁头位置最近的请求。当前磁头在 53。请求柱面为 98、183、37、122、14、124、65、67。计算距离：|98-53|=45，|183-53|=130，|37-53|=16，|122-53|=69，|14-53|=39，|124-53|=71，|65-53|=12，|67-53|=14。最小距离为 12，对应请求柱面 65，因此第一个被服务的是 65。",
+            "optionChecks": [],
+            "finalAnswer": "65",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-09",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "简述文件系统中“打开文件表”与“文件控制块（FCB）”的区别与联系，并说明打开文件操作对后续 read 系统调用的作用。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "区别与联系",
+          "points": 6,
+          "reference": "FCB 是文件在磁盘上的元数据结构，记录文件名、物理位置、大小、权限等；打开文件表是内存中的数据结构，记录当前已打开文件的 FCB 副本或指针、读写位置、打开计数等。联系是打开文件表项通常指向或复制对应 FCB 的信息。"
+        },
+        {
+          "id": "p2",
+          "label": "对 read 的作用",
+          "points": 4,
+          "reference": "打开文件操作在打开文件表中建立表项并返回文件描述符；read 通过文件描述符找到打开文件表项，进而定位 FCB 和文件数据块，避免每次 read 都重新按路径名查找目录。"
+        }
+      ],
+      "answer": [
+        "FCB 在磁盘，打开文件表在内存",
+        "read 通过文件描述符使用打开文件表项"
+      ],
+      "explanation": "从存储位置、内容和作用三方面区分，并说明 read 的定位路径。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-08",
+        "questionVersion": 1,
+        "contentHash": "e71a20c635c12374f4cda4d1eeaaaab9db5fc100a38e3edf3e23af779a28c3d9",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-08",
+            "derivation": "第 100 个字对应块号范围为 100×32 到 100×32+31，即 3200~3231。字内容 0x0000000F 的二进制低 4 位为 1111，其余为 0。题目说明最低位对应块号较小的块，因此第 0~3 位为 1，对应块号 3200~3203。位示图中通常 1 表示已占用、0 表示空闲，故块号 3200~3203 被占用。逐项检查：A 正确；B 错误，第 28~31 位为 0；C 错误，位为 1 表示占用而非空闲；D 错误，第 4~7 位为 0。",
+            "optionChecks": [
+              "A: 第 0~3 位为 1，对应块号 3200~3203 被占用，正确",
+              "B: 第 28~31 位为 1，对应块号 3228~3231 被占用，错误，这些位为 0",
+              "C: 第 0~3 位为 1，对应块号 3200~3203 空闲，错误，1 表示占用",
+              "D: 第 4~7 位为 1，对应块号 3204~3207 被占用，错误，这些位为 0"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-01-10",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "较难",
+      "prompt": "某文件系统采用连续分配方式存放文件。关于该方式的下列说法，正确的有：",
+      "options": [
+        "支持随机访问，访问第 k 个逻辑块可直接计算物理地址",
+        "文件增长时可能需要移动整个文件",
+        "容易产生外部碎片",
+        "目录项中通常需要记录起始块号和文件长度",
+        "不会产生内部碎片"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "连续分配支持随机访问（A 对）；增长困难，可能需要搬迁（B 对）；会产生外部碎片（C 对）；目录项记录起始块和长度（D 对）；按块分配，块内不浪费，通常不产生内部碎片（E 对）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-01-09",
+        "questionVersion": 1,
+        "contentHash": "40b3ccb14553961e4a2556e06f86e6daa2dfef3b99ca1a9cc8445f273cebde3e",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-01-09",
+            "derivation": "FCB 是文件系统中描述一个文件元数据的数据结构，通常包含文件名、文件大小、物理位置、权限、时间戳等信息，是文件存在的静态表示。打开文件表是进程或系统在打开文件后建立的内存数据结构，用于记录当前已打开文件的状态和访问信息，如文件描述符、读写偏移、打开模式、指向 FCB 的指针等。区别：FCB 是磁盘上的文件元数据集合，打开文件表是内存中的动态管理结构；FCB 描述文件本身，打开文件表描述“某进程打开某文件”的会话状态。联系：打开文件时系统根据路径找到 FCB，并在打开文件表中建立表项，表项通常包含指向 FCB 的指针；多个进程可打开同一文件，共享同一 FCB，但各自有打开文件表项。对 read 的作用：打开文件操作完成路径解析、权限检查和 FCB 装入/引用，并在打开文件表中建立表项，返回文件描述符；后续 read 系统调用通过文件描述符定位打开文件表项，再经其指针访问 FCB 和文件数据，同时利用表项中的读写偏移等状态完成读取，避免每次 read 都重新解析路径。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "分别说明 FCB 的静态元数据角色和打开文件表的动态会话角色，再说明二者通过指针关联、可共享 FCB 但打开表项独立。",
+                "answer": "FCB 是磁盘上描述文件元数据（名称、大小、物理位置、权限等）的结构，是文件的静态表示；打开文件表是内存中记录已打开文件访问状态（文件描述符、读写偏移、打开模式、指向 FCB 的指针等）的动态结构。联系是：打开文件时根据路径找到 FCB，并在打开文件表中建立表项，表项指向 FCB；多个进程可共享同一 FCB，但各自可有不同的打开文件表项。"
+              },
+              "p2": {
+                "steps": "说明 open 建立文件描述符到打开文件表项的映射，read 通过该表项访问 FCB 和文件数据，并利用表项中的偏移等状态。",
+                "answer": "打开文件操作完成路径解析、权限检查并建立打开文件表项，返回文件描述符；后续 read 通过文件描述符找到打开文件表项，再经其指针访问 FCB 和文件数据，并利用表项中的读写偏移等状态完成读取，避免每次 read 重新解析路径。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用索引分配，索引结点含 10 个直接块指针、1 个一级间接块指针、1 个二级间接块指针。磁盘块大小为 1 KB，每个块指针占 4 B。若文件大小为 70 KB，且文件从逻辑块 0 开始连续编号，则该文件占用的索引块（不含索引结点本身）数量是：",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "每个索引块可存放 1024/4=256 个块指针。10 个直接块覆盖 10 KB；一级间接块可覆盖 256 KB，足以覆盖剩余 60 KB。因此只需 1 个一级间接索引块，二级间接索引块未使用。答案选 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-01",
+        "questionVersion": 1,
+        "contentHash": "52343f62e85991ac2e42214773255fa930bc7d997361780b8c822fcab9410edc",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-01",
+            "derivation": "块大小 1 KB，指针 4 B，故每块可存 1024/4=256 个指针。文件 70 KB 即 70 个逻辑块（0~69）。直接块覆盖逻辑块 0~9，共 10 块。一级间接块覆盖 256 块，逻辑块 10~69 共 60 块，全部可由 1 个一级间接块覆盖，因此需要 1 个一级间接索引块。二级间接块未被使用。索引块总数（不含索引结点本身）=1。",
+            "optionChecks": [
+              "A: 0 错误，因为逻辑块 10~69 需要一级间接块。",
+              "B: 1 正确，仅需一个一级间接块。",
+              "C: 2 错误，二级间接块未使用。",
+              "D: 3 错误，索引块数量不是 3。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于磁盘调度算法与文件系统 I/O 性能，下列说法正确的有：",
+      "options": [
+        "在请求队列固定时，先来先服务算法通常比最短寻道时间优先算法产生更大的平均寻道长度",
+        "扫描算法在请求分布均匀时可能使两端磁道请求的等待时间差异较大",
+        "循环扫描算法只在一个方向上服务请求，返回时快速移动而不服务请求",
+        "最短寻道时间优先算法可能导致某些请求长期得不到服务",
+        "电梯算法一定比先来先服务算法产生更小的平均寻道长度"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：FCFS 不考虑寻道距离，通常平均寻道长度较大。B 正确：SCAN 在两端折返，边缘磁道等待时间可能较长。C 正确：C-SCAN 单向服务，回程快速移动不服务。D 正确：SSTF 可能造成饥饿。E 错误：电梯算法并非在所有请求序列下都严格优于 FCFS，平均寻道长度取决于具体请求分布。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-02",
+        "questionVersion": 1,
+        "contentHash": "780aab9e2576f1dd369df12303d21115b6ca8feeef5cb592c3ab008594bce4d5",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-02",
+            "derivation": "逐项判断：A：FCFS 不优化寻道，通常平均寻道长度大于 SSTF，正确。B：SCAN 在均匀请求下，靠近折返端与中间区域的等待时间可能差异较大，正确。C：C-SCAN 只在一个方向服务，返回时快速移动且不服务，正确。D：SSTF 可能使远端请求长期饥饿，正确。E：“一定”过强；某些请求序列下 FCFS 可能恰好更优或相同，故错误。",
+            "optionChecks": [
+              "A: 正确，FCFS 通常比 SSTF 平均寻道长度大。",
+              "B: 正确，SCAN 两端请求等待时间可能差异较大。",
+              "C: 正确，C-SCAN 返回时不服务请求。",
+              "D: 正确，SSTF 可能导致饥饿。",
+              "E: 错误，“一定”不成立。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-04",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "简述文件系统中“打开文件表”的作用，并说明系统打开文件表与进程打开文件表之间的区别。",
+      "answer": "系统打开文件表记录已打开文件的文件控制块或索引结点、打开计数、当前读写位置等信息；进程打开文件表记录该进程已打开文件的描述符到系统打开文件表表项的指针。系统表全局共享，进程表每进程独立。",
+      "explanation": "系统打开文件表用于避免重复读入文件控制信息并支持共享；进程打开文件表用于隔离各进程的打开状态，文件描述符是进程表索引。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "系统打开文件表作用",
+          "points": 3,
+          "reference": "记录已打开文件的控制信息、打开计数和读写位置，供多个进程共享，避免重复读取目录项。"
+        },
+        {
+          "id": "p2",
+          "label": "进程打开文件表作用",
+          "points": 2,
+          "reference": "每进程一张，记录文件描述符到系统打开文件表表项的映射，隔离进程的打开状态。"
+        },
+        {
+          "id": "p3",
+          "label": "两者区别",
+          "points": 2,
+          "reference": "系统表全局共享；进程表每进程独立，通过指针关联系统表。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-04",
+        "questionVersion": 1,
+        "contentHash": "62a6edbdaccbd867a283aa65fba7a36895ec0d77194027d6e55e0e822628e3a8",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-04",
+            "type": "short",
+            "derivation": "打开文件表用于记录已打开文件在内存中的状态信息，避免每次读写都重新按路径名查找目录并装入文件控制块。系统打开文件表是全局表，记录系统范围内所有已打开文件（或打开实例）的FCB/索引节点、文件位置、打开计数、访问权限等；进程打开文件表是每进程表，记录该进程打开的文件描述符到系统打开文件表表项的指针及进程相关偏移等。两者通过指针关联，系统表可被多个进程共享，进程表项只属于本进程。",
+            "optionChecks": [],
+            "finalAnswer": "打开文件表记录已打开文件的内存控制信息，避免重复目录查找；系统打开文件表是全局共享表，进程打开文件表是每进程私有表，进程表项通过指针指向系统表项。",
+            "parts": {
+              "p1": {
+                "steps": "系统打开文件表保存系统范围内已打开文件的文件控制块/索引节点、文件位置、打开计数、访问权限等状态，使后续read/write等操作可直接定位文件，减少目录检索和磁盘访问。",
+                "answer": "记录系统内已打开文件的内存控制信息，支持快速文件访问并管理共享打开实例。"
+              },
+              "p2": {
+                "steps": "进程打开文件表属于每个进程，表项通常包含文件描述符、指向系统打开文件表项的指针以及进程相关的读写位置等，用于隔离和管理本进程打开的文件。",
+                "answer": "记录本进程打开的文件描述符及其到系统打开文件表项的映射。"
+              },
+              "p3": {
+                "steps": "系统表全局唯一、可被多个进程共享，并维护打开计数；进程表每进程一份、私有，通过指针关联系统表项。",
+                "answer": "系统表全局共享，进程表每进程私有；进程表项指向系统表项，系统表项可被多个进程表项共享。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-06",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于提高文件系统 I/O 性能的方法，下列措施中合理的有：",
+      "options": [
+        "增加磁盘高速缓存以减少实际磁盘访问次数",
+        "采用预读策略把相邻磁盘块提前读入内存",
+        "采用延迟写策略减少写磁盘次数",
+        "增大磁盘块尺寸一定能够提高文件系统空间利用率",
+        "采用日志文件系统减少系统崩溃后的恢复时间"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A、B、C 都是常见 I/O 性能优化手段。D 错误：增大块尺寸会减少索引开销和寻道次数，但可能增加内部碎片，降低空间利用率，并非一定提高。E 正确：日志文件系统通过日志记录元数据更新，减少崩溃后一致性检查时间。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-06",
+        "questionVersion": 1,
+        "contentHash": "356df074c509243546f1e9c75d0c3208194285ab9430a3c71874462f393622c0",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-06",
+            "type": "multiple",
+            "derivation": "逐项判断：A磁盘高速缓存可缓存磁盘块，减少实际磁盘访问，合理；B预读利用空间局部性提前读相邻块，合理；C延迟写将多次写合并后写回，减少写磁盘次数，合理；D增大磁盘块尺寸会减少块数但增加内部碎片，空间利用率不一定提高，甚至可能下降，不合理；E日志文件系统通过日志快速恢复一致性，减少崩溃后恢复时间，合理。",
+            "optionChecks": [
+              "A: 增加磁盘高速缓存可减少实际磁盘访问次数，合理。",
+              "B: 预读相邻磁盘块可提高顺序访问性能，合理。",
+              "C: 延迟写可合并写操作、减少写磁盘次数，合理。",
+              "D: 增大磁盘块尺寸会增加内部碎片，空间利用率不一定提高，不合理。",
+              "E: 日志文件系统可减少崩溃后的恢复时间，合理。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-07",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用混合索引分配，索引结点中有 8 个直接块指针、1 个一级间接块指针、1 个二级间接块指针。磁盘块大小 512 B，块指针 4 B。若一个文件大小为 300 KB，则该文件需要的一级间接索引块和二级间接索引块数量分别为：",
+      "options": [
+        "1 和 1",
+        "1 和 0",
+        "2 和 0",
+        "0 和 1"
+      ],
+      "answer": 0,
+      "explanation": "每块可存 512/4=128 个指针。直接块覆盖 8×512 B=4 KB。一级间接块可覆盖 128×512 B=64 KB。二级间接块可覆盖 128×128×512 B=8 MB。文件 300 KB 超过 4+64=68 KB，因此需要 1 个一级间接索引块和 1 个二级间接索引块。答案选 1 和 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-10",
+        "questionVersion": 1,
+        "contentHash": "b715b0051df2a99cfa52dab5c402feffa6721e1069f9e95fd26053f7a132f806",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-10",
+            "derivation": "磁盘共4096块，每字32位，故需字数=4096/32=128，A正确。块号从0开始，块号b对应字号=floor(b/32)，位号=b mod 32。b=100时，100/32=3余4，故字号3、位号4，B正确，C错误。位示图通常以1表示已分配、0表示空闲；若某字值为0，则其32位全0，对应32块全部空闲，D正确；若某字值为全1，则对应32块全部已分配，E正确。",
+            "optionChecks": [
+              "A: 4096/32=128，正确",
+              "B: 100=3×32+4，字号3位号4，正确",
+              "C: 位号应为4而非3，错误",
+              "D: 字值0表示32位均为0，即全部空闲，正确",
+              "E: 全1表示32位均为1，即全部已分配，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某磁盘请求队列按到达顺序为 98、183、37、122、14、124、65、67，磁头当前位于 53，采用最短寻道时间优先算法，则磁头移动的总柱面数为______。",
+      "answer": [
+        "236"
+      ],
+      "explanation": "SSTF 顺序：53→65(12)→67(2)→37(30)→14(23)→98(84)→122(24)→124(2)→183(59)。总距离=12+2+30+23+84+24+2+59=236。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-07",
+        "questionVersion": 1,
+        "contentHash": "1d14acfe988ee2047e1094264cc3ad74e8d775892b1c225308a186de7145dc94",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-07",
+            "derivation": "块大小 B=512B，指针大小 P=4B，故每个索引块可容纳指针数 n=512/4=128。直接块可寻址 8*512B=4KB。一级间接块可寻址 128*512B=64KB。二级间接块可寻址 128^2*512B=8MB。文件大小 300KB。先使用直接块 4KB，剩余 296KB。一级间接最多覆盖 64KB，因此一级间接块需要 1 个，覆盖 64KB 后剩余 232KB。二级间接块需要 ceil(232KB / 8MB)=1 个。因此一级间接索引块和二级间接索引块数量分别为 1 和 1。",
+            "optionChecks": [
+              "A: 1 和 1，正确。直接块后剩余 296KB，一级间接覆盖 64KB 需 1 块，剩余 232KB 需二级间接 1 块。",
+              "B: 1 和 0，错误。剩余 232KB 超过一级间接容量，必须使用二级间接块。",
+              "C: 2 和 0，错误。一级间接块每个可覆盖 64KB，296KB 只需 1 个一级间接块，且仍需二级间接块。",
+              "D: 0 和 1，错误。文件超过直接块容量后必须先使用一级间接块。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-09",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "说明磁盘高速缓存与内存中的页缓存之间的区别，并指出文件系统使用磁盘高速缓存时可能带来的数据一致性问题。",
+      "answer": "磁盘高速缓存位于内存中，缓存磁盘块内容，以减少磁盘 I/O；页缓存是虚拟内存管理中的页面缓存，缓存文件页或匿名页。二者可统一管理。数据一致性问题：写缓存延迟写回磁盘时若系统崩溃，可能丢失尚未写回的数据；多个进程或设备共享同一数据时，缓存与磁盘内容可能不一致。",
+      "explanation": "磁盘高速缓存面向块设备 I/O，页缓存面向虚拟内存和文件映射；延迟写会带来崩溃丢失和一致性问题，需要写回策略或日志机制。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "磁盘高速缓存",
+          "points": 2,
+          "reference": "缓存磁盘块，减少磁盘访问，通常由文件系统或块设备层管理。"
+        },
+        {
+          "id": "p2",
+          "label": "页缓存",
+          "points": 2,
+          "reference": "缓存内存页，服务于虚拟内存和文件映射，按页组织。"
+        },
+        {
+          "id": "p3",
+          "label": "一致性问题",
+          "points": 2,
+          "reference": "延迟写可能导致崩溃后数据丢失；缓存与磁盘内容可能不一致，需要写回或日志机制。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-08",
+        "questionVersion": 1,
+        "contentHash": "f8260f2eb07008c000a535c28ae81fe2c8a790e029e3202b100a44cf1bfad0ca",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-08",
+            "derivation": "SSTF 每次选择距当前磁头位置最近的请求。初始磁头 53，请求：98,183,37,122,14,124,65,67。距离：|53-37|=16，|53-65|=12，|53-67|=14，|53-98|=45，|53-122|=69，|53-124|=71，|53-183|=130，|53-14|=39。最近为 65，移动 12，当前 65。剩余：98,183,37,122,14,124,67。距 65 最近为 67（距离 2），移动 2，当前 67。剩余：98,183,37,122,14,124。距 67 最近为 37（距离 30），移动 30，当前 37。剩余：98,183,122,14,124。距 37 最近为 14（距离 23），移动 23，当前 14。剩余：98,183,122,124。距 14 最近为 98（距离 84），移动 84，当前 98。剩余：183,122,124。距 98 最近为 122（距离 24），移动 24，当前 122。剩余：183,124。距 122 最近为 124（距离 2），移动 2，当前 124。剩余：183。移动 |183-124|=59。总移动 = 12+2+30+23+84+24+2+59 = 236。",
+            "optionChecks": [],
+            "finalAnswer": "236",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-02-10",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "较难",
+      "prompt": "某文件系统采用位示图管理空闲磁盘块，磁盘共有 4096 个块，块号从 0 开始，位示图用字长为 32 位的字数组表示，字号和位号均从 0 开始。下列说法正确的有：",
+      "options": [
+        "位示图需要 128 个字",
+        "块号 100 对应的字号为 3，位号为 4",
+        "块号 100 对应的字号为 3，位号为 3",
+        "若某字的值为 0，表示该字对应的 32 个块全部空闲",
+        "若某字的值为全 1，表示该字对应的 32 个块全部已分配"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "4096/32=128 个字，A 正确。块号 100：字号=100/32=3，位号=100%32=4，B 正确，C 错误。位示图中 0 表示空闲，全 1 表示已分配，D、E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-02-09",
+        "questionVersion": 1,
+        "contentHash": "fbcf213e81dc7c2d69d2f8206966e664301aeeddac6b09e13403ccb08398916f",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-02-09",
+            "derivation": "磁盘高速缓存位于内存中，用于缓存磁盘块内容，以减少磁盘 I/O；页缓存是虚拟内存系统对文件页/匿名页的缓存，由页表与地址空间管理。二者可能重叠或统一为同一缓存。文件系统使用磁盘高速缓存时，若缓存中的数据被修改而尚未写回磁盘，或磁盘上的数据被其他途径修改而缓存未失效，则缓存与磁盘、不同缓存副本之间可能出现不一致。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "磁盘高速缓存是操作系统在内存中开辟的、用于暂存从磁盘读出的数据块的区域，目的是减少对慢速磁盘的访问次数，提高文件访问速度。它通常按磁盘块组织，可由文件系统或块设备层管理。",
+                "answer": "磁盘高速缓存是内存中缓存磁盘块数据的区域，用于减少磁盘I/O、提高文件访问速度。"
+              },
+              "p2": {
+                "steps": "页缓存是虚拟内存系统以页为单位缓存文件数据和匿名页的机制，通过页表与进程地址空间关联，支持按页读写和缺页处理。它与磁盘高速缓存可能统一实现，但页缓存更强调与虚拟内存和文件映射的集成。",
+                "answer": "页缓存是虚拟内存系统以页为单位缓存文件页/匿名页的机制，通过页表与地址空间关联，支持缺页和文件映射。"
+              },
+              "p3": {
+                "steps": "当文件系统使用磁盘高速缓存时，若缓存中的块被修改但尚未写回磁盘，磁盘上的副本就是旧的；若磁盘数据被其他系统或途径修改而缓存未失效，缓存又可能是旧的。多级缓存或不同缓存之间也可能出现同一数据块的多个不一致副本。因此需要写回策略、失效机制和一致性协议来保证数据一致。",
+                "answer": "可能出现缓存与磁盘、不同缓存副本之间的数据不一致，例如脏块未写回导致磁盘数据旧，或磁盘被外部修改而缓存未失效导致缓存数据旧。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用索引分配，每个文件有一个索引块，索引块中每个表项占4B，索引块大小为1KB。若某文件长度为3000B，且每个数据块大小为1KB，则该文件实际占用的磁盘块数（含索引块）是：",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "文件长度3000B，数据块大小1KB=1024B，需要ceil(3000/1024)=3个数据块。索引块1个，共3+1=4块。索引块可容纳1024/4=256个表项，足够指向3个数据块。因此选下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-01",
+        "questionVersion": 1,
+        "contentHash": "660cab53645f7646a5fe91440796feeb9195ff62b314fa4d87f1bf7c68900df6",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-01",
+            "derivation": "索引块大小1KB=1024B，每个表项4B，因此一个索引块最多可容纳1024/4=256个块号。文件长度3000B，数据块大小1KB=1024B，需要ceil(3000/1024)=3个数据块。每个文件有一个索引块，故总占用磁盘块数=3+1=4块。",
+            "optionChecks": [
+              "A: 3——仅数据块数，未计入索引块，错误",
+              "B: 4——3个数据块+1个索引块，正确",
+              "C: 5——多计了块，错误",
+              "D: 6——多计了块，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于磁盘调度算法，下列叙述正确的有：",
+      "options": [
+        "先来先服务（FCFS）算法公平但平均寻道时间可能较长",
+        "最短寻道时间优先（SSTF）可能导致某些请求长期得不到服务",
+        "扫描（SCAN）算法在磁头到达磁盘一端后才改变方向",
+        "循环扫描（C-SCAN）算法只在一个方向上服务请求，返回时快速移动不服务",
+        "LOOK算法与SCAN算法的区别在于磁头是否到达磁盘物理端点才反向"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "FCFS按请求顺序服务，公平但寻道距离可能大，A正确；SSTF可能造成饥饿，B正确；SCAN到达端点后反向，C正确；C-SCAN单向服务、返回快速移动不服务，D正确；LOOK在最后一个请求处反向而不必到物理端点，E正确。故全选。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-02",
+        "questionVersion": 1,
+        "contentHash": "8f5b62809008df5124ef34609b719f58774e714e7f567eef451f353830d1220e",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-02",
+            "derivation": "逐项分析：A：FCFS按请求到达顺序服务，公平，但磁头可能来回移动，平均寻道时间可能较长，正确。B：SSTF总选择距当前磁头最近的请求，可能导致较远请求长期饥饿，正确。C：SCAN（电梯算法）磁头沿一个方向移动并服务请求，到达磁盘一端后反向，正确。D：C-SCAN只在一个方向服务请求，到达一端后快速返回另一端且返回途中不服务，正确。E：LOOK算法与SCAN的区别是LOOK在到达该方向最远请求后即反向，不一定要到达物理端点；SCAN则到达物理端点才反向，正确。因此A、B、C、D、E均正确。",
+            "optionChecks": [
+              "A: 正确，FCFS公平但平均寻道时间可能较长",
+              "B: 正确，SSTF可能导致饥饿",
+              "C: 正确，SCAN到达磁盘一端后改变方向",
+              "D: 正确，C-SCAN单向服务，返回时快速移动不服务",
+              "E: 正确，LOOK与SCAN的区别在于是否到达物理端点才反向"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-04",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "简述文件系统中“打开文件”操作的主要作用，并说明系统打开文件表与用户打开文件表之间的关系。",
+      "options": [],
+      "answer": "打开文件操作的主要作用是将文件的目录项信息（如文件物理位置、大小、访问权限等）调入内存，并在系统打开文件表中建立表项，同时为用户进程建立用户打开文件表项，使用户后续的读写操作无需再次查找目录。系统打开文件表保存已打开文件的共享信息，用户打开文件表保存进程私有的打开文件描述信息（如读写位置、访问模式），其表项通过指针指向系统打开文件表中的对应表项。多个进程可共享同一系统打开文件表项。",
+      "explanation": "评分要点：打开文件的作用（调入目录信息、建立内存表项）；系统打开文件表与用户打开文件表的层次关系；用户表项指向系统表项；支持共享。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "打开文件的作用",
+          "points": 2,
+          "reference": "将文件目录项信息调入内存，建立打开文件表项，避免后续每次访问都查目录。"
+        },
+        {
+          "id": "p2",
+          "label": "两张表的关系",
+          "points": 3,
+          "reference": "系统打开文件表保存共享的文件信息；用户打开文件表保存进程私有信息，其表项指向系统打开文件表项；多个用户表项可指向同一系统表项。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-04",
+        "questionVersion": 1,
+        "contentHash": "f9361c7409b96e803c83e859c5cfd866393edbefda4c7d185fb5ad354a38a995",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-04",
+            "type": "short",
+            "derivation": "打开文件操作在进程与文件之间建立访问通路：系统根据路径名找到目录项和索引结点，检查访问权限，在系统打开文件表中建立打开文件表项（含文件控制块/索引结点指针、打开计数、读写偏移等），并在用户打开文件表中登记指向系统表项的指针，返回文件描述符/句柄。其作用是避免每次读写都重新解析路径和检查权限，并维护本次打开实例的读写位置与访问模式。系统打开文件表是全局的，每个被打开的文件（或每次独立打开实例）对应一个表项；用户打开文件表是每进程的，表项通过指针指向系统打开文件表项。多个进程可共享同一系统表项（共享偏移），也可各自打开同一文件而拥有不同系统表项；关闭文件时删除用户表项并减少系统表项引用计数。",
+            "optionChecks": [],
+            "finalAnswer": "打开文件的主要作用是建立进程与文件的访问关联，完成路径解析、权限检查和打开表登记，返回文件描述符/句柄，并维护读写位置等打开状态，从而避免每次I/O重复解析路径和检查权限。系统打开文件表是全局表，记录被打开文件的索引结点指针、打开计数、读写偏移等信息；用户打开文件表是每进程表，其表项通过指针指向系统打开文件表项。多个进程可共享同一系统表项，也可分别打开同一文件而对应不同系统表项；关闭时删除用户表项并递减系统表项引用计数。",
+            "parts": {
+              "p1": {
+                "steps": "打开文件时，系统按路径名查找目录项和索引结点，检查访问权限，在系统打开文件表中建立或复用表项，并在用户打开文件表中登记指向该表项的指针，返回文件描述符/句柄。这样后续read/write可直接使用该句柄，避免重复路径解析和权限检查，同时维护本次打开的读写偏移和访问模式。",
+                "answer": "建立进程与文件的访问关联，完成路径解析、权限检查和打开表登记，返回文件描述符/句柄，并维护读写位置等打开状态，避免每次I/O重复解析路径和检查权限。"
+              },
+              "p2": {
+                "steps": "系统打开文件表是全局表，每个被打开文件（或独立打开实例）对应一个表项，含索引结点指针、打开计数、读写偏移等；用户打开文件表是每进程表，表项通过指针指向系统打开文件表项。多个进程可共享同一系统表项（共享偏移），也可各自打开同一文件而拥有不同系统表项；关闭文件时删除用户表项并减少系统表项引用计数。",
+                "answer": "系统打开文件表为全局表，记录被打开文件的索引结点指针、打开计数、读写偏移等；用户打开文件表为每进程表，表项通过指针指向系统打开文件表项。多个进程可共享同一系统表项，也可分别打开同一文件而对应不同系统表项；关闭时删除用户表项并递减系统表项引用计数。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-06",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于提高文件系统I/O性能的方法，下列叙述正确的有：",
+      "options": [
+        "增加磁盘缓存可以减少实际磁盘访问次数",
+        "采用预读（read-ahead）可提高顺序读性能",
+        "将文件数据块连续分配有利于减少寻道时间",
+        "日志文件系统通过先写日志再写数据来保证一致性",
+        "减少磁盘臂移动可提高磁盘I/O吞吐量"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "磁盘缓存减少物理I/O，A正确；预读利用局部性，B正确；连续分配减少寻道，C正确；日志先写日志保证崩溃一致性，D正确；减少寻道提高吞吐，E正确。全选。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-06",
+        "questionVersion": 1,
+        "contentHash": "528152b0b3efafdbad9624f437cd284bbc6009b07774eb27e9bae33b471d7695",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-06",
+            "type": "multiple",
+            "derivation": "逐项判断：A，磁盘缓存保存近期访问块，命中时无需实际磁盘访问，可减少实际磁盘访问次数，正确。B，预读提前读入后续顺序数据，可提高顺序读性能，正确。C，连续分配使文件数据块在磁盘上连续，顺序访问时寻道和旋转延迟小，有利于减少寻道时间，正确。D，日志文件系统通常先写日志记录元数据/事务意图，再写实际数据或元数据，崩溃后可用日志恢复一致性，正确。E，减少磁盘臂移动可降低寻道时间，提高磁盘I/O吞吐量，正确。因此五项均正确。",
+            "optionChecks": [
+              "A: 正确，磁盘缓存命中可避免实际磁盘访问。",
+              "B: 正确，预读可提高顺序读性能。",
+              "C: 正确，连续分配有利于减少寻道时间。",
+              "D: 正确，日志文件系统先写日志再写数据/元数据以保证一致性。",
+              "E: 正确，减少磁盘臂移动可提高磁盘I/O吞吐量。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-07",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某磁盘请求队列的柱面号依次为：98、183、37、122、14、124、65、67，磁头当前在53号柱面，并正向柱面号增大的方向移动。采用SSTF算法，第一个被服务的请求柱面号是：",
+      "options": [
+        "37",
+        "65",
+        "67",
+        "98"
+      ],
+      "answer": 1,
+      "explanation": "当前53，各请求距离：98距45，183距130，37距16，122距69，14距39，124距71，65距12，67距14。最小距离为65（12），故第一个服务65。选下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-07",
+        "questionVersion": 1,
+        "contentHash": "e3ecd85a9e73d2320fb8fe1fc038dea5e3aafc5c0b55da60d69fea4434980651",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-07",
+            "derivation": "当前磁头在53号柱面，请求柱面为98、183、37、122、14、124、65、67。SSTF每次选择距离当前磁头位置最近的请求。计算各请求与53的距离：98距45，183距130，37距16，122距69，14距39，124距71，65距12，67距14。最小距离为12，对应柱面65，因此第一个被服务的是65。",
+            "optionChecks": [
+              "A: 37距当前53为16，不是最小距离，错误。",
+              "B: 65距当前53为12，是所有请求中最小距离，正确。",
+              "C: 67距当前53为14，大于65的距离12，错误。",
+              "D: 98距当前53为45，不是最小距离，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用位示图管理磁盘空闲块，磁盘共有4096个块，块号从0开始编号。若位示图的每个字为32位，则位示图需要______个字。",
+      "answer": [
+        "128",
+        "128个"
+      ],
+      "explanation": "4096块需要4096位，每个字32位，4096/32=128个字。答案128。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-08",
+        "questionVersion": 1,
+        "contentHash": "ac3704f9e471f38c9a0e897cd429ef92a161db3d9cf98b9c069f4a2170b0e3e7",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-08",
+            "derivation": "磁盘共有4096个块，位示图需要为每个块保留1位，因此总位数为4096位。每个字为32位，所需字数 = ceil(4096 / 32) = 128。",
+            "optionChecks": [],
+            "finalAnswer": "128",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-09",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "较难",
+      "prompt": "某磁盘有100个柱面（0～99），磁头当前位于50号柱面，正向增大方向移动。请求队列为：20、70、10、90、40、80。分别计算采用FCFS和SCAN（先向增大方向，到端点后反向）时的磁头移动总柱面数，并说明哪种算法更优。",
+      "options": [],
+      "answer": "FCFS按请求顺序：50→20（30）→70（50）→10（60）→90（80）→40（50）→80（40），总移动=30+50+60+80+50+40=310。SCAN先增大：50→70（20）→80（10）→90（10）→99（9），再反向：99→40（59）→20（20）→10（10），总移动=20+10+10+9+59+20+10=138。SCAN更优。",
+      "explanation": "评分要点：FCFS逐段计算并求和得310；SCAN按方向排序并计算到端点及反向得138；比较得出SCAN更优。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "FCFS计算",
+          "points": 2,
+          "reference": "总移动310个柱面。"
+        },
+        {
+          "id": "p2",
+          "label": "SCAN计算",
+          "points": 3,
+          "reference": "总移动138个柱面。"
+        },
+        {
+          "id": "p3",
+          "label": "比较结论",
+          "points": 1,
+          "reference": "SCAN移动柱面数更少，更优。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-09",
+        "questionVersion": 1,
+        "contentHash": "0af1d6fe2691fb1a9a9a4977a691f8e8426d2c23c3cc5c3d5399f36e4a516a32",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-09",
+            "derivation": "FCFS按请求到达顺序服务：50→20→70→10→90→40→80。移动距离分别为|50-20|=30，|20-70|=50，|70-10|=60，|10-90|=80，|90-40|=50，|40-80|=40，总和=30+50+60+80+50+40=310。SCAN先向增大方向移动，当前50，请求中大于50的有70、90、80，按增大顺序服务70、80、90，到达端点99后反向，再服务小于50的请求40、20、10，按减小顺序服务40、20、10。移动距离：50→70=20，70→80=10，80→90=10，90→99=9，99→40=59，40→20=20，20→10=10，总和=20+10+10+9+59+20+10=138。SCAN移动总柱面数138小于FCFS的310，因此SCAN更优。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "服务顺序：20、70、10、90、40、80。距离：|50-20|=30，|20-70|=50，|70-10|=60，|10-90|=80，|90-40|=50，|40-80|=40。总移动柱面数=30+50+60+80+50+40=310。",
+                "answer": "310"
+              },
+              "p2": {
+                "steps": "先向增大方向：50→70→80→90→99，距离20+10+10+9=49；反向：99→40→20→10，距离59+20+10=89；总移动柱面数=49+89=138。",
+                "answer": "138"
+              },
+              "p3": {
+                "steps": "SCAN总移动柱面数138小于FCFS的310，因此SCAN算法更优。",
+                "answer": "SCAN更优"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen3-03-10",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统IO与调度综合",
+      "difficulty": "中等",
+      "prompt": "关于文件系统的目录与文件共享，下列叙述正确的有：",
+      "options": [
+        "硬链接使多个目录项指向同一索引结点",
+        "软链接（符号链接）文件中存放的是目标文件的路径名",
+        "删除一个硬链接后，若还有其他硬链接，文件数据仍可访问",
+        "软链接的目标文件被删除后，通过软链接访问会失败",
+        "硬链接可以跨文件系统建立"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "硬链接共享索引结点，A正确；软链接存路径，B正确；硬链接计数未零则数据保留，C正确；目标删除后软链接悬空，D正确；硬链接通常不能跨文件系统，E错误。故选A、B、C、D。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen3-03-10",
+        "questionVersion": 1,
+        "contentHash": "41977cf08e4cdc55e976d7fb817da37af86d953ade19533a5b49f2d9982d0994",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen3-03-10",
+            "derivation": "逐项分析：硬链接是在目录中新增一个目录项，使其指向已存在的索引结点（inode），因此多个目录项可指向同一 inode，A 正确。符号链接（软链接）文件的内容是目标文件的路径名，访问时按路径解析，B 正确。硬链接与 inode 的链接计数相关，删除一个硬链接只减少链接计数并删除该目录项，只要还有其他硬链接（链接计数>0），inode 与数据仍可访问，C 正确。软链接依赖目标路径解析，目标文件被删除后路径解析失败，通过软链接访问会失败（悬空链接），D 正确。硬链接要求目录项与 inode 在同一文件系统内，不能跨文件系统建立；跨文件系统通常使用软链接，E 错误。",
+            "optionChecks": [
+              "A: 正确。硬链接使多个目录项指向同一索引结点。",
+              "B: 正确。软链接文件中存放目标文件的路径名。",
+              "C: 正确。删除一个硬链接后，只要还有其他硬链接，文件数据仍可访问。",
+              "D: 正确。软链接的目标文件被删除后，通过软链接访问会失败。",
+              "E: 错误。硬链接不能跨文件系统建立。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen3-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

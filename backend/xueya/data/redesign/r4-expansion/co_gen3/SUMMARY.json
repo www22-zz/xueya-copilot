@@ -1,0 +1,9 @@
+{
+  "subject": "计算机组成原理",
+  "domain": "指令系统CPU流水线",
+  "prefix": "co_gen3",
+  "targetApproved": 40,
+  "approved": 42,
+  "rejected": 16,
+  "generatedAt": "2026-12-14T10:02:38+0800"
+}

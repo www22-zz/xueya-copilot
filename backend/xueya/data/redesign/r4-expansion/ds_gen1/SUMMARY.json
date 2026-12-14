@@ -1,0 +1,9 @@
+{
+  "subject": "数据结构",
+  "domain": "线性表栈队列",
+  "prefix": "ds_gen1",
+  "targetApproved": 40,
+  "approved": 41,
+  "rejected": 7,
+  "generatedAt": "2026-12-14T10:00:28+0800"
+}

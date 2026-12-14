@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T17:21:12.727Z",
-  "baseUrl": "http://127.0.0.1:60582",
+  "generatedAt": "2026-12-14T02:17:03.634Z",
+  "baseUrl": "http://127.0.0.1:64783",
   "database": ".tmp/r2-accept/db/workspace.sqlite",
-  "durationSeconds": 2.58,
+  "durationSeconds": 2.54,
   "steps": [
     {
       "name": "catalog-status",
@@ -12,10 +12,10 @@
         "counts": {
           "course_catalog": 8,
           "knowledge_nodes": 489,
-          "questions": 2042,
-          "question_versions": 4402,
+          "questions": 2597,
+          "question_versions": 5512,
           "papers": 21,
-          "attempts": 331,
+          "attempts": 335,
           "content_sources": 32
         }
       }
@@ -84,21 +84,21 @@
           "subject": "数据结构",
           "points": 13.0,
           "type": "short",
-          "questionId": "r4-408-c2-41a"
+          "questionId": "ds3-029"
         },
         {
           "position": 42,
           "subject": "数据结构",
           "points": 10.0,
           "type": "short",
-          "questionId": "ai408-ds-c02"
+          "questionId": "r4d-ds_gen4-08-06"
         },
         {
           "position": 43,
           "subject": "计算机组成原理",
           "points": 10.0,
           "type": "short",
-          "questionId": "r4x-co-b08"
+          "questionId": "r4d-co_gen4-03-10"
         },
         {
           "position": 44,
@@ -112,7 +112,7 @@
           "subject": "操作系统",
           "points": 8.0,
           "type": "short",
-          "questionId": "r4-408-c2-45a"
+          "questionId": "r4d-os_gen2-06-05"
         },
         {
           "position": 46,
@@ -205,8 +205,8 @@
       "name": "report-conservation",
       "ok": true,
       "detail": {
-        "score": 92,
-        "objectiveScore": 22,
+        "score": 98,
+        "objectiveScore": 28,
         "subjectiveScore": 70,
         "pendingPoints": 0,
         "maxScore": 150
@@ -225,15 +225,15 @@
       "ok": true,
       "detail": {
         "数据结构": {
-          "score": 29,
+          "score": 31,
           "maxScore": 45
         },
         "计算机组成原理": {
-          "score": 27,
+          "score": 33,
           "maxScore": 45
         },
         "操作系统": {
-          "score": 23,
+          "score": 21,
           "maxScore": 35
         },
         "计算机网络": {
@@ -269,8 +269,8 @@
       "name": "duplicate-submit-idempotent",
       "ok": true,
       "detail": {
-        "score": 92,
-        "submittedAt": "2026-12-13T17:21:11.544Z"
+        "score": 98,
+        "submittedAt": "2026-12-14T02:17:02.478Z"
       }
     },
     {

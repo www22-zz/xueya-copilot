@@ -1,0 +1,83 @@
+{
+  "task": "task-33 / R4 408 计算机组成原理小批 co6b 10 道",
+  "generatedAt": "2026-12-14T09:56:46+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "status": "stopped_before_audit",
+  "result": {
+    "batchTarget": 10,
+    "preaudited": 10,
+    "audited": 0,
+    "approved": 0,
+    "rejected": 0
+  },
+  "counts": {
+    "total": 10,
+    "byType": {
+      "single": 4,
+      "fill": 2,
+      "multiple": 2,
+      "short": 2
+    },
+    "byDomain": {
+      "存储层次与Cache": 5,
+      "总线": 3,
+      "I/O": 2
+    },
+    "byDifficulty": {
+      "中等": 7,
+      "较难": 3
+    }
+  },
+  "coverage": {
+    "存储层次与Cache": 5,
+    "总线": 3,
+    "I/O": 2
+  },
+  "preaudit": {
+    "structuralIssues": [],
+    "verificationPass": [
+      "co6b-c01",
+      "co6b-c03",
+      "co6b-b01",
+      "co6b-b03",
+      "co6b-c05",
+      "co6b-i01"
+    ],
+    "dedupLocalFlags": [
+      {
+        "id": "co6b-c05",
+        "similarity": 0.651,
+        "nearest": "co3-m11"
+      }
+    ]
+  },
+  "usage": {
+    "calls": 0,
+    "cachedCalls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0,
+    "listCost": 0.0,
+    "allowance": 0.0,
+    "billedCost": 0.0
+  },
+  "auditReport": null,
+  "candidatesJson": null,
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co6b\\candidates-preaudit.json",
+      "sha256": "add22ddfc5dc326a644dfae6fbe9d5f0a681b3a1a3a98d82648e05cbcd490900",
+      "bytes": 28791
+    }
+  ],
+  "constraints": [
+    "未写 bank / SQLite / 课程 JSON",
+    "未 commit / push",
+    "未调用真实 API：收到主 Agent 停止批次指令后立即停止，未产生审核用量"
+  ],
+  "unfinished": [
+    "真实 qa-v2.0 审核未运行（主 Agent 指令停止当前批次，主 Agent 改用小批直接生成）",
+    "candidates.json 未生成（按规则仅 approved 可写入，本批 0 道 approved）",
+    "10 道候选与验证块已保存于 candidates-preaudit.json，可供后续小批直接生成/审核复用"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "questions": [
+    {
+      "id": "r4d-cn_gen3-01-01",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-01-07",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-02-04",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-02-07",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-03-01",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-03-03",
+      "reasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为[0,2,3]，但解析与独立推导均得出仅第1项（下标0）满足三项要求，答案与解析实质矛盾。; 解析中承认第3项缺HttpOnly不满足脚本不可读，却仍将其列入答案，逻辑自相矛盾。; 解析包含大量自我推翻的修题过程（“重新判断”“修正答案应为仅第1项”“最终答案取[0,2,3]不成立”），未落实为干净的最终解析，不适合发布。; 多选题答案[0,2,3]与严格语义不符：第3项缺HttpOnly、第4项缺SameSite，均不满足题干要求。"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-03-04",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-04-01",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-04-06",
+      "reasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为[0,1,2]，但独立解题结果仅选[0,2]，对选项B（state参数）是否属于降低授权码被截获后滥用风险的措施存在实质分歧。; 解析将state描述为“防CSRF并绑定请求”，未充分论证其与“授权码被截获后滥用”的直接关联；独立推导认为state主要防CSRF，对授权码截获后换令牌的直接降低作用有限，因此不选B。; 标准答案与独立结果在选项B上不一致，导致多选题答案不唯一或存在争议，教学上不宜直接发布。"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-04-07",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-05-01",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-05-02",
+      "reasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案选B（碰撞），但题目要求构造新消息使 H(OI')=H(OI) 且 H(PI')=H(PI)，即对给定摘要寻找原像/第二原像，难度取决于原像计算复杂度，应选A。; 解析称“寻找哈希碰撞（第二原像/碰撞问题）”，混淆了碰撞与第二原像；第二原像不是碰撞问题，且本题目标摘要固定，不是任意碰撞。; 独立解题结果 finalAnswer=0 与标准答案 1 实质冲突，解析与正确答案不一致，教学上会误导学生对原像、第二原像和碰撞的区分。"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-05-08",
+      "reasons": [
+        "structural:fill-blank-missing"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-05-09",
+      "reasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 answer=0 对应选项 A（5），但解析计算得 50，独立解题结果也为 50（选项 B，下标 1），标准答案与解析、独立结果实质矛盾; 解析自身正确（1000×5000/1000×100=50），但被标为答案的选项是 5，属于答案下标错位; 干扰项 5、500、5000 本身合理，但正确答案下标应为 1 而非 0"
+      ]
+    },
+    {
+      "id": "r4d-cn_gen3-06-06",
+      "reasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为[0,2,3]，但独立解题结果为[0,2]，二者实质不一致。; 选项D表述为“该策略要求所有内联脚本都必须携带有效签名或随机数才能执行”，在default-src 'self'下并未配置nonce/hash，内联脚本默认被禁止，而非“携带有效签名或随机数即可执行”，因此D不应判为正确。; 解析将D判为正确，与CSP语义不符，也与独立推导矛盾。"
+      ]
+    }
+  ]
+}
