@@ -105,12 +105,15 @@ def main(argv=None):
                     unmatched.append({'chapter':chapter['title'],'section':section['title']})
                 sections_out.append({'title':section['title'],'nodeIds':ids,
                                      'nodeTitles':[best['title']] if best is not None else [],
+                                     'mappingLevel':('leaf' if best is not None and int(best['level'])>=1 else 'chapter' if best is not None else 'none'),
                                      'items':section['items'][:20]})
             chapters_out.append({'title':chapter['title'],'nodeId':chapter_match['id'] if chapter_match is not None else None,
                                  'nodeTitle':chapter_match['title'] if chapter_match is not None else '',
                                  'sections':sections_out})
         subjects.append({'subject':subject,'courseId':course_id,'chapters':chapters_out,
                          'nodeIds':sorted(seen),'coverage':{'sections':total,'mapped':mapped,
+                                                          'leaf':sum(1 for ch in chapters_out for sec in ch['sections'] if sec.get('mappingLevel')=='leaf'),
+                                                          'chapter':sum(1 for ch in chapters_out for sec in ch['sections'] if sec.get('mappingLevel')=='chapter'),
                                                           'unmatched':len(unmatched)},
                          'unmatched':unmatched})
         print(subject,'sections',total,'mapped',mapped,'nodes',len(seen),flush=True)

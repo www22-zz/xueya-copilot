@@ -12,7 +12,7 @@
     ],
     "note": "公开 .org 转录，与公开 PDF 大纲页对应；本地学习用途。"
   },
-  "generatedAt": "2026-12-14T19:58:26",
+  "generatedAt": "2026-12-14T20:10:32",
   "subjects": [
     {
       "subject": "数据结构",
@@ -31,6 +31,7 @@
               "nodeTitles": [
                 "数据结构基本概念"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -41,6 +42,7 @@
               "nodeTitles": [
                 "数据结构基本概念"
               ],
+              "mappingLevel": "leaf",
               "items": []
             }
           ]
@@ -58,6 +60,7 @@
               "nodeTitles": [
                 "线性表"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -68,6 +71,7 @@
               "nodeTitles": [
                 "线性表"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 顺序存储",
                 "2. 链式存储"
@@ -81,6 +85,7 @@
               "nodeTitles": [
                 "线性表"
               ],
+              "mappingLevel": "chapter",
               "items": []
             }
           ]
@@ -98,6 +103,7 @@
               "nodeTitles": [
                 "栈与队列"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -108,6 +114,7 @@
               "nodeTitles": [
                 "栈与队列"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -118,6 +125,7 @@
               "nodeTitles": [
                 "栈与队列"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -128,6 +136,7 @@
               "nodeTitles": [
                 "串、数组与广义表"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -138,6 +147,7 @@
               "nodeTitles": [
                 "特殊矩阵的压缩存储"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -148,6 +158,7 @@
               "nodeTitles": [
                 "串、数组与广义表"
               ],
+              "mappingLevel": "chapter",
               "items": []
             }
           ]
@@ -165,6 +176,7 @@
               "nodeTitles": [
                 "树的基本概念与性质"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -175,6 +187,7 @@
               "nodeTitles": [
                 "树与二叉树"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 二叉树的定义及其主要特性",
                 "2. 二叉树的顺序存储结构和链式存储结构",
@@ -190,6 +203,7 @@
               "nodeTitles": [
                 "线索二叉树与树森林转换"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 树的存储结构",
                 "2. 森林与二叉树的转换",
@@ -204,6 +218,7 @@
               "nodeTitles": [
                 "树与二叉树"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 哈夫曼（Huffman）树和哈夫曼编码",
                 "2. 并查集及其应用",
@@ -225,6 +240,7 @@
               "nodeTitles": [
                 "图的基本概念与术语"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -235,6 +251,7 @@
               "nodeTitles": [
                 "图"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 邻接矩阵",
                 "2. 邻接表",
@@ -249,6 +266,7 @@
               "nodeTitles": [
                 "图的遍历：BFS 与 DFS"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 深度优先搜索",
                 "2. 广度优先搜索"
@@ -262,6 +280,7 @@
               "nodeTitles": [
                 "图"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 最小（代价）生成树",
                 "2. 最短路径",
@@ -284,6 +303,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -294,6 +314,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -304,6 +325,7 @@
               "nodeTitles": [
                 "分块查找"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -314,6 +336,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -324,6 +347,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 二叉搜索树",
                 "2. 平衡二叉树",
@@ -338,6 +362,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -348,6 +373,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -358,6 +384,7 @@
               "nodeTitles": [
                 "串、数组与广义表"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -368,6 +395,7 @@
               "nodeTitles": [
                 "查找"
               ],
+              "mappingLevel": "chapter",
               "items": []
             }
           ]
@@ -385,6 +413,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -395,6 +424,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -405,6 +435,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -415,6 +446,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -425,6 +457,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -435,6 +468,7 @@
               "nodeTitles": [
                 "插入排序与希尔排序"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -445,6 +479,7 @@
               "nodeTitles": [
                 "交换排序：冒泡与快速排序"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -455,6 +490,7 @@
               "nodeTitles": [
                 "选择排序与堆排序"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -465,6 +501,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -475,6 +512,7 @@
               "nodeTitles": [
                 "归并排序与基数排序"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -485,6 +523,7 @@
               "nodeTitles": [
                 "排序算法比较与外部排序"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -495,6 +534,7 @@
               "nodeTitles": [
                 "排序"
               ],
+              "mappingLevel": "chapter",
               "items": []
             }
           ]
@@ -524,6 +564,8 @@
       "coverage": {
         "sections": 40,
         "mapped": 40,
+        "leaf": 13,
+        "chapter": 27,
         "unmatched": 0
       },
       "unmatched": []
@@ -545,6 +587,7 @@
               "nodeTitles": [
                 "计算机系统层次结构"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 计算机系统的基本组成",
                 "2. 计算机硬件的基本结构",
@@ -561,6 +604,7 @@
               "nodeTitles": [
                 "计算机性能指标"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "吞吐量、响应时间；CPU时钟周期、主频、CPI、CPU执行时间；MIPS、MFLOPS、GFLOPS、TFLOPS、PFLOPS、EFLOPS、ZFLOPS。"
               ]
@@ -580,6 +624,7 @@
               "nodeTitles": [
                 "数据表示与运算"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 进位计数制及其数据之间的相互转换",
                 "2. 定点数的编码表示"
@@ -593,6 +638,7 @@
               "nodeTitles": [
                 "数据表示与运算"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 基本运算部件",
                 "加法器，算术逻辑部件（ALU）。",
@@ -610,6 +656,7 @@
               "nodeTitles": [
                 "数据表示与运算"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 无符号整数的表示和运算",
                 "2. 带符号整数的表示和运算"
@@ -623,6 +670,7 @@
               "nodeTitles": [
                 "数据表示与运算"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 浮点数的表示",
                 "IEEE 754标准。",
@@ -644,6 +692,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -654,6 +703,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -664,6 +714,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. SRAM存储器",
                 "2. DRAM存储器",
@@ -678,6 +729,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. DRAM芯片和内存条",
                 "2. 多模块存储器",
@@ -692,6 +744,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 磁盘存储器",
                 "2. 固态硬盘（SSD）"
@@ -705,6 +758,7 @@
               "nodeTitles": [
                 "存储系统"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. Cache的基本原理",
                 "2. Cache和主存之间的映射方式",
@@ -720,6 +774,7 @@
               "nodeTitles": [
                 "虚拟存储器与 TLB"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 虚拟存储器的基本概念",
                 "2. 页式虚拟存储器",
@@ -743,6 +798,7 @@
               "nodeTitles": [
                 "指令系统"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -753,6 +809,7 @@
               "nodeTitles": [
                 "指令格式与寻址"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -763,6 +820,7 @@
               "nodeTitles": [
                 "常见寻址方式"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -773,6 +831,7 @@
               "nodeTitles": [
                 "指令系统"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -783,6 +842,7 @@
               "nodeTitles": [
                 "指令系统"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -793,6 +853,7 @@
               "nodeTitles": [
                 "指令系统"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 编译器、汇编器和链接器的基本概念",
                 "2. 选择结构语句的机器级表示",
@@ -815,6 +876,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -825,6 +887,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -835,6 +898,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -845,6 +909,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -855,6 +920,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 异常和中断的基本概念",
                 "2. 异常和中断的分类",
@@ -869,6 +935,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 指令流水线的基本概念",
                 "2. 指令流水线的基本实现",
@@ -884,6 +951,7 @@
               "nodeTitles": [
                 "中央处理器"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. SISD、SIMD、MIMD、向量处理器的基本概念",
                 "2. 硬件多线程的基本概念",
@@ -906,6 +974,7 @@
               "nodeTitles": [
                 "总线与 I/O"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 总线的基本概念",
                 "2. 总线的组成及性能指标",
@@ -920,6 +989,7 @@
               "nodeTitles": [
                 "I/O 接口"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. I/O接口的功能和基本结构",
                 "2. I/O端口及其编址"
@@ -933,6 +1003,7 @@
               "nodeTitles": [
                 "总线与 I/O"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 程序查询方式",
                 "2. 程序中断方式",
@@ -960,6 +1031,8 @@
       "coverage": {
         "sections": 29,
         "mapped": 29,
+        "leaf": 6,
+        "chapter": 23,
         "unmatched": 0
       },
       "unmatched": []
@@ -981,6 +1054,7 @@
               "nodeTitles": [
                 "操作系统概述"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -991,6 +1065,7 @@
               "nodeTitles": [
                 "操作系统概述"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -1001,6 +1076,7 @@
               "nodeTitles": [
                 "操作系统概述"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. CPU运行模式",
                 "内核模式，用户模式。",
@@ -1018,6 +1094,7 @@
               "nodeTitles": [
                 "操作系统结构与引导"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "分层，模块化，宏内核，微内核，外核。"
               ]
@@ -1030,6 +1107,7 @@
               "nodeTitles": [
                 "操作系统概述"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -1040,6 +1118,7 @@
               "nodeTitles": [
                 "操作系统概述"
               ],
+              "mappingLevel": "chapter",
               "items": []
             }
           ]
@@ -1057,6 +1136,7 @@
               "nodeTitles": [
                 "进程与线程"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 进程与线程的基本概念",
                 "2. 进程/线程的状态与转换",
@@ -1075,6 +1155,7 @@
               "nodeTitles": [
                 "进程与线程"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 调度的基本概念",
                 "2. 调度的目标",
@@ -1093,6 +1174,7 @@
               "nodeTitles": [
                 "同步与互斥"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 同步与互斥的基本概念",
                 "2. 基本的实现方法",
@@ -1112,6 +1194,7 @@
               "nodeTitles": [
                 "死锁"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 死锁的基本概念",
                 "2. 死锁预防",
@@ -1134,6 +1217,7 @@
               "nodeTitles": [
                 "内存管理基础"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 内存管理的基本概念",
                 "逻辑地址空间与物理地址空间，地址变换，内存共享，内存保护，内存分配与回收。",
@@ -1151,6 +1235,7 @@
               "nodeTitles": [
                 "虚拟内存"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 虚拟内存的基本概念",
                 "2. 请求页式管理",
@@ -1175,6 +1260,7 @@
               "nodeTitles": [
                 "文件管理"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 文件的基本概念",
                 "2. 文件元数据和索引节点（inode）",
@@ -1193,6 +1279,7 @@
               "nodeTitles": [
                 "文件的逻辑结构与目录"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 目录的基本概念",
                 "2. 树形目录",
@@ -1208,6 +1295,7 @@
               "nodeTitles": [
                 "文件与文件系统概念"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 文件系统的全局结构（layout）",
                 "文件系统在外存中的结构，文件系统在内存中的结构。",
@@ -1231,6 +1319,7 @@
               "nodeTitles": [
                 "输入输出管理"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 设备",
                 "设备的基本概念，设备的分类，I/O接口，I/O端口。",
@@ -1250,6 +1339,7 @@
               "nodeTitles": [
                 "输入输出管理"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 缓冲区管理",
                 "2. 设备分配与回收",
@@ -1265,6 +1355,7 @@
               "nodeTitles": [
                 "输入输出管理"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 磁盘",
                 "磁盘结构，格式化，分区，磁盘调度方法。",
@@ -1291,6 +1382,8 @@
       "coverage": {
         "sections": 18,
         "mapped": 18,
+        "leaf": 3,
+        "chapter": 15,
         "unmatched": 0
       },
       "unmatched": []
@@ -1312,6 +1405,7 @@
               "nodeTitles": [
                 "网络体系结构与性能"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 计算机网络的定义、组成与功能",
                 "2. 计算机网络的分类",
@@ -1326,6 +1420,7 @@
               "nodeTitles": [
                 "网络体系结构与性能"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 计算机网络分层结构",
                 "2. 计算机网络协议、接口、服务等概念",
@@ -1347,6 +1442,7 @@
               "nodeTitles": [
                 "数据通信基础"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 信道、信号、带宽、码元、波特、速率、信源与信宿等基本概念",
                 "2. 奈奎斯特定理与香农定理",
@@ -1363,6 +1459,7 @@
               "nodeTitles": [
                 "传输介质与物理层设备"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 双绞线、同轴电缆、光纤与无线传输介质",
                 "2. 物理层接口的特性"
@@ -1376,6 +1473,7 @@
               "nodeTitles": [
                 "传输介质与物理层设备"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 中继器",
                 "2. 集线器"
@@ -1396,6 +1494,7 @@
               "nodeTitles": [
                 "数据链路层基础"
               ],
+              "mappingLevel": "chapter",
               "items": []
             },
             {
@@ -1406,6 +1505,7 @@
               "nodeTitles": [
                 "组帧"
               ],
+              "mappingLevel": "leaf",
               "items": []
             },
             {
@@ -1416,6 +1516,7 @@
               "nodeTitles": [
                 "差错控制：检错编码"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 检错编码",
                 "2. 纠错编码"
@@ -1429,6 +1530,7 @@
               "nodeTitles": [
                 "流量控制与可靠传输"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 流量控制、可靠传输与滑动窗口机制",
                 "2. 停止-等待协议",
@@ -1444,6 +1546,7 @@
               "nodeTitles": [
                 "介质访问控制与局域网"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 信道划分",
                 "频分多路复用、时分多路复用、波分多路复用、码分多路复用的概念和基本原理。",
@@ -1461,6 +1564,7 @@
               "nodeTitles": [
                 "介质访问控制与局域网"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 局域网的基本概念与体系结构",
                 "2. 以太网与IEEE 802.3",
@@ -1476,6 +1580,7 @@
               "nodeTitles": [
                 "广域网与链路层设备"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 广域网的基本概念",
                 "2. PPP协议"
@@ -1489,6 +1594,7 @@
               "nodeTitles": [
                 "数据链路层基础"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "以太网交换机及其工作原理。"
               ]
@@ -1508,6 +1614,7 @@
               "nodeTitles": [
                 "网络层与 IPv4"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 异构网络互连",
                 "2. 路由与转发",
@@ -1523,6 +1630,7 @@
               "nodeTitles": [
                 "路由算法：距离向量与链路状态"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 静态路由与动态路由",
                 "2. 距离-向量路由算法",
@@ -1538,6 +1646,7 @@
               "nodeTitles": [
                 "网络层与 IPv4"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. IPv4分组",
                 "2. IPv4地址与NAT",
@@ -1553,6 +1662,7 @@
               "nodeTitles": [
                 "IPv6"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. IPv6的主要特点",
                 "2. IPv6地址"
@@ -1566,6 +1676,7 @@
               "nodeTitles": [
                 "路由协议与组播"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 自治系统",
                 "2. 域内路由与域间路由",
@@ -1582,6 +1693,7 @@
               "nodeTitles": [
                 "IP 组播"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 组播的概念",
                 "2. IP组播地址"
@@ -1595,6 +1707,7 @@
               "nodeTitles": [
                 "移动 IP 概念"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 移动IP的概念",
                 "2. 移动IP通信过程"
@@ -1608,6 +1721,7 @@
               "nodeTitles": [
                 "网络层与 IPv4"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 路由器的组成和功能",
                 "2. 路由表与分组转发"
@@ -1628,6 +1742,7 @@
               "nodeTitles": [
                 "传输层"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. 传输层的功能",
                 "2. 传输层寻址与端口",
@@ -1642,6 +1757,7 @@
               "nodeTitles": [
                 "UDP"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. UDP数据报",
                 "2. UDP校验"
@@ -1655,6 +1771,7 @@
               "nodeTitles": [
                 "传输层"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. TCP段",
                 "2. TCP连接管理",
@@ -1678,6 +1795,7 @@
               "nodeTitles": [
                 "网络应用模型"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 客户/服务器（C/S）模型",
                 "2. 对等（P2P）模型"
@@ -1691,6 +1809,7 @@
               "nodeTitles": [
                 "DNS"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 层次域名空间",
                 "2. 域名服务器",
@@ -1705,6 +1824,7 @@
               "nodeTitles": [
                 "FTP 与电子邮件"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. FTP协议的工作原理",
                 "2. 控制连接与数据连接"
@@ -1718,6 +1838,7 @@
               "nodeTitles": [
                 "FTP 与电子邮件"
               ],
+              "mappingLevel": "leaf",
               "items": [
                 "1. 电子邮件系统的组成结构",
                 "2. 电子邮件格式与MIME",
@@ -1732,6 +1853,7 @@
               "nodeTitles": [
                 "应用层"
               ],
+              "mappingLevel": "chapter",
               "items": [
                 "1. WWW的概念与组成结构",
                 "2. HTTP协议"
@@ -1766,6 +1888,8 @@
       "coverage": {
         "sections": 29,
         "mapped": 29,
+        "leaf": 15,
+        "chapter": 14,
         "unmatched": 0
       },
       "unmatched": []
