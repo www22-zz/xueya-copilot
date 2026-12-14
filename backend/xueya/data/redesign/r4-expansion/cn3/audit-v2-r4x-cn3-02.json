@@ -1,0 +1,68 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:32:41+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn3-e03",
+      "questionVersion": 1,
+      "contentHash": "4f06202e6ec5a289db774f78de55633d358cd4de64968e2e6a525dbc4fed1beb",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn3-e03",
+          "derivation": "TCP 实际发送窗口受拥塞窗口和接收窗口共同限制，取二者较小值。MSS=1460 B，cwnd=16 MSS=16×1460=23360 B；rwnd=65536 B，因此当前发送窗口 W=min(23360,65536)=23360 B。忽略首部开销和其他时延，窗口受限吞吐量按每 RTT 发送一个窗口计算：Throughput=W/RTT=23360 B/0.040 s=584000 B/s=584000×8 b/s=4.672×10^6 b/s=4.672 Mb/s。充分利用 100 Mb/s 所需窗口为时延带宽积：BDP=C×RTT=100×10^6 b/s×0.040 s=4×10^6 b=500000 B。若 cwnd 增大到 64 MSS，则 cwnd=64×1460=93440 B，但 rwnd 仍为 65536 B，故发送窗口 W'=min(93440,65536)=65536 B。对应吞吐量=65536 B/0.040 s=1638400 B/s=13.1072×10^6 b/s=13.1072 Mb/s，远小于 100 Mb/s，不能达到。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 发送窗口为 23360 B，最大吞吐量约为 4.672 Mb/s；(2) 至少需要 500000 B；(3) 不能，仅增大 cwnd 后发送窗口为 65536 B，吞吐量约为 13.1072 Mb/s，小于 100 Mb/s。",
+          "parts": {
+            "p1": {
+              "steps": "cwnd=16×1460=23360 B；rwnd=65536 B；发送窗口=min(cwnd,rwnd)=23360 B。吞吐量=窗口/RTT=23360/0.040=584000 B/s=4.672 Mb/s。",
+              "answer": "发送窗口 23360 B；最大吞吐量约 4.672 Mb/s"
+            },
+            "p2": {
+              "steps": "时延带宽积=100 Mb/s×40 ms=100×10^6×0.040=4×10^6 b=500000 B。因此至少需要 500000 B 的发送窗口。",
+              "answer": "500000 B"
+            },
+            "p3": {
+              "steps": "cwnd=64×1460=93440 B；rwnd=65536 B；发送窗口=min(93440,65536)=65536 B。吞吐量=65536/0.040=1638400 B/s=13.1072 Mb/s<100 Mb/s，故不能达到。",
+              "answer": "不能；发送窗口为 65536 B，吞吐量约 13.1072 Mb/s"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn3-e03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,1435 @@
+{
+  "version": "r4-expansion-os3-20261214",
+  "generatedAt": "2026-12-14T01:36:26+0800",
+  "description": "R4 408 操作系统专项扩容候选第三批（20 道原创，仅列通过 qa-v2.0 审核的 approved 题）",
+  "originalityDeclaration": "全部题目由本批独立撰写，场景、数值、选项与解析均为自拟；未复制历年真题、教材原文或既有题库模板；计算题给出完整数据与可复核步骤，其中 FIFO 页面置换（3/4 页框对比）、银行家算法请求判定、银行家算法安全序列、虚拟地址拆分 4 道题另附参数化程序验证。本文件仅含 approved 题，rejected 题的原因见 SUMMARY.json 与 .tmp/r4-expansion/os3/rejected.json。",
+  "target": {
+    "batch": 20,
+    "subject": "操作系统",
+    "scene": "exam408"
+  },
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os3\\audit-v2-r4x-os3-01.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-os3-01.json",
+        "total": 20,
+        "approved": 20,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:35:33+0800"
+      }
+    ],
+    "approved": 20,
+    "rejected": 0
+  },
+  "counts": {
+    "total": 20,
+    "byType": {
+      "single": 8,
+      "multiple": 5,
+      "fill": 5,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    },
+    "byDifficulty": {
+      "容易": 0,
+      "中等": 11,
+      "较难": 9
+    }
+  },
+  "batchCounts": {
+    "total": 20,
+    "byType": {
+      "single": 8,
+      "multiple": 5,
+      "fill": 5,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    }
+  },
+  "coverage": {
+    "进程与线程": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "处理机调度": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "同步与死锁": {
+      "total": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 2,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "内存与虚拟内存": {
+      "total": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1,
+        "short": 1
+      },
+      "approved": 4
+    },
+    "文件系统": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    },
+    "I/O 管理": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 0,
+        "short": 0
+      },
+      "approved": 2
+    }
+  },
+  "rejectedCount": 0,
+  "rejectedDetails": "见 SUMMARY.json 的 rejected 列表与审核报告 questions[].failureReasons",
+  "evidence": {
+    "programVerified": [
+      "os3-m01",
+      "os3-m03",
+      "os3-y03",
+      "os3-y04"
+    ],
+    "verificationSpec": [
+      "os3-m01",
+      "os3-m03",
+      "os3-y03",
+      "os3-y04"
+    ],
+    "deterministicPass": [
+      "os3-m01",
+      "os3-m03",
+      "os3-y03",
+      "os3-y04"
+    ],
+    "nearDuplicateThreshold": 0.55
+  },
+  "questions": [
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-f01",
+      "type": "single",
+      "topic": "文件系统（混合索引读取逻辑块的磁盘访问）",
+      "difficulty": "较难",
+      "prompt": "某 Unix 风格文件系统采用混合索引分配：索引结点（inode）中有 10 个直接块指针、1 个一级间接块指针和 1 个二级间接块指针；磁盘块大小为 4 KB，每个块指针占 4 B，一个索引块恰好占用一个磁盘块。inode 已调入内存，所需的索引块与数据块均不在内存缓存中。读取该文件的第 1200 个逻辑块（逻辑块号从 0 开始）时，除 inode 外还需要从磁盘读取的块数为（ ）。",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "每个索引块可存放 4 KB ÷ 4 B = 1024 个块指针。10 个直接指针覆盖逻辑块 0~9；一级间接索引覆盖逻辑块 10~10+1024−1 = 10~1033；其后的逻辑块由二级间接索引覆盖。第 1200 个逻辑块满足 1200 ≥ 1034，落在二级间接索引范围内。读取时除 inode 外，需要读取二级间接索引的第一层索引块、该索引块中对应表项指向的第二层索引块，最后读取数据块，共 3 个块；不需要访问一级间接索引块。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "9116080f88c50ff816b57fd73509f3ddbefdd1dca57763fe1ee0c48b316497a5",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "9116080f88c50ff816b57fd73509f3ddbefdd1dca57763fe1ee0c48b316497a5",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.376,
+        "nearest": "r4x-os2-f01",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-f02",
+      "type": "short",
+      "topic": "文件系统（硬链接、符号链接与打开文件表）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某文件系统用 inode 组织文件，每个目录项只记录文件名和 inode 号；inode 中包含链接计数、文件类型、文件大小、数据块指针等字段。用户 A 在目录 /home/a 下创建文件 F，随后在目录 /home/b（用户 B 的目录）中为 F 建立硬链接 F_h，又在自己的目录中为 F 建立符号链接 F_s（其内容为路径名 /home/a/F）。之后 A 打开 F 进行读写，同时 B 打开 F_h。请回答：\n(1) 建立 F_h 与 F_s 时，分别新增或修改了哪些结构？F 的 inode 链接计数变为多少？\n(2) A 打开 F、B 打开 F_h 时，系统为两者维护的打开文件表项是否相同？两者的文件读写位置是否共享？两者通过什么结构指向同一个 inode？\n(3) 若 A 删除 /home/a/F，F_s 还能否访问文件数据？若此时 B 仍打开着 F_h 并继续读写，文件数据何时才会被真正删除？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 链接建立新增/修改的结构与链接计数",
+          "points": 3,
+          "reference": "建立硬链接 F_h 时，在 /home/b 中新增一个目录项“F_h + F 的 inode 号”，并使 F 的 inode 链接计数加 1；不复制文件数据。建立符号链接 F_s 时，新建一个独立的文件（拥有自己的 inode），其数据内容为字符串 /home/a/F，/home/a 中新增目录项 F_s。因此 F 的 inode 链接计数变为 2。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 打开文件表项与读写位置",
+          "points": 3,
+          "reference": "A 打开 F、B 打开 F_h 是两个独立的 open() 操作，系统分别为它们建立各自的打开文件表项（打开文件描述），每个表项记录自己的文件偏移和打开方式，因此两者的读写位置互不共享；两个打开文件表项都通过各自指向的 inode（F 与 F_h 指向同一 inode）访问同一份文件数据。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 删除源文件后符号链接与数据回收",
+          "points": 4,
+          "reference": "A 删除 /home/a/F 时删去该目录项并把 F 的 inode 链接计数减 1（变为 1，因为 F_h 仍存在）。此时 F_s 的内容 /home/a/F 已不存在，访问 F_s 会因路径解析失败而无法访问文件数据（悬空链接）。F 的 inode 与数据块不会被立即删除：链接计数为 1 且 B 仍打开着 F_h，文件仍可通过 F_h 访问；只有当链接计数降为 0 且没有进程再打开该文件时，inode 和数据块才会被系统真正回收。"
+        }
+      ],
+      "answer": "(1) 硬链接 F_h 在 /home/b 新增指向 F 的 inode 的目录项并使链接计数加 1；符号链接 F_s 新建一个独立文件，其数据为路径 /home/a/F；F 的 inode 链接计数变为 2。(2) 两个打开文件表项不相同，读写位置不共享；两个表项都指向同一个 inode。(3) 删除 /home/a/F 后 F_s 指向的路径已不存在，无法再访问文件数据；由于 F_h 仍存在且 B 打开着文件，链接计数为 1，数据保留；当链接计数降为 0 且无进程打开该文件时，inode 与数据块才被真正回收。",
+      "explanation": "本题考查 inode、硬链接与符号链接以及打开文件表的层次关系。硬链接通过目录项直接指向同一 inode，不新建 inode，只增加链接计数；符号链接则是独立文件，内容是目标路径。两次独立 open() 产生两个打开文件表项，各自维护文件偏移，但它们最终指向同一个 inode。删除源目录项只减少链接计数，inode 与数据块要等到链接计数为 0 且无打开引用时才回收，这正是 B 仍打开 F_h 时数据不会丢失的原因。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "ea083ac5f46d886683bdd9cb7ea0af97b5e186b6e70642f6be3f5bbce8589661",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ea083ac5f46d886683bdd9cb7ea0af97b5e186b6e70642f6be3f5bbce8589661",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.101,
+        "nearest": "r4x-os2-f02",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-i01",
+      "type": "single",
+      "topic": "I/O 管理（通道方式与 DMA 的比较）",
+      "difficulty": "中等",
+      "prompt": "在 I/O 系统中，通道（channel）方式与 DMA 方式都能减少 CPU 对 I/O 的干预。下列关于通道方式的叙述中，正确的是（ ）。",
+      "options": [
+        "通道是一个独立的处理部件，能执行通道程序控制多台设备完成 I/O，CPU 只需发出启动命令并接收中断",
+        "通道方式下每传输一个字节都需要 CPU 执行一次中断处理",
+        "通道与 DMA 完全相同，只是名称不同，都只能控制单台设备的一次数据块传输",
+        "通道程序由用户进程直接执行，不需要操作系统的设备驱动程序参与"
+      ],
+      "answer": 0,
+      "explanation": "通道是专门负责 I/O 的控制部件，可以执行由通道指令组成的通道程序，控制一台或多台设备完成数据传输，CPU 只需发出启动 I/O 指令，并在 I/O 完成或出错时处理中断，A 正确。通道方式下数据块传输由通道独立完成，不需要每个字节都中断 CPU，B 错误。DMA 通常控制单台设备的一次数据块传输，而通道可执行通道程序、管理多台设备，二者不同，C 错误。通道程序由操作系统根据 I/O 请求构造，并通过设备驱动程序启动，用户进程不能直接执行，D 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "5ce70d929a9366b7c0dc8b133f303ef1e91d1fcf55912489a54f5ed4d5bc117a",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5ce70d929a9366b7c0dc8b133f303ef1e91d1fcf55912489a54f5ed4d5bc117a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.196,
+        "nearest": "os-c01-n1-q1",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-i02",
+      "type": "multiple",
+      "topic": "I/O 管理（缓冲、SPOOLing 与设备独立性）",
+      "difficulty": "中等",
+      "prompt": "关于 I/O 缓冲、SPOOLing 技术与设备独立性，下列说法中正确的有（ ）。",
+      "options": [
+        "引入缓冲的主要目的是缓解 CPU 与 I/O 设备速度不匹配的矛盾，减少中断频率和进程切换次数",
+        "SPOOLing 技术用磁盘上的输入井和输出井模拟脱机输入/输出，使独占设备在逻辑上可被多个进程共享",
+        "设备独立性软件为上层提供逻辑设备名到物理设备的映射，使应用程序与具体物理设备无关",
+        "单缓冲下 CPU 与设备可以完全并行工作，因此单缓冲与双缓冲的性能相同",
+        "SPOOLing 系统中的输入井、输出井通常建立在内存中，因此不需要磁盘"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：缓冲用于缓解 CPU 与 I/O 设备速度不匹配的矛盾，并减少中断频率和进程切换。B 正确：SPOOLing 用磁盘上的输入井、输出井模拟脱机输入/输出，配合输入进程和输出进程，使打印机等独占设备在逻辑上可被多个进程共享。C 正确：设备独立性软件负责逻辑设备名到物理设备的映射，使应用程序不必关心具体设备。D 错误：单缓冲通常只能实现部分并行，双缓冲可进一步提高 CPU 与设备的并行程度，两者性能并不相同。E 错误：SPOOLing 的输入井、输出井建立在外存（磁盘）上，而不是内存中。故选 A、B、C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "27f3bfbae8d69c56eeda2795310b7bfd757521c5712772aefe3ed0934de05e6a",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "27f3bfbae8d69c56eeda2795310b7bfd757521c5712772aefe3ed0934de05e6a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.25,
+        "nearest": "r4x-cn2-f02",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-m01",
+      "type": "single",
+      "topic": "虚拟内存（FIFO 页面置换与 Belady 异常）",
+      "difficulty": "较难",
+      "prompt": "某进程在运行过程中的页面引用串为 2，3，4，5，2，3，6，2，3，4，5，6。系统为该进程分别分配 3 个和 4 个页框（两种情况下页框初始均为空），采用先进先出（FIFO）页面置换算法。则分配 3 个页框与分配 4 个页框时的缺页次数分别为（ ）。",
+      "options": [
+        "9 次、10 次",
+        "10 次、9 次",
+        "9 次、9 次",
+        "10 次、10 次"
+      ],
+      "answer": 0,
+      "explanation": "按 FIFO 逐次模拟（页框按调入先后排列）。分配 3 个页框时：访问 2 缺页，页框 [2]；访问 3 缺页，页框 [2,3]；访问 4 缺页，页框 [2,3,4]；访问 5 缺页，页框 [5,3,4]；访问 2 缺页，页框 [5,2,4]；访问 3 缺页，页框 [5,2,3]；……；访问 6 缺页，页框 [6,2,3]；访问 2 命中，页框 [6,2,3]；访问 3 命中，页框 [6,2,3]；访问 4 缺页，页框 [6,4,3]；访问 5 缺页，页框 [6,4,5]；访问 6 命中，页框 [6,4,5]，共缺页 9 次。分配 4 个页框时：访问 2 缺页，页框 [2]；访问 3 缺页，页框 [2,3]；访问 4 缺页，页框 [2,3,4]；访问 5 缺页，页框 [2,3,4,5]；访问 2 命中，页框 [2,3,4,5]；访问 3 命中，页框 [2,3,4,5]；……；访问 6 缺页，页框 [6,3,4,5]；访问 2 缺页，页框 [6,2,4,5]；访问 3 缺页，页框 [6,2,3,5]；访问 4 缺页，页框 [6,2,3,4]；访问 5 缺页，页框 [5,2,3,4]；访问 6 缺页，页框 [5,6,3,4]，共缺页 10 次。可见页框数由 3 增加到 4 时缺页次数反而由 9 增加到 10，出现了 Belady 异常。故选 A。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                2,
+                3,
+                4,
+                5,
+                2,
+                3,
+                6,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "frames": 3
+            },
+            "expect": {
+              "misses": 9
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                2,
+                3,
+                4,
+                5,
+                2,
+                3,
+                6,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "frames": 4
+            },
+            "expect": {
+              "misses": 10
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "c2a4cb47ab7e570a448f30a44350c244f3162214d350ed4538326fd214e2eb5c",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "c2a4cb47ab7e570a448f30a44350c244f3162214d350ed4538326fd214e2eb5c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.347,
+        "nearest": "os-c07-n03-q2",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-m02",
+      "type": "multiple",
+      "topic": "内存与虚拟内存（页表项与缺页处理）",
+      "difficulty": "中等",
+      "prompt": "在请求分页存储管理中，页表项通常包含有效位、修改位、访问位等字段，缺页时由操作系统处理。下列关于页表项字段与缺页处理的叙述中，正确的有（ ）。",
+      "options": [
+        "页表项的有效位（存在位）为 0 表示该页当前不在内存中，访问该页会触发缺页异常",
+        "修改位（脏位）用于记录该页调入内存后是否被写过，换出时若修改位为 0 可不必写回磁盘",
+        "访问位用于记录该页最近是否被访问过，可作为页面置换算法选择淘汰页的参考",
+        "缺页异常属于外部中断，由外部设备在 I/O 完成时发出",
+        "采用写时复制时，父子进程初始共享只读物理页，任一进程写该页时会触发保护异常并由内核复制该页"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：有效位为 0 表示页面不在内存，访问时产生缺页异常，由操作系统调入页面。B 正确：修改位标记页面调入后是否被写过，修改位为 0 的页面换出时无需写回磁盘，可减少外存写。C 正确：访问位记录页面最近是否被访问，是 LRU、Clock 等置换算法选择淘汰页的重要参考。D 错误：缺页异常是 CPU 在执行指令访问内存时发现页面不在内存而产生的内部异常（故障），不是外部设备发出的外部中断。E 正确：写时复制时父子进程先共享被标记为只读的物理页，写操作触发保护异常，内核再复制该页并让写者使用副本。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "0bb8ee4de9384853182a511c84f992d419b6ace5003f8c3fa442e4d3310a0956",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "0bb8ee4de9384853182a511c84f992d419b6ace5003f8c3fa442e4d3310a0956",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.246,
+        "nearest": "os-c06-n4-q4",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-m03",
+      "type": "fill",
+      "topic": "内存与虚拟内存（虚拟地址拆分）",
+      "difficulty": "中等",
+      "prompt": "某分页系统按字节编址，页面大小为 1 KB（1024 B），逻辑地址为 32 位。某进程访问的虚拟地址为 0x00003C9F（十六进制）。该地址对应的页号为 ____，页内偏移为 ____（两个空均填十进制整数，中间用英文逗号分隔）。",
+      "answer": [
+        "15,159",
+        "15，159"
+      ],
+      "explanation": "页面大小为 1 KB = 2^10 B，因此虚拟地址的低 10 位是页内偏移，其余高位是页号。0x00003C9F = 3 × 4096 + 0xC9F = 12288 + 3231 = 15519（十进制）。15519 ÷ 1024 = 15 余 159，因此页号为 15，页内偏移为 159。也可按位验证：低 10 位为 0x09F = 159，高位 0x3C9F >> 10 = 15。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "params": {
+              "sequence": [
+                15519
+              ],
+              "page_size": 1024
+            },
+            "expect": {
+              "pages": [
+                15
+              ],
+              "offsets": [
+                159
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "5c14c4c4628b01a556e9d1a35c4a68ed9b9e9879eb1cdd9371e29e013c49b236",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5c14c4c4628b01a556e9d1a35c4a68ed9b9e9879eb1cdd9371e29e013c49b236",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.214,
+        "nearest": "os-c06-n06-q2",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-m04",
+      "type": "short",
+      "topic": "内存与虚拟内存（动态分区分配与空闲分区合并）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某系统采用动态分区分配管理内存，内存总容量为 1000 KB，初始时内存全部空闲，空闲分区链按起始地址递增排列。分区分配采用首次适应算法：从低地址向高地址查找第一个容量足够的空闲分区进行分配，若空闲分区有剩余则保留在原位置；释放分区时，若与相邻空闲分区邻接则合并为一个空闲分区。依次发生以下操作：\n(1) 作业 A 申请 100 KB，得到起始地址为 0 的分区；\n(2) 作业 B 申请 200 KB；\n(3) 作业 C 申请 50 KB；\n(4) 作业 D 申请 80 KB；\n(5) 作业 B 释放；\n(6) 作业 E 申请 120 KB。\n忽略分区表等额外开销。请回答：\n(1) 作业 D 分配完成后，按起始地址递增顺序写出各空闲分区（起始地址，大小）；\n(2) 作业 B 释放后，按起始地址递增顺序写出空闲分区链的内容；\n(3) 作业 E 采用首次适应分配后的起始地址与大小，并写出分配后剩余的空闲分区。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) D 分配完成后的空闲分区",
+          "points": 3,
+          "reference": "A 占 0~100 KB，B 占 100~300 KB，C 占 300~350 KB，D 占 350~430 KB，因此 D 分配完成后只剩一个空闲分区 (430, 570)。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) B 释放后的空闲分区链",
+          "points": 3,
+          "reference": "B 释放后得到空闲分区 (100, 200)。它与 A 所在分区（0~100 KB）相邻但 A 未释放，与 C 所在分区（300~350 KB）相邻但 C 未释放，因此不能合并。空闲分区链按地址递增为 (100, 200)、(430, 570)。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) E 的分配结果与剩余空闲分区",
+          "points": 4,
+          "reference": "首次适应从低地址开始查找，第一个足够大的空闲分区是 (100, 200)，E 申请 120 KB 可以满足，因此 E 分配到起始地址 100、大小 120 KB，该分区剩余 (220, 80)。分配后空闲分区链为 (220, 80)、(430, 570)。"
+        }
+      ],
+      "answer": "(1) D 分配完成后空闲分区只有 (430, 570)。(2) B 释放后空闲分区链为 (100, 200)、(430, 570)，因相邻的 A、C 分区仍在占用，两段空闲区不能合并。(3) E 首次适应分配到起始地址 100、大小 120 KB；分配后剩余空闲分区为 (220, 80) 和 (430, 570)。",
+      "explanation": "本题考查动态分区分配中首次适应的查找顺序与释放时的相邻空闲分区合并。首次适应总是从低地址开始查找，因此 A、B、C、D 依次分配到紧邻的低地址区域，D 分配后只剩 (430, 570) 一个空闲分区。B 释放后，其两侧的 A 和 C 都仍在占用，无法合并，空闲分区链为 (100, 200)、(430, 570)。E 申请 120 KB 时，首次适应选中地址最低且容量足够的 (100, 200)，分配 120 KB 后剩余 (220, 80)；另一空闲分区 (430, 570) 保持不变。注意若采用最佳适应，E 会选中 (100, 200) 或 (430, 570) 中更小的满足者，本题明确采用首次适应。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "15d5e5ddcf616b4cfbaebb53af8ea8ba30bdab8090c4a4ce16806478ea3018b7",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "15d5e5ddcf616b4cfbaebb53af8ea8ba30bdab8090c4a4ce16806478ea3018b7",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.138,
+        "nearest": "os-c06-n5-q5",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-p01",
+      "type": "single",
+      "topic": "进程与线程（僵尸进程、孤儿进程与进程回收）",
+      "difficulty": "中等",
+      "prompt": "在 Linux 系统中，进程结束后需要由父进程回收其退出状态。下列关于僵尸进程、孤儿进程以及进程回收的叙述中，正确的是（ ）。",
+      "options": [
+        "子进程调用 exit() 结束后，若父进程尚未调用 wait() 或 waitpid()，该子进程成为僵尸进程，其进程控制块和退出状态仍保留在内核中",
+        "僵尸进程会继续占用 CPU 执行退出清理代码，直到父进程退出后才消失",
+        "孤儿进程是指父进程先于它结束的进程，孤儿进程被 1 号进程收养后，其退出状态不再需要任何进程回收",
+        "父进程调用 wait() 时，若当前没有已终止的子进程，wait() 会立即返回 0 而不阻塞"
+      ],
+      "answer": 0,
+      "explanation": "子进程先于父进程结束且父进程尚未调用 wait()/waitpid() 时，子进程进入僵尸态：它已不再运行、不占用 CPU，但内核仍保留其进程控制块与退出状态，等待父进程读取，故 A 正确、B 错误。孤儿进程同样指父进程先结束的进程，它会被 1 号进程（或 subreaper）收养，由收养者在其结束时负责回收，并非不需要回收，C 错误。wait() 在没有已终止子进程时会阻塞，直到有子进程终止或出错才返回，因此 D 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "71455078f46ecf71cf96def990211fd2735530af2f4e5cf305bfbfe5bb193fd0",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "71455078f46ecf71cf96def990211fd2735530af2f4e5cf305bfbfe5bb193fd0",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.238,
+        "nearest": "r4x-os2-p01",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-p02",
+      "type": "single",
+      "topic": "进程与线程（fork、clone 与写时复制）",
+      "difficulty": "中等",
+      "prompt": "在 Linux 中，创建新的执行流既可以调用 fork() 创建进程，也可以调用 clone() 并指定共享标志创建线程。下列关于 fork()、clone() 与写时复制（COW）的叙述中，正确的是（ ）。",
+      "options": [
+        "fork() 返回后父子进程立即各自复制一份完整的物理内存，因此 fork 的开销与进程占用的内存大小成正比",
+        "clone() 设置 CLONE_VM 时新旧执行流共享同一地址空间，但它们各自拥有独立的寄存器上下文和栈指针",
+        "采用写时复制后，父子进程对同一物理页的写操作会直接修改共享页，因此不需要任何同步机制",
+        "clone() 创建的执行流与 fork() 创建的子进程一样必须拥有独立地址空间，否则内核无法为它分配栈"
+      ],
+      "answer": 1,
+      "explanation": "fork() 通常采用写时复制：内核只复制页表并把父子进程共享的物理页标记为只读，只有发生写操作时才复制相应页面，因此开销主要来自页表复制而不是立即复制全部物理内存，A 错误。clone() 通过 CLONE_VM 等标志选择共享地址空间，共享地址空间时创建的是线程，这些执行流共享全局数据但各自有独立的寄存器和栈，B 正确。写时复制时写操作会先触发页复制，并不直接修改共享页；多个线程共享内存时仍需同步，C 错误。clone() 是否共享地址空间由标志决定，且调用者可以指定新执行流的栈，D 错误。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "ba84dcc028ed9ec90bdb80ebf5bf75b5a82f72ce5e95d5ef5093d3782fd9ebba",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ba84dcc028ed9ec90bdb80ebf5bf75b5a82f72ce5e95d5ef5093d3782fd9ebba",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.212,
+        "nearest": "os-c02-n3-q2",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-p03",
+      "type": "multiple",
+      "topic": "进程与线程（进程状态转换）",
+      "difficulty": "中等",
+      "prompt": "在多道程序系统中，进程会在就绪、运行、阻塞等状态之间转换。下列关于进程状态转换及其触发条件的叙述中，正确的有（ ）。",
+      "options": [
+        "运行态进程执行 sleep() 或等待 I/O 完成时，会主动转入阻塞态",
+        "阻塞态进程所需的 I/O 完成后转为就绪态，在被调度程序选中之前不能运行",
+        "时间片用完时，运行态进程转为就绪态，并通常被放到就绪队列尾部",
+        "进程被更高优先级的进程抢占后，会从运行态直接转入阻塞态",
+        "就绪队列中进程的数量减少，只可能是某个进程运行结束"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：进程主动请求 I/O 或睡眠时由运行态转入阻塞态。B 正确：阻塞事件完成后进程先转入就绪态，只有被调度选中才能占用 CPU。C 正确：时间片用完属于典型的抢占事件，进程转回就绪态并通常排到就绪队列尾部。D 错误：被抢占的进程仍然具备运行条件，应转入就绪态而不是阻塞态。E 错误：进程被调度程序选中运行、被终止或被挂起，都会使就绪队列中的进程数减少。故选 A、B、C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "4377c21dcd93cf3c6abb792cd63e49d87fdf0ff2aa0012ddf12ca1810dfa148d",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "4377c21dcd93cf3c6abb792cd63e49d87fdf0ff2aa0012ddf12ca1810dfa148d",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.231,
+        "nearest": "os-c02-n6-q4",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-p04",
+      "type": "fill",
+      "topic": "进程与线程（fork 创建进程数）",
+      "difficulty": "中等",
+      "prompt": "在 Linux 中，进程 P 调用一次 fork() 创建子进程后，父子进程都继续执行后续代码；随后当前存在的每个进程又各自调用一次 fork()，且所有 fork() 都成功、期间没有进程退出，也没有再创建其他进程。此时该进程家族中存活的进程总数为 ____ 个（含进程 P 本身，填整数）。",
+      "answer": [
+        "4",
+        "4 个"
+      ],
+      "explanation": "第一次 fork() 成功后系统中存在 2 个进程：父进程 P 和 1 个子进程。这两个进程继续执行相同的后续代码，各自再调用一次 fork()，每个调用又成功创建一个子进程，因此再增加 2 个进程，总数变为 2 + 2 = 4 个。共创建 3 个新进程，加上原来的进程 P，该进程家族中存活进程总数为 4。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "a9b24e9f0f7e14a32a2fb974d0c5d77305c6de9242107f3eeb0f63785937341e",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "a9b24e9f0f7e14a32a2fb974d0c5d77305c6de9242107f3eeb0f63785937341e",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.12,
+        "nearest": "os-c02-n06-q1",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-s01",
+      "type": "single",
+      "topic": "处理机调度（抢占式优先级调度计算）",
+      "difficulty": "较难",
+      "prompt": "某单 CPU 系统采用抢占式优先级调度，优先级数值越小级别越高。4 个进程的到达时刻、服务时间与优先级如下：P1 在 0 ms 到达、服务 4 ms、优先级 2；P2 在 1 ms 到达、服务 3 ms、优先级 1；P3 在 2 ms 到达、服务 2 ms、优先级 3；P4 在 3 ms 到达、服务 1 ms、优先级 1。系统规定：仅当新到达进程的优先级严格高于当前运行进程时才发生抢占；优先级相同时按到达先后顺序执行，忽略上下文切换开销。则进程 P3 的完成时刻为（ ）。",
+      "options": [
+        "10 ms",
+        "9 ms",
+        "8 ms",
+        "12 ms"
+      ],
+      "answer": 0,
+      "explanation": "按抢占式优先级调度模拟：0~1 ms 运行 P1（剩余 3 ms）；1 ms 时 P2 到达，其优先级 1 高于 P1 的 2，P2 抢占 CPU，1~4 ms 运行 P2 并完成；2 ms 时 P3 到达（优先级 3，不抢占），3 ms 时 P4 到达（优先级 1，与正在运行的 P2 相同，按规则不抢占）。P2 在 4 ms 完成后，就绪进程为 P1（优先级 2，剩余 3 ms）、P3（优先级 3）、P4（优先级 1），P4 优先级最高，4~5 ms 运行 P4 并完成；随后 5~8 ms 运行 P1 并完成；最后 8~10 ms 运行 P3 并完成。因此 P3 的完成时刻为 10 ms。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "369807cd341263dc55ed0d1666add64db4c295168136806eaa4f0594583d17d2",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "369807cd341263dc55ed0d1666add64db4c295168136806eaa4f0594583d17d2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.255,
+        "nearest": "r4x-os2-s04",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-s02",
+      "type": "single",
+      "topic": "处理机调度（调度算法与饥饿现象）",
+      "difficulty": "中等",
+      "prompt": "某系统需要为一批作业选择处理机调度算法，并要求避免出现某个作业长期得不到 CPU 的饥饿现象。下列调度算法中，在持续有新的短作业到达的情况下，最可能使长作业长期得不到 CPU 的是（ ）。",
+      "options": [
+        "先来先服务（FCFS）",
+        "时间片轮转（RR）",
+        "短作业优先（SJF）",
+        "高响应比优先（HRRN）"
+      ],
+      "answer": 2,
+      "explanation": "短作业优先（SJF）总是选择服务时间最短的作业运行，若持续有新的短作业到达，长作业会被不断插队，可能长期得不到 CPU 而形成饥饿，故选 C。先来先服务按到达先后运行，先到达的长作业不会被后来的短作业插队；时间片轮转让每个就绪进程轮流获得时间片，长作业也会逐步推进；高响应比优先的响应比随等待时间增加而提高，等待越久被选中的机会越大，因此不会出现长作业饥饿。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "852ca0cb8a14b27a283377e7eb7b2b17b28a59d533851692e63d36b04b6f5c74",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "852ca0cb8a14b27a283377e7eb7b2b17b28a59d533851692e63d36b04b6f5c74",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.104,
+        "nearest": "os-c03-n1-q3",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-s03",
+      "type": "multiple",
+      "topic": "处理机调度（优先级反转与优先级继承）",
+      "difficulty": "较难",
+      "prompt": "在采用优先级调度的系统中，可能出现优先级反转问题，实时操作系统常采用优先级继承或优先级天花板协议处理。下列关于这些机制的叙述中，正确的有（ ）。",
+      "options": [
+        "优先级反转是指高优先级任务因等待被低优先级任务持有的资源而被迫阻塞，且该低优先级任务又被中优先级任务抢占，从而长时间得不到运行",
+        "优先级继承协议在低优先级任务持有高优先级任务所需资源时，临时把持有者的优先级提升到等待者的优先级",
+        "优先级天花板协议为每个互斥资源静态设定一个优先级，其值不低于所有可能使用该资源的任务中的最高优先级",
+        "优先级继承和优先级天花板协议都能从根本上消除死锁",
+        "优先级反转只会出现在单处理器系统中，多处理器系统不会发生"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：优先级反转的典型表现就是高优先级任务被低优先级任务间接阻塞，而该低优先级任务又被中优先级任务抢占。B 正确：优先级继承在低优先级任务持有高优先级任务所需资源时，临时把持有者的优先级提升到等待者的优先级，使其尽快执行并释放资源。C 正确：优先级天花板协议为每个互斥资源静态设定一个不低于所有可能使用者最高优先级的天花板优先级。D 错误：优先级继承与优先级天花板协议用于缓解优先级反转，不能从根本上消除死锁。E 错误：优先级反转的本质是优先级与资源等待形成的阻塞链，多处理器系统中同样可能发生。故选 A、B、C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "fb0ea69c9ea6d0e397a6e2651e25d4601b42e318c5b06b74b57cb493fa249b46",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "fb0ea69c9ea6d0e397a6e2651e25d4601b42e318c5b06b74b57cb493fa249b46",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.197,
+        "nearest": "os-c02-n6-q4",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-s04",
+      "type": "fill",
+      "topic": "处理机调度（非抢占式优先级调度计算）",
+      "difficulty": "中等",
+      "prompt": "某单 CPU 系统的进程调度采用非抢占式优先级方案：优先级用整数表示，数值越小级别越高；优先级相同的进程按到达先后运行；进程一旦开始运行便不再被抢占，直到运行结束或主动让出 CPU。忽略上下文切换开销。现有 3 个进程：P1 的到达时刻为 0 ms、服务时间为 6 ms、优先级为 3；P2 的到达时刻为 1 ms、服务时间为 3 ms、优先级为 1；P3 的到达时刻为 2 ms、服务时间为 1 ms、优先级为 2。则 3 个进程的平均等待时间为 ____ ms（填整数）。",
+      "answer": [
+        "4",
+        "4 ms"
+      ],
+      "explanation": "非抢占式调度中，P1 先到达并立即运行 0~6 ms，期间即使 P2、P3 到达也不会抢占；P1 在 6 ms 完成时，就绪进程为 P2（优先级 1）和 P3（优先级 2），选择优先级更高的 P2 运行 6~9 ms；最后 P3 运行 9~10 ms。各进程等待时间：P1 等待 0 ms；P2 等待 6 − 1 = 5 ms；P3 等待 9 − 2 = 7 ms。平均等待时间 = (0 + 5 + 7) / 3 = 4 ms。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "ff648696f219e879ccf65071755c6aa807634b9c1641935ef2852b820c787b8b",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ff648696f219e879ccf65071755c6aa807634b9c1641935ef2852b820c787b8b",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.244,
+        "nearest": "r4x-os2-s04",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-y01",
+      "type": "single",
+      "topic": "同步与互斥（临界区管理准则）",
+      "difficulty": "中等",
+      "prompt": "为实现进程互斥，用于管理临界区的同步机制通常应满足若干准则。下列关于这些准则的叙述中，正确的是（ ）。",
+      "options": [
+        "“空闲让进”要求：临界区空闲时，应允许一个请求进入临界区的进程立即进入",
+        "“忙则等待”要求：只要临界区空闲，任何进程都必须等待一个固定延迟后才能进入",
+        "“有限等待”要求：进程进入临界区后必须在有限时间内退出，否则由系统强制终止",
+        "“让权等待”要求：进程无法进入临界区时必须一直忙等，不得释放 CPU"
+      ],
+      "answer": 0,
+      "explanation": "“空闲让进”指临界区空闲时应允许一个请求进入的进程立即进入，A 正确。“忙则等待”指已有进程在临界区时，其他试图进入的进程必须等待，而不是空闲时也要等待，B 错误。“有限等待”指请求进入临界区的进程应在有限时间内获得进入机会，避免饥饿，而不是限制进程在临界区内的执行时间，C 错误。“让权等待”要求进程不能进入临界区时释放 CPU、避免忙等，D 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "1272768301a14017ef019ca80a2b4fc743b362c15fecbcba4a973ad589bfab7c",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "1272768301a14017ef019ca80a2b4fc743b362c15fecbcba4a973ad589bfab7c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.239,
+        "nearest": "os-c02-n1-q1",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-y02",
+      "type": "multiple",
+      "topic": "同步与死锁（资源分配图与死锁判定）",
+      "difficulty": "较难",
+      "prompt": "关于资源分配图与死锁判定，下列说法中正确的有（ ）。",
+      "options": [
+        "若系统中每类资源都只有一个实例，则资源分配图中存在环路是系统发生死锁的充要条件",
+        "若每类资源有多个实例，资源分配图中存在环路时系统不一定已经发生死锁",
+        "对资源分配图进行化简，若最终所有进程结点都能被消去，则系统当前没有发生死锁",
+        "对资源分配图进行化简，若最终仍有进程结点不能被消去，则这些进程一定已经处于死锁状态",
+        "用资源分配图化简法检测死锁时，必须严格按进程编号顺序依次检查，否则可能漏掉死锁"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：每类资源只有一个实例时，资源分配图中的环路与死锁等价，存在环路即发生死锁。B 正确：每类资源有多个实例时，环路只表明存在循环等待的可能，若环外进程能释放足够资源使环上进程继续，则不一定死锁。C 正确：化简时若所有进程都能被消去，说明不存在循环等待，系统当前无死锁。D 正确：化简结束后仍不能被消去的进程相互等待资源，已经处于死锁状态。E 错误：资源分配图的化简结果与检查顺序无关，只要存在可消去进程，按任意顺序重复消去都能得到相同的最终结果，不会因顺序不同而漏掉死锁。故选 A、B、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "a91dccbaa5e7eafe3103b6aff73f41a75f8fb39b1b14784a8a3de4210dac7e5f",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "a91dccbaa5e7eafe3103b6aff73f41a75f8fb39b1b14784a8a3de4210dac7e5f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.346,
+        "nearest": "r4x-cn2-f02",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-y03",
+      "type": "fill",
+      "topic": "死锁（银行家算法请求判定）",
+      "difficulty": "较难",
+      "prompt": "某系统有 A、B 两类资源，当前可用资源向量 Available = (1, 2)。系统中有 4 个进程 P0~P3，其最大需求矩阵 Max 和当前已分配矩阵 Allocation 如下（行依次为 P0、P1、P2、P3，列依次为 A、B）：\nMax = [[3,2],[2,2],[3,1],[2,3]]\nAllocation = [[1,0],[1,1],[1,1],[0,1]]\n采用银行家算法。若进程 P1 请求资源 Request = (1, 1)，则本次请求能否立即分配？____（填“可以”或“不可以”）。",
+      "answer": [
+        "可以",
+        "可以立即分配"
+      ],
+      "explanation": "先求各进程的 Need = Max − Allocation：P0 = (2,2)，P1 = (1,1)，P2 = (2,0)，P3 = (2,2)。P1 的请求 (1,1) 不超过其 Need (1,1)，也不超过 Available (1,2)，因此进行试分配：Available 变为 (0,1)，P1 的 Allocation 变为 (2,2)、Need 变为 (0,0)。对试分配后的状态做安全性检查：初始 Work = (0,1)，P0、P1、P2、P3 中只有 P1 的 Need (0,0) 不超过 Work，执行 P1 后 Work = (0,1)+(2,2) = (2,3)；随后 P2 的 Need (2,0) 不超过 Work，执行 P2 后 Work = (3,4)；P3 的 Need (2,2) 不超过 Work，执行 P3 后 Work = (3,5)；最后 P0 的 Need (2,2) 不超过 Work，执行 P0 后全部进程完成。存在安全序列 P1→P2→P3→P0，试分配后系统仍处于安全状态，因此可以立即分配。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_request",
+            "params": {
+              "available": [
+                1,
+                2
+              ],
+              "maximum": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "process": 1,
+              "request": [
+                1,
+                1
+              ]
+            },
+            "expect": {
+              "granted": true,
+              "trialSafe": true
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "c75fefa8f5ef9a76479307bc842bfaea088be36725c09a12ef16767c95cd9413",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "c75fefa8f5ef9a76479307bc842bfaea088be36725c09a12ef16767c95cd9413",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.392,
+        "nearest": "r4x-os2-y02",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "os3-y04",
+      "type": "fill",
+      "topic": "死锁（银行家算法安全序列）",
+      "difficulty": "较难",
+      "prompt": "某系统有 A、B、C 三类资源，当前可用资源向量 Available = (2, 1, 0)。系统中有 3 个进程 P0、P1、P2，其最大需求矩阵 Max 和当前已分配矩阵 Allocation 如下（行依次为 P0、P1、P2，列依次为 A、B、C）：\nMax = [[3,1,2],[2,2,1],[3,1,1]]\nAllocation = [[1,0,1],[0,1,0],[1,0,1]]\n采用银行家算法进行安全性检查：每轮检查都从 P0 开始按编号顺序扫描未完成的进程，选择第一个其 Need 向量不超过当前 Work 向量的进程，使其执行完成并释放资源，然后开始下一轮扫描。则本次安全性检查得到的安全序列为 ____（按执行顺序填写进程编号，用“→”连接，如 P0→P1→P2）。",
+      "answer": [
+        "P2→P0→P1",
+        "P2、P0、P1",
+        "P2,P0,P1",
+        "P2 P0 P1"
+      ],
+      "explanation": "先求 Need = Max − Allocation：P0 = (2,1,1)，P1 = (2,1,1)，P2 = (2,1,0)。初始 Work = Available = (2,1,0)。第一轮从 P0 扫描：P0 的 Need (2,1,1) 中 C 需要 1 而 Work 的 C 为 0，不满足；P1 同为 (2,1,1)，不满足；P2 的 Need (2,1,0) 不超过 Work，执行 P2，Work = (2,1,0)+(1,0,1) = (3,1,1)。第二轮从 P0 扫描：P0 的 Need (2,1,1) 不超过 Work，执行 P0，Work = (3,1,1)+(1,0,1) = (4,1,2)。第三轮 P1 的 Need (2,1,1) 不超过 Work，执行 P1，全部进程完成。因此安全序列为 P2→P0→P1。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "params": {
+              "available": [
+                2,
+                1,
+                0
+              ],
+              "maximum": [
+                [
+                  3,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "expect": {
+              "safe": true,
+              "sequence": [
+                2,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os3-01.json",
+        "contentHash": "79a11eef21d2bbb31b640ac418b8e1c15071933bfab25f90b06fb1a54ffb4046",
+        "auditedAt": "2026-12-14T01:35:33+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "79a11eef21d2bbb31b640ac418b8e1c15071933bfab25f90b06fb1a54ffb4046",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.324,
+        "nearest": "r4x-os2-y02",
+        "source": "exam408-bank"
+      }
+    }
+  ]
+}

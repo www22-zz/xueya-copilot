@@ -1,0 +1,276 @@
+{
+  "task": "task-17 / R4-expansion OS 第三批（408 操作系统专项扩容）",
+  "generatedAt": "2026-12-14T01:36:26+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "batch": "r4x-os3",
+  "result": {
+    "batchTarget": 20,
+    "audited": 20,
+    "approved": 20,
+    "rejected": 0,
+    "approvedIds": [
+      "os3-f01",
+      "os3-f02",
+      "os3-i01",
+      "os3-i02",
+      "os3-m01",
+      "os3-m02",
+      "os3-m03",
+      "os3-m04",
+      "os3-p01",
+      "os3-p02",
+      "os3-p03",
+      "os3-p04",
+      "os3-s01",
+      "os3-s02",
+      "os3-s03",
+      "os3-s04",
+      "os3-y01",
+      "os3-y02",
+      "os3-y03",
+      "os3-y04"
+    ],
+    "rejectedIds": []
+  },
+  "approvedCounts": {
+    "total": 20,
+    "byType": {
+      "single": 8,
+      "multiple": 5,
+      "fill": 5,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    },
+    "byDifficulty": {
+      "容易": 0,
+      "中等": 11,
+      "较难": 9
+    }
+  },
+  "batchCounts": {
+    "total": 20,
+    "byType": {
+      "single": 8,
+      "multiple": 5,
+      "fill": 5,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    },
+    "byDifficulty": {
+      "容易": 0,
+      "中等": 11,
+      "较难": 9
+    }
+  },
+  "coverage": {
+    "进程与线程": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "处理机调度": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "同步与死锁": {
+      "total": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 2,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "内存与虚拟内存": {
+      "total": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1,
+        "short": 1
+      },
+      "approved": 4
+    },
+    "文件系统": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    },
+    "I/O 管理": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 0,
+        "short": 0
+      },
+      "approved": 2
+    }
+  },
+  "rejected": [],
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os3\\audit-v2-r4x-os3-01.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-os3-01.json",
+        "total": 20,
+        "approved": 20,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:35:33+0800"
+      }
+    ],
+    "programVerified": [
+      "os3-m01",
+      "os3-m03",
+      "os3-y03",
+      "os3-y04"
+    ],
+    "deterministicPassCount": 4,
+    "allStructuralOk": true
+  },
+  "usage": {
+    "calls": 10,
+    "cachedCalls": 0,
+    "promptTokens": 18997,
+    "completionTokens": 5814,
+    "totalTokens": 24811,
+    "listCost": 0.00633795,
+    "allowance": 0.0038027700000000005,
+    "billedCost": 0.0
+  },
+  "dedup": {
+    "method": "prompt 2-gram Jaccard vs exam408 bank + OS course JSON + r1-leftover + other OS expansion batches",
+    "flagThreshold": 0.55,
+    "maxSimilarityTop": [
+      {
+        "id": "os3-y03",
+        "maxSimilarity": 0.392,
+        "nearest": "r4x-os2-y02",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-f01",
+        "maxSimilarity": 0.376,
+        "nearest": "r4x-os2-f01",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-m01",
+        "maxSimilarity": 0.347,
+        "nearest": "os-c07-n03-q2",
+        "source": "course-os"
+      },
+      {
+        "id": "os3-y02",
+        "maxSimilarity": 0.346,
+        "nearest": "r4x-cn2-f02",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-y04",
+        "maxSimilarity": 0.324,
+        "nearest": "r4x-os2-y02",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-s01",
+        "maxSimilarity": 0.255,
+        "nearest": "r4x-os2-s04",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-i02",
+        "maxSimilarity": 0.25,
+        "nearest": "r4x-cn2-f02",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-m02",
+        "maxSimilarity": 0.246,
+        "nearest": "os-c06-n4-q4",
+        "source": "course-os"
+      },
+      {
+        "id": "os3-s04",
+        "maxSimilarity": 0.244,
+        "nearest": "r4x-os2-s04",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "os3-y01",
+        "maxSimilarity": 0.239,
+        "nearest": "os-c02-n1-q1",
+        "source": "course-os"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os3\\candidates.json",
+      "sha256": "6ab7bdb9f44b48f992049120a19d0845a878b52c5adc1b05ebfa921dbe3c0ba5",
+      "bytes": 70533
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os3\\audit-v2-r4x-os3-merged.json",
+      "sha256": "0f8078ecdb5240efe2a2a079f10a65ebf9bdcf3ea782f149d2b627d3286dd2b8",
+      "bytes": 54455
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os3\\audit-v2-r4x-os3-01.json",
+      "sha256": "2ee20c5e838e00abbb2a4bdb69a7afdd0063b84f7df27f66c1f2e6a4e42c19fd",
+      "bytes": 53239
+    }
+  ],
+  "commands": [
+    "python .tmp/r4-expansion/os3/build_candidates.py",
+    "python -m scripts.audit_questions_v2 --source custom --file backend/xueya/data/redesign/r4-expansion/os3/candidates-preaudit.json --batch-size 4 --workers 1 --out backend/xueya/data/redesign/r4-expansion/os3/audit-v2-r4x-os3-01.json"
+  ],
+  "constraints": [
+    "仅写 backend/xueya/data/redesign/r4-expansion/os3 与 .tmp/r4-expansion/os3",
+    "未写 bank / SQLite / 课程 JSON",
+    "未 commit / push",
+    "全部候选走真实 deepseek-v4.1-flash + qa-v2.0 审核，未手写 approved",
+    "仅 approved 进入 candidates.json；rejected 保留完整题目与原因"
+  ],
+  "unfinished": [
+    "本批 20 道已审核；未集成到 exam408-generated.json / 交付库（受任务约束），集成需另行走 apply 流程",
+    "距 408 OS 专项扩容长期目标仍有差距，需后续批次按同样 qa-v2.0 流程推进"
+  ]
+}

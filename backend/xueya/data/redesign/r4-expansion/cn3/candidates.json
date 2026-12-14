@@ -1,0 +1,1216 @@
+{
+  "version": "r4-expansion-cn3-20261214",
+  "generatedAt": "2026-12-14T01:32:47+0800",
+  "description": "R4 408 计算机网络专项扩容第三批候选（20 道原创，task-18 / content-cn3）；仅列通过 qa-v2.0 真实审核的 approved 题。",
+  "originalityDeclaration": "全部题目由本 Agent 独立撰写，场景、数值与选项均为自拟，未复制任何真题、教材原文或既有模板；计算题数据完整且答案可复核。",
+  "target": {
+    "batch": 20,
+    "note": "CN 408 专项第三批候选，须经 qa-v2.0 真实审核后仅 approved 进入最终候选"
+  },
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "audit-v2-r4x-cn3-01.json",
+      "audit-v2-r4x-cn3-02.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-cn3-01.json",
+        "total": 20,
+        "approved": 19,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T01:31:58+0800"
+      },
+      {
+        "report": "audit-v2-r4x-cn3-02.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:32:41+0800"
+      }
+    ],
+    "mergedReport": "audit-v2-r4x-cn3-merged.json",
+    "approved": 20
+  },
+  "counts": {
+    "total": 20,
+    "byType": {
+      "single": 6,
+      "multiple": 5,
+      "fill": 5,
+      "short": 4
+    },
+    "byDomain": {
+      "网络体系结构": 3,
+      "物理层": 3,
+      "数据链路层": 4,
+      "网络层": 4,
+      "传输层": 3,
+      "应用层": 3
+    },
+    "byDifficulty": {
+      "中等": 15,
+      "较难": 5
+    }
+  },
+  "questions": [
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-a01",
+      "type": "single",
+      "topic": "网络体系结构（协议、服务与接口的概念）",
+      "difficulty": "中等",
+      "prompt": "在计算机网络分层体系结构中，下列关于协议、服务与接口的说法，正确的是（ ）。",
+      "options": [
+        "协议是同一主机相邻两层实体之间进行通信的规则，服务是对等实体之间交换数据的规则。",
+        "服务是下层向上层提供的功能，协议是下层实现该服务的具体规则。",
+        "接口（服务访问点）位于不同主机的对等实体之间，用于标识通信的端点。",
+        "协议的三要素是语法、语义和路由选择，其中路由选择决定分组的转发路径。"
+      ],
+      "answer": 1,
+      "explanation": "协议是对等实体之间进行通信的规则，A 把协议与服务说反了；服务由下层通过层间接口向上层提供，协议是下层实现该服务的具体规则，B 正确。接口（服务访问点 SAP）位于同一主机相邻两层之间，供上层使用下层服务，C 错误。协议的三要素是语法、语义和时序（同步），路由选择不是协议要素，D 错误。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "7625ccd37a3ace4060ddce40cace8552947595f24c0b2da566faedd2d679a415",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "7625ccd37a3ace4060ddce40cace8552947595f24c0b2da566faedd2d679a415",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2162,
+        "nearest": "cn-c01-n6-q6",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-a02",
+      "type": "multiple",
+      "topic": "网络体系结构（数据单元、设备层次与端到端通信）",
+      "difficulty": "中等",
+      "prompt": "关于 TCP/IP 体系结构中的数据单元、设备工作层次与通信方式，下列说法正确的有（ ）。",
+      "options": [
+        "应用层的数据单元通常称为报文，传输层的数据单元在 TCP 中称为报文段、在 UDP 中称为用户数据报。",
+        "路由器在转发分组时会重新封装链路层帧，因此帧的源 MAC 地址和目的 MAC 地址都可能改变。",
+        "集线器工作在物理层，以太网交换机工作在数据链路层，路由器工作在网络层。",
+        "传输层为不同主机上的应用进程提供端到端通信，网络层提供主机到主机的点到点通信。",
+        "在 TCP/IP 体系结构中，网络接口层只实现 OSI 物理层的功能，不包含数据链路层的功能。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 正确：应用层数据单元称报文，TCP 的传输层数据单元称报文段，UDP 的称用户数据报。B 正确：路由器每经过一段链路都要重新封装帧，源、目的 MAC 地址随之改变。C 正确：集线器、交换机、路由器分别工作在物理层、数据链路层、网络层。D 正确：传输层实现进程之间的端到端通信，网络层实现主机之间的点到点通信。E 错误：TCP/IP 的网络接口层对应 OSI 的数据链路层与物理层，并非只有物理层功能。故选 A、B、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "90a1e67adaba4d61ec726ea4388c74ee6f749c6addd2fe883b3cebbeab17aae1",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "90a1e67adaba4d61ec726ea4388c74ee6f749c6addd2fe883b3cebbeab17aae1",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.283,
+        "nearest": "r4x-cn2-a02",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-a03",
+      "type": "fill",
+      "topic": "网络性能指标（时延带宽积计算）",
+      "difficulty": "中等",
+      "prompt": "一条链路的带宽为 100 Mb/s（1 Mb/s = 10^6 b/s），单向传播时延为 2 ms，忽略处理时延与排队时延。该链路的时延带宽积为 ____ bit。",
+      "answer": [
+        "200000",
+        "200000bit",
+        "200000 bit",
+        "2×10^5",
+        "2×10^5bit",
+        "2×10^5 bit",
+        "2*10^5",
+        "2*10^5bit",
+        "2e5",
+        "2e5bit"
+      ],
+      "explanation": "时延带宽积 = 带宽 × 单向传播时延 = 100×10^6 b/s × 2×10^-3 s = 2×10^5 bit = 200000 bit。它表示链路中正在传播的比特数，也等于链路能容纳的最大未确认数据量。故答案为 200000 bit。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "e7cb0a37a192426fbcb5932752b2f0f2a054050069cee7d04f42cbbd4de8b283",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "e7cb0a37a192426fbcb5932752b2f0f2a054050069cee7d04f42cbbd4de8b283",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2289,
+        "nearest": "r4s-cn-s006",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-b01",
+      "type": "single",
+      "topic": "物理层（曼彻斯特编码与编码效率）",
+      "difficulty": "中等",
+      "prompt": "关于物理层的编码与调制，下列说法正确的是（ ）。",
+      "options": [
+        "曼彻斯特编码在每个比特周期的中间都有电平跳变，可提取同步信号，但编码效率为 50%。",
+        "曼彻斯特编码把 4 个比特映射为 5 个信号码元，因此编码效率为 80%。",
+        "差分曼彻斯特编码用比特周期中间是否存在跳变来表示 0 和 1，其抗干扰能力弱于曼彻斯特编码。",
+        "4B/5B 编码把 5 个比特映射为 4 个信号码元，因此编码效率为 125%。"
+      ],
+      "answer": 0,
+      "explanation": "曼彻斯特编码在每个比特周期中间都有一次电平跳变，既表示数据又携带位同步信息，每个比特需要两个信号码元，编码效率为 50%，A 正确。4B/5B 编码把 4 个比特映射为 5 个信号码元，编码效率为 80%，B、D 把映射方向与效率都写错了。差分曼彻斯特编码由比特周期起始处有无跳变表示 0 和 1，中间跳变仅用于同步，它依靠跳变的有无而不是极性表示数据，抗干扰能力强于曼彻斯特编码，C 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "180c2661fd9f17b29313f8c2cf4ae1f1cfbcc4211d9c8345ef45377f9ba1882e",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "180c2661fd9f17b29313f8c2cf4ae1f1cfbcc4211d9c8345ef45377f9ba1882e",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.32,
+        "nearest": "cn-c01-n6-q6",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-b02",
+      "type": "fill",
+      "topic": "物理层（波特率与数据传输速率的关系）",
+      "difficulty": "中等",
+      "prompt": "某调制解调器采用 16 种不同的相位与幅度组合来传输数据，其波特率为 2400 Baud，忽略其他开销。则该调制解调器的数据传输速率为 ____ b/s。",
+      "answer": [
+        "9600",
+        "9600bit/s",
+        "9600b/s",
+        "9600bps",
+        "9.6×10^3",
+        "9600 bit/s"
+      ],
+      "explanation": "16 种相位与幅度组合对应 log2(16) = 4 个比特，即每个信号码元携带 4 bit。数据传输速率 = 波特率 × 每个码元携带的比特数 = 2400 × 4 = 9600 b/s。故答案为 9600 b/s。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "d7e2cb3b8de71b0a210a4da7d76c2918b7c6cd3a2f3e1a4c7937297b001d1ccb",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "d7e2cb3b8de71b0a210a4da7d76c2918b7c6cd3a2f3e1a4c7937297b001d1ccb",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1875,
+        "nearest": "cn-c02-n01-q1",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-b03",
+      "type": "multiple",
+      "topic": "物理层（信道复用技术与传输介质）",
+      "difficulty": "中等",
+      "prompt": "关于信道复用技术与传输介质，下列说法正确的有（ ）。",
+      "options": [
+        "频分复用 FDM 把信道的频带划分为多个互不重叠的子频带，各用户同时发送但占用不同频带。",
+        "时分复用 TDM 把时间划分为时隙，各用户轮流占用固定时隙；统计时分复用的线路利用率通常低于固定时分复用。",
+        "波分复用 WDM 本质上是光纤上的频分复用，可在一根光纤中同时传输多个不同波长的光信号。",
+        "码分复用 CDM 中各用户使用相互正交的码片序列，可以在同一时间、同一频带内同时发送。",
+        "光纤只能传输数字信号，不能传输模拟信号，因此光纤通信不需要调制。"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：FDM 按频率划分信道，各用户同时占用不同子频带。B 错误：统计时分复用按需分配时隙，线路利用率通常高于固定时分复用。C 正确：WDM 是光纤上的频分复用，不同波长对应不同子信道。D 正确：CDM 依赖正交码片序列区分用户，各用户可在同一时间、同一频带发送。E 错误：光纤既可以传输数字信号，也可以传输模拟信号，并可配合调制技术使用。故选 A、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "542a1df42879f98de68c97070bea1a2f63ba996e9822b15ca69ec8f085af4f15",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "542a1df42879f98de68c97070bea1a2f63ba996e9822b15ca69ec8f085af4f15",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2759,
+        "nearest": "cn-c04-n2-q8",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-c01",
+      "type": "single",
+      "topic": "数据链路层（802.11 CSMA/CA 帧间间隔与 RTS/CTS）",
+      "difficulty": "中等",
+      "prompt": "关于 IEEE 802.11 无线局域网的 CSMA/CA 机制，下列说法正确的是（ ）。",
+      "options": [
+        "SIFS 比 DIFS 短，ACK 帧在 SIFS 之后发送，从而获得高于普通数据帧的优先级。",
+        "站点在检测到信道空闲并等待 DIFS 之后立即发送数据帧，不需要进行随机退避。",
+        "802.11 与以太网一样采用 CSMA/CD，通过检测信号冲突来决定是否重发。",
+        "RTS/CTS 机制主要用于解决暴露站问题，且不会增加网络开销。"
+      ],
+      "answer": 0,
+      "explanation": "802.11 中 SIFS 是最短的帧间间隔，ACK、CTS 等控制帧在 SIFS 后立即发送，从而优先于使用 DIFS 的普通数据帧，A 正确。站点在 DIFS 之后还要执行随机退避计数，B 错误。无线信道难以边发边检测冲突，802.11 采用 CSMA/CA 而不是 CSMA/CD，C 错误。RTS/CTS 用于解决隐蔽站问题，并会引入额外的帧与等待开销，D 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "d4885d8c066e9ccd5ae4a5e33e5555c2ec3671aea179d05ab7f07bafc0a6dfe3",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "d4885d8c066e9ccd5ae4a5e33e5555c2ec3671aea179d05ab7f07bafc0a6dfe3",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.4054,
+        "nearest": "r4s-cn-s008",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-c02",
+      "type": "fill",
+      "topic": "数据链路层（CSMA/CD 二进制指数退避时间计算）",
+      "difficulty": "中等",
+      "prompt": "某采用 CSMA/CD 的以太网规定争用期为 51.2 μs。某站点在发送过程中连续发生 3 次冲突（退避次数 k = 3），从 [0, 2^k − 1] 中随机选取的退避值为 r = 5。则它需要退避等待的时间为 ____ ms。",
+      "answer": [
+        "0.256",
+        "0.256ms",
+        "0.256 ms",
+        "256μs",
+        "256us",
+        "2.56×10^-4"
+      ],
+      "explanation": "第 k 次冲突后，站点从 [0, 2^k − 1] 个争用期中随机选取 r 个作为退避时长。本题 k = 3、r = 5，退避时间 = r × 争用期 = 5 × 51.2 μs = 256 μs = 0.256 ms。故答案为 0.256 ms。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "b141e4151fe63f2989e22267bfbe50a8475533013b4cd59f2f68d2dc226a27ad",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "b141e4151fe63f2989e22267bfbe50a8475533013b4cd59f2f68d2dc226a27ad",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1622,
+        "nearest": "cn-c03-n01-q4",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-c03",
+      "type": "short",
+      "topic": "数据链路层（以太网最小帧长与填充计算）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "IEEE 802.3 以太网 MAC 帧的最小帧长为 64 B（从目的地址到 FCS，不含前导码与帧起始定界符），其中帧首部 14 B、FCS 4 B。现某主机发送一个总长度为 40 B 的 IPv4 分组，该分组不带选项，帧使用标准以太网类型字段。请回答：\n\n(1) 在不考虑最小帧长限制时，该 MAC 帧（不含前导码）的总长度是多少字节？\n\n(2) 为满足最小帧长要求，需要在数据字段后填充多少字节？填充后该帧的总长度是多少字节？\n\n(3) 若该主机改为发送一个总长度为 1500 B 的 IPv4 分组，则 MAC 帧（不含前导码）的总长度是多少字节？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 不考虑最小帧长限制时 MAC 帧的总长度",
+          "points": 3,
+          "reference": "帧总长 = 帧首部 14 B + 数据字段 40 B + FCS 4 B = 58 B，小于最小帧长 64 B。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 需要填充的字节数与填充后的帧长",
+          "points": 4,
+          "reference": "需要填充 64 − 58 = 6 B，数据字段由 40 B 变为 46 B，帧总长 = 14 + 46 + 4 = 64 B。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 发送 1500 B IPv4 分组时的帧长",
+          "points": 3,
+          "reference": "帧总长 = 14 + 1500 + 4 = 1518 B，等于以太网允许的最大帧长（不含前导码），无需填充。"
+        }
+      ],
+      "answer": "（1）58 B；（2）填充 6 B，填充后帧总长 64 B；（3）1518 B。",
+      "explanation": "（1）MAC 帧总长 = 帧首部 14 B + 数据字段（即 IPv4 分组）40 B + FCS 4 B = 58 B。（2）58 B 小于最小帧长 64 B，需要填充 64 − 58 = 6 B，数据字段变为 40 + 6 = 46 B，帧总长 = 14 + 46 + 4 = 64 B。（3）IPv4 分组为 1500 B 时，帧总长 = 14 + 1500 + 4 = 1518 B，等于以太网允许的最大帧长。计算时注意最小帧长 64 B 包含帧首部与 FCS，但不含前导码和帧起始定界符。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "4282c116e17a229aef34a82bc564ad855ab6b8aadd8a8fce6a394930d3568173",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "4282c116e17a229aef34a82bc564ad855ab6b8aadd8a8fce6a394930d3568173",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1963,
+        "nearest": "r4x-cn2-a03",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-c04",
+      "type": "multiple",
+      "topic": "数据链路层（链路层功能与 HDLC、PPP、以太网 MAC）",
+      "difficulty": "中等",
+      "prompt": "关于数据链路层的功能与典型协议，下列说法正确的有（ ）。",
+      "options": [
+        "数据链路层在相邻结点之间传输帧，主要功能包括组帧、差错控制、流量控制和介质访问控制。",
+        "以太网 MAC 协议提供确认与重传机制，因此以太网链路上的帧不会丢失。",
+        "PPP 协议在帧尾使用 FCS 进行差错检测，但不提供确认与重传，因此不保证可靠传输。",
+        "HDLC 是面向比特的链路层协议，采用零比特填充实现透明传输。",
+        "在交换式全双工以太网中，主机仍使用 CSMA/CD 协议进行冲突检测后再发送帧。"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：链路层在相邻结点间传输帧，具备组帧、差错控制、流量控制与介质访问控制等功能。B 错误：以太网只做差错检测并丢弃出错帧，不提供确认与重传，属于不可靠服务。C 正确：PPP 用 FCS 检错，但不提供确认与重传，不保证可靠传输。D 正确：HDLC 面向比特，用零比特填充实现透明传输。E 错误：交换式全双工以太网中不存在冲突，不使用 CSMA/CD。故选 A、C、D。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "c0ff78666e37a8dc453477762c53ab09ec1e50c5ce810d2cfe4840a1d2c2025c",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "c0ff78666e37a8dc453477762c53ab09ec1e50c5ce810d2cfe4840a1d2c2025c",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.4062,
+        "nearest": "cn-c03-n01-q3",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-d01",
+      "type": "single",
+      "topic": "网络层（ARP、默认网关与跨网段帧封装）",
+      "difficulty": "中等",
+      "prompt": "主机 A 的 IP 地址为 192.168.1.10/24，默认网关为 192.168.1.1。A 要向 192.168.2.20 发送 IP 数据报，此时 A 的 ARP 缓存为空，路由表中只有到达 192.168.1.0/24 的直接路由和一条默认路由。下列说法正确的是（ ）。",
+      "options": [
+        "A 广播 ARP 请求询问 192.168.2.20 的 MAC 地址，并把帧的目的 MAC 地址填为 192.168.2.20 的 MAC 地址。",
+        "A 用 ARP 解析默认网关 192.168.1.1 的 MAC 地址，封装数据报的帧目的 MAC 地址为网关地址，而数据报的目的 IP 地址仍为 192.168.2.20。",
+        "A 直接把数据报的目的 IP 地址改为 192.168.1.1 后再发送，由网关代替 A 与 192.168.2.20 通信。",
+        "路由器转发该数据报时会保持帧的源 MAC 地址不变，以便 192.168.2.20 能直接回送响应。"
+      ],
+      "answer": 1,
+      "explanation": "192.168.2.20 不在 A 所在的 192.168.1.0/24 网段，A 需要把数据报交给默认网关，因此 A 用 ARP 解析网关 192.168.1.1 的 MAC 地址；封装后的帧目的 MAC 是网关地址，而目的 IP 地址仍是 192.168.2.20，B 正确。A 错误：A 不会直接 ARP 另一个网段的主机。C 错误：普通路由器转发时不会修改 IP 数据报的目的 IP 地址。D 错误：路由器每经过一段链路都要重新封装帧，帧的源 MAC 地址会改为路由器出口的 MAC 地址。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "30ad291d56d888a27b6db3db927fe04dd9a949cbd0f84a816ff27ee4c24b56a4",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "30ad291d56d888a27b6db3db927fe04dd9a949cbd0f84a816ff27ee4c24b56a4",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1649,
+        "nearest": "cn-c04-n1-q1",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-d02",
+      "type": "fill",
+      "topic": "网络层（等长子网划分与每子网可用主机数）",
+      "difficulty": "中等",
+      "prompt": "某单位分配到一个地址块 192.168.100.0/22。现需要把它划分为 8 个大小相同的子网，且每个子网内部不再继续划分。则每个子网可分配给主机使用的 IP 地址数为 ____ 个。",
+      "answer": [
+        "126",
+        "126个",
+        "126 个"
+      ],
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "params": {
+              "ip": "192.168.100.0",
+              "prefix": 25
+            },
+            "expect": {
+              "network": "192.168.100.0",
+              "broadcast": "192.168.100.127",
+              "first": "192.168.100.1",
+              "last": "192.168.100.126",
+              "hosts": 126,
+              "mask": "255.255.255.128",
+              "prefix": 25
+            }
+          }
+        ]
+      },
+      "explanation": "192.168.100.0/22 的地址空间共有 2^(32−22) = 1024 个地址，划分为 8 个等长子网，每个子网有 1024 ÷ 8 = 128 个地址，对应前缀长度 /25（128 = 2^7，32 − 7 = 25）。每个子网去掉网络地址和广播地址，可分配给主机的地址数为 128 − 2 = 126 个。故答案为 126。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "262497b26a18e66eb3aebdbd0b2355c19e59e97b2ea826ac1e743a112899f578",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "262497b26a18e66eb3aebdbd0b2355c19e59e97b2ea826ac1e743a112899f578",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.3333,
+        "nearest": "cn-c06-n04-q6",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-d03",
+      "type": "short",
+      "topic": "网络层（NAPT 地址与端口转换表分析）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某家庭路由器使用 NAPT 实现多台内网主机共享一个公网地址。路由器 WAN 口地址为 203.0.113.5，LAN 口连接 192.168.1.0/24 网段。内网主机 A（192.168.1.10）用本地端口 5000 向服务器 198.51.100.8:80 发起 TCP 连接，路由器把该连接的源端口转换为 40001。请回答：\n\n(1) A 发出的报文到达路由器后，路由器在 IP 首部和 TCP 首部中分别改写哪些字段？改写后的值是什么？\n\n(2) 服务器返回的报文到达路由器 WAN 口时，路由器依据什么信息把它转发给 A？转发时如何改写字段？\n\n(3) 若内网主机 B（192.168.1.11）也使用源端口 5000 访问同一服务器的 80 端口，路由器应如何处理才能区分两台主机的连接？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 出方向的 IP 地址与端口改写",
+          "points": 4,
+          "reference": "把 IP 首部的源 IP 地址 192.168.1.10 改为 203.0.113.5，把 TCP 首部的源端口 5000 改为 40001；目的 IP 地址 198.51.100.8 与目的端口 80 保持不变。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 入方向转发的依据与改写",
+          "points": 3,
+          "reference": "依据目的 IP 地址 203.0.113.5 和目的端口 40001 查 NAPT 转换表，把目的 IP 地址改为 192.168.1.10、目的端口改为 5000，再转发给主机 A。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 两台内网主机使用相同源端口时的区分",
+          "points": 3,
+          "reference": "为 B 分配另一个未使用的公网端口（如 40002），在转换表中分别记录 192.168.1.11:5000 与 203.0.113.5:40002 的映射，回包按目的端口 40001、40002 分别还原给 A、B。"
+        }
+      ],
+      "answer": "（1）源 IP 改为 203.0.113.5、源端口改为 40001；（2）按目的 IP 与目的端口查 NAPT 表，改回 192.168.1.10:5000；（3）为 B 分配不同的公网端口，用端口区分两条连接。",
+      "explanation": "NAPT 通过同时改写 IP 地址和端口实现多对一复用。（1）出方向：源 IP 地址 192.168.1.10 改为 203.0.113.5，源端口 5000 改为 40001，目的地址与目的端口不变。（2）入方向：服务器回包的目的地址为 203.0.113.5:40001，路由器用该二元组查 NAPT 表，把目的 IP 地址改为 192.168.1.10、目的端口改为 5000 后交给 A。（3）若 B 也使用源端口 5000 访问同一服务器，路由器为 B 分配另一个公网端口（如 40002），转换表分别记录两条映射，回包按目的端口 40001、40002 区分并还原给 A、B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "b4825eeb2a00b4d070e42868affc1afff89663d982473c8fd1ee8f88ed87da3f",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "b4825eeb2a00b4d070e42868affc1afff89663d982473c8fd1ee8f88ed87da3f",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1992,
+        "nearest": "cn-c06-n03-q2",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-d04",
+      "type": "multiple",
+      "topic": "网络层（RIP、OSPF 与 BGP 路由协议比较）",
+      "difficulty": "中等",
+      "prompt": "关于 RIP、OSPF 和 BGP 路由协议，下列说法正确的有（ ）。",
+      "options": [
+        "RIP 使用距离向量算法，以跳数为度量，一条路径的最大有效跳数为 15。",
+        "OSPF 使用链路状态算法，基于 Dijkstra 算法计算最短路径，并支持把自治系统划分为多个区域。",
+        "BGP 是外部网关协议，使用路径向量算法，在自治系统之间交换网络可达性信息。",
+        "RIP 报文封装在 TCP 报文段中传输，使用的熟知端口号是 520。",
+        "BGP 直接运行在 TCP 之上，使用的熟知端口号是 179。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：RIP 是距离向量协议，以跳数为度量，最大有效跳数为 15，16 表示不可达。B 正确：OSPF 是链路状态协议，用 Dijkstra 算法计算最短路径，并支持区域划分。C 正确：BGP 是外部网关协议，用路径向量算法在 AS 之间交换可达信息。D 错误：RIP 封装在 UDP 用户数据报中传输，端口号 520，不是 TCP。E 正确：BGP 运行在 TCP 之上，端口号 179。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "45a69b1b0a4037db77166c2ff213e258f2c14974bf551e1929e8d78f78430ac9",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "45a69b1b0a4037db77166c2ff213e258f2c14974bf551e1929e8d78f78430ac9",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.3143,
+        "nearest": "cn-c04-n3-q5",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-e01",
+      "type": "single",
+      "topic": "传输层（TCP 三次握手中序号与确认号的计算）",
+      "difficulty": "中等",
+      "prompt": "主机 A 与主机 B 建立 TCP 连接。A 选择的初始序号为 1000，B 选择的初始序号为 5000。A 发出的 SYN 报文段不携带数据，B 发出的 SYN+ACK 报文段也不携带数据。A 收到 B 的 SYN+ACK 后发送第三次握手的报文段（不携带数据），该报文段中的序号 seq 和确认号 ack 分别是（ ）。",
+      "options": [
+        "seq = 1000，ack = 5000",
+        "seq = 1001，ack = 5000",
+        "seq = 1001，ack = 5001",
+        "seq = 1000，ack = 5001"
+      ],
+      "answer": 2,
+      "explanation": "TCP 的 SYN 报文段会消耗一个序号。A 的初始序号为 1000，SYN 发出后 A 的下一个发送序号为 1001；B 的初始序号为 5000，SYN+ACK 消耗一个序号，因此 A 对 B 的确认号为 5000 + 1 = 5001。第三次握手的报文段不携带数据，其 seq = 1001、ack = 5001。故选第 3 项（C）。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "d3b6663f734cbf1466ee0de96c9ad91c96f56e664d6bc60c967dc024889f8c8d",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "d3b6663f734cbf1466ee0de96c9ad91c96f56e664d6bc60c967dc024889f8c8d",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2288,
+        "nearest": "r4s-cn-s025",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-e02",
+      "type": "fill",
+      "topic": "传输层（UDP 校验和的反码求和计算）",
+      "difficulty": "较难",
+      "prompt": "UDP 校验和采用 16 位反码求和。某 UDP 报文段参与校验和计算的 16 位字（按网络字节序解释，本题省略伪首部与 UDP 首部中的其他字段）依次为 0x1234、0x5678、0xABCD。发送端计算后写入 UDP 校验和字段的值为 ____。",
+      "answer": [
+        "0xEB85",
+        "EB85",
+        "eb85",
+        "0xeb85",
+        "60293"
+      ],
+      "explanation": "三个 16 位字求和：0x1234 + 0x5678 = 0x68AC，0x68AC + 0xABCD = 0x11479。把最高位的进位 1 回卷加到低 16 位：0x1479 + 0x0001 = 0x147A。取反码得 0xFFFF − 0x147A = 0xEB85，即发送端写入的校验和。接收端把包括校验和在内的所有 16 位字再求和并取反，结果应为 0。故答案为 0xEB85。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "ad410085d2748b69c0cddfce192002f47a9b5d0c540f4812a6d0515e204ecfec",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ad410085d2748b69c0cddfce192002f47a9b5d0c540f4812a6d0515e204ecfec",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.087,
+        "nearest": "cn-c08-n03-q1",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-e03",
+      "type": "short",
+      "topic": "传输层（TCP 发送窗口、带宽时延积与吞吐量计算）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "主机 A 与主机 B 之间建立一条 TCP 连接。已知：最大报文段长度 MSS = 1460 B，往返时间 RTT = 40 ms，链路带宽为 100 Mb/s（1 Mb/s = 10^6 b/s），发送方拥塞窗口 cwnd = 16 MSS，接收方通告窗口 rwnd = 64 KB（按 65536 B 计），忽略 TCP/IP 首部开销、慢启动过程与其他时延。请回答：\n\n(1) 当前该 TCP 连接的发送窗口是多少字节？受窗口限制，该连接的最大吞吐量约为多少 Mb/s？\n\n(2) 为使该连接的单条 TCP 流充分利用 100 Mb/s 带宽，发送窗口至少需要多大？请用时延带宽积计算，结果以字节表示，不要求窗口为 MSS 的整数倍。\n\n(3) 若保持 rwnd = 64 KB 不变，仅把 cwnd 增大到 64 MSS，该连接的吞吐量能否达到 100 Mb/s？请计算说明。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 发送窗口与窗口受限的最大吞吐量",
+          "points": 3,
+          "reference": "发送窗口 = min(cwnd, rwnd) = min(16×1460 B, 65536 B) = 23360 B；最大吞吐量 = 23360 B ÷ 0.04 s = 584000 B/s = 4.672 Mb/s。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 充分利用 100 Mb/s 带宽所需的最小发送窗口",
+          "points": 4,
+          "reference": "时延带宽积 = 100×10^6 b/s × 0.04 s = 4×10^6 bit = 500000 B，因此发送窗口至少需要约 500000 B（约 488.3 KB，按题面约定不考虑 MSS 对齐）。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 仅增大 cwnd 时能否达到 100 Mb/s",
+          "points": 3,
+          "reference": "受 rwnd = 65536 B 限制，发送窗口最大为 65536 B，吞吐量上限 = 65536 B ÷ 0.04 s = 1638400 B/s = 13.1072 Mb/s，远小于 100 Mb/s，因此不能达到。"
+        }
+      ],
+      "answer": "（1）发送窗口 23360 B，最大吞吐量约 4.672 Mb/s；（2）至少约 500000 B（不考虑 MSS 对齐）；（3）不能，受 rwnd 限制，吞吐量上限约 13.1072 Mb/s。",
+      "explanation": "（1）发送窗口取拥塞窗口与接收窗口的较小者：min(16×1460, 65536) = 23360 B；一个 RTT 内最多发送 23360 B，吞吐量上限 = 23360 B ÷ 0.04 s = 584000 B/s = 4.672 Mb/s。（2）要填满带宽，窗口应不小于时延带宽积：100×10^6 b/s × 0.04 s = 4×10^6 bit = 500000 B，按题面约定不考虑窗口必须为 MSS 整数倍。（3）rwnd = 65536 B 时，即使 cwnd 增大到 64 MSS（93440 B），发送窗口仍受 rwnd 限制为 65536 B，吞吐量上限 = 65536 B ÷ 0.04 s = 1638400 B/s = 13.1072 Mb/s，达不到 100 Mb/s。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-02.json",
+        "contentHash": "4f06202e6ec5a289db774f78de55633d358cd4de64968e2e6a525dbc4fed1beb",
+        "auditedAt": "2026-12-14T01:32:41+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "4f06202e6ec5a289db774f78de55633d358cd4de64968e2e6a525dbc4fed1beb",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-02.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1569,
+        "nearest": "r4-408-c2-47b",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-f01",
+      "type": "single",
+      "topic": "应用层（Web 缓存与 HTTP 条件 GET）",
+      "difficulty": "中等",
+      "prompt": "关于 Web 缓存与 HTTP 条件 GET，下列说法正确的是（ ）。",
+      "options": [
+        "缓存向源服务器发送带 If-Modified-Since 首部的请求；若缓存中的对象在该时间之后未被修改，源服务器返回 304 Not Modified 且不携带对象实体。",
+        "源服务器返回 304 响应时必须携带完整的对象内容，以便缓存更新本地副本。",
+        "Cache-Control: no-store 表示对象可以被缓存，但每次使用前都必须向源服务器验证。",
+        "条件 GET 只能使用 If-Modified-Since 首部，不能使用 ETag 与 If-None-Match。"
+      ],
+      "answer": 0,
+      "explanation": "条件 GET 允许缓存用 If-Modified-Since 或 If-None-Match（配合 ETag）向源服务器验证副本是否最新；若对象未修改，源服务器返回 304 Not Modified，响应不携带对象实体，A 正确。B 错误：304 响应没有实体内容。C 错误：no-store 表示禁止缓存存储该对象，需要每次验证的是 no-cache。D 错误：条件 GET 也可以使用 ETag 与 If-None-Match。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "075b204f7d1bb5753988f2c631eec95a8e101531c01113e7b9ef9a4724a5c4c3",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "075b204f7d1bb5753988f2c631eec95a8e101531c01113e7b9ef9a4724a5c4c3",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2581,
+        "nearest": "cn-c01-n6-q6",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-f02",
+      "type": "multiple",
+      "topic": "应用层（DNS 资源记录与递归/迭代查询）",
+      "difficulty": "中等",
+      "prompt": "关于 DNS 的资源记录与查询方式，下列说法正确的有（ ）。",
+      "options": [
+        "A 记录把域名映射为 IPv4 地址，AAAA 记录把域名映射为 IPv6 地址。",
+        "MX 记录指定接收邮件的邮件服务器，CNAME 记录把一个域名别名指向另一个域名。",
+        "主机向本地域名服务器通常发起递归查询，本地域名服务器向根域名服务器、顶级域名服务器通常发起迭代查询。",
+        "DNS 缓存只能保存在本地域名服务器中，主机操作系统不能缓存域名解析结果。",
+        "NS 记录指定域名所在的权威域名服务器，PTR 记录用于把 IP 地址反向解析为域名。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：A 记录映射 IPv4 地址，AAAA 记录映射 IPv6 地址。B 正确：MX 记录指向邮件服务器，CNAME 记录表示域名别名。C 正确：主机到本地域名服务器通常用递归查询，本地域名服务器到根、顶级域名服务器通常用迭代查询。D 错误：主机操作系统、浏览器和本地域名服务器都可以缓存 DNS 解析结果。E 正确：NS 记录指定权威域名服务器，PTR 记录用于反向解析。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "c034eeecca50d538b73426eafa33c1e4a429f4d5ae0481f67e5b6a322a4bef07",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "c034eeecca50d538b73426eafa33c1e4a429f4d5ae0481f67e5b6a322a4bef07",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.2903,
+        "nearest": "cn-c10-n03-q9",
+        "source": "course-cn"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机网络",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景与数值均为独立设计",
+      "id": "cn3-f03",
+      "type": "short",
+      "topic": "应用层（电子邮件发送流程、SMTP 与 POP3/IMAP）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "用户甲通过电子邮件把一封邮件发送给用户乙，甲的邮件客户端、甲的邮件服务器、乙的邮件服务器和乙的邮件客户端都可能参与该过程。请回答：\n\n(1) 甲的邮件服务器如何确定应该把邮件投递到哪一台服务器？使用什么 DNS 记录？\n\n(2) SMTP 协议用于该过程中的哪两段传输？SMTP 采用“推”还是“拉”的工作方式？\n\n(3) 乙使用 POP3 与 IMAP 读取邮件时，两者在邮件存储与多设备访问方面有什么主要区别？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 定位收件人邮件服务器",
+          "points": 3,
+          "reference": "甲的邮件服务器从收件人地址中取出域名，向 DNS 查询该域名的 MX 记录，得到乙所在域的邮件服务器主机名，再解析其 A/AAAA 记录得到 IP 地址后投递。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) SMTP 的作用阶段与工作方式",
+          "points": 4,
+          "reference": "SMTP 用于两段传输：邮件客户端到甲的邮件服务器，以及甲的邮件服务器到乙的邮件服务器；SMTP 采用“推”方式，由发送方主动把邮件推送到接收方服务器。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) POP3 与 IMAP 的主要区别",
+          "points": 3,
+          "reference": "POP3 通常把邮件下载到本地并可删除服务器副本，邮件状态以单机为主；IMAP 把邮件保存在服务器上，支持多设备同步、服务器端文件夹管理与按需下载。"
+        }
+      ],
+      "answer": "（1）查询收件人域名的 MX 记录得到邮件服务器，再解析其地址；（2）SMTP 用于客户端→发送方服务器、发送方服务器→接收方服务器两段，采用推方式；（3）POP3 以本地下载为主，IMAP 在服务器端管理并支持多设备同步。",
+      "explanation": "（1）邮件地址中 @ 之后是收件人所在域名，甲的邮件服务器用 DNS 查询该域名的 MX 记录，得到负责接收邮件的服务器主机名，再通过 DNS 解析其 IP 地址并投递。（2）SMTP 用于用户代理到发送方邮件服务器、发送方邮件服务器到接收方邮件服务器两段传输，是“推”协议；乙用 POP3 或 IMAP 从接收方服务器“拉取”邮件。（3）POP3 一般把邮件下载到本地并可删除服务器副本，适合单设备离线阅读；IMAP 把邮件保留在服务器上，支持多设备同步、服务器端文件夹管理和按需下载。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-cn3-01.json",
+        "contentHash": "b95f9e28d7494012b9c96e49c2e18e2ed7dceaa8682c7b2de126bec2dc57e9bd",
+        "auditedAt": "2026-12-14T01:31:58+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "b95f9e28d7494012b9c96e49c2e18e2ed7dceaa8682c7b2de126bec2dc57e9bd",
+        "verdict": "approved",
+        "model": "deepseek-v4.1-flash",
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-cn3-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.1276,
+        "nearest": "cn-c09-n01-q2",
+        "source": "course-cn"
+      }
+    }
+  ]
+}

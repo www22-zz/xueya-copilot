@@ -1,0 +1,1026 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T09:21:55+0800",
+  "total": 20,
+  "approved": 20,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn5-a01",
+      "questionVersion": 1,
+      "contentHash": "7ee32881d2de26e082b425879f03232357a8eac2701cb7aea111962336e71c94",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-a01",
+          "derivation": "逐项分析各层功能归属。A项：差错控制并非只由数据链路层负责，传输层也可通过校验和等机制进行差错检测（如TCP/UDP校验和），故A错。B项：流量控制确实可出现在数据链路层（相邻结点间，如滑动窗口）和传输层（端到端，如TCP滑动窗口），故B正确。C项：路由选择由网络层完成，传输层不根据路由表选择下一跳，下一跳选择属于网络层功能，故C错。D项：拥塞控制不只在网络层实现，传输层也参与（如TCP拥塞控制），故D错。",
+          "optionChecks": [
+            "A: 错误，传输层也进行差错检测，差错控制不只由数据链路层负责。",
+            "B: 正确，数据链路层和传输层均可有流量控制。",
+            "C: 错误，传输层不负责根据路由表选择下一跳。",
+            "D: 错误，传输层也参与拥塞控制。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-a01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-a02",
+      "questionVersion": 1,
+      "contentHash": "fb1ccf3f01ca0e2621937fa664ec2eabea62ae34209c88de97abd7f0806c8991",
+      "subject": "计算机网络",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-a02",
+          "derivation": "逐项判断。A项：网络边缘由端系统及应用程序组成，网络核心由分组交换机和通信链路组成，正确。B项：ADSL采用频分复用，话音与数据可同时传输，用户侧用分离器分开，正确。C项：HFC同轴分配网段上多个用户共享带宽，上行信道用户竞争，正确。D项：FTTH光纤到户，用户侧仍需光网络终端进行光电转换，不能直接连接计算机，错误。E项：电路交换通信期间独占资源，分组交换存储转发共享链路，更适合突发数据，正确。",
+          "optionChecks": [
+            "A: 正确，符合网络边缘与核心定义。",
+            "B: 正确，ADSL采用频分复用并使用分离器。",
+            "C: 正确，HFC同轴段用户共享带宽并竞争上行。",
+            "D: 错误，FTTH用户侧仍需光电转换设备。",
+            "E: 正确，电路交换独占资源，分组交换更适合突发业务。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-a02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-b01",
+      "questionVersion": 1,
+      "contentHash": "6328ef581f3cf158f31478569805f6b2906cca25fff20c4591c7128f2c2c6f1d",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-b01",
+          "derivation": "逐项分析。A项：奈奎斯特准则针对理想无噪声信道，香农公式针对有噪声信道，A说反了，错误。B项：30 dB对应信噪比10^(30/10)=1000倍，不是30倍，错误。C项：奈奎斯特准则极限数据率=2W log2(V)，V=8，log2(8)=3，故为2W×3=6W b/s，正确。D项：实际信道有噪声，受香农公式限制，不能无限提高速率，错误。",
+          "optionChecks": [
+            "A: 错误，奈奎斯特用于无噪声，香农用于有噪声。",
+            "B: 错误，30 dB表示1000倍而非30倍。",
+            "C: 正确，2W log2(8)=6W b/s。",
+            "D: 错误，实际信道受噪声限制不能无限提高。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-b01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-b02",
+      "questionVersion": 1,
+      "contentHash": "4a9f8afb9935477cd9351d673a6a10f0d89944b585bae8aaa49d7068f28ad6cd",
+      "subject": "计算机网络",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-b02",
+          "derivation": "逐项判断。A项：单工只能单向传输；半双工可双向但不能同时，正确。B项：基带传输直接以脉冲形式送入信道；频带传输需调制到载波，正确。C项：异步传输以字符为单位，加起始位和停止位；同步传输以数据块为单位并需同步信息，正确。D项：并行传输通常用于短距离，串行传输用于长距离，D说反了，错误。E项：全双工可通过频分或时分复用在同一介质上实现，不必须两条独立线路，错误。",
+          "optionChecks": [
+            "A: 正确，符合单工与半双工定义。",
+            "B: 正确，基带与频带传输描述正确。",
+            "C: 正确，异步与同步传输描述正确。",
+            "D: 错误，并行通常短距离，串行通常长距离。",
+            "E: 错误，全双工可通过复用在同一介质实现。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-b02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-b03",
+      "questionVersion": 1,
+      "contentHash": "b672cc0742a4c39d5078f4234ad7e7a8aeb3067efd22d7ce3fea70c25603f044",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-b03",
+          "derivation": "曼彻斯特编码中每个比特由两个信号码元表示，因此波特率（码元速率）是数据传输速率的两倍。数据速率为 10 Mb/s = 10^7 b/s，所以波特率为 2×10^7 Baud。",
+          "optionChecks": [],
+          "finalAnswer": "2×10^7 Baud",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-b03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-c01",
+      "questionVersion": 1,
+      "contentHash": "878113e3eff7f0ab9c704fcfb60c18c0fe0b7d0ef36a0b3a04fb2d7b84ba29b0",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-c01",
+          "derivation": "逐项判断：A 错，GBN 发送窗口最大为 2^n−1，不是 2^n；B 错，SR 发送窗口最大为 2^(n−1)，不是 2^n−1；C 对，停止-等待协议等价于发送窗口和接收窗口均为 1 的滑动窗口协议；D 错，GBN 接收窗口为 1，接收方不缓存失序帧。",
+          "optionChecks": [
+            "A: 错误。GBN 若序号 n 位，发送窗口最大为 2^n−1。",
+            "B: 错误。SR 若序号 n 位，发送窗口最大为 2^(n−1)。",
+            "C: 正确。停止-等待即窗口均为 1 的滑动窗口协议。",
+            "D: 错误。GBN 接收窗口为 1，不缓存失序帧。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-c01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-c02",
+      "questionVersion": 1,
+      "contentHash": "c0d9c170c347a46e4be18a530d9adb68d0f8c993e667dacfe6985c6742370c5d",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-c02",
+          "derivation": "最小帧发送时间 t = 512 bit / (100×10^6 b/s) = 5.12×10^-6 s。按题意 t = 2τ，故 τ = t/2 = 2.56×10^-6 s。最大单程距离 d = vτ = 2×10^8 × 2.56×10^-6 = 512 m。",
+          "optionChecks": [],
+          "finalAnswer": "512 m",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-c02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-c03",
+      "questionVersion": 1,
+      "contentHash": "dba075cb8b90948bb190760cb8c0db61c8d2339d1ad6000f42263ed231872280",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-c03",
+          "derivation": "交换机按“先学习源 MAC 到入端口，再查目的 MAC 转发”的规则处理。初始表为空。帧1源 A 从端口1进入，学习 A→1；目的 C 未知，泛洪。帧2源 C 从端口3进入，学习 C→3；目的 A 已知在端口1，转发到端口1。帧3源 B 从端口2进入，学习 B→2；目的 A 已知在端口1，转发到端口1。帧4源 D 从端口4进入，学习 D→4；目的 C 已知在端口3，转发到端口3。帧5源 A 从端口1进入，刷新 A→1；目的 B 已知在端口2，转发到端口2。最终表项为 A→1、B→2、C→3、D→4。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 帧1泛洪到端口2、3、4，并学习 A→1，此时表项为 A→1。(2) 帧2学习 C→3 后转发到端口1；帧3学习 B→2 后转发到端口1。(3) 帧4学习 D→4 后转发到端口3；帧5刷新 A→1 后转发到端口2；最终表项为 A→1、B→2、C→3、D→4。",
+          "parts": {
+            "p1": {
+              "steps": "帧1源 MAC 为 A，从端口1进入，交换机学习 A→1。目的 MAC 为 C，表中无 C，故向除端口1外的端口2、3、4泛洪。此时 MAC 地址表只有 A→1。",
+              "answer": "泛洪到端口2、3、4；表项：A→1。"
+            },
+            "p2": {
+              "steps": "帧2源 MAC 为 C，从端口3进入，学习 C→3；目的 A 已知在端口1，故只转发到端口1。帧3源 MAC 为 B，从端口2进入，学习 B→2；目的 A 已知在端口1，故只转发到端口1。",
+              "answer": "帧2：学习 C→3，转发到端口1；帧3：学习 B→2，转发到端口1。"
+            },
+            "p3": {
+              "steps": "帧4源 MAC 为 D，从端口4进入，学习 D→4；目的 C 已知在端口3，故转发到端口3。帧5源 MAC 为 A，从端口1进入，刷新 A→1；目的 B 已知在端口2，故转发到端口2。处理完后表项为 A→1、B→2、C→3、D→4。",
+              "answer": "帧4：学习 D→4，转发到端口3；帧5：刷新 A→1，转发到端口2；最终表项：A→1、B→2、C→3、D→4。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-c03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-d04",
+      "questionVersion": 1,
+      "contentHash": "0cf62a4702be515f017e36daad532eb53758b8effdf97572216f4372bc0f9420",
+      "subject": "计算机网络",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-d04",
+          "derivation": "逐项分析路由器转发 IP 数据报的过程。A：路由器根据目的 IP 地址在转发表中做最长前缀匹配，得到下一跳和出接口，正确。B：路由器转发时把 TTL 减 1；若减为 0，则丢弃该数据报，并向源主机发送 ICMP 超时报文，正确。C：在下一跳链路上需要重新封装链路层帧，通常通过 ARP 等获得下一跳 MAC 地址；帧的源、目的 MAC 地址都可能改变，正确。D：未使用 NAT 时，路由器只根据目的地址转发，不修改 IP 首部中的源、目的 IP 地址，正确。E：若没有匹配前缀，通常丢弃并可能返回 ICMP 目的不可达，不会从所有端口广播，错误。因此正确项为 A、B、C、D。",
+          "optionChecks": [
+            "A: 正确，转发表按最长前缀匹配确定下一跳和出接口。",
+            "B: 正确，TTL 减 1，减为 0 时丢弃并发送 ICMP 超时报文。",
+            "C: 正确，下一跳链路需重新封装帧，源、目的 MAC 地址都可能改变。",
+            "D: 正确，未使用 NAT 时路由器不改变 IP 首部中的源、目的 IP 地址。",
+            "E: 错误，无匹配前缀时不会向所有端口广播，通常丢弃。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-d04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-e01",
+      "questionVersion": 1,
+      "contentHash": "2194dada7f512cef4f0cfee7463316d95c7b658e6ed28da9d6e919759d0d0099",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-e01",
+          "derivation": "传输层复用是发送端多个应用进程通过端口号等标识把数据交给传输层发送；分用是接收端传输层根据目的端口号把数据交付给正确的应用进程。A 正确。B 错误，一个 TCP 连接由四元组唯一标识，不能被两个不同应用进程同时作为同一连接使用。C 错误，TCP 连接由源 IP、源端口、目的 IP、目的端口四元组标识。D 错误，UDP 分用需要目的端口号。",
+          "optionChecks": [
+            "A: 正确，准确描述复用与分用。",
+            "B: 错误，同一 TCP 连接不能由两个不同应用进程同时使用。",
+            "C: 错误，TCP 连接标识还包括端口号。",
+            "D: 错误，UDP 分用需要目的端口号。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-e01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-e02",
+      "questionVersion": 1,
+      "contentHash": "347d9fce72225703285bbd935a67f4f4fbe8fa8061868c206b6b7b6d6cfe9ef4",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-e02",
+          "derivation": "A 已发送并得到确认的最后一个数据字节序号为 1999，因此下一个待发送字节序号为 2000。该报文段携带 200 B 数据，占用序号 2000～2199；FIN 标志也占用一个序号，即 FIN 的序号为 2200。B 正确接收该报文段且此前无乱序数据，因此期望接收的下一个字节序号为 2201，确认号 ack=2201。",
+          "optionChecks": [],
+          "finalAnswer": "2201",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-e02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-e03",
+      "questionVersion": 1,
+      "contentHash": "88b4e0e63f7904ebe3489bb0b64a1f23181573c7d4c8ca1439c4c8b61c79b66d",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-e03",
+          "derivation": "按题目约定：慢启动每 RTT 加倍；cwnd 达到 ssthresh 后转入拥塞避免，每 RTT 增加 1 MSS；超时后 ssthresh=floor(超时前 cwnd/2)，cwnd=1。初始 cwnd=1，ssthresh=32。第 1 RTT 结束 cwnd=2；第 2 RTT 结束 cwnd=4；第 3 RTT 结束 cwnd=8；第 4 RTT 结束 cwnd=16。第 4 RTT 结束时发生超时，ssthresh=floor(16/2)=8，cwnd=1。第 5 RTT 结束 cwnd=2；第 6 RTT 结束 cwnd=4；第 7 RTT 结束 cwnd=8，达到 ssthresh=8，转入拥塞避免；第 8 RTT 结束 cwnd=9；第 9 RTT 结束 cwnd=10。第 9 RTT 结束时再次超时，ssthresh=floor(10/2)=5，cwnd=1。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "初始 cwnd=1，ssthresh=32。慢启动阶段每 RTT 加倍：第 1 RTT 结束 cwnd=2；第 2 RTT 结束 cwnd=4；第 3 RTT 结束 cwnd=8；第 4 RTT 结束 cwnd=16。第 4 RTT 结束时超时，ssthresh=floor(16/2)=8，cwnd=1。",
+              "answer": "第1、2、3、4个RTT结束时 cwnd 分别为 2、4、8、16 MSS；超时后 ssthresh=8 MSS，cwnd=1 MSS。"
+            },
+            "p2": {
+              "steps": "第 5 RTT 从 cwnd=1 开始慢启动：第 5 RTT 结束 cwnd=2；第 6 RTT 结束 cwnd=4；第 7 RTT 结束 cwnd=8，达到 ssthresh=8，转入拥塞避免；第 8 RTT 结束 cwnd=9；第 9 RTT 结束 cwnd=10。",
+              "answer": "第5、6、7、8、9个RTT结束时 cwnd 分别为 2、4、8、9、10 MSS。"
+            },
+            "p3": {
+              "steps": "第 9 RTT 结束时 cwnd=10，发生超时，ssthresh=floor(10/2)=5，cwnd=1。",
+              "answer": "ssthresh=5 MSS，cwnd=1 MSS。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-e03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-c04",
+      "questionVersion": 1,
+      "contentHash": "4e723619bc71dd6afa30e2b1e4965ba1cfcbf9377874627102e6f72cbd75fd8f",
+      "subject": "计算机网络",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-c04",
+          "derivation": "逐项判断：A 正确，CRC 发送端用生成多项式对信息位做模 2 除法得到余数作为 FCS，接收端用同一生成多项式除整个码字，余数非零表示检测到差错。B 正确，海明码校验位个数 r 满足 2^r ≥ k+r+1 时可纠正一位错误。C 正确，GBN 接收窗口为 1，接收方只能按序接收，发送窗口可大于 1。D 错误，停止-等待协议信道利用率 U = Td/(Td+2Tp)，传播时延 Tp 增大时利用率降低，不适合长距离高速链路。E 正确，CSMA/CD 是争用型协议，边发送边检测冲突，检测到冲突后停止发送并退避。因此正确项为 A、B、C、E。",
+          "optionChecks": [
+            "A: 正确。CRC 接收端用相同生成多项式除收到码字，余数非零说明检测到差错。",
+            "B: 正确。海明码满足 2^r ≥ k+r+1 时可纠正一位错误。",
+            "C: 正确。GBN 接收窗口为 1，发送窗口可大于 1，接收方按序接收。",
+            "D: 错误。停止-等待协议利用率随传播时延增大而降低，不适合长距离高速链路。",
+            "E: 正确。CSMA/CD 边发送边检测冲突，冲突后停止发送并退避。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-c04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-d01",
+      "questionVersion": 1,
+      "contentHash": "869153c6b0df1fcdb05d1a7177827eb8e0fd6497244ca6bfdfc02307fe549067",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-d01",
+          "derivation": "A 正确：127.0.0.0/8 为回送地址，发往 127.0.0.1 的数据报在本地协议栈回送，不会出现在任何物理网络上。B 错误：私有地址不能在公共互联网上正常路由。C 错误：0.0.0.0 可作为源地址表示本主机，但作为目的地址表示本网络上的本主机，通常不能作为普通目的地址使用；题述“既可作为源地址也可作为目的地址”不准确。D 错误：255.255.255.255 是受限广播地址，路由器不转发。因此选 A。",
+          "optionChecks": [
+            "A: 正确。127.0.0.1 是回送地址，数据报不会出现在物理网络上。",
+            "B: 错误。私有地址不能在公共互联网上正常路由。",
+            "C: 错误。0.0.0.0 作为目的地址有特殊含义，不能笼统说可作目的地址用于表示本网络上的本主机。",
+            "D: 错误。受限广播地址不会被路由器转发到相邻网络。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-d01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-d02",
+      "questionVersion": 1,
+      "contentHash": "fc8718d25b2d4c3d78ba8ab13f3891da458b556a7f98474119d430ee84d68961",
+      "subject": "计算机网络",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-d02",
+          "derivation": "首部校验和字段置 0 后，对 10 个 16 位字做反码求和：4500+003C=453C；+2A1B=6F57；+4000=AF57；+4006=EF5D；+0000=EF5D；+C000=1AF5D，回卷得 AF5E；+020A=B168；+CB00=17C68，回卷得 7C69；+7119=ED82。取反得 127D。因此校验和为 127D。",
+          "optionChecks": [],
+          "finalAnswer": "127D",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-d02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-d03",
+      "questionVersion": 1,
+      "contentHash": "de67c690d06b1f43544ebc4839e5a0da0ff7620a745c0941cd5d9adb33dff7b3",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-d03",
+          "derivation": "以 R1 为源运行 Dijkstra：初始 D(R1)=0，其余无穷。加入 R1 后更新：D(R2)=3，D(R3)=2，D(R4)=8。选最小 R3(2)，更新 R2=min(3,2+6)=3，R4=min(8,2+5)=7，R5=2+9=11。选 R2(3)，更新 R5=min(11,3+1)=4。选 R5(4)，更新 R4=min(7,4+4)=7，R6=4+7=11。选 R4(7)，更新 R6=min(11,7+2)=9。选 R6(9)。最短距离：R2=3，R3=2，R4=7，R5=4，R6=9。转发表：到 R2 经 R2；到 R3 经 R3；到 R4 的最短路径 R1-R3-R4，下一跳 R3；到 R5 的最短路径 R1-R2-R5，下一跳 R2；到 R6 的最短路径 R1-R3-R4-R6，下一跳 R3。R1 到 R6 最短路径为 R1→R3→R4→R6，总代价 2+5+2=9。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "Dijkstra 依次确定：R1=0；R3=2；R2=3；R5=4；R4=7；R6=9。",
+              "answer": "R2=3，R3=2，R4=7，R5=4，R6=9"
+            },
+            "p2": {
+              "steps": "根据最短路径树：R2 下一跳 R2；R3 下一跳 R3；R4 经 R3；R5 经 R2；R6 经 R3。",
+              "answer": "R2→R2，R3→R3，R4→R3，R5→R2，R6→R3"
+            },
+            "p3": {
+              "steps": "R1→R3 代价 2，R3→R4 代价 5，R4→R6 代价 2，总代价 9。",
+              "answer": "最短路径 R1→R3→R4→R6，总代价 9"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-d03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-e04",
+      "questionVersion": 1,
+      "contentHash": "75f0d4b8b15acdcf2bf0fd0bbf79f03c51e0723d03c68847ce564f879927357b",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-e04",
+          "derivation": "TCP 发送方在任一时刻可发送但尚未被确认的数据量受两个窗口约束：接收方通告的接收窗口 rwnd 和发送方的拥塞窗口 cwnd，因此实际发送窗口为 min(cwnd, rwnd)。A 正确。当接收方通告窗口为 0 时，发送方停止发送普通数据，但仍需发送零窗口探测报文以获取新的窗口通告，因此“不再发送任何报文段”错误，B 错。TCP 首部窗口字段为 16 位，基础最大为 65535 字节，但可通过窗口扩大选项扩大接收窗口，C 错。流量控制针对接收方处理能力，拥塞控制针对网络拥塞程度，二者不是同一机制，rwnd 由接收方设置而非路由器设置，D 错。",
+          "optionChecks": [
+            "A: 正确。发送方未确认数据量不超过 min(cwnd, rwnd)。",
+            "B: 错误。窗口为 0 时仍会发送零窗口探测等报文段。",
+            "C: 错误。可通过窗口扩大选项增大窗口。",
+            "D: 错误。流量控制与拥塞控制不同，rwnd 由接收方通告。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-e04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-f01",
+      "questionVersion": 1,
+      "contentHash": "eceaddc9294e4d86d03c936224348eae3f6fdd6c1ff1a50c3a4f6a966c2b3955",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-f01",
+          "derivation": "HTTP 状态码按类别：2xx 成功，3xx 重定向，4xx 客户端错误，5xx 服务器错误。200 表示请求成功；301 表示资源永久移动；404 表示服务器找不到请求资源；500 表示服务器内部错误，因此 A 正确。304 表示资源未修改，应使用缓存，不是永久移动，B 错。403 表示服务器拒绝执行请求，404 表示资源不存在，C 将二者颠倒，错。503 表示服务器暂时无法处理请求，400 表示请求报文语法错误，D 将二者颠倒，错。",
+          "optionChecks": [
+            "A: 正确。四个状态码含义均正确。",
+            "B: 错误。304 表示资源未修改，不是永久移动。",
+            "C: 错误。403 为拒绝执行，404 为资源不存在。",
+            "D: 错误。503 为服务不可用，400 为错误请求。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-f01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-f02",
+      "questionVersion": 1,
+      "contentHash": "d6eeadc5bc8457d7f59b2059e87fdded69872a7e16a90ce24c3b9f174650bf29",
+      "subject": "计算机网络",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-f02",
+          "derivation": "GET 用于请求 URL 所标识的资源；HEAD 与 GET 类似，但服务器只返回响应首部而不返回实体主体，A 正确。POST 通常将数据放在实体主体中提交，不是只能放在 URL 中，B 错。PUT 用于上传或替换资源，DELETE 用于删除资源，C 将二者颠倒，错。OPTIONS 用于查询服务器支持的请求方法或通信选项，不是获取实体内容，D 错。",
+          "optionChecks": [
+            "A: 正确。GET 请求资源，HEAD 只返回首部。",
+            "B: 错误。POST 可携带实体主体。",
+            "C: 错误。PUT 为上传/替换，DELETE 为删除。",
+            "D: 错误。OPTIONS 用于查询支持的方法/选项，不等同于 GET。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-f02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn5-f03",
+      "questionVersion": 1,
+      "contentHash": "eae4e4d8c41d8552c92458d5d2105fa7615ecdd77ba40bce4c7327c3eb44bfe4",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn5-f03",
+          "derivation": "HTTP 无状态指协议本身不要求服务器在多个请求之间保留客户端状态信息，每个请求独立处理。好处是服务器无需为每个用户维护会话状态，简化服务器设计、提高可扩展性和并发处理能力。Cookie 机制中，服务器在首次响应中通过 Set-Cookie 首部向客户端发送 Cookie（名称、值及属性），客户端保存；后续请求中客户端通过 Cookie 首部把该 Cookie 带回服务器，服务器据此识别用户或恢复会话状态。除 Cookie 外，常见方案还有服务器端 Session（通常以 Cookie 保存 Session ID，但状态主要存于服务器）或 URL 重写、Token 等。以 Session 为例，它与 Cookie 的主要区别是：Cookie 状态主要保存在客户端并由客户端每次携带；Session 状态主要保存在服务器端，客户端通常只保存会话标识。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "HTTP 无状态：协议不要求服务器在请求之间保留客户端上下文，每个请求按独立事务处理。好处：服务器不必为每个客户端维护状态，降低服务器存储与同步开销，便于扩展和负载均衡。",
+              "answer": "HTTP 无状态指服务器不保存客户端历史请求状态，每个请求独立处理；好处是简化服务器设计、减少状态维护开销、提高可扩展性和并发能力。"
+            },
+            "p2": {
+              "steps": "首次响应中服务器用 Set-Cookie 首部下发 Cookie，客户端保存；后续请求中客户端用 Cookie 首部将 Cookie 回送服务器，服务器据此识别同一用户并恢复会话状态。",
+              "answer": "Set-Cookie 由服务器在响应中下发 Cookie 给客户端保存；Cookie 由客户端在后续请求中携带，使服务器能识别用户并保持会话状态。"
+            },
+            "p3": {
+              "steps": "列举服务器端 Session（或 URL 重写、Token 等）。以 Session 为例：会话状态主要保存在服务器，客户端通常只保存 Session ID；Cookie 则把状态数据主要保存在客户端并在每次请求中携带。",
+              "answer": "可采用服务器端 Session。与 Cookie 的主要区别：Session 状态主要保存在服务器端，客户端通常只保存会话标识；Cookie 状态主要保存在客户端并由客户端随请求携带。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn5-f03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
