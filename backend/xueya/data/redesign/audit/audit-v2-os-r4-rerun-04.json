@@ -1,0 +1,64 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:41:52+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "os-c09-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "a98ec78ded9c04c719a98d85e8281a9e2c6dc669c80ef1051ca64bf29845cab9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "derivation": "（1）LOOK：初始磁头在53，方向为磁道号增大。先处理大于53的请求，按磁道号递增顺序为65、67、122、124、183；到达183后反向，再处理小于53的请求，按磁道号递减顺序为37、14。服务顺序为65、67、122、124、183、37、14。总移动距离为|53-65|+|65-67|+|67-122|+|122-124|+|124-183|+|183-37|+|37-14|=12+2+55+2+59+146+23=299。\n（2）SSTF每次选择离当前磁头最近的请求，可能使远处请求长期等待，存在饥饿风险；LOOK沿当前方向服务完该方向请求后反向，使请求按方向轮转，减少饥饿，公平性更好。C-SCAN在反向时不服务请求，而是快速回到磁盘起始端，再从起始端继续单向扫描，使各磁道请求的等待时间更均匀，进一步改善公平性。",
+          "optionChecks": [],
+          "finalAnswer": "（1）服务顺序：65、67、122、124、183、37、14；总移动距离：299。\n（2）LOOK比SSTF更公平，能减少远处请求长期等待或饥饿；C-SCAN通过单向扫描并快速回卷，使各磁道请求等待更均匀，进一步改善公平性。",
+          "parts": {
+            "p1": {
+              "steps": "初始位置53，方向增大。大于53的请求按递增顺序服务：65、67、122、124、183；到183后反向，服务小于53的请求：37、14。距离计算：12+2+55+2+59+146+23=299。",
+              "answer": "服务顺序：65、67、122、124、183、37、14；总移动距离：299。"
+            },
+            "p2": {
+              "steps": "SSTF按最近请求调度，可能使远端请求饥饿；LOOK按当前方向服务后反向，减少饥饿。C-SCAN反向不服务请求，快速回卷后单向扫描，使等待时间更均匀。",
+              "answer": "LOOK比SSTF更公平，减少饥饿；C-SCAN进一步使各磁道请求等待更均匀，改善公平性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c09-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:39+0800",
+  "total": 6,
+  "approved": 6,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "a5fbfd86fd98da9ab26b297724aa48ac9390262b272df108b0de68a5139a8afa",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n02-q1",
+          "derivation": "由 ed≡1 (mod 3120)，即 17d≡1 (mod 3120)。用扩展欧几里得算法：3120=183×17+9；17=1×9+8；9=1×8+1。回代得 1=9−8=9−(17−9)=2×9−17=2×(3120−183×17)−17=2×3120−367×17。因此 17×(−367)≡1 (mod 3120)，取 d=−367+3120=2753。检验：17×2753=46801=15×3120+1，故 17×2753≡1 (mod 3120)。",
+          "optionChecks": [],
+          "finalAnswer": "2753",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "fd8775df99efe160ae5286d7ff8255ff97b6dbcc6995b2d266e754ba32f81aed",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n02-q2",
+          "derivation": "ECB 模式对每个明文块独立使用同一密钥加密，因此相同明文块必然得到相同密文块，重复模式会泄露到密文，这是 ECB 的直接安全问题。逐项检查：A 正确；B 描述的是 CBC 的串行依赖，不是 ECB；C 描述 CBC 等模式需要 IV，ECB 不需要 IV；D 描述 CTR 等流密码模式的计数器/密钥流问题，不是 ECB。",
+          "optionChecks": [
+            "A: 正确，ECB 对相同明文块产生相同密文块，泄露重复模式",
+            "B: 错误，ECB 各块独立加密，可并行；与前一密文块异或是 CBC 的特征",
+            "C: 错误，ECB 不需要 IV",
+            "D: 错误，计数器溢出是 CTR 等模式的问题，不是 ECB"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "3b1a11392426fd9a812fe23ec0190ec00a7a7eff4bf653630522366d974f2bbc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n02-q3",
+          "derivation": "每对员工共享一个独立对称密钥，员工对是无序的（员工 A 与 B 共享的密钥和 B 与 A 共享的是同一个）。因此密钥总数为 C(5000,2)=5000×4999/2=2500×4999=12497500。逐项检查：A 错误，每名员工需与其余 4999 人共享不同密钥；B 错误，10000 不是组合数；C 正确；D 错误，有序对会重复计算每一对。",
+          "optionChecks": [
+            "A: 错误，每名员工需与其余 4999 人共享不同密钥",
+            "B: 错误，10000 不是无序对组合数",
+            "C: 正确，C(5000,2)=12497500",
+            "D: 错误，有序对会把每对重复计算一次"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "bcdb1be7b5a37c75524a9f4bbc5c7d8c7a2feba272f2bfcc450801d313d98d60",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n01-q1",
+          "derivation": "题目描述攻击者不修改、不伪造报文，也不尝试解密，而是观察报文长度、发送时刻以及通信双方的对应关系，从通信模式中推断业务关系。这属于被动攻击中的流量分析（traffic analysis）。它不破坏数据的机密性内容本身，但可能泄露通信模式和通信关系等元数据。",
+          "optionChecks": [],
+          "finalAnswer": "流量分析",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "290bba40b0f372300523452a088ebbbaf339214ac8a53c34c93b0af0d41d00f7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n01-q2",
+          "derivation": "DDoS 攻击通过大量伪造请求消耗服务器资源，使正常授权用户无法及时访问下单页面。其直接后果是服务不可用或响应能力下降，因此直接破坏的是可用性。题目没有说明订单数据被窃取、商品价格被篡改或订单收讫证明被破坏，因此不能据此判断机密性、完整性或不可否认性受到直接破坏。",
+          "optionChecks": [
+            "A: 错误。题目未说明攻击者窃取订单数据，不能推出机密性被破坏。",
+            "B: 错误。题目未说明商品价格被篡改，不能推出完整性被破坏。",
+            "C: 正确。大量伪造请求使授权用户无法及时获得服务，直接破坏可用性。",
+            "D: 错误。题目未涉及订单收讫证明或否认行为，不能推出不可否认性被破坏。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "48a6a1fc576f5c6bea2b391d50346be562eadac712a479c2ea27dbca7b13e9eb",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c10-n01-q3",
+          "derivation": "逐项判断：数字签名通常基于消息摘要和发送方私钥签名，可验证消息完整性，并因私钥由发送方控制而支持发送方不可否认性；SHA-256 摘要比对可发现报文在传输过程中是否被篡改，但前提是摘要或签名的可信性得到保护；流量分析只观察通信模式，不修改报文，属于被动攻击；加密保护报文内容，但通常不能隐藏报文长度、发送时刻和通信关系等元数据，因此通信模式仍可能泄露信息。",
+          "optionChecks": [
+            "A: 正确。数字签名可验证消息完整性，并支持发送方不可否认性。",
+            "B: 正确。比对 SHA-256 摘要可检测报文是否被未经授权篡改。",
+            "C: 错误。流量分析不修改报文内容，属于被动攻击。",
+            "D: 错误。加密不能保证报文长度、发送时刻和通信关系等通信模式不泄露信息。"
+          ],
+          "finalAnswer": [
+            0,
+            1
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

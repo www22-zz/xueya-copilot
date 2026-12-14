@@ -1,0 +1,942 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:50:53+0800",
+  "total": 18,
+  "approved": 16,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ml-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "27c5a537c089f7cfbc8b858569bb02987ebbf5074ff9eeece0f2cecfe55a616f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n01-q1",
+          "derivation": "最小二乘目标为 J(w)=||y-Xw||^2。展开得 J(w)=y^T y - 2w^T X^T y + w^T X^T X w。对 w 求梯度并令其为零：∇J(w)=-2X^T y+2X^T X w=0，因此 X^T X w=X^T y。由于 X 列满秩，X^T X 可逆，故 w=(X^T X)^{-1}X^T y。残差 r=y-Xw。于是 X^T r=X^T(y-Xw)=X^T y-X^T X w=0，即 r 与 X 的每一列正交。逐项检查：A 正确；B 一般错误，残差通常不与 y 平行；C 错误，只有 y 在 X 的列空间内时才完美拟合；D 错误，残差与列空间正交而非与各列平行。",
+          "optionChecks": [
+            "A: 正确，由正规方程直接得 X^T r=0，即 r 与 X 的每一列正交。",
+            "B: 错误，r=αy 一般不能由最小二乘条件推出，且通常不成立。",
+            "C: 错误，列满秩只保证解唯一，不保证 y 在列空间中，残差一般非零。",
+            "D: 错误，r 与 X 的列正交，而不是与每一列平行。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "a47ec9cc351256a5cba6da1a8ffd45f05b89c67a490cf5c486399fb969d96538",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n01-q2",
+          "derivation": "J(w)=||y-Xw||^2=(y-Xw)^T(y-Xw)=y^T y-2w^T X^T y+w^T X^T X w。对 w 求梯度：∇_w J=-2X^T y+2X^T X w。令梯度为零得 X^T X w=X^T y，即正规方程。因此空格应填 X^T y。",
+          "optionChecks": [],
+          "finalAnswer": "Xᵀy",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "519476071e4dd5f5c61ae735458e9ea02407e1e84e610dd75154a8f225d33cf3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n01-q3",
+          "derivation": "（1）最小化残差平方和 S(w)=||y-Xw||_2^2=(y-Xw)^T(y-Xw)。展开得 S(w)=y^Ty-2w^TX^Ty+w^TX^TXw。对 w 求梯度：∇_w S=-2X^Ty+2X^TXw。令梯度为零得 X^TXw=X^Ty，即正规方程；当 X^TX 可逆时 w=(X^TX)^{-1}X^Ty。几何上，Xw 是 y 在 X 的列空间 Col(X) 上的正交投影，残差 r=y-Xw 与 Col(X) 正交，即 X^Tr=0；等价地 r 与每个拟合值向量及常数列正交，且 r^T Xw=0。",
+          "optionChecks": [],
+          "finalAnswer": "（1）S(w)=||y-Xw||^2，∇S=-2X^Ty+2X^TXw=0，故正规方程为 X^TXw=X^Ty，可逆时 w=(X^TX)^{-1}X^Ty；Xw 是 y 在 X 列空间上的正交投影，残差 r=y-Xw 满足 X^Tr=0（与 X 的列空间正交）。（2）喇叭形残差图提示异方差（误差方差随拟合值增大而增大），可对 y 或响应变量作变换（如对数变换）、使用加权最小二乘/稳健标准误，或检查是否遗漏变量并做残差诊断；U 形残差图提示模型设定有偏，可能存在遗漏的非线性项或变量，可加入二次项/交互项、使用非线性模型或样条，并检查残差与预测值及自变量的关系。",
+          "parts": {
+            "p1": {
+              "steps": "1. 目标函数 S(w)=||y-Xw||^2=(y-Xw)^T(y-Xw)。2. 展开：S=y^Ty-2w^TX^Ty+w^TX^TXw。3. 对 w 求梯度：∇S=-2X^Ty+2X^TXw。4. 令 ∇S=0，得 X^TXw=X^Ty；若 X^TX 可逆，则 w=(X^TX)^{-1}X^Ty。5. 几何解释：Xw 是 y 在 Col(X) 上的正交投影，残差 r=y-Xw 与 Col(X) 正交，即 X^Tr=0，从而 r 与拟合值 Xw 正交。",
+              "answer": "正规方程 X^TXw=X^Ty，w=(X^TX)^{-1}X^Ty；Xw 为 y 在 X 列空间上的正交投影，残差满足 X^Tr=0。"
+            },
+            "p2": {
+              "steps": "1. 残差随拟合值增大而扩散的喇叭形说明误差方差不恒定，即异方差。2. 改进：对响应变量作稳定方差变换（如对数变换）、采用加权最小二乘或稳健标准误，并检查是否遗漏重要变量。3. 残差呈 U 形说明模型均值设定有偏，可能存在遗漏的非线性关系。4. 改进：加入多项式项/交互项、使用样条或非线性模型，并绘制残差与各预测变量的偏残差图进行诊断。",
+              "answer": "喇叭形提示异方差，可用变量变换、加权最小二乘/稳健标准误并检查遗漏变量；U 形提示模型设定偏差（遗漏非线性项），可加入二次项/交互项、样条或非线性模型并做偏残差诊断。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "0f8bf739671dfcd113d40c57762135c825e881ca5327175c928decdad19e2380",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n02-q1",
+          "derivation": "设 p=σ(z)，z=w^Tx，则 dp/dz=p(1-p)。损失 ℓ=-[y log p+(1-y)log(1-p)]。对 p 求导：dℓ/dp=-(y/p-(1-y)/(1-p))=(p-y)/(p(1-p))。由链式法则：∂ℓ/∂w=(dℓ/dp)(dp/dz)(∂z/∂w)=[(p-y)/(p(1-p))]·p(1-p)·x=(p-y)x。逐项检查：A 为 (p-y)x，正确；B 为 (y-p)x，符号相反；C 多乘了 p(1-p)，错误；D 多除了 (1-p)，错误。",
+          "optionChecks": [
+            "A: (p−y)x，与推导一致，成立。",
+            "B: (y−p)x，符号相反，不成立。",
+            "C: p(1−p)(p−y)x，多乘了 p(1−p)，不成立。",
+            "D: (p−y)x/(1−p)，多除了 (1−p)，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "38ddfdf4b70697cece1d9398188117c6183edabdd32d5301c48a05a7edc45ea7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n03-q1",
+          "derivation": "设 p_j = e^{z_j}/Σ_m e^{z_m}。对 ℓ = −z_y + log Σ_j e^{z_j} 关于 z_k 求偏导：第一项 −z_y 对 z_k 的导数为 −1[k=y]；第二项 log Σ_j e^{z_j} 的导数为 (e^{z_k}/Σ_j e^{z_j}) = p_k。因此 ∂ℓ/∂z_k = p_k − 1[k=y]。逐项检查：A 与该结果一致；B 漏掉真实类别项；C 符号相反；D 把 p_k 错写成 z_k。",
+          "optionChecks": [
+            "A: 正确，∂ℓ/∂z_k = p_k − 1[k=y]",
+            "B: 错误，梯度还依赖真实类别 y",
+            "C: 错误，符号应为 p_k − 1[k=y]",
+            "D: 错误，梯度使用归一化概率 p_k 而非未归一化分数 z_k"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "6efbe34295aceff0da8053eab13fb9a64153338d994db00eaa2994fc1572c1af",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n03-q2",
+          "derivation": "softmax 中计算 p_j = e^{z_j}/Σ_m e^{z_m}。若 z_j 很大，e^{z_j} 可能溢出。由于 softmax 对分数整体平移不变：p_j = e^{z_j−c}/Σ_m e^{z_m−c}，常取 c = max_j z_j，使最大指数为 0，从而避免上溢并保持数值稳定。因此应统一减去所有分数中的最大值。",
+          "optionChecks": [],
+          "finalAnswer": "最大值",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "61b429dd3248d0583d7b1a474c387dc3bd758e6f59201b748ed264dfdc8a0693",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c03-n02-q2",
+          "derivation": "逐项分析：\nA. σ(z)=1/(1+e^{-z})，显然 e^{-z}>0，故 σ(z)∈(0,1)。又 σ(-z)=1/(1+e^{z})=e^{-z}/(1+e^{-z})=1-1/(1+e^{-z})=1-σ(z)。正确。\nB. σ'(z)=σ(z)(1-σ(z))。当 |z| 很大时 σ(z) 趋于 0 或 1，故 σ'(z) 趋于 0，梯度中确实含该因子。正确。\nC. 单样本交叉熵 ℓ=-[y log p+(1-y)log(1-p)]，p=σ(wᵀx)。对 w 求导：∂ℓ/∂p=-(y/p-(1-y)/(1-p))=(p-y)/(p(1-p))；∂p/∂z=p(1-p)；∂z/∂w=x。链式相乘得 ∂ℓ/∂w=(p-y)x。正确。\nD. 虽然 sigmoid 输出在 (0,1)，但交叉熵对 logits 的梯度为 p-y，并不含 σ' 因子，因此不会因 sigmoid 饱和而消失；但逻辑回归的交叉熵是凸函数，梯度下降在合适步长下可收敛到全局最优，然而“一定收敛”取决于步长、数值实现等，且“不存在梯度消失”这一说法对交叉熵+logits 成立，但选项把“不存在梯度消失”与“一定收敛到全局最优”捆绑，且对一般训练过程“一定”过强。更关键：交叉熵损失对 w 的梯度为 (p-y)x，确实不含 σ'，所以“不存在梯度消失”部分正确；但“训练一定收敛到全局最优”不严格成立（步长过大可发散、数值问题等）。故整体判错。\nE. 小批量平均梯度为 (1/B)Σ(p_i-y_i)x_i，更新 w←w-η·(1/B)Σ(p_i-y_i)x_i。正确。\n因此正确项为 A、B、C、E。",
+          "optionChecks": [
+            "A: 正确，σ(z)∈(0,1) 且 σ(-z)=1-σ(z)",
+            "B: 正确，σ'(z)=σ(z)(1-σ(z))，|z| 大时趋于 0",
+            "C: 正确，交叉熵对 w 的梯度为 (p-y)x",
+            "D: 错误，“一定收敛到全局最优”不成立，且表述过强",
+            "E: 正确，小批量平均梯度更新式正确"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析自相矛盾：标准答案为 [0,2,4]（A、C、E），但解析明确判定选项 B 错误，而独立解题将 B 判为正确，最终答案为 [0,1,2,4]。; 选项 B 的表述“σ′(z)=σ(z)(1−σ(z))，因此梯度中天然包含一个在 |z| 很大时趋于 0 的因子”存在歧义：若指 sigmoid 函数本身的导数，则正确；若指逻辑回归交叉熵损失对 w 的梯度，则不含该因子。解析按后者判错，独立解题按前者判对，导致答案不一致。; 解析对 B 的解释“梯度中并不显含该因子”与选项 B 的字面表述“梯度中天然包含”冲突，未明确区分“sigmoid 导数”与“损失梯度”，教学上易误导。; 标准答",
+        "result": {
+          "id": "ml-c03-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析自相矛盾：标准答案为 [0,2,4]（A、C、E），但解析明确判定选项 B 错误，而独立解题将 B 判为正确，最终答案为 [0,1,2,4]。",
+            "选项 B 的表述“σ′(z)=σ(z)(1−σ(z))，因此梯度中天然包含一个在 |z| 很大时趋于 0 的因子”存在歧义：若指 sigmoid 函数本身的导数，则正确；若指逻辑回归交叉熵损失对 w 的梯度，则不含该因子。解析按后者判错，独立解题按前者判对，导致答案不一致。",
+            "解析对 B 的解释“梯度中并不显含该因子”与选项 B 的字面表述“梯度中天然包含”冲突，未明确区分“sigmoid 导数”与“损失梯度”，教学上易误导。",
+            "标准答案 [0,2,4] 与独立解题 [0,1,2,4] 实质不一致，且解析未落实对 B 的最终判定与答案的对应关系。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析自相矛盾：标准答案为 [0,2,4]（A、C、E），但解析明确判定选项 B 错误，而独立解题将 B 判为正确，最终答案为 [0,1,2,4]。; 选项 B 的表述“σ′(z)=σ(z)(1−σ(z))，因此梯度中天然包含一个在 |z| 很大时趋于 0 的因子”存在歧义：若指 sigmoid 函数本身的导数，则正确；若指逻辑回归交叉熵损失对 w 的梯度，则不含该因子。解析按后者判错，独立解题按前者判对，导致答案不一致。; 解析对 B 的解释“梯度中并不显含该因子”与选项 B 的字面表述“梯度中天然包含”冲突，未明确区分“sigmoid 导数”与“损失梯度”，教学上易误导。; 标准答"
+      ]
+    },
+    {
+      "id": "ml-c03-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "cee26e19414c3bafbccd17d56c332de6ee9274a3ff46fb75f21e817131c53a8f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n02-q3",
+          "type": "short",
+          "prompt": "某二分类场景使用逻辑回归 p = σ(wᵀx)，默认阈值 0.5。现约定：漏检（真实为 1 却判为 0）的代价为 5，误报（真实为 0 却判为 1）的代价为 1，且模型输出 p 已经过独立验证集上的校准，可视为真实后验概率 P(y=1|x)。（1）请推导使期望分类代价最小的最优阈值 t（判为 1 当且仅当 p ≥ t），写出推导过程与最终数值。（2）请说明若 p 未经校准（例如 sigmoid 输出系统性偏高），直接使用（1）中阈值会带来什么问题，并给出一种在 scikit-learn 中 CPU 小数据上可行的校准做法。",
+          "options": null,
+          "parts": {
+            "p1": {
+              "steps": "设 p=P(y=1|x)。判 1 的期望代价：C(1|x)=1·P(y=0|x)=1-p。判 0 的期望代价：C(0|x)=5·P(y=1|x)=5p。选择判 1 当且仅当 C(1|x)≤C(0|x)，即 1-p≤5p，解得 p≥1/6。因此最优阈值 t=1/6≈0.1667。",
+              "answer": "t=1/6≈0.1667"
+            },
+            "p2": {
+              "steps": "未校准概率 p 不等于真实后验，若系统性偏高，则按 p≥1/6 判 1 会过多，误报代价上升，期望代价不再最小。可行校准：在独立验证集上用 sklearn.calibration.CalibratedClassifierCV 包装逻辑回归，选择 sigmoid（Platt）或 isotonic 校准，交叉验证拟合后输出校准概率，再以 1/6 为阈值决策。",
+              "answer": "未校准且偏高会使判 1 过多、误报增加，期望代价偏离最优；可用 sklearn.calibration.CalibratedClassifierCV（sigmoid 或 isotonic）在独立验证集上校准后再用 t=1/6 决策。"
+            }
+          },
+          "derivation": "（1）设 p=P(y=1|x)。若判为 1，期望代价为误报代价乘 P(y=0|x)：C1=1·(1-p)。若判为 0，期望代价为漏检代价乘 P(y=1|x)：C0=5·p。判为 1 更优当且仅当 C1≤C0，即 1-p≤5p，得 p≥1/6。故最优阈值 t=1/6≈0.1667。\n（2）若 p 未校准且系统性偏高，则真实后验概率被高估，使用 t=1/6 会导致过多样本被判为 1，误报增加；同时漏检减少但总体期望代价偏离最优。校准做法：在独立验证集上使用 sklearn.calibration.CalibratedClassifierCV（如 method='sigmoid' 或 'isotonic'，cv=3/5）对逻辑回归进行后校准，再用校准后的概率与阈值 1/6 决策。",
+          "finalAnswer": [
+            "t=1/6≈0.1667",
+            "未校准且偏高会使判 1 过多、误报增加，期望代价偏离最优；可用 sklearn.calibration.CalibratedClassifierCV（sigmoid 或 isotonic）在独立验证集上校准后再用 t=1/6 决策。"
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "0dda10502d4a7e82c60c387687385b7d34a908a25ea80d76e4d3eb64a475e281",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n04-q2",
+          "derivation": "逐项分析：A：L1 正则的次梯度/几何性质使最优解中部分系数可恰好为 0，因此 Lasso 可同时做特征选择，正确。B：Lasso 目标含不可微的 L1 项，一般没有像岭回归那样的闭式解，需用坐标下降、近端梯度等迭代算法，错误。C：L1 惩罚直接作用于原始系数，若特征量纲不同，惩罚大小会随尺度变化而不公平，通常需标准化，正确。D：λ 增大时惩罚增强，非零系数数量通常减少（路径上呈分段常数并单调不增的典型行为），正确。E：L2 正则只会把系数整体缩小，通常不会压到恰好 0，错误。因此正确项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，L1 可产生稀疏解并完成特征选择",
+            "B: 错误，Lasso 一般无闭式解，不能直接用正规方程",
+            "C: 正确，未标准化时 L1 惩罚受量纲影响，不公平",
+            "D: 正确，增大 λ 通常使非零特征数减少",
+            "E: 错误，L2 通常不产生恰好为 0 的系数"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "92060b4cab58511fbc18e8eeb4c666ae197a793582d35d46ebce7a74e9ff3dc9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n04-q3",
+          "derivation": "Lasso 的 L1 正则会使部分特征系数恰好为 0，得到稀疏解，并同时完成特征选择。",
+          "optionChecks": [],
+          "finalAnswer": "稀疏",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "b3f8e2bc943a98140cda34203de117d3796778fc5c9c37fb37aa6c70a9813f83",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n03-q3",
+          "type": "short",
+          "derivation": "（1）softmax 定义为 p_i = exp(z_i) / Σ_j exp(z_j)。给定 z₁=2, z₂=1, z₃=−1，分母 S = e² + e¹ + e⁻¹ ≈ 7.389056 + 2.718282 + 0.367879 = 10.475217。因此 p₁ = e²/S ≈ 0.705384，p₂ = e¹/S ≈ 0.259496，p₃ = e⁻¹/S ≈ 0.035120。真实类别为第 2 类，交叉熵损失 ℓ = −log p₂ = −log(e¹/S) = log S − 1 ≈ log(10.475217) − 1 ≈ 2.348662 − 1 = 1.348662，保留 3 位小数为 1.349。\n（2）若所有分数同时加常数 c=5，则 z_i' = z_i + 5，softmax 分子变为 exp(z_i+5)=exp(5)exp(z_i)，分母变为 exp(5)Σ_j exp(z_j)，exp(5) 约去，故 p_i' = p_i，概率不变，交叉熵损失也不变。这体现了 softmax 的平移不变性：输出概率只依赖于分数之间的相对差值，而不依赖于整体平移。多标签场景中一个样本可同时属于多个类别，各类别标签不互斥，需要为每个类别独立输出属于该类的概率，因此应对每个 logit 使用 sigmoid 分别计算概率，而不应使用 softmax 强制所有类别概率和为 1、彼此竞争。",
+          "optionChecks": [],
+          "finalAnswer": {
+            "p1": "p₁=e²/(e²+e¹+e⁻¹)≈0.705，p₂=e¹/(e²+e¹+e⁻¹)≈0.259，p₃=e⁻¹/(e²+e¹+e⁻¹)≈0.035；ℓ=−log p₂≈1.349",
+            "p2": "同时加常数 5 后 softmax 概率和交叉熵损失均不变；softmax 只依赖分数相对差值，具有平移不变性；多标签场景各类别不互斥，应使用 sigmoid 独立输出每个类别的概率，而不是 softmax。"
+          },
+          "parts": {
+            "p1": {
+              "steps": "计算分母 S=e²+e¹+e⁻¹≈10.475217；p₁=e²/S≈0.705384，p₂=e¹/S≈0.259496，p₃=e⁻¹/S≈0.035120；ℓ=−log p₂=log S−1≈1.348662，保留 3 位小数为 1.349。",
+              "answer": "p₁≈0.705，p₂≈0.259，p₃≈0.035；ℓ≈1.349"
+            },
+            "p2": {
+              "steps": "令 z_i'=z_i+5，则 exp(z_i')=exp(5)exp(z_i)，分子分母中的 exp(5) 约去，故 p_i'=p_i，损失不变。softmax 输出只由分数相对差值决定，整体平移不改变概率。多标签问题中标签不互斥，一个样本可同时属于多个类别，需对每个类别独立用 sigmoid 输出概率，softmax 会强制类别互斥且概率和为 1，不适用。",
+              "answer": "概率和损失均不变；softmax 具有平移不变性；多标签应使用 sigmoid 而非 softmax。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "1e4e8ca0fc252b3dfe309ee359b71973274680d8802b80b6378af14ee8a868a1",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n04-q1",
+          "type": "single",
+          "derivation": "岭回归目标为 L(w)=‖Xw−y‖₂²+λ‖w‖₂²（λ>0），对 w 求导并令零得正规方程 (XᵀX+λI)w=Xᵀy。由于 λI 正定，XᵀX+λI 对任意 λ>0 均可逆，从而缓解共线性导致的数值不稳定。其解 w=(XᵀX+λI)⁻¹Xᵀy 会对系数产生整体收缩，但通常不会把系数压缩为恰好 0；产生稀疏解的是 L1 正则（Lasso）。因此选项 B 正确。",
+          "optionChecks": [
+            "A: 错误。岭回归使用 L2 正则，通常只把系数整体收缩，不会把部分系数压缩为恰好 0，不能完成特征选择。",
+            "B: 正确。目标中加入 λ‖w‖₂²，使 XᵀX+λI 可逆，系数整体收缩但不为 0。",
+            "C: 错误。岭回归正则项是系数平方和（L2），不是绝对值之和；L1 正则才倾向于产生稀疏解。",
+            "D: 错误。岭回归并不减少特征数，而是通过正则强度 λ 控制收缩程度，结果与 λ 有关。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "a2f1d9f716eb28cc65522d90a7c9ae7e59124ab48b2ea7d257e6efd027e76d89",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n05-q1",
+          "derivation": "逻辑回归模型为 log(p/(1−p)) = w^T x + b。对特征 x_j 求偏导得 ∂/∂x_j log(p/(1−p)) = w_j，因此 x_j 增加一个单位时，对数几率变化 w_j。",
+          "optionChecks": [
+            "A: w_j，正确，正是对数几率对 x_j 的偏导。",
+            "B: e^{w_j}，错误，这是 x_j 增加一个单位时几率 odds 的乘性因子，不是对数几率的变化量。",
+            "C: σ(w_j)，错误，σ 是 sigmoid 函数，与对数几率的线性变化无关。",
+            "D: 1/w_j，错误，无此关系。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "b88e4d7245eae03a569867210d5ab47983347f1c4ca67c44da9d2c45e9ea88bc",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n05-q2",
+          "derivation": "逐项判断：A 正确，高度共线时系数估计方差大且符号可能不稳定，单独看系数大小与符号可能误导。B 错误，未标准化时系数大小受量纲影响，不能直接比较特征重要性。C 错误，线性回归系数是条件关联/预测关系，拟合好不代表可解释为因果效应，需因果识别假设。D 正确，标准化后特征增加一个标准差，预测值变化为该特征对应系数（线性模型）。E 正确，VIF>10 通常提示较严重共线性。",
+          "optionChecks": [
+            "A: 正确，共线性导致系数不稳定，单看系数可能误导。",
+            "B: 错误，未标准化系数受量纲影响，不能直接比较大小排序重要性。",
+            "C: 错误，拟合好不等于系数是因果效应。",
+            "D: 正确，标准化后系数可解释为该特征增加一个标准差时预测的变化。",
+            "E: 正确，VIF 明显大于 10 通常提示较严重共线性。"
+          ],
+          "finalAnswer": [
+            0,
+            3,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "b286b861958adc2088c2e2876817cfabb8725f810e6fef0eac0786d38e945464",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c03-n06-q2",
+          "type": "fill",
+          "derivation": "make_pipeline 将 StandardScaler 与 LogisticRegression 封装为一个整体估计器。交叉验证时，Pipeline 在每一折的训练集上调用 fit，因此 StandardScaler 只在训练折上计算均值、方差等统计量并完成缩放；对验证折只调用 transform，使用训练折得到的统计量进行变换。这样验证折的统计量不会参与训练，避免数据泄漏。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "StandardScaler",
+            "标准化器",
+            "StandardScaler()"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "b7898e3da0d012c4ec13282ac3bad44b6ae926db8bd38f7320c2fed5c0a3587c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n06-q3",
+          "type": "short",
+          "derivation": "（1）先对全量数据 fit_transform 再交叉验证，意味着标准化所用的均值、方差（以及可能的其他统计量）已经包含了每一折验证集的信息。验证折的统计信息通过缩放参数间接进入训练过程，造成数据泄漏，使交叉验证估计偏乐观，AUC 被高估。\n（2）正确做法是把标准化和分类器放入 Pipeline，在交叉验证内部对每个训练折单独 fit 标准化器，验证折只 transform；即 cross_val_score(make_pipeline(StandardScaler(), LogisticRegression()), X, y, cv=5, scoring='roc_auc')。训练完成后，用全量训练数据 fit 整个 Pipeline（或单独 fit 标准化器再训练模型），并保存该 Pipeline/标准化器参数；线上推理时加载同一 Pipeline，对新样本只调用 transform/predict，使用训练阶段得到的统计量，保证训练与推理流程一致。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "全量 fit_transform 时，标准化参数由包含验证折的全部样本计算得到；交叉验证的验证折信息因此泄漏进训练流程，导致评估偏乐观、AUC 高估。",
+              "answer": "因为标准化器在划分折之前用全量数据拟合，验证折的统计量泄漏进了训练/预处理参数，交叉验证不再独立，性能被高估。"
+            },
+            "p2": {
+              "steps": "使用 Pipeline 将 StandardScaler 与模型绑定，在交叉验证内每折仅用训练折 fit 预处理器，验证折只 transform；最终在全量训练集上 fit 整个 Pipeline 并保存；线上加载同一 Pipeline，对新数据只 transform 后预测。",
+              "answer": "用 make_pipeline(StandardScaler(), LogisticRegression()) 做交叉验证（如 cross_val_score），每折训练折内 fit、验证折 transform；训练完成后在全量训练集上 fit 整个 Pipeline 并持久化，线上推理加载同一 Pipeline，仅调用 transform/predict，复用训练阶段统计量。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "47bc377da94e3a6b46698fcc7177048213f05c4dc9c1c4b1f636345e2e286ede",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n05-q3",
+          "derivation": "（1）在线性模型 ŷ=wᵀx+b 中，若其他特征保持不变，x_j 增加一个单位，则预测值改变 w_j，即 w_j 是控制其余特征后 x_j 对预测值的偏效应（边际效应）。这种“系数即特征影响”的解释成立需要：模型设定正确（线性、可加、无遗漏变量/无混杂）、特征间不存在完全或严重共线性（否则单个系数不可识别或极不稳定）、误差项与特征不相关（外生性）、特征量纲/编码明确，且解释的是预测值或条件均值而非因果效应，除非另有因果识别假设。\n（2）两个高度相关特征同时进入模型时，设计矩阵接近奇异，系数估计方差增大、对数据扰动敏感、符号和大小可能反常且不稳定，但二者联合对预测的贡献可能仍显著。诊断：计算特征间相关系数、方差膨胀因子 VIF（如 VIF>5 或 >10 提示严重共线性），或考察设计矩阵条件数/系数标准误。缓解：删除或合并冗余特征、做主成分分析/降维、使用岭回归等正则化，或基于领域知识保留一个特征。",
+          "optionChecks": [],
+          "finalAnswer": "（1）w_j 表示在其他特征不变时，x_j 每增加一个单位对预测值 ŷ 的平均边际影响（偏效应）；解释成立需模型设定正确、无严重共线性、特征外生/无遗漏混杂、量纲与编码明确，且一般只作预测性解释，因果解释需额外识别假设。（2）高度相关特征同时入模会使系数估计不稳定、方差大、符号和大小可能反常；诊断可用相关系数、VIF（>5 或 >10）或条件数；缓解可删除/合并特征、PCA 降维或使用岭回归等正则化。",
+          "parts": {
+            "p1": {
+              "steps": "对 ŷ=wᵀx+b 关于 x_j 求偏导得 ∂ŷ/∂x_j=w_j，故 w_j 是控制其他特征不变时 x_j 的偏效应。解释前提包括：线性可加模型正确、无严重共线性、误差与特征不相关（无遗漏混杂）、特征编码与量纲明确；因果解释还需外生性或实验/识别设计。",
+              "answer": "w_j 为其他特征不变时 x_j 增加一单位对预测值的平均边际影响；需模型设定正确、无严重共线性、无遗漏混杂/特征外生、量纲编码明确，因果解释需额外假设。"
+            },
+            "p2": {
+              "steps": "两特征高度相关时 XᵀX 接近奇异，系数估计方差大且不稳定，符号/大小可能反常。诊断：相关系数、VIF（>5 或 >10）、条件数或系数标准误。缓解：删除/合并冗余特征、PCA 降维、岭回归等正则化。",
+              "answer": "系数不稳定、方差大、符号和大小可能反常；诊断用相关系数/VIF/条件数；缓解用删除或合并特征、PCA 或岭回归等正则化。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "e23c85cd383e15c780970e4f6981470c30c82781500b1aa8356e9299d90870a1",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n06-q1",
+          "type": "single",
+          "prompt": "在 scikit-learn 的 LogisticRegression 中，参数 C 的含义是：",
+          "options": [
+            "正则化强度的倒数，C 越大正则化越弱",
+            "正则化强度，C 越大正则化越强",
+            "梯度下降的学习率",
+            "最大迭代次数"
+          ],
+          "parts": {},
+          "derivation": "scikit-learn 的 LogisticRegression 最小化形如 (1/2)||w||² + C·Σloss 的目标（等价于正则项系数为 1/C），因此 C 是正则化强度的倒数：C 越大，正则化越弱；C 越小，正则化越强。逐项检查：A 正确；B 把方向说反；C 学习率不是 C（sklearn 逻辑回归默认用拟牛顿等求解器，C 与学习率无关）；D 最大迭代次数由 max_iter 控制。",
+          "optionChecks": [
+            "A: 正确，C 为正则化强度倒数，C 越大正则化越弱",
+            "B: 错误，C 越大正则化越弱而非越强",
+            "C: 错误，C 不是学习率",
+            "D: 错误，最大迭代次数由 max_iter 控制"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

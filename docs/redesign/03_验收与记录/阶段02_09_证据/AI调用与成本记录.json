@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-13T04:15:00+08:00",
+  "provider": "MiMo external API (project .env; key never logged)",
+  "billing": "供应商响应未返回金额；AI_RUN_BUDGET_CNY 未设置；金额记为 unknown，不编造。",
+  "models": {
+    "generation": "mimo-v2.6-pro-ultraspeed",
+    "verification": "mimo-v2.6-pro",
+    "companion": "mimo-v2.6-flash"
+  },
+  "groups": {
+    "course_generation": {
+      "calls": 199,
+      "promptTokens": 248998,
+      "completionTokens": 214663,
+      "wallSeconds": 1273
+    },
+    "exam408_bank": {
+      "calls": 37,
+      "promptTokens": 29185,
+      "completionTokens": 68030,
+      "wallSeconds": 482.96
+    },
+    "ai_original_exam": {
+      "calls": 36,
+      "promptTokens": 21504,
+      "completionTokens": 47198,
+      "wallSeconds": 590.88
+    },
+    "ai_companion_general": {
+      "calls": 1,
+      "promptTokens": 211,
+      "completionTokens": 71,
+      "wallSeconds": 4.1,
+      "model": "mimo-v2.6-flash"
+    },
+    "ai_companion_web_grounded": {
+      "calls": 4,
+      "promptTokens": 17257,
+      "completionTokens": 1148,
+      "wallSeconds": 24.9,
+      "model": "mimo-v2.6-flash"
+    }
+  },
+  "results": {
+    "dataStructures": {
+      "chapters": 10,
+      "nodes": 60,
+      "approvedQuestions": 180,
+      "programmingExercises": 15,
+      "rejectedQuestions": 117
+    },
+    "exam408Bank": {
+      "approved": 84,
+      "rejected": 43,
+      "single": 77,
+      "short": 7,
+      "bySubject": {
+        "数据结构": 24,
+        "计算机组成原理": 15,
+        "操作系统": 18,
+        "计算机网络": 20
+      }
+    },
+    "index408": {
+      "years": 18,
+      "entries": 846,
+      "verifiedIndexRows": 137,
+      "sourcePolicy": "index_only_no_question_text"
+    },
+    "standardExam": {
+      "questions": 47,
+      "totalScore": 150,
+      "durationMinutes": 180,
+      "httpScoreObserved": 98,
+      "snapshotHash": "recorded in papers.snapshot_hash"
+    },
+    "aiOriginalExam": {
+      "paperId": "ai-exam-20261213-041205",
+      "questions": 47,
+      "single": 40,
+      "short": 7,
+      "totalScore": 150,
+      "generatedBy": "mimo:mimo-v2.6-pro-ultraspeed",
+      "verifier": "mimo:mimo-v2.6-pro",
+      "rejected": 17,
+      "cloneSubmissionScoreObserved": 106
+    }
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "generatedAt": "2026-12-13T21:32:49+0800",
+  "paperId": "paper-ai-realtime-596acba697c93a213a43352351126b314931",
+  "expected": {
+    "wrongPositions": [
+      39,
+      40
+    ],
+    "correctObjectiveQuestions": 38,
+    "objectiveScore": 76.0,
+    "subjectiveScore": 55.0,
+    "score": 131.0,
+    "maxScore": 150.0,
+    "selfScores": {
+      "aiq-f1b61a77f394db664fb9bd4ba39e33b0": 13.0,
+      "aiq-a25394c69547e6aa8802b0bee00cab5b": 8.0,
+      "aiq-e3905e214633fffa9476358932fd0cdc": 10.0,
+      "aiq-7452ab45ff7c81bc9b6876a02cbcbb0c": 11.0,
+      "aiq-40437ef3d887127c5954b38948916345": 6.0,
+      "aiq-945c346f58d09a3a56b8f2b9a7bbe091": 0.0,
+      "aiq-e0d845a82aacd58cbee22b8f7f48f53c": 7.0
+    },
+    "partCounts": {
+      "41": 3,
+      "42": 3,
+      "43": 3,
+      "44": 3,
+      "45": 3,
+      "46": 3,
+      "47": 3
+    }
+  },
+  "flow": {
+    "start": {
+      "remainingSeconds": 10800,
+      "deadline": 1797179568,
+      "startedAt": 1797168768
+    },
+    "refresh": {
+      "remainingSeconds": 10800,
+      "deadline": 1797179568
+    },
+    "partialSave": {
+      "draftCount": 4,
+      "positions": [
+        1,
+        2,
+        3
+      ],
+      "shortPosition": 41
+    },
+    "negativeChecks": [
+      {
+        "name": "invalid-option-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "INVALID_EXAM_ANSWER"
+        }
+      },
+      {
+        "name": "unknown-question-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "QUESTION_NOT_IN_EXAM"
+        }
+      },
+      {
+        "name": "invalid-short-answer-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "INVALID_EXAM_ANSWER"
+        }
+      },
+      {
+        "name": "self-score-above-points-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "INVALID_SELF_SCORE"
+        }
+      },
+      {
+        "name": "self-score-negative-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "INVALID_SELF_SCORE"
+        }
+      },
+      {
+        "name": "self-score-on-objective-rejected",
+        "ok": true,
+        "detail": {
+          "status": 400,
+          "error": "INVALID_SELF_SCORE"
+        }
+      },
+      {
+        "name": "rejected-submits-roll-back",
+        "ok": true,
+        "detail": {
+          "paperStatus": "running",
+          "attempts": 0,
+          "resultJson": null
+        }
+      },
+      {
+        "name": "second-answer-path-blocked-during-exam",
+        "ok": true,
+        "detail": {
+          "status": 403,
+          "error": "EXAM_ANSWER_FORBIDDEN"
+        }
+      }
+    ],
+    "browser": {
+      "skipped": true,
+      "reason": "--no-browser"
+    },
+    "fullAnswers": {
+      "savedCount": 47,
+      "nonEmpty": true,
+      "wrongPositions": [
+        39,
+        40
+      ],
+      "redacted": "answer values are not copied into evidence"
+    },
+    "submit": {
+      "score": 131,
+      "maxScore": 150,
+      "objectiveScore": 76,
+      "subjectiveScore": 55,
+      "pendingPoints": 0,
+      "scoringMode": "self-assessment",
+      "submittedAt": "2026-12-13T13:32:48.917Z",
+      "blueprintVersion": 2,
+      "secondsUsed": 0,
+      "deadline": 1797179568,
+      "subjectStats": {
+        "数据结构": {
+          "score": 43,
+          "maxScore": 45,
+          "pending": 0,
+          "pendingPoints": 0,
+          "questionCount": 13
+        },
+        "计算机组成原理": {
+          "score": 43,
+          "maxScore": 45,
+          "pending": 0,
+          "pendingPoints": 0,
+          "questionCount": 13
+        },
+        "操作系统": {
+          "score": 26,
+          "maxScore": 35,
+          "pending": 0,
+          "pendingPoints": 0,
+          "questionCount": 12
+        },
+        "计算机网络": {
+          "score": 19,
+          "maxScore": 25,
+          "pending": 0,
+          "pendingPoints": 0,
+          "questionCount": 9
+        }
+      },
+      "questions": [
+        {
+          "position": 1,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 2,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 3,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 4,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 5,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 6,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 7,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 8,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 9,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 10,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 11,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 12,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 13,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 14,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 15,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 16,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 17,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 18,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 19,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 20,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 21,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 22,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 23,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 24,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 25,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 26,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 27,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 28,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 29,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 30,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 31,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 32,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 33,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 34,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 35,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 36,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 37,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 38,
+          "type": "single",
+          "points": 2.0,
+          "score": 2,
+          "status": "graded",
+          "correct": true
+        },
+        {
+          "position": 39,
+          "type": "single",
+          "points": 2.0,
+          "score": 0,
+          "status": "graded",
+          "correct": false
+        },
+        {
+          "position": 40,
+          "type": "single",
+          "points": 2.0,
+          "score": 0,
+          "status": "graded",
+          "correct": false
+        },
+        {
+          "position": 41,
+          "type": "short",
+          "points": 13.0,
+          "score": 13,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 42,
+          "type": "short",
+          "points": 10.0,
+          "score": 8,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 43,
+          "type": "short",
+          "points": 10.0,
+          "score": 10,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 44,
+          "type": "short",
+          "points": 13.0,
+          "score": 11,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 45,
+          "type": "short",
+          "points": 8.0,
+          "score": 6,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 46,
+          "type": "short",
+          "points": 7.0,
+          "score": 0,
+          "status": "self-assessed",
+          "correct": null
+        },
+        {
+          "position": 47,
+          "type": "short",
+          "points": 9.0,
+          "score": 7,
+          "status": "self-assessed",
+          "correct": null
+        }
+      ]
+    },
+    "expected": {
+      "objectiveScore": 76.0,
+      "subjectiveScore": 55.0,
+      "score": 131.0,
+      "maxScore": 150.0
+    },
+    "postSubmit": {
+      "answersVisible": 47,
+      "rubricForComprehensive": 7,
+      "repeatSubmitIdempotent": true,
+      "restartRejected": true
+    },
+    "pendingPaper": {
+      "paperId": "paper-0fc79f67fc2351169c7059b96da5a42543ea832d",
+      "scoringMode": "pending",
+      "score": 80,
+      "maxScore": 150,
+      "objectiveScore": 80,
+      "pendingPoints": 70,
+      "pendingQuestions": 7,
+      "subjectStats": {
+        "数据结构": {
+          "score": 22,
+          "maxScore": 45,
+          "pending": 2,
+          "pendingPoints": 23,
+          "questionCount": 13
+        },
+        "计算机组成原理": {
+          "score": 22,
+          "maxScore": 45,
+          "pending": 2,
+          "pendingPoints": 23,
+          "questionCount": 13
+        },
+        "操作系统": {
+          "score": 20,
+          "maxScore": 35,
+          "pending": 2,
+          "pendingPoints": 15,
+          "questionCount": 12
+        },
+        "计算机网络": {
+          "score": 16,
+          "maxScore": 25,
+          "pending": 1,
+          "pendingPoints": 9,
+          "questionCount": 9
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:00+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c02-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "5b353fd19a4d69d50347dbcd763cfae91c4af33199023a7d0a7397afd2036130",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“最多重试次数”没有统一强制标准，不同系统可能设为 1、2 或 3；按常见工程约定取 1。",
+        "result": {
+          "id": "ag-c02-n05-q2",
+          "derivation": "题目问约束模型输出 JSON 时解析失败后的常见重试次数。工程实践中通常采用有限次重试，常见做法是“最多重试 1 次”，即首次失败后将具体解析错误回填给模型，再请求一次；若仍失败则终止或降级处理。该数值属于常见约定而非唯一标准，但填空语境下应填 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "“最多重试次数”没有统一强制标准，不同系统可能设为 1、2 或 3；按常见工程约定取 1。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "“最多重试一次”属于常见工程约定而非唯一标准，题目宜在题干或解析中说明这是常见做法，避免学生误认为强制规范。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“最多重试次数”没有统一强制标准，不同系统可能设为 1、2 或 3；按常见工程约定取 1。"
+      ]
+    },
+    {
+      "id": "ag-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "e9912f10e69a6826c22565fa41a5cac5ea483fd15ddd5aeff43725d4f83372d0",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n04-q3",
+          "derivation": "系统提示属于软约束：模型可能因用户诱导、上下文冲突、提示注入或生成随机性而违背；提示本身没有执行边界，无法在程序层阻止越权承诺。程序侧应做硬约束：例如在输出/动作执行前做规则或策略校验，拦截含退款承诺的文本或退款类工具调用；对退款等敏感操作实施权限控制与人工审批/二次确认；对工具调用做白名单与参数校验；对输出做后置过滤与审计。",
+          "optionChecks": [],
+          "finalAnswer": "仅靠系统提示是软约束，模型可能被诱导、提示注入或上下文冲突绕过，且提示无程序执行边界，不能阻止越权承诺；程序侧需做硬性校验与权限控制。",
+          "parts": {
+            "p1": {
+              "steps": "1. 系统提示是自然语言约束，模型不保证严格遵守。2. 用户可通过诱导、角色扮演、提示注入等使模型忽略约束。3. 提示没有执行层拦截能力，无法阻止生成或执行越权承诺。4. 因此仅靠提示不足以保证合规。",
+              "answer": "系统提示是软约束，模型可能被诱导、提示注入或上下文冲突绕过，且提示本身无程序执行边界，不能阻止越权承诺。"
+            },
+            "p2": {
+              "steps": "给出两条可落地的程序侧措施：1. 输出后置校验/过滤：检测退款承诺关键词或意图，命中则拦截并转人工。2. 敏感操作权限控制：退款类工具调用需白名单、参数校验及人工审批/二次确认。",
+              "answer": "①对模型输出做后置规则/策略校验，拦截含退款承诺的内容并转人工；②对退款等敏感工具调用实施权限控制、白名单与人工审批/二次确认。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "a1b8e3bf9846574d5c0191876d6d74b1c8a6d56a7c3356714e8b2862800b9821",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n05-q1",
+          "derivation": "结构化输出中，schema 校验在程序侧检查模型输出是否符合预定义结构：字段类型、必填字段、枚举取值、格式等。它防止非法或不符合契约的数据进入下游，属于格式与契约层校验，不替代推理，也不保证语义正确。逐项：A 让模型生成更长文本——错误，校验不负责长度生成；B 兜住类型、必填与枚举错误，避免非法数据进入下游——正确；C 替代模型全部推理——错误；D 保证语义一定正确——错误，schema 只保证结构合法。",
+          "optionChecks": [
+            "A: 错误，schema 校验不用于让模型生成更长文本",
+            "B: 正确，校验类型、必填、枚举等结构约束，阻止非法数据进入下游",
+            "C: 错误，不能替代模型推理",
+            "D: 错误，只保证结构合法，不保证语义正确"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

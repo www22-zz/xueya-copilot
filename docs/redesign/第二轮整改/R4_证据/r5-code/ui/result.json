@@ -1,0 +1,1762 @@
+{
+  "task": "task-20 R5 编程实战前端 · 代码练习 UI 证据",
+  "generatedAt": "2026-12-13T18:39:52+0800",
+  "startedAt": "2026-12-13T18:38:53+0800",
+  "branch": "remediation/r1-r6-20261213",
+  "server": {
+    "baseUrl": "http://127.0.0.1:4247",
+    "port": 4247,
+    "pid": 19508,
+    "startedAt": "2026-12-13T18:38:53+0800",
+    "dbFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-code-ui\\db\\workspace.sqlite",
+    "deliveryDb": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+    "catalogEnabled": true,
+    "paidApiCalls": 0,
+    "model": "none (no AI used)",
+    "account": {
+      "username": "code-ui-tester",
+      "password": "R5UiCode2026a"
+    },
+    "dataset": {
+      "problems": 15,
+      "judgeReady": 10,
+      "sampleOnly": 5,
+      "courseId": "course-data-structures",
+      "hiddenCases": 56
+    }
+  },
+  "viewports": [
+    "1440x900",
+    "1280x800"
+  ],
+  "checks": [
+    {
+      "id": "server:healthy",
+      "name": "真实 create_app + uvicorn 隔离服务 /api/health 可用",
+      "ok": true,
+      "detail": "{'base': 'http://127.0.0.1:4247', 'catalogEnabled': True}"
+    },
+    {
+      "id": "server:isolated-db",
+      "name": "使用 .tmp/delivery/db 的隔离副本（交付库未写入）",
+      "ok": true,
+      "detail": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-code-ui\\db\\workspace.sqlite"
+    },
+    {
+      "id": "server:no-paid-ai",
+      "name": "本证据不调用付费 AI（无模型/无 token）",
+      "ok": true,
+      "detail": "no AI call"
+    },
+    {
+      "id": "server:browser",
+      "name": "使用本机已安装浏览器进行真实页面操作",
+      "ok": true,
+      "detail": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    {
+      "id": "login:dialog",
+      "name": "已配置账号时展示真实登录弹窗（复用隔离副本账号）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "login:ok",
+      "name": "隔离副本账号登录成功并进入练习首页",
+      "ok": true,
+      "detail": "code-ui-tester"
+    },
+    {
+      "id": "entry:visible",
+      "name": "练习首页出现「编程实战」入口/分区",
+      "ok": true,
+      "detail": "PROGRAMMING / 05\n\n编程实战 · 数据结构课程题\n\n15 道课程编程练习（10 题接入隐藏测试判题，5 题仅样例可运行）· 仅 Python · 本机真实执行并逐例比对，不做“假装通过”。\n\n进入编程实战 →"
+    },
+    {
+      "id": "entry:counts",
+      "name": "入口说明 15 题 / 10 可判题 / 5 仅样例 / 仅 Python",
+      "ok": true,
+      "detail": "PROGRAMMING / 05\n\n编程实战 · 数据结构课程题\n\n15 道课程编程练习（10 题接入隐藏测试判题，5 题仅样例可运行）· 仅 Python · 本机真实执行并逐例比对，不做“假装通过”。\n\n进入编程实战 →"
+    },
+    {
+      "id": "entry:link",
+      "name": "入口链接复用既有 practice 视图（#space/practice/code，未新增路由）",
+      "ok": true,
+      "detail": "#space/practice/code"
+    },
+    {
+      "id": "overflow:1440-01-code-entry.png",
+      "name": "无横向溢出 1440-01-code-entry.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "entry:navigate",
+      "name": "点击入口进入 #space/practice/code 且复用 practice 视图（不换页）",
+      "ok": true,
+      "detail": "http://127.0.0.1:4247/#space/practice/code"
+    },
+    {
+      "id": "list:count",
+      "name": "题目列表读取到 15 道课程编程题",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "id": "list:ready",
+      "name": "10 题标记 judgeReady=可判题、5 题标记仅样例",
+      "ok": true,
+      "detail": "{'ready': 10, 'sampleOnly': 5}"
+    },
+    {
+      "id": "detail:public",
+      "name": "题目详情展示题干/公开样例/思路提示（不含隐藏测试）",
+      "ok": true,
+      "detail": "搜索插入位置\n\nprog-ds-hot100-complexity-09\njudgeReady · 可提交判题\n语言：Python（唯一支持）\n3 条公开样例\n5 条隐藏测试（内容不回传）\n\n课程节点：\n数据结构课程\n绪论与算法复杂度\n数据结构基本概念 →\n题目描述\n\n给定一个排序数组和一个目标值，在数组中找到目标值，并返回其下标。如果目标值不存在于数组中，返回它将会被按顺序插入的位置。请必须使用时间复杂度为 O(log n) 的算法。\n\n思路提示（3 条，折叠）\n公开样例\n样例 1\n输入\nnums = [1,3,5,6], target = 5\n输出\n2\n\n说明：5 出现在下标 2 处。\n\n"
+    },
+    {
+      "id": "detail:api",
+      "name": "选中题目后真实请求 GET /problems/{id} 且返回公开详情",
+      "ok": true,
+      "detail": "{'at': '2026-12-13T18:38:56+0800', 'status': 200, 'httpOk': True, 'ok': True, 'path': '/api/learning/space/catalog/programming/problems/prog-ds-hot100-complexity-09', 'rawChars': 1913, 'query': '', 'kind': 'detail', 'problemId': 'prog-ds-hot100-complexity-09', 'title': '搜索插入位置', 'judgeReady': True, 'nodeIds': ['ds-c01-n1'], 'sampleCount': 3, 'hasHiddenField': False}"
+    },
+    {
+      "id": "detail:node-links",
+      "name": "详情使用 problem.nodeIds 生成课程节点深链",
+      "ok": true,
+      "detail": "[{'node': 'ds-c01-n1', 'href': '#space/learn/course-data-structures/graph/ds-c01-n1', 'text': '数据结构基本概念 →'}]"
+    },
+    {
+      "id": "editor:language",
+      "name": "语言选择仅 Python 可选，C++/Java 明确禁用显示“暂不支持”",
+      "ok": true,
+      "detail": "{'value': 'python', 'options': [{'value': 'python', 'text': 'Python 3（唯一支持）', 'disabled': False}, {'value': 'cpp', 'text': 'C++ 17（暂不支持）', 'disabled': True}, {'value': 'java', 'text': 'Java 21（暂不支持）', 'disabled': True}]}"
+    },
+    {
+      "id": "editor:style",
+      "name": "Python 编辑器为等宽字体 + 行号 + 足够行高",
+      "ok": true,
+      "detail": "{'exists': True, 'fontFamily': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', 'lineHeight': '21px', 'fontSize': '13px', 'gutterLines': 12, 'maxLength': '20000'}"
+    },
+    {
+      "id": "editor:maxlength",
+      "name": "编辑器限制 20000 字符（与后端上限一致）",
+      "ok": true,
+      "detail": "20000"
+    },
+    {
+      "id": "editor:tab",
+      "name": "Tab 键插入 4 空格缩进（真实键盘事件）",
+      "ok": true,
+      "detail": "'    x = 1'"
+    },
+    {
+      "id": "overflow:1440-02-code-list-detail.png",
+      "name": "无横向溢出 1440-02-code-list-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sample:correct",
+      "name": "运行公开样例（正确解）逐例显示 input/expected/actual 且 3/3 通过",
+      "ok": true,
+      "detail": "{'count': 3, 'pass': 3}"
+    },
+    {
+      "id": "sample:correct-status",
+      "name": "正确样例运行状态为“全部通过”（accepted）且在页面展示",
+      "ok": true,
+      "detail": "运行结果 全部通过\n\n样例运行 · 通过 3 / 3 · 耗时 62.18 ms\n\noperationId cp-sample-b99a4b9e-32a4-460d-a182-110512dff969 · attempt cpa-3ead64ebee3464…\n\n用例 1\n通过\n0.02 ms\n输入\ns = \"abcabcbb\"\n期望\n3\n实际\n3\n用例 2\n通过\n0.02 ms\n输入\ns = \"bbbbb\"\n期望\n1\n实际\n1\n用例 3\n通过\n0.01 ms\n输入\ns = "
+    },
+    {
+      "id": "sample:correct-operation",
+      "name": "每次运行携带前端生成的 operationId 与 python 语言",
+      "ok": true,
+      "detail": "{'operationId': 'cp-sample-b99a4b9e-32a4-460d-a182-110512dff969'}"
+    },
+    {
+      "id": "sample:no-hidden",
+      "name": "样例运行不执行/不显示隐藏测试内容",
+      "ok": true,
+      "detail": "运行结果 全部通过\n\n样例运行 · 通过 3 / 3 · 耗时 62.18 ms\n\noperationId cp-sample-b99a4b9e-32a4-460d-a182-110512dff969 · attempt cpa-3ead64ebee3464…\n\n用例 1\n通过\n0.02 ms\n输入\ns = \"abcabcbb\"\n期望\n3\n实际\n3\n用例 2\n通过\n0.02 ms\n输入\ns = \""
+    },
+    {
+      "id": "overflow:1440-03-code-sample-pass.png",
+      "name": "无横向溢出 1440-03-code-sample-pass.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sample:wrong",
+      "name": "错误解运行样例：0/3 通过、逐例展示实际值与“未通过”",
+      "ok": true,
+      "detail": "{'failedCases': 3}"
+    },
+    {
+      "id": "sample:wrong-honest",
+      "name": "错误样例不显示任何“通过/已通过”结论",
+      "ok": true,
+      "detail": "运行结果 答案未通过\n\n样例运行 · 通过 0 / 3 · 耗时 63.5 ms\n\noperationId cp-sample-7825aaed-817a-4ff2-bc29-8046849ec4fc · attempt cpa-2faefedcacd97c…\n\n用例 1\n未通过\n0.01 ms\n输入\ns = \"abcabcbb\"\n期望\n3\n实际\n0\n用例 2\n未通过\n0.01 ms\n输入\ns ="
+    },
+    {
+      "id": "overflow:1440-04-code-sample-wrong.png",
+      "name": "无横向溢出 1440-04-code-sample-wrong.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sample:syntax",
+      "name": "语法错误真实展示 syntax 类别与解析信息（不执行子进程）",
+      "ok": true,
+      "detail": "syntax：SyntaxError: expected ':'（第 2 行）"
+    },
+    {
+      "id": "sample:syntax-status",
+      "name": "响应 status=syntax-error 且逐例 error 类别为 syntax",
+      "ok": true,
+      "detail": "syntax-error"
+    },
+    {
+      "id": "overflow:1440-05-code-sample-syntax.png",
+      "name": "无横向溢出 1440-05-code-sample-syntax.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sample:runtime",
+      "name": "运行时错误真实展示 runtime 类别与异常信息",
+      "ok": true,
+      "detail": "运行结果 运行时错误\n\n样例运行 · 通过 0 / 3 · 耗时 61.27 ms\n\noperationId cp-sample-579ef742-2d31-4128-b974-66fa6b3f7886 · attempt cpa-f456448a6c251a…\n\n用例 1\n未通过\n0.01 ms\n输入\ns = \"abcabcbb\"\n期望\n3\n实际\n（无返回值）\nruntime：RuntimeError: evidence-runtime-error\n用例 2\n未通过\n0.01 ms\n输入\ns = \"bbbbb\"\n期望\n1\n实际\n（无返回值）\nruntime：RuntimeError: evi"
+    },
+    {
+      "id": "overflow:1440-06-code-sample-runtime.png",
+      "name": "无横向溢出 1440-06-code-sample-runtime.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "error:api-friendly",
+      "name": "接口错误码友好展示（SERVICE_UNAVAILABLE → 中文提示 + 错误码，不伪造通过）",
+      "ok": true,
+      "detail": "运行未完成\n\n本地服务未就绪，请刷新页面后重试。\n\n错误码：SERVICE_UNAVAILABLE · 未产生“通过”结论\n\n重试"
+    },
+    {
+      "id": "overflow:1440-10-code-api-error.png",
+      "name": "无横向溢出 1440-10-code-api-error.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "sample:timeout",
+      "name": "超时用例被后端 8 秒强制终止并归类 timeout，页面展示友好说明",
+      "ok": true,
+      "detail": "运行结果 运行超时\n\n样例运行 · 通过 0 / 3 · 耗时 8023.58 ms\n\noperationId cp-sample-8019e245-d108-4449-8391-fb53bc6e72b3 · attempt cpa-730a5417677ab0…\n\n用例 1\n未通过\n输入\ns = \"abcabcbb\"\n期望\n3\n实际\n（无返回值）\ntimeout：运行超过 8 秒，已强制终止子进程。\n用例 2\n未通过\n输入\ns = \"bbbbb\"\n期望\n1\n实际\n（无返回值）\ntimeout：运行超过 8 秒，已强制终止子进程。\n用例 3\n未通过\n输入\ns = \"pwwkew\"\n期望\n3\n实际\n（无返回值）\ntimeout：运行超过 8 秒，已强制终止子进程。\n\n样例运行只执行公开样例；隐藏测试不会在样例模式中执行。\n\n本机可信执行：独立 Python 子进程（-I -B -X utf8"
+    },
+    {
+      "id": "sample:timeout-status",
+      "name": "响应 status=timeout 且无任何通过用例",
+      "ok": true,
+      "detail": "timeout"
+    },
+    {
+      "id": "overflow:1440-07-code-sample-timeout.png",
+      "name": "无横向溢出 1440-07-code-sample-timeout.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "submit:correct",
+      "name": "提交正确解：隐藏测试 6/6 全部通过（真实判题）",
+      "ok": true,
+      "detail": "{'count': 6, 'pass': 6, 'text': '用例 1\\n通过\\n用例 2\\n通过\\n用例 3\\n通过\\n用例 4\\n通过\\n用例 5\\n通过\\n用例 6\\n通过'}"
+    },
+    {
+      "id": "submit:no-leak-dom",
+      "name": "提交结果 DOM 只显示逐例 pass/fail 与错误类别，不显示隐藏输入/期望/实际",
+      "ok": true,
+      "detail": "用例 1\n通过\n用例 2\n通过\n用例 3\n通过\n用例 4\n通过\n用例 5\n通过\n用例 6\n通过"
+    },
+    {
+      "id": "submit:note",
+      "name": "页面明确说明隐藏测试内容不回传浏览器",
+      "ok": true,
+      "detail": "运行结果 全部通过\n\n提交判题 · 通过 6 / 6 · 耗时 62.4 ms\n\noperationId cp-submit-013880d4-c85a-498f-a1e8-f6ce71e75342 · attempt cpa-e72760006ea32b…\n\n提交模式只回传逐例 pass/fail 与错误类别；隐藏测试的输入、期望、标准答案不会返回浏览器，也不在此显示。\n\n用例 1\n通过\n用例 "
+    },
+    {
+      "id": "overflow:1440-08-code-submit-pass.png",
+      "name": "无横向溢出 1440-08-code-submit-pass.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "submit:wrong",
+      "name": "提交错误解：通过数少于隐藏测试总数，逐例显示未通过",
+      "ok": true,
+      "detail": "{'domFail': 5, 'passed': 1, 'total': 6}"
+    },
+    {
+      "id": "submit:wrong-honest",
+      "name": "错误提交不显示全部通过/伪造结论",
+      "ok": true,
+      "detail": "运行结果 答案未通过\n\n提交判题 · 通过 1 / 6 · 耗时 64.46 ms\n\noperationId cp-submit-f97ea29e-15f2-4dc9-9995-f28b065519d0 · attempt cpa-90d8632baeddfa…\n\n提交模式只回传逐例 pass/fail 与错误类别；隐藏测试的输入、期望、标准答案不会返回浏览器，也不在此显示。\n\n用例 1\n通过\n用例 2\n未通过\n用例 3\n未通过\n用例 4\n未通过\n用例 5\n未通过\n用例 6\n"
+    },
+    {
+      "id": "overflow:1440-09-code-submit-wrong.png",
+      "name": "无横向溢出 1440-09-code-submit-wrong.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "solution:folded-on-demand",
+      "name": "参考实现默认折叠，点击后才请求 GET /problems/{id}/solution?language=python",
+      "ok": true,
+      "detail": "{'before': 0, 'after': 1}"
+    },
+    {
+      "id": "solution:content",
+      "name": "参考实现内容与课程 solutions.python 一致（学习对照）",
+      "ok": true,
+      "detail": "{'chars': 341, 'sha': '2eb40dc6077c56c5'}"
+    },
+    {
+      "id": "overflow:1440-12-code-solution.png",
+      "name": "无横向溢出 1440-12-code-solution.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "not-ready:disabled",
+      "name": "judgeReady=false 的题禁用“提交判题”按钮",
+      "ok": true,
+      "detail": "{'disabled': True}"
+    },
+    {
+      "id": "not-ready:hint",
+      "name": "页面提示“仅样例可运行（judgeReady=false）”",
+      "ok": true,
+      "detail": "合并两个有序链表\n\nprog-ds-hot100-linear-10\n仅样例 · judgeReady=false\n语言：Python（唯一支持）\n1 条公开样例\n\n课程节点：\n数据结构课程\n线性表\n单链表的存储与实现 →\n题目描述\n\n给出两个非递减单链表，将已有节点重新连接成一个有序链表并返回头节点。\n\n思路提示（2 条，折叠）\n公开样例\n样例 1\n输入\nlist1=[1,2,4], list2=[1,3,4]\n输出\n[1,1,2,3,4,4]\n\n公开样例与课程内容一致；隐藏测试只存在于服务端，样例模式不会执行隐藏用例。\n\n仅样例可运行\n\n该题当前仅支持样例运行：判题未接入（缺少经参考实现执"
+    },
+    {
+      "id": "not-ready:api-flag",
+      "name": "详情接口返回 judge.ready=false（提交会被服务端拒绝）",
+      "ok": true,
+      "detail": "{'at': '2026-12-13T18:39:39+0800', 'status': 200, 'httpOk': True, 'ok': True, 'path': '/api/learning/space/catalog/programming/problems/prog-ds-hot100-linear-10', 'rawChars': 1426, 'query': '', 'kind': 'detail', 'problemId': 'prog-ds-hot100-linear-10', 'title': '合并两个有序链表', 'judgeReady': False, 'nodeIds': ['ds-c02-n4'], 'sampleCount': 1, 'hasHiddenField': False}"
+    },
+    {
+      "id": "not-ready:sample-still-runs",
+      "name": "未 judgeReady 的题仍可真实运行公开样例（1/1 通过）",
+      "ok": true,
+      "detail": "运行结果 全部通过\n\n样例运行 · 通过 1 / 1 · 耗时 54.32 ms\n\noperationId cp-sample-aa3df012-36ff-450c-8e2b-c58894905195 · attempt cpa-7d400b03a668c0…\n\n用例 1\n通过\n0.03 ms\n输入\nlist1 = [1, 2, 4], list2 = [1, 3, 4]\n期望\n[1, 1, 2,"
+    },
+    {
+      "id": "overflow:1440-11-code-not-ready.png",
+      "name": "无横向溢出 1440-11-code-not-ready.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "backlink:href",
+      "name": "课程节点回跳链接由 problem.chapterId/nodeIds 生成（#space/learn/<courseId>/graph/<nodeId>）",
+      "ok": true,
+      "detail": "{'href': '#space/learn/course-data-structures/graph/ds-c04-n1', 'expected': '#space/learn/course-data-structures/graph/ds-c04-n1', 'links': [{'node': 'ds-c04-n1', 'href': '#space/learn/course-data-structures/graph/ds-c04-n1', 'text': '串的定义与存储 →'}]}"
+    },
+    {
+      "id": "backlink:navigate",
+      "name": "点击节点深链真实跳转到课程图谱（学生可回看知识点）",
+      "ok": true,
+      "detail": "http://127.0.0.1:4247/#space/learn/course-data-structures/graph/ds-c04-n1"
+    },
+    {
+      "id": "overflow:1440-13-code-node-backlink.png",
+      "name": "无横向溢出 1440-13-code-node-backlink.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1440, 'innerHeight': 900, 'docWidth': 1440, 'bodyWidth': 1440}"
+    },
+    {
+      "id": "regression:review",
+      "name": "R6 统一学习闭环（#space/review）未回退，仍渲染 ll-module",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "regression:hot100",
+      "name": "原有 Hot100 练习视图仍可用（未被编程实战替换）",
+      "ok": true,
+      "detail": "力扣算法 Hot100 精选题库\n待刷\n100\n已掌握\n0\n错题本\n0\narrow_forward\nsearch\n全部难度\n全部标签\ncasino\n随机刷题\n清除筛选\n100 道题\n知识点\n17 个官方专题\n全部知识点\n100\n哈希\n3\n双指针\n4\n滑动窗口\n2\n子串\n3\n普通数组\n5\n矩阵\n4\n链表\n14\n二叉树\n15\n图论\n4\n回溯\n8\n二分查找\n6\n栈"
+    },
+    {
+      "id": "overflow:1280-01-code-list-detail.png",
+      "name": "无横向溢出 1280-01-code-list-detail.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "overflow:1280-02-code-submit-pass.png",
+      "name": "无横向溢出 1280-02-code-submit-pass.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "1280:not-ready",
+      "name": "1280 宽下 judgeReady=false 题仍禁用提交并显示提示",
+      "ok": true,
+      "detail": "合并两个有序链表\n\nprog-ds-hot100-linear-10\n仅样例 · judgeReady=false\n语言：Python（唯一支持）\n1 条公开样例\n\n课程节点：\n数据结构课程\n线性表\n单链表的存储与实现 →\n题目描述\n\n给出两个非递减单链表，将已有节点重新连接成一个有序链表并返回头节点。\n\n思路提示（2 条，折叠）\n公开样例\n样例 1\n输入\nlist1=[1,2,4], list2"
+    },
+    {
+      "id": "overflow:1280-03-code-not-ready.png",
+      "name": "无横向溢出 1280-03-code-not-ready.png",
+      "ok": true,
+      "detail": "{'innerWidth': 1280, 'innerHeight': 800, 'docWidth': 1280, 'bodyWidth': 1280}"
+    },
+    {
+      "id": "db:attempts",
+      "name": "隔离库写入真实 attempt 证据（本机判题，非 mock）",
+      "ok": true,
+      "detail": "{'attempts': 9, 'modes': ['sample', 'submit'], 'statuses': ['accepted', 'runtime-error', 'syntax-error', 'timeout', 'wrong-answer']}"
+    },
+    {
+      "id": "db:operations",
+      "name": "operationId 幂等表记录与 attempt 一一对应",
+      "ok": true,
+      "detail": "{'operations': 9, 'attempts': 9}"
+    },
+    {
+      "id": "db:no-code",
+      "name": "证据表只存代码 sha256/字符数，不存完整代码",
+      "ok": true,
+      "detail": "{'columns': ['id', 'owner_id', 'operation_id', 'problem_id', 'mode', 'language', 'status', 'passed', 'total', 'all_passed', 'code_sha256', 'code_chars', 'duration_ms', 'cases_json', 'created_at']}"
+    },
+    {
+      "id": "db:hidden-secrecy",
+      "name": "submit attempt 证据不含隐藏输入/期望/实际字段",
+      "ok": true,
+      "detail": "{'leaks': []}"
+    },
+    {
+      "id": "db:http-operation-ids",
+      "name": "前端每次真实 run/submit 生成的 operationId 均落库（503 模拟错误请求除外）",
+      "ok": true,
+      "detail": "{'http': 9, 'matched': 9, 'db': 9}"
+    },
+    {
+      "id": "console:no-errors",
+      "name": "页面无未预期的 console error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "pageerror:none",
+      "name": "页面无 pageerror",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "apiChecks": [
+    {
+      "id": "api:list",
+      "name": "GET /problems 返回 count=15 / judgeReadyCount=10 且不含任何隐藏用例数组",
+      "ok": true,
+      "detail": "{'at': '2026-12-13T18:38:56+0800', 'status': 200, 'httpOk': True, 'ok': True, 'path': '/api/learning/space/catalog/programming/problems', 'rawChars': 24684, 'query': 'courseId=course-data-structures', 'kind': 'list', 'count': 15, 'judgeReadyCount': 10, 'problemCount': 15, 'hasHiddenField': False}"
+    },
+    {
+      "id": "api:submit-no-leak",
+      "name": "POST /run mode=submit 响应原文不含 hidden 输入/期望/实际字段",
+      "ok": true,
+      "detail": "{'caseKeys': ['error', 'index', 'passed'], 'rawChars': 1214}"
+    },
+    {
+      "id": "api:submit-result",
+      "name": "POST /run mode=submit 返回 accepted 6/6 且带 operationId/attemptId",
+      "ok": true,
+      "detail": "{'status': 'accepted', 'passed': 6, 'total': 6}"
+    },
+    {
+      "id": "api:submit-wrong-no-leak",
+      "name": "错误提交响应同样不含隐藏输入/期望/实际",
+      "ok": true,
+      "detail": "{'rawChars': 1225}"
+    }
+  ],
+  "summary": {
+    "total": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "consoleErrors": [],
+  "expectedConsoleErrors": [
+    {
+      "at": "2026-12-13T18:39:09+0800",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:4247/api/learning/space/catalog/programming/run",
+      "kind": "expected-mock-503"
+    }
+  ],
+  "environmentNoise": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "horizontalOverflow": {
+    "1440-01-code-entry.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-02-code-list-detail.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-03-code-sample-pass.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-04-code-sample-wrong.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-05-code-sample-syntax.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-06-code-sample-runtime.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-10-code-api-error.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-07-code-sample-timeout.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-08-code-submit-pass.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-09-code-submit-wrong.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-12-code-solution.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-11-code-not-ready.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1440-13-code-node-backlink.png": {
+      "viewport": "1440x900",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "ok": true
+    },
+    "1280-01-code-list-detail.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    },
+    "1280-02-code-submit-pass.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    },
+    "1280-03-code-not-ready.png": {
+      "viewport": "1280x800",
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "ok": true
+    }
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/1440-01-code-entry.png",
+      "viewport": "1440x900",
+      "note": "练习首页：编程实战入口/分区（保留原有练习入口）"
+    },
+    {
+      "file": "screenshots/1440-02-code-list-detail.png",
+      "viewport": "1440x900",
+      "note": "编程实战：15 题列表 + 题目详情/公开样例/语言与编辑器"
+    },
+    {
+      "file": "screenshots/1440-03-code-sample-pass.png",
+      "viewport": "1440x900",
+      "note": "运行公开样例（正确解）：3/3 通过，逐例显示输入/期望/实际"
+    },
+    {
+      "file": "screenshots/1440-04-code-sample-wrong.png",
+      "viewport": "1440x900",
+      "note": "运行公开样例（错误解）：0/3 通过，逐例显示实际值与未通过"
+    },
+    {
+      "file": "screenshots/1440-05-code-sample-syntax.png",
+      "viewport": "1440x900",
+      "note": "运行公开样例（语法错误）：展示 syntax 错误类别与解析信息"
+    },
+    {
+      "file": "screenshots/1440-06-code-sample-runtime.png",
+      "viewport": "1440x900",
+      "note": "运行公开样例（运行时错误）：展示 runtime 错误类别与异常"
+    },
+    {
+      "file": "screenshots/1440-10-code-api-error.png",
+      "viewport": "1440x900",
+      "note": "接口错误态（路由返回真实 503 错误码）：友好中文提示，不伪造通过"
+    },
+    {
+      "file": "screenshots/1440-07-code-sample-timeout.png",
+      "viewport": "1440x900",
+      "note": "运行公开样例（死循环）：8 秒强制终止，展示 timeout 错误类别"
+    },
+    {
+      "file": "screenshots/1440-08-code-submit-pass.png",
+      "viewport": "1440x900",
+      "note": "提交正确解：隐藏测试 6/6 通过，只显示逐例 pass/fail"
+    },
+    {
+      "file": "screenshots/1440-09-code-submit-wrong.png",
+      "viewport": "1440x900",
+      "note": "提交错误解：隐藏测试部分未通过（只显示 pass/fail 与错误类别）"
+    },
+    {
+      "file": "screenshots/1440-12-code-solution.png",
+      "viewport": "1440x900",
+      "note": "折叠展开：参考实现（Python）来自 GET /solution"
+    },
+    {
+      "file": "screenshots/1440-11-code-not-ready.png",
+      "viewport": "1440x900",
+      "note": "judgeReady=false 题：提交按钮禁用 + 仅样例可运行提示 + 样例仍可运行"
+    },
+    {
+      "file": "screenshots/1440-13-code-node-backlink.png",
+      "viewport": "1440x900",
+      "note": "课程节点回跳：从编程题跳转到 #space/learn/course-data-structures/graph/<nodeId>"
+    },
+    {
+      "file": "screenshots/1280-01-code-list-detail.png",
+      "viewport": "1280x800",
+      "note": "编程实战列表+详情（1280 宽）"
+    },
+    {
+      "file": "screenshots/1280-02-code-submit-pass.png",
+      "viewport": "1280x800",
+      "note": "提交判题 6/6 通过（1280 宽）"
+    },
+    {
+      "file": "screenshots/1280-03-code-not-ready.png",
+      "viewport": "1280x800",
+      "note": "judgeReady=false 题提示（1280 宽）"
+    }
+  ],
+  "database": {
+    "status": "ok",
+    "dbFile": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r5-code-ui\\db\\workspace.sqlite",
+    "deliveryDb": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+    "tablesFound": true,
+    "attemptColumns": [
+      "id",
+      "owner_id",
+      "operation_id",
+      "problem_id",
+      "mode",
+      "language",
+      "status",
+      "passed",
+      "total",
+      "all_passed",
+      "code_sha256",
+      "code_chars",
+      "duration_ms",
+      "cases_json",
+      "created_at"
+    ],
+    "attemptCount": 9,
+    "operationCount": 9,
+    "modes": [
+      "sample",
+      "submit"
+    ],
+    "statuses": [
+      "accepted",
+      "runtime-error",
+      "syntax-error",
+      "timeout",
+      "wrong-answer"
+    ],
+    "codeHashesValid": true,
+    "storesFullCode": false,
+    "submitCasesWithHiddenFields": 0,
+    "httpOperationIds": 9,
+    "httpOperationIdsInDb": 9,
+    "attempts": [
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "accepted",
+        "passed": 3,
+        "total": 3,
+        "allPassed": true,
+        "language": "python",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5…",
+        "operationId": "cp-sample-b99a4b9e-32a4-…",
+        "createdAt": "2026-12-13T10:39:03.378Z"
+      },
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "wrong-answer",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "language": "python",
+        "codeChars": 88,
+        "codeSha256": "d14afd99ed2650c2…",
+        "operationId": "cp-sample-7825aaed-817a-…",
+        "createdAt": "2026-12-13T10:39:07.712Z"
+      },
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "syntax-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "language": "python",
+        "codeChars": 80,
+        "codeSha256": "20ea34f50dabbe58…",
+        "operationId": "cp-sample-3de8da6f-5639-…",
+        "createdAt": "2026-12-13T10:39:08.462Z"
+      },
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "runtime-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "language": "python",
+        "codeChars": 124,
+        "codeSha256": "5ae71318122ab807…",
+        "operationId": "cp-sample-579ef742-2d31-…",
+        "createdAt": "2026-12-13T10:39:09.341Z"
+      },
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "timeout",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "language": "python",
+        "codeChars": 21,
+        "codeSha256": "d8b5c4b6751d495e…",
+        "operationId": "cp-sample-8019e245-d108-…",
+        "createdAt": "2026-12-13T10:39:22.006Z"
+      },
+      {
+        "mode": "submit",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "language": "python",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5…",
+        "operationId": "cp-submit-013880d4-c85a-…",
+        "createdAt": "2026-12-13T10:39:22.943Z"
+      },
+      {
+        "mode": "submit",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "wrong-answer",
+        "passed": 1,
+        "total": 6,
+        "allPassed": false,
+        "language": "python",
+        "codeChars": 88,
+        "codeSha256": "d14afd99ed2650c2…",
+        "operationId": "cp-submit-f97ea29e-15f2-…",
+        "createdAt": "2026-12-13T10:39:26.976Z"
+      },
+      {
+        "mode": "sample",
+        "problemId": "prog-ds-hot100-linear-10",
+        "status": "accepted",
+        "passed": 1,
+        "total": 1,
+        "allPassed": true,
+        "language": "python",
+        "codeChars": 377,
+        "codeSha256": "ce144e6cef8ac9da…",
+        "operationId": "cp-sample-aa3df012-36ff-…",
+        "createdAt": "2026-12-13T10:39:39.900Z"
+      },
+      {
+        "mode": "submit",
+        "problemId": "prog-ds-hot100-strings-09",
+        "status": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "language": "python",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5…",
+        "operationId": "cp-submit-db1f119d-3ee8-…",
+        "createdAt": "2026-12-13T10:39:47.323Z"
+      }
+    ]
+  },
+  "api": {
+    "requests": [
+      {
+        "at": "2026-12-13T18:38:56+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems",
+        "query": "courseId=course-data-structures"
+      },
+      {
+        "at": "2026-12-13T18:38:56+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-complexity-09",
+        "query": ""
+      },
+      {
+        "at": "2026-12-13T18:39:02+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09",
+        "query": ""
+      },
+      {
+        "at": "2026-12-13T18:39:03+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-b99a4b9e-32a4-460d-a182-110512dff969",
+          "codeChars": 341,
+          "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:07+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-7825aaed-817a-4ff2-bc29-8046849ec4fc",
+          "codeChars": 88,
+          "codeSha256": "d14afd99ed2650c230839d37a22ffefe0f8f9c61483ad08c6e40df58de10e103"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:08+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-3de8da6f-5639-4cf3-b409-614c6b353cc7",
+          "codeChars": 80,
+          "codeSha256": "20ea34f50dabbe583352f793619c692db85d29f478d9eca41e2107448223767c"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:09+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-579ef742-2d31-4128-b974-66fa6b3f7886",
+          "codeChars": 124,
+          "codeSha256": "5ae71318122ab8079b7fff80b28a94bf6d88b81ae0e339535f4f083eedeaa4df"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:09+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-ae68c964-8063-4544-a15f-8067a54d05d3",
+          "codeChars": 341,
+          "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:13+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-8019e245-d108-4449-8391-fb53bc6e72b3",
+          "codeChars": 21,
+          "codeSha256": "d8b5c4b6751d495e5ffef53e4af21891adb500da0df28dc19727ca0cda213d8b"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:22+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "submit",
+          "operationId": "cp-submit-013880d4-c85a-498f-a1e8-f6ce71e75342",
+          "codeChars": 341,
+          "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:26+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "submit",
+          "operationId": "cp-submit-f97ea29e-15f2-4dc9-9995-f28b065519d0",
+          "codeChars": 88,
+          "codeSha256": "d14afd99ed2650c230839d37a22ffefe0f8f9c61483ad08c6e40df58de10e103"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:38+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09/solution",
+        "query": "language=python"
+      },
+      {
+        "at": "2026-12-13T18:39:39+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-linear-10",
+        "query": ""
+      },
+      {
+        "at": "2026-12-13T18:39:39+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-linear-10",
+          "language": "python",
+          "mode": "sample",
+          "operationId": "cp-sample-aa3df012-36ff-450c-8e2b-c58894905195",
+          "codeChars": 377,
+          "codeSha256": "ce144e6cef8ac9da8eb73caaab03c597083e52a5471cd09d643a93716c60daf2"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:44+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09",
+        "query": ""
+      },
+      {
+        "at": "2026-12-13T18:39:47+0800",
+        "method": "POST",
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "body": {
+          "problemId": "prog-ds-hot100-strings-09",
+          "language": "python",
+          "mode": "submit",
+          "operationId": "cp-submit-db1f119d-3ee8-4079-b112-3fdb6b5453d0",
+          "codeChars": 341,
+          "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+        }
+      },
+      {
+        "at": "2026-12-13T18:39:51+0800",
+        "method": "GET",
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-linear-10",
+        "query": ""
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems",
+        "query": "courseId=course-data-structures",
+        "kind": "list",
+        "count": 15,
+        "judgeReadyCount": 10,
+        "problemCount": 15,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-complexity-09",
+        "query": "",
+        "kind": "detail",
+        "problemId": "prog-ds-hot100-complexity-09",
+        "title": "搜索插入位置",
+        "judgeReady": true,
+        "nodeIds": [
+          "ds-c01-n1"
+        ],
+        "sampleCount": 3,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09",
+        "query": "",
+        "kind": "detail",
+        "problemId": "prog-ds-hot100-strings-09",
+        "title": "无重复字符的最长子串",
+        "judgeReady": true,
+        "nodeIds": [
+          "ds-c04-n1"
+        ],
+        "sampleCount": 3,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "accepted",
+        "passed": 3,
+        "total": 3,
+        "allPassed": true,
+        "replayed": false,
+        "operationId": "cp-sample-b99a4b9e-32a4-460d-a182-110512dff969",
+        "hasAttemptId": true,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 62.18
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "wrong-answer",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "replayed": false,
+        "operationId": "cp-sample-7825aaed-817a-4ff2-bc29-8046849ec4fc",
+        "hasAttemptId": true,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 63.5
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "syntax-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "replayed": false,
+        "operationId": "cp-sample-3de8da6f-5639-4cf3-b409-614c6b353cc7",
+        "hasAttemptId": true,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 0.16
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "runtime-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "replayed": false,
+        "operationId": "cp-sample-579ef742-2d31-4128-b974-66fa6b3f7886",
+        "hasAttemptId": true,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 61.27
+      },
+      {
+        "status": 503,
+        "httpOk": false,
+        "ok": false,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": null,
+        "runStatus": null,
+        "passed": null,
+        "total": null,
+        "allPassed": null,
+        "replayed": null,
+        "operationId": null,
+        "hasAttemptId": false,
+        "caseCount": 0,
+        "caseKeys": [],
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false,
+        "containsHiddenSentinel": false,
+        "durationMs": null
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "timeout",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "replayed": false,
+        "operationId": "cp-sample-8019e245-d108-4449-8391-fb53bc6e72b3",
+        "hasAttemptId": true,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 8023.58
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "submit",
+        "runStatus": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "replayed": false,
+        "operationId": "cp-submit-013880d4-c85a-498f-a1e8-f6ce71e75342",
+        "hasAttemptId": true,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false,
+        "containsHiddenSentinel": false,
+        "durationMs": 62.4
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "submit",
+        "runStatus": "wrong-answer",
+        "passed": 1,
+        "total": 6,
+        "allPassed": false,
+        "replayed": false,
+        "operationId": "cp-submit-f97ea29e-15f2-4dc9-9995-f28b065519d0",
+        "hasAttemptId": true,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false,
+        "containsHiddenSentinel": false,
+        "durationMs": 64.46
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09/solution",
+        "query": "language=python",
+        "kind": "solution",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "solutionChars": 341,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-linear-10",
+        "query": "",
+        "kind": "detail",
+        "problemId": "prog-ds-hot100-linear-10",
+        "title": "合并两个有序链表",
+        "judgeReady": false,
+        "nodeIds": [
+          "ds-c02-n4"
+        ],
+        "sampleCount": 1,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "sample",
+        "runStatus": "accepted",
+        "passed": 1,
+        "total": 1,
+        "allPassed": true,
+        "replayed": false,
+        "operationId": "cp-sample-aa3df012-36ff-450c-8e2b-c58894905195",
+        "hasAttemptId": true,
+        "caseCount": 1,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true,
+        "containsHiddenSentinel": false,
+        "durationMs": 54.32
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-strings-09",
+        "query": "",
+        "kind": "detail",
+        "problemId": "prog-ds-hot100-strings-09",
+        "title": "无重复字符的最长子串",
+        "judgeReady": true,
+        "nodeIds": [
+          "ds-c04-n1"
+        ],
+        "sampleCount": 3,
+        "hasHiddenField": false
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/run",
+        "query": "",
+        "kind": "run",
+        "mode": "submit",
+        "runStatus": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "replayed": false,
+        "operationId": "cp-submit-db1f119d-3ee8-4079-b112-3fdb6b5453d0",
+        "hasAttemptId": true,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false,
+        "containsHiddenSentinel": false,
+        "durationMs": 60.86
+      },
+      {
+        "status": 200,
+        "httpOk": true,
+        "ok": true,
+        "path": "/api/learning/space/catalog/programming/problems/prog-ds-hot100-linear-10",
+        "query": "",
+        "kind": "detail",
+        "problemId": "prog-ds-hot100-linear-10",
+        "title": "合并两个有序链表",
+        "judgeReady": false,
+        "nodeIds": [
+          "ds-c02-n4"
+        ],
+        "sampleCount": 1,
+        "hasHiddenField": false
+      }
+    ],
+    "runs": [
+      {
+        "mode": "sample",
+        "status": "accepted",
+        "passed": 3,
+        "total": 3,
+        "allPassed": true,
+        "operationId": "cp-sample-b99a4b9e-32a4-460d-a182-110512dff969",
+        "replayed": false,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 62.18,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": "sample",
+        "status": "wrong-answer",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "operationId": "cp-sample-7825aaed-817a-4ff2-bc29-8046849ec4fc",
+        "replayed": false,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 63.5,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": "sample",
+        "status": "syntax-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "operationId": "cp-sample-3de8da6f-5639-4cf3-b409-614c6b353cc7",
+        "replayed": false,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 0.16,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": "sample",
+        "status": "runtime-error",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "operationId": "cp-sample-579ef742-2d31-4128-b974-66fa6b3f7886",
+        "replayed": false,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 61.27,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": null,
+        "status": null,
+        "passed": null,
+        "total": null,
+        "allPassed": null,
+        "operationId": null,
+        "replayed": null,
+        "caseCount": 0,
+        "caseKeys": [],
+        "durationMs": null,
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false
+      },
+      {
+        "mode": "sample",
+        "status": "timeout",
+        "passed": 0,
+        "total": 3,
+        "allPassed": false,
+        "operationId": "cp-sample-8019e245-d108-4449-8391-fb53bc6e72b3",
+        "replayed": false,
+        "caseCount": 3,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 8023.58,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": "submit",
+        "status": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "operationId": "cp-submit-013880d4-c85a-498f-a1e8-f6ce71e75342",
+        "replayed": false,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "durationMs": 62.4,
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false
+      },
+      {
+        "mode": "submit",
+        "status": "wrong-answer",
+        "passed": 1,
+        "total": 6,
+        "allPassed": false,
+        "operationId": "cp-submit-f97ea29e-15f2-4dc9-9995-f28b065519d0",
+        "replayed": false,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "durationMs": 64.46,
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false
+      },
+      {
+        "mode": "sample",
+        "status": "accepted",
+        "passed": 1,
+        "total": 1,
+        "allPassed": true,
+        "operationId": "cp-sample-aa3df012-36ff-450c-8e2b-c58894905195",
+        "replayed": false,
+        "caseCount": 1,
+        "caseKeys": [
+          "actual",
+          "durationMs",
+          "error",
+          "expected",
+          "index",
+          "input",
+          "passed"
+        ],
+        "durationMs": 54.32,
+        "containsInput": true,
+        "containsExpected": true,
+        "containsActual": true
+      },
+      {
+        "mode": "submit",
+        "status": "accepted",
+        "passed": 6,
+        "total": 6,
+        "allPassed": true,
+        "operationId": "cp-submit-db1f119d-3ee8-4079-b112-3fdb6b5453d0",
+        "replayed": false,
+        "caseCount": 6,
+        "caseKeys": [
+          "error",
+          "index",
+          "passed"
+        ],
+        "durationMs": 60.86,
+        "containsInput": false,
+        "containsExpected": false,
+        "containsActual": false
+      }
+    ],
+    "postBodies": [
+      {
+        "at": "2026-12-13T18:39:03+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-b99a4b9e-32a4-460d-a182-110512dff969",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+      },
+      {
+        "at": "2026-12-13T18:39:07+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-7825aaed-817a-4ff2-bc29-8046849ec4fc",
+        "codeChars": 88,
+        "codeSha256": "d14afd99ed2650c230839d37a22ffefe0f8f9c61483ad08c6e40df58de10e103"
+      },
+      {
+        "at": "2026-12-13T18:39:08+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-3de8da6f-5639-4cf3-b409-614c6b353cc7",
+        "codeChars": 80,
+        "codeSha256": "20ea34f50dabbe583352f793619c692db85d29f478d9eca41e2107448223767c"
+      },
+      {
+        "at": "2026-12-13T18:39:09+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-579ef742-2d31-4128-b974-66fa6b3f7886",
+        "codeChars": 124,
+        "codeSha256": "5ae71318122ab8079b7fff80b28a94bf6d88b81ae0e339535f4f083eedeaa4df"
+      },
+      {
+        "at": "2026-12-13T18:39:09+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-ae68c964-8063-4544-a15f-8067a54d05d3",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+      },
+      {
+        "at": "2026-12-13T18:39:13+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-8019e245-d108-4449-8391-fb53bc6e72b3",
+        "codeChars": 21,
+        "codeSha256": "d8b5c4b6751d495e5ffef53e4af21891adb500da0df28dc19727ca0cda213d8b"
+      },
+      {
+        "at": "2026-12-13T18:39:22+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "submit",
+        "operationId": "cp-submit-013880d4-c85a-498f-a1e8-f6ce71e75342",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+      },
+      {
+        "at": "2026-12-13T18:39:26+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "submit",
+        "operationId": "cp-submit-f97ea29e-15f2-4dc9-9995-f28b065519d0",
+        "codeChars": 88,
+        "codeSha256": "d14afd99ed2650c230839d37a22ffefe0f8f9c61483ad08c6e40df58de10e103"
+      },
+      {
+        "at": "2026-12-13T18:39:39+0800",
+        "problemId": "prog-ds-hot100-linear-10",
+        "language": "python",
+        "mode": "sample",
+        "operationId": "cp-sample-aa3df012-36ff-450c-8e2b-c58894905195",
+        "codeChars": 377,
+        "codeSha256": "ce144e6cef8ac9da8eb73caaab03c597083e52a5471cd09d643a93716c60daf2"
+      },
+      {
+        "at": "2026-12-13T18:39:47+0800",
+        "problemId": "prog-ds-hot100-strings-09",
+        "language": "python",
+        "mode": "submit",
+        "operationId": "cp-submit-db1f119d-3ee8-4079-b112-3fdb6b5453d0",
+        "codeChars": 341,
+        "codeSha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61"
+      }
+    ]
+  },
+  "notes": [
+    "服务由本脚本用真实 create_app 启动（uvicorn, 127.0.0.1），数据目录是 .tmp/delivery/db 的隔离副本 .tmp/r5-code-ui/db；交付库/.xueya-data 未写入。",
+    "判题为后端既有的本机可信 Python 子进程执行（8 秒超时、20000 字符上限），不是公开安全沙箱；未调用任何付费 AI API。",
+    "提交响应与页面 DOM 均断言不出现隐藏用例输入/期望（tmmzuxt/dvdf/abba 等哨兵 + 响应原文 input/expected 字段检查）。",
+    "一次“接口错误友好展示”使用 Playwright 路由返回真实 503 JSON 错误码 SERVICE_UNAVAILABLE，仅验证前端错误态，不伪造通过。",
+    "所有样例/提交/超时均为真实 HTTP + 真实判题结果；没有预填“通过”结论，也没有修改 delivery DB。"
+  ]
+}

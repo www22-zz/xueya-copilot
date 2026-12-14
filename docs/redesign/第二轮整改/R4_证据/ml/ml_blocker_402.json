@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-13T17:25+08:00",
+ "model": "mimo-v2.6-pro-ultraspeed (生成) / mimo-v2.6-pro (审核固定)",
+ "httpStatus": 402,
+ "errorBody": {
+  "error": {
+   "code": "402",
+   "message": "Insufficient account balance",
+   "type": "insufficient_balance"
+  }
+ },
+ "observations": [
+  {
+   "at": "2026-12-13T17:19+08:00",
+   "event": "生成流水线第 12/49 节点后，后续 37 节点全部返回 402（客户端有限重试 3 次/节点，合计约 111 次请求被拒绝，无 token 消耗）；已成功写入 12 节点 37 题"
+  },
+  {
+   "at": "2026-12-13T17:22+08:00",
+   "event": "本 Agent 最小探针（1 次调用）仍 402"
+  },
+  {
+   "at": "2026-12-13T17:25+08:00",
+   "event": "lead 独立最小探针复核同样 402"
+  }
+ ],
+ "actionTaken": [
+  "暂停全部真实 API 生成/审核/重试",
+  "未手写 approved / 未导入 / 未发布",
+  "按任务允许的“撰写”路径离线补写 118 道候选题，全部标记 origin=agent_authored，等待真实 v2 审核"
+ ],
+ "auditReadiness": {
+  "questions": 155,
+  "leaves": 49,
+  "structuralPrecheckFailures": 0,
+  "reportsExpected": 10,
+  "batchSize": 2,
+  "workers": 2,
+  "auditModel": "mimo-v2.6-pro",
+  "estimatedCalls": "~155 题 × (1 solve + 1 review) + rejected 重审 = 约 310–420 次",
+  "note": "实际费用未知，供应商不返回价格"
+ }
+}

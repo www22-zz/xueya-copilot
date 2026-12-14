@@ -1,0 +1,196 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:20:28+0800",
+  "total": 3,
+  "approved": 1,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ai408-co-s003",
+      "questionVersion": 2,
+      "contentHash": "b9743c91f06c022ba0f37789450309ced003ecd32e88f20713f64f85925e1f39",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 512,
+              "blockOffsetBits": 4,
+              "lineBits": 9,
+              "tagBits": 19,
+              "tagArrayBits": 10752,
+              "tagArrayBytes": 1344
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "main",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 512,
+                "blockOffsetBits": 4,
+                "lineBits": 9,
+                "tagBits": 19,
+                "tagArrayBits": 10752,
+                "tagArrayBytes": 1344
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-co-s003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ai408b-ds-s0131",
+      "questionVersion": 2,
+      "contentHash": "738733fda6a8a7325b5f7159addedf1f7c29b248f71b69e295ab7ab500d1f291",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ai408b-ds-s0131",
+          "derivation": "按顺序模拟入栈与出栈。初始栈空。1) a 入栈，栈为 [a]；2) b 入栈，栈为 [a,b]；3) 出栈序列首元素为 b，故 b 出栈，栈为 [a]；4) c 入栈，栈为 [a,c]；5) d 入栈，栈为 [a,c,d]；6) 出栈序列下一元素为 d，故 d 出栈，栈为 [a,c]；7) 出栈序列下一元素为 c，故 c 出栈，栈为 [a]；8) 出栈序列下一元素为 a，故 a 出栈。a 出栈前栈内为 [a]，除 a 外剩余元素个数为 0。",
+          "optionChecks": [
+            "A: 1 个——错误，a 出栈前栈内只有 a 本身",
+            "B: 2 个——错误，此时 c、d 均已出栈",
+            "C: 0 个——正确",
+            "D: 3 个——错误，栈内不可能同时有 3 个其他元素"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 answer=2 对应选项 B（2 个），但独立推导与解析均得出 a 出栈时除 a 外剩余 0 个元素，应选 C（0 个）; 解析文字结论（选 C）与 answer 字段（2）自相矛盾，需将 answer 改为 2（选项索引）或修正选项顺序",
+        "result": {
+          "id": "ai408b-ds-s0131",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 answer=2 对应选项 B（2 个），但独立推导与解析均得出 a 出栈时除 a 外剩余 0 个元素，应选 C（0 个）",
+            "解析文字结论（选 C）与 answer 字段（2）自相矛盾，需将 answer 改为 2（选项索引）或修正选项顺序"
+          ],
+          "correctedAnswer": 2
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案 answer=2 对应选项 B（2 个），但独立推导与解析均得出 a 出栈时除 a 外剩余 0 个元素，应选 C（0 个）; 解析文字结论（选 C）与 answer 字段（2）自相矛盾，需将 answer 改为 2（选项索引）或修正选项顺序"
+      ]
+    },
+    {
+      "id": "ai408b-ds-s0228",
+      "questionVersion": 2,
+      "contentHash": "280bd6ca3670d26182c19c75e92b9e7e77c20752e739bde629c2b652b0007953",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目所给四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，因此无正确选项。若题目期望答案为选项之一，则题目选项设置有误。",
+        "result": {
+          "id": "ai408b-ds-s0228",
+          "derivation": "初始序列：52, 27, 36, 15, 63, 48。取第一个元素 52 为枢轴，记录 pivot=52，左指针 i=0，右指针 j=5，位置 0 为坑位。\n\n1) 从右向左找小于 52 的元素：j=5 时 a[5]=48<52，将 48 填入坑位 i=0，得到 48, 27, 36, 15, 63, 48；此时坑位变为 j=5，i=0。\n2) 从左向右找大于 52 的元素：i=1 时 a[1]=27≤52，i=2 时 a[2]=36≤52，i=3 时 a[3]=15≤52，i=4 时 a[4]=63>52，将 63 填入坑位 j=5，得到 48, 27, 36, 15, 63, 63；此时坑位变为 i=4，j=5。\n3) 再从右向左找小于 52 的元素：j=4 时 a[4]=63≥52，j=3 时 a[3]=15<52，将 15 填入坑位 i=4，得到 48, 27, 36, 15, 15, 63；此时坑位变为 j=3，i=4。\n4) 再从左向右找大于 52 的元素：i=4 时 a[4]=15≤52，i=5 时 a[5]=63>52，将 63 填入坑位 j=3，得到 48, 27, 36, 63, 15, 63；此时坑位变为 i=5，j=3。\n5) 此时 i>j，停止扫描，将枢轴 52 填入坑位 i=5，得到 48, 27, 36, 63, 15, 52。\n\n因此第一趟划分后序列为 48, 27, 36, 63, 15, 52。",
+          "optionChecks": [
+            "A: 15, 27, 36, 52, 63, 48 —— 不成立，枢轴 52 未归位到最终位置，且元素顺序与挖坑法结果不符。",
+            "B: 15, 27, 36, 48, 63, 52 —— 不成立，48 应在最左端，15 应在枢轴左侧，顺序错误。",
+            "C: 48, 27, 36, 15, 52, 63 —— 不成立，枢轴 52 应在位置 5，且 63 应在枢轴左侧。",
+            "D: 27, 15, 36, 48, 52, 63 —— 不成立，48 应在最左端，63 应在枢轴左侧。"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目所给四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，因此无正确选项。若题目期望答案为选项之一，则题目选项设置有误。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 C（48, 27, 36, 15, 52, 63）与挖坑法实际结果不符：按题述挖坑法，48 填入左坑后，63 填入右坑，随后 15 填入左坑、63 填入右坑，最终枢轴 52 归位到下标 5，结果应为 48, 27, 36, 63, 15, 52。; 解析错误地声称左右指针在下标 4 相遇并把 52 放入下标 4，实际上按挖坑法扫描会继续交换 15 与 63，最终 52 应在下标 5。; 四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，题目选项设置有误，无法选出正确答案。; independent 的推导与选项检查正确指出无正确选项，但 finalAnswer ",
+        "result": {
+          "id": "ai408b-ds-s0228",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 C（48, 27, 36, 15, 52, 63）与挖坑法实际结果不符：按题述挖坑法，48 填入左坑后，63 填入右坑，随后 15 填入左坑、63 填入右坑，最终枢轴 52 归位到下标 5，结果应为 48, 27, 36, 63, 15, 52。",
+            "解析错误地声称左右指针在下标 4 相遇并把 52 放入下标 4，实际上按挖坑法扫描会继续交换 15 与 63，最终 52 应在下标 5。",
+            "四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，题目选项设置有误，无法选出正确答案。",
+            "independent 的推导与选项检查正确指出无正确选项，但 finalAnswer 为 null，与标准答案 C 不一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目所给四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，因此无正确选项。若题目期望答案为选项之一，则题目选项设置有误。",
+        "semantic:标准答案 C（48, 27, 36, 15, 52, 63）与挖坑法实际结果不符：按题述挖坑法，48 填入左坑后，63 填入右坑，随后 15 填入左坑、63 填入右坑，最终枢轴 52 归位到下标 5，结果应为 48, 27, 36, 63, 15, 52。; 解析错误地声称左右指针在下标 4 相遇并把 52 放入下标 4，实际上按挖坑法扫描会继续交换 15 与 63，最终 52 应在下标 5。; 四个选项均不包含正确结果 48, 27, 36, 63, 15, 52，题目选项设置有误，无法选出正确答案。; independent 的推导与选项检查正确指出无正确选项，但 finalAnswer "
+      ]
+    }
+  ]
+}

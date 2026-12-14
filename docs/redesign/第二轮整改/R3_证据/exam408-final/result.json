@@ -1,0 +1,1129 @@
+{
+  "generatedAt": "2026-12-14T10:21:36+0800",
+  "branch": "remediation/r1-r6-20261213",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:4186",
+    "dataDir": ".tmp/r3-final/db-exam",
+    "account": "r3exam",
+    "note": "交付库一致性快照副本（SQLite backup API）；交付库本身未修改。"
+  },
+  "snapshot": {
+    "capturedAt": null,
+    "sourceMtime": null,
+    "copies": {}
+  },
+  "v2Paper": {
+    "id": "paper-7896b0bc177178e5df1949e6d81d300570752fbe",
+    "status": "ready",
+    "questionCount": 47,
+    "totalScore": 150.0,
+    "durationMinutes": 180,
+    "blueprintVersion": 2,
+    "createdAt": "2026-12-14T02:22:17.638Z",
+    "points": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      13.0,
+      10.0,
+      10.0,
+      13.0,
+      8.0,
+      7.0,
+      9.0
+    ],
+    "createdVia": "UI 生成按钮 → POST /api/learning/space/catalog/exams（raw fetch 读取 409 gaps）",
+    "statusAfterSubmit": "submitted"
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1664,
+      "height": 915
+    },
+    {
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "checks": [
+    {
+      "name": "登录隔离验收账号（真实账号 API）",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "真题索引接口返回 846 个题号 / 18 年",
+      "passed": true,
+      "detail": "[\"2009\", \"2010\", \"2011\", \"2012\", \"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\", \"2025\", \"2026\"]"
+    },
+    {
+      "name": "408 可作答原创题接口计数 = 1911 道",
+      "passed": true,
+      "detail": "{\"fill\": 284, \"multiple\": 249, \"short\": 187, \"single\": 1191}"
+    },
+    {
+      "name": "找到真实多选题考点（ds-c01-n2）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "找到真实无多选考点（用于筛选空态 ds-c01-n1）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-01-408首页 · 1440x900",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-02-历年真题年份 · 1440x900",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-03-真题年份二级 · 1440x900",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-04-考点专项树 · 1440x900",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-05-模拟考试列表 · 1440x900",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-01-408首页 · 1664x915",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-02-历年真题年份 · 1664x915",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-03-真题年份二级 · 1664x915",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-04-考点专项树 · 1664x915",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-05-模拟考试列表 · 1664x915",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-01-408首页 · 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-02-历年真题年份 · 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-03-真题年份二级 · 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-04-考点专项树 · 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无横向溢出 · 新版-05-模拟考试列表 · 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "408 首页四个入口可见（历年真题/考点专项/模拟考试/学情分析）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "408 首页区分真题索引与可作答题量（846 索引 / 1911 可作答）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "408 首页展示四科真实进度与最近记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "408 首页考点专项卡片只统计四门 408 课程（4 门课程 · 217 个考点 · 855 道课程题）",
+      "passed": true,
+      "detail": "subjectNodes=217 subjectQuestions=855"
+    },
+    {
+      "name": "408 首页未把非 408 课程混算进考点专项卡片",
+      "passed": true,
+      "detail": "allCourses=1453 subjectCourses=855"
+    },
+    {
+      "name": "408 首页可作答原创题口径文案（408 题池及 4 门课程题）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "专项提交后显示判定/参考答案/解析",
+      "passed": true,
+      "detail": "回答正确\n\n你的答案：C. 树形结构 · 参考答案：C. 树形结构\n\nR 中元素 1 与 2、3、4 分别相连，1 为根，2、3、4 为 1 的孩子，且 2、3"
+    },
+    {
+      "name": "专项无匹配筛选显示明确空态",
+      "passed": true,
+      "detail": "ds-c01-n1"
+    },
+    {
+      "name": "题型筛选生效（多选）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "专项多选提交得到真实判定",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "模拟考试页用真实 API 生成 v2 标准卷（UI 成功路径）",
+      "passed": true,
+      "detail": "http://127.0.0.1:4186/#space/exam408/paper/paper-7896b0bc177178e5df1949e6d81d300570752fbe"
+    },
+    {
+      "name": "v2 卷为 47 题 / 150 分 / 180 分钟",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 卷分节为 1–40 单选 / 41–47 综合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 卷题数=47 且总分=150 且蓝图版本=2",
+      "passed": true,
+      "detail": "{\"questionCount\": 47, \"totalScore\": 150.0, \"blueprintVersion\": 2}"
+    },
+    {
+      "name": "v2 综合题分值精确为 13/10/10/13/8/7/9",
+      "passed": true,
+      "detail": "[13.0, 10.0, 10.0, 13.0, 8.0, 7.0, 9.0]"
+    },
+    {
+      "name": "v2 卷题目版本快照完整（每行 body_snapshot/public body）",
+      "passed": true,
+      "detail": "rows=47"
+    },
+    {
+      "name": "开考后进入沉浸模式（隐藏侧栏/导航与助手）",
+      "passed": true,
+      "detail": "body.e4-sitting-active"
+    },
+    {
+      "name": "顶部服务器计时启动（03:00:00 内）",
+      "passed": true,
+      "detail": "02:59:59"
+    },
+    {
+      "name": "答题卡分 1–40 与 41–47",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "作答后自动保存状态可见",
+      "passed": true,
+      "detail": "已保存 10:22:26"
+    },
+    {
+      "name": "答题卡已答计数随作答更新",
+      "passed": true,
+      "detail": "12"
+    },
+    {
+      "name": "标记题目状态更新",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "name": "综合题按小问渲 textarea",
+      "passed": true,
+      "detail": "parts=4"
+    },
+    {
+      "name": "综合题作答后自动保存",
+      "passed": true,
+      "detail": "已保存 10:22:32"
+    },
+    {
+      "name": "单题模式只显示当前题",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "刷新后续考：剩余时间由服务端恢复",
+      "passed": true,
+      "detail": "02:59:45"
+    },
+    {
+      "name": "刷新后续考：已答与标记保留",
+      "passed": true,
+      "detail": "answered=14 marked=2"
+    },
+    {
+      "name": "刷新后续考：综合题草稿保留",
+      "passed": true,
+      "detail": "chars=58"
+    },
+    {
+      "name": "交卷确认显示已答数量且声明综合题待评",
+      "passed": true,
+      "detail": "确认交卷？  已答 14 / 47 题，标记 2 题。交卷后不可修改答案。  综合题交卷后记为待评（未作答综合题 47 分）；本报告不虚构综合题得分。  取消 确认交卷"
+    },
+    {
+      "name": "交卷后进入真实报告页",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "报告含真实客观题得分（程序判分）",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "报告四科分布合计真实",
+      "passed": true,
+      "detail": "[\"数据结构\", \"计算机组成原理\", \"操作系统\", \"计算机网络\"]"
+    },
+    {
+      "name": "报告明确综合题待评/未虚构 AI 诊断",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "API 失败时展示可重试错误态",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "空态：注册/登录全新隔离账号（真实空数据）",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "空账号首页真实显示未学习/无记录",
+      "passed": true,
+      "detail": "POSTGRADUATE EXAM · 408  408 考研备考中心  四科专项突破，从日常训练到全真考试。所有数字来自已发布题库与真实作答记录；索引与可作答题分开统计。  开始模拟 → 学情分析 真题索引 846 个题号 18 年（20"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "新版-01-408首页-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "home"
+    },
+    {
+      "file": "新版-02-历年真题年份-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "years"
+    },
+    {
+      "file": "新版-03-真题年份二级-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "year-detail"
+    },
+    {
+      "file": "新版-04-考点专项树-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special"
+    },
+    {
+      "file": "新版-05-模拟考试列表-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "papers"
+    },
+    {
+      "file": "新版-01-408首页-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "home"
+    },
+    {
+      "file": "新版-02-历年真题年份-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "years"
+    },
+    {
+      "file": "新版-03-真题年份二级-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "year-detail"
+    },
+    {
+      "file": "新版-04-考点专项树-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "special"
+    },
+    {
+      "file": "新版-05-模拟考试列表-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "papers"
+    },
+    {
+      "file": "新版-01-408首页-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "home"
+    },
+    {
+      "file": "新版-02-历年真题年份-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "years"
+    },
+    {
+      "file": "新版-03-真题年份二级-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "year-detail"
+    },
+    {
+      "file": "新版-04-考点专项树-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "special"
+    },
+    {
+      "file": "新版-05-模拟考试列表-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "papers"
+    },
+    {
+      "file": "新版-06-专项作答前-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special-question"
+    },
+    {
+      "file": "新版-07-专项筛选展开-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special-filters"
+    },
+    {
+      "file": "新版-08-专项作答后解析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special-feedback"
+    },
+    {
+      "file": "新版-09-专项筛选空态-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special-empty"
+    },
+    {
+      "file": "新版-09b-专项多选作答后解析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "special-multiple"
+    },
+    {
+      "file": "新版-10-考前确认-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-ready"
+    },
+    {
+      "file": "新版-10-考前确认-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "exam-ready"
+    },
+    {
+      "file": "新版-10-考前确认-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "exam-ready"
+    },
+    {
+      "file": "新版-11-考试沉浸整卷-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-immersive"
+    },
+    {
+      "file": "新版-12-作答与保存状态-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-saved"
+    },
+    {
+      "file": "新版-13-综合题长题-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-long-question"
+    },
+    {
+      "file": "新版-14-综合题作答自动保存-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-short-answer"
+    },
+    {
+      "file": "新版-15-单题模式-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-single-mode"
+    },
+    {
+      "file": "新版-16-刷新续考-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-resume"
+    },
+    {
+      "file": "新版-17-考试沉浸整卷-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "exam-immersive"
+    },
+    {
+      "file": "新版-17-考试沉浸整卷-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "exam-immersive"
+    },
+    {
+      "file": "新版-18-交卷确认-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "exam-submit-dialog"
+    },
+    {
+      "file": "新版-19-考试报告-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "report"
+    },
+    {
+      "file": "新版-19-考试报告-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scene": "report"
+    },
+    {
+      "file": "新版-19-考试报告-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scene": "report"
+    },
+    {
+      "file": "新版-20-报告逐题失分-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "report-loss"
+    },
+    {
+      "file": "新版-21-错误态可重试-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "error-state"
+    },
+    {
+      "file": "新版-22-空态-408首页-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "empty-home"
+    },
+    {
+      "file": "新版-23-空态-学情分析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "empty-analysis"
+    },
+    {
+      "file": "新版-24-空态-模拟考试-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "empty-papers"
+    },
+    {
+      "file": "新版-25-空态-专项未作答-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scene": "empty-special"
+    }
+  ],
+  "overflow": [
+    {
+      "file": "新版-01-408首页-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-02-历年真题年份-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-03-真题年份二级-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-04-考点专项树-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-05-模拟考试列表-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-01-408首页-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-02-历年真题年份-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-03-真题年份二级-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-04-考点专项树-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-05-模拟考试列表-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-01-408首页-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-02-历年真题年份-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-03-真题年份二级-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-04-考点专项树-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-05-模拟考试列表-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-06-专项作答前-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-07-专项筛选展开-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-08-专项作答后解析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-09-专项筛选空态-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-09b-专项多选作答后解析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-10-考前确认-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-10-考前确认-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-10-考前确认-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-11-考试沉浸整卷-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-12-作答与保存状态-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-13-综合题长题-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-14-综合题作答自动保存-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-15-单题模式-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-16-刷新续考-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-17-考试沉浸整卷-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-17-考试沉浸整卷-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-18-交卷确认-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-19-考试报告-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-19-考试报告-1664x915.png",
+      "width": 1664,
+      "height": 915,
+      "scrollWidth": 1664,
+      "clientWidth": 1664,
+      "innerWidth": 1664,
+      "wideElements": []
+    },
+    {
+      "file": "新版-19-考试报告-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "innerWidth": 1280,
+      "wideElements": []
+    },
+    {
+      "file": "新版-20-报告逐题失分-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-21-错误态可重试-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-22-空态-408首页-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-23-空态-学情分析-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-24-空态-模拟考试-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    },
+    {
+      "file": "新版-25-空态-专项未作答-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "wideElements": []
+    }
+  ],
+  "console": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "expectedNetworkConsoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: net::ERR_FAILED",
+        "expected": true
+      }
+    ]
+  },
+  "notes": [
+    "旧版 UI 基线截图与 v2 历史证据保留在 R3_证据/exam408-v2/（含 v2 题池补齐前真实 409 缺口截图），本目录只放本轮快照的新版证据。",
+    "测试账号仅在 .tmp/r3-final/db-exam 隔离快照副本中注册/登录；交付库 .tmp/delivery/db 未修改。",
+    "本流程未调用付费 AI 参考评分接口（服务以空 MIMO_API_KEY 启动，预算 0）；报告显示“未发起”，综合题待评。"
+  ],
+  "facts": {
+    "examIndexEntries": 846,
+    "examIndexYears": [
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "poolTotal": 1911,
+    "poolByType": {
+      "fill": 284,
+      "multiple": 249,
+      "short": 187,
+      "single": 1191
+    },
+    "courses": [
+      {
+        "id": "course-ai-agent",
+        "name": "AI Agent",
+        "version": 1,
+        "status": "published"
+      },
+      {
+        "id": "course-operating-system",
+        "name": "操作系统",
+        "version": 2,
+        "status": "published"
+      },
+      {
+        "id": "course-database",
+        "name": "数据库",
+        "version": 1,
+        "status": "published"
+      },
+      {
+        "id": "course-data-structures",
+        "name": "数据结构",
+        "version": 2,
+        "status": "published"
+      },
+      {
+        "id": "course-machine-learning",
+        "name": "机器学习",
+        "version": 1,
+        "status": "published"
+      },
+      {
+        "id": "course-deep-learning",
+        "name": "深度学习",
+        "version": 1,
+        "status": "published"
+      },
+      {
+        "id": "course-computer-organization",
+        "name": "计算机组成原理",
+        "version": 2,
+        "status": "published"
+      },
+      {
+        "id": "course-computer-network",
+        "name": "计算机网络",
+        "version": 2,
+        "status": "published"
+      }
+    ]
+  },
+  "report": {
+    "paperId": "paper-7896b0bc177178e5df1949e6d81d300570752fbe",
+    "status": "submitted",
+    "score": 6,
+    "maxScore": 150,
+    "objectiveScore": 6,
+    "subjectiveScore": 0,
+    "pendingPoints": 70,
+    "scoringMode": "pending",
+    "subjectStats": {
+      "数据结构": {
+        "score": 4,
+        "maxScore": 45,
+        "pending": 2,
+        "pendingPoints": 23,
+        "questionCount": 13
+      },
+      "计算机组成原理": {
+        "score": 2,
+        "maxScore": 45,
+        "pending": 2,
+        "pendingPoints": 23,
+        "questionCount": 13
+      },
+      "操作系统": {
+        "score": 0,
+        "maxScore": 35,
+        "pending": 2,
+        "pendingPoints": 15,
+        "questionCount": 12
+      },
+      "计算机网络": {
+        "score": 0,
+        "maxScore": 25,
+        "pending": 1,
+        "pendingPoints": 9,
+        "questionCount": 9
+      }
+    },
+    "lossQuestionCount": 44,
+    "submittedAt": "2026-12-14T02:22:40.839Z"
+  },
+  "generatedAtDisplay": "2026-12-14 10:22:57"
+}

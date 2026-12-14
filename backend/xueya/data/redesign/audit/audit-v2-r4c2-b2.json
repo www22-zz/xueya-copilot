@@ -1,0 +1,191 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:37:13+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4-408-c2-42a",
+      "questionVersion": 1,
+      "contentHash": "68d709381cecd34bb6e1a0ab11b15ed4adffbbbd4ea1afb7ef1506409d0dd459",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                45,
+                20,
+                12,
+                15,
+                30,
+                25,
+                36,
+                68,
+                56,
+                80,
+                72,
+                90
+              ],
+              "sum": 549,
+              "count": 12,
+              "complete": false
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  45,
+                  20,
+                  12,
+                  15,
+                  30,
+                  25,
+                  36,
+                  68,
+                  56,
+                  80,
+                  72,
+                  90
+                ],
+                "sum": 549,
+                "count": 12,
+                "complete": false
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-42a",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-42b",
+      "questionVersion": 1,
+      "contentHash": "e974819d271ab0e10be730b08ffe53260090177fd8bc41a497b74f50db7338cb",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "computed": {
+              "preorder": [
+                16,
+                8,
+                4,
+                6,
+                12,
+                24,
+                28,
+                26
+              ],
+              "sum": 124,
+              "count": 8,
+              "complete": false
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "tree_from_level",
+              "ok": true,
+              "computed": {
+                "preorder": [
+                  16,
+                  8,
+                  4,
+                  6,
+                  12,
+                  24,
+                  28,
+                  26
+                ],
+                "sum": 124,
+                "count": 8,
+                "complete": false
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-42b",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

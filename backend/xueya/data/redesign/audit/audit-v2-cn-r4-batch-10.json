@@ -1,0 +1,314 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:17+0800",
+  "total": 6,
+  "approved": 6,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "cn-c06-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "14c73042f2c57723fb30ad863fb302bfc25bb97042847c37025c4710ee01cee4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n01-q1",
+          "derivation": "题目描述路由器收到分组后，在本地查询转发表，根据目的网络前缀 203.0.113.0/24 找到输出接口 2，并将分组从该接口送出。这一“查表并从对应接口送出”的本地动作在网络层功能中称为“转发”。路由（或路由选择）是路由器之间交换信息、计算最优路径并生成/更新转发表的过程，不是本题描述的本地查表送出动作。",
+          "optionChecks": [],
+          "finalAnswer": "转发",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "5bb31112574f29ef6871ece0c213342b6681bb274c34d9bc976ea8ef5bcb130b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n01-q2",
+          "derivation": "逐项分析：A 项，网络层使用统一的 IP 协议封装分组，屏蔽以太网、Wi-Fi 等底层链路差异，路由器逐跳转发，使异构网络中的主机能够端到端通信，正确。B 项，IP 数据报服务是无连接的，不需要先建立虚电路，错误。C 项，以太网帧与 Wi-Fi 帧的帧格式、介质访问方式等并不相同，且路由器主要完成网络层分组转发，不是简单地进行帧格式协议转换，错误。D 项，IP 提供的是尽力而为服务，不保证不丢失、不重复、按序到达，可靠性通常由传输层或主机端处理，错误。",
+          "optionChecks": [
+            "A: 正确，统一 IP 协议屏蔽底层差异，实现异构网络端到端连通",
+            "B: 错误，IP 数据报服务无需建立虚电路",
+            "C: 错误，以太网帧与 Wi-Fi 帧格式不同",
+            "D: 错误，IP 不保证可靠、有序、不重复交付"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "d0ab36c8b8048fb40c19abb3c555fa8d1a6a9b9a8bde3c9c6273ac1a3e0f9b93",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n01-q3",
+          "derivation": "逐项判断：A 项，转发是单台路由器收到分组后查转发表并从对应接口送出的本地动作，正确。B 项，路由（路由选择）是全网范围的过程，路由协议在路由器间交换信息，计算最优路径并写入转发表，正确。C 项，数据报服务中每个分组独立选择路由，可能乱序、重复或丢失，差错恢复通常由主机端（如传输层）负责，正确。D 项，虚电路服务中若链路故障，通常需要重新建立虚电路，不能自动为原虚电路重新选路并继续传输，错误。",
+          "optionChecks": [
+            "A: 正确，转发是路由器本地查表并送出分组的动作",
+            "B: 正确，路由是全网过程，通过路由协议计算路径并填转发表",
+            "C: 正确，数据报分组独立路由，可能乱序、重复或丢失，主机端负责恢复",
+            "D: 错误，虚电路链路故障后通常需重建虚电路，不会自动重选路径"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "5348febb9a24fcd343072a74f6d21e757c8a87402ef0d98768b44d25a7372eb9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n02-q1",
+          "derivation": "IPv4 首部长度字段 IHL 以 4 字节为单位，因此首部长度 = IHL × 4 = 6 × 4 = 24 字节。总长度字段包含首部和数据部分，所以数据部分长度 = 总长度 - 首部长度 = 1500 - 24 = 1476 字节。",
+          "optionChecks": [
+            "A: 1476 字节，正确，1500 - 24 = 1476",
+            "B: 1480 字节，错误，相当于按 20 字节首部计算，未使用 IHL = 6",
+            "C: 1494 字节，错误，相当于按 6 字节首部计算，混淆了 IHL 单位",
+            "D: 1500 字节，错误，总长度包含首部，不能全部作为数据"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "eeadbf33d7a94a717754d6732539d6aadf2c73a1d8cf3d5ede367842695f2d1d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n02-q2",
+          "derivation": "IPv4 首部 20 字节，MTU 1420 字节，因此每个分片的数据部分最大为 1420 - 20 = 1400 字节。但片偏移以 8 字节为单位，除最后一个分片外，各分片数据长度必须是 8 的倍数。1400 ÷ 8 = 175，故 1400 字节本身满足 8 字节对齐要求。3800 字节数据可分为 1400 + 1400 + 1000，共 3 个分片。第二个分片从数据偏移 1400 字节处开始，片偏移字段值 = 1400 ÷ 8 = 175。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "每个分片总长度不能超过 MTU 1420 字节；IPv4 首部为 IHL × 4 = 5 × 4 = 20 字节。因此数据部分最大为 1420 - 20 = 1400 字节。1400 是 8 的倍数，满足片偏移单位要求。",
+              "answer": "1400 字节"
+            },
+            "p2": {
+              "steps": "总数据长度 3800 字节。按每片最多 1400 字节划分：1400 + 1400 + 1000 = 3800。前两片各 1400 字节，最后一片 1000 字节，共 3 个分片。",
+              "answer": "3 个"
+            },
+            "p3": {
+              "steps": "第二个分片的数据起始位置为第一个分片数据长度 1400 字节。片偏移字段以 8 字节为单位，因此片偏移 = 1400 / 8 = 175。",
+              "answer": "175"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "24b2216506f748cde777b0256e8268a5750031575f668f9b602ee8e3a49d2579",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n03-q2",
+          "derivation": "NAT 路由器只有一个公网地址 198.51.100.7。H1 的连接经 NAT 后，服务器 S 看到的连接标识为源地址 198.51.100.7、源端口 60001、目的地址 203.0.113.5、目的端口 80。H2 的连接目的地址和目的端口相同，若 NAT 也使用公网端口 60001，则服务器看到的四元组与 H1 的连接完全相同，无法区分两个 TCP 连接。因此 H2 必须分配不同于 60001 的公网端口。内网源端口相同并不影响 NAT 后的区分，NAT 可以通过不同公网端口映射不同内网连接。",
+          "optionChecks": [
+            "A: 可继续使用 60001，因为内网主机端口号不同，错误，服务器只能看到 NAT 后的公网地址和端口，内网主机地址/端口不可见",
+            "B: 必须不同于 60001，因为四元组会冲突，正确，NAT 后两连接的源 IP、目的 IP、目的端口相同，源端口必须不同",
+            "C: 必须使用 5001，错误，NAT 可以改写端口，且使用 5001 仍需保证与已有映射不冲突",
+            "D: 可任意复用 60001，只要目的端口不同即可，错误，本题两个连接的目的端口均为 80，且目的端口不能由 NAT 随意改变"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:00:56+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c02-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "9fa3e304a11f1bf2b6b07fdb83cc0af86416747fb71c3245816978bfb1182114",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n05-q4",
+          "derivation": "第一问：JSON 合法性只由语法与基本结构决定，例如是否为可解析对象、键值对格式、字符串引号、逗号与括号配对等；语义正确还要求字段名符合接口约定、字段值类型与取值范围符合约束、内容与真实意图一致。一个文本可以是合法 JSON，但字段缺失、字段名拼错、unit 不在 {c,f} 中、city 为空或与请求不符，均属语义错误。第二问：结构层校验例子：解析响应并检查其为对象且含 city、unit 两个字符串字段；语义层校验例子：检查 unit 属于允许集合 {c,f}，且 city 非空并与用户指定城市一致。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "JSON 合法只保证语法和基本结构可解析，不保证字段名、字段类型、取值范围及内容符合接口约定和真实意图；例如 {\"city\":\"\",\"unit\":\"k\"} 是合法 JSON，但 city 为空且 unit 不在 c/f 中，语义错误。",
+            "结构层：解析后检查响应是对象且含字符串字段 city 与 unit；语义层：检查 unit ∈ {c,f} 且 city 非空并与用户指定城市一致。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "区分语法层与业务约束层：JSON 解析器只验证引号、括号、逗号、键值对等语法；接口还要求字段集合、类型、枚举值、非空及内容一致性。合法 JSON 可同时违反这些业务约束，因此合法不等于语义正确。",
+              "answer": "JSON 合法只保证语法和基本结构可解析，不保证字段名、字段类型、取值范围及内容符合接口约定和真实意图；例如 {\"city\":\"\",\"unit\":\"k\"} 是合法 JSON，但 city 为空且 unit 不在 c/f 中，语义错误。"
+            },
+            "p2": {
+              "steps": "结构层校验针对形状：是否为对象、是否含指定键、值是否为字符串；语义层校验针对业务含义：unit 是否属于允许枚举、city 是否非空且与用户请求一致。",
+              "answer": "结构层：解析后检查响应是对象且含字符串字段 city 与 unit；语义层：检查 unit ∈ {c,f} 且 city 非空并与用户指定城市一致。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "9a6d82150780262092eee7837524f5262bdfd8cb934414ad87edf72c1a18ea1d",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n02-q4",
+          "derivation": "逐项判断：A 正确，工具调用闭环中模型负责产生调用意图与参数草案，宿主负责校验参数、权限并实际执行，避免模型直接越权执行。B 正确，工具返回应被宿主整理为带状态（成功/失败/错误码）和数据字段的结构化观察，再回填给模型，便于模型可靠消费。C 正确，若模型只输出自然语言而未发起调用，宿主可提示一次要求其按协议调用；若仍无调用，应终止并说明原因，防止无限循环。D 错误，把工具返回的原始长文本整段拼进系统提示会污染系统指令、浪费上下文并引入不可控内容；应作为工具观察消息结构化回填，而非塞入系统提示。因此正确项为 A、B、C，升序下标数组为 [0,1,2]。",
+          "optionChecks": [
+            "A: 正确。模型输出调用意图，宿主校验参数与权限后执行工具，符合职责分离。",
+            "B: 正确。工具返回应组织为带状态与数据字段的结构化观察再回填。",
+            "C: 正确。无调用时可提示一次，仍无调用则终止并说明原因，避免死循环。",
+            "D: 错误。不应把工具返回的原始长文本整段拼进系统提示，应结构化回填为观察消息。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "d6e9637e3b6da8cc2806bf3e1197e41136d496560305c5795820238930fbf5c3",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "p2 的“三层内容”未在题干中明确定义，本答案按常见的语法/类型、语义/业务、调用上下文三层解释；若课程教材采用其他分层名称，需按教材术语对应。",
+        "result": {
+          "id": "ag-c03-n03-q4",
+          "derivation": "题目为简答题，无选项。p1 针对“四个功能相近的搜索工具”导致误选，应从工具描述、选择策略、运行约束三方面减少歧义：为每个工具写清适用场景/不适用场景/输入输出/示例与限制；在名称和描述中突出差异（数据源、时效、领域、权限、成本）；给 Agent 提供选择规则或路由表，必要时先澄清需求再调用；设置默认优先级与回退策略；通过评测集和日志持续校正描述与路由。p2 参数校验三层可理解为：①语法/类型层（必填、类型、格式、枚举、范围、长度）；②语义/业务层（值之间约束、资源存在性、权限与配额、时间/单位一致性）；③调用前上下文层（工具适用条件、前置依赖、幂等/重复调用、安全与敏感参数）。失败处理：立即中止该次调用并返回结构化错误；区分可重试与不可重试；对可修正参数向用户/上游澄清或按规则修正后重试；不可修正则降级到备选工具或报告失败；记录日志与指标，避免盲目重试和把错误参数传给工具。",
+          "optionChecks": [],
+          "finalAnswer": "p1：通过差异化工具描述（适用/不适用场景、数据源、时效、权限、成本、示例与限制）、显式路由规则/优先级、调用前澄清与回退策略，并用评测和日志持续校正，减少功能相近工具的误选。p2：参数校验三层为语法/类型层、语义/业务层、调用上下文层；失败时中止调用并返回结构化错误，区分可重试性，能修正则澄清或修正后重试，不能修正则降级/报告失败，同时记录日志并避免盲目重试。",
+          "parts": {
+            "p1": {
+              "steps": "1. 识别误选根因：四个工具功能相近，描述重叠、边界不清。2. 为每个工具补充适用场景、不适用场景、数据源、时效性、领域、权限、成本、输入输出示例和限制。3. 在 Agent 侧加入选择规则/路由表、默认优先级和回退策略；需求不明确时先澄清。4. 用评测集、调用日志和失败案例持续校正工具描述与路由。",
+              "answer": "差异化工具描述并明确适用边界；建立路由规则/优先级与回退；调用前澄清需求；用评测和日志持续校正。"
+            },
+            "p2": {
+              "steps": "1. 第一层语法/类型校验：必填、类型、格式、枚举、范围、长度。2. 第二层语义/业务校验：字段间约束、资源存在性、权限与配额、时间与单位一致性。3. 第三层调用上下文校验：工具适用条件、前置依赖、幂等/重复调用、安全与敏感参数。4. 失败处理：中止调用并返回结构化错误；区分可重试与不可重试；可修正则澄清或修正后重试；不可修正则降级或报告失败；记录日志，禁止盲目重试。",
+              "answer": "三层：语法/类型层、语义/业务层、调用上下文层。失败时中止并返回结构化错误，区分可重试性，能修正则澄清/修正后重试，否则降级或报告失败，并记录日志。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "p2 的“三层内容”未在题干中明确定义，本答案按常见的语法/类型、语义/业务、调用上下文三层解释；若课程教材采用其他分层名称，需按教材术语对应。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "p2 的“三层”未在题干中定义，解析采用语法/类型、语义/业务、调用上下文三层，属于合理但需与教材术语对齐的开放分层；不影响与独立解答的一致性。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:p2 的“三层内容”未在题干中明确定义，本答案按常见的语法/类型、语义/业务、调用上下文三层解释；若课程教材采用其他分层名称，需按教材术语对应。"
+      ]
+    }
+  ]
+}

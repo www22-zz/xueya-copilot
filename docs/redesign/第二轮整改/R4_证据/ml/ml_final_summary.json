@@ -1,0 +1,230 @@
+{
+ "course": {
+  "file": "backend/xueya/data/redesign/courses/machine-learning.json",
+  "bytes": 747588,
+  "id": "course-machine-learning",
+  "name": "机器学习",
+  "kind": "platform_course",
+  "visibility": "public",
+  "status": "published",
+  "chapters": 10,
+  "leaves": 49,
+  "questions": 155,
+  "byType": {
+   "single": 49,
+   "multiple": 27,
+   "fill": 37,
+   "short": 42
+  },
+  "coverageGapsUnder3": {},
+  "verifierModel": "deepseek-v4.1-flash"
+ },
+ "audit": {
+  "report": "backend/xueya/data/redesign/audit/audit-v2-ml-r4-final.json",
+  "model": "deepseek-v4.1-flash",
+  "gate": "qa-v2.0",
+  "total": 155,
+  "approved": 155,
+  "rejected": 0,
+  "rounds": [
+   {
+    "file": "audit-v2-ml-r4-c01.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:49:04+0800",
+    "total": 13,
+    "approved": 12,
+    "rejected": 1
+   },
+   {
+    "file": "audit-v2-ml-r4-c02.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:49:57+0800",
+    "total": 15,
+    "approved": 13,
+    "rejected": 2
+   },
+   {
+    "file": "audit-v2-ml-r4-c03.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:50:53+0800",
+    "total": 18,
+    "approved": 16,
+    "rejected": 2
+   },
+   {
+    "file": "audit-v2-ml-r4-c04.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:51:48+0800",
+    "total": 15,
+    "approved": 13,
+    "rejected": 2
+   },
+   {
+    "file": "audit-v2-ml-r4-c05.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:52:27+0800",
+    "total": 12,
+    "approved": 11,
+    "rejected": 1
+   },
+   {
+    "file": "audit-v2-ml-r4-c06.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:53:23+0800",
+    "total": 15,
+    "approved": 12,
+    "rejected": 3
+   },
+   {
+    "file": "audit-v2-ml-r4-c07.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:54:17+0800",
+    "total": 18,
+    "approved": 16,
+    "rejected": 2
+   },
+   {
+    "file": "audit-v2-ml-r4-c08.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:55:28+0800",
+    "total": 21,
+    "approved": 20,
+    "rejected": 1
+   },
+   {
+    "file": "audit-v2-ml-r4-c09.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:56:23+0800",
+    "total": 15,
+    "approved": 15,
+    "rejected": 0
+   },
+   {
+    "file": "audit-v2-ml-r4-c10.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:57:03+0800",
+    "total": 13,
+    "approved": 13,
+    "rejected": 0
+   },
+   {
+    "file": "audit-v2-ml-r4-final.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T18:01:44+0800",
+    "total": 155,
+    "approved": 155,
+    "rejected": 0
+   },
+   {
+    "file": "audit-v2-ml-r4-fix-01.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:58:26+0800",
+    "total": 15,
+    "approved": 14,
+    "rejected": 1
+   },
+   {
+    "file": "audit-v2-ml-r4-fix-02.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:58:52+0800",
+    "total": 1,
+    "approved": 1,
+    "rejected": 0
+   },
+   {
+    "file": "audit-v2-ml-r4-pilot.json",
+    "model": "deepseek-v4.1-flash",
+    "generatedAt": "2026-12-13T17:47:56+0800",
+    "total": 4,
+    "approved": 2,
+    "rejected": 2
+   }
+  ],
+  "firstRound": {
+   "approved": 141,
+   "rejected": 14,
+   "rejectedBreakdown": {
+    "fill": 12,
+    "multiple": 2
+   }
+  },
+  "repairs": [
+   "lead 修复共享 fill 匹配器（backend/xueya/question_audit.py，commit 见 lead 记录）：数组答案任一命中、括号前缀答案判一致；11 道 fill 定向重审（缓存命中，无新增 API 调用）翻为 approved",
+   "2 道 multiple 真歧义：改写选项/解析后定向重审（真实调用）→ approved",
+   "1 道 fill（ml-c04-n05-q2）表述仍有歧义：改写题干使答案唯一后定向重审 → approved",
+   "ml-c01-n01-q3 因 c01 审核后修改过内容，一并定向重审 → approved"
+  ],
+  "token": {
+   "generation": {
+    "calls": 13,
+    "cachedCalls": 1,
+    "promptTokens": 21109,
+    "completionTokens": 14809,
+    "totalTokens": 35918,
+    "gatewayListCost": null,
+    "gatewayAllowance": null,
+    "byStage": {
+     "gen": 14
+    },
+    "byModel": {
+     "mimo-v2.6-pro-ultraspeed": 14
+    }
+   },
+   "audit": {
+    "calls": 182,
+    "cachedCalls": 0,
+    "promptTokens": 161856,
+    "completionTokens": 71513,
+    "totalTokens": 233369,
+    "gatewayListCost": 0.06686633,
+    "gatewayAllowance": 0.04011979,
+    "byStage": {
+     "solve": 91,
+     "review": 91
+    },
+    "byModel": {
+     "deepseek-v4.1-flash": 182
+    }
+   }
+  }
+ },
+ "dbCopy": {
+  "path": ".tmp/r4-ml/db/workspace.sqlite",
+  "import": {
+   "nodesCreated": 59,
+   "questionsInserted": 155,
+   "sourcesAdded": 4
+  },
+  "apply": {
+   "approved": 155,
+   "sourceUpdated": 155,
+   "dbVersionUpdated": 155
+  },
+  "verifyOnly": {
+   "courseId": "course-machine-learning",
+   "gate": "qa-v2.0",
+   "leaves": 49,
+   "covered": 49,
+   "gaps": {}
+  },
+  "dbChecks": {
+   "publishedQuestions": 155,
+   "activeQuestions": 155,
+   "leaves": 49,
+   "minPerLeaf": 3,
+   "maxPerLeaf": 5,
+   "coverageGapsUnder3": {},
+   "questionVersionRows": 310,
+   "publicationRows": 155,
+   "auditRows": 155,
+   "auditVerdicts": [
+    {
+     "verdict": "approved",
+     "n": 155
+    }
+   ],
+   "orphanQuestionKnowledge": 0,
+   "courseCount": 5
+  }
+ }
+}

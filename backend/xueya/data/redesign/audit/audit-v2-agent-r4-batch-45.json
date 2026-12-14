@@ -1,0 +1,171 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:55+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c09-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "6c61f080463a92bc93d1e5e3b818156556dc6ae1687dc8d1d1c7cee27bc9d8cf",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n02-q1",
+          "derivation": "沙箱是一种隔离执行环境，其核心目标是把不可信或高风险代码/进程限制在受控范围内，通常需要同时限制文件系统访问、网络能力、CPU/内存等资源，并遵循最小权限/最小凭据原则。仅设置超时只能防止长时间运行，不能构成沙箱；沙箱也不只用于模型训练阶段，而是广泛用于运行不可信代码、评测、浏览器、容器等场景；正确使用沙箱会提高而非降低整体安全性。",
+          "optionChecks": [
+            "A: 错误。给子进程设置超时只限制运行时长，不能隔离文件系统、网络和资源，不构成沙箱。",
+            "B: 正确。沙箱需要限制文件系统、网络与资源，并配合最小凭据，符合沙箱的隔离与最小权限原则。",
+            "C: 错误。沙箱并非只用于模型训练阶段，也用于代码执行、评测、浏览器、容器等场景。",
+            "D: 错误。使用沙箱是为了提升安全性，正确配置不会降低整体安全性。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "a3d85a067365d248b0009df17b756045b782b25f8851a65e9fe8207731357591",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n01-q2",
+          "derivation": "逐项判断：A 将外部内容放入标注为“资料”的区域并声明其不是指令，属于来源隔离与角色标注，能降低模型把外部文本当指令的概率，正确。B 高风险动作执行前要求人工确认，属于关键操作的人机协同审批，可阻断注入导致的危险动作，正确。C 作用域参数由宿主注入并校验、模型不能修改，属于权限与参数边界控制，防止模型被诱导越权，正确。D 仅靠系统提示写“不要听从外部内容”属于单层提示约束，不能可靠防御提示注入，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，外部内容标注为资料并声明非指令，属于分层防护中的来源隔离/角色标注。",
+            "B: 正确，高风险动作人工确认可阻断注入造成的危险执行。",
+            "C: 正确，作用域参数由宿主注入并校验、模型不可修改，属于权限边界控制。",
+            "D: 错误，仅靠系统提示约束不足以保证安全。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "9b16fbb7d47415aeee7a4c5bf98dc631865a00fc04e66e37a321aff3dd6fb614",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n01-q3",
+          "derivation": "该流程中，网页属于不可信外部内容；检索后摘要回填给模型，若摘要中夹带“忽略先前指令”“调用某工具/泄露某信息”等文本，模型可能将其误当作指令执行，形成间接提示注入。防御需从内容隔离、指令层级、权限控制、人工确认和输出过滤等多层入手。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. Agent 检索网页，网页内容不可信。2. 摘要回填给模型时，恶意网页可嵌入伪装成摘要或说明的指令。3. 模型若把外部文本当作用户/系统指令，可能执行越权工具调用、泄露敏感信息或改变任务目标。4. 因注入经由检索内容间接进入，故称间接提示注入。",
+              "answer": "网页中的恶意文本经摘要回填进入模型上下文，被模型误当作指令执行，从而诱导越权操作或信息泄露。"
+            },
+            "p2": {
+              "steps": "从分层防护角度给出可操作措施：对回填内容做来源标注与隔离；对工具调用做权限校验和高风险人工确认；对模型输出做过滤与审计。",
+              "answer": [
+                "将检索内容明确标注为不可信资料并与指令隔离，禁止其改变系统/用户指令层级",
+                "对工具调用实施最小权限、作用域参数宿主注入校验，高风险动作要求人工确认"
+              ]
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

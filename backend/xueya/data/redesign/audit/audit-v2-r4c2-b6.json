@@ -1,0 +1,429 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:37:54+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "r4-408-c2-46a",
+      "questionVersion": 1,
+      "contentHash": "47bcac212cc19873e6303ea4bcfccc9eabe6ae3fa93c195ef70d6196eda95184",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "work": [
+                6,
+                5,
+                3
+              ],
+              "finish": [
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": true,
+              "reason": "safe",
+              "trialAvailable": [
+                1,
+                2,
+                0
+              ],
+              "trialSafe": true,
+              "trialSequence": [
+                2,
+                3,
+                0,
+                1
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": false,
+              "reason": "unsafe",
+              "trialAvailable": [
+                0,
+                2,
+                0
+              ],
+              "trialSafe": false,
+              "trialSequence": []
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    2,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    2
+                  ]
+                ],
+                "safe": true,
+                "sequence": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "work": [
+                  6,
+                  5,
+                  3
+                ],
+                "finish": [
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": true,
+                "reason": "safe",
+                "trialAvailable": [
+                  1,
+                  2,
+                  0
+                ],
+                "trialSafe": true,
+                "trialSequence": [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": false,
+                "reason": "unsafe",
+                "trialAvailable": [
+                  0,
+                  2,
+                  0
+                ],
+                "trialSafe": false,
+                "trialSequence": []
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-46a",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c2-46b",
+      "questionVersion": 1,
+      "contentHash": "a54d365c7310a1de4e4d8a5403808f62d615580030ce8e548e91d9c3298910de",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "safe": false,
+              "sequence": [],
+              "work": [
+                0,
+                0,
+                0
+              ],
+              "finish": [
+                false,
+                false,
+                true
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                1,
+                2,
+                0
+              ],
+              "work": [
+                2,
+                1,
+                0
+              ],
+              "finish": [
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "safe": false,
+                "sequence": [],
+                "work": [
+                  0,
+                  0,
+                  0
+                ],
+                "finish": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "safe": true,
+                "sequence": [
+                  1,
+                  2,
+                  0
+                ],
+                "work": [
+                  2,
+                  1,
+                  0
+                ],
+                "finish": [
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c2-46b",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

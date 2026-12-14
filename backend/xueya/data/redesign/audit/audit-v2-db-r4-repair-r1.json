@@ -1,0 +1,1463 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:06:00+0800",
+  "total": 30,
+  "approved": 28,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "db-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "95cbfad3c9ce3143abf45828212d59d16cb03084cdc4664b671fe28b73dd2ed2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n02-q2",
+          "derivation": "题目描述的是数据库全局逻辑结构（模式）改变时，通过修改外模式/模式映像使外模式保持不变，从而应用程序无需修改。这正是外模式与模式之间的映像所提供的独立性，即逻辑数据独立性（概念模式改变不影响外模式及应用程序）。",
+          "optionChecks": [],
+          "finalAnswer": "逻辑数据独立性",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "36c9254a77999db7d12b427110a012366810885c20ef81f3de3cc4ac953b46f3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n03-q2",
+          "derivation": "SQL 查询处理流程为：查询分析→查询检查→查询优化→查询执行。优化器在逻辑查询计划生成之后、物理计划执行之前，基于代价估算在多种物理执行方案（如索引查找与全表扫描）中进行选择，该阶段称为查询优化（具体为物理优化/基于代价的优化）。",
+          "optionChecks": [],
+          "finalAnswer": "查询优化",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c01-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "660bf963f36a7129c5e5cfd383f825c1fe612c1b8a0fba9bb0dcfdf7a51edbc6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c01-n04-q2",
+          "derivation": "查询处理器中，查询优化器（optimizer）负责生成并比较多种物理执行计划，依据代价估算选择顺序扫描或索引扫描等访问路径。题目要求“只填一个最准确的术语或答案”，因此填“查询优化器”。",
+          "optionChecks": [],
+          "finalAnswer": "查询优化器",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c01-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "654dbaccea777491bd0b40bd0254edd8c3fd1d93030e7b7cca82eb6f450e3d4c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n01-q1",
+          "derivation": "给定 R(A,B,C,D)，F={A→B, B→C, A→D}。先求属性闭包：A+ = A,B,C,D（由 A→B 得 B，由 B→C 得 C，由 A→D 得 D），所以 A 是候选键。B+ = B,C，不含 A、D，故 B 不是候选键。{A,B}+ = A,B,C,D，但 A 已能决定全部属性，故 {A,B} 不是候选键（候选键要求极小）。检查其他属性：C+ = C，D+ = D，均不能决定全部属性；任何不含 A 的属性集也不能推出 A（因为所有函数依赖左部为 A 或 B，而 B 不能推出 A），因此不存在其他候选键。逐项判断：A 项“A 和 B 都是候选键”错误，B 不是候选键；B 项“A 是候选键，B 不是候选键”正确，理由表述虽不完整但结论正确；C 项“{A,B} 是候选键”错误，因不满足极小性；D 项“B 是候选键”错误，B→A 不成立。",
+          "optionChecks": [
+            "A: 错误。A 是候选键，但 B+ = {B,C}，不能决定全部属性，B 不是候选键。",
+            "B: 正确。A+ = {A,B,C,D}，A 是候选键；B 不能决定 A 和 D，不是候选键。",
+            "C: 错误。{A,B} 能决定全部属性，但 A 已能决定全部属性，故 {A,B} 不是极小超键，不是候选键。",
+            "D: 错误。B→A 不成立，B 不是候选键。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "237c302142f4f3eb26a0c763a205979dbdc23c712b32474c86c5bbb00e722a5c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n04-q2",
+          "derivation": "关系除法 R÷S 的结果属性为 X。对每个候选 x，要求 S 中所有 y 都满足 (x,y)∈R。S={y1,y2}。对 x=a：R 中有 (a,y1),(a,y2)，覆盖 S 全部元素，故 a 属于结果。对 x=b：R 中只有 (b,y1)，缺少 (b,y2)，故 b 不属于结果。因此结果元组集合为 {(a)}，即 X 上的单属性元组 a。",
+          "optionChecks": [],
+          "finalAnswer": "{(a)}",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c02-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "60c876fb70b407fdf93674807b879efdaa0d307423a7b8e55499cdadc5be714d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n05-q2",
+          "derivation": "题干描述的是关系代数、安全元组关系演算与安全域关系演算在表达能力上等价，这一经典结论通常称为 Codd 定理（Codd's theorem），也称 Codd 等价定理。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "Codd定理",
+            "Codd 定理",
+            "Codd's theorem",
+            "Codd 等价定理"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "86a5c8206e324654272d4de4c350440f3784e23ff568cae95ecce4fcc4047c66",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n03-q3",
+          "derivation": "逐项分析：A：SQL 逻辑执行顺序通常为 FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY，因此 WHERE 不能引用 SELECT 中定义的列别名，而 ORDER BY 在 SELECT 之后可引用列别名（多数 DBMS 支持，标准也允许按输出列名排序）。故 A 正确。B：WHERE 在分组聚合之前执行，不能直接过滤聚合函数结果；应使用 HAVING。故 B 错误。C：HAVING 逻辑上过滤分组后的结果；标准 SQL 允许无 GROUP BY 时把整个表视为一个分组，此时 HAVING 可作用于聚合结果。故 C 正确。D：AVG 忽略 NULL，计算非 NULL 值之和除以非 NULL 值个数，而非总行数。故 D 正确。正确项为 A、C、D，对应下标 0、2、3。",
+          "optionChecks": [
+            "A: 正确。WHERE 早于 SELECT，不能使用 SELECT 别名；ORDER BY 在 SELECT 之后，可使用列别名。",
+            "B: 错误。WHERE 不能直接过滤聚合函数结果，应使用 HAVING。",
+            "C: 正确。HAVING 过滤分组后结果；无 GROUP BY 时标准 SQL 可将整表视为一个分组。",
+            "D: 正确。AVG 忽略 NULL，分母为非 NULL 值个数。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "adff98f5e714fadb6da7544046331486b4a3da6d52776a9091d88a7cf7971c26",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n01-q2",
+          "derivation": "数据库设计六阶段通常为：需求分析、概念结构设计、逻辑结构设计、物理结构设计、数据库实施、数据库运行与维护。其中把全局 E-R 图按转换规则转换为关系模式，并运用函数依赖与范式理论进行优化、消除冗余与异常的阶段是逻辑结构设计。",
+          "optionChecks": [],
+          "finalAnswer": "逻辑结构设计",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "25e1d00fe02fa7cd4a2f191b2f3a3b730bbebe07004c4de8f08c4cd4bd584f10",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n02-q2",
+          "derivation": "E-R模型中，属性按是否可由其他属性推导分为基本属性和派生属性。年龄可由出生日期与当前日期计算得到，不是直接存储的基本属性，而是在需要时通过运算得出的属性，因此称为派生属性（也称导出属性）。题目要求只填一个最准确术语，故填“派生属性”。",
+          "optionChecks": [],
+          "finalAnswer": "派生属性",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "d4f27aa41d01afaa6507619087d92425f93a2d960b9ce2c4d1d3df5978fa3a91",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "derivation": "m:n联系转换为独立关系模式时，该关系模式的主键需要唯一标识联系实例，通常由参与联系的各实体主键属性组合而成。由两个或多个属性共同构成的主键称为复合主键（组合主键）。题目要求只填一个最准确术语，故填“复合主键”。",
+          "optionChecks": [],
+          "finalAnswer": "复合主键",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c02-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "364dbba839486be54e6f2593768c9d0fcb8bca649abe8f01bfeabfb5fce9e640",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c02-n05-q3",
+          "derivation": "（1）∀c(¬Course(c) ∨ ∃sc(...)) 等价于 ∀c(Course(c) → ∃sc(...))，即“对每个课程 c，若 c 是课程，则该学生选修了 c”。它把论域中所有对象都纳入全称量词，但用 ¬Course(c) 把非课程对象排除在要求之外，只对真正的课程施加“必须选修”的条件。若写成 ∀c(Course(c) ∧ ∃sc(...))，则要求论域中每个对象 c 都既是课程又被该学生选修；这既把非课程对象也强制为课程，又要求该学生选修所有对象，语义过强且错误。\n（2）外层 Student(s) 限定 s 是学生元组，保证结果只包含学生，并给出 s[Sno] 作为连接 SC 的学号；内层 ∃sc(SC(sc) ∧ sc[Sno]=s[Sno] ∧ sc[Cno]=c[Cno]) 表示存在一条选课记录，其学号等于当前学生 s 的学号且课程号等于当前课程 c，即“s 选修了 c”。缺少外层 Student(s) 时，s 可能不是学生，结果会混入非学生对象；缺少内层存在量词时，无法表达“s 选修了 c”，全称条件失去选课事实依据，查询无法正确表达“选修了全部课程的学生”。\n（3）域关系演算中，元组变量 s 对应域变量 Sno、Sname、Sage（通常写成 ∃Sno∃Sname∃Sage(Student(Sno,Sname,Sage) ∧ ...)），元组变量 c 对应域变量 Cno、Cname，元组变量 sc 对应域变量 SC 的 Sno、Cno、Grade；连接条件 sc[Sno]=s[Sno] 变为 SC 的学号域变量等于学生的 Sno，sc[Cno]=c[Cno] 变为 SC 的课程号域变量等于课程的 Cno。安全条件体现为：公式中出现的域变量必须取自数据库关系或常量构成的有限活动域，尤其全称量词约束的课程变量 Cno 应限制在 Course 关系的课程号集合内（可用 ∀Cno(Course(Cno,...) → ...) 或等价地以 Course 的投影作为论域），避免量化到无限或无关域对象，从而保证查询结果是有限且可计算的。",
+          "optionChecks": [],
+          "finalAnswer": "（1）该结构用 ¬Course(c) 排除非课程对象，使全称量词只对课程要求“被该学生选修”，即 ∀c(Course(c)→∃sc(...))；不能写成 ∀c(Course(c)∧∃sc(...))，因为那会要求论域中每个对象都是课程且都被选修，语义错误。（2）外层 Student(s) 限定结果为学生的元组并提供学号；内层 ∃sc(...) 表示存在选课记录证明 s 选修了 c。缺外层会混入非学生，缺内层无法表达选课关系。（3）域演算中 s 对应 Sno,Sname,Sage，c 对应 Cno,Cname，sc 对应 SC 的 Sno,Cno,Grade；连接条件变为相应域变量相等。安全条件要求域变量取值来自数据库关系或常量构成的有限活动域，尤其全称量词约束的课程号应限制在 Course 的课程号集合内，保证结果有限可计算。",
+          "parts": {
+            "p1": {
+              "steps": "将 ∀c(¬Course(c) ∨ P(c)) 化为 ∀c(Course(c)→P(c))，其中 P(c) 表示 s 选修 c。该式只对课程对象要求 P(c)，非课程对象因 ¬Course(c) 为真而不受约束。若写成 ∀c(Course(c)∧P(c))，则对每个 c 都要求 Course(c) 为真且 P(c) 为真，即论域中所有对象都必须是课程且被 s 选修，显然不是原查询含义。",
+              "answer": "用 ¬Course(c) 作守卫，使全称量词仅对课程施加“被 s 选修”的要求；不能直接写成 ∀c(Course(c)∧∃sc(...))，因为那会强制论域中每个对象都是课程且都被选修，语义过强且错误。"
+            },
+            "p2": {
+              "steps": "外层 Student(s) 保证 s 是学生元组，并提供 s[Sno] 与 SC 连接；内层存在量词断言存在选课记录 sc，其学号等于 s[Sno]、课程号等于 c[Cno]，即 s 选修了 c。若缺外层，s 可为任意对象，结果不限于学生；若缺内层，则没有“s 选修 c”的事实，无法正确表达全部课程。",
+              "answer": "外层 Student(s) 限定 s 为学生并提供学号；内层 ∃sc(...) 表示存在选课记录证明 s 选修了 c。缺外层会混入非学生对象，缺内层无法表达选课关系。"
+            },
+            "p3": {
+              "steps": "元组变量 s 展开为域变量 Sno,Sname,Sage，c 展开为 Cno,Cname，sc 展开为 SC 的 Sno,Cno,Grade；sc[Sno]=s[Sno] 对应 SC 的学号域变量等于学生的 Sno，sc[Cno]=c[Cno] 对应 SC 的课程号域变量等于课程的 Cno。安全条件要求公式中域变量取值来自数据库关系或常量组成的有限活动域；对全称量词约束的课程变量，应限制在 Course 的课程号集合内，避免量化到无限域。",
+              "answer": "s 对应 Sno,Sname,Sage，c 对应 Cno,Cname，sc 对应 SC 的 Sno,Cno,Grade；连接条件化为相应域变量相等。安全条件要求域变量取自数据库关系或常量构成的有限活动域，尤其全称量词约束的课程号应限制在 Course 的课程号集合内，保证结果有限可计算。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c02-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "bf2d332f37145820f866ea54e020ce1d94bec2449bef4acfb856d7635aa81065",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n01-q2",
+          "derivation": "标准 SQL 中 CHAR 是定长字符串类型：存放 'ab' 时会用空格补齐到长度 5，即实际存储为 'ab   '；比较两个 CHAR 值时按标准会忽略尾部空格，因此 CHAR(5) 列中的 'ab' 与 'ab   ' 等值比较为真。VARCHAR 是变长字符串类型，存放 'ab' 时只保存 2 个字符，比较时保留并区分尾部空格，因此 'ab' 与 'ab   ' 不等。造成差异的根本类型分类是：CHAR 属于定长字符串类型（定长字符类型）。",
+          "optionChecks": [],
+          "finalAnswer": "定长字符串",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "9f81632c3b8c379e3d01d450861a4d693d20e03c4139fbd13ab7170b08c63bad",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n04-q3",
+          "derivation": "(1) 从 X={A,E} 出发：由 E→A 得 A 已在；由 AB→C 需 B，当前无 B，不能用；由 C→D 需 C，当前无 C，不能用。故 (AE)+={A,E}。因为 D∉(AE)+，所以 AE→D 不属于 F+。\n(2) 候选码是能决定全部属性的最小属性集。E 只出现在左部，任何候选码必须含 E。含 E 时由 E→A 得 A，再由 AB→C 需 B，故还需 B；EB→A→C→D，且 E,B 本身，故 BE+={A,B,C,D,E}，BE 是超码；去掉 B 得 E+={A,E} 非超码，去掉 E 得 B+={B} 非超码，故 BE 是候选码。若不含 E，则只能由 A,B,C,D 中选；A+={A}，B+={B}，C+={C,D}，D+={D}，AB+={A,B,C,D}，AC+={A,C,D}，AD+={A,D}，BC+={B,C,D}，BD+={B,D}，CD+={C,D}，ABC+={A,B,C,D}，ABD+={A,B,D}，ACD+={A,C,D}，BCD+={B,C,D}，ABCD+={A,B,C,D}，均不含 E，故均非超码。因此唯一候选码为 BE。\n(3) F={AB→C, C→D, E→A} 中三个依赖右部均为单属性且不属于左部，故无平凡依赖。检查最小覆盖：\n- 右部单属性，已满足。\n- 对 AB→C：去掉 A 得 B→C，B+={B} 不含 C，不能去 A；去掉 B 得 A→C，A+={A} 不含 C，不能去 B。\n- 对 C→D：去掉 C 得 ∅→D，∅+={} 不含 D，不能去 C。\n- 对 E→A：去掉 E 得 ∅→A，∅+={} 不含 A，不能去 E。\n- 冗余依赖检查：去掉 AB→C 后，AB+ 在 {C→D,E→A} 下为 {A,B}，不含 C，故 AB→C 不冗余；去掉 C→D 后，C+ 在 {AB→C,E→A} 下为 {C}，不含 D，故 C→D 不冗余；去掉 E→A 后，E+ 在 {AB→C,C→D} 下为 {E}，不含 A，故 E→A 不冗余。\n因此 F 已是最小覆盖。",
+          "optionChecks": [],
+          "finalAnswer": "(1) (A,E)+={A,E}，AE→D 不属于 F+；(2) 唯一候选码为 BE；(3) F 中无平凡依赖，F 已是最小覆盖。",
+          "parts": {
+            "p1": {
+              "steps": "初始 X={A,E}。E→A 不增加新属性；AB→C 因 B∉X 不可用；C→D 因 C∉X 不可用。闭包不再变化，故 (A,E)+={A,E}。由于 D∉(A,E)+，AE→D 不属于 F+。",
+              "answer": "(A,E)+={A,E}；AE→D 不属于 F+"
+            },
+            "p2": {
+              "steps": "E 只出现在函数依赖左部，任何候选码必须包含 E。含 E 时，E→A 得 A；要使用 AB→C 必须再含 B，于是 BE+={A,B,C,D,E}，BE 是超码。BE 的真子集 E+={A,E}、B+={B} 均非超码，故 BE 是候选码。不含 E 的属性子集均无法推出 E，逐一检查 A、B、C、D 及其组合的闭包均不含 E，故均非超码。因此全部候选码只有 BE。",
+              "answer": "唯一候选码：BE"
+            },
+            "p3": {
+              "steps": "F 中 AB→C、C→D、E→A 的右部均不在左部，故无平凡依赖。右部均为单属性。逐一检查左部属性不可删：B→C 与 A→C 均不能由原 F 推出；∅→D、∅→A 均不成立。逐一检查依赖不可删：去掉 AB→C 后 AB+={A,B} 不含 C；去掉 C→D 后 C+={C} 不含 D；去掉 E→A 后 E+={E} 不含 A。故 F 已是最小覆盖。",
+              "answer": "无平凡依赖；F 已是最小覆盖"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "c99e18739976476cc2f5f3316fbaecad16183e780433ba946e63b628e13f9512",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n05-q2",
+          "derivation": "A 是唯一候选码，故 A 是主属性，B、C 为非主属性。存在非平凡函数依赖 A→B、B→C，且 B 不能函数决定 A，因此 A→C 是通过非主属性 B 产生的传递依赖。3NF 要求不存在非主属性对候选码的传递依赖；2NF 只要求不存在非主属性对候选码的部分依赖。由于 A 是单属性候选码，非主属性 B、C 对 A 不存在部分依赖，故 R 满足 2NF；但存在传递依赖 A→B→C，故不满足 3NF。因此最高只能达到第二范式（2NF）。",
+          "optionChecks": [],
+          "finalAnswer": "二",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "e29cd16f2947e10c3a10b1f5507e33088893c9549519f769fd3f8a47d83a97b7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n06-q2",
+          "derivation": "多值依赖合并规则：若 X→→Y 且 X→→Z，则 X→→YZ。这里 X=A，Y=B，Z=C，因此 A→→BC。",
+          "optionChecks": [],
+          "finalAnswer": "BC",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c04-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "d2a243db8ebd582f08f476d5b3679c2bc269d855eb88df8cadaaa19b2509b590",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n06-q3",
+          "derivation": "逐小问分析 4NF、分解与反规范化。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "4NF 要求：对每个非平凡多值依赖 X→→Y，X 必须是超键。Course 的候选码为 (课程,教师,教材)，全属性即码，因此不存在非平凡函数依赖。但题设存在非平凡多值依赖 课程→→教师 与 课程→→教材。其左部“课程”不是超键（课程不能唯一决定元组，因为同一课程可对应多位教师和多种教材）。因此 Course 不满足 4NF。违反 4NF 的具体依赖是 课程→→教师 和 课程→→教材；判定依据是这两个多值依赖非平凡且左部“课程”不是超键。",
+              "answer": "不满足 4NF；违反依赖为 课程→→教师、课程→→教材；因为左部“课程”不是超键。"
+            },
+            "p2": {
+              "steps": "按多值依赖 课程→→教师 分解出 R1(课程,教师)；按 课程→→教材 分解出 R2(课程,教材)。R1 中非平凡多值依赖左部“课程”仍不是键（键为(课程,教师)），但 R1 只有两个属性，非平凡多值依赖 X→→Y 在二元关系中若 X 非键，则 Y 为单属性且与 X 互补；更直接地，R1 中除平凡多值依赖外，课程→→教师 的左部不是超键，因此严格说 R1 仍不满足 4NF？需要按标准 4NF 分解：由于 课程→→教师 与 课程→→教材 是独立多值依赖，4NF 分解应把每个多值依赖单独成表：R1(课程,教师)、R2(课程,教材)。在 R1 中，候选码为(课程,教师)，非平凡多值依赖只有 课程→→教师，而教师与课程互补，该依赖在二元关系中是否非平凡？X=课程，Y=教师，X∪Y=全部属性，故 Y 与 X 的补集相同，属于平凡多值依赖（Y⊆X 或 X∪Y=U 时按某些教材视为平凡）。因此 R1、R2 均满足 4NF。分解为 ρ={R1(课程,教师), R2(课程,教材)}。无损连接性：R1∩R2=课程，R1-R2=教师，R2-R1=教材。由题设 课程→→教师 且 课程→→教材，根据多值依赖的无损连接判定，ρ 是无损连接分解。",
+              "answer": "分解为 R1(课程,教师) 与 R2(课程,教材)；该分解是无损连接分解。"
+            },
+            "p3": {
+              "steps": "反规范化合并回一张表后，教师与教材的笛卡尔积组合会重复存储，插入/删除/更新可能产生异常。工程上需保证一致性：1）以原 4NF 子表为权威数据源，合并表作为物化视图/缓存，通过触发器、存储过程或应用层事务同步；2）对合并表建立唯一约束和必要的外键/检查约束，防止非法组合；3）更新时在事务中同时维护相关子表与合并表，或采用定期重建/增量刷新并校验；4）读写路径明确，避免双写不一致，必要时使用分布式事务或最终一致性补偿机制。",
+              "answer": "需以规范化的子表为权威数据源，合并表作为物化视图或缓存；通过触发器/存储过程/应用事务同步，建立唯一约束、外键和检查约束，采用事务或补偿机制保证双写一致，并定期校验或重建。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "1c2786ec0976c00b37f3f2ea1436e84effc31a67a03419d2d648001cd89503c9",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n04-q1",
+          "derivation": "InnoDB 二级索引 idx_cust(cust_id, order_date) 的叶子节点存储索引列 (cust_id, order_date) 以及该行主键 order_id。查询条件 cust_id=10086 满足最左前缀，且 order_date 范围条件可在索引内继续过滤；查询所需列 order_id、order_date 均包含在二级索引中（order_id 为主键隐含列），因此该索引是覆盖索引，扫描 idx_cust 即可返回结果，无需回表。逐项：A 正确；B 错误，因为 order_id 已隐含在二级索引叶子节点中，无需回表读取；C 错误，最左前缀 cust_id 已满足；D 错误，二级索引不能充当聚簇索引，也不能按 order_date 顺序连续读取聚簇索引数据页。",
+          "optionChecks": [
+            "A: 正确。idx_cust 包含 cust_id、order_date 和主键 order_id，查询列均被覆盖，无需回表。",
+            "B: 错误。order_id 是二级索引叶子节点中隐含存放的主键值，不需要回表读取。",
+            "C: 错误。查询条件包含最左列 cust_id=10086，最左前缀满足，索引可用。",
+            "D: 错误。二级索引不是聚簇索引，不能直接按 order_date 顺序连续读取聚簇索引数据页。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "2c78b75e5a72706c7232585d7aa1b9e32737317f91c51c898f7ecd6b0df1c901",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n04-q2",
+          "derivation": "InnoDB 中，二级索引叶子节点存放索引列和主键值；通过二级索引找到主键后，再按主键到聚簇索引中查找完整行记录的过程称为回表。",
+          "optionChecks": [],
+          "finalAnswer": "回表",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "5fccbd350a591f66954c4a84888b52ac8508309faff9d42c4716178ea7279bd2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n02-q2",
+          "derivation": "B+ 树所有节点恰好填满。内部节点最多 100 个子指针，叶子节点最多 99 个键值对。设高度为 h，则叶子节点数为 100^(h-1)，总键数为 99 × 100^(h-1)。令 99 × 100^(h-1) = 9900，得 100^(h-1) = 100，因此 h-1 = 1，h = 2。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "5f8452c393588d3e5e879f60c1a79b1778516f9a573939f02c9f44bbf14368ea",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "derivation": "按给定分裂规则逐次插入：\n1) 插入 10,20,30,40：根即叶子 [10,20,30,40]。\n2) 插入 50：叶子满，排序 10,20,30,40,50，中间键 30 复制到父节点；左叶 [10,20]，右叶 [30,40,50]；根内部节点 [30]。\n3) 插入 60：进入右叶，右叶变 [30,40,50,60]。\n4) 插入 70：右叶满，排序 30,40,50,60,70，中间键 50 复制到父节点；左叶 [30,40]，右叶 [50,60,70]；根内部节点 [30,50]。\n5) 插入 80：进入最右叶，变 [50,60,70,80]。\n6) 插入 90：最右叶满，排序 50,60,70,80,90，中间键 70 复制到父节点；左叶 [50,60]，右叶 [70,80,90]；根内部节点 [30,50,70]。\n最终高度 h=2；叶子层共 4 个叶子节点：[10,20]、[30,40]、[50,60]、[70,80,90]，每个叶子最多容纳 4 个键值对。\n范围查询 35~65：定位起点 35 所在叶子为 [30,40]；沿叶子链表扫描 [30,40]（含 40）、[50,60]（含 50,60）、[70,80,90]（首个键 70>65，可停止）。共访问 3 个叶子节点。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "插入 10,20,30,40 后根叶满；插入 50 触发第一次分裂，根变为内部节点 [30]；插入 60 不分裂；插入 70 触发第二次分裂，根变为 [30,50]；插入 80 不分裂；插入 90 触发第三次分裂，根变为 [30,50,70]。根仍为第 1 层，叶子为第 2 层，故高度 h=2。",
+              "answer": "2"
+            },
+            "p2": {
+              "steps": "最终叶子为 [10,20]、[30,40]、[50,60]、[70,80,90]，共 4 个叶子节点；题目约定叶子节点最多容纳 4 个键值对。",
+              "answer": "4 个叶子节点，每个叶子最多容纳 4 个键值对"
+            },
+            "p3": {
+              "steps": "35 定位到叶子 [30,40]；沿链表依次访问 [30,40]、[50,60]、[70,80,90]。在 [70,80,90] 中最小键 70 已大于 65，无需继续访问后续叶子。因此访问叶子数为 3。",
+              "answer": "3"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "第(3)问：解析与独立解题结果矛盾。解析称访问2个叶子（[30,40]、[50,60]），但独立推导明确访问3个叶子（[30,40]、[50,60]、[70,80,90]），因为必须访问[70,80,90]才能确认其首键70>65并停止。; 第(3)问：标准答案缺失（answer为null），解析给出的答案2与独立结果3不一致，需修正为3。; 第(3)问：解析中“遇到[70,80,90]首键70>65停止，共访问2个叶子”逻辑错误——停止判断发生在访问该叶子之后，应计入访问数。",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "第(3)问：解析与独立解题结果矛盾。解析称访问2个叶子（[30,40]、[50,60]），但独立推导明确访问3个叶子（[30,40]、[50,60]、[70,80,90]），因为必须访问[70,80,90]才能确认其首键70>65并停止。",
+            "第(3)问：标准答案缺失（answer为null），解析给出的答案2与独立结果3不一致，需修正为3。",
+            "第(3)问：解析中“遇到[70,80,90]首键70>65停止，共访问2个叶子”逻辑错误——停止判断发生在访问该叶子之后，应计入访问数。"
+          ],
+          "correctedAnswer": {
+            "p1": "2",
+            "p2": "4个叶子节点，每个叶子最多容纳4个键值对",
+            "p3": "3"
+          }
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:第(3)问：解析与独立解题结果矛盾。解析称访问2个叶子（[30,40]、[50,60]），但独立推导明确访问3个叶子（[30,40]、[50,60]、[70,80,90]），因为必须访问[70,80,90]才能确认其首键70>65并停止。; 第(3)问：标准答案缺失（answer为null），解析给出的答案2与独立结果3不一致，需修正为3。; 第(3)问：解析中“遇到[70,80,90]首键70>65停止，共访问2个叶子”逻辑错误——停止判断发生在访问该叶子之后，应计入访问数。"
+      ]
+    },
+    {
+      "id": "db-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "d74f13328992441955041d84535dbad7dc52a9e53d64bec72353cb7a14dc75af",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n01-q2",
+          "derivation": "题干描述的是查询执行中算子之间以流水线方式传递元组、中间结果不写磁盘的机制。该机制的标准术语是“流水线执行”（pipeline execution），也常称“流水线”。题目要求只填一个最准确的术语，因此填“流水线”。",
+          "optionChecks": [],
+          "finalAnswer": "流水线",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "50baeef415b5e6376bb777cb7192006213126a69b2193f802bb335ec625074c7",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n02-q2",
+          "derivation": "块嵌套循环连接把外表按内存可容纳的页数 M−2 分块读入，每读入一块外表就完整扫描一次内表，从而把内表扫描次数从按外表元组/页逐次扫描降为按外表块数扫描。题干问“通过把外表____来减少内表扫描次数”，即把外表分块（分块读入）。最准确术语为“分块”。",
+          "optionChecks": [],
+          "finalAnswer": "分块",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "4052dca55ff92a0ca453a9b4e63556cbdfb209608b4f1d0c8a377b8d53b36b11",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n05-q2",
+          "derivation": "题目给定判据：命中行数 + 回表随机 I/O 次数 < 全表扫描页数。status='PAID' 命中 2 万行，且所需列不在二级索引中，需要逐行回表，因此索引路径代价约为 2 万次索引访问/命中行处理 + 2 万次回表随机 I/O = 4 万次 I/O；全表扫描代价为 10000 页。4 万 > 1 万，不满足索引优于全表扫描的判据，故最合适访问路径为全表扫描。",
+          "optionChecks": [],
+          "finalAnswer": "全表扫描",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "ed9bf79e6be07dd781da3168d43e6e52d1e940fcabed600c37bacce806c2b8a9",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n05-q3",
+          "derivation": "（1）每插入一行，需要在该行所属的每棵二级索引中插入一个索引项，至少产生一次叶子页写；共有 3 棵二级索引，所以每行至少 3 次叶子页写。批量插入 10 万行时，索引页写次数下限为 100000×3=300000 次。索引高度 3 层说明查找定位需访问根到叶，但题目问的是插入导致的叶子页写下限，不把查找读页计入写次数。\n（2）是否删除应比较保留索引与删除索引的总代价。保留时，每次插入都要维护 3 棵二级索引，产生至少 30 万次索引叶子页写，并可能因页分裂、日志、缓存淘汰等产生额外写放大；而业务长期几乎不查询 name、email、age，这些索引带来的读收益很小。删除索引可显著降低写代价和存储维护成本，但删除本身需要一次性代价，且需确认没有其他查询、约束或运维依赖。因此从总代价=读代价+写代价角度，若确认这些索引长期无查询价值且无其他依赖，应删除这 3 棵索引；判断依据是保留索引的持续写代价与空间维护代价大于其几乎为零的读收益。\n（3）若保留索引，可降低批量插入写放大的做法包括：将 10 万行分批提交，避免单事务过大；按索引键顺序或主键顺序组织插入，减少随机页写和页分裂；使用批量加载/重建索引方式，先禁用或延迟维护索引，导入后统一重建；合并事务、减少提交次数；提高缓冲池以减少中间刷盘；必要时改为更合适的复合索引或部分索引以减少索引数量和维护范围。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "每行在每棵二级索引上至少写 1 个叶子页；3 棵索引故每行至少 3 次叶子页写。10 万行下限=100000×3=300000 次。",
+              "answer": "每插入一行、每棵二级索引至少产生 1 次叶子页写；3 棵索引合计每行至少 3 次。10 万行批量插入的索引页写次数下限为 300000 次。"
+            },
+            "p2": {
+              "steps": "保留索引的收益是加速 name/email/age 查询，但业务长期几乎不查询这三列，读收益接近零；代价是每次插入维护 3 棵索引，至少 30 万次叶子页写，并有页分裂、日志、缓存等写放大。删除可降低持续写代价和存储维护成本，但需确认无其他查询或约束依赖。",
+              "answer": "若确认这 3 棵索引长期无查询价值且无其他依赖，应删除；判断依据是保留索引带来的持续写代价和空间维护代价远大于其几乎为零的读收益。删除前需评估一次性删除代价及是否存在其他查询、约束或运维依赖。"
+            },
+            "p3": {
+              "steps": "从减少随机写、减少页分裂、减少事务提交和延迟索引维护等角度给出措施。",
+              "answer": "可分批提交；按索引键或主键顺序插入；采用批量加载并在导入后统一重建索引；减少事务提交次数；增大缓冲池减少中间刷盘；合并或精简索引，必要时使用更合适的复合索引或部分索引。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "4eceb2b06e35bad60eba9cc0b5cab352531890ccb8c728262657745d56b0cabe",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n04-q2",
+          "derivation": "题目描述的是把过滤条件从连接结果上方移到连接的一个输入侧，即 σ_c(R ⋈ S) 改写为 σ_c(R) ⋈ S。该规则在关系代数查询优化中通常称为“选择下推”或“谓词下推”。题干要求填“谓词”或“选择”，而该规则的标准教材名称是“选择下推”（selection pushdown），因此填“选择”。",
+          "optionChecks": [],
+          "finalAnswer": "选择",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c06-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "cd3b04aa32ec32ca873927c4bb48997b6f145ead06de42fe5f44b7f26700c3a6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c06-n05-q2",
+          "derivation": "PostgreSQL 的 EXPLAIN 代价模型以顺序读取一个数据页的代价为基准单位，通常记为 1.0，因此该抽象代价单位可简称为“页”。题干要求填“页读取”或“页”，标准简称为“页”。",
+          "optionChecks": [],
+          "finalAnswer": "页",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c06-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "73ab46066986c2ddc3c1fc1d35870a1e40b6e8f6cfa9b9adc0c8a188e4c43910",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n02-q1",
+          "derivation": "调度 S 的操作顺序为 R1(x), R2(x), W1(x), W2(x)。冲突定义为不同事务对同一数据项的操作中至少有一个是写。检查跨事务操作对：R1(x) 与 W2(x) 冲突，且 R1(x) 在 W2(x) 前，故有边 T1→T2；R2(x) 与 W1(x) 冲突，且 R2(x) 在 W1(x) 前，故有边 T2→T1；W1(x) 与 W2(x) 冲突，且 W1(x) 在 W2(x) 前，故有边 T1→T2。优先图含边 T1→T2 和 T2→T1，存在环 T1→T2→T1，因此 S 不冲突可串行化。",
+          "optionChecks": [
+            "A: 错误。优先图存在环，S 不冲突可串行化，不存在等价串行序。",
+            "B: 错误。优先图存在环，S 不冲突可串行化，不存在等价串行序。",
+            "C: 正确。冲突对 R2(x)-W1(x) 产生 T2→T1，冲突对 R1(x)-W2(x) 或 W1(x)-W2(x) 产生 T1→T2，优先图有环 T1→T2→T1。",
+            "D: 错误。优先图并不缺少 T2→T1 的边，实际存在 T2→T1；S 不可串行化的原因是存在环，而非缺少该边。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "e089d5f4fd94705836de4be5473d65cfcdf727d23f0e29b5d65356b71ab4c2e0",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n02-q3",
+          "derivation": "调度 S 的操作总顺序为：R1(a), R2(a), W2(a), R3(b), W1(a), W3(b)。冲突只可能发生在不同事务访问同一数据项且至少一个为写操作时。T1 与 T2 都访问 a，T3 只访问 b，因此 T3 与 T1、T2 之间没有冲突。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "逐对检查跨事务操作：\n1. T1 与 T2 对 a 的操作：R1(a), R2(a), W2(a), W1(a)。\n   - R1(a) 与 W2(a)：不同事务、同一数据项 a、至少一个写，冲突；顺序 R1(a) 在 W2(a) 前，方向 T1→T2。\n   - R2(a) 与 W1(a)：不同事务、同一数据项 a、至少一个写，冲突；顺序 R2(a) 在 W1(a) 前，方向 T2→T1。\n   - W2(a) 与 W1(a)：不同事务、同一数据项 a、均为写，冲突；顺序 W2(a) 在 W1(a) 前，方向 T2→T1。\n   - R1(a) 与 R2(a) 均为读，不冲突。\n2. T3 只访问 b，T1、T2 只访问 a，故 T3 与 T1、T2 之间无冲突。\n因此全部跨事务冲突对为：(R1(a), W2(a))、(R2(a), W1(a))、(W2(a), W1(a))。",
+              "answer": "冲突对：(R1(a), W2(a))、(R2(a), W1(a))、(W2(a), W1(a))。依据：不同事务访问同一数据项且至少一个为写操作。"
+            },
+            "p2": {
+              "steps": "由冲突对确定优先图边：\n- (R1(a), W2(a)) 产生边 T1→T2；\n- (R2(a), W1(a)) 产生边 T2→T1；\n- (W2(a), W1(a)) 产生边 T2→T1。\nT3 与 T1、T2 无冲突，故 T3 是孤立结点。优先图包含边 T1→T2 和 T2→T1，存在环 T1→T2→T1，因此 S 不是冲突可串行化调度。",
+              "answer": "优先图：T1→T2，T2→T1，T3 孤立。存在环 T1→T2→T1，故 S 不冲突可串行化。"
+            },
+            "p3": {
+              "steps": "将 W2(a) 与 R3(b) 交换后，S′ 的操作顺序为：R1(a), R2(a), R3(b), W2(a), W1(a), W3(b)。\n重新检查冲突：\n- T1 与 T2 对 a 的冲突仍为：R1(a) 与 W2(a) 冲突，方向 T1→T2；R2(a) 与 W1(a) 冲突，方向 T2→T1；W2(a) 与 W1(a) 冲突，方向 T2→T1。\n- T3 仍只访问 b，与 T1、T2 无冲突。\n优先图仍含边 T1→T2 和 T2→T1，存在环 T1→T2→T1，因此 S′ 仍不冲突可串行化。交换 W2(a) 与 R3(b) 只改变了不同数据项操作之间的相对位置，没有消除 T1 与 T2 在 a 上的冲突环。",
+              "answer": "S′ 不冲突可串行化。理由：优先图仍存在环 T1→T2→T1。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "c57311a7a947b3da507848891655c4d16b6cba80355ab3b9c90985eb743947d0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n06-q2",
+          "type": "fill",
+          "derivation": "死锁的四个必要条件为互斥、持有并等待、不可剥夺、循环等待。题目说明封锁协议天然满足前三条，因此预防死锁主要破坏循环等待。要求所有事务按统一的全局顺序（如数据页 ID 升序）申请锁，使得事务对资源的等待关系不会形成环，从而破坏循环等待条件。",
+          "optionChecks": [],
+          "finalAnswer": "循环等待",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c07-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "3edb7b4a38452dd6cd46522d80bdde310a636d66930323c13c4df360a3e64cb5",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c07-n06-q3",
+          "type": "short",
+          "derivation": "调度 S 的操作顺序为：R1(A), W1(A), R1(B), R2(B), W2(B), W2(C), R3(C), W3(C), R3(A)。冲突操作指不同事务对同一数据项且至少一个为写操作。逐项检查：\n- A 上：T1 有 R1(A), W1(A)；T3 有 R3(A)。T1 的 W1(A) 与 T3 的 R3(A) 冲突，且 W1(A) 在 R3(A) 之前，故 T1→T3。\n- B 上：T1 有 R1(B)；T2 有 R2(B), W2(B)。R1(B) 与 W2(B) 冲突，且 R1(B) 在 W2(B) 之前，故 T1→T2；R1(B) 与 R2(B) 均为读，不冲突。\n- C 上：T2 有 W2(C)；T3 有 R3(C), W3(C)。W2(C) 与 R3(C) 冲突，且 W2(C) 在 R3(C) 之前，故 T2→T3；W2(C) 与 W3(C) 冲突，且 W2(C) 在 W3(C) 之前，故 T2→T3。\n因此冲突对为：W1(A)-R3(A)（T1→T3）、R1(B)-W2(B)（T1→T2）、W2(C)-R3(C)（T2→T3）、W2(C)-W3(C)（T2→T3）。依赖图有边 T1→T2、T1→T3、T2→T3，无环，故 S 冲突可串行化。拓扑序为 T1, T2, T3，因此等价串行调度为 T1→T2→T3。\n（3）将 T3 的 R3(C), W3(C) 移到 W2(C) 之前，其余相对顺序不变，新调度为：R1(A), W1(A), R1(B), R2(B), W2(B), R3(C), W3(C), W2(C), R3(A)。重新检查冲突：\n- A 上：W1(A) 仍在 R3(A) 之前，故 T1→T3。\n- B 上：R1(B) 仍在 W2(B) 之前，故 T1→T2。\n- C 上：现在 R3(C), W3(C) 在 W2(C) 之前。W3(C) 与 W2(C) 冲突，且 W3(C) 在 W2(C) 之前，故 T3→T2；R3(C) 与 W2(C) 冲突，且 R3(C) 在 W2(C) 之前，故 T3→T2。\n依赖图有边 T1→T2、T1→T3、T3→T2，无环，故新调度仍冲突可串行化。等价串行顺序可为 T1→T3→T2。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "冲突操作对需满足：不同事务、同一数据项、至少一个为写。逐数据项检查：A 上 W1(A) 与 R3(A) 冲突，先后为 W1(A) 在 R3(A) 前，故 T1→T3；B 上 R1(B) 与 W2(B) 冲突，先后为 R1(B) 在 W2(B) 前，故 T1→T2；C 上 W2(C) 与 R3(C) 冲突，先后为 W2(C) 在 R3(C) 前，故 T2→T3；C 上 W2(C) 与 W3(C) 冲突，先后为 W2(C) 在 W3(C) 前，故 T2→T3。",
+              "answer": "冲突对及先后：W1(A)-R3(A)（T1→T3）；R1(B)-W2(B)（T1→T2）；W2(C)-R3(C)（T2→T3）；W2(C)-W3(C)（T2→T3）。"
+            },
+            "p2": {
+              "steps": "由冲突对建立事务依赖图：顶点 T1,T2,T3；边 T1→T2、T1→T3、T2→T3。该图无环，因此 S 冲突可串行化。拓扑排序为 T1,T2,T3，故等价串行调度为 T1→T2→T3。",
+              "answer": "依赖图边为 T1→T2、T1→T3、T2→T3；无环，S 冲突可串行化；等价串行调度顺序为 T1→T2→T3。"
+            },
+            "p3": {
+              "steps": "调整后调度为：R1(A), W1(A), R1(B), R2(B), W2(B), R3(C), W3(C), W2(C), R3(A)。重新检查冲突：A 上 W1(A) 仍在 R3(A) 前，得 T1→T3；B 上 R1(B) 仍在 W2(B) 前，得 T1→T2；C 上 W3(C) 在 W2(C) 前，得 T3→T2，R3(C) 在 W2(C) 前也得 T3→T2。依赖图边为 T1→T2、T1→T3、T3→T2，无环，故仍冲突可串行化。",
+              "answer": "新调度仍冲突可串行化；依赖图无环，边为 T1→T2、T1→T3、T3→T2，等价串行顺序可为 T1→T3→T2。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c07-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

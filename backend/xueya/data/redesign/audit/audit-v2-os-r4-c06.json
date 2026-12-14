@@ -1,0 +1,538 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:22:10+0800",
+  "total": 9,
+  "approved": 3,
+  "rejected": 6,
+  "questions": [
+    {
+      "id": "os-c06-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "6dead5b98b20100f986be30f555da31640dcc5c95c37247ceed991d76d567e5e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n03-q4",
+          "derivation": "单级页表为逻辑地址空间中的每一个页设置一个页表项，用于记录该页对应的页框号及控制信息。因此页表项总数等于逻辑地址空间中页的数量，而不是页框（物理内存划分）或段（分段机制）的数量。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 单级页表按页号顺序组织，每个逻辑页对应一个页表项。\\n2. 逻辑地址空间被划分为若干大小相等的页。\\n3. 因此页表项总数 = 逻辑地址空间中的页数。",
+              "answer": "页"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c06-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "652380111aa86ff4eae76fefb83d24abd2e8b6a5dd964e9ef58d9da8dbbf8b80",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n04-q3",
+          "derivation": "地址转换时，先查 TLB。若 TLB 命中，直接得到页框号，无需再访问内存中的页表；随后根据形成的物理地址访问数据本身，需要 1 次内存访问。因此通常共访问内存 1 次。",
+          "optionChecks": [
+            "A: 0 次——错误，数据本身仍需从内存读取（除非另有缓存命中等额外条件，题目未给出）。",
+            "B: 1 次——正确，TLB 命中省去页表访问，仅访问目标数据 1 次。",
+            "C: 2 次——错误，这是 TLB 未命中时访问页表再访问数据的次数。",
+            "D: 3 次——错误，单级页表加 TLB 命中不需要 3 次内存访问。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "f55553098911ad55feda303a0507118dc48e87f3228bb85dec60636b6c6670b3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n01-q4",
+          "derivation": "动态重定位（dynamic relocation）在程序装入时不修改指令中的地址字段，指令中保存的是逻辑地址（相对地址）。每次访存时，硬件将逻辑地址与当前进程的基址寄存器（base register）中的基址相加，得到物理地址。完成这一地址转换的硬件部件是基址寄存器（base register），也常称为基址寄存器/基址寄存器组。在部分教材中，该部件也被称为基址寄存器（BR）或基址寄存器（base register），有时也称基址寄存器/限长寄存器组合中的基址寄存器。因此填“基址寄存器”或英文缩写“BR”（base register）均可。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 动态重定位的定义：程序装入时不修改指令中的地址字段，指令中保存的是逻辑地址。\n2. 每次访存时，硬件将逻辑地址与基址相加得到物理地址。\n3. 存放基址的硬件部件是基址寄存器（base register，BR）。\n4. 因此完成地址转换的硬件部件是基址寄存器。",
+              "answer": "基址寄存器（BR，base register）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析给出 MMU/内存管理单元/重定位寄存器，而 independent 给出基址寄存器（BR），两者实质不一致; 题目描述的硬件部件是基址寄存器（base register），独立推导正确；标准答案中的 MMU/内存管理单元/重定位寄存器并非题目所指的部件; 解析与标准答案一致，但与独立推导不一致，存在概念错误",
+        "result": {
+          "id": "os-c06-n01-q4",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析给出 MMU/内存管理单元/重定位寄存器，而 independent 给出基址寄存器（BR），两者实质不一致",
+            "题目描述的硬件部件是基址寄存器（base register），独立推导正确；标准答案中的 MMU/内存管理单元/重定位寄存器并非题目所指的部件",
+            "解析与标准答案一致，但与独立推导不一致，存在概念错误"
+          ],
+          "correctedAnswer": "基址寄存器（BR，base register）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析给出 MMU/内存管理单元/重定位寄存器，而 independent 给出基址寄存器（BR），两者实质不一致; 题目描述的硬件部件是基址寄存器（base register），独立推导正确；标准答案中的 MMU/内存管理单元/重定位寄存器并非题目所指的部件; 解析与标准答案一致，但与独立推导不一致，存在概念错误"
+      ]
+    },
+    {
+      "id": "os-c06-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "d05ce9f028ce8ea48e86ace1dc42808dcee11bd537e11e408e939f955e03bfcb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n02-q4",
+          "derivation": "动态分区分配中，经过多次分配与回收后，内存中会产生许多不连续的小空闲区。这些空闲区的总和可能足够大，但每个单独的空闲区都太小，无法满足较大的分配请求。这种因空闲区分散、不连续而产生的碎片称为外部碎片（external fragmentation）。与之相对，内部碎片（internal fragmentation）是指已分配分区内部因分区大小大于实际需求而浪费的空间。本题描述的是空闲区分散、不连续导致无法利用，属于外部碎片。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 动态分区分配中，分区大小按需分配，回收后空闲区可能分散。\n2. 多次分配与回收后，产生许多不连续的小空闲区。\n3. 这些小空闲区总和可能足够，但每个单独太小，无法满足分配请求。\n4. 这种碎片是外部碎片（external fragmentation）。\n5. 内部碎片是已分配分区内部的浪费，与题意不符。",
+              "answer": "外部（external）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c06-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "d8c919cf031cfba0fa40572ee9d3228b8dd408de775127fa635d5deb91c298d3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                1,
+                2
+              ],
+              "offsets": [
+                2603,
+                2655
+              ],
+              "offsetHex": [
+                "0xA2B",
+                "0xA5F"
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                10
+              ],
+              "offsets": [
+                607
+              ],
+              "offsetHex": [
+                "0x25F"
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  1,
+                  2
+                ],
+                "offsets": [
+                  2603,
+                  2655
+                ],
+                "offsetHex": [
+                  "0xA2B",
+                  "0xA5F"
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  10
+                ],
+                "offsets": [
+                  607
+                ],
+                "offsetHex": [
+                  "0x25F"
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c06-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "856ad1873ade3e7b3dbcda86045a3370a48c1c3e66d54e290ec6c954b0348648",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n06-q2",
+          "derivation": "页面大小为 4 KB = 4096 字节 = 2^12 字节，因此页内偏移占逻辑地址的低 12 位。逻辑地址 0x2A5F 的二进制为 0010 1010 0101 1111，取低 12 位（即 0x2A5F mod 0x1000）：0x2A5F - 0x2000 = 0x0A5F。因此页内偏移为 0x0A5F。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "4 KB = 2^12 B，页内偏移取地址低 12 位；0x2A5F mod 0x1000 = 0x0A5F。",
+              "answer": "0x0A5F"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c06-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "647ac9f643b2749bda0f3aef41a9bb03f6b92bda3f86c72bae6b67ba317c9589",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n04-q4",
+          "derivation": "单级页表的地址转换过程：若 TLB 缺失，需要先访问内存中的页表（1 次内存访问）取得页框号，再访问目标数据/指令（1 次内存访问），共 2 次内存访问；若 TLB 命中，页框号直接由 TLB 得到，只需访问目标数据/指令（1 次内存访问）。因此 TLB 命中比 TLB 缺失少 2-1=1 次内存访问。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "设单级页表：TLB 缺失时访问页表 1 次 + 访问目标单元 1 次 = 2 次；TLB 命中时仅访问目标单元 1 次。差值 = 2 - 1 = 1。",
+              "answer": "1"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c06-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "fe3f843ba0d50f0d0599bb9aab7c4b2b63ee54dde26f02d2b8664f26dcb9e09d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c06-n05-q4",
+          "derivation": "段页式存储管理先分段、再对每段分页。逻辑地址结构为：段号（s）用于查段表得到该段页表起始地址，页号（p）用于在该段页表中查页框号，页内偏移（d）用于定位页内单元。因此三部分依次为段号、页号、页内偏移。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "段页式地址 = (段号, 页号, 页内偏移)。段号定位段表项，页号定位页表项，页内偏移定位页内地址。",
+              "answer": "页号"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c06-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "b24788ba38694e467c5b965433fd2d23bae4bf9bde2056c7fc1ea4d8ba4ee166",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c06-n06-q3",
+          "derivation": "32 位系统按字节编址，虚拟地址空间为 2^32 B。页面大小 4 KB = 2^12 B，因此页内偏移占 12 位，页号占 32-12=20 位。单级页表需要为每个可能的页号设置一个页表项，故页表项数为 2^20 个。每个页表项占 4 B，页表大小为 2^20 × 4 B = 2^22 B = 4 MB。也可按页表项数 2^20、每项 4 B 计算：1048576×4=4194304 B=4 MB。",
+          "optionChecks": [
+            "A: 4 KB 仅相当于一个页面大小，远小于 2^20 个页表项所需空间，错误。",
+            "B: 1 MB 对应 2^20 B，漏乘了每个页表项 4 B，错误。",
+            "C: 2^20 个页表项 × 4 B = 4 MB，正确。",
+            "D: 16 MB 对应 2^24 B，多算了 4 倍，错误。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c06-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T15:35:22+0800",
+  "total": 7,
+  "approved": 1,
+  "rejected": 6,
+  "questions": [
+    {
+      "id": "r4-408-c41",
+      "questionVersion": 1,
+      "contentHash": "f4b6ade7dfac21ef273429d80749258d7ab16ef6da2778141c442fd1e97e50c0",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "tree_from_level",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tree_from_level",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4-408-c41",
+          "derivation": "(1) 按层序槽位展开：根12；其左7、右25；7的左3、右9；25的左为空、右31；3的左1、右为空；9的左8、右15；31的左为空、右40。故先序为12,7,3,1,9,8,15,25,31,40。完全二叉树要求按层序编号后无空洞；本树第4层槽位为1、#、8、15、#、40，存在空槽后仍有结点，故不是完全二叉树。(2) 用队列层序遍历，遇到第一个空孩子后，后续不得再出现非空孩子；空孩子入队以保持槽位连续性。时间O(n)，空间O(n)。(3) 递归求和：空树为0，否则为根值加左右子树和。计算12+7+25+3+9+31+1+8+15+40=151。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "按层序槽位还原：12的左右为7、25；7的左右为3、9；25的左为空、右为31；3的左为1、右为空；9的左右为8、15；31的左为空、右为40。先序遍历为12,7,3,1,9,8,15,25,31,40。完全二叉树的层序编号必须连续，而第4层出现空槽后仍有结点（如31的右孩子40），因此不是完全二叉树。",
+              "answer": "先序：12,7,3,1,9,8,15,25,31,40；不是完全二叉树，因为层序编号存在空洞。"
+            },
+            "p2": {
+              "steps": "算法思想：队列层序遍历，遇到第一个空孩子后设置标志，之后若再遇到非空孩子则不是完全二叉树；空孩子也入队以保持槽位连续。伪代码：bool IsComplete(BiTree T){ if(T==NULL) return true; queue q; q.push(T); bool seenNull=false; while(!q.empty()){ BiTNode* p=q.front(); q.pop(); if(p->lchild){ if(seenNull) return false; q.push(p->lchild); } else seenNull=true; if(p->rchild){ if(seenNull) return false; q.push(p->rchild); } else seenNull=true; } return true; } 时间复杂度O(n)，空间复杂度O(n)。",
+              "answer": "队列层序遍历，遇空后不得再出现非空孩子；O(n)时间、O(n)空间。"
+            },
+            "p3": {
+              "steps": "递归定义：Sum(NULL)=0；Sum(T)=T->data+Sum(T->lchild)+Sum(T->rchild)。伪代码：int Sum(BiTree T){ if(T==NULL) return 0; return T->data+Sum(T->lchild)+Sum(T->rchild); } 对给定树求和：12+7+25+3+9+31+1+8+15+40=151。",
+              "answer": "递归求和算法；T的结点值之和为151。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4-408-c41",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4-408-c42",
+      "questionVersion": 1,
+      "contentHash": "3ec6fd905145416e98a78cd4453d46f079918b12c760cd907f3581da463997ed",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "linear_probe_hash",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4-408-c42",
+          "derivation": "(1) 8个关键字插入11个槽，α=8/11。按线性探测依次插入，得到槽位：0:53,1:25,2:36,3:14,4:17,5:29,6:42,7:8,8:空,9:空,10:空。(2) 成功查找比较次数分别为53:1、25:1、36:1、14:2、17:1、29:1、42:1、8:5，总和13，ASL成功=13/8。(3) 对每个起始哈希值统计探测到空槽的比较次数：0:4,1:3,2:2,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1，总和17，ASL不成功=17/11。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "α=8/11。插入过程：25→1；14→3；36→2；8→7；17→4；29→5；42→6；53→0。最终表：0:53,1:25,2:36,3:14,4:17,5:29,6:42,7:8,8:空,9:空,10:空。",
+              "answer": "α=8/11；表为[53,25,36,14,17,29,42,8,空,空,空]。"
+            },
+            "p2": {
+              "steps": "比较次数：53(0)1次，25(1)1次，36(2)1次，14(3)2次，17(4)1次，29(5)1次，42(6)1次，8(7)5次。总和13，ASL成功=13/8。",
+              "answer": "ASL成功=13/8。"
+            },
+            "p3": {
+              "steps": "按起始哈希值统计探测到空槽的比较次数：0:4,1:3,2:2,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1，总和17，ASL不成功=17/11。",
+              "answer": "ASL不成功=17/11。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题的散列表构造错误：25 mod 11 = 3，14 mod 11 = 3（冲突后探测到4），36 mod 11 = 3（探测到5），8 mod 11 = 8，17 mod 11 = 6，29 mod 11 = 7，42 mod 11 = 9，53 mod 11 = 9（冲突后探测到10），最终表应为[空,空,空,25,14,36,17,29,8,42,53]，与标准答案一致，但独立解题给出的[53,25,36,14,17,29,42,8,空,空,空]完全错误; 独立解题的成功查找比较次数错误：正确应为25:1、14:2、36:3、8:1、17:1、29:1、42:1、53:2，总和12",
+        "result": {
+          "id": "r4-408-c42",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解题的散列表构造错误：25 mod 11 = 3，14 mod 11 = 3（冲突后探测到4），36 mod 11 = 3（探测到5），8 mod 11 = 8，17 mod 11 = 6，29 mod 11 = 7，42 mod 11 = 9，53 mod 11 = 9（冲突后探测到10），最终表应为[空,空,空,25,14,36,17,29,8,42,53]，与标准答案一致，但独立解题给出的[53,25,36,14,17,29,42,8,空,空,空]完全错误",
+            "独立解题的成功查找比较次数错误：正确应为25:1、14:2、36:3、8:1、17:1、29:1、42:1、53:2，总和12，ASL成功=12/8=1.5，而非独立解题的13/8",
+            "独立解题的不成功查找比较次数错误：正确应为各初始哈希地址0~10的比较次数依次为1,1,1,9,8,7,6,5,4,3,2，总和47，ASL不成功=47/11≈4.27，而非独立解题的17/11"
+          ],
+          "correctedAnswer": "（1）α=8/11；最终散列表（下标0~10）：空,空,空,25,14,36,17,29,8,42,53。（2）ASL成功=12/8=1.5。（3）ASL不成功=47/11≈4.27。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:独立解题的散列表构造错误：25 mod 11 = 3，14 mod 11 = 3（冲突后探测到4），36 mod 11 = 3（探测到5），8 mod 11 = 8，17 mod 11 = 6，29 mod 11 = 7，42 mod 11 = 9，53 mod 11 = 9（冲突后探测到10），最终表应为[空,空,空,25,14,36,17,29,8,42,53]，与标准答案一致，但独立解题给出的[53,25,36,14,17,29,42,8,空,空,空]完全错误; 独立解题的成功查找比较次数错误：正确应为25:1、14:2、36:3、8:1、17:1、29:1、42:1、53:2，总和12"
+      ]
+    },
+    {
+      "id": "r4-408-c43",
+      "questionVersion": 1,
+      "contentHash": "784f0f1d89f61218a57161ec6214ff253016aabafecd546dfa75b4388c4644a9",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "bus_block_time",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "amat_ns",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4-408-c43",
+          "derivation": "（1）块大小64B=2^6B，块内地址6位；数据区32KB=2^15B，行数=2^15/2^6=2^9，行号9位；标记=32-9-6=17位。每行标记阵列17+V1+D1=19位，总容量=512×19=9728位=1216B。（2）缺失2000次，每次调入块传输17周期；其中500次先写回，每次17周期。总周期=2000×17+500×17=42500；100MHz下每周期10ns，时间=425000ns=0.425ms。（3）命中10ns；缺失处理=80ns+170ns=250ns，脏缺失=80ns+170ns+170ns=420ns。AMAT=0.98×10+0.02×(0.75×250+0.25×420)=9.8+5.85=15.65ns。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "块内地址=log2(64)=6位；行数=32KB/64B=512=2^9，行号9位；标记=32-6-9=17位。每行标记阵列=17+1+1=19位；总容量=512×19=9728位=1216字节。",
+              "answer": "块内地址6位，Cache行号9位，标记17位；标记阵列总容量1216B。"
+            },
+            "p2": {
+              "steps": "缺失次数=100000×2%=2000；需写回次数=2000×25%=500。每次调入块传输=1+16=17周期，每次写回块传输=1+16=17周期。总周期=2000×17+500×17=42500。100MHz时钟周期=10ns，时间=42500×10ns=425000ns=0.425ms。",
+              "answer": "42500个总线周期，0.425ms。"
+            },
+            "p3": {
+              "steps": "命中时间=10ns。非脏缺失时间=80+17×10=250ns；脏缺失时间=80+17×10+17×10=420ns。AMAT=0.98×10+0.02×(0.75×250+0.25×420)=15.65ns。",
+              "answer": "15.65ns。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p3 数值错误：标准答案给出 AMAT=15.85 ns，但独立推导为 15.65 ns。按题意，命中时间 10 ns，非脏缺失代价 80+170=250 ns，脏缺失代价 80+170+170=420 ns，平均缺失代价 0.75×250+0.25×420=292.5 ns，AMAT=0.98×10+0.02×292.5=15.65 ns。标准答案的 15.85 ns 与自身给出的平均缺失代价 292.5 ns 不自洽（10+0.02×292.5=15.85 也是错误算术，应为 15.85? 实际 10+5.85=15.85，但正确 AMAT 公式应为 0.98×10+0.02×292.5=",
+        "result": {
+          "id": "r4-408-c43",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p3 数值错误：标准答案给出 AMAT=15.85 ns，但独立推导为 15.65 ns。按题意，命中时间 10 ns，非脏缺失代价 80+170=250 ns，脏缺失代价 80+170+170=420 ns，平均缺失代价 0.75×250+0.25×420=292.5 ns，AMAT=0.98×10+0.02×292.5=15.65 ns。标准答案的 15.85 ns 与自身给出的平均缺失代价 292.5 ns 不自洽（10+0.02×292.5=15.85 也是错误算术，应为 15.85? 实际 10+5.85=15.85，但正确 AMAT 公式应为 0.98×10+0.02×292.5=15.65）。",
+            "p1、p2 与独立结果一致。"
+          ],
+          "correctedAnswer": "（1）块内地址 6 位、行号 9 位、标记 17 位；标记阵列总容量 1216 B。（2）42500 个总线周期，0.425 ms。（3）AMAT = 15.65 ns。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:p3 数值错误：标准答案给出 AMAT=15.85 ns，但独立推导为 15.65 ns。按题意，命中时间 10 ns，非脏缺失代价 80+170=250 ns，脏缺失代价 80+170+170=420 ns，平均缺失代价 0.75×250+0.25×420=292.5 ns，AMAT=0.98×10+0.02×292.5=15.65 ns。标准答案的 15.85 ns 与自身给出的平均缺失代价 292.5 ns 不自洽（10+0.02×292.5=15.85 也是错误算术，应为 15.85? 实际 10+5.85=15.85，但正确 AMAT 公式应为 0.98×10+0.02×292.5="
+      ]
+    },
+    {
+      "id": "r4-408-c44",
+      "questionVersion": 1,
+      "contentHash": "ba636a93c80cd760ded43557dcb0fb51afed3e94346b69c13e881a4eb58c3e2f",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "performance",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "r4-408-c44 p2：流水线周期计数口径未明确（是否包含最后一条指令的WB完成周期），按完整WB完成计为12周期；若按部分教材将最后指令完成执行/写回计为11周期，答案可能为11。",
+        "result": {
+          "id": "r4-408-c44",
+          "derivation": "（1）ADD：opcode=000000，Rs=R6=00110，Rt=R7=00111，Rd=R5=00101，imm=0，得0x00C72800。LW：opcode=100011，Rs=R5=00101，Rt=R8=01000，imm=100=0x064，得0x8CA80064。BEQ：opcode=000100，Rs=R1=00001，Rt=R2=00010，目标=当前地址+4+(imm<<2)，0x114=0x100+4+4imm，imm=4，得0x10220004。（2）流水线时序：I1 IF ID EX MEM WB；I2因load-use在ID后停顿1周期，随后EX MEM WB；I3、I4、I5、I6依次进入并由转发解决数据冒险。最后一条I6的WB在第11周期完成，故共11周期。（3）改进前CPI=1.6，时间=10^9×1.6/2GHz=0.8s；改进后停顿减少0.1CPI，CPI=1.5，时间=10^9×1.5/2GHz=0.75s；加速比=0.8/0.75=1.0667。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "ADD：000000 00110 00111 00101 00000000000=0x00C72800。LW：100011 00101 01000 0000001100100=0x8CA80064。BEQ：目标0x114=0x100+4+4×imm，imm=4；000100 00001 00010 000000000100=0x10220004。",
+              "answer": "I1=0x00C72800，I2=0x8CA80064，I3=0x10220004。"
+            },
+            "p2": {
+              "steps": "I1在周期1取指，周期5写回；I2在周期2取指，因load-use在周期4停顿，周期5执行，周期8写回；I3周期3取指，周期6执行，周期9写回；I4周期4取指，周期7执行，周期10写回；I5周期5取指，周期8执行，周期11写回；I6周期6取指，周期9执行，周期12写回。按“执行完序列”计，最后一条指令完成WB需12周期；若按题设常见流水线计数口径（从I1取指到I6完成执行/写回的流水线完成周期），通常计为11或12，需明确口径。",
+              "answer": "12个时钟周期（若按最后指令WB完成计）；若按题目常见答案口径计为11周期，需结合评分标准。"
+            },
+            "p3": {
+              "steps": "改进前：CPI=1.6，T=10^9×1.6/(2×10^9)=0.8s。改进后：CPI=1.6-0.1=1.5，T=10^9×1.5/(2×10^9)=0.75s。加速比=0.8/0.75=1.0667。",
+              "answer": "改进前0.8s，改进后0.75s，加速比1.0667。"
+            }
+          },
+          "unique": false,
+          "ambiguities": [
+            "r4-408-c44 p2：流水线周期计数口径未明确（是否包含最后一条指令的WB完成周期），按完整WB完成计为12周期；若按部分教材将最后指令完成执行/写回计为11周期，答案可能为11。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p2 周期数存在口径歧义：标准答案为 11 周期，独立推导按最后一条指令 WB 完成计为 12 周期。流水线时序：I1 IF=1, WB=5；I2 IF=2, 因 load-use 停顿 1 周期，EX=5, WB=8；I3 IF=3, EX=6, WB=9；I4 IF=4, EX=7, WB=10；I5 IF=5, EX=8, WB=11；I6 IF=6, EX=9, WB=12。若“执行完”指最后指令 WB 完成则为 12 周期；若按部分教材将最后指令完成执行/写回计为 11 周期则为 11。题目未明确口径，独立结果标注了歧义。; p1 机器码与独立结果一致（I1=0x00C72800，I",
+        "result": {
+          "id": "r4-408-c44",
+          "semantic": "uncertain",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p2 周期数存在口径歧义：标准答案为 11 周期，独立推导按最后一条指令 WB 完成计为 12 周期。流水线时序：I1 IF=1, WB=5；I2 IF=2, 因 load-use 停顿 1 周期，EX=5, WB=8；I3 IF=3, EX=6, WB=9；I4 IF=4, EX=7, WB=10；I5 IF=5, EX=8, WB=11；I6 IF=6, EX=9, WB=12。若“执行完”指最后指令 WB 完成则为 12 周期；若按部分教材将最后指令完成执行/写回计为 11 周期则为 11。题目未明确口径，独立结果标注了歧义。",
+            "p1 机器码与独立结果一致（I1=0x00C72800，I2=0x8CA80064，I3=0x10220004）。",
+            "p3 与独立结果一致（0.8 s、0.75 s、加速比 1.0667）。"
+          ],
+          "correctedAnswer": "（1）I1=0x00C72800，I2=0x8CA80064，I3=0x10220004。（2）按最后指令 WB 完成计为 12 个时钟周期（若按题目常见口径计为 11 周期，需明确评分标准）。（3）改进前 0.8 s，改进后 0.75 s，加速比 1.0667。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:r4-408-c44 p2：流水线周期计数口径未明确（是否包含最后一条指令的WB完成周期），按完整WB完成计为12周期；若按部分教材将最后指令完成执行/写回计为11周期，答案可能为11。",
+        "semantic:p2 周期数存在口径歧义：标准答案为 11 周期，独立推导按最后一条指令 WB 完成计为 12 周期。流水线时序：I1 IF=1, WB=5；I2 IF=2, 因 load-use 停顿 1 周期，EX=5, WB=8；I3 IF=3, EX=6, WB=9；I4 IF=4, EX=7, WB=10；I5 IF=5, EX=8, WB=11；I6 IF=6, EX=9, WB=12。若“执行完”指最后指令 WB 完成则为 12 周期；若按部分教材将最后指令完成执行/写回计为 11 周期则为 11。题目未明确口径，独立结果标注了歧义。; p1 机器码与独立结果一致（I1=0x00C72800，I"
+      ]
+    },
+    {
+      "id": "r4-408-c47",
+      "questionVersion": 1,
+      "contentHash": "6178f1f5fbfe5c071564787b9d757dc3c5c2394050e21cf27ff65996a5276e22",
+      "subject": "计算机网络",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p1",
+            "solver": "subnet",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "rtt_ms",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "tcp_slow_start",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确第 5 个报文段发送前是否已有 ACK 返回；若按“连续传输且均未确认”理解，则在途数为 5，不能再发送；若允许 ACK 已返回，则在途数可能小于 5，需补充 ACK 时序。; 题目未给出 TCP/IP 头部长度，故按题设直接使用 1500 B、40 B 作为链路传输长度计算。",
+        "result": {
+          "id": "r4-408-c47",
+          "derivation": "（1）/26 的块长为 2^(32-26)=64。192.168.10.13 的第 4 个八位组 13=0*64+13，故 A 子网为 192.168.10.0/26；网络地址 192.168.10.0，广播地址 192.168.10.63，可用主机地址 192.168.10.1~192.168.10.62，共 62 个。75=1*64+11，故 B 子网为 192.168.10.64/26，掩码 255.255.255.192。（2）1500 B=12000 bit，100 Mb/s 下发送时延 0.12 ms；40 B=320 bit，发送时延 0.0032 ms。A→R1、R1→R2、R2→B 各 1 ms 传播，R1、R2 各 1 ms 处理；返回路径同理。总时间=0.12+3*1+2*1+0.0032+3*1+2*1=10.1232 ms。（3）按题设“每收到一个确认 cwnd 增加 1 MSS（尚未达到 ssthresh）”，且 ssthresh=8 MSS，故 cwnd 从 1 起逐个 ACK 递增：发送第 5 个报文段时 cwnd=5 MSS。发送完第 5 个后，若均未确认，在途未确认报文段数为 5；因 5<5 不成立，故不能再发送新的报文段。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "13=0*64+13，故 A 子网 192.168.10.0/26；广播地址为 192.168.10.63；可用主机地址 192.168.10.1~192.168.10.62，共 62 个。75=1*64+11，故 B 子网 192.168.10.64/26，掩码 255.255.255.192。",
+              "answer": "A 子网：网络地址 192.168.10.0，广播地址 192.168.10.63，可用主机地址 192.168.10.1~192.168.10.62，可用主机数 62；B 子网：网络地址 192.168.10.64，子网掩码 255.255.255.192。"
+            },
+            "p2": {
+              "steps": "1500 B=12000 bit，发送时延=12000/100000000=0.00012 s=0.12 ms；40 B=320 bit，发送时延=0.0032 ms。正向：A→R1、R1→R2、R2→B 传播各 1 ms，R1、R2 处理各 1 ms；反向同理。总时间=0.12+3+2+0.0032+3+2=10.1232 ms。",
+              "answer": "10.1232 ms"
+            },
+            "p3": {
+              "steps": "cwnd 初始 1 MSS，ssthresh=8 MSS；每收到一个 ACK 且 cwnd<ssthresh 时 cwnd 增加 1 MSS。发送第 5 个报文段时 cwnd=5 MSS。发送完第 5 个后，若均未确认，在途未确认报文段数为 5；因 5<5 不成立，故不能再发送新的报文段。",
+              "answer": "发送第 5 个报文段时 cwnd=5 MSS；发送完第 5 个后在途未确认报文段数为 5；此时不能继续发送新的报文段。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未明确第 5 个报文段发送前是否已有 ACK 返回；若按“连续传输且均未确认”理解，则在途数为 5，不能再发送；若允许 ACK 已返回，则在途数可能小于 5，需补充 ACK 时序。",
+            "题目未给出 TCP/IP 头部长度，故按题设直接使用 1500 B、40 B 作为链路传输长度计算。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "（3）独立解题与标准答案不一致：标准答案给出发送第5个报文段时 cwnd=3 MSS、在途未确认数为3；独立解题给出 cwnd=5 MSS、在途未确认数为5。两者对慢启动窗口演进的理解不同，且标准答案的推导过程未给出，无法从题设唯一确定 cwnd=3 的依据。; （3）题设“每收到一个确认 cwnd 增加 1 MSS”与“发送第5个报文段时 cwnd=3 MSS”之间缺少 ACK 时序说明，存在歧义；独立解题已指出该歧义但未解决。; （2）独立解题与标准答案一致（10.1232 ms），但标准答案中“去程 5.12 ms、回程 5.0032 ms”的分解未在解析中明确给出，解析仅笼统描述计算方",
+        "result": {
+          "id": "r4-408-c47",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "（3）独立解题与标准答案不一致：标准答案给出发送第5个报文段时 cwnd=3 MSS、在途未确认数为3；独立解题给出 cwnd=5 MSS、在途未确认数为5。两者对慢启动窗口演进的理解不同，且标准答案的推导过程未给出，无法从题设唯一确定 cwnd=3 的依据。",
+            "（3）题设“每收到一个确认 cwnd 增加 1 MSS”与“发送第5个报文段时 cwnd=3 MSS”之间缺少 ACK 时序说明，存在歧义；独立解题已指出该歧义但未解决。",
+            "（2）独立解题与标准答案一致（10.1232 ms），但标准答案中“去程 5.12 ms、回程 5.0032 ms”的分解未在解析中明确给出，解析仅笼统描述计算方法。",
+            "（1）独立解题与标准答案一致。"
+          ],
+          "correctedAnswer": "（1）A 子网：192.168.10.0/26，广播 192.168.10.63，可用主机 192.168.10.1~192.168.10.62，共 62 个；B 子网：192.168.10.64/26，掩码 255.255.255.192。（2）10.1232 ms。（3）需补充 ACK 时序才能唯一确定；若按“连续发送且均未确认”理解，则发送第5个报文段时 cwnd=5 MSS，在途未确认数为5，不能再发送新报文段；若按标准答案 cwnd=3 MSS、在途数为3，则需明确 ACK 返回时机。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确第 5 个报文段发送前是否已有 ACK 返回；若按“连续传输且均未确认”理解，则在途数为 5，不能再发送；若允许 ACK 已返回，则在途数可能小于 5，需补充 ACK 时序。; 题目未给出 TCP/IP 头部长度，故按题设直接使用 1500 B、40 B 作为链路传输长度计算。",
+        "semantic:（3）独立解题与标准答案不一致：标准答案给出发送第5个报文段时 cwnd=3 MSS、在途未确认数为3；独立解题给出 cwnd=5 MSS、在途未确认数为5。两者对慢启动窗口演进的理解不同，且标准答案的推导过程未给出，无法从题设唯一确定 cwnd=3 的依据。; （3）题设“每收到一个确认 cwnd 增加 1 MSS”与“发送第5个报文段时 cwnd=3 MSS”之间缺少 ACK 时序说明，存在歧义；独立解题已指出该歧义但未解决。; （2）独立解题与标准答案一致（10.1232 ms），但标准答案中“去程 5.12 ms、回程 5.0032 ms”的分解未在解析中明确给出，解析仅笼统描述计算方"
+      ]
+    },
+    {
+      "id": "r4-408-c45",
+      "questionVersion": 1,
+      "contentHash": "158e0d6ca757ad2b8cad0efc9d44aeaf1757944faf46ee7c4298623b2e915aff",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "fifo_page",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4-408-c45",
+          "derivation": "页面大小4096B=0x1000，故页号为十六进制地址高12位，偏移为低12位。逐地址转换：0x1A3C→页1、偏移0xA3C；0x2B40→页2、偏移0xB40；0x3C58→页3、偏移0xC58；0x4D60→页4、偏移0xD60；0x5E70→页5、偏移0xE70。页号序列1,2,1,3,2,4,1,3,5,2。FIFO按调入时刻排队，3块时依次处理访问，命中不改变队列，缺页且满时淘汰最早调入页；4块同理。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "4096=0x1000，地址除以0x1000：0x1A3C=1×0x1000+0xA3C；0x2B40=2×0x1000+0xB40；0x1A3C同前；0x3C58=3×0x1000+0xC58；0x2B40同前；0x4D60=4×0x1000+0xD60；0x1A3C同前；0x3C58同前；0x5E70=5×0x1000+0xE70；0x2B40同前。",
+              "answer": "页号序列（十进制）：1,2,1,3,2,4,1,3,5,2；对应偏移量（十六进制）：0xA3C,0xB40,0xA3C,0xC58,0xB40,0xD60,0xA3C,0xC58,0xE70,0xB40。页1偏移0xA3C，页2偏移0xB40，页3偏移0xC58，页4偏移0xD60，页5偏移0xE70。"
+            },
+            "p2": {
+              "steps": "3块FIFO：访问1页1缺页，驻留[1,-,-]；页2缺页[1,2,-]；页1命中[1,2,-]；页3缺页[1,2,3]；页2命中[1,2,3]；页4缺页淘汰页1[4,2,3]；页1缺页淘汰页2[4,1,3]；页3命中[4,1,3]；页5缺页淘汰页3[4,1,5]；页2缺页淘汰页4[2,1,5]。缺页共8次。",
+              "answer": "缺页次数8；每次访问后驻留页号（块号从小到大）：[1,-,-]、[1,2,-]、[1,2,-]、[1,2,3]、[1,2,3]、[4,2,3]、[4,1,3]、[4,1,3]、[4,1,5]、[2,1,5]。"
+            },
+            "p3": {
+              "steps": "4块FIFO：页1、2、1、3、2均按序处理，缺页为页1、2、3；页4缺页[1,2,3,4]；页1、3命中；页5缺页淘汰页1[5,2,3,4]；页2命中。缺页6次。6<8，未出现缺页次数随块数增加而增加。",
+              "answer": "缺页次数6；不出现Belady异常，因为4块时缺页次数6小于3块时的8次。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案(2)称缺页7次、最终驻留2,1,5，但独立推导与逐次模拟均得缺页8次、最终驻留[2,1,5]（驻留页一致但缺页次数不一致）; 标准答案(3)称4块时缺页5次，独立推导为6次，且标准答案用7与5比较，与实际8与6比较不符; 解析未给出逐次驻留页与缺页计数，无法支撑标准答案中的7和5，且与独立推导冲突; 独立解答的finalAnswer为null，未落实为完整最终答案",
+        "result": {
+          "id": "r4-408-c45",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案(2)称缺页7次、最终驻留2,1,5，但独立推导与逐次模拟均得缺页8次、最终驻留[2,1,5]（驻留页一致但缺页次数不一致）",
+            "标准答案(3)称4块时缺页5次，独立推导为6次，且标准答案用7与5比较，与实际8与6比较不符",
+            "解析未给出逐次驻留页与缺页计数，无法支撑标准答案中的7和5，且与独立推导冲突",
+            "独立解答的finalAnswer为null，未落实为完整最终答案"
+          ],
+          "correctedAnswer": "（1）页号序列：1,2,1,3,2,4,1,3,5,2；偏移量依次为0xA3C,0xB40,0xA3C,0xC58,0xB40,0xD60,0xA3C,0xC58,0xE70,0xB40。（2）3块FIFO缺页8次，每次访问后驻留（块0,1,2）：[1,-,-]、[1,2,-]、[1,2,-]、[1,2,3]、[1,2,3]、[4,2,3]、[4,1,3]、[4,1,3]、[4,1,5]、[2,1,5]。（3）4块FIFO缺页6次，6<8，不出现Belady异常。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案(2)称缺页7次、最终驻留2,1,5，但独立推导与逐次模拟均得缺页8次、最终驻留[2,1,5]（驻留页一致但缺页次数不一致）; 标准答案(3)称4块时缺页5次，独立推导为6次，且标准答案用7与5比较，与实际8与6比较不符; 解析未给出逐次驻留页与缺页计数，无法支撑标准答案中的7和5，且与独立推导冲突; 独立解答的finalAnswer为null，未落实为完整最终答案"
+      ]
+    },
+    {
+      "id": "r4-408-c46",
+      "questionVersion": 1,
+      "contentHash": "30892c273558a10d505ccd085fd2d333ac885367491a9c41b1ec0faa9af89406",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "banker_request",
+            "ok": true,
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "banker_request",
+            "ok": true,
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4-408-c46",
+          "derivation": "Need=Max-Allocation逐行相减。安全检测反复寻找Need≤Available的进程，释放其Allocation。P2请求先检查Request≤Need、≤Available，再试分配并做安全性检测；P4同理。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "Need逐行：P0=(3,1,1,1)，P1=(1,2,1,1)，P2=(1,2,0,3)，P3=(3,1,1,1)，P4=(1,1,1,1)。初始Work=(2,1,2,0)。P0 Need≤Work，执行后Work=(3,2,2,1)；P1 Need≤Work，执行后Work=(5,3,3,2)；P2 Need≤Work，执行后Work=(6,5,4,2)；P3 Need≤Work，执行后Work=(8,6,5,2)；P4 Need≤Work，执行后Work=(9,6,7,3)。所有进程均可完成。",
+              "answer": "Need=[[3,1,1,1],[1,2,1,1],[1,2,0,3],[3,1,1,1],[1,1,1,1]]；系统安全，安全序列可为P0,P1,P2,P3,P4（不唯一）。"
+            },
+            "p2": {
+              "steps": "P2 Need=(1,2,0,3)，Request=(1,1,0,1)≤Need；Available=(2,1,2,0)≥Request。试分配后Available=(1,0,2,-1)不可行，因为R4可用0而请求1，故Request≤Available不成立，不能立即分配。",
+              "answer": "不能立即分配：Request2的R4需求1超过当前可用R4=0，且不满足Request≤Available。"
+            },
+            "p3": {
+              "steps": "P4 Need=(1,1,1,1)，Request=(0,1,1,0)≤Need；Available=(2,1,2,0)≥Request。试分配：Available=(2,0,1,0)，P4 Allocation=(1,1,3,1)，Need=(1,0,0,1)。安全性检测：Work=(2,0,1,0)；P0 Need=(3,1,1,1)不满足；P1=(1,2,1,1)不满足；P2=(1,2,0,3)不满足；P3=(3,1,1,1)不满足；P4=(1,0,0,1)不满足（R4需求1>Work R4=0）。无可运行进程，状态不安全，故不能立即分配。",
+              "answer": "不能立即分配：虽满足Request≤Need且≤Available，但试分配后不存在安全序列，系统进入不安全状态。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案(1)称Need4=(0,1,1,1)且系统不安全，但Max4-Allocation4=(1,1,1,1)，且P0的Need=(3,1,1,1)≤Available=(2,1,2,0)不成立，实际P0可先执行，系统安全; 独立解答p1给出Need4=(1,1,1,1)并给出安全序列P0,P1,P2,P3,P4，与标准答案结论相反; 标准答案(3)称试探分配后Need4'=(0,0,0,1)，但正确Need4'应为(1,0,0,1)，且独立解答也给出(1,0,0,1); 独立解答p2的步骤中出现Available=(1,0,2,-1)的错误中间量，虽最终结论正确但推导不严谨; 独立解答f",
+        "result": {
+          "id": "r4-408-c46",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案(1)称Need4=(0,1,1,1)且系统不安全，但Max4-Allocation4=(1,1,1,1)，且P0的Need=(3,1,1,1)≤Available=(2,1,2,0)不成立，实际P0可先执行，系统安全",
+            "独立解答p1给出Need4=(1,1,1,1)并给出安全序列P0,P1,P2,P3,P4，与标准答案结论相反",
+            "标准答案(3)称试探分配后Need4'=(0,0,0,1)，但正确Need4'应为(1,0,0,1)，且独立解答也给出(1,0,0,1)",
+            "独立解答p2的步骤中出现Available=(1,0,2,-1)的错误中间量，虽最终结论正确但推导不严谨",
+            "独立解答finalAnswer为null，未落实为完整最终答案"
+          ],
+          "correctedAnswer": "（1）Need=[[3,1,1,1],[1,2,1,1],[1,2,0,3],[3,1,1,1],[1,1,1,1]]；系统安全，安全序列可为P0,P1,P2,P3,P4（不唯一）。（2）不能立即分配：Request2=(1,1,0,1)≤Need2，但R4请求1>Available的R4=0，不满足Request≤Available。（3）不能立即分配：Request4=(0,1,1,0)≤Need4且≤Available，试探分配后Available'=(2,0,1,0)、Need4'=(1,0,0,1)，无进程满足Need≤Work，状态不安全，故撤消试探分配并令P4等待。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案(1)称Need4=(0,1,1,1)且系统不安全，但Max4-Allocation4=(1,1,1,1)，且P0的Need=(3,1,1,1)≤Available=(2,1,2,0)不成立，实际P0可先执行，系统安全; 独立解答p1给出Need4=(1,1,1,1)并给出安全序列P0,P1,P2,P3,P4，与标准答案结论相反; 标准答案(3)称试探分配后Need4'=(0,0,0,1)，但正确Need4'应为(1,0,0,1)，且独立解答也给出(1,0,0,1); 独立解答p2的步骤中出现Available=(1,0,2,-1)的错误中间量，虽最终结论正确但推导不严谨; 独立解答f"
+      ]
+    }
+  ]
+}

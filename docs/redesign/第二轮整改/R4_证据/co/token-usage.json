@@ -1,0 +1,36 @@
+{
+  "calls": 81,
+  "promptTokens": 70481,
+  "completionTokens": 30735,
+  "totalTokens": 101216,
+  "models": [
+    "deepseek-v4.1-flash",
+    "mimo-v2.6-pro"
+  ],
+  "byModel": {
+    "mimo-v2.6-pro": {
+      "calls": 45,
+      "promptTokens": 37965,
+      "completionTokens": 15343,
+      "totalTokens": 53308,
+      "listCost": 0.0,
+      "allowance": 0.0
+    },
+    "deepseek-v4.1-flash": {
+      "calls": 36,
+      "promptTokens": 32516,
+      "completionTokens": 15392,
+      "totalTokens": 47908,
+      "listCost": 0.01390562,
+      "allowance": 0.00834337
+    }
+  },
+  "solveCalls": 40,
+  "reviewCalls": 41,
+  "goCalls": 36,
+  "listCostTotal": 0.01390562,
+  "allowanceTotal": 0.00834337,
+  "firstAt": "2026-12-13T17:09:42+0800",
+  "lastAt": "2026-12-13T18:04:03+0800",
+  "amount": "部分调用由 OpenCode Go 额度覆盖（cost=0, list_cost/allowance 已记录），早期 MiMo 直连调用金额 unknown"
+}

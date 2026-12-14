@@ -1,0 +1,310 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:44:47+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c04-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "75a355cd881bde0aec4d3f994548b5985a721fed2a4bbd62139369de93a370ca",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "时隙 ALOHA 的有效性依赖于时隙长度不小于传播时延；题目未明确给出时隙长度，但相较其他三项，D 是唯一可能避免该冲突的改进。",
+        "result": {
+          "id": "cn-c04-n02-q3",
+          "derivation": "设站点 A 在 t=0 发送，信号传播时延 τ=1 μs。站点 B 在 t=0.5 μs 时检测信道，由于 A 的信号尚未到达 B，B 误判为空闲并立即发送，故在传播时延造成的脆弱期内发生冲突。逐项分析：A 项，非坚持 CSMA 在检测到信道忙时随机退避后再监听，但本题 B 在 t=0.5 μs 时检测到的是空闲，非坚持 CSMA 对“检测为空闲”的站点仍立即发送，因此不能消除该传播时延导致的冲突；B 项，帧时长由 100 μs 缩短为 50 μs，只改变冲突持续时间，不改变传播时延决定的冲突窗口，仍会在 t=0.5 μs 发生冲突；C 项，增大传播时延会使信号到达更晚，冲突窗口变大，反而更易冲突；D 项，时隙 ALOHA 要求按全局时隙边界发送，若时隙长度不小于传播时延，可使站点在发送前等待到时隙边界，从而避免在传播时延窗口内立即发送，是四项中最能避免此类冲突的措施。",
+          "optionChecks": [
+            "A: 不成立。非坚持 CSMA 仅在检测到信道忙时随机退避；B 在 t=0.5 μs 检测为空闲，仍立即发送，冲突仍发生。",
+            "B: 不成立。缩短帧时长只减少冲突占用时间，不改变传播时延造成的冲突窗口。",
+            "C: 不成立。增大传播时延使信号更晚到达，冲突窗口扩大，冲突更严重。",
+            "D: 成立。按全局时隙边界发送可避免在传播时延窗口内立即发送，从而避免此类冲突。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "时隙 ALOHA 的有效性依赖于时隙长度不小于传播时延；题目未明确给出时隙长度，但相较其他三项，D 是唯一可能避免该冲突的改进。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "题目与解析将时隙 ALOHA 描述为可避免此类冲突，但时隙 ALOHA 本身不带载波监听，且仅靠时隙对齐并不能保证避免传播时延窗口内的冲突；若时隙长度小于传播时延，仍可能冲突。; 独立解法已指出时隙长度未给出、有效性依赖时隙长度不小于传播时延，但标准解析未落实该限定，仍断言 D 可避免冲突，存在过度确定。; 四个选项均不能严格消除该传播时延冲突，D 只是相对最有效，题目措辞与解析应改为“最能降低/缓解”而非“避免”。",
+        "result": {
+          "id": "cn-c04-n02-q3",
+          "semantic": "consistent",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "题目与解析将时隙 ALOHA 描述为可避免此类冲突，但时隙 ALOHA 本身不带载波监听，且仅靠时隙对齐并不能保证避免传播时延窗口内的冲突；若时隙长度小于传播时延，仍可能冲突。",
+            "独立解法已指出时隙长度未给出、有效性依赖时隙长度不小于传播时延，但标准解析未落实该限定，仍断言 D 可避免冲突，存在过度确定。",
+            "四个选项均不能严格消除该传播时延冲突，D 只是相对最有效，题目措辞与解析应改为“最能降低/缓解”而非“避免”。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:时隙 ALOHA 的有效性依赖于时隙长度不小于传播时延；题目未明确给出时隙长度，但相较其他三项，D 是唯一可能避免该冲突的改进。",
+        "semantic:题目与解析将时隙 ALOHA 描述为可避免此类冲突，但时隙 ALOHA 本身不带载波监听，且仅靠时隙对齐并不能保证避免传播时延窗口内的冲突；若时隙长度小于传播时延，仍可能冲突。; 独立解法已指出时隙长度未给出、有效性依赖时隙长度不小于传播时延，但标准解析未落实该限定，仍断言 D 可避免冲突，存在过度确定。; 四个选项均不能严格消除该传播时延冲突，D 只是相对最有效，题目措辞与解析应改为“最能降低/缓解”而非“避免”。"
+      ]
+    },
+    {
+      "id": "cn-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "71281ef1c1adfc827130fe97f13da275bde007c4122c61bc357d85ed1240941c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n04-q1",
+          "derivation": "接收方在数据帧发送成功后等待 SIFS=10 μs，然后开始发送 ACK。ACK 发送时延为 20 μs，忽略传播时延，因此 ACK 发送结束时刻为 10+20=30 μs。ACK 发送结束后，其他站点必须再等待 DIFS=28 μs，才能开始竞争信道。故从接收方开始发送 ACK 到其他站点判定信道可重新竞争，至少需要 20+28=48 μs。",
+          "optionChecks": [],
+          "finalAnswer": "48",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "2c826e6a6f57c3bdef4eeef55748e5794f7d4cd54eeb5a5ead92b1ef8fabff14",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c04-n01-q1",
+          "derivation": "TDM 中每帧固定有 N=16 个时隙，每时隙 b=8 比特，帧频 f=8000 帧/秒。每用户每帧恰好获得 1 个时隙，因此每用户数据率为 b×f=8×8000=64000 比特/秒。STDM 每帧平均只有 k=4 个用户发送，每用户仍占 1 个时隙、每时隙 8 比特，故每帧平均承载 4×8=32 比特。设 STDM 帧频为 f'，则每用户数据率为 (b×f')/k=8f'/4=2f' 比特/秒。令 2f'=64000，得 f'=32000 帧/秒。也可从总比特率守恒验证：TDM 总比特率 16×8×8000=1024000 比特/秒；STDM 每帧 32 比特，故 f'=1024000/32=32000 帧/秒。",
+          "optionChecks": [],
+          "finalAnswer": "32000",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导与标准答案数值冲突：独立结果为 32000 帧/秒，标准答案为 2000 帧/秒; 独立推导中的每用户数据率公式 (b×f')/k 有误：每帧含 k 个用户时隙，每用户每帧仍传 b 比特，故每用户数据率应为 b×f'，而非 b×f'/k; 独立推导的总比特率守恒验证也错误地把 TDM 总比特率 1024000 bps 当作 STDM 总比特率；STDM 每帧仅 32 比特，若保持每用户 64000 bps，则总比特率应为 4×64000=256000 bps，对应 f'=256000/32=8000 帧/秒（若按每帧 4 个活跃用户各传 8 比特、每用户每帧 8 比特，则每用户数据率 ",
+        "result": {
+          "id": "cn-c04-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导与标准答案数值冲突：独立结果为 32000 帧/秒，标准答案为 2000 帧/秒",
+            "独立推导中的每用户数据率公式 (b×f')/k 有误：每帧含 k 个用户时隙，每用户每帧仍传 b 比特，故每用户数据率应为 b×f'，而非 b×f'/k",
+            "独立推导的总比特率守恒验证也错误地把 TDM 总比特率 1024000 bps 当作 STDM 总比特率；STDM 每帧仅 32 比特，若保持每用户 64000 bps，则总比特率应为 4×64000=256000 bps，对应 f'=256000/32=8000 帧/秒（若按每帧 4 个活跃用户各传 8 比特、每用户每帧 8 比特，则每用户数据率 8f'，令 8f'=64000 得 f'=8000）",
+            "标准答案 2000 帧/秒的推导也有问题：其计算 64000/8=8000 个用户时隙/秒，再除以每帧 4 个用户时隙得 2000 帧/秒，但每用户每帧传 8 比特、每帧 4 个用户时隙，每用户数据率应为 8×f'，令 8f'=64000 得 f'=8000 帧/秒，而非 2000",
+            "题目条件与标准答案、独立答案三者不一致，需重新明确 STDM 帧结构与每用户数据率定义后重算"
+          ],
+          "correctedAnswer": "8000"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导与标准答案数值冲突：独立结果为 32000 帧/秒，标准答案为 2000 帧/秒; 独立推导中的每用户数据率公式 (b×f')/k 有误：每帧含 k 个用户时隙，每用户每帧仍传 b 比特，故每用户数据率应为 b×f'，而非 b×f'/k; 独立推导的总比特率守恒验证也错误地把 TDM 总比特率 1024000 bps 当作 STDM 总比特率；STDM 每帧仅 32 比特，若保持每用户 64000 bps，则总比特率应为 4×64000=256000 bps，对应 f'=256000/32=8000 帧/秒（若按每帧 4 个活跃用户各传 8 比特、每用户每帧 8 比特，则每用户数据率 "
+      ]
+    },
+    {
+      "id": "cn-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "eb9f7f926334c7afec541c8a6c90a45acb0ba35bc3a113dfcf30eecef9b2255e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n02-q2",
+          "derivation": "时隙 ALOHA 的吞吐量公式为 S=G·e^{-G}，纯 ALOHA 的吞吐量公式为 S=G·e^{-2G}。代入 G=1.0：时隙 ALOHA S=1×e^{-1}=1/e≈0.3679≈0.368；纯 ALOHA S=1×e^{-2}=1/e^2≈0.1353≈0.135。因此正确说法是时隙 ALOHA 约 0.368、纯 ALOHA 约 0.135。",
+          "optionChecks": [
+            "A: 时隙 ALOHA≈0.368、纯 ALOHA≈0.135，与公式计算一致，正确",
+            "B: 纯 ALOHA 的 0.184 不等于 e^{-2}≈0.135，错误",
+            "C: 将两协议吞吐量颠倒，且 0.184 也不对应任一公式，错误",
+            "D: 时隙 ALOHA 的 0.271 不等于 e^{-1}≈0.368，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "2878b473746c14b3628ccec3f71e453491d7fe7ac08491c2fcb126fdcccce42e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n04-q3",
+          "derivation": "802.11 二进制指数退避中，竞争窗口通常表示为 CW=2^k-1，取值序列 15、31、63……。首次发送前 CW=15，退避从 [0,15] 取值；第一次冲突后 CW 更新为 2×15+1=31，退避从 [0,31] 取值；第二次冲突后 CW 更新为 2×31+1=63，退避从 [0,63] 取值。题目明确两次冲突后均取 r=3，因此第一次冲突后等待 3 个时隙，第二次冲突后等待 3 个时隙，总计 3+3=6 个时隙。选项 A 对两次等待时长和总数的描述正确，但未说明第二次冲突后的窗口范围；选项 B 正确说明第一次冲突后 CW=31 且从 [0,31] 取 r=3，同时给出总等待 6 个时隙，是唯一完整且正确的选项。选项 C 将 CW 写成 30，不符合 802.11 的 CW=2^k-1 表示；选项 D 错误地认为冲突后重置为 CWmin。",
+          "optionChecks": [
+            "A: 两次各等待 3 个时隙、共 6 个时隙的时长结论正确，但未交代第一次冲突后 CW=31，表述不完整",
+            "B: 第一次冲突后 CW=31，退避从 [0,31] 取 r=3，两次共 3+3=6 个时隙，正确",
+            "C: CW 应为 31 而非 30，错误",
+            "D: 冲突后应增大 CW，不应重置为 CWmin=15，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "ed44810f23453f036c124d58f5d6e68e15da0e270b837b3a3c7658ea45740a03",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n05-q1",
+          "derivation": "令牌绕环一周的时延包括：令牌帧发送时延、环路传播时延，以及每个站点的转发（存储转发）时延。令牌帧长度为 3 字节=24 bit，数据率为 4 Mbit/s=4×10^6 bit/s，故发送时延为 24/(4×10^6)=6×10^-6 s=6 μs。环路传播时延为 4 μs。8 个站点的转发时延为 8×1.2 μs=9.6 μs。总时延为 6+4+9.6=19.6 μs。",
+          "optionChecks": [],
+          "finalAnswer": "19.6",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

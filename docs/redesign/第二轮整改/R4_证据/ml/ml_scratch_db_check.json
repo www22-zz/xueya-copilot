@@ -1,0 +1,106 @@
+{
+ "course": {
+  "id": "course-machine-learning",
+  "name": "机器学习",
+  "kind": "platform_course",
+  "visibility": "public",
+  "status": "published",
+  "category": "人工智能与数据科学"
+ },
+ "nodeCounts": {
+  "n": 59,
+  "chapters": 10
+ },
+ "leafSample": [
+  {
+   "id": "ml-c01-n01",
+   "title": "机器学习定义与任务类型",
+   "level": 1,
+   "l1len": 262,
+   "l2len": 597,
+   "l2tail": "若要预测“点击后停留多少秒”，输出为连续值，就变成回归任务。",
+   "goals_json": "[\"能用自己的话给出机器学习的工作定义，并区分传统规则程序与从数据学习\",\"能按标签形态与输出类型区分分类、回归、聚类、排序与生成任务\",\"能针对一个实际需求判断属于哪类任务并说明评价方式\"]"
+  },
+  {
+   "id": "ml-c01-n02",
+   "title": "监督、无监督与强化学习",
+   "level": 1,
+   "l1len": 217,
+   "l2len": 571,
+   "l2tail": "机器人走迷宫，只有在到达目标或摔倒时才得到奖励，是强化学习。",
+   "goals_json": "[\"能区分监督、无监督与强化学习的数据与信号形态\",\"能判断给定场景应采用哪类学习范式并说明理由\",\"能说明强化学习与监督学习在反馈结构上的本质差异\"]"
+  },
+  {
+   "id": "ml-c01-n03",
+   "title": "数据集划分与泛化",
+   "level": 1,
+   "l1len": 181,
+   "l2len": 544,
+   "l2tail": "改为用早期年份训练、最近年份测试，并单独留出验证集选超参数。",
+   "goals_json": "[\"能说明训练集、验证集、测试集各自的职责与划分原则\",\"能解释经验风险与泛化误差的差别，并说明为什么训练误差不能代表泛化\",\"能识别分布偏移与数据泄漏对评估结论的破坏并给出修正办法\"]"
+  }
+ ],
+ "leafStats": {
+  "leaves": 49,
+  "minL1": 137,
+  "maxL1": 268,
+  "minL2": 414,
+  "maxL2": 992,
+  "emptyGoals": 0
+ },
+ "resources": {
+  "n": 98
+ },
+ "sources": [
+  {
+   "id": "src-islr",
+   "title": "An Introduction to Statistical Learning",
+   "license_status": "reference_only"
+  },
+  {
+   "id": "src-mit-6-036",
+   "title": "MIT OCW 6.036 Introduction to Machine Learning",
+   "license_status": "cc"
+  },
+  {
+   "id": "src-sklearn",
+   "title": "scikit-learn User Guide",
+   "license_status": "authorized"
+  },
+  {
+   "id": "src-stanford-cs229",
+   "title": "Stanford CS229: Machine Learning",
+   "license_status": "reference_only"
+  }
+ ],
+ "questions": {
+  "n": 0
+ },
+ "catalogOtherCoursesUnchanged": [
+  {
+   "id": "course-computer-network",
+   "name": "计算机网络",
+   "status": "published"
+  },
+  {
+   "id": "course-computer-organization",
+   "name": "计算机组成原理",
+   "status": "published"
+  },
+  {
+   "id": "course-data-structures",
+   "name": "数据结构",
+   "status": "published"
+  },
+  {
+   "id": "course-machine-learning",
+   "name": "机器学习",
+   "status": "published"
+  },
+  {
+   "id": "course-operating-system",
+   "name": "操作系统",
+   "status": "published"
+  }
+ ]
+}

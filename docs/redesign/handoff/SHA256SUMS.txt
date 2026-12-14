@@ -1,0 +1,9 @@
+# Cross-device handoff data (local pack + Git source references)
+# Local pack: C:\Users\12638\Downloads\xueya_handoff_20261213\
+fc02056da4593880698efc432177707b59e093c738e3bb29b41af98eaa7d0008  delivery-r1.sqlite  6959104
+ba5352df61d0841ddf6162a990205340a589131b896bae59fded8f7e94504247  user-uncommitted.patch  11382
+5128a2db61a2ef2e1412ef8c1aecbe632ea4b7fe4923d1d1eb74c8ec0b9d7c32  backend/xueya/data/redesign/exam408-generated.json  788367
+fef8798c3cfb13092477129175efa1c9e1df31aef422bf1eff2321ceec1ae3fa  backend/xueya/data/redesign/audit/audit-v2-exam408.json  809530
+14938f087aaf78fbf659e1e1721861cc4700abc06bc05e2b8d4d7bf84e95fbf9  backend/xueya/data/redesign/audit/audit-v2-courses.json  1147513
+4a405d0bce06e39adc033be856fa8abc36306b24914e59702a46fe62227958c8  backend/xueya/data/redesign/audit/audit-v2-ai-exam.json  145439
+d1967bc5bd972748bb5f1c649f0120d81b260e7d115cffd7b23aee99850faeda  backend/xueya/data/redesign/r4-comprehensive-candidates.json  36073

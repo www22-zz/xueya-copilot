@@ -1,0 +1,14 @@
+course=course-ai-agent
+gate=qa-v2.0
+chapters=9
+leaves=48
+gaps={}
+singleTypeNodes={}
+emptyContentNodes=[]
+publishedForCourse=146
+fileApproved=146
+publishedDelta={"baseline": 1006, "expected": 1152, "actual": 1152, "newlyPublished": 146}
+otherCoursesUnchanged=True
+attemptsUnchanged=True
+byType={"single": 78, "multiple": 36, "short": 27, "fill": 5}
+ok=True

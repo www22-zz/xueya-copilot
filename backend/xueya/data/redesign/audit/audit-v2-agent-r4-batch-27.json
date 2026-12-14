@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:58+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c05-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "f9bcfcc9ce998afa83c97f999c4a6b07e1a4baff458cbfe5d7083ffc6df69ee8",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c05-n05-q2",
+          "derivation": "题干描述长期记忆中的冲突合并：当同一主题出现新信息时，常见规则是“新值覆盖旧值”，同时为了可追溯与审计，需要保留被覆盖的旧版本。因此空格应填“旧”或“历史”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "旧",
+            "历史"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c05-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "a12a9b49565c925cdbedb70947f6773616a8a9aa0c06ed363f7591f2c30560ee",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n04-q3",
+          "derivation": "该题为简答题，要求给出长文档处理中“先摘要、再按需读取原文”的流程，并说明如何检验压缩未丢失关键信息。核心思想是分层压缩与可回溯检索：先建立全局摘要和索引，保留原文定位信息；回答或执行任务时先查摘要/索引，必要时回读原文片段。检验时应以原文为基准，通过关键信息清单、问答/任务测试、引用回溯和人工抽检等方式验证摘要的覆盖性与忠实性。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1) 对长文档分块，逐块生成块级摘要，并记录每块在原文中的位置（如页码、段落号、字符偏移）。2) 汇总块级摘要生成全局摘要/大纲，同时建立关键词、实体、章节标题到原文位置的索引。3) 当 Agent 需要回答具体问题或执行任务时，先检索全局摘要与相关块摘要，判断所需信息所在位置。4) 若摘要信息不足或需要精确引用，则按索引回读对应原文片段，再基于原文片段作答。5) 将本次用到的摘要、原文位置和结论记录下来，便于后续复用与审计。",
+              "answer": "先分块摘要并保留原文定位信息，再汇总为全局摘要和索引；处理具体问题时先查摘要/索引，信息不足时按定位回读原文片段，最后基于原文作答并记录引用位置。"
+            },
+            "p2": {
+              "steps": "1) 预先从原文提取关键信息清单（关键实体、数字、日期、结论、约束条件、操作步骤等），检查摘要是否覆盖。2) 设计一组针对原文的问题或任务，分别仅用摘要和用“摘要+按需回读原文”完成，比较答案正确性与完整性。3) 对摘要中的每个关键结论做引用回溯，确认能在原文中找到对应依据且无歪曲。4) 进行人工抽检或使用独立评审，检查摘要是否遗漏重要限定条件、否定信息或上下文。5) 若发现遗漏或错误，调整分块粒度、摘要提示或索引策略，并重复上述检验。",
+              "answer": "以原文为基准建立关键信息清单，检查摘要覆盖度；用问答/任务测试比较仅摘要与摘要加回读原文的结果；对关键结论做引用回溯和人工抽检，发现遗漏则调整摘要与索引策略并复测。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c05-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "393725f8d17a25cbde79ac56668c4bd8a36fcbfae9f4d9d9fd66021c3375613e",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c05-n05-q1",
+          "derivation": "记忆写入策略应在可复用性、稳定性、可追溯性和存储成本之间平衡。A 把所有对话原样追加会引入大量冗余、噪声和隐私风险，且检索效率低；B 只写入可复用且稳定的信息，并记录来源、时间与置信度，既保留有价值记忆，又支持后续验证、更新和冲突处理，最合理；C 只写入模型思考过程通常不可靠、不可复用，且可能包含错误推理；D 完全不写入任何信息会使 Agent 无法积累经验，不合理。因此选 B。",
+          "optionChecks": [
+            "A: 不合理。原样追加全部对话会造成冗余、噪声、隐私与检索负担。",
+            "B: 合理。写入可复用且稳定的信息，并记录来源、时间与置信度，便于追溯、更新和冲突处理。",
+            "C: 不合理。思考过程不一定可靠或可复用，且可能包含错误推理。",
+            "D: 不合理。完全不写入信息使 Agent 无法积累和复用经验。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c05-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

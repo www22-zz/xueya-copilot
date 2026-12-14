@@ -1,0 +1,912 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:58+0800",
+  "total": 18,
+  "approved": 15,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "dl-c04-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "ae85b800ecbb7cd574bd42b839e121328b4ac134a63d6d06c44b7f885946fbf3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n01-q1",
+          "derivation": "Adam 的核心是在每个参数维度上同时维护梯度的一阶矩估计 m_t 和二阶矩估计 v_t，二者均为指数移动平均；并对 m_t、v_t 做偏差修正得到 m_hat、v_hat，再用 m_hat/(sqrt(v_hat)+eps) 作为更新方向，从而对每个参数自适应地缩放步长。因此主要特点是“使用一阶矩与二阶矩的指数移动平均并做偏差修正，自适应调整每个参数的步长”。",
+          "optionChecks": [
+            "A: 错误。Adam 同时使用一阶矩和二阶矩，并非只有一阶矩。",
+            "B: 正确。准确描述了 Adam 的一阶/二阶指数移动平均、偏差修正和逐参数自适应步长。",
+            "C: 错误。Adam 仍需要设置学习率（或其调度），只是对每个参数做自适应缩放。",
+            "D: 错误。Adam 是通用优化算法，并不限于凸优化问题。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "ef854cc880b305352690624f20ab05dae19bca75ad7aac3c3e03f6d97d9845cd",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n01-q2",
+          "derivation": "SGD 更新式 w ← w - eta·grad 中，eta 乘以梯度后从参数中减去，控制每次沿负梯度方向移动的幅度，因此 eta 是学习率（步长）。",
+          "optionChecks": [],
+          "finalAnswer": "学习率",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "ea4588df582150dfe563cf4e4f280736a952081932047a9e4d5bc0b6507a5359",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c04-n02-q2",
+          "derivation": "训练初期将学习率从很小的值逐步线性提升到预设目标值，以避免初始阶段参数更新过大或优化器统计量不稳定，这种策略在深度学习中称为 warmup（学习率预热）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "warmup",
+            "学习率预热",
+            "预热"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c04-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "87dd1f4eb2d851c07c671eba04b800313de330320de28b257a345ce61fa0171e",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n02-q3",
+          "derivation": "逐项判断：A 阶梯衰减（step decay）通常每隔固定轮数将学习率乘以小于 1 的衰减因子，正确；B warmup 在训练初期使用较小学习率，可减缓 Adam 二阶矩估计尚未稳定时的过大更新，正确；C 余弦退火可与热重启结合为 cosine annealing with warm restarts，正确；D 学习率调度对 SGD、Adam 等优化器均适用，说只对 SGD 有效且对 Adam 完全无效错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，阶梯衰减按固定轮数乘以小于 1 的因子。",
+            "B: 正确，warmup 有助于 Adam 初期二阶矩估计稳定。",
+            "C: 正确，余弦退火可与热重启组合。",
+            "D: 错误，学习率调度并非只对 SGD 有效。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "1a4a1122a04ce352c0deaaf6e584dc4019d55dd5be389014134138716e85be3c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n01-q3",
+          "type": "short",
+          "derivation": "（1）设第 t 步梯度为 g_t，一阶矩估计 m_t 与二阶矩估计 v_t 的递推为 m_t = β1 m_{t-1} + (1-β1) g_t，v_t = β2 v_{t-1} + (1-β2) g_t^2，初值 m_0=0, v_0=0。由于初值为零，早期估计偏向 0，因此做偏差修正：\\hat m_t = m_t/(1-β1^t)，\\hat v_t = v_t/(1-β2^t)。m_t 是梯度的指数滑动平均，用于估计梯度的一阶矩（动量方向），平滑随机梯度噪声并加速一致方向；v_t 是梯度平方的指数滑动平均，用于估计梯度二阶矩（逐参数尺度），使不同参数获得自适应步长；偏差修正消除零初始化造成的早期矩估计偏小。Adam 参数更新通常为 θ_t = θ_{t-1} - η \\hat m_t/(\\sqrt{\\hat v_t}+ε)。（2）在 Adam 上直接对损失加 L2 惩罚，等价于把梯度替换为 g_t + λθ_{t-1}，该惩罚项会进入 m_t 和 v_t，从而被 Adam 的自适应分母缩放，且与动量耦合；而 AdamW 将权重衰减从梯度/自适应矩估计中解耦，不把 λθ 加入 g_t，而是在参数更新后单独做收缩。因此二者一般不等价。AdamW 的典型更新为：m_t = β1 m_{t-1} + (1-β1) g_t，v_t = β2 v_{t-1} + (1-β2) g_t^2，\\hat m_t = m_t/(1-β1^t)，\\hat v_t = v_t/(1-β2^t)，θ_t = θ_{t-1} - η \\hat m_t/(\\sqrt{\\hat v_t}+ε) - η λ θ_{t-1}（也可写成 θ_t = (1-ηλ)θ_{t-1} - η \\hat m_t/(\\sqrt{\\hat v_t}+ε)）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）m_t=β1 m_{t-1}+(1-β1)g_t，v_t=β2 v_{t-1}+(1-β2)g_t^2；\\hat m_t=m_t/(1-β1^t)，\\hat v_t=v_t/(1-β2^t)。m_t/\\hat m_t 估计梯度一阶矩（动量、平滑噪声），v_t/\\hat v_t 估计梯度二阶矩（逐参数自适应步长），偏差修正消除零初始化导致的早期估计偏小。（2）L2 惩罚把 λθ 加入梯度，使其进入 Adam 的一阶/二阶矩并被自适应分母缩放且与动量耦合；AdamW 将权重衰减解耦，不把 λθ 加入梯度。AdamW 更新：θ_t=θ_{t-1}-η\\hat m_t/(\\sqrt{\\hat v_t}+ε)-ηλθ_{t-1}，即 θ_t=(1-ηλ)θ_{t-1}-η\\hat m_t/(\\sqrt{\\hat v_t}+ε)。",
+          "parts": {
+            "p1": {
+              "steps": "定义 g_t 为第 t 步梯度。一阶矩：m_t=β1 m_{t-1}+(1-β1)g_t，m_0=0；二阶矩：v_t=β2 v_{t-1}+(1-β2)g_t^2，v_0=0。偏差修正：\\hat m_t=m_t/(1-β1^t)，\\hat v_t=v_t/(1-β2^t)。作用：m_t 提供动量方向并平滑梯度噪声；v_t 提供逐参数梯度尺度以实现自适应学习率；偏差修正补偿零初始化使早期矩估计偏小的问题。",
+              "answer": "m_t=β1 m_{t-1}+(1-β1)g_t，v_t=β2 v_{t-1}+(1-β2)g_t^2；\\hat m_t=m_t/(1-β1^t)，\\hat v_t=v_t/(1-β2^t)。m_t 估计梯度一阶矩（动量、平滑噪声），v_t 估计梯度二阶矩（逐参数自适应步长），偏差修正消除零初始化导致的早期估计偏小。"
+            },
+            "p2": {
+              "steps": "若在损失中加 (λ/2)||θ||^2，则梯度变为 g_t+λθ_{t-1}，该附加项进入 m_t 与 v_t，被 Adam 的自适应分母缩放并与动量耦合。AdamW 不把 λθ 加入梯度，而是在自适应更新之外单独施加权重衰减，因此一般不等价。AdamW 更新：m_t=β1 m_{t-1}+(1-β1)g_t，v_t=β2 v_{t-1}+(1-β2)g_t^2，\\hat m_t=m_t/(1-β1^t)，\\hat v_t=v_t/(1-β2^t)，θ_t=θ_{t-1}-η\\hat m_t/(\\sqrt{\\hat v_t}+ε)-ηλθ_{t-1}。",
+              "answer": "L2 惩罚把 λθ 加入梯度，使其进入 Adam 的一阶/二阶矩并被自适应分母缩放且与动量耦合；AdamW 将权重衰减解耦，不把 λθ 加入梯度。AdamW 更新：θ_t=θ_{t-1}-η\\hat m_t/(\\sqrt{\\hat v_t}+ε)-ηλθ_{t-1}，即 θ_t=(1-ηλ)θ_{t-1}-η\\hat m_t/(\\sqrt{\\hat v_t}+ε)。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "b2526bb2b12a41ebbb80770ab9ae0453317deeb6e491c61be70c90ed45f47803",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n02-q1",
+          "type": "single",
+          "derivation": "余弦退火学习率调度通常令学习率按余弦函数从初始最大值平滑下降到最小值（常为 0 或一个很小的下界），其典型形式为 η_t = η_min + (η_max-η_min)(1+cos(π t/T))/2。因此学习率随训练步数从最大值平滑下降到最小值。逐项检查：A 描述符合余弦退火典型行为；B 是恒定学习率，不符合；C 是学习率增大到无穷大，不符合；D 是训练结束前突然降为 0，不符合余弦退火的平滑下降特征。",
+          "optionChecks": [
+            "A: 学习率随训练步数从最大值平滑下降到最小值，符合余弦退火典型行为，成立。",
+            "B: 学习率在整个训练过程中恒定不变，这是恒定学习率而非余弦退火，不成立。",
+            "C: 学习率逐步增大到无穷大，与余弦退火下降趋势相反，不成立。",
+            "D: 学习率只在训练结束前一跃降为 0，这是阶跃式下降而非余弦平滑退火，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "167d412b3d8dac073e13f9f01e9d6fff837d069d2dc0d1c326abf5d1e01f7207",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n03-q1",
+          "derivation": "Dropout 在训练阶段以概率 p 将隐藏单元输出置零，并对保留下来的单元按 1/(1-p) 缩放，使该层输出的期望与不使用 Dropout 时一致（inverted dropout）。推理阶段不进行随机置零，使用全部单元，且由于训练时已做 1/(1-p) 缩放，推理时不再额外缩放。逐项检查：A 正确描述 inverted dropout；B 错误，推理不随机置零；C 错误，推理阶段不应随机置零；D 错误，训练时需按 1/(1-p) 缩放，推理时也不应把输出乘以 p。",
+          "optionChecks": [
+            "A: 正确，训练随机置零并按 1/(1-p) 缩放保留单元，推理使用全部单元且不再缩放",
+            "B: 错误，推理阶段不随机置零",
+            "C: 错误，推理阶段随机置零会引入噪声并改变期望输出",
+            "D: 错误，训练时需缩放，推理时乘以 p 会错误缩小输出"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "bc9aadedd1ddfc7075d9ac34c91fd440273272dc33bd9d2c6d53566fd7a8f356",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n03-q2",
+          "derivation": "损失 L 加上 (lambda/2)||w||^2 后，对 w 的梯度增加 lambda*w。SGD 更新为 w <- w - eta*(grad_L + lambda*w) = (1 - eta*lambda)*w - eta*grad_L，即在每步更新时按比例 (1 - eta*lambda) 缩小权重，因此等价于权重衰减（weight decay）。",
+          "optionChecks": [],
+          "finalAnswer": "衰减",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "fddb95011a2ffeef36be536d62d6cef431bbae7c05857b3d6f7fcd72ba405ca7",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n03-q3",
+          "derivation": "（1）Dropout 在训练阶段以概率 p 随机将神经元输出置零，并对保留的神经元做缩放；推理阶段不随机置零，而是使用确定性的缩放（inverted dropout 在训练时已缩放，推理时直接使用原输出）。inverted dropout 中训练时对保留单元乘以 1/(1-p)，使该层输出的期望与未加 dropout 时一致：若原输出为 x，则 E[dropout(x)] = (1-p)·(x/(1-p)) = x；因此推理阶段无需再缩放，保持训练/推理输出尺度一致。\n（2）Adam 上的 L2 正则通常把正则项梯度 λw 加到损失梯度中，再与自适应学习率一起进入 Adam 的梯度平方累积和参数更新，因此正则化效果会被 Adam 的自适应缩放耦合改变，并不等价于纯权重衰减。AdamW 将权重衰减与自适应梯度更新解耦：先按 Adam 的自适应规则更新参数，再单独施加权重衰减。其典型更新式为：m_t=β1 m_{t-1}+(1-β1)g_t，v_t=β2 v_{t-1}+(1-β2)g_t^2，mhat_t=m_t/(1-β1^t)，vhat_t=v_t/(1-β2^t)，θ_t ← θ_{t-1} - η·mhat_t/(√vhat_t+ε) - η·λ·θ_{t-1}（等价于 θ_t ← (1-ηλ)θ_{t-1} - η·mhat_t/(√vhat_t+ε)）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）训练阶段以概率 p 随机置零并对保留单元乘 1/(1-p)；推理阶段不随机置零且不再缩放。1/(1-p) 用于保持训练时该层输出期望不变，使推理阶段可直接使用原输出、训练与推理尺度一致。（2）Adam 的 L2 正则把 λw 加入梯度，与自适应学习率耦合，不等价于纯权重衰减；AdamW 将权重衰减解耦，在自适应更新后单独衰减参数。更新式：m_t=β1m_{t-1}+(1-β1)g_t，v_t=β2v_{t-1}+(1-β2)g_t^2，mhat_t=m_t/(1-β1^t)，vhat_t=v_t/(1-β2^t)，θ_t=θ_{t-1}-η mhat_t/(√vhat_t+ε)-ηλθ_{t-1}。",
+          "parts": {
+            "p1": {
+              "steps": "训练时对每个神经元以概率 p 置零，保留的神经元乘以 1/(1-p)；推理时不置零、不额外缩放。期望计算：E[输出]=(1-p)·(x/(1-p))=x，因此缩放保证训练与推理的输出期望一致。",
+              "answer": "训练：以概率 p 随机置零，保留单元乘 1/(1-p)；推理：不置零、不缩放。1/(1-p) 保持训练输出期望不变，使推理可直接使用原输出。"
+            },
+            "p2": {
+              "steps": "Adam 的 L2 正则将 λw 并入梯度 g，随后进入一阶、二阶矩估计，受自适应学习率影响，因此不是纯权重衰减。AdamW 将衰减从梯度中解耦，在 Adam 自适应更新后单独执行 θ←θ-ηλθ。",
+              "answer": "Adam 的 L2 正则与自适应梯度耦合，不等价于纯权重衰减；AdamW 解耦权重衰减。更新式：m_t=β1m_{t-1}+(1-β1)g_t，v_t=β2v_{t-1}+(1-β2)g_t^2，mhat_t=m_t/(1-β1^t)，vhat_t=v_t/(1-β2^t)，θ_t=θ_{t-1}-η mhat_t/(√vhat_t+ε)-ηλθ_{t-1}。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "684ee8aed14fccafcf9fac735d88328063d7e74ef7da31e0a0eb118b95d428eb",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n04-q1",
+          "derivation": "BatchNorm 在训练阶段对每个 mini-batch 计算当前 batch 的均值与方差用于归一化，并用滑动平均累计全局统计量；推理阶段不再使用当前 batch 统计量，而使用训练期间累计的滑动平均均值和方差（或等价的 running statistics）进行归一化。因此选项 A 正确。B 错在推理仍用当前 batch；C 错在训练不用滑动平均；D 将训练与推理的统计量来源颠倒。",
+          "optionChecks": [
+            "A: 正确。训练用当前 batch 均值方差，推理用训练期间累计的滑动平均统计量。",
+            "B: 错误。推理阶段通常不使用当前 batch 统计量。",
+            "C: 错误。训练阶段使用当前 batch 统计量，而非滑动平均。",
+            "D: 错误。训练与推理的统计量来源说反了。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "5401e20a25d8d7459143705b61f39185386170756a673c5d8d57f8158eaf1bb0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c04-n04-q2",
+          "derivation": "LayerNorm 在单个样本内部进行标准化：对每个样本的所有特征（即特征维度/通道维度，取决于张量布局）计算均值和方差，然后归一化。由于统计量只来自该样本自身，不跨样本聚合，因此与 batch size 无关。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "特征",
+            "特征维度",
+            "通道",
+            "channel",
+            "feature"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c04-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "2fb1e9911b6a5ef63237e932ebb63d105a498abaa87ed0ef2a8b974b7cb5fb7b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "方差采用总体方差（除以 m），与 BatchNorm 训练时使用 batch 统计量一致；若采用样本方差（除以 m-1）则结果为 -3/√(20/3)≈-1.1619，但标准 BatchNorm 用总体方差。",
+        "result": {
+          "id": "dl-c04-n04-q3",
+          "derivation": "（1）BatchNorm 对一个通道在当前 mini-batch 上的激活值求均值 μ_B 与方差 σ_B^2，做标准化 x̂=(x-μ_B)/sqrt(σ_B^2+eps)，再用可学习参数做仿射变换 y=γx̂+β。γ 控制缩放（恢复表达能力），β 控制平移（恢复偏置），使网络可以学习到合适的分布。\n（2）对 [2,4,6,8]：均值 μ=(2+4+6+8)/4=20/4=5。方差（总体方差，BatchNorm 用 batch 统计量）σ^2=[(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2]/4=(9+1+1+9)/4=20/4=5。第一个值标准化：x̂_1=(2-5)/sqrt(5)=-3/√5≈-1.3416。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "对通道 c 的 batch 激活 {x_i}：μ_B=1/m Σ x_i；σ_B^2=1/m Σ(x_i-μ_B)^2；x̂_i=(x_i-μ_B)/sqrt(σ_B^2+eps)；y_i=γ_c x̂_i+β_c。γ 为可学习的缩放参数，β 为可学习的平移参数，用于保持/恢复网络表达能力。",
+              "answer": "x̂=(x-μ_B)/sqrt(σ_B^2+eps)，y=γx̂+β；γ 缩放、β 平移（可学习仿射参数）。"
+            },
+            "p2": {
+              "steps": "μ=(2+4+6+8)/4=5；σ^2=((2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2)/4=(9+1+1+9)/4=5；x̂_1=(2-5)/sqrt(5)=-3/√5≈-1.3416。",
+              "answer": "均值 5，方差 5，标准化后第一个值 -3/√5≈-1.3416。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "方差采用总体方差（除以 m），与 BatchNorm 训练时使用 batch 统计量一致；若采用样本方差（除以 m-1）则结果为 -3/√(20/3)≈-1.1619，但标准 BatchNorm 用总体方差。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:方差采用总体方差（除以 m），与 BatchNorm 训练时使用 batch 统计量一致；若采用样本方差（除以 m-1）则结果为 -3/√(20/3)≈-1.1619，但标准 BatchNorm 用总体方差。"
+      ]
+    },
+    {
+      "id": "dl-c04-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "61aef66d7683ae84f8834cbcc068ace073ff730b6dc36c003325e7c96fe7f642",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n05-q1",
+          "derivation": "梯度消失指反向传播时梯度逐层连乘后幅值迅速趋近于0，使靠近输入的浅层参数获得的更新量极小，参数几乎不更新，训练损失难以继续下降而停滞。A 的 NaN 通常来自数值溢出/除零等，不是梯度消失的直接表现；C 参数被更新为0不符合梯度消失（是更新量趋近0而非参数变0）；D 训练变快与梯度消失导致训练困难相反。",
+          "optionChecks": [
+            "A: 损失变为 NaN 通常是数值不稳定或溢出，不是梯度消失最直接表现，不成立",
+            "B: 浅层梯度趋近0导致参数几乎不更新、损失停滞，成立",
+            "C: 梯度消失使更新量趋近0，并非把所有参数更新为0，不成立",
+            "D: 梯度消失会拖慢/阻碍训练，不会显著变快，不成立"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "fd6bb4213b287d3f90ae9b66c5d1ada0d61c3e29be655cdfd7834b7eef0e1b6e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n05-q2",
+          "derivation": "按全局范数计算所有参数梯度的范数，若超过阈值则整体等比例缩小到阈值以内，这一技术称为梯度裁剪（gradient clipping），具体为按范数裁剪。",
+          "optionChecks": [],
+          "finalAnswer": "裁剪",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "c2a208367decda808486d8b3258dd488fc13da70d94cd3150acf34b7f9099df1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n05-q3",
+          "type": "short",
+          "derivation": "（1）设第 l 层输出为 h_l，参数为 W_l，激活为 φ，则 h_l = φ(W_l h_{l-1})。损失 L 对第 l 层预激活的梯度为 g_l = ∂L/∂z_l，其中 z_l = W_l h_{l-1}。由链式法则，g_l = (∂z_{l+1}/∂z_l)^T g_{l+1} = (W_{l+1}^T diag(φ'(z_l)))^T g_{l+1}，即 g_l = J_l^T g_{l+1}，其中 J_l = ∂z_{l+1}/∂z_l = diag(φ'(z_l)) W_{l+1}（按行向量/列向量约定转置关系可调整，但核心是雅可比矩阵连乘）。展开到第 L 层：g_l = (J_l^T J_{l+1}^T ... J_{L-1}^T) g_L。因此梯度包含大量雅可比矩阵的连乘。若这些雅可比矩阵的奇异值/谱半径普遍小于 1，则连乘结果随层数指数衰减，导致梯度消失；若普遍大于 1，则连乘结果随层数指数增长，导致梯度爆炸。深层网络中连乘项数多，指数效应显著。\n（2）梯度裁剪：在反向传播得到梯度后，若梯度范数超过阈值则按比例缩放梯度，主要用于缓解梯度爆炸，防止参数更新步长过大导致训练不稳定；它不能解决梯度消失，也不能从根本上改变连乘导致的病态谱结构，只是限制单步更新幅度。残差连接：通过 h_l = h_{l-1} + F(h_{l-1}) 提供恒等捷径，使反向传播中梯度包含恒等项，雅可比矩阵接近单位阵，从而缓解梯度消失（也一定程度上缓解爆炸），改善深层网络可训练性。归一化：如 BatchNorm/LayerNorm 对每层输入或激活进行标准化，使激活和梯度尺度更稳定，缓解内部协变量偏移和尺度失控，从而同时缓解梯度消失与梯度爆炸（主要稳定训练、允许更大学习率）。梯度裁剪不能解决梯度消失，也不能替代合理的初始化、归一化或残差结构来保证梯度在深层有效传播。",
+          "optionChecks": [],
+          "finalAnswer": "（1）g_l = J_l^T g_{l+1}，展开为 g_l = (J_l^T J_{l+1}^T ... J_{L-1}^T) g_L；雅可比连乘的谱半径普遍<1 导致梯度消失，普遍>1 导致梯度爆炸。（2）梯度裁剪主要缓解梯度爆炸；残差连接主要缓解梯度消失（并提供恒等梯度通路）；归一化稳定激活/梯度尺度，同时缓解梯度消失与爆炸。梯度裁剪不能解决梯度消失，也不能从根本上修复连乘导致的病态谱结构。",
+          "parts": {
+            "p1": {
+              "steps": "定义 z_l = W_l h_{l-1}，h_l = φ(z_l)。由链式法则 g_l = ∂L/∂z_l = (∂z_{l+1}/∂z_l)^T g_{l+1} = J_l^T g_{l+1}，其中 J_l = ∂z_{l+1}/∂z_l。递推展开得 g_l = (J_l^T J_{l+1}^T ... J_{L-1}^T) g_L。连乘矩阵的奇异值若普遍小于 1，则梯度范数指数衰减；若普遍大于 1，则指数增长。",
+              "answer": "g_l = J_l^T g_{l+1}，故 g_l = (J_l^T J_{l+1}^T ... J_{L-1}^T) g_L；雅可比连乘谱半径<1 导致梯度消失，>1 导致梯度爆炸。"
+            },
+            "p2": {
+              "steps": "梯度裁剪在反向传播后按范数阈值缩放梯度，限制更新幅度，针对梯度爆炸。残差连接 h_l = h_{l-1} + F(h_{l-1}) 使雅可比含恒等项，提供梯度捷径，针对梯度消失。归一化标准化层输入/激活，稳定尺度和梯度，同时缓解消失与爆炸。梯度裁剪只限制梯度范数，不能恢复已消失的梯度，也不能改变连乘的谱性质。",
+              "answer": "梯度裁剪缓解梯度爆炸；残差连接缓解梯度消失；归一化同时缓解梯度消失与爆炸。梯度裁剪不能解决梯度消失，也不能从根本上修复连乘导致的病态谱结构。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "解析中写 g_l = J_l g_{l+1}，独立推导为 g_l = J_l^T g_{l+1}；两者仅差转置约定，核心连乘成因一致，不构成实质矛盾。",
+            "解析较简略，但独立推导已完整覆盖两小问的评分点，教学可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "0285395a7da3e24dc60514a7c3d79e634fed8d5b957871343ae25503e6b69f50",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n06-q1",
+          "type": "single",
+          "derivation": "标准 PyTorch 训练循环中，每个 mini-batch 应先清空上一轮累积的梯度，再进行前向传播计算输出，计算损失，反向传播计算当前 batch 的梯度，最后用优化器更新参数。顺序为：optimizer.zero_grad() → 前向 → 计算损失 → loss.backward() → optimizer.step()。若先 step 再 backward，则更新使用的是旧梯度或未定义梯度；若 backward 后不 zero_grad，梯度会跨 batch 累积；若 zero_grad 放在 backward 之后，则当前梯度被清空，step 无有效梯度。",
+          "optionChecks": [
+            "A: optimizer.zero_grad() → 前向 → 计算损失 → loss.backward() → optimizer.step()，符合标准顺序，正确。",
+            "B: 前向 → optimizer.step() → loss.backward() → optimizer.zero_grad()，在反向传播前更新参数，且最后清空梯度，顺序错误。",
+            "C: loss.backward() → optimizer.zero_grad() → 前向 → optimizer.step()，反向传播后立即清空梯度，前向与更新顺序也错，错误。",
+            "D: optimizer.step() → 前向 → loss.backward() → optimizer.zero_grad()，先更新后前向/反向，且最后清空梯度，错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "4c79727daf472af221102ccae98fcfd360db9894de87ff380c6186a20b48f8ca",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n06-q2",
+          "derivation": "在 PyTorch 中，模型有训练和评估两种模式。训练模式下 Dropout 会随机置零部分神经元，BatchNorm 会使用当前 batch 的统计量并更新 running_mean/running_var；评估模式下应关闭 Dropout 的随机行为，并让 BatchNorm 使用 running 统计量。调用 model.eval() 会切换模型及其子模块到评估模式，从而关闭 Dropout 与 BatchNorm 的训练行为。题目中已说明同时使用 torch.no_grad() 不建图，因此空格应填 eval。",
+          "optionChecks": [],
+          "finalAnswer": "eval",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c04-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "30aed507c488bdfd9dc1f3231060b041cd05eaeb7ba3569174ccb087ca503209",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c04-n06-q3",
+          "derivation": "（1）训练一个 epoch 需要遍历训练集，每个 batch 执行前向传播、计算损失、清空梯度、反向传播和参数更新；随后在验证集上切换 eval 模式并在 no_grad 下计算验证指标。\n（2）早停通常以验证集损失或验证集指标为判据：若验证损失连续若干 epoch 未下降，或验证指标连续若干 epoch 未提升，则停止训练。需要保存验证集表现最好的模型参数（state_dict），并记录最佳 epoch、最佳验证指标及优化器状态（若需恢复训练）。早停能减少过拟合，是因为它根据独立验证集表现选择模型，在模型开始记忆训练集、验证性能变差之前停止训练，从而避免继续拟合训练噪声，保留泛化能力较好的参数。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. model.train() 切换训练模式；2. 遍历 train_loader 的每个 batch；3. optimizer.zero_grad() 清空梯度；4. 前向传播 outputs = model(inputs)，计算 loss = criterion(outputs, targets)；5. loss.backward() 反向传播；6. optimizer.step() 更新参数；7. 训练结束后 model.eval() 切换评估模式；8. 在 torch.no_grad() 下遍历 val_loader，前向计算验证损失/指标并汇总。",
+              "answer": "for epoch in range(num_epochs):\n    model.train()\n    for inputs, targets in train_loader:\n        optimizer.zero_grad()\n        outputs = model(inputs)\n        loss = criterion(outputs, targets)\n        loss.backward()\n        optimizer.step()\n\n    model.eval()\n    val_loss = 0.0\n    with torch.no_grad():\n        for inputs, targets in val_loader:\n            outputs = model(inputs)\n            val_loss += criterion(outputs, targets).item()\n    val_loss /= len(val_loader)"
+            },
+            "p2": {
+              "steps": "判据：监控验证集损失或验证集指标；若验证损失连续 patience 个 epoch 未下降，或验证指标连续 patience 个 epoch 未提升，则触发早停。保存内容：验证集表现最佳时的模型参数 state_dict；同时记录最佳 epoch、最佳验证指标，必要时保存优化器状态以便恢复。原理：早停用独立验证集选择模型，在模型开始过拟合训练集、验证性能恶化前停止训练，避免继续拟合训练噪声，从而提升泛化能力、减少过拟合。",
+              "answer": "判据：验证损失连续若干 epoch 未下降，或验证指标连续若干 epoch 未提升。保存内容：最佳模型参数 state_dict、最佳 epoch 与最佳验证指标（可选保存优化器状态）。原理：根据验证集表现选择模型并在性能恶化前停止训练，避免模型继续记忆训练集噪声，从而减少过拟合。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c04-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

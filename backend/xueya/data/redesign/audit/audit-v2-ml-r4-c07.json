@@ -1,0 +1,911 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:17+0800",
+  "total": 18,
+  "approved": 16,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "ml-c07-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "6ee5abd9dbd934f20f5b22f5b8a3760cd54364dec47401c8d278ad162a8eb3af",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n01-q1",
+          "derivation": "K-means 的目标函数为 J=Σ_i Σ_{x∈C_i} ||x-μ_i||^2。分配步固定 μ_i，把每个样本分到最近中心，只会使该样本到所属中心的平方距离不增；更新步固定分配，令 μ_i 为簇内样本均值，这是使簇内平方距离和最小的中心，因此 J 不增。故 A 正确。K-means 是局部搜索，通常只保证收敛到局部最优，不保证全局最优，B 错。目标函数使用欧氏距离平方，特征尺度会显著影响距离，通常需要标准化，C 错。K-means 必须预先指定簇数 K，D 错。",
+          "optionChecks": [
+            "A: 正确。分配步与更新步均不会使簇内平方距离和增大。",
+            "B: 错误。算法只保证收敛到局部最优（或驻点），不保证全局最优。",
+            "C: 错误。算法对特征尺度敏感，通常需要标准化。",
+            "D: 错误。需要预先指定簇数 K。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "21136cf15b00f9be3bd2b6944d7bf0c1141f8b1d94c5f520c8fe0a2c60b57a9e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c07-n01-q2",
+          "derivation": "K-means 的目标函数是每个样本到其所属簇中心的欧氏距离平方之和，即 Σ_i Σ_{x∈C_i} ||x-μ_i||^2。因此空格应填“中心”或“簇中心”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "中心",
+            "簇中心"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "27209bbe386f1b9e4d4bce88a90436c34fc6df38c8a88daf5ecdbb35709ce786",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n01-q3",
+          "derivation": "（1）设样本集为 X={x_1,...,x_n}，簇划分为 C_1,...,C_K，簇中心为 μ_1,...,μ_K。K-means 的目标函数为最小化簇内平方误差：J(C,μ)=Σ_{k=1}^K Σ_{x_i∈C_k} ||x_i-μ_k||_2^2。交替优化分两步：①固定中心 μ，更新划分：把每个样本 x_i 分配给距离最近的中心，即 C_k={x_i: ||x_i-μ_k||^2 ≤ ||x_i-μ_j||^2, ∀j}（并列时任意归属）。对每个样本，选择最近中心使其到所属中心的平方距离不大于原分配下的平方距离，因此 J 不增。②固定划分 C，更新中心：对每个簇令 μ_k=(1/|C_k|)Σ_{x_i∈C_k}x_i。这是二次函数 Σ_{x_i∈C_k}||x_i-μ_k||^2 对 μ_k 的无约束最小点（令梯度 2Σ(μ_k-x_i)=0 得均值），故该步使 J 不增。两步交替，J 单调不增且有下界 0，故收敛到局部最优（可能因空簇、并列分配等出现平台）。（2）K-means++ 初始化要解决随机初始化可能选到彼此过近或落在低密度区域的初始中心，导致收敛慢、陷入较差局部最优的问题。其做法：先均匀随机选第一个中心；之后每个新中心按与已选中心最近距离的平方成正比的概率从样本中抽取，使初始中心尽量分散。簇数 K 的选择：K-means 本身不自动确定 K，常用肘部法（绘制 K 与簇内平方误差/畸变的关系，选下降明显变缓的拐点）、轮廓系数（选平均轮廓系数最大的 K）、Gap statistic、交叉验证/领域知识等；应结合业务可解释性与稳定性综合选择。",
+          "optionChecks": [],
+          "finalAnswer": "（1）目标函数 J=Σ_{k=1}^KΣ_{x_i∈C_k}||x_i-μ_k||^2；交替步骤为：固定中心按最近中心分配样本，固定划分将中心更新为簇内均值；分配步每个样本取最近中心使距离不增，中心步取均值是簇内平方和的最小点，故每步目标函数不增，整体单调不增并收敛到局部最优。（2）K-means++ 解决随机初始化中心可能过近/不佳导致收敛慢和局部最优差的问题，按与已选中心最近距离平方成正比的概率选新中心使初始中心分散；K 可用肘部法、轮廓系数、Gap statistic、交叉验证及领域知识选择。",
+          "parts": {
+            "p1": {
+              "steps": "定义 J(C,μ)=Σ_kΣ_{x_i∈C_k}||x_i-μ_k||^2。①固定 μ，对每个 x_i 选择最近中心，单样本平方距离不增，故 J 不增；②固定 C，对每个 μ_k 最小化 Σ_{x_i∈C_k}||x_i-μ_k||^2，令梯度为零得 μ_k=簇内均值，故 J 不增。交替进行 J 单调不增且有下界，收敛到局部最优。",
+              "answer": "J=Σ_{k=1}^KΣ_{x_i∈C_k}||x_i-μ_k||^2；交替执行最近中心分配与簇均值更新，两步均不增大 J，故收敛到局部最优。"
+            },
+            "p2": {
+              "steps": "K-means++ 针对随机初始化可能使初始中心聚集、收敛慢或陷入差局部最优的问题；先随机选一个中心，再按 D(x)^2/ΣD(x)^2 的概率选下一个中心，其中 D(x) 为到已选最近中心的距离。K 的选择可用肘部法、轮廓系数、Gap statistic、交叉验证和领域知识。",
+              "answer": "K-means++ 解决初始化中心不佳的问题，按与最近已选中心距离平方成正比的概率选新中心以分散初始中心；K 用肘部法、轮廓系数、Gap statistic、交叉验证及领域知识选择。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "c7fd43aa46b13ffd3e08038db7a9e12bbc351f2d28a94f23604e374e25bc8d01",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n02-q1",
+          "derivation": "DBSCAN 中，若样本点 p 的 ε-邻域内包含的样本数（按常见定义含 p 自身）不少于 min_samples，则 p 为核心点。选项 A 正是该定义。B 是被分到簇中的点，可能是边界点，不一定是核心点；C 描述的是离群/极端点，与核心点定义无关；D 描述低密度点，也不是核心点。因此选 A。",
+          "optionChecks": [
+            "A: 正确，ε 邻域内至少 min_samples 个样本（含自身）即核心点。",
+            "B: 错误，被分配到簇中的点还可能是边界点。",
+            "C: 错误，距离其他样本最远不是核心点定义。",
+            "D: 错误，局部密度最低与核心点定义相反。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "03e7def4ecbe7e3257a9485c7d05410ca455dd13e9f149d62efbb9a99b639072",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n02-q2",
+          "derivation": "逐项分析：A 单链接以两簇间最近点距离作为簇间距离，合并时只依赖局部最近点，容易沿密度连续区域延伸形成细长链状簇，正确。B Ward 准则以合并后簇内平方误差（方差）增量最小为目标，倾向于得到方差较小、较紧凑的球形簇，正确。C DBSCAN 基于密度可达扩展簇，可发现任意形状簇，并把不属于任何核心点密度可达区域的点标为噪声，正确。D DBSCAN 不需要预先指定簇数 K，簇数由 ε 与 min_samples 及数据分布决定，错误。E 层次聚类一旦合并/分裂不可撤销，对噪声和异常值并不完全鲁棒，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，单链接最小距离准则易产生长链簇",
+            "B: 正确，Ward 最小化簇内方差增量，通常较紧凑",
+            "C: 正确，DBSCAN 可发现任意形状簇并显式标记噪声",
+            "D: 错误，DBSCAN 不要求预先指定簇数 K",
+            "E: 错误，层次聚类对噪声和异常值并非完全鲁棒"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "72b51ce8c1f2cfe01345e322ccbefb66cacee2971e7a33c2ae15be377a94eb3e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n02-q3",
+          "derivation": "DBSCAN 定义：若点 p 的 ε 邻域内样本数（含 p 自身）不少于 min_samples，则 p 为核心点；核心点密度可达的点构成簇，不满足核心点条件且不被任何核心点密度可达的点为噪声点。因此空格应填“核心”。",
+          "optionChecks": [],
+          "finalAnswer": "核心点",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "ac6225999d1101b39f74cca35777df0451ea1364f35dcee15d257e1dfb5a88f6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n03-q1",
+          "derivation": "PCA 的目标是寻找一组正交方向，使数据投影到这些方向后的方差依次最大。第一主成分定义为在所有单位方向中，使投影后样本方差最大的方向；等价地，它也是使重构误差最小的第一维方向。逐项检查：A 正确，符合定义；B 错误，均值方向不是 PCA 的优化目标，且若数据均值非零，均值向量方向一般不等于第一主成分；C 错误，PCA 是无监督方法，不使用标签；D 错误，PCA 最小化重构误差，而不是最大化重构误差。",
+          "optionChecks": [
+            "A: 正确，第一主成分是投影后方差最大的单位方向",
+            "B: 错误，均值所在方向不是第一主成分的定义",
+            "C: 错误，PCA 不使用标签，不追求与标签相关性最大",
+            "D: 错误，PCA 使重构误差最小而非最大"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "1fda26b954a531be46e3bf134a0a8d1c2117f73fb7c2a9ecc787754dfaf0c6bf",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n03-q2",
+          "derivation": "PCA 中第 k 个主成分的方差（特征值）占样本总散布（总方差）的比例称为该主成分的方差解释率；前若干主成分解释率之和称为累计方差解释率，常用于选择保留的主成分维数。题干已给出“累计____解释率”，应填“方差”。",
+          "optionChecks": [],
+          "finalAnswer": "方差",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "8f3d7aba4e90311fc58656331edb689b39a926cee16f4f717e82c0b0a4f293d9",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n04-q2",
+          "derivation": "逐项分析：A 正确，t-SNE 的困惑度可理解为每个点有效近邻数，控制高维条件概率分布的邻域尺度；B 正确，t-SNE 是非凸优化且对随机初始化/随机种子敏感，应多次运行观察稳定结构；C 错误，t-SNE 主要保留局部邻域结构，簇间距离和全局几何不具可靠解释性；D 正确，低维采用重尾 t 分布可缓解高维到低维映射中的点拥挤问题；E 错误，t-SNE 输出主要用于可视化，不保证保留全局结构，且随机性大，不适合直接作为通用降维特征输入分类器。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。困惑度控制有效邻域大小，是 t-SNE 的关键超参数。",
+            "B: 正确。t-SNE 对随机种子和初始化敏感，不同运行可能布局不同，应多次运行观察稳定结构。",
+            "C: 错误。t-SNE 图中簇间距离不能可靠反映原始空间距离，全局几何结构不被保留。",
+            "D: 正确。低维使用重尾 t 分布可缓解点拥挤问题。",
+            "E: 错误。t-SNE 输出适合可视化，不适合直接作为通用降维特征输入分类器。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "600d2ab7d36d7dc18c1c626b5237c172451f737cb78fbd6d9cdcbadf4d40cc49",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n04-q3",
+          "derivation": "（1）t-SNE 在高维空间对每个样本 i 定义条件概率 p_{j|i}，表示 i 选择 j 作为近邻的概率，通常由以 i 为中心的高斯分布给出，方差由困惑度确定；对称化得到联合概率 p_{ij}=(p_{j|i}+p_{i|j})/(2n)。在低维空间对映射点 y_i,y_j 用重尾 t 分布定义联合概率 q_{ij}，q_{ij} ∝ (1+||y_i-y_j||^2)^{-1}，并归一化。优化目标是最小化高维分布 P 与低维分布 Q 之间的 KL 散度 KL(P||Q)=∑_{i≠j} p_{ij} log(p_{ij}/q_{ij})，通常用梯度下降优化低维坐标。（2）t-SNE 图不能直接用于簇解释和分类特征工程，因为：它主要保留局部邻域结构，簇间距离、簇大小和全局几何不具可靠解释性；结果对困惑度、随机种子、初始化等超参数敏感，不同运行布局可能不同；低维坐标没有稳定、可泛化的语义，不是为下游分类设计的通用特征表示。因此不能仅凭 t-SNE 图解释簇或直接把其二维输出作为分类特征。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "高维：对每个点 i，用高斯核定义条件概率 p_{j|i}，方差由困惑度确定，再对称化为 p_{ij}。低维：对映射点 y_i,y_j 用重尾 t 分布定义 q_{ij} ∝ (1+||y_i-y_j||^2)^{-1}，并归一化。优化目标：最小化 KL(P||Q)=∑_{i≠j} p_{ij} log(p_{ij}/q_{ij})。",
+              "answer": "高维用高斯分布定义条件概率并由困惑度确定邻域尺度，对称化得 p_{ij}；低维用重尾 t 分布定义 q_{ij}；优化目标为最小化 KL(P||Q)。"
+            },
+            "p2": {
+              "steps": "t-SNE 侧重局部结构，不保留全局距离和簇间几何；结果对超参数和随机种子敏感；低维坐标缺乏稳定语义，不是通用分类特征。",
+              "answer": "因为 t-SNE 主要保留局部邻域结构，簇间距离/簇大小/全局几何不可靠，且结果对超参数和随机种子敏感，低维坐标不适合直接解释簇或作为通用分类特征。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "e88c8163b2a07d5eef5fb284f5ece12795f617a21f8136f36398292fbcfa280b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n03-q3",
+          "type": "short",
+          "derivation": "（1）设中心化数据矩阵 X∈R^{n×d}，样本协方差矩阵 S=1/(n-1) X^T X（或按 1/n 定义，不影响特征向量）。寻找单位方向 w（||w||=1），使投影得分 z=Xw 的方差最大：Var(z)=w^T S w。构造拉格朗日函数 L(w,λ)=w^T S w - λ(w^T w-1)，令梯度为零得 S w=λ w，故 w 是 S 的特征向量，λ 是对应特征值，且最大方差等于最大特征值。若求第二主成分，在 w_2^T w_1=0 且 ||w_2||=1 约束下最大化 w_2^T S w_2，可得 w_2 为 S 的次大特征值对应特征向量；依此类推，前 k 个主成分是 S 的前 k 个最大特征值对应的特征向量。\n（2）标准化：当原始特征量纲或方差差异很大时，应先对每个特征做中心化并除以标准差（或按需要缩放），否则方差大的特征会主导协方差矩阵和主成分方向；标准化后 PCA 等价于对相关矩阵做特征分解。累计方差解释率：第 j 个主成分解释率为 λ_j/Σ_i λ_i，前 k 个累计解释率为 Σ_{j=1}^k λ_j/Σ_i λ_i，用于选择保留多少主成分、评估降维保留的信息量。常见误区包括：①认为累计解释率越高越好、必须达到某个固定阈值，或把解释率当作预测性能/分类效果的保证；②认为 PCA 前一定不需要标准化，或反过来认为任何情况下都必须标准化；③把主成分系数/载荷的符号和大小直接解释为原始特征的重要性或因果效应；④认为 PCA 能保持全局距离或适合非线性流形可视化。",
+          "optionChecks": [],
+          "finalAnswer": "（1）对中心化数据，协方差矩阵 S 下单位方向 w 的投影方差为 w^T S w；在 ||w||=1 约束下用拉格朗日乘子法得 S w=λ w，故主成分方向为 S 的特征向量，最大方差为最大特征值，后续主成分在正交约束下依次取次大特征值对应特征向量。（2）标准化用于消除量纲/方差差异，避免大方差特征主导主成分；累计方差解释率用于选择保留主成分个数并衡量保留信息量。常见误区：把累计解释率当作预测性能保证或必须达到固定阈值；认为 PCA 前总是不需要标准化（或总必须标准化）；把载荷符号/大小直接解释为特征重要性或因果效应；误认为 PCA 保持全局距离或适合非线性可视化。",
+          "parts": {
+            "p1": {
+              "steps": "设中心化数据 X，协方差 S=1/(n-1)X^T X。对单位向量 w，投影方差 Var(Xw)=w^T S w。构造 L=w^T S w-λ(w^T w-1)，求导得 2S w-2λ w=0，即 S w=λ w。因此 w 为 S 的特征向量，λ 为对应特征值，且 w^T S w=λ。最大特征值对应第一主成分；在正交约束下依次得到后续主成分。",
+              "answer": "主成分方向是协方差矩阵 S 的特征向量；第 j 个主成分对应第 j 大特征值，投影方差等于该特征值。"
+            },
+            "p2": {
+              "steps": "标准化：对每个特征减均值除标准差，使各特征方差为 1，避免量纲和方差差异主导 PCA；是否标准化取决于特征尺度是否可比。累计方差解释率：前 k 个主成分解释率为 Σ_{j=1}^k λ_j/Σ_i λ_i，用于选 k 和评估信息保留。误区：把解释率当预测性能保证或固定阈值；认为标准化永远不必要或永远必须；把载荷符号/大小当特征重要性或因果效应；误认为 PCA 保持全局距离或适合非线性可视化。",
+              "answer": "标准化消除量纲/方差差异，防止大方差特征主导主成分；累计方差解释率用于选择主成分个数和衡量保留信息量。常见误区：把累计解释率当作预测性能保证或必须达到固定阈值；认为 PCA 前总是不需要标准化（或总必须标准化）；把载荷符号/大小直接解释为特征重要性或因果效应；误认为 PCA 保持全局距离或适合非线性可视化。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "fa5dafbc209fb1be5db613e190d6491de83f1a24bedab875ba71334903d98ef0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n04-q1",
+          "type": "single",
+          "derivation": "t-SNE 通过在高维空间构造样本间相似度（条件概率/联合概率），在低维空间构造 t 分布相似度，并最小化 KL 散度，使高维中相近的样本在低维中仍相近，因此主要保持局部邻域结构。其低维坐标用于可视化，簇间距离、坐标轴绝对位置和尺度没有稳定定量含义；不同随机初始化、困惑度和运行可能得到不同布局。t-SNE 不严格保持全局距离；标准 t-SNE 不是带参数变换模型，不能像 PCA 那样直接对训练时未见的新样本调用 transform 得到稳定坐标（通常需重新优化或使用近似扩展方法）。低维坐标轴也不对应原始特征，没有与原始特征相同的定量含义。逐项：A 正确；B 错误，t-SNE 不保持全局距离；C 错误，不能直接稳定 transform 新样本；D 错误，低维坐标轴无原始特征定量含义。",
+          "optionChecks": [
+            "A: 正确。t-SNE 主要保持局部邻域结构，适合可视化，簇间距离没有明确含义。",
+            "B: 错误。t-SNE 不严格保持样本间全局距离不变。",
+            "C: 错误。标准 t-SNE 不能直接对训练时未见的新样本调用 transform 得到稳定低维坐标。",
+            "D: 错误。t-SNE 低维坐标轴不具有与原始特征相同的定量含义。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "5cdfd1949068eeb8d6eb397a1749ca7a0d891ff5388c94106360cc4e9a863bb8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n05-q1",
+          "derivation": "轮廓系数定义为 s_i=(b_i−a_i)/max(a_i,b_i)，其中 a_i 是样本 i 到同簇其他样本的平均距离（簇内平均距离），b_i 是样本 i 到最近的其他簇中所有样本的平均距离（簇间平均距离）。由于 a_i,b_i≥0，且 b_i−a_i 的绝对值不超过 max(a_i,b_i)，故 s_i∈[−1,1]。s_i 越接近 1，说明 a_i 相对 b_i 越小，即簇内距离相对簇间距离越小，分配越合理；接近 0 表示处于簇边界；接近 −1 表示可能被分错簇。计算轮廓系数只需聚类结果和样本间距离，不需要真实标签，因此可用于无监督聚类评价。逐项判断：A 正确，准确给出取值范围与含义；B 错误，取值范围不是 0 到 1，且越接近 0 并非越好；C 错误，不需要真实标签；D 错误，取值越大表示簇间分离越好、重叠越少，而非重叠越严重。",
+          "optionChecks": [
+            "A: 正确。s_i∈[−1,1]，越接近 1 表示簇内距离相对簇间距离越小、分配越合理。",
+            "B: 错误。取值范围为 [−1,1] 而非 [0,1]，且越接近 0 不是越好。",
+            "C: 错误。轮廓系数基于样本间距离与聚类标签计算，不需要真实标签。",
+            "D: 错误。取值越大表示簇间分离越好、重叠越少。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "27a156021b1fcc56d36907f6c83ea5b1ed53c0fdf3a68311c607e18f944d9467",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n05-q2",
+          "derivation": "轮廓系数公式 s_i=(b_i−a_i)/max(a_i,b_i) 中，a_i 表示样本 i 到同一簇内其他样本的平均距离，即簇内平均距离；b_i 表示样本 i 到最近的其他簇中所有样本的平均距离。因此空格应填“同一簇”或“同簇”。",
+          "optionChecks": [],
+          "finalAnswer": "同一簇",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "36397122810f9bcd3c15ecb07142f11977d5ad687878eaf812702cd6f12b308c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n05-q3",
+          "derivation": "（1）内部指标只利用数据本身与聚类划分，不依赖真实标签，衡量簇内紧致性与簇间分离性等几何/结构性质，如轮廓系数、DB指数、CH指数；适用于无标签探索性聚类、模型选择与参数调优，但数值受距离度量、尺度、簇形状和参数影响，不能直接等同于“真实类别正确率”。外部指标利用已知真实标签（或基准划分），比较聚类划分与参考划分的一致性，如ARI、NMI、Purity、F1；适用于有标签验证、算法评测和与基准对比，其中ARI对随机划分有校正、NMI衡量信息重叠，但依赖标签质量与标签定义，且不同外部指标侧重点不同。二者适用条件不同：有真实标签时可用外部指标作客观比较，无标签时只能用内部指标并结合领域知识；内部指标好不一定外部指标好，反之亦然。\n（2）无真实标签时，应综合判断：①用多个内部指标（如轮廓系数、DB/CH指数）交叉验证，避免单一指标偏置；②检查不同随机种子、初始化、超参数和算法下的稳定性与可重复性；③结合领域知识、业务可解释性和簇的语义合理性；④检查簇大小分布、离群点比例、噪声与边界样本；⑤用可视化（降维后）和敏感性分析（距离度量、特征缩放、特征子集）评估结构是否稳健；⑥若下游任务可用，以聚类结果对下游任务的效果作为间接评价。最终应说明评价依赖目的与数据，不能宣称唯一正确。",
+          "optionChecks": [],
+          "finalAnswer": "（1）内部指标无需真实标签，基于簇内紧致性和簇间分离性评价聚类结构，适用于无标签探索、参数选择和模型比较，但受距离度量、尺度和簇形状影响；外部指标需要真实标签或基准划分，衡量聚类划分与参考划分的一致性，适用于有标签验证和算法评测，如ARI、NMI，但依赖标签质量与定义。二者适用条件不同，内部指标好不代表外部指标好。（2）无标签时应综合多个内部指标、不同初始化/随机种子/超参数下的稳定性、领域知识与可解释性、簇大小与离群点情况、可视化与敏感性分析，以及下游任务效果来综合判断，不能依赖单一指标或宣称唯一正确。",
+          "parts": {
+            "p1": {
+              "steps": "分别说明内部指标与外部指标的定义依据、所需信息、典型代表、适用场景和局限，并指出二者不能互相替代。",
+              "answer": "内部指标不使用真实标签，依据簇内紧致性与簇间分离性评价划分，适用于无标签的探索性聚类、参数选择和模型比较，典型如轮廓系数、DB指数、CH指数；其数值受距离度量、特征尺度、簇形状和参数影响。外部指标使用真实标签或基准划分，比较聚类结果与参考划分的一致性，适用于有标签验证和算法评测，典型如ARI、NMI；其依赖标签质量与标签定义，不同指标侧重点不同。有标签时可用外部指标客观比较，无标签时只能用内部指标并结合领域知识；内部指标与外部指标结论可能不一致。"
+            },
+            "p2": {
+              "steps": "从多指标交叉验证、稳定性、领域语义、簇结构与噪声、可视化与敏感性、下游任务等角度给出综合判断流程。",
+              "answer": "无真实标签时：①采用多个内部指标交叉验证，避免单一指标偏置；②改变随机种子、初始化、超参数和算法，检查聚类结果稳定性与可重复性；③结合领域知识判断簇的语义合理性和可解释性；④检查簇大小分布、离群点比例、噪声和边界样本；⑤用降维可视化及对距离度量、特征缩放、特征子集的敏感性分析评估结构稳健性；⑥若存在下游任务，以任务效果作为间接评价。综合以上证据判断，不能依赖单一指标或宣称唯一正确。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "0dfde087e39073e8022c81ddee98d040752e9d0b8fb9a6ddb858e75d452b8ee8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n06-q1",
+          "derivation": "孤立森林通过随机选择特征和随机切分点构造多棵孤立树。异常点通常数量少且与正常点差异大，在随机切分下更容易被单独划分出来，因而在树中的平均路径长度更短；正常点需要更多次切分才能被孤立，路径更长。算法不使用异常标签训练分类器，也不按样本编号随机打分。因此基本依据是异常点平均更早被孤立、路径长度更短。",
+          "optionChecks": [
+            "A: 正确。异常点在随机切分下平均更早被孤立，路径长度更短，符合孤立森林的异常评分依据。",
+            "B: 错误。异常点路径长度应更短而非更长。",
+            "C: 错误。孤立森林是无监督方法，不使用异常标签训练分类器。",
+            "D: 错误。它依据随机切分形成的路径长度，不按样本编号随机打分。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "caed08ba0e0c06b69fbcfada78a148d07cec2acb058d29039d527424ae3b1838",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n06-q2",
+          "derivation": "逐项分析：A，马氏距离用协方差矩阵的逆度量距离，能消除特征相关性和量纲影响，在多变量正态近似下适合异常检测，正确。B，LOF 的核心是局部可达密度，将样本自身邻域密度与其邻居的密度比较，LOF 明显大于1说明该点密度低于邻居，是局部异常，正确。C，缺少异常标签时无法计算真实准确率；且异常类极少时准确率会被多数类主导而不可靠，错误。D，阈值决定漏报与误报的权衡，应结合业务代价选择，正确。E，异常点不一定远离所有正常样本，局部异常可能位于正常簇附近，全局距离方法不能保证发现全部异常，错误。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，马氏距离考虑特征相关性，适合多变量正态近似下的异常检测",
+            "B: 正确，LOF 通过比较样本邻域密度与邻居密度发现局部异常",
+            "C: 错误，无异常标签时无法可靠计算准确率，且类别极不平衡时准确率有误导性",
+            "D: 正确，阈值选择应结合漏报与误报的业务代价",
+            "E: 错误，异常点不一定远离所有正常样本，全局距离方法不能保证发现全部异常"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "7ca1edd8f638e8ca52237c77a6fe8dba0710b2e4afd9628f9fe1c0f99a226169",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c07-n06-q3",
+          "derivation": "LOF 定义为样本点邻域平均可达密度与邻居邻域平均可达密度之比。正常点 LOF 接近1；若样本自身密度明显低于邻居密度，则 LOF 明显大于1，通常判为异常。因此空格应填“大于1”或“大于 1”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "大于1",
+            "大于 1"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

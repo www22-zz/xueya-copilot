@@ -1,0 +1,638 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "r4-course-sources",
+  "registryVersion": "2026.12-r4.1",
+  "accessedAt": "2026-12-13",
+  "scope": "R4 共享任务 task-6：八门课程教学目录设计的公开来源与许可登记。仅登记目录级参考，不收录正文。",
+  "licenseStatusVocabulary": {
+    "authorized": "明确授权可复制/改编（开源许可证、IETF TLP 等），须保留署名与条款",
+    "public_domain": "公有领域，可自由使用",
+    "cc": "知识共享（CC）许可证，按具体版本与条款使用（BY-SA / BY-NC-SA / BY）",
+    "reference_only": "可公开访问但未获复制许可：仅链接、书目信息与原创转述，不复制正文/课件/习题",
+    "index_only": "第三方索引/整理页：仅用于定位与核对，不作为教学内容来源",
+    "unknown": "许可无法确认：默认不作任何复制，只索引"
+  },
+  "policy": "参考目录不等于获得复制许可。授权不明仅索引；CC 来源按条款署名并回避整段复制；商业教材与课程站点一律 reference_only。",
+  "sources": [
+    {
+      "id": "src-408-syllabus-2027",
+      "type": "syllabus",
+      "title": "2027年全国硕士研究生招生考试计算机学科专业基础考试大纲",
+      "publisher": "教育部教育考试院（编）；人民教育出版社",
+      "version": "2027 版，2026年9月出版，物料号 68451-00",
+      "url": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6aa97a0be119ac9729dd09ea",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "商业出版物，版权归出版方，未获复制授权",
+      "usePolicy": "仅核对考纲范围与章节映射；不复制正文、题型示例与原文表述；平台讲解须原创转述",
+      "evidence": "出版社选书平台书目页显示：作者=教育部教育考试院、出版时间=2026年9月、定价17.00元、物料号68451-00（检索于2026-12-13）。正文需购买。",
+      "scope": [
+        "408"
+      ]
+    },
+    {
+      "id": "src-408-eze-index",
+      "type": "syllabus_index",
+      "title": "2027 年考纲书目与范围核对（第三方 408 资料站）",
+      "publisher": "eze-root.github.io（个人资料站，非官方）",
+      "version": "2027 页面，访问日期版本",
+      "url": "https://eze-root.github.io/408/resources/syllabus-review-2027/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "index_only",
+      "license": "未声明开放许可",
+      "usePolicy": "只作官方大纲的定位索引；不引用其整理文字",
+      "evidence": "页面标题《2027 年考纲书目与范围核对 - 计算机考研 408 资料站》，Sphinx 静态页（访问 2026-12-13，HTTP 200）。",
+      "scope": [
+        "408"
+      ]
+    },
+    {
+      "id": "src-408-xdf-analysis",
+      "type": "syllabus_index",
+      "title": "2026考研计算机统考408大纲全解析",
+      "publisher": "新东方在线（第三方培训机构）",
+      "version": "2026 大纲解析文章",
+      "url": "https://kaoyan.xdf.cn/202611/15523973.html",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "index_only",
+      "license": "机构文章，非官方授权",
+      "usePolicy": "仅作版本与渠道核对，不复制其正文与预测",
+      "evidence": "文章页可访问（HTTP 200，2026-12-13），文中提示命题权威为教育部教育考试院大纲。",
+      "scope": [
+        "408"
+      ]
+    },
+    {
+      "id": "src-mit-6-006",
+      "type": "open_course",
+      "title": "MIT OCW 6.006 Introduction to Algorithms",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2020",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "可署名引用/非商业改编并相同方式共享；本项目只参考章节组织，不复制课件正文",
+      "evidence": "OCW 页面结构化数据 license=creativecommons.org/licenses/by-nc-sa/4.0/（2026-12-13）。",
+      "scope": [
+        "数据结构",
+        "通用"
+      ]
+    },
+    {
+      "id": "src-mit-6-046j",
+      "type": "open_course",
+      "title": "MIT OCW 6.046J Design and Analysis of Algorithms",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2015",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "同上，仅参考算法设计章节组织",
+      "evidence": "OCW 页面 license 字段为 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "数据结构",
+        "通用"
+      ]
+    },
+    {
+      "id": "src-opendsa",
+      "type": "open_textbook",
+      "title": "OpenDSA — 数据结构与算法开放教材",
+      "publisher": "OpenDSA Project（Virginia Tech 等）",
+      "version": "在线版，访问日期版本",
+      "url": "https://opendsa-server.cs.vt.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "MIT License（项目许可页明示）",
+      "usePolicy": "可复用与改编，保留版权与许可声明；本项目仅参考目录与主题覆盖",
+      "evidence": "https://opendsa-server.cs.vt.edu/home/license 显示 “This project is distributed under the MIT License”（2026-12-13，HTTP 200）。",
+      "scope": [
+        "数据结构"
+      ]
+    },
+    {
+      "id": "src-visualgo",
+      "type": "visualization",
+      "title": "VisuAlgo — 数据结构与算法可视化",
+      "publisher": "VisuAlgo（Steven Halim 等）",
+      "version": "在线版，访问日期版本",
+      "url": "https://visualgo.net/en",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "站点未声明可复制许可",
+      "usePolicy": "只作为教学演示的链接索引，不嵌入或复制其动画/图",
+      "evidence": "站点可访问（HTTP 200，2026-12-13），未见开放许可声明。",
+      "scope": [
+        "数据结构"
+      ]
+    },
+    {
+      "id": "src-mit-6-004",
+      "type": "open_course",
+      "title": "MIT OCW 6.004 Computation Structures",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2017",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考数字逻辑与体系结构章节组织；不复制讲义",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "计算机组成原理"
+      ]
+    },
+    {
+      "id": "src-cmu-15-213",
+      "type": "course_site",
+      "title": "CMU 15-213/15-513/14-513 Introduction to Computer Systems",
+      "publisher": "Carnegie Mellon University",
+      "version": "当前学期站点（访问日期版本）",
+      "url": "https://www.cs.cmu.edu/~213/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程站点未声明开放许可",
+      "usePolicy": "仅参考机器级表示与系统主题组织；不复制讲义、实验与习题",
+      "evidence": "课程主页 HTTP 200（2026-12-13）；syllabus PDF 与 textbook 页面可访问。",
+      "scope": [
+        "计算机组成原理",
+        "操作系统"
+      ]
+    },
+    {
+      "id": "src-csapp",
+      "type": "textbook_site",
+      "title": "CS:APP3e — Computer Systems: A Programmer's Perspective",
+      "publisher": "Carnegie Mellon University（Bryant & O'Hallaron）",
+      "version": "3rd Edition 配套站点",
+      "url": "https://csapp.cs.cmu.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "教材版权，站点 Copyright © 2015",
+      "usePolicy": "仅书目参考；不复制教材正文、习题与实验",
+      "evidence": "站点页脚 “Copyright © 2015”（HTTP 200，2026-12-13）。",
+      "scope": [
+        "计算机组成原理"
+      ]
+    },
+    {
+      "id": "src-ostep",
+      "type": "open_textbook",
+      "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+      "publisher": "Arpaci-Dusseau Books（University of Wisconsin–Madison）",
+      "version": "v1.10（在线免费版）",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "作者声明免费在线；站内注明 “please just link to them directly (instead of making a copy locally)”，版权保留",
+      "usePolicy": "仅链接与原创转述，不本地复制章节 PDF 或正文",
+      "evidence": "首页明示 free online book（v1.10）且要求教师直接链接、勿本地复制（2026-12-13，HTTP 200）。",
+      "scope": [
+        "操作系统"
+      ]
+    },
+    {
+      "id": "src-mit-6-828",
+      "type": "open_course",
+      "title": "MIT OCW 6.828 Operating System Engineering",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Fall 2012",
+      "url": "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考内核实现主题组织；不复制实验与代码正文",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "操作系统"
+      ]
+    },
+    {
+      "id": "src-mit-6-s081",
+      "type": "course_site",
+      "title": "MIT 6.S081 Operating System Engineering (xv6)",
+      "publisher": "MIT PDOS",
+      "version": "2021 学期站点",
+      "url": "https://pdos.csail.mit.edu/6.S081/2021/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "站点标注 CC BY 3.0 US（页面 rel=license）",
+      "usePolicy": "可署名引用站点材料；代码与 xv6 另按其仓库许可处理",
+      "evidence": "页面含 rel=\"license\" 指向 creativecommons.org/licenses/by/3.0/us/（2026-12-13，HTTP 200）。",
+      "scope": [
+        "操作系统"
+      ]
+    },
+    {
+      "id": "src-stanford-cs144",
+      "type": "course_site",
+      "title": "Stanford CS 144: Introduction to Computer Networking",
+      "publisher": "Stanford University",
+      "version": "当前学期站点（访问日期版本）",
+      "url": "https://cs144.github.io/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程站点未声明开放许可",
+      "usePolicy": "仅参考自顶向下与分层实现主题；不复制讲义、实验与作业",
+      "evidence": "课程主页 HTTP 200（2026-12-13），列有 optional course texts，无开放许可声明。",
+      "scope": [
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "src-kurose-ross",
+      "type": "textbook_site",
+      "title": "Computer Networking: A Top-Down Approach (9E) 配套站点",
+      "publisher": "Pearson / Kurose & Ross（UMass Amherst）",
+      "version": "9th Edition 配套站点",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "教材版权，配套站点未授权复制",
+      "usePolicy": "仅书目与章节结构参考；不复制教材正文、习题与图",
+      "evidence": "配套站点 HTTP 200（2026-12-13，标题 Computer Networking 9E），无开放许可声明。",
+      "scope": [
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "src-cnp3",
+      "type": "open_textbook",
+      "title": "Computer Networking: Principles, Protocols and Practice (CNP3)",
+      "publisher": "Olivier Bonaventure 等（开放教材）",
+      "version": "2014 在线版",
+      "url": "https://www.computer-networking.info/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "站点未在首页声明开放许可（未核到 CC 声明）",
+      "usePolicy": "许可未核实，仅作主题索引；不复制正文",
+      "evidence": "站点 HTTP 200（2026-12-13），preface/syllabus 子页 404；未发现明确许可声明。",
+      "scope": [
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "src-ietf-tlp",
+      "type": "standards_license",
+      "title": "IETF Trust Legal Provisions (TLP)",
+      "publisher": "IETF Trust",
+      "version": "在线现行版",
+      "url": "https://trustee.ietf.org/license-info/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "IETF Trust Legal Provisions（允许按条款复制未修改 RFC 等文档）",
+      "usePolicy": "引用 RFC 原文须保留版权声明与条款；本项目只引用协议字段与流程要点",
+      "evidence": "TLP 页面 HTTP 200（2026-12-13，标题 “Trust Legal Provisions (TLP) – IETF Trust”）。",
+      "scope": [
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "src-rfc791",
+      "type": "standard",
+      "title": "RFC 791 — Internet Protocol",
+      "publisher": "IETF / RFC Editor",
+      "version": "1981-09（STD 5）",
+      "url": "https://www.rfc-editor.org/rfc/rfc791.txt",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "IETF TLP（见 src-ietf-tlp）",
+      "usePolicy": "可引用字段定义；平台讲解原创转述，不整段摘录",
+      "evidence": "RFC 791 全文可访问（HTTP 200，2026-12-13）。",
+      "scope": [
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "src-cmu-15-445",
+      "type": "course_site",
+      "title": "CMU 15-445/645 Database Systems",
+      "publisher": "Carnegie Mellon University",
+      "version": "Spring 2026",
+      "url": "https://15445.courses.cs.cmu.edu/spring2026/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程站点未声明开放许可；指定教材 DB System Concepts 7th Ed.",
+      "usePolicy": "仅参考系统实现主题与项目方向；不复制讲义、项目与代码",
+      "evidence": "课程主页与 syllabus 均 HTTP 200（2026-12-13）；syllabus 指定 Textbook: DB System Concepts (7th Ed.)。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-mit-6-830",
+      "type": "open_course",
+      "title": "MIT OCW 6.830 Database Systems",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Fall 2010",
+      "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考查询处理/事务/恢复主题组织；不复制讲义与作业",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-db-book",
+      "type": "textbook_site",
+      "title": "Database System Concepts (7th Ed.) 配套站点",
+      "publisher": "McGraw-Hill / Silberschatz, Korth, Sudarshan",
+      "version": "7th Edition",
+      "url": "https://www.db-book.com/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200（经 CMU 15-445 syllabus 链接核对）",
+      "licenseStatus": "reference_only",
+      "license": "教材版权，站点未授权复制",
+      "usePolicy": "仅书目与章节主题参考；不复制正文、习题与图",
+      "evidence": "CMU 15-445 Spring 2026 syllabus 将其列为指定教材（2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-sqlite",
+      "type": "official_docs",
+      "title": "SQLite 官方文档与版权声明",
+      "publisher": "SQLite Consortium（D. Richard Hipp 等）",
+      "version": "现行文档",
+      "url": "https://www.sqlite.org/copyright.html",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "public_domain",
+      "license": "Public Domain",
+      "usePolicy": "可自由引用；本项目只引用机制说明（B+树、WAL、事务）",
+      "evidence": "页面标题 “SQLite Is Public Domain”（HTTP 200，2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-postgresql",
+      "type": "official_docs",
+      "title": "PostgreSQL License",
+      "publisher": "The PostgreSQL Global Development Group",
+      "version": "现行",
+      "url": "https://www.postgresql.org/about/licence/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "PostgreSQL License（BSD/MIT 类宽松许可）",
+      "usePolicy": "可复用文档与代码，保留版权声明；本项目只引用机制要点",
+      "evidence": "许可页 HTTP 200（2026-12-13），明示 PostgreSQL License 类似 BSD/MIT。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-stanford-cs229",
+      "type": "course_site",
+      "title": "Stanford CS229: Machine Learning",
+      "publisher": "Stanford University",
+      "version": "Fall 2025 站点",
+      "url": "https://cs229.stanford.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程材料版权归 Stanford/授课教师，未声明开放许可",
+      "usePolicy": "仅参考主题顺序与课程笔记目录；不复制讲义、作业与数据集",
+      "evidence": "课程主页 HTTP 200（2026-12-13，Fall 2025）；syllabus-new.html 可访问。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-mit-6-036",
+      "type": "open_course",
+      "title": "MIT OCW 6.036 Introduction to Machine Learning",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Fall 2020",
+      "url": "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考监督/无监督与评估主题组织；不复制讲义",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-sklearn",
+      "type": "official_docs",
+      "title": "scikit-learn User Guide",
+      "publisher": "scikit-learn developers",
+      "version": "1.10.0 文档",
+      "url": "https://scikit-learn.org/stable/about.html",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "BSD License（文档页脚明示）",
+      "usePolicy": "可复用示例代码并保留版权；本项目只引用 API 概念，不整段搬运教程",
+      "evidence": "about 页页脚 “© Copyright 2007 - 2026, scikit-learn developers (BSD License)”（2026-12-13）。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-islr",
+      "type": "textbook_site",
+      "title": "An Introduction to Statistical Learning",
+      "publisher": "Springer / James, Witten, Hastie, Tibshirani",
+      "version": "在线免费 PDF 版",
+      "url": "https://www.statlearning.com/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "作者保留版权，免费下载不等于开放许可",
+      "usePolicy": "仅书目与章节主题参考；不复制正文、图与习题",
+      "evidence": "站点 HTTP 200（2026-12-13），提供免费 PDF；未声明 CC 许可。",
+      "scope": [
+        "机器学习"
+      ]
+    },
+    {
+      "id": "src-d2l",
+      "type": "open_textbook",
+      "title": "动手学深度学习（第二版，中文在线版）",
+      "publisher": "d2l.ai / 人民邮电出版社（作者团队）",
+      "version": "网站版本 2026.12.09",
+      "url": "https://zh.d2l.ai/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "正文 CC BY-SA 4.0；示例与参考代码修改版 MIT",
+      "usePolicy": "可署名引用与相同方式共享改编；本项目只参考章节结构与术语，不整段复制正文/代码",
+      "evidence": "站内声明：版本 2026.12.09，正文采用 CC BY-SA 4.0，示例代码采用修改版 MIT（2026-12-13 检索）。",
+      "scope": [
+        "深度学习"
+      ]
+    },
+    {
+      "id": "src-cs231n",
+      "type": "course_site",
+      "title": "Stanford CS231n: Deep Learning for Computer Vision",
+      "publisher": "Stanford University",
+      "version": "当前学期站点",
+      "url": "https://cs231n.stanford.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程材料版权归 Stanford/授课教师，未声明开放许可",
+      "usePolicy": "仅参考 CNN/训练/可视化主题；不复制讲义、作业与代码",
+      "evidence": "课程主页 HTTP 200（2026-12-13）。",
+      "scope": [
+        "深度学习"
+      ]
+    },
+    {
+      "id": "src-mit-6-s191",
+      "type": "course_site",
+      "title": "MIT 6.S191 Introduction to Deep Learning",
+      "publisher": "MIT（Alexander Amini 等）",
+      "version": "当前站点",
+      "url": "https://introtodeeplearning.com/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "站点未声明开放许可",
+      "usePolicy": "仅参考入门主题与实验方向；不复制讲义与代码",
+      "evidence": "站点 HTTP 200（2026-12-13）。",
+      "scope": [
+        "深度学习"
+      ]
+    },
+    {
+      "id": "src-pytorch",
+      "type": "official_docs",
+      "title": "PyTorch Tutorials",
+      "publisher": "PyTorch Foundation",
+      "version": "2.15.0 文档",
+      "url": "https://docs.pytorch.org/tutorials/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "BSD-3-Clause（tutorials 仓库 README 明示）",
+      "usePolicy": "可复用代码示例并保留许可；本项目只引用 API 与训练流程要点",
+      "evidence": "文档站 HTTP 200、title 含 2.15.0（2026-12-13）；PyTorch Tutorials 仓库 README 声明 BSD licensed。",
+      "scope": [
+        "深度学习"
+      ]
+    },
+    {
+      "id": "src-hf-agents-course",
+      "type": "open_course",
+      "title": "Hugging Face Agents Course",
+      "publisher": "Hugging Face",
+      "version": "在线课程（访问日期版本）",
+      "url": "https://huggingface.co/learn/agents-course/en/unit0/introduction",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "课程仓库 Apache-2.0",
+      "usePolicy": "可按 Apache-2.0 复用并保留声明；本项目只参考单元结构与概念，不复制课程正文",
+      "evidence": "课程页 HTTP 200；仓库 LICENSE 为 Apache-2.0（raw.githubusercontent.com/huggingface/agents-course/main/LICENSE，2026-12-13）。",
+      "scope": [
+        "AI Agent"
+      ]
+    },
+    {
+      "id": "src-mcp-spec",
+      "type": "official_spec",
+      "title": "Model Context Protocol Specification",
+      "publisher": "MCP Project（Anthropic 发起）",
+      "version": "2025-06-18 版",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "规范 Apache-2.0；文档贡献 CC-BY-4.0（仓库 LICENSE 明示）",
+      "usePolicy": "可引用协议概念与消息结构，保留署名；本项目不整段复制规范正文",
+      "evidence": "规范页 HTTP 200；modelcontextprotocol 仓库 LICENSE 说明规范 Apache-2.0、文档 CC-BY-4.0（2026-12-13）。",
+      "scope": [
+        "AI Agent"
+      ]
+    },
+    {
+      "id": "src-react-paper",
+      "type": "paper",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "publisher": "Yao et al. / arXiv",
+      "version": "arXiv:2210.03629",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY 4.0（arXiv 页面标注）",
+      "usePolicy": "可署名引用并改编；本项只引用 ReAct 循环概念，不整段摘录",
+      "evidence": "arXiv 摘要页 abs-license 指向 creativecommons.org/licenses/by/4.0/（2026-12-13）。",
+      "scope": [
+        "AI Agent"
+      ]
+    },
+    {
+      "id": "src-anthropic-agents",
+      "type": "engineering_blog",
+      "title": "Building Effective Agents",
+      "publisher": "Anthropic",
+      "version": "工程博客（访问日期版本）",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "博客版权，未声明开放许可",
+      "usePolicy": "仅参考工作流模式分类与工程建议；不复制原文",
+      "evidence": "页面 HTTP 200（2026-12-13）。",
+      "scope": [
+        "AI Agent"
+      ]
+    }
+  ],
+  "counts": {
+    "total": 35,
+    "byLicense": {
+      "reference_only": 15,
+      "index_only": 2,
+      "cc": 9,
+      "authorized": 8,
+      "public_domain": 1
+    },
+    "byScope": {
+      "408": 3,
+      "数据结构": 4,
+      "通用": 2,
+      "计算机组成原理": 3,
+      "操作系统": 4,
+      "计算机网络": 5,
+      "数据库": 5,
+      "机器学习": 4,
+      "深度学习": 4,
+      "AI Agent": 4
+    }
+  }
+}

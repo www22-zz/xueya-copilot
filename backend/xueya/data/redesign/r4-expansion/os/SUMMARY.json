@@ -1,0 +1,295 @@
+{
+  "task": "task-13 / R4-expansion OS 第二批（408 操作系统专项扩容）",
+  "generatedAt": "2026-12-14T01:03:47+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "result": {
+    "batchTarget": 20,
+    "audited": 20,
+    "approved": 20,
+    "rejected": 0,
+    "approvedIds": [
+      "r4x-os2-p01",
+      "r4x-os2-p02",
+      "r4x-os2-p03",
+      "r4x-os2-p04",
+      "r4x-os2-s01",
+      "r4x-os2-s02",
+      "r4x-os2-s03",
+      "r4x-os2-s04",
+      "r4x-os2-y01",
+      "r4x-os2-y02",
+      "r4x-os2-y03",
+      "r4x-os2-y04",
+      "r4x-os2-m01",
+      "r4x-os2-m02",
+      "r4x-os2-m03",
+      "r4x-os2-m04",
+      "r4x-os2-f01",
+      "r4x-os2-f02",
+      "r4x-os2-i01",
+      "r4x-os2-i02"
+    ],
+    "rejectedIds": []
+  },
+  "approvedCounts": {
+    "total": 20,
+    "byType": {
+      "single": 10,
+      "multiple": 4,
+      "fill": 4,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    },
+    "byDifficulty": {
+      "中等": 16,
+      "较难": 4
+    }
+  },
+  "batchCounts": {
+    "total": 20,
+    "byType": {
+      "single": 10,
+      "multiple": 4,
+      "fill": 4,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    }
+  },
+  "coverage": {
+    "进程与线程": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "处理机调度": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "同步与死锁": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "内存与虚拟内存": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "文件系统": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    },
+    "I/O 管理": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    }
+  },
+  "rejected": [],
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-01.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-02.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-os2-01.json",
+        "total": 20,
+        "approved": 19,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T01:01:44+0800"
+      },
+      {
+        "report": "audit-v2-r4x-os2-02.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:03:22+0800"
+      }
+    ],
+    "programVerified": [
+      "r4x-os2-m01",
+      "r4x-os2-y02"
+    ],
+    "deterministicPassCount": 2,
+    "allStructuralOk": true
+  },
+  "auditHistory": {
+    "rejectedAttempts": [
+      {
+        "report": "audit-v2-r4x-os2-01.json",
+        "id": "r4x-os2-s01",
+        "type": "single",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:按标准时间片轮转调度计算，P3完成时刻为21ms，周转时间为21ms，四个选项均不正确，题目无正确选项。",
+          "semantic:独立推导的P3完成时刻为21 ms，周转时间为21 ms；标准答案A（20 ms）与解析中的模拟过程均与独立结果不一致。; 解析在15~18 ms运行P3后剩余2 ms，却写成18~20 ms运行P3并完成，时间片为3 ms，剩余2 ms应在18~20 ms完成，但此前P3已运行6~9 ms（3 ms）和15~18 ms（3 ms），共6 ms，而P3总需求8 ms，剩余2 ms，18~20 ms完成，完成时刻应为20 ms？需核对：P3总需求8 ms，6~9运行3 ms，15~18运行3 ms，共6 ms，剩余2 ms，18~20运行2 ms完成，完成时刻20 ms。独立推导称15~18后剩"
+        ],
+        "independentStatus": "ambiguous",
+        "semanticStatus": "fail"
+      }
+    ],
+    "repairNotes": [
+      "r4x-os2-s01：首轮审核因独立求解器把末段不足一个时间片的 2 ms 误按 3 ms 计算，得到 P3 完成时刻 21 ms 并误判题目无正确选项（题目与解析数值经验证正确，P3 应为 20 ms）。为避免该已知模型算术噪声，调整场景使 P3 末段恰好剩余一个完整时间片（P3 服务时间 8→9 ms，答案 20→21 ms）后重新审核通过；同批其余 19 题首轮即 approved，重审按内容哈希复用缓存，无重复计费。"
+    ]
+  },
+  "usage": {
+    "calls": 12,
+    "cachedCalls": 0,
+    "promptTokens": 20137,
+    "completionTokens": 7238,
+    "totalTokens": 27375,
+    "listCost": 0.00728809,
+    "allowance": 0.00437285,
+    "billedCost": 0.0,
+    "purposeCount": 12
+  },
+  "dedup": {
+    "method": "prompt 2-gram Jaccard vs exam408 bank + OS course JSON + r1-leftover + other OS expansion batches",
+    "flagThreshold": 0.55,
+    "maxSimilarityTop": [
+      {
+        "id": "r4x-os2-s03",
+        "maxSimilarity": 0.5,
+        "nearest": "os-c03-n1-q4",
+        "source": "course-os"
+      },
+      {
+        "id": "r4x-os2-i01",
+        "maxSimilarity": 0.43,
+        "nearest": "ai408-os-s025",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-f01",
+        "maxSimilarity": 0.429,
+        "nearest": "ai408-os-s006",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-s01",
+        "maxSimilarity": 0.376,
+        "nearest": "ai408-os-s020",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-y03",
+        "maxSimilarity": 0.323,
+        "nearest": "os-c05-n1-q5",
+        "source": "course-os"
+      },
+      {
+        "id": "r4x-os2-m02",
+        "maxSimilarity": 0.31,
+        "nearest": "r4s-os-s004",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-y02",
+        "maxSimilarity": 0.305,
+        "nearest": "r4-408-c2-46a",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-i02",
+        "maxSimilarity": 0.264,
+        "nearest": "ai408-os-s025",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-m04",
+        "maxSimilarity": 0.26,
+        "nearest": "r4s-os-s008",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "r4x-os2-s02",
+        "maxSimilarity": 0.254,
+        "nearest": "r4s-os-s027",
+        "source": "exam408-bank"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os\\candidates.json",
+      "sha256": "289348e7b006aba9334e38adc8821acc2c8128283236dc8ffcc8f8c4c2e57aaa",
+      "bytes": 65440
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-01.json",
+      "sha256": "3b7d5a9d527cc88be741328375c730071cf9a3e7c28aa5497d55d4424aed7465",
+      "bytes": 49507
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-02.json",
+      "sha256": "c057f0ec1963f4cb02d703b7f0dafe09e7c9a6746b6dc0ac879cb74d3136bccb",
+      "bytes": 2556
+    }
+  ],
+  "commands": [
+    "python -m scripts.audit_questions_v2 --source custom --file backend/xueya/data/redesign/r4-expansion/os/candidates-preaudit.json --batch-size 4 --workers 1 --out backend/xueya/data/redesign/r4-expansion/os/audit-v2-r4x-os2-01.json",
+    "python -m scripts.audit_questions_v2 --source custom --file backend/xueya/data/redesign/r4-expansion/os/candidates-preaudit.json --ids r4x-os2-s01 --batch-size 1 --workers 1 --out backend/xueya/data/redesign/r4-expansion/os/audit-v2-r4x-os2-02.json"
+  ],
+  "constraints": [
+    "仅写 backend/xueya/data/redesign/r4-expansion/os 与 .tmp/r4-expansion/os",
+    "未写 bank / SQLite / 课程 JSON",
+    "未 commit / push",
+    "全部候选走真实 deepseek-v4.1-flash + qa-v2.0 审核，未手写 approved",
+    "仅 approved 进入 candidates.json；rejected 保留原因"
+  ],
+  "unfinished": [
+    "本批 20 道已审核；距 408 OS 扩容总目标（120 道）还差 100 道，需后续按同样 qa-v2.0 流程扩批",
+    "本批候选未集成到 exam408-generated.json / 交付库（受任务约束），集成需另行走 apply 流程"
+  ]
+}

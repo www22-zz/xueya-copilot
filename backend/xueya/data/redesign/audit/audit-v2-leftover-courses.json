@@ -1,0 +1,1034 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T15:56:11+0800",
+  "total": 20,
+  "approved": 19,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "co-c02-n4-q4",
+      "questionVersion": 2,
+      "contentHash": "e4f51dbc4b5ba315499c1e134669a90274f5bbe50fef91fc401ca871fcf7ebaa",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n4-q4",
+          "derivation": "IEEE 754 的四种舍入模式为：就近舍入到偶数（roundTiesToEven）、朝 +∞ 舍入（roundTowardPositive）、朝 -∞ 舍入（roundTowardNegative）、朝 0 舍入（roundTowardZero）。逐项分析：A：就近舍入在恰好一半时选择使最低保留位为偶数的方向，正负误差在统计上相互抵消，通常称无偏，正确。B：朝 +∞ 舍入对正数向上取到不小于真实值的可表示数，对负数也向正方向取（即向零方向），结果仍不小于真实值，因此“总是不小于真实值”正确。C：朝 0 舍入对正数截断、对负数也向零截断，即丢弃低位；实现简单，误差方向固定（绝对值不大于真实值），会单向累积，正确。D：朝 -∞ 舍入结果总是不大于真实值，而不是不小于真实值，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。ties to even 在恰好一半时向偶数尾数取整，统计上无偏。",
+            "B: 正确。朝 +∞ 舍入结果总是不小于真实值。",
+            "C: 正确。朝 0 舍入即截断丢弃低位，实现简单，误差单向累积。",
+            "D: 错误。朝 -∞ 舍入结果总是不大于真实值。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n4-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n5-q4",
+      "questionVersion": 2,
+      "contentHash": "26fede6590dde8ea16302c1e8fcd73010f7f692fa491158d07b643bd223d067d",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n5-q4",
+          "derivation": "逐项分析：A：N 路组相联中 N=1 时每组仅 1 行，主存块映射到唯一组且组内唯一行，即直接映射，正确。B：组数 G=C/N；N 增大则组数减少，但每组行数增多，同一主存块可落入的候选行数由 1 增至 N，通常减少冲突缺失，正确。C：FIFO 只需每组一个轮转指针指示最早进入/下一个被替换行，约 log2N 位/组，不需记录访问历史，硬件开销小于需维护访问顺序的 LRU，正确。D：LRU 并非在任意访问序列下命中率最高；例如某些循环访问模式下 FIFO 或随机替换可能优于 LRU（Belady 异常类现象），该说法绝对化，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。N=1 时组相联退化为直接映射。",
+            "B: 正确。G=C/N，N 越大候选行越多，冲突缺失率通常越低。",
+            "C: 正确。FIFO 每组仅需轮转指针，硬件开销小于 LRU。",
+            "D: 错误。LRU 并非任意访问序列下命中率最高。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n5-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n6-q1",
+      "questionVersion": 2,
+      "contentHash": "1f6b71afad5cfce5108d77e2c5d9e1a3e1f2584f909e9433c4b2b456e245639a",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n6-q1",
+          "derivation": "按题给公式逐项计算。t_tlb=10ns，t_mem=80ns，t_page=5ms=5,000,000ns，h_t=0.95，h_p=0.001。\n第一项：h_t·(t_tlb+t_mem)=0.95×(10+80)=0.95×90=85.5ns。\n第二项内部：\n(1−h_p)·(t_tlb+2·t_mem)=0.999×(10+160)=0.999×170=169.83ns；\nh_p·(t_tlb+t_page+t_mem)=0.001×(10+5,000,000+80)=0.001×5,000,090=5,000.09ns；\n括号和=169.83+5,000.09=5,169.92ns。\n再乘(1−h_t)=0.05：0.05×5,169.92=258.496ns。\nEAT=85.5+258.496=343.996ns≈344ns。\n选项A约116.5ns不符合；选项B约344ns符合；选项C约5000ns只是缺页处理量级，不符合；选项D约100ns不符合。",
+          "optionChecks": [
+            "A: 约116.5ns，与计算值343.996ns不符",
+            "B: 约344ns，与计算值343.996ns相符",
+            "C: 约5000ns，与计算值不符",
+            "D: 约100ns，与计算值不符"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n6-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n4-q1",
+      "questionVersion": 2,
+      "contentHash": "ed1b5629825159ecfc709befa9a46fcb85d8df650945e254e440907caeaa9ec8",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n4-q1",
+          "derivation": "指令周期通常由取指周期、间址周期、执行周期、中断周期等阶段组成。题目明确不考虑中断周期，且指令执行过程依次经历取指周期、间址周期、执行周期，因此基本阶段为3个。执行周期内访问主存取操作数属于执行周期内部的数据访问，不额外增加一个独立的指令周期阶段。故完整指令周期包含3个阶段。\n选项A“2个”遗漏间址周期；选项B“3个”符合；选项C“4个”会把执行周期内访存误算为独立阶段或误加中断周期；选项D“5个”无依据。",
+          "optionChecks": [
+            "A: 2个，错误，遗漏间址周期",
+            "B: 3个，正确，取指、间址、执行三个阶段",
+            "C: 4个，错误，执行周期内访存不构成独立阶段",
+            "D: 5个，错误，无对应阶段"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n4-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n6-q1",
+      "questionVersion": 2,
+      "contentHash": "6427f4a7e393aa421da328588b5db8588be6a5078bb3db97e63e98000d891c23",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n6-q1",
+          "derivation": "指令字长固定为32位。寄存器字段位数=ceil(log2(寄存器数量))。8个寄存器时：log2(8)=3，寄存器字段3位，立即数字段=32-3=29位。16个寄存器时：log2(16)=4，寄存器字段4位，立即数字段=32-4=28位。因此立即数字段从29位减少到28位。",
+          "optionChecks": [
+            "A: 从29位减少到28位，正确",
+            "B: 从29位减少到27位，错误，16个寄存器只需4位寄存器字段",
+            "C: 从28位减少到27位，错误，8个寄存器时立即数字段为29位",
+            "D: 从30位减少到29位，错误，寄存器字段不是2位和3位"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n6-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n2-q5",
+      "questionVersion": 2,
+      "contentHash": "4dd32882c702de71bd94e8d5a999ffdf6df565f416dc2c3e57c5e71c614f1cf6",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n2-q5",
+          "derivation": "单周期CPU时钟周期由最长指令路径决定。取数指令lw的关键路径为：PC寄存器延迟 t_pcq + 指令存储器 t_imem + 寄存器堆读 t_rf_read + ALU t_alu + 数据存储器 t_dmem + 寄存器堆写建立时间 t_rf_setup。题目说明多路选择器延迟只出现在非关键路径上，不计入lw关键路径。因此 T = 20 + 200 + 100 + 150 + 200 + 50 = 720 ps。最大时钟频率 f = 1/T = 1/(720×10^-12) s ≈ 1.3889×10^9 Hz ≈ 1.39 GHz。",
+          "optionChecks": [
+            "A: 1.39 GHz，正确，对应720ps周期",
+            "B: 2.50 GHz，错误，对应400ps，未包含完整lw路径",
+            "C: 1.11 GHz，错误，对应约900ps，多计了延迟",
+            "D: 0.71 GHz，错误，对应约1400ps，明显过大"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n2-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n4-q3",
+      "questionVersion": 2,
+      "contentHash": "2a395a578569ed63463ef7c5c5c86dd256d1fc5c338112784bd11204f6c56c3c",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n4-q3",
+          "derivation": "逐项分析流水线基本原理。A：流水线的核心思想是让多条指令的不同阶段在时间上重叠，从而提高单位时间完成的指令数，即吞吐率，正确。B：流水线提高的是吞吐率，并不缩短单条指令从取指到写回的总延迟；由于流水寄存器开销，单条指令延迟甚至可能增加，错误。C：流水线周期由最慢阶段决定，各阶段不均衡会造成流水线停顿或等待，因此应尽量均衡，正确。D：加速比受流水线级数和指令数影响，指令数很少时流水线填充和排空开销占比大，无法获得与指令数很多时相同的加速比，错误。因此正确项为 A、C。",
+          "optionChecks": [
+            "A: 正确，流水线通过重叠执行提高吞吐率",
+            "B: 错误，流水线不缩短单条指令总执行延迟，且可能因流水寄存器增加延迟",
+            "C: 正确，流水线周期受最慢阶段限制，阶段应尽量均衡",
+            "D: 错误，指令数少时填充/排空开销显著，加速比低于指令数多时"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n4-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n5-q3",
+      "questionVersion": 2,
+      "contentHash": "bc3c31d868783748094d3e35e1d7761b7d14a059c6e5541217ee299c31581f9c",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n5-q3",
+          "derivation": "逐项分析流水线冒险及解决技术。A：结构冒险是硬件资源冲突，即多条指令在同一周期争用同一资源，正确。B：RAW（写后读）是典型数据冒险，可通过转发/旁路在数据产生后尽早提供给后续指令，正确。C：控制冒险由分支等改变控制流引起，可用分支预测、延迟槽、提前计算分支目标等方法缓解，正确。D：增加流水线级数不能消除所有冒险，反而可能增加数据冒险和控制冒险的代价，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，结构冒险源于同一周期争用同一硬件资源",
+            "B: 正确，RAW 数据冒险可通过转发（旁路）解决或缓解",
+            "C: 正确，分支预测、延迟槽、提前计算分支目标均可缓解控制冒险",
+            "D: 错误，增加流水线级数不能消除所有冒险，且可能引入更多冒险"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n5-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c01-n6-q1",
+      "questionVersion": 2,
+      "contentHash": "ffbd5afc75b7d4dfa75b0c6bdf606d294cea7c7f572e418e019e907f98d89cee",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c01-n6-q1",
+          "derivation": "空间复杂度通常指算法在运行过程中临时占用的辅助空间随问题规模 n 的变化趋势，一般不计入输入数据本身占用的空间。若辅助空间为常数，即 S(n)=O(1)，则称该算法为原地算法。递归算法的空间复杂度取决于递归深度及每层所需空间，与时间复杂度没有必然相等关系。空间复杂度统计的是存储空间，与变量个数和类型都有关，不能只数变量个数。",
+          "optionChecks": [
+            "A: 错误。空间复杂度通常只考虑辅助空间，不包含输入数据本身占用的存储空间。",
+            "B: 正确。辅助空间不随 n 增长，S(n)=O(1)，通常称为原地算法。",
+            "C: 错误。递归算法空间复杂度与递归深度有关，与时间复杂度无必然相等关系。",
+            "D: 错误。空间复杂度按实际存储空间计算，与变量类型有关，不能只统计变量个数。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c01-n6-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c02-n6-q9",
+      "questionVersion": 2,
+      "contentHash": "9eeae165e77db8b1d2cf7ac4d4d52bae1ac66ff89ed249f32674588df36ee256",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c02-n6-q9",
+          "derivation": "带头结点的循环单链表只设尾指针 rear。初始为空时，头结点自循环，rear 指向头结点。尾部依次插入 A、B、C 后，链表为：头结点 -> A -> B -> C -> 头结点，rear 指向 C。删除队首元素一次，即删除头结点后的第一个数据结点 A，链表变为：头结点 -> B -> C -> 头结点，rear 仍指向 C。此时 rear->next 是头结点，rear->next->next 是首元结点 B，因此其 data 为 B。",
+          "optionChecks": [
+            "A: 错误。A 已被删除。",
+            "B: 正确。rear->next 为头结点，再下一个结点为 B。",
+            "C: 错误。C 是尾结点，不是 rear->next->next。",
+            "D: 错误。删除 A 后仍有首元结点 B。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c02-n6-q9",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c03-n1-q4",
+      "questionVersion": 2,
+      "contentHash": "35db6a0d2a7ffd04096608441ff646f9bf8e6aae3d773372ce7a92a2e410083d",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c03-n1-q4",
+          "derivation": "约定 top 指向栈顶元素下标，初始空栈 top=-1。入栈时先把 top 加 1，再写 data[top]；出栈时先取 data[top]，再 top 减 1。容量 MaxSize 时，栈满条件为 top=MaxSize-1。元素个数为 top-(-1)=top+1。逐项：A 正确；B 正确；C 描述为先写 data[top] 再 top++，在初始 top=-1 时会写 data[-1] 且新元素位置错误，故错误；D 正确。",
+          "optionChecks": [
+            "A: 正确。空栈 top=-1，栈满 top=MaxSize-1。",
+            "B: 正确。元素个数为 top+1。",
+            "C: 错误。应先 top=top+1，再 data[top]=x；按题述顺序会越界或错位。",
+            "D: 正确。非空时先取 data[top]，再 top=top-1。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c03-n1-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c04-n1-q4",
+      "questionVersion": 2,
+      "contentHash": "2e455aa532af553bcb2e83e6167b4210b473720e403a7c0ad747f61e8b51d0b3",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c04-n1-q4",
+          "derivation": "逐项分析串的存储结构。A：定长顺序存储容量固定，连接后长度超过 MAXLEN 时必须截断或报错，正确。B：堆分配存储按实际长度动态申请，常以 '\\0' 结尾，灵活性优于定长顺序存储，正确。C：链式存储以结点为单位，求子串、比较等通常需沿链遍历结点，正确。D：链式存储连接两个串若直接修改尾指针，会共享/改变原串结构，不能保证被连接串不受影响且二者完全独立；通常需复制或重新组织结点，不能简单断言 O(1) 且互不影响，错误。",
+          "optionChecks": [
+            "A: 正确。定长顺序存储超长时通常截断或报错。",
+            "B: 正确。堆分配按实际长度动态申请，末尾常置 '\\0'，更灵活。",
+            "C: 正确。链式存储求子串、比较等通常需要遍历结点。",
+            "D: 错误。直接改尾指针会使串间共享结构，不能保证原串不受影响且完全独立，复杂度也不能简单保证 O(1)。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c04-n1-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c05-n1-q12",
+      "questionVersion": 2,
+      "contentHash": "ccc563b884e96bd999de3e0dfb3179ed71c4adffff0b56e8f9eae287181cb829",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n1-q12",
+          "type": "multiple",
+          "derivation": "逐项判断：A：树的度定义为树中所有结点度的最大值，正确。B：n 个结点的树有 n-1 条边，而所有结点度之和等于边数，因此度之和为 n-1，不是 n，错误。C：树是连通无环图，任意两结点间存在唯一简单路径，正确。D：删除根结点后，根的各子树互不连通，剩余部分构成森林，正确。因此正确项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，树的度就是所有结点度的最大值。",
+            "B: 错误，所有结点度之和等于边数 n-1，不是 n。",
+            "C: 正确，树中任意两结点间有且仅有一条简单路径。",
+            "D: 正确，删除根后各子树成为互不相交的树，构成森林。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n1-q12",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c05-n3-q6",
+      "questionVersion": 2,
+      "contentHash": "2a6e60663d35cbb0e0c49a7a94aa2ea0db05e953cc3a977832f20649bb2b5942",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c05-n3-q6",
+          "type": "single",
+          "derivation": "高度为 6 的左单支树共 6 个结点，按完全二叉树编号：根为 1，其左孩子为 2，结点 2 的左孩子为 4，结点 4 的左孩子为 8，结点 8 的左孩子为 16，结点 16 的左孩子为 32。因此最大编号为 32，顺序存储需要 32 个数组单元。实际有效结点 6 个，浪费单元数为 32-6=26。对应选项 A。",
+          "optionChecks": [
+            "A: 32 个单元，浪费 26 个，正确。",
+            "B: 63 个单元，浪费 57 个，错误，这是满二叉树高度 6 的规模。",
+            "C: 31 个单元，浪费 25 个，错误，最大编号不是 31。",
+            "D: 64 个单元，浪费 58 个，错误，所需单元不是 64。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c05-n3-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c07-n2-q5",
+      "questionVersion": 2,
+      "contentHash": "c863acadddfe2ca804b73986321b8cbd614ac957274b4e8b8b9eed69d785e096",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-q5",
+          "derivation": "数组下标0..6，元素为11,25,33,42,56,68,79。第一次：low=0, high=6, mid=⌊(0+6)/2⌋=3，对应42，所以根为42。左区间[0,2]：low=0, high=2, mid=⌊(0+2)/2⌋=1，对应25，所以左子树根为25。右区间[4,6]：low=4, high=6, mid=⌊(4+6)/2⌋=5，对应68，所以右子树根为68。因此判定树根42，左子根25，右子根68。逐项：A根33错误；B完全符合；C左子根33、右子根56错误；D左子根11、右子根79错误。",
+          "optionChecks": [
+            "A: 根应为42而非33，错误",
+            "B: 根42、左子根25、右子根68，正确",
+            "C: 左子根应为25而非33，右子根应为68而非56，错误",
+            "D: 左子根应为25而非11，右子根应为68而非79，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c07-n2-q4",
+      "questionVersion": 2,
+      "contentHash": "3cfc65a318072de1b31d660c187e0ab2e900eb13b56f31df51a91ab32223b56c",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n2-q4",
+          "derivation": "逐项判断。A：折半查找依赖按下标随机访问中间元素，并要求关键字有序，因此通常要求顺序存储且有序，正确。B：n个结点的折半查找判定树近似平衡，高度为⌊log₂n⌋+1（也常表述为约log₂(n+1)），成功查找最多比较次数等于树高，即⌊log₂n⌋+1，正确。C：失败查找对应外部结点；从根到外部结点的路径上，内部结点比较次数等于外部结点层数减1（若根层数为1，则外部结点层数减1即比较次数），正确。D：单链表不能随机访问中间元素，折半查找不适用于单链表，错误。因此正确项为A、B、C，下标0、1、2。",
+          "optionChecks": [
+            "A: 正确，折半查找要求顺序存储且关键字有序",
+            "B: 正确，判定树高度约log₂(n+1)，成功查找最多⌊log₂n⌋+1次",
+            "C: 正确，失败查找比较次数等于对应外部结点层数减1",
+            "D: 错误，单链表不支持随机访问，不能直接折半查找"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n2-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c07-n4-q4",
+      "questionVersion": 2,
+      "contentHash": "6c209167e412b80ee172992ec9aa3f44fa1c8b1f42bfa19a5fe324c771f086a4",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c07-n4-q4",
+          "derivation": "逐项判断。A：B 树插入导致结点关键字数达到 m（即超过最大 m-1）时，需要分裂；通常将中间关键字上移到父结点，左右两部分成为两个结点。该说法正确。B：插入后只有根结点分裂时树高才增加 1；若分裂发生在非根结点，树高不变，因此“一定增加 1”错误。C：删除后若结点关键字数少于 ⌈m/2⌉-1（非根结点下溢），可先向兄弟借关键字；若兄弟也不足，则与兄弟合并。该说法正确。D：B 树所有叶结点在同一层，这是其平衡性质，正确。因此正确项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确。插入后关键字数达到 m 时分裂，中间关键字上移父结点。",
+            "B: 错误。只有根分裂时树高才增加 1，非根分裂不增加树高。",
+            "C: 正确。删除下溢时先尝试向兄弟借，兄弟不足则合并。",
+            "D: 正确。B 树所有叶结点在同一层，是保持平衡的重要性质。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c07-n4-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c08-n6-q1",
+      "questionVersion": 2,
+      "contentHash": "5e79df944ca9437b113924af5ee98ff9de47b4ae16bf46e13701fca7e4b07a86",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c08-n6-q1",
+          "derivation": "逐项判断。A：败者树的内部结点存放的是“败者”，胜者继续向上比较，最终根结点记录全局胜者；说内部结点存放该子树中的胜者、胜者沿路径上浮至根结点，混淆了胜者树/败者树，错误。B：败者树建树可在 O(k) 时间完成，每次调整沿一条路径进行，需 O(log k) 时间，不是 O(k log k) 建树、O(k) 调整，错误。C：败者树是完全二叉树；k 路归并时建树 O(k)，每次选出新的最小者后调整 O(log k)，可减少多路归并中的比较次数，正确。D：败者树可用于外部排序的多路归并阶段，错误。因此选 C。",
+          "optionChecks": [
+            "A: 错误。败者树内部结点存放败者，根结点记录胜者。",
+            "B: 错误。建树 O(k)，每次调整 O(log k)。",
+            "C: 正确。败者树为完全二叉树，建树 O(k)，调整 O(log k)，减少比较次数。",
+            "D: 错误。败者树可用于外部排序的多路归并。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c08-n6-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c09-n3-q2",
+      "questionVersion": 2,
+      "contentHash": "646276b2189639b904e9d98de2cbaaa6fce0a91491a8d5e23cfc0568af7a7fd3",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ds-c09-n3-q2",
+          "derivation": "单位价值：物品1=12/6=2，物品2=8/4=2，物品3=9/3=3。按单位价值降序为物品3、物品1、物品2（后两者并列）。贪心：先全装物品3，重量3，价值9，剩余容量7；再全装物品1，重量6，价值12，剩余容量1；物品2重4装不下，只能装剩余容量1的部分，价值为(1/4)*8=2。总价值=9+12+2=23。若并列顺序不同，先装物品1再装物品3，剩余1，仍装物品2的1/4，总价值仍为23。",
+          "optionChecks": [
+            "A: 23，与贪心计算一致，成立。",
+            "B: 25，不符合按单位价值贪心结果。",
+            "C: 27，不符合按单位价值贪心结果。",
+            "D: 29，不符合按单位价值贪心结果。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ds-c09-n3-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ds-c10-n6-q2",
+      "questionVersion": 2,
+      "contentHash": "df900d749113a070b718df5fd4df43d009c9585319c11313df2cc14a868a3303",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ds-c10-n6-q2",
+          "derivation": "错误循环条件为 low < high，high 初值 n-1=1022，mid=⌊(low+high)/2⌋。每次比较后若未命中，根据目标值调整 low 或 high。要考察“最多比较次数后结束”，即沿错误代码可能走出的最长比较路径。由于循环条件不含等号，当区间缩小到 low=high 时循环不再执行，因此最后一次比较发生在某次 low<high 的迭代中。对 n=1023，正确折半查找成功最多比较次数为 ⌊log2 1023⌋+1=10。错误条件 low<high 会在区间长度为1时提前结束，但最长路径仍可达到10次比较：例如目标值位于最深叶子附近，前9次比较后区间长度变为1，第10次比较时仍可能处于 low<high 的某次迭代并命中或结束。更直接地，按该错误代码模拟最坏路径，比较次数上界为10次；选项11次不可能，因为1023个元素折半深度为10。",
+          "optionChecks": [
+            "A: 9 次，偏小，不是最多。",
+            "B: 10 次，符合折半查找深度上界，且错误条件不增加比较次数，成立。",
+            "C: 11 次，超过1023个元素的折半深度上界，不成立。",
+            "D: 1023 次，显然不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案选A（9次），但独立解题结果为B（10次），二者实质冲突。; 解析推导有误：区间长度序列1023→511→255→127→63→31→15→7→3→1共经历9次折半，但循环条件low<high在区间长度≥2时执行；长度3的区间比较后若未命中，新区间长度可能为1，此时low=high退出，但最长路径需按目标值位置具体分析，不能简单断言最多9次。; 独立推导指出错误条件low<high在区间长度为1时提前结束，但最长路径仍可达10次比较（目标位于最深叶子附近），与解析结论矛盾。; 选项B（10次）被独立解题判为成立，而标准答案判A，导致答案与解析、独立结果不一致，教学上不可发布。",
+        "result": {
+          "id": "ds-c10-n6-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案选A（9次），但独立解题结果为B（10次），二者实质冲突。",
+            "解析推导有误：区间长度序列1023→511→255→127→63→31→15→7→3→1共经历9次折半，但循环条件low<high在区间长度≥2时执行；长度3的区间比较后若未命中，新区间长度可能为1，此时low=high退出，但最长路径需按目标值位置具体分析，不能简单断言最多9次。",
+            "独立推导指出错误条件low<high在区间长度为1时提前结束，但最长路径仍可达10次比较（目标位于最深叶子附近），与解析结论矛盾。",
+            "选项B（10次）被独立解题判为成立，而标准答案判A，导致答案与解析、独立结果不一致，教学上不可发布。"
+          ],
+          "correctedAnswer": 1
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案选A（9次），但独立解题结果为B（10次），二者实质冲突。; 解析推导有误：区间长度序列1023→511→255→127→63→31→15→7→3→1共经历9次折半，但循环条件low<high在区间长度≥2时执行；长度3的区间比较后若未命中，新区间长度可能为1，此时low=high退出，但最长路径需按目标值位置具体分析，不能简单断言最多9次。; 独立推导指出错误条件low<high在区间长度为1时提前结束，但最长路径仍可达10次比较（目标位于最深叶子附近），与解析结论矛盾。; 选项B（10次）被独立解题判为成立，而标准答案判A，导致答案与解析、独立结果不一致，教学上不可发布。"
+      ]
+    }
+  ]
+}

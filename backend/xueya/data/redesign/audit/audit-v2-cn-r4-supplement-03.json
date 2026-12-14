@@ -1,0 +1,297 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:54:50+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c08-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "145cbb2f42bc2bbaa517c4a22123c4c0ab0a0ae471007f64ece01f5d80ccecd4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n02-q4",
+          "derivation": "UDP 首部固定 8 字节，长度字段表示首部与数据的总字节数。数据部分 100 字节，因此长度字段 = 8 + 100 = 108 字节。",
+          "optionChecks": [],
+          "finalAnswer": "108",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n05-q10",
+      "questionVersion": 1,
+      "contentHash": "3699a19195617f57f070f6361cf70657113826eba1190abea4ce933ad155b3e8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n05-q10",
+          "derivation": "慢启动阶段，每收到一个 ACK，cwnd 增加 1 MSS；若每个 ACK 都及时到达且无丢包，每个 RTT 内 cwnd 翻倍。初始 cwnd=1 MSS，ssthresh=16 MSS。逐 RTT 计算：RTT1 后 cwnd=2 MSS；RTT2 后 cwnd=4 MSS；RTT3 后 cwnd=8 MSS；RTT4 后 cwnd=16 MSS。此时 cwnd 达到 ssthresh=16 MSS，但题目问的是经过 4 个 RTT 后的值，仍为 16 MSS（若继续增长则进入拥塞避免，但不影响本题结果）。",
+          "optionChecks": [],
+          "finalAnswer": "16",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n05-q10",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "4ea445cbbc38f70543b5994248aea1f6fa1d4a8551c5fd423b0430dc3522ee57",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n03-q4",
+          "derivation": "IPv4 组播 MAC 地址由固定前缀 01:00:5E 加上 IPv4 组播地址的低 23 位构成。224.1.2.3 的二进制为 11100000.00000001.00000010.00000011。低 23 位为 0000001.00000010.00000011，其中最高位（原地址第 24 位）为 0，按题意去掉后得到 0000001.00000010.00000011，即 01:02:03。因此 MAC 地址为 01:00:5E:01:02:03。",
+          "optionChecks": [],
+          "finalAnswer": "01",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "3bc690d8a5a7a6ebd4b7780b14ed738f31addc01404ae44d4001ab3ab7b2e6cd",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n01-q4",
+          "derivation": "TCP 连接由源 IP 地址、源端口号、目的 IP 地址、目的端口号组成的四元组唯一标识。两条连接的四元组分别为 (203.0.113.10, 80, 198.51.100.7, 49152) 和 (203.0.113.10, 80, 198.51.100.7, 49153)，端口号不同，因此四元组不同，TCP 可以区分并同时维护这两条连接。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "能",
+            "四元组（源 IP 地址、源端口号、目的 IP 地址、目的端口号）"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c08-n06-q8",
+      "questionVersion": 1,
+      "contentHash": "d1bb0adfdd91f4a2d6c1763062285d23d0cffdf51cb8a0f73c3fd728c40e222e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n06-q8",
+          "type": "fill",
+          "derivation": "发送窗口 W=min(cwnd×MSS,rwnd)。cwnd 足够大，故 W=rwnd=8000 字节。窗口数据传输时间=W×8/带宽=8000×8/(10×10^6)=64000/10000000=0.0064 s=6.4 ms。总周期=6.4 ms+100 ms=106.4 ms。U=6.4/106.4=0.0601503759...，保留两位小数为 0.06。",
+          "optionChecks": [],
+          "finalAnswer": "0.06",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 0.62/0.625/0.63 与独立计算结果 0.06 不一致，且解析自身也明确给出 0.06，答案与解析互相矛盾; 按题给公式 W=8000 字节、带宽 10 Mbps、RTT=100 ms，U=6.4/(6.4+100)≈0.0602，保留两位小数为 0.06，标准答案数值错误; 解析中提及的 BDP=125000 字节与 U≈0.50 与本题 rwnd=8000 的设定无关，属于误导性旁注; 需修正标准答案为 0.06，并删除或改写与本题无关的 BDP 讨论",
+        "result": {
+          "id": "cn-c08-n06-q8",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 0.62/0.625/0.63 与独立计算结果 0.06 不一致，且解析自身也明确给出 0.06，答案与解析互相矛盾",
+            "按题给公式 W=8000 字节、带宽 10 Mbps、RTT=100 ms，U=6.4/(6.4+100)≈0.0602，保留两位小数为 0.06，标准答案数值错误",
+            "解析中提及的 BDP=125000 字节与 U≈0.50 与本题 rwnd=8000 的设定无关，属于误导性旁注",
+            "需修正标准答案为 0.06，并删除或改写与本题无关的 BDP 讨论"
+          ],
+          "correctedAnswer": "0.06"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 0.62/0.625/0.63 与独立计算结果 0.06 不一致，且解析自身也明确给出 0.06，答案与解析互相矛盾; 按题给公式 W=8000 字节、带宽 10 Mbps、RTT=100 ms，U=6.4/(6.4+100)≈0.0602，保留两位小数为 0.06，标准答案数值错误; 解析中提及的 BDP=125000 字节与 U≈0.50 与本题 rwnd=8000 的设定无关，属于误导性旁注; 需修正标准答案为 0.06，并删除或改写与本题无关的 BDP 讨论"
+      ]
+    },
+    {
+      "id": "cn-c09-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "70d38bc4a3711cff39db338eb09db4b46227ceb8f85bf5dbf4817d75441c87a6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "第一空也可表述为“引导节点”或“bootstrap”；第二空也可表述为“套接字地址”或“socket”。",
+        "result": {
+          "id": "cn-c09-n01-q4",
+          "type": "fill",
+          "derivation": "BitTorrent 混合 P2P 模型中，Tracker 只提供拥有资源的节点列表，文件分块由节点间直接传输。新加入节点若需借助一个已知引导节点获取初始对等方列表，该节点称为引导节点（bootstrap node）。传输层中，进程由 IP 地址和端口号共同唯一标识，该标识称为套接字（socket）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "引导",
+            "套接字"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "第一空也可表述为“引导节点”或“bootstrap”；第二空也可表述为“套接字地址”或“socket”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c09-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:第一空也可表述为“引导节点”或“bootstrap”；第二空也可表述为“套接字地址”或“socket”。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "subject": "操作系统",
+  "domain": "内存虚拟内存文件IO",
+  "prefix": "os_gen2",
+  "targetApproved": 40,
+  "approved": 47,
+  "rejected": 23,
+  "generatedAt": "2026-12-14T10:04:45+0800"
+}

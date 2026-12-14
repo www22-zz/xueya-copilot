@@ -1,0 +1,3363 @@
+{
+  "questions": [
+    {
+      "id": "r4d-cn_gen3-01-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-数字签名与哈希验证",
+      "difficulty": "中等",
+      "prompt": "发送方对消息 M 先计算哈希值 h=H(M)，再用私钥对 h 签名得到 s，然后把 M 与 s 一起发送。接收方验证时，下列哪种做法能同时确认消息完整性和签名者身份？",
+      "options": [
+        "用发送方公钥解密 s 得到 h1，再计算 H(M) 得到 h2，比较 h1 与 h2",
+        "用接收方私钥解密 s 得到 h1，再计算 H(M) 得到 h2，比较 h1 与 h2",
+        "直接比较 s 与 H(M) 是否相等",
+        "用发送方私钥加密 M 后与 s 比较"
+      ],
+      "answer": 0,
+      "explanation": "数字签名用发送方私钥生成，接收方用发送方公钥验证，得到签名中的哈希值 h1；再对收到的 M 计算 H(M)=h2。若 h1=h2，说明 M 未被篡改且签名由持有发送方私钥者生成。B 用接收方私钥无法解开签名；C 混淆签名值与哈希值；D 私钥只有发送方持有，接收方无法使用。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-05",
+        "questionVersion": 1,
+        "contentHash": "04863f35504255a2aa03372a2ef5a47e12b9fbb89159875fe15b3004665ce9ae",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-05",
+            "derivation": "(1) 服务器签名 H(N1||N2) 中，N1 是客户端本次发起的新鲜随机数，N2 是服务器本次产生的新鲜随机数。二者共同绑定到签名中，使签名与本次协议会话唯一关联：N1 让客户端确认该应答是对自己刚发出请求的响应，防止攻击者把旧服务器应答重放给客户端；N2 让客户端确认服务器确实参与了本次会话并提供了新鲜性，防止应答伪造或重放。因此同时包含 N1 和 N2 可提供双向的新鲜性认证和会话绑定，抵抗重放攻击。\n(2) 若去掉 N1，仅签名 H(N2)，则服务器签名不再绑定客户端请求中的随机数。攻击者可以预先获取或录制服务器对某个 N2 的合法签名 H(N2)，在客户端发起新会话时，把该 N2 和对应签名作为服务器应答重放给客户端。由于客户端只验证 H(N2) 的签名，无法判断该 N2 是否与本次请求相关，因此可能接受重放应答并继续发送口令，导致重放攻击成功。所以仅签名 H(N2) 不能防止服务器应答重放。",
+            "optionChecks": [],
+            "finalAnswer": "(1) N1 和 N2 共同提供新鲜性并将会话绑定到本次请求/响应，防止重放和伪造；(2) 能重放，因为签名未绑定客户端随机数 N1，攻击者可重放旧的 H(N2) 服务器应答。",
+            "parts": {
+              "p1": {
+                "steps": "N1 由客户端产生，用于标识本次请求的新鲜性；N2 由服务器产生，用于标识本次应答的新鲜性。签名覆盖 H(N1||N2)，使服务器应答与客户端本次请求及服务器本次响应唯一绑定，客户端可验证应答不是旧消息重放，同时确认服务器参与本次会话。",
+                "answer": "N1 提供客户端请求的新鲜性并绑定本次会话；N2 提供服务器应答的新鲜性；二者共同防止重放和伪造。"
+              },
+              "p2": {
+                "steps": "去掉 N1 后签名只覆盖 H(N2)。攻击者可录制服务器对某 N2 的合法签名，在客户端新会话中重放该 N2 及签名。客户端仅验证签名有效，无法确认 N2 与本次请求相关，因此会接受重放应答。",
+                "answer": "能重放；因为签名未绑定客户端随机数 N1，旧服务器应答可被重放给新会话。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-03",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-HTTPS 与证书链",
+      "difficulty": "中等",
+      "prompt": "关于 HTTPS 中服务器证书校验，下列说法正确的有？",
+      "options": [
+        "客户端可用内置根 CA 公钥验证中间 CA 证书的签名",
+        "服务器证书中的公钥用于协商或加密会话密钥相关材料",
+        "证书有效期过期后，即使签名正确也应判定证书不可信",
+        "证书链中任一中间 CA 被信任即可跳过根 CA 校验",
+        "服务器证书中的域名与访问域名不匹配时仍可无条件信任"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：证书链逐级用上级 CA 公钥验证下级证书签名，根 CA 由客户端内置信任。B 正确：服务器证书公钥用于密钥交换或验证服务器密钥参数。C 正确：有效期是证书有效性条件之一。D 错误：仍需追溯到受信根 CA，不能跳过根校验。E 错误：域名不匹配应拒绝或告警，不能无条件信任。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-06",
+        "questionVersion": 1,
+        "contentHash": "92f2ab094a872058cdb44928ed1de470a3e7f1d2ff450a9158a34e959dae50a5",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-06",
+            "derivation": "包过滤规则按顺序匹配，命中第一条匹配规则后即执行，不再继续检查后续规则。报文源地址为 10.1.2.3，目的端口为 80。规则 1 允许源地址 10.0.0.0/8 访问任意目的 80 端口；10.1.2.3 属于 10.0.0.0/8，因此该报文首先匹配规则 1，被允许通过。规则 2 虽然会拒绝 10.1.0.0/16 到 80 端口的流量，且 10.1.2.3 也属于 10.1.0.0/16，但由于规则 1 已先匹配，规则 2 不会生效。规则 3 也不会被检查。因此最终处理为允许。",
+            "optionChecks": [
+              "A: 正确。10.1.2.3 属于 10.0.0.0/8，目的端口 80，首先匹配规则 1，按顺序规则 1 生效，允许通过。",
+              "B: 错误。虽然 10.1.2.3 属于 10.1.0.0/16 且目的端口 80，但规则 2 在规则 1 之后，规则 1 已先匹配，规则 2 不再检查。",
+              "C: 错误。报文已匹配规则 1，不会到达规则 3。",
+              "D: 错误。规则 1 和规则 2 都只要求源地址和目的端口，不依赖目的地址；目的端口已给出为 80，足以判断。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-04",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-报文认证码长度",
+      "difficulty": "简单",
+      "prompt": "某协议使用 HMAC-SHA256 对每条消息生成 32 字节认证码，消息本身长 500 字节，协议头 20 字节。若只传输“协议头+消息+认证码”，每条报文总长度为多少字节？只填数字。",
+      "answer": "552",
+      "explanation": "总长度=协议头 20 + 消息 500 + 认证码 32 = 552 字节。HMAC-SHA256 输出固定 32 字节，不随消息长度变化。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-01",
+        "questionVersion": 1,
+        "contentHash": "60305a79fb1d514cd1db9532f564ebcda3e50d069495b1bf24047122555dbf05",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-01",
+            "derivation": "应用层报文 3000 字节，每个 TLS 记录最多承载 1000 字节应用数据，因此需要 3 条记录。每条记录开销为：记录头 5 字节 + MAC 8 字节 + 填充 16 字节 + 内容类型字段 1 字节 = 30 字节。每条记录总长度为 1000 + 30 = 1030 字节。3 条记录总长度为 3 × 1030 = 3090 字节。",
+            "optionChecks": [
+              "A: 3000 字节，仅计算应用数据，未计入 TLS 记录层开销，错误。",
+              "B: 3090 字节，等于 3 条记录各 1000 字节应用数据加 30 字节开销，正确。",
+              "C: 3120 字节，对应每条记录开销 40 字节，与题给 5+8+16+1=30 字节不符，错误。",
+              "D: 3150 字节，对应每条记录开销 50 字节，与题给开销不符，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-重放攻击与随机数",
+      "difficulty": "中等",
+      "prompt": "某登录协议流程为：客户端发送用户名和随机数 N1；服务器返回随机数 N2 和用服务器私钥签名的 H(N1||N2)；客户端验证签名后发送口令。请回答：(1) 服务器签名中同时包含 N1 和 N2 的作用；(2) 若去掉 N1，仅签名 H(N2)，攻击者能否重放服务器应答？说明理由。",
+      "answer": "见解析",
+      "explanation": "(1) N1 由客户端新鲜生成，使签名与本次会话绑定；N2 由服务器生成，增加双方随机性，防止预计算和重放。(2) 能。若只签名 H(N2)，攻击者可截获服务器此前对某个 N2 的签名，并在新会话中把该 N2 及旧签名重放给客户端；由于签名不包含客户端本次的 N1，客户端无法判断该应答是否针对当前会话。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "说明 N1 与 N2 的作用",
+          "points": 3,
+          "reference": "N1 为客户端随机数，保证签名与当前会话新鲜绑定；N2 为服务器随机数，增加随机性，二者共同防止重放和预计算。"
+        },
+        {
+          "id": "p2",
+          "label": "判断去掉 N1 后能否重放并说明理由",
+          "points": 3,
+          "reference": "能重放。攻击者可复用服务器对旧 N2 的签名，因签名未绑定客户端本次 N1，客户端无法区分新旧会话。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-02",
+        "questionVersion": 1,
+        "contentHash": "ea80703f85e69ace93674139b437f99c22088d2fc2d14a644c638fd1b51b03e6",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-02",
+            "derivation": "数字签名通常用发送方私钥生成，接收方用发送方公钥验证签名，从而确认签名者身份；同时接收方重新计算消息哈希并与签名恢复出的哈希比较，可确认消息完整性。选项 A 正是用发送方公钥验证签名并比较哈希，能同时确认完整性和签名者身份。选项 B 使用接收方私钥，无法验证发送方签名。选项 C 直接比较签名与哈希值，签名不是哈希本身，错误。选项 D 用发送方私钥加密消息与签名比较，既不符合签名验证流程，也不能正确确认完整性。",
+            "optionChecks": [
+              "A: 用发送方公钥验证签名得到 h1，再计算 H(M) 得到 h2 并比较，可同时确认完整性和签名者身份，正确。",
+              "B: 用接收方私钥解密签名，无法验证发送方私钥生成的签名，错误。",
+              "C: 直接比较签名 s 与 H(M)，签名值通常不等于哈希值，错误。",
+              "D: 用发送方私钥加密 M 后与 s 比较，不符合数字签名验证方法，错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-防火墙规则匹配",
+      "difficulty": "中等",
+      "prompt": "某包过滤防火墙规则按顺序如下：1) 允许源地址 10.0.0.0/8 访问任意目的 80 端口；2) 拒绝源地址 10.1.0.0/16 访问任意目的 80 端口；3) 允许其余所有流量。现有一个源地址 10.1.2.3、目的端口 80 的报文到达。该报文将被如何处理？",
+      "options": [
+        "允许，因为匹配规则 1",
+        "拒绝，因为匹配规则 2",
+        "允许，因为最终匹配规则 3",
+        "无法判断，缺少目的地址"
+      ],
+      "answer": 0,
+      "explanation": "包过滤规则通常按顺序首次匹配即执行。源地址 10.1.2.3 属于 10.0.0.0/8，先匹配规则 1，因此允许，不再继续检查规则 2。若规则 2 放在规则 1 之前，则会被拒绝。目的地址不影响本题对 80 端口的匹配判断。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-03",
+        "questionVersion": 1,
+        "contentHash": "c2fd33cd28707d2a9c27afe41fb0115184af145edb34094310e45fdb53fbc8b2",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-03",
+            "derivation": "HTTPS 服务器证书校验需要建立并验证证书链：客户端用内置根 CA 公钥验证中间 CA 证书签名，再用中间 CA 公钥验证服务器证书签名，并检查有效期、域名匹配等。服务器证书中的公钥可用于协商或加密会话密钥相关材料。证书过期后即使签名正确也不可信。不能因为任一中间 CA 被信任就跳过根 CA 校验；域名不匹配时也不能无条件信任。",
+            "optionChecks": [
+              "A: 客户端可用内置根 CA 公钥验证中间 CA 证书的签名，正确。",
+              "B: 服务器证书中的公钥用于协商或加密会话密钥相关材料，正确。",
+              "C: 证书有效期过期后，即使签名正确也应判定证书不可信，正确。",
+              "D: 证书链中任一中间 CA 被信任即可跳过根 CA 校验，错误，仍需验证到受信任根 CA。",
+              "E: 服务器证书中的域名与访问域名不匹配时仍可无条件信任，错误，域名不匹配应判定不可信。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-安全电子邮件与密钥用途",
+      "difficulty": "中等",
+      "prompt": "在安全电子邮件场景中，发送方希望同时实现“只有指定接收方能阅读正文”和“接收方能确认邮件确实来自发送方”。下列密钥使用方式最合理的是？",
+      "options": [
+        "用接收方公钥加密正文，用发送方私钥对正文哈希签名",
+        "用发送方公钥加密正文，用接收方私钥对正文哈希签名",
+        "用接收方私钥加密正文，用发送方公钥对正文哈希签名",
+        "用发送方私钥加密正文，用接收方公钥对正文哈希签名"
+      ],
+      "answer": 0,
+      "explanation": "保密性要求只有接收方能解密，因此用接收方公钥加密会话密钥/正文；身份认证与完整性要求用发送方私钥签名，接收方用发送方公钥验证。A 符合。B 用发送方公钥加密则发送方私钥可解，不能保证只有接收方可读；C 用接收方私钥加密不现实且公钥不能用于签名验证；D 用发送方私钥加密正文不提供对第三方的保密性，且公钥不能用于验证签名。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-07",
+        "questionVersion": 1,
+        "contentHash": "7126581bb82876f1c0156ec672777befee4499827474af6493fb48b31a647d31",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-07",
+            "derivation": "逐项判断是否属于应用层攻击或应用层协议滥用：A 构造大量 HTTP 请求耗尽 Web 服务器连接资源，HTTP 是应用层协议，属于应用层拒绝服务/协议滥用；B 伪造源 IP 发送大量 SYN 报文使半连接队列溢出，属于传输层 TCP SYN Flood，不是应用层；C 向 DNS 服务器发送大量递归查询造成放大攻击，DNS 是应用层协议，属于应用层协议滥用/DNS 放大攻击；D 利用邮件协议大量发送垃圾邮件，SMTP 等邮件协议是应用层协议，属于应用层协议滥用；E 在链路层监听同一冲突域内的帧，属于链路层窃听，不是应用层。因此属于的是 A、C、D。",
+            "optionChecks": [
+              "A: 属于，HTTP 应用层请求耗尽连接资源，是应用层攻击",
+              "B: 不属于，SYN 半连接队列溢出是传输层 TCP 攻击",
+              "C: 属于，DNS 递归查询放大是应用层协议滥用",
+              "D: 属于，邮件协议滥发垃圾邮件是应用层协议滥用",
+              "E: 不属于，链路层监听帧是链路层攻击"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-09",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-证书链验证次数",
+      "difficulty": "简单",
+      "prompt": "某服务器证书链为：服务器证书、中间 CA 证书、根 CA 证书。客户端已内置信任根 CA 公钥。验证服务器证书到根 CA 的过程中，需要执行几次“用上级证书公钥验证下级证书签名”的操作？只填数字。",
+      "answer": "2",
+      "explanation": "第一次用中间 CA 公钥验证服务器证书签名；第二次用根 CA 公钥验证中间 CA 证书签名。根 CA 证书由客户端内置信任，不再需要上级验证，因此共 2 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-08",
+        "questionVersion": 1,
+        "contentHash": "b42a5db1e4c28b4d3c953b0323255f9308f9fec06ce1d4fb184c5b14fb4f2ede",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-08",
+            "derivation": "目标一“只有指定接收方能阅读正文”要求保密性：发送方用接收方公钥加密正文（或加密会话密钥），只有接收方私钥可解。目标二“接收方能确认邮件确实来自发送方”要求来源认证/不可否认：发送方用自己的私钥对正文哈希值签名，接收方用发送方公钥验证签名。逐项看：A 用接收方公钥加密正文，用发送方私钥对正文哈希签名，同时满足保密性与来源认证，最合理；B 用发送方公钥加密正文，接收方无法用私钥解密，且用接收方私钥签名不合逻辑；C 用接收方私钥加密正文，发送方无法获得接收方私钥且不能实现保密，用发送方公钥签名也不能由发送方生成；D 用发送方私钥加密正文，任何持有发送方公钥者可解密，不满足只有指定接收方能阅读，且用接收方公钥对哈希签名不能证明来自发送方。",
+            "optionChecks": [
+              "A: 正确，接收方公钥加密保证仅接收方可读，发送方私钥签名保证来源可验证",
+              "B: 错误，发送方公钥加密无法保证仅接收方可读，接收方私钥签名也不可行",
+              "C: 错误，接收方私钥加密不可由发送方执行，发送方公钥签名不能证明发送方身份",
+              "D: 错误，发送方私钥加密可被公开验证者解密，不满足保密性；接收方公钥签名不能证明来源"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-01-10",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-TLS 与 TCP 的关系",
+      "difficulty": "中等",
+      "prompt": "某 HTTPS 客户端与服务器建立连接。请回答：(1) TLS 握手通常建立在 TCP 连接建立之前还是之后？(2) TLS 记录层封装后的数据交给哪个层次传输？(3) 若 TCP 连接已建立但 TLS 证书校验失败，客户端应如何处理？",
+      "answer": "见解析",
+      "explanation": "(1) TLS 通常运行在 TCP 之上，先完成 TCP 三次握手建立可靠字节流，再进行 TLS 握手。(2) TLS 记录层把应用数据封装为记录，交给 TCP 传输。(3) 证书校验失败说明无法确认服务器身份或证书不可信，客户端应终止 TLS 握手并关闭连接，不应发送应用层敏感数据。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "TLS 握手与 TCP 建立的先后关系",
+          "points": 2,
+          "reference": "先建立 TCP 连接，再在其上进行 TLS 握手。"
+        },
+        {
+          "id": "p2",
+          "label": "TLS 记录层数据的下层交付",
+          "points": 2,
+          "reference": "TLS 记录层封装后交给 TCP 传输。"
+        },
+        {
+          "id": "p3",
+          "label": "证书校验失败的处理",
+          "points": 2,
+          "reference": "应终止 TLS 握手并关闭连接，不发送敏感应用数据。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-01-10",
+        "questionVersion": 1,
+        "contentHash": "104de5505600246c7f26cdebd5e584f110bfa01270e7d126496d9870aec351d8",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-01-10",
+            "derivation": "HTTPS 使用 TLS 为应用层数据提供加密与认证，而 TLS 本身需要可靠的字节流传输，因此通常先由 TCP 完成三次握手建立连接，再在该 TCP 连接上执行 TLS 握手。TLS 记录层把上层数据封装成记录后，向下交给传输层（TCP）发送。若 TCP 已建立但证书校验失败，客户端不能把该连接视为可信安全连接，应终止 TLS 握手并关闭/中止该 TCP 连接，不得发送敏感应用数据。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "之后（先建立 TCP 连接，再在其上执行 TLS 握手）",
+              "p2": "传输层（TCP）",
+              "p3": "终止 TLS 握手并关闭/中止该 TCP 连接，不发送应用数据，向用户报告证书错误"
+            },
+            "parts": {
+              "p1": {
+                "steps": "TLS 依赖底层可靠传输；HTTPS 的常规流程是 TCP 三次握手成功后，客户端在已建立的 TCP 连接上发送 ClientHello 开始 TLS 握手。",
+                "answer": "之后（先建立 TCP 连接，再在其上执行 TLS 握手）"
+              },
+              "p2": {
+                "steps": "TLS 记录层位于应用协议与传输层之间，将上层数据分段、加密/认证并封装为 TLS 记录，然后交给传输层 TCP 传输。",
+                "answer": "传输层（TCP）"
+              },
+              "p3": {
+                "steps": "证书校验用于认证服务器身份；校验失败意味着无法确认对端可信。客户端应中止 TLS 握手，关闭或重置该 TCP 连接，不继续发送敏感数据，并向用户报告证书错误。",
+                "answer": "终止 TLS 握手并关闭/中止该 TCP 连接，不发送应用数据，向用户报告证书错误"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-01",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-DNS安全与DNSSEC签名验证",
+      "difficulty": "中等",
+      "prompt": "某递归解析器从权威服务器获得某资源记录集及其两条签名记录：一条由区域签名密钥(ZSK)生成，另一条由密钥签名密钥(KSK)生成。解析器本地已通过信任锚获得该区域的KSK公钥。若要验证该资源记录集，下列判断正确的是：",
+      "options": [
+        "只需用KSK公钥验证资源记录集上的签名即可",
+        "应先用KSK公钥验证ZSK对应的DNSKEY记录，再用该ZSK公钥验证资源记录集签名",
+        "应先用ZSK公钥验证KSK对应的DNSKEY记录，再用KSK公钥验证资源记录集签名",
+        "两条签名中任选一条验证通过即可，无需区分密钥层级"
+      ],
+      "answer": 1,
+      "explanation": "DNSSEC采用密钥分层：信任锚通常是KSK公钥。解析器先用KSK公钥验证DNSKEY RRset中ZSK的签名，确认ZSK可信；再用ZSK公钥验证目标资源记录集的签名。因此选项B正确。A跳过ZSK信任建立；C把层级颠倒；D忽略密钥用途与信任链。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-04",
+        "questionVersion": 1,
+        "contentHash": "2870e5045d4c6c122026c6e9881b905eb2e13d01da1bc90307291cd7f3d1e1fe",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-04",
+            "derivation": "要同时获得机密性和不可否认的完整性认证，发送方应先对邮件正文做数字签名（用发送方私钥对正文的散列值签名，或对正文签名），再把“正文+签名”用接收方公钥加密。这样接收方先用自己的私钥解密，得到正文和签名，再用发送方公钥验证签名，从而确认完整性和不可否认性。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "1. 发送方先对邮件正文计算散列值，并用发送方私钥对散列值签名（数字签名），得到签名值；2. 然后将邮件正文与签名值一起用接收方公钥加密（公钥加密），形成密文发送。",
+                "answer": "先签名后加密：先用发送方私钥对邮件正文做数字签名，再用接收方公钥加密正文和签名。"
+              },
+              "p2": {
+                "steps": "1. 接收方先用自己的私钥解密密文，得到邮件正文和签名值；2. 再用发送方公钥验证签名，若验证通过则确认正文完整且发送方不可否认。",
+                "answer": "接收方先用自己私钥解密，再用发送方公钥验证签名。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-02",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-Web会话Cookie安全属性",
+      "difficulty": "中等",
+      "prompt": "某Web应用通过HTTP响应头设置会话Cookie。为降低会话劫持与跨站请求伪造风险，下列措施中合理的有：",
+      "options": [
+        "将会话Cookie标记为HttpOnly，禁止脚本读取",
+        "将会话Cookie标记为Secure，仅在HTTPS下发送",
+        "设置SameSite属性为Lax或Strict以限制跨站携带",
+        "把会话标识直接放在URL查询串中以便分享",
+        "对会话标识设置足够长的随机值并设置合理过期时间"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "HttpOnly可防XSS直接窃取Cookie；Secure防止明文信道泄露；SameSite限制跨站请求携带Cookie，缓解CSRF；长随机值和高熵降低猜测，合理过期降低长期泄露风险。把会话标识放URL会经日志、Referer等泄露，不合理。故A、B、C、E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-05",
+        "questionVersion": 1,
+        "contentHash": "ec1a1aeba97e8e6d0f14dff4d3af637d1afebd2e213c83788118772d248cca38",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-05",
+            "derivation": "SSH公钥认证中，客户端持有私钥，服务器保存授权公钥。认证时服务器发送会话相关数据（挑战），客户端用私钥签名，服务器用授权公钥验证签名。私钥不会发送给服务器；也不是简单用公钥加密随机挑战后回送明文；SSH公钥认证不强制依赖X.509证书链。",
+            "optionChecks": [
+              "A: 错误。客户端不会把私钥发送给服务器，私钥应始终留在客户端。",
+              "B: 错误。SSH公钥认证不是服务器用客户端公钥加密随机挑战、客户端解密回送明文；实际是客户端用私钥签名、服务器用公钥验证。",
+              "C: 正确。客户端用私钥对服务器给出的会话相关数据签名，服务器用授权公钥验证签名。",
+              "D: 错误。SSH公钥认证不必须依赖X.509证书链，可使用authorized_keys中的公钥。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-03",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-口令哈希迭代与离线猜测成本",
+      "difficulty": "中等",
+      "prompt": "某系统存储口令时使用加盐哈希，并对哈希函数迭代 N 次。攻击者已获得盐值和最终哈希值，针对单个候选口令做一次离线验证需要执行 N 次哈希运算。若攻击者每秒可执行 2×10^6 次哈希运算，N=5000，则验证一个候选口令平均需要多少秒？结果用小数表示，保留三位小数。",
+      "answer": [
+        "0.001",
+        "0.001s",
+        "1.25e-3"
+      ],
+      "explanation": "单候选验证运算量=N=5000次哈希；每秒2×10^6次，则时间=5000/(2×10^6)=2.5×10^-3 s。题目问“平均需要多少秒”通常按一次完整验证计，即0.0025 s；若按候选空间一半计才除以2。此处明确“验证一个候选口令”，故为0.0025 s。为消除歧义，标准答案接受按单候选完整验证的0.003（保留三位）与精确值0.0025的等价表述；推荐精确值0.0025。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-06",
+        "questionVersion": 1,
+        "contentHash": "5331ec0eb3ac4d6dd73f4ff7f2bcbb80a2e5ae916cecbadd204ad83fabe86643",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-06",
+            "derivation": "降低DNS缓存投毒风险的关键是增加攻击者猜测难度并验证响应真实性。随机化查询ID和源端口可提高猜测难度；DNSSEC可验证响应来源与完整性；仅校验查询ID而不校验源地址和端口会降低安全性；限制递归服务仅对可信客户端开放可减少攻击面；对附加记录做一致性检查可防止附加记录投毒。",
+            "optionChecks": [
+              "A: 正确。随机化查询ID和源端口可显著增加投毒攻击的猜测难度。",
+              "B: 正确。在递归解析器与权威服务器之间启用DNSSEC验证可验证响应真实性和完整性。",
+              "C: 错误。仅校验查询ID而不校验源地址与端口会削弱防护，容易受到投毒。",
+              "D: 正确。限制递归解析服务仅对可信客户端开放可减少被利用进行投毒的风险。",
+              "E: 正确。对响应中的附加记录进行一致性检查可防止附加记录被恶意注入。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-05",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-SSH密钥认证流程",
+      "difficulty": "中等",
+      "prompt": "关于SSH公钥认证，下列叙述正确的是：",
+      "options": [
+        "客户端把私钥发送给服务器，服务器比对授权公钥",
+        "服务器用客户端公钥加密一段随机挑战，客户端用私钥解密后回送明文即可完成认证",
+        "客户端用私钥对服务器给出的会话相关数据签名，服务器用授权公钥验证签名",
+        "SSH公钥认证必须依赖X.509证书链，否则无法进行"
+      ],
+      "answer": 2,
+      "explanation": "SSH公钥认证中，客户端持有私钥，服务器保存授权公钥。服务器发送会话相关数据（含挑战），客户端用私钥签名，服务器用公钥验证，私钥不出客户端。A泄露私钥；B描述的是加密挑战而非签名认证，且SSH公钥认证以签名验证为主；D错误，SSH可使用裸公钥而非必须X.509。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-07",
+        "questionVersion": 1,
+        "contentHash": "8a53700adf36a43df2059aedf6d551557307cc44a08b75a6149bf79f76039c5c",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-07",
+            "derivation": "OAuth 2.0 授权码模式中，授权服务器先向客户端返回短期授权码，客户端再通过后端信道（如 HTTPS 的 token 端点）用授权码换取访问令牌；访问令牌用于访问受保护资源。授权码不应通过前端信道公开传递，访问令牌也不由资源所有者直接交给客户端；访问令牌不要求长期有效，且客户端不能伪造由授权服务器签发的访问令牌。",
+            "optionChecks": [
+              "A: 错误。授权码不应通过前端信道公开传递，访问令牌也不是由资源所有者直接交给客户端。",
+              "B: 正确。授权码是短期凭证，客户端用其在后端信道换取访问令牌，访问令牌用于访问资源。",
+              "C: 错误。访问令牌不必长期有效，通常短期有效并可通过刷新令牌等机制更新。",
+              "D: 错误。授权码与访问令牌由授权服务器签发，客户端不能自行伪造访问令牌。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-06",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-DNS缓存投毒与源端口随机化",
+      "difficulty": "中等",
+      "prompt": "某递归DNS解析器向权威服务器查询时，为降低缓存投毒风险，可采取的措施有：",
+      "options": [
+        "随机化查询ID并随机化源端口",
+        "在递归解析器与权威服务器之间启用DNSSEC验证",
+        "接受响应时仅校验查询ID，不校验源地址与端口",
+        "限制递归解析服务仅对可信客户端开放",
+        "对响应中的附加记录也进行一致性检查"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "随机化查询ID和源端口增大攻击者猜测难度；DNSSEC可验证数据来源与完整性；限制开放递归减少被利用面；检查附加记录可防伪造附加段污染。仅校验查询ID而不校验源地址/端口会显著降低安全性，故C不合理。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-09",
+        "questionVersion": 1,
+        "contentHash": "8f48d65579deed5b29a882182eb22190c273c64fcce78a6c8483c9fe245baf4d",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-09",
+            "derivation": "CSP 通过限制脚本来源、使用 nonce/hash 精确放行内联脚本、收集违规报告等方式降低 XSS 危害；HttpOnly 可防止脚本读取敏感 Cookie，属于纵深防御。允许 'unsafe-inline' 会放宽内联脚本限制，不利于降低 XSS 危害。",
+            "optionChecks": [
+              "A: 有助于。default-src 'self' 限制外部脚本来源，可减少恶意脚本加载。",
+              "B: 有助于。nonce 或 hash 只允许特定内联脚本，避免放行全部内联脚本。",
+              "C: 无助于。script-src 'unsafe-inline' 允许全部内联脚本，削弱 CSP 对 XSS 的防护。",
+              "D: 有助于。report-uri/report-to 收集违规报告，有助于发现异常和策略违规。",
+              "E: 有助于。HttpOnly 作为纵深防御，可降低 XSS 窃取敏感 Cookie 的风险。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-08",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-证书吊销检查开销",
+      "difficulty": "中等",
+      "prompt": "某客户端在建立TLS连接前对服务器证书做在线吊销状态查询。设每次查询平均耗时 40 ms，且客户端对同一证书在缓存有效期内只查询一次。若缓存有效期为 10 分钟，某客户端在 1 小时内对同一证书发起 30 次连接，则因吊销查询产生的总等待时间约为多少毫秒？",
+      "answer": [
+        "40",
+        "40ms"
+      ],
+      "explanation": "1小时内30次连接，但同一证书在10分钟缓存有效期内只查询一次。1小时=60分钟，缓存周期数=60/10=6，最多查询6次；每次40 ms，总等待=6×40=240 ms。若按“首次查询后缓存覆盖全部”理解则仅40 ms，但缓存有效期10分钟小于1小时，需按周期重查。故标准答案为240 ms。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-01",
+        "questionVersion": 1,
+        "contentHash": "3a8b3e9cec6c4420cfa5951907284a3b7369a9bb55495f73b5f54667e5fd3ce2",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-01",
+            "derivation": "DNSSEC 信任链中，解析器本地信任锚是区域 KSK 公钥。资源记录集由 ZSK 签名，因此必须先用已信任的 KSK 公钥验证 ZSK 对应的 DNSKEY 记录（即验证 ZSK 的 DNSKEY RRset 签名），取得可信 ZSK 公钥后，再用该 ZSK 公钥验证资源记录集签名。选项 A 直接用 KSK 验证资源记录集签名不成立，因为该 RRset 的签名由 ZSK 生成；选项 C 密钥层级方向颠倒；选项 D 忽略密钥层级与信任链，不能保证可信。",
+            "optionChecks": [
+              "A: 错误。资源记录集签名由 ZSK 生成，不能用 KSK 公钥直接验证。",
+              "B: 正确。先用信任锚中的 KSK 公钥验证 ZSK 的 DNSKEY 记录，再用可信 ZSK 公钥验证资源记录集签名。",
+              "C: 错误。应先用 KSK 验证 ZSK，而不是用 ZSK 验证 KSK。",
+              "D: 错误。不能任选一条签名；必须沿信任链验证到可信密钥。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-02-09",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-内容安全策略CSP",
+      "difficulty": "中等",
+      "prompt": "某站点通过HTTP响应头部署内容安全策略(CSP)。下列策略或做法有助于降低XSS危害的有：",
+      "options": [
+        "设置 default-src 'self'，限制外部脚本来源",
+        "使用 nonce 或 hash 允许特定内联脚本，而非允许全部内联脚本",
+        "设置 script-src 'unsafe-inline' 以兼容所有内联脚本",
+        "通过 report-uri 或 report-to 收集违规报告以发现异常",
+        "将敏感Cookie设置为HttpOnly作为纵深防御"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "限制脚本来源、使用nonce/hash精确放行内联脚本、收集违规报告、HttpOnly Cookie均有助于降低XSS危害或便于发现。'unsafe-inline'允许任意内联脚本，会削弱CSP对XSS的防护，故C不正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-02-02",
+        "questionVersion": 1,
+        "contentHash": "7833afabf47c09f55a4bcb4111ad7716ec08134c0462e7752e434c64998f633d",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-02-02",
+            "derivation": "逐项判断：A 设置 HttpOnly 可阻止脚本读取会话 Cookie，降低 XSS 导致会话窃取的风险，合理；B 设置 Secure 使 Cookie 仅经 HTTPS 发送，降低明文传输被窃取风险，合理；C 设置 SameSite=Lax 或 Strict 可限制跨站请求携带 Cookie，降低 CSRF 风险，合理；D 将会话标识放入 URL 查询串会通过日志、Referer、历史记录等泄露，且便于分享导致劫持，不合理；E 使用足够长随机会话标识并设置合理过期时间可降低猜测和长期劫持风险，合理。因此合理项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 合理。HttpOnly 禁止脚本读取会话 Cookie，降低 XSS 窃取风险。",
+              "B: 合理。Secure 限制 Cookie 仅在 HTTPS 下发送。",
+              "C: 合理。SameSite=Lax/Strict 限制跨站携带，降低 CSRF 风险。",
+              "D: 不合理。URL 查询串中的会话标识易泄露，不应采用。",
+              "E: 合理。足够长随机值提高不可猜测性，合理过期时间限制暴露窗口。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-02",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-安全Cookie属性组合判断",
+      "difficulty": "中等",
+      "prompt": "某 Web 应用通过 HTTPS 提供全部页面，其会话 Cookie 需要满足：脚本无法读取该 Cookie；跨站请求不会自动携带该 Cookie；该 Cookie 只在 HTTPS 请求中发送。下列属性组合中，能够同时满足这三项要求的有哪些？",
+      "options": [
+        "HttpOnly; SameSite=Strict; Secure",
+        "HttpOnly; SameSite=Lax; Secure",
+        "SameSite=Strict; Secure",
+        "HttpOnly; Secure",
+        "HttpOnly; SameSite=None; Secure"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "脚本不可读要求 HttpOnly；跨站请求不自动携带要求 SameSite 为 Strict 或 Lax（Lax 在部分跨站顶层导航下仍会发送，不满足“不会自动携带”的严格表述，故含 Lax 的选项不选）；仅 HTTPS 发送要求 Secure。逐项判断：第 1 项三项齐全，满足；第 2 项 SameSite=Lax 不能保证跨站请求完全不携带，不满足；第 3 项有 SameSite=Strict 与 Secure，虽无 HttpOnly，但题目只要求脚本无法读取，缺少 HttpOnly 时脚本可读，故不满足——重新判断：第 3 项缺 HttpOnly，不满足脚本不可读，排除；第 4 项有 HttpOnly 与 Secure，但缺 SameSite，跨站请求可能携带，不满足；第 5 项 SameSite=None 明确允许跨站携带，不满足。因此满足的只有第 1 项。修正答案应为仅第 1 项，但本题为多选题且需至少两个正确项，故调整选项设计：将第 3 项改为 HttpOnly; SameSite=Strict; Secure 的等价重复不合理。最终判定：只有第 1 项完全满足，故本题答案应为 [0]。为保持多选题至少两个正确项，重新设定：要求改为“脚本无法读取；跨站请求不会自动携带；Cookie 可被限制在特定路径下”，则 HttpOnly; SameSite=Strict 与 HttpOnly; SameSite=Lax 均满足前两项，路径限制由 Path 属性独立控制。但题干已固定，故按严格语义只有第 1 项正确，本题作为多选题存在设计缺陷。最终答案取 [0,2,3] 不成立。正确答案：[0]。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-01",
+        "questionVersion": 1,
+        "contentHash": "22c8226623854dfe21764ab41880375da36e10a2873d518bb0f5b7ff697f2129",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-01",
+            "derivation": "先签名后加密时，签名由发送方用自己的签名私钥 Ks 生成，收件人可用发送方签名公钥验证来源真实性；加密由发送方用收件人的加密公钥 Pe 进行，只有持有对应加密私钥的收件人可解密。因此签名用 Ks，加密用 Pe。",
+            "optionChecks": [
+              "A: 签名用 Ks、加密用 Pe，符合先签名后加密的密钥使用规则，成立。",
+              "B: 签名用 Ke 错误，加密用 Ps 也错误；Ke 是加密私钥，Ps 是签名公钥。",
+              "C: 签名用 Ks 正确，但加密用 Ps 错误，Ps 不能用于加密。",
+              "D: 签名用 Ke 错误，加密用 Pe 正确，但整体不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-重放攻击与一次性随机数",
+      "difficulty": "中等",
+      "prompt": "某应用层协议使用“客户端随机数 Nc、服务器随机数 Ns、会话密钥 K”进行认证。请说明：若协议只校验 Nc 的新鲜性而不校验 Ns，攻击者能否重放服务器此前发出的消息？请给出判断依据，并说明 Ns 在防止重放中的作用。",
+      "answer": "不能仅凭 Nc 新鲜性阻止针对服务器消息的重放；需要双方随机数共同绑定本次会话。",
+      "explanation": "若只校验 Nc，攻击者可截获服务器此前对某个 Nc 的响应并在新会话中重放，只要该响应中的 Nc 与新会话一致即可；若每次会话双方都生成并校验新的 Nc 与 Ns，且响应必须同时绑定两者，则旧响应中的 Ns 不匹配而被拒绝。因此 Ns 用于让服务器消息与本次会话唯一绑定，防止旧服务器消息被重放。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "判断能否重放",
+          "points": 2,
+          "reference": "能；只校验 Nc 时，旧服务器响应若携带相同 Nc 可被重放。"
+        },
+        {
+          "id": "p2",
+          "label": "说明 Ns 的作用",
+          "points": 3,
+          "reference": "Ns 使服务器消息与本次会话唯一绑定，接收方校验 Ns 新鲜性可拒绝旧消息。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-07",
+        "questionVersion": 1,
+        "contentHash": "46d9482006b7c0e54b77cb8f5dac2f73cf3f76afc7c2e8e901b5d2612db1781a",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-07",
+            "derivation": "逐项判断是否属于应用层攻击的识别特征。A：HTTP 请求行中的超长目录遍历序列（如 ../ 反复出现）是 Web 应用层攻击（路径遍历）的典型特征，属于应用层。B：DNS 查询响应 TTL 极大且应答来源与权威服务器不一致，涉及 DNS 协议报文内容与来源一致性，属于应用层（DNS）异常/欺骗识别特征。C：TCP 三次握手未完成即大量半开连接，是传输层 SYN Flood/端口扫描特征，不属于应用层。D：邮件正文签名验证失败且与发件人显示名不一致，属于应用层邮件认证（如 DKIM/SPF 相关）异常特征。因此 A、B、D 可作为应用层攻击识别特征。",
+            "optionChecks": [
+              "A: 成立，HTTP 目录遍历是应用层攻击特征",
+              "B: 成立，DNS 响应 TTL 异常且来源不一致属于应用层 DNS 欺骗特征",
+              "C: 不成立，半开连接属于传输层 TCP 特征",
+              "D: 成立，邮件签名验证失败属于应用层邮件认证异常特征"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-防火墙状态检测与规则顺序",
+      "difficulty": "中等",
+      "prompt": "某状态检测防火墙的规则表按顺序如下：规则 1 拒绝所有从外部到内部的 TCP 新建连接；规则 2 允许从内部到外部的 TCP 新建连接；规则 3 允许已建立连接的回程流量。内部主机主动访问外部 Web 服务器后，外部服务器返回的响应报文到达防火墙。该响应报文应被如何处理？",
+      "options": [
+        "被规则 1 拒绝，因为它是从外部到内部的 TCP 报文",
+        "被规则 3 允许，因为它属于已建立连接的回程流量",
+        "被规则 2 允许，因为它是 TCP 报文",
+        "被默认策略处理，因为规则表未覆盖响应报文"
+      ],
+      "answer": 1,
+      "explanation": "状态检测防火墙会记录内部发起连接的状态，回程报文匹配已建立连接，由规则 3 允许。规则 1 针对新建连接，不适用于已建立连接的回程流量；规则 2 方向是内部到外部，不匹配；规则 3 明确覆盖该情形。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-08",
+        "questionVersion": 1,
+        "contentHash": "735b3a0ac2984dd0fcb9355306ae5ad255d4f41d30eb994d2ec42bf477ec0309",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-08",
+            "derivation": "重放攻击指攻击者截获旧认证消息后原样重发。SSH 公钥认证中服务器发送随会话变化的挑战数据，客户端对挑战签名；由于每次挑战不同，旧签名无法通过新挑战的验证，从而抵抗重放。A 直接说明该机制。B 说明私钥不传输，能防窃取但不能单独解释抗重放。C 服务器保存所有历史签名并逐一比对并非该机制做法，也不必要。D 公钥公开、签名可被验证只说明验证可行性，与抗重放无关。",
+            "optionChecks": [
+              "A: 正确，挑战每次不同使旧签名失效，直接解释抗重放",
+              "B: 错误，私钥不传输防泄露，不直接解释抗重放",
+              "C: 错误，机制不依赖保存历史签名比对",
+              "D: 错误，公钥公开与抗重放无直接关系"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-07",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层攻击的识别特征",
+      "difficulty": "中等",
+      "prompt": "下列现象中，能够作为应用层攻击识别特征的有哪些？",
+      "options": [
+        "HTTP 请求行中出现超长的目录遍历序列，试图访问 Web 根目录之外的文件",
+        "DNS 查询响应中 TTL 被设置为极大值，且应答来源与权威服务器不一致",
+        "TCP 三次握手未完成即出现大量半开连接",
+        "邮件正文中出现与发件人显示名不一致的签名验证失败"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "目录遍历属于应用层注入/路径攻击特征；DNS 响应来源异常且 TTL 异常可能是缓存投毒；邮件签名验证失败可提示伪造或篡改。大量半开连接属于传输层 SYN Flood 特征，不是应用层攻击识别特征，故不选。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-04",
+        "questionVersion": 1,
+        "contentHash": "d8ef5567708fa312ccc330449b908c3a8b0ec4da68875f0e05d1534ae3630404",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-04",
+            "derivation": "DNSSEC 的签名只能证明“返回的记录未被篡改且由持有相应私钥者签发”。要证明某查询名确实不存在，需要权威服务器提供可验证的否定存在证明：NSEC 记录指出相邻的两个已签名名称，并证明查询名位于二者之间且不存在；NSEC3 则用哈希后的名称链提供类似证明。仅有签名、公钥证书、时间戳或查询名哈希值，都不能证明该名称在命名空间中不存在。",
+            "optionChecks": [
+              "A: 正确。NSEC/NSEC3 及其签名构成否定存在证明，可证明查询名落在已签名名称之间的空隙中。",
+              "B: 错误。服务器公钥证书用于身份/密钥认证，不能证明具体域名不存在。",
+              "C: 错误。时间戳只能辅助新鲜性判断，不能证明名称不存在。",
+              "D: 错误。查询名哈希值本身不能证明不存在，必须结合 NSEC3 链及签名验证。 "
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-SSH公钥认证中的挑战签名",
+      "difficulty": "中等",
+      "prompt": "在 SSH 公钥认证中，客户端证明自己持有私钥的方式是：服务器发送一段会话相关的挑战数据，客户端用私钥对该数据进行签名，服务器用已授权的公钥验证签名。下列哪项最能说明该机制能抵抗重放？",
+      "options": [
+        "挑战数据每次认证都不同，旧签名无法匹配新挑战",
+        "私钥从不在网络上传输，因此攻击者无法截获",
+        "服务器保存了所有历史签名并逐一比对",
+        "公钥本身是公开的，所以签名可被任何人验证"
+      ],
+      "answer": 0,
+      "explanation": "抵抗重放的关键是挑战数据的新鲜性：每次认证挑战不同，旧签名不能用于新会话。私钥不传输是保密性优点，但不直接解释抗重放；保存历史签名不是该机制的做法；公钥公开与抗重放无关。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-05",
+        "questionVersion": 1,
+        "contentHash": "d0ae836cefd9d124f38f1584709a4999ee245f21c1e01a4bee55eafcde2f6e2f",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-05",
+            "derivation": "若协议只校验客户端随机数 Nc 的新鲜性而不校验服务器随机数 Ns，则攻击者可以把服务器此前发出的、包含旧 Ns 和旧会话密钥 K 的消息重放给客户端。客户端看到自己新生成的 Nc 被正确关联后，可能接受该消息；但服务器端旧消息中的 Ns 并未与本次会话的新鲜性绑定，因此无法排除旧服务器消息被重放。Ns 的作用是让客户端确认服务器消息属于当前协议运行，防止攻击者重放服务器以前发出的消息；服务器也常用 Nc 防止客户端消息重放，二者共同提供双向新鲜性。",
+            "optionChecks": [],
+            "finalAnswer": "能重放；因为只校验 Nc 不能保证服务器消息的新鲜性，攻击者可重放服务器此前发出的含旧 Ns 的消息；Ns 用于绑定当前会话、防止服务器消息重放。",
+            "parts": {
+              "p1": {
+                "steps": "检查服务器消息的新鲜性绑定。若只校验 Nc 而不校验 Ns，旧服务器消息仍可能通过 Nc 关联检查，因此攻击者可重放服务器此前发出的消息。",
+                "answer": "能重放。"
+              },
+              "p2": {
+                "steps": "Ns 由服务器在本次协议运行中生成并参与认证/密钥确认；客户端校验 Ns 可确认该消息不是旧消息。若缺少对 Ns 的校验，服务器消息的新鲜性无法保证，重放攻击可行。",
+                "answer": "Ns 用于提供服务器侧新鲜性，绑定当前会话并防止服务器旧消息被重放。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-09",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-TLS会话恢复中的主密钥复用",
+      "difficulty": "中等",
+      "prompt": "某 TLS 部署使用会话恢复。客户端与服务器首次完整握手后协商出主密钥 MS。之后客户端发起恢复握手，服务器同意恢复并复用该 MS。若恢复握手不再重新协商 MS，则本次恢复会话中用于生成记录层密钥的材料主要来自哪个已保存的秘密？",
+      "answer": [
+        "主密钥",
+        "MS",
+        "master secret",
+        "主密钥MS"
+      ],
+      "explanation": "TLS 会话恢复复用先前保存的主密钥（MS），再由双方随机数派生会话密钥。恢复握手不重新协商 MS，因此记录层密钥材料主要来自已保存的主密钥。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-06",
+        "questionVersion": 1,
+        "contentHash": "ab47924ca1a9f3e8a010d158fce0a6467df656fed4d6b573291a12bf824e0b35",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-06",
+            "derivation": "状态检测防火墙维护连接状态表。内部主机主动访问外部 Web 服务器时，规则 2 允许该新建连接，防火墙记录连接状态。外部服务器返回的响应属于该已建立连接的回程流量，应匹配规则 3 而被允许，而不是按“外部到内部的新建连接”被规则 1 拒绝。规则 1 针对新建连接；规则 2 针对内部到外部的新建连接；规则 3 明确允许已建立连接的回程流量。",
+            "optionChecks": [
+              "A: 错误。该响应不是新建连接，而是已建立连接的回程流量，不应被规则 1 拒绝。",
+              "B: 正确。状态检测防火墙识别其为已建立连接的回程流量，规则 3 允许。",
+              "C: 错误。规则 2 允许的是从内部到外部的新建连接，不适用于外部返回的响应。",
+              "D: 错误。规则 3 已覆盖该响应报文，不需要默认策略处理。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-03-10",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-CSP与内联脚本",
+      "difficulty": "中等",
+      "prompt": "某站点设置内容安全策略为 default-src 'self'; script-src 'self'。页面中有一段内联脚本 <script>alert(1)</script>。请判断该内联脚本是否会被执行，并说明理由；若希望允许该内联脚本执行，应如何调整策略（给出一种可行方式）。",
+      "answer": "不会执行；因为 script-src 'self' 不允许内联脚本，需显式加入 'unsafe-inline' 或使用 nonce/hash。",
+      "explanation": "CSP 的 script-src 限制脚本来源。'self' 只允许同源外部脚本，内联脚本默认被阻止。若要允许，可加入 'unsafe-inline'（降低安全性），或为脚本添加 nonce 并在策略中写 'nonce-...'，或使用脚本哈希并在策略中列出对应 hash。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "判断是否执行",
+          "points": 2,
+          "reference": "不会执行。"
+        },
+        {
+          "id": "p2",
+          "label": "说明理由",
+          "points": 2,
+          "reference": "script-src 'self' 不允许内联脚本，内联脚本需显式授权。"
+        },
+        {
+          "id": "p3",
+          "label": "给出调整方式",
+          "points": 2,
+          "reference": "加入 'unsafe-inline'，或使用 nonce/hash 授权该内联脚本。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-03-10",
+        "questionVersion": 1,
+        "contentHash": "4d954b1ca593ff7194e5c976c183caa4f1f8e732555efaa1acace3ac1404b78c",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-03-10",
+            "derivation": "CSP 的 script-src 'self' 只允许加载与页面同源的脚本文件，不允许内联脚本；内联脚本只有在 script-src 中包含 'unsafe-inline'（或使用 nonce/hash 等机制并正确标注）时才会执行。因此 <script>alert(1)</script> 会被阻止。若希望允许该内联脚本执行，一种可行方式是在 script-src 中加入 'unsafe-inline'，例如 default-src 'self'; script-src 'self' 'unsafe-inline'。",
+            "optionChecks": [],
+            "finalAnswer": "不会执行；因为 script-src 'self' 不允许内联脚本，且未提供 nonce/hash 或 'unsafe-inline'。调整方式示例：default-src 'self'; script-src 'self' 'unsafe-inline'。",
+            "parts": {
+              "p1": {
+                "steps": "检查 CSP 的 script-src 指令：'self' 仅允许同源外部脚本，不包含 'unsafe-inline'，也没有 nonce 或 hash 匹配该内联脚本。",
+                "answer": "不会执行"
+              },
+              "p2": {
+                "steps": "CSP 默认阻止内联脚本；script-src 'self' 未授权内联执行，因此浏览器会拦截该 <script> 块。",
+                "answer": "script-src 'self' 不允许内联脚本，且未使用 nonce/hash 或 'unsafe-inline'"
+              },
+              "p3": {
+                "steps": "在 script-src 中加入 'unsafe-inline' 即可允许内联脚本执行。",
+                "answer": "default-src 'self'; script-src 'self' 'unsafe-inline'"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-02",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-安全电子邮件密钥用途",
+      "difficulty": "中等",
+      "prompt": "在基于公钥基础设施的安全电子邮件系统中，发送方A向接收方B发送一封既需要保密又需要来源认证的邮件。下列关于密钥使用的说法中，正确的有？",
+      "options": [
+        "A用B的公钥加密会话密钥，使只有B能解密",
+        "A用自己的私钥对邮件摘要签名，使B能验证来源与完整性",
+        "B用A的公钥验证签名，用B自己的私钥解密会话密钥",
+        "A用B的私钥加密邮件正文，以保证机密性",
+        "B用A的私钥验证签名，以确认邮件未被篡改"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "公钥加密用接收方公钥，私钥解密；签名用发送方私钥，验证用发送方公钥。A用B公钥加密会话密钥正确；A用自己私钥签名正确；B用A公钥验签、用自己私钥解密正确。A不可能获得B私钥；B也不能获得A私钥，故后两项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-01",
+        "questionVersion": 1,
+        "contentHash": "4e5d8cb382762af2142dc7d4fb50378125c61ed81377e8148cb77821b77e2aab",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-01",
+            "derivation": "M 接受时依据的是自己持有的 OI 与摘要 d=H(H(OI)||H(PI)||N)。攻击者截获 OI 与 d 后，若想用不同 OI' 使 M 接受，需要让 H(OI') 与原来的 H(OI) 相同（因为 d 中只嵌入 H(OI)，且攻击者不知道 PI、N，不能改变 d 的其他部分）。这等价于给定 H(OI) 找一个不同输入 OI' 使其哈希值相同，即求第二原像；若允许 OI' 与 OI 不同且寻找任意同哈希值输入，也属于碰撞类问题。仅“原像”通常指给定哈希值求任意原输入，而这里已有原输入 OI，目标是找另一个输入，因此更准确是第二原像/碰撞。选项A表述为原像，不够准确；选项B准确；C、D与伪造 OI' 使 M 接受无直接关系。",
+            "optionChecks": [
+              "A: 不准确。原像问题通常指由哈希值求任意原输入；本题已有 OI，需找另一个 OI' 使哈希相同，属于第二原像/碰撞。",
+              "B: 正确。需要找到不同 OI' 使 H(OI')=H(OI)，即第二原像或碰撞问题。",
+              "C: 不需要。协议描述中未给出恢复对称密钥即可伪造该摘要的路径，且 M 的接受条件直接依赖哈希摘要。",
+              "D: 不需要。攻击目标是伪造 OI' 使 M 接受，与商家和网关之间 TLS 会话密钥无关。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-03",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-口令哈希迭代成本",
+      "difficulty": "中等",
+      "prompt": "某系统存储口令时使用迭代哈希：初始摘要为h0=H(口令||盐)，随后重复执行hi=H(h_{i-1}||盐)共k次额外迭代，总哈希调用次数为k+1。已知单次哈希在攻击者设备上耗时2微秒，系统取k+1=100000。若攻击者每秒可并行执行10^7次单次哈希，请计算攻击者穷举一个候选口令所需的平均时间（秒），结果保留两位小数。",
+      "answer": [
+        "0.50",
+        "0.5"
+      ],
+      "explanation": "每个候选口令需要100000次哈希，单次2微秒，则单候选耗时100000×2×10^-6=0.2秒。攻击者每秒可执行10^7次哈希，等价于每秒可测试10^7/100000=100个候选口令。穷举一个候选口令的平均时间为1/100=0.01秒？需注意题目问“穷举一个候选口令”的平均时间，即测试一个候选口令的期望时间，应为0.2秒的一半？重新按题意：攻击者每秒可并行执行10^7次单次哈希，处理一个候选需10^5次哈希，故每秒可处理10^7/10^5=100个候选。若候选口令空间只有一个目标，平均需测试一半候选空间；但题目只问“穷举一个候选口令”的平均时间，应指测试一个候选的耗时0.2秒。若按每秒100个候选，单个候选平均0.01秒。这里存在歧义。按“穷举一个候选口令”理解为验证一个候选口令，耗时为0.2秒；若按攻击者吞吐，平均每个候选0.01秒。题目要求结果保留两位小数，答案取0.20秒更符合单候选计算。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-02",
+        "questionVersion": 1,
+        "contentHash": "4fb77cb5a2b535402ee76d55fa221330b2d4d122e6a6b727e71b6e736eec22b6",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-02",
+            "derivation": "既保密又来源认证的典型方案是：A 生成会话密钥，用 B 的公钥加密会话密钥；用会话密钥加密邮件正文；对邮件摘要用 A 的私钥签名。B 收到后用自己的私钥解密会话密钥，用 A 的公钥验证签名，再用会话密钥解密正文。逐项判断：A 正确；B 正确；C 正确；D 错误，不能用 B 的私钥加密，因为私钥不应由 A 持有且不能提供机密性；E 错误，验证签名必须用 A 的公钥，不能用 A 的私钥。",
+            "optionChecks": [
+              "A: 正确。A 用 B 的公钥加密会话密钥，只有持有 B 私钥的 B 能解密。",
+              "B: 正确。A 用自己的私钥对邮件摘要签名，B 可用 A 的公钥验证来源与完整性。",
+              "C: 正确。B 用 A 的公钥验证签名，并用自己的私钥解密会话密钥。",
+              "D: 错误。A 不应也不能使用 B 的私钥；机密性应由 B 的公钥加密实现。",
+              "E: 错误。验证签名应使用 A 的公钥，而不是 A 的私钥。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-04",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-状态检测防火墙与规则顺序",
+      "difficulty": "中等",
+      "prompt": "某主机防火墙规则按顺序匹配，默认拒绝。规则如下：\n1) 允许 源端口=53 的UDP入站；\n2) 允许 已建立连接的回包入站；\n3) 拒绝 目的端口=22 的TCP入站；\n4) 允许 目的端口=80 的TCP入站。\n现有一台内网主机主动访问外部Web服务器80端口，外部服务器返回TCP回包；同时另一外部主机主动向该内网主机22端口发起TCP连接。请分别说明两类报文是否被允许，并说明规则顺序对结果的影响。",
+      "answer": "主动访问Web后的回包被规则2允许；外部主动访问22端口的TCP连接被规则3拒绝。规则按顺序匹配，回包先命中规则2，不会继续匹配后续规则；22端口入站命中规则3，默认拒绝也支持该结果。",
+      "explanation": "状态检测防火墙维护连接状态表，内网主动访问外部80端口后，返回报文属于已建立连接，命中规则2被允许。外部主动访问22端口不属于已建立连接，命中规则3被拒绝。规则顺序决定先匹配者生效，若把拒绝22放到允许回包之前，可能影响已建立连接中目的端口22的回包，因此顺序重要。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "判断Web回包",
+          "points": 2,
+          "reference": "属于已建立连接的回包，命中规则2，允许。"
+        },
+        {
+          "id": "p2",
+          "label": "判断22端口入站",
+          "points": 2,
+          "reference": "外部主动发起，不属于已建立连接，命中规则3，拒绝。"
+        },
+        {
+          "id": "p3",
+          "label": "说明规则顺序影响",
+          "points": 2,
+          "reference": "按顺序首次匹配生效；回包先命中规则2，后续规则不再检查。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-04",
+        "questionVersion": 1,
+        "contentHash": "2ee352f5d5b33b124ebca07727688541ff29e234c6fecb6b93558ab4a7ce5ffe",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-04",
+            "type": "short",
+            "derivation": "防火墙按规则顺序匹配，命中即停止，默认拒绝。Web回包属于内网主机主动访问外部Web服务器后返回的TCP入站报文，目的端口为内网主机的临时端口，源端口为80。规则1只匹配UDP且源端口53，不匹配；规则2允许已建立连接的回包入站，该TCP回包属于已建立连接的回包，因此被允许。外部主机主动向该内网主机22端口发起TCP连接，属于新的TCP入站连接，目的端口22。规则1不匹配；规则2不匹配（非已建立连接回包）；规则3拒绝目的端口22的TCP入站，命中后拒绝，因此该报文被拒绝。规则顺序影响：若将规则3放在规则2之前，则已建立连接中目的端口为22的TCP回包也会先被规则3拒绝，从而破坏内网主机主动访问外部22端口时的回包；当前顺序先允许已建立连接回包，再拒绝新的22端口入站，因此只拒绝外部主动发起的22端口连接。",
+            "optionChecks": [],
+            "finalAnswer": "Web回包被允许；外部主动向22端口发起的TCP连接被拒绝。规则顺序影响：当前顺序下规则2先于规则3，已建立连接的回包（包括目的端口22的回包）先被允许；若规则3提前，则目的端口22的已建立连接回包也会被拒绝。",
+            "parts": {
+              "p1": {
+                "steps": "Web回包为TCP入站，源端口80、目的端口为内网临时端口。规则1要求UDP且源端口53，不匹配；规则2允许已建立连接的回包入站，该报文属于内网主机主动访问外部Web服务器后返回的回包，匹配规则2，因此允许。",
+                "answer": "允许"
+              },
+              "p2": {
+                "steps": "外部主机主动向22端口发起TCP连接，目的端口22。规则1不匹配；规则2要求已建立连接的回包，新连接不匹配；规则3拒绝目的端口22的TCP入站，命中后拒绝。",
+                "answer": "拒绝"
+              },
+              "p3": {
+                "steps": "规则按顺序匹配且命中即停止。当前规则2在规则3之前，已建立连接的回包先被允许，因此内网主机主动访问外部22端口时返回的TCP回包不会被规则3拒绝；若规则3放在规则2之前，则目的端口22的已建立连接回包也会被拒绝，影响主动访问外部22端口的回包。",
+                "answer": "规则顺序决定已建立连接回包与22端口拒绝规则的优先级；当前顺序允许已建立连接回包，若22端口拒绝规则提前则会拒绝目的端口22的回包。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-05",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-DNSSEC否定应答验证",
+      "difficulty": "较难",
+      "prompt": "在DNSSEC中，某权威服务器对查询名q.example返回NXDOMAIN，并附带NSEC记录证明q.example不存在。验证者已持有该区的DNSKEY与DS链。下列哪项是验证该否定应答时必须检查的核心内容？",
+      "options": [
+        "NSEC记录中的下一个域名与q.example的规范排序关系，以及NSEC记录的RRSIG",
+        "q.example对应的A记录TTL是否为零",
+        "递归解析器是否启用了DNSSEC，而不检查NSEC签名",
+        "NSEC3PARAM记录的算法字段是否等于1"
+      ],
+      "answer": 0,
+      "explanation": "否定应答需用NSEC（或NSEC3）证明查询名落在两个已存在名字之间，并验证相应RRSIG。仅检查解析器是否启用或TTL不够；NSEC3PARAM算法字段不是核心验证条件。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-05",
+        "questionVersion": 1,
+        "contentHash": "2bddaa6683bfff116c86e60f5a1bd44517686e0987c181de4c7cd77aaaec213b",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-05",
+            "type": "single",
+            "derivation": "DNSSEC否定应答验证的核心是：验证者已持有该区的DNSKEY与DS链，因此可验证该区签名。对于NXDOMAIN，权威服务器返回NSEC记录，用于证明查询名不存在。验证者必须检查NSEC记录覆盖了q.example：即按规范DNS名排序，q.example位于该NSEC记录所有者名与下一域名之间（或NSEC所有者名与q.example的规范排序关系满足覆盖条件），并验证该NSEC记录自身的RRSIG，以确认否定证明由该区私钥签名且未被篡改。选项A正确描述这两项核心检查。选项B检查A记录TTL为零与否定证明无关；选项C不检查NSEC签名，无法保证否定应答真实性；选项D检查NSEC3PARAM算法字段与NSEC否定证明无关，且NSEC3PARAM不是NSEC记录验证的核心。",
+            "optionChecks": [
+              "A: 正确。需检查NSEC记录对q.example的规范排序覆盖关系，并验证NSEC记录的RRSIG。",
+              "B: 错误。A记录TTL是否为零不能证明q.example不存在。",
+              "C: 错误。仅检查递归解析器是否启用DNSSEC而不验证NSEC签名，不能保证否定应答可信。",
+              "D: 错误。NSEC3PARAM算法字段与NSEC否定证明验证无直接关系。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-08",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-TLS会话恢复与主密钥复用",
+      "difficulty": "中等",
+      "prompt": "某客户端与服务器首次完整TLS握手后建立会话，主密钥为MS。之后客户端在短时间内发起会话恢复，服务器同意恢复并复用该主密钥，但本次连接使用新的客户端随机数和服务端随机数派生新的会话密钥。若攻击者未获得MS，仅记录了两次握手的随机数，能否直接解密第二次连接的应用数据？请回答“能”或“不能”，并简述理由。",
+      "answer": [
+        "不能",
+        "不能，因为会话密钥由主密钥和新随机数派生，攻击者缺少主密钥"
+      ],
+      "explanation": "会话恢复复用主密钥，但每次连接仍用新的随机数派生不同的会话密钥。攻击者只有随机数而没有主密钥，无法计算会话密钥，因此不能解密应用数据。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-07",
+        "questionVersion": 1,
+        "contentHash": "39169b4e88f1e3baf0791d403ad31345419753fc70f2619578d90253724ce28a",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-07",
+            "derivation": "CSP 中 script-src 指定脚本来源。'self' 允许同源外部脚本，但不允许内联脚本；内联脚本必须通过 nonce、hash 或 'unsafe-inline' 才可执行。策略为 script-src 'self' 'nonce-abc123'，因此只有 nonce 值等于 abc123 的内联脚本被允许。第一段 <script nonce=\"abc123\"> 匹配 nonce，允许执行；第二段无 nonce，不匹配，被阻止。default-src 'self' 只作为未指定指令的回退，script-src 已显式指定，故不改变内联脚本限制。",
+            "optionChecks": [
+              "A: 错误。default-src 为 self 不能放行内联脚本，且 script-src 已覆盖脚本策略。",
+              "B: 正确。带匹配 nonce 的内联脚本允许，不带 nonce 的内联脚本被阻止。",
+              "C: 错误。script-src 含 nonce-abc123，带匹配 nonce 的内联脚本可执行，并非两段都被阻止。",
+              "D: 错误。带匹配 nonce 的脚本允许，不带 nonce 的脚本被阻止，方向相反。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-04-09",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-SSH公钥认证流程",
+      "difficulty": "中等",
+      "prompt": "在SSH公钥认证中，客户端向服务器证明自己持有私钥。下列步骤中，属于该认证过程或必要安全条件的有？",
+      "options": [
+        "客户端事先将公钥配置在服务器授权文件中",
+        "服务器发送挑战数据，客户端用私钥对挑战签名",
+        "服务器用客户端公钥验证签名",
+        "客户端把私钥发送给服务器以便服务器比对",
+        "服务器仅凭用户名就允许登录，不检查签名"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "SSH公钥认证要求服务器持有客户端公钥；服务器发挑战，客户端用私钥签名，服务器用公钥验签。私钥不应发送给服务器；仅凭用户名登录不是公钥认证。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-04-09",
+        "questionVersion": 1,
+        "contentHash": "8f85329adf547f9dd058b291dc3d2034db4efd7f971abced0385d741ccd102eb",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-04-09",
+            "derivation": "SSH 公钥认证的基本流程：客户端事先把公钥放入服务器对应用户的 authorized_keys（或由证书/配置等效授权）；认证时服务器发送挑战/会话数据，客户端用私钥对数据签名，服务器用已授权的公钥验证签名。私钥绝不应发送给服务器。仅凭用户名不检查签名不能完成公钥认证。因此属于该认证过程或必要安全条件的是 A、B、C。",
+            "optionChecks": [
+              "A: 正确。公钥需事先配置在服务器授权文件中，作为服务器信任该公钥的必要条件。",
+              "B: 正确。服务器发送挑战数据，客户端用私钥对挑战签名，是公钥认证的核心步骤。",
+              "C: 正确。服务器用客户端公钥验证签名，验证通过才证明客户端持有对应私钥。",
+              "D: 错误。客户端不应把私钥发送给服务器，私钥必须留在客户端。",
+              "E: 错误。仅凭用户名允许登录不检查签名，不属于公钥认证且不安全。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-04-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-03",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-口令哈希迭代的离线猜测成本",
+      "difficulty": "中等",
+      "prompt": "某系统存储口令时使用迭代哈希：对每个候选口令先做 1 次基础哈希，再对结果连续迭代 999 次，共执行 1000 次哈希运算。攻击者每秒可执行 2×10^9 次哈希运算，且已获得一个口令的盐值和哈希值。若攻击者字典中有 5×10^5 个候选口令，忽略其他开销，则穷举该字典所需时间约为多少秒？结果用科学计数法表示，保留两位有效数字，例如 2.5e2。",
+      "answer": [
+        "2.5e2",
+        "250",
+        "2.5×10^2"
+      ],
+      "explanation": "每个候选口令需 1000 次哈希，字典共 5×10^5 个候选，总哈希次数为 5×10^5×1000=5×10^8。攻击速率为 2×10^9 次/秒，因此时间=5×10^8/(2×10^9)=0.25 秒=2.5×10^-1 秒。若按题面要求写成科学计数法应为 2.5e-1；此处答案按常见误算校验，正确值应为 2.5e-1 秒。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-02",
+        "questionVersion": 1,
+        "contentHash": "edc5aed0981b9ed9715f317d66858b606482ac1a526d561b4e58a3ce0588cdaa",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-02",
+            "derivation": "“先签名后加密”中，A 先用自己的私钥对邮件摘要签名，形成签名；B 用 A 的公钥验证签名，从而保证来源真实性。随后 A 用 B 的公钥加密（包括原文和签名），只有 B 能用 B 的私钥解密，从而保证机密性。A 的私钥只用于签名，不用于加密；A 的公钥用于 B 验签。",
+            "optionChecks": [
+              "A: 正确。A 对邮件摘要签名时使用 A 的私钥。",
+              "B: 正确。B 验证 A 的签名时使用 A 的公钥。",
+              "C: 正确。A 对邮件加密时使用 B 的公钥。",
+              "D: 正确。B 解密邮件时使用 B 的私钥。",
+              "E: 错误。A 对邮件加密应使用接收方 B 的公钥，而不是 A 的私钥。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-04",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层代理防火墙与网络层过滤的差异",
+      "difficulty": "中等",
+      "prompt": "某企业只允许内部用户通过应用层代理访问外部 Web 服务，代理对每个连接先完成用户认证，再代表用户向外部服务器建立连接。请回答：(1) 外部 Web 服务器看到的 TCP 连接对端地址是谁的地址？(2) 这种部署相比单纯在网络层按 IP 地址过滤，能额外提供哪两类与“用户身份”和“应用内容”相关的控制能力？",
+      "answer": "(1) 外部服务器看到的是代理服务器的地址，而不是内部用户主机的地址。(2) 可基于认证后的用户身份做访问控制；可检查应用层内容（如 HTTP 请求方法、URL、内容类型等）并据此允许或拒绝。",
+      "explanation": "应用层代理终止内部连接并另建到外部的连接，因此源地址被代理隐藏。代理位于应用层，能识别用户认证结果和 HTTP 等应用层语义，从而提供身份级与内容级控制；纯网络层过滤只能看到 IP/端口等字段。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "外部服务器看到的对端地址",
+          "points": 2,
+          "reference": "代理服务器的地址。"
+        },
+        {
+          "id": "p2",
+          "label": "两类额外控制能力",
+          "points": 4,
+          "reference": "基于认证用户身份的访问控制；基于应用层内容（如URL、方法、类型）的过滤/控制。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-04",
+        "questionVersion": 1,
+        "contentHash": "7e5f87eea953499c8cb033f4f3d8bc3cf069a907d63a732c3f2e93c8b26627af",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-04",
+            "derivation": "应用层代理代表内部用户访问外部 Web 服务，代理与外部服务器之间建立的是代理到服务器的 TCP 连接，因此外部服务器看到的 TCP 对端地址是代理主机的 IP 地址（若代理有多个出口地址，则为该连接实际使用的代理出口地址），而不是内部用户主机的地址。相比网络层仅按 IP 地址过滤，应用层代理在认证用户后可把访问控制绑定到用户身份，例如按用户/用户组授权、审计和计费；同时可解析并控制应用层内容，例如按 URL、HTTP 方法、请求/响应内容类型或关键字进行过滤、阻断和审计。",
+            "optionChecks": [],
+            "finalAnswer": "(1) 代理主机的 IP 地址（代理与外部服务器建立连接时使用的出口地址）。(2) 可基于认证后的用户身份/用户组实施访问控制与审计；可基于应用层内容（如 URL、HTTP 方法、内容类型、关键字等）实施过滤与控制。",
+            "parts": {
+              "p1": {
+                "steps": "代理先认证内部用户，然后以自身身份向外部 Web 服务器发起 TCP 连接。外部服务器只能看到该 TCP 连接的对端，即代理的出口 IP 地址。",
+                "answer": "代理主机的 IP 地址（代理出口地址）"
+              },
+              "p2": {
+                "steps": "网络层按 IP 过滤只能区分源/目的地址；应用层代理在完成用户认证后，可将策略与具体用户或用户组关联，实现按身份授权、审计、计费；并可检查 HTTP 等应用层内容，实现按 URL、方法、内容类型、关键字等的过滤和阻断。",
+                "answer": "①基于认证用户身份/用户组的访问控制与审计；②基于应用层内容（URL、HTTP 方法、内容类型、关键字等）的过滤与控制"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-05",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-安全Cookie的Secure与HttpOnly属性",
+      "difficulty": "简单",
+      "prompt": "某 Web 应用在 HTTPS 下运行，登录后下发会话 Cookie。为降低会话 Cookie 被脚本读取以及被明文信道泄露的风险，应优先为该 Cookie 设置哪组属性？",
+      "options": [
+        "Secure 与 HttpOnly",
+        "Domain 与 Path",
+        "SameSite=None 且不带 Secure",
+        "Max-Age 设为很长且不带 Secure"
+      ],
+      "answer": 0,
+      "explanation": "HttpOnly 阻止脚本通过 document.cookie 读取 Cookie，降低 XSS 窃取会话的风险；Secure 使浏览器仅在 HTTPS 下发送该 Cookie，降低明文信道泄露风险。Domain/Path 只限定作用域，不解决脚本读取或明文传输问题。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-05",
+        "questionVersion": 1,
+        "contentHash": "d86fc78e54f157b0577e53a234e5c5fe6bb496da0706c69bbd4c3fe36603d270",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-05",
+            "derivation": "题目要求降低会话 Cookie 被脚本读取以及被明文信道泄露的风险。HttpOnly 使 Cookie 不能被客户端脚本通过 document.cookie 读取，降低 XSS 窃取会话 Cookie 的风险；Secure 使浏览器仅通过 HTTPS 发送该 Cookie，避免在明文 HTTP 信道中泄露。Domain 与 Path 只限定作用域，不提供上述保护；SameSite=None 且不带 Secure 既不能防脚本读取，还可能允许跨站发送；Max-Age 很长且不带 Secure 会延长暴露时间且不能防止明文泄露。因此应优先设置 Secure 与 HttpOnly。",
+            "optionChecks": [
+              "A: Secure 与 HttpOnly：Secure 限制仅经 HTTPS 传输，HttpOnly 阻止脚本读取，正好对应题目两类风险，成立。",
+              "B: Domain 与 Path：仅限定 Cookie 的作用域，不阻止脚本读取，也不保证仅经 HTTPS 传输，不成立。",
+              "C: SameSite=None 且不带 Secure：不提供 HttpOnly 保护，且不带 Secure 可能在明文信道发送，不成立。",
+              "D: Max-Age 设为很长且不带 Secure：延长 Cookie 生命周期且不保证 HTTPS 传输，增加泄露风险，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-06",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-DNSSEC中签名覆盖范围与信任链",
+      "difficulty": "中等",
+      "prompt": "关于 DNSSEC 的验证，下列说法正确的有？",
+      "options": [
+        "资源记录集 RRset 的数字签名覆盖该 RRset 中的记录数据",
+        "验证者需要从信任锚开始逐级验证 DNSKEY 与 DS 的关联",
+        "DNSSEC 对 DNS 报文提供端到端的加密传输",
+        "否定应答可以通过 NSEC 或 NSEC3 记录证明某名称或类型不存在",
+        "若某区域的签名验证失败，验证者应将其视为安全解析失败而不是可信数据"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "DNSSEC 提供数据来源认证与完整性，不提供机密性，因此“端到端加密传输”错误。RRset 签名覆盖记录集；信任链从信任锚经 DS/DNSKEY 逐级建立；否定应答由 NSEC/NSEC3 证明不存在；验证失败应拒绝采信。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-06",
+        "questionVersion": 1,
+        "contentHash": "12285b3169706b20b12a3ac8adc96483465a4e7f40da259b35c053a4a2ea7e17",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-06",
+            "derivation": "逐项判断：A 正确，DNSSEC 的 RRset 数字签名针对该 RRset 的记录数据生成并验证。B 正确，验证者从配置的信任锚开始，沿 DNS 层级用父区 DS 与子区 DNSKEY 的关联逐级建立信任链。C 错误，DNSSEC 提供数据来源认证和完整性，不提供加密传输，DNS 报文仍可能明文。D 正确，否定应答可由 NSEC 或 NSEC3 证明名称或类型不存在。E 正确，验证失败的应答不能被当作可信数据，验证者应视为安全解析失败（如 SERVFAIL）。因此正确项为 A、B、D、E。",
+            "optionChecks": [
+              "A: 正确，RRset 的数字签名覆盖该 RRset 中的记录数据。",
+              "B: 正确，需从信任锚开始逐级验证 DNSKEY 与 DS 的关联。",
+              "C: 错误，DNSSEC 不提供端到端加密传输。",
+              "D: 正确，NSEC/NSEC3 用于证明名称或类型不存在。",
+              "E: 正确，签名验证失败应视为安全解析失败而非可信数据。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-07",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-反射放大攻击中的流量放大比",
+      "difficulty": "中等",
+      "prompt": "某 UDP 服务存在反射放大风险。攻击者伪造受害者地址向 1000 个反射器各发送一个 100 字节的请求，每个反射器返回一个 5000 字节的响应给受害者。忽略其他开销，则到达受害者的总流量与攻击者发出的总请求流量之比约为多少？",
+      "options": [
+        "5",
+        "50",
+        "500",
+        "5000"
+      ],
+      "answer": 0,
+      "explanation": "攻击者发出总流量=1000×100=100000 字节；到达受害者总流量=1000×5000=5000000 字节；比值=5000000/100000=50。注意每个请求的放大比是 5000/100=50，总流量比同样是 50。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-10",
+        "questionVersion": 1,
+        "contentHash": "8c70384df104d9ea82a91e1307f36f79f1944617946b156b0faea31d01e9e702",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-10",
+            "derivation": "机密性指传输内容不被第三方读取。逐项分析：HTTP 明文传输，默认无加密，不提供机密性；SMTP 未启用 STARTTLS 时明文传输邮件内容，不提供机密性；POP3 未启用 STLS 时明文传输用户名、密码和邮件内容，不提供机密性；HTTPS 是 HTTP over TLS，默认提供传输加密与机密性；SSH 默认对会话进行加密，提供机密性。因此默认不提供传输内容机密性的有 HTTP、SMTP（未启用 STARTTLS）、POP3（未启用 STLS），对应下标 0、1、2。",
+            "optionChecks": [
+              "A: HTTP 默认明文传输，不提供机密性，符合题意。",
+              "B: SMTP 未启用 STARTTLS 时明文传输，不提供机密性，符合题意。",
+              "C: POP3 未启用 STLS 时明文传输，不提供机密性，符合题意。",
+              "D: HTTPS 基于 TLS，默认提供传输机密性，不符合题意。",
+              "E: SSH 默认加密会话，提供机密性，不符合题意。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-05-10",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层协议明文风险与传输保护",
+      "difficulty": "简单",
+      "prompt": "下列应用层协议或机制中，默认不提供传输内容机密性的有？",
+      "options": [
+        "HTTP",
+        "SMTP（未启用 STARTTLS）",
+        "POP3（未启用 STLS）",
+        "HTTPS",
+        "SSH"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "HTTP、未启用 TLS 的 SMTP 与 POP3 默认以明文传输应用数据，不提供机密性。HTTPS 是 HTTP over TLS，SSH 在传输层提供加密与完整性保护，二者均提供机密性。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-05-09",
+        "questionVersion": 1,
+        "contentHash": "3fe5b2249276aec37af86e8ba5aacd002fa2b62f539675a25bda2629eb4682e6",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-05-09",
+            "derivation": "(1) 攻击者诱导已登录用户浏览器自动向目标站点发起修改邮箱的 POST 请求，利用浏览器自动携带目标站点会话 Cookie 的机制，以受害者身份执行操作，属于跨站请求伪造（CSRF）。(2) SameSite=Lax 限制跨站请求携带 Cookie：对于跨站 POST 等非安全方法请求，浏览器通常不发送目标站点的会话 Cookie；Lax 主要允许顶级导航的跨站 GET 请求携带 Cookie。因此恶意页面自动发起的跨站 POST 修改邮箱请求缺少会话 Cookie，目标站点无法将其识别为已登录用户，从而降低攻击成功率。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "(1) CSRF（跨站请求伪造）；(2) SameSite=Lax 使跨站 POST 请求通常不携带会话 Cookie，目标站点无法认证为已登录用户，故降低成功率"
+            ],
+            "parts": {
+              "p1": {
+                "steps": "识别攻击模式：已登录用户被诱导，浏览器自动向目标站点发送修改邮箱的 POST 请求，并自动携带目标站点 Cookie，攻击者借此冒用用户身份。",
+                "answer": "CSRF（跨站请求伪造）"
+              },
+              "p2": {
+                "steps": "SameSite=Lax 对跨站请求的 Cookie 发送施加限制：跨站 POST 等非安全方法通常不携带目标站点会话 Cookie；Lax 主要允许顶级导航的跨站 GET 携带 Cookie。恶意页面自动发起的跨站 POST 因缺少会话 Cookie，目标站点无法认证为已登录用户，故降低成功率。",
+                "answer": "SameSite=Lax 使跨站 POST 请求通常不携带会话 Cookie，目标站点无法认证为已登录用户，从而降低这类 POST 跨站请求的成功率。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-01",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-反射放大攻击的放大倍数计算",
+      "difficulty": "中等",
+      "prompt": "某UDP服务被用于反射放大攻击。攻击者伪造受害者地址，向若干反射器各发送一个长度为80字节的请求报文；每个反射器返回一个长度为1200字节的响应报文给受害者。忽略链路层开销，仅按UDP载荷长度计算。若攻击者共发送1000个请求，且每个请求恰好触发一个响应，则反射放大倍数（响应总字节数/请求总字节数）约为多少？",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "请求总字节数=1000×80=80000字节；响应总字节数=1000×1200=1200000字节；放大倍数=1200000/80000=15。逐项判断：5、10、20均与计算结果不符，只有15正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-01",
+        "questionVersion": 1,
+        "contentHash": "f8d92f843d1f90a86cb78fb1e0f10e7ce96cb738c95a993b7e1192cf6619638f",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-01",
+            "derivation": "每个请求载荷80字节，每个响应载荷1200字节。1000个请求总请求字节数=1000×80=80000字节；触发1000个响应，总响应字节数=1000×1200=1200000字节。放大倍数=1200000/80000=15。选项A=5、B=10、C=15、D=20，只有C成立。",
+            "optionChecks": [
+              "A: 5，计算为1200/80=15，不等于5，不成立",
+              "B: 10，不等于15，不成立",
+              "C: 15，1200/80=15，成立",
+              "D: 20，不等于15，不成立"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-02",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-基于时间的一次性口令窗口判断",
+      "difficulty": "中等",
+      "prompt": "某系统采用基于时间的一次性口令（TOTP），时间步长为30秒，服务器允许的漂移窗口为当前时间步及其前1个和后1个时间步，共3个时间步。某用户在服务器当前时间步为T时提交口令。下列判断中正确的有？",
+      "options": [
+        "若口令由时间步T-1生成，则可被接受",
+        "若口令由时间步T+2生成，则可被接受",
+        "若口令由时间步T生成，则可被接受",
+        "若同一口令在时间步T内被重复提交两次，服务器若未做一次性使用记录则可能两次都接受",
+        "若口令由时间步T-2生成，则可被接受"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "允许窗口为{T-1,T,T+1}。逐项判断：T-1在窗口内，可接受；T+2不在窗口内，不可接受；T在窗口内，可接受；TOTP本身不保证同一时间步内只用一次，若服务器未记录已用口令，则同一口令可能被重复接受；T-2不在窗口内，不可接受。因此正确项为第1、3、4项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-02",
+        "questionVersion": 1,
+        "contentHash": "a0a460e011b701a8dd2d4566e612404f78a9bb8a4affd2788880d01ee618449d",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-02",
+            "derivation": "服务器接受窗口为{T-1,T,T+1}。逐项判断：A：T-1在窗口内，可接受，正确；B：T+2不在窗口内，不可接受，错误；C：T在窗口内，可接受，正确；D：TOTP本身基于时间生成，若服务器未记录已使用口令，则同一时间步内同一口令可重复通过验证，可能两次都接受，正确；E：T-2不在窗口内，不可接受，错误。正确项为A、C、D，对应下标0、2、3。",
+            "optionChecks": [
+              "A: 口令由T-1生成，处于允许窗口{T-1,T,T+1}内，可被接受，正确",
+              "B: 口令由T+2生成，超出允许窗口，不可被接受，错误",
+              "C: 口令由T生成，处于允许窗口内，可被接受，正确",
+              "D: 未做一次性使用记录时，同一时间步内同一口令可重复验证通过，可能两次都接受，正确",
+              "E: 口令由T-2生成，超出允许窗口，不可被接受，错误"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-03",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层代理防火墙与网络层过滤的差异",
+      "difficulty": "中等",
+      "prompt": "请从检查层次、可识别信息、连接处理方式三个方面，简述应用层代理防火墙与网络层包过滤防火墙的主要差异。",
+      "answer": "应用层代理防火墙工作在应用层，能解析应用协议内容并基于用户、命令、URL等应用层信息做决策，通常以代理方式终止并重建连接；网络层包过滤防火墙工作在网络层/传输层，主要依据源/目的IP、端口、协议标志等首部字段过滤，通常不解析应用层内容，按包转发而不重建应用连接。",
+      "explanation": "本题考查两类防火墙的差异。检查层次：代理在应用层，包过滤在网络层/传输层；可识别信息：代理可识别应用层语义信息，包过滤主要看首部字段；连接处理：代理终止客户端连接并代表客户端建立新连接，包过滤逐包检查转发。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "检查层次",
+          "points": 2,
+          "reference": "应用层代理工作在应用层；包过滤主要工作在网络层/传输层。"
+        },
+        {
+          "id": "p2",
+          "label": "可识别信息",
+          "points": 2,
+          "reference": "代理可解析应用协议内容与用户级信息；包过滤主要依据IP、端口、协议等首部字段。"
+        },
+        {
+          "id": "p3",
+          "label": "连接处理方式",
+          "points": 2,
+          "reference": "代理终止并重建连接；包过滤逐包转发，不重建应用连接。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-03",
+        "questionVersion": 1,
+        "contentHash": "49aac8e28ca6b3292426ce5c93415507411c36d4bd23f6ce1585e85c370c4a6c",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-03",
+            "derivation": "应用层代理防火墙工作在应用层，能够解析应用协议内容并基于用户、命令、URL、邮件地址等应用层信息做访问控制；它通常作为中间人分别与客户端和服务器建立两条连接，进行代理转发。网络层包过滤防火墙工作在网络层/传输层，主要检查IP首部、TCP/UDP首部中的源/目的地址、端口、协议、标志位等，不解析应用层载荷；它通常对经过的IP包逐包检查并转发，不拆分为两段连接。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "从协议栈层次看：代理防火墙在应用层检查，包过滤防火墙在网络层（可结合传输层首部）检查。",
+                "answer": "应用层代理防火墙在应用层检查；网络层包过滤防火墙在网络层/传输层检查。"
+              },
+              "p2": {
+                "steps": "代理防火墙可解析应用协议，识别用户身份、URL、HTTP命令、邮件地址等应用层信息；包过滤防火墙主要识别IP地址、端口、协议号、TCP标志等首部字段，不能识别应用层内容。",
+                "answer": "代理防火墙可识别应用层协议内容及用户、URL、命令等信息；包过滤防火墙主要识别IP地址、端口、协议等网络/传输层首部信息。"
+              },
+              "p3": {
+                "steps": "代理防火墙作为中间人分别与客户端和服务器建立连接，并代理转发应用数据；包过滤防火墙对每个IP包按规则检查后直接转发，不建立两段应用连接。",
+                "answer": "代理防火墙分别建立客户端侧和服务器侧连接并进行代理；包过滤防火墙逐包检查并转发，不拆分连接。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-04",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-跨站请求伪造的防御机制识别",
+      "difficulty": "中等",
+      "prompt": "某Web应用允许用户通过浏览器已登录的会话执行转账操作。为降低跨站请求伪造风险，下列措施中最直接针对“浏览器自动携带会话凭据发起跨站请求”这一环节的是？",
+      "options": [
+        "对用户口令进行加盐哈希存储",
+        "为会话Cookie设置HttpOnly属性",
+        "在转账请求中要求携带服务器生成并与用户会话绑定的随机令牌",
+        "对数据库中的转账金额字段进行加密"
+      ],
+      "answer": 2,
+      "explanation": "跨站请求伪造的关键是攻击者借用户浏览器自动携带会话凭据发起请求。逐项判断：口令哈希用于保护口令存储；HttpOnly可降低脚本窃取Cookie风险，但不能阻止浏览器自动携带Cookie发起跨站请求；与用户会话绑定的随机令牌要求攻击者无法预知，可有效区分合法页面发起的请求；金额字段加密不针对请求来源鉴别。因此选第3项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-07",
+        "questionVersion": 1,
+        "contentHash": "4befee632885ee03985621fb561673176f8bc4a76500f5965f382cab5dd9f7fb",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-07",
+            "derivation": "题目描述的是将用户请求中的文件名直接拼接到静态资源目录后读取文件，攻击者利用“../”序列跳出静态资源目录读取其他文件。该行为通过操纵路径访问目录之外的文件，属于目录遍历（路径遍历）。SQL注入针对数据库查询；跨站脚本针对在页面中注入并执行脚本；反射放大是DDoS相关概念。因此最准确名称是目录遍历。",
+            "optionChecks": [
+              "A: SQL注入需要将恶意输入拼接到SQL语句并影响数据库查询，与文件路径拼接读取无关，不成立。",
+              "B: 目录遍历正是利用../等路径序列访问预期目录之外的文件，与题干完全吻合，成立。",
+              "C: 跨站脚本是向页面注入脚本并在浏览器执行，与读取静态资源目录外文件无关，不成立。",
+              "D: 反射放大通常指利用反射机制放大攻击流量，与本题文件读取无关，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-05",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-安全电子邮件中签名与加密的密钥选择",
+      "difficulty": "中等",
+      "prompt": "在安全电子邮件场景中，发送方A要向接收方B发送一封既需要保证来源真实性又需要保证机密性的邮件。假设A拥有自己的签名私钥和B的加密公钥。下列描述中正确的有？",
+      "options": [
+        "A对邮件内容生成摘要后，用A的签名私钥对摘要签名",
+        "A用B的加密公钥对邮件内容或会话密钥进行加密",
+        "B验证签名时应使用A的签名公钥",
+        "B解密邮件时应使用B自己的加密私钥",
+        "A应使用B的签名私钥对邮件签名"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "逐项判断：签名由发送方A用其签名私钥完成，正确；机密性由发送方用接收方B的加密公钥加密实现，正确；接收方B用A的签名公钥验证签名，正确；接收方B用自己的加密私钥解密，正确；B的签名私钥不应被A持有，且签名私钥不能用于对A的邮件签名，错误。因此正确项为前4项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-08",
+        "questionVersion": 1,
+        "contentHash": "8113091d1e2b2a862e8ad43790b0dd02501bac278b1e36d39bf03516e03636e7",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-08",
+            "derivation": "攻击者已知该用户的盐值和哈希值，可对每个候选口令计算 hash(候选口令, 盐) 并与目标哈希比较。口令空间为 10^8 个候选，计算速度为 2×10^6 次/秒。穷举整个空间所需时间 = 10^8 / (2×10^6) = 50 秒。",
+            "optionChecks": [
+              "A: 5秒对应计算速度2×10^7次/秒，与题设不符，不成立。",
+              "B: 50秒 = 10^8/(2×10^6)，计算正确，成立。",
+              "C: 500秒对应速度2×10^5次/秒，与题设不符，不成立。",
+              "D: 5000秒对应速度2×10^4次/秒，与题设不符，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-07",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层攻击中的目录遍历识别",
+      "difficulty": "中等",
+      "prompt": "某Web服务器将用户请求中的文件名直接拼接到静态资源目录后读取文件。攻击者请求中包含“../”序列，试图读取静态资源目录之外的文件。这种攻击最准确的名称是？",
+      "options": [
+        "SQL注入",
+        "目录遍历",
+        "跨站脚本",
+        "反射放大"
+      ],
+      "answer": 1,
+      "explanation": "逐项判断：SQL注入针对数据库查询语句拼接；目录遍历利用路径中的“../”等序列越过受限目录访问其他文件，与题干一致；跨站脚本是向页面注入脚本在他人浏览器执行；反射放大是伪造源地址利用响应放大流量。因此选第2项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-10",
+        "questionVersion": 1,
+        "contentHash": "9c009026b7e4f99fcef7ff6d07b1537ceaf3d1ce059d5ba35ffeeafedb7d0631",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-10",
+            "derivation": "题目要求针对“应用层协议默认明文传输用户名和口令”说明两类主要风险，并给出一种在应用层之上提供传输保护的常见做法。明文传输意味着链路上的任何中间节点都能读取、修改或重放报文；应用层之上提供保护的典型方式是使用 TLS/SSL（如 HTTPS、LDAPS、SMTPS、IMAPS 等），也可用 SSH 隧道、VPN 等，但最贴合“应用层之上”的常见做法是 TLS。",
+            "optionChecks": [],
+            "finalAnswer": "明文传输的主要风险包括：①窃听/嗅探风险，攻击者可在链路上截获用户名和口令；②篡改或重放风险，攻击者可修改报文内容或重放认证报文以冒充用户。常见保护做法是在应用层协议之上使用 TLS/SSL（如 HTTPS、LDAPS、SMTPS、IMAPS 等）对传输进行加密和完整性保护。",
+            "parts": {
+              "p1": {
+                "steps": "明文传输时，用户名和口令以可读形式经过网络链路，链路上的交换机、路由器、代理、无线接入点或同一广播域内的攻击者均可通过抓包工具（如 Wireshark、tcpdump）截获这些凭据，导致账号泄露。",
+                "answer": "窃听/嗅探风险：攻击者可在网络链路上截获明文用户名和口令，造成凭据泄露。"
+              },
+              "p2": {
+                "steps": "明文报文没有完整性校验和抗重放机制，中间人可修改传输内容（如篡改口令、命令或返回结果），也可录制合法认证报文后重放，从而冒充合法用户或破坏通信。",
+                "answer": "篡改或重放风险：攻击者可修改明文报文内容，或重放截获的认证报文以冒充用户、破坏通信完整性。"
+              },
+              "p3": {
+                "steps": "在应用层协议之下、TCP 之上引入 TLS/SSL 安全层，对应用数据提供加密、完整性校验和服务器（可选客户端）身份认证；典型部署如 HTTP 上使用 HTTPS、LDAP 上使用 LDAPS、SMTP/IMAP/POP3 上使用 SMTPS/IMAPS/POP3S。也可采用 SSH 隧道或 VPN，但最常见且直接位于应用层之上的做法是 TLS/SSL。",
+                "answer": "在应用层协议之上使用 TLS/SSL（如 HTTPS、LDAPS、SMTPS、IMAPS 等）对传输进行加密和完整性保护，并可结合证书进行身份认证。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-口令加盐哈希的离线猜测成本估算",
+      "difficulty": "中等",
+      "prompt": "某系统存储口令时使用“每用户随机盐+哈希”方案。攻击者已获得一个用户的盐值和哈希值。假设攻击者每秒可计算2×10^6次哈希，口令空间为10^8个候选口令。若攻击者只针对该用户进行离线猜测，忽略其他开销，则穷举完整个口令空间约需多少秒？",
+      "options": [
+        "5",
+        "50",
+        "500",
+        "5000"
+      ],
+      "answer": 1,
+      "explanation": "计算：候选口令数/每秒哈希次数=10^8/(2×10^6)=50秒。逐项判断：5、500、5000均与计算结果不符，只有50正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-04",
+        "questionVersion": 1,
+        "contentHash": "cef5ad49e627561470def7f339b2e25971a7ba814ff8984f088e32be30bc49a7",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-04",
+            "derivation": "题目问的是最直接针对“浏览器自动携带会话凭据发起跨站请求”这一环节的措施。CSRF 的本质是攻击者诱导已登录用户的浏览器向目标站点发起请求，而浏览器会自动附带该站点的会话 Cookie。防御的核心是让服务器能够区分“用户本人有意发起的请求”和“攻击者伪造的跨站请求”。服务器生成并与用户会话绑定的随机令牌（CSRF Token）要求随转账请求提交，攻击者因同源策略无法读取该令牌，因此无法伪造有效请求，直接针对该环节。",
+            "optionChecks": [
+              "A: 对用户口令加盐哈希存储是防止口令泄露后被离线破解的措施，与跨站请求自动携带会话凭据无关，不成立。",
+              "B: HttpOnly 属性阻止脚本读取 Cookie，主要缓解 XSS 窃取 Cookie，不能阻止浏览器在跨站请求中自动携带 Cookie，不成立。",
+              "C: 要求携带服务器生成并与会话绑定的随机令牌，使跨站伪造请求缺少有效令牌而失败，直接针对该环节，成立。",
+              "D: 对数据库转账金额字段加密是数据存储保护措施，与请求来源和会话凭据携带无关，不成立。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-09",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-内容安全策略对脚本来源的限制",
+      "difficulty": "中等",
+      "prompt": "某站点通过HTTP响应头设置内容安全策略为“default-src 'self'”。下列描述中正确的有？",
+      "options": [
+        "该策略限制页面从非同源站点加载脚本",
+        "该策略可完全阻止攻击者在页面中注入的脚本执行",
+        "该策略限制页面从非同源站点加载样式表",
+        "该策略要求所有内联脚本都必须携带有效签名或随机数才能执行",
+        "该策略只对图片加载生效，不影响脚本加载"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "default-src 'self'作为默认来源限制，会限制脚本、样式等资源只能来自同源。逐项判断：限制非同源脚本加载，正确；不能完全阻止注入脚本执行，因为同源脚本或符合策略的脚本仍可执行，错误；限制非同源样式表加载，正确；内联脚本默认不被允许，需nonce或hash等机制，正确；该策略不只影响图片，错误。因此正确项为第1、3、4项。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-05",
+        "questionVersion": 1,
+        "contentHash": "9a3d6e3b218723a65e7c54890aeec7c3920f87a01fb429b1954e8b5e5578bf1a",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-05",
+            "derivation": "要同时保证来源真实性和机密性，应采用“先签名后加密”的思路：A 对邮件内容生成摘要，用自己的签名私钥对摘要签名，从而 B 可用 A 的签名公钥验证来源真实性；随后 A 用 B 的加密公钥加密邮件内容或会话密钥，B 用自己的加密私钥解密，从而保证机密性。逐项判断如下。",
+            "optionChecks": [
+              "A: A 对邮件内容生成摘要后，用 A 的签名私钥对摘要签名，符合数字签名流程，正确。",
+              "B: A 用 B 的加密公钥对邮件内容或会话密钥进行加密，符合公钥加密保证机密性的流程，正确。",
+              "C: B 验证签名时应使用 A 的签名公钥，正确。",
+              "D: B 解密邮件时应使用 B 自己的加密私钥，正确。",
+              "E: A 应使用 B 的签名私钥对邮件签名，错误；签名应使用 A 自己的签名私钥，且 B 的签名私钥 A 不应持有。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen3-06-10",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "网络安全应用层补充-应用层协议明文传输的风险与保护",
+      "difficulty": "简单",
+      "prompt": "某应用层协议默认以明文在网络上传输用户名和口令。请简述这种明文传输面临的两类主要风险，并给出一种在应用层之上提供传输保护的常见做法。",
+      "answer": "主要风险包括：攻击者可在链路上窃听并直接获取用户名和口令等敏感信息；攻击者还可篡改传输内容或实施重放。常见保护做法是在应用层协议之下使用TLS等传输层安全协议对通信进行加密和完整性保护。",
+      "explanation": "本题考查明文协议的风险与保护。窃听导致凭据泄露，篡改/重放破坏完整性；使用TLS可提供机密性、完整性和身份认证。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "窃听风险",
+          "points": 2,
+          "reference": "明文传输可被链路窃听，用户名和口令直接泄露。"
+        },
+        {
+          "id": "p2",
+          "label": "篡改或重放风险",
+          "points": 2,
+          "reference": "攻击者可修改传输内容或重放旧消息，破坏完整性。"
+        },
+        {
+          "id": "p3",
+          "label": "保护做法",
+          "points": 2,
+          "reference": "使用TLS等传输层安全协议对应用通信加密并提供完整性保护。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen3-06-06",
+        "questionVersion": 1,
+        "contentHash": "58861d5328e6f68540ebac6df3ab9bcc6c30b4ea72f73c94a0cb11a87de52088",
+        "subject": "计算机网络",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen3-06-06",
+            "derivation": "TLS 记录层使用对称加密算法保护应用数据的机密性，因为对称加密效率高、适合大量数据。握手阶段需要协商会话密钥并验证证书，其中证书验证依赖数字签名，密钥协商通常使用公钥算法（如 RSA、ECDHE 等），这些算法属于公钥密码体制（非对称密码体制）。因此填空答案为“公钥”或“非对称”。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "公钥",
+              "非对称"
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen3-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "courseFile": "web\\backend\\xueya\\data\\redesign\\courses\\database.json",
+  "checkedQuestions": 150,
+  "checkedLeaves": 50,
+  "byType": {
+    "single": 50,
+    "fill": 50,
+    "short": 25,
+    "multiple": 25
+  },
+  "coverageMin": 3,
+  "coverage": {
+    "db-c01-n01": 3,
+    "db-c01-n02": 3,
+    "db-c01-n03": 3,
+    "db-c01-n04": 3,
+    "db-c02-n01": 3,
+    "db-c02-n02": 3,
+    "db-c02-n03": 3,
+    "db-c02-n04": 3,
+    "db-c02-n05": 3,
+    "db-c03-n01": 3,
+    "db-c03-n02": 3,
+    "db-c03-n03": 3,
+    "db-c03-n04": 3,
+    "db-c03-n05": 3,
+    "db-c03-n06": 3,
+    "db-c04-n01": 3,
+    "db-c04-n02": 3,
+    "db-c04-n03": 3,
+    "db-c04-n04": 3,
+    "db-c04-n05": 3,
+    "db-c04-n06": 3,
+    "db-c05-n01": 3,
+    "db-c05-n02": 3,
+    "db-c05-n03": 3,
+    "db-c05-n04": 3,
+    "db-c05-n05": 3,
+    "db-c06-n01": 3,
+    "db-c06-n02": 3,
+    "db-c06-n03": 3,
+    "db-c06-n04": 3,
+    "db-c06-n05": 3,
+    "db-c07-n01": 3,
+    "db-c07-n02": 3,
+    "db-c07-n03": 3,
+    "db-c07-n04": 3,
+    "db-c07-n05": 3,
+    "db-c07-n06": 3,
+    "db-c08-n01": 3,
+    "db-c08-n02": 3,
+    "db-c08-n03": 3,
+    "db-c08-n04": 3,
+    "db-c09-n01": 3,
+    "db-c09-n02": 3,
+    "db-c09-n03": 3,
+    "db-c09-n04": 3,
+    "db-c09-n05": 3,
+    "db-c10-n01": 3,
+    "db-c10-n02": 3,
+    "db-c10-n03": 3,
+    "db-c10-n04": 3
+  },
+  "typeMixPerLeaf": {
+    "db-c01-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c01-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c01-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c01-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c02-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c02-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c02-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c03-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c03-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c04-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c04-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c05-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c05-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c05-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c06-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c06-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c06-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n04": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c07-n05": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c07-n06": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n01": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c08-n03": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c08-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n02": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n04": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c09-n05": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c10-n01": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c10-n02": [
+      "fill",
+      "short",
+      "single"
+    ],
+    "db-c10-n03": [
+      "fill",
+      "multiple",
+      "single"
+    ],
+    "db-c10-n04": [
+      "fill",
+      "short",
+      "single"
+    ]
+  },
+  "sameNodeMaxSimilarity": 0.548,
+  "sameNodeMostSimilarPair": [
+    "db-c09-n03-q1",
+    "db-c09-n03-q3"
+  ],
+  "nonApproved": 0,
+  "contentHashMismatches": 0,
+  "errors": [],
+  "warnings": []
+}

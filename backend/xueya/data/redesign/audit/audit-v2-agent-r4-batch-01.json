@@ -1,0 +1,168 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:26+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "09cc533c694bdb035371226a65766600c5b62a21381580c9ed164fd46726ed17",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n01-q1",
+          "derivation": "Agent 的典型分工是：模型（LLM）根据当前上下文生成下一步动作建议（如选择工具及参数），宿主程序（运行时/编排层）负责解析与校验参数、实际执行工具、把工具结果作为观察回填上下文，并控制循环与安全边界。因此最准确的是 B。A 把执行工具归给模型、把宿主仅当展示层，错误；C 把文本生成归给宿主、模型仅存记录，颠倒职责；D 认为职责完全相同可互换，错误。",
+          "optionChecks": [
+            "A: 错误。工具执行与结果回填由宿主程序完成，模型不直接执行工具；宿主也不只负责展示。",
+            "B: 正确。模型产生下一步动作建议，宿主校验参数、执行工具并回填观察。",
+            "C: 错误。文本/决策主要由模型产生，宿主负责运行时编排，而非模型只保存对话记录。",
+            "D: 错误。模型与宿主职责不同，不能互相替代。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "08d08014d2432093af388df7e03dc0e63c8d5b19ddbac3814de78f5473b07ac4",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n01-q2",
+          "derivation": "Agent 常见组成包括模型、工具、循环（编排/控制）以及上下文/记忆等。逐项看：A 模型在上下文中产生下一步决策或动作选择，正确；B 工具是 Agent 与外部世界交互的接口，如读文件、检索资料，正确；C 循环把工具返回的观察回填上下文并驱动下一轮决策，正确；D 工具数量多并不自动保证调用安全，安全性需要权限控制、参数校验、沙箱与人工确认等机制，错误。故正确项为 A、B、C，升序下标数组为 [0,1,2]。",
+          "optionChecks": [
+            "A: 正确。模型基于上下文产生下一步决策/动作选择。",
+            "B: 正确。工具是 Agent 与外部世界交互的接口。",
+            "C: 正确。循环负责把观察回填上下文并驱动下一轮决策。",
+            "D: 错误。注册工具多不等于调用安全，仍需校验与权限控制等。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "5c5c64e6857092af38b9f62743ff674972b9f2b0a0039d75b397b7dd1ff3626f",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n01-q3",
+          "derivation": "该题是简答题，需围绕本地 Agent 的四个组成（模型、工具、循环、记忆）和三种终止出口（完成、失败、超步数）结合给定任务说明。任务只注册 read_file 与 write_file，因此读取 notes.txt 和写入 todo.md 分别由这两个工具完成；模型负责决策与生成参数，循环负责多步调度，记忆保存中间结果与状态。",
+          "optionChecks": [],
+          "finalAnswer": "p1：模型负责理解任务、规划步骤并决定调用哪个工具及参数；工具负责实际读取 notes.txt 和写入 todo.md；循环负责把“模型决策—工具调用—观察结果”反复推进直到终止；记忆负责保存任务目标、已读内容、待办项和已写结果等上下文。p2：完成示例：read_file 成功读取 notes.txt，模型提取待办项后调用 write_file 成功写入 todo.md，任务完成；失败示例：notes.txt 不存在或 read_file 报错，且无法继续获取待办项，任务失败；超步数示例：模型反复读取 notes.txt 或反复尝试写入但未形成有效终止，达到最大循环步数后停止。",
+          "parts": {
+            "p1": {
+              "steps": "分别界定四个组成：模型是决策核心；工具是受注册的能力接口；循环是 Agent 的执行控制流；记忆是跨步保存的上下文与中间状态。再映射到 read_file 读取 notes.txt、write_file 写入 todo.md。",
+              "answer": "模型：理解“读取 notes.txt 待办项并写入 todo.md”的目标，规划并选择工具及参数。工具：read_file 执行文件读取，write_file 执行文件写入。循环：反复执行“模型决策→工具调用→观察结果”，直到完成、失败或超步数。记忆：保存任务目标、notes.txt 内容、提取出的待办项、写入状态及错误信息等。"
+            },
+            "p2": {
+              "steps": "按三种终止出口各构造一个与该任务和已注册工具一致的具体情形。",
+              "answer": "完成：read_file 成功读取 notes.txt，模型提取待办项，write_file 成功写入 todo.md 后结束。失败：read_file 因 notes.txt 不存在或无权限而报错，且无法获得待办项，任务以失败终止。超步数：模型多次重复读取 notes.txt 或多次尝试写入但未满足终止条件，达到预设最大步数后终止。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

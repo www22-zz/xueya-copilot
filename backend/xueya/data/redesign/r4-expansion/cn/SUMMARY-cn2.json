@@ -1,0 +1,557 @@
+{
+  "task": "task-14 / R4-expansion CN 第二批（408 计算机网络专项扩容候选 20 道）",
+  "agent": "content-cn2",
+  "generatedAt": "2026-12-14T01:10:06+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "result": {
+    "batchTarget": 20,
+    "audited": 20,
+    "approved": 20,
+    "rejectedFinal": 0,
+    "rejectedAttempts": 4,
+    "approvedIds": [
+      "r4x-cn2-a01",
+      "r4x-cn2-a02",
+      "r4x-cn2-a03",
+      "r4x-cn2-b01",
+      "r4x-cn2-b02",
+      "r4x-cn2-b03",
+      "r4x-cn2-c01",
+      "r4x-cn2-c02",
+      "r4x-cn2-c03",
+      "r4x-cn2-c04",
+      "r4x-cn2-d01",
+      "r4x-cn2-d02",
+      "r4x-cn2-d03",
+      "r4x-cn2-d04",
+      "r4x-cn2-e01",
+      "r4x-cn2-e02",
+      "r4x-cn2-e03",
+      "r4x-cn2-f01",
+      "r4x-cn2-f02",
+      "r4x-cn2-f03"
+    ],
+    "rejectedIds": []
+  },
+  "approvedCounts": {
+    "total": 20,
+    "byType": {
+      "single": 6,
+      "multiple": 5,
+      "fill": 5,
+      "short": 4
+    },
+    "byDomain": {
+      "网络体系结构": 3,
+      "物理层": 3,
+      "数据链路层": 4,
+      "网络层": 4,
+      "传输层": 3,
+      "应用层": 3
+    },
+    "byDifficulty": {
+      "中等": 14,
+      "较难": 6
+    }
+  },
+  "coverage": {
+    "网络体系结构": {
+      "total": 3,
+      "approved": 3,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1
+      }
+    },
+    "物理层": {
+      "total": 3,
+      "approved": 3,
+      "types": {
+        "single": 1,
+        "fill": 1,
+        "short": 1
+      }
+    },
+    "数据链路层": {
+      "total": 4,
+      "approved": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1,
+        "short": 1
+      }
+    },
+    "网络层": {
+      "total": 4,
+      "approved": 4,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1,
+        "short": 1
+      }
+    },
+    "传输层": {
+      "total": 3,
+      "approved": 3,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "fill": 1
+      }
+    },
+    "应用层": {
+      "total": 3,
+      "approved": 3,
+      "types": {
+        "single": 1,
+        "multiple": 1,
+        "short": 1
+      }
+    }
+  },
+  "rejected": [
+    {
+      "report": "audit-v2-r4x-cn2-01.json",
+      "id": "r4x-cn2-b03",
+      "type": "short",
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:第(1)问标准答案75.6 ms与独立计算60.6 ms不一致：RTT取2倍单向端到端传播时延=2×15=30 ms，2个RTT=60 ms，加传输0.6 ms应为60.6 ms；75.6 ms多出15 ms，疑似把RTT误算为2×30=60 ms或重复计入传播时延。; 解析未给出第(1)问的具体数值推导，无法支撑75.6 ms，与独立结果矛盾。; 第(2)(3)问标准答案16.8 ms、16.0 ms与独立计算一致，但整题答案部分错误，教学不可发布。"
+      ],
+      "independentStatus": "ok",
+      "semanticStatus": "fail"
+    },
+    {
+      "report": "audit-v2-r4x-cn2-01.json",
+      "id": "r4x-cn2-d03",
+      "type": "fill",
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 10.24.0.0/14 错误：24~27 的二进制为 00011000、00011001、00011010、00011011，公共前缀只有前 6 位，聚合前缀长度应为 16+6=22，即 10.24.0.0/22。; 解析把第二个八位组当作前缀起点，错误地算出 8+6=14；实际前两个八位组 10.24 已固定，公共前缀从第三字节开始计算。; 解析称 /14 覆盖 10.24.0.0～10.27.255.255，但 /14 实际覆盖 10.24.0.0～10.27.255.255 之外的更大范围（10.24.0.0/14 包含 10.24.0.0～10.27.255.255 只是其"
+      ],
+      "independentStatus": "mismatch",
+      "semanticStatus": "fail"
+    },
+    {
+      "report": "audit-v2-r4x-cn2-01.json",
+      "id": "r4x-cn2-f01",
+      "type": "single",
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题干同时说“HTTP/1.1 使用持久连接”和“每个 HTTP 请求-响应交互需 1 个 RTT”，按持久连接口径答案为 A；若误按非持久连接逐对象建连，则非流水线为 10 RTT，不在选项中。"
+      ],
+      "independentStatus": "ambiguous",
+      "semanticStatus": "ok"
+    },
+    {
+      "report": "audit-v2-r4x-cn2-02.json",
+      "id": "r4x-cn2-d03",
+      "type": "fill",
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解题结果与标准答案不一致：8~15 的第三字节二进制为 00001000~00001111，前 4 位相同、第 5 位不同，最长公共前缀应为 /20，合并路由为 192.168.0.0/20，而非 192.168.8.0/21。; 解析中“前 5 位相同”错误：8=00001000 与 15=00001111 在第 5 位（从高位起）已不同，公共前缀只有 4 位。; 解析用地址数验算也自相矛盾：8 个 /24 共 2^11 个地址，对应前缀长度 32-11=21，但 192.168.8.0/21 实际覆盖 192.168.8.0~192.168.15.255，恰好 8 个 /24，地址数验"
+      ],
+      "independentStatus": "mismatch",
+      "semanticStatus": "fail"
+    }
+  ],
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "audit-v2-r4x-cn2-01.json",
+      "audit-v2-r4x-cn2-02.json",
+      "audit-v2-r4x-cn2-03.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-cn2-01.json",
+        "total": 20,
+        "approved": 17,
+        "rejected": 3,
+        "generatedAt": "2026-12-14T01:04:38+0800"
+      },
+      {
+        "report": "audit-v2-r4x-cn2-02.json",
+        "total": 3,
+        "approved": 2,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T01:07:02+0800"
+      },
+      {
+        "report": "audit-v2-r4x-cn2-03.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:08:08+0800"
+      }
+    ],
+    "mergedReport": "audit-v2-r4x-cn2-merged.json",
+    "approved": 20,
+    "rejected": 0,
+    "structuralFailures": 0,
+    "programVerified": [
+      "r4x-cn2-a01",
+      "r4x-cn2-d04"
+    ],
+    "deterministicPassCount": 2
+  },
+  "auditHistory": {
+    "rejectedAttempts": [
+      {
+        "report": "audit-v2-r4x-cn2-01.json",
+        "id": "r4x-cn2-b03",
+        "type": "short",
+        "verdict": "rejected",
+        "failureReasons": [
+          "semantic:第(1)问标准答案75.6 ms与独立计算60.6 ms不一致：RTT取2倍单向端到端传播时延=2×15=30 ms，2个RTT=60 ms，加传输0.6 ms应为60.6 ms；75.6 ms多出15 ms，疑似把RTT误算为2×30=60 ms或重复计入传播时延。; 解析未给出第(1)问的具体数值推导，无法支撑75.6 ms，与独立结果矛盾。; 第(2)(3)问标准答案16.8 ms、16.0 ms与独立计算一致，但整题答案部分错误，教学不可发布。"
+        ],
+        "independentStatus": "ok",
+        "semanticStatus": "fail"
+      },
+      {
+        "report": "audit-v2-r4x-cn2-01.json",
+        "id": "r4x-cn2-d03",
+        "type": "fill",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 10.24.0.0/14 错误：24~27 的二进制为 00011000、00011001、00011010、00011011，公共前缀只有前 6 位，聚合前缀长度应为 16+6=22，即 10.24.0.0/22。; 解析把第二个八位组当作前缀起点，错误地算出 8+6=14；实际前两个八位组 10.24 已固定，公共前缀从第三字节开始计算。; 解析称 /14 覆盖 10.24.0.0～10.27.255.255，但 /14 实际覆盖 10.24.0.0～10.27.255.255 之外的更大范围（10.24.0.0/14 包含 10.24.0.0～10.27.255.255 只是其"
+        ],
+        "independentStatus": "mismatch",
+        "semanticStatus": "fail"
+      },
+      {
+        "report": "audit-v2-r4x-cn2-01.json",
+        "id": "r4x-cn2-f01",
+        "type": "single",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:题干同时说“HTTP/1.1 使用持久连接”和“每个 HTTP 请求-响应交互需 1 个 RTT”，按持久连接口径答案为 A；若误按非持久连接逐对象建连，则非流水线为 10 RTT，不在选项中。"
+        ],
+        "independentStatus": "ambiguous",
+        "semanticStatus": "ok"
+      },
+      {
+        "report": "audit-v2-r4x-cn2-02.json",
+        "id": "r4x-cn2-d03",
+        "type": "fill",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:独立解题结果与标准答案不一致：8~15 的第三字节二进制为 00001000~00001111，前 4 位相同、第 5 位不同，最长公共前缀应为 /20，合并路由为 192.168.0.0/20，而非 192.168.8.0/21。; 解析中“前 5 位相同”错误：8=00001000 与 15=00001111 在第 5 位（从高位起）已不同，公共前缀只有 4 位。; 解析用地址数验算也自相矛盾：8 个 /24 共 2^11 个地址，对应前缀长度 32-11=21，但 192.168.8.0/21 实际覆盖 192.168.8.0~192.168.15.255，恰好 8 个 /24，地址数验"
+        ],
+        "independentStatus": "mismatch",
+        "semanticStatus": "fail"
+      }
+    ],
+    "repairNotes": [
+      "r4x-cn2-b03（简答·交换方式时延）：首轮审核中独立求解未计入电路交换建立后的端到端传播时延（75.6 ms vs 60.6 ms）。修复方式是在题面明确电路交换总时间口径“建立连接时间 + 报文发送时延 + 端到端单向传播时延”，并在解析中补齐数值推导；复审 approved。",
+      "r4x-cn2-d03（填空·CIDR 聚合）：首轮 10.24.0.0/16～10.27.0.0/16（/14）与次轮 192.168.8.0/24～192.168.15.0/24（/21）均被独立求解误算（正确答案分别为 /14、/21，模型把第二/第三个八位组的公共位数数错）。为避免审核噪声，改为标准四位 /24 聚合为 /22 的题型（198.51.100.0～198.51.103.0 → 198.51.100.0/22），复审 approved；CIDR 聚合与最长前缀匹配的完整计算仍保留在 r4x-cn2-d04 中。",
+      "r4x-cn2-f01（单选·HTTP 流水线 RTT）：首轮题面“HTTP/1.1 使用持久连接”未明确整个访问过程只建立一次 TCP 连接，独立求解提出“若按非持久连接为 10 个 RTT”的歧义。修复方式是明确“整个过程中只建立一次 TCP 连接，后续请求复用该连接”；复审 approved。"
+    ]
+  },
+  "usage": {
+    "calls": 14,
+    "promptTokens": 23939,
+    "completionTokens": 9070,
+    "totalTokens": 33009,
+    "listCost": 0.00903285,
+    "allowance": 0.00541971,
+    "billedCost": 0.0,
+    "attribution": "来自 .tmp/qa-audit/cache 中本任务时间窗内、value 含 r4x-cn2-* 题号的 solve/review 缓存记录",
+    "cacheFiles": [
+      {
+        "cache": "0379c51b26cf4aeba7fe25d4d0b5ed4a4719ac804e003dc07e2cb0e3c7f73590.json",
+        "at": "2026-12-14T01:04:03+0800",
+        "ids": [
+          "r4x-cn2-b02",
+          "r4x-cn2-b03",
+          "r4x-cn2-c01",
+          "r4x-cn2-c02"
+        ]
+      },
+      {
+        "cache": "38d7d48c1203c39a494c485e57af759516f025f1349fd952891554a89e58ae64.json",
+        "at": "2026-12-14T01:03:58+0800",
+        "ids": [
+          "r4x-cn2-b02",
+          "r4x-cn2-b03",
+          "r4x-cn2-c01",
+          "r4x-cn2-c02"
+        ]
+      },
+      {
+        "cache": "6d944c23a60637d0e9d1b77e87ec7973381a1ba40d8c4a13fdd4f9c751497ae3.json",
+        "at": "2026-12-14T01:04:13+0800",
+        "ids": [
+          "r4x-cn2-d03",
+          "r4x-cn2-e01",
+          "r4x-cn2-e02"
+        ]
+      },
+      {
+        "cache": "6f4bc933b243ad15d1c527274ae6514ee96e0b814894eeaf60b0a45990a851a6.json",
+        "at": "2026-12-14T01:04:38+0800",
+        "ids": [
+          "r4x-cn2-e03",
+          "r4x-cn2-f01",
+          "r4x-cn2-f02",
+          "r4x-cn2-f03"
+        ]
+      },
+      {
+        "cache": "84912632c5dca47014cda477d5d2f5e4c58e41b03e24ac6c7a13f619b0215fad.json",
+        "at": "2026-12-14T01:06:55+0800",
+        "ids": [
+          "r4x-cn2-b03",
+          "r4x-cn2-d03",
+          "r4x-cn2-f01"
+        ]
+      },
+      {
+        "cache": "937517a5bfd0bc909ade280df58cabf8156805a7ad164dd977bab82a62afdbdd.json",
+        "at": "2026-12-14T01:08:06+0800",
+        "ids": [
+          "r4x-cn2-d03"
+        ]
+      },
+      {
+        "cache": "b14f13de751b945699427c793e9642455f77b313be5f0503a01255683f2e2235.json",
+        "at": "2026-12-14T01:07:02+0800",
+        "ids": [
+          "r4x-cn2-b03",
+          "r4x-cn2-d03",
+          "r4x-cn2-f01"
+        ]
+      },
+      {
+        "cache": "b699054a61796f03e890090b590f5b86ec271635690aa7d6b97d1dfea611e020.json",
+        "at": "2026-12-14T01:03:59+0800",
+        "ids": [
+          "r4x-cn2-a01",
+          "r4x-cn2-a02",
+          "r4x-cn2-a03",
+          "r4x-cn2-b01"
+        ]
+      },
+      {
+        "cache": "d134eb7a99a7b6292f99ed47f7a9f4357fcbc92195065b55aaaedf9c4f54c796.json",
+        "at": "2026-12-14T01:04:15+0800",
+        "ids": [
+          "r4x-cn2-c03",
+          "r4x-cn2-c04",
+          "r4x-cn2-d01",
+          "r4x-cn2-d02"
+        ]
+      },
+      {
+        "cache": "d17b3a86861c8b3b257021f2e8007fd4e1c28b2f86bb27a2dcfb2222bdb3e948.json",
+        "at": "2026-12-14T01:08:08+0800",
+        "ids": [
+          "r4x-cn2-d03"
+        ]
+      },
+      {
+        "cache": "dc80d610ee4df9aea27fb74fdc5e6d0c41d734124ccc1c0353349fabd11016e5.json",
+        "at": "2026-12-14T01:04:19+0800",
+        "ids": [
+          "r4x-cn2-d03",
+          "r4x-cn2-d04",
+          "r4x-cn2-e01",
+          "r4x-cn2-e02"
+        ]
+      },
+      {
+        "cache": "f06b7c26b22fa3fa6f61154cd31dad4d873abd764f71da177a3621242e2d4ac5.json",
+        "at": "2026-12-14T01:03:55+0800",
+        "ids": [
+          "r4x-cn2-a02",
+          "r4x-cn2-a03",
+          "r4x-cn2-b01"
+        ]
+      },
+      {
+        "cache": "fafbe63b3ea9db7eeb9b6af8b8279b9af4fa4f93dafe1a3b56445034b75829b1.json",
+        "at": "2026-12-14T01:04:34+0800",
+        "ids": [
+          "r4x-cn2-e03",
+          "r4x-cn2-f01",
+          "r4x-cn2-f02",
+          "r4x-cn2-f03"
+        ]
+      },
+      {
+        "cache": "fb2f56dfed6f924c8bacced573d942b55888a4ad3bb5e3831469e16095b6f097.json",
+        "at": "2026-12-14T01:04:18+0800",
+        "ids": [
+          "r4x-cn2-c03",
+          "r4x-cn2-c04",
+          "r4x-cn2-d01",
+          "r4x-cn2-d02"
+        ]
+      }
+    ]
+  },
+  "dedup": {
+    "method": "prompt 2-gram Jaccard vs exam408 bank + CN course JSON + r1-leftover",
+    "corpusSize": {
+      "exam408Bank": 531,
+      "courseCn": 205,
+      "total": 772
+    },
+    "flagThreshold": 0.55,
+    "localFlags": [],
+    "maxSimilarityTop": [
+      {
+        "id": "r4x-cn2-f01",
+        "maxSimilarity": 0.39,
+        "nearest": "r4s-cn-s027",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-f02",
+        "maxSimilarity": 0.3636,
+        "nearest": "r4s-co-s005",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-d04",
+        "maxSimilarity": 0.3299,
+        "nearest": "r4-408-c2-47a",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-c02",
+        "maxSimilarity": 0.3125,
+        "nearest": "r4s-cn-s008",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-c01",
+        "maxSimilarity": 0.2879,
+        "nearest": "r4s-cn-s005",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-d02",
+        "maxSimilarity": 0.2778,
+        "nearest": "cn-c07-n04-q3",
+        "kind": "course-cn"
+      },
+      {
+        "id": "r4x-cn2-e03",
+        "maxSimilarity": 0.2759,
+        "nearest": "r4s-co-s005",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-a02",
+        "maxSimilarity": 0.2727,
+        "nearest": "cn-c01-n3-q5",
+        "kind": "course-cn"
+      },
+      {
+        "id": "r4x-cn2-f03",
+        "maxSimilarity": 0.2414,
+        "nearest": "ai408-cn-s016",
+        "kind": "exam408-bank"
+      },
+      {
+        "id": "r4x-cn2-c03",
+        "maxSimilarity": 0.2018,
+        "nearest": "cn-c03-n04-q2",
+        "kind": "course-cn"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\candidates.json",
+      "description": "最终 approved 候选（仅 approved，含审核字段）",
+      "sha256": "af26a5cf198062a6c730176fc4e8ecf3c36bbd1d59fcd8fc70587c2cea045bff",
+      "bytes": 64211
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\candidates-cn2.json",
+      "description": "同上，批次稳定副本（cn 目录与 task-12 第一批共用）",
+      "sha256": "af26a5cf198062a6c730176fc4e8ecf3c36bbd1d59fcd8fc70587c2cea045bff",
+      "bytes": 64211
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\audit-v2-r4x-cn2-01.json",
+      "description": "首轮 qa-v2.0 审核报告（20 题：17 approved / 3 rejected）",
+      "sha256": "9468c2f49b35ec832f58e748ac16f3628517241a691cc6335c8dbd6f5c66f4df",
+      "bytes": 46895
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\audit-v2-r4x-cn2-02.json",
+      "description": "修复复审报告（3 题：2 approved / 1 rejected）",
+      "sha256": "17464dc3ac0dca52ef0be588ba68723d995719a7d471934c70d221a302d2e77c",
+      "bytes": 9201
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\audit-v2-r4x-cn2-03.json",
+      "description": "d03 二次修复复审报告（1 approved）",
+      "sha256": "65623890e6430ea3584830dd4ddaf272b109ba0e1db14463095f0cde8205fc59",
+      "bytes": 2010
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\cn\\audit-v2-r4x-cn2-merged.json",
+      "description": "最终 20 道 approved 的合并审核报告（集成用）",
+      "sha256": "3c1158e8d5463bb44c21bb0471ab7569c973231661823e0d7d7cc392fad6bf88",
+      "bytes": 43021
+    },
+    {
+      "path": ".tmp\\r4-expansion\\cn\\candidates-preaudit.json",
+      "description": "审核前候选快照（先保存候选再审核的证据）",
+      "sha256": "860b8037a11ab410150970426f32d973750e01e5480f221c7832ce5bcb53c3a9",
+      "bytes": 41139
+    },
+    {
+      "path": ".tmp\\r4-expansion\\cn\\precheck-report.json",
+      "description": "本地结构/程序化预检报告",
+      "sha256": "920433903ca5da2a9164113c2ee592b11db1e492c6350d3d6a8f9d0086b44d70",
+      "bytes": 10167
+    },
+    {
+      "path": ".tmp\\r4-expansion\\cn\\dedup-report.json",
+      "description": "近重复检测报告",
+      "sha256": "33bb8fc7a4492f753d096f3db152b9e6e387fcbe7d75ea7f3d7af13392787d7a",
+      "bytes": 10023
+    },
+    {
+      "path": ".tmp\\r4-expansion\\cn\\rejected.json",
+      "description": "被拒绝尝试及原因（历史证据）",
+      "sha256": "3593c599dc5f32b6c665f85266a9cf4e2973e3be6245555de6d7b3a614847f66",
+      "bytes": 3148
+    }
+  ],
+  "commands": [
+    ".venv\\Scripts\\python.exe .tmp/r4-expansion/cn/build_candidates_cn2.py",
+    ".venv\\Scripts\\python.exe .tmp/r4-expansion/cn/dedup_cn2.py",
+    ".venv\\Scripts\\python.exe -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/cn/candidates.json --batch-size 4 --workers 2 --out backend/xueya/data/redesign/r4-expansion/cn/audit-v2-r4x-cn2-01.json",
+    ".venv\\Scripts\\python.exe -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/cn/candidates.json --ids r4x-cn2-b03,r4x-cn2-d03,r4x-cn2-f01 --batch-size 3 --workers 1 --out backend/xueya/data/redesign/r4-expansion/cn/audit-v2-r4x-cn2-02.json",
+    ".venv\\Scripts\\python.exe -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/cn/candidates.json --ids r4x-cn2-d03 --batch-size 1 --workers 1 --out backend/xueya/data/redesign/r4-expansion/cn/audit-v2-r4x-cn2-03.json",
+    ".venv\\Scripts\\python.exe .tmp/r4-expansion/cn/finalize_cn2.py"
+  ],
+  "constraints": [
+    "未写 bank / SQLite / 交付库 / .tmp/delivery/db，未修改课程 JSON",
+    "未 commit / push",
+    "全部候选经真实 OpenCode Go deepseek-v4.1-flash + qa-v2.0 审核，未手写 approved",
+    "仅 approved 进入 candidates.json；rejected 尝试与原因保留在 SUMMARY 与 .tmp/r4-expansion/cn/rejected.json",
+    "输出仅写入 backend/xueya/data/redesign/r4-expansion/cn/ 与 .tmp/r4-expansion/cn/（审核工具自身的 .tmp/qa-audit/cache 缓存与 .tmp/ai-content 账本为既有工具行为）"
+  ],
+  "externalNote": "任务期间 exam408-generated.json 被其他并行集成任务从 511 题增至 531 题（非本任务所为）；本批次未集成到 bank / 交付库。cn 目录与 task-12（CN 第一批）共用写域，本任务使用 r4x-cn2-* 题号与 -cn2 后缀文件/报告，candidates.json / SUMMARY.json 同时保留（当前目录内无其他批次文件冲突）。",
+  "unfinished": [
+    "本批 20 道 approved 未集成到 exam408-generated.json / 交付库（受任务约束，集成需另行 apply 流程）",
+    "集成时应使用 audit-v2-r4x-cn2-merged.json（或按 approved id 从 candidates.json 取题），不要重复审核已 approved 内容"
+  ]
+}

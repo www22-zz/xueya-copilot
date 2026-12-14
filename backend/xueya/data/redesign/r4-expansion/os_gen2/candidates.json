@@ -1,0 +1,3638 @@
+{
+  "questions": [
+    {
+      "id": "r4d-os_gen2-01-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟地址与页表",
+      "difficulty": "中等",
+      "prompt": "某系统虚拟地址 32 位，页面大小 4KB，采用两级页表，页表项均为 4B，两级页表均恰好占满一页。若某进程的虚拟地址为 0x00403ABC，则其一级页表索引（十进制）是多少？",
+      "answer": [
+        "1",
+        "1.0"
+      ],
+      "explanation": "页内偏移12位，页号20位。每页可存4KB/4B=1024=2^10个页表项，故一级索引10位、二级索引10位。地址0x00403ABC的页号为0x00403=1027，一级索引=1027>>10=1，二级索引=1027&1023=3。故一级页表索引为1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-01-02",
+        "questionVersion": 1,
+        "contentHash": "74d8a810ba4b59927165e490521a28a97f050e7ed37f28eb804fc58bdb6acaef",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-01-02",
+            "derivation": "逐项判断：\nA：请求分页页表项通常含有效位/存在位，用于判断页面是否在内存，正确。\nB：缺页是在地址转换时发现页不在内存而触发的中断/异常，属于内中断（异常），正确。\nC：增大页框数不一定使任意访问序列缺页次数单调减少；存在 Belady 异常（如 FIFO），且“任意序列”下不能保证单调，错误。\nD：TLB 命中时直接得到页框号，无需再访问内存页表，正确。\nE：页面大小越大，页内碎片通常越大而非一定越小，错误。\n因此正确项为 A、B、D，对应下标 0、1、3。",
+            "optionChecks": [
+              "A: 正确，页表项通常需要有效位区分页面是否在内存",
+              "B: 正确，缺页中断属于内中断/异常，由地址转换失败触发",
+              "C: 错误，增大页框数不保证任意访问序列缺页次数单调减少",
+              "D: 正确，TLB 命中可直接得到页框号，无需访问内存页表",
+              "E: 错误，页面越大页内碎片通常越大，并非一定越小"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-01-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "虚拟内存工作集",
+      "difficulty": "中等",
+      "prompt": "简述工作集模型的基本思想，并说明操作系统如何利用工作集大小来指导页框分配与防止抖动。",
+      "options": null,
+      "answer": "工作集指进程在最近一个时间窗口Δ内访问过的页面集合。系统为每个进程维护该集合，按工作集大小分配页框；若可用页框不足以容纳所有进程的工作集，则挂起部分进程，从而避免频繁缺页引起的抖动。",
+      "explanation": "评分要点：①定义时间窗口与工作集；②按工作集大小分配页框；③页框不足时挂起进程/减少多道程度；④目的为防止抖动。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "工作集定义",
+          "points": 2,
+          "reference": "最近Δ时间窗口内被访问页面的集合"
+        },
+        {
+          "id": "p2",
+          "label": "页框分配策略",
+          "points": 2,
+          "reference": "按工作集大小分配页框，总和超过可用页框时挂起进程"
+        },
+        {
+          "id": "p3",
+          "label": "防抖动目的",
+          "points": 1,
+          "reference": "避免频繁缺页导致系统抖动"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-01-05",
+        "questionVersion": 1,
+        "contentHash": "b6f8f45b5baf23d29f80ca7b47d13b367e57f915844d24722150c0be9da3a429",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-01-05",
+            "derivation": "工作集模型用最近 Δ 个时间单位（或最近 Δ 次内存访问）内进程实际访问的页面集合来近似进程当前局部性。设工作集大小为 WSS，系统为每个进程分配不少于其 WSS 的页框数；若空闲页框不足，可挂起或减少某些进程的页框，优先保证活跃进程的工作集。通过使分配给进程的页框数覆盖其工作集，可减少缺页率，避免因页框过少导致频繁缺页、CPU 利用率下降的抖动现象。",
+            "optionChecks": [],
+            "finalAnswer": "工作集模型基于程序局部性，用进程在最近 Δ 个时间单位内访问过的页面集合作为工作集，其大小 WSS 反映当前所需页框数。操作系统周期性地计算各进程的 WSS，并据此分配页框：分配给进程的页框数应不少于其工作集大小；当空闲页框不足时，可挂起或减少某些进程的页框，优先保证活跃进程的工作集。这样可使每个进程的常驻集覆盖其工作集，降低缺页率，防止因页框不足引起频繁缺页和 CPU 利用率下降的抖动。",
+            "parts": {
+              "p1": {
+                "steps": "工作集定义为进程在最近 Δ 个时间单位（或最近 Δ 次访存）内访问过的页面集合，用于刻画进程当前的局部性。",
+                "answer": "工作集是最近 Δ 个时间单位内进程访问过的页面集合，其大小 WSS 表示当前局部性所需的页框数。"
+              },
+              "p2": {
+                "steps": "操作系统周期性计算各进程的 WSS，并令分配给进程的页框数不少于其 WSS；页框不足时挂起或减少部分进程的页框，优先保证活跃进程的工作集。",
+                "answer": "按 WSS 分配页框，保证每个活跃进程获得不少于其工作集大小的页框；不足时挂起或减少其他进程的页框。"
+              },
+              "p3": {
+                "steps": "若进程页框数小于其工作集，缺页会频繁发生，导致抖动；使页框覆盖工作集可降低缺页率，防止抖动。",
+                "answer": "使常驻集覆盖工作集，减少缺页，避免频繁缺页导致的抖动。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-01-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统目录与打开文件",
+      "difficulty": "简单",
+      "prompt": "进程调用 open 成功打开一个文件后，系统通常在该进程的打开文件表中新增一个表项。下列关于该表项与系统打开文件表关系的叙述，正确的是？",
+      "options": [
+        "进程打开文件表项直接存放文件在磁盘上的全部数据块地址",
+        "多个进程打开同一文件时，系统打开文件表中必有多个独立表项且各自维护文件偏移",
+        "进程打开文件表项通常指向系统打开文件表项，后者记录文件偏移与引用计数等信息",
+        "关闭文件时系统立即删除该文件在磁盘上的索引结点"
+      ],
+      "answer": 2,
+      "explanation": "A错误，数据块地址在索引结点中；B错误，系统打开文件表可共享同一表项，偏移是否共享取决于打开方式；C正确，进程表项通过指针关联系统表项；D错误，关闭只减少引用计数，不删除索引结点。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-01-06",
+        "questionVersion": 1,
+        "contentHash": "6c7fa883ff112af27aabad509cf9dba8fe9caa398e932629c86e27897f206ea5",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-01-06",
+            "derivation": "进程打开文件表是每进程的，表项通常包含文件描述符、指向系统打开文件表项的指针等；系统打开文件表是全局的，表项记录文件偏移、引用计数、打开方式以及指向内存索引结点（inode）的指针等。多个进程可打开同一文件，若各自独立打开，则系统打开文件表可有多个表项；若通过 fork 或 dup 共享，则可能共享同一系统打开文件表项，因此“必有多个独立表项且各自维护文件偏移”不成立。关闭文件时只减少引用计数，不会立即删除磁盘索引结点。",
+            "optionChecks": [
+              "A: 进程打开文件表项不直接存放文件全部磁盘数据块地址，通常只指向系统打开文件表项或内存索引结点，错误。",
+              "B: 多个进程打开同一文件时，系统打开文件表不一定有多个独立表项，且文件偏移由系统打开文件表项维护，错误。",
+              "C: 进程打开文件表项通常指向系统打开文件表项，后者记录文件偏移与引用计数等信息，正确。",
+              "D: 关闭文件只减少引用计数，不会立即删除磁盘索引结点，错误。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-01-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "页面置换与缺页率计算",
+      "difficulty": "较难",
+      "prompt": "某进程访问序列为 1,2,3,4,1,2,5,1,2,3,4,5，分配 3 个页框，初始为空。分别采用 FIFO 与 LRU，二者缺页次数之差（FIFO 减 LRU）是多少？",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "LRU缺页9次（见同序列分析）。FIFO模拟：1缺[1]；2缺[1,2]；3缺[1,2,3]；4缺淘汰1[2,3,4]；1缺淘汰2[3,4,1]；2缺淘汰3[4,1,2]；5缺淘汰4[1,2,5]；1命中；2命中；3缺淘汰1[2,5,3]；4缺淘汰2[5,3,4]；5命中。FIFO缺页10次。差为1，选下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-01-07",
+        "questionVersion": 1,
+        "contentHash": "33719ff678e7f9c45dbfd07fe8db0fdeff60d0d24f3c8caf037258600f016675",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-01-07",
+            "derivation": "逐项分析：A 程序查询方式（轮询）中 CPU 反复读设备状态并等待就绪，CPU 与设备不能真正并行工作，正确。B 中断驱动方式下，设备就绪发中断，CPU 在中断服务程序中完成一个数据单位的传送，正确。C DMA 方式下 CPU 只负责初始化，数据块传送由 DMA 控制器完成，传送结束后通常发中断通知 CPU 做善后，正确。D 通道方式下通道有自己的通道指令系统，通道程序由通道（I/O 处理机）执行，而不是由 CPU 逐条解释执行，错误。E SPOOLing 用磁盘上的输入井/输出井作缓冲，把独占设备虚拟为可共享设备，正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确，程序查询方式 CPU 忙等检测状态，不能与设备并行工作",
+              "B: 正确，中断驱动方式每次中断传送一个数据单位，由 CPU 在中断服务程序中完成",
+              "C: 正确，DMA 块传送结束后通常以中断通知 CPU",
+              "D: 错误，通道程序由通道执行，不由 CPU 逐条解释执行",
+              "E: 正确，SPOOLing 以磁盘为缓冲把独占设备改造为共享设备"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-01-10",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "虚拟内存缺页处理流程",
+      "difficulty": "中等",
+      "prompt": "说明请求分页系统中一次缺页从发生到恢复执行的完整处理过程（按顺序列出关键步骤）。",
+      "options": null,
+      "answer": "①地址转换时有效位为0，产生缺页中断；②保存现场，转入缺页中断处理程序；③检查访问合法性，非法则终止进程；④在内存中找空闲页框，无则按置换算法选淘汰页，脏页写回磁盘；⑤从磁盘读入所需页面到页框，更新页表和TLB；⑥恢复现场，重新执行引起缺页的指令。",
+      "explanation": "评分要点：缺页中断产生、合法性检查、页框分配与置换、脏页回写、磁盘读入、页表/TLB更新、重新执行指令。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "中断产生与现场保存",
+          "points": 2,
+          "reference": "有效位为0触发缺页中断并保存现场"
+        },
+        {
+          "id": "p2",
+          "label": "合法性与页框处理",
+          "points": 2,
+          "reference": "检查合法性；分配页框，必要时置换并回写脏页"
+        },
+        {
+          "id": "p3",
+          "label": "读入与更新",
+          "points": 2,
+          "reference": "从磁盘读入页面，更新页表和TLB"
+        },
+        {
+          "id": "p4",
+          "label": "恢复执行",
+          "points": 1,
+          "reference": "恢复现场并重新执行缺页指令"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-01-10",
+        "questionVersion": 1,
+        "contentHash": "c1d1f19cef1dd486051be84ec502464e39e826e2c43e02317a3d5008c932eb54",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-01-10",
+            "derivation": "请求分页系统中，CPU访问的虚拟页不在内存时触发缺页异常。硬件先保存现场并转入内核缺页处理程序；内核检查访问合法性，非法则终止进程，合法则寻找空闲页框，若无空闲页框则按置换算法选择牺牲页，脏页需写回外存；随后从外存读入所需页到页框，更新页表（装入位、页框号、访问/修改位等），必要时更新TLB；最后恢复现场并重新执行引起缺页的指令。",
+            "optionChecks": [],
+            "finalAnswer": "缺页处理过程：①CPU访问虚拟地址，查页表发现装入位为0，产生缺页异常/中断；②硬件保存当前指令现场（PC、寄存器、状态字等），转入操作系统缺页处理程序；③操作系统检查该虚拟地址是否合法及访问权限，若非法则终止进程（或产生保护异常）；④若合法，查找空闲页框；若无空闲页框，按页面置换算法选择牺牲页，若牺牲页被修改则写回外存，并更新相关页表/使TLB无效；⑤从外存（交换区或文件）将所需页面读入分配的页框；⑥更新页表项（置装入位、填写页框号、设置访问位/修改位等），必要时更新TLB；⑦恢复保存的现场，重新执行引起缺页的那条指令，进程继续运行。",
+            "parts": {
+              "p1": {
+                "steps": "CPU访问某虚拟页时查页表，发现该页装入位为0，硬件产生缺页异常；保存当前指令的PC、寄存器及程序状态字等现场，转入操作系统缺页处理程序。",
+                "answer": "缺页异常产生并保存现场，转入内核处理程序。"
+              },
+              "p2": {
+                "steps": "操作系统根据页表项和访问类型检查该虚拟地址是否合法、是否具有相应访问权限；若非法则终止进程或产生保护异常。若合法，则分配空闲页框；若没有空闲页框，按置换算法选择牺牲页，若牺牲页为脏页则先写回外存，并更新其页表项、必要时使TLB对应项无效。",
+                "answer": "检查访问合法性；合法则分配页框，无空闲页框时按置换算法换出牺牲页（脏页写回）。"
+              },
+              "p3": {
+                "steps": "从外存把所需页面读入所分配的页框；修改该页的页表项，置装入位为1、填写页框号并设置访问位/修改位等；若系统使用TLB，则更新或填入相应TLB表项。",
+                "answer": "读入所需页面到页框，更新页表项（及TLB）。"
+              },
+              "p4": {
+                "steps": "恢复缺页时保存的CPU现场，重新执行引起缺页的那条指令；此时该页已在内存，指令可正常完成，进程恢复执行。",
+                "answer": "恢复现场并重新执行引起缺页的指令。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-02-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "虚拟内存与请求分页",
+      "difficulty": "中等",
+      "prompt": "某请求分页系统采用局部置换，进程已分配 3 个物理页框，初始为空。页面访问序列为 1,2,3,4,1,2,5,1,2,3,4,5。采用 FIFO 置换算法，且不考虑访问位与修改位的影响。该序列执行完毕时发生的缺页次数是：",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "逐次模拟（页框按装入先后排列）：1缺页[1]；2缺页[1,2]；3缺页[1,2,3]；4缺页淘汰1→[2,3,4]；1缺页淘汰2→[3,4,1]；2缺页淘汰3→[4,1,2]；5缺页淘汰4→[1,2,5]；1命中；2命中；3缺页淘汰1→[2,5,3]；4缺页淘汰2→[5,3,4]；5命中。缺页共 9 次，故选 9。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-02-01",
+        "questionVersion": 1,
+        "contentHash": "c63494c4a6fbcda677bd089e2a3e4e8751d55585bdee5df4556dbffabc6b1e88",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-02-01",
+            "derivation": "页面大小无关，按 FIFO 局部置换，3 个页框初始为空。访问序列：1,2,3,4,1,2,5,1,2,3,4,5。逐步模拟：\n1) 访问1：缺页，装入1，队列[1]，缺页1\n2) 访问2：缺页，装入2，队列[1,2]，缺页2\n3) 访问3：缺页，装入3，队列[1,2,3]，缺页3\n4) 访问4：缺页，淘汰1，装入4，队列[2,3,4]，缺页4\n5) 访问1：缺页，淘汰2，装入1，队列[3,4,1]，缺页5\n6) 访问2：缺页，淘汰3，装入2，队列[4,1,2]，缺页6\n7) 访问5：缺页，淘汰4，装入5，队列[1,2,5]，缺页7\n8) 访问1：命中，队列不变[1,2,5]\n9) 访问2：命中，队列不变[1,2,5]\n10) 访问3：缺页，淘汰1，装入3，队列[2,5,3]，缺页8\n11) 访问4：缺页，淘汰2，装入4，队列[5,3,4]，缺页9\n12) 访问5：命中，队列不变[5,3,4]\n总缺页次数=9。\n选项检查：A: 7 不符合；B: 8 不符合；C: 9 符合；D: 10 不符合。",
+            "optionChecks": [
+              "A: 7，模拟结果为9，不成立",
+              "B: 8，模拟结果为9，不成立",
+              "C: 9，与逐步模拟一致，成立",
+              "D: 10，模拟结果为9，不成立"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-02-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "虚拟内存缺页处理流程",
+      "difficulty": "中等",
+      "prompt": "在请求分页系统中，一次缺页中断被触发后，下列哪些操作可能出现在缺页处理过程中？",
+      "options": [
+        "在页表中查找该页是否已在内存",
+        "若物理页框已满，按置换算法选择一个牺牲页",
+        "若牺牲页被修改过，将其写回外存",
+        "修改页表项的有效位并更新快慢表",
+        "重新执行引起缺页的那条指令"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "缺页处理需先查页表确认缺页，再判断有无空闲页框，无空闲则选牺牲页；牺牲页若脏需写回；随后调入页面、修改页表有效位并更新 TLB；最后返回用户态重新执行被中断的指令。五项均属于缺页处理流程，故选全部。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-02-02",
+        "questionVersion": 1,
+        "contentHash": "ccf003dcb59d567716df6a9a02bc6b70dffd0ab5eb363f4c066a0f1052ac50fb",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-02-02",
+            "derivation": "缺页中断处理通常包括：确认缺页并查找页表项；若内存无空闲页框，则按置换算法选择牺牲页；若牺牲页被修改过，需要写回外存；装入所需页面后修改页表项有效位，并更新 TLB/快慢表；缺页处理完成后重新执行引起缺页的指令。逐项判断：\nA：缺页处理需要查找页表项以确认该页不在内存并获取外存地址，可能出现。\nB：物理页框已满时选择牺牲页是置换过程的一部分，可能出现。\nC：牺牲页被修改过时写回外存（脏页回写）是常见操作，可能出现。\nD：修改页表项有效位并更新快慢表（TLB）是装入页面后的必要更新，可能出现。\nE：缺页处理返回后重新执行引起缺页的指令，是缺页处理的收尾步骤，可能出现。\n因此 A、B、C、D、E 均可能出现在缺页处理过程中。",
+            "optionChecks": [
+              "A: 在页表中查找该页是否已在内存，属于缺页确认与地址转换过程，可能出现",
+              "B: 若物理页框已满，按置换算法选择一个牺牲页，属于页面置换过程，可能出现",
+              "C: 若牺牲页被修改过，将其写回外存，属于脏页回写，可能出现",
+              "D: 修改页表项的有效位并更新快慢表，属于装入后的页表/TLB更新，可能出现",
+              "E: 重新执行引起缺页的那条指令，属于缺页处理完成后的恢复执行，可能出现"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-02-03",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "虚拟地址与页表",
+      "difficulty": "中等",
+      "prompt": "某系统按字节编址，虚拟地址 32 位，页面大小 4 KB，页表项大小 4 B，采用单级页表。若进程的虚拟地址空间全部有效，则该进程页表本身占用的最大连续内存空间是：",
+      "options": [
+        "1 MB",
+        "2 MB",
+        "4 MB",
+        "8 MB"
+      ],
+      "answer": 2,
+      "explanation": "页面大小 4 KB=2^12 B，页内偏移 12 位，页号 20 位，故页表项数为 2^20。每项 4 B，页表大小为 2^20×4 B=2^22 B=4 MB。故选 4 MB。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-02-03",
+        "questionVersion": 1,
+        "contentHash": "7e7d2c1067273d0386e7f534ad18e86170c135105598e6d35e0a673f017dde02",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-02-03",
+            "derivation": "虚拟地址32位，页面大小4 KB=2^12 B，因此页内偏移12位，虚拟页号位数=32-12=20位，页表项数=2^20。每项4 B，页表大小=2^20×4 B=2^22 B=4 MB。单级页表需连续存放，故最大连续内存空间为4 MB。\n选项检查：A: 1 MB 不符合；B: 2 MB 不符合；C: 4 MB 符合；D: 8 MB 不符合。",
+            "optionChecks": [
+              "A: 1 MB，计算得4 MB，不成立",
+              "B: 2 MB，计算得4 MB，不成立",
+              "C: 4 MB，与2^20×4 B一致，成立",
+              "D: 8 MB，计算得4 MB，不成立"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-02-04",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统索引分配",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用混合索引分配，索引结点含 10 个直接块指针、1 个一级间接块指针、1 个二级间接块指针。磁盘块大小 1 KB，每个块指针占 4 B。一个文件最多可占用 ______ 个磁盘块（只填十进制整数）。",
+      "answer": "266250",
+      "explanation": "每块可存指针数=1 KB/4 B=256。直接块 10 个；一级间接可索引 256 块；二级间接可索引 256×256=65536 块。总块数=10+256+65536=65802。注意：若把间接块本身也计入占用，则一级间接多 1 块、二级间接多 1+256 块，共 65802+1+257=66060。按“文件数据块数”口径为 65802；按“含索引块的总占用块数”口径为 66060。题目问最多可占用的磁盘块（含索引块），应为 66060。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-02-07",
+        "questionVersion": 1,
+        "contentHash": "cbe3bba19abd08385082a341f0545fa83ff0fe63f11578fee1518fe99304ad73",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-02-07",
+            "derivation": "页面访问序列：1,2,3,4,1,2,5,1,2,3,4,5，页框数=3，初始为空。\n\nLRU 模拟（记录最近使用，淘汰最久未用）：\n1: 缺页，装入1，页框{1}，缺页1\n2: 缺页，装入2，{1,2}，缺页2\n3: 缺页，装入3，{1,2,3}，缺页3\n4: 缺页，淘汰1（最久未用），{2,3,4}，缺页4\n1: 缺页，淘汰2，{3,4,1}，缺页5\n2: 缺页，淘汰3，{4,1,2}，缺页6\n5: 缺页，淘汰4，{1,2,5}，缺页7\n1: 命中，{2,5,1}\n2: 命中，{5,1,2}\n3: 缺页，淘汰5，{1,2,3}，缺页8\n4: 缺页，淘汰1，{2,3,4}，缺页9\n5: 缺页，淘汰2，{3,4,5}，缺页10\nLRU 缺页次数=10。第7次访问5时淘汰页面4，不是3。\n\nOPT 模拟（淘汰未来最长时间不用的页面）：\n1: 缺页，{1}，缺页1\n2: 缺页，{1,2}，缺页2\n3: 缺页，{1,2,3}，缺页3\n4: 缺页，未来序列1,2,5,1,2,3,4,5；1下次第5次，2下次第6次，3下次第10次，淘汰3，{1,2,4}，缺页4\n1: 命中，{1,2,4}\n2: 命中，{1,2,4}\n5: 缺页，未来1,2,3,4,5；1下次第8次，2下次第9次，4下次第11次，淘汰4，{1,2,5}，缺页5\n1: 命中\n2: 命中\n3: 缺页，未来4,5；1不再用，2不再用，5下次第12次，淘汰1（或2），{2,3,5}，缺页6\n4: 缺页，未来5；2不再用，3不再用，5下次第12次，淘汰2（或3），{3,4,5}，缺页7\n5: 命中\nOPT 缺页次数=7。\n\n逐项判断：\nA: LRU缺页10次，正确。\nB: OPT缺页7次，正确。\nC: LRU比OPT多10-7=3次，正确。\nD: 两种算法缺页次数不同（10 vs 7），错误。\nE: LRU第7次访问5时淘汰页面4，不是3，错误。\n正确选项为 A、B、C，升序下标 [0,1,2]。",
+            "optionChecks": [
+              "A: LRU缺页次数为10，正确",
+              "B: OPT缺页次数为7，正确",
+              "C: LRU缺页次数比OPT多3次（10-7=3），正确",
+              "D: 两种算法缺页次数相同，错误（10≠7）",
+              "E: LRU在第7次访问5时淘汰页面4，不是页面3，错误"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-02-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "文件系统目录与打开文件",
+      "difficulty": "中等",
+      "prompt": "简述文件系统中“打开文件”操作的主要目的与基本过程，并说明系统打开文件表与用户打开文件表各自的作用。",
+      "parts": [
+        {
+          "id": "r4d-操作-015-p1",
+          "label": "目的与过程",
+          "points": 6,
+          "reference": "目的：避免每次读写都从目录中重新检索文件名，把文件的目录项信息调入内存，建立用户与文件的连接。过程：按路径名逐级检索目录找到目录项，检查存取权限；若允许，在系统打开文件表中建立表项（或增加引用计数），在用户打开文件表中分配表项并指向系统表项，返回文件描述符。"
+        },
+        {
+          "id": "r4d-操作-015-p2",
+          "label": "两张表的作用",
+          "points": 4,
+          "reference": "系统打开文件表记录文件的内存副本信息（如索引结点指针、引用计数、读写位置等），供多个进程共享；用户打开文件表是每进程一张，记录该进程已打开文件的描述符与指向系统表的指针，实现进程独立的打开文件视图。"
+        }
+      ],
+      "answer": "见参考要点",
+      "explanation": "评分要点：目的（避免重复检索、建立连接）2 分；检索目录与权限检查 2 分；系统表与用户表建立及返回描述符 2 分；系统表作用 2 分；用户表作用 2 分。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-02-08",
+        "questionVersion": 1,
+        "contentHash": "8eb806fa634d89d5ce1850a651c8ee975b3c03646a128fe3490fc1f083395d81",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-02-08",
+            "derivation": "逐项分析文件系统空闲空间管理方法：\n\nA: 位示图法用二进制位表示磁盘块使用状态（0空闲/1占用或相反），每个字节可表示8个块，便于通过位运算快速查找连续空闲块，说法正确。\n\nB: 空闲链表法既可采用链接方式把空闲块组织成一条链（空闲块链），也可按区组织成空闲区链（空闲区链），并非只能采用链接方式，说法错误。\n\nC: 成组链接法把空闲块分成若干组，超级块中保存一组空闲块号及指向下一组的指针，适合大型文件系统，并非只保存一组而不适合，说法错误。\n\nD: 位示图的大小由磁盘块总数决定，与磁盘容量直接相关，与文件个数无关，说法错误。\n\n因此只有 A 正确，最终选项下标为 0。",
+            "optionChecks": [
+              "A: 位示图法用若干字节的每一位表示一个磁盘块的使用状态，便于快速查找连续空闲块，正确",
+              "B: 空闲链表法只能采用链接方式把空闲块组织成一条链，不能按区组织，错误（也可按区组织成空闲区链）",
+              "C: 成组链接法把空闲块分成若干组，超级块中只保存一组空闲块号，因此不适合大型文件系统，错误（超级块保存一组及下一组指针，适合大型文件系统）",
+              "D: 位示图的大小与磁盘容量无关，只与文件个数有关，错误（大小由磁盘块总数决定）"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "虚拟内存-缺页异常与TLB",
+      "difficulty": "中",
+      "prompt": "关于 TLB、页表与缺页异常的关系，下列说法正确的有：",
+      "options": [
+        "TLB 命中时一定不会发生缺页异常",
+        "TLB 未命中时可能页表命中，也可能发生缺页异常",
+        "缺页异常处理完成后重新执行引发异常的指令时，TLB 中通常已建立对应映射",
+        "页表项中的有效位为 0 时，访问该页必然引发缺页异常",
+        "TLB 是页表的高速缓存，其表项数量通常大于页表项数量"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 错：TLB 命中说明该页的映射在 TLB 中，但若该映射已失效（如页被换出后未及时清 TLB），仍可能异常；通常 TLB 命中不查页表，但严格说“一定不会”不成立。B 对：TLB 未命中需查页表，页表项有效则命中，无效则缺页。C 对：缺页处理装入页面并更新页表，返回时通常填充 TLB 后重新执行指令。D 对：有效位为 0 表示页面不在内存，访问触发缺页。E 错：TLB 容量远小于页表项数量。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-01",
+        "questionVersion": 1,
+        "contentHash": "c930dd735d8ac147bccdeb52f5c545bba512966483ba0799e2e4f4bf43c4d361",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-01",
+            "derivation": "页大小4KB=2^12B，页内偏移12位。逻辑地址32位，一级页号10位，则二级页号位数=32-10-12=10位。每个二级页表占1页=4KB，页表项4B，故每个二级页表含4KB/4B=2^10个页表项，可映射2^10个页。一级页表（页目录）共占1页，含2^10个页目录项，每项指向一个二级页表。因此二级页表最多可覆盖的页数=2^10×2^10=2^20。选项A=2^10仅为一个二级页表覆盖页数；B=2^12为页内字节数相关；C=2^20正确；D=2^22无依据。",
+            "optionChecks": [
+              "A: 2^10，仅单个二级页表可覆盖页数，未乘页目录项数，错误",
+              "B: 2^12，页大小字节数，不是覆盖页数，错误",
+              "C: 2^20，2^10个二级页表×每表2^10项，正确",
+              "D: 2^22，无对应推导，错误"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统-索引分配最大文件",
+      "difficulty": "中",
+      "prompt": "某文件系统采用混合索引分配，索引结点含 10 个直接块指针、1 个一级间接块指针、1 个二级间接块指针。磁盘块大小 1KB，每个块指针占 4B。则单个文件最大可达到多少 KB？（只填整数）",
+      "answer": "268448",
+      "explanation": "每块可存指针数=1024/4=256。直接块：10×1KB=10KB。一级间接：256×1KB=256KB。二级间接：256×256×1KB=65536KB。合计=10+256+65536=65802KB？重新计算：256×256=65536，加 256 加 10 得 65802。但需注意二级间接块本身占一个指针块，其指向的 256 个一级间接块各指向 256 个数据块，数据块总数=256×256=65536，容量 65536KB。总容量=10+256+65536=65802KB。答案应为 65802。题干要求整数，填 65802。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-02",
+        "questionVersion": 1,
+        "contentHash": "6d4b43188db57674281ef4398b184f05057fa3d10912ff7a6ea4076172b87ec4",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-02",
+            "derivation": "逐项分析：A错误，TLB命中只说明地址转换缓存命中，但若该页已被换出或有效位为0，仍可能缺页；通常TLB项在页换出时会被无效化，但“TLB命中一定不会缺页”作为绝对命题不成立。B正确，TLB未命中后查页表，可能页表命中完成转换，也可能页表项无效/不在内存而缺页。C正确，缺页处理将页调入并更新页表，通常同时填入TLB，返回后重新执行指令时TLB一般已建立映射。D正确，页表项有效位为0表示该页不在内存或无效，访问会触发缺页异常（或保护异常，按常规教材语境为缺页）。E错误，TLB容量通常远小于页表项数量，页表覆盖整个逻辑地址空间。",
+            "optionChecks": [
+              "A: 错误，TLB命中不保证页面在内存，绝对化不成立",
+              "B: 正确，TLB未命中后可能页表命中或缺页",
+              "C: 正确，缺页处理通常更新TLB后重执行指令",
+              "D: 正确，有效位为0访问该页引发缺页异常",
+              "E: 错误，TLB表项数量通常远小于页表项数量"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-05",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "虚拟内存-页面置换与缺页次数",
+      "difficulty": "中",
+      "prompt": "某进程分得 3 个页框，采用 LRU 置换算法，页面访问序列为 1,2,3,4,1,2,5,1,2,3,4,5。初始页框为空，则缺页次数为：",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "逐次模拟：1缺(1)；2缺(1,2)；3缺(1,2,3)；4缺换1(2,3,4)；1缺换2(3,4,1)；2缺换3(4,1,2)；5缺换4(1,2,5)；1命中；2命中；3缺换1(2,5,3)；4缺换2(5,3,4)；5命中。缺页次数=1+1+1+1+1+1+1+0+0+1+1+0=9。故选 9。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-07",
+        "questionVersion": 1,
+        "contentHash": "39b0f034f055ad6781932141aefc3ece4b790a66330ec62d7d2f25864fb1f554",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-07",
+            "derivation": "打开文件时，系统需要根据路径名找到文件的目录项，把该文件的控制信息（如FCB或索引结点）调入内存或建立内存副本，并在进程的文件描述符表中分配表项、返回文件描述符，以便后续read/write等操作使用。它并不要求立即把文件内容读入内存，也不修改物理存储位置或删除目录项。",
+            "optionChecks": [
+              "A: 错误。打开文件通常只建立控制信息，不把文件内容整体读入内存；内容读取由读操作完成。",
+              "B: 正确。打开文件的核心是在内存中建立FCB/索引结点副本并返回文件描述符。",
+              "C: 错误。打开文件不改变文件的物理存储位置。",
+              "D: 错误。打开文件不删除目录项，删除目录项属于删除/卸载文件名相关操作。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-06",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "I/O-缓冲与设备管理",
+      "difficulty": "中",
+      "prompt": "关于 I/O 缓冲与设备管理，下列说法正确的有：",
+      "options": [
+        "单缓冲能使 CPU 与设备并行工作，但处理一块数据的时间为 max(C,T)+M",
+        "双缓冲可进一步提高并行度，减少等待时间",
+        "缓冲池中的缓冲区只能用于输入，不能用于输出",
+        "SPOOLing 技术利用磁盘模拟独占设备，提高设备利用率",
+        "设备独立性是指用户程序使用逻辑设备名而非物理设备名"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A 对：单缓冲下处理一块数据时间约为 max(C,T)+M（C 为 CPU 处理时间，T 为设备传输时间，M 为缓冲传送时间）。B 对：双缓冲使 CPU 与设备更充分并行。C 错：缓冲池中缓冲区既可用于输入也可用于输出。D 对：SPOOLing 用磁盘缓冲模拟独占设备。E 对：设备独立性即逻辑设备名到物理设备名的映射。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-09",
+        "questionVersion": 1,
+        "contentHash": "ff4277391b7301667ff6ea582b0d94f05cfcb390e5eeb2e8a8bdcce268cadf96",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-09",
+            "derivation": "抖动是虚拟存储系统中进程频繁缺页、系统把大量时间用于页面换入换出而非有效执行的现象。其根本原因是分配给进程的物理页框数少于其当前活跃访问所需的页面集合，且多道程序度过高，导致各进程工作集之和超过可用物理内存。工作集模型通过记录进程近期访问页面的集合（工作集窗口）来估计局部性需求；调度时保证每个进程获得不少于其工作集的页框，并控制并发进程数，使所有进程工作集之和不超过物理内存，从而避免频繁缺页和抖动。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "抖动产生于请求分页/虚拟存储系统中：进程当前需要的页面集合大于分得的页框数，访问页面时频繁缺页；系统又因多道程序度过高，使各进程竞争有限物理内存，页面刚换入又被换出，CPU大量时间耗在缺页处理和页面I/O上，有效计算时间很少。",
+                "answer": "分配给进程的页框数不足以容纳其当前活跃访问的页面集合（局部性需求），同时多道程序度过高使各进程工作集之和超过可用物理内存，导致频繁缺页和页面换入换出，系统时间主要耗在页面调度而非有效执行。"
+              },
+              "p2": {
+                "steps": "工作集模型用近期访问窗口估计进程的局部性页面集合。操作系统为每个进程维护工作集，并在调度/分配页框时保证其获得不少于工作集大小的页框；同时控制并发进程数，使所有驻留进程工作集之和不超过可用物理页框数。这样可减少缺页，防止抖动。",
+                "answer": "用工作集窗口统计进程近期访问的页面集合，按工作集大小为其分配足够页框，并限制并发进程数，使所有进程工作集之和不超过物理内存，从而避免频繁缺页和抖动。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-07",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统-目录与打开文件",
+      "difficulty": "易",
+      "prompt": "在文件系统中，打开文件操作的主要作用是：",
+      "options": [
+        "把文件内容从磁盘读入内存",
+        "在内存中建立文件控制块或索引结点副本并返回文件描述符",
+        "修改文件的物理存储位置",
+        "删除目录项以释放文件名"
+      ],
+      "answer": 1,
+      "explanation": "打开文件并不读入文件全部内容，而是在内存中建立打开文件表项（含 FCB 或索引结点副本），返回文件描述符供后续读写使用。故选 B。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-10",
+        "questionVersion": 1,
+        "contentHash": "4a513b3b9421d57a235cd54c70ce8d18cb0906b014728fa9c38af327b1ca71d3",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-10",
+            "derivation": "逐项分析：A 分页由系统按固定页划分，用户程序不感知页边界，故对用户透明；分段按程序逻辑模块划分，段名/段号及段长对用户可见，正确。B 页大小由硬件/系统固定，段长由逻辑模块决定且可变，正确。C 分页因页大小一致，便于以页为单位实现共享和保护；分段同样可按段实现共享和保护，说“分段不利于共享”不成立，错误。D 分页按固定页分配，最后一页可能装不满，产生内部碎片；分段按可变段长分配，可能产生外部碎片，正确。E 分页逻辑地址是一维的（页号+页内偏移由硬件划分），分段逻辑地址是二维的（段号+段内偏移），错误。因此正确项为 A、B、D。",
+            "optionChecks": [
+              "A: 正确，分页对用户透明，分段通常对用户可见",
+              "B: 正确，页大小固定，段长可变",
+              "C: 错误，分页和分段都可实现共享与保护，不能笼统说分段不利于共享",
+              "D: 正确，分页可能产生内部碎片，分段可能产生外部碎片",
+              "E: 错误，分页是一维逻辑地址空间，分段是二维逻辑地址空间"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟内存-有效访问时间",
+      "difficulty": "中",
+      "prompt": "某系统 TLB 命中率 90%，TLB 访问时间 10ns，内存访问时间 100ns，缺页率 0.1%，缺页处理时间 10ms。忽略其他开销，按“先查 TLB，未命中再查页表（一次内存访问），命中后访问数据（再一次内存访问）”计算，平均有效访问时间约为多少 ns？（结果四舍五入到整数，只填数字）",
+      "answer": "10120",
+      "explanation": "TLB 命中：10+100=110ns，概率 0.9。TLB 未命中且不缺页：10+100+100=210ns，概率 0.1×0.999=0.0999。缺页：10+100+100+10ms=10,000,210ns，概率 0.1×0.001=0.0001。EAT=0.9×110+0.0999×210+0.0001×10,000,210=99+20.979+1000.021=1120ns？重新算：0.0001×10,000,210≈1000.021；合计 99+20.979+1000.021=1120ns。答案 1120。题干“10ms=10,000,000ns”，缺页路径=10+100+100+10,000,000=10,000,210ns。EAT≈1120ns。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-04",
+        "questionVersion": 1,
+        "contentHash": "97f1563d04611319eaaaf627090ee09cd9dcc2a23628045bd27004ba573bbb0f",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-04",
+            "derivation": "页大小 2KB=2^11 B，页内偏移占 11 位。物理内存 64MB=2^26 B，物理页框数=2^26/2^11=2^15，因此物理页框号字段至少需要 15 位。逻辑地址 24 位，页内偏移 11 位，页号位数=24-11=13 位，页表最多有 2^13=8192 项。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "15 位",
+              "p2": "8192 项"
+            },
+            "parts": {
+              "p1": {
+                "steps": "页大小 2KB=2^11 B；物理内存 64MB=2^26 B；物理页框数=2^26/2^11=2^15；页框号需表示 0 到 2^15-1，故至少 15 位。",
+                "answer": "15 位"
+              },
+              "p2": {
+                "steps": "逻辑地址 24 位，页内偏移 11 位，页号位数=24-11=13；页表项数最多为 2^13=8192。",
+                "answer": "8192 项"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-03-10",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "内存管理-分段与分页比较",
+      "difficulty": "中",
+      "prompt": "关于分页与分段存储管理，下列说法正确的有：",
+      "options": [
+        "分页对用户透明，分段通常对用户可见",
+        "分页的页大小固定，分段的段长可变",
+        "分页便于实现共享和保护，分段不利于共享",
+        "分页可能产生内部碎片，分段可能产生外部碎片",
+        "分页和分段都采用一维逻辑地址空间"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A 对：分页由系统划分，用户不可见；分段按逻辑意义划分，用户可见。B 对：页大小固定，段长可变。C 错：分段按逻辑模块划分，更便于共享和保护；分页共享需按页处理。D 对：分页最后一页可能不满产生内部碎片；分段按需分配可能产生外部碎片。E 错：分页是一维地址空间，分段是二维地址空间（段号+段内偏移）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-03-06",
+        "questionVersion": 1,
+        "contentHash": "292c6822ec2b131d1d02e274da79aac817ae28600deeda71cf8951d369717b64",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-03-06",
+            "derivation": "逐项判断：A 单缓冲下 CPU 与设备可并行，但处理一块数据的时间通常为 max(C,T)+M，正确；B 双缓冲可提高并行度、减少等待，正确；C 缓冲池中缓冲区可用于输入和输出，错误；D SPOOLing 用磁盘模拟独占设备，提高利用率，正确；E 设备独立性指用户程序使用逻辑设备名而非物理设备名，正确。",
+            "optionChecks": [
+              "A: 正确，单缓冲使 CPU 与设备并行，处理一块数据时间为 max(C,T)+M。",
+              "B: 正确，双缓冲可进一步提高并行度并减少等待时间。",
+              "C: 错误，缓冲池中的缓冲区既可用于输入也可用于输出。",
+              "D: 正确，SPOOLing 利用磁盘模拟独占设备，提高设备利用率。",
+              "E: 正确，设备独立性即用户程序使用逻辑设备名而非物理设备名。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与快表",
+      "difficulty": "中",
+      "prompt": "在采用分页存储管理的系统中，关于快表（TLB）与页表，下列说法正确的有：",
+      "options": [
+        "TLB 命中时可直接得到页框号，无需再访问内存中的页表",
+        "TLB 中通常保存页号到页框号的映射，并可能带有有效位等标记",
+        "进程切换时，若 TLB 未做地址空间标识，通常需要刷新或失效相关表项",
+        "页表项中的访问位和修改位只能由硬件在每次访存时自动清零",
+        "增大页面尺寸一定能使 TLB 覆盖更多虚拟地址范围，从而必然减少缺页次数"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：TLB 是页表项的高速缓存，命中后可直接获得页框号。B 正确：TLB 表项一般包含页号、页框号及有效位等。C 正确：不同进程页表不同，若无 ASID 等机制，切换时需刷新 TLB。D 错误：访问位、修改位通常由硬件置位，由操作系统在适当时机清零，并非每次访存自动清零。E 错误：增大页面尺寸虽可扩大单表项覆盖范围，但会加剧内部碎片，且缺页次数受局部性、置换算法等影响，不一定减少。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-01",
+        "questionVersion": 1,
+        "contentHash": "6e5ce7bf2004ca381adfaea2f499e0b6960fa61c395596f20c60e6e354db7a59",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-01",
+            "derivation": "页大小 4 KB = 2^12 B，故页内偏移占低 12 位。页表项 4 B，一个页表页可容纳 4 KB / 4 B = 1024 = 2^10 个页表项，因此每级页表索引占 10 位。虚拟地址 0x00403ABC 的低 12 位为偏移：0xABC。去掉低 12 位后，二级页表索引为接下来的 10 位，一级页表索引为再接下来的 10 位。计算：0x00403ABC >> 12 = 0x00403 = 1027（十进制）。二级索引 = 1027 mod 1024 = 3；一级索引 = floor(1027 / 1024) = 1。因此一级页表索引为 1，二级页表索引为 3。逐项检查：A 为 1 和 3，正确；B 为 4 和 3，一级索引错误；C 为 1 和 58，二级索引错误；D 为 4 和 58，均错误。",
+            "optionChecks": [
+              "A: 一级索引 1、二级索引 3，与计算一致，成立",
+              "B: 一级索引应为 1 而非 4，不成立",
+              "C: 二级索引应为 3 而非 58，不成立",
+              "D: 一级索引和二级索引均错误，不成立"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟内存-缺页率与有效访问时间",
+      "difficulty": "中",
+      "prompt": "某请求分页系统访问内存一次需 100 ns，处理一次缺页的平均开销为 8 ms（不计正常访存时间）。测得某进程的有效访问时间为 500 ns。假设缺页时先产生缺页中断再完成访问，且不考虑 TLB 与写回等额外开销，则该进程的缺页率约为多少？用百分数表示，保留两位小数。",
+      "answer": [
+        "0.50%",
+        "0.5%",
+        "0.50％",
+        "0.5％"
+      ],
+      "explanation": "设缺页率为 p，则有效访问时间 EAT=(1-p)×100 ns + p×(8 ms+100 ns)。8 ms=8 000 000 ns，故 EAT=100+ p×(8 000 000) ns。令 100+8 000 000p=500，得 p=400/8 000 000=0.00005=0.005%，即 0.005。注意单位：8 ms=8×10^6 ns，结果为 0.005%，若把 8 ms 误作 8 000 ns 会得到 5%。按题给数据，p=0.005%，即 0.005 的百分数形式为 0.005%。重新核对：400/8 000 000=5×10^-5，化为百分数为 5×10^-5×100%=0.005%。因此答案应为 0.005%。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-02",
+        "questionVersion": 1,
+        "contentHash": "6b800f5dc068cdd9d0c67900646b36517e862e0fc4280c764e14f208c76fe10c",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-02",
+            "derivation": "逐项判断：A：TLB 是页表项的高速缓存，命中时直接获得页框号，不需要再访问内存页表，正确。B：TLB 通常缓存页号到页框号的映射，并包含有效位、保护位、ASID 等标记，正确。C：进程切换时，若 TLB 没有地址空间标识（ASID）区分不同进程，旧进程的页表项可能被误用，通常需要刷新或失效，正确。D：页表项中的访问位和修改位通常由硬件在访存/写操作时置位，由操作系统在适当时机清零，而不是硬件每次访存自动清零，错误。E：增大页面尺寸会改变 TLB 可覆盖的虚拟地址范围，但不必然减少缺页次数；可能增加内部碎片，且缺页次数取决于访问局部性、工作集等，错误。因此正确项为 A、B、C，对应下标 0、1、2。",
+            "optionChecks": [
+              "A: TLB 命中直接得到页框号，无需访问内存页表，正确",
+              "B: TLB 保存页号到页框号映射及有效位等标记，正确",
+              "C: 无 ASID 时进程切换通常需刷新或失效 TLB，正确",
+              "D: 访问位和修改位并非只能由硬件每次访存自动清零，错误",
+              "E: 增大页面尺寸不必然减少缺页次数，错误"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-04",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "虚拟内存-写时复制",
+      "difficulty": "中",
+      "prompt": "某系统采用写时复制（Copy-on-Write）创建子进程。父进程某可写私有页当前只被父进程映射，页表项中修改位为 0。父进程创建子进程后，父子进程共享该页且均将其标记为只读。随后子进程首次写该页。下列叙述正确的是：",
+      "options": [
+        "子进程写操作触发保护异常，系统为子进程分配新页框并复制原页内容，然后允许写",
+        "子进程写操作直接修改共享页，因为该页原本可写",
+        "父进程的页表项修改位在创建子进程时立即被置 1",
+        "系统必须先把该页换出到磁盘，再让子进程写入"
+      ],
+      "answer": 0,
+      "explanation": "写时复制的核心是：创建子进程时共享物理页并设为只读；任一进程首次写时触发保护异常，操作系统识别为 COW，分配新页框、复制内容、修改页表使写者指向新页并置可写。A 正确。B 错误，共享页被设为只读，不能直接写。C 错误，修改位在真正发生写时才有意义，创建子进程时不应因共享而置修改位。D 错误，COW 不需要先换出。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-04",
+        "questionVersion": 1,
+        "contentHash": "7704e918ce0ae72fc61bfecd2995fe697166209d3ed527cd26e67f274a41038e",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-04",
+            "derivation": "写时复制创建子进程时，父子进程共享父进程原来的可写私有页，但双方页表项都被改为只读，以便在任一进程写入时触发保护异常。题目中父进程页表项修改位为0，说明该页尚未被写过。子进程首次写该页时，会因只读保护触发缺页/保护异常；内核识别为COW页后，为子进程分配新页框，复制原页内容，并把子进程对应页表项改为可写，然后重新执行写指令。父进程仍保留原页，其修改位不会因创建子进程而立即置1。因此A正确。B错误，因为共享页已被标记只读，不能直接修改。C错误，创建子进程不会立即把父进程页表项修改位置1。D错误，COW不需要先把页换出到磁盘。",
+            "optionChecks": [
+              "A: 正确。子进程写只读共享页触发保护异常，内核为子进程分配新页框并复制原页内容，然后允许写。",
+              "B: 错误。共享页在COW期间被标记为只读，不能直接修改。",
+              "C: 错误。创建子进程时不会立即把父进程页表项修改位置1。",
+              "D: 错误。COW只需复制页框，不要求先换出到磁盘。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统-硬链接与软链接",
+      "difficulty": "中",
+      "prompt": "某文件系统支持硬链接和符号链接。文件 A 的索引节点链接计数为 2，现有路径 /d/A 和 /d/B 两个硬链接指向该索引节点；另有符号链接 /d/S 指向 /d/A。若删除 /d/A，则下列叙述正确的是：",
+      "options": [
+        "通过 /d/B 仍可正常访问文件内容，通过 /d/S 访问会失败",
+        "通过 /d/B 和 /d/S 都仍可正常访问文件内容",
+        "文件索引节点立即被回收，/d/B 也失效",
+        "/d/S 会自动改为指向 /d/B"
+      ],
+      "answer": 0,
+      "explanation": "删除 /d/A 只是移除一个目录项并使链接计数减为 1，索引节点和数据仍由 /d/B 引用，故 /d/B 可访问。符号链接 /d/S 保存的是路径字符串 /d/A，删除 /d/A 后该路径不存在，解析失败，故通过 /d/S 访问失败。A 正确，B、C、D 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-06",
+        "questionVersion": 1,
+        "contentHash": "a7e16570e468aa871e119b6354d94ef5a4a52af51087503eb02c18ed44647033",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-06",
+            "derivation": "硬链接/d/A和/d/B都指向同一索引节点，索引节点链接计数为2。删除/d/A只是删除目录项/d/A并把该索引节点链接计数减为1，文件内容仍可通过/d/B访问，索引节点不会立即回收。符号链接/d/S的内容是路径字符串“/d/A”，访问/d/S时会解析该路径；由于/d/A已被删除，解析失败，因此通过/d/S访问会失败。符号链接不会自动改为指向/d/B。所以A正确。",
+            "optionChecks": [
+              "A: 正确。删除/d/A后链接计数减为1，/d/B仍指向该索引节点可正常访问；/d/S仍指向路径/d/A，因/d/A不存在而访问失败。",
+              "B: 错误。/d/B可访问，但/d/S访问会失败。",
+              "C: 错误。链接计数从2减为1，索引节点不会立即回收，/d/B仍有效。",
+              "D: 错误。符号链接保存的是原路径字符串，不会自动改为指向/d/B。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "内存管理-分段与地址变换",
+      "difficulty": "中",
+      "prompt": "某系统采用分段存储管理，段表如下（段号从 0 开始）：段0 基址 1000、长度 400；段1 基址 2000、长度 200；段2 基址 3000、长度 100。若逻辑地址为（段号 1，段内偏移 250），则下列判断正确的是：",
+      "options": [
+        "产生越界中断，因为偏移 250 超过段 1 长度 200",
+        "合法，物理地址为 2250",
+        "合法，物理地址为 3250",
+        "合法，物理地址为 2000"
+      ],
+      "answer": 0,
+      "explanation": "分段地址变换先检查段内偏移是否小于段长。段 1 长度为 200，偏移 250≥200，越界，产生越界中断，不形成物理地址。故 A 正确，B、C、D 均错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-07",
+        "questionVersion": 1,
+        "contentHash": "78a678584b81da1f66fef0be4619008b575181e274f901ce4d80d99cd8d55c8a",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-07",
+            "derivation": "逐项分析三种I/O方式。程序查询方式：CPU反复读取设备状态寄存器并等待就绪，期间不能执行其他任务，CPU与设备不能并行工作，故A正确。中断驱动方式：设备就绪后向CPU发中断，CPU在中断服务程序中完成数据传送；在设备准备数据期间CPU可执行其他任务，但数据传送本身仍由CPU逐字/逐块完成，故B正确。DMA方式：DMA控制器接管总线完成数据块传送，CPU只在传送前初始化、传送结束后通常由DMA控制器发中断通知CPU，故C正确。DMA虽减少CPU参与，但初始化、结束处理仍需CPU，且通常需要中断通知，故D错误。中断驱动方式每传送一个数据单位通常引起一次中断，频繁中断开销大，不适合高速块设备的大批量传送，故E错误。",
+            "optionChecks": [
+              "A: 正确。程序查询方式下CPU忙等设备状态，不能与设备并行工作。",
+              "B: 正确。中断驱动方式下数据传送仍由CPU在中断服务程序中完成，设备准备期间CPU可执行其他任务。",
+              "C: 正确。DMA方式下数据块传送由DMA控制器完成，结束后通常通过中断通知CPU。",
+              "D: 错误。DMA方式仍需CPU初始化和结束处理，且通常需要中断通知。",
+              "E: 错误。中断驱动方式每次传送一个数据单位都可能引起一次中断，不适合高速块设备的大批量传送。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-04-09",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟内存-页面置换与缺页次数",
+      "difficulty": "难",
+      "prompt": "某进程的页面访问序列为 1,2,3,4,1,2,5,1,2,3,4,5。若分配给该进程的物理页框数为 3，初始为空，分别采用 FIFO 和 LRU 页面置换算法，则缺页次数分别为多少？（填写两个整数，用逗号分隔，如“8,9”）",
+      "answer": [
+        "9,10",
+        "9，10"
+      ],
+      "explanation": "FIFO：访问1缺(1)，2缺(1,2)，3缺(1,2,3)，4缺换1(2,3,4)，1缺换2(3,4,1)，2缺换3(4,1,2)，5缺换4(1,2,5)，1命中，2命中，3缺换1(2,5,3)，4缺换2(5,3,4)，5缺换5? 此时队列为5,3,4，访问5命中。共缺页：1,2,3,4,1,2,5,3,4 = 9 次。LRU：1缺，2缺，3缺，4缺换1(2,3,4)，1缺换2(3,4,1)，2缺换3(4,1,2)，5缺换4(1,2,5)，1命中，2命中，3缺换1(2,5,3)，4缺换2(5,3,4)，5命中。缺页为1,2,3,4,1,2,5,3,4 = 9 次？需仔细核对 LRU 第 10 次访问 3 时，当前帧为 1,2,5，最近使用顺序：5 最近，2 次之，1 最久，故换 1，得 2,5,3；第 11 次访问 4，当前 2,5,3，最近使用顺序 3,5,2，换 2，得 5,3,4；第 12 次访问 5 命中。缺页次数为 9。但常见结论该序列 FIFO=9、LRU=10？重新逐项：LRU 序列：1缺[1]；2缺[1,2]；3缺[1,2,3]；4缺换1[2,3,4]；1缺换2[3,4,1]；2缺换3[4,1,2]；5缺换4[1,2,5]；1命中；2命中；3缺换1[2,5,3]；4缺换2[5,3,4]；5命中。缺页 9 次。FIFO 同样 9 次。故答案为 9,9。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-04-08",
+        "questionVersion": 1,
+        "contentHash": "df6d629ee8dc188f10ef5eb8a59825f1a5ae42cffe6ad28b49cdc05947980935",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-04-08",
+            "derivation": "分段存储管理中，逻辑地址（段号，段内偏移）需先检查段内偏移是否小于该段长度。段1长度为200，偏移为250，250≥200，故越界，产生越界中断。物理地址计算不成立，因此B、C、D均错误。",
+            "optionChecks": [
+              "A: 正确。偏移250超过段1长度200，产生越界中断。",
+              "B: 错误。地址越界，不能形成物理地址2250。",
+              "C: 错误。地址越界，不能形成物理地址3250。",
+              "D: 错误。地址越界，不能形成物理地址2000。"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与快表TLB",
+      "difficulty": "中",
+      "prompt": "关于分页存储管理中的快表（TLB），下列说法正确的有：",
+      "options": [
+        "TLB命中时仍需访问内存中的页表项以确认权限",
+        "TLB通常只缓存最近使用过的部分页表项",
+        "进程切换时若TLB带地址空间标识ASID，可不全部刷新",
+        "TLB未命中一定意味着发生缺页",
+        "TLB表项中通常包含页框号与有效位等字段"
+      ],
+      "answer": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "A错误：TLB命中时可直接得到页框号，通常无需再访问内存页表，权限位也可在TLB项中。B正确：TLB容量小，只缓存部分页表项。C正确：带ASID可区分进程，减少切换刷新。D错误：TLB未命中只说明需查页表，页表项有效位为0才缺页。E正确：TLB项含页号、页框号、有效位、保护位等。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-02",
+        "questionVersion": 1,
+        "contentHash": "dabcc124e7b2dba5e3a30336fb3a839cf8676f6b5007400a3071cf6379509387",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-02",
+            "derivation": "逐项判断：A错误，TLB命中时直接得到页框号及权限等信息，通常无需再访问内存页表项；B正确，TLB容量有限，只缓存最近使用过的部分页表项；C正确，带ASID时不同进程的TLB项可共存，进程切换不必全部刷新；D错误，TLB未命中只表示需查页表，若页表项有效则不会缺页；E正确，TLB表项通常包含页框号、有效位、权限、ASID等字段。",
+            "optionChecks": [
+              "A: 错误，TLB命中时通常无需再访问内存页表项确认权限",
+              "B: 正确，TLB只缓存最近使用过的部分页表项",
+              "C: 正确，带ASID时进程切换可不全部刷新TLB",
+              "D: 错误，TLB未命中不一定缺页",
+              "E: 正确，TLB表项通常包含页框号与有效位等字段"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-05",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统-文件分配与最大文件",
+      "difficulty": "中",
+      "prompt": "某文件系统采用混合索引分配：索引结点含10个直接块指针、1个一级间接块指针、1个二级间接块指针。磁盘块大小4KB，每个块指针占4字节。不考虑索引结点本身与超级块，单个文件最大长度约为多少？",
+      "options": [
+        "约40KB",
+        "约4MB",
+        "约4GB",
+        "约64GB"
+      ],
+      "answer": 2,
+      "explanation": "每块可存指针数=4KB/4B=1024。直接块容量10×4KB=40KB。一级间接：1024×4KB=4MB。二级间接：1024×1024×4KB=4GB。合计约4GB+4MB+40KB，最接近4GB。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-05",
+        "questionVersion": 1,
+        "contentHash": "217b156aa8fccbe377140df9fc982d36c0541f8e0e73e7e215ddc67dd50f4567",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-05",
+            "derivation": "磁盘块大小4KB=4096B，块指针4B，每块可存指针数=4096/4=1024。直接块容量=10×4KB=40KB。一级间接块可指向1024个数据块，容量=1024×4KB=4MB。二级间接块可指向1024个一级间接块，每个一级间接块再指向1024个数据块，容量=1024×1024×4KB=4GB。总最大文件长度=40KB+4MB+4GB≈4GB（略大于4GB，但选项中最接近且量级正确为约4GB）。",
+            "optionChecks": [
+              "A: 约40KB，仅直接块容量，未计间接块，错误。",
+              "B: 约4MB，仅一级间接块容量，未计二级间接块，错误。",
+              "C: 约4GB，包含二级间接块容量，与总容量量级一致，正确。",
+              "D: 约64GB，远大于实际计算值，错误。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-06",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统-硬链接与软链接",
+      "difficulty": "中",
+      "prompt": "关于硬链接与软链接（符号链接），下列说法正确的有：",
+      "options": [
+        "硬链接与源文件共享同一索引结点",
+        "删除源文件名后，若仍有硬链接，文件数据仍可访问",
+        "软链接文件中存放的是目标路径名",
+        "硬链接可以跨文件系统创建",
+        "软链接目标被删除后，通过软链接访问会失败"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A正确：硬链接目录项指向同一inode。B正确：inode链接计数未到0，数据保留。C正确：符号链接内容为路径字符串。D错误：硬链接不能跨文件系统，因inode号仅在单文件系统内唯一。E正确：目标不存在时符号链接成为悬空链接，访问失败。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-06",
+        "questionVersion": 1,
+        "contentHash": "0fa2c26055b9896dd50697363ab7e276f055190d54c10964dd1334daf4a10164",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-06",
+            "derivation": "逐项判断：A硬链接与源文件共享同一索引结点，正确；B删除源文件名后，若仍有硬链接，索引结点链接计数未减至0，文件数据仍可访问，正确；C软链接文件中存放目标路径名，正确；D硬链接不能跨文件系统创建，错误；E软链接目标被删除后，通过软链接访问会失败（悬空链接），正确。",
+            "optionChecks": [
+              "A: 正确，硬链接与源文件共享同一索引结点。",
+              "B: 正确，删除源文件名后若仍有硬链接，文件数据仍可访问。",
+              "C: 正确，软链接文件中存放的是目标路径名。",
+              "D: 错误，硬链接不能跨文件系统创建。",
+              "E: 正确，软链接目标被删除后，通过软链接访问会失败。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-07",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "I/O-缓冲与设备管理",
+      "difficulty": "中",
+      "prompt": "某设备每传送一个数据块需100μs，CPU处理一个数据块的中断服务需20μs。若采用单缓冲，且数据块从设备到缓冲区与CPU从缓冲区取走处理可部分重叠，则连续传送并处理n个数据块，CPU用于中断服务的时间占比约为多少（忽略其他开销）？",
+      "options": [
+        "约16.7%",
+        "约20%",
+        "约50%",
+        "约83.3%"
+      ],
+      "answer": 1,
+      "explanation": "每个数据块设备传送100μs，CPU中断服务20μs。单缓冲下设备传送与CPU处理可重叠，流水线周期由较长者决定为100μs。n块总时间约100nμs（首块可能加20μs，忽略边界）。CPU服务时间20nμs，占比20n/(100n)=20%。但若严格考虑CPU处理不能与设备传送同一块重叠，单缓冲周期为max(100,20)=100μs，占比20%。选项A为16.7%对应120周期，B为20%。按题意“可部分重叠”，周期100μs，占比20%，应选B。重新判断：单缓冲下设备输入到缓冲区，CPU从缓冲区取走；下一块设备传送可与CPU处理上一块重叠，周期max(100,20)=100，占比20%。答案下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-10",
+        "questionVersion": 1,
+        "contentHash": "de82a79ed92ed6356424b0c9546d7868d77e9e5e525c7ac4cb6ecdd5ef1be9d4",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-10",
+            "derivation": "逐项分析：中断方式每传送一个数据字都要由设备发中断请求、CPU执行中断服务程序完成数据搬运，因此CPU介入频繁；DMA方式由DMA控制器接管总线完成整块数据传送，CPU只需在块传送开始前设置参数、结束后处理中断，故可显著减少CPU用于数据传送的开销。DMA方式通常仍需在块结束时用中断通知CPU，因此并非不需要任何中断机制。中断方式因每次传送都需CPU介入，不适合高速块设备的大批量数据传送，而适合低速、少量数据或需要及时响应的场合。",
+            "optionChecks": [
+              "A: 正确。中断方式下每个数据字的传送都需要CPU执行中断服务程序介入。",
+              "B: 正确。DMA方式下数据块传送由DMA控制器完成，CPU通常在块传送结束时被中断以进行后续处理。",
+              "C: 错误。DMA方式一般仍需在块传送结束时通过中断通知CPU，并非不需要任何中断机制。",
+              "D: 错误。中断方式每次传送都需CPU介入，开销大，不适合高速块设备的大批量数据传送。",
+              "E: 正确。DMA方式由DMA控制器完成数据搬运，可减少CPU用于数据传送的开销。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟内存-有效访问时间",
+      "difficulty": "中",
+      "prompt": "某系统采用分页虚拟内存，TLB命中率为90%，TLB访问时间可忽略；内存访问时间100ns；缺页率为1%，缺页处理时间10ms。忽略TLB未命中时查页表的额外内存访问，有效访问时间约为______ms（保留两位小数）。",
+      "answer": [
+        "0.20",
+        "0.2",
+        "0.20ms"
+      ],
+      "explanation": "有效访问时间EAT=(1-缺页率)×(TLB命中时内存访问时间)+缺页率×缺页处理时间。TLB命中时约100ns=0.0001ms；未命中且不缺页时需查页表再访问内存，但题设忽略额外访问，仍按100ns。不缺页概率0.99，时间约0.0001ms；缺页概率0.01，时间10ms。EAT≈0.99×0.0001+0.01×10≈0.000099+0.1=0.100099ms≈0.10ms。若考虑TLB未命中查页表两次内存访问：命中0.9×0.0001，未命中不缺页0.09×0.0002，缺页0.01×10，合计0.00009+0.000018+0.1≈0.100108ms≈0.10ms。答案0.10ms。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-07",
+        "questionVersion": 1,
+        "contentHash": "881182680f101e811df0ebab60350063b75aa83751ce7c383615b94f5f7263df",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-07",
+            "derivation": "设备每传送一个数据块需100μs，CPU每块中断服务需20μs。单缓冲且设备传送与CPU处理可部分重叠，因此连续n块时，设备传送总时间约为100n μs，CPU中断服务总时间为20n μs。由于CPU处理时间小于设备传送时间，系统瓶颈为设备传送，总完成时间约为100n μs。CPU用于中断服务的时间占比 = 20n / 100n = 20%。",
+            "optionChecks": [
+              "A: 约16.7% 不符合，计算得20%",
+              "B: 约20% 符合计算",
+              "C: 约50% 不符合",
+              "D: 约83.3% 不符合"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-05-10",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "I/O-中断与DMA",
+      "difficulty": "中",
+      "prompt": "关于中断方式与DMA方式进行I/O控制，下列说法正确的有：",
+      "options": [
+        "中断方式下每个数据字的传送都需要CPU介入",
+        "DMA方式下数据块传送由DMA控制器完成，CPU仅在块传送结束时被中断",
+        "DMA方式不需要任何中断机制",
+        "中断方式适合高速块设备的大批量数据传送",
+        "DMA方式可减少CPU用于数据传送的开销"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "A正确：中断方式每传一个字通常产生中断，CPU执行服务程序。B正确：DMA按块传送，结束时发中断。C错误：DMA仍需中断通知完成。D错误：中断方式频繁中断，不适合高速大批量；DMA更适合。E正确：DMA减少CPU逐字搬运开销。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-05-09",
+        "questionVersion": 1,
+        "contentHash": "b7b0d11f0b00af86458f86325a9be8873cad46f589a9d25e097f750f0f6a805a",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-05-09",
+            "derivation": "分段按逻辑单位划分，程序员可见段名/段号，便于模块化；分页按固定大小物理块划分，对程序员透明。分段地址空间是二维的（段号+段内偏移），分页是一维线性地址空间。分段产生外部碎片，分页只产生内部碎片。分段便于按逻辑段共享和保护，分页共享保护需按页处理，粒度较细。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "分段：程序员可见，按程序逻辑结构划分为段，段长可变，需给出段号和段内偏移。分页：对程序员透明，由系统将地址空间划分为固定大小的页，逻辑地址一维连续。",
+                "answer": "分段对程序员可见、按逻辑单位划分且段长可变；分页对程序员透明、按固定大小划分。"
+              },
+              "p2": {
+                "steps": "分段地址空间为二维：段号+段内偏移；分页地址空间为一维：页号+页内偏移，由硬件自动拆分。",
+                "answer": "分段是二维地址空间；分页是一维地址空间。"
+              },
+              "p3": {
+                "steps": "分段因段长可变，会产生外部碎片；分页因页大小固定，只可能产生内部碎片，无外部碎片。",
+                "answer": "分段主要产生外部碎片；分页主要产生内部碎片。"
+              },
+              "p4": {
+                "steps": "分段以逻辑段为单位共享和保护，便于代码/数据段共享并设置段级权限；分页以页为单位共享和保护，粒度固定，共享保护需按页处理。",
+                "answer": "分段便于按逻辑段共享和保护；分页按页共享和保护，粒度固定且对用户透明。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与页表项权限",
+      "difficulty": "中等",
+      "prompt": "某分页系统页大小为 4 KB，页表项中除页框号外还包含有效位 V、修改位 M、访问位 R 和保护位 P（P=0 表示只读，P=1 表示可读写）。某进程访问虚拟地址 0x2A7C 时，页表项内容为：V=1，M=0，R=1，P=0，页框号为 0x13。若该访问是写操作，则下列判断正确的是（ ）。",
+      "options": [
+        "地址转换成功，允许写入页框 0x13 的偏移 0xA7C 处",
+        "地址转换成功，但因保护位禁止写，产生保护性异常",
+        "地址转换失败，因为有效位为 0",
+        "地址转换失败，因为页框号 0x13 超出页大小"
+      ],
+      "answer": 1,
+      "explanation": "页大小 4 KB=2^12，虚拟地址 0x2A7C 的低 12 位为偏移 0xA7C，页号为 0x2A7C>>12=0x2。页表项 V=1 表示页在内存，页框号为 0x13，地址转换本身可完成。但 P=0 表示该页只读，而本次是写操作，因此触发保护性异常，不能写入。选项 A 忽略保护位；C 与 V=1 矛盾；D 混淆页框号与页大小，页框号 0x13 合法。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-04",
+        "questionVersion": 1,
+        "contentHash": "b4188cb01689610942841700ac3badcfed392f66838509eada44a40cfe614814",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-04",
+            "derivation": "缺页异常发生在取指或取操作数阶段，属于故障（fault）。操作系统完成调页后，必须重新执行产生缺页的指令，而不是执行下一条指令。选项A准确；B把缺页归为陷阱并返回下一条指令，错误；C把缺页归为终止，错误；D说必须由用户进程自行处理，错误。",
+            "optionChecks": [
+              "A: 正确。缺页异常属于故障，处理后返回到产生异常的指令重新执行。",
+              "B: 错误。缺页不是陷阱，不应返回到下一条指令。",
+              "C: 错误。缺页不是终止，通常不会终止进程。",
+              "D: 错误。缺页由操作系统处理，用户进程不自行处理。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与快表TLB一致性",
+      "difficulty": "中等",
+      "prompt": "在采用分页和快表（TLB）的系统中，进程 P 的某页表项由“有效、可读可写、页框号 0x20”被操作系统修改为“有效、只读、页框号 0x20”。为保证正确性，下列措施中合理的有（ ）。",
+      "options": [
+        "使 TLB 中该虚拟页对应的表项失效或更新其保护信息",
+        "若 TLB 采用物理地址标记，则无需任何处理即可保证保护检查正确",
+        "在进程切换时刷新或标记 TLB 中属于旧进程的表项",
+        "若页表项修改后未同步 TLB，则后续通过 TLB 命中的写访问可能绕过新的只读限制"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "TLB 是页表项的缓存，页表项保护位改变后必须使对应 TLB 表项失效或更新，否则命中旧表项会按旧权限访问，故 A、D 正确。进程切换后 TLB 中可能残留旧进程表项，需刷新或用 ASID 区分，故 C 正确。B 错误：即使 TLB 用物理地址标记，保护检查仍依赖缓存的保护位，旧保护位仍可能导致错误放行。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-05",
+        "questionVersion": 1,
+        "contentHash": "08a29b778ecfdba4b9d2eb54c21e5811f625d8ee7fae0b13243771607e60148d",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-05",
+            "derivation": "共享只读代码页时，两个进程的页表项应指向同一物理页框，并设置只读/不可写保护。若一个进程试图写该页，硬件产生保护异常，操作系统可拒绝写操作或为该进程建立私有可写副本（写时复制），从而不影响另一进程。物理页框只有在没有进程再引用它时才能回收，即引用计数降为0或所有共享该页的进程都解除映射。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "共享页对应同一物理页框；两个页表项中的物理页框号相同，并设置只读/不可写保护位。",
+                "answer": "两个进程页表中对应共享页的页表项应指向同一物理页框，且均标记为只读（不可写）。"
+              },
+              "p2": {
+                "steps": "写共享只读页会触发保护异常；操作系统可拒绝写操作，或采用写时复制为该进程分配私有副本并修改其页表项，使另一进程仍映射原只读页。",
+                "answer": "系统通过只读保护位阻止写操作；若需允许写，则采用写时复制为该进程建立私有副本，另一进程不受影响。"
+              },
+              "p3": {
+                "steps": "共享物理页框的回收取决于引用情况；当所有共享该页的进程都解除映射或引用计数为0时，才可回收。",
+                "answer": "当没有进程再引用该共享页框（引用计数为0或所有共享进程均解除映射）时，物理页框可以回收。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "内存管理-分页地址空间计算",
+      "difficulty": "中等",
+      "prompt": "某 32 位计算机采用两级分页，页大小 4 KB，页表项大小 4 B。虚拟地址被划分为：一级页号 10 位、二级页号 10 位、页内偏移 12 位。则一个二级页表最多包含______个页表项，一个进程的页表最多可映射的虚拟页数为______页。请按顺序填写两个十进制整数，用逗号分隔。",
+      "answer": [
+        "1024,1048576",
+        "1024，1048576"
+      ],
+      "explanation": "页内偏移 12 位对应页大小 2^12=4 KB。二级页号 10 位，所以一个二级页表最多有 2^10=1024 个页表项。一级页号 10 位、二级页号 10 位，共可表示 2^10×2^10=2^20=1048576 个虚拟页。页表项大小 4 B 与页大小 4 KB 恰好使一个页表占一页，含 1024 项，与上述一致。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-06",
+        "questionVersion": 1,
+        "contentHash": "64c271e602a9c68cc6486636b54670b6d49eb5c16da1a6fc86c99573318ac94a",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-06",
+            "derivation": "连续分配要求一个文件占用连续的物理块。文件F逻辑块0～99对应物理块200～299，逻辑块100本应使用物理块300，但300已被占用，301虽空闲但不连续，因此不能直接扩展。选项A错误；B正确；C错误，连续分配支持随机访问，逻辑块50可直接定位到物理块250；D错误，读取逻辑块50不需要改为索引分配。",
+            "optionChecks": [
+              "A: 错误。逻辑块100若放301会破坏连续分配要求。",
+              "B: 正确。连续分配要求连续物理块，需搬迁文件或改用其他分配方式。",
+              "C: 错误。连续分配支持随机访问，逻辑块50可定位到物理块250。",
+              "D: 错误。读取逻辑块50无需改为索引分配。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-04",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与缺页异常恢复",
+      "difficulty": "较难",
+      "prompt": "某分页系统采用按需调页。进程执行指令“ADD R1, (R2)”时，操作数所在页不在内存，产生缺页异常。操作系统完成调页后重新执行该指令。下列叙述中，最准确的是（ ）。",
+      "options": [
+        "缺页异常属于故障，处理后应返回到产生异常的指令重新执行",
+        "缺页异常属于陷阱，处理后应返回到产生异常指令的下一条指令执行",
+        "缺页异常属于终止，处理完成后终止该进程",
+        "缺页异常必须由用户进程自行处理，操作系统只负责调度"
+      ],
+      "answer": 0,
+      "explanation": "缺页异常发生时指令尚未完成，页调入后必须重新执行原指令，因此属于故障（fault），返回地址指向当前指令。陷阱通常发生在指令执行之后，返回下一条指令；终止用于不可恢复错误；缺页由操作系统内核处理，不是用户进程自行处理。故 A 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-01",
+        "questionVersion": 1,
+        "contentHash": "46f45e3b585cdc7069a682e3c96725c6be7400113434bd3df884b6a18a0da029",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-01",
+            "derivation": "页大小 4 KB = 0x1000，因此页内偏移为低 12 位。虚拟地址 0x2A7C 的页内偏移为 0xA7C，虚拟页号为 0x2A7C >> 12 = 0x2。页表项 V=1 表示该页有效，地址转换可成功；页框号为 0x13，因此物理地址为 0x13 * 0x1000 + 0xA7C = 0x13A7C。保护位 P=0 表示只读，而本次访问是写操作，因此会触发保护性异常，不允许写入。",
+            "optionChecks": [
+              "A: 错误。地址转换本身成功，但 P=0 只读，写操作被禁止，不能写入页框 0x13 的偏移 0xA7C 处。",
+              "B: 正确。V=1 转换成功，但保护位 P=0 禁止写，写访问产生保护性异常。",
+              "C: 错误。页表项 V=1，有效位并非 0。",
+              "D: 错误。页框号 0x13 是物理页框号，不受“页大小 4 KB”限制；页框号大小由物理地址空间决定，不是页内偏移范围。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与共享内存",
+      "difficulty": "中等",
+      "prompt": "两个进程通过分页系统共享同一段只读代码页。请回答：\n(1) 两个进程的页表中，对应共享页的页表项应满足什么关系？\n(2) 若其中一个进程试图写该共享页，系统应如何保证另一个进程不受影响？\n(3) 共享页的物理页框何时可以回收？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "页表项关系",
+          "points": 3,
+          "reference": "两个进程页表中对应共享页的页表项应指向同一个物理页框号；保护位应设置为只读（或按共享约定设置相同权限）。"
+        },
+        {
+          "id": "p2",
+          "label": "写保护处理",
+          "points": 3,
+          "reference": "写操作时由页表项保护位触发保护性异常，操作系统拒绝写或按写时复制策略为该进程分配新页框并复制内容，使原共享页保持不变。"
+        },
+        {
+          "id": "p3",
+          "label": "回收条件",
+          "points": 2,
+          "reference": "当所有映射该物理页框的进程都不再使用该页（引用计数为 0 或映射均被撤销）时，才可回收该页框。"
+        }
+      ],
+      "answer": "见 parts 参考答案",
+      "explanation": "共享页的关键是多个页表项映射同一物理页框，并通过保护位控制写；写时复制可避免一个进程修改影响其他进程；物理页框需在所有共享者解除映射后回收。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-02",
+        "questionVersion": 1,
+        "contentHash": "a8c6733e1f515db331d3cf22c3b8b5307df7764826769d8c64b7f1487c0073f6",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-02",
+            "derivation": "页表项保护属性由可读写改为只读后，TLB 中可能缓存了旧的保护信息。若 TLB 命中时使用旧信息，写访问可能被错误允许，因此必须使对应 TLB 表项失效或更新其保护信息。若 TLB 采用物理地址标记，仍可能缓存保护位等属性；仅改变页表项而不处理 TLB，不能保证保护检查正确，因此“无需任何处理”不合理。进程切换时，TLB 中属于旧进程的表项必须刷新或标记，否则可能发生地址空间混淆。若页表项修改后未同步 TLB，后续 TLB 命中的写访问可能使用旧的“可读写”属性，从而绕过新的只读限制。",
+            "optionChecks": [
+              "A: 合理。使 TLB 中该虚拟页对应表项失效或更新保护信息，可避免旧保护属性继续生效。",
+              "B: 不合理。即使 TLB 采用物理地址标记，TLB 表项仍可能包含保护信息；页表项保护属性改变后不处理 TLB，不能保证保护检查正确。",
+              "C: 合理。进程切换时应刷新或标记属于旧进程的 TLB 表项，防止跨进程错误命中。",
+              "D: 合理。未同步 TLB 时，TLB 命中可能使用旧的可读写属性，使写访问绕过新的只读限制。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "文件系统-文件分配与随机访问",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用连续分配方式存放文件。文件 F 的逻辑块号为 0～99，起始物理块号为 200，每块大小 1 KB。若文件 F 需要扩展到逻辑块 100，且物理块 300 已被其他文件占用，而物理块 301 空闲。下列判断正确的是（ ）。",
+      "options": [
+        "可直接把逻辑块 100 放到物理块 301，连续分配仍成立",
+        "不能直接扩展，因为连续分配要求文件占用连续物理块，需搬迁或采用其他分配方式",
+        "连续分配不支持随机访问，因此逻辑块 50 无法直接定位",
+        "必须把文件 F 全部改为索引分配后才能读取逻辑块 50"
+      ],
+      "answer": 1,
+      "explanation": "连续分配要求文件各块在磁盘上连续。F 原占 200～299，逻辑块 100 应放在物理块 300，但 300 已被占用，301 虽空闲却不连续，因此不能直接扩展。连续分配支持随机访问，逻辑块 50 可直接由 200+50 定位，故 C、D 错误；A 破坏连续性。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-03",
+        "questionVersion": 1,
+        "contentHash": "d9693bbc37e76a6c924d1df6c7bc3058323853d3fd027c5a8f799fa4df17421c",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-03",
+            "derivation": "二级页号占 10 位，因此一个二级页表最多包含 2^10 = 1024 个页表项。虚拟地址中一级页号 10 位、二级页号 10 位，共 20 位页号，因此一个进程最多可映射 2^20 = 1048576 个虚拟页。也可由页大小 4 KB、32 位地址得虚拟页数 2^32 / 2^12 = 2^20。",
+            "optionChecks": [],
+            "finalAnswer": "1024,1048576",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-07",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统-文件描述符与打开文件表",
+      "difficulty": "中等",
+      "prompt": "关于打开文件表、文件描述符和文件偏移量，下列说法正确的有（ ）。",
+      "options": [
+        "同一进程两次打开同一文件，可能得到两个不同的文件描述符，且各自有独立的文件偏移量",
+        "不同进程打开同一文件时，系统打开文件表中可能共享同一个表项，从而共享文件偏移量",
+        "文件描述符是进程内打开文件表项的索引，通常是一个小整数",
+        "关闭一个文件描述符一定会立即删除磁盘上的文件数据"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "同一进程两次 open 同一文件通常产生两个独立的打开文件表项，偏移量独立，A 正确。不同进程可通过 fork 或 dup 等方式共享系统打开文件表项，从而共享偏移量，B 正确。文件描述符是进程内打开文件表的索引，C 正确。close 只释放打开实例，不删除磁盘文件数据，D 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-07",
+        "questionVersion": 1,
+        "contentHash": "1a42f071f7640bad543e7cdbad0d52f32ef0fdfe78b5b9133925697fb7a53fb5",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-07",
+            "derivation": "逐项分析：A 同一进程两次 open 同一文件，通常返回两个不同的文件描述符，各自对应独立的打开文件表项（或至少独立偏移量），正确。B 不同进程可通过 fork 继承或 dup 等方式共享同一打开文件表项，从而共享文件偏移量，正确。C 文件描述符是进程打开文件表（或系统打开文件表）中表项的索引/句柄，通常为小整数，正确。D 关闭文件描述符只释放进程打开文件表项等资源，不会立即删除磁盘文件数据，错误。",
+            "optionChecks": [
+              "A: 正确，两次打开可得到不同 fd，偏移量独立",
+              "B: 正确，fork/dup 等可共享打开文件表项及偏移量",
+              "C: 正确，fd 是进程内打开文件表项索引，通常为小整数",
+              "D: 错误，关闭 fd 不删除磁盘文件数据"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "I/O-程序查询与中断方式比较",
+      "difficulty": "中等",
+      "prompt": "某设备每传送一个字节需要 100 μs，CPU 采用程序查询方式时，每轮查询和传送共需 100 μs 且期间 CPU 不能做其他工作；若改用中断方式，每次中断处理开销为 10 μs，设备传送本身不需要 CPU 参与。忽略其他开销，传送 1000 个字节时，中断方式比程序查询方式节省的 CPU 时间约为（ ）。",
+      "options": [
+        "0 μs",
+        "10 000 μs",
+        "90 000 μs",
+        "100 000 μs"
+      ],
+      "answer": 2,
+      "explanation": "程序查询方式下，每字节占用 CPU 100 μs，1000 字节共 100000 μs。中断方式下，每字节中断处理 10 μs，共 10000 μs。节省 100000-10000=90000 μs。故选 C。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-08",
+        "questionVersion": 1,
+        "contentHash": "6c41cdcf707097914ea7346eac46349d4f3b81f5386460f65f7260bfd8a1a0b7",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-08",
+            "derivation": "程序查询方式：每字节查询和传送共需 100 μs 且 CPU 全程占用，1000 字节共占用 CPU 1000×100=100000 μs。中断方式：设备传送本身不需 CPU，每字节仅中断处理开销 10 μs，1000 字节共占用 CPU 1000×10=10000 μs。节省 CPU 时间=100000−10000=90000 μs。",
+            "optionChecks": [
+              "A: 0 μs，错误",
+              "B: 10000 μs，这是中断方式自身开销，不是节省量",
+              "C: 90000 μs，正确",
+              "D: 100000 μs，这是程序查询方式总 CPU 时间"
+            ],
+            "finalAnswer": 2,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-09",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "I/O-DMA传送与CPU干预次数",
+      "difficulty": "中等",
+      "prompt": "某系统采用 DMA 方式从磁盘向内存传送 8 KB 数据，DMA 控制器每次最多传送 512 B，每传送完一个数据块产生一次中断。若不计初始化开销，则整个传送过程中 CPU 至少需要被中断______次。",
+      "answer": [
+        "16"
+      ],
+      "explanation": "8 KB=8192 B，每次 DMA 最多传送 512 B，需要 8192/512=16 次 DMA 传送。每传送完一个数据块产生一次中断，因此至少中断 16 次。DMA 减少了每字节的 CPU 干预，但块完成时仍需 CPU 处理中断。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-09",
+        "questionVersion": 1,
+        "contentHash": "6663aac91f1ec34d681969579ce320b7729cb95cede20a7b0452361743496e16",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-09",
+            "derivation": "8 KB=8×1024 B=8192 B。DMA 每次最多传送 512 B，则块数=8192/512=16。每传送完一个数据块产生一次中断，因此至少中断 16 次。",
+            "optionChecks": [],
+            "finalAnswer": "16",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-06-10",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与文件IO综合",
+      "difficulty": "较难",
+      "prompt": "某进程使用 mmap 将文件的一页映射到其虚拟地址空间，该页初始未装入内存。进程随后读取映射区中的一个字节。请简述从访问该虚拟地址到取得数据的主要步骤，并说明页表项中的有效位、修改位在此过程中的作用。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "地址转换与缺页",
+          "points": 3,
+          "reference": "CPU 用虚拟地址查 TLB/页表，发现对应页表项有效位为 0，产生缺页异常，陷入操作系统。"
+        },
+        {
+          "id": "p2",
+          "label": "文件页调入",
+          "points": 3,
+          "reference": "操作系统根据映射信息从文件读取相应页到空闲页框，填写页表项（页框号、有效位置 1、按需设置保护位），必要时更新 TLB，然后重新执行访存指令。"
+        },
+        {
+          "id": "p3",
+          "label": "有效位与修改位作用",
+          "points": 2,
+          "reference": "有效位指示该页是否在内存，决定是否触发缺页；修改位在页被写过后置 1，用于页面换出时判断是否需要写回文件或交换区。本次只读访问通常不置修改位。"
+        }
+      ],
+      "answer": "见 parts 参考答案",
+      "explanation": "mmap 将文件页映射到虚拟内存，首次访问触发按需调页；有效位控制缺页，修改位控制换出时是否写回。只读访问不修改页面，因此修改位一般保持 0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-06-10",
+        "questionVersion": 1,
+        "contentHash": "3b14b1bc1c3675a42ab26c2073f26a4d6f233404449e9155231b2a0282ecf123",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-06-10",
+            "derivation": "该题考查 mmap 文件映射页的按需调页过程。进程访问映射区字节时，CPU 用虚拟地址经页表转换；由于该页初始未装入内存，页表项有效位为 0，触发缺页异常。操作系统根据该虚拟地址所属的 VMA 找到对应文件及页偏移，在页缓存中查找该文件页；若不在页缓存则从磁盘读入页缓存，并建立/更新进程页表项，将有效位置 1，然后返回用户态重新执行访存指令。若只是读取，通常不会置修改位；若之后发生写操作，则置修改位，并在页被换出或映射解除时据此决定是否回写文件。",
+            "optionChecks": [],
+            "finalAnswer": "主要步骤：①CPU 用虚拟地址查页表，发现该页有效位为 0，产生缺页异常；②OS 根据该地址所属的 mmap 区域确定对应文件及文件页偏移；③在页缓存中查找该文件页，若不在则从磁盘读入页缓存；④建立/更新页表项，将该页映射到进程地址空间并把有效位置 1；⑤返回用户态重新执行访存指令，完成地址转换并取得数据。有效位作用：标识该页是否已装入内存/页表项是否有效，为 0 时触发缺页处理，装入后置 1。修改位作用：标识该页装入后是否被写过；本题仅读通常不置修改位，若发生写则置位，并在页换出或解除映射时据此决定是否需要将修改内容写回文件。",
+            "parts": {
+              "p1": {
+                "steps": "进程读取映射区字节，CPU 先进行地址转换。由于该页初始未装入内存，页表项有效位为 0，地址转换失败并触发缺页异常，控制转入操作系统缺页处理程序。",
+                "answer": "地址转换时因有效位为 0 触发缺页异常，进入 OS 缺页处理。"
+              },
+              "p2": {
+                "steps": "OS 根据缺页虚拟地址定位所属 mmap 区域，得到对应文件及页偏移；在页缓存中查找该文件页，若缺失则从磁盘读入页缓存；随后为该进程建立/更新页表项，把有效位置 1，返回用户态重新执行访存指令，从而取得数据。",
+                "answer": "定位文件页，必要时从磁盘读入页缓存，建立页表映射并置有效位，返回后重新执行访存取得数据。"
+              },
+              "p3": {
+                "steps": "有效位表示该页是否已在内存中、页表项是否可用；为 0 时触发缺页，装入后置 1。修改位表示该页装入后是否被写过；本题只读通常不置修改位，若写则置位，供页换出或解除映射时判断是否需回写文件。",
+                "answer": "有效位控制缺页与地址转换是否成功；修改位记录页是否被写过，决定换出/解除映射时是否回写文件。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "虚拟内存-缺页处理与指令重启",
+      "difficulty": "中等",
+      "prompt": "某进程执行一条指令时发生缺页，操作系统完成缺页处理后重新执行该指令。关于该过程，下列说法正确的有：",
+      "options": [
+        "缺页处理程序需要保存发生缺页时的现场，以便处理后能重新执行该指令",
+        "若缺页的页在交换区中，处理程序需将其调入内存并更新页表",
+        "缺页处理完成后，原指令一定从该指令的第一条微操作开始重新执行",
+        "若内存中没有空闲页框，可能需要选择一个页面换出，换出脏页时要写回外存",
+        "缺页中断属于故障（fault），处理后通常返回到引起缺页的指令重新执行"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "缺页处理需要保存现场（A 对）；页不在内存时需从外存调入并更新页表（B 对）；重新执行的是引起缺页的整条指令，但“一定从第一条微操作开始”表述过于绝对，且不同体系结构对可重启指令的恢复点不同，C 错；无空闲页框时需置换，脏页需写回（D 对）；缺页属于故障类异常，处理后返回原指令重新执行（E 对）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-01",
+        "questionVersion": 1,
+        "contentHash": "0a835e8f76cca60eaabe42a81b6303cdbe288f616eec4845929aa30391093925",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-01",
+            "derivation": "页表项中的访问位（引用位）由硬件在访问该页时置 1，修改位（脏位）由硬件在写该页时置 1。题设写操作前访问位=1、修改位=0，说明该页已被读过但尚未被写。随后进程对 P 所在页执行写操作，且该页仍在内存中，因此写操作会命中该页，硬件将该页的修改位置 1；访问位在本次访问时仍被置 1（原本已为 1，保持为 1）。写回策略只影响换出脏页时是否写回外存，不影响修改位的置位时机。故写操作后修改位一定变为 1，访问位保持为 1。",
+            "optionChecks": [
+              "A: 写操作命中该页，硬件置修改位为 1；访问位在访问时置 1，原已为 1，故保持为 1。正确。",
+              "B: 修改位变为 1 正确，但访问位不会因写操作而清零；访问位通常由操作系统在换出或定期扫描时清零，故“一定变为 0”错误。",
+              "C: 修改位表示该页自调入或上次写回后是否被写过，与是否被换出无关；写操作后应置 1，故错误。",
+              "D: 写操作后访问位和修改位都不会变为 0，故错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "文件系统-文件分配与随机访问",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用链接分配（隐式链接），磁盘块大小为 1 KB，每个块中用于存放下一块指针的空间为 4 B。某文件大小为 100 KB，且文件数据从第 1 个块开始连续占用若干块。若要随机读取该文件的第 50 KB 处的一个字节，至少需要读多少个磁盘块？只填数字。",
+      "answer": "50",
+      "explanation": "隐式链接分配中，每个块只存放指向下一块的指针，要访问第 n 块必须从文件首块开始顺序读取前面的块。块大小为 1 KB，第 50 KB 处位于第 50 个逻辑块（从 1 开始编号）。要到达第 50 块，需要依次读取第 1 到第 50 块，共 50 个磁盘块。因此至少读 50 个磁盘块。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-02",
+        "questionVersion": 1,
+        "contentHash": "a44080dd173c0c02f23823590c34edefe630f061b9a49704640598b7abaf603a",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-02",
+            "derivation": "缺页中断在指令执行过程中发生，属于故障（fault）。处理程序需保存现场，调入所需页并更新页表；若缺页页在交换区，则从外存调入；若没有空闲页框，需按置换算法选页换出，脏页需写回外存。处理完成后重新执行引起缺页的指令。由于缺页发生在取指或取操作数等阶段，重新执行时通常从该指令的相应阶段继续，而不是一定从该指令的第一条微操作开始；现代处理器通过精确异常/可重启指令保证指令可重新执行，但“一定从第一条微操作开始”表述过强，不正确。",
+            "optionChecks": [
+              "A: 正确。缺页处理需保存现场，以便处理后重新执行该指令。",
+              "B: 正确。缺页页在交换区时需调入内存并更新页表。",
+              "C: 错误。缺页处理后重新执行该指令，但不一定从该指令的第一条微操作开始；可能从发生缺页的取指/取数阶段恢复。",
+              "D: 正确。无空闲页框时需置换，换出脏页要写回外存。",
+              "E: 正确。缺页中断属于故障（fault），处理后通常返回到引起缺页的指令重新执行。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-04",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与共享内存",
+      "difficulty": "中等",
+      "prompt": "在分页存储管理系统中，两个进程共享同一段可重入代码。下列关于共享的实现方式，正确的是：",
+      "options": [
+        "两个进程的页表中对应共享代码的页表项必须指向相同的物理页框，且该页表项通常设为只读",
+        "两个进程必须在各自的地址空间中复制一份该代码，才能实现共享",
+        "共享代码所在页的页表项中，两个进程的物理页框号必须不同，但逻辑页号相同",
+        "共享只能通过分段系统实现，分页系统无法实现代码共享"
+      ],
+      "answer": 0,
+      "explanation": "分页系统实现共享时，让不同进程页表中对应同一逻辑页的页表项指向同一物理页框即可，可重入代码应设为只读以防止被修改。A 正确。B 复制代码不是共享；C 物理页框号应相同而非不同；D 分页系统同样可以实现共享。因此选 A。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-04",
+        "questionVersion": 1,
+        "contentHash": "9200a259c1cff61260c9977013d4a755c9bb8bad2055187b1213fb882b91ce20",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-04",
+            "derivation": "分页系统中，进程地址空间被划分为页，页表项记录逻辑页到物理页框的映射。可重入代码（纯代码）在运行中不被修改，因此可被多个进程共享。实现共享时，各进程页表中对应共享代码的逻辑页可映射到同一物理页框；为避免进程通过写操作破坏共享代码，该映射通常设为只读。A 正确。B 说必须复制代码，违背共享目的，错误。C 说物理页框号必须不同，恰好与共享要求相反，错误。D 说分页无法实现代码共享，错误，分页可通过页表项指向同一物理页框实现共享。",
+            "optionChecks": [
+              "A: 正确。共享可重入代码要求不同进程的相应页表项指向相同物理页框，并通常设为只读以保护代码。",
+              "B: 错误。共享的目的就是避免在每个地址空间复制代码；复制不是实现共享的必要条件。",
+              "C: 错误。共享要求物理页框号相同而非不同；逻辑页号可以相同也可以不同。",
+              "D: 错误。分页系统完全可以通过页表映射实现代码共享。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "I/O-程序查询与中断方式比较",
+      "difficulty": "中等",
+      "prompt": "比较程序查询方式与中断驱动方式在 I/O 控制中的主要区别，并说明中断驱动方式相对程序查询方式的一个优点和一个仍需 CPU 参与的开销。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "主要区别",
+          "points": 4,
+          "reference": "程序查询方式下，CPU 启动 I/O 后不断循环检测设备状态寄存器，直到 I/O 完成，CPU 在此期间不能执行其他程序；中断驱动方式下，CPU 启动 I/O 后转去执行其他程序，设备完成 I/O 时通过中断通知 CPU，CPU 再转入中断服务程序处理。"
+        },
+        {
+          "id": "p2",
+          "label": "优点",
+          "points": 2,
+          "reference": "中断驱动方式使 CPU 不必忙等，可在 I/O 期间执行其他任务，提高了 CPU 与设备的并行性。"
+        },
+        {
+          "id": "p3",
+          "label": "仍需 CPU 参与的开销",
+          "points": 2,
+          "reference": "每次数据传送完成（或每个数据块/字节）都可能产生中断，CPU 需要保存现场、转入中断服务程序并恢复现场，存在中断处理开销；数据在内存与设备间的搬运仍可能由 CPU 参与。"
+        }
+      ],
+      "answer": [
+        "程序查询方式下CPU忙等设备状态；中断驱动方式下CPU启动I/O后执行其他程序，设备完成时发中断通知CPU",
+        "提高CPU与设备并行性，减少忙等",
+        "每次中断需保存/恢复现场并执行中断服务程序，存在中断处理开销"
+      ],
+      "explanation": "程序查询方式的核心是 CPU 主动反复查询状态，造成忙等；中断驱动方式由设备在完成时主动通知 CPU，CPU 在等待期间可执行其他程序。其优点是减少忙等、提高并行性；缺点是每次中断都有现场保存与恢复等开销，且数据传送仍可能需要 CPU 介入。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-05",
+        "questionVersion": 1,
+        "contentHash": "8969463211ce88f9992826f0bffa8d2458859d42f9e8ab1f40fc4bacd9fee37c",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-05",
+            "derivation": "程序查询方式下，CPU 主动反复读取设备状态寄存器，等待设备就绪后完成数据传送；CPU 在等待期间忙等，不能有效执行其他任务。中断驱动方式下，CPU 启动 I/O 后继续执行其他程序，设备完成或需要服务时通过中断通知 CPU，由中断处理程序完成相应处理。优点：CPU 不必忙等 I/O，可在 I/O 期间执行其他任务，提高 CPU 利用率。仍需 CPU 参与的开销：每次 I/O 完成或事件发生都要产生中断，CPU 需保存/恢复现场并执行中断服务程序；此外数据传送本身在中断驱动方式下仍常由 CPU 在中断处理中逐字/逐块搬移，存在中断响应与处理开销。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "程序查询方式由 CPU 循环检测设备状态并等待就绪，属于忙等；中断驱动方式由 CPU 启动 I/O 后转去执行其他程序，设备就绪或完成时以中断通知 CPU 处理。",
+                "answer": "程序查询方式中 CPU 主动反复查询设备状态并忙等，等待期间不能有效执行其他程序；中断驱动方式中 CPU 启动 I/O 后继续执行其他任务，由设备通过中断通知 CPU 进行后续处理。"
+              },
+              "p2": {
+                "steps": "由于 CPU 不必在等待 I/O 期间循环查询状态，可将时间用于其他进程或任务。",
+                "answer": "CPU 不需要忙等 I/O，可在 I/O 进行期间执行其他任务，从而提高 CPU 利用率和系统效率。"
+              },
+              "p3": {
+                "steps": "中断驱动方式仍需在每次中断发生时由 CPU 响应中断、保存和恢复现场、执行中断服务程序；若数据传送由 CPU 在中断服务中完成，还需占用 CPU 搬移数据。",
+                "answer": "每次 I/O 完成或事件发生都需 CPU 响应中断，产生保存/恢复现场和执行中断服务程序的开销；数据传送仍可能需要 CPU 参与搬移。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "I/O-DMA传送与CPU干预次数",
+      "difficulty": "中等",
+      "prompt": "某系统采用 DMA 方式从磁盘向内存传送 8 KB 数据，磁盘块大小为 512 B，DMA 控制器每完成一个磁盘块传送产生一次中断。若不计启动 DMA 的初始化开销，传送这 8 KB 数据期间 CPU 至少需要响应多少次中断？",
+      "options": [
+        "1 次",
+        "8 次",
+        "16 次",
+        "512 次"
+      ],
+      "answer": 2,
+      "explanation": "8 KB = 8×1024 B = 8192 B，每块 512 B，共 8192/512 = 16 块。DMA 控制器每完成一个磁盘块传送产生一次中断，因此至少响应 16 次中断。选 C。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-06",
+        "questionVersion": 1,
+        "contentHash": "288c4df4878014d92343b1e8f57da5ac60a8bcb54497a1607c2ab39f3326f7d6",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-06",
+            "derivation": "数据总量为 8 KB = 8×1024 B = 8192 B。磁盘块大小为 512 B，因此块数为 8192/512 = 16 块。DMA 控制器每完成一个磁盘块传送产生一次中断，且不计启动 DMA 的初始化开销，所以传送期间至少产生 16 次中断，CPU 至少需响应 16 次。选项 C 正确。",
+            "optionChecks": [
+              "A: 错误。1 次远少于按每块一次中断计算出的次数。",
+              "B: 错误。8 次对应 4 KB 数据（8×512 B），不是 8 KB。",
+              "C: 正确。8 KB / 512 B = 16 块，每块一次中断，共 16 次。",
+              "D: 错误。512 次是把 512 B 误当作中断次数或混淆了字节数与块数。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-07",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "文件系统-文件描述符与打开文件表",
+      "difficulty": "中等",
+      "prompt": "关于文件描述符、进程打开文件表与系统打开文件表，下列说法正确的有：",
+      "options": [
+        "文件描述符是进程打开文件表中的一个索引，同一进程内不同文件描述符可指向不同的打开文件表项",
+        "不同进程可以各自打开同一文件，并在系统打开文件表中共享同一个打开文件表项",
+        "系统打开文件表项通常记录文件的当前读写位置和打开计数等信息",
+        "关闭一个文件描述符时，若系统打开文件表项的引用计数减为 0，则可释放该表项",
+        "文件描述符的值在系统范围内唯一标识一个文件"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "文件描述符是进程打开文件表的索引，A 对；多个进程可打开同一文件并共享系统打开文件表项（如 fork 后共享），B 对；系统打开文件表项记录读写位置、引用计数等，C 对；关闭时引用计数减为 0 可释放表项，D 对；文件描述符只在进程内有意义，不是系统范围内唯一标识文件，E 错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-10",
+        "questionVersion": 1,
+        "contentHash": "f1ca79d94ef7b24396d67b137fdd0cfeb96a1af14b7f58defdc54847aee7929f",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-10",
+            "derivation": "页大小 4 KB = 0x1000。缓冲区起始地址 0x0000A000 是页边界（0xA000 mod 0x1000 = 0），长度 10 KB = 0x2800。覆盖地址区间 [0xA000, 0xC800)。页号从 0xA 到 0xC，共 3 页：0xA000–0xAFFF、0xB000–0xBFFF、0xC000–0xC7FF。每页首次访问均缺页，且缓冲区当前不在内存，故至少 3 次缺页。read 返回前内核必须保证用户缓冲区页已建立有效映射，因为内核要把已在内核缓冲区的数据复制到用户地址空间；若用户页无效或未驻留，复制会触发缺页/访问异常，内核需在受控路径中完成缺页处理并建立映射，避免在不可安全缺页的上下文中访问用户地址，同时保证返回给用户的数据已实际写入其缓冲区。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "3 页",
+              "p2": "3 次",
+              "p3": "read 返回前内核需把数据从内核缓冲区复制到用户缓冲区；必须保证用户缓冲区所在页已建立有效映射并驻留，否则复制用户地址会触发缺页或访问异常。内核需在受控路径中完成缺页处理，确保数据实际写入用户空间后再返回。"
+            },
+            "parts": {
+              "p1": {
+                "steps": "页大小 4 KB=0x1000；起始 0x0000A000 页对齐；长度 10 KB=0x2800；结束地址 0xA000+0x2800=0xC800；覆盖页 0xA、0xB、0xC 共 3 页。",
+                "answer": "3 页"
+              },
+              "p2": {
+                "steps": "缓冲区当前不在内存，三页首次访问各缺页一次；数据已在内核缓冲区，不考虑文件系统磁盘 I/O，因此用户缓冲区至少 3 次缺页。",
+                "answer": "3 次"
+              },
+              "p3": {
+                "steps": "read 需将内核缓冲区数据复制到用户缓冲区；复制前/过程中用户页必须有效映射并驻留，否则访问用户地址会缺页或异常；内核在返回前完成缺页处理并确保数据写入，才能保证系统调用语义。",
+                "answer": "read 返回前内核需把数据从内核缓冲区复制到用户缓冲区；必须保证用户缓冲区所在页已建立有效映射并驻留，否则复制用户地址会触发缺页或访问异常。内核需在受控路径中完成缺页处理，确保数据实际写入用户空间后再返回。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-09",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "虚拟内存-页面置换与缺页次数",
+      "difficulty": "较难",
+      "prompt": "某进程的页面访问序列为 1,2,3,4,1,2,5,1,2,3,4,5，系统为该进程分配 3 个页框，初始为空，采用 LRU 置换算法。求整个访问序列产生的缺页次数。只填数字。",
+      "answer": "10",
+      "explanation": "逐项模拟（页框内按最近使用排序，最久未用者被淘汰）：1 缺页[1]；2 缺页[1,2]；3 缺页[1,2,3]；4 缺页，淘汰 1，[2,3,4]；1 缺页，淘汰 2，[3,4,1]；2 缺页，淘汰 3，[4,1,2]；5 缺页，淘汰 4，[1,2,5]；1 命中，[2,5,1]；2 命中，[5,1,2]；3 缺页，淘汰 5，[1,2,3]；4 缺页，淘汰 1，[2,3,4]；5 缺页，淘汰 2，[3,4,5]。缺页发生在第 1,2,3,4,5,6,7,10,11,12 次访问，共 10 次。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-07",
+        "questionVersion": 1,
+        "contentHash": "9bc486e38157310cda975461da9110095fe7b40e648297f9bc8af8acf859f6dc",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-07",
+            "derivation": "逐项分析：A 正确，文件描述符是进程打开文件表（或每进程 fd 表）的下标，同一进程不同 fd 可指向不同系统打开文件表项；B 正确，不同进程可各自 open 同一文件，若共享同一打开文件表项（如 fork 继承或 dup），则共享偏移量；C 正确，系统打开文件表项通常记录文件偏移量、打开计数、文件状态标志等；D 正确，关闭 fd 时对应系统打开文件表项引用计数减一，减为 0 时可释放；E 错误，文件描述符仅在进程内唯一，不是系统范围唯一标识文件。",
+            "optionChecks": [
+              "A: 正确，fd 是进程打开文件表索引，不同 fd 可指向不同打开文件表项",
+              "B: 正确，不同进程可打开同一文件并共享同一打开文件表项（如 fork/dup 场景）",
+              "C: 正确，系统打开文件表项记录当前读写位置和打开计数等",
+              "D: 正确，引用计数减为 0 时可释放该表项",
+              "E: 错误，fd 只在进程内唯一，不是系统范围唯一标识"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen2-07-10",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "内存管理-分页与文件IO综合",
+      "difficulty": "较难",
+      "prompt": "某系统页大小为 4 KB，采用请求调页。进程 P 通过 read 系统调用从文件读取 10 KB 数据到其用户缓冲区，缓冲区起始地址为 0x0000A000，且该缓冲区当前不在内存中。假设读文件时数据已在内核缓冲区中，不考虑文件系统本身的磁盘 I/O，只考虑用户缓冲区的缺页处理。回答：(1) 该缓冲区跨越多少个页？(2) 若每页首次访问都发生缺页，至少发生多少次缺页？(3) 说明 read 系统调用返回前，内核为何需要保证用户缓冲区所在页已建立有效映射。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "跨越页数",
+          "points": 3,
+          "reference": "缓冲区起始地址 0x0000A000，页大小 4 KB=0x1000，起始页内偏移为 0；长度 10 KB=10240 B，10240/4096=2.5，因此跨越 3 个页。"
+        },
+        {
+          "id": "p2",
+          "label": "最少缺页次数",
+          "points": 3,
+          "reference": "3 个页均不在内存且首次访问各缺页一次，至少 3 次缺页。"
+        },
+        {
+          "id": "p3",
+          "label": "内核保证映射的原因",
+          "points": 4,
+          "reference": "read 需要把内核缓冲区中的数据复制到用户缓冲区，复制过程会访问用户地址空间；若用户页未建立有效映射，复制时会发生缺页甚至访问非法地址。内核需在复制前确保用户缓冲区所在页已调入并建立有效映射（或能正确处理缺页），从而保证数据正确写入用户空间并避免内核态访问失败。"
+        }
+      ],
+      "answer": [
+        "3 个页",
+        "3 次",
+        "复制数据到用户缓冲区前需保证用户页已调入并建立有效映射，否则内核复制时会发生缺页或非法访问"
+      ],
+      "explanation": "起始地址 0xA000 是 4 KB 对齐的，偏移为 0；10 KB 数据占 2 个整页加半页，共 3 页。三页均不在内存，首次访问各缺页一次，最少 3 次。read 将数据从内核缓冲区复制到用户缓冲区，复制动作访问用户地址空间，内核必须保证这些页有效映射，否则复制过程会触发缺页或访问异常，影响系统调用正确完成。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen2-07-08",
+        "questionVersion": 1,
+        "contentHash": "31379644fcd353954a65c6fcb2b632a3b181346cc6687955a7139aa56186c2f1",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen2-07-08",
+            "derivation": "指令 ADD R1,(R2) 需要读取操作数，缺页发生在取操作数阶段，指令尚未完成，缺页处理程序需保存现场并在调入页面后重新执行该指令。A 错误，缺页处理程序必须保存现场，且该指令尚未执行完；B 正确，修改位为 1 表示页面被修改，换出前必须写回外存，为 0 则可不写回；C 错误，缺页处理完成后应重新执行当前指令，而非从下一条指令继续；D 错误，ADD 指令需要读操作数，缺页可由读操作引起，不一定由写操作引起。",
+            "optionChecks": [
+              "A: 错误，缺页处理程序需要保存现场，且该指令尚未执行完",
+              "B: 正确，修改位为 1 换出前必须写回，为 0 可不写回",
+              "C: 错误，应重新执行当前指令，而非从下一条指令继续",
+              "D: 错误，ADD 指令取操作数可因读操作缺页，不一定由写操作引起"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen2-07-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

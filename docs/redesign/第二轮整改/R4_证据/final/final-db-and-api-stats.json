@@ -1,0 +1,349 @@
+{
+  "generatedAt": "2026-12-13T18:50:08+08:00",
+  "totals": {
+    "questions": 1931,
+    "versions": 4146,
+    "audits": 2035,
+    "published": 1809,
+    "quarantined": 122,
+    "courses": 8,
+    "leaves": 413,
+    "attempts": 331,
+    "papers": 21
+  },
+  "publishedByScene": [
+    {
+      "scene": "course",
+      "n": 1434
+    },
+    {
+      "scene": "exam408",
+      "n": 375
+    }
+  ],
+  "publishedBySubjectType": [
+    {
+      "subject": "AI Agent",
+      "type": "fill",
+      "n": 5
+    },
+    {
+      "subject": "AI Agent",
+      "type": "multiple",
+      "n": 36
+    },
+    {
+      "subject": "AI Agent",
+      "type": "short",
+      "n": 27
+    },
+    {
+      "subject": "AI Agent",
+      "type": "single",
+      "n": 78
+    },
+    {
+      "subject": "操作系统",
+      "type": "fill",
+      "n": 53
+    },
+    {
+      "subject": "操作系统",
+      "type": "multiple",
+      "n": 13
+    },
+    {
+      "subject": "操作系统",
+      "type": "short",
+      "n": 31
+    },
+    {
+      "subject": "操作系统",
+      "type": "single",
+      "n": 173
+    },
+    {
+      "subject": "数据库",
+      "type": "fill",
+      "n": 50
+    },
+    {
+      "subject": "数据库",
+      "type": "multiple",
+      "n": 25
+    },
+    {
+      "subject": "数据库",
+      "type": "short",
+      "n": 25
+    },
+    {
+      "subject": "数据库",
+      "type": "single",
+      "n": 50
+    },
+    {
+      "subject": "数据结构",
+      "type": "fill",
+      "n": 51
+    },
+    {
+      "subject": "数据结构",
+      "type": "multiple",
+      "n": 17
+    },
+    {
+      "subject": "数据结构",
+      "type": "short",
+      "n": 24
+    },
+    {
+      "subject": "数据结构",
+      "type": "single",
+      "n": 321
+    },
+    {
+      "subject": "机器学习",
+      "type": "fill",
+      "n": 37
+    },
+    {
+      "subject": "机器学习",
+      "type": "multiple",
+      "n": 27
+    },
+    {
+      "subject": "机器学习",
+      "type": "short",
+      "n": 42
+    },
+    {
+      "subject": "机器学习",
+      "type": "single",
+      "n": 49
+    },
+    {
+      "subject": "深度学习",
+      "type": "fill",
+      "n": 49
+    },
+    {
+      "subject": "深度学习",
+      "type": "multiple",
+      "n": 16
+    },
+    {
+      "subject": "深度学习",
+      "type": "short",
+      "n": 33
+    },
+    {
+      "subject": "深度学习",
+      "type": "single",
+      "n": 49
+    },
+    {
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "n": 31
+    },
+    {
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "n": 20
+    },
+    {
+      "subject": "计算机组成原理",
+      "type": "short",
+      "n": 16
+    },
+    {
+      "subject": "计算机组成原理",
+      "type": "single",
+      "n": 199
+    },
+    {
+      "subject": "计算机网络",
+      "type": "fill",
+      "n": 48
+    },
+    {
+      "subject": "计算机网络",
+      "type": "multiple",
+      "n": 15
+    },
+    {
+      "subject": "计算机网络",
+      "type": "short",
+      "n": 12
+    },
+    {
+      "subject": "计算机网络",
+      "type": "single",
+      "n": 187
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-ai-agent",
+      "name": "AI Agent",
+      "leaves": 48,
+      "questions": 146
+    },
+    {
+      "id": "course-computer-network",
+      "name": "计算机网络",
+      "leaves": 52,
+      "questions": 205
+    },
+    {
+      "id": "course-computer-organization",
+      "name": "计算机组成原理",
+      "leaves": 46,
+      "questions": 169
+    },
+    {
+      "id": "course-data-structures",
+      "name": "数据结构",
+      "leaves": 64,
+      "questions": 251
+    },
+    {
+      "id": "course-database",
+      "name": "数据库",
+      "leaves": 50,
+      "questions": 150
+    },
+    {
+      "id": "course-deep-learning",
+      "name": "深度学习",
+      "leaves": 49,
+      "questions": 147
+    },
+    {
+      "id": "course-machine-learning",
+      "name": "机器学习",
+      "leaves": 49,
+      "questions": 155
+    },
+    {
+      "id": "course-operating-system",
+      "name": "操作系统",
+      "leaves": 55,
+      "questions": 211
+    }
+  ],
+  "comprehensivePool": [
+    {
+      "id": "ai408-ds-c01",
+      "points": 10
+    },
+    {
+      "id": "ai408-ds-c02",
+      "points": 10
+    },
+    {
+      "id": "ai408-co-c02",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c41",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c42",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c43",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c44",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c45",
+      "points": 8
+    },
+    {
+      "id": "r4-408-c46",
+      "points": 7
+    },
+    {
+      "id": "r4-408-c47",
+      "points": 9
+    },
+    {
+      "id": "r4-408-c2-41a",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c2-41b",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c2-42a",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c2-42b",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c2-43a",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c2-43b",
+      "points": 10
+    },
+    {
+      "id": "r4-408-c2-44a",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c2-44b",
+      "points": 13
+    },
+    {
+      "id": "r4-408-c2-45a",
+      "points": 8
+    },
+    {
+      "id": "r4-408-c2-45b",
+      "points": 8
+    },
+    {
+      "id": "r4-408-c2-46a",
+      "points": 7
+    },
+    {
+      "id": "r4-408-c2-46b",
+      "points": 7
+    },
+    {
+      "id": "r4-408-c2-47a",
+      "points": 9
+    },
+    {
+      "id": "r4-408-c2-47b",
+      "points": 9
+    }
+  ],
+  "api": {
+    "uncachedCalls": 1809,
+    "promptTokens": 1800597,
+    "completionTokens": 881770,
+    "listCostUsd": 0.31039164,
+    "allowanceUsd": 0.18632073,
+    "models": {
+      "mimo-v2.6-flash": 139,
+      "mimo-v2.6-pro": 710,
+      "mimo-v2.6-pro-ultraspeed": 14,
+      "deepseek-v4.1-flash": 946
+    },
+    "currency": "USD",
+    "note": "OpenCode Go subscription: billed cost 0, list_cost/allowance reported by gateway; legacy MiMo calls lack pricing (unknown)."
+  }
+}

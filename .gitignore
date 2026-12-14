@@ -26,3 +26,8 @@ probe-*/
 pip-build-tracker-*/
 pip-ephem-wheel-cache-*/
 pip-install-*/
+
+# Real 408 exam text/images are kept in the local data pack only (licensing).
+frontend/assets/past*.png
+
+docs/redesign/第二轮整改/R8_证据/

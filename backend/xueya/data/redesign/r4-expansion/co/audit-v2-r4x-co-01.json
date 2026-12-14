@@ -1,0 +1,2150 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T00:12:59+0800",
+  "total": 40,
+  "approved": 37,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "r4x-co-d01",
+      "questionVersion": 1,
+      "contentHash": "db62c90f1cc73c8ff7f145d2e9dd7568e69bdd8359818e36da692674d9d117d2",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d01",
+          "derivation": "8位补码范围[-128,127]。带符号溢出判据：两操作数同号且结果异号。逐项：A 0x4F=79,0x2E=46，和125=0x7D，同为正且结果正，无溢出；B 0x55=85,0x2A=42，和127=0x7F，无溢出；C 0x7B=123,0x0D=13，和136，模256为0x88，按补码解释为-120，正+正得负，发生溢出；D 0xD8=-40,0xF0=-16，和-56，模256为0xC8，负+负得负，无溢出。",
+          "optionChecks": [
+            "A: 0x4F+0x2E=0x7D，正+正=正，无溢出",
+            "B: 0x55+0x2A=0x7F，正+正=正，无溢出",
+            "C: 0x7B+0x0D=0x88，正+正结果为负，发生溢出",
+            "D: 0xD8+0xF0=0xC8，负+负=负，无溢出"
+          ],
+          "finalAnswer": 2,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d02",
+      "questionVersion": 1,
+      "contentHash": "3417e4c34e337cd5d57656fcc214a0b607b9f28d2509ee0a47ad3b47c20a1e0a",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d02",
+          "derivation": "0xD3A6最高位为1，是负数。符号扩展为32位：0xFFFFD3A6。算术右移3位保持符号，等价于除以8并向负无穷取整。0xFFFFD3A6 = -11354（因为0xD3A6=54182，补码真值54182-65536=-11354）。-11354/8=-1419.25，算术右移取floor=-1420。32位补码-1420 = 0xFFFFFA74。也可直接移位：0xFFFFD3A6 >> 3 = 0xFFFFFA74。",
+          "optionChecks": [
+            "A: 0xFFFFFA74，正确",
+            "B: 0x1FFFFA74，超出32位且符号扩展错误",
+            "C: 0xFFFFFA75，对应-1419，是向零取整而非算术右移",
+            "D: 0x0FFFFA74，符号位错误"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d03",
+      "questionVersion": 1,
+      "contentHash": "ba5379c615a29ffa9880e674b31a292673f7f6d96af1e0de17906a02f050c280",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d03",
+          "derivation": "x=0.5=0x3F000000，y=0.1的单精度值由0x3DCCCCCD给出。将y对齐到x的阶码：x阶码为126（指数-1），y阶码为123（指数-4），需右移3位。y尾数有效值（含隐含1）为1.10011001100110011001101₂。右移3位后为0.00110011001100110011001101₂（末尾舍入信息）。x有效值为1.00000000000000000000000₂。相加：1.00110011001100110011001101₂。规格化后指数仍为-1，尾数23位需舍入。精确和对应十进制0.6000000014901161...，单精度可表示相邻值：0x3F199999 = 0.6000000238418579? 需按位计算：0x3F199999尾数=0x199999，值=1.00110011001100110011001₂×2^-1；0x3F19999A尾数=0x19999A，值=1.00110011001100110011010₂×2^-1。精确和尾数在两者之间，且更接近0x3F19999A（因0.1的单精度略大于0.1，和略大于0.6，而0.6的单精度表示0x3F19999A）。按就近舍入到偶数，结果为0x3F19999A。",
+          "optionChecks": [
+            "A: 0x3F199999，比精确和小的相邻值，不是最近",
+            "B: 0x3F19999A，最近且为偶数尾数，正确",
+            "C: 0x3F19999B，偏大",
+            "D: 0x3F199998，偏小"
+          ],
+          "finalAnswer": 1,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d04",
+      "questionVersion": 1,
+      "contentHash": "e7ae1ef7635e7d5560295db3c2ec8c6f535a0d4c2ee9e4ac3b9f2dd287dff25a",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d04",
+          "derivation": "0xC3480000 = 1100 0011 0100 1000 0000 0000 0000 0000₂。符号位1，为负。阶码8位=10000110₂=134，实际指数=134-127=7。尾数23位=10010000000000000000000₂，隐含最高位1，有效数=1.1001₂=1+1/2+1/16=1.5625。真值=-1.5625×2^7=-1.5625×128=-200。",
+          "optionChecks": [],
+          "finalAnswer": "-200",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d05",
+      "questionVersion": 1,
+      "contentHash": "47703afce07764afc47ac308cb9a72e6a28a4b130ac8bd9f7f710a32cea9f2e5",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按标准 CRC 模 2 除法计算所得 FCS 为 1111，但四个选项均不包含 1111，题目无正确选项。",
+        "result": {
+          "id": "r4x-co-d05",
+          "derivation": "CRC 模 2 除法：数据 101101 后补 4 个 0 得 1011010000，生成多项式 10011（5 位）。逐位异或求余：\n1) 取前 5 位 10110，最高位 1，异或 10011 得 00101，拉下下一位 1 得 01011；\n2) 最高位 0，拉下下一位 0 得 10110；\n3) 最高位 1，异或 10011 得 00101，拉下下一位 0 得 01010；\n4) 最高位 0，拉下下一位 0 得 10100；\n5) 最高位 1，异或 10011 得 00111，拉下下一位 0 得 01110；\n6) 最高位 0，拉下最后一位 0 得 11100；\n7) 最高位 1，异或 10011 得 01111。\n余数为 1111，即 4 位冗余码 FCS=1111。检查选项：A 1011 不符；B 0111 不符；C 1101 不符；D 1110 不符。四个选项均不等于 1111，题目选项有误。",
+          "optionChecks": [
+            "A: 1011，与计算余数 1111 不符",
+            "B: 0111，与计算余数 1111 不符",
+            "C: 1101，与计算余数 1111 不符",
+            "D: 1110，与计算余数 1111 不符"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "按标准 CRC 模 2 除法计算所得 FCS 为 1111，但四个选项均不包含 1111，题目无正确选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立计算得 CRC 余数为 1111，而标准答案选 D（1110），两者实质不一致。; 解析中的逐步异或过程有误：第②步“取 10110⊕10011”与第①步重复，且后续步骤未正确拉下被除数各位，导致错误余数 1110。; 四个选项均不含正确余数 1111，题目选项有误，需修题或更正答案。",
+        "result": {
+          "id": "r4x-co-d05",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立计算得 CRC 余数为 1111，而标准答案选 D（1110），两者实质不一致。",
+            "解析中的逐步异或过程有误：第②步“取 10110⊕10011”与第①步重复，且后续步骤未正确拉下被除数各位，导致错误余数 1110。",
+            "四个选项均不含正确余数 1111，题目选项有误，需修题或更正答案。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按标准 CRC 模 2 除法计算所得 FCS 为 1111，但四个选项均不包含 1111，题目无正确选项。",
+        "semantic:独立计算得 CRC 余数为 1111，而标准答案选 D（1110），两者实质不一致。; 解析中的逐步异或过程有误：第②步“取 10110⊕10011”与第①步重复，且后续步骤未正确拉下被除数各位，导致错误余数 1110。; 四个选项均不含正确余数 1111，题目选项有误，需修题或更正答案。"
+      ]
+    },
+    {
+      "id": "r4x-co-d06",
+      "questionVersion": 1,
+      "contentHash": "3a65373538a66e51c91a5df278b0a2a6e247fb89a8c02c49513ded9974bd6fde",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d06",
+          "derivation": "逐项判断：\nA：海明码需满足 2^k ≥ n+k+1，其中 n=16 数据位、k 校验位。k=4 时 2^4=16 < 16+4+1=21，不够；k=5 时 2^5=32 ≥ 16+5+1=22，足够。故至少 5 位校验位，正确。\nB：最小码距 d=3 时，可纠正错误位数 t 满足 d ≥ 2t+1，故 t≤1，最多纠正 1 位错误，正确。\nC：标准海明码的校验位通常安排在 2 的幂次位置（1,2,4,8,...），并非必须连续安排在数据位最低位之后，错误。\nD：同时纠正 1 位并检测 2 位错误需满足 d ≥ 2+1+1=4（或至少 d≥4），d=3 时不能同时可靠检测 2 位错误，错误。\n因此正确项为 A、B。",
+          "optionChecks": [
+            "A: 正确，16 位数据单比特纠错至少需 5 位校验位（2^5≥16+5+1）",
+            "B: 正确，d=3 最多纠正 1 位错误",
+            "C: 错误，标准海明码校验位位于 2 的幂次位置，不要求连续放在数据位之后",
+            "D: 错误，d=3 不能同时纠正 1 位并可靠检测 2 位错误"
+          ],
+          "finalAnswer": [
+            0,
+            1
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d06",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d07",
+      "questionVersion": 1,
+      "contentHash": "d2e00bff3273aab358c26db4e5dc565087df75eaa0b827d06e261d22bccd9675",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d07",
+          "derivation": "16 位含 1 位符号位，定点小数小数点位于符号位之后，故数值位 15 位。补码定点小数表示范围：最小值为 -1（机器数 1000...0），最大正值为 0.111...1（15 个 1），即 1-2^-15。因此范围为 -1 ≤ x ≤ 1-2^-15。检查选项：A 正确；B 上界 1-2^-16 对应 16 位小数位，不符；C 下界 -(1-2^-15) 不符；D 上界 1 超出可表示范围。",
+          "optionChecks": [
+            "A: 正确，-1 ≤ x ≤ 1-2^-15",
+            "B: 错误，上界应为 1-2^-15 而非 1-2^-16",
+            "C: 错误，下界应为 -1 而非 -(1-2^-15)",
+            "D: 错误，上界 1 不可表示"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d07",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d08",
+      "questionVersion": 1,
+      "contentHash": "90dde228d69a44ec00f20b17d94b645ff78d82469beac3d3f5a13894cc5a5ffb",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d08",
+          "derivation": "8 位移码偏置量 128。机器数 0x9C = 1001 1100₂ = 156。移码真值 = 机器数无符号值 - 偏置量 = 156 - 128 = 28。",
+          "optionChecks": [],
+          "finalAnswer": "28",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d08",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m02",
+      "questionVersion": 1,
+      "contentHash": "46bcc98ef39046b38cac225ebb6e79232d05fa158a573dd315320b882e1f3807",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m02",
+          "derivation": "主存地址32位，按字节编址。块大小64B=2^6B，故块内偏移6位。Cache数据区32KB=2^15B，块数=2^15/2^6=2^9=512块。4路组相联，组数=512/4=128=2^7，故组索引7位。标记位=32-7-6=19位。每组4行，需要4个标记比较器并行比较。全部行标记位总位数=512×19=9728位。因此比较器4个、标记总位数9728位，对应选项B。",
+          "optionChecks": [
+            "A: 比较器4个正确，但标记总位数4864位错误（少算一半）",
+            "B: 4个、9728位，均正确",
+            "C: 比较器8个错误，组内只有4行",
+            "D: 比较器1个错误，不能并行比较4行"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m03",
+      "questionVersion": 1,
+      "contentHash": "aa4abc39314f2fc9929178ab843f911d53a8b507889f5eea471fb57a8266ddf0",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m03",
+          "derivation": "全相联3块，LRU。逐次访问：\n1) 2：缺失，Cache=[2]\n2) 3：缺失，[2,3]\n3) 4：缺失，[2,3,4]\n4) 2：命中，LRU顺序更新为[3,4,2]\n5) 5：缺失，淘汰3，[4,2,5]\n6) 3：缺失，淘汰4，[2,5,3]\n7) 2：命中，更新为[5,3,2]\n8) 6：缺失，淘汰5，[3,2,6]\n9) 4：缺失，淘汰3，[2,6,4]\n10) 2：命中，更新为[6,4,2]\n11) 3：缺失，淘汰6，[4,2,3]\n12) 5：缺失，淘汰4，[2,3,5]\n命中发生在第4、7、10次，共3次。",
+          "optionChecks": [
+            "A: 2次错误",
+            "B: 3次正确",
+            "C: 4次错误",
+            "D: 5次错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m04",
+      "questionVersion": 1,
+      "contentHash": "8200aee13ac359e92a9240c2d75d5ce7f5a9d84cf3a6159058ade868a45b3ac7",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m04",
+          "derivation": "L1命中时间1ns。L1缺失率5%，缺失时访问L2；L2命中时间6ns，本地缺失率25%，缺失时访问主存80ns。AMAT=1 + 0.05×(6 + 0.25×80)=1+0.05×(6+20)=1+0.05×26=1+1.3=2.3ns。",
+          "optionChecks": [
+            "A: 2.15ns错误",
+            "B: 2.3ns正确",
+            "C: 2.05ns错误",
+            "D: 3.05ns错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m05",
+      "questionVersion": 1,
+      "contentHash": "610e2b8c3d6bd588ac33ec4771b565f41a00f1a5169b81ddb5a3a1e6ac3f6ca9",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m05",
+          "derivation": "直接映射Cache数据区8KB，块大小32B，故块数=8KB/32B=256块，组数=256。A长度8192B，B紧接A之后，B起始地址=A起始地址+8192B。8192B=256×32B，即B的起始地址与A的起始地址相差256个块，而Cache正好256块，所以A[i]与B[i]映射到同一Cache块（同一组同一行）。循环中先访问A[i]再访问B[i]：A[i]所在块装入后，访问B[i]时因映射到同一行而被替换；下一轮访问A[i+1]时，若仍在同一块内则A块可能已被B块替换，导致交替缺失。由于A、B按块边界对齐，且每32个元素换块，稳定阶段每访问一个A块和对应B块会反复互相替换，属于冲突缺失（同一Cache行被两个不同主存块争用），不是容量缺失（Cache容量足够容纳工作集的两个块），也不是强制缺失（首次之后仍发生）。",
+          "optionChecks": [
+            "A: 强制缺失错误，首次后仍反复发生",
+            "B: 容量缺失错误，工作集仅两个块，容量足够",
+            "C: 冲突缺失正确，A[i]与B[i]映射到同一Cache行而互相替换",
+            "D: 不会发生缺失错误，二者映射同一行会冲突"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m05",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d09",
+      "questionVersion": 1,
+      "contentHash": "ffdcc3b1311be73b6e8916aae68293d7cd59007fde81356238aa6fe73b4ffead",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d09",
+          "derivation": "小端方式下，多字节数据的低有效字节存放在低地址。32 位整数 0x12345678 的字节从低到高依次为 0x78、0x56、0x34、0x12。因此：地址 0x2000 存放 0x78，0x2001 存放 0x56，0x2002 存放 0x34，0x2003 存放 0x12。逐项检查：A 正确；B 是大端结果，错误；C 的字节位置不符合小端顺序，错误；D 的字节位置不符合小端顺序，错误。",
+          "optionChecks": [
+            "A: 地址0x2000为0x78，地址0x2003为0x12，符合小端，正确",
+            "B: 地址0x2000为0x12，地址0x2003为0x78，这是大端结果，错误",
+            "C: 地址0x2000为0x34，地址0x2003为0x56，不符合小端字节序，错误",
+            "D: 地址0x2000为0x56，地址0x2003为0x34，不符合小端字节序，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d09",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d10",
+      "questionVersion": 1,
+      "contentHash": "6abeb9499c2f8c9b9ac104689627f49e877fe3fdcfeaf12786c15251c412b535",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "r4x-co-d10",
+          "derivation": "逐项判断：A：浮点加减法对阶时，为避免大数尾数右移丢失有效位，通常让小阶向大阶看齐，即小阶数的尾数右移、阶码增加，正确。B：尾数右移会移出低位，可能丢失有效位，因此需按舍入规则处理，正确。C：IEEE 754 单精度规格化数的尾数字段为 23 位，另有隐含的最高位 1；若说“计算时使用的有效尾数为 23 位（不含隐含位）”，按通常表述指尾数字段为 23 位，正确。D：两数阶码相差很大时，对阶后较小数的尾数右移很多位，可能变为 0 或被忽略，正确。因此四项均正确。",
+          "optionChecks": [
+            "A: 小阶向大阶看齐并右移小阶尾数，正确",
+            "B: 尾数右移可能丢失有效位，需舍入，正确",
+            "C: IEEE 754 单精度尾数字段为23位（不含隐含位），正确",
+            "D: 阶码相差很大时较小数尾数可能变为0而被忽略，正确"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析将 C 判为错误，但 independent 将 C 判为正确，并给出 finalAnswer [0,1,2,3]，与标准答案 [0,1,3] 实质冲突。; C 的表述“IEEE 754 单精度规格化数在计算时使用的有效尾数为 23 位（不含隐含位）”存在歧义：若指显式尾数字段，则为 23 位；若指参与运算的有效尾数，则含隐含位共 24 位。解析按后者判错，independent 按前者判对，未统一口径。; 该题作为多选题，C 项表述不严谨，导致答案不唯一，教学上不宜直接发布；应明确 C 项所指为“显式尾数字段”还是“参与运算的有效尾数”，并据此统一答案。",
+        "result": {
+          "id": "r4x-co-d10",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析将 C 判为错误，但 independent 将 C 判为正确，并给出 finalAnswer [0,1,2,3]，与标准答案 [0,1,3] 实质冲突。",
+            "C 的表述“IEEE 754 单精度规格化数在计算时使用的有效尾数为 23 位（不含隐含位）”存在歧义：若指显式尾数字段，则为 23 位；若指参与运算的有效尾数，则含隐含位共 24 位。解析按后者判错，independent 按前者判对，未统一口径。",
+            "该题作为多选题，C 项表述不严谨，导致答案不唯一，教学上不宜直接发布；应明确 C 项所指为“显式尾数字段”还是“参与运算的有效尾数”，并据此统一答案。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析将 C 判为错误，但 independent 将 C 判为正确，并给出 finalAnswer [0,1,2,3]，与标准答案 [0,1,3] 实质冲突。; C 的表述“IEEE 754 单精度规格化数在计算时使用的有效尾数为 23 位（不含隐含位）”存在歧义：若指显式尾数字段，则为 23 位；若指参与运算的有效尾数，则含隐含位共 24 位。解析按后者判错，independent 按前者判对，未统一口径。; 该题作为多选题，C 项表述不严谨，导致答案不唯一，教学上不宜直接发布；应明确 C 项所指为“显式尾数字段”还是“参与运算的有效尾数”，并据此统一答案。"
+      ]
+    },
+    {
+      "id": "r4x-co-d11",
+      "questionVersion": 1,
+      "contentHash": "afb402ed401d32d4367ef980b904dd69d820f69662a818b678fff866d47f10e3",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d11",
+          "derivation": "(1) -13.25 = -(8+4+1+0.25) = -1101.01₂ = -1.10101₂×2^3。符号位 S=1；阶码 E=3+127=130=10000010₂；尾数去掉隐含最高位 1 后为 10101，补足 23 位：10101000000000000000000。拼接：1 10000010 10101000000000000000000，即 1100 0001 0101 0100 0000 0000 0000 0000₂ = 0xC1540000。\n(2) 0x8B = 10001011₂。按 8 位无符号数：128+8+2+1=139。按 8 位补码：最高位为 1，为负数，取反加一得 01110101₂=117，故真值为 -117；也可用 139-256=-117。\n(3) G(x)=x^3+x+1 对应 1011，阶数 r=3。待发送数据 110101 后补 3 个 0 得 110101000，用模 2 除法除以 1011：110101000 ÷ 1011 的余数为 001，即 FCS=001。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "(1) 0xC1540000；(2) 无符号数真值 139，补码真值 -117；(3) FCS=001"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "-13.25=-1101.01₂=-1.10101₂×2^3。符号位S=1；阶码E=3+127=130=10000010₂；尾数去掉隐含1后为10101，补足23位为10101000000000000000000。拼接得 1 10000010 10101000000000000000000₂=0xC1540000。",
+              "answer": "0xC1540000"
+            },
+            "p2": {
+              "steps": "0x8B=10001011₂。无符号解释：128+8+2+1=139。补码解释：最高位为1，取反加1得01110101₂=117，故真值为-117。",
+              "answer": "无符号数真值139；补码真值-117"
+            },
+            "p3": {
+              "steps": "生成多项式1011，阶数r=3。数据110101后补3个0得110101000，模2除以1011，余数为001，所以FCS=001。",
+              "answer": "001"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析给出 FCS = 111，但 independent 的模 2 除法计算给出余数 001，即 FCS=001，二者实质冲突。; CRC 部分需重新核算：110101000 模 2 除以 1011 的余数应为 001，标准答案 111 与解析不一致，且 independent 的推导与标准答案矛盾。; 第 (1) 问 0xC1540000 与第 (2) 问 139、-117 在标准答案、解析和 independent 中一致；仅第 (3) 问存在数值冲突，需修题或更正答案。",
+        "result": {
+          "id": "r4x-co-d11",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析给出 FCS = 111，但 independent 的模 2 除法计算给出余数 001，即 FCS=001，二者实质冲突。",
+            "CRC 部分需重新核算：110101000 模 2 除以 1011 的余数应为 001，标准答案 111 与解析不一致，且 independent 的推导与标准答案矛盾。",
+            "第 (1) 问 0xC1540000 与第 (2) 问 139、-117 在标准答案、解析和 independent 中一致；仅第 (3) 问存在数值冲突，需修题或更正答案。"
+          ],
+          "correctedAnswer": "（1）0xC1540000；（2）无符号数为 139，补码真值为 -117；（3）FCS = 001。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案与解析给出 FCS = 111，但 independent 的模 2 除法计算给出余数 001，即 FCS=001，二者实质冲突。; CRC 部分需重新核算：110101000 模 2 除以 1011 的余数应为 001，标准答案 111 与解析不一致，且 independent 的推导与标准答案矛盾。; 第 (1) 问 0xC1540000 与第 (2) 问 139、-117 在标准答案、解析和 independent 中一致；仅第 (3) 问存在数值冲突，需修题或更正答案。"
+      ]
+    },
+    {
+      "id": "r4x-co-m01",
+      "questionVersion": 1,
+      "contentHash": "fcfd7dd1e7bf994e0e86227d9a5dba3beafc34d6c3621c36da2d818e6bb2de95",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 512,
+              "blockOffsetBits": 5,
+              "lineBits": 9,
+              "tagBits": 18,
+              "tagArrayBits": 10240,
+              "tagArrayBytes": 1280
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 512,
+                "blockOffsetBits": 5,
+                "lineBits": 9,
+                "tagBits": 18,
+                "tagArrayBits": 10240,
+                "tagArrayBytes": 1280
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m06",
+      "questionVersion": 1,
+      "contentHash": "12577b26ab09e69dc578a05fbddaf2abaf0a325ebe2c637e079fd7f50ad00b12",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m06",
+          "derivation": "主存容量为 1M×16 位 = 2^20×16 位。单片 DRAM 为 256K×8 位 = 2^18×8 位。位扩展：数据位从 8 位扩展到 16 位，需要 16/8=2 片并联。字扩展：字数从 256K 扩展到 1M，需要 1M/256K = 2^20/2^18 = 4 组。总芯片数 = 2×4 = 8 片。",
+          "optionChecks": [
+            "A: 8 片，正确，符合位扩展 2 片、字扩展 4 组的总数。",
+            "B: 4 片，仅完成字扩展或位扩展之一，不能同时满足 16 位数据宽度和 1M 字数。",
+            "C: 16 片，计算偏大，不符合最少芯片数。",
+            "D: 32 片，计算偏大，不符合最少芯片数。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m06",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m07",
+      "questionVersion": 1,
+      "contentHash": "94e9e0412b4aa2915a4ea5bdc56e9d3f02a5d1fa577991c61441743b55c5a49f",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m07",
+          "derivation": "逐项判断：A，DRAM 用电容存储电荷表示信息，电荷会泄漏，必须周期性刷新，正确。B，集中刷新是在一个刷新周期内集中安排所有行的刷新，刷新期间存储器被占用，存在死区，CPU 不能访问，正确。C，DRAM 刷新通常由存储器控制器或刷新逻辑自动完成，不需要 CPU 逐行执行专门刷新指令，错误。D，DRAM 芯片地址线采用行地址和列地址分时复用，先送行地址再送列地址，可减少地址引脚数，正确。",
+          "optionChecks": [
+            "A: 正确，DRAM 依靠电容存储信息，需要周期性刷新。",
+            "B: 正确，集中刷新存在死区，刷新期间 CPU 不能访问存储器。",
+            "C: 错误，刷新由存储器控制器/刷新逻辑完成，不是 CPU 逐行执行刷新指令。",
+            "D: 正确，行地址与列地址分时复用可减少地址引脚数。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m07",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m08",
+      "questionVersion": 1,
+      "contentHash": "003cc02cd2ca4a8b56223eafb66e027625fb577780efc2761f91dd25d507572f",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m08",
+          "derivation": "逐项判断：A，TLB 未命中只说明快表中没有该页表项，可能页表中有而只需访问页表，不一定缺页，错误。B，TLB 命中时直接得到页框号，通常无需再访问内存页表，正确。C，页表项通常包含有效位、修改位、访问位和保护信息等，正确。D，缺页时由操作系统进行缺页处理，将所缺页面从外存调入主存，正确。",
+          "optionChecks": [
+            "A: 错误，TLB 未命中不等于缺页，可能只是 TLB 中没有而页表中有。",
+            "B: 正确，TLB 命中可直接得到页框号，通常无需访问内存页表。",
+            "C: 正确，页表项通常包含有效位、修改位、访问位和保护信息。",
+            "D: 正确，缺页时由操作系统将所缺页面从外存调入主存。"
+          ],
+          "finalAnswer": [
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m08",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m09",
+      "questionVersion": 1,
+      "contentHash": "ca2275035a8f16d2d712b7a9e3bb836fb6848f26088d5112b2356a473522f5eb",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m09",
+          "derivation": "页面大小为 16 KB = 2^4×2^10 = 2^14 字节，因此页内偏移字段需要 14 位。虚拟地址共 32 位，其中低 14 位为页内偏移，高 18 位为虚页号。",
+          "optionChecks": [],
+          "finalAnswer": "14",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m09",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m10",
+      "questionVersion": 1,
+      "contentHash": "ea408ea870e6d551fe8e0a08ef69c781c8f0de5d48b73b90556d84f7ef7ec8f1",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-m10",
+          "derivation": "芯片容量为 1G×4 位，即存储单元（字）数为 1G=2^30，每个单元 4 位。需要 30 位地址来区分 2^30 个单元。DRAM 采用行地址与列地址分时复用，地址引脚数由行地址和列地址中较大者决定。若行列地址各占一半，则各需 15 位，因此地址引脚至少需要 15 根。",
+          "optionChecks": [],
+          "finalAnswer": "15",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m10",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-m11",
+      "questionVersion": 1,
+      "contentHash": "35d5c0ed763aaf545b947889704e09dfc6fb792318750f3bc2cb52afc3ce8838",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 1024,
+              "blockOffsetBits": 5,
+              "lineBits": 10,
+              "tagBits": 17,
+              "tagArrayBits": 19456,
+              "tagArrayBytes": 2432
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p3",
+            "solver": "bus_block_time",
+            "ok": true,
+            "computed": {
+              "cycles": 1200,
+              "ns": 12000.0,
+              "ms": 0.012,
+              "fillCycles": 1000
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 1024,
+                "blockOffsetBits": 5,
+                "lineBits": 10,
+                "tagBits": 17,
+                "tagArrayBits": 19456,
+                "tagArrayBytes": 2432
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p3",
+              "solver": "bus_block_time",
+              "ok": true,
+              "computed": {
+                "cycles": 1200,
+                "ns": 12000.0,
+                "ms": 0.012,
+                "fillCycles": 1000
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-m11",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i01",
+      "questionVersion": 1,
+      "contentHash": "27db18d18b3038a5b320aeb0fefbfb98f72261ffe1066ddd88af427422981a6b",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 1432754343,
+              "hex": "0x556618A7"
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 1432754343,
+                "hex": "0x556618A7"
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i02",
+      "questionVersion": 1,
+      "contentHash": "883791e1e9643343e4aa60be87633c0f5d261197a6506d8f77b2bce2df174d0c",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i02",
+          "derivation": "三地址指令格式为 4 位基本操作码 + 3 个 4 位地址码，共 16 位。基本操作码 0000～0111 已用于 8 条三地址指令，剩余基本操作码 1000～1111 共 8 个编码可用于扩展。二地址指令把最左边 4 位地址码改作扩展操作码，因此每个剩余基本操作码下可提供 2^4=16 个扩展编码。二地址指令最多为 8×16=128 条。",
+          "optionChecks": [
+            "A: 128 条，正确，8 个剩余基本操作码 × 每个 16 个扩展编码 = 128。",
+            "B: 112 条，错误，无对应计算依据。",
+            "C: 120 条，错误，无对应计算依据。",
+            "D: 136 条，错误，无对应计算依据。"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i03",
+      "questionVersion": 1,
+      "contentHash": "9af0d6cd07216599488b618706592792b89aea3177bbeca209057510d431171c",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i03",
+          "derivation": "形式地址字段为 8 位补码 0xE0，即二进制 1110 0000，符号位为 1，故其真值为 -32（十进制），符号扩展为 32 位后为 0xFFFFFFE0。EA = 0x2000 + 0x0F00 + 0xFFFFFFE0。先算 0x2000 + 0x0F00 = 0x2F00；再加 -0x20 得 0x2F00 - 0x20 = 0x2EE0。",
+          "optionChecks": [
+            "A: 0x2FE0 相当于把 0xE0 当作 +0xE0 或计算错误，不成立。",
+            "B: 0x2EE0 与计算一致，成立。",
+            "C: 0x2EC0 相当于符号扩展值取 -0x40，不成立。",
+            "D: 0x2E20 相当于符号扩展值取 -0xE0，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i04",
+      "questionVersion": 1,
+      "contentHash": "782c76d2a367c3136d43404fdc2ff714f2c89c7a367e1837326da662952543f4",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 63
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 63
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i05",
+      "questionVersion": 1,
+      "contentHash": "9049fe6634911b290bfcd9766841f5043ff0665e65741faa7b3005233f991889",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i05",
+          "derivation": "原执行时间 T_old = 指令数 × CPI_old / 主频_old = 7.5×10^8 × 1.8 / (2.5×10^9) = (7.5×1.8)/(2.5×10) s = 13.5/25 s = 0.54 s。优化后 T_new = 7.5×10^8 × 1.5 / (3.0×10^9) = (7.5×1.5)/(3.0×10) s = 11.25/30 s = 0.375 s。速度比 = T_old / T_new = 0.54 / 0.375 = 1.44。也可用 (CPI_old/CPI_new)×(f_new/f_old) = (1.8/1.5)×(3.0/2.5)=1.2×1.2=1.44。",
+          "optionChecks": [
+            "A: 1.20 倍只考虑了主频提升或只考虑了 CPI 改善，不成立。",
+            "B: 1.30 倍不是正确比值，不成立。",
+            "C: 1.44 倍与计算一致，成立。",
+            "D: 1.56 倍不是正确比值，不成立。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i05",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i06",
+      "questionVersion": 1,
+      "contentHash": "e8669057af89ca22a95fb979d9d2a33856640e9f1226baa3573dad748d6f9415",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i06",
+          "derivation": "逐项判断：A 正确，结构冒险源于硬件资源冲突，增加功能部件或采用分离的指令/数据 Cache 可缓解取指与访存冲突。B 正确，RAW 数据冒险可用转发/旁路减少停顿，无法完全消除时插入停顿。C 错误，控制冒险不仅由无条件转移引起，条件转移、调用/返回、中断等改变 PC 的指令以及分支预测失败都可能引起。D 正确，分支预测错误时需冲刷错误路径上已取入流水线的指令并重新取指。",
+          "optionChecks": [
+            "A: 正确。结构冒险由硬件资源冲突引起，增加功能部件或分离指令 Cache 与数据 Cache 可缓解。",
+            "B: 正确。RAW 数据冒险可通过转发（旁路）或插入停顿解决。",
+            "C: 错误。控制冒险并非只由无条件转移指令引起，条件转移、调用/返回等也会引起。",
+            "D: 正确。分支预测错误时通常需要冲刷流水线中已取入的错误路径指令并重新取指。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i06",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i07",
+      "questionVersion": 1,
+      "contentHash": "377b63247b8a105a42d89d253d066982a3ce6abfe0a7ccc173ae05a563923e54",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i07",
+          "derivation": "逐项分析：A，微程序控制器用控制存储器存放微指令，一段微程序由若干条微指令组成，正确。B，一条机器指令通常对应一段微程序（多条微指令），不是一条微指令，错误。C，硬布线控制器由组合逻辑直接产生控制信号，通常比微程序控制器快，但修改指令功能需改硬件逻辑，更困难，正确。D，微程序控制器通过改写控制存储器中的微程序即可改变指令功能，灵活性较好，正确。因此正确项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，微指令存放在控制存储器中，微程序由若干微指令组成。",
+            "B: 错误，一条机器指令一般对应一段微程序而非一条微指令。",
+            "C: 正确，硬布线通常速度更快，但修改功能更困难。",
+            "D: 正确，微程序控制器可通过修改微程序改变指令功能，灵活性较好。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i07",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i08",
+      "questionVersion": 1,
+      "contentHash": "e547d6a136490edd854e90303d0204076706f695e44721550afd858064b16c90",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-i08",
+          "derivation": "微指令字长为 48 位，其中下地址字段 11 位、判别测试字段 3 位，其余为微命令字段。因此微命令字段位数 = 48 - 11 - 3 = 34 位。控制存储器容量 2048×48 位中的 2048 对应下地址字段 11 位（2^11=2048），与格式一致。",
+          "optionChecks": [],
+          "finalAnswer": "34",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i08",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i09",
+      "questionVersion": 1,
+      "contentHash": "5fa7ddb479723ccdc1f195e39ee121033e47e8d4f8431571df317b748d5e9b88",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 84
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 84
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i09",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-i10",
+      "questionVersion": 1,
+      "contentHash": "88409599b2fa9df81341fa584f93c220a232750d99879daee8fa9d6fa10b1ce4",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "encode_instruction",
+            "ok": true,
+            "computed": {
+              "value": 2366198101,
+              "hex": "0x8D095155"
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 50
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "encode_instruction",
+              "ok": true,
+              "computed": {
+                "value": 2366198101,
+                "hex": "0x8D095155"
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 50
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-i10",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b01",
+      "questionVersion": 1,
+      "contentHash": "cc87bd557e35e9cc257f19e440c490a6b9df5913516c0ee51c70b106e7a2c008",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b01",
+          "derivation": "时钟周期 T=1/80MHz=12.5ns。一次突发事务总周期数=1（地址）+8（数据）+1（恢复）=10 个时钟周期，总时间=10×12.5ns=125ns。一次突发传送有效数据=8×64bit=512bit=64B。有效数据传输率=64B/125ns=64B/(125×10^-9s)=512×10^6 B/s=512MB/s。",
+          "optionChecks": [
+            "A: 409.6MB/s 对应把总周期算成12.5个或数据量算错，不成立。",
+            "B: 512MB/s 与计算一致，成立。",
+            "C: 640MB/s 对应忽略地址和恢复阶段（仅8周期传64B，64B/100ns=640MB/s），不成立。",
+            "D: 800MB/s 对应按每周期64bit直接算峰值（80M×8B=640MB/s）或其它错误，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b02",
+      "questionVersion": 1,
+      "contentHash": "f9a475c83a7d6aa86fb82d647dd52f2af2a68d4ea7ba2d597dfe19256119bcf2",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b02",
+          "derivation": "半互锁握手：主设备发出请求后，必须等待从设备应答信号有效才撤销请求；从设备发出应答后，不等请求信号撤销即可撤销应答（即只有主设备对从设备应答的等待是互锁的，从设备对请求撤销的等待不互锁）。逐项对照：A为不互锁；B为全互锁；C为同步总线而非握手；D符合半互锁定义。",
+          "optionChecks": [
+            "A: 描述不互锁，错误。",
+            "B: 描述全互锁，错误。",
+            "C: 描述同步通信，错误。",
+            "D: 主设备等待应答有效后撤销请求，从设备发出应答后不等请求撤销就撤销应答，符合半互锁，正确。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b03",
+      "questionVersion": 1,
+      "contentHash": "583f1030acb195756a4bcf56603a6e7282d3618413e4c8098605256e4cdb6127",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b03",
+          "derivation": "中断向量表起始地址 0x1000，每项 4B，类型号 0x2A=42。表项首地址=0x1000+42×4=0x1000+168=0x1000+0xA8=0x10A8。",
+          "optionChecks": [
+            "A: 0x10A0 对应类型号 0x28（40），错误。",
+            "B: 0x10A4 对应类型号 0x29（41），错误。",
+            "C: 0x10A8 对应类型号 0x2A（42），正确。",
+            "D: 0x12A0 计算错误，不成立。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b04",
+      "questionVersion": 1,
+      "contentHash": "1c1193fdce37a27083da3fcef232b42fd8a19da8b312ceba000b118cb4ca6d27",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b04",
+          "derivation": "逐项判断：A 链式查询只需少数几根控制线，总线允许信号逐级传递，越靠近控制器的设备越先获得允许，优先级越高，远离者优先级低，正确。B 独立请求方式每个设备有独立请求线和允许线，仲裁器可并行识别，响应快，但线数随设备数增加，正确。C 计数器定时查询通过计数到某设备号授予总线，改变计数初值可改变查询起点，从而灵活调整优先级，正确。D 链式查询中总线允许信号通过专门的“总线允许”线（或链）逐级传递，不是通过地址线接收，错误。",
+          "optionChecks": [
+            "A: 正确。",
+            "B: 正确。",
+            "C: 正确。",
+            "D: 错误，链式查询不使用地址线传递总线允许信号。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b05",
+      "questionVersion": 1,
+      "contentHash": "e04a1c9df6edc0ff76bd40e11d0c795f13dc58f79873fe4cdf6af9ca07c852ec",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b05",
+          "derivation": "逐项分析：A 程序查询方式下，CPU 反复读取设备状态并等待就绪，CPU 与设备不能并行工作，正确。B 中断方式每次数据传送通常需进入中断服务程序，开销较大；DMA 由控制器直接传送，速率通常高于中断方式，故“中断一定高于 DMA”错误。C DMA 方式由 DMA 控制器直接完成主存与外设间数据传送，CPU 仅在传送前初始化、结束后处理，正确。D 中断方式下设备就绪时向 CPU 发中断请求，CPU 可执行其他程序，因而可在一定程度上并行工作，正确。",
+          "optionChecks": [
+            "A: 正确，程序查询方式下 CPU 需要反复查询设备状态，CPU 与设备不能并行工作。",
+            "B: 错误，中断方式每次传送数据通常都需要 CPU 执行中断服务程序，开销大，其数据传送速率一般低于 DMA 方式，而不是一定高于 DMA。",
+            "C: 正确，DMA 方式由 DMA 控制器直接完成主存与外设之间的数据传送，CPU 只在传送开始前和结束后参与。",
+            "D: 正确，中断方式下设备就绪时主动通知 CPU，CPU 与设备可在一定程度上并行工作。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b05",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b06",
+      "questionVersion": 1,
+      "contentHash": "54e886995be1255c455c74ba9697fa1ade9789e7661d0966e51d187f42b13864",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b06",
+          "derivation": "平均数据传输率为 2 MB/s，即每秒传送 2×10^6 B。DMA 每传送 8 B 占用总线 2 个时钟周期，因此每秒传送次数为 2×10^6/8=2.5×10^5 次，占用总线周期数为 2.5×10^5×2=5×10^5 个时钟周期。总线时钟频率为 40 MHz，即每秒 40×10^6 个时钟周期。占用总线时间比例为 (5×10^5)/(40×10^6)=0.0125=1.25%。",
+          "optionChecks": [],
+          "finalAnswer": "1.25",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b06",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b07",
+      "questionVersion": 1,
+      "contentHash": "5d0e287f071564422be2177c795953f45fa5e575f59cbe0202ad0309df4934a1",
+      "subject": "计算机组成原理",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b07",
+          "derivation": "传送 512 B，每字节一次中断，共 512 次中断。每次中断处理平均需要 200 个时钟周期，总时钟周期数为 512×200=102400 个。CPU 时钟频率为 100 MHz，即每秒 100×10^6 个时钟周期，因此总时间为 102400/(100×10^6)=1.024×10^{-3} s=1.024 ms。",
+          "optionChecks": [],
+          "finalAnswer": "1.024",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b07",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-b08",
+      "questionVersion": 1,
+      "contentHash": "96386b3f4396df3cb60641fd96806b64381051fc96cfbe809a64b1ed5d81d2f2",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-b08",
+          "derivation": "总线时钟 80 MHz，数据线 64 位即 8 B，每个数据传输时钟周期传送 8 B。一次突发事务含 1 个地址周期、连续 8 个数据传输周期、1 个恢复周期，共 10 个时钟周期，传送 8×8=64 B。有效数据传输率为 64 B / (10/80×10^6 s) = 64×8×10^6 B/s = 512×10^6 B/s = 512 MB/s。DMA 每传送 8 B 占用 1 个总线周期，16 KB=16×1024 B=16384 B，需 16384/8=2048 个总线周期，每个总线周期 1/80 MHz=0.0125 μs，故占用总线 2048×0.0125=25.6 μs。中断方式每 8 B 一次中断，16 KB 共 16384/8=2048 次中断，每次 300 个时钟周期，总周期数 2048×300=614400，时钟周期 1/80 MHz=0.0125 μs，总开销 614400×0.0125 μs=7680 μs=7.68 ms。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "每个数据传输时钟周期传送 8 B，连续 8 个数据传输周期，故一次突发事务传送 8×8=64 B。事务包括 1 个地址周期、8 个数据传输周期和 1 个恢复周期，共 1+8+1=10 个时钟周期。",
+              "answer": "一次突发事务传送 64 B，共占用 10 个时钟周期。"
+            },
+            "p2": {
+              "steps": "一次事务传送 64 B，耗时 10 个时钟周期。时钟频率 80 MHz，周期为 1/(80×10^6) s。有效数据传输率 = 64 B / (10/(80×10^6) s) = 64×8×10^6 B/s = 512×10^6 B/s = 512 MB/s。",
+              "answer": "512 MB/s"
+            },
+            "p3": {
+              "steps": "16 KB=16×1024 B=16384 B。DMA 每传送 8 B 占用 1 个总线周期，需 16384/8=2048 个总线周期。每个总线周期为 1/(80×10^6) s=0.0125 μs，故占用总线时间 = 2048×0.0125 μs=25.6 μs。",
+              "answer": "25.6 μs"
+            },
+            "p4": {
+              "steps": "16 KB 数据每 8 B 产生一次中断，共 16384/8=2048 次中断。每次中断处理开销 300 个时钟周期，总周期数 = 2048×300=614400。每个时钟周期为 1/(80×10^6) s=0.0125 μs，总开销 = 614400×0.0125 μs=7680 μs=7.68 ms。",
+              "answer": "7.68 ms"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-b08",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

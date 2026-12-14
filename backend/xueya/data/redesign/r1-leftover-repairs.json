@@ -1,0 +1,1683 @@
+{
+  "batch": "r1-leftover-20261213",
+  "generatedAt": "2026-12-13T21:30:03+0800",
+  "source": {
+    "deliveryDbCopy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r1-leftover\\db\\workspace.sqlite",
+    "courseJson": "backend/xueya/data/redesign/courses/*.json",
+    "exam408BankJson": "backend/xueya/data/redesign/exam408-generated.json",
+    "repairDefinitions": "scripts/r1/leftover_repairs.py",
+    "note": "questionVersion = delivery DB current_version + 1; ids/nodeIds/scene/course preserved"
+  },
+  "total": 36,
+  "failures": [],
+  "questions": [
+    {
+      "id": "ai408b-co-s0279",
+      "type": "single",
+      "prompt": "某 Cache 采用直接映像，块大小 16B，Cache 数据区容量 4KB，主存地址 32 位。则标记字段位数为（ ）。",
+      "options": [
+        "18",
+        "20",
+        "16",
+        "22"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "直接映像 Cache 的地址划分：Cache 数据区 4KB、块大小 16B，故 Cache 行数（块数）= 4KB/16B = 256 = 2^8，行号（索引）占 8 位；块内偏移 = log2(16) = 4 位；主存地址共 32 位，标记字段 = 32 - 8 - 4 = 20 位。因此标记字段为 20 位，选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "存储系统",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 4096,
+              "block_bytes": 16
+            },
+            "expect": {
+              "lines": 256,
+              "lineBits": 8,
+              "blockOffsetBits": 4,
+              "tagBits": 20
+            }
+          }
+        ]
+      },
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留直接映像 Cache 标记位数考点，修正答案 20 位并重写解析，追加 direct_cache 程序验证",
+        "repairReasons": [
+          "答案错误：块数 4KB/16B=256，索引 8 位、块内偏移 4 位，标记应为 32-8-4=20 位（选项 B），原答案指向 18 位",
+          "解析含未落实的修题痕迹（\"故选 B（索引 20）\"与选定答案 18 矛盾）"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案answer=0（A:18）与解析、独立推导均得出20位（B）矛盾，标准答案错误; 解析含'故选B（索引20）'表述错误（20是标记位数而非索引），且含'修正：32-4-8=20'等未清理的修题痕迹; 独立finalAnswer=1（B:20）与标准answer=0不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "pass",
+        "newContentHash": "055205c8e9b3bc91e6a90fad8839a574ee870605df21effcb30a6f714d55aa14",
+        "oldContentHash": "d3f71f9ddffd0903abd9d28011352a2809b197a3aba087095f25d7cff2a6ba33"
+      }
+    },
+    {
+      "id": "ai408b-co-s0284",
+      "type": "single",
+      "prompt": "某单周期数据通路中，指令执行需取指 200ps、译码 100ps、执行 300ps、访存 250ps、写回 100ps。若改为 5 级流水线且各级时间取上述最大值并忽略流水线寄存器延迟，则执行 100 条指令的总时间约为（  ）。",
+      "options": [
+        "31200ps",
+        "30300ps",
+        "30000ps",
+        "30500ps"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "5 级流水线各级取原单周期各阶段时间的最大值：max(200,100,300,250,100) = 300ps，即流水线时钟周期 T = 300ps。执行 n = 100 条指令的总时间按 (k + n - 1)T 计算，k = 5：(5 + 100 - 1) × 300ps = 104 × 300ps = 31200ps。30300ps 等其他选项不能满足流水线启动与排空的总周期数，故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "指令系统与CPU",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 100,
+              "stalls": 0,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 104
+            }
+          }
+        ]
+      },
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留流水线总时间考点，选项修正为 31200ps 并重写解析，追加 pipeline_cycles 程序验证",
+        "repairReasons": [
+          "选项错误：按标准公式 (k+n-1)T=(5+100-1)×300ps=31200ps，四个选项都不含该值",
+          "解析以\"最接近的 30300ps\"代替正确答案，缺少数值依据"
+        ],
+        "oldFailureReasons": [
+          "independent:题目未明确流水线启动/排空时间的精确模型，按标准公式 (k+n-1)T 计算得 31200ps，选项中无精确值，只能选最接近的 30300ps",
+          "semantic:标准公式 (k+n-1)T=(5+100-1)×300=31200ps，与选项 A 的 30300ps 不一致，解析强行选择最接近值缺乏依据; 选项中无正确答案，题目或选项存在错误，不应以'最接近'作为教学答案; 解析中'若首条指令不计末级延迟'的解释不成立，无法推出 30300ps"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "pass",
+        "newContentHash": "795fbbe791905c78af997e170730a6bf2733cfa7332456babb489d6a5c630c18",
+        "oldContentHash": "8402623b02026dbea1795f01addba1a15d9a4b5c94c6da27300b0c978f8c8458"
+      }
+    },
+    {
+      "id": "ai408b-co-s0293",
+      "type": "single",
+      "prompt": "某指令流水线由取指(IF)、译码(ID)、执行(EX)、访存(MEM)、写回(WB) 5 段组成，各段延迟均为 2ns。执行 100 条指令（无转移、无数据相关），采用完全流水后吞吐率相对非流水提高的倍数约为：",
+      "options": [
+        "约 4 倍",
+        "约 5 倍",
+        "约 3 倍",
+        "约 2 倍"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "非流水执行：每条指令 5 段 × 2ns = 10ns，100 条指令共 1000ns。完全流水执行：总时间 = (k + n - 1)T = (5 + 100 - 1) × 2ns = 208ns。吞吐率之比 = 1000ns / 208ns ≈ 4.81，约为 5 倍（理想上限即流水段数 5）。故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "指令系统与CPU",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "main",
+            "solver": "pipeline_cycles",
+            "params": {
+              "instruction_count": 100,
+              "stalls": 0,
+              "depth": 5
+            },
+            "expect": {
+              "cycles": 104
+            }
+          }
+        ]
+      },
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留流水线吞吐率提高倍数考点，修正答案为约 5 倍并重写解析，追加 pipeline_cycles 程序验证",
+        "repairReasons": [
+          "答案错误：非流水 1000ns、完全流水 208ns，吞吐率比 1000/208≈4.81 约 5 倍，原答案指向约 4 倍",
+          "解析含未落实的改答案提示（\"应选 B\"与 answer=0 矛盾）"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "pass",
+        "newContentHash": "54b55b55b4bbcedbd09c4e3c951b7f9086b3074e21bb08aa886c0c4b6d2ad511",
+        "oldContentHash": "184ec8bba28e70acf5db4e52361ff809cb7fa6a507f5847d37cdba1c104d41b5"
+      }
+    },
+    {
+      "id": "ai408b-co-s0296",
+      "type": "single",
+      "prompt": "某程序在机器 A 上执行需 10s，机器 A 的时钟频率为 500MHz，CPI=2.0。机器 B 时钟频率 800MHz，CPI=2.5，指令数与 A 相同。则程序在 B 上执行时间及 B 相对 A 的加速比分别为：",
+      "options": [
+        "12.5s，0.8",
+        "7.8125s，1.28",
+        "8s，1.25",
+        "8s，0.8"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "由机器 A 的参数求指令数：N = 执行时间 × 时钟频率 ÷ CPI = 10s × 500MHz ÷ 2.0 = 2.5×10^9 条。机器 B 执行时间 = N × CPI_B ÷ f_B = 2.5×10^9 × 2.5 ÷ 800MHz = 7.8125s；B 相对 A 的加速比 = 10s ÷ 7.8125s = 1.28。故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "计算机系统与性能",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 CPU 性能公式考点，选项修正为 7.8125s/1.28 并重写解析",
+        "repairReasons": [
+          "答案与选项均错误：按公式 B 时间=2.5e9×2.5/800MHz=7.8125s、加速比=10/7.8125=1.28，原选项无此值",
+          "解析自行改题设数据凑答案，且结论与选项内容不符"
+        ],
+        "oldFailureReasons": [
+          "independent:严格计算执行时间为 7.8125s，加速比 1.28，选项中无精确值；选项 B 为近似值，可能为题目预期答案。",
+          "semantic:严格计算 B 执行时间 = 2.5e9×2.5/8e8 = 7.8125s，加速比 = 10/7.8125 = 1.28，选项中无精确值；标准答案 A（12.5s，0.8）与正确计算完全不符; 解析先算出 7.8125s/1.28，随后多次修改题目数据，最终声称答案为 B（6.25s，1.28），但选项 B 实为“8s，1.25”，解析结论与选项内容不符，且与标准答案 A 不一致; independent 正确算出 7.8125s、1.28，指出选项 B 仅为近似，但 finalAnswer 填 1（B），与标准答案 0 不一致; 选项 A（12.5s，0.8）对应错误的加速比方向或错误计算，"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "3055d480cdadbd51032bd2176148e5c92d4475fc2ac6df1f8befada7465884a2",
+        "oldContentHash": "a1b38da7c44fdb91a1df165a1b5d5798c052fcf6c06e4a21679a1b442d3826e5"
+      }
+    },
+    {
+      "id": "ai408b-co-s0308",
+      "type": "single",
+      "prompt": "某浮点数格式为：1 位符号、5 位阶码（移码，偏置 15）、10 位尾数（原码，隐含规格化）。若某数的机器码为 0 10010 1000000000，则其真值为（　）。",
+      "options": [
+        "1.5",
+        "3.0",
+        "6.0",
+        "12.0"
+      ],
+      "parts": null,
+      "answer": 3,
+      "explanation": "符号位为 0，是正数；阶码 10010 的十进制值为 18，移码偏置为 15，故实际阶码 e = 18 - 15 = 3；尾数 1000000000 在隐含规格化下表示 1.1₂ = 1 + 0.5 = 1.5。真值 = 1.5 × 2^3 = 12.0。故选 D。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "数据表示与运算（浮点数）",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留自定义浮点格式解码考点，移除题干内嵌选项、修正选项为 12.0 并重写解析",
+        "repairReasons": [
+          "选项错误：按题干格式（偏置 15、隐含规格化尾数）真值 = 1.5×2^3 = 12.0，四个选项都不含 12.0",
+          "题干内嵌 A/B/C/D 选项列表，与 options 字段重复，结构检查不通过",
+          "解析擅自修改题干尾数与选项，未落实为可发布题目"
+        ],
+        "oldFailureReasons": [
+          "independent:按题目明确给出的格式（偏置15、隐含规格化尾数）计算真值为 12.0，但四个选项均不包含 12.0，题目选项与条件不一致，无正确选项。若强行按尾数 0.1000000000（非隐含规格化）计算可得 4.0（选项 D），但与题意不符。",
+          "semantic:按题干格式（偏置15、隐含规格化尾数）计算真值为12.0，四个选项均无正确答案，标准答案2（2.0）错误; 解析中提出修改题干和选项（改为尾数0000000000、真值8、选项改为2/4/8/16），但该修题提示未落实到题目、选项和标准答案中; independent正确识别无匹配选项并给出finalAnswer=-1，与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "44bf17c936f3e08a56c90324b41f7acc354b36586e90781bf6437004ab01ab10",
+        "oldContentHash": "da268c0b7f624dbc74af813c34ac440ebb7e934bf5b09047087bb25b29354c19"
+      }
+    },
+    {
+      "id": "ai408b-co-s0314",
+      "type": "single",
+      "prompt": "IEEE 754 单精度浮点数 0 1000 0001 0100 0000 0000 0000 0000 0000（符号位、阶码、尾数分列）对应的十进制真值是（ ）。",
+      "options": [
+        "5.0",
+        "2.5",
+        "10.0",
+        "1.25"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "符号位 0 表示正数；阶码 1000 0001B = 129，减去偏置 127 得实际指数 2；尾数 1.01₂ = 1 + 0.25 = 1.25。真值 = 1.25 × 2^2 = 5.0。故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "数据表示与运算",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 IEEE 754 单精度解码考点，修正真值 5.0（原答案 2.5 系阶码误算）并重写解析",
+        "repairReasons": [
+          "答案错误：阶码 1000 0001B=129，实际指数=129-127=2，尾数 1.01B=1.25，真值=1.25×2^2=5.0",
+          "解析把实际指数误算为 1，导致错误结论 2.5"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案为B(2.5)，但独立解题结果为A(5.0)，两者实质不一致; 独立解题正确：阶码1000 0001=129，实际指数=129-127=2，尾数1.01=1.25，值=1.25×2^2=5.0; 标准答案解析错误：将实际指数误算为1（应为2），导致得出2.5的错误结论; 解析中'阶码1000 0001B = 127+1，e=1'错误，129-127=2，不是1"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "4e51c16ad3646e1401089c58afef35ec1dd2fc43c59f29f16bd844e880350f5f",
+        "oldContentHash": "8a1793db6b32fc25849dac912079316928ca17acfc721c204b848b8caef96911"
+      }
+    },
+    {
+      "id": "ai408b-co-s0292",
+      "type": "single",
+      "prompt": "某 Cache 采用全相联映像、LRU 替换，块大小 16B，共 4 块。CPU 依次访问块地址序列 1、2、3、4、1、2、5、1、2、3、4、5（访问未命中时调入新块）。则 Cache 命中次数为：",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "Cache 共 4 块，全相联 + LRU 替换。逐次模拟：第 1～4 次访问 1、2、3、4 均未命中，依次装入，Cache 为 {1,2,3,4}；第 5 次访问 1 命中，第 6 次访问 2 命中；第 7 次访问 5 未命中，淘汰最久未用的 3，Cache 为 {1,2,4,5}；第 8 次访问 1 命中，第 9 次访问 2 命中；第 10 次访问 3 未命中，淘汰最久未用的 4，Cache 为 {1,2,3,5}；第 11 次访问 4 未命中，淘汰 5，Cache 为 {1,2,3,4}；第 12 次访问 5 未命中，淘汰 1。命中发生在第 5、6、8、9 次，共 4 次。故选 B。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "存储系统",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留全相联 LRU Cache 命中计数考点，修正答案为 4 次并重写逐次模拟",
+        "repairReasons": [
+          "答案错误：按 4 块全相联 LRU 逐次模拟，命中发生第 5、6、8、9 次共 4 次，原 answer 指向 5（选项 C）",
+          "解析先写\"命中 4 次\"又选错误选项，答案与解析矛盾"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "4f8b865d50cf339d26292b48f84a375a13d19bd03acdb9d9f1dc563c62f2b58a",
+        "oldContentHash": "61a2e173cbb50b49e1f9120bd191c9d7f22a263387491b42cccae4d590cdb03e"
+      }
+    },
+    {
+      "id": "ai408-co-s023",
+      "type": "single",
+      "prompt": "某总线系统中，总线宽度 32 位，总线时钟频率 100MHz，一个总线周期传输一次数据需 4 个时钟周期。现采用突发（burst）传输方式，一次总线事务中先用 4 个时钟周期传输首地址，之后每个数据仅需 1 个时钟周期，连续传输 8 个 32 位数据。则该总线事务的数据传输率约为：",
+      "options": [
+        "约 267 MB/s",
+        "约 308 MB/s",
+        "约 400 MB/s",
+        "约 800 MB/s"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "突发传输的总时钟数 = 4（首地址）+ 8 × 1（每个 32 位数据占 1 个时钟）= 12 个周期；总线时钟 100MHz，周期 10ns，总时间 = 12 × 10ns = 120ns；传输数据量 = 8 × 4B = 32B。数据传输率 = 32B ÷ 120ns ≈ 266.7 MB/s，约 267 MB/s。故选 A。",
+      "difficulty": "中等",
+      "subject": "计算机组成原理",
+      "topic": "总线与I/O",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留突发传输数据传输率考点，修正选项为约 267MB/s 并重写解析",
+        "repairReasons": [
+          "选项错误：总周期 4(地址)+8(数据)=12，120ns，32B/120ns≈266.7MB/s，选项中无该值，原答案 308MB/s 不成立",
+          "解析自行改题设（首地址 2 周期）凑答案，未落实为可发布解析"
+        ],
+        "oldFailureReasons": [
+          "independent:按题面严格计算得约266.7MB/s，选项中无此值；若题目意在忽略首地址开销或首地址周期计入数据阶段，则C（400MB/s）可能为出题者预期答案，但与题干表述不完全一致。",
+          "semantic:按题面严格计算：4+8=12个时钟周期，120ns，32B/120ns≈266.7MB/s，选项中无此值，标准答案A（约308MB/s）不成立; 解析自身承认计算结果为266.7MB/s且与选项不符，却仍强行选A，前后矛盾; 解析中提出'修正选项：设首地址2周期'属于擅自修改题设，不能作为选A的依据; 若出题者意图是忽略首地址开销，则应选C（400MB/s），但该理解与题干'先用4个时钟周期传输首地址'矛盾; 独立解答给出finalAnswer=-1（无正确选项），与标准答案0实质不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "fe8cceafb4c18240af106e219345c369e2dc9ef0af9accbe0fb76292625e2b37",
+        "oldContentHash": "9eff208cd9fea8f718993fd3f47ab3f84b514a98b40b185ed4dd1aadb97cfb0e"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0177",
+      "type": "single",
+      "prompt": "二维数组 A[0..5][0..7] 按行优先存储，首元素 A[0][0] 地址为 1000，每个元素占 4 个存储单元。则元素 A[3][5] 的地址为：",
+      "options": [
+        "1124",
+        "1108",
+        "1132",
+        "1116"
+      ],
+      "parts": null,
+      "answer": 3,
+      "explanation": "行优先存储下 A[i][j] 的地址 = 基址 + (i × 列数 + j) × 每个元素占的字节数。二维数组 A[0..5][0..7] 每行有 8 个元素，故 A[3][5] 的偏移 = (3 × 8 + 5) × 4 = 29 × 4 = 116 字节，地址 = 1000 + 116 = 1116。故选 D。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "数组与字符串",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留二维数组行优先地址计算考点，修正答案为 1116（选项 D）并重写解析",
+        "repairReasons": [
+          "答案错误：A[3][5] 地址 = 1000 + (3×8+5)×4 = 1116，对应选项 D，原 answer 指向 1124",
+          "解析已算出 1116 却仍保留错误答案索引，含未落实修题提示"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案索引为0（选项A=1124），但正确计算结果为1116，对应选项D（索引3），标准答案错误; 解析中已写'故选 D。修正：答案索引 3'，与标准答案索引0矛盾，解析与答案不一致; 独立答案为3（选项D=1116），计算正确，与解析修正一致，但与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "5484d698fa5db308878c56dbf7ed7d433261d0a2d8116df0c57e762b96e9c031",
+        "oldContentHash": "91d0440f30b06d9cb0f23222e6131b612b996abd8bcbb578d76e43624817470d"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0093",
+      "type": "single",
+      "prompt": "对有序表 (12, 18, 25, 33, 41, 56, 68, 79) 用二分查找查找 33，每次比较取中间位置（mid = ⌊(low+high)/2⌋ 向下取整，下标从 0 开始），则依次比较的元素是（　）。",
+      "options": [
+        "33",
+        "41, 25, 33",
+        "41, 18, 33",
+        "25, 33"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "表长 8，下标 0..7。第一次 low = 0、high = 7，mid = ⌊(0+7)/2⌋ = 3，a[3] = 33，与待查关键字 33 相等，一次比较即查找成功。故依次比较的元素只有 33，选 A。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "查找",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留二分查找比较序列考点，明确 mid 向下取整并修正答案为 33（选项 A）",
+        "repairReasons": [
+          "答案错误：表长 8、下标 0..7，首次 mid=3 即 33，一次比较命中，比较序列为 33",
+          "原答案 41,25,33 是在缺省取整约定下误算，解析与题面取整约定不一致"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=0（选项A“33”）与独立推导及解析不符：按 mid=⌊(low+high)/2⌋ 且下标 1..8，第一次 mid=⌊9/2⌋=4，比较 41；第二次 low=1,high=3,mid=2，比较 18；第三次比较 33，序列应为 41,18,33，对应选项C（answer=2）。; 解析仅笼统说“比较序列为 33”，未落实题目给出的取整约定，且与独立推导矛盾，无法支撑标准答案。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "pass",
+        "newContentHash": "ab92a7fd558d4acc21557dec746fcdb0d9f1e52096b431c15979ae7de4306627",
+        "oldContentHash": "26431d4b9c6024222ecddceda9e5f8fb6af1cdb774f36df870d82cfa3b27626a"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0098",
+      "type": "single",
+      "prompt": "对有序表（12, 18, 25, 33, 41, 56, 68, 79, 90）进行折半查找，每次比较取中间位置（mid = ⌊(low+high)/2⌋ 向下取整，下标从 1 开始），查找成功时关键字比较次数最多的元素是（　）。",
+      "options": [
+        "33",
+        "56",
+        "68",
+        "79"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "9 个元素下标 1..9 的折半查找判定树：根为 mid = 5 的 41；左区间 1..4 的根为 mid = 2 的 18，右区间 6..9 的根为 mid = 7 的 68。继续展开：33 位于 18 的右区间 3..4，还需与 mid = 3 的 25、mid = 4 的 33 比较，共比较 41、18、25、33 四次；56 位于 68 的左区间，比较 41、68、56 三次；68 比较 41、68 两次；79 比较 41、68、79 三次。故比较次数最多的是 33（4 次），选 A。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "查找",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留折半查找比较次数分布考点，明确取整与下标约定，修正答案为 33（选项 A）",
+        "repairReasons": [
+          "答案错误：9 元素折半查找中 33 需比较 41、18、25、33 共 4 次，是选项中最多者；79 只比较 3 次",
+          "解析漏算 33 的比较次数，以 79 为最多，与判定树不符"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案为 D(79)，但按约定 mid=floor((low+high)/2) 计算，33 需比较 4 次（41→18→25→33），是选项中比较次数最多的元素，应选 A; 解析自相矛盾且结论错误：先算出 90 需 4 次，又以“选项中 79 需 3 次最多”为由选 D，但 33 需 4 次，79 并非选项中最多; 解析中“查找 68 需比较 41、68 共 2 次”与后文“79 需 3 次”混杂，且未计算 33 的比较次数，推导不完整"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "9f35cbb4f72f415eab33b00e6fe72a3593e55c7136e2aec7b07024a7413b8ad3",
+        "oldContentHash": "d74b045e32ca54910ff5aeb16e596adcd75b6e4075c56452017d77d7780243d1"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0162",
+      "type": "single",
+      "prompt": "一棵完全二叉树有 2023 个结点（按层序从 1 开始编号），则编号为 1012 的结点的度为（　）。",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "无法确定"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "完全二叉树按层序从 1 开始编号，编号为 i 的结点若有左孩子，其编号必为 2i。2 × 1012 = 2024 > 2023，说明编号 1012 的结点没有左孩子；完全二叉树中没有左孩子必然也没有右孩子，故该结点为叶结点，度为 0。故选 A。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "树与二叉树",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留完全二叉树结点度判定考点，移除题干内嵌选项、修正答案为度 0（选项 A）并重写解析",
+        "repairReasons": [
+          "答案错误：2×1012=2024>2023，编号 1012 无左孩子，从而无右孩子，度为 0，原 answer 指向度 2",
+          "题干内嵌 A/B/C/D 选项列表，与 options 字段重复，结构检查不通过",
+          "解析结论为度 0 而答案字段为度 2，解析与答案矛盾"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 answer=2（选项 C，度为 2）与解析及独立推导均矛盾：2×1012=2024>2023，结点 1012 无左孩子，故度为 0，正确选项应为 A（answer=0）; 解析文字结论为度 0，但 answer 字段指向度 2，答案与解析不一致，必须修正 answer 字段后方可发布"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "956dc690a981472160129a276f01fab056c8283e45b0f0ca0d0505ded870147f",
+        "oldContentHash": "7ef3f3c4c8469db1309cf93ddc3088459719ece03e4b98c673508e62612a9ac2"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0202",
+      "type": "single",
+      "prompt": "对含 6 个顶点的无向连通图采用 Prim 算法求最小生成树（每次把离生成树最近的未加入顶点加入）。若本次加入的顶点为 v，且 v 与生成树中各顶点相连的所有边的权值分别为 2、5、7、9，则本次加入 v 所用边的权值为（　）。",
+      "options": [
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "Prim 算法每次把离生成树最近的未加入顶点加入，所用边是连接该顶点与当前生成树的最小权边。加入 v 时，v 与生成树相连的边权值为 2、5、7、9，其中 2 最小，因此本次选用权值为 2 的边。故选 A。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "图",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 Prim 算法选边考点，明确\"v 与生成树相连的边取最小\"的口径并重写解析",
+        "repairReasons": [
+          "题意歧义：\"与 v 相连的候选边\"未说明另一端是否已在生成树中，按全局候选边理解会与答案不一致",
+          "解析未澄清选边范围，无法支撑唯一答案 2"
+        ],
+        "oldFailureReasons": [
+          "independent:题目表述“与 v 相连的候选边”可能有歧义：若指 v 与已选顶点集之间的边，则选最小 2；若指全局候选边中与 v 相连的边，但全局最小边可能不与 v 相连，则无法确定。按常规理解为前者。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "7b042c812cd62be58b5bd90087d51a2709054093ddcdc3637b5e32929b71ed2c",
+        "oldContentHash": "27b3580a9f8e7ffd4ccd42492e2168f1e1eb80891fba0d614175c8962df01568"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0259",
+      "type": "single",
+      "prompt": "对无向连通图 G=(V,E) 从顶点 s 出发做 BFS，得到一棵 BFS 树。下列关于 BFS 树性质的说法，正确的是（　）。",
+      "options": [
+        "BFS 树中任意顶点到 s 的树上距离等于该顶点在 G 中到 s 的最短路径长度",
+        "BFS 树的深度一定等于 G 的直径",
+        "对同一张图分别从不同起点做 BFS，得到的 BFS 树一定相同",
+        "BFS 树中任意两顶点的树上距离等于它们在 G 中的最短路径长度"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "A 正确：BFS 首次发现顶点时的层数等于该顶点到源点 s 的最短路径边数。B 错误：BFS 树深度只反映 s 到最远顶点的最短距离（s 的偏心率），不一定等于图的直径。C 错误：从不同起点做 BFS 得到的生成树通常不同，例如路径图从两端出发会得到方向相反的两棵 BFS 树。D 错误：BFS 只保证 s 到各顶点的树上距离最短；任意两顶点的树上距离可能大于它们在 G 中的最短距离（如三角形图中两个邻接顶点的树上距离可为 2，而图中最短距离为 1）。故选 A。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "图",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 BFS 生成树性质考点，移除题干内嵌选项、替换含歧义的\"回边\"选项 C 为明确错误项并重写解析",
+        "repairReasons": [
+          "选项 C\"BFS 树中一定不含回边\"术语歧义：树本身无回路，导致 C 也可判为正确，单选不唯一",
+          "题干内嵌 A/B/C/D 选项列表，与 options 字段重复，结构检查不通过",
+          "解析对\"非树边/回边\"的表述自相矛盾，未澄清术语"
+        ],
+        "oldFailureReasons": [
+          "independent:C 选项中“回边”定义不明确，若仅指树结构则平凡成立，但通常 BFS 中非树边不称回边，且 A 是标准正确答案",
+          "semantic:C 选项存在歧义：若“回边”仅指 BFS 树结构中的边，则树本身当然无回边，C 也可视为正确，导致单选不唯一；解析中“非树边（横边）存在但不构成树中回边”表述自相矛盾且未澄清术语，教学上不宜直接发布"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "d06e119b8a882200a81d95c24a7c091890c969479011b14b397f93ab3ee87e26",
+        "oldContentHash": "a611a1bd5e2f0d54db7d50ba25b61e6ed8a22a8f042ee40488bd6cafdad155a8"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0204",
+      "type": "single",
+      "prompt": "对序列 (5, 3, 8, 1, 9, 2) 进行直接插入排序（升序），在将元素 1 插入到已有序子序列 {3,5,8} 的过程中，需要后移的元素个数为（　）。",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "parts": null,
+      "answer": 2,
+      "explanation": "直接插入排序插入元素 1 时，已有序子序列为 3、5、8。从后向前比较：1 < 8、1 < 5、1 < 3，元素 8、5、3 依次后移一位，共后移三个元素，然后把 1 放入最前面的空位。故选 C。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "排序",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留直接插入排序后移元素个数考点，明确计数口径并重写解析",
+        "repairReasons": [
+          "解析与答案计数口径未说明，审核链对\"移动个数\"是否含待插元素赋值产生分歧",
+          "标准答案 3 与解析描述一致，但解析未点明只计后移元素"
+        ],
+        "oldFailureReasons": [
+          "semantic:标准答案 2（选项 B）错误，实际需移动 8、5、3 共 3 个元素，应为选项 C; 解析文字描述“共移动 3 个元素”与标准答案 2 自相矛盾; 独立解题 finalAnswer=2（选项 C，即 3 个）正确，但与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "3fd14bb716308ed2f473380961ceaf22a54415fafd6a8b44403d4127b859d324",
+        "oldContentHash": "27e2802167ffd3a33d4614f4033ad6517c2a91553bc897b3450d4cd1cc322581"
+      }
+    },
+    {
+      "id": "ai408b-ds-s0150",
+      "type": "single",
+      "prompt": "对序列 5, 3, 8, 1, 9, 2, 7 进行直接插入排序（升序，从第二个元素开始）。当把元素 1 插入到已有序的前缀 3, 5, 8 时，需要与已有序元素进行的比较次数（含最后一次比较）为（　）。",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "处理到元素 1 时，已有序前缀为 3、5、8。直接插入排序从后向前比较：1 与 8 比较（1 < 8，8 后移），1 与 5 比较（1 < 5，5 后移），1 与 3 比较（1 < 3，3 后移），共比较 3 次后把 1 放到最前面。故选 B。",
+      "difficulty": "中等",
+      "subject": "数据结构",
+      "topic": "排序",
+      "courseId": null,
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [],
+      "scene": "exam408",
+      "course": null,
+      "courseFile": null,
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留直接插入排序比较次数考点，明确\"插入元素 1 时的比较次数并含最后一次比较\"",
+        "repairReasons": [
+          "题干\"元素 1 之前的比较次数\"表述歧义：可理解为插入 1 时比较次数或插 1 之前已完成的比较次数",
+          "审核链对比较次数口径给出不同结论，题干需明确"
+        ],
+        "oldFailureReasons": [
+          "independent:题目表述“元素 1 之前的比较次数”存在歧义：若指插入元素 1 时的比较次数，则为 1 次，但选项中无 1；若指插入元素 1 之前已完成的比较次数，则为 2 次，对应选项 A。按选项反推，应取后者。",
+          "semantic:标准答案解析认为插入 1 时比较 3 次（与 8、5、3 比较），但直接插入排序中插入 1 到有序前缀 [3,5,8] 时，应从后往前比较：1<8、1<5、1<3，共 3 次比较后插入最前，此推导正确; independent 认为插入 1 时只需比较 1 次（1<3），这是错误的：直接插入排序从后往前比较，需与 8、5、3 依次比较，共 3 次; independent 的最终答案 2 与标准答案 1 不一致; 题目表述“元素 1 之前的比较次数”确实有歧义，但按标准答案解析的意图（插入 1 时的比较次数），正确答案应为 3（选项 B），而非 1 或 2; 标准答案解析的推导（比较 3 次）"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "978f95a84d68343a154cceca04324fb98b9ef72aed51873e036cf8a58c38c0a4",
+        "oldContentHash": "85dd1c035e357563d7095b899d856345ed551b1133192b8fa49de4cd098ad586"
+      }
+    },
+    {
+      "id": "co-c02-n4-q4",
+      "type": "multiple",
+      "prompt": "关于 IEEE 754 定义的四种舍入模式，下列说法正确的有（　）",
+      "options": [
+        "就近舍入（ties to even）在丢弃位恰好为一半时向偶数尾数取整，统计上无偏",
+        "朝 +∞ 舍入的结果总是不小于真实值",
+        "朝 0 舍入即直接截断丢弃低位，实现最简单，但误差单向累积",
+        "朝 -∞ 舍入的结果总是不小于真实值"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：就近舍入（ties to even）在丢弃位恰好为一半时向偶数尾数取整，可使舍入误差在统计上无偏。B 正确：朝 +∞ 舍入总是取不小于真实值的可表示数，故结果不小于真实值。C 正确：朝 0 舍入即直接截断多余低位，硬件实现最简单，但误差方向单一、会累积。D 错误：朝 -∞ 舍入是向下取整，结果应不大于真实值，而不是不小于真实值。故选 A、B、C。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c02-n4",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c02-n4"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 IEEE 754 四种舍入模式考点，重写解析使各选项判定可逐项复核",
+        "repairReasons": [
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,1,2] 不一致（原解析未逐项给出判定依据）",
+          "解析对 B、C、D 的说明过于简略，未说明\"不小于/不大于\"的取整方向"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "e4f51dbc4b5ba315499c1e134669a90274f5bbe50fef91fc401ca871fcf7ebaa",
+        "oldContentHash": "fed795498ffb7935119389883794d054a1d83a7125783cf2de569b475646a54d"
+      }
+    },
+    {
+      "id": "co-c03-n5-q4",
+      "type": "multiple",
+      "prompt": "关于 N 路组相联 Cache 的结构与替换，下列说法正确的有（多选）：",
+      "options": [
+        "N=1 时组相联退化为直接映射，每组只有 1 行，主存块只能放在唯一确定的行",
+        "组数 G = 行数 C / N，N 越大则组数越少，同一主存块可放置的候选行越多，冲突缺失率通常越低",
+        "FIFO 替换算法只需为每组维护一个轮转指针（约 log2N 位/组），不必记录组内各行的访问历史，硬件开销小于 LRU",
+        "LRU 在任意访问序列下都是命中率最高的替换算法"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：N = 1 时每组只有 1 行，组数等于行数，即直接映射，主存块位置唯一。B 正确：组数 G = C/N，N 增大则组数减少、组内候选行增多，冲突缺失率通常下降。C 正确：FIFO 为每组维护一个轮转指针即可，开销约 log2N 位/组，不需要记录组内各行的访问顺序，硬件开销小于 LRU。D 错误：LRU 并非任意访问序列下命中率最高，例如循环访问超过 Cache 容量的块序列时，LRU 会反复失效，可能劣于随机或 FIFO 策略。故选 A、B、C。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c03-n5",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c03-n5"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 N 路组相联 Cache 考点，修正选项 C 的 FIFO 指针开销表述并重写解析",
+        "repairReasons": [
+          "选项 C\"约 1 位/行\"错误：FIFO 需为每组维护轮转指针，开销约 log2N 位/组，与答案包含 C 矛盾",
+          "解析未识别 C 的表述错误，导致答案与事实不一致"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:选项 C 的表述“约 1 位/行”与 FIFO 轮转指针的实际开销（约 log2(N) 位/组）不符，independent 判定 C 错误，而标准答案包含 C，二者实质不一致; 标准答案 [0,1,2] 与解析“故选 ABC”一致，但解析未识别 C 中“1 位/行”的表述错误，导致答案错误; independent 的最终答案 [0,1] 与标准答案 [0,1,2] 不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "26fede6590dde8ea16302c1e8fcd73010f7f692fa491158d07b643bd223d067d",
+        "oldContentHash": "4d6d67b612fdfa540d4d79a1526c5ed44cbc13e9da0495d7774de7c7b3847373"
+      }
+    },
+    {
+      "id": "co-c03-n6-q1",
+      "type": "single",
+      "prompt": "某系统页大小为 4KB，TLB 命中率 h_t=0.95，缺页率 h_p=0.001，TLB 访问时间 t_tlb=10ns，主存访存时间 t_mem=80ns，缺页处理时间 t_page=5ms。按公式 EAT = h_t·(t_tlb + t_mem) + (1−h_t)·[(1−h_p)·(t_tlb + 2·t_mem) + h_p·(t_tlb + t_page + t_mem)] 计算，有效访问时间 EAT 约为多少？",
+      "options": [
+        "约 116.5 ns",
+        "约 344 ns",
+        "约 5000 ns",
+        "约 100 ns"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "按题给公式逐项代入。TLB 命中（概率 0.95）时访问时间 = t_tlb + t_mem = 10 + 80 = 90ns，贡献 0.95 × 90 = 85.5ns。TLB 未命中（概率 0.05）时：未缺页（0.999）的访问时间 = t_tlb + 2 × t_mem = 10 + 160 = 170ns；缺页（0.001）的访问时间 = t_tlb + t_page + t_mem = 10 + 5×10^6 + 80 = 5000090ns。故未命中部分 = 0.05 × [0.999 × 170 + 0.001 × 5000090] = 0.05 × [169.83 + 5000.09] = 0.05 × 5169.92 ≈ 258.5ns。EAT ≈ 85.5 + 258.5 = 344ns。故选 B。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c03-n6",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c03-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 EAT 公式计算考点，修正选项为约 344ns 并重写解析",
+        "repairReasons": [
+          "选项错误：按题给公式与参数精确计算 EAT≈344ns，四个选项都不含该值",
+          "解析算出 344ns 后未落实选项修正，仍选 166.5ns"
+        ],
+        "oldFailureReasons": [
+          "independent:按题给公式与参数精确计算 EAT≈343.996 ns，四个选项均不正确；选项 B 约 166.5 ns 只有在把 h_p 解释为命中率（即缺页率 0.001）或把 t_page 改为约 5us 时才成立，题目条件与选项不一致。",
+          "semantic:标准答案为选项B（约166.5ns），但按题给公式和参数精确计算EAT≈344ns，四个选项均不正确; 解析自身计算得344ns并承认选项中无此值，与标准答案B矛盾; independent正确识别无正确选项（finalAnswer=-1），与标准答案不一致; 题目条件与选项不匹配，需修正选项或参数"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "1f6b71afad5cfce5108d77e2c5d9e1a3e1f2584f909e9433c4b2b456e245639a",
+        "oldContentHash": "e46389495453aa0845d048f20a689781e1e1794174eb65a21bdf6f8e60add5a0"
+      }
+    },
+    {
+      "id": "co-c04-n4-q1",
+      "type": "single",
+      "prompt": "某指令系统中，一条指令的执行过程依次经历取指周期、间址周期、执行周期（不考虑中断周期）。若某条指令在执行周期内又需要访问主存取操作数，则该指令的完整指令周期包含的阶段数为（　）。",
+      "options": [
+        "2个",
+        "3个",
+        "4个",
+        "5个"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "指令周期由若干机器周期组成。题设该指令依次经历取指周期、间址周期、执行周期，共 3 个阶段；执行周期内访问主存取操作数属于执行周期内部的操作，不会再单独构成一个新的阶段，题目也不考虑中断周期。故阶段数为 3，选 B。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c04-n4",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c04-n4"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留指令周期阶段数考点，修正答案为 3 个阶段并明确不考虑中断周期",
+        "repairReasons": [
+          "答案错误：题设依次经历取指、间址、执行三个周期，共 3 个阶段，原 answer 指向 4 个",
+          "解析结论为 3 个阶段而答案字段为 4 个，解析与答案矛盾"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "ed1b5629825159ecfc709befa9a46fcb85d8df650945e254e440907caeaa9ec8",
+        "oldContentHash": "81902a01b1798cf62b94430e3205b69221e9545d248e23cdbe47cc0100c0c156"
+      }
+    },
+    {
+      "id": "co-c04-n6-q1",
+      "type": "single",
+      "prompt": "在指令系统设计中，若某处理器的寄存器数量从 8 个增加到 16 个，指令字长固定为 32 位，指令中只含寄存器字段和立即数字段，且寄存器字段位数等于 log2(寄存器数量) 向上取整，其余位均用于立即数字段，则立即数字段的位数变化是（　）。",
+      "options": [
+        "从 29 位减少到 28 位",
+        "从 29 位减少到 27 位",
+        "从 28 位减少到 27 位",
+        "从 30 位减少到 29 位"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "8 个寄存器需要 ⌈log2 8⌉ = 3 位编码，16 个寄存器需要 ⌈log2 16⌉ = 4 位编码。指令字长固定为 32 位，立即数字段位数 = 32 - 寄存器字段位数：原来为 32 - 3 = 29 位，后来为 32 - 4 = 28 位。故立即数字段从 29 位减少到 28 位，选 A。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c04-n6",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c04-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留指令字长与寄存器字段位数考点，修正答案为 29→28 位并重写解析",
+        "repairReasons": [
+          "答案错误：8 个寄存器需 3 位、16 个需 4 位，立即数字段 32-3=29 → 32-4=28，原 answer 指向 29→27",
+          "解析结论为 29→28 而答案字段为 29→27，解析与答案矛盾"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "6427f4a7e393aa421da328588b5db8588be6a5078bb3db97e63e98000d891c23",
+        "oldContentHash": "f11792f185ffd3989c3509a49bfc1ed9216ca9546070e3d558707a661b570ee5"
+      }
+    },
+    {
+      "id": "co-c05-n2-q5",
+      "type": "single",
+      "prompt": "某单周期 CPU 的参数为：t_pcq=20ps、t_imem=200ps、t_rf_read=100ps、t_alu=150ps、t_dmem=200ps、t_rf_setup=50ps。其中多路选择器的延迟 t_mux=20ps 只出现在非关键路径上，不计入取数指令（lw）的关键路径。则该 CPU 的最大时钟频率约为多少？",
+      "options": [
+        "1.39 GHz",
+        "2.50 GHz",
+        "1.11 GHz",
+        "0.71 GHz"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "lw 指令的关键路径为：PC 更新 t_pcq → 取指 t_imem → 读寄存器 t_rf_read → ALU 计算地址 t_alu → 访存读数据 t_dmem → 写回寄存器建立时间 t_rf_setup。总延迟 T = 20 + 200 + 100 + 150 + 200 + 50 = 720ps。最大时钟频率 f = 1/T = 1/720ps ≈ 1.39GHz。多路选择器 t_mux 只出现在非关键路径上，不影响该关键路径。故选 A。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n2",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c05-n2"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留单周期 CPU 关键路径与最高频率考点，明确 t_mux 不计入关键路径并重写解析",
+        "repairReasons": [
+          "题意歧义：未说明多路选择器 t_mux=20ps 是否计入关键路径，导致 720ps/740ps 两种口径",
+          "解析自相矛盾：先按 740ps 得 1.35GHz，又改按 720ps 得 1.39GHz，未说明口径"
+        ],
+        "oldFailureReasons": [
+          "independent:题目未明确给出写回寄存器的建立时间是否包含在 t_rf_setup 中，也未说明是否需要额外的时钟偏移；按常规单周期数据通路模型，将 t_rf_setup 视为写回建立时间，得到 720ps。若采用其他路径或额外延迟，结果可能不同。",
+          "semantic:解析与独立推导不一致：解析先按含 t_mux 的 740ps 算得约 1.35GHz，再改用 720ps 口径得 1.39GHz，自相矛盾且未说明 t_mux 是否应计入关键路径。; 独立推导未计入 t_mux=20ps，但题干明确给出该参数，关键路径应为 20+200+100+150+200+50+20=740ps，f≈1.35GHz，与选项 1.39GHz 不符，题目选项与参数不匹配。; 解析中出现“题干给出的 720ps 计算”等表述，但题干并未给出 720ps，属于残留的修题痕迹。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "4dd32882c702de71bd94e8d5a999ffdf6df565f416dc2c3e57c5e71c614f1cf6",
+        "oldContentHash": "693162aa6408c9dad2447cf3e6c8ba7af71b72ea3d5addec3730c2882dc96f8c"
+      }
+    },
+    {
+      "id": "co-c05-n4-q3",
+      "type": "multiple",
+      "prompt": "关于流水线基本原理，下列说法正确的有（ ）",
+      "options": [
+        "流水线通过让多条指令重叠执行来提高吞吐率",
+        "流水线可以缩短单条指令的执行延迟（从取指到写回的总时间）",
+        "流水线各阶段耗时应尽量均衡，否则会受最慢阶段限制",
+        "流水线在指令数很少时也能获得与指令数很多时相同的加速比"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "A 正确：流水线让多条指令重叠执行，提高的是吞吐率。B 错误：流水线不能缩短单条指令从取指到写回的总延迟，流水寄存器还会带来额外延迟。C 正确：流水线时钟周期由最慢阶段决定，各阶段耗时应尽量均衡。D 错误：指令数很少时，流水线启动与排空开销占比大，加速比明显低于指令数很多时。故选 A、C。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n4",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c05-n4"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留流水线基本原理考点，重写解析使 A/C 正确、B/D 错误的判定有明确依据",
+        "repairReasons": [
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,2] 不一致",
+          "原解析对 B、D 的说明过于简略，未点明流水线不缩短单条指令延迟、指令数少时加速比低"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "2a395a578569ed63463ef7c5c5c86dd256d1fc5c338112784bd11204f6c56c3c",
+        "oldContentHash": "9a2b99a884857a2f7cc1e534ec4d0ad74f05ec10532de7b6fb773b188797efec"
+      }
+    },
+    {
+      "id": "co-c05-n5-q3",
+      "type": "multiple",
+      "prompt": "关于流水线冒险及其解决技术，下列说法正确的有（ ）",
+      "options": [
+        "结构冒险源于多条指令在同一时钟周期争用同一硬件资源",
+        "数据冒险中的 RAW（写后读）可通过转发（旁路）技术解决",
+        "控制冒险可通过分支预测、延迟槽或提前计算分支目标来缓解",
+        "所有冒险都可以仅通过增加流水线级数来消除"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：结构冒险源于多条指令在同一时钟周期争用同一硬件资源（如单端口存储器）。B 正确：RAW（写后读）是最常见的数据冒险，可用转发（旁路）技术解决。C 正确：控制冒险可用分支预测、延迟槽、提前计算分支目标等方法缓解。D 错误：增加流水线级数不能消除冒险，反而可能加重数据冒险与控制冒险。故选 A、B、C。",
+      "difficulty": "",
+      "subject": "计算机组成原理",
+      "topic": "co-c05-n5",
+      "courseId": "course-computer-organization",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "co-c05-n5"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "computer-organization.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留流水线冒险及解决技术考点，重写解析逐项给出判定依据",
+        "repairReasons": [
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,1,2] 不一致",
+          "原解析对各类冒险的成因与解决技术未逐项展开"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "bc3c31d868783748094d3e35e1d7761b7d14a059c6e5541217ee299c31581f9c",
+        "oldContentHash": "a97ae6dc13aaaf48ff6c9210b86a9f14af43c813f65ab512c56cffb66e78b415"
+      }
+    },
+    {
+      "id": "ds-c01-n6-q1",
+      "type": "single",
+      "prompt": "下列关于空间复杂度的叙述中，正确的是：",
+      "options": [
+        "空间复杂度 S(n) 包含输入数据本身占用的存储空间",
+        "若某算法的辅助空间不随问题规模 n 增长，即 S(n)=O(1)，则通常称该算法为原地算法",
+        "递归算法的空间复杂度等于其时间复杂度",
+        "空间复杂度只统计算法中变量的个数，与变量类型无关"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "空间复杂度衡量算法执行时除输入数据外额外占用的辅助空间随问题规模 n 的增长量级，不包含输入数据本身（A 错误）。若辅助空间不随 n 增长，即 S(n)=O(1)，按教材通常约定称该算法为原地（就地）算法（B 正确）。递归算法的空间复杂度取决于递归深度与每层栈帧大小，与时间复杂度没有必然关系（C 错误）。空间复杂度统计的是存储空间的增长量级，不能只按变量个数判断，也与变量类型无关（D 错误）。故选 B。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c01-n6",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c01-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留空间复杂度与原地算法考点，改写选项 B 为教材约定口径并重写解析",
+        "repairReasons": [
+          "选项 B\"若 S(n)=O(1) 则称原地算法\"与\"就地操作\"的严格定义存在口径差异，独立求解判定无正确选项",
+          "解析未说明教材通常约定，导致可发布性争议"
+        ],
+        "oldFailureReasons": [
+          "independent:四个选项均不正确，题目无正确选项；若必须单选，题目本身存在缺陷。",
+          "semantic:标准答案为 B（S(n)=O(1) 即原地算法），但 independent 判定 B 不严格成立并给出 finalAnswer=-1，二者实质不一致; 严格来说 S(n)=O(1) 仅表示辅助空间为常数，原地算法还要求在原数据上就地操作，二者并非完全等价，题目表述存在瑕疵; 若按教材常见约定将 O(1) 辅助空间等同于原地算法，则 B 可视为正确；但 independent 未给出可发布的确定答案，教学上不可直接发布; 解析与标准答案一致，但与 independent 结论冲突"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "ffbd5afc75b7d4dfa75b0c6bdf606d294cea7c7f572e418e019e907f98d89cee",
+        "oldContentHash": "3f4988707db1be55f05a5dea10f6392eb262e9734c8343896f55fc8b2015f665"
+      }
+    },
+    {
+      "id": "ds-c02-n6-q9",
+      "type": "single",
+      "prompt": "一个带头结点的循环单链表只设尾指针 rear，不设头指针。初始时链表为空，随后依次执行：插入元素 A、B、C（均在尾部插入），再删除队首元素一次。删除后，rear->next->next->data 的值是（ ）。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "空（无首元结点）"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "带头结点的循环单链表只设尾指针 rear：rear->next 始终指向头结点，头结点之后的第一个结点即首元结点。① 初始为空时头结点自环，rear 指向头结点。② 尾部依次插入 A、B、C 后，链表为 头结点 → A → B → C → 头结点，rear 指向 C。③ 删除队首元素 A：头结点指向 B，链表为 头结点 → B → C → 头结点，rear 仍指向 C。此时 rear->next 是头结点，rear->next->next 是首元结点 B，其 data 值为 B。故选 B。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c02-n6",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c02-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留带头结点循环单链表尾指针考点，重写解析给出完整指针变化过程",
+        "repairReasons": [
+          "审核链独立求解在链表指针关系上推导错误，与标准答案 B 不一致",
+          "原解析步骤过简，未说明 rear->next 始终指向头结点"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:独立解题推导错误：删除队首 A 后链表为 H->B->C->H，rear 指向 C，故 rear->next=H，rear->next->next=B，应选 B（answer=1），而非 C。; 独立解题的 optionChecks 与标准答案矛盾，且自身推导中 rear->next=B 的说法错误（rear->next 应为头结点 H）。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "9eeae165e77db8b1d2cf7ac4d4d52bae1ac66ff89ed249f32674588df36ee256",
+        "oldContentHash": "90fbd323a5b655df0e34548e0edf38104ce004385a61d92d04ec6b472499a881"
+      }
+    },
+    {
+      "id": "ds-c03-n1-q4",
+      "type": "multiple",
+      "prompt": "关于顺序栈（采用 top 指向栈顶元素所在下标的约定，数组容量为 MaxSize），下列说法中正确的有哪些？",
+      "options": [
+        "空栈时 top 的值为 -1，栈满时 top 的值为 MaxSize-1",
+        "栈中当前元素个数等于 top+1",
+        "入栈操作应先执行 data[top]=x，再执行 top=top+1",
+        "出栈操作在栈非空时，先取出 data[top]，再执行 top=top-1"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A 正确：top 指向栈顶元素，空栈时 top = -1，栈满时 top = MaxSize-1。B 正确：栈中元素个数 = top - (-1) = top + 1。C 错误：入栈必须先执行 top = top + 1，再执行 data[top] = x；若先写 data[top] 再自增，会把新元素写在原栈顶位置并覆盖原栈顶元素。D 正确：出栈在栈非空时先取出 data[top]，再执行 top = top - 1。故选 A、B、D。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c03-n1",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c03-n1"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留顺序栈 top 约定与基本操作考点，重写解析逐项说明入栈/出栈顺序",
+        "repairReasons": [
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,1,3] 不一致",
+          "原解析对 C 的错误原因（入栈顺序）说明过简"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "35db6a0d2a7ffd04096608441ff646f9bf8e6aae3d773372ce7a92a2e410083d",
+        "oldContentHash": "826ac5c41ca14c6a03b628a7c27429b326852ddd0c90d69ecee134892d616425"
+      }
+    },
+    {
+      "id": "ds-c04-n1-q4",
+      "type": "multiple",
+      "prompt": "关于串的存储结构与操作，下列说法正确的有：",
+      "options": [
+        "定长顺序存储中，若连接结果长度超过 MAXLEN，通常截断或报错",
+        "堆分配存储按实际长度动态申请空间，末尾常置 '\\0'，灵活性优于定长顺序存储",
+        "链式存储中每个结点存 4 个字符时，求子串、比较等操作通常需要遍历结点",
+        "链式存储下连接两个串只需修改尾结点指针，时间复杂度为 O(1)，且被连接的串不受影响，二者仍完全独立"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：定长顺序存储容量固定，连接结果超过 MAXLEN 时需截断或报错。B 正确：堆分配存储按实际长度动态申请空间，末尾常置 '\\0'，灵活性优于定长顺序存储。C 正确：链式存储把字符分块存于结点，求子串、比较等操作需要遍历结点。D 错误：链式连接虽然只需修改尾指针（O(1)），但会让被连接串与结果串共享结点、破坏其独立性，之后对任一串的修改可能影响另一个串。故选 A、B、C。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c04-n1",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c04-n1"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留串的存储结构与操作考点，改写选项 D 为明确的错误表述并重写解析",
+        "repairReasons": [
+          "选项 D\"不影响被连接串的独立性\"与链式连接共享结点的实际后果矛盾，审核链判定 D 表述仍有歧义",
+          "解析对 D 的否定理由与选项字面表述未对齐"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:independent 的 finalAnswer 为 null，未给出标准答案 [0,1,2]，与标准答案不一致; 独立解析对 D 的理由与标准答案解析不一致：标准答案称链式连接 O(1) 但破坏 B 独立性，独立解析称连接通常需复制字符、时间复杂度一般不是 O(1)，两种说法均可能成立但未统一，且未落实标准答案的 O(1) 前提; 选项 D 本身表述为“只需修改尾结点指针，时间复杂度为 O(1)，且不会影响被连接串的独立性”，该说法整体错误，但独立解析未明确指出其 O(1) 部分在特定实现下可能成立，仅以“一般不是 O(1)”否定，教学上易产生歧义"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "2e455aa532af553bcb2e83e6167b4210b473720e403a7c0ad747f61e8b51d0b3",
+        "oldContentHash": "a0218c9982e804570b54162f0dd4c157f17c25fd579a6f90b475e37389194250"
+      }
+    },
+    {
+      "id": "ds-c05-n1-q12",
+      "type": "multiple",
+      "prompt": "关于树的基本概念与性质，下列说法中正确的有哪些？（多选）",
+      "options": [
+        "树的度是树中所有结点度的最大值",
+        "n 个结点的树中，所有结点的度之和等于 n",
+        "树中任意两个结点之间有且仅有一条简单路径",
+        "删除树的根结点后，剩余部分构成一个森林"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：树的度定义为树中所有结点度的最大值。B 错误：n 个结点的树有 n-1 条边，所有结点的度数之和等于边数的 2 倍，即 2(n-1)，而不是 n。C 正确：树是连通无回路的图，任意两个结点之间有且仅有一条简单路径。D 正确：删除根结点后，其各子树互不相交，剩余部分构成森林。故选 A、C、D。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c05-n1",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c05-n1"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留树的基本概念与性质考点，修正解析中\"度之和等于 n\"的错误说明并重写解析",
+        "repairReasons": [
+          "解析中 B 项说明错误：\"度之和等于 n\"应为\"度之和等于 2(n-1)\"，独立求解据此判定答案不一致",
+          "审核链对 B 项错误原因与标准答案的口径不一致"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:标准答案 [0,2,3] 与 independent 的 finalAnswer=0 不一致（应为 [0,2,3]）; 解析中 B 项说明有误：度数之和应为 2(n-1)，而非 n-1（n-1 是边数）; independent 的 finalAnswer 格式与多选题答案格式不符"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "ccc563b884e96bd999de3e0dfb3179ed71c4adffff0b56e8f9eae287181cb829",
+        "oldContentHash": "9b0f3063c0fdc0805cae5150fbbe5948a448e88f8b9c4c68167f0acc9e712d28"
+      }
+    },
+    {
+      "id": "ds-c05-n3-q6",
+      "type": "single",
+      "prompt": "一棵高度为 6 的左单支树（根结点只有左孩子，依次向下共 6 个结点），采用顺序存储（按完全二叉树编号，空位用空标记占位）需要多少个数组单元？其中浪费的单元数是多少？",
+      "options": [
+        "32 个单元，浪费 26 个",
+        "63 个单元，浪费 57 个",
+        "31 个单元，浪费 25 个",
+        "64 个单元，浪费 58 个"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "左单支树共 6 个结点，按完全二叉树的层序编号依次为 1、2、4、8、16、32，最后一个结点编号为 32，因此顺序存储需要 32 个数组单元；其中实际存放 6 个结点，浪费 32 - 6 = 26 个单元。63/57 对应的是高度为 6 的满二叉树，与题设\"共 6 个结点\"不符。故选 A。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c05-n3",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c05-n3"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留单支树顺序存储单元数考点，修正答案为 32 单元/浪费 26 并重写解析",
+        "repairReasons": [
+          "选项错误：高度 6 的左单支树按完全二叉树编号为 1,2,4,8,16,32，需 32 个单元、浪费 26 个，原选项 63/57 对应满二叉树",
+          "解析直接套用 2^h-1 公式，与\"共 6 个结点\"矛盾"
+        ],
+        "oldFailureReasons": [
+          "independent:题目描述“高度为6的左单支树共6个结点”按完全二叉树编号最大编号为32，应需32单元浪费26，但选项无此答案；选项A对应高度6的满二叉树结点数63，可能题目表述或选项存在歧义",
+          "semantic:题目明确左单支树共6个结点，按完全二叉树编号结点依次为1,2,4,8,16,32，最大编号32，应需32个数组单元、浪费26个，但选项中无此答案; 标准答案A（63单元、浪费57）对应的是高度为6的满二叉树结点数2^6-1=63，与题干“左单支树共6个结点”矛盾; independent推导已发现正确答案应为32/26且选项无匹配，却仍强行选择A，与自身推导不一致; 解析未指出题目或选项存在错误，直接套用2^h-1公式，教学上会误导学生认为单支树顺序存储需要63个单元"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "2a6e60663d35cbb0e0c49a7a94aa2ea0db05e953cc3a977832f20649bb2b5942",
+        "oldContentHash": "a962497b1a2a89efb7314ef74075d92f0a3ae2ce912ec5d0c6527fafa9496f70"
+      }
+    },
+    {
+      "id": "ds-c07-n2-q5",
+      "type": "single",
+      "prompt": "对有序表 {11, 25, 33, 42, 56, 68, 79} 采用折半查找（mid = ⌊(low+high)/2⌋ 向下取整，下标从 0 开始）。下列关于其判定树的叙述，正确的是：",
+      "options": [
+        "判定树的根结点是 33，左子树根结点是 25，右子树根结点是 68",
+        "判定树的根结点是 42，左子树根结点是 25，右子树根结点是 68",
+        "判定树的根结点是 42，左子树根结点是 33，右子树根结点是 56",
+        "判定树的根结点是 42，左子树根结点是 11，右子树根结点是 79"
+      ],
+      "parts": null,
+      "answer": 1,
+      "explanation": "n = 7，下标 0..6。low = 0、high = 6，mid = ⌊(0+6)/2⌋ = 3，a[3] = 42，故判定树根为 42。左区间 0..2 的 mid = ⌊(0+2)/2⌋ = 1，a[1] = 25，左子树根为 25；右区间 4..6 的 mid = ⌊(4+6)/2⌋ = 5，a[5] = 68，右子树根为 68。故判定树根为 42、左子树根为 25、右子树根为 68，选 B。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n2",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c07-n2"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留折半查找判定树考点，明确 mid 取整约定并重写解析",
+        "repairReasons": [
+          "题目缺 mid 取整约定，触发确定性检查 needs-manual，无法发布",
+          "解析未给出判定树各层根结点的完整推导"
+        ],
+        "oldFailureReasons": [
+          "deterministic-needs-manual"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "c863acadddfe2ca804b73986321b8cbd614ac957274b4e8b8b9eed69d785e096",
+        "oldContentHash": "58df9e9b7ec86c3739dd7e95ee3addbc12ec6a8c314f444e6cdb75762db75d26"
+      }
+    },
+    {
+      "id": "ds-c07-n2-q4",
+      "type": "multiple",
+      "prompt": "关于折半查找与判定树（mid = ⌊(low+high)/2⌋ 向下取整），下列说法正确的有（　）。",
+      "options": [
+        "折半查找要求线性表采用顺序存储且关键字有序",
+        "n 个元素的折半查找判定树高度约为 log₂(n+1)，成功查找最多比较 ⌊log₂n⌋+1 次",
+        "折半查找判定树中，失败查找的比较次数等于对应外部结点的层数减 1",
+        "折半查找既适用于顺序存储的有序表，也适用于单链表存储的有序表"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：折半查找要求线性表采用顺序存储且关键字有序，以便随机访问中间位置。B 正确：n 个元素的折半查找判定树高度约为 log2(n+1)，成功查找最多比较 ⌊log2 n⌋ + 1 次。C 正确：失败查找会落到外部结点（空指针），比较次数等于对应外部结点的层数减 1。D 错误：单链表无法随机访问中间位置元素，不能直接使用折半查找。故选 A、B、C。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n2",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c07-n2"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留折半查找判定树性质考点，补充 mid 取整约定消除确定性检查 needs-manual 并重写解析",
+        "repairReasons": [
+          "题目含\"折半查找\"但未给出 mid 取整约定，确定性检查判 needs-manual，无法发布",
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,1,2] 不一致"
+        ],
+        "oldFailureReasons": [
+          "deterministic-needs-manual",
+          "independent:独立求解与标准答案不一致"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "3cfc65a318072de1b31d660c187e0ab2e900eb13b56f31df51a91ab32223b56c",
+        "oldContentHash": "405890830622929c6362a69e97c159e90b0d614b98019fb1b0ccae247e9f60ec"
+      }
+    },
+    {
+      "id": "ds-c07-n4-q4",
+      "type": "multiple",
+      "prompt": "关于 B 树的插入与删除调整，下列说法正确的有：",
+      "options": [
+        "向结点插入关键字后若关键字数达到 m，则从中间位置分裂，中间关键字上移到父结点",
+        "B 树插入关键字后树高一定增加 1",
+        "删除关键字后若结点关键字数少于 ⌈m/2⌉-1，可先向兄弟借关键字，兄弟不足时与兄弟合并",
+        "B 树所有叶结点都在同一层，这是 B 树保持平衡的重要性质"
+      ],
+      "parts": null,
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A 正确：插入后结点关键字数达到 m（即超过 m-1 的上限）时，从中间位置分裂，中间关键字上移到父结点。B 错误：多数插入只在叶结点内部完成，树高不变；只有根结点分裂时树高才增加 1。C 正确：删除后若结点关键字数少于 ⌈m/2⌉-1，可先向兄弟借关键字，兄弟关键字不足时与兄弟合并。D 正确：B 树所有叶结点都在同一层，这是它保持平衡的关键性质。故选 A、C、D。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c07-n4",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c07-n4"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留 B 树插入删除调整考点，重写解析使 A/C/D 正确、B 错误的判定有依据",
+        "repairReasons": [
+          "审核链独立求解未给出多选答案集合，与标准答案 [0,2,3] 不一致",
+          "原解析对 B 项（树高一定增加）的否定说明过简"
+        ],
+        "oldFailureReasons": [
+          "independent:独立求解与标准答案不一致",
+          "semantic:independent 的 finalAnswer 为 0，但其推导、optionChecks 与标准答案均确认正确选项为 [0,2,3]，多选题答案未落实为完整选项集合"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "6c209167e412b80ee172992ec9aa3f44fa1c8b1f42bfa19a5fe324c771f086a4",
+        "oldContentHash": "6adf6519825f13b44cf886dd65d12b67dcb060bdbf2d33e806fbfc1cbfb96342"
+      }
+    },
+    {
+      "id": "ds-c08-n6-q1",
+      "type": "single",
+      "prompt": "关于败者树的结构与操作，下列说法正确的是：",
+      "options": [
+        "败者树的叶子结点存放各路当前关键字，内部结点存放该子树中的胜者，胜者沿路径上浮至根结点",
+        "败者树建树需要 O(k log k) 时间，每次选出新的最小者后调整需要 O(k) 时间",
+        "败者树是完全二叉树，k 路归并时建树需 O(k)，每次调整 O(log k)，可减少多路归并中的比较次数",
+        "败者树只能用于内部排序，不能用于外部排序的多路归并阶段"
+      ],
+      "parts": null,
+      "answer": 2,
+      "explanation": "败者树是完全二叉树：叶子结点存放 k 路归并中各路的当前关键字，内部结点存放其两个子结点比较中的败者，胜者继续向上比较并最终浮到根结点，因此内部结点存的不是胜者。A 错误：内部结点存放的是败者，不是胜者。B 错误：建树需要 O(k) 时间，每次选出新的最小者后只需沿路径调整 O(log k)，不是 O(k)。C 正确：败者树是完全二叉树，k 路归并时建树 O(k)，每次调整 O(log k)，可减少多路归并中的比较次数。D 错误：败者树正是用于外部排序的多路归并阶段。故选 C。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c08-n6",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c08-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留败者树结构与操作考点，重写解析明确内部结点存败者、建树 O(k)",
+        "repairReasons": [
+          "审核链独立求解把选项 A\"内部结点存放胜者\"判为基本正确，与败者树定义冲突，语义复核未通过",
+          "原解析未逐项说明 A、B 的结构/复杂度错误"
+        ],
+        "oldFailureReasons": [
+          "semantic:独立解题的 optionChecks 中称“A: 描述基本正确”，与自身 derivation 及标准答案（A 错误，因内部结点存败者而非胜者）矛盾；A 的表述“内部结点存放该子树中的胜者”是败者树定义的关键错误，必须判错。; 独立解题 derivation 中“或按教材表述保存胜者”表述含混，败者树内部结点严格存败者，不应引入歧义。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "5e79df944ca9437b113924af5ee98ff9de47b4ae16bf46e13701fca7e4b07a86",
+        "oldContentHash": "ec5a4d5aa4b2a40ee13afc623b0d3677cef8fd0854278e30b6e9cef170a81474"
+      }
+    },
+    {
+      "id": "ds-c09-n3-q2",
+      "type": "single",
+      "prompt": "分数背包问题中，背包容量 W=10，有 3 件物品：物品 1 重 w1=6、价值 v1=12；物品 2 重 w2=4、价值 v2=8；物品 3 重 w3=3、价值 v3=9。采用按单位价值降序的贪心策略，能装则全装，装不下则装一部分，求背包中物品的最大总价值。",
+      "options": [
+        "23",
+        "25",
+        "27",
+        "29"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "各物品单位价值：物品 1 为 12/6 = 2，物品 2 为 8/4 = 2，物品 3 为 9/3 = 3。按单位价值降序：物品 3（3）→ 物品 1（2）→ 物品 2（2）。依次装：物品 3 全装（重 3，价值 9），剩余容量 7；物品 1 全装（重 6，价值 12），剩余容量 1；物品 2 只能装 1/4（重 1，价值 2）。总价值 = 9 + 12 + 2 = 23。故选 A。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c09-n3",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c09-n3"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留分数背包贪心考点，修正选项为 23 并重写解析",
+        "repairReasons": [
+          "选项错误：按单位价值降序贪心，总价值为 9+12+2=23，四个选项都不含 23",
+          "解析自行修正选项后未落实为可发布题目"
+        ],
+        "oldFailureReasons": [
+          "structural:explanation-unresolved:选项设置有误"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "646276b2189639b904e9d98de2cbaaa6fce0a91491a8d5e23cfc0568af7a7fd3",
+        "oldContentHash": "c58d42270a95d351f020d1e1476d1107f15e270f88ec5f21b30abf2d191a839e"
+      }
+    },
+    {
+      "id": "ds-c10-n6-q2",
+      "type": "single",
+      "prompt": "对含 n 个元素的有序顺序表做折半查找，查找成功时最多比较次数为 ⌊log2 n⌋ + 1。现有序表含 1023 个元素，某同学把循环条件误写成 low < high（正确应为 low <= high），且 high 初值为 n-1、mid 向下取整（mid = ⌊(low+high)/2⌋）。按此错误代码，最多能比较多少次后结束（即最多比较次数）？",
+      "options": [
+        "9 次",
+        "10 次",
+        "11 次",
+        "1023 次"
+      ],
+      "parts": null,
+      "answer": 0,
+      "explanation": "初始区间长度 1023。循环条件 low < high 等价于区间长度 ≥ 2 时才进行比较。每次取 mid = ⌊(low+high)/2⌋ 比较后，新区间长度最多为 ⌈(L-1)/2⌉，区间长度序列为 1023 → 511 → 255 → 127 → 63 → 31 → 15 → 7 → 3 → 1。对应比较次数为 9 次：在长度 3 的区间完成第 9 次比较后，两指针相遇或交叉，区间长度变为 1，循环条件不再成立而退出。因此错误代码最多比较 9 次，选 A。",
+      "difficulty": "",
+      "subject": "数据结构",
+      "topic": "ds-c10-n6",
+      "courseId": "course-data-structures",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "nodeIds": [
+        "ds-c10-n6"
+      ],
+      "scene": "course",
+      "course": null,
+      "courseFile": "data-structures.json",
+      "version": 2,
+      "questionVersion": 2,
+      "_meta": {
+        "oldVersion": 1,
+        "oldStatus": "quarantined",
+        "repairSummary": "保留折半查找错误循环条件考点，修正答案为 9 次并重写解析",
+        "repairReasons": [
+          "答案错误：low<high 时区间长度序列 1023→511→…→3→1，最多比较 9 次，原 answer 指向 10 次",
+          "解析结论为 9 次而答案字段为 10 次，解析与答案矛盾"
+        ],
+        "oldFailureReasons": [
+          "deterministic-needs-manual",
+          "independent:按 low<high、high=n-1 的错误代码，最大比较次数为 1022 次，但选项中没有该答案，因此本题无正确选项。",
+          "semantic:独立解答声称区间长度每次只缩小 1、最多执行 1022 次，这是错误的：mid=floor((low+high)/2) 时，high=mid 使区间长度至少减半，low=mid+1 也使区间长度至少减半（长度≥2 时），因此不可能每次只缩小 1。; 标准答案的区间长度序列 1023→512→256→…→2→1 共 9 次二分收缩，第 10 次时 low==high 循环退出，最多比较 9 次，选 A，这一推导是正确的。; 独立解答的 finalAnswer 为 -1（无正确选项）与标准答案 A（9 次）实质不一致。; 独立解答的 optionChecks 全部错误，不能发布。"
+        ],
+        "structuralWarnings": [],
+        "deterministicStatus": "not_applicable",
+        "newContentHash": "df900d749113a070b718df5fd4df43d009c9585319c11313df2cc14a868a3303",
+        "oldContentHash": "5e4aa29c9b94cfb0a73bd82a6278704165a83a2de72a34350142c2eb31ac65eb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:21:29+0800",
+  "total": 11,
+  "approved": 2,
+  "rejected": 9,
+  "questions": [
+    {
+      "id": "os-c04-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "e051de5232ddba695450239c1c27fa05af248b1619ab6fbf8a3acb086bf5c75e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n01-q4",
+          "derivation": "临界区问题的四个准则通常表述为：空闲让进（progress）、忙则等待（mutual exclusion）、有限等待（bounded waiting）和让权等待（让出CPU，避免忙等）。因此空格应填“让权”。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 回忆临界区管理四准则：空闲让进、忙则等待、有限等待、让权等待。\\n2. 题干已列出前三项，缺第四项。\\n3. 第四项为“让权等待”，即进程不能进入临界区时应释放CPU，而不是忙等。",
+              "answer": "让权"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "f9048d888795ac38b8f624216a0c0847d471c41d8675c08e3f19dfe2cf7a59b9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n02-q4",
+          "derivation": "Peterson算法中，进程i进入区先置flag[i]=true，再置turn=j，表示若双方都想进入，则turn指向对方，使自己等待。因此空格应填j。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. Peterson算法进入区：flag[i]=true; turn=j;\\n2. turn=j表示进程i主动把优先权让给进程j。\\n3. 因此空格填j。",
+              "answer": "j"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "f6fb293fafd718f72480437edf080baaa9fbf4ffa11a83c0bbdf0ba954b2b0e7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n03-q1",
+          "derivation": "TestAndSet（TSL）是一条处理器指令，其语义是原子地读取内存单元的旧值并将其置为 true。要实现互斥，关键在于“读旧值”和“写 true”之间不能被其他处理器或中断观察到中间状态，否则两个进程可能同时读到 false 而都进入临界区。这一原子性不能由用户程序中的锁保证（锁本身正是要用 TSL 实现，存在循环依赖）；也不能由操作系统调度器保证（调度器只决定进程何时运行，不能保证一条指令内部读写不被打断或在多核上不交错）；编译器插入的内存屏障只约束编译器/CPU 对内存访问的重排序与可见性，不能把两条普通读写合并成原子操作。TSL 的原子性由处理器硬件在指令执行期间保证（通常通过锁总线或缓存一致性协议实现），因此选 C。",
+          "optionChecks": [
+            "A: 错误。用户程序中的互斥锁正是依赖 TSL 等原子指令实现的，不能反过来保证 TSL 的原子性，否则形成循环依赖。",
+            "B: 错误。调度器只负责进程调度与切换，无法保证一条指令内部的读写操作不可分割，多核环境下更无法阻止其他处理器并发访问。",
+            "C: 正确。TSL 是处理器提供的原子指令，硬件保证其“读旧值并置 true”在指令执行期间不可分割。",
+            "D: 错误。内存屏障只限制内存访问的顺序和可见性，不能将普通读写操作变为原子操作。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "86780832837ca3e590ebf30929e64b8cf7c9daf0d3aeb224858abd8224adb5b5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "derivation": "题目限定单处理器系统，要求临界区代码执行期间不被中断切换。在单处理器上，进程切换只能由中断（时钟中断、I/O 中断等）或陷入内核触发；若在进入临界区前关中断（禁止中断），则当前进程不会被中断打断，也就不会发生进程切换，直到临界区执行完毕后开中断。因此应填“关中断”（或“禁止中断”）。注意：关中断只适用于单处理器；多处理器下其他处理器仍可并发执行，必须配合原子指令/锁。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 单处理器系统中，进程切换由中断触发。2. 进入临界区前执行“关中断”（禁止中断），可阻止中断发生，从而阻止进程切换。3. 临界区执行完毕后“开中断”恢复。4. 该方法仅适用于单处理器，多处理器需配合硬件原子指令。",
+              "answer": "关中断（禁止中断）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "d85ba1bf134c7762f2e9c3b3525abb84c257c4bd59403906b0ca13ba3b1bf79e",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "准则中的有限等待在 TSL 自旋下依赖调度公平性，严格公平需额外机制；题目未指定准则清单，按常见三项（互斥、空闲让进、有限等待）回答。",
+        "result": {
+          "id": "os-c04-n03-q3",
+          "derivation": "（1）TSL(lock) 原子地读取旧值并置 true，因此多个进程同时执行 while(TSL(lock)); 时，只有一个能读到 false 并进入临界区，其余读到 true 继续等待。退出区执行 lock=false。临界区准则：①互斥：同一时刻至多一个进程在临界区；②空闲让进：lock=false 时等待者可立即进入；③有限等待：在有限次调度下等待者最终进入（TSL 本身不保证严格公平，但通常按准则要求说明满足互斥、空闲让进、有限等待；若严格要求公平性需额外机制）。（2）关中断只影响当前处理器，其他处理器仍可执行并访问共享变量，故多处理器下不能保证互斥。（3）忙等待消耗 CPU、增加总线/缓存争用，适合临界区很短、竞争低、多处理器且无阻塞开销可接受的场景。",
+          "optionChecks": [
+            "A: 伪代码：while(TSL(lock)); 临界区; lock=false;",
+            "B: 关中断仅对本 CPU 有效，多处理器下其他 CPU 仍可进入临界区",
+            "C: 忙等待浪费 CPU、增加争用，适合短临界区/低竞争/多处理器场景"
+          ],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 初始化 lock=false。2. 进入区：while(TSL(lock)); 3. 临界区。4. 退出区：lock=false。5. TSL 原子性保证互斥；lock=false 后等待者可进入（空闲让进）；有限等待在有限调度下成立。",
+              "answer": "while(TSL(lock)); 临界区; lock=false; 满足互斥、空闲让进、有限等待准则。"
+            },
+            "p2": {
+              "steps": "关中断只阻止本处理器响应中断，不阻止其他处理器执行代码或访问共享数据，因此多处理器下无法保证互斥。",
+              "answer": "关中断仅对当前处理器有效，其他处理器仍可并发进入临界区。"
+            },
+            "p3": {
+              "steps": "忙等待持续占用 CPU、增加总线/缓存争用；适用于临界区短、竞争少、多处理器且可接受 CPU 浪费的场景。",
+              "answer": "代价：CPU 浪费、争用增加；适用：短临界区、低竞争、多处理器。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "准则中的有限等待在 TSL 自旋下依赖调度公平性，严格公平需额外机制；题目未指定准则清单，按常见三项（互斥、空闲让进、有限等待）回答。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "独立解答中关于有限等待的表述存在轻微不严谨：TSL 自旋本身不保证公平性，严格有限等待依赖调度公平或额外机制；但独立解答已明确标注该限定，且与解析一致，不影响教学可发布性。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:准则中的有限等待在 TSL 自旋下依赖调度公平性，严格公平需额外机制；题目未指定准则清单，按常见三项（互斥、空闲让进、有限等待）回答。"
+      ]
+    },
+    {
+      "id": "os-c04-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "fd8eefff74c7175b9920716ec5acf999ad6bbdd6f5feb0dff6ee493f7d6ab9c5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n04-q4",
+          "derivation": "记录型信号量 S.value 表示可用资源数；value<0 时，|value| 等于等待队列中阻塞进程数。当前 value=-3，故阻塞进程数为 3。",
+          "optionChecks": [
+            "A: 3"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "7fb36922de6395afd193fb31e81cb77f62f838705f5e402d14c3db9319bcf960",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n05-q4",
+          "derivation": "条件变量（condition variable）是管程中用于进程同步的机制，与信号量（semaphore）不同。信号量的 signal（V 操作）会增加计数器的值，即使当前没有进程在等待，信号量的值也会增加，这个增加会被后续的 wait 操作消耗。而条件变量的 signal 操作（通常写作 signal(c) 或 c.signal()）只用于唤醒在该条件变量上等待的进程。如果没有进程在该条件变量上等待，signal 操作不产生任何效果（即无操作、空操作），不会像信号量那样留下一个“计数”供后续使用。这是条件变量与信号量的关键区别之一。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 回顾条件变量的定义：条件变量是管程中用于让进程在某个条件不满足时等待、并在条件满足时被唤醒的机制。\n2. 回顾 signal(c) 的语义：唤醒在条件变量 c 上等待的一个进程；若无进程等待，则不执行任何动作。\n3. 与信号量对比：信号量的 V 操作会增加计数值，即使无等待者也会留下计数；条件变量的 signal 不会留下任何“计数”。\n4. 因此，当没有进程在该条件变量上等待时，signal 操作的效果是“无操作”（或“空操作”、“不产生任何效果”）。",
+              "answer": "无操作（空操作，不产生任何效果）"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "b5b5947e482bac1d8708d326e1ea258dad5ee1ed1e01e864e936ebed68316a9a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n06-q4",
+          "derivation": "在有界缓冲区问题中，缓冲区总容量为 n。empty 信号量表示当前空缓冲区的数量（即可用的空槽位数）。初始时缓冲区为空，所有 n 个缓冲区都是空的，因此 empty 的初值应为 n。相应地，full（表示已占用缓冲区数量）的初值为 0，mutex（互斥访问缓冲区）的初值为 1。生产者在放入产品前执行 wait(empty)（减少一个空槽位），放入后执行 signal(full)；消费者在取出产品前执行 wait(full)，取出后执行 signal(empty)。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 有界缓冲区大小为 n，表示最多可同时存放 n 个产品。\n2. empty 表示“空缓冲区数量”，即当前可用的空槽位数。\n3. 初始时缓冲区为空，所有 n 个槽位都是空的。\n4. 因此 empty 的初值应设置为 n。\n5. 验证：生产者 wait(empty) 后 empty 减 1，消费者 signal(empty) 后 empty 加 1，empty 始终在 [0, n] 范围内，符合语义。",
+              "answer": "n"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n07-q3",
+      "questionVersion": 1,
+      "contentHash": "922cfe23253b5bf5cc9e84b32f12fe0b96d56a8beb9ed1518c3bf45c1b5d6d72",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c04-n07-q3",
+          "derivation": "设进程 P1 的申请顺序为 wait(S1)、wait(S2)，进程 P2 的申请顺序为 wait(S2)、wait(S1)。若并发执行时出现如下交错：P1 先获得 S1，P2 先获得 S2；随后 P1 执行 wait(S2) 被阻塞，P2 执行 wait(S1) 被阻塞。此时 P1 持有 S1 并等待 S2，P2 持有 S2 并等待 S1，资源分配图中形成环路，满足死锁的循环等待条件，因此可能发生死锁。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 两个进程以相反顺序申请互斥信号量，可能分别先获得一个信号量。\\n2. 随后各自等待对方持有的另一个信号量。\\n3. 双方互相等待且都不释放已持有资源，形成循环等待。\\n4. 这正是死锁的典型情形。",
+              "answer": "死锁"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c04-n07-q1",
+      "questionVersion": 1,
+      "contentHash": "cff5a675163a56172d4d47db12fd528272d67417a05b502f43248a2463f03982",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c04-n07-q1",
+          "derivation": "采用经典信号量定义：P(S) 先执行 S=S-1，若 S<0 则调用进程阻塞；V(S) 先执行 S=S+1，若 S≤0 则唤醒一个等待进程。初值 S=1。第一次 P(S)：S=1-1=0，因 0≥0，P1 继续执行。第二次 P(S)：S=0-1=-1，因 -1<0，P1 被阻塞。因此阻塞时 S=-1。",
+          "optionChecks": [
+            "A: 1，错误；第一次 P 后已变为 0，第二次 P 后不可能仍为 1。",
+            "B: 0，错误；这是第一次 P 后的值，不是第二次 P 阻塞时的值。",
+            "C: -1，正确；第二次 P 执行 S=0-1=-1 后因 S<0 阻塞。",
+            "D: -2，错误；P1 只执行了两次 P，S 仅减少 2，从 1 变为 -1。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c04-n07-q2",
+      "questionVersion": 1,
+      "contentHash": "794dd86f070c9dcb5c86e7ade206b736fb96a629ace662c3df5de61e4d0d5df2",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确信号量实现约定；本解答采用经典整型信号量（P 先减后判断、V 先加后唤醒）的常见教材语义。若采用某些教材中“阻塞时信号量保持为 0”的实现，则第 1 题答案会变为 0，但该表述与题干“第二次 P(S) 时被阻塞”及常见 408 教材约定不一致。",
+        "result": {
+          "id": "os-c04-n07-q2",
+          "derivation": "按经典信号量语义逐项分析。P(S)：S=S-1，若 S<0 则阻塞；V(S)：S=S+1，若 S≤0 则唤醒一个等待进程。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "初始 S1=1，S2=0。A 先执行完毕：A 的 P(S1) 使 S1=0；A 的 V(S2) 使 S2=1。随后 B 执行：B 的 P(S2) 使 S2=0；B 的 V(S1) 使 S1=1。因此最终 S1=1，S2=0。",
+              "answer": "S1=1，S2=0"
+            },
+            "p2": {
+              "steps": "B 先执行时，S2 初值为 0。B 的 P(S2) 先使 S2=-1，因 S2<0，B 被阻塞并进入 S2 的等待队列。之后 A 执行 P(S1)（S1 由 1 变为 0）和 V(S2)：V(S2) 使 S2 由 -1 变为 0，且因 V 前 S2≤0，唤醒 S2 等待队列中的 B。B 被唤醒后继续执行 V(S1)，S1 由 0 变为 1。故由 A 的 V(S2) 唤醒 B，B 最终能够完成。",
+              "answer": "B 在 P(S2) 时因 S2<0 被阻塞；由 A 的 V(S2) 唤醒；B 最终能完成。"
+            },
+            "p3": {
+              "steps": "考虑所有可能的交错执行。若 A 先执行完毕，A 的 V(S2) 使 S2=1，B 随后可完成。若 B 先执行，B 在 P(S2) 阻塞，但 A 不依赖 B，仍可执行 P(S1) 和 V(S2)，从而唤醒 B。一般交错中，A 的 P(S1) 总能成功（S1 初值为 1，且只有 A 执行 P(S1)），A 不会被阻塞；A 一旦执行 V(S2)，B 即可继续。因此不存在双方互相等待、均无法推进的执行序列，程序不可能死锁。",
+              "answer": "不可能死锁；A 不会被阻塞，且 A 的 V(S2) 必能唤醒 B，双方总能完成。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未明确信号量实现约定；本解答采用经典整型信号量（P 先减后判断、V 先加后唤醒）的常见教材语义。若采用某些教材中“阻塞时信号量保持为 0”的实现，则第 1 题答案会变为 0，但该表述与题干“第二次 P(S) 时被阻塞”及常见 408 教材约定不一致。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c04-n07-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确信号量实现约定；本解答采用经典整型信号量（P 先减后判断、V 先加后唤醒）的常见教材语义。若采用某些教材中“阻塞时信号量保持为 0”的实现，则第 1 题答案会变为 0，但该表述与题干“第二次 P(S) 时被阻塞”及常见 408 教材约定不一致。"
+      ]
+    }
+  ]
+}

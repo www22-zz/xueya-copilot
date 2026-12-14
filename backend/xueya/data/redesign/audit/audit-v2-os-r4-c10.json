@@ -1,0 +1,626 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:26:28+0800",
+  "total": 12,
+  "approved": 10,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "os-c10-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "0b666d071e447f5dd61bb6d8f681450306357a07faa3f0b234abdd77d12777eb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q3",
+          "derivation": "题目描述同一进程内各线程共享地址空间、全局变量和堆，但各自拥有独立的栈、寄存器组和程序计数器。后进先出（LIFO）的存储区用于保存函数调用帧、局部变量和返回地址，这正是线程独立拥有的栈。寄存器组和程序计数器虽独立，但不是后进先出存储区；堆由进程共享；地址空间也是共享的。因此空格应填“栈”。",
+          "optionChecks": [],
+          "finalAnswer": "栈",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d2ca1d768862a0dbaad0832a7c8fabab0620d419f5d00afd995c3db8bcf3bad2",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n02-q1",
+          "derivation": "设 S1、S2 初值均为 1。A 执行 P(S1) 后 S1=0，B 执行 P(S2) 后 S2=0。随后 A 执行 P(S2) 被阻塞，B 执行 P(S1) 也被阻塞。两进程均等待对方持有的信号量，无法进入临界区，也无法执行 V 操作释放资源，形成循环等待。这是死锁而非饥饿：饥饿是某进程长期得不到调度或资源，而其他进程仍可推进；此处两个进程都永久阻塞。死锁必要条件包括互斥、占有并等待、不可剥夺、循环等待。修改方案是统一资源申请顺序，例如都先 P(S1) 再 P(S2)，释放时按相反顺序 V(S2)、V(S1)，即可破坏循环等待。",
+          "optionChecks": [],
+          "finalAnswer": "（1）不能继续推进，A 等待 S2、B 等待 S1，形成死锁；（2）属于死锁，满足互斥、占有并等待、不可剥夺、循环等待；（3）统一按 S1、S2 顺序申请，按 S2、S1 顺序释放。",
+          "parts": {
+            "p1": {
+              "steps": "A 执行 P(S1)：S1 由 1 变 0，A 获得 S1。B 执行 P(S2)：S2 由 1 变 0，B 获得 S2。A 接着执行 P(S2) 时 S2=0，A 阻塞；B 接着执行 P(S1) 时 S1=0，B 阻塞。由于双方都未执行 V 操作，S1、S2 永远保持 0，两个进程都不能进入临界区，也不能继续推进。",
+              "answer": "不能继续推进；A 等待 S2、B 等待 S1，二者互相阻塞，形成死锁状态。"
+            },
+            "p2": {
+              "steps": "饥饿是某进程长期得不到资源而其他进程仍可推进；本题中 A、B 均永久阻塞，系统状态不再变化，因此是死锁。死锁四个必要条件：互斥（S1、S2 为互斥信号量）、占有并等待（A 占 S1 等 S2，B 占 S2 等 S1）、不可剥夺（不能强制收回已获得的信号量）、循环等待（A→S2→B→S1→A）。",
+              "answer": "属于死锁；满足互斥、占有并等待、不可剥夺、循环等待四个必要条件（至少列出三个即可）。"
+            },
+            "p3": {
+              "steps": "让两个进程按相同顺序申请信号量，例如都先申请 S1 再申请 S2；释放时按相反顺序，即先 V(S2) 再 V(S1)。这样若 A 已获得 S1，B 会在 P(S1) 处等待而不会持有 S2，从而破坏循环等待条件。",
+              "answer": "统一申请顺序：A、B 均改为 P(S1); P(S2); 临界区; V(S2); V(S1);（或统一改为先 S2 后 S1，释放顺序相反）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "645bb8e7d76c060d73d3cb43f82f34094fa24920fb26cc8dafcd9d4d01321052",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q1",
+          "derivation": "（1）pipe(fd) 创建的管道有两个文件描述符：fd[0] 为读端，fd[1] 为写端。fork 后子进程继承两个端，父进程也保留两个端。若不关闭不用的端，会造成文件描述符泄漏；更重要的是，管道的 EOF 判定依赖“所有写端都已关闭”。父进程若保留 fd[0]，子进程关闭 fd[0] 后管道读端仍被父进程占用；子进程若保留 fd[1]，父进程关闭 fd[1] 后子进程仍持有写端，导致读端永远等不到 EOF。因此父子各自关闭不用的一端，既释放资源，又保证管道生命周期和 EOF 语义正确。\n\n（2）父进程 write(fd[1], \"HELLO\", 5) 写入 5 字节后关闭 fd[1]。子进程第一次 read(fd[0], buf, 5) 读到全部 5 字节，返回 n1=5。此时管道为空，且所有写端均已关闭，第二次 read 返回 0（EOF），故 n2=0。\n\n（3）若父进程 write 后不关闭 fd[1]，则子进程仍持有 fd[1]（虽然子进程已 close(fd[1])，但父进程的 fd[1] 仍打开），管道的写端引用计数不为 0，读端不会收到 EOF。子进程第二次 read 在管道为空时会阻塞等待新数据，而不是返回 0；只有当父进程关闭 fd[1] 或写入新数据后，read 才会返回。",
+          "optionChecks": [
+            "A: 不适用（简答题）",
+            "B: 不适用（简答题）",
+            "C: 不适用（简答题）",
+            "D: 不适用（简答题）"
+          ],
+          "finalAnswer": "（1）关闭不用的一端可释放文件描述符，并保证管道 EOF 语义正确：只有所有写端关闭后读端才返回 0，只有所有读端关闭后写端才可能收到 SIGPIPE/错误。（2）n1=5，n2=0。（3）子进程第二次 read 会阻塞等待，不会返回 0（EOF），因为父进程仍持有写端 fd[1]，管道写端未全部关闭。",
+          "parts": {
+            "p1": {
+              "steps": "pipe 创建 fd[0] 读端、fd[1] 写端；fork 后父子各继承两端。关闭不用端的原因：1) 释放文件描述符，避免泄漏；2) 保证管道 EOF 判定正确——读端只有在所有写端关闭后才返回 0，写端只有在所有读端关闭后才可能收到 SIGPIPE/错误。父进程关闭 fd[0]，子进程关闭 fd[1]，使管道生命周期正确。",
+              "answer": "关闭不用的一端可释放文件描述符，并保证管道 EOF 语义正确：只有所有写端关闭后读端才返回 0，只有所有读端关闭后写端才可能收到 SIGPIPE/错误。"
+            },
+            "p2": {
+              "steps": "父进程 write(fd[1], \"HELLO\", 5) 写入 5 字节后 close(fd[1])。子进程第一次 read(fd[0], buf, 5)：管道中有 5 字节，读满 5 字节，返回 n1=5。此时管道为空，且所有写端（父进程 fd[1] 已关闭，子进程 fd[1] 已关闭）均已关闭，第二次 read 返回 0 表示 EOF。",
+              "answer": "n1=5，n2=0"
+            },
+            "p3": {
+              "steps": "若父进程 write 后不关闭 fd[1]，则父进程仍持有写端 fd[1]，管道写端引用计数不为 0。子进程第二次 read 时管道为空，但因写端未全部关闭，read 不会返回 0（EOF），而是阻塞等待新数据。只有父进程关闭 fd[1] 或写入新数据后，read 才会返回。",
+              "answer": "子进程第二次 read 会阻塞等待，不会返回 0（EOF），因为父进程仍持有写端 fd[1]，管道写端未全部关闭。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "d2116dd7e95060a7611780d3506ffcb33774f4cecba0c1b9f5fe5c711e1e991f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n01-q2",
+          "derivation": "fork 创建子进程时，子进程复制父进程的文件描述符表，但父子进程的文件描述符指向同一个打开文件描述（open file description），其中包含文件偏移量。因此父子进程共享同一个文件偏移量，任一方 read 都会推进该偏移量，另一方 read 从新的偏移量继续读取。\n\n选项 A：父子进程共享同一个文件偏移量，两次 read 从同一位置继续推进——正确。\n选项 B：父子进程各自拥有独立的文件偏移量——错误，fork 复制的是文件描述符表，不是打开文件描述，偏移量共享。\n选项 C：fork 之后父进程的文件偏移量被重置为 0——错误，fork 不改变文件偏移量。\n选项 D：子进程对文件的读取会覆盖父进程已读的数据——错误，read 不会覆盖数据，只是推进偏移量。",
+          "optionChecks": [
+            "A: 正确。fork 后父子进程的文件描述符指向同一个打开文件描述，共享文件偏移量，read 会推进该偏移量。",
+            "B: 错误。fork 复制文件描述符表，但打开文件描述（含偏移量）是共享的，不是各自独立。",
+            "C: 错误。fork 不会重置文件偏移量，父进程偏移量保持不变。",
+            "D: 错误。read 只读取数据并推进偏移量，不会覆盖已读数据。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "868996d4a096514f81bd9cc5c737d0b49cbaa617e28eadbf6cd1382b8768a2b4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n02-q2",
+          "derivation": "银行家算法中，安全状态的定义是：存在一个进程执行序列（安全序列），使得每个进程都能在有限时间内获得其最大需求并运行完成。若某时刻所有进程都能找到一个安全序列，则系统处于安全状态。安全状态的性质是：只要后续资源请求遵循银行家算法的分配规则，系统不会进入死锁。因此：A 正确，安全状态意味着不会发生死锁；B 错误，安全状态与死锁互斥，不可能同时存在安全序列又已发生死锁；C 错误，存在安全序列说明是安全状态，不是不安全状态；D 错误，安全序列是未来可完成的执行顺序，不代表所有进程当前已获得全部资源。",
+          "optionChecks": [
+            "A: 正确，安全状态保证系统不会发生死锁",
+            "B: 错误，安全状态与死锁互斥",
+            "C: 错误，存在安全序列说明是安全状态",
+            "D: 错误，安全序列是未来执行顺序，不代表当前已获全部资源"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "228be3e263f706a2101e9405265ceef3f04626e58a17e5dad7e8e367b908ff81",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c10-n02-q3",
+          "derivation": "为防止循环等待，可对资源统一编号，要求进程按编号递增（从小到大）的顺序申请资源。这样可以破坏循环等待条件，因为所有进程都按相同顺序申请资源，不可能形成循环等待链。",
+          "optionChecks": [],
+          "finalAnswer": "递增（从小到大）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c10-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "9d57215a613455eaffe9b1aa0aaa80be5afec8e46de00efa5403ecae87397522",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q3",
+          "derivation": "read 系统调用的典型数据路径是：内核先从磁盘/设备把数据读入内核地址空间中的缓冲区（内核缓冲区/页缓存），随后再把数据复制到用户进程提供的用户缓冲区。由于用户进程不能直接访问内核缓冲区，必须进行一次内核态到用户态的数据拷贝，因此空格应填“内核”。",
+          "optionChecks": [],
+          "finalAnswer": "内核",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "e5f5f7ed51869f33a1ab26eabb5463321427011b3fd0735290cea2006f2b9c30",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q1",
+          "derivation": "容器共享宿主机内核，不依赖硬件虚拟化或独立客户机内核。Linux 通过 namespace 隔离进程视图（PID、网络、挂载、用户等），通过 cgroups 限制和统计 CPU、内存、I/O 等资源，二者共同构成容器进程隔离与资源限制的基础。Hypervisor 用于虚拟机；BIOS/UEFI 是固件；页面置换和磁盘调度与容器隔离无关。",
+          "optionChecks": [
+            "A: 错误，Hypervisor 与硬件虚拟化用于虚拟机，不是容器在同一宿主内核上的主要机制。",
+            "B: 正确，namespace 提供隔离视图，cgroups 提供资源限制。",
+            "C: 错误，BIOS/UEFI 是启动固件，与容器隔离和资源限制无关。",
+            "D: 错误，页面置换和磁盘调度属于内存/IO 管理，不是容器隔离机制。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "ad6c8267e562d60c53ad990b654d3eed987e92d4b9a84a320db7146602ab7ee6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未指定具体操作系统、文件系统和 I/O 栈，因此上述环节为通用 Linux/Unix 风格的典型流程；不同系统在页缓存、I/O 调度和返回路径细节上可能不同。",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "derivation": "（1）read 是系统调用，用户态通过 libc/系统调用封装发起，经陷入进入内核；内核先完成系统调用号分派、fd/参数合法性检查，再定位文件对象、偏移量和访问权限；随后查页缓存，命中则直接把页缓存数据复制到用户 buf，更新文件偏移/访问时间并返回；未命中则发起块设备 I/O，等待 I/O 完成后填充页缓存，再复制到用户缓冲区，最后恢复用户现场并返回 read 结果。\\n（2）数据不在页缓存时，当前进程发起 I/O 后不能继续执行，会从运行态转为阻塞态（等待 I/O 完成），调度器选择其他就绪进程运行；I/O 完成中断/回调唤醒该进程，使其变为就绪态，等待调度器再次选中后转为运行态，继续完成数据复制并返回。\\n（3）降低系统调用次数可采用批量/缓冲 I/O、异步 I/O 或 io_uring 等接口；降低数据拷贝可采用 sendfile、splice、mmap、零拷贝 DMA 等手段。",
+          "optionChecks": [],
+          "finalAnswer": "（1）用户态发起 read 并陷入内核；内核分派系统调用并检查 fd、参数、权限；定位文件对象、偏移量和访问模式；查询页缓存，命中则复制页缓存数据到用户 buf，更新偏移/时间并返回；未命中则发起块设备 I/O，等待 I/O 完成后填充页缓存，再复制到用户缓冲区，恢复用户现场并返回 read 结果。\\n（2）进程因等待 I/O 从运行态变为阻塞态，调度其他就绪进程；I/O 完成后被唤醒为就绪态，等待调度器选中后转为运行态，继续复制数据并返回。\\n（3）批量/缓冲 I/O、异步 I/O 或 io_uring；sendfile、splice、mmap 或零拷贝 DMA。",
+          "parts": {
+            "p1": {
+              "steps": "1. 用户程序调用 read，经 libc/系统调用封装进入内核。\\n2. 内核完成系统调用分派、fd/参数/权限检查。\\n3. 定位文件对象、当前偏移量和访问模式。\\n4. 查询页缓存：命中则复制页缓存数据到用户 buf，更新偏移和时间；未命中则发起块设备 I/O，等待完成后填充页缓存，再复制到用户 buf。\\n5. 恢复用户现场并返回 read 结果。",
+              "answer": "陷入内核、系统调用分派与参数/fd/权限检查、定位文件对象和偏移、查询页缓存、必要时发起并等待块设备 I/O、填充页缓存、复制数据到用户缓冲区、更新文件偏移/时间、恢复现场并返回。"
+            },
+            "p2": {
+              "steps": "1. 数据不在页缓存，进程发起 I/O 后不能继续执行。\\n2. 进程从运行态变为阻塞态，调度器运行其他就绪进程。\\n3. I/O 完成中断/回调唤醒进程，使其变为就绪态。\\n4. 调度器再次选中后转为运行态，继续复制数据并返回。",
+              "answer": "运行态 -> 阻塞态（等待 I/O） -> 就绪态（I/O 完成被唤醒） -> 运行态（被调度后继续执行）。"
+            },
+            "p3": {
+              "steps": "1. 降低系统调用次数：批量/缓冲 I/O、异步 I/O、io_uring 等。\\n2. 降低数据拷贝：sendfile、splice、mmap、零拷贝 DMA 等。",
+              "answer": "批量/缓冲 I/O、异步 I/O 或 io_uring；sendfile、splice、mmap 或零拷贝 DMA。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未指定具体操作系统、文件系统和 I/O 栈，因此上述环节为通用 Linux/Unix 风格的典型流程；不同系统在页缓存、I/O 调度和返回路径细节上可能不同。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未指定具体操作系统、文件系统和 I/O 栈，因此上述环节为通用 Linux/Unix 风格的典型流程；不同系统在页缓存、I/O 调度和返回路径细节上可能不同。"
+      ]
+    },
+    {
+      "id": "os-c10-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "28d616ac1ead8b960b3eb5e5d1db8c54732da179d304472a56d72f2483a0a03f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n03-q2",
+          "derivation": "系统调用开销不仅来自陷入指令本身，还包括用户态/内核态切换时的特权级切换、寄存器和现场保存恢复、系统调用分派、参数检查、内核处理，以及可能的用户/内核数据拷贝；当 I/O 未完成时还可能发生进程阻塞、唤醒和调度。因此 B 最完整。A、C 都只描述了部分来源，D 与系统调用实际机制不符。",
+          "optionChecks": [
+            "A: 错误。陷入指令只是入口，现场保存恢复、参数检查、内核处理、数据拷贝和调度等均可能产生开销。",
+            "B: 正确。覆盖特权级切换与现场保存、参数检查与内核处理、数据拷贝以及阻塞/唤醒等主要来源。",
+            "C: 错误。数据拷贝只是可能的开销之一，且并非所有系统调用都涉及大量拷贝。",
+            "D: 错误。系统调用涉及用户态到内核态切换，开销通常高于普通函数调用。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "33210d184869aaac0dee2c7ca887c48bc839d2c982c2743c4768e2960a42ba08",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q2",
+          "derivation": "题干指出容器与宿主共享同一个操作系统____，且容器内无法运行与宿主内核不同的操作系统。容器通过 namespace、cgroup 等机制隔离进程、网络、文件系统等资源，但不包含独立内核；虚拟机则通过 Hypervisor 虚拟硬件并运行各自独立的 Guest OS 内核。因此空缺处应填“内核”。",
+          "optionChecks": [],
+          "finalAnswer": "内核",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c10-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "f4a9a7158930aa078e3e35fdef98c5ec5806e67f00c258fd7dc4fa5399eecb0f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c10-n04-q3",
+          "derivation": "（1）虚拟机通过 Hypervisor 虚拟出独立硬件，每个虚拟机运行独立 Guest OS 内核，隔离性强但资源开销大、启动慢；容器共享宿主内核，通过 namespace、cgroup 等实现进程级隔离，资源开销小、启动快。（2）需要运行多个不同版本内核或不同操作系统时，应选择虚拟机；只需隔离多个同内核应用并追求高部署密度时，应选择容器。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "虚拟机：Hypervisor 虚拟硬件，每个 VM 运行独立 Guest OS 内核，隔离性强；资源开销大（需为每个 VM 分配内存、CPU、磁盘并运行完整 OS）；启动慢（需引导 Guest OS）。容器：共享宿主内核，通过 namespace、cgroup 等隔离进程、网络、文件系统等；资源开销小（无需独立 OS）；启动快（秒级甚至毫秒级）。",
+              "answer": "隔离机制：虚拟机通过 Hypervisor 虚拟硬件并运行独立 Guest OS 内核，隔离性强；容器共享宿主内核，通过 namespace、cgroup 等实现进程级隔离。资源开销：虚拟机大（每个 VM 需完整 OS 及独立资源分配），容器小（共享内核，仅隔离进程资源）。启动速度：虚拟机慢（需引导 Guest OS），容器快（无需引导内核）。"
+            },
+            "p2": {
+              "steps": "不同内核/不同操作系统场景：容器共享宿主内核，无法运行不同内核，故选虚拟机。同内核应用高密度部署场景：容器开销小、启动快、密度高，故选容器。",
+              "answer": "需要运行多个不同版本内核或不同操作系统时，优先选择虚拟机；只需隔离多个同内核应用并追求高部署密度时，优先选择容器。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c10-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

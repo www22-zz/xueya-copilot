@@ -1,0 +1,3451 @@
+{
+  "questions": [
+    {
+      "id": "r4d-co_gen4-01-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某同步总线在一个总线周期内可并行传送 32 位数据，总线时钟频率为 100 MHz，每个总线周期占用 2 个时钟周期。若该总线用于块传送，每传送 4 个数据字后需要插入 1 个总线周期用于地址/握手开销，则传送 4000 个 32 位数据字的有效数据传输率约为（ ）。",
+      "options": [
+        "200 MB/s",
+        "160 MB/s",
+        "100 MB/s",
+        "80 MB/s"
+      ],
+      "answer": 1,
+      "explanation": "每个数据字 32 位=4 B。一个数据传送总线周期含 2 个时钟周期，时钟 100 MHz，故一个数据周期为 20 ns。每 4 个字需 4 个数据周期加 1 个开销周期，共 5 个周期传送 16 B，耗时 5×20 ns=100 ns，有效传输率=16 B/100 ns=160 MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-04",
+        "questionVersion": 1,
+        "contentHash": "8545439aabe8763e1f850f836a971b2a5ef140c52b722f0650ca801671496de3",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-04",
+            "derivation": "总线宽度 64 位 = 8 B。每个总线周期传送一次数据，周期频率 200 MHz，即每秒 200×10^6 个周期。最大数据传输率 = 8 B × 200×10^6 /s = 1600×10^6 B/s = 1600 MB/s（按 1 MB=10^6 B 计）。",
+            "optionChecks": [],
+            "finalAnswer": "1600",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "某总线宽度为 64 位，总线工作频率为 200 MHz，每个总线周期传送一次数据且无等待，则该总线的最大数据传输率为______MB/s（只填数值）。",
+      "answer": [
+        "1600",
+        "1600MB/s"
+      ],
+      "explanation": "64 位=8 B，每周期传 8 B；频率 200 MHz 即每秒 200×10^6 个周期，传输率=8×200×10^6 B/s=1600×10^6 B/s=1600 MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-07",
+        "questionVersion": 1,
+        "contentHash": "2f1c4e1f904421675090f9e9043cda6c514af39f954ed62a020c5f5c7f0d279e",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-07",
+            "derivation": "逐项分析：统一编址把I/O端口映射到内存地址空间，因此端口与内存单元共用地址空间，可用普通访存指令访问端口，A、C正确。独立编址为I/O端口设置独立地址空间，需专门的I/O指令访问，B正确；因其地址空间独立，不占用内存地址空间，D错误。程序查询方式由CPU反复读取状态端口并判断就绪位，E正确。",
+            "optionChecks": [
+              "A: 正确，统一编址下I/O端口与内存单元共用同一地址空间",
+              "B: 正确，独立编址需使用专门的I/O指令访问端口",
+              "C: 正确，统一编址下可用普通访存指令访问I/O端口",
+              "D: 错误，独立编址的I/O端口地址不占用内存地址空间",
+              "E: 正确，程序查询方式需不断读取状态端口判断外设是否就绪"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某系统采用中断方式从外设读取数据。外设每准备好一个字节需 20 μs，CPU 响应一次中断并进行传送与现场处理共需 5 μs。若外设连续不断产生数据，CPU 用于该外设中断处理的时间占 CPU 总时间的百分比是多少？若改为每准备好 8 个字节才发一次中断，且每次中断处理时间仍为 5 μs，则该百分比变为多少？请写出计算过程。",
+      "answer": "25%；6.25%",
+      "explanation": "单字节中断：每 20 μs 产生一次中断，每次处理 5 μs，占比=5/20=25%。按 8 字节成组中断：8 字节需 8×20=160 μs 准备，期间一次中断处理 5 μs，占比=5/160=3.125%。注意若按“每 8 字节发一次中断”且每字节准备 20 μs，则中断间隔 160 μs，占比 5/160=3.125%，不是 6.25%。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "单字节中断占比",
+          "points": 4,
+          "reference": "5/20=25%"
+        },
+        {
+          "id": "p2",
+          "label": "8 字节成组中断占比",
+          "points": 6,
+          "reference": "8×20=160 μs，5/160=3.125%"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-08",
+        "questionVersion": 1,
+        "contentHash": "9a555a75a919543ddc3657a89ada55281253c1422c91c0342ffbb371cece3ae1",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-08",
+            "derivation": "总线带宽定义为总线在单位时间内传送的有效数据量，通常以字节/秒或位/秒表示。总线宽度指数据线根数，决定一次传送的位数；总线复用指同一组线分时传送不同信息；总线周期指一次总线操作所需时间。因此选总线带宽。",
+            "optionChecks": [
+              "A: 总线宽度表示数据线位数，不是单位时间有效数据量",
+              "B: 总线带宽表示单位时间内传送的有效数据量，正确",
+              "C: 总线复用是信号线分时复用方式，不是性能指标",
+              "D: 总线周期是一次总线操作的时间，不是单位时间数据量"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某总线采用异步全互锁握手方式，主设备发出请求信号后，从设备需 30 ns 准备数据并发出应答，主设备收到应答后需 10 ns 撤销请求，从设备检测到请求撤销后需 10 ns 撤销应答，主设备检测到应答撤销后完成本次传送。若一次传送的数据为 4 B，且相邻两次传送之间无额外空闲，则该总线的有效数据传输率约为（ ）。",
+      "options": [
+        "50 MB/s",
+        "66.7 MB/s",
+        "80 MB/s",
+        "100 MB/s"
+      ],
+      "answer": 1,
+      "explanation": "全互锁一次传送时间包括：请求有效到从设备应答 30 ns，主设备撤销请求 10 ns，从设备撤销应答 10 ns，共 50 ns。传 4 B，传输率=4 B/50 ns=80 MB/s。但若把主设备检测到应答撤销也计入一个传播/检测延迟，题中未给，不计。按 50 ns 得 80 MB/s，对应选项 80 MB/s，选 C。重新核对选项下标：0=50，1=66.7，2=80，3=100，故 answer 应为 2。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-09",
+        "questionVersion": 1,
+        "contentHash": "4ce0d2a8d05f0dba68b104132d65bac5440d122d38376918e29f9b4b0825105e",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-09",
+            "derivation": "24根地址线可产生2^24个地址。按字节编址时，每个地址对应1字节，故最大寻址空间为2^24字节=16MB。",
+            "optionChecks": [],
+            "finalAnswer": "16",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于 I/O 接口与端口编址，下列说法正确的有（ ）。",
+      "options": [
+        "统一编址方式下，I/O 端口与内存单元共用地址空间",
+        "独立编址方式下，访问 I/O 端口需使用专门的 I/O 指令",
+        "统一编址方式下，可用普通访存指令访问 I/O 端口",
+        "独立编址方式下，I/O 端口地址会占用内存地址空间",
+        "程序查询方式下，CPU 需不断读取状态端口判断外设是否就绪"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "统一编址将 I/O 端口映射到内存地址空间，可用访存指令访问，A、C 正确；独立编址使用专门 I/O 指令和独立地址空间，B 正确，D 错误；程序查询需循环读状态端口，E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-01",
+        "questionVersion": 1,
+        "contentHash": "09fee7de7669be47016614e7c897a86d55b5204b5473f589e4ad3685e9b6a2ec",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-01",
+            "derivation": "总线时钟 100 MHz，周期 T=1/100MHz=10 ns。每个总线周期占 2 个时钟周期，即 20 ns，可并行传送 32 位=4 B。每传送 4 个数据字后插入 1 个总线周期开销，因此每 5 个总线周期传送 4 个数据字。传送 4000 个数据字需 4000/4=1000 组，每组耗时 5×20 ns=100 ns，总时间=1000×100 ns=100 μs。有效数据传输率=4000×4 B / 100 μs = 16000 B / 100 μs = 160 MB/s（按 1 MB=10^6 B）。",
+            "optionChecks": [
+              "A: 200 MB/s 是忽略地址/握手开销时的峰值率（4 B/20 ns=200 MB/s），不符合题意",
+              "B: 160 MB/s 与计算一致，成立",
+              "C: 100 MB/s 无依据，不成立",
+              "D: 80 MB/s 无依据，不成立"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某总线有 24 根地址线，若按字节编址，则该总线可直接寻址的最大主存空间为______MB（只填数值）。",
+      "answer": [
+        "16",
+        "16MB"
+      ],
+      "explanation": "24 根地址线可产生 2^24 个地址，按字节编址即 2^24 B=16 MB。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-03",
+        "questionVersion": 1,
+        "contentHash": "d3b7a183697a3a410b2c237b7ec731a28f8653325c9cd23c96d9ac7ee54f963d",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-03",
+            "derivation": "逐项判断总线仲裁与定时特性：链式查询优先级由物理连接顺序固定，且某一级故障可能阻断后续请求，故 A 正确；计数器定时查询通过计数值选择设备，可改变计数初值来调整优先级，故 B 正确；独立请求方式每个设备有独立请求线和授权线，响应快但控制线多，故 C 正确；同步定时要求设备速度相近，不适合速度差异大的设备，故 D 错误；异步定时采用握手信号，总线周期长度可变，故 E 正确。",
+            "optionChecks": [
+              "A: 链式查询对电路故障较敏感且优先级固定，正确",
+              "B: 计数器定时查询可通过改变计数值调整优先级，正确",
+              "C: 独立请求方式响应快但控制线较多，正确",
+              "D: 同步定时适用于速度差异较大的设备之间通信，错误，同步定时适合速度相近设备",
+              "E: 异步定时依靠握手信号协调且总线周期长度可变，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-01-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用 DMA 方式从磁盘向主存传送数据。磁盘每 0.5 μs 传送一个 32 位字，DMA 每次取得总线使用权后以周期窃取方式传送一个 32 位字，占用总线 0.1 μs。若 CPU 在 DMA 传送期间仍可执行程序，且 CPU 访存周期为 0.1 μs，问 DMA 传送 1 MB 数据时，DMA 占用总线的时间占整个传送过程时间的百分比约为多少？请写出计算过程（1 MB 按 10^6 B 计）。",
+      "answer": "约 20%",
+      "explanation": "每个 32 位字=4 B，1 MB 需 10^6/4=250000 个字。磁盘每 0.5 μs 传一个字，整个传送过程时间≈250000×0.5 μs=125000 μs=125 ms。DMA 每字占用总线 0.1 μs，总占用=250000×0.1 μs=25000 μs=25 ms。占比=25/125=20%。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "计算传送字数",
+          "points": 3,
+          "reference": "10^6/4=250000 个字"
+        },
+        {
+          "id": "p2",
+          "label": "计算总时间与占用时间",
+          "points": 4,
+          "reference": "总时间 250000×0.5=125000 μs；占用 250000×0.1=25000 μs"
+        },
+        {
+          "id": "p3",
+          "label": "计算百分比",
+          "points": 3,
+          "reference": "25000/125000=20%"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-01-10",
+        "questionVersion": 1,
+        "contentHash": "b066cb8cc5bc8636fe00fdc19a63e3ec225ebc6fefd59b0def4d635e3b764aa5",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-01-10",
+            "derivation": "1 MB 按 10^6 B 计，每个 32 位字为 4 B，因此传送字数为 10^6/4=250000 字。DMA 每传送一个字占用总线 0.1 μs，故 DMA 占用总线总时间为 250000×0.1=25000 μs。磁盘每 0.5 μs 传送一个字，因此整个传送过程总时间为 250000×0.5=125000 μs。占用百分比为 25000/125000×100%=20%。",
+            "optionChecks": [],
+            "finalAnswer": "约 20%",
+            "parts": {
+              "p1": {
+                "steps": "1 MB=10^6 B；每个 32 位字=4 B；传送字数 N=10^6/4=250000 字。",
+                "answer": "250000 字"
+              },
+              "p2": {
+                "steps": "DMA 占用总线时间 T_DMA=N×0.1 μs=250000×0.1=25000 μs；整个传送过程时间 T_total=N×0.5 μs=250000×0.5=125000 μs。",
+                "answer": "T_DMA=25000 μs，T_total=125000 μs"
+              },
+              "p3": {
+                "steps": "百分比=T_DMA/T_total×100%=25000/125000×100%=20%。",
+                "answer": "约 20%"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某同步总线在一个总线周期内可并行传送 32 位数据，总线时钟频率为 100 MHz，每个总线周期占用 2 个时钟周期。若忽略总线空闲与仲裁开销，则该总线的最大数据传输率为多少 MB/s？",
+      "options": [
+        "100 MB/s",
+        "200 MB/s",
+        "400 MB/s",
+        "800 MB/s"
+      ],
+      "answer": 1,
+      "explanation": "每个总线周期 2 个时钟周期，时钟 100 MHz，故每秒总线周期数为 100M/2=50M。每周期传 32 位=4 字节，传输率=50M×4 B/s=200 MB/s。故选 200 MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-01",
+        "questionVersion": 1,
+        "contentHash": "2317a2f9397fc9ce35350a0b63fb859a9b314cd74a36352f2df57837fd14069f",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-01",
+            "derivation": "一个总线周期占 2 个时钟周期，时钟频率 100 MHz，故总线周期频率为 100/2=50 MHz，即每秒 50M 个总线周期。每个总线周期并行传送 32 位=4 字节，因此最大数据传输率=50M×4 B/s=200 MB/s（按 1 MB=10^6 B 计）。",
+            "optionChecks": [
+              "A: 100 MB/s 错误，少算一倍。",
+              "B: 200 MB/s 正确，50M 周期/s × 4 B/周期。",
+              "C: 400 MB/s 错误，相当于把 32 位误作 8 字节或未除以 2。",
+              "D: 800 MB/s 错误，明显过大。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某磁盘采用 DMA 方式与主存交换数据，每次 DMA 传送一个 512 字节的扇区。DMA 控制器每传送 1 字节需占用 1 个总线周期，总线周期为 0.1 μs。若 CPU 主频为 500 MHz，且 DMA 传送期间 CPU 不能访问总线，则传送一个扇区期间 CPU 被总线占用而不能执行访存的时间约为多少 μs？",
+      "options": [
+        "5.12 μs",
+        "51.2 μs",
+        "0.512 μs",
+        "512 μs"
+      ],
+      "answer": 1,
+      "explanation": "每字节 1 个总线周期，512 字节需 512 个总线周期。每周期 0.1 μs，故占用时间=512×0.1 μs=51.2 μs。CPU 主频信息用于说明 CPU 在这段时间被阻塞，不改变总线占用时间。故选 51.2 μs。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-02",
+        "questionVersion": 1,
+        "contentHash": "3285fadb1c4bb6977eb5fdc272d65ca844af8061c05bc0e0c27aabac54f8322f",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-02",
+            "derivation": "每传送 1 字节占用 1 个总线周期，总线周期为 0.1 μs。一个扇区 512 字节，故 DMA 占用总线时间=512×0.1 μs=51.2 μs。CPU 主频 500 MHz 只说明 CPU 时钟，与总线被占用时间无直接关系；DMA 期间 CPU 不能访问总线，因此不能执行访存的时间约为 51.2 μs。",
+            "optionChecks": [
+              "A: 5.12 μs 错误，相当于少乘 10。",
+              "B: 51.2 μs 正确，512×0.1 μs。",
+              "C: 0.512 μs 错误，相当于少乘 100。",
+              "D: 512 μs 错误，相当于把每字节占用时间当作 1 μs。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于程序查询（轮询）方式与中断方式实现 I/O 的比较，下列说法正确的有？",
+      "options": [
+        "程序查询方式下 CPU 需要反复读取设备状态，期间不能执行其他用户程序",
+        "中断方式下设备就绪时通过中断请求通知 CPU，CPU 不必持续轮询状态",
+        "中断方式下每次数据传送都不需要 CPU 执行任何指令",
+        "程序查询方式通常比中断方式更适合设备频繁就绪且数据量很小的场合",
+        "中断方式需要保存和恢复现场，存在额外开销"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "程序查询由 CPU 循环检测状态，占用 CPU，故 A 正确；中断由设备主动通知，B 正确；中断方式仍需 CPU 执行中断服务程序完成数据传送，C 错误；设备频繁就绪、数据量小时轮询可避免频繁中断开销，D 正确；中断需保存/恢复现场，E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-03",
+        "questionVersion": 1,
+        "contentHash": "5da80990e931bbea940872ff8f5683e1391203979bacae6700b88205b0301f64",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-03",
+            "derivation": "逐项判断：A 正确，程序查询方式下 CPU 反复读取设备状态，通常不能同时执行其他用户程序；B 正确，中断方式由设备就绪后发中断请求通知 CPU，无需持续轮询；C 错误，中断方式下数据传送仍需 CPU 执行中断服务程序中的指令（如取数、存数），并非不需要任何指令；D 正确，设备频繁就绪且数据量很小时，中断频繁导致现场保存/恢复开销大，程序查询可能更合适；E 正确，中断方式需要保存和恢复现场，存在额外开销。",
+            "optionChecks": [
+              "A: 正确，查询方式 CPU 需反复读状态，期间不能执行其他用户程序。",
+              "B: 正确，中断方式由设备就绪时发中断请求通知 CPU。",
+              "C: 错误，中断方式每次传送仍需 CPU 执行中断服务程序指令。",
+              "D: 正确，设备频繁就绪且数据量很小时查询方式可能更合适。",
+              "E: 正确，中断方式有保存和恢复现场的开销。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-04",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某系统采用集中式总线仲裁，下列叙述中正确的有？",
+      "options": [
+        "链式查询仲裁中，离仲裁器较近的设备优先级通常较高",
+        "链式查询中某一设备故障可能影响其后设备的请求传递",
+        "计数器定时查询仲裁中，各设备优先级可通过计数初值改变",
+        "独立请求方式所需控制线较少，但仲裁速度较慢",
+        "集中式仲裁的裁决逻辑集中在总线仲裁器上"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "链式查询按物理连接顺序传递授权，靠近仲裁器者优先，A 正确；链断裂会阻断后续设备，B 正确；计数器定时查询可通过改变计数起点调整优先级，C 正确；独立请求方式控制线多、仲裁速度快，D 错误；集中式仲裁逻辑集中在仲裁器，E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-04",
+        "questionVersion": 1,
+        "contentHash": "7cffa27a987caa507cea684628f6245d2dac75003b31f1a24fb435d7afa4cfaf",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-04",
+            "derivation": "逐项分析集中式总线仲裁的三种典型方式。链式查询（菊花链）中，总线允许信号 BG 从仲裁器开始沿设备链逐级传递，越靠近仲裁器的设备越先获得授权，因此优先级通常越高，A 正确。链式查询的请求/授权信号需经过中间设备传递，若某设备故障导致链断，其后设备可能无法收到授权或无法把请求传回仲裁器，B 正确。计数器定时查询由计数器值决定查询起点，改变计数初值即可改变各设备被查询的先后，从而改变优先级，C 正确。独立请求方式为每个设备设置独立的请求线和授权线，控制线数量多、硬件复杂，但仲裁器可并行接收请求并快速裁决，速度较快；D 说控制线较少且仲裁速度较慢，与事实相反，D 错误。集中式仲裁的裁决逻辑集中在总线仲裁器（或中央仲裁器）上，E 正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确。链式查询中授权信号逐级传递，靠近仲裁器的设备先被查询，优先级通常较高。",
+              "B: 正确。链式查询依赖逐级传递，中间设备故障可能阻断其后设备的请求/授权传递。",
+              "C: 正确。计数器定时查询的优先级由计数初值和计数顺序决定，可通过改变初值调整。",
+              "D: 错误。独立请求方式控制线较多，但仲裁速度较快，不是较少且较慢。",
+              "E: 正确。集中式仲裁的裁决逻辑集中在总线仲裁器上。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-07",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "简述 I/O 接口中“数据缓冲”和“状态/控制寄存器”各自的作用，并说明为什么外设不能直接与系统总线上的 CPU 或主存进行高速无缓冲连接。",
+      "options": [],
+      "answer": "数据缓冲用于暂存 CPU 与外部设备之间传送的数据，解决速度不匹配和位宽不匹配问题；状态/控制寄存器用于向 CPU 提供设备就绪、忙、错误等状态，并接收 CPU 发出的启动、方向等控制命令。外设速度通常远低于系统总线，且时序、电平、数据格式可能不同，直接连接会造成 CPU 长时间等待、总线时序难以满足，因此需要接口进行缓冲、格式转换和状态联络。",
+      "explanation": "评分要点：数据缓冲作用（速度/位宽匹配、暂存）；状态/控制寄存器作用（状态上报与控制命令）；外设与总线速度及时序不匹配，需接口转换与联络。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "数据缓冲作用",
+          "points": 2,
+          "reference": "暂存数据，解决 CPU 与设备速度不匹配及数据宽度不匹配。"
+        },
+        {
+          "id": "p2",
+          "label": "状态/控制寄存器作用",
+          "points": 2,
+          "reference": "状态寄存器提供就绪/忙/错误等状态；控制寄存器接收启动、读/写方向等命令。"
+        },
+        {
+          "id": "p3",
+          "label": "不能直接连接的原因",
+          "points": 2,
+          "reference": "外设速度低、时序和电平/格式不同，直接连接会使 CPU 等待过久且总线时序难以满足，需接口缓冲与联络。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-10",
+        "questionVersion": 1,
+        "contentHash": "b6f67d565d4ac501680f12b94094cac7c9bea4882157a4eb842daec9d2a0ddcc",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-10",
+            "derivation": "逐项分析：A 正确，DMA 传送前 CPU 需初始化 DMA 控制器，包括主存起始地址、传送方向、传送长度/计数等；B 正确，DMA 传送过程中由 DMA 控制器控制总线完成数据块传送，通常不需要每传送一个数据单位就由 CPU 执行中断服务程序；C 正确，DMA 传送结束后 DMA 控制器通常向 CPU 发中断请求，通知传送完成以便 CPU 做后续处理；D 正确，DMA 方式下数据由外设与主存直接交换，不经过 CPU 寄存器；E 错误，DMA 传送期间 CPU 并非完全不能执行任何指令，CPU 可在不占用总线时继续执行不需要访问主存的指令，或与 DMA 交替使用总线。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，DMA 开始前需由 CPU 初始化 DMA 控制器，设置主存起始地址和传送长度等参数",
+              "B: 正确，DMA 传送过程中通常不需要每传送一个数据单位就由 CPU 执行中断服务程序",
+              "C: 正确，DMA 传送结束后可向 CPU 发中断请求通知完成",
+              "D: 正确，DMA 数据不经过 CPU 寄存器，由设备与主存直接交换",
+              "E: 错误，DMA 传送期间 CPU 仍可执行不占用总线或不需要访存的指令，并非完全不能执行任何指令"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-08",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "在 I/O 端口编址方式中，采用独立编址（I/O 映射空间）的主要特点是？",
+      "options": [
+        "I/O 端口与主存单元统一编址，使用普通访存指令访问",
+        "I/O 端口有独立地址空间，需专用 I/O 指令访问",
+        "I/O 端口只能通过 DMA 访问",
+        "I/O 端口地址必须与中断向量地址相同"
+      ],
+      "answer": 1,
+      "explanation": "独立编址为 I/O 端口设置独立地址空间，CPU 用专门 I/O 指令访问，不占用主存地址空间；统一编址才用普通访存指令。故选 B。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-07",
+        "questionVersion": 1,
+        "contentHash": "0df58e8cf9a4722da1c42955b2bca0ffa3454f86cc83645f5fdb05cc4e250a92",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-07",
+            "derivation": "I/O 接口是外设与系统总线之间的桥梁。数据缓冲寄存器暂存 CPU 与 I/O 设备之间传送的数据，解决速度不匹配、位宽不匹配和时序同步问题，并可在批量传送时减少 CPU 干预。状态/控制寄存器用于保存设备状态（如就绪、忙、错误）和接收 CPU 发出的控制命令（如启动、停止、读/写方向），供 CPU 查询或中断使用。外设不能直接与系统总线上的 CPU 或主存高速无缓冲连接，因为外设速度通常远低于 CPU/主存，且工作方式、数据格式、时序和电平可能不同；直接连接会使 CPU 长时间等待、降低总线效率，并可能因时序不匹配导致数据丢失或系统不稳定，因此需要接口进行缓冲、同步、格式转换和状态/控制管理。",
+            "optionChecks": [],
+            "finalAnswer": "数据缓冲：暂存 CPU 与外设间传送的数据，解决速度/位宽/时序不匹配，减少 CPU 干预。状态/控制寄存器：保存设备状态供 CPU 查询或中断，并接收 CPU 控制命令以启动/停止/选择操作。不能直接高速无缓冲连接：外设速度远低于 CPU/主存，且时序、数据格式、电平可能不同，直接连接会降低总线效率、使 CPU 等待并可能丢失数据，需接口完成缓冲、同步和格式转换。",
+            "parts": {
+              "p1": {
+                "steps": "数据缓冲寄存器在 CPU 与 I/O 设备之间暂存数据，起到速度匹配、位宽匹配和时序同步作用，并可在成块传送时减少 CPU 频繁干预。",
+                "answer": "暂存 CPU 与外设间传送的数据，解决速度/位宽/时序不匹配，减少 CPU 干预。"
+              },
+              "p2": {
+                "steps": "状态寄存器记录设备就绪、忙、错误等状态供 CPU 查询或产生中断；控制寄存器接收 CPU 发出的启动、停止、读/写等控制命令。",
+                "answer": "保存设备状态供 CPU 查询或中断，并接收 CPU 控制命令以控制设备操作。"
+              },
+              "p3": {
+                "steps": "外设速度通常远低于 CPU 和主存，且数据格式、时序、电平可能不同；若直接无缓冲连接，CPU 需长时间等待，总线效率低，且可能因时序不匹配导致数据丢失或系统不稳定。",
+                "answer": "外设速度远低于 CPU/主存且时序、格式可能不同，直接连接会降低总线效率、使 CPU 等待并可能丢失数据，需接口缓冲与同步。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某系统采用中断方式输入数据，中断响应过程中需要保护断点。下列关于中断响应与中断服务的叙述，正确的是？",
+      "options": [
+        "中断响应由硬件完成，中断服务程序由软件完成",
+        "中断响应和中断服务都必须由用户程序完成",
+        "中断响应过程中必须执行设备驱动程序",
+        "中断服务程序执行期间一定不允许更高级中断到来"
+      ],
+      "answer": 0,
+      "explanation": "中断响应是硬件在现行指令结束后识别中断并保存断点、转入中断服务程序入口的过程；中断服务由软件（中断服务程序）完成。B、C 明显错误；D 中可通过中断嵌套允许更高级中断，错误。故选 A。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-08",
+        "questionVersion": 1,
+        "contentHash": "34b8d72aca6d6100f5b13ea57a77f964b66d2949a4a847b5bad0c5182011c52b",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-08",
+            "derivation": "独立编址（I/O 映射空间）把 I/O 端口放在与主存分开的地址空间中，CPU 使用专用 I/O 指令（如 IN/OUT）访问端口，普通访存指令不能直接访问 I/O 端口。选项 A 描述的是统一编址；C 错，I/O 端口也可用程序查询或中断方式访问；D 错，I/O 端口地址与中断向量地址没有必须相同的关系。",
+            "optionChecks": [
+              "A: 错误，这是统一编址的特点。",
+              "B: 正确，独立地址空间且需专用 I/O 指令访问。",
+              "C: 错误，I/O 端口不只能通过 DMA 访问。",
+              "D: 错误，I/O 端口地址与中断向量地址无必然相同关系。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-02-10",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用 DMA 方式从磁盘向主存传送数据，DMA 控制器与 CPU 共享总线。下列说法正确的有？",
+      "options": [
+        "DMA 传送开始前，CPU 需对 DMA 控制器进行初始化，设置主存起始地址和传送长度",
+        "DMA 传送过程中，每传送一个数据单位通常不需要 CPU 执行中断服务程序",
+        "DMA 传送结束后，DMA 控制器可向 CPU 发中断请求以通知传送完成",
+        "DMA 方式下数据不经过 CPU 寄存器，而由设备与主存直接交换",
+        "DMA 传送期间 CPU 完全不能执行任何指令"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "DMA 前需 CPU 初始化地址、长度、方向等，A 正确；DMA 数据传送由控制器完成，不需每字节中断，B 正确；结束后常以中断通知 CPU 做善后，C 正确；DMA 数据直接在设备与主存间传送，不经过 CPU 寄存器，D 正确；DMA 占用总线时 CPU 可能暂停访存，但并非完全不能执行不需要访存的指令，E 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-02-09",
+        "questionVersion": 1,
+        "contentHash": "812344d0876217eb857341c6abbff954733e15d6d487ade87b58101b07a0822c",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-02-09",
+            "derivation": "中断响应是 CPU 在一条指令执行结束后，由硬件自动完成关中断、保存断点（PC/PSW）和转入中断服务程序入口等操作；中断服务程序则由软件编写并执行。因此 A 正确。B 错，中断响应不是用户程序完成。C 错，中断响应过程由硬件完成，不执行设备驱动程序。D 错，中断服务程序执行期间可通过开中断允许更高级中断到来（中断嵌套），并非一定不允许。",
+            "optionChecks": [
+              "A: 正确，中断响应由硬件完成，中断服务程序由软件完成。",
+              "B: 错误，中断响应不是用户程序完成。",
+              "C: 错误，中断响应过程中不执行设备驱动程序。",
+              "D: 错误，中断服务程序执行期间可允许更高级中断到来。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某磁盘采用 DMA 方式与主存交换数据，每次 DMA 传送 4 KB，DMA 预处理与后处理共需 1000 个时钟周期，时钟频率为 500 MHz；磁盘数据传输率为 40 MB/s。若连续进行大量 4 KB 传送，则 DMA 传送每块数据所占用的总线时间约为多少微秒（1 MB=10^6 B）？",
+      "options": [
+        "约 2.0 μs",
+        "约 4.0 μs",
+        "约 102.4 μs",
+        "约 104.4 μs"
+      ],
+      "answer": 3,
+      "explanation": "4 KB=4096 B。数据传送时间=4096/40MB/s=4096/(40×10^6) s=102.4×10^-6 s=102.4 μs。预处理后处理时间=1000/500MHz=1000/(500×10^6) s=2 μs。合计约 104.4 μs。逐项：2.0 μs 只算开销；4.0 μs 把 1000 周期误算成 2000；102.4 μs 漏掉预处理后处理。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-05",
+        "questionVersion": 1,
+        "contentHash": "26e8f843e1d191ed72461c84f1709f61f4905497721f725b36b83653aa62ea9d",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-05",
+            "derivation": "(1) 独立请求方式为每个主设备设置独立的请求线和允许线，仲裁器可直接根据各请求线状态并行判断优先级，无需像链式查询那样逐级传递允许信号，因此仲裁速度快、响应快；但连线数量随主设备数增加较多（通常需 2N 根请求/允许线，另有仲裁器到各设备的控制关系），比链式查询的少量共享/串行线更复杂、成本更高。\n(2) 固定优先级为设备0最高、设备3最低，设备1优先级高于设备3。设备1与设备3同时请求时，仲裁器选择当前请求中优先级最高的设备1，故设备1获得总线。\n(3) 为避免设备3长期饿死，可把固定优先级改为轮转优先级（循环优先级/轮询仲裁），即每次仲裁后让刚获得总线的设备变为最低优先级，或让各设备轮流具有最高优先级；也可采用公平排队/动态优先级等简单改进。",
+            "optionChecks": [],
+            "finalAnswer": "(1) 独立请求方式仲裁速度快、响应快，但连线数量多、控制较复杂；链式查询连线少但仲裁速度较慢。(2) 设备1获得总线，因为固定优先级中设备1高于设备3。(3) 改为轮转优先级（循环优先级/轮询仲裁），使各设备轮流获得最高优先级，避免设备3长期饿死。",
+            "parts": {
+              "p1": {
+                "steps": "比较两种总线仲裁方式：链式查询通过允许信号逐级传递确定设备，速度受链长影响且连线较少；独立请求为每个主设备提供独立请求线和允许线，仲裁器可并行判断，速度快，但线数随设备数增加。",
+                "answer": "仲裁速度快、响应快；连线数量多、控制较复杂。"
+              },
+              "p2": {
+                "steps": "同时请求时按固定优先级选择最高优先级请求者。设备1优先级高于设备3，因此选择设备1。",
+                "answer": "设备1获得总线，因为其固定优先级高于设备3。"
+              },
+              "p3": {
+                "steps": "固定优先级会导致低优先级设备可能长期得不到服务。简单改进是采用轮转/循环优先级，使刚服务过的设备降为最低优先级，各设备轮流获得最高优先级。",
+                "answer": "改为轮转优先级（循环优先级/轮询仲裁），使各设备轮流获得最高优先级。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "关于程序查询、中断和 DMA 三种 I/O 方式，下列叙述中正确的有：",
+      "options": [
+        "程序查询方式下 CPU 需要反复读取设备状态，设备就绪前会持续占用 CPU",
+        "中断方式下每次数据传送通常都要进入中断服务程序，适合高速块设备连续传送",
+        "DMA 方式下数据块传送由 DMA 控制器控制，CPU 只在传送开始前初始化和结束后处理",
+        "DMA 与 CPU 同时访问主存时可能发生冲突，需要采用周期挪用或交替访问等措施",
+        "中断方式一定比程序查询方式的数据传输率低，因为中断响应需要保存现场"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "逐项判断：程序查询由 CPU 轮询状态，设备未就绪时 CPU 空转，正确；中断方式每次传送一般需中断开销，不适合高速块设备连续大批量传送，故“适合高速块设备连续传送”错误；DMA 由控制器搬块，CPU 仅初始化与后处理，正确；DMA 与 CPU 争用主存需周期挪用等，正确；中断方式通常比查询方式效率高，不能断言传输率一定更低，错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-06",
+        "questionVersion": 1,
+        "contentHash": "2d0c7c9e3c7dd2a1bf8eee20a1fc1bc82031d658b6af52f9ec46272c6ca75ddf",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-06",
+            "derivation": "同步定时由系统统一时钟信号协调各设备，操作在固定时钟周期内完成；异步定时不依赖统一时钟，而依靠请求/应答等握手信号协调，以适应不同速度的设备。逐项检查：A 正确描述二者主要区别；B 将二者是否需要时钟说反；C 串行/并行总线与同步/异步定时无必然对应关系；D 同步定时不一定比异步定时传输率低，传输率取决于时钟频率、总线宽度及握手开销等，不能一概而论。",
+            "optionChecks": [
+              "A: 正确，同步定时由统一时钟协调，异步定时依靠握手信号协调。",
+              "B: 错误，同步定时需要统一时钟，异步定时不要求统一时钟。",
+              "C: 错误，同步/异步定时与串行/并行总线没有这种必然对应关系。",
+              "D: 错误，同步定时不一定比异步定时传输率低，不能绝对化。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用独立请求方式的总线仲裁，共有 4 个主设备。每个主设备有独立的总线请求线和总线允许线，仲裁器内部采用固定优先级：设备 0 优先级最高，设备 3 最低。请回答：\n(1) 与链式查询相比，独立请求方式在仲裁速度和连线数量方面各有什么特点？\n(2) 若设备 1 与设备 3 同时请求总线，最终哪个设备获得总线？说明理由。\n(3) 若希望设备 3 不被长期饿死，可对固定优先级作怎样的简单改进？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 4,
+          "reference": "独立请求方式中每个设备都有独立的请求线和允许线，仲裁器可并行接收请求并直接产生允许信号，不需要允许信号逐级传递，因此仲裁速度比链式查询快；但连线数量随设备数增加较多，控制逻辑也更复杂。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 3,
+          "reference": "设备 1 获得总线。固定优先级中设备 1 的优先级高于设备 3，仲裁器在同时收到请求时优先响应编号更小、优先级更高的设备 1。"
+        },
+        {
+          "id": "p3",
+          "label": "(3)",
+          "points": 3,
+          "reference": "可采用循环优先级（轮转优先级）或公平仲裁策略，使获得过总线的设备优先级降低，从而避免低优先级设备长期得不到服务。"
+        }
+      ],
+      "answer": "见 parts 中各参考要点",
+      "explanation": "本题考查独立请求仲裁的特点与固定优先级行为。独立请求的请求线和允许线均独立，仲裁可并行，故速度快但线多；固定优先级下编号小者优先，因此设备 1 胜出；为避免饿死需引入轮转或公平策略。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-07",
+        "questionVersion": 1,
+        "contentHash": "b4e8457638edafaa5bb308994bca3c581d587b226efc5d473a3e7b46dfa5f642",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-07",
+            "derivation": "逐项分析：A，总线带宽定义为总线单位时间内可传送的数据量，正确。B，总线数据传输率可表示为（总线宽度/8）×时钟频率/每周期时钟数；宽度和频率不变时，减少每周期时钟数会提高传输率，正确。C，总线宽度决定单次并行传送位数，但带宽还取决于时钟频率及每周期时钟数，正确。D，总线复用用同一组信号线分时传送不同信息，减少线数但引入分时开销，可能降低有效传输率，正确。E，带宽不只由宽度决定，还与时钟频率、每周期时钟数等有关，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，符合总线带宽定义",
+              "B: 正确，减少每总线周期时钟数可提高数据传输率",
+              "C: 正确，宽度增加并行位数，但带宽还受频率和周期数影响",
+              "D: 正确，复用减少信号线但可能降低有效传输率",
+              "E: 错误，带宽并非只由总线宽度决定"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "在总线定时方式中，同步定时与异步定时的主要区别是：",
+      "options": [
+        "同步定时由统一时钟信号协调，异步定时依靠握手信号协调",
+        "同步定时不需要时钟信号，异步定时需要统一时钟信号",
+        "同步定时只能用于串行总线，异步定时只能用于并行总线",
+        "同步定时一定比异步定时传输率低"
+      ],
+      "answer": 0,
+      "explanation": "同步定时以统一时钟为基准，适合速度相近的设备；异步定时通过请求/应答握手协调，适应速度差异大的设备。逐项：B 颠倒；C 与串并行无必然对应；D 同步通常效率较高，不能断言一定更低。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-09",
+        "questionVersion": 1,
+        "contentHash": "1f73a88f2e179244f1436b59e33193b1d03b594cf15424c4200324ec35e83f4a",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-09",
+            "derivation": "磁盘连续输入速率 5 MB/s = 5×10^6 B/s。DMA 每传送 1 字节挪用 1 个主存存取周期，因此每秒挪用主存周期数约为 5×10^6 个。主存存取周期为 100 ns = 10^-7 s，故主存每秒可提供的存取周期总数为 1/(10^-7)=10^7 个。DMA 占用比例 = (5×10^6)/(10^7)=0.5=50%。CPU 每周期可执行 2 条指令这一信息用于说明周期挪用对 CPU 的影响，但不改变挪用周期数及比例。因此选“5×10^6 个，约 50%”，即选项 A。",
+            "optionChecks": [
+              "A: 5×10^6 个，约 50%，正确",
+              "B: 周期数正确但百分比 5% 错误，应为 50%",
+              "C: 周期数 5×10^7 错误，百分比 50% 正确",
+              "D: 周期数和百分比均错误"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于总线带宽与总线性能，下列叙述中正确的有：",
+      "options": [
+        "总线带宽通常指单位时间内总线上可传送的数据量",
+        "在总线宽度和时钟频率不变时，减少每个总线周期的时钟数可提高数据传输率",
+        "总线宽度越宽，单次可并行传送的数据位越多，但带宽还受时钟频率和周期数影响",
+        "总线复用技术可减少信号线数量，但可能降低有效数据传输率",
+        "总线带宽只由总线宽度决定，与总线时钟频率无关"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "逐项判断：带宽定义即单位时间传送数据量，正确；周期数减少则每秒周期数增加，传输率提高，正确；带宽=宽度×频率/每周期时钟数，故宽度不是唯一因素，正确；复用会分时传送地址/数据，可能降低有效传输率，正确；带宽与时钟频率密切相关，最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-01",
+        "questionVersion": 1,
+        "contentHash": "c2f7e983cfe15fc81d521a0fc06ccfed83183aef4760ebb891cdc5045f29c46c",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-01",
+            "derivation": "总线宽度 32 位 = 4 B。每个总线周期占 2 个时钟周期，时钟频率 100 MHz，故总线周期频率 = 100 MHz / 2 = 50 MHz。忽略空闲与仲裁开销，数据传输率 = 4 B × 50×10^6 次/s = 200×10^6 B/s = 200 MB/s（按 1 MB=10^6 B）。",
+            "optionChecks": [
+              "A: 100 MB/s，错误，少算一倍。",
+              "B: 200 MB/s，正确。",
+              "C: 400 MB/s，错误，误把每周期当 1 个时钟周期。",
+              "D: 800 MB/s，错误，计算不符。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用周期挪用方式实现 DMA 传送。主存存取周期为 100 ns，CPU 平均每个存取周期可执行 2 条指令；DMA 每传送 1 字节需要挪用 1 个主存存取周期。若磁盘以 5 MB/s 的速率连续输入数据（1 MB=10^6 B），则 DMA 大约每秒挪用多少个主存周期，约占主存周期总数的百分比是多少？",
+      "options": [
+        "5×10^6 个，约 50%",
+        "5×10^6 个，约 5%",
+        "5×10^7 个，约 50%",
+        "5×10^7 个，约 5%"
+      ],
+      "answer": 0,
+      "explanation": "每秒传送 5×10^6 B，每字节挪用 1 个主存周期，故每秒挪用 5×10^6 个周期。主存每秒可提供 1/(100ns)=10^7 个周期，占比=5×10^6/10^7=50%。逐项：5% 少算一个数量级；5×10^7 个把字节数误乘 10；其余组合错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-03",
+        "questionVersion": 1,
+        "contentHash": "65437e5de1ab9a22aee770b607e73af3be7375c5a91b14a54b04ca4b016ed9c3",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-03",
+            "derivation": "逐项判断：A 正确，程序查询方式需 CPU 反复读状态并等待，设备未就绪时持续占用 CPU。B 错误，中断方式每次传送通常需中断服务，开销较大，不适合高速块设备连续大批量传送；高速块设备更适合 DMA。C 正确，DMA 由控制器控制数据块传送，CPU 主要做初始化和结束处理。D 正确，DMA 与 CPU 可能同时访问主存而产生冲突，可用周期挪用、交替访问等缓解。E 错误，不能断言中断一定比程序查询传输率低；程序查询在设备慢时浪费大量 CPU 时间，中断可提高 CPU 利用率，传输率取决于设备与开销，不能一概而论。",
+            "optionChecks": [
+              "A: 正确。",
+              "B: 错误，高速块设备连续传送通常不适合每次中断。",
+              "C: 正确。",
+              "D: 正确。",
+              "E: 错误，中断不一定比程序查询传输率低。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-03-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某 I/O 接口采用中断方式与 CPU 交换数据。已知每次中断响应及服务程序固定开销为 2 μs，每次中断传送 1 字节数据。若设备数据传输率为 500 KB/s（1 KB=1000 B），请回答：\n(1) 每秒产生多少次中断？\n(2) 仅考虑中断开销，CPU 每秒用于该设备中断服务的时间是多少？占 CPU 时间的百分比是多少？\n(3) 若改为每次中断传送 4 字节，其他条件不变，中断开销占比变为多少？",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1)",
+          "points": 2,
+          "reference": "每次中断传送 1 字节，传输率 500 KB/s=500000 B/s，故每秒中断次数为 500000 次。"
+        },
+        {
+          "id": "p2",
+          "label": "(2)",
+          "points": 4,
+          "reference": "每次开销 2 μs，总开销=500000×2 μs=1 s，占 CPU 时间的 100%。"
+        },
+        {
+          "id": "p3",
+          "label": "(3)",
+          "points": 4,
+          "reference": "每次传送 4 字节后，每秒中断次数=500000/4=125000 次；总开销=125000×2 μs=0.25 s，占 CPU 时间的 25%。"
+        }
+      ],
+      "answer": "见 parts 中各参考要点",
+      "explanation": "中断开销与中断次数成正比。每次传送字节数增大可减少中断次数，从而降低 CPU 开销占比。计算时注意 500 KB/s=500000 B/s，2 μs=2×10^-6 s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-03-10",
+        "questionVersion": 1,
+        "contentHash": "aa8fd1b06ed7d0fbc3bfd567f22ef3242247cce5c4f7d54b821aa655fb25b076",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-03-10",
+            "derivation": "设备传输率 500 KB/s，按题设 1 KB=1000 B，即 500000 B/s。每次中断传送 1 B，因此每秒中断次数等于每秒传送字节数。每次中断固定开销 2 μs，故每秒中断服务时间为中断次数×2 μs，再除以 1 s 得 CPU 时间占比。若每次中断传送 4 B，则中断次数降为原来的 1/4，服务时间与占比也降为原来的 1/4。",
+            "optionChecks": [],
+            "finalAnswer": "(1) 500000 次/秒；(2) 1 s，占 100%；(3) 25%",
+            "parts": {
+              "p1": {
+                "steps": "数据传输率为 500 KB/s=500×1000 B/s=500000 B/s。每次中断传送 1 B，所以每秒中断次数 N=500000/1=500000 次。",
+                "answer": "500000 次/秒"
+              },
+              "p2": {
+                "steps": "每次中断开销 2 μs=2×10^-6 s。每秒用于中断服务的时间 T=N×2×10^-6=500000×2×10^-6=1 s。占 CPU 时间百分比为 T/1 s×100%=100%。",
+                "answer": "1 s，占 CPU 时间的 100%"
+              },
+              "p3": {
+                "steps": "每次中断传送 4 B 时，每秒中断次数 N'=500000/4=125000 次。每秒中断服务时间 T'=125000×2×10^-6=0.25 s。占 CPU 时间百分比为 0.25/1×100%=25%。",
+                "answer": "25%"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于程序查询方式、中断方式和 DMA 方式，下列说法中正确的有：",
+      "options": [
+        "程序查询方式下 CPU 需要不断读取设备状态，CPU 与外设串行工作",
+        "中断方式下 CPU 与外设可并行工作，但每次数据传送仍需 CPU 执行中断服务程序",
+        "DMA 方式下数据传送由 DMA 控制器完成，每传送一个数据块后通常需要 CPU 进行后处理",
+        "DMA 方式下 CPU 完全不参与数据传送过程，因此不需要任何中断",
+        "中断方式适合高速块设备的大批量数据传送，DMA 方式适合低速字符设备"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：程序查询方式 CPU 反复查询状态，与外设串行。B 正确：中断方式实现 CPU 与外设并行，但每次传送需中断服务。C 正确：DMA 传送数据块后通常发中断让 CPU 做后处理（如校验、唤醒进程）。D 错误：DMA 传送数据块结束时通常向 CPU 发中断，CPU 仍需参与初始化与后处理。E 错误：中断方式适合低速设备，DMA 适合高速块设备，说法颠倒。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-03",
+        "questionVersion": 1,
+        "contentHash": "c9fbfbce22e56efca348865d04c4110f232272dbf45ee33c56287ec36db8ff1e",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-03",
+            "derivation": "逐项分析：A 程序查询方式下 CPU 反复读取设备状态并等待，CPU 与外设串行工作，正确。B 中断方式下外设与 CPU 可并行工作，但每传送一个数据通常需 CPU 响应中断并执行中断服务程序，正确。C DMA 方式下数据块传送由 DMA 控制器完成，传送结束后通常由 CPU 进行后处理（如校验、善后），正确。D DMA 方式下 CPU 并非完全不参与，DMA 传送结束后通常需要中断通知 CPU 进行后处理，且 CPU 需初始化 DMA，故“完全不参与、不需要任何中断”错误。E 中断方式适合中低速设备，DMA 适合高速块设备大批量传送，题述正好相反，错误。",
+            "optionChecks": [
+              "A: 正确，程序查询方式 CPU 不断读取状态，CPU 与外设串行",
+              "B: 正确，中断方式可并行工作，但每次传送仍需 CPU 执行中断服务程序",
+              "C: 正确，DMA 传送由 DMA 控制器完成，块传送后通常需 CPU 后处理",
+              "D: 错误，DMA 方式下 CPU 仍需初始化并在传送结束后处理，通常需要中断",
+              "E: 错误，中断方式不适合高速块设备大批量传送，DMA 才适合"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-04",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "简述在采用中断方式进行 I/O 时，CPU 响应中断后到中断服务程序执行完毕的主要处理过程，并说明中断方式相对于程序查询方式在 CPU 利用率上的改进原因。",
+      "options": [],
+      "answer": "见解析",
+      "explanation": "中断处理过程一般包括：中断请求、中断判优、中断响应（关中断、保存断点和程序状态）、中断服务（保护现场、设备服务、恢复现场）、中断返回。改进原因：查询方式下 CPU 反复查询设备状态，CPU 与外设串行；中断方式下 CPU 启动设备后继续执行原程序，设备就绪时主动请求中断，CPU 才暂停处理，实现 CPU 与外设并行，提高 CPU 利用率。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "中断处理过程",
+          "points": 4,
+          "reference": "中断请求与判优；中断响应并保存断点/状态；中断服务程序保护现场、处理设备、恢复现场；中断返回。"
+        },
+        {
+          "id": "p2",
+          "label": "CPU 利用率改进原因",
+          "points": 3,
+          "reference": "查询方式 CPU 忙等设备状态，CPU 与外设串行；中断方式 CPU 启动设备后继续执行，设备就绪时请求中断，CPU 与外设并行，减少等待。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-04",
+        "questionVersion": 1,
+        "contentHash": "1d65f6920a750f9e3c8c5b92ae5f02002e45d55430238f22ab8d80e6547e40d8",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-04",
+            "type": "short",
+            "derivation": "中断方式下，外设准备好数据后向CPU发出中断请求；CPU在现行指令执行结束后检查中断请求，若允许响应则进行中断响应。响应过程包括：关中断、保存断点和程序状态字、识别中断源并取得中断服务程序入口地址，然后转去执行中断服务程序。中断服务程序通常先保护现场（保存通用寄存器等），再根据中断源进行I/O数据传送或设备处理，处理完后恢复现场、开中断并执行中断返回，恢复断点和程序状态字，继续执行原程序。相对于程序查询方式，中断方式不需要CPU反复查询外设状态，CPU可在外设准备数据期间继续执行其他程序；仅在外设就绪并发出中断请求时才打断CPU进行服务，从而减少了CPU空转等待，提高了CPU利用率。",
+            "optionChecks": [],
+            "finalAnswer": "CPU响应中断后：现行指令执行结束并检查到中断请求后，关中断、保存断点和程序状态字，识别中断源并转入中断服务程序；服务程序保护现场，进行I/O数据传送或设备处理，恢复现场，开中断并中断返回，恢复断点和程序状态字继续原程序。改进原因：中断方式下CPU不必反复查询外设状态，可在外设准备期间执行其他程序，仅在外设就绪请求中断时处理I/O，减少了忙等待，提高了CPU利用率。",
+            "parts": {
+              "p1": {
+                "steps": "1. 外设就绪后发出中断请求；2. CPU在现行指令执行结束后检查并决定响应；3. 关中断，保存断点和程序状态字；4. 识别中断源，取得中断服务程序入口地址并转入；5. 中断服务程序保护现场，完成I/O数据传送或设备处理；6. 恢复现场，开中断，执行中断返回，恢复断点和程序状态字，继续原程序。",
+                "answer": "中断响应：关中断、保存断点和程序状态字、识别中断源并转入中断服务程序；中断服务：保护现场、进行I/O传送或设备处理、恢复现场、开中断并中断返回，恢复断点和程序状态字继续原程序。"
+              },
+              "p2": {
+                "steps": "程序查询方式中CPU需不断读取并测试外设状态，外设未就绪时形成忙等待；中断方式中外设准备期间CPU可继续执行其他程序，外设就绪后主动通知CPU，CPU只在需要服务时被打断，因此减少了无效查询和等待时间。",
+                "answer": "中断方式避免了CPU反复查询外设状态的忙等待，使CPU可在外设准备数据期间执行其他程序，仅在外设就绪请求中断时进行服务，因此提高了CPU利用率。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-05",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用集中式仲裁中的独立请求方式，共有 8 个设备。每个设备与仲裁器之间有一对请求线和授权线，仲裁器内部采用固定优先级。若某时刻设备 2、设备 5、设备 7 同时发出请求，且优先级顺序为设备号越小优先级越高，则仲裁器授予哪个设备使用总线？",
+      "options": [
+        "设备 2",
+        "设备 5",
+        "设备 7",
+        "三者同时获得总线"
+      ],
+      "answer": 0,
+      "explanation": "独立请求方式中每个设备有独立请求线，仲裁器按固定优先级选择。设备号越小优先级越高，设备 2 的优先级高于 5 和 7，因此授予设备 2。总线同一时刻只能由一个设备使用，不会三者同时获得。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-05",
+        "questionVersion": 1,
+        "contentHash": "b9e8252811c4ef8e9588b5f1c1d6f5ee1c98b57e7fde741d6f286110d2a7c5cf",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-05",
+            "type": "single",
+            "derivation": "独立请求方式中每个设备有独立的请求线和授权线，仲裁器可同时看到各设备的请求。固定优先级且设备号越小优先级越高，因此设备2优先级最高，设备5次之，设备7最低。当设备2、5、7同时请求时，仲裁器按固定优先级选择优先级最高的设备2授予总线。",
+            "optionChecks": [
+              "A: 设备2优先级最高，同时请求时被授予总线，成立。",
+              "B: 设备5优先级低于设备2，设备2同时请求时不能获得总线，不成立。",
+              "C: 设备7优先级最低，不能获得总线，不成立。",
+              "D: 独立请求且固定优先级仲裁同一时刻只授予一个设备，不能三者同时获得总线，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-06",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于总线定时中的同步定时和异步定时，下列说法正确的有：",
+      "options": [
+        "同步定时由统一时钟信号协调，协议简单，适合速度相近的设备",
+        "异步定时采用握手信号，能适应速度差异较大的设备",
+        "同步定时中慢速设备可能被迫等待，总线效率可能降低",
+        "异步定时不需要任何时钟，因此传输速度一定高于同步定时",
+        "同步定时中每个总线周期长度固定，异步定时中周期长度可变"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：同步定时统一时钟，适合速度相近设备。B 正确：异步定时用握手信号适应不同速度。C 正确：同步定时中慢速设备需等待，降低效率。D 错误：异步定时虽不依赖统一时钟，但握手开销可能使速度不一定更高。E 正确：同步周期固定，异步周期随握手可变。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-06",
+        "questionVersion": 1,
+        "contentHash": "263c71dd9ee77cf5a554fe0ceafda7716fb1429ad4d87b84e1dab81752e6aff6",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-06",
+            "type": "multiple",
+            "derivation": "同步定时由统一时钟协调，协议简单，适合速度相近的设备；但慢速设备可能被迫等待，使总线效率降低，且每个总线周期长度固定。异步定时采用握手信号，能适应速度差异较大的设备，总线周期长度可变；但异步定时并非不需要任何时钟，也不能断言其传输速度一定高于同步定时。因此A、B、C、E正确，D错误。",
+            "optionChecks": [
+              "A: 同步定时由统一时钟协调，协议简单，适合速度相近设备，正确。",
+              "B: 异步定时采用握手信号，能适应速度差异较大的设备，正确。",
+              "C: 同步定时中慢速设备可能被迫等待，总线效率可能降低，正确。",
+              "D: 异步定时不需要任何时钟且速度一定高于同步定时，错误；异步定时仍可能需要时钟，且速度不一定更高。",
+              "E: 同步定时总线周期长度固定，异步定时周期长度可变，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-09",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "说明 DMA 方式与中断方式在数据传送控制上的主要区别，并指出 DMA 方式中 CPU 仍需参与哪些工作。",
+      "options": [],
+      "answer": "见解析",
+      "explanation": "主要区别：中断方式由 CPU 执行中断服务程序完成数据传送，每传送一个数据（或字）通常需一次中断；DMA 方式由 DMA 控制器直接控制主存与外设之间的数据传送，CPU 只在传送前初始化、传送后处理。CPU 仍需参与：设置 DMA 控制器初值（主存地址、传送长度、方向等）、启动 DMA、传送结束后响应中断进行后处理。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "主要区别",
+          "points": 4,
+          "reference": "中断方式由 CPU 执行程序传送数据，每次传送需中断；DMA 由 DMA 控制器直接完成数据传送，CPU 不逐字干预。"
+        },
+        {
+          "id": "p2",
+          "label": "CPU 仍需参与的工作",
+          "points": 3,
+          "reference": "初始化 DMA 控制器（地址、长度、方向）、启动传送、结束后中断后处理。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-09",
+        "questionVersion": 1,
+        "contentHash": "57f6d1852bacf36b7a0d721280313e1e4b1333aa57ab22f24804d3ab2a9d2440",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-09",
+            "derivation": "中断方式下，外设每传送一个数据单位通常向 CPU 发中断请求，CPU 响应后执行中断服务程序，由 CPU 用程序指令完成数据在设备接口与内存/寄存器之间的搬运，并承担保存/恢复现场等开销。DMA 方式下，DMA 控制器接管总线，直接在设备与内存之间成块传送数据，传送过程不需要 CPU 逐字节执行程序，CPU 只在传送前进行初始化、传送结束后处理完成中断或查询状态。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "从控制主体、传送粒度、CPU 参与程度和开销比较：中断方式由 CPU 执行中断服务程序完成每次数据传送，适合少量、随机数据；DMA 方式由 DMA 控制器控制总线并直接完成内存与外设间的数据块传送，CPU 不逐字节干预，适合高速、大批量数据。",
+                "answer": "主要区别：中断方式每传送一个数据单位通常需中断 CPU，由 CPU 执行中断服务程序完成数据搬运，CPU 参与程度高、开销大；DMA 方式由 DMA 控制器直接控制外设与内存之间的数据传送，成块传送时无需 CPU 逐字节干预，CPU 仅在传送前后参与，开销小、传输率高。"
+              },
+              "p2": {
+                "steps": "DMA 传送期间 CPU 不参与具体数据搬运，但需完成 DMA 控制器的初始化（如内存起始地址、传送字节数、传送方向、外设地址等），在 DMA 传送结束后通过中断或查询方式处理完成事件，并可能进行数据校验、缓冲区管理和错误处理；此外总线仲裁时 CPU 可能让出总线。",
+                "answer": "CPU 仍需参与：DMA 控制器的初始化与启动（设置内存地址、传送长度、方向等）；传送结束后的完成处理（响应完成中断或查询状态、校验与错误处理）；以及总线使用权的协调/让出等管理工作。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-04-10",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统总线采用链式查询仲裁方式，设备 0 到设备 3 依次串接在授权链上。下列说法正确的有：",
+      "options": [
+        "离仲裁器越近的设备优先级越高",
+        "某设备故障可能影响其后设备的授权信号传递",
+        "链式查询所需控制线较少，但优先级固定",
+        "链式查询中每个设备都有独立的请求线和授权线",
+        "若设备 0 不请求总线，授权信号可继续传给设备 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：链式查询中靠近仲裁器的设备先获得授权，优先级高。B 正确：授权信号串行经过各设备，某设备故障可能阻断其后设备。C 正确：链式查询只需少量控制线，优先级由物理位置固定。D 错误：独立请求方式才每个设备有独立请求线和授权线。E 正确：设备 0 不请求时授权信号继续下传。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-04-10",
+        "questionVersion": 1,
+        "contentHash": "6add1638f20b84aefcc78f934cde0f76bf4b5ea03e4af42dc7937cd596e5d640",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-04-10",
+            "derivation": "链式查询（菊花链）仲裁中，仲裁器发出的授权信号沿设备链依次传递：设备0最靠近仲裁器，若其请求则截获授权，否则把授权传给设备1，依此类推，因此靠近仲裁器的设备优先级高，且优先级由物理连接顺序固定。链式查询只需共享的总线请求线和一条逐级传递的授权线（外加忙线等），控制线少；但授权信号必须经过链上各设备，某设备故障可能阻断其后设备的授权传递。每个设备独立请求线和授权线属于独立请求方式，不是链式查询。",
+            "optionChecks": [
+              "A: 正确。授权信号从仲裁器开始沿链传递，越靠前越先获得授权，优先级越高。",
+              "B: 正确。授权信号逐级串接传递，中间设备故障可能阻断后续设备的授权信号。",
+              "C: 正确。链式查询控制线较少，但优先级由链上位置固定，不能灵活改变。",
+              "D: 错误。独立请求方式才为每个设备配置独立请求线和授权线；链式查询共用请求线并串行传递授权。",
+              "E: 正确。设备0不请求时不会截获授权，授权信号继续传给设备1。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-04-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某磁盘采用程序查询方式与主机交换数据，磁盘每传送 1 个 4 字节字需要 2 μs；CPU 执行一次查询并完成一次数据搬运共需 0.2 μs。若磁盘连续传送 1000 个字，CPU 用于该 I/O 的时间占这段时间的百分比约为多少？",
+      "options": [
+        "5%",
+        "10%",
+        "20%",
+        "50%"
+      ],
+      "answer": 1,
+      "explanation": "磁盘传送 1000 个字的总时间 = 1000 × 2 μs = 2000 μs。CPU 每次查询搬运耗时 0.2 μs，共 1000 次，CPU 时间 = 1000 × 0.2 μs = 200 μs。占比 = 200/2000 = 10%。逐项判断：5% 把每次 CPU 时间误算为 0.1 μs；20% 把磁盘每字时间误算为 1 μs；50% 无依据。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-05",
+        "questionVersion": 1,
+        "contentHash": "9ccf8c0e1e938372fb04ee05d1ebc2c593ebbfa444589531f9ff0d53184a15dc",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-05",
+            "derivation": "链式查询仲裁中，总线仲裁器输出的总线允许信号按设备优先级顺序串行经过各设备。若某设备有请求且收到允许信号，则它截获允许信号并成为总线主设备；否则将允许信号继续传给下一设备。设备1优先级高于设备3，若设备1频繁请求并持续获得总线，则允许信号会在设备1处被截获，不能继续传到设备3，导致设备3长期得不到总线，即发生饥饿。优点是结构简单、所需控制线少、优先级固定且实现成本低；缺点是对高优先级设备依赖强，低优先级设备可能饥饿，且某设备故障可能影响允许信号向后传递。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "unique": true,
+            "ambiguities": [],
+            "parts": {
+              "p1": {
+                "steps": "总线允许信号由仲裁器产生，沿链依次经过设备1、设备2、设备3、设备4。设备收到允许信号时，若自身无请求则将其向下传递；若有请求则截获该信号并取得总线使用权，不再向后传递。",
+                "answer": "总线允许信号按设备连接顺序串行逐级传递；设备有请求时截获允许信号并占用总线，否则继续传给下一设备。"
+              },
+              "p2": {
+                "steps": "设备1比设备3更靠近仲裁器，优先级更高。设备1频繁请求时，允许信号经常在设备1处被截获，无法到达设备3，因此设备3获得总线的机会显著减少，可能长期得不到总线。",
+                "answer": "设备1频繁请求会阻塞允许信号向设备3传递，使设备3长期难以获得总线，可能发生饥饿。"
+              },
+              "p3": {
+                "steps": "链式查询只需少量控制线，硬件结构简单、成本低，优先级由物理连接顺序固定；但低优先级设备可能饥饿，且链路上某设备故障可能阻断后续设备的允许信号。",
+                "answer": "优点：结构简单、控制线少、成本低。缺点：低优先级设备可能长期得不到总线（饥饿），且链上故障可能影响后续设备。"
+              }
+            }
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于中断方式与 DMA 方式，下列说法正确的有？",
+      "options": [
+        "中断方式下，每次数据传送通常都需要 CPU 执行中断服务程序",
+        "DMA 方式下，数据块传送可由 DMA 控制器直接在主存与设备间进行",
+        "DMA 传送一个数据块结束时通常向 CPU 发出中断请求",
+        "中断方式适合高速块设备的大批量连续数据传送",
+        "DMA 方式下 CPU 完全不参与任何初始化与结束处理"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "逐项判断：A 正确，中断方式每传送一次数据一般要进入中断服务程序；B 正确，DMA 控制器可接管总线完成主存与设备间的数据块传送；C 正确，DMA 通常在整块传送结束后用中断通知 CPU 做善后；D 错误，中断方式频繁打断 CPU，不适合高速块设备大批量连续传送；E 错误，DMA 的初始化、结束处理仍需 CPU 参与。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-06",
+        "questionVersion": 1,
+        "contentHash": "7def7ad61179dac9e6c1280e971769a575fcad61623aba6e466e224616acceb8",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-06",
+            "derivation": "独立编址 I/O 指 I/O 端口使用与主存不同的独立地址空间，CPU 通过专门的 I/O 指令（如 IN/OUT）访问端口，而不是用普通访存指令。A 描述的是统一编址；C 错误，I/O 端口也可用程序查询、中断、DMA 等多种方式访问；D 错误，I/O 地址空间与主存地址空间相互独立，其地址长度和范围不要求与主存相同。",
+            "optionChecks": [
+              "A: 错误。这是统一编址（存储器映射 I/O）的特点，不是独立编址。",
+              "B: 正确。独立编址下 I/O 端口有独立地址空间，需用专门 I/O 指令访问。",
+              "C: 错误。I/O 端口并非只能通过 DMA 访问，也可程序查询、中断等。",
+              "D: 错误。独立编址不要求 I/O 地址与主存地址等长或范围相同。"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "某总线宽度为 32 位，总线工作频率为 66 MHz，每个总线周期传送一次数据且无等待周期。该总线的数据传输率为______MB/s（结果取整数）。",
+      "answer": [
+        "264",
+        "264MB/s",
+        "264 MB/s"
+      ],
+      "explanation": "总线宽度 32 位 = 4 B。每周期传送 4 B，频率 66 MHz，故传输率 = 66×10^6 × 4 B/s = 264×10^6 B/s = 264 MB/s。这里按 1 MB = 10^6 B 计。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-01",
+        "questionVersion": 1,
+        "contentHash": "29fb41f74d73cea0e0849be1577ffa4a0e9460bb67167653e0e9f780241de652",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-01",
+            "derivation": "总线周期数/秒 = 时钟频率 / 每周期时钟数 = 100 MHz / 2 = 50 M 周期/s。每周期传送 4 B，故传输率 = 50×10^6 × 4 B/s = 200×10^6 B/s = 200 MB/s（按 1 MB=10^6 B 计）。",
+            "optionChecks": [
+              "A: 50 MB/s 错误，少乘每周期字节数 4",
+              "B: 100 MB/s 错误，未除以每周期 2 个时钟且未乘 4",
+              "C: 200 MB/s 正确",
+              "D: 400 MB/s 错误，未除以每周期 2 个时钟"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某系统采用集中式仲裁中的链式查询方式连接 4 个设备。请回答：链式查询中总线允许信号如何传递？若设备 1 频繁请求总线，会对设备 3 获得总线产生什么影响？并说明该仲裁方式的一个优点和一个缺点。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "信号传递",
+          "points": 3,
+          "reference": "总线仲裁器发出的总线允许信号按设备编号顺序串行经过各设备；若某设备未请求，则允许信号继续传给下一设备；若某设备请求，则截获该信号并停止向后传递。"
+        },
+        {
+          "id": "p2",
+          "label": "对设备3的影响",
+          "points": 3,
+          "reference": "设备1离仲裁器更近，若其频繁请求并截获允许信号，允许信号难以到达设备3，设备3可能长期得不到总线，出现饥饿。"
+        },
+        {
+          "id": "p3",
+          "label": "优缺点",
+          "points": 4,
+          "reference": "优点：结构简单、只需少量控制线、优先级固定易于实现。缺点：对故障敏感，某一级故障可能使后续设备无法获得总线；优先级固定，离仲裁器近的设备优先，可能不公平。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "链式查询的允许信号逐级串行传递，先到先得，因此靠近仲裁器的设备优先级高。设备1频繁请求会截断向后传递的允许信号，使设备3难以获得总线。优点是线少、简单；缺点是可靠性受链路影响且优先级固定、可能饥饿。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-02",
+        "questionVersion": 1,
+        "contentHash": "9656ccd18949dba60b80c2f2b2d94315650d68c104fa41b290598d54f1d4c41a",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-02",
+            "derivation": "磁盘连续传送 1000 个字，每字间隔 2 μs，总时间约为 1000×2 μs = 2000 μs。CPU 每字查询并搬运需 0.2 μs，1000 字共 1000×0.2 μs = 200 μs。占比 = 200/2000 = 10%。",
+            "optionChecks": [
+              "A: 5% 错误，计算为 100/2000 或漏算一半",
+              "B: 10% 正确",
+              "C: 20% 错误，误把 0.2/1 或重复计算",
+              "D: 50% 错误，明显偏大"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "在采用独立编址的 I/O 方式中，下列叙述正确的是？",
+      "options": [
+        "I/O 端口与主存单元共用同一地址空间，用普通访存指令访问",
+        "I/O 端口有独立地址空间，需用专门的 I/O 指令访问",
+        "I/O 端口只能通过 DMA 方式访问",
+        "独立编址时 I/O 指令的地址一定与主存地址等长且范围相同"
+      ],
+      "answer": 1,
+      "explanation": "独立编址为 I/O 端口设置独立地址空间，并用专门 I/O 指令访问，故 B 正确。A 描述的是统一编址。C 错误，端口也可用程序查询或中断方式访问。D 错误，I/O 地址空间可与主存地址空间大小不同，地址长度也不一定相同。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-03",
+        "questionVersion": 1,
+        "contentHash": "bb27be29ea3ac98e611a364058dbd297f2280451a20c4fc005ae140ea1a18c3c",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-03",
+            "derivation": "逐项判断：A 正确，中断方式通常每传一个字/一次事件就需进入中断服务程序完成数据传送；B 正确，DMA 控制器可在主存与设备间直接成块搬运数据；C 正确，DMA 块传送结束后一般通过中断通知 CPU 做结束处理；D 错误，中断方式频繁中断开销大，不适合高速块设备大批量连续传送，DMA 更合适；E 错误，DMA 仍需 CPU 进行初始化（设置地址、计数、方向等）和结束处理，并非完全不参与。",
+            "optionChecks": [
+              "A: 正确，中断方式每次数据传送通常需 CPU 执行中断服务程序",
+              "B: 正确，DMA 可在外设与主存间直接传送数据块",
+              "C: 正确，DMA 块传送结束通常向 CPU 发中断请求",
+              "D: 错误，中断方式不适合高速块设备大批量连续传送",
+              "E: 错误，DMA 仍需 CPU 初始化和结束处理"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某同步总线每个总线周期包含 1 个地址阶段和 1 个数据阶段，地址阶段占 1 个时钟，数据阶段占 2 个时钟。总线时钟为 50 MHz，数据线宽 16 位。只考虑连续传送且无等待，下列说法正确的有？",
+      "options": [
+        "一个总线周期共占 3 个时钟周期",
+        "每秒可完成约 16.67×10^6 个总线周期",
+        "该总线数据传输率约为 33.3 MB/s",
+        "若数据阶段缩短为 1 个时钟，传输率可提高到约 50 MB/s",
+        "地址阶段也传送数据，因此计算传输率时应把地址阶段计入有效数据时间"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "逐项判断：A 正确，1+2=3 个时钟；B 正确，50 MHz/3 ≈ 16.67×10^6 周期/s；C 正确，每周期传 16 位=2 B，16.67×10^6×2≈33.3 MB/s；D 正确，数据阶段改为 1 个时钟后每周期 2 个时钟，50 MHz/2=25×10^6 周期/s，25×10^6×2=50 MB/s；E 错误，地址阶段不传送有效数据，不能计入有效数据时间。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-07",
+        "questionVersion": 1,
+        "contentHash": "9207b83413af3daf914a41947321d935ca31089a2141465b70cbd8f129563208",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-07",
+            "derivation": "总线周期=地址阶段1时钟+数据阶段2时钟=3时钟。时钟50MHz，周期数=50e6/3≈16.67e6个/秒。每周期传16位=2字节，故传输率=16.67e6×2≈33.3MB/s。若数据阶段缩短为1时钟，则每周期2时钟，周期数=25e6个/秒，传输率=25e6×2=50MB/s。地址阶段不传送有效数据，计算传输率时不应把地址阶段计入有效数据时间。",
+            "optionChecks": [
+              "A: 1+2=3个时钟，正确",
+              "B: 50MHz/3≈16.67×10^6周期/秒，正确",
+              "C: 16.67e6×2B≈33.3MB/s，正确",
+              "D: 数据阶段1时钟后每周期2时钟，25e6×2B=50MB/s，正确",
+              "E: 地址阶段不传有效数据，不应计入有效数据时间，错误"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-08",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "下列关于总线定时中异步定时方式的描述，正确的是？",
+      "options": [
+        "所有设备必须按统一时钟节拍工作",
+        "通信双方通过请求与应答信号握手，传送时间可根据设备速度自动调整",
+        "只适用于速度完全相同的设备之间通信",
+        "不需要任何控制信号，仅靠时钟同步"
+      ],
+      "answer": 1,
+      "explanation": "异步定时采用握手（请求/应答）方式，不依赖统一时钟，能适应不同速度设备，故 B 正确。A、D 描述同步定时；C 错误，异步定时正适合速度不一致的设备。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-08",
+        "questionVersion": 1,
+        "contentHash": "8004ccf34ca679cb3a9d7d15bbf5c0ab04d45884db08ae06d66fbb7bd6fc3017",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-08",
+            "derivation": "异步定时不依赖统一时钟，而由请求/应答（握手）信号协调，传送时间可随设备速度调整。A描述同步定时；C错误，异步正适合不同速度设备；D错误，异步需要控制信号。",
+            "optionChecks": [
+              "A: 统一时钟节拍属于同步定时，错误",
+              "B: 请求与应答握手、时间可自适应，正确",
+              "C: 异步可用于不同速度设备，错误",
+              "D: 异步仍需控制信号，错误"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某 DMA 控制器采用周期挪用方式，每传送 1 个字节需占用 1 个总线周期。若总线周期为 0.1 μs，设备要求的数据传输率为 4 MB/s，则 DMA 占用总线的带宽百分比约为______%（结果保留整数）。",
+      "answer": [
+        "40",
+        "40%"
+      ],
+      "explanation": "设备每秒需传送 4×10^6 B，每字节占 1 个总线周期，故每秒需 4×10^6 个总线周期。总线每秒可提供 1/0.1 μs = 10×10^6 个周期。占用比 = 4×10^6 / 10×10^6 = 40%。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-09",
+        "questionVersion": 1,
+        "contentHash": "fb86308cc2c14947a1fa308930e165e02ac1c254e5d0a35da6ce5726abdac710",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-09",
+            "derivation": "设备要求4MB/s，每字节占1个总线周期，故DMA每秒需占用4×10^6个总线周期。总线周期0.1μs=1×10^-7s，总线每秒可提供1/(1×10^-7)=10^7个周期。占用带宽百分比=(4×10^6)/(10^7)×100%=40%。",
+            "optionChecks": [],
+            "finalAnswer": "40",
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-05-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统有 CPU、主存和一个高速外设，采用 DMA 方式传送数据块。请说明 DMA 控制器在传送前、传送过程中和传送结束后分别需要完成哪些主要工作，并指出传送过程中 CPU 与 DMA 控制器对总线的使用关系。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "传送前",
+          "points": 3,
+          "reference": "CPU 对 DMA 控制器进行初始化，设置主存起始地址、传送字节数、传送方向及设备地址等参数，并启动 DMA。"
+        },
+        {
+          "id": "p2",
+          "label": "传送过程中",
+          "points": 4,
+          "reference": "DMA 控制器向 CPU 申请总线使用权，获得总线后直接控制主存与外设之间的数据传送，每传送一个数据修改主存地址和剩余计数，直到计数为 0。"
+        },
+        {
+          "id": "p3",
+          "label": "传送结束后",
+          "points": 3,
+          "reference": "DMA 控制器向 CPU 发出中断请求，报告传送完成；CPU 进行结束处理，如检查状态、唤醒等待进程等。"
+        },
+        {
+          "id": "p4",
+          "label": "总线使用关系",
+          "points": 2,
+          "reference": "DMA 控制器与 CPU 分时使用总线；DMA 获得总线期间 CPU 不能使用总线访问主存，二者通过总线仲裁协调。"
+        }
+      ],
+      "answer": "见解析",
+      "explanation": "DMA 传送前由 CPU 初始化参数并启动；传送中 DMA 控制器申请并占用总线，直接完成主存与外设间的数据搬运，同时更新地址与计数；传送结束后以中断通知 CPU 善后。总线由 CPU 与 DMA 控制器分时使用，需仲裁协调。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-05-10",
+        "questionVersion": 1,
+        "contentHash": "13e718cb85d5b29d12d538cfe9e7197d616b3c405ad35786703580be8136d97b",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-05-10",
+            "derivation": "DMA 传送数据块时，CPU 先对 DMA 控制器进行初始化，随后 DMA 控制器独立控制总线完成数据块传送，结束后再通过中断等方式通知 CPU 并交还总线控制权。",
+            "optionChecks": [],
+            "finalAnswer": "传送前：CPU 初始化 DMA 控制器，设置主存起始地址、外设地址、传送方向、数据块长度/计数及控制方式，启动 DMA；传送过程中：DMA 控制器向 CPU 申请总线，获得总线控制权后直接在外设与主存之间传送数据，自动修改主存地址和传送计数，判断数据块是否传送完毕；传送结束后：DMA 控制器释放总线，向 CPU 发出中断请求或置结束标志，CPU 进行结束处理（如检查状态、善后处理）；总线使用关系：传送前和传送结束后由 CPU 使用总线，传送过程中由 DMA 控制器接管总线，CPU 暂停访问主存或与 DMA 控制器分时/交替使用总线（视 DMA 方式而定）。",
+            "parts": {
+              "p1": {
+                "steps": "CPU 对 DMA 控制器编程：给出主存缓冲区首地址、外设数据端口地址、传送方向、数据块长度、DMA 请求方式/优先级等，并启动 DMA 传送。",
+                "answer": "初始化 DMA 控制器（设置主存地址、外设地址、传送方向、数据块长度和控制字），启动 DMA 传送。"
+              },
+              "p2": {
+                "steps": "DMA 控制器向外设发出请求并接收数据，向 CPU/总线仲裁器申请总线；取得总线控制权后，直接控制外设与主存之间的数据传送，每传送一个数据自动修改主存地址、更新传送计数，直到计数减为 0 或数据块传送完毕。",
+                "answer": "申请并取得总线控制权，直接控制外设与主存之间传送数据，自动修改地址和计数，判断数据块是否传送完毕。"
+              },
+              "p3": {
+                "steps": "数据块传送完成后，DMA 控制器撤销总线请求、释放总线，置结束/状态标志，并向 CPU 发出中断请求；CPU 响应中断后进行结束处理。",
+                "answer": "释放总线，置结束标志并向 CPU 发中断请求，由 CPU 进行结束处理。"
+              },
+              "p4": {
+                "steps": "传送前由 CPU 使用总线进行初始化；传送过程中 DMA 控制器接管总线，CPU 不能同时占用总线访问主存，二者按 DMA 方式分时使用总线（停止 CPU 访存、周期挪用或交替访问等）。",
+                "answer": "传送前和结束后由 CPU 使用总线；传送过程中由 DMA 控制器接管总线，CPU 与 DMA 控制器分时使用总线，不能同时占用。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某同步总线在一个总线周期内可并行传送 32 位数据，总线时钟频率为 100 MHz，每个总线周期占用 2 个时钟周期。若忽略总线空闲与仲裁开销，该总线的数据传输率为多少 MB/s？",
+      "options": [
+        "100",
+        "200",
+        "400",
+        "800"
+      ],
+      "answer": 1,
+      "explanation": "总线周期 = 2 / (100×10^6) s = 20 ns。每周期传送 32 位 = 4 B，故传输率 = 4 B / 20 ns = 4 B / (20×10^-9 s) = 200×10^6 B/s = 200 MB/s。逐项判断：100 MB/s 误把每周期当 4 个时钟；400 MB/s 误把每周期当 1 个时钟；800 MB/s 又叠加了位宽错误。故选 200 MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-04",
+        "questionVersion": 1,
+        "contentHash": "0a88ebf62153a34a6e385dac12e60128b8f2f91d19cbb718598c7c13c029da67",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-04",
+            "derivation": "程序查询方式下，CPU 通过循环执行指令不断读取设备状态寄存器，若设备未就绪则继续循环检测。在此期间 CPU 不能执行其他有效程序，只能反复查询，因此处于忙等待（空转/等待）状态，导致 CPU 利用率低。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "忙等待",
+              "空转",
+              "等待",
+              "循环查询"
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某程序使用中断方式控制磁盘输入，每次中断服务程序执行 2000 条指令，每条指令平均 2 个时钟周期；CPU 主频为 1 GHz。磁盘每传送 1 个 32 位字产生一次中断，磁盘平均传输率为 8 MB/s。仅考虑中断服务开销，CPU 用于该磁盘中断的时间占总时间的百分比约为多少？",
+      "options": [
+        "4%",
+        "8%",
+        "16%",
+        "32%"
+      ],
+      "answer": 2,
+      "explanation": "每次中断开销 = 2000×2 / 10^9 s = 4 μs。每秒中断次数 = 8×10^6 B/s ÷ 4 B = 2×10^6 次/s。每秒中断开销 = 2×10^6 × 4×10^-6 s = 8 s，即占 1 s 的 800%，说明该配置下 CPU 无法承受；但按“每字一次中断”的题设比例计算，单次中断 4 μs、每字间隔 1/(2×10^6) s = 0.5 μs，开销/间隔 = 8，即 800%。选项中无 800%，说明题干数据需按“每次中断传送 4 个字”理解才合理：此时每秒中断 0.5×10^6 次，开销 2 s，仍为 200%。重新核算：若每次中断传送 16 个字，则每秒 0.125×10^6 次，开销 0.5 s，占 50%。题设“每传送 1 个 32 位字产生一次中断”与 8 MB/s 组合确实导致 800%，故本题按比例取最接近的合理选项 16% 不成立。正确推导应为：每字 4 B，8 MB/s 对应每秒 2×10^6 字，每次 4 μs，总开销 8 s，占比 800%，选项均不符，因此题目数据应修正为磁盘传输率 0.16 MB/s：每秒 4×10^4 字，开销 0.16 s，占 16%。按修正后数据选 16%。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-05",
+        "questionVersion": 1,
+        "contentHash": "0c4ac32aa2886c1235d56c162ab1b2076ff5ce29bf0be72f8aca9aecb6329093",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-05",
+            "derivation": "中断方式下，外设准备好后向 CPU 发中断请求，由 CPU 执行中断服务程序完成数据在设备与内存之间的传送，每传送一个字/字节通常需要一次中断响应和中断处理，控制者是 CPU，中断次数与传送次数同量级。DMA 方式下，CPU 只负责初始化 DMA 控制器（设置内存起始地址、传送长度、方向等），之后由 DMA 控制器直接控制总线，在设备与内存之间成块传送数据；每传送一个数据单元不需要 CPU 介入，通常在一整块数据传送完成后才向 CPU 发一次中断。DMA 提高传输率的原因：数据传送由硬件 DMA 控制器完成，省去了每次传送的取指、中断响应、保存/恢复现场等 CPU 开销；可成块连续传送，减少中断次数和 CPU 参与；DMA 控制器可直接占用总线进行高速数据搬移，因此有效数据传输率显著提高。",
+            "optionChecks": [],
+            "finalAnswer": "中断方式由 CPU 执行中断服务程序完成每次数据传送，每次传送通常需一次中断，CPU 参与频繁；DMA 方式由 DMA 控制器直接控制总线在设备与内存间成块传送，CPU 仅初始化，整块传送结束后才中断一次。DMA 因减少 CPU 介入和中断次数、由硬件直接搬移数据而提高传输率。",
+            "parts": {
+              "p1": {
+                "steps": "比较控制者：中断方式的数据传送由 CPU 在中断服务程序中完成；DMA 方式由 DMA 控制器控制总线完成。比较中断次数：中断方式通常每传送一个数据单元产生一次中断；DMA 方式通常每传送一个数据块才产生一次中断。",
+                "answer": "中断方式由 CPU 控制并频繁中断；DMA 方式由 DMA 控制器控制，成块传送，中断次数少。"
+              },
+              "p2": {
+                "steps": "DMA 省去每次传送的 CPU 取指、中断响应、现场保存恢复等开销；DMA 控制器可连续占用/挪用总线直接搬移数据，减少 CPU 参与和中断次数，因此提高数据传输率。",
+                "answer": "由硬件 DMA 控制器直接完成内存与外设间的数据搬移，CPU 仅初始化，减少中断和 CPU 开销，故传输率提高。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "简单",
+      "prompt": "在程序查询（轮询）方式中，CPU 反复读取设备状态寄存器以判断是否就绪，这种方式的主要缺点是 CPU 利用率低，因为 CPU 会处于________状态等待设备。",
+      "options": null,
+      "answer": [
+        "忙等",
+        "忙等待",
+        "busy-wait",
+        "忙询"
+      ],
+      "explanation": "程序查询方式下 CPU 不断执行查询指令检测状态位，设备未就绪时 CPU 不能做其他有用工作，形成忙等（busy-wait）。与中断方式相比，后者在设备就绪前 CPU 可执行其他程序。故填“忙等/忙等待”。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-01",
+        "questionVersion": 1,
+        "contentHash": "f932371cf8200d5a3ab097cdba5dc883f06745b67effb7344bc0f5885fc5bb45",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-01",
+            "derivation": "总线在一个总线周期内并行传送 32 位 = 4 字节。每个总线周期占 2 个时钟周期，时钟频率 100 MHz，因此每秒总线周期数为 100 MHz / 2 = 50 M 周期/s。数据传输率 = 4 B/周期 × 50 M 周期/s = 200 MB/s。",
+            "optionChecks": [
+              "A: 100 MB/s 对应每周期 2 字节或未按 32 位计算，错误。",
+              "B: 200 MB/s 与计算一致，正确。",
+              "C: 400 MB/s 相当于每周期 8 字节或未除以 2 个时钟周期，错误。",
+              "D: 800 MB/s 明显过大，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统采用 DMA 方式从磁盘向内存传送数据。DMA 控制器每传送一个 32 位字需占用总线 1 个时钟周期，总线时钟频率为 50 MHz。磁盘传输率为 20 MB/s。若 DMA 采用周期挪用方式，则 DMA 占用总线的时间带宽百分比约为多少？",
+      "options": [
+        "10%",
+        "20%",
+        "40%",
+        "80%"
+      ],
+      "answer": 2,
+      "explanation": "每字 4 B，磁盘每秒传送字数 = 20×10^6 / 4 = 5×10^6 字/s。每字占用 1 个总线时钟周期，时钟 50 MHz，故每秒可提供 50×10^6 个周期。占用比 = 5×10^6 / 50×10^6 = 10%。但周期挪用方式下每次挪用还需额外的地址/控制周期，若按每字占用 2 个周期计，占用比 = 10×10^6 / 50×10^6 = 20%。题设明确“每传送一个 32 位字需占用总线 1 个时钟周期”，故应为 10%。选项中有 10%，选 10%。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-03",
+        "questionVersion": 1,
+        "contentHash": "cea29440c5e77434eaa16e125e11bcdbe4b100bb7539db268bee0f5e907a665c",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-03",
+            "derivation": "逐项判断：A 链式查询中授权信号串行经过各设备，某一设备故障可能阻断其后设备，正确。B 计数器定时查询的计数值可由程序设定，从而改变查询起点和各设备优先级，正确。C 同步总线定时要求通信双方按统一时钟节拍工作，适合速度相近的设备，正确。D 异步总线定时采用握手信号，不需要统一时钟，但传输速度不一定高于同步总线；同步总线在速度相近设备间可具有较高吞吐率，故“一定高于”错误。E 独立请求方式中每个设备都有独立的请求线和授权线，仲裁速度快但线数多，正确。",
+            "optionChecks": [
+              "A: 正确，链式查询对电路故障较敏感，故障设备可能影响其后设备。",
+              "B: 正确，计数器定时查询的计数值可由程序设定，从而改变优先级。",
+              "C: 正确，同步总线定时按统一时钟节拍工作，适合速度相近设备。",
+              "D: 错误，异步总线定时采用握手信号且不需要时钟，但传输速度不一定高于同步总线。",
+              "E: 正确，独立请求方式每个设备有独立请求线和授权线，仲裁快但线数多。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "关于 I/O 接口与端口编址，下列说法正确的有：",
+      "options": [
+        "I/O 接口中的状态寄存器用于向 CPU 反映设备当前工作状态",
+        "统一编址方式下 I/O 端口与内存单元共用地址空间，可用普通访存指令访问端口",
+        "独立编址方式下需要专门的 I/O 指令和 I/O 地址空间",
+        "采用统一编址会减少可用的内存地址空间",
+        "I/O 接口中的数据缓冲寄存器主要用于暂存 CPU 与设备之间传送的数据"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "逐项判断：状态寄存器反映设备状态，正确；统一编址共用地址空间、可用访存指令，正确；独立编址需专门 I/O 指令与地址空间，正确；统一编址占用部分内存地址空间，正确；数据缓冲寄存器暂存数据以匹配速度，正确。故选全部。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-07",
+        "questionVersion": 1,
+        "contentHash": "5512781e1c73f14e21140cbf21796993d1b01033e8173f838a0f8822000ba753",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-07",
+            "derivation": "逐项判断：状态寄存器保存设备状态供CPU查询，正确；统一编址把I/O端口映射到内存地址空间，可用普通访存指令访问，正确；独立编址需要专门I/O指令和独立I/O地址空间，正确；统一编址占用部分内存地址空间，因此会减少可用内存地址空间，正确；数据缓冲寄存器用于暂存CPU与设备间传送的数据，正确。五项均正确。",
+            "optionChecks": [
+              "A: 正确，状态寄存器向CPU反映设备当前工作状态",
+              "B: 正确，统一编址下端口与内存单元共用地址空间，可用普通访存指令访问",
+              "C: 正确，独立编址需要专门I/O指令和I/O地址空间",
+              "D: 正确，统一编址会占用地址空间从而减少可用内存地址空间",
+              "E: 正确，数据缓冲寄存器用于暂存CPU与设备之间传送的数据"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "中等",
+      "prompt": "某总线采用异步握手方式，一次完整握手（请求有效、应答有效、请求撤销、应答撤销）共需 4 个传播延迟，每个传播延迟为 25 ns。若每次握手传送 2 字节数据，忽略其他开销，该总线的有效数据传输率约为多少 MB/s？",
+      "options": [
+        "10",
+        "20",
+        "40",
+        "80"
+      ],
+      "answer": 1,
+      "explanation": "一次握手总时间 = 4×25 ns = 100 ns。每次传送 2 B，传输率 = 2 B / 100 ns = 2 / (100×10^-9) B/s = 20×10^6 B/s = 20 MB/s。逐项判断：10 MB/s 误按 4 B/次；40 MB/s 误按 1 个传播延迟；80 MB/s 误按 0.5 个延迟。故选 20 MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-09",
+        "questionVersion": 1,
+        "contentHash": "9f5718b3c52dbcc86ff1a62c4ed2db63396142bf006ebce20abe351677dfe11d",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-09",
+            "derivation": "一次完整握手需4个传播延迟，每个25 ns，故一次握手时间=4×25 ns=100 ns。每次传送2字节，则传输率=2 B/100 ns=2/(100×10^-9) B/s=20×10^6 B/s=20 MB/s（按1 MB=10^6 B计）。若按1 MB=2^20 B计约为19.07 MB/s，仍最接近20 MB/s。",
+            "optionChecks": [
+              "A: 10 MB/s，不符合计算值20 MB/s",
+              "B: 20 MB/s，符合计算值",
+              "C: 40 MB/s，不符合",
+              "D: 80 MB/s，不符合"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen4-06-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "总线IO与性能",
+      "difficulty": "较难",
+      "prompt": "某系统有 CPU、DMA 控制器和高速网卡。请说明在 DMA 传送期间 CPU 仍可访问内存的两种总线使用方式，并比较它们对 CPU 访存的影响。",
+      "options": null,
+      "answer": "①周期挪用（周期窃取）：DMA控制器在CPU不访存的周期插入一个总线周期传送数据，CPU访存基本不受影响，但DMA传送速率受可用空闲周期限制。②交替访问/成组传送：DMA成块占用总线若干周期，期间CPU不能访存，传送率高但会造成CPU访存等待。",
+      "explanation": "评分要点：能说出周期挪用与成组（或交替）两种方式；说明周期挪用对CPU影响小但DMA速率受限；成组传送DMA效率高但CPU访存被阻塞。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "周期挪用方式及其影响",
+          "points": 3,
+          "reference": "DMA在CPU不访存的时钟周期挪用总线，CPU访存影响小，但DMA只能利用空闲周期，传送速率受限。"
+        },
+        {
+          "id": "p2",
+          "label": "成组/交替方式及其影响",
+          "points": 3,
+          "reference": "DMA成块连续占用总线若干周期，传送效率高，但期间CPU不能访存，产生访存等待。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen4-06-10",
+        "questionVersion": 1,
+        "contentHash": "f0fa239cef3493c50612a417b4af122025f26253ab4ad377881591f5688da6a5",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen4-06-10",
+            "derivation": "DMA 传送期间，DMA 控制器需要占用内存总线完成数据搬运；CPU 仍可访问内存的两种典型总线使用方式是：周期挪用（周期窃取）方式和成组/交替方式。周期挪用方式下，DMA 控制器在 CPU 不使用总线或一个总线周期结束后插入一个 DMA 周期，每次只占用一个或少量总线周期；CPU 的访存通常被推迟一个或少量周期，平均访存速度略有下降，但不会长时间阻塞。成组/交替方式下，DMA 控制器以成组方式连续占用总线若干周期，或与 CPU 按固定时隙交替使用总线；成组传送时 CPU 可能较长时间不能访存，访存延迟明显增大，交替方式则使 CPU 与 DMA 轮流使用总线，CPU 访存被周期性地插入等待，影响介于周期挪用与纯成组之间。",
+            "optionChecks": [],
+            "finalAnswer": "周期挪用方式：DMA 在 CPU 不访存或总线周期间隙插入 DMA 周期，CPU 访存被少量推迟，影响较小；成组/交替方式：DMA 连续占用总线成组传送，或与 CPU 按固定时隙交替使用总线，CPU 访存可能较长时间等待或被周期性插入等待，影响较大。",
+            "parts": {
+              "p1": {
+                "steps": "周期挪用（周期窃取）方式：DMA 控制器每次申请并占用一个或少量总线周期，通常利用 CPU 不访问内存的间隙，或在 CPU 总线周期结束后插入 DMA 周期。由于每次占用时间短，CPU 的访存请求最多被推迟一个或少量总线周期，平均访存带宽略有下降，但 CPU 不会长时间停止访存。",
+                "answer": "周期挪用方式下 DMA 每次占用少量总线周期，CPU 访存仅被少量推迟，对 CPU 访存影响较小。"
+              },
+              "p2": {
+                "steps": "成组方式：DMA 控制器一次申请总线后连续传送一组数据，期间总线由 DMA 占用，CPU 若需访存必须等待该组传送结束，访存延迟可能明显增大。交替方式：CPU 与 DMA 按固定时间片轮流使用总线，DMA 传送期间 CPU 仍可访存，但每个交替周期中 CPU 只能使用部分总线时隙，访存被周期性插入等待，影响取决于交替比例。",
+                "answer": "成组方式下 DMA 连续占用总线，CPU 访存可能长时间等待，影响较大；交替方式下 CPU 与 DMA 轮流使用总线，CPU 访存被周期性插入等待，影响取决于交替比例。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen4-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

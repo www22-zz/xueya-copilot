@@ -1,0 +1,74 @@
+{
+  "baselineBytes": 348981,
+  "logBytesNow": 1101351,
+  "buckets": {
+    "content-generation": {
+      "calls": 3,
+      "cachedCalls": 0,
+      "promptTokens": 3697,
+      "completionTokens": 12343,
+      "listCost": 0.0,
+      "allowance": 0.0,
+      "models": {
+        "mimo-v2.6-flash": 3
+      },
+      "billingSources": {}
+    },
+    "availability-probe": {
+      "calls": 1,
+      "cachedCalls": 0,
+      "promptTokens": 17,
+      "completionTokens": 6,
+      "listCost": 1.261e-05,
+      "allowance": 5.046e-05,
+      "models": {
+        "mimo-v2.6-pro": 1
+      },
+      "billingSources": {
+        "go": 1
+      }
+    },
+    "v2-audit": {
+      "calls": 172,
+      "cachedCalls": 0,
+      "promptTokens": 130008,
+      "completionTokens": 57873,
+      "listCost": 0.054130919999999985,
+      "allowance": 0.03247855,
+      "models": {
+        "deepseek-v4.1-flash": 172
+      },
+      "billingSources": {
+        "go": 172
+      }
+    }
+  },
+  "unbilledLegacy": {
+    "calls": 3,
+    "cachedCalls": 0,
+    "promptTokens": 3697,
+    "completionTokens": 12343,
+    "models": {
+      "mimo-v2.6-flash": 3
+    },
+    "note": "端点切换前的 mimo 调用，供应商未返回 billing（金额 unknown）"
+  },
+  "promptTokens": 133722,
+  "completionTokens": 70222,
+  "totalTokens": 203944,
+  "cost": 0,
+  "listCost": 0.05414353,
+  "allowanceUsed": 0.03252901,
+  "billing": "OpenCode Go 订阅额度覆盖（usage.cost=0，list_cost 为挂牌价，allowance 为 Go 额度扣减）；早期 3 次 mimo-v2.6-flash content 调用发生在端点切换前，无 billing 字段，金额 unknown",
+  "note": "只统计 baseline 之后本 Agent 相关 purpose（r4dl:* 与 qa2:*本题 id*）的调用；缓存命中不重复计费。2026-12-13 lead 统一切换文本模型为 deepseek-v4.1-flash。",
+  "modelSwitch": {
+    "at": "2026-12-13T17:5x+0800",
+    "from": [
+      "mimo-v2.6-flash",
+      "mimo-v2.6-pro"
+    ],
+    "to": "deepseek-v4.1-flash",
+    "reason": "MiMo 账号余额 402；用户要求统一切换 OpenCode Go",
+    "scope": "文本生成与审核；TTS/ASR 仍为独立 MiMo 音频账号"
+  }
+}

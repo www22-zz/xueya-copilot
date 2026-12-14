@@ -1,0 +1,966 @@
+{
+  "task": "task-22 R5 五套 AI 原创预生成卷",
+  "paperIndex": 5,
+  "attempt": 1,
+  "runTag": "r5-pre-20261213",
+  "operationId": "r5-pre-20261213-p05-a1",
+  "requestId": "ai-exam-request-7d9e95ceef3b7373b75c8223ffe75eac70cd4735",
+  "paperId": "paper-ai-realtime-a34abbaaf679329ed3209f29a04edb86c5cf",
+  "status": "succeeded",
+  "startedAt": "2026-12-14T00:46:34+0800",
+  "finishedAt": "2026-12-14T01:08:25+0800",
+  "elapsedSeconds": 1312.0,
+  "database": "C:\\Users\\12638\\Desktop\\web\\.tmp\\r5-pregenerated\\db\\workspace.sqlite",
+  "deliveryDatabase": "C:\\Users\\12638\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+  "model": "deepseek-v4.1-flash",
+  "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+  "owner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+  "request": {
+    "requestId": "ai-exam-request-7d9e95ceef3b7373b75c8223ffe75eac70cd4735",
+    "operationId": "r5-pre-20261213-p05-a1",
+    "status": "succeeded",
+    "stage": "succeeded",
+    "stageLabel": "已生成整卷",
+    "blueprint": {
+      "id": "blueprint-408-standard-v2",
+      "version": 2,
+      "questionCount": 47,
+      "totalScore": 150,
+      "durationMinutes": 180,
+      "realtime": true,
+      "generationMode": "realtime-ai-original"
+    },
+    "progress": {
+      "approved": 47,
+      "total": 47,
+      "audited": 47,
+      "evaluations": 60,
+      "percent": 100
+    },
+    "slots": [
+      {
+        "position": 1,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 2,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 3,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 4,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 5,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 6,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 7,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 8,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 9,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 10,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 11,
+        "subject": "数据结构",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 12,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 13,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 14,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 15,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 16,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 17,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 18,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 19,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 20,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 21,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 22,
+        "subject": "计算机组成原理",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 23,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 24,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 25,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 26,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 27,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 28,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 29,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 30,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 2
+      },
+      {
+        "position": 31,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 32,
+        "subject": "操作系统",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 33,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 34,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 35,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 36,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 37,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 38,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 39,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 40,
+        "subject": "计算机网络",
+        "type": "single",
+        "points": 2,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 41,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 13,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 42,
+        "subject": "数据结构",
+        "type": "short",
+        "points": 10,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 43,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 10,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 44,
+        "subject": "计算机组成原理",
+        "type": "short",
+        "points": 13,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 45,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 8,
+        "status": "approved",
+        "attempts": 1
+      },
+      {
+        "position": 46,
+        "subject": "操作系统",
+        "type": "short",
+        "points": 7,
+        "status": "approved",
+        "attempts": 0
+      },
+      {
+        "position": 47,
+        "subject": "计算机网络",
+        "type": "short",
+        "points": 9,
+        "status": "approved",
+        "attempts": 0
+      }
+    ],
+    "jobId": "3fbc3031-2bb1-4e6d-a341-918348261335",
+    "paperId": "paper-ai-realtime-a34abbaaf679329ed3209f29a04edb86c5cf",
+    "error": null,
+    "usage": {
+      "modelCalls": 200,
+      "completedCalls": 196,
+      "failedCalls": 4,
+      "promptTokens": 179026,
+      "completionTokens": 86114,
+      "totalTokens": 265140,
+      "amount": 0.07385592,
+      "amountStatus": "reported",
+      "listCost": 0.07385592,
+      "cost": 0.0,
+      "allowance": 0.0001548,
+      "billingSource": "go",
+      "completedQuestions": 47,
+      "purposeCounts": {
+        "generate": 34,
+        "independent-solve": 111,
+        "semantic-review": 55
+      }
+    },
+    "createdAt": "2026-12-13T16:46:34.626Z",
+    "updatedAt": "2026-12-13T17:08:23.905Z",
+    "finishedAt": "2026-12-13T17:08:23.905Z"
+  },
+  "usage": {
+    "modelCalls": 200,
+    "completedCalls": 196,
+    "failedCalls": 4,
+    "promptTokens": 179026,
+    "completionTokens": 86114,
+    "totalTokens": 265140,
+    "amount": 0.07385592,
+    "amountStatus": "reported",
+    "listCost": 0.07385592,
+    "cost": 0.0,
+    "allowanceLast": 0.0001548,
+    "billingSource": "go",
+    "completedQuestions": 47,
+    "purposeCounts": {
+      "generate": 34,
+      "independent-solve": 111,
+      "semantic-review": 55
+    }
+  },
+  "error": null,
+  "checks": {
+    "passed": true,
+    "failures": [],
+    "questionCount": 47,
+    "totalPoints": 150.0,
+    "ownerPrivate": true,
+    "auditsApproved": 47,
+    "approvedVersions": 47,
+    "publicPoolUntouched": true,
+    "accountOwner": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8"
+  },
+  "paper": {
+    "id": "paper-ai-realtime-a34abbaaf679329ed3209f29a04edb86c5cf",
+    "mode": "ai_original",
+    "status": "ready",
+    "questionCount": 47,
+    "totalScore": null,
+    "durationMinutes": null,
+    "blueprintVersion": 2,
+    "subjectStats": null,
+    "questions": [
+      {
+        "position": 1,
+        "questionId": "aiq-05e2574b46fc52c44c4d427940702115",
+        "points": 2.0
+      },
+      {
+        "position": 2,
+        "questionId": "aiq-a92c813d483804c8632d7fa20d2f1e8c",
+        "points": 2.0
+      },
+      {
+        "position": 3,
+        "questionId": "aiq-97ee0bf2627db2fbf0fee9a7f5c006b3",
+        "points": 2.0
+      },
+      {
+        "position": 4,
+        "questionId": "aiq-71dd3930321d44ef6e470a9ea9d031a1",
+        "points": 2.0
+      },
+      {
+        "position": 5,
+        "questionId": "aiq-8700eb59a0119c1924a025cec0c1f8d3",
+        "points": 2.0
+      },
+      {
+        "position": 6,
+        "questionId": "aiq-868606cf918ad24a93a303738bce1083",
+        "points": 2.0
+      },
+      {
+        "position": 7,
+        "questionId": "aiq-106e6883473e9e5c3c27a5a02fe813cc",
+        "points": 2.0
+      },
+      {
+        "position": 8,
+        "questionId": "aiq-97af67a039a3ff97978c88e9474817c5",
+        "points": 2.0
+      },
+      {
+        "position": 9,
+        "questionId": "aiq-d71f0696d3cf790ffc535476396c1a5f",
+        "points": 2.0
+      },
+      {
+        "position": 10,
+        "questionId": "aiq-4d23d0b47a63be05f402e362a3edbdcc",
+        "points": 2.0
+      },
+      {
+        "position": 11,
+        "questionId": "aiq-98d80cb7f16803e4e90802b532fcba87",
+        "points": 2.0
+      },
+      {
+        "position": 12,
+        "questionId": "aiq-b5d40d539b45c3dacd560417373319e5",
+        "points": 2.0
+      },
+      {
+        "position": 13,
+        "questionId": "aiq-2088084c10851ef4a96c40912b7c05d0",
+        "points": 2.0
+      },
+      {
+        "position": 14,
+        "questionId": "aiq-88a91d6da51c4243dc3d1476676e92b9",
+        "points": 2.0
+      },
+      {
+        "position": 15,
+        "questionId": "aiq-6850adc03e2f9f007f917979f081149f",
+        "points": 2.0
+      },
+      {
+        "position": 16,
+        "questionId": "aiq-286f29bd368d4dd5b7b9d828ff87942b",
+        "points": 2.0
+      },
+      {
+        "position": 17,
+        "questionId": "aiq-562ed54512720464c148c8cce4624a78",
+        "points": 2.0
+      },
+      {
+        "position": 18,
+        "questionId": "aiq-4c3105a3950473c57b43b1ac7a169180",
+        "points": 2.0
+      },
+      {
+        "position": 19,
+        "questionId": "aiq-ef6955721b50b64bb91a2c8e85a8fdc7",
+        "points": 2.0
+      },
+      {
+        "position": 20,
+        "questionId": "aiq-6f46a178a6c305748df68cc5f5e9594c",
+        "points": 2.0
+      },
+      {
+        "position": 21,
+        "questionId": "aiq-6f14676f9a7f0300d4e2bc9d3d3c6805",
+        "points": 2.0
+      },
+      {
+        "position": 22,
+        "questionId": "aiq-7d9af9c911a485778c8af3f91e50b7bc",
+        "points": 2.0
+      },
+      {
+        "position": 23,
+        "questionId": "aiq-37872aed9ad00cc0eb3c791d1b1ae2a3",
+        "points": 2.0
+      },
+      {
+        "position": 24,
+        "questionId": "aiq-a4ab764a3595b05075f9de3933fcf233",
+        "points": 2.0
+      },
+      {
+        "position": 25,
+        "questionId": "aiq-500e9d68a8b8d46cfd8ecf3a3d100928",
+        "points": 2.0
+      },
+      {
+        "position": 26,
+        "questionId": "aiq-ca746a25d42bfc4371fb633d4d5a6f7a",
+        "points": 2.0
+      },
+      {
+        "position": 27,
+        "questionId": "aiq-0c1aa03d92b780d7cb50a2f5963b900a",
+        "points": 2.0
+      },
+      {
+        "position": 28,
+        "questionId": "aiq-e5e899c9b4b1bca30c152ca636d0ce69",
+        "points": 2.0
+      },
+      {
+        "position": 29,
+        "questionId": "aiq-b5882dbf8863193c484e7d42a21a8000",
+        "points": 2.0
+      },
+      {
+        "position": 30,
+        "questionId": "aiq-5b4a3b8230bf639cb1d6a1d0207d2dc8",
+        "points": 2.0
+      },
+      {
+        "position": 31,
+        "questionId": "aiq-f653028eefc68d8fd242e23907e99d0e",
+        "points": 2.0
+      },
+      {
+        "position": 32,
+        "questionId": "aiq-3714871f7db30e57a6acf12a15c54da9",
+        "points": 2.0
+      },
+      {
+        "position": 33,
+        "questionId": "aiq-cc69de65f65c12203be0acbcfbc0d3cf",
+        "points": 2.0
+      },
+      {
+        "position": 34,
+        "questionId": "aiq-a56d09ddb2b5255a881806819f3f41f2",
+        "points": 2.0
+      },
+      {
+        "position": 35,
+        "questionId": "aiq-feb8b0bea761c75c53d65ac656b1d298",
+        "points": 2.0
+      },
+      {
+        "position": 36,
+        "questionId": "aiq-f7d28b9eea7245c6a069805f4b0c30d9",
+        "points": 2.0
+      },
+      {
+        "position": 37,
+        "questionId": "aiq-1d648305273611c793b21ec1014c940d",
+        "points": 2.0
+      },
+      {
+        "position": 38,
+        "questionId": "aiq-86852222f8105f6d27c704e659e63bd1",
+        "points": 2.0
+      },
+      {
+        "position": 39,
+        "questionId": "aiq-acbba27a80893b8c594c6d04a697196d",
+        "points": 2.0
+      },
+      {
+        "position": 40,
+        "questionId": "aiq-4d224f001e8642127931a3cb82d61247",
+        "points": 2.0
+      },
+      {
+        "position": 41,
+        "questionId": "aiq-498d97136ca271b70b2cf3da8d02a6d5",
+        "points": 13.0
+      },
+      {
+        "position": 42,
+        "questionId": "aiq-2c076847a2cb13b2ab5ad2388137a647",
+        "points": 10.0
+      },
+      {
+        "position": 43,
+        "questionId": "aiq-bc442dd0450379838911ae7e54d539b1",
+        "points": 10.0
+      },
+      {
+        "position": 44,
+        "questionId": "aiq-eb0eba21193179d4bedf1d731ce90eee",
+        "points": 13.0
+      },
+      {
+        "position": 45,
+        "questionId": "aiq-69f99f689f120ef48f1eeb6b3d60d312",
+        "points": 8.0
+      },
+      {
+        "position": 46,
+        "questionId": "aiq-0df82874af3b1b25c9994f83c1d68893",
+        "points": 7.0
+      },
+      {
+        "position": 47,
+        "questionId": "aiq-796bacbfd3195c246f1d736eba4c1fd8",
+        "points": 9.0
+      }
+    ]
+  },
+  "exam": null,
+  "db": {
+    "paper": {
+      "id": "paper-ai-realtime-a34abbaaf679329ed3209f29a04edb86c5cf",
+      "blueprintId": "blueprint-408-standard-v2",
+      "mode": "ai_original",
+      "status": "ready",
+      "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+      "totalScore": 150.0,
+      "durationMinutes": 180,
+      "createdAt": "2026-12-13T17:08:23.875Z",
+      "blueprintVersion": 2,
+      "realtime": true,
+      "templateReused": false,
+      "generationMode": "realtime-ai-original",
+      "auditVersion": "qa-v2.0",
+      "rulesVersion": "rules-2026-12-13",
+      "sourceRequestId": "ai-exam-request-7d9e95ceef3b7373b75c8223ffe75eac70cd4735",
+      "sourceUsage": {
+        "modelCalls": 200,
+        "promptTokens": 179026,
+        "completionTokens": 86114,
+        "amount": 0.07385592,
+        "amountStatus": "reported",
+        "listCost": 0.07385592,
+        "cost": 0.0,
+        "allowance": 0.0001548,
+        "billingSource": "go"
+      },
+      "slotCount": 47,
+      "questionCount": 47,
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "points": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        13.0,
+        10.0,
+        10.0,
+        13.0,
+        8.0,
+        7.0,
+        9.0
+      ],
+      "totalPoints": 150.0,
+      "uniqueQuestionIds": 47,
+      "uniquePrompts": 47,
+      "subjectScores": {
+        "数据结构": 45.0,
+        "计算机组成原理": 45.0,
+        "操作系统": 35.0,
+        "计算机网络": 25.0
+      }
+    },
+    "questions": {
+      "rows": 47,
+      "personal": 47,
+      "ownerMatched": 47,
+      "sceneExam408": 47,
+      "approvedVersions": 47,
+      "auditsApproved": 47,
+      "auditVersions": [
+        "qa-v2.0"
+      ],
+      "auditFailureReasons": 0,
+      "reviewsApprovedV2": 47,
+      "publications": 0
+    },
+    "paperAnswers": 47,
+    "invocations": {
+      "count": 196,
+      "statusCounts": {
+        "succeeded": 196
+      },
+      "promptTokens": 179026,
+      "completionTokens": 86114,
+      "totalTokens": 265140,
+      "amount": 0.07385592,
+      "amountStatus": "reported",
+      "listCost": 0.07385592,
+      "cost": 0.0,
+      "allowanceLast": 0.00034029,
+      "billingSources": [
+        "go"
+      ],
+      "billingStatus": "reported"
+    },
+    "invocationPurposes": {
+      "generate": 34,
+      "independent-solve": 107,
+      "semantic-review": 55
+    },
+    "request": {
+      "ownerId": "account-93b6bab55b44685d2f78d8258dc85c93ec32a8e8",
+      "status": "succeeded",
+      "segments": 34,
+      "attempts": {
+        "5": 2,
+        "14": 1,
+        "17": 1,
+        "18": 2,
+        "19": 1,
+        "26": 2,
+        "30": 2,
+        "31": 1,
+        "45": 1
+      },
+      "rejections": {
+        "5": [
+          "independent:mismatch",
+          "independent:ambiguous",
+          "solve:AI_TRUNCATED",
+          "structural:explanation-unresolved:选项设置有误"
+        ],
+        "14": [
+          "independent:ambiguous",
+          "independent:mismatch"
+        ],
+        "17": [
+          "duplicate-prompt",
+          "duplicate-prompt"
+        ],
+        "18": [
+          "missing-from-batch",
+          "independent:ambiguous",
+          "duplicate-prompt",
+          "duplicate-prompt"
+        ],
+        "19": [
+          "missing-from-batch"
+        ],
+        "26": [
+          "independent:mismatch",
+          "independent:mismatch",
+          "independent:ambiguous",
+          "independent:ambiguous"
+        ],
+        "30": [
+          "independent:mismatch",
+          "independent:mismatch",
+          "independent:mismatch",
+          "semantic:semantic-or-teaching-failed"
+        ],
+        "31": [
+          "semantic:semantic-or-teaching-failed",
+          "independent:mismatch"
+        ],
+        "45": [
+          "semantic:semantic-or-teaching-failed",
+          "semantic:semantic-or-teaching-failed"
+        ]
+      },
+      "stage": "succeeded",
+      "blueprintVersion": 2
+    },
+    "aiOriginalPapersInCopy": 11
+  }
+}

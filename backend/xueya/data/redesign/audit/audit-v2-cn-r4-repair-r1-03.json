@@ -1,0 +1,330 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:47:14+0800",
+  "total": 6,
+  "approved": 2,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "cn-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "f6aea88d3c9beff9a3b3fd1922f4def30f73271f5aadb20c23acf154e1d2254b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，利用率应为 1，但选项中没有该答案；若题目实际想采用 W=1 或其他时延口径，才会出现 1/3 或 15/17，故题目选项与条件不一致。",
+        "result": {
+          "id": "cn-c03-n06-q3",
+          "derivation": "设帧传输时间 T_f=L/R=1000/10^6=1 ms，单向传播时延 T_prop=1 ms，ACK 长度忽略，故 ACK 从接收方返回发送方的传播时延为 1 ms。GBN 中序号位数 n=4，序号空间大小为 2^4=16；为避免新旧 ACK/帧序号混淆，发送窗口须满足 W≤2^n-1=15，因此最大发送窗口为 15 帧。取 W=15 时，发送方连续发送 15 帧占用 15T_f=15 ms；第 1 帧从发送结束到其 ACK 返回发送方，需要 T_prop+T_prop=2 ms，因此从第 1 帧发送结束起，再过 2 ms 才能推进窗口。由于 15T_f=15 ms>2 ms，ACK 返回时发送方仍在发送后续帧，窗口不会空闲，信道持续被占用，利用率为 1（在题设无差错、ACK 忽略条件下）。选项中的 1/3 与 15/17 均不符合该计算；若按常见“发送窗口取 1”或把往返时延误作 2T_prop+T_f 等口径，才会得到 1/3 或 15/17，但均不符合本题 W=15 的条件。因此四个选项均不成立。",
+          "optionChecks": [
+            "A: 最大窗口应为 15 而非 16，且利用率不是 1/3，错误",
+            "B: 最大窗口 15 正确，但利用率应为 1，不是 15/17，错误",
+            "C: 最大窗口 15 正确，但利用率应为 1，不是 1/3，错误",
+            "D: 最大窗口应为 15 而非 16，且利用率不是 15/17，错误"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，利用率应为 1，但选项中没有该答案；若题目实际想采用 W=1 或其他时延口径，才会出现 1/3 或 15/17，故题目选项与条件不一致。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 B（窗口 15、利用率 15/17）与独立推导（窗口 15、利用率 1）不一致：按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，发送窗口远大于 1，链路持续被占用，利用率应为 1，而非 15/17。; 解析中的 U = W·T_data/(W·T_data + 2T_prop) 是窗口为 1 或按“一个窗口周期”计的利用率公式，不适用于 W=15 的连续流水线发送情形，推导错误。; 四个选项均未包含正确结果（利用率 1），题目选项与条件不匹配，无法选出正确项。; 独立结果 finalAnswer=null 与标准答案 1（B）不一致，且题目存在实质歧义/错误",
+        "result": {
+          "id": "cn-c03-n06-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 B（窗口 15、利用率 15/17）与独立推导（窗口 15、利用率 1）不一致：按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，发送窗口远大于 1，链路持续被占用，利用率应为 1，而非 15/17。",
+            "解析中的 U = W·T_data/(W·T_data + 2T_prop) 是窗口为 1 或按“一个窗口周期”计的利用率公式，不适用于 W=15 的连续流水线发送情形，推导错误。",
+            "四个选项均未包含正确结果（利用率 1），题目选项与条件不匹配，无法选出正确项。",
+            "独立结果 finalAnswer=null 与标准答案 1（B）不一致，且题目存在实质歧义/错误，不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，利用率应为 1，但选项中没有该答案；若题目实际想采用 W=1 或其他时延口径，才会出现 1/3 或 15/17，故题目选项与条件不一致。",
+        "semantic:标准答案 B（窗口 15、利用率 15/17）与独立推导（窗口 15、利用率 1）不一致：按题设 W=15、T_f=1 ms、T_prop=1 ms、ACK 忽略，发送窗口远大于 1，链路持续被占用，利用率应为 1，而非 15/17。; 解析中的 U = W·T_data/(W·T_data + 2T_prop) 是窗口为 1 或按“一个窗口周期”计的利用率公式，不适用于 W=15 的连续流水线发送情形，推导错误。; 四个选项均未包含正确结果（利用率 1），题目选项与条件不匹配，无法选出正确项。; 独立结果 finalAnswer=null 与标准答案 1（B）不一致，且题目存在实质歧义/错误"
+      ]
+    },
+    {
+      "id": "cn-c03-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "6bb07ffe7041ac512aec103114577eb153df6056f274a3585a0f90756fee3b8f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n02-q3",
+          "derivation": "曼彻斯特编码中，每个数据比特对应一个码元周期内的两个二进制电平：0 编码为 01，1 编码为 10。因此数据字段中任意相邻两个电平都来自某个比特的 01 或 10，或者来自相邻比特边界处的组合。逐一枚举相邻比特边界：0 后接 0 时，电平序列为 01 01，边界处为 10；0 后接 1 时为 01 10，边界处为 11；1 后接 0 时为 10 01，边界处为 00；1 后接 1 时为 10 10，边界处为 01。可见数据字段中确实可能出现 00 和 11，它们只是相邻比特边界处的合法电平组合，并非违规码型。因此，若把 00、11 直接用作帧首、帧尾定界符，数据中可能出现相同模式，接收方无法仅凭模式识别定界符，必须采用填充/转义等机制，或改用不会出现在数据中的更长违规码型。故 A 正确。",
+          "optionChecks": [
+            "A: 数据字段中可能出现 00 或 11，需配合填充/转义等机制，正确",
+            "B: 数据字段中可能出现 00、11，故“不可能出现”错误",
+            "C: 00 和 11 都可能出现，故“只可能出现 00”错误",
+            "D: 00、11 可能出现，但奇偶校验不能可靠区分定界符与数据，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "749d94a1ef7e48237e7232d0d765bc4a4e0e2cffb1e4e1f863d3f602237c8e3e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n03-q1",
+          "derivation": "G(x)=x^3+x+1 的次数为 3，因此在数据 110101 后补 3 个 0，得到被除数 110101000。用模 2 除法除以 1011：\n110101000 ÷ 1011：\n110101000\n⊕101100000\n=011001000\n⊕001011000\n=000010000\n⊕000001011\n=000001011\n⊕0000001011\n=000000000\n余数为 000。也可验证：110101000 对应多项式 x^8+x^7+x^5+x^2，除以 x^3+x+1 后余数为 0。",
+          "optionChecks": [],
+          "finalAnswer": "000",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 011 与独立结果 000 不一致，且两者对同一除法给出不同余数，必须以正确计算为准。; 独立推导的模 2 除法步骤有误：110101000 对 1011 的正确余数应为 011，而非 000；独立结果的多项式验证也错误。; 解析中的除法步骤存在多处错误（如 011001000⊕010110000 的结果、后续对齐与异或结果），但最终余数 011 与正确答案一致。; 解析的多项式验证 x^3·D(x) 除以 G(x) 余 x+1（011）是正确的，可作为正确性依据。",
+        "result": {
+          "id": "cn-c03-n03-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 011 与独立结果 000 不一致，且两者对同一除法给出不同余数，必须以正确计算为准。",
+            "独立推导的模 2 除法步骤有误：110101000 对 1011 的正确余数应为 011，而非 000；独立结果的多项式验证也错误。",
+            "解析中的除法步骤存在多处错误（如 011001000⊕010110000 的结果、后续对齐与异或结果），但最终余数 011 与正确答案一致。",
+            "解析的多项式验证 x^3·D(x) 除以 G(x) 余 x+1（011）是正确的，可作为正确性依据。"
+          ],
+          "correctedAnswer": "011"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 011 与独立结果 000 不一致，且两者对同一除法给出不同余数，必须以正确计算为准。; 独立推导的模 2 除法步骤有误：110101000 对 1011 的正确余数应为 011，而非 000；独立结果的多项式验证也错误。; 解析中的除法步骤存在多处错误（如 011001000⊕010110000 的结果、后续对齐与异或结果），但最终余数 011 与正确答案一致。; 解析的多项式验证 x^3·D(x) 除以 G(x) 余 x+1（011）是正确的，可作为正确性依据。"
+      ]
+    },
+    {
+      "id": "cn-c03-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "68f158bb58f93275773cb4735ea42d91950d5f610bb6b5b097dd81d41955551b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c03-n03-q2",
+          "derivation": "G(x)=x^3+x+1，次数为 3。发送码字 110101011，第 5 位由 0 变为 1，错误图样为 000010000，对应多项式 x^4。接收码字为 110111011。对 110111011 做模 2 除法：\n110111011\n⊕101100000\n=011011011\n⊕001011000\n=000000011\n余数为 011。也可由错误图样计算：x^4 除以 x^3+x+1，商 x，余 x^2+x，即 011。因此余数为 011。",
+          "optionChecks": [
+            "A: 000 不成立，接收码字不能被 1011 整除",
+            "B: 011 成立，模 2 除法余数为 011",
+            "C: 101 不成立，与计算余数不符",
+            "D: 110 不成立，与计算余数不符"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 C（101）与独立结果 011 不一致，必须以正确计算为准。; 独立推导的模 2 除法步骤有误：110111011 对 1011 的正确余数应为 101，而非 011；独立结果的错误图样验证也错误（x^4 mod (x^3+x+1) 应为 x^2+x+1=111，而非 x^2+x=011）。; 解析的除法步骤存在多处错误（如 011011011⊕010110000 的结果、后续对齐与异或结果），但最终余数 101 与正确答案一致。; 解析中错误图样验证给出 111，与直接除法结果 101 矛盾，且未正确解释该矛盾，教学上易造成混淆。",
+        "result": {
+          "id": "cn-c03-n03-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 C（101）与独立结果 011 不一致，必须以正确计算为准。",
+            "独立推导的模 2 除法步骤有误：110111011 对 1011 的正确余数应为 101，而非 011；独立结果的错误图样验证也错误（x^4 mod (x^3+x+1) 应为 x^2+x+1=111，而非 x^2+x=011）。",
+            "解析的除法步骤存在多处错误（如 011011011⊕010110000 的结果、后续对齐与异或结果），但最终余数 101 与正确答案一致。",
+            "解析中错误图样验证给出 111，与直接除法结果 101 矛盾，且未正确解释该矛盾，教学上易造成混淆。"
+          ],
+          "correctedAnswer": "101"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 C（101）与独立结果 011 不一致，必须以正确计算为准。; 独立推导的模 2 除法步骤有误：110111011 对 1011 的正确余数应为 101，而非 011；独立结果的错误图样验证也错误（x^4 mod (x^3+x+1) 应为 x^2+x+1=111，而非 x^2+x=011）。; 解析的除法步骤存在多处错误（如 011011011⊕010110000 的结果、后续对齐与异或结果），但最终余数 101 与正确答案一致。; 解析中错误图样验证给出 111，与直接除法结果 101 矛盾，且未正确解释该矛盾，教学上易造成混淆。"
+      ]
+    },
+    {
+      "id": "cn-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "f6601fbe68b7ab0902e43ae044bf5b12d5b59a4b3d505daaa7c22d8dddf8566c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c03-n05-q1",
+          "derivation": "L=1500 字节=1500×8=12000 bit，R=10^6 bps，故发送时延 T_tx=L/R=12000/10^6=0.012 s=12 ms。T_prop=10 ms，ACK 发送时延忽略，故传输周期 T=T_tx+2T_prop=12+20=32 ms。信道利用率 U=T_tx/T=12/32=0.375。",
+          "optionChecks": [],
+          "finalAnswer": "0.375",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "2e99c8760eef22648b1ad39a82c023c7626f4bcfbec438ea89323477b351faef",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按题给条件计算得 U=40/9≈0.444、吞吐率≈4.44×10^5 bps，四个选项均不匹配，故无正确选项。若题目本意是 W_T=20 或其他参数，则可能对应选项 A，但题面明确 W_T=10。",
+        "result": {
+          "id": "cn-c03-n06-q2",
+          "derivation": "L=1000 字节=8000 bit，R=10^6 bps，故 T_tx=8000/10^6=0.008 s=8 ms。T_prop=5 ms，ACK 发送时延忽略，故一个帧的往返周期 T=T_tx+2T_prop=8+10=18 ms。GBN 发送窗口 W_T=10，无差错且窗口始终填满，故信道利用率 U=min(1, W_T·T_tx/T)=min(1, 10×8/18)=80/18=40/9≈0.4444。吞吐率=U·R≈0.4444×10^6≈4.44×10^5 bps。注意：序号位数 n=4 仅给出序号空间 2^4=16，GBN 通常要求 W_T≤2^n-1=15，W_T=10 合法，但不改变上述计算。",
+          "optionChecks": [
+            "A: U≈0.889、吞吐率≈8.89×10^5 bps，与计算 U≈0.444、吞吐率≈4.44×10^5 bps 不符，错误。",
+            "B: U≈0.625、吞吐率≈6.25×10^5 bps，与计算不符，错误。",
+            "C: U≈0.556、吞吐率≈5.56×10^5 bps，与计算不符，错误。",
+            "D: U≈0.500、吞吐率≈5.00×10^5 bps，与计算不符，错误。"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按题给条件计算得 U=40/9≈0.444、吞吐率≈4.44×10^5 bps，四个选项均不匹配，故无正确选项。若题目本意是 W_T=20 或其他参数，则可能对应选项 A，但题面明确 W_T=10。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 A（U≈0.889）与独立计算 U=min(1, W_T·T_tx/(T_tx+2T_prop))=min(1,80/18)=40/9≈0.444、吞吐率≈4.44×10^5 bps 不一致，四个选项均不匹配。; 解析自相矛盾：先承认 W_T=10>1+2a=2.25 时 U 应为 1，随后又按错误公式 U=W_T·T_data/(W_T·T_data+2T_prop) 得 0.889 并强行选 A，推导不成立。; 正确 GBN 无差错利用率应为 U=min(1, W_T·T_tx/(T_tx+2T_prop))，本题应为 40/9≈0.444，或若按饱和窗口则 U=1；需重写题目参",
+        "result": {
+          "id": "cn-c03-n06-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 A（U≈0.889）与独立计算 U=min(1, W_T·T_tx/(T_tx+2T_prop))=min(1,80/18)=40/9≈0.444、吞吐率≈4.44×10^5 bps 不一致，四个选项均不匹配。",
+            "解析自相矛盾：先承认 W_T=10>1+2a=2.25 时 U 应为 1，随后又按错误公式 U=W_T·T_data/(W_T·T_data+2T_prop) 得 0.889 并强行选 A，推导不成立。",
+            "正确 GBN 无差错利用率应为 U=min(1, W_T·T_tx/(T_tx+2T_prop))，本题应为 40/9≈0.444，或若按饱和窗口则 U=1；需重写题目参数或选项。"
+          ],
+          "correctedAnswer": "U≈0.444，吞吐率≈4.44×10^5 bps（四个选项均不正确）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按题给条件计算得 U=40/9≈0.444、吞吐率≈4.44×10^5 bps，四个选项均不匹配，故无正确选项。若题目本意是 W_T=20 或其他参数，则可能对应选项 A，但题面明确 W_T=10。",
+        "semantic:标准答案 A（U≈0.889）与独立计算 U=min(1, W_T·T_tx/(T_tx+2T_prop))=min(1,80/18)=40/9≈0.444、吞吐率≈4.44×10^5 bps 不一致，四个选项均不匹配。; 解析自相矛盾：先承认 W_T=10>1+2a=2.25 时 U 应为 1，随后又按错误公式 U=W_T·T_data/(W_T·T_data+2T_prop) 得 0.889 并强行选 A，推导不成立。; 正确 GBN 无差错利用率应为 U=min(1, W_T·T_tx/(T_tx+2T_prop))，本题应为 40/9≈0.444，或若按饱和窗口则 U=1；需重写题目参"
+      ]
+    }
+  ]
+}

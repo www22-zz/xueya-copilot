@@ -1,0 +1,42 @@
+{
+  "content": {
+    "calls": 14,
+    "cachedReuse": 1,
+    "promptTokens": 12915,
+    "completionTokens": 48469,
+    "totalTokens": 61384
+  },
+  "qgen": {
+    "calls": 19,
+    "cachedReuse": 0,
+    "promptTokens": 58393,
+    "completionTokens": 44071,
+    "totalTokens": 102464
+  },
+  "qrepair": {
+    "calls": 16,
+    "cachedReuse": 0,
+    "promptTokens": 74638,
+    "completionTokens": 19755,
+    "totalTokens": 94393
+  },
+  "audit": {
+    "calls": 197,
+    "cachedReuse": 0,
+    "promptTokens": 231546,
+    "completionTokens": 83054,
+    "totalTokens": 314600
+  },
+  "total": {
+    "calls": 246,
+    "cachedReuse": 1,
+    "promptTokens": 377492,
+    "completionTokens": 195349,
+    "totalTokens": 572841
+  },
+  "cost": "unknown (provider did not return billing amount)",
+  "models": [
+    "mimo-v2.6-flash",
+    "mimo-v2.6-pro"
+  ]
+}

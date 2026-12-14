@@ -1,0 +1,331 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:36+0800",
+  "total": 6,
+  "approved": 2,
+  "rejected": 4,
+  "questions": [
+    {
+      "id": "cn-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "66b53486d7b769a84dacc400d645737d7f9dfbde07ff496d008350f69aacf426",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n04-q1",
+          "derivation": "TCP 的 ACK 号表示接收方期望收到的下一个字节序号。ACK=1500 表明序号 1500 之前的字节均已正确接收，因此最后一个正确收到的字节序号为 1500-1=1499。题目已明确期望的下一个字节序号为 1500，与 ACK 语义一致。",
+          "optionChecks": [],
+          "finalAnswer": "1499",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "1f37d8be7de122d1838af6054eaddd78f0b993cc507256c595a0ecdd3155b64c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n05-q1",
+          "derivation": "TCP 超时通常视为严重拥塞。按经典 TCP Reno/Tahoe 规则，超时后将 ssthresh 设置为当前 cwnd 的一半，即 16/2=8 MSS；同时 cwnd 重置为 1 MSS，重新进入慢启动。因此 cwnd=1 MSS，ssthresh=8 MSS。",
+          "optionChecks": [],
+          "finalAnswer": "cwnd=1 MSS，ssthresh=8 MSS",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c08-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "3b36c510208e5c20b067ad6a90fccf44039dfd7e159e302422bacf92bbacc7e4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c08-n06-q1",
+          "derivation": "发送窗口取 min(cwnd,rwnd)。cwnd=5 MSS=5×1000=5000 字节，rwnd=8000 字节，因此发送窗口为 5000 字节。链路带宽 10 Mbps=10,000,000 bit/s，RTT=40 ms=0.04 s。一个 RTT 内链路可传输 10,000,000×0.04=400,000 bit=50,000 字节。利用率=5000/50000=0.10，即 10.00%。",
+          "optionChecks": [],
+          "finalAnswer": "发送窗口 5000 字节，链路利用率 10.00%",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题与解析对链路利用率的计算不一致：解析按发送时间/(发送时间+RTT)=4/(4+40)≈9.09%，独立解题按一个RTT内可传输字节数计算得10.00%。两者对利用率定义不同，需统一口径并修正解析或独立解题结果。",
+        "result": {
+          "id": "cn-c08-n06-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": true,
+          "issues": [
+            "独立解题与解析对链路利用率的计算不一致：解析按发送时间/(发送时间+RTT)=4/(4+40)≈9.09%，独立解题按一个RTT内可传输字节数计算得10.00%。两者对利用率定义不同，需统一口径并修正解析或独立解题结果。"
+          ],
+          "correctedAnswer": "发送窗口 5000 字节；链路利用率 9.09%（按发送时间/(发送时间+RTT)口径）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解题与解析对链路利用率的计算不一致：解析按发送时间/(发送时间+RTT)=4/(4+40)≈9.09%，独立解题按一个RTT内可传输字节数计算得10.00%。两者对利用率定义不同，需统一口径并修正解析或独立解题结果。"
+      ]
+    },
+    {
+      "id": "cn-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "6b791e0c86ad26f831a50018b72df87a929a8a727d14b38da6280e696942578a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "选项B中“唯一标识了本机上该服务器进程的一个端点”表述不够严谨：TCP套接字在连接建立后通常由四元组标识，且套接字还涉及协议类型；若按严格定义，B可能不完全正确。",
+        "result": {
+          "id": "cn-c08-n01-q3",
+          "derivation": "逐项分析：A：传输层发送端将来自不同应用进程的数据封装为报文段/数据报，并在首部写入源、目的端口号；接收端根据目的端口号将数据分用给对应进程。该说法正确。B：套接字（socket）通常由本地IP地址和本地端口号组成，即(本机IP地址, 80)，用于标识通信端点；但严格来说，TCP套接字在连接建立后通常由四元组标识，且“唯一标识进程”还涉及协议类型，因此该表述存在歧义。C：TCP连接由源IP、源端口、目的IP、目的端口四元组唯一确定，同一服务器端口可同时服务多个客户端，正确。D：53号端口属于熟知端口（0~1023），不是动态端口，且绑定需要相应权限，错误。综合教材常见表述，A、C明确正确，B表述不严谨但通常视为正确，D错误。",
+          "optionChecks": [
+            "A: 正确，传输层通过端口号实现复用和分用。",
+            "B: 基本正确，套接字可表示为(本机IP地址, 80)，但严格说TCP连接还需四元组，表述略有歧义。",
+            "C: 正确，TCP连接由四元组唯一确定，同一端口可服务多个客户端。",
+            "D: 错误，53号端口是熟知端口，不是动态端口，且绑定受权限限制。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": [],
+          "unique": false,
+          "ambiguities": [
+            "选项B中“唯一标识了本机上该服务器进程的一个端点”表述不够严谨：TCP套接字在连接建立后通常由四元组标识，且套接字还涉及协议类型；若按严格定义，B可能不完全正确。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:选项B中“唯一标识了本机上该服务器进程的一个端点”表述不够严谨：TCP套接字在连接建立后通常由四元组标识，且套接字还涉及协议类型；若按严格定义，B可能不完全正确。"
+      ]
+    },
+    {
+      "id": "cn-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "ac552b2f65ef217551bcbbd01b2698b92b7696df4c7c7043ec550c10a5383d06",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "标准UDP首部固定为8字节，题目给出首部长度字段值为20与标准不符，可能是题目设定或笔误；按题目条件计算总长度为32字节。",
+        "result": {
+          "id": "cn-c08-n02-q1",
+          "derivation": "UDP首部固定长度为8字节，但题目给出首部长度字段值为20，这与标准UDP首部不符，可能是题目设定或笔误。按题目条件：总长度=首部长度+数据长度=20+12=32字节。UDP校验和字段为0表示发送端未计算校验和（IPv4下可选），接收端不需要校验。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "32",
+            "不需要"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "总长度=首部长度+数据长度=20+12=32字节。",
+              "answer": "32"
+            },
+            "p2": {
+              "steps": "UDP校验和字段为0表示发送端未计算校验和，IPv4下接收端不需要校验。",
+              "answer": "不需要"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "标准UDP首部固定为8字节，题目给出首部长度字段值为20与标准不符，可能是题目设定或笔误；按题目条件计算总长度为32字节。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "UDP Length 字段表示 UDP 首部与数据的总长度，而非仅首部长度；因此总长度应为 20 字节，而非 20+12=32 字节。; independent 将“首部长度字段”误解为仅首部长度，导致第一空答案错误；标准答案 20 字节正确。; 题目表述“首部长度字段”易引起歧义，建议改为“UDP 首部中的 Length 字段值为 20”。",
+        "result": {
+          "id": "cn-c08-n02-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "UDP Length 字段表示 UDP 首部与数据的总长度，而非仅首部长度；因此总长度应为 20 字节，而非 20+12=32 字节。",
+            "independent 将“首部长度字段”误解为仅首部长度，导致第一空答案错误；标准答案 20 字节正确。",
+            "题目表述“首部长度字段”易引起歧义，建议改为“UDP 首部中的 Length 字段值为 20”。"
+          ],
+          "correctedAnswer": [
+            "20",
+            "不需要"
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:标准UDP首部固定为8字节，题目给出首部长度字段值为20与标准不符，可能是题目设定或笔误；按题目条件计算总长度为32字节。",
+        "semantic:UDP Length 字段表示 UDP 首部与数据的总长度，而非仅首部长度；因此总长度应为 20 字节，而非 20+12=32 字节。; independent 将“首部长度字段”误解为仅首部长度，导致第一空答案错误；标准答案 20 字节正确。; 题目表述“首部长度字段”易引起歧义，建议改为“UDP 首部中的 Length 字段值为 20”。"
+      ]
+    },
+    {
+      "id": "cn-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "3f4e59950318256117a88f9003efdb651a05eb9785c6e934821ed060080ecdbf",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n03-q1",
+          "derivation": "TCP数据偏移字段占4位，表示首部长度以4字节为单位。数据偏移值为15，则首部长度=15×4=60字节。TCP首部固定部分为20字节，因此选项字段最大长度=60-20=40字节。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "60",
+            "40"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "首部长度=数据偏移值×4=15×4=60字节。",
+              "answer": "60"
+            },
+            "p2": {
+              "steps": "选项字段最大长度=首部长度-固定首部长度=60-20=40字节。",
+              "answer": "40"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

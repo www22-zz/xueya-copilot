@@ -1,0 +1,170 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:01:06+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c04-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "9e2338336fcad863bbce967146d63e12f3ae0735d21c1b1789e464465f5937bd",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c04-n03-q4",
+          "derivation": "逐项分析任务分解与计划修订原则：\n1) 子任务应能独立判断是否完成，并有明确的输入输出：任务分解要求子任务边界清晰、可验收，具备明确输入输出，便于判断完成状态，正确。\n2) 不可逆动作通常应安排在最后并单独确认：不可逆动作风险高，应尽量后置并单独确认，避免误操作造成不可恢复后果，正确。\n3) 执行中当观察与假设冲突时，应更新计划并记录变更原因：计划应随实际观察动态调整，并保留变更原因以便追溯，正确。\n4) 计划一旦写出就应严格照做，不允许修改：与动态规划、计划修订原则相悖，错误。\n因此正确项为 A、B、C，对应下标 0、1、2。",
+          "optionChecks": [
+            "A: 正确。子任务需可独立验收，具有明确输入输出。",
+            "B: 正确。不可逆动作应后置并单独确认以降低风险。",
+            "C: 正确。观察与假设冲突时应更新计划并记录变更原因。",
+            "D: 错误。计划应允许根据执行情况修订。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c04-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n05-q4",
+      "questionVersion": 1,
+      "contentHash": "2a105d7be85045c40970b2ffcbd188675ea3e66629c6a90b4d9b413876603425",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n05-q4",
+          "derivation": "逐项分析并行工具调用的原则：\n1) 无依赖关系的只读调用互不影响，可并行执行以缩短总延迟，正确。\n2) 存在输入输出依赖的调用，后一调用的输入依赖前一调用的输出，必须等待前序完成，因此必须串行执行，正确。\n3) 并行调用返回顺序不一定与发起顺序一致，必须按调用 id 将结果一一对应回填，避免错配，正确。\n4) 有副作用且顺序敏感的操作若任意并行，可能产生竞态、覆盖或不可重放的结果，不能任意并行，错误。\n因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。无依赖只读调用可并行以降低总延迟。",
+            "B: 正确。输入输出依赖决定必须串行。",
+            "C: 正确。按调用 id 回填可避免结果错配。",
+            "D: 错误。有副作用且顺序敏感的操作不能任意并行。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n05-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "0150cdcf427e60eac6dc475f48b8cd0b7a69522043ea3723084e6fad902e844e",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n06-q4",
+          "derivation": "p1 要求说明工具权限的四个层次。对文件系统类 Agent 工具，权限通常按由宽到窄或由粗到细分层：全局/系统级、租户或组织级、用户或会话级、单次调用/资源级；也可表述为：能力开关（是否允许该工具）、资源范围（可访问哪些根目录/路径）、操作类型（读/写/删除/执行等）、调用约束（单次调用的路径、大小、时效、审批等）。核心是四层：工具级能力授权、资源作用域、操作权限、调用级约束与审计。\np2 作用域参数（如根目录、租户 id、用户 id、允许路径前缀）若由模型填写，模型可能被提示注入诱导或产生幻觉，填写越权路径，导致越权访问；由宿主注入可保证作用域来自可信上下文，模型只能在宿主限定的作用域内选择相对路径，且便于统一鉴权、审计与最小权限控制。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "按权限控制粒度分层说明：第一层是工具级能力授权，决定该 Agent/会话是否可调用文件系统工具；第二层是资源作用域，限定可访问的根目录、租户或用户空间；第三层是操作权限，区分读、写、追加、删除、重命名、执行等操作；第四层是调用级约束与审计，对单次调用的路径、文件大小、时效、审批和日志进行限制与记录。",
+              "answer": "工具权限四个层次：1）工具级能力授权（是否允许调用该工具）；2）资源作用域（可访问的根目录/租户/用户空间）；3）操作权限（读、写、删除、执行等操作类型）；4）调用级约束与审计（单次调用的路径、大小、时效、审批与日志）。"
+            },
+            "p2": {
+              "steps": "作用域参数属于安全边界，必须来自可信的宿主上下文。若由模型填写，模型可能产生幻觉或被提示注入攻击，填写越权路径或伪造租户/用户标识，造成越权访问；宿主注入可保证作用域不可被模型篡改，模型只在限定作用域内选择相对路径，并便于统一鉴权、最小权限和审计。",
+              "answer": "作用域参数应由宿主从可信会话上下文注入，而不是由模型填写。因为模型可能幻觉或被提示注入诱导而填写越权路径/伪造租户标识，导致越权访问；宿主注入可固定安全边界，使模型只能在限定作用域内操作，并便于统一鉴权、最小权限控制和审计。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

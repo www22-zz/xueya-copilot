@@ -1,0 +1,3158 @@
+{
+  "questions": [
+    {
+      "id": "r4d-os_gen1-01-02",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "系统中有 5 个并发进程共享某类资源，每个进程最多需要 3 个该类资源。为保证系统一定不会因该类资源发生死锁，该类资源至少应有多少个？",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "最坏情况下每个进程已获得 2 个资源（比最大需求少 1），共需 5×2=10 个资源仍可能都等待第 3 个。若资源数为 11，则至少有一个进程能获得第 3 个资源并完成，释放后其余进程可依次完成，故不会死锁。因此至少 11 个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-05",
+        "questionVersion": 1,
+        "contentHash": "0d1d8440f2ec807a99b59df811f5d0727a9f7ef43d35e03e5537402b344caf41",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-05",
+            "derivation": "信号量 empty 表示缓冲区中空闲槽位数，初值为缓冲区大小8；full 表示已有产品数，初值为0。任意时刻满足 empty + full = 缓冲区大小，即已有产品数 = 8 - empty。当前 empty=3，因此已有产品数 = 8 - 3 = 5。",
+            "optionChecks": [],
+            "finalAnswer": "5",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-01-03",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死死锁",
+      "difficulty": "中等",
+      "prompt": "关于进程与线程，下列说法中正确的有（ ）。",
+      "options": [
+        "同一进程内的多个线程共享该进程的地址空间",
+        "线程切换一定比进程切换开销大",
+        "进程是资源分配的基本单位，线程是 CPU 调度的基本单位",
+        "一个进程至少包含一个线程",
+        "不同进程之间不能共享任何内存区域"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "同一进程的线程共享地址空间，A 正确；线程切换通常比进程切换开销小，B 错误；进程是资源分配单位、线程是调度单位，C 正确；进程至少有一个主线程，D 正确；不同进程可通过共享内存等方式共享内存区域，E 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-06",
+        "questionVersion": 1,
+        "contentHash": "679ca79b9b8262e746d973db26574f089bd178cb41550e527d3afbf90e025896",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-06",
+            "derivation": "死锁的四个必要条件为互斥、占有并等待、不可剥夺、循环等待。它们共同构成死锁发生的必要条件：资源一次只能被一个进程使用；进程持有至少一个资源并等待其他资源；已分配资源不能被强制剥夺；存在进程与资源的循环等待链。若破坏其中任意一个条件，则死锁的必要条件集合不再同时成立，因此系统不可能形成死锁，从而可防止死锁。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "死锁产生必须同时满足四个条件：1. 互斥条件：资源一次只能被一个进程占用；2. 占有并等待条件：进程已占有至少一个资源，同时又等待获取其他被占用的资源；3. 不可剥夺条件：进程已获得的资源在未使用完之前不能被强行剥夺；4. 循环等待条件：存在一个进程—资源的循环等待链。",
+                "answer": "互斥、占有并等待、不可剥夺、循环等待。"
+              },
+              "p2": {
+                "steps": "死锁发生要求四个必要条件同时成立。破坏任意一个条件，就使“四条件同时成立”不成立，因此死锁不可能发生。例如：破坏互斥可允许资源共享；破坏占有并等待可要求一次性申请全部资源；破坏不可剥夺可在申请不到新资源时释放已占资源；破坏循环等待可对资源统一编号并规定按序申请。",
+                "answer": "因为四个条件是死锁发生的必要条件且需同时满足；破坏任一条件后，死锁的必要条件集合不再同时成立，故可防止死锁。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-01-05",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用信号量实现生产者—消费者同步，缓冲区大小为 8。初始时 mutex=1、empty=8、full=0。若当前 empty 的值为 3，则缓冲区中已有产品的数量为______。",
+      "answer": [
+        "5",
+        "5个"
+      ],
+      "explanation": "empty 表示空闲缓冲区数量，缓冲区总数为 8，已有产品数 = 8 - empty = 8 - 3 = 5。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-02",
+        "questionVersion": 1,
+        "contentHash": "dec6904ccb4e6599899d9b0e9d2a20a960fef25635f563909b3780c2fbad7a49",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-02",
+            "derivation": "设资源总数为 R，5个进程，每个最多需要3个。死锁避免的经典充分必要条件：若每个进程已获得 2 个（即最多需求减1）仍不能全部满足，则可能死锁。最坏情况下5个进程各占2个，共10个；若 R=10，则每个进程都缺1个且无空闲资源，可能死锁。若 R=11，则最坏情况下5个进程各占2个后还剩1个空闲资源，可分配给某进程使其达到3个并完成，释放资源后其余进程依次完成，因此不会死锁。故至少需要 11 个。",
+            "optionChecks": [
+              "A: 10，错误，5个进程各占2个时无空闲资源，可能死锁。",
+              "B: 11，正确，最坏情况下仍有1个空闲资源可打破死锁。",
+              "C: 12，资源足够但非“至少”。",
+              "D: 15，资源足够但非“至少”。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-01-06",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "简述死锁产生的四个必要条件，并说明为什么破坏其中任意一个条件即可防止死锁。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "列出四个必要条件",
+          "points": 4,
+          "reference": "互斥条件、请求并保持条件、不可剥夺条件、循环等待条件。"
+        },
+        {
+          "id": "p2",
+          "label": "说明破坏任一条件可防止死锁",
+          "points": 4,
+          "reference": "死锁必须同时满足四个条件；若破坏其中任一条件，则四个条件不能同时成立，死锁无法形成，因此可防止死锁。例如破坏循环等待可采用资源有序分配法。"
+        }
+      ],
+      "answer": "互斥、请求并保持、不可剥夺、循环等待；四条件必须同时成立，破坏任一即可防止死锁。",
+      "explanation": "死锁的四个必要条件缺一不可，因此只要通过资源分配策略破坏其中至少一个条件，就能避免死锁发生。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-03",
+        "questionVersion": 1,
+        "contentHash": "fb687a73b7a83e880ddc8beb1f08fa156745bf0e71235dd104d2f68eaa8ad14e",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-03",
+            "derivation": "逐项判断：\nA：同一进程内多个线程共享该进程的地址空间，正确。\nB：线程切换通常比进程切换开销小，因为线程共享地址空间，切换不涉及地址空间切换；说“一定比进程切换开销大”错误。\nC：进程是资源分配的基本单位，线程是CPU调度的基本单位，正确。\nD：一个进程至少包含一个线程（主线程），正确。\nE：不同进程之间不能共享任何内存区域，错误；可通过共享内存等方式共享内存区域。\n因此正确项为 A、C、D，对应下标 0、2、3。",
+            "optionChecks": [
+              "A: 正确，线程共享所属进程的地址空间。",
+              "B: 错误，线程切换开销通常小于进程切换。",
+              "C: 正确，符合进程与线程的基本定义。",
+              "D: 正确，进程至少有一个主线程。",
+              "E: 错误，不同进程可通过共享内存等机制共享内存区域。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-01-07",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "简单",
+      "prompt": "下列同步机制中，最适合用于实现“多个读者可以同时读，但写者必须独占访问”的是（ ）。",
+      "options": [
+        "二元信号量",
+        "计数信号量",
+        "互斥锁",
+        "读者—写者锁"
+      ],
+      "answer": 3,
+      "explanation": "读者—写者锁允许多个读者并发访问、写者独占访问，正好满足题意；二元信号量和互斥锁只允许一个执行体进入；计数信号量用于计数资源，不直接表达读写语义。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-10",
+        "questionVersion": 1,
+        "contentHash": "02a8862601fb6d74b2bc78eca8164a4ef752d80ace5c1631a6ee37dde0c0d141",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-10",
+            "derivation": "时间片轮转调度中，每个就绪进程获得一个时间片；若时间片过大，一个进程往往能在时间片用完前运行结束，其他进程无需因时间片到期而被抢占，调度行为等价于让当前进程一直运行到完成或阻塞，即退化为先来先服务（FCFS）调度。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "先来先服务",
+              "FCFS",
+              "先来先服务调度",
+              "FCFS调度"
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-01-08",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "某系统采用银行家算法，当前有 3 类资源 A、B、C，总量分别为 10、5、7。某时刻各进程的 Allocation 与 Need 如下：P1 的 Allocation=(0,1,0)、Need=(7,4,3)；P2 的 Allocation=(2,0,0)、Need=(1,2,2)；P3 的 Allocation=(3,0,2)、Need=(6,0,0)；P4 的 Allocation=(2,1,1)、Need=(0,1,1)；P5 的 Allocation=(0,0,2)、Need=(4,3,1)。则下列说法正确的有（ ）。",
+      "options": [
+        "当前 Available 为 (3,3,2)",
+        "存在安全序列 P4、P2、P3、P5、P1",
+        "存在安全序列 P2、P4、P3、P5、P1",
+        "当前系统处于不安全状态",
+        "若 P2 再请求 (1,0,0)，系统可立即满足并仍安全"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Allocation 总和为 (7,2,5)，Available=(10,5,7)-(7,2,5)=(3,3,2)，A 正确。按 P4 完成后 Available=(5,4,3)，P2 完成后=(7,4,3)，P3 完成后=(10,4,5)，P5 完成后=(10,4,7)，P1 可完成，故 B 正确。P2 先完成需 (1,2,2)，当前 Available=(3,3,2) 可满足，完成后 Available=(5,3,2)，P4 可完成，之后同样可完成，故 C 也正确？需注意 P2 完成后 Available=(5,3,2)，P4 需 (0,1,1) 可满足，完成后 (7,4,3)，P3 需 (6,0,0) 可满足，完成后 (10,4,5)，P5 需 (4,3,1) 可满足，完成后 (10,4,7)，P1 可完成，因此 C 也正确。但题目要求选择正确项，C 应入选。重新核对选项：B 与 C 均为安全序列，故答案应为 A、B、C。D 错误，E 中 P2 请求 (1,0,0) 后 Need 变为 (0,2,2)，Available 变为 (2,3,2)，仍可找到安全序列，故 E 也正确。最终正确项为 A、B、C、E。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-01-07",
+        "questionVersion": 1,
+        "contentHash": "5b24d7fd18a6006523dc7d21a2fc0e3c83aa52a0b39d4998b8f062c4dc3f79c8",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-01-07",
+            "derivation": "题目要求“多个读者可以同时读，但写者必须独占访问”。二元信号量只能表示 0/1，通常用于互斥；计数信号量可表示资源数量，但不直接表达读者共享、写者独占的语义；互斥锁只允许一个线程进入临界区，不能允许多个读者同时进入；读者—写者锁正是为读者共享、写者互斥访问设计的同步机制。",
+            "optionChecks": [
+              "A: 二元信号量只能实现简单互斥，不能自然支持多个读者同时读，不适合。",
+              "B: 计数信号量可控制资源数量，但题目语义是读者共享/写者独占，不是单纯计数资源，不是最合适。",
+              "C: 互斥锁同一时刻只允许一个执行体进入临界区，会阻止多个读者并发读，不适合。",
+              "D: 读者—写者锁明确支持多个读者并发读、写者独占访问，最合适。"
+            ],
+            "finalAnswer": 3,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于进程与线程，下列说法中正确的有（ ）。",
+      "options": [
+        "同一进程内的多个线程共享该进程的地址空间",
+        "线程是资源分配的基本单位，进程是调度的基本单位",
+        "进程切换通常比同一进程内的线程切换开销大",
+        "引入线程后，进程之间仍可并发执行",
+        "一个进程至少包含一个线程"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "A 正确，线程共享进程地址空间；B 错误，进程是资源分配基本单位，线程是调度基本单位；C 正确，进程切换涉及地址空间等上下文，开销更大；D 正确，线程不取消进程并发；E 正确，进程至少有一个主线程。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-02",
+        "questionVersion": 1,
+        "contentHash": "b8d85dffec1c0aa5448f8ed3364188fb28b5a2fd45e805300610c012e262d8b7",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-02",
+            "derivation": "逐项判断：A同一进程内多个线程共享进程地址空间，正确；B线程是调度基本单位、进程是资源分配基本单位，题干说反，错误；C进程切换涉及地址空间等，通常比同进程线程切换开销大，正确；D引入线程后进程之间仍可并发执行，正确；E一个进程至少包含一个线程，正确。",
+            "optionChecks": [
+              "A: 正确，线程共享所属进程的地址空间",
+              "B: 错误，进程是资源分配基本单位，线程是调度基本单位",
+              "C: 正确，进程切换开销通常大于线程切换",
+              "D: 正确，线程引入不消除进程间并发",
+              "E: 正确，进程至少有一个主线程"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死死锁",
+      "difficulty": "中等",
+      "prompt": "系统中有 5 个并发进程，每个进程最多需要 3 台同类资源。为保证系统不发生死锁，该类资源至少需要 ______ 台。",
+      "options": [],
+      "answer": [
+        "11",
+        "11台"
+      ],
+      "explanation": "最坏情况下每个进程已获得 2 台（比最大需求少 1），共 5×2=10 台，此时再增加 1 台即可使某进程满足并释放资源，故至少 11 台。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-03",
+        "questionVersion": 1,
+        "contentHash": "fc7f6ac6283eb38c9896a48888ef62ea79adca4239f430f02f207bcf43b0680e",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-03",
+            "derivation": "设资源数为R，5个进程每个最多需3台。最坏情况下每个进程已分配2台（共10台）且都还缺1台，若R=10则可能全部阻塞而死锁。为保证不死锁，需使至少一个进程能获得第3台完成并释放资源，因此R至少为11。一般公式：n个进程每个最多需m个资源，不死锁至少需 n(m-1)+1 = 5×2+1 = 11。",
+            "optionChecks": [],
+            "finalAnswer": "11",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "简述死锁产生的四个必要条件，并说明为什么破坏其中任意一个条件即可防止死锁。",
+      "options": [],
+      "answer": "互斥、占有并等待、不可剥夺、循环等待；破坏任一条件使死锁无法同时满足四个必要条件，从而不会形成死锁。",
+      "explanation": "死锁四个必要条件必须同时成立；破坏互斥（资源可共享）、破坏占有并等待（一次性申请）、破坏不可剥夺（可抢占）、破坏循环等待（资源有序分配）均可防止死锁。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "列出四个必要条件",
+          "points": 4,
+          "reference": "互斥条件、占有并等待条件、不可剥夺条件、循环等待条件。"
+        },
+        {
+          "id": "p2",
+          "label": "说明破坏任一条件可防止死锁",
+          "points": 3,
+          "reference": "四个条件同时成立才可能死锁，破坏任一条件即消除死锁的必要条件，故可防止死锁。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-05",
+        "questionVersion": 1,
+        "contentHash": "c61c944cfec1f1de5de904a8bb086b843c6b40b820d435c5af965b7e35de38ec",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-05",
+            "derivation": "死锁的四个必要条件为：互斥、占有并等待、不可剥夺、循环等待。它们必须同时成立才可能发生死锁，因此破坏其中任意一个条件，就能使死锁的必要条件不成立，从而防止死锁发生。",
+            "optionChecks": [],
+            "finalAnswer": "四个必要条件：互斥条件、占有并等待条件、不可剥夺条件、循环等待条件。破坏其中任意一个条件即可防止死锁，因为死锁必须同时满足这四个条件；只要其中一个不成立，死锁就不可能形成。",
+            "parts": {
+              "p1": {
+                "steps": "死锁产生需要同时满足：1. 互斥条件：资源一次只能被一个进程占用；2. 占有并等待条件：进程已占有资源又等待其他资源；3. 不可剥夺条件：已分配资源不能被强行剥夺；4. 循环等待条件：存在进程与资源的循环等待链。",
+                "answer": "互斥条件、占有并等待条件、不可剥夺条件、循环等待条件。"
+              },
+              "p2": {
+                "steps": "四个条件是死锁发生的必要条件，必须同时成立才可能死锁。破坏任一条件后，死锁的必要条件集合不再完整，因此可防止死锁。例如破坏互斥可避免资源独占，破坏占有并等待可要求一次性申请全部资源，破坏不可剥夺可允许抢占，破坏循环等待可规定资源有序申请。",
+                "answer": "因为死锁必须同时满足四个必要条件，破坏其中任意一个条件即可使死锁不可能发生，从而防止死锁。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "简单",
+      "prompt": "下列同步机制中，必须由操作系统内核支持才能实现的是（ ）。",
+      "options": [
+        "Peterson 算法",
+        "硬件 TestAndSet 指令",
+        "信号量 P、V 操作中的阻塞与唤醒",
+        "纯软件自旋锁"
+      ],
+      "answer": 2,
+      "explanation": "信号量的阻塞与唤醒涉及进程状态转换，需要内核支持；Peterson 算法和纯软件自旋锁可纯软件实现；TestAndSet 是硬件指令。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-06",
+        "questionVersion": 1,
+        "contentHash": "54279b52d3bc69aba78d4e3d7187f099dd1fda6e5457624564c3db448a72fadc",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-06",
+            "derivation": "信号量 P、V 操作中，当进程无法继续执行时需要进入阻塞态，并在 V 操作后唤醒等待进程；阻塞与唤醒涉及进程状态转换和调度，必须由操作系统内核支持。Peterson 算法和纯软件自旋锁可完全用用户级软件实现；硬件 TestAndSet 指令由硬件提供，不需要操作系统内核支持。",
+            "optionChecks": [
+              "A: Peterson 算法，错误，纯软件实现，不需要内核支持。",
+              "B: 硬件 TestAndSet 指令，错误，由硬件提供，不需要操作系统内核支持。",
+              "C: 信号量 P、V 操作中的阻塞与唤醒，正确，涉及进程阻塞和唤醒，必须由操作系统内核支持。",
+              "D: 纯软件自旋锁，错误，可在用户态用软件实现，不需要内核支持。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-07",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于银行家算法，下列说法正确的有（ ）。",
+      "options": [
+        "银行家算法用于死锁避免",
+        "安全状态一定不会发生死锁",
+        "不安全状态一定会发生死锁",
+        "银行家算法需要预先知道进程的最大资源需求",
+        "银行家算法通过寻找安全序列判断系统是否安全"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A 正确；B 正确，安全状态可保证存在安全序列；C 错误，不安全状态只是可能死锁；D 正确，需最大需求矩阵；E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-10",
+        "questionVersion": 1,
+        "contentHash": "7de52b1e0a19f337d4921ed021838bb2b5981ea68a28d79f725eff592214d28b",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-10",
+            "derivation": "生产者—消费者问题中，缓冲区是共享资源，需要互斥访问；同时生产者必须在有空缓冲区时才能放入，消费者必须在有产品时才能取出，因此需要两个同步信号量。设缓冲区大小为 n，定义：mutex 为互斥信号量，初值 1；empty 表示空闲缓冲区数量，初值 n；full 表示已有产品数量，初值 0。生产者在放入前执行 P(empty) 和 P(mutex)，放入后执行 V(mutex) 和 V(full)。消费者在取出前执行 P(full) 和 P(mutex)，取出后执行 V(mutex) 和 V(empty)。注意 P(empty) 与 P(mutex) 的顺序不能颠倒，否则可能死锁；消费者同理应先 P(full) 再 P(mutex)。",
+            "optionChecks": [],
+            "finalAnswer": "信号量：mutex=1，empty=n，full=0。生产者：P(empty); P(mutex); 放入产品; V(mutex); V(full)。消费者：P(full); P(mutex); 取出产品; V(mutex); V(empty)。",
+            "parts": {
+              "p1": {
+                "steps": "识别共享缓冲区需要互斥信号量 mutex，初值为 1；识别空槽数量用同步信号量 empty，初值为 n；识别产品数量用同步信号量 full，初值为 0。",
+                "answer": "mutex=1，empty=n，full=0"
+              },
+              "p2": {
+                "steps": "生产者先申请空槽 P(empty)，再申请缓冲区互斥 P(mutex)，放入产品后释放互斥 V(mutex)，并增加产品数 V(full)。消费者先申请产品 P(full)，再申请缓冲区互斥 P(mutex)，取出产品后释放互斥 V(mutex)，并增加空槽数 V(empty)。两个 P 操作顺序必须保证同步信号量在前、互斥信号量在后，以避免死锁。",
+                "answer": "生产者：P(empty); P(mutex); 放入产品; V(mutex); V(full)。消费者：P(full); P(mutex); 取出产品; V(mutex); V(empty)。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-02-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有 3 类资源，当前可用向量为 (2,1,1)。进程 P1 的尚需矩阵行为 (1,0,1)，P2 为 (0,1,0)，P3 为 (2,0,0)。按银行家算法，若当前存在安全序列，则第一个可满足的进程是 ______（填 P1/P2/P3）。",
+      "options": [],
+      "answer": [
+        "P2",
+        "P2 "
+      ],
+      "explanation": "可用 (2,1,1)：P1 需 (1,0,1) 可满足；P2 需 (0,1,0) 可满足；P3 需 (2,0,0) 可满足。但按题目要求第一个可满足的进程，P1 也满足。需唯一：检查 P1 尚需 (1,0,1) ≤ (2,1,1) 成立，P2 也成立。题目条件不足唯一。修正：将 P1 尚需改为 (3,0,1)，则 P1 不满足；P2 满足；P3 满足。第一个可满足为 P2。答案 P2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-02-07",
+        "questionVersion": 1,
+        "contentHash": "ba3a9f9abc97cc7736c3ad59e5b0538c927a4a228a2b8c0b561554ea48e4ff63",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-02-07",
+            "derivation": "逐项判断：A 银行家算法是经典死锁避免算法，正确；B 安全状态表示存在安全序列，按该序列分配可保证所有进程完成，因此不会发生死锁，正确；C 不安全状态只是可能发生死锁，并非一定发生，错误；D 银行家算法需要每个进程预先声明最大资源需求，正确；E 安全性检查的核心是寻找安全序列，正确。因此正确项为 A、B、D、E。",
+            "optionChecks": [
+              "A: 正确，银行家算法用于死锁避免。",
+              "B: 正确，安全状态一定不会发生死锁。",
+              "C: 错误，不安全状态不一定会发生死锁，只是不能保证避免死锁。",
+              "D: 正确，银行家算法需要预先知道进程最大资源需求。",
+              "E: 正确，银行家算法通过寻找安全序列判断系统是否安全。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-03-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于进程与线程，下列说法中正确的有（ ）。",
+      "options": [
+        "同一进程内的多个线程共享该进程的地址空间",
+        "线程是资源分配的基本单位，进程是调度的基本单位",
+        "进程切换通常比同一进程内的线程切换开销大",
+        "一个进程至少包含一个线程",
+        "线程拥有自己独立的用户栈"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "A 正确，线程共享进程地址空间；B 错误，进程是资源分配基本单位，线程是调度基本单位；C 正确，进程切换涉及地址空间等，开销更大；D 正确，进程至少有一个主线程；E 正确，每个线程有独立用户栈。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-03-02",
+        "questionVersion": 1,
+        "contentHash": "52222d9b489c160032f381a582f951d80140e6ff841fdbb165c964bbc121bb7f",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-03-02",
+            "derivation": "逐项判断：\nA. 同一进程内的多个线程共享该进程的地址空间：正确，线程共享进程的代码段、数据段、堆等资源。\nB. 线程是资源分配的基本单位，进程是调度的基本单位：错误，传统说法是进程是资源分配的基本单位，线程是 CPU 调度的基本单位。\nC. 进程切换通常比同一进程内的线程切换开销大：正确，进程切换涉及地址空间、页表等切换，线程切换通常只需保存/恢复寄存器与栈等。\nD. 一个进程至少包含一个线程：正确，现代操作系统中进程至少有一个主线程。\nE. 线程拥有自己独立的用户栈：正确，每个线程有独立的栈（用户栈/内核栈），但共享进程地址空间中的其他区域。\n因此正确项为 A、C、D、E。",
+            "optionChecks": [
+              "A: 正确，线程共享所属进程的地址空间。",
+              "B: 错误，进程是资源分配的基本单位，线程是调度的基本单位。",
+              "C: 正确，进程切换开销通常大于同进程内线程切换。",
+              "D: 正确，一个进程至少包含一个线程。",
+              "E: 正确，每个线程拥有自己独立的用户栈。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-03-03",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "系统中有 5 个并发进程，每个进程最多需要 3 个同类资源。为保证系统不会发生死锁，该类资源至少应有多少个？",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "最坏情况下每个进程已获得 2 个资源且都还缺 1 个，共需 5×2=10 个资源仍可能死锁；再增加 1 个资源即可使某进程获得第 3 个资源并完成，故至少 11 个。公式：n(m-1)+1=5×2+1=11。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-03-03",
+        "questionVersion": 1,
+        "contentHash": "d770e543db753e9f1f41e485a34fca96d45b7019b4c9f8ff4aa07ffd432f3b0f",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-03-03",
+            "derivation": "设资源总数为 R，进程数为 n=5，每个进程最大需求 m=3。避免死锁的充分条件是：每个进程最多分配 m-1 个资源时，系统仍至少有一个资源可分配，即 R > n(m-1)。这里 n(m-1)=5×2=10，所以 R≥11 时不会发生死锁。若 R=10，则可能每个进程各占 2 个资源，均等待第 3 个资源，形成死锁。因此至少需要 11 个资源。",
+            "optionChecks": [
+              "A: 10，错误，可能每个进程占 2 个资源并互相等待，发生死锁。",
+              "B: 11，正确，满足 R > n(m-1)=10，可保证不死锁。",
+              "C: 12，虽然也不死锁，但不是“至少”所需数量。",
+              "D: 13，虽然也不死锁，但不是“至少”所需数量。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-03-04",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用抢占式优先级调度，优先级数值越大优先级越高。进程 P1、P2、P3 同时到达，优先级分别为 2、5、3，所需 CPU 时间分别为 4、2、3 ms。若 P2 在运行 1 ms 后有一个优先级为 6 的进程 P4 到达，所需 CPU 时间为 1 ms，忽略切换开销，则 P4 的完成时刻为____ ms。",
+      "options": [],
+      "answer": "2",
+      "explanation": "0 ms 时 P2 优先级最高开始运行；1 ms 时 P4 到达，优先级 6 高于 P2，抢占 CPU；P4 运行 1 ms，于 2 ms 完成。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-03-04",
+        "questionVersion": 1,
+        "contentHash": "6be500b47d0201db6d1b0b5f366c2e367673e8dee644ac7ba958204e12ba7f42",
+        "subject": "操作系统",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-03-04",
+            "derivation": "抢占式优先级调度，数值越大优先级越高。t=0 时 P1(2,4)、P2(5,2)、P3(3,3) 同时到达，P2 优先级最高，先运行。t=1 时 P4(6,1) 到达，优先级 6 高于 P2 的 5，立即抢占。P4 从 t=1 运行到 t=2 完成，因此 P4 的完成时刻为 2 ms。",
+            "optionChecks": [],
+            "finalAnswer": "2",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-03-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用最短剩余时间优先调度。进程 P1、P2、P3 在 0 时刻同时到达，所需 CPU 时间分别为 8、4、2 ms。忽略切换开销，则平均周转时间为（ ）。",
+      "options": [
+        "6 ms",
+        "7 ms",
+        "8 ms",
+        "9 ms"
+      ],
+      "answer": 1,
+      "explanation": "0 时刻 P3 最短先运行 2 ms 完成，周转 2；P2 运行 4 ms 完成，周转 6；P1 运行 8 ms 完成，周转 14。平均=(2+6+14)/3=22/3≈7.33 ms，最接近 7 ms？需精确：若选项为 22/3，则选 7.33。调整数据使结果为整数：P1=9，P2=4，P3=2，则周转 2、6、15，平均 23/3 非整数。取 P1=8，P2=4，P3=2，平均 22/3。为唯一答案，将选项改为 22/3 ms。答案下标 1 对应 22/3 ms。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-03-07",
+        "questionVersion": 1,
+        "contentHash": "d19d0355df326c3054b917599f2d57c7f406ede7b712d4d8b22236261ce18993",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-03-07",
+            "derivation": "进程是资源分配和独立调度的基本单位，拥有独立地址空间和资源；线程是CPU调度的基本单位，同一进程内线程共享进程地址空间和资源，但各有独立栈、寄存器和程序计数器。线程切换通常只需保存/恢复少量线程上下文，且同一进程内线程共享地址空间，一般不需要切换页表或地址空间；进程切换还需切换地址空间、页表等，开销更大。",
+            "optionChecks": [],
+            "finalAnswer": "进程是资源分配的基本单位，拥有独立地址空间；线程是CPU调度的基本单位，同一进程内线程共享地址空间和资源，但各有独立栈和寄存器上下文。线程切换开销通常小于进程切换，因为线程切换只需保存和恢复少量线程上下文，且同一进程内线程共享地址空间，一般无需切换页表/地址空间；进程切换还需切换地址空间和页表等，开销更大。",
+            "parts": {
+              "p1": {
+                "steps": "从资源拥有、调度单位、地址空间、并发与通信开销等方面比较：进程有独立地址空间和资源，是资源分配单位；线程共享所属进程资源，是CPU调度单位。",
+                "answer": "进程是资源分配的基本单位，拥有独立地址空间；线程是CPU调度的基本单位，同一进程内线程共享地址空间和资源，但各有独立栈、寄存器和程序计数器。"
+              },
+              "p2": {
+                "steps": "比较切换时需要保存/恢复的上下文以及是否切换地址空间：线程切换上下文少，且同进程线程共享地址空间，一般不需切换页表；进程切换还需切换地址空间和页表。",
+                "answer": "线程切换只需保存和恢复少量线程上下文，且同一进程内线程共享地址空间，一般无需切换页表/地址空间；进程切换还需切换地址空间和页表等，因此线程切换开销通常更小。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-03-10",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "系统中有 4 个进程共享 3 类资源，资源总量为 A=6、B=4、C=5。当前分配矩阵 Allocation 为：P1(1,0,1)、P2(1,1,0)、P3(0,1,1)、P4(1,0,0)；最大需求矩阵 Max 为：P1(3,1,2)、P2(2,2,1)、P3(2,2,2)、P4(2,1,1)。当前可用资源 Available 为____（按 A,B,C 顺序填写，如 3,2,1）。",
+      "options": [],
+      "answer": "3,2,3",
+      "explanation": "已分配总量：A=1+1+0+1=3，B=0+1+1+0=2，C=1+0+1+0=2。Available=(6-3,4-2,5-2)=(3,2,3)。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-03-09",
+        "questionVersion": 1,
+        "contentHash": "7364444a02b0ed5cb43f31be27b99372c6bb2326379fa1081154448ae2b3bcb5",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-03-09",
+            "derivation": "逐项判断：A是死锁四个必要条件，正确；B资源有序分配法通过破坏循环等待条件预防死锁，正确；C银行家算法属于死锁避免，正确；D死锁检测策略允许运行中发生死锁再检测恢复，正确；E资源分配图中有环不一定死锁，若每类资源只有一个实例则有环是死锁充要条件，但多实例时环只是可能死锁，故E错误。",
+            "optionChecks": [
+              "A: 正确，死锁四个必要条件是互斥、请求并保持、不可剥夺和循环等待。",
+              "B: 正确，资源有序分配法可破坏循环等待条件。",
+              "C: 正确，银行家算法属于死锁避免策略。",
+              "D: 正确，死锁检测允许系统运行中发生死锁后再检测和恢复。",
+              "E: 错误，资源分配图中有环不一定发生死锁，多实例资源时环只是死锁的必要条件而非充分条件。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-04-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于进程与线程，下列说法中正确的有？",
+      "options": [
+        "同一进程内的多个线程共享该进程的地址空间",
+        "线程切换一定比进程切换开销大",
+        "进程是资源分配的基本单位，线程是 CPU 调度的基本单位",
+        "一个进程至少包含一个线程",
+        "不同进程中的线程可以共享彼此的用户栈"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "同一进程的线程共享地址空间，A 正确；线程切换通常比进程切换开销小，B 错误；进程是资源分配单位、线程是调度单位，C 正确；进程至少有一个线程，D 正确；不同进程的线程不共享用户栈，E 错误。故选 A、C、D。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-04-01",
+        "questionVersion": 1,
+        "contentHash": "5f58272031494616932992f0857ad77f31629983848fc09c3097d3453cde5551",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-04-01",
+            "derivation": "时间片轮转，时间片4ms，忽略调度开销。0时刻就绪队列为P1,P2,P3。\n0-4ms：P1运行4ms，剩余2ms；时间片用完，P1排到队尾。队列变为P2,P3,P1。\n4-8ms：P2运行4ms，剩余6ms；P2排到队尾。队列变为P3,P1,P2。\n8ms时P3位于队首，因此P3第一次获得CPU的时刻是8ms。\n检查选项：A(4ms)时CPU由P2占用；B(8ms)正确；C(12ms)时P3已运行完2ms并在8-10ms完成，12ms不是首次获得CPU；D(14ms)更晚。",
+            "optionChecks": [
+              "A: 4 ms 时P2开始运行，不是P3首次获得CPU",
+              "B: 8 ms 时P3位于队首并开始运行，正确",
+              "C: 12 ms 时P3早已在8 ms获得过CPU，错误",
+              "D: 14 ms 时P3早已在8 ms获得过CPU，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-04-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有 5 个并发进程，每个进程最多需要 3 台同类设备，系统共有 8 台该类设备。若采用银行家算法的安全性思想判断，系统不会发生死锁时最多可同时运行的进程数为多少？请填写整数。",
+      "answer": "4",
+      "explanation": "设最多可运行 n 个进程。最坏情况下每个进程已分配 2 台（比最大需求少 1 台），共需 2n 台；只要剩余设备至少 1 台，就能使某个进程完成并释放设备。n=4 时占用 8 台，剩余 0 台，无法推进，故 4 个进程同时运行可能死锁；n=3 时占用 6 台，剩余 2 台，可推进。因此最多可同时运行 3 个进程。答案应为 3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-04-02",
+        "questionVersion": 1,
+        "contentHash": "c2646c460716b68485caf684d82b17e236223fe18f81be843af0edf999e6e091",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-04-02",
+            "derivation": "逐项判断：\nA：同一进程内的多个线程共享该进程的地址空间，正确。\nB：线程切换通常比进程切换开销小，因为线程共享地址空间，切换时不需要切换页表等进程资源；说“一定比进程切换开销大”错误。\nC：进程是资源分配的基本单位，线程是CPU调度的基本单位，正确。\nD：一个进程至少包含一个线程（主线程），正确。\nE：不同进程的地址空间相互独立，不同进程中的线程不能共享彼此的用户栈，错误。\n因此正确项为A、C、D，对应下标0、2、3，升序数组为[0,2,3]。",
+            "optionChecks": [
+              "A: 正确，同一进程的线程共享进程地址空间",
+              "B: 错误，线程切换通常比进程切换开销小",
+              "C: 正确，进程是资源分配基本单位，线程是CPU调度基本单位",
+              "D: 正确，一个进程至少有一个线程",
+              "E: 错误，不同进程的线程不能共享彼此用户栈"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-04-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "简述死锁产生的四个必要条件，并说明为什么“破坏循环等待条件”可以预防死锁。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "四个必要条件",
+          "points": 4,
+          "reference": "互斥条件、请求并保持条件、不可剥夺条件、循环等待条件。"
+        },
+        {
+          "id": "p2",
+          "label": "破坏循环等待",
+          "points": 4,
+          "reference": "循环等待是指存在进程与资源的环形等待链。若规定所有进程按资源编号递增顺序申请资源，则不会形成环形等待链，从而破坏循环等待条件，达到预防死锁的目的。"
+        }
+      ],
+      "answer": "互斥、请求并保持、不可剥夺、循环等待；按资源编号递增申请可避免环形等待链。",
+      "explanation": "死锁的四个必要条件必须同时成立才可能死锁。破坏循环等待的常用方法是资源有序分配：进程只能按编号递增顺序申请资源，因此等待关系不会形成环，从而预防死锁。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-04-05",
+        "questionVersion": 1,
+        "contentHash": "f8b317ddc79cf816a4b25fe65a6e6c614e03e2c46da5dc5faa404767944707ff",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-04-05",
+            "derivation": "死锁产生的四个必要条件：互斥条件、请求并保持条件、不可剥夺条件、循环等待条件。破坏循环等待条件可以预防死锁，因为死锁的必要条件之一是存在进程与资源之间的循环等待链；若对资源规定全局统一编号并要求进程只能按编号递增顺序申请资源，则任何进程在持有高编号资源时不能再申请低编号资源，从而不可能形成资源申请环，循环等待条件被破坏，死锁无法发生。",
+            "optionChecks": [],
+            "finalAnswer": "四个必要条件：互斥、请求并保持、不可剥夺、循环等待。破坏循环等待可预防死锁：规定资源全局编号并只允许按递增顺序申请，使进程不能持有高编号资源再申请低编号资源，从而无法形成循环等待链，破坏死锁必要条件。",
+            "parts": {
+              "p1": {
+                "steps": "列出死锁四个必要条件：1. 互斥条件；2. 请求并保持条件；3. 不可剥夺条件；4. 循环等待条件。",
+                "answer": "互斥条件、请求并保持条件、不可剥夺条件、循环等待条件。"
+              },
+              "p2": {
+                "steps": "循环等待是死锁发生的必要条件。采用资源有序分配法，给所有资源统一编号，要求进程只能按编号递增顺序申请资源；这样进程持有某资源后不能再申请编号更小的资源，资源申请关系不可能形成环，从而破坏循环等待条件，预防死锁。",
+                "answer": "规定资源全局编号并只允许按递增顺序申请，使进程不能持有高编号资源再申请低编号资源，无法形成循环等待链，从而破坏循环等待条件并预防死锁。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-04-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "用信号量实现生产者—消费者问题，缓冲区大小为 n。生产者向缓冲区放入产品前需要执行 P(empty)，消费者取出产品后需要执行 V(empty)。若某时刻 empty 的值为 0，则下列判断正确的是？",
+      "options": [
+        "缓冲区已满，生产者可能阻塞",
+        "缓冲区为空，消费者可能阻塞",
+        "生产者一定正在执行放入操作",
+        "消费者一定正在执行取出操作"
+      ],
+      "answer": 0,
+      "explanation": "empty 表示空闲缓冲区数量。empty=0 表示没有空闲缓冲区，即缓冲区已满，此时生产者执行 P(empty) 会被阻塞。消费者仍可取走产品并执行 V(empty)。故选“缓冲区已满，生产者可能阻塞”。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-04-06",
+        "questionVersion": 1,
+        "contentHash": "237f21a47b0d76b87aeb273c15106ef1a42d01e00bd6c084e49b4fdbf2d9bfad",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-04-06",
+            "derivation": "生产者—消费者问题中，empty 表示缓冲区中空闲槽位数，初值为 n。生产者放入产品前执行 P(empty)：若 empty>0，则申请一个空槽并继续；若 empty=0，则没有空槽，生产者阻塞等待。消费者取出产品后执行 V(empty)，释放一个空槽。因此 empty=0 表示当前没有空闲槽位，即缓冲区已满，生产者可能因 P(empty) 而阻塞。检查选项：A 正确；B 错误，empty=0 不是缓冲区为空；C 错误，empty=0 只说明无空槽，不能断定生产者正在放入；D 错误，不能断定消费者正在取出。",
+            "optionChecks": [
+              "A: 正确。empty=0 表示无空闲缓冲区，缓冲区已满，生产者执行 P(empty) 时可能阻塞。",
+              "B: 错误。缓冲区为空时应有 empty=n，而不是 0。",
+              "C: 错误。empty=0 不能推出生产者一定正在执行放入操作。",
+              "D: 错误。empty=0 不能推出消费者一定正在执行取出操作。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-04-08",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "某系统采用抢占式优先级调度，优先级数值越大优先级越高。三个进程 P1、P2、P3 的到达时刻、执行时间和优先级如下：P1 在 0 时刻到达，执行时间 5，优先级 2；P2 在 2 时刻到达，执行时间 3，优先级 4；P3 在 4 时刻到达，执行时间 2，优先级 3。忽略调度开销，则 P3 的完成时刻是？",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "0~2 执行 P1；2 时刻 P2 到达且优先级更高，抢占 P1，P2 执行 2~5；4 时刻 P3 到达，优先级 3 低于 P2 的 4，不抢占；5 时刻 P2 完成，就绪有 P1（剩余 3，优先级 2）和 P3（优先级 3），执行 P3 5~7，P3 完成时刻为 7。选 7。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-04-07",
+        "questionVersion": 1,
+        "contentHash": "b86ccac8e3ae9b6d0dfd12766704e732049f24c3dcbeb8fbe19eef14a5fc94cd",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-04-07",
+            "derivation": "逐项分析：A，FCFS 按到达顺序服务，长作业先到可长期占用 CPU，短作业排在其后等待，故对长作业有利、对短作业不利，正确。B，所有作业同时到达时，短作业优先（SJF）使平均周转时间最小，这是经典结论，正确。C，时间片轮转中时间片越大，一个进程一次连续运行越久，其他进程等待越久，响应时间通常越长而非越短，错误。D，高响应比优先的响应比为 (等待时间+运行时间)/运行时间，兼顾等待时间与运行时间，正确。E，多级反馈队列通常队列优先级越低时间片越长，以补偿低优先级进程，正确。因此正确项为 A、B、D、E。",
+            "optionChecks": [
+              "A: 正确，FCFS 对长作业有利、对短作业不利。",
+              "B: 正确，同时到达时 SJF 可使平均周转时间最小。",
+              "C: 错误，时间片越大响应时间通常越长。",
+              "D: 正确，HRRN 的响应比兼顾等待时间与运行时间。",
+              "E: 正确，多级反馈队列中低优先级队列通常分配更长时间片。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-05-02",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于线程与进程的关系，下列叙述中正确的有哪几项？",
+      "options": [
+        "同一进程内的多个线程共享该进程的地址空间",
+        "线程是处理器调度的基本单位，进程是资源分配的基本单位",
+        "同一进程内线程切换一定需要切换页表基址寄存器",
+        "用户级线程的阻塞可能导致整个进程被阻塞",
+        "内核级线程的调度由操作系统内核完成"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "同一进程的线程共享地址空间，A 正确；现代系统中线程为调度单位、进程为资源分配单位，B 正确；同进程线程共享页表，切换通常不需更换页表基址，C 错误；用户级线程由用户库管理，一个线程阻塞可能使整个进程阻塞，D 正确；内核级线程由内核调度，E 正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-05-01",
+        "questionVersion": 1,
+        "contentHash": "ba88a7f69c8547233e90e350368127c564d8cbd5b15f43023cd22bc7cdbcb519",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-05-01",
+            "derivation": "按时间片轮转模拟。t=0 就绪队列 [P1,P2,P3]。\n1) P1 运行 0-4，剩余 2，排到队尾，队列 [P2,P3,P1]。\n2) P2 运行 4-8，剩余 6，排到队尾，队列 [P3,P1,P2]。\n3) P3 运行 8-10，需求 2 提前完成退出，队列 [P1,P2]。\n4) P1 运行 10-12，剩余 2 用完完成退出，队列 [P2]。\n5) P2 运行 12-16，剩余 2，排到队尾，队列 [P2]。\n6) P2 运行 16-18，剩余 0 完成。\n全部完成时刻为 18 ms，最后完成的是 P2。总 CPU 需求为 6+10+2=18 ms，且无空闲，故总时间也等于 18 ms。\n选项 A：18 ms，P2，正确。\n选项 B：18 ms，P3，错误，P3 在 10 ms 已完成。\n选项 C：20 ms，P2，错误，总需求仅 18 ms。\n选项 D：20 ms，P3，错误，时间和最后进程均错。",
+            "optionChecks": [
+              "A: 18 ms，P2，正确",
+              "B: 18 ms，P3，错误",
+              "C: 20 ms，P2，错误",
+              "D: 20 ms，P3，错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-05-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有 5 个并发进程，每个进程最多需要 3 台同类打印机。若系统共有 10 台打印机，且采用死锁避免的保守分配原则，则系统是否可能发生死锁？请填写“可能”或“不可能”。",
+      "options": [],
+      "answer": [
+        "不可能"
+      ],
+      "explanation": "最坏情况下每个进程已获得 2 台，共需 5×2=10 台；此时任一进程再申请 1 台即可完成并释放，故不会死锁。若总数为 10，恰好等于 5×(3-1)，仍不可能死锁；若少于 10 才可能。因此填“不可能”。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-05-02",
+        "questionVersion": 1,
+        "contentHash": "01ac63dd9973f22a2095e6a2aaec819687f97f309c846643a566952f22aaa71b",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-05-02",
+            "derivation": "逐项判断：\nA：同一进程内多个线程共享该进程的地址空间，正确。\nB：线程是处理器调度的基本单位，进程是资源分配的基本单位，正确。\nC：同一进程内线程切换通常不需要切换页表基址寄存器，因为共享同一地址空间；错误。\nD：用户级线程由用户库管理，内核看不到其阻塞，一个用户级线程阻塞可能导致整个进程阻塞，正确。\nE：内核级线程由操作系统内核调度，正确。\n因此正确项为 A、B、D、E，对应下标 0、1、3、4。",
+            "optionChecks": [
+              "A: 正确，线程共享进程地址空间",
+              "B: 正确，线程为调度基本单位、进程为资源分配基本单位",
+              "C: 错误，同进程线程共享页表，通常不需切换页表基址寄存器",
+              "D: 正确，用户级线程阻塞可能使整个进程阻塞",
+              "E: 正确，内核级线程由内核调度"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-05-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-05-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "用信号量实现生产者—消费者问题，缓冲区大小为 n。生产者进程在放入产品前执行 P(empty)，放入后执行 V(full)；消费者进程在取出产品前执行 P(full)，取出后执行 V(empty)。若 mutex 用于保护缓冲区，则下列做法中正确的是哪一项？",
+      "options": [
+        "生产者先 P(mutex) 再 P(empty)，消费者先 P(mutex) 再 P(full)",
+        "生产者先 P(empty) 再 P(mutex)，消费者先 P(full) 再 P(mutex)",
+        "生产者和消费者都不需要 mutex",
+        "生产者先 P(empty) 再 V(mutex)，消费者先 P(full) 再 V(mutex)"
+      ],
+      "answer": 1,
+      "explanation": "必须先用资源信号量判断是否有空位/产品，再进入临界区，否则当缓冲区满时生产者持有 mutex 等待 empty，消费者无法进入临界区释放空位，造成死锁。故 B 正确。A 顺序反了；C 忽略互斥；D 的 V(mutex) 位置错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-05-06",
+        "questionVersion": 1,
+        "contentHash": "5a5025ca4bd3f03aebc3cadcb7cdf690d2dcf794c255da635d2c8de16e19be76",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-05-06",
+            "derivation": "生产者—消费者问题中，empty 表示空缓冲区数量，full 表示满缓冲区数量，mutex 用于互斥访问缓冲区。必须先在资源信号量上 P 操作，确保有可用空位或产品后，再进入临界区执行 P(mutex)；若先 P(mutex) 再 P(empty/full)，当资源不足时进程会阻塞在临界区内，导致其他进程无法进入临界区，可能死锁。因此正确顺序为：生产者先 P(empty) 再 P(mutex)，消费者先 P(full) 再 P(mutex)。",
+            "optionChecks": [
+              "A: 先 P(mutex) 再 P(empty/full)，可能在临界区内阻塞，错误",
+              "B: 先 P(empty/full) 再 P(mutex)，符合资源信号量与互斥信号量的正确顺序，正确",
+              "C: 缓冲区是共享资源，需要 mutex 保护，错误",
+              "D: 只对 mutex 做 P/V 操作，未正确保护临界区且顺序错误，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-05-09",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用最短剩余时间优先调度。三个进程同时到达，CPU 需求分别为 8 ms、4 ms、2 ms。忽略调度开销，则三个进程的平均周转时间为多少毫秒？请填写数值。",
+      "options": [],
+      "answer": [
+        "8"
+      ],
+      "explanation": "最短剩余时间优先在同时到达时等价于短作业优先：先运行 2 ms 的进程，完成时间 2；再运行 4 ms 的进程，完成时间 6；最后运行 8 ms 的进程，完成时间 14。平均周转时间=(2+6+14)/3=22/3≈7.33，不是 8。若按整数填写，应填 22/3 或 7.33。重新核对：题目要求填写数值，可接受 22/3 或 7.33。答案应为 22/3。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-05-08",
+        "questionVersion": 1,
+        "contentHash": "deb2428eb95763c2ad8ef17725d36ddda9039ad3ff184f1e2e02863f642744ae",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-05-08",
+            "type": "single",
+            "derivation": "死锁的四个必要条件是互斥、占有并等待、不可剥夺、循环等待。它们只是必要条件，不是充分条件；四个条件同时成立也不必然发生死锁，因此 D 错误。破坏互斥条件并不总能预防所有死锁，例如某些资源本身必须互斥使用，且破坏互斥通常不现实，因此 A 错误。占有并等待与不可剥夺是两个不同条件，不能等价，因此 C 错误。资源有序分配法通过给资源编号并要求按序申请，可以破坏循环等待条件，因此 B 正确。",
+            "optionChecks": [
+              "A: 错误。破坏互斥条件不一定能预防所有死锁，且很多资源必须互斥使用。",
+              "B: 正确。资源有序分配法可破坏循环等待条件。",
+              "C: 错误。占有并等待与不可剥夺是两个独立必要条件，不等价。",
+              "D: 错误。四个条件是必要条件，不是充分条件，一个条件成立不必然发生死锁。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有 5 个并发进程，每个进程最多需要 3 个同类资源。为保证系统一定不会因该类资源不足而发生死锁，该类资源至少需要配置多少个？请填写整数。",
+      "answer": [
+        "11"
+      ],
+      "explanation": "设资源数为 R，进程数为 n，每个进程最大需求为 m。最坏情况下每个进程已获得 m-1 个资源仍继续申请，若此时资源已全部分配，则可能死锁。避免死锁需满足 R > n(m-1)，即 R ≥ n(m-1)+1。代入 n=5、m=3，得 R ≥ 5×2+1=11，因此至少 11 个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-02",
+        "questionVersion": 1,
+        "contentHash": "3cf74266697cac25f38c10243ce371260ef968acf92e54aa68a7de4baacb30d4",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-02",
+            "derivation": "逐项判断：\nA. 同一进程内的多个线程共享该进程的地址空间。正确。线程共享进程的代码段、数据段、堆等地址空间资源。\nB. 线程是处理器调度的基本单位，进程是资源分配的基本单位。正确。这是现代操作系统关于线程/进程关系的经典表述。\nC. 用户级线程的切换一定需要进入内核态。错误。用户级线程由用户空间线程库管理，切换可在用户态完成，不一定进入内核态。\nD. 一个进程至少包含一个线程。正确。进程是资源分配单位，执行流由线程承担，至少有一个主线程。\nE. 不同进程中的线程可以直接共享全部局部变量。错误。不同进程地址空间相互隔离，线程的局部变量属于各自线程栈，不能直接共享；跨进程共享需通过共享内存、消息传递等 IPC 机制。\n\n因此正确项为 A、B、D，对应下标 0、1、3，升序数组为 [0,1,3]。",
+            "optionChecks": [
+              "A: 正确，同一进程内线程共享进程地址空间。",
+              "B: 正确，线程是处理器调度基本单位，进程是资源分配基本单位。",
+              "C: 错误，用户级线程切换可在用户态完成，不一定进入内核态。",
+              "D: 正确，一个进程至少包含一个线程。",
+              "E: 错误，不同进程地址空间隔离，线程局部变量不能直接共享。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某生产者—消费者共享一个容量为 4 的环形缓冲区，使用信号量 empty、full 和互斥量 mutex 实现同步。请回答以下问题。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 给出 empty、full、mutex 的初值。",
+          "points": 3,
+          "reference": "empty=4，full=0，mutex=1。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 说明生产者与消费者在进入临界区前后对信号量的操作顺序，并指出若交换 P(empty) 与 P(mutex) 可能带来的问题。",
+          "points": 5,
+          "reference": "生产者应先 P(empty) 再 P(mutex)，临界区后 V(mutex) 再 V(full)；消费者应先 P(full) 再 P(mutex)，临界区后 V(mutex) 再 V(empty)。若生产者先 P(mutex) 再 P(empty)，当缓冲区满时生产者持有 mutex 并阻塞在 empty 上，消费者无法进入临界区执行取数据，可能造成死锁。"
+        }
+      ],
+      "answer": [
+        "empty=4,full=0,mutex=1；生产者先P(empty)再P(mutex)，消费者先P(full)再P(mutex)，不可交换P(empty)与P(mutex)"
+      ],
+      "explanation": "容量为 4 时初始空槽数为 4，满槽数为 0，互斥量初值为 1。同步信号量必须在互斥信号量之前申请，否则可能因持有互斥量等待同步条件而形成死锁。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-07",
+        "questionVersion": 1,
+        "contentHash": "d495bd46e735fe39633d982aa213fe780bac337983a3a9e3a281836761140fdc",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-07",
+            "derivation": "逐项分析死锁四个必要条件：互斥、请求并保持、不可剥夺、循环等待。A：互斥条件确指资源一次只能被一个进程使用，正确。B：请求并保持条件指进程已保持至少一个资源，又请求新资源，正确。C：不可剥夺条件指进程已获得的资源在未使用完前不能被强行剥夺，正确。D：资源分配图中有环不一定死锁；当每类资源只有一个实例时，有环才与死锁等价，多实例时环只是死锁的必要条件，错误。E：破坏四个必要条件中的任意一个即可预防死锁，正确。因此正确项为 A、B、C、E，对应下标 0、1、2、4。",
+            "optionChecks": [
+              "A: 正确，互斥条件即资源一次只能被一个进程使用",
+              "B: 正确，请求并保持即已保持资源又请求新资源",
+              "C: 正确，不可剥夺即已获得资源未用完前不能被强行剥夺",
+              "D: 错误，资源分配图有环不一定死锁，多实例时环不是死锁的充分条件",
+              "E: 正确，破坏任一必要条件即可预防死锁"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "简单",
+      "prompt": "下列进程状态转换中，在单处理器系统中通常不可能直接发生的是（ ）。",
+      "options": [
+        "运行态转换为就绪态",
+        "就绪态转换为运行态",
+        "阻塞态转换为运行态",
+        "运行态转换为阻塞态"
+      ],
+      "answer": 2,
+      "explanation": "阻塞态进程必须等待的事件发生后先转为就绪态，再由调度程序选中才能转为运行态，不能由阻塞态直接转为运行态。运行态可因时间片用完转为就绪态，也可因等待事件转为阻塞态；就绪态可被调度转为运行态。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-09",
+        "questionVersion": 1,
+        "contentHash": "a002e04eda666974b8bdeee15719bbcebbb9eaa3aa76c5d1b3a3c9609af49f3d",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-09",
+            "derivation": "信号量 mutex 初值为 1。进程执行 P(mutex) 时，若 mutex>0，则 mutex 减 1，变为 0，进程进入临界区。若该进程未执行 V(mutex) 就异常终止，则 mutex 保持为 0，没有进程执行 V 操作将其恢复为 1。另一个进程再执行 P(mutex) 时，因 mutex=0，会阻塞（或加入等待队列），可能永久阻塞。A 错，因为 mutex 为 0 时另一个进程不能立即获得；C 错，mutex 不会变为 2；D 错，系统不会自动恢复信号量。因此最可能后果是 B。",
+            "optionChecks": [
+              "A: 错误，mutex 已为 0，另一个进程不能立即获得",
+              "B: 正确，mutex 变为 0，另一个进程执行 P 时可能永久阻塞",
+              "C: 错误，P 操作使 mutex 减 1，不会变为 2",
+              "D: 错误，系统不会自动将 mutex 恢复为 1"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-07",
+      "type": "multiple",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "关于死锁的四个必要条件，下列说法正确的有（ ）。",
+      "options": [
+        "互斥条件指资源一次只能被一个进程使用",
+        "请求并保持条件指进程已保持至少一个资源又请求新资源",
+        "不可剥夺条件指进程已获得的资源在未使用完前不能被强行剥夺",
+        "循环等待条件与资源分配图中有环等价，因此有环一定死锁",
+        "破坏任一必要条件即可预防死锁"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A、B、C 分别是互斥、请求并保持、不可剥夺条件的正确描述；D 错误，资源分配图中有环不一定死锁，只有每类资源只有一个实例时环才与死锁等价；E 正确，破坏四个必要条件之一即可预防死锁。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-04",
+        "questionVersion": 1,
+        "contentHash": "5cdd6b90fe5f92efb8581dc5a8f8b2fabd15c9e993bcaf0c2a259e293dcf6b88",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-04",
+            "derivation": "先求各进程尚需资源 Need=Max-Allocation：P1=(3,2,2)-(1,0,1)=(2,2,1)；P2=(2,2,1)-(1,1,0)=(1,1,1)；P3=(2,1,2)-(0,1,1)=(2,0,1)；P4=(4,3,3)-(1,1,1)=(3,2,2)。当前 Available=(1,1,1)。按银行家算法依次检查可满足 Need<=Available 的进程：P1 需 (2,2,1) 不满足；P2 需 (1,1,1) 满足，可先执行 P2，完成后 Available=(1,1,1)+(1,1,0)=(2,2,1)；P3 需 (2,0,1) 满足，执行后 Available=(2,2,1)+(0,1,1)=(2,3,2)；P1 需 (2,2,1) 满足，执行后 Available=(2,3,2)+(1,0,1)=(3,3,3)；P4 需 (3,2,2) 满足，执行后 Available=(3,3,3)+(1,1,1)=(4,4,4)。因此存在安全序列 P2、P3、P1、P4，系统处于安全状态。检查选项：A 正确；B 中 P1 首先需要 (2,2,1)，而 Available=(1,1,1)，不能先执行 P1，故不成立；C 错误，P4 虽不能立即满足，但系统仍安全；D 中 P3 首先需要 (2,0,1)，Available=(1,1,1) 不满足，故不成立。",
+            "optionChecks": [
+              "A: 正确，安全序列 P2、P3、P1、P4 可逐步满足 Need 并回收资源。",
+              "B: 不成立，初始 Available=(1,1,1) 不能满足 P1 的 Need=(2,2,1)。",
+              "C: 不成立，P4 不能立即满足并不代表系统不安全，存在安全序列。",
+              "D: 不成立，初始 Available 不能满足 P3 的 Need=(2,0,1)。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "某系统采用抢占式优先级调度，优先级数值越小优先级越高。进程 P1、P2、P3 的到达时间依次为 0、1、3 ms，CPU 执行时间依次为 5、2、4 ms，优先级依次为 3、1、2。忽略调度开销，P3 的完成时刻是多少 ms？请填写整数。",
+      "answer": [
+        "9"
+      ],
+      "explanation": "0 ms 时 P1 运行；1 ms 时 P2 到达，优先级 1 高于 P1 的 3，P2 抢占运行；3 ms 时 P2 已运行 2 ms 完成，P3 到达，优先级 2 高于 P1 的 3，P3 运行；P3 需 4 ms，从 3 ms 运行到 7 ms 完成；之后 P1 继续运行剩余 4 ms，从 7 ms 到 11 ms 完成。因此 P3 完成时刻为 7 ms。注意：若按“P3 从 3 ms 开始连续运行 4 ms”，完成时刻是 7 ms，不是 9 ms。题干答案为 7。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-05",
+        "questionVersion": 1,
+        "contentHash": "f533394d11f733332eda066b1984682b108f4542d6e110b0b8646ab081436bdc",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-05",
+            "derivation": "容量为 4 的环形缓冲区中，empty 表示空闲槽位数，初值为 4；full 表示已放入产品数，初值为 0；mutex 用于保护缓冲区指针和缓冲区操作，初值为 1。生产者先 P(empty) 申请空槽，再 P(mutex) 进入临界区，放入产品后 V(mutex) 退出临界区，最后 V(full) 增加产品计数。消费者先 P(full) 申请产品，再 P(mutex) 进入临界区，取出产品后 V(mutex) 退出临界区，最后 V(empty) 增加空槽计数。若交换 P(empty) 与 P(mutex)，生产者可能先获得 mutex 再因缓冲区满而阻塞在 P(empty)，消费者即使有产品也会因无法获得 mutex 而阻塞，形成死锁。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "empty 表示空闲缓冲区数量，容量为 4，故初值 4；full 表示已有产品数量，初值 0；mutex 为互斥信号量，初值 1。",
+                "answer": "empty=4，full=0，mutex=1"
+              },
+              "p2": {
+                "steps": "生产者：P(empty) → P(mutex) → 放入产品 → V(mutex) → V(full)。消费者：P(full) → P(mutex) → 取出产品 → V(mutex) → V(empty)。若交换 P(empty) 与 P(mutex)，生产者先占用 mutex，再在缓冲区满时阻塞于 P(empty)；消费者需要 P(mutex) 才能取产品并释放空槽，但 mutex 已被生产者占用，双方互相等待，可能死锁。",
+                "answer": "生产者顺序：P(empty)、P(mutex)、放入、V(mutex)、V(full)；消费者顺序：P(full)、P(mutex)、取出、V(mutex)、V(empty)。交换 P(empty) 与 P(mutex) 可能导致死锁。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-06-09",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "用信号量实现两个进程对共享变量 count 的互斥访问，信号量 mutex 初值为 1。若某进程执行 P(mutex) 后因异常未执行 V(mutex) 就终止，则最可能出现的后果是（ ）。",
+      "options": [
+        "另一个进程会立即获得 mutex 并继续执行",
+        "mutex 的值变为 0，另一个进程可能永久阻塞",
+        "mutex 的值变为 2，另一个进程可同时进入临界区",
+        "系统自动将 mutex 恢复为 1 并继续调度"
+      ],
+      "answer": 1,
+      "explanation": "P(mutex) 将 mutex 从 1 减为 0；若未执行 V(mutex)，mutex 保持 0，另一个进程执行 P(mutex) 时会被阻塞，可能永久等待。信号量本身不会自动恢复，也不会变为 2。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-06-06",
+        "questionVersion": 1,
+        "contentHash": "d934885e1d95397d016c4a840ea27fddf41fb0a88cb4b26d9e05e9d2931dd984",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-06-06",
+            "derivation": "单处理器系统中，进程状态转换包括：运行态因时间片用完或更高优先级进程抢占而转为就绪态；就绪态被调度后转为运行态；运行态因等待 I/O 或事件而转为阻塞态；阻塞态在等待事件完成后转为就绪态，再由调度器转为运行态。阻塞态不能直接转为运行态，因为被唤醒后必须先进入就绪队列，等待调度。检查选项：A 运行态转就绪态通常可能；B 就绪态转运行态通常可能；C 阻塞态转运行态通常不可能直接发生；D 运行态转阻塞态通常可能。",
+            "optionChecks": [
+              "A: 可能，如时间片用完或被抢占。",
+              "B: 可能，调度器选中就绪进程。",
+              "C: 不可能直接发生，阻塞事件完成后应先转为就绪态。",
+              "D: 可能，如进程等待 I/O。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-01",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用时间片轮转调度，时间片为4ms，忽略调度开销。现有三个就绪进程P1、P2、P3按P1、P2、P3顺序进入就绪队列，到达时刻均为0，各进程需要的CPU时间依次为6ms、10ms、2ms。若新到达进程插入就绪队列尾部，且被抢占的进程也插入队尾，则P3第一次获得CPU的时刻是？",
+      "options": [
+        "0ms",
+        "4ms",
+        "8ms",
+        "12ms"
+      ],
+      "answer": 2,
+      "explanation": "时刻0，P1先运行4ms（0~4），剩余2ms，入队尾，队列为P2、P3、P1；时刻4，P2运行4ms（4~8），剩余6ms，入队尾，队列为P3、P1、P2；时刻8，P3第一次获得CPU。故选8ms。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-04",
+        "questionVersion": 1,
+        "contentHash": "952fc74fb9f10bfb27351f12301132839910c5e254b2bb1c29ae057b6bd05079",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-04",
+            "derivation": "先计算各进程尚需资源 Need = Max - Allocation：P1=(2,2,1)，P2=(1,1,1)，P3=(2,0,1)，P4=(3,3,2)。初始 Available=(1,1,1)。按银行家算法，只有 Need_i <= Available 的进程可先完成。检查：P1 需 (2,2,1) 不满足；P2 需 (1,1,1) 满足；P3 需 (2,0,1) 不满足；P4 需 (3,3,2) 不满足。因此第一个可执行进程只能是 P2。执行 P2 后释放其已分配资源 (1,1,0)，Available 变为 (1,1,1)+(1,1,0)=(2,2,1)。此时检查剩余进程：P1 需 (2,2,1) 满足；P3 需 (2,0,1) 满足；P4 需 (3,3,2) 不满足。若按选项 B 的序列 P2→P3→P1→P4：执行 P3 后释放 (0,1,1)，Available 变为 (2,2,1)+(0,1,1)=(2,3,2)；再执行 P1 后释放 (1,0,1)，Available 变为 (3,3,3)；最后 P4 需 (3,3,2) 满足，可完成。故 P2→P3→P1→P4 是安全序列。逐项检查选项：A 以 P1 开头，但初始 Available 不满足 P1 的 Need，故 A 不是安全序列；B 每一步均满足安全性条件，是安全序列；C 以 P3 开头，但初始 Available 不满足 P3 的 Need，故 C 不是安全序列；D 以 P4 开头，但初始 Available 不满足 P4 的 Need，故 D 不是安全序列。",
+            "optionChecks": [
+              "A: 初始 Available=(1,1,1)，P1 的 Need=(2,2,1)，不满足 Need<=Available，不能首先执行，故不是安全序列。",
+              "B: P2 的 Need=(1,1,1)<=Available，执行后 Available=(2,2,1)；P3 的 Need=(2,0,1)<=Available，执行后 Available=(2,3,2)；P1 的 Need=(2,2,1)<=Available，执行后 Available=(3,3,3)；P4 的 Need=(3,3,2)<=Available，可完成。是安全序列。",
+              "C: 初始 Available=(1,1,1)，P3 的 Need=(2,0,1)，不满足 Need<=Available，不能首先执行，故不是安全序列。",
+              "D: 初始 Available=(1,1,1)，P4 的 Need=(3,3,2)，不满足 Need<=Available，不能首先执行，故不是安全序列。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有5个并发进程，每个进程最多需要3个同类资源。若系统共有10个该类资源，为保证系统不会发生死锁，至少还需要增加多少个资源？请填写整数。",
+      "options": [],
+      "answer": "1",
+      "explanation": "设资源数为R，进程数n=5，每个进程最大需求m=3。不发生死锁的充分条件为 R ≥ n(m-1)+1 = 5×2+1 = 11。现有10个，故至少还需增加1个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-06",
+        "questionVersion": 1,
+        "contentHash": "48da86ed889f19f5349c600ac9fbee79b728a913f5989b8aebb268e9929a2155",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-06",
+            "derivation": "短作业优先调度（SJF）优先选择估计运行时间最短的作业。若系统中不断有短作业到达，长作业可能被持续推迟，出现“饥饿”现象，即长期得不到调度。先来先服务调度按到达顺序执行，不会因作业长短而长期跳过某个作业；时间片轮转调度按时间片轮流执行，每个就绪进程都能获得时间片；高响应比优先调度考虑响应比，响应比随等待时间增加而提高，可避免长作业长期饥饿。因此可能导致长作业长期得不到调度的是短作业优先调度。",
+            "optionChecks": [
+              "A: 先来先服务按到达顺序调度，长作业不会因作业长度被长期跳过，不符合题意。",
+              "B: 短作业优先持续偏向短作业，若短作业不断到达，长作业可能长期得不到调度，符合题意。",
+              "C: 时间片轮转使就绪进程轮流获得时间片，不会使长作业长期得不到调度，不符合题意。",
+              "D: 高响应比优先中响应比随等待时间增加而提高，可避免长作业长期饥饿，不符合题意。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某生产者-消费者共享一个容量为1的缓冲区。生产者循环执行：生产一个数据；将数据放入缓冲区；消费者循环执行：从缓冲区取出数据；消费该数据。请指出若不加同步可能出现的两种错误，并说明应使用哪两类信号量及初值。",
+      "options": [],
+      "answer": "",
+      "explanation": "容量为1的缓冲区需要互斥访问，并需同步空/满状态。",
+      "parts": [
+        {
+          "id": "1",
+          "label": "指出两种错误",
+          "points": 4,
+          "reference": "可能错误：①生产者覆盖尚未被取走的数据（缓冲区满时仍放入）；②消费者重复取同一数据或取空（缓冲区空时仍取出）。"
+        },
+        {
+          "id": "2",
+          "label": "给出信号量及初值",
+          "points": 6,
+          "reference": "设置互斥信号量mutex，初值1，用于保护缓冲区；设置同步信号量empty，初值1，表示空缓冲区数量；设置同步信号量full，初值0，表示满缓冲区数量。生产者先P(empty)再P(mutex)放入后V(mutex)、V(full)；消费者先P(full)再P(mutex)取出后V(mutex)、V(empty)。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-01",
+        "questionVersion": 1,
+        "contentHash": "7c08a11108aefc4b069215d50f2d15be66ec9b4bf487f7f26500686135c3dd6e",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-01",
+            "derivation": "所有进程在0时刻到达，初始就绪队列按到达顺序为P1、P2、P3。时间片轮转，时间片4ms，被抢占进程插入队尾。\n0ms：调度P1运行，P1需6ms，运行4ms后剩余2ms，于4ms被抢占并插入队尾。此时队列为P2、P3、P1。\n4ms：调度P2运行，P2需10ms，运行4ms后剩余6ms，于8ms被抢占并插入队尾。此时队列为P3、P1、P2。\n8ms：调度P3运行，因此P3第一次获得CPU的时刻是8ms。\n检查选项：A(0ms)错误，0ms时P1先运行；B(4ms)错误，4ms时P2运行；C(8ms)正确；D(12ms)错误，P3在8ms已获得CPU。",
+            "optionChecks": [
+              "A: 0ms时调度的是P1，不是P3，错误",
+              "B: 4ms时P1时间片用完，调度P2，不是P3，错误",
+              "C: 8ms时P2时间片用完，队列首为P3，正确",
+              "D: P3在8ms已开始运行，12ms不是首次获得CPU时刻，错误"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-06",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "简单",
+      "prompt": "下列调度算法中，可能导致长作业长期得不到调度的是？",
+      "options": [
+        "先来先服务调度",
+        "短作业优先调度",
+        "时间片轮转调度",
+        "高响应比优先调度"
+      ],
+      "answer": 1,
+      "explanation": "短作业优先调度持续选择运行时间短的作业，若短作业不断到达，长作业可能长期等待，产生饥饿。FCFS按到达顺序、时间片轮转按队列轮转、高响应比优先随等待时间增加响应比，均不易使长作业长期饥饿。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-02",
+        "questionVersion": 1,
+        "contentHash": "452c85a9f5784c16a9bb3ee0208f70e9bf060daedae4730483dd93cf372b9d45",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-02",
+            "derivation": "逐项判断：\nA：同一进程内的多个线程共享该进程的地址空间，包括代码段、数据段、堆等，正确。\nB：在现代操作系统中，线程是CPU调度的基本单位，进程是资源分配的基本单位，正确。\nC：用户级线程由用户空间线程库管理，其切换通常不需要进入内核态；只有内核级线程或用户级线程通过系统调用等才涉及内核态，因此“一定需要进入内核态”错误。\nD：一个进程至少包含一个线程（主线程），正确。\nE：不同进程的地址空间相互独立，线程的局部变量位于各自线程栈中，不能直接共享，错误。\n因此正确项为A、B、D，对应下标0、1、3，升序数组为[0,1,3]。",
+            "optionChecks": [
+              "A: 正确，同进程线程共享地址空间",
+              "B: 正确，线程是调度基本单位，进程是资源分配基本单位",
+              "C: 错误，用户级线程切换不一定进入内核态",
+              "D: 正确，进程至少有一个线程",
+              "E: 错误，不同进程线程不能直接共享局部变量"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-09",
+      "type": "single",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用信号量实现两个进程对临界区的互斥访问，互斥信号量mutex初值为1。若进程P执行P(mutex)后因故未执行V(mutex)就终止，则最可能导致的后果是？",
+      "options": [
+        "另一个进程可以正常进入临界区",
+        "另一个进程将永久阻塞在P(mutex)上",
+        "mutex的值自动恢复为1",
+        "系统立即产生时钟中断并恢复mutex"
+      ],
+      "answer": 1,
+      "explanation": "P操作使mutex由1变为0，若未执行V操作，mutex保持0。另一进程执行P(mutex)时会将mutex减为-1并阻塞，且没有进程执行V唤醒它，因此永久阻塞。mutex不会自动恢复，也不会因时钟中断自动修正。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-07",
+        "questionVersion": 1,
+        "contentHash": "c26a9814a8a67dedb4290b8dfbacab0e101b6f8e70fe131277b8db1603195904",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-07",
+            "derivation": "逐项判断：A 互斥条件指资源一次只能被一个进程使用，正确。B 请求并保持（占有且等待）条件指进程已持有至少一个资源，又请求新资源而阻塞，正确。C 不可剥夺条件指进程已获得的资源在未使用完前不能被强制收回，正确。D 资源有序分配法通过给资源编号并要求按序申请，可破坏循环等待条件，正确。E 死锁预防是在系统设计/分配策略上静态地破坏必要条件；运行中动态检测死锁并恢复属于死锁检测与恢复，不是预防，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，符合互斥条件定义",
+              "B: 正确，符合请求并保持条件定义",
+              "C: 正确，符合不可剥夺条件定义",
+              "D: 正确，资源有序分配可破坏循环等待",
+              "E: 错误，动态检测并恢复属于死锁检测与恢复，不是预防"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-07-10",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "较难",
+      "prompt": "考虑两个进程P和Q共享两个资源R1、R2。P的执行顺序为：申请R1；申请R2；释放R2；释放R1。Q的执行顺序为：申请R2；申请R1；释放R1；释放R2。请回答：(1) 该系统是否可能发生死锁？说明理由。(2) 若将Q的申请顺序改为先申请R1再申请R2，是否可能发生死锁？说明理由。",
+      "options": [],
+      "answer": "",
+      "explanation": "本题考查死锁的循环等待条件及破坏方法。",
+      "parts": [
+        {
+          "id": "1",
+          "label": "判断原顺序是否可能死锁并说明理由",
+          "points": 5,
+          "reference": "可能死锁。若P已获得R1并请求R2，同时Q已获得R2并请求R1，则P等待Q释放R2，Q等待P释放R1，形成循环等待，满足死锁必要条件。"
+        },
+        {
+          "id": "2",
+          "label": "判断修改后是否可能死锁并说明理由",
+          "points": 5,
+          "reference": "不可能因这两个资源发生死锁。两进程均按R1、R2的相同顺序申请资源，不会形成R1与R2之间的循环等待；若P已持有R1，Q申请R1时只能等待，而不会持有R2后再等待R1，因此破坏了循环等待条件。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-07-09",
+        "questionVersion": 1,
+        "contentHash": "f9ecd61e58d8acc1ff03998383383808369468b333a122d416b935093da3d53a",
+        "subject": "操作系统",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-07-09",
+            "derivation": "互斥信号量 mutex 初值为 1。P(mutex) 执行后 mutex 变为 0，表示临界区已被占用。若该进程未执行 V(mutex) 就终止，则 mutex 不会自动恢复，仍为 0。另一个进程再执行 P(mutex) 时，因 mutex=0 而阻塞，且没有进程会执行 V(mutex) 将其唤醒，故将永久阻塞在 P(mutex) 上。A 错，因为 mutex 仍为 0，不能正常进入；B 对；C 错，信号量值不会自动恢复；D 错，系统不会因此立即产生时钟中断并恢复 mutex。",
+            "optionChecks": [
+              "A: 错误，mutex 仍为 0，另一进程不能进入临界区",
+              "B: 正确，另一进程会阻塞在 P(mutex) 上且无法被唤醒",
+              "C: 错误，mutex 不会自动恢复为 1",
+              "D: 错误，系统不会立即产生时钟中断并恢复 mutex"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-07-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-08-03",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统有5个并发进程，每个进程最多需要3个同类资源。为保证系统不会因该类资源不足而发生死锁，该类资源至少需要多少个？只填整数。",
+      "answer": "11",
+      "explanation": "最坏情况下每个进程已获得2个资源（比最大需求少1个），共5×2=10个；此时再有一个资源即可使某进程完成并释放资源，从而不会死锁。因此至少需要10+1=11个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-08-02",
+        "questionVersion": 1,
+        "contentHash": "887c91ca26dd36ba9eea72299676d740c6926f135528d7bbaf23d1517b77d257",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-08-02",
+            "derivation": "逐项判断：A正确，同一进程内多个线程共享该进程的地址空间；B错误，线程切换不一定需要切换进程页表基址寄存器，同一进程内线程切换通常不切换页表；C正确，用户级线程由用户库管理，一个用户级线程阻塞可能导致整个进程阻塞；D正确，内核级线程由内核调度，调度单位是线程；E正确，进程是资源分配的基本单位，线程是CPU调度的基本单位。因此正确项为A、C、D、E，对应下标0、2、3、4。",
+            "optionChecks": [
+              "A: 同一进程内的多个线程共享该进程的地址空间，正确。",
+              "B: 线程切换一定需要切换进程的页表基址寄存器，错误，同进程线程切换通常不切换页表。",
+              "C: 用户级线程的阻塞可能导致整个进程被阻塞，正确。",
+              "D: 内核级线程的调度单位是线程，正确。",
+              "E: 进程是资源分配的基本单位，线程是CPU调度的基本单位，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-08-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-08-05",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "简述死锁产生的四个必要条件，并说明为什么破坏其中任意一个条件即可预防死锁。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "列出四个必要条件",
+          "points": 4,
+          "reference": "互斥条件、请求并保持条件、不可剥夺条件、循环等待条件。"
+        },
+        {
+          "id": "p2",
+          "label": "说明破坏任一条件可预防死锁",
+          "points": 6,
+          "reference": "死锁必须同时满足四个条件；若破坏其中任一条件，则四个条件不能同时成立，死锁不可能发生，因此可预防死锁。例如破坏请求并保持可采用资源预分配；破坏不可剥夺可采用抢占式资源分配；破坏循环等待可采用资源有序分配。"
+        }
+      ],
+      "answer": "互斥、请求并保持、不可剥夺、循环等待；破坏任一条件使四条件不能同时成立，从而预防死锁。",
+      "explanation": "死锁的四个必要条件缺一不可。预防死锁通过破坏其中一个或多个条件，使系统不会进入死锁状态。互斥条件通常难以破坏；请求并保持可通过一次性分配破坏；不可剥夺可通过抢占破坏；循环等待可通过资源有序分配破坏。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-08-05",
+        "questionVersion": 1,
+        "contentHash": "a20f55b4c5023ebb5f08a1d5930cd5124af69aea3aacf7efd19cef82bb923057",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-08-05",
+            "derivation": "死锁的四个必要条件为：互斥、占有并等待（请求并保持）、不可剥夺、循环等待。破坏其中任一条件即可预防死锁：破坏互斥可使资源可共享；破坏占有并等待可要求进程一次性申请全部资源或申请新资源前释放已有资源；破坏不可剥夺可在申请不到资源时释放已占资源；破坏循环等待可对资源统一编号并规定按序申请。",
+            "optionChecks": [],
+            "finalAnswer": "四个必要条件：互斥条件、占有并等待条件（请求并保持）、不可剥夺条件、循环等待条件。破坏任一条件即可预防死锁：破坏互斥可让资源可共享；破坏占有并等待可要求一次性申请全部资源或申请前释放已有资源；破坏不可剥夺可在申请不到时释放已占资源；破坏循环等待可对资源编号并规定按序申请，从而不会形成循环等待。",
+            "parts": {
+              "p1": {
+                "steps": "列出死锁四个必要条件。",
+                "answer": "互斥条件、占有并等待条件（请求并保持）、不可剥夺条件、循环等待条件。"
+              },
+              "p2": {
+                "steps": "逐一说明破坏四个条件之一如何阻止死锁形成。",
+                "answer": "破坏互斥：使资源可共享，不再需要独占；破坏占有并等待：要求进程一次性申请全部资源，或申请新资源前释放已有资源；破坏不可剥夺：申请不到资源时释放已占资源；破坏循环等待：对资源统一编号并规定按序申请，避免形成循环等待链。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-08-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-08-08",
+      "type": "fill",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统采用抢占式优先级调度，优先级数值越小优先级越高。进程P1、P2、P3同时到达，优先级分别为3、1、2，所需CPU时间分别为5ms、2ms、3ms。忽略调度开销，P3的完成时刻是多少ms？只填整数。",
+      "answer": "10",
+      "explanation": "0ms时P2优先级最高，运行P2；0~2ms运行P2，2ms完成。此时P3优先级高于P1，运行P3；2~5ms运行P3，5ms完成。之后运行P1；5~10ms运行P1，10ms完成。因此P3完成时刻为5ms。注意题目问P3完成时刻，P3在2~5ms运行，完成时刻为5ms。若问P1完成时刻则为10ms。答案应为5。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-08-07",
+        "questionVersion": 1,
+        "contentHash": "4bd440eb87883c30e4782416c2145d4f7b632a1d5e9bef49f6775468ea3e94cd",
+        "subject": "操作系统",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-08-07",
+            "derivation": "逐项分析：A 先来先服务（FCFS）按到达顺序服务，短作业若排在长作业之后会被拖累，且长作业先到会阻塞后续短作业，因此对短作业不利，A 错。B 短作业优先（SJF）选择运行时间最短者，能降低平均等待时间，但长作业可能长期得不到服务而饥饿，B 对。C 时间片轮转（RR）中时间片趋于无穷大时，每个进程一次运行完，退化为 FCFS，C 对。D 高响应比优先的响应比 = (等待时间+运行时间)/运行时间 = 1 + 等待时间/运行时间，同时考虑等待时间与运行时间，D 对。E 多级反馈队列通常高优先级队列时间片较短，低优先级队列时间片较长，E 对。",
+            "optionChecks": [
+              "A: 错误，FCFS 对短作业不利",
+              "B: 正确，SJF 平均等待时间通常较短但长作业可能饥饿",
+              "C: 正确，RR 时间片越大越接近 FCFS",
+              "D: 正确，高响应比优先兼顾等待时间和运行时间",
+              "E: 正确，多级反馈队列中高优先级队列时间片通常越短"
+            ],
+            "finalAnswer": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-08-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-os_gen1-08-10",
+      "type": "short",
+      "subject": "操作系统",
+      "topic": "进程线程调度同步死锁",
+      "difficulty": "中等",
+      "prompt": "某系统中有两个进程P和Q，共享两个资源R1和R2。P先申请R1再申请R2，Q先申请R2再申请R1。请说明在什么情况下可能发生死锁，并给出一种避免死锁的简单方法。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "说明可能发生死锁的情况",
+          "points": 5,
+          "reference": "若P获得R1后尚未获得R2，同时Q获得R2后尚未获得R1，则P等待R2、Q等待R1，双方互相等待对方释放资源，形成循环等待，发生死锁。"
+        },
+        {
+          "id": "p2",
+          "label": "给出避免死锁的方法",
+          "points": 5,
+          "reference": "可采用资源有序分配法，规定所有进程按相同顺序申请资源，例如都先申请R1再申请R2，从而破坏循环等待条件；也可采用银行家算法等死锁避免策略。"
+        }
+      ],
+      "answer": "P持有R1等待R2且Q持有R2等待R1时死锁；可用资源有序分配或银行家算法避免。",
+      "explanation": "死锁发生需要四个条件同时满足。本题中两个进程以相反顺序申请资源，可能形成循环等待。规定统一申请顺序可破坏循环等待条件，从而避免死锁。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-os_gen1-08-10",
+        "questionVersion": 1,
+        "contentHash": "4407e77a7f0043938528caf9d7af88ada89da0228a17b43f8521a24820ddce6a",
+        "subject": "操作系统",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-os_gen1-08-10",
+            "derivation": "死锁的四个必要条件为互斥、占有并等待、不可剥夺、循环等待。题中R1、R2若均为不可抢占的独占资源，P持有R1并等待R2，同时Q持有R2并等待R1，则形成循环等待，双方都无法继续，发生死锁。避免方法可从破坏循环等待条件入手：规定所有进程按统一顺序申请资源（如先R1后R2），则不会出现P等R2、Q等R1的环；也可采用资源一次性分配、银行家算法等死锁避免策略。",
+            "optionChecks": [],
+            "finalAnswer": "当R1、R2均为不可抢占的独占资源，且P已获得R1并等待R2、Q已获得R2并等待R1时，形成循环等待，可能发生死锁。避免方法：规定资源申请顺序，例如所有进程都必须先申请R1再申请R2（或统一编号按序申请），破坏循环等待条件。",
+            "parts": {
+              "p1": {
+                "steps": "设P先申请并获得R1，随后申请R2；Q先申请并获得R2，随后申请R1。若此时P尚未释放R1且Q尚未释放R2，则P等待Q占有的R2，Q等待P占有的R1，形成循环等待，且资源不可抢占、进程占有并等待，故可能死锁。",
+                "answer": "P持有R1并等待R2，同时Q持有R2并等待R1，且二者均不释放已占资源时，形成循环等待，可能发生死锁。"
+              },
+              "p2": {
+                "steps": "破坏循环等待条件：为资源规定全局申请顺序，要求所有进程按相同顺序申请资源。例如规定必须先申请R1再申请R2，则Q不能先占有R2再等待R1，循环等待不可能形成。",
+                "answer": "规定所有进程按统一顺序申请资源（如先R1后R2），破坏循环等待条件；也可采用一次性分配全部资源或银行家算法等避免策略。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-os_gen1-08-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

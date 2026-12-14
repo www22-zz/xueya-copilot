@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "calls": 246,
+    "cachedReuse": 0,
+    "promptTokens": 148496,
+    "completionTokens": 60194,
+    "totalTokens": 208690,
+    "listCost": 0.058390799999999986,
+    "allowance": 0.035034480000000034
+  },
+  "total": {
+    "calls": 246,
+    "cachedReuse": 0,
+    "promptTokens": 148496,
+    "completionTokens": 60194,
+    "totalTokens": 208690,
+    "listCost": 0.0583908,
+    "allowance": 0.03503448
+  },
+  "cost": "0 (OpenCode Go subscription covers usage; billing.list_cost/allowance recorded)",
+  "billing": {
+    "source": "opencode Go",
+    "listCost": 0.0583908,
+    "allowanceConsumed": 0.03503448
+  },
+  "models": [
+    "deepseek-v4.1-flash"
+  ]
+}

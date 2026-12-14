@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-13T16:01:26+0800",
+  "steps": [
+    {
+      "name": "register",
+      "ok": true,
+      "detail": "{\"ok\": true, \"username\": \"r2browser\"}"
+    },
+    {
+      "name": "create-v2-paper",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "error": null,
+        "gaps": null
+      }
+    },
+    {
+      "name": "paper-shape",
+      "ok": true,
+      "detail": {
+        "count": 47,
+        "total": 150.0
+      }
+    },
+    {
+      "name": "exam-questions-rendered",
+      "ok": true,
+      "detail": 47
+    },
+    {
+      "name": "server-clock-visible",
+      "ok": true,
+      "detail": "03:00:00"
+    },
+    {
+      "name": "answer-card-groups",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "draft-save-status",
+      "ok": true,
+      "detail": "已保存 16:01:20"
+    },
+    {
+      "name": "refresh-keeps-answers",
+      "ok": true,
+      "detail": {
+        "checked": 3,
+        "textarea": "第 41 题第 1 小问的作答：先写出算法思想，再给出复杂度与结论。"
+      }
+    },
+    {
+      "name": "exam-answer-isolation",
+      "ok": true,
+      "detail": "no answer text in exam page"
+    },
+    {
+      "name": "no-horizontal-overflow-1280",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "no-horizontal-overflow-1664",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "report-route-after-submit",
+      "ok": true,
+      "detail": "http://127.0.0.1:52855/#space/exam408/report/paper-ee9711d7032aae91f98bf16cf927df2fed55bdd0"
+    },
+    {
+      "name": "report-shows-real-score",
+      "ok": true,
+      "detail": "跳到主要内容\n学涯 Copilot\nM3\nStudy Workspace\nauto_awesome\nAI 伴学助手\nschool\n学习中心\nsearch\n搜索资料、笔记与操作…\n⌘K\n本地模式\nlibrary_books\nfile_download\nsettings\n学\n学习空间\ndock_to_right\nstar\n收藏的知识点\nexpand_more\n学习中心\nschool\n课程学习\ncode"
+    },
+    {
+      "name": "report-no-overflow",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "no-page-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "no-console-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "api-report-conservation",
+      "ok": true,
+      "detail": {
+        "score": 2,
+        "objective": 2,
+        "subjective": 0
+      }
+    }
+  ],
+  "passed": true,
+  "screenshots": [
+    "v2-exam-1280.png",
+    "v2-exam-1440.png",
+    "v2-exam-1664.png",
+    "v2-exam-after-reload-1440.png",
+    "v2-exam-submit-dialog-1440.png",
+    "v2-paper-ready-1440.png",
+    "v2-report-1440.png"
+  ],
+  "paidApiCalls": 0
+}

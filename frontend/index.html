@@ -41,6 +41,10 @@
   <link rel="stylesheet" href="css/utilities.css">
   <link rel="stylesheet" href="css/stitch-theme.css">
   <link rel="stylesheet" href="css/course-star-map.css">
+<link rel="stylesheet" href="css/course-center.css">
+  <link rel="stylesheet" href="css/katex.min.css">
+  <link rel="stylesheet" href="css/learn-hub.css">
+<link rel="stylesheet" href="css/exam408-center.css">
   <link rel="stylesheet" href="css/exam-workbench.css">
   <link rel="stylesheet" href="css/plan-workbench.css">
   <link rel="stylesheet" href="css/library-workbench.css">
@@ -135,7 +139,10 @@
   <script src="js/overview-view.js" defer></script>
   <script src="js/sidebar-hub.js" defer></script>
   <script src="js/study-companion.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/course-center.js" defer></script>
+  <script src="js/learn-hub.js" defer></script>
+<script src="js/exam408-center.js" defer></script>
+<script src="js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -352,7 +359,7 @@
                 <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
                 <span>AI 伴学助手</span>
               </a>
-              <a href="#space/materials" data-area="center" data-view="courses" class="px-3.5 py-1.5 rounded-full font-label-md text-xs text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5">
+              <a href="#space/learn" data-area="center" data-view="learn" class="px-3.5 py-1.5 rounded-full font-label-md text-xs text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-[15px]">school</span>
                 <span>学习中心</span>
               </a>
@@ -441,9 +448,9 @@
               <span class="sidebar-section-title">学习中心</span>
             </div>
             <nav class="space-nav learning-center-nav flex flex-col gap-1" aria-label="学习中心导航">
-              <a href="#space/materials" data-view="materials" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">account_tree</span><span class="sidebar-text">课程资料学习</span></a>
+              <a href="#space/learn" data-view="learn" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">school</span><span class="sidebar-text">课程学习</span></a>
               <a href="#space/practice/hot100" data-view="algorithms" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">code</span><span class="sidebar-text">算法学习</span></a>
-              <a href="#space/exams" data-view="exams" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">quiz</span><span class="sidebar-text">408考研学习</span></a>
+              <a href="#space/exam408" data-view="exam408" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">quiz</span><span class="sidebar-text">408考研学习</span></a>
               <a href="#space/review" data-view="review" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">edit_note</span><span class="sidebar-text">错题本</span></a>
               <a href="#space/knowledge" data-view="knowledge" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">folder</span><span class="sidebar-text">个人资料库</span><span id="documentCount" class="font-code-sm">…</span></a>
             </nav>

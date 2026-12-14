@@ -1,0 +1,112 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:06:57+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "db-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "3ec8a7a63543e4c979dbff495e1b4ac43fdf4ccd817579de2f72f6cf945012f8",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "derivation": "在 E-R 图向关系模式转换时，m:n 联系需要单独转换为一个关系模式。该关系模式包含参与联系的各实体的主键作为外键，并且这些属性共同构成该关系模式的主键。由两个或多个属性共同构成的主键在关系数据库中称为复合主键（composite primary key）。题目要求只填一个最准确的术语，因此填“复合主键”。",
+          "optionChecks": [],
+          "finalAnswer": "复合主键",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "98238d5b2bfcfac43bec22bd3fe12a90924bb5f8caa1912decd0b3f7a58395bc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "derivation": "B+ 树参数：内部节点最多 4 个键、5 个子指针；叶子节点最多 4 个键值对。分裂规则：节点满时取 5 个键排序，中间键（第 3 个）复制到父节点，左节点保留小于中间键的键，右节点包含中间键及其后的键。按升序插入 10,20,30,40,50,60,70,80,90。\n\n1. 插入 10,20,30,40：根即叶子，含 4 个键，未满。\n2. 插入 50：叶子满（5 个键 10,20,30,40,50），中间键为 30。分裂：左叶子 [10,20]，右叶子 [30,40,50]；父节点（新根）得到键 30，指向左、右叶子。树高 h=2。\n3. 插入 60：定位到右叶子 [30,40,50]，加入 60 后为 [30,40,50,60]，未满。\n4. 插入 70：右叶子变 [30,40,50,60,70] 满，中间键 50。分裂：左叶子 [30,40]，右叶子 [50,60,70]；父节点（根）原有键 30，插入 50 后根为 [30,50]，子指针指向叶子 [10,20]、[30,40]、[50,60,70]。\n5. 插入 80：定位到叶子 [50,60,70]，加入 80 后为 [50,60,70,80]，未满。\n6. 插入 90：该叶子变 [50,60,70,80,90] 满，中间键 70。分裂：左叶子 [50,60]，右叶子 [70,80,90]；父节点（根）原有 [30,50]，插入 70 后根为 [30,50,70]，子指针指向叶子 [10,20]、[30,40]、[50,60]、[70,80,90]。根有 3 个键、4 个子指针，未超过内部节点上限（4 键、5 指针），无需再分裂。\n\n最终结构：根含键 [30,50,70]，4 个叶子依次为 [10,20]、[30,40]、[50,60]、[70,80,90]，叶子链表相连。\n\n(1) 树高 h：根为第 1 层，叶子为第 2 层，故 h=2。\n(2) 叶子节点个数为 4；每个叶子最多容纳 4 个键值对。\n(3) 范围查询 35~75：定位起点 35，应进入包含 35 的叶子 [30,40]（根键 30 表示第一棵子树键 <30，第二棵子树键 >=30 且 <50，故 35 在第二叶子）。从该叶子开始沿链表扫描：访问 [30,40]（含 40，在范围内），然后 [50,60]（50、60 在范围内），然后 [70,80,90]（70 在范围内，80、90 超出上界 75，但需访问该叶子以确认范围结束）。共访问 3 个叶子节点。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "插入过程导致一次叶子分裂产生新根（键30），后续分裂只增加根中键，根未超过容量，故树高保持为2。",
+              "answer": "2"
+            },
+            "p2": {
+              "steps": "最终叶子依次为[10,20]、[30,40]、[50,60]、[70,80,90]，共4个；题目给定叶子节点最多容纳4个键值对。",
+              "answer": "4个叶子节点，每个叶子最多4个键值对"
+            },
+            "p3": {
+              "steps": "35定位到叶子[30,40]，沿链表依次访问[30,40]、[50,60]、[70,80,90]，共3个叶子。",
+              "answer": "3"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

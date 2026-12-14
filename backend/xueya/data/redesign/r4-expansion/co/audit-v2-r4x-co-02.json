@@ -1,0 +1,181 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T00:18:25+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "r4x-co-d05",
+      "questionVersion": 1,
+      "contentHash": "a47269ff71f5bb8a13bda3777358bdbe2d47a174910738b5d589d4b5f9248cb7",
+      "subject": "计算机组成原理",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d05",
+          "derivation": "生成多项式最高次数为 6，因此 CRC 校验码（FCS）长度为 6 位，而不是 7 位，故 C 错。生成多项式不含 (x+1) 因子，说明它不能被 x+1 整除，因此不能保证检测出所有奇数位错误；检测所有奇数位错误要求生成多项式含 (x+1) 因子，故 A 错。CRC 通常用于检错，不能纠正所有 1 位错误；且题目未给出可纠错条件，故 B 错。对于最高次数为 r=6 的生成多项式，能够检测所有长度不超过 r=6 的突发错误（前提是突发长度不超过校验位数），故 D 正确。",
+          "optionChecks": [
+            "A: 错误。生成多项式不含 (x+1) 因子，不能保证检测出所有奇数位错误。",
+            "B: 错误。CRC 方案一般只用于检错，不能纠正所有 1 位错误。",
+            "C: 错误。最高次数为 6，FCS 应为 6 位。",
+            "D: 正确。最高次数为 6 的 CRC 可检测所有长度不超过 6 位的突发错误。"
+          ],
+          "finalAnswer": 3,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d05",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d10",
+      "questionVersion": 1,
+      "contentHash": "4ee3507a011d6c7248434bbfdc4d4e391ed585357e1555f3d4c03744cf96fcdd",
+      "subject": "计算机组成原理",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d10",
+          "derivation": "浮点数加减运算中，对阶通常采用小阶向大阶看齐，小阶数的尾数右移，故 A 正确。尾数右移会移出低位，可能丢失有效位，需要按舍入规则处理，故 B 正确。IEEE 754 单精度浮点数尾数字段为 23 位，但规格化数隐含最高位 1，因此实际有效数字为 24 位（1 位隐含位 + 23 位显式尾数），故 C 错误。若两数阶码相差很大，对阶后较小数的尾数右移可能使其有效位全部移出而变为 0，从而被忽略，故 D 正确。",
+          "optionChecks": [
+            "A: 正确。对阶时小阶向大阶看齐，小阶尾数右移。",
+            "B: 正确。尾数右移可能丢失有效位，需按舍入规则处理。",
+            "C: 错误。单精度规格化数实际有 24 位有效数字（隐含最高位 1）。",
+            "D: 正确。阶码相差很大时，较小数尾数可能右移为 0 而被忽略。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-co-d10",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-co-d11",
+      "questionVersion": 1,
+      "contentHash": "10a16fd7d8e47f422c0c247eecff799ecd1129759db77721d60ced7c346bddf2",
+      "subject": "计算机组成原理",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-co-d11",
+          "derivation": "(1) -13.25 = -(8+4+1+0.25) = -1101.01₂ = -1.10101₂ × 2³。符号位 S=1；阶码 E=3+127=130=10000010₂；尾数去掉隐含最高位 1 后为 10101，补足 23 位：10101000000000000000000。拼接得 1 10000010 10101000000000000000000₂ = 0xC16A0000。\n(2) 0x8B = 10001011₂。按 8 位无符号数解释：128+8+2+1=139。按 8 位补码解释：最高位为 1，表示负数，取反加 1 得 01110101₂=117，故真值为 -117。\n(3) 4 位数据 1011 中 1 的个数为 3（奇数）。偶校验要求整个码字中 1 的个数为偶数，因此校验位应取 1。海明码需满足 2^k ≥ n+k+1，其中 n=4。k=2 时 4≥7 不成立；k=3 时 8≥8 成立，故至少需要 3 位校验位。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "0xC16A0000",
+            "无符号数：139；补码：-117",
+            "偶校验位：1；海明码至少需要 3 位校验位"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "-13.25 = -1101.01₂ = -1.10101₂ × 2³。符号位 S=1；阶码 E=3+127=130=10000010₂；尾数去掉隐含最高位 1 后为 10101，补足 23 位为 10101000000000000000000。拼接：1 10000010 10101000000000000000000₂ = 0xC16A0000。",
+              "answer": "0xC16A0000"
+            },
+            "p2": {
+              "steps": "0x8B = 10001011₂。按无符号数：128+8+2+1=139。按补码：最高位为 1，取反加 1 得 01110101₂=117，故真值为 -117。",
+              "answer": "无符号数：139；补码：-117"
+            },
+            "p3": {
+              "steps": "数据 1011 中 1 的个数为 3（奇数），偶校验位取 1 使总 1 个数为偶数。海明码需满足 2^k ≥ n+k+1，n=4；k=2 时 4≥7 不成立，k=3 时 8≥8 成立，故至少需要 3 位校验位。",
+              "answer": "偶校验位：1；海明码至少需要 3 位校验位"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "第(1)问标准答案 0xC1540000 与独立推导 0xC16A0000 不一致：-13.25 = -1.10101₂×2³，阶码 130=10000010₂，尾数 10101 补 23 位为 10101000000000000000000，拼接应为 0xC16A0000；0xC1540000 对应尾数 10101000000000000000000 之外的错误位型，数值不符。; 解析仅描述流程，未给出第(1)问具体编码步骤与结果，无法支撑标准答案，且与独立计算矛盾。; 第(2)(3)问与独立结果一致，但第(1)问错误导致整题不可发布。",
+        "result": {
+          "id": "r4x-co-d11",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "第(1)问标准答案 0xC1540000 与独立推导 0xC16A0000 不一致：-13.25 = -1.10101₂×2³，阶码 130=10000010₂，尾数 10101 补 23 位为 10101000000000000000000，拼接应为 0xC16A0000；0xC1540000 对应尾数 10101000000000000000000 之外的错误位型，数值不符。",
+            "解析仅描述流程，未给出第(1)问具体编码步骤与结果，无法支撑标准答案，且与独立计算矛盾。",
+            "第(2)(3)问与独立结果一致，但第(1)问错误导致整题不可发布。"
+          ],
+          "correctedAnswer": "（1）0xC16A0000；（2）无符号数为 139，补码真值为 -117；（3）偶校验位为 1；单比特纠错至少需要 3 位校验位。",
+          "correctedAnswerNote": "仅第(1)问需更正为 0xC16A0000。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:第(1)问标准答案 0xC1540000 与独立推导 0xC16A0000 不一致：-13.25 = -1.10101₂×2³，阶码 130=10000010₂，尾数 10101 补 23 位为 10101000000000000000000，拼接应为 0xC16A0000；0xC1540000 对应尾数 10101000000000000000000 之外的错误位型，数值不符。; 解析仅描述流程，未给出第(1)问具体编码步骤与结果，无法支撑标准答案，且与独立计算矛盾。; 第(2)(3)问与独立结果一致，但第(1)问错误导致整题不可发布。"
+      ]
+    }
+  ]
+}

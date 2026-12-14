@@ -1,0 +1,166 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:38+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c01-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "083d3a59644703f4d5550617bbf1715085a8e3388663081bf27df9e091bf54d5",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n04-q1",
+          "derivation": "题目问“工具侧”而非“模型侧”的失败原因。工具侧失败指外部工具/服务或调用编排层面的问题，如服务不可用、超时、重试策略缺失等；模型侧失败指模型自身生成或推理问题，如编造函数名、输出非法 JSON、忽略系统提示。逐项看：A 是模型编造函数名，属模型侧；B 是工具服务返回 503 且缺少重试上限导致整体超时，属工具/编排侧；C 是模型输出格式不合法，属模型侧；D 是模型在长上下文中忽略约束，属模型侧。因此最可能属于工具侧的是 B。",
+          "optionChecks": [
+            "A: 模型编造不存在的函数名，属于模型生成/幻觉问题，不是工具侧。",
+            "B: 工具服务 503 与重试上限缺失导致超时，属于工具服务及调用编排问题，符合工具侧。",
+            "C: 输出不是合法 JSON，属于模型输出格式问题，不是工具侧。",
+            "D: 长上下文忽略系统提示，属于模型上下文遵循问题，不是工具侧。"
+          ],
+          "finalAnswer": 1,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "660915824606de2e0ff1c20a0a43f3916d9e78c12e4d66e356462c2a5cad6608",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n04-q2",
+          "derivation": "逐项判断：A 上下文溢出会使关键信息被挤出窗口，需用摘要、截断、检索等上下文管理策略，正确。B 循环不收敛可通过步数上限、重复动作检测、终止条件等缓解，正确。C 仅追加“请确保内容正确”的提示不能消除幻觉，幻觉需要检索增强、工具校验、约束解码、人工复核等多种手段，且提示无法保证消除，错误。D 工具超时常见为瞬时错误，可用指数退避等策略进行有限重试，正确。故正确项为 A、B、D，升序下标数组为 [0,1,3]。",
+          "optionChecks": [
+            "A: 正确，上下文溢出需摘要/截断等策略管理。",
+            "B: 正确，步数上限与重复动作检测可缓解循环不收敛。",
+            "C: 错误，追加正确性提示不能消除幻觉。",
+            "D: 正确，工具超时通常可退避有限重试。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c01-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "d15343ce740217b33d106db33f61263ed470d7e65f7dfca3639685243727bcea",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c01-n04-q3",
+          "derivation": "连续两次调用同一工具均返回“参数格式错误”，说明错误在相同调用路径上可重复出现，优先归因于调用方生成的参数不符合工具接口规范（参数格式/类型/必填项/编码等），而不是网络抖动、服务端故障或权限问题；判断依据是错误信息明确指向参数格式且连续两次一致复现。修复措施应针对参数构造与校验：按工具 schema 校验并修正参数类型、必填字段、枚举值、嵌套结构和编码；在调用前增加参数校验与错误回显/日志，必要时用最小合法参数样例重试以定位具体字段。",
+          "optionChecks": [],
+          "finalAnswer": "p1: 优先归因为调用方参数构造不符合工具接口规范（参数格式/类型/必填项/编码错误），依据是同一工具连续两次均返回明确的“参数格式错误”，可稳定复现，排除偶发网络或服务端故障。 p2: ①按工具接口文档/schema 校验并修正参数类型、必填字段、枚举值、嵌套结构与编码；②调用前增加参数校验和详细错误日志，并用最小合法参数样例逐步重试定位具体错误字段。",
+          "parts": {
+            "p1": {
+              "steps": "观察错误信息为“参数格式错误”，且同一工具连续两次调用均出现，具有可重复性；错误语义直接指向参数格式而非连接、超时、鉴权或服务端异常，因此应先归因到调用方参数构造/序列化不符合工具接口规范。",
+              "answer": "优先归因为调用方参数构造不符合工具接口规范（参数格式/类型/必填项/编码错误）；依据是错误信息明确为“参数格式错误”且连续两次稳定复现。"
+            },
+            "p2": {
+              "steps": "针对参数构造与校验环节：一是依据工具 schema/文档修正参数类型、必填字段、枚举值、嵌套结构和编码；二是增加调用前参数校验与详细日志，并用最小合法参数样例逐步重试以定位具体错误字段。",
+              "answer": "①按工具接口文档/schema 校验并修正参数类型、必填字段、枚举值、嵌套结构与编码；②调用前增加参数校验和详细错误日志，并用最小合法参数样例逐步重试定位具体错误字段。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c01-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

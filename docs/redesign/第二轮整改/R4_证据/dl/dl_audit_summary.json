@@ -1,0 +1,92 @@
+{
+  "report": "backend\\xueya\\data\\redesign\\audit\\audit-v2-dl-r4-final.json",
+  "model": "deepseek-v4.1-flash",
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "total": 147,
+  "approved": 147,
+  "rejected": 0,
+  "byTypeVerdict": {
+    "single:approved": 49,
+    "fill:approved": 49,
+    "multiple:approved": 16,
+    "short:approved": 33
+  },
+  "batches": [
+    {
+      "report": "audit-v2-dl-r4-c01.json",
+      "total": 12,
+      "approved": 10,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-dl-r4-c02.json",
+      "total": 15,
+      "approved": 14,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c03.json",
+      "total": 18,
+      "approved": 16,
+      "rejected": 2
+    },
+    {
+      "report": "audit-v2-dl-r4-c04.json",
+      "total": 18,
+      "approved": 15,
+      "rejected": 3
+    },
+    {
+      "report": "audit-v2-dl-r4-c05.json",
+      "total": 15,
+      "approved": 14,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c06.json",
+      "total": 12,
+      "approved": 11,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c07.json",
+      "total": 18,
+      "approved": 17,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c08.json",
+      "total": 12,
+      "approved": 11,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c09.json",
+      "total": 12,
+      "approved": 11,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-c10.json",
+      "total": 15,
+      "approved": 11,
+      "rejected": 4
+    },
+    {
+      "report": "audit-v2-dl-r4-repair-r1-01.json",
+      "total": 17,
+      "approved": 16,
+      "rejected": 1
+    },
+    {
+      "report": "audit-v2-dl-r4-repair-r1-02.json",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    }
+  ],
+  "rejectedIds": [],
+  "failureReasons": {},
+  "failureReasonsTop": {}
+}

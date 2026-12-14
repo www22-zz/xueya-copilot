@@ -1,0 +1,161 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:21+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c07-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d5b2a3cb618c53e390857348ad5572a73eadcbdf8fb3531c1022eaf283a32273",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n02-q1",
+          "derivation": "MCP（Model Context Protocol）的核心定位是为模型应用提供标准化的上下文接入方式，使模型能够连接外部工具、数据源和服务；A2A 类 Agent 间协议的核心定位是让不同 Agent 之间进行能力发现、任务委派与协作。因此二者不是同一层面的协议：MCP 解决“模型/应用如何接入外部能力”，A2A 类协议解决“Agent 与 Agent 如何协作”。逐项看：A 说定位相同，错误；B 准确概括了二者差异，正确；C 说 A2A 只用于本地工具调用且不涉及网络，错误，A2A 强调 Agent 间通信协作；D 说 MCP 只用于 Agent 与 Agent 通信，错误，MCP 主要面向模型应用接入工具与数据。",
+          "optionChecks": [
+            "A: 错误。MCP 与 A2A 类协议定位不同，并非仅名称不同。",
+            "B: 正确。MCP 面向模型应用接入外部工具与数据，A2A 类协议面向 Agent 间能力发现与任务协作。",
+            "C: 错误。A2A 类协议涉及 Agent 间通信协作，不是只用于本地工具调用。",
+            "D: 错误。MCP 不是只用于 Agent 与 Agent 之间通信，其主要定位是模型应用接入外部工具与数据。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "a06af1cffe5d943d719d238d795dcec457537f28e5435c7d32a9490172364cbc",
+      "subject": "AI Agent",
+      "type": "short",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n01-q3",
+          "type": "short",
+          "derivation": "MCP 采用 Host-Client-Server 架构：Host 是面向用户的宿主应用，负责承载模型交互、管理会话与权限、决定是否以及如何调用外部能力；Client 是 Host 内部为连接某个 Server 而创建的协议客户端，负责与 Server 建立连接、完成能力协商、发送请求并接收响应/通知；Server 是能力提供方，向 Client 暴露资源、工具、提示等能力，并执行相应操作。接入协议只规定通信与能力发现/调用方式，不自动提供进程、文件系统、网络、权限或租户层面的隔离；安全隔离仍需依赖操作系统沙箱、最小权限、路径白名单、访问控制、审计与资源限制等机制。",
+          "optionChecks": [],
+          "finalAnswer": "p1：Host 是宿主应用，负责用户交互、模型会话、权限与调用决策；Client 是 Host 内连接某个 Server 的协议客户端，负责连接、能力协商、请求/响应与通知；Server 是能力提供方，暴露并执行资源、工具、提示等能力。p2：协议只规范通信与能力调用，不提供进程/文件/网络/权限/租户隔离；隔离需由沙箱、最小权限、路径白名单、访问控制、审计和资源限制等实现。",
+          "parts": {
+            "p1": {
+              "steps": "分别界定 Host、Client、Server 在 MCP 架构中的角色与职责。",
+              "answer": "Host 是宿主应用，负责用户交互、模型会话、权限与调用决策；Client 是 Host 内连接某个 Server 的协议客户端，负责连接、能力协商、请求/响应与通知；Server 是能力提供方，暴露并执行资源、工具、提示等能力。"
+            },
+            "p2": {
+              "steps": "区分协议层职责与安全隔离职责：协议规定消息与能力调用，不规定或保证运行环境隔离。",
+              "answer": "协议只规范通信与能力调用，不提供进程、文件、网络、权限或租户隔离；安全隔离需依赖沙箱、最小权限、路径白名单、访问控制、审计和资源限制等机制。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "4815af8fe1c2b13eb89fe6bc7aa476d5237532ce2fb31e897e58ce5e370841d9",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n01-q4",
+          "type": "fill",
+          "derivation": "题干强调 MCP 规范快速演进，接入时应固定并记录核对过的规范版本，以避免依赖“最新文档”的隐含行为。因此空格应填“版本”。",
+          "optionChecks": [],
+          "finalAnswer": "版本",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "course-database",
+  "name": "数据库",
+  "nameEn": "Database Systems",
+  "version": "2026.12-r4.1",
+  "generatedAt": "2026-12-13",
+  "status": "outline_ready",
+  "scope": [
+    "通用"
+  ],
+  "description": "面向计算机专业本科与工程实践的数据库系统课程目录：关系模型与关系代数、SQL、数据库设计与规范化、存储与索引、查询处理与优化、事务与并发、恢复、体系结构与工程实践。课程含概念与工具实现两类节点，工具实现仅基于公开文档。",
+  "audience": "计算机专业本科生；有 SQL 基础的开发者",
+  "prerequisites": [
+    {
+      "type": "course",
+      "ref": "数据结构（B 树、哈希、排序）",
+      "note": "索引与查询算法需要"
+    },
+    {
+      "type": "topic",
+      "ref": "操作系统（文件、缓冲、并发）",
+      "note": "存储引擎与锁需要"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-cmu-15-445",
+      "type": "course_site",
+      "title": "CMU 15-445/645 Database Systems",
+      "publisher": "Carnegie Mellon University",
+      "version": "Spring 2026",
+      "url": "https://15445.courses.cs.cmu.edu/spring2026/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "课程站点未声明开放许可；指定教材 DB System Concepts 7th Ed.",
+      "usePolicy": "仅参考系统实现主题与项目方向；不复制讲义、项目与代码",
+      "evidence": "课程主页与 syllabus 均 HTTP 200（2026-12-13）；syllabus 指定 Textbook: DB System Concepts (7th Ed.)。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-db-book",
+      "type": "textbook_site",
+      "title": "Database System Concepts (7th Ed.) 配套站点",
+      "publisher": "McGraw-Hill / Silberschatz, Korth, Sudarshan",
+      "version": "7th Edition",
+      "url": "https://www.db-book.com/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200（经 CMU 15-445 syllabus 链接核对）",
+      "licenseStatus": "reference_only",
+      "license": "教材版权，站点未授权复制",
+      "usePolicy": "仅书目与章节主题参考；不复制正文、习题与图",
+      "evidence": "CMU 15-445 Spring 2026 syllabus 将其列为指定教材（2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-postgresql",
+      "type": "official_docs",
+      "title": "PostgreSQL License",
+      "publisher": "The PostgreSQL Global Development Group",
+      "version": "现行",
+      "url": "https://www.postgresql.org/about/licence/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "PostgreSQL License（BSD/MIT 类宽松许可）",
+      "usePolicy": "可复用文档与代码，保留版权声明；本项目只引用机制要点",
+      "evidence": "许可页 HTTP 200（2026-12-13），明示 PostgreSQL License 类似 BSD/MIT。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-mit-6-830",
+      "type": "open_course",
+      "title": "MIT OCW 6.830 Database Systems",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Fall 2010",
+      "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "参考查询处理/事务/恢复主题组织；不复制讲义与作业",
+      "evidence": "OCW 页面 license 字段 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    },
+    {
+      "id": "src-sqlite",
+      "type": "official_docs",
+      "title": "SQLite 官方文档与版权声明",
+      "publisher": "SQLite Consortium（D. Richard Hipp 等）",
+      "version": "现行文档",
+      "url": "https://www.sqlite.org/copyright.html",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "public_domain",
+      "license": "Public Domain",
+      "usePolicy": "可自由引用；本项目只引用机制说明（B+树、WAL、事务）",
+      "evidence": "页面标题 “SQLite Is Public Domain”（HTTP 200，2026-12-13）。",
+      "scope": [
+        "数据库"
+      ]
+    }
+  ],
+  "implementationBoundary": "概念节点（关系代数、范式、ACID、可串行化）用原创推导讲解；工具实现节点（SQLite/PostgreSQL 执行计划、锁、备份）只引用公开官方文档并以本机可复现命令说明。不提供云数据库付费实例，不做大规模分布式部署实验。",
+  "exam408": {
+    "covered": false,
+    "note": "数据库不在 408 考纲内，属扩展课程；不占用 408 题量目标。"
+  },
+  "chapters": [
+    {
+      "id": "db-c01",
+      "title": "数据库系统概论",
+      "order": 1,
+      "prerequisites": [],
+      "scope": "通用",
+      "summary": "数据管理演进、DBMS 结构与三级模式两级映像、数据模型与数据库语言。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c01-n01",
+          "title": "数据管理技术的发展",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "人工管理、文件系统、数据库系统三阶段的特征与数据库的优势。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c01-n02",
+          "title": "数据库系统结构与三级模式",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "外模式/模式/内模式与两级映像；逻辑/物理数据独立性。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c01-n03",
+          "title": "数据模型与数据库语言",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "概念/逻辑/物理模型；DDL/DML/DCL 与声明式查询。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "db-c01-n04",
+          "title": "DBMS 组成与体系结构",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "查询处理器、存储管理器、事务管理器；关系型与面向对象模型概览。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c02",
+      "title": "关系模型与关系代数",
+      "order": 2,
+      "prerequisites": [
+        "db-c01"
+      ],
+      "scope": "通用",
+      "summary": "关系/元组/属性与键、完整性约束、关系代数运算与关系演算。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c02-n01",
+          "title": "关系模型基本概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "关系、元组、属性、域；超键/候选键/主键/外键。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "db-c02-n02",
+          "title": "完整性约束",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "实体完整性、参照完整性、用户定义完整性；违约处理。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c02-n03",
+          "title": "关系代数：集合运算与投影选择",
+          "level": "L2",
+          "kind": "method",
+          "summary": "并/差/交、选择、投影；运算结果的属性与元组数。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c02-n04",
+          "title": "关系代数：连接与除法",
+          "level": "L2",
+          "kind": "method",
+          "summary": "θ 连接、自然连接、外连接；除法的语义与用途。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c02-n05",
+          "title": "关系演算概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "元组关系演算与域关系演算；与关系代数的表达能力等价（安全查询）。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c03",
+      "title": "SQL",
+      "order": 3,
+      "prerequisites": [
+        "db-c02"
+      ],
+      "scope": "通用",
+      "summary": "SQL 的 DDL/DML/DCL、查询（连接/聚合/子查询）、视图与权限。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c03-n01",
+          "title": "SQL 概述与数据类型",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "SQL 标准与方言；数值/字符/日期/空值语义。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "db-c03-n02",
+          "title": "数据定义 DDL",
+          "level": "L2",
+          "kind": "method",
+          "summary": "CREATE/ALTER/DROP；主键、外键、CHECK、索引。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code"
+          ]
+        },
+        {
+          "id": "db-c03-n03",
+          "title": "数据查询：单表与聚合",
+          "level": "L2",
+          "kind": "method",
+          "summary": "WHERE/GROUP BY/HAVING/ORDER BY；COUNT/SUM/AVG 与 NULL 处理。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c03-n04",
+          "title": "数据查询：连接与子查询",
+          "level": "L2",
+          "kind": "method",
+          "summary": "内/外连接、相关与非相关子查询、EXISTS/IN、窗口函数概念。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short",
+            "single"
+          ]
+        },
+        {
+          "id": "db-c03-n05",
+          "title": "数据更新与视图",
+          "level": "L2",
+          "kind": "method",
+          "summary": "INSERT/UPDATE/DELETE；视图的可更新性与物化视图概念。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code"
+          ]
+        },
+        {
+          "id": "db-c03-n06",
+          "title": "权限与事务控制语句",
+          "level": "L2",
+          "kind": "method",
+          "summary": "GRANT/REVOKE、COMMIT/ROLLBACK/SAVEPOINT；隔离级别设置。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c04",
+      "title": "数据库设计与规范化",
+      "order": 4,
+      "prerequisites": [
+        "db-c02"
+      ],
+      "scope": "通用",
+      "summary": "设计流程、E-R 建模与转换、函数依赖、范式与规范化。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c04-n01",
+          "title": "数据库设计流程",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "需求分析、概念/逻辑/物理设计、实施与运行维护六阶段。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c04-n02",
+          "title": "E-R 模型",
+          "level": "L2",
+          "kind": "method",
+          "summary": "实体/属性/联系、弱实体、基数约束与 E-R 图绘制。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c04-n03",
+          "title": "E-R 图到关系模式转换",
+          "level": "L2",
+          "kind": "method",
+          "summary": "1:1/1:n/m:n 联系的转换规则；合并与冗余处理。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        },
+        {
+          "id": "db-c04-n04",
+          "title": "函数依赖与候选码",
+          "level": "L2",
+          "kind": "method",
+          "summary": "函数依赖、闭包、属性闭包求候选码；平凡依赖与最小覆盖。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        },
+        {
+          "id": "db-c04-n05",
+          "title": "范式：1NF/2NF/3NF/BCNF",
+          "level": "L2",
+          "kind": "method",
+          "summary": "各范式定义与判定；分解的无损连接与保持依赖。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "multiple"
+          ]
+        },
+        {
+          "id": "db-c04-n06",
+          "title": "多值依赖与规范化实践",
+          "level": "L2",
+          "kind": "method",
+          "summary": "4NF 与多值依赖；反规范化与工程取舍。",
+          "sourceRefs": [
+            "src-db-book",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c05",
+      "title": "存储与索引",
+      "order": 5,
+      "prerequisites": [
+        "db-c01"
+      ],
+      "scope": "通用",
+      "summary": "页与记录组织、B+ 树/哈希索引、聚簇与覆盖索引、索引选择。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c05-n01",
+          "title": "数据库存储组织",
+          "level": "L2",
+          "kind": "method",
+          "summary": "页/块、记录格式、堆文件与页内槽化；缓冲与磁盘 I/O 代价。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-sqlite",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c05-n02",
+          "title": "B+ 树索引",
+          "level": "L2",
+          "kind": "method",
+          "summary": "B+ 树的查找/插入/分裂/删除合并；顺序扫描与范围查询优势。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-sqlite",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c05-n03",
+          "title": "哈希索引与其它索引",
+          "level": "L2",
+          "kind": "method",
+          "summary": "静态/动态哈希、位图索引；等值查询与范围查询的适用性。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-sqlite",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c05-n04",
+          "title": "聚簇索引与覆盖索引",
+          "level": "L2",
+          "kind": "method",
+          "summary": "聚簇/非聚簇、覆盖索引、索引下推；回表代价。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-sqlite",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c05-n05",
+          "title": "索引选择与代价",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "给定查询与数据分布选择索引；索引维护成本与写放大。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-sqlite",
+            "src-db-book"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c06",
+      "title": "查询处理与优化",
+      "order": 6,
+      "prerequisites": [
+        "db-c03",
+        "db-c05"
+      ],
+      "scope": "通用",
+      "summary": "查询执行流程、连接算法、代价模型与查询优化、执行计划分析。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c06-n01",
+          "title": "查询处理流程",
+          "level": "L2",
+          "kind": "method",
+          "summary": "语法分析、逻辑计划、物理计划、执行器；管道与物化。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c06-n02",
+          "title": "连接算法",
+          "level": "L2",
+          "kind": "method",
+          "summary": "嵌套循环、块嵌套循环、哈希连接、排序合并连接的过程与代价。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c06-n03",
+          "title": "代价模型与统计信息",
+          "level": "L2",
+          "kind": "method",
+          "summary": "选择率估计、直方图；行数/代价估算误差与传播。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c06-n04",
+          "title": "查询优化：启发式与基于代价",
+          "level": "L2",
+          "kind": "method",
+          "summary": "谓词下推、投影消除、连接顺序枚举；规则与代价优化器。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c06-n05",
+          "title": "执行计划分析（工具实现）",
+          "level": "L3",
+          "kind": "tool",
+          "summary": "用 EXPLAIN/EXPLAIN ANALYZE 阅读执行计划（PostgreSQL/SQLite 公开文档），识别全表扫描与坏连接顺序。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c07",
+      "title": "事务与并发控制",
+      "order": 7,
+      "prerequisites": [
+        "db-c03"
+      ],
+      "scope": "通用",
+      "summary": "ACID、调度与可串行化、2PL、时间戳与 MVCC、隔离级别与异常。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c07-n01",
+          "title": "事务与 ACID",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "事务边界与 ACID 含义；并发异常（脏读/不可重复读/幻读）。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c07-n02",
+          "title": "调度与可串行化",
+          "level": "L2",
+          "kind": "method",
+          "summary": "串行/可串行化调度、冲突可串行化；优先图判定。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c07-n03",
+          "title": "锁与两阶段封锁",
+          "level": "L2",
+          "kind": "method",
+          "summary": "共享/排他锁、相容矩阵、2PL 与严格 2PL；锁粒度与意向锁。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c07-n04",
+          "title": "时间戳与 MVCC",
+          "level": "L2",
+          "kind": "method",
+          "summary": "时间戳排序、乐观并发控制；MVCC 快照读与版本链。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c07-n05",
+          "title": "隔离级别与异常现象",
+          "level": "L2",
+          "kind": "method",
+          "summary": "四种隔离级别与允许的异常；快照隔离与写偏斜。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "id": "db-c07-n06",
+          "title": "死锁与并发综合",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "锁等待图、死锁检测；并发调度正确性判断题。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-db-book",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "short",
+            "single"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c08",
+      "title": "恢复技术",
+      "order": 8,
+      "prerequisites": [
+        "db-c07"
+      ],
+      "scope": "通用",
+      "summary": "故障类型、WAL 日志、Undo/Redo 与检查点、ARIES 恢复流程。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c08-n01",
+          "title": "故障类型与恢复概述",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "事务故障、系统故障、介质故障；恢复的目标与原子性/持久性。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c08-n02",
+          "title": "日志与 WAL",
+          "level": "L2",
+          "kind": "method",
+          "summary": "WAL 规则、日志记录内容；Force/No-Force 与 Steal/No-Steal 策略。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c08-n03",
+          "title": "Undo/Redo 与检查点",
+          "level": "L2",
+          "kind": "method",
+          "summary": "恢复阶段的 undo/redo 集合；检查点与模糊检查点。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c08-n04",
+          "title": "ARIES 恢复流程",
+          "level": "L2",
+          "kind": "method",
+          "summary": "分析/重做/撤销三阶段、LSN 与 CLR；恢复正确性直觉。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-mit-6-830"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c09",
+      "title": "数据库体系结构与新形态",
+      "order": 9,
+      "prerequisites": [
+        "db-c05",
+        "db-c07"
+      ],
+      "scope": "通用",
+      "summary": "存储引擎与缓冲池、分布式分片与复制、NoSQL、云数据库与数据仓库概念。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c09-n01",
+          "title": "存储引擎与缓冲池",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "行存/列存、缓冲池替换策略；LSM 树与 B 树引擎的取舍。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c09-n02",
+          "title": "分布式数据库：分片与复制",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "水平/垂直分片、主从复制与一致性取舍；分布式事务 2PC 概念。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c09-n03",
+          "title": "NoSQL 与键值/文档/图存储",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "CAP 取舍、最终一致性；四类 NoSQL 的数据模型。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "id": "db-c09-n04",
+          "title": "云数据库与数据仓库概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "托管数据库、存算分离、OLAP/OLTP 与列式存储。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c09-n05",
+          "title": "数据库选型与架构综合",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "按读写比、一致性、规模做选型论证；不虚构容量测试数据。",
+          "sourceRefs": [
+            "src-cmu-15-445",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-c10",
+      "title": "数据库工程实践（工具实现）",
+      "order": 10,
+      "prerequisites": [
+        "db-c03",
+        "db-c07",
+        "db-c08"
+      ],
+      "scope": "通用",
+      "summary": "基于公开官方文档的 SQLite/PostgreSQL 实践：事务、备份恢复、性能诊断；不依赖付费实例。",
+      "exam408": {
+        "covered": false
+      },
+      "nodes": [
+        {
+          "id": "db-c10-n01",
+          "title": "SQLite 机制与适用场景（工具实现）",
+          "level": "L2",
+          "kind": "tool",
+          "summary": "单文件、无服务端、WAL 模式与并发写限制；适用嵌入式与本地场景。",
+          "sourceRefs": [
+            "src-sqlite",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "db-c10-n02",
+          "title": "PostgreSQL 事务与并发实测（工具实现）",
+          "level": "L3",
+          "kind": "tool",
+          "summary": "用 BEGIN/COMMIT 与两会话验证隔离级别与锁等待；只在本机可复现。",
+          "sourceRefs": [
+            "src-sqlite",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c10-n03",
+          "title": "备份恢复与迁移（工具实现）",
+          "level": "L2",
+          "kind": "tool",
+          "summary": "逻辑备份/物理备份、时间点恢复（PITR）概念；迁移前 schema 比对。",
+          "sourceRefs": [
+            "src-sqlite",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "db-c10-n04",
+          "title": "性能诊断：慢查询与执行计划（工具实现）",
+          "level": "L3",
+          "kind": "tool",
+          "summary": "慢查询日志、EXPLAIN ANALYZE、索引命中检查；给出优化前后对比方法。",
+          "sourceRefs": [
+            "src-sqlite",
+            "src-postgresql"
+          ],
+          "recommendedTypes": [
+            "code",
+            "short"
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "chapters": 10,
+    "nodes": 50,
+    "byLevel": {
+      "L1": 10,
+      "L2": 34,
+      "L3": 6
+    },
+    "byType": {
+      "single": 45,
+      "boolean": 11,
+      "short": 32,
+      "fill": 6,
+      "code": 7,
+      "multiple": 3
+    },
+    "byKind": {
+      "concept": 15,
+      "method": 27,
+      "practice": 3,
+      "tool": 5
+    },
+    "byScope": {
+      "通用": 10
+    }
+  },
+  "handoff": {
+    "contentStatus": "outline_only",
+    "notIncluded": [
+      "题目与解析",
+      "L1/L2 正文",
+      "知识图谱坐标与布局",
+      "runtime content JSON"
+    ],
+    "nextSteps": [
+      "先审关系代数/范式/事务三组概念节点，再写工具实现节点",
+      "每叶节点至少 3 道题；SQL 代码题与设计题并重",
+      "工具实现节点只引用 SQLite/PostgreSQL 官方文档，本机可复现",
+      "不引入付费云数据库实例"
+    ],
+    "versionNotes": "首版 R4 目录；10 章 50 节点；概念 33 / 工具与练习 17。",
+    "copyPolicy": "CMU 15-445、db-book、CS229 类课程站点 reference_only；SQLite 公有领域、PostgreSQL 宽松许可可引用机制说明。"
+  },
+  "conceptVsImplementation": {
+    "conceptNodeKinds": [
+      "concept",
+      "method"
+    ],
+    "implementationNodeKinds": [
+      "tool",
+      "practice"
+    ],
+    "note": "kind=tool 的节点明确为工具实现，只覆盖公开文档可核对的操作与机制；kind=concept/method 为通用概念与推导，二者不在同一掌握度口径下统计。"
+  }
+}

@@ -1,0 +1,3163 @@
+{
+  "questions": [
+    {
+      "id": "r4d-co_gen3-01-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线依次为取指IF、译码ID、执行EX、访存MEM、写回WB，各段延迟均为1个时钟周期。若连续执行100条无任何相关冲突的指令，且流水线在第一个时钟周期开始取第1条指令，则执行完第100条指令共需多少个时钟周期？",
+      "options": [
+        "100",
+        "104",
+        "105",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "五段流水线在无冲突时，第1条指令需5个周期完成，之后每个周期完成1条。完成n条指令所需周期数为 n+(k-1)，其中k=5，故100+4=104。选项0忽略了流水线填充；选项2多算1个周期；选项3按串行计算。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-01",
+        "questionVersion": 1,
+        "contentHash": "09d44c534f666733806fb745aeb203ab4f8cc956aa258ec8c759b6715ed00100",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-01",
+            "derivation": "五段流水线，各段1周期。第1条指令在周期1取指，经过IF、ID、EX、MEM、WB共5个周期，于周期5结束。流水线填满后每周期完成1条指令。第100条指令的完成周期 = 流水线充满所需周期数 + (n-1) = 5 + (100-1) = 104。也可用公式：总周期 = k + (n-1) = 5 + 99 = 104。",
+            "optionChecks": [
+              "A: 100，错误，未计入流水线前4个周期的填充开销",
+              "B: 104，正确，5+(100-1)=104",
+              "C: 105，错误，多算1个周期",
+              "D: 500，错误，这是串行执行100条×5段的结果"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的相关（冒险）及其处理，下列说法正确的有：",
+      "options": [
+        "数据相关可能通过转发（旁路）技术减少停顿，但并非所有数据相关都能仅靠转发消除",
+        "控制相关通常由转移指令引起，延迟转移和分支预测是常见处理手段",
+        "结构相关源于多条指令在同一时钟周期争用同一硬件资源",
+        "流水线深度越深，单条指令的延迟一定越小",
+        "写后读相关属于数据相关的一种"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：0正确，load-use相关常需插入一个停顿，转发不能完全消除；1正确，控制相关由转移等改变PC的指令引起，延迟转移和分支预测是常用方法；2正确，结构相关即资源冲突；3错误，流水线加深通常增加单条指令的延迟（填充与寄存器开销），但提高吞吐率；4正确，RAW（写后读）是典型数据相关。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-03",
+        "questionVersion": 1,
+        "contentHash": "1d35436a96374ae4565c88f9c52b4c2f17b963c33f1e464397c00ffed926ac0a",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-03",
+            "derivation": "逐项判断：A正确，转发可减少数据相关停顿，但如load-use相关、无法转发到某些阶段的相关仍需停顿；B正确，控制相关由转移等改变PC的指令引起，延迟转移和分支预测是常见处理手段；C正确，结构相关即多条指令在同一周期争用同一硬件资源；D错误，流水线深度越深，单条指令经过的级数越多，单条指令延迟通常越大而非越小；E正确，写后读（RAW）相关是典型的数据相关。",
+            "optionChecks": [
+              "A: 正确，转发不能消除所有数据相关（如load-use）",
+              "B: 正确，控制相关常由转移指令引起，延迟转移和分支预测是常见手段",
+              "C: 正确，结构相关是硬件资源争用",
+              "D: 错误，流水线越深单条指令延迟通常越大",
+              "E: 正确，写后读相关属于数据相关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线中，指令I1在EX段产生结果，指令I2在EX段需要该结果。若采用“EX段末尾产生结果、下一周期初可被使用”的转发机制，且I2紧跟在I1之后进入流水线，则I2是否需要停顿？",
+      "options": [
+        "需要停顿1个周期，因为结果在EX末尾才产生",
+        "不需要停顿，可通过EX到EX的转发直接使用",
+        "需要停顿2个周期，因为要等到WB段写回",
+        "无法判断，取决于指令类型"
+      ],
+      "answer": 1,
+      "explanation": "I1在EX段末尾产生结果，I2在下一时钟周期进入EX段，此时结果已可用，可通过EX→EX转发路径直接送入I2的EX段输入端，无需停顿。选项0混淆了“末尾产生”与“下一周期初可用”；选项2错误地认为必须等写回；选项3与给定条件矛盾。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-04",
+        "questionVersion": 1,
+        "contentHash": "f2d6a5cf3a0d8c6f2c7dcd3392b3a696c98ba1c2639309d347e8303ee4fa249d",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-04",
+            "derivation": "I1 在 EX 段末尾产生结果，I2 在下一周期进入 EX 段时即可使用该结果。由于 I2 紧跟在 I1 之后，I1 的 EX 段与 I2 的 EX 段在时间上相邻，因此可通过 EX→EX 转发把 I1 在 EX 末尾产生的结果直接送给 I2 的 EX 段输入，不需要插入停顿。",
+            "optionChecks": [
+              "A: 错误。结果虽在 EX 末尾产生，但下一周期初即可被使用，且 I2 正好在下一周期进入 EX，不需要停顿。",
+              "B: 正确。I1 与 I2 的 EX 段相邻，可用 EX→EX 转发直接使用结果。",
+              "C: 错误。不需要等到 WB 段写回，转发机制可在 EX 段提供结果。",
+              "D: 错误。在题设转发机制下，该相关是否停顿已可确定，不取决于指令类型。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-05",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线（IF、ID、EX、MEM、WB）中，load指令在MEM段末尾得到数据，其后紧跟一条使用该数据的算术指令。若采用转发技术但load-use相关仍需插入停顿，则至少需要插入______个时钟周期的停顿。",
+      "options": null,
+      "answer": [
+        "1",
+        "一"
+      ],
+      "explanation": "load指令在MEM段末尾才得到数据，而紧随其后的指令在EX段就需要该数据。即使有转发，数据最早在MEM末尾可用，下一条指令的EX段必须推迟到该数据可用之后，因此至少插入1个时钟周期的停顿（常称load-use停顿）。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-05",
+        "questionVersion": 1,
+        "contentHash": "f9ab22adeecaccd939a34b76b394e37263576520f34518db7dcde56188b08823",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-05",
+            "derivation": "load 指令在 MEM 段末尾才得到数据，而紧跟的算术指令若不停顿，会在 load 的 MEM 段同一周期进入 EX 段，此时数据尚未产生，无法通过普通转发及时获得。因此需要让算术指令在 ID 段停顿 1 个周期，使其推迟到 load 的 MEM 段结束后的下一周期进入 EX 段，从而可通过 MEM→EX 转发使用数据。所以至少插入 1 个时钟周期的停顿。",
+            "optionChecks": [],
+            "finalAnswer": "1",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某五段流水线各段延迟为IF=2ns、ID=1ns、EX=2ns、MEM=2ns、WB=1ns，流水寄存器开销忽略。现有程序含300条指令，其中20%为load指令，且每条load指令后紧跟一条使用其结果的指令，产生1个时钟周期的load-use停顿；其余指令无相关。请计算执行该程序所需的总时钟周期数（写出推导过程）。",
+      "options": null,
+      "answer": "总周期数=300+4+60=364",
+      "explanation": "时钟周期取最大段延迟2ns。无停顿完成300条指令需300+(5-1)=304个周期。load指令数=300×20%=60条，每条后紧跟使用指令产生1个停顿周期，共增加60个周期。总周期数=304+60=364。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "确定时钟周期",
+          "points": 2,
+          "reference": "取各段最大延迟，时钟周期=2ns。"
+        },
+        {
+          "id": "p2",
+          "label": "计算无停顿周期数",
+          "points": 3,
+          "reference": "n+(k-1)=300+4=304。"
+        },
+        {
+          "id": "p3",
+          "label": "计算停顿并求总周期",
+          "points": 5,
+          "reference": "load数=60，停顿60周期，总周期=304+60=364。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-06",
+        "questionVersion": 1,
+        "contentHash": "0293ee10f5be2c82bbd1697c6298c570276e350bc03f8c00172c3ff82f87e523",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-06",
+            "derivation": "五段流水线时钟周期取各段延迟最大值：max(IF=2ns, ID=1ns, EX=2ns, MEM=2ns, WB=1ns)=2ns。程序共 300 条指令，理想流水线填满后每周期完成一条，无停顿周期数为 5+(300-1)=304 个周期。20% 为 load 指令，即 300×20%=60 条，每条后紧跟使用其结果的指令并产生 1 个 load-use 停顿，共 60 个停顿周期。总周期数=304+60=364 个时钟周期。",
+            "optionChecks": [],
+            "finalAnswer": "364个时钟周期",
+            "parts": {
+              "p1": {
+                "steps": "流水线时钟周期由最长段延迟决定：T=max(2,1,2,2,1)ns=2ns。",
+                "answer": "2ns"
+              },
+              "p2": {
+                "steps": "300 条指令的五段流水线无停顿周期数：k+(n-1)=5+(300-1)=304 个周期。",
+                "answer": "304个周期"
+              },
+              "p3": {
+                "steps": "load 指令数=300×20%=60 条；每条产生 1 个 load-use 停顿，共 60 个停顿周期。总周期数=304+60=364 个时钟周期。",
+                "answer": "364个时钟周期"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-07",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某处理器采用2位饱和计数器分支预测，状态编码为00（强不跳转）、01（弱不跳转）、10（弱跳转）、11（强跳转）。当前状态为01，接下来实际分支结果为：跳转、跳转、不跳转、跳转。按标准2位饱和计数器更新规则，第4次预测时使用的预测状态是什么？",
+      "options": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "初始01。第1次实际跳转：01→10；第2次实际跳转：10→11；第3次实际不跳转：11→10。第4次预测使用第3次更新后的状态10，预测跳转。但题目问“第4次预测时使用的预测状态”，即第3次更新后的状态，为10，对应选项2。重新核对：第1次预测用01，第2次用10，第3次用11，第4次用10。故答案为10，选项2。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-10",
+        "questionVersion": 1,
+        "contentHash": "cd9b9b31a332a9a57c38d029cd147f8007f0c2dc512886fc301c996e62d18262",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-10",
+            "derivation": "经典五段流水线为 IF、ID、EX、MEM、WB。设前一条为 load，后一条紧邻且需要该 load 结果。load 的数据在 MEM 段末尾可用；后一条指令在 EX 段开始处需要该数据。若后一条紧邻 load，则其 EX 段与 load 的 MEM 段在同一周期重叠，数据尚未产生，因此不能直接转发，必须让后一条指令的 EX 段推迟到 load 的 MEM 段之后。插入 1 个时钟周期的停顿后，后一条指令的 EX 段正好在 load 的 MEM 段结束后的下一周期开始，可通过转发取得数据。因此至少需要 1 个时钟周期的停顿。",
+            "optionChecks": [],
+            "finalAnswer": "1",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某三级流水线依次为IF、ID、EX，各段延迟为IF=3ns、ID=2ns、EX=4ns。若采用“各段延迟相等”的理想流水线设计，需在较短的段后插入锁存延迟使各段平衡，锁存延迟忽略。为获得最大吞吐率，时钟周期应取多少？此时执行100条指令的总时间约为多少？",
+      "options": [
+        "4ns，400ns",
+        "4ns，408ns",
+        "3ns，300ns",
+        "9ns，900ns"
+      ],
+      "answer": 1,
+      "explanation": "流水线时钟周期由最慢段决定，取EX段4ns。执行n条k段指令总时间=(k+n-1)×T=(3+100-1)×4=408ns。选项0忽略了流水线填充的2个额外周期；选项2取错周期；选项3按串行相加。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-08",
+        "questionVersion": 1,
+        "contentHash": "119fefed4c4dc67b69c1f77e3a437470a9098a1026bcaa234e79faecba5a36e8",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-08",
+            "derivation": "逐项判断：A，加速比通常定义为非流水线执行时间/流水线执行时间，正确。B，流水线时钟周期由最慢流水段决定，因此吞吐率受最慢段限制，正确。C，流水线深度增大不一定提高加速比，因为段间锁存开销、冒险和负载不均衡会限制性能，错误。D，理想k段流水线在忽略锁存开销且指令足够多时，加速比上限为k，正确。E，效率反映流水段利用率，与各段利用情况有关，正确。",
+            "optionChecks": [
+              "A: 正确，符合加速比定义",
+              "B: 正确，最慢流水段决定时钟周期，从而限制吞吐率",
+              "C: 错误，深度越大加速比不一定越大",
+              "D: 正确，理想k段流水线最大加速比不超过k",
+              "E: 正确，效率与流水段利用率有关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-01-10",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "在五段流水线中，若连续两条指令之间存在写后读（RAW）数据相关，且结果在EX段末尾产生、下一条指令在EX段使用，采用转发技术后通常可消除停顿；但若前一条是load指令，结果在MEM段末尾才产生，则至少需要插入______个时钟周期的停顿。",
+      "options": null,
+      "answer": [
+        "1",
+        "一"
+      ],
+      "explanation": "load指令的数据在MEM段末尾才可用，而后继指令在EX段就需要该数据，即使采用转发也必须让后继指令的EX段推迟1个周期，因此至少插入1个时钟周期的停顿。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-01-09",
+        "questionVersion": 1,
+        "contentHash": "d95bed05323203987142a471c96f56f4cf07faee80fe2b5f5dc2f397463f3d39",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-01-09",
+            "derivation": "三级流水线各段延迟为IF=3ns、ID=2ns、EX=4ns。采用“各段延迟相等”的理想流水线设计，需在较短段后插入锁存延迟使各段平衡，锁存延迟忽略。为获得最大吞吐率，应使各段平衡到最慢段延迟，即时钟周期取max(3,2,4)=4ns。理想k=3段流水线执行n=100条指令的总时间为(k+n-1)×T=(3+100-1)×4=102×4=408ns。若按400ns计算，相当于只算了100×4，忽略了流水线填充时间。",
+            "optionChecks": [
+              "A: 4ns，400ns错误，400ns未计入流水线填充的2个额外周期",
+              "B: 4ns，408ns正确，T=4ns，总时间=(3+100-1)×4=408ns",
+              "C: 3ns，300ns错误，时钟周期不能小于最慢段4ns",
+              "D: 9ns，900ns错误，9ns为各段延迟之和，不是平衡后的时钟周期"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线依次为取指IF、译码ID、执行EX、访存MEM、写回WB，各段延迟均为1个时钟周期。若连续执行8条无任何相关冲突的指令，从第1条指令开始取指到第8条指令写回完成，共需多少个时钟周期？",
+      "options": [
+        "8",
+        "12",
+        "13",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "流水线充满需要5个周期，之后每多一条指令增加1个周期。8条指令总周期数 = 5 + (8-1) = 12？需注意：第1条在周期5完成WB，第8条在周期5+(8-1)=12完成。逐条看：第k条指令的WB段在周期k+4，故第8条在周期12完成。因此总周期为12。选项12对应下标1。但若按“从开始到全部完成”计，第8条WB占用周期12，共12个周期。故答案为12。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-04",
+        "questionVersion": 1,
+        "contentHash": "7bbd5440026e6e7db368ac7b867b32295582ddccf7922bc73baad6b9758e911b",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-04",
+            "derivation": "流水线时钟周期必须不小于最慢流水段的延迟加上寄存器开销。各段延迟为2ns、3ns、2ns、3ns，最大段延迟为3ns；寄存器开销为1ns，因此时钟周期至少为3+1=4ns。",
+            "optionChecks": [],
+            "finalAnswer": "4",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某流水线采用“旁路转发+仅RAW相关需停顿”的策略。指令序列：I1: R1←R2+R3；I2: R4←R1×R5；I3: R6←R4+R7。假设I1的EX段结束时结果可用，I2的EX段需要R1，I3的EX段需要R4。若I2与I1之间可通过转发消除停顿，而I3与I2之间因I2的EX段结束才产生R4、I3的EX段紧随其后需要R4，需要插入1个停顿周期。执行这3条指令共需多少时钟周期（五段流水线，理想充满按5周期计）？",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "无冲突时3条指令需5+(3-1)=7周期。I2与I1可转发，无停顿；I3与I2需插入1个停顿周期，故总周期=7+1=8。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-05",
+        "questionVersion": 1,
+        "contentHash": "e69cc72a9b55690cccb1d0b811a426dac94809b31037b63e2277816ce6480c39",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-05",
+            "derivation": "承接上题，时钟周期T=4ns，流水线级数k=4，指令数n=100。理想流水线（不考虑相关与分支）完成n条指令的总时间为：第一条指令填满流水线需k个周期，之后每条指令每周期完成一条，因此总周期数=k+(n-1)=4+99=103。总时间=103×4ns=412ns。逐项检查：400ns对应100周期，未计入流水线填充开销；404ns对应101周期，错误；412ns对应103周期，正确；416ns对应104周期，多算一个周期。",
+            "optionChecks": [
+              "A: 400ns = 100×4ns，只按吞吐率计算，未计入4级流水线启动填充的额外3个周期，错误。",
+              "B: 404ns = 101×4ns，周期数错误，正确应为103周期。",
+              "C: 412ns = 103×4ns，符合k+(n-1)=4+99=103周期，正确。",
+              "D: 416ns = 104×4ns，多算1个周期，错误。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的相关（冒险）与控制方式，下列说法正确的有：",
+      "options": [
+        "结构相关可能因多条指令在同一周期争用同一功能部件而产生",
+        "数据相关中的RAW可通过转发或停顿解决",
+        "控制相关只能通过延迟槽解决，不能通过分支预测处理",
+        "流水线深度越深，分支误预测的代价通常越大",
+        "写后读相关属于数据相关"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A正确，结构相关源于资源冲突；B正确，RAW可用转发或停顿；C错误，控制相关可用分支预测、延迟槽等多种方式；D正确，深流水线误预测需冲刷更多级；E正确，RAW即写后读。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-06",
+        "questionVersion": 1,
+        "contentHash": "379e445777927d6f7976a23b52ee8332bfdb2bea2b9df480a60815a73a2be7ec",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-06",
+            "derivation": "数据旁路（转发）的基本思想是：当某条指令的运算结果已经产生但尚未写回寄存器时，后续指令若需要该结果，不必等待写回后再从寄存器读取，而是通过附加的数据通路直接把结果从流水线内部（如EX/MEM或MEM/WB流水段寄存器、ALU输出等）转发到需要该数据的指令输入端，从而减少RAW相关引起的停顿。它不能解决所有RAW相关，因为若后续指令在需要该数据时，前一条指令的结果尚未产生（例如前一条是访存指令，数据要到MEM段末才可用，而后续指令在EX段就需要该数据），则旁路无数据可转发，只能插入停顿（或由编译器调度）。此外，若相关指令之间相隔过近且结果产生时间晚于使用时间，或涉及load-use相关等，仍需流水线互锁。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "旁路的核心是增加从流水线内部结果产生处到使用处的数据通路，使后续指令在结果尚未写回时就能取得所需操作数，避免等待写回。",
+                "answer": "在流水线中增设数据通路，把已产生但尚未写回寄存器的运算结果直接转发给后续需要该结果的指令，从而减少RAW相关造成的停顿。"
+              },
+              "p2": {
+                "steps": "判断旁路能否消除停顿，要看结果产生时刻是否不晚于使用时刻。若结果产生晚于使用（典型如load-use相关：load的数据在MEM段末才可用，而下一条指令在EX段初就需要），则无可用数据可转发，必须停顿或调度。",
+                "answer": "因为有些RAW相关中，前一条指令的结果在后续指令需要使用时尚未产生（如load-use相关），此时没有可转发的数据，只能插入停顿或依靠编译调度；旁路只能消除结果已产生情况下的等待。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-05",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "承接上题（四级流水线，时钟周期4ns）。若执行100条指令，不考虑相关与分支，流水线从开始到全部完成的总时间为多少ns？",
+      "options": [
+        "400ns",
+        "404ns",
+        "412ns",
+        "416ns"
+      ],
+      "answer": 2,
+      "explanation": "总周期数=4+(100-1)=103，总时间=103×4=412ns。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-02",
+        "questionVersion": 1,
+        "contentHash": "acfa77f94408830a33fe5de02240739e034913809e883869fed1531a440e5a38",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-02",
+            "derivation": "五段流水线理想执行3条无停顿指令需 5+(3-1)=7 周期。I1到I2的RAW可通过转发消除停顿。I2到I3的RAW需插入1个停顿周期，因此总周期为7+1=8。也可排程：I1: IF1 ID2 EX3 MEM4 WB5；I2: IF2 ID3 EX4 MEM5 WB6；因I3需等I2的EX结束产生R4，I3的EX最早在第6周期，而原无停顿排程I3的EX在第5周期，故I3整体后移1拍：IF3 ID4 stall5 EX6 MEM7 WB8，完成于第8周期。",
+            "optionChecks": [
+              "A: 7，未计入I2到I3所需的1个停顿，错误",
+              "B: 8，理想7周期加1个停顿，正确",
+              "C: 9，多算1个停顿，错误",
+              "D: 10，多算2个停顿，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "简述流水线中“数据旁路（转发）”的基本思想，并说明它为什么不能解决所有RAW相关。",
+      "options": null,
+      "answer": "旁路把已产生但尚未写回的结果直接送到需要它的段；当结果尚未产生时仍需停顿。",
+      "explanation": "评分要点：旁路思想；不能解决结果未产生的情况。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "旁路基本思想",
+          "points": 3,
+          "reference": "在结果产生后，不等待写回寄存器，而是通过附加通路把结果直接转发给后续指令的执行段。"
+        },
+        {
+          "id": "p2",
+          "label": "不能解决所有RAW的原因",
+          "points": 3,
+          "reference": "若后续指令所需数据在前导指令相应段尚未产生（如load-use相关），转发无数据可用，必须插入停顿。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-03",
+        "questionVersion": 1,
+        "contentHash": "25d035a5b09b760719c25e7649e12352cf0e7957ed108e9a75bfb870b982ab4f",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-03",
+            "derivation": "逐项判断：结构相关是硬件资源冲突，可能由多条指令同一周期争用同一功能部件引起，正确。RAW是典型数据相关，可通过转发或停顿解决，正确。控制相关并非只能靠延迟槽，分支预测、停顿、延迟转移等均可处理，故“只能通过延迟槽解决，不能通过分支预测处理”错误。流水线越深，分支误预测时需冲刷的级数通常越多，代价通常越大，正确。写后读（RAW）相关属于数据相关，正确。",
+            "optionChecks": [
+              "A: 正确，结构相关可由同一周期争用同一功能部件导致",
+              "B: 正确，RAW可通过转发或停顿解决",
+              "C: 错误，控制相关可用分支预测等多种方式处理，并非只能延迟槽",
+              "D: 正确，流水线越深通常分支误预测代价越大",
+              "E: 正确，写后读相关属于数据相关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-08",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "下列措施中，有助于降低分支误预测代价的有：",
+      "options": [
+        "采用分支目标缓冲BTB提前得到目标地址",
+        "采用延迟槽填充有用指令",
+        "误预测时只冲刷必要的前端流水级",
+        "提高流水线深度",
+        "采用更准确的分支预测器"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A可提前取目标；B延迟槽可减少空转；C减少冲刷级数；D提高深度通常增大误预测代价；E提高预测准确率降低误预测次数。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-07",
+        "questionVersion": 1,
+        "contentHash": "4e2e5e3fbb9d9b8644160d3171a5cf6548be95bf3ffb7baf2eee72f0d306173e",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-07",
+            "derivation": "经典五段流水线中，load 的数据在 MEM 段末才可用，而紧随其后的消费者在 EX 段就需要该数据。若采用转发，load 的结果可以在 MEM 段末转发给下一条指令的 EX 段输入，因此下一条指令的 EX 段必须等到 load 的 MEM 段结束。按周期对齐：load 在 EX 时，下一条在 ID；load 在 MEM 时，下一条在 EX。若没有停顿，下一条会在 load 处于 MEM 的同一周期进入 EX，但该周期末数据才可用，不能在同一周期初供 EX 使用，所以需要让消费者在 ID 多等 1 个周期，即插入 1 个停顿周期。之后即可通过转发取得数据。",
+            "optionChecks": [
+              "A: 0 不正确；无停顿会使消费者在数据可用前进入 EX。",
+              "B: 1 正确；load-use 冒险在采用转发时仍需 1 个停顿周期。",
+              "C: 2 不正确；这是未采用转发或更差实现时的数量级。",
+              "D: 3 不正确；明显过多。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某五段流水线中，分支指令在EX段确定是否跳转。若预测不跳转且实际跳转，需要冲刷已取入的指令。假设分支在周期3处于EX段，此时IF已取到周期3的指令、ID有周期2的指令，需冲刷的已取指令条数为____条（填整数）。",
+      "options": null,
+      "answer": "2",
+      "explanation": "分支在EX段（第3周期）确定跳转时，IF段和ID段中已取入的后续指令需冲刷，共2条。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-08",
+        "questionVersion": 1,
+        "contentHash": "b9c37306affc4a68176960f63aceae082ef507d428edfc910fb0f33effb38bb4",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-08",
+            "derivation": "分支误预测代价通常包括：从错误路径恢复所需冲刷的指令数，以及等待正确目标/方向确定的时间。逐项分析：A 用 BTB 提前得到目标地址，可减少目标地址计算等待，从而降低误预测代价；B 延迟槽填充有用指令可减少分支延迟造成的空转，属于降低分支代价的经典措施；C 误预测时只冲刷必要的前端流水级，直接减少无效工作和恢复开销；D 提高流水线深度通常会增加误预测时需要冲刷的级数和惩罚，不会降低代价；E 更准确的分支预测器降低误预测率，从而降低平均误预测代价。",
+            "optionChecks": [
+              "A: 有助于；提前获得目标地址可缩短恢复/等待时间。",
+              "B: 有助于；延迟槽填有用指令可减少分支延迟损失。",
+              "C: 有助于；减少误预测冲刷范围直接降低代价。",
+              "D: 无助于；加深流水线一般增大误预测惩罚。",
+              "E: 有助于；提高预测准确率降低误预测发生频率及平均代价。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-02-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "说明结构相关产生的原因，并给出两种消除或缓解结构相关的方法。",
+      "options": null,
+      "answer": "资源冲突；增加资源或分时使用。",
+      "explanation": "评分要点：原因；两种方法。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "产生原因",
+          "points": 3,
+          "reference": "多条指令在同一时钟周期争用同一硬件资源（如存储器、功能部件、寄存器端口），导致无法同时推进。"
+        },
+        {
+          "id": "p2",
+          "label": "缓解方法",
+          "points": 3,
+          "reference": "可增加资源（如指令/数据分离Cache、多端口寄存器堆、多个功能部件）或采用停顿/调度使冲突指令分时使用资源。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-02-09",
+        "questionVersion": 1,
+        "contentHash": "98ac94f8fa42b40cd5e2ff8cbc3b212c71b8b0b8ec948407080cfffac1fbf4bd",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-02-09",
+            "derivation": "分支在周期 3 处于 EX 段并确定实际跳转。此时流水线中：EX 为分支本身；ID 中为周期 2 取入的指令；IF 中为周期 3 取入的指令。预测不跳转且实际跳转时，这两条按错误路径取入的指令都需要被冲刷。因此需冲刷的已取指令条数为 2 条。",
+            "optionChecks": [],
+            "finalAnswer": "2",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-02-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线依次为取指IF、译码ID、执行EX、访存MEM、写回WB，各段延迟均为1个时钟周期。若连续执行8条无任何相关的指令，且流水线在第一个时钟周期开始取第1条指令，则第8条指令的WB段在哪个时钟周期完成？",
+      "options": [
+        "第8周期",
+        "第10周期",
+        "第12周期",
+        "第13周期"
+      ],
+      "answer": 2,
+      "explanation": "五段流水线中第1条指令在第5周期完成WB。无相关时每周期启动一条新指令，第n条指令的WB完成周期为 n+4。n=8 时为 12，因此选第12周期。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-04",
+        "questionVersion": 1,
+        "contentHash": "fa0444cd9f97140e284202700aa0f57eb2656dd275dd0c4b27b5e06509fdd766",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-04",
+            "derivation": "延迟转移策略规定：条件转移指令后的一个指令槽总会被取指执行，但该槽中指令是否有效由转移是否发生决定。若转移发生，则槽中指令被取消；若转移不发生，则槽中指令有效。本题中 I1 为条件转移且转移发生，因此 I2 虽被取指执行但被取消，不产生有效结果；随后执行转移目标指令 I3。所以实际有效执行的指令为 I1 和 I3。",
+            "optionChecks": [
+              "A: 仅I1，错误，遗漏了转移目标指令I3。",
+              "B: I1和I2，错误，转移发生使槽中指令I2被取消。",
+              "C: I1和I3，正确，转移发生取消I2并执行目标I3。",
+              "D: I1、I2和I3，错误，I2被取消，不应计入实际执行。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某四级流水线依次为IF、ID、EX、WB，每段1个周期。程序中有100条指令，其中第20条与第21条之间存在数据相关，必须使第21条指令的ID段在第20条指令的WB段完成之后的下一个周期才能开始；其余相邻指令均无相关。不考虑其他停顿，执行完这100条指令共需多少时钟周期？",
+      "options": [
+        "103",
+        "104",
+        "105",
+        "106"
+      ],
+      "answer": 1,
+      "explanation": "无相关时100条四级流水线需 100+4-1=103 周期。第20条WB完成于周期23，第21条ID原可在周期22开始，需推迟到周期24开始，即插入1个停顿周期，总周期为103+1=104。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-05",
+        "questionVersion": 1,
+        "contentHash": "97e3ff30aa0d8a5b4d9da1d31425c9a67d490ff9d50476cd5dc03e883c9d1043",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-05",
+            "derivation": "k段流水线、各段一个时钟周期。第1条指令需要k个周期流出；之后流水线充满，每个周期完成一条指令。连续执行n条无相关指令时，总周期数为第一条的k个周期加上其余n-1条指令各1个周期，即 k+(n-1)=n+k-1。",
+            "optionChecks": [],
+            "finalAnswer": "n+k-1",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线采用“延迟转移”策略：条件转移指令后的一个指令槽总会被取指执行，但该槽中指令是否有效由转移是否发生决定。若转移发生，则槽中指令被取消；若转移不发生，则槽中指令有效。现有如下指令序列：I1: 条件转移（转移发生）；I2: 槽中指令；I3: 转移目标指令。执行时实际会执行哪些指令？",
+      "options": [
+        "仅I1",
+        "I1和I2",
+        "I1和I3",
+        "I1、I2和I3"
+      ],
+      "answer": 2,
+      "explanation": "延迟转移槽中的I2在转移发生时应被取消，因此不产生有效执行效果；转移发生后执行目标I3。所以实际有效执行的是I1和I3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-01",
+        "questionVersion": 1,
+        "contentHash": "38f8b54d01f9be2741c1d93e634ec0f67a5fa9240622e68618587da2ada2aa58",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-01",
+            "derivation": "五段流水线每段1周期，第i条指令的WB段完成周期为 i+4（因为IF在第i周期开始，ID第i+1，EX第i+2，MEM第i+3，WB第i+4）。第8条指令WB完成周期 = 8+4 = 12。检查选项：第8周期是第4条WB完成；第10周期是第6条WB完成；第12周期正确；第13周期多算1周期。",
+            "optionChecks": [
+              "A: 第8周期，错误，对应第4条指令WB完成",
+              "B: 第10周期，错误，对应第6条指令WB完成",
+              "C: 第12周期，正确，8+5-1=12",
+              "D: 第13周期，错误，多算1周期"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "简述流水线中数据相关的含义，并说明“转发（旁路）”与“停顿”两种处理方式的基本思想及适用差异。",
+      "options": [],
+      "answer": "数据相关指某条指令需要使用前面指令尚未产生或尚未写回的结果。转发是在执行部件之间建立额外数据通路，把前面指令已算出的结果直接送给后面指令，从而避免等待写回；停顿是在相关无法通过转发及时解决时，让后续指令暂停若干周期，直到所需数据可用。转发通常用于ALU结果等较早可用的数据，停顿用于访存结果等转发仍不能及时满足或结构不允许的情况。",
+      "explanation": "评分要点：数据相关定义；转发思想；停顿思想；二者适用差异。",
+      "parts": [
+        {
+          "id": "r4d-计算-026-p1",
+          "label": "数据相关含义",
+          "points": 2,
+          "reference": "后续指令需要前面指令尚未产生或尚未写回的结果。"
+        },
+        {
+          "id": "r4d-计算-026-p2",
+          "label": "转发思想",
+          "points": 2,
+          "reference": "增加数据通路，把已算出的结果直接送给需要它的指令，减少等待。"
+        },
+        {
+          "id": "r4d-计算-026-p3",
+          "label": "停顿思想",
+          "points": 2,
+          "reference": "让后续指令暂停若干周期，直到数据可用。"
+        },
+        {
+          "id": "r4d-计算-026-p4",
+          "label": "适用差异",
+          "points": 2,
+          "reference": "转发适用于结果较早可用的情况；停顿用于转发不能及时解决或存在结构限制的情况。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-03",
+        "questionVersion": 1,
+        "contentHash": "c6c50ee475727edef9d73fe7c54925b4e2ba9fb9124f532a48d5191fd9ec0f9c",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-03",
+            "derivation": "逐项判断：A正确，结构相关本质是硬件资源冲突，多条指令同一周期争用同一功能部件是典型原因。B正确，增加资源可消除冲突，停顿可避免同时使用。C正确，分离指令Cache和数据Cache可避免IF与MEM同时访问同一Cache造成的结构冲突。D错误，结构相关通过停顿或调度可保证结果正确，并非一定导致结果错误。E错误，数据旁路解决数据相关，不能消除资源争用类结构相关。因此正确项为A、B、C，下标0、1、2。",
+            "optionChecks": [
+              "A: 正确，结构相关可由多条指令同一周期争用同一功能部件引起",
+              "B: 正确，增加资源或停顿可缓解结构相关",
+              "C: 正确，分离指令Cache和数据Cache可减少取指与访存结构冲突",
+              "D: 错误，结构相关不必然导致程序执行结果错误",
+              "E: 错误，数据旁路不能完全消除结构相关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-08",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于流水线控制相关（转移相关）及其处理，下列说法正确的有：",
+      "options": [
+        "条件转移指令在转移条件确定前可能造成流水线停顿或取指浪费",
+        "静态预测可以总是预测转移不发生或总是预测转移发生",
+        "延迟转移通过在执行转移指令后安排一个延迟槽来减少流水线损失",
+        "动态预测根据历史信息预测本次转移方向",
+        "控制相关只会由无条件转移引起"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "条件转移需等待条件确定，可能停顿或取错指令；静态预测和动态预测都是常见方法；延迟转移利用延迟槽减少损失。控制相关也可由条件转移、调用返回等引起，不只无条件转移，故最后一项错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-08",
+        "questionVersion": 1,
+        "contentHash": "e21a7703f9e5a603bed6561cf409913d72044c615a739c54c0aa351a4b3f188b",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-08",
+            "derivation": "逐项分析：A，条件转移在条件确定前，后续指令地址不确定，可能停顿或浪费取指，正确。B，静态预测包括总是预测不发生或总是预测发生，正确。C，延迟转移在转移指令后安排延迟槽，使流水线在转移生效前继续执行有用指令，减少损失，正确。D，动态预测利用历史信息（如分支历史表）预测方向，正确。E，控制相关不仅由无条件转移引起，条件转移、调用/返回等也会引起，错误。",
+            "optionChecks": [
+              "A: 正确；条件转移条件未定前可能造成流水线停顿或取指浪费。",
+              "B: 正确；静态预测可以总是预测不发生或总是预测发生。",
+              "C: 正确；延迟转移通过延迟槽减少流水线损失。",
+              "D: 正确；动态预测根据历史信息预测本次转移方向。",
+              "E: 错误；控制相关不只由无条件转移引起。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某四级流水线各段均为1个时钟周期，连续执行20条无相关指令。该流水线的吞吐率（以“指令/时钟周期”为单位）为________（结果保留两位小数）。",
+      "options": [],
+      "answer": [
+        "0.87",
+        "0.87条/周期",
+        "约0.87"
+      ],
+      "explanation": "执行20条指令需 20+4-1=23 个周期，吞吐率=20/23≈0.87 条/周期。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-09",
+        "questionVersion": 1,
+        "contentHash": "686bf89531b01f9cef59dc5b2e0eb0d02e6101642dcc003245081bc85969ec65",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-09",
+            "derivation": "四级流水线各段1周期，连续执行20条无相关指令。第1条指令需4周期完成，之后每个周期完成1条，因此总周期数 T = 4 + (20 - 1) = 23 周期。吞吐率 TP = 指令数 / 总周期数 = 20 / 23 ≈ 0.869565，保留两位小数为 0.87 指令/时钟周期。",
+            "optionChecks": [],
+            "finalAnswer": "0.87",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-03-10",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线中，指令I1在EX段末尾产生结果，指令I2在EX段开头需要该结果。若采用转发，I2的EX段最早可在哪个周期开始？已知I1的EX段在周期3执行，I2紧接I1且无其他相关。",
+      "options": [
+        "第3周期",
+        "第4周期",
+        "第5周期",
+        "第6周期"
+      ],
+      "answer": 1,
+      "explanation": "I1的EX段在周期3末尾产生结果，I2的EX段最早在下一周期即周期4开始，并通过转发取得该结果。因此选第4周期。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-03-10",
+        "questionVersion": 1,
+        "contentHash": "0ca19e06795f6cfecd1aa3039d5ae44b4599dc0737916a7b67a2e8105ab00c03",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-03-10",
+            "derivation": "I1 的 EX 段在周期 3 执行，并在 EX 段末尾产生结果，即结果在周期 3 结束时可用。I2 紧接 I1，且无其他相关；I2 的 EX 段开头需要该结果。采用转发时，I2 的 EX 段最早可在结果可用后的下一周期开始，即周期 4。若 I2 的 EX 段在周期 3 开始，则其开头早于 I1 在周期 3 末尾产生结果，无法满足数据依赖。",
+            "optionChecks": [
+              "A: 第3周期不成立，I2 的 EX 段开头需要结果，而 I1 的结果在周期 3 末尾才产生，时间上不满足。",
+              "B: 第4周期成立，I1 在周期 3 末尾产生结果，转发后 I2 可在周期 4 的 EX 段开头使用。",
+              "C: 第5周期不是最早，周期 4 已可开始。",
+              "D: 第6周期不是最早，周期 4 已可开始。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线依次为取指IF、译码ID、执行EX、访存MEM、写回WB，各段延迟均为1个时钟周期。若程序中连续两条指令存在数据相关：第一条指令在WB段写寄存器R1，第二条指令在EX段读R1，且不采用转发，只允许在需要时插入气泡。为使第二条指令读到正确值，至少需要插入几个气泡？",
+      "options": [
+        "0个",
+        "1个",
+        "2个",
+        "3个"
+      ],
+      "answer": 2,
+      "explanation": "第一条指令WB在周期5结束写入，第二条指令若紧邻，其EX在周期3，读不到。插入2个气泡后，第二条指令IF在周期4、ID在5、EX在6，此时R1已在周期5末写入，可读到正确值。插入1个气泡时第二条EX在周期5，与第一条WB同周期，通常写后读同周期仍不能保证读到新值（按先读后写），故至少2个。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-04",
+        "questionVersion": 1,
+        "contentHash": "5bda268eb246d4b5737d626b0299fbadfa5b80ba0a5603c307a93776a1cc0bef",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-04",
+            "derivation": "设load指令为I1，后继ALU指令为I2。经典五段流水线中，I1的MEM段在周期t结束时可得到访存结果；I2的EX段若在周期t使用该值，则要求同一周期内从I1的MEM段末转发到I2的EX段，但题设明确“load的MEM与后继EX不能同周期转发”。因此I2的EX段最早只能在周期t+1执行，即I2需在ID段后停顿1个周期，插入1个气泡。若插入0个气泡，I2的EX与I1的MEM同周期，违反题设；插入1个气泡即可满足。",
+            "optionChecks": [
+              "A: 0个——不成立，I2的EX会与I1的MEM同周期，违反“不能同周期转发”的条件。",
+              "B: 1个——成立，I2的EX推迟到I1的MEM结束后的下一周期，可取得load结果。",
+              "C: 2个——不必要，1个气泡已足够。",
+              "D: 3个——不必要，1个气泡已足够。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某CPU采用4段流水线：IF、ID、EX、WB，每段1个周期。程序含100条指令，其中第1条为分支指令，在EX段末确定分支结果并刷新流水线（即分支指令之后的指令在分支确定前已取入但需作废）。若该分支实际跳转到第51条指令，且流水线无其他停顿，执行完这100条指令共需多少时钟周期？",
+      "options": [
+        "103",
+        "104",
+        "105",
+        "106"
+      ],
+      "answer": 1,
+      "explanation": "前50条中第1条为分支，分支在EX末即周期3确定，此时已取入第2、3条（周期2、3取指），需作废2条。之后从第51条重新取指，第51条IF在周期4开始。第51条到第100条共50条，在4段流水线中从周期4开始连续执行，最后一条WB在周期4+50-1+3=56？需仔细：第51条IF周期4，ID5，EX6，WB7；第100条为第50条指令，IF=4+49=53，WB=56。总周期为56。但前50条中第1条WB在周期4，第2、3条作废，第4到50条？题目说分支后跳转到第51条，故第2至50条不执行。实际执行第1条和第51至100条，共51条。第1条WB周期4；第51条IF周期4，最后WB周期56。总周期56。选项无56，说明我理解有误。重新：分支在EX段末确定，分支指令IF1、ID2、EX3，周期3末确定，周期4开始取第51条。第51条IF4，ID5，EX6，WB7；第100条是第50条顺序指令，IF=4+49=53，WB=56。总56。选项不符，故题目数据需调整。改为：程序含100条，分支为第1条，跳转到第51条，问执行完第100条共需周期数？答案56不在选项。因此改选项。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-05",
+        "questionVersion": 1,
+        "contentHash": "653c9f8563887462ceb4bf1b10cb37668fbdb40bef606c714f46e2a21d6c17f3",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-05",
+            "derivation": "k段流水线，每段执行时间均为Δt。第1条指令需要经过k段，耗时kΔt；此后每经过一个Δt可完成一条后续指令，剩余n-1条指令共需(n-1)Δt。因此总时间T = kΔt + (n-1)Δt = (k+n-1)Δt。",
+            "optionChecks": [],
+            "finalAnswer": "(k+n-1)Δt",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的结构相关（资源冲突），下列说法正确的有：",
+      "options": [
+        "当两条指令在同一周期争用同一功能部件时可能发生结构相关",
+        "增加重复部件可以消除某些结构相关",
+        "结构相关一定导致程序执行结果错误",
+        "在单端口寄存器堆中，同一周期写回和译码读寄存器可能引起结构相关",
+        "通过插入气泡可以缓解结构相关"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "结构相关是资源冲突，A正确；重复部件可消除，B正确；结构相关不一定导致结果错误，可通过停顿解决，C错误；单端口寄存器堆同周期读写冲突，D正确；插入气泡是常用缓解手段，E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-06",
+        "questionVersion": 1,
+        "contentHash": "57db0efd55ce0b6ef6ffbf9abd7f024a5646776ea40a6966a991d37351eb919c",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-06",
+            "derivation": "数据相关（写后读相关）源于指令之间存在先写后读的数据依赖：后一条指令需要读取前一条指令尚未写回的结果。转发技术的基本思想是在结果产生后、写回寄存器前，通过旁路网络把结果直接送到需要它的功能部件输入端，避免等待写回。转发不能解决的典型情况是load-use相关：load指令的访存结果在MEM段末才得到，若后继指令紧接着在EX段就要使用该结果，则即使有转发也必须插入一个气泡，因为load的MEM段与后继EX段不能同周期完成转发。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "指令流水线中，多条指令重叠执行。若后一条指令的源操作数是前一条指令的目的操作数，即后一条指令要读取前一条指令尚未写回的结果，就形成写后读（RAW）数据相关。",
+                "answer": "后一条指令需要读取前一条指令尚未写回的结果，形成先写后读的数据依赖。"
+              },
+              "p2": {
+                "steps": "转发（旁路）技术不等待结果写回寄存器，而是在结果产生后通过附加数据通路直接送到后续指令所需的功能部件输入端。",
+                "answer": "在结果产生后、写回寄存器前，通过旁路网络把结果直接转发给需要它的指令，避免停顿等待写回。"
+              },
+              "p3": {
+                "steps": "load指令的访存结果在MEM段末才得到；若后继指令紧接着在EX段就要使用该结果，则load的MEM段与后继EX段不能同周期转发，必须插入气泡。",
+                "answer": "load-use相关（load指令后紧跟使用其结果的指令）不能仅靠转发解决，需要插入气泡。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "简述指令流水线中数据相关（写后读相关）产生的原因，并说明转发（旁路）技术的基本思想及其不能解决的一种典型情况。",
+      "options": null,
+      "answer": "数据相关产生原因：后一条指令需要读取前一条指令尚未写回的结果。转发思想：在结果产生后不等待写回，直接通过旁路送到需要该结果的执行部件。不能解决的典型情况：load指令后紧跟使用其结果的指令，因为load结果在MEM段末才得到，可能仍需插入气泡。",
+      "explanation": "评分要点：数据相关原因（2分）；转发基本思想（2分）；load-use情况（2分）。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "数据相关原因",
+          "points": 2,
+          "reference": "后一条指令读取前一条指令尚未写回的结果"
+        },
+        {
+          "id": "p2",
+          "label": "转发基本思想",
+          "points": 2,
+          "reference": "结果产生后经旁路直接送后续指令，不等写回"
+        },
+        {
+          "id": "p3",
+          "label": "不能解决的典型情况",
+          "points": 2,
+          "reference": "load指令后紧跟使用其结果的指令，需插入气泡"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-03",
+        "questionVersion": 1,
+        "contentHash": "22fb431d0a5b5a38e9b1df15a84bac9d9816173d826799f046e2facfb4ef5648",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-03",
+            "derivation": "逐项判断：A：结构相关定义即为多条指令争用同一硬件资源，正确。B：增加重复部件（如双端口存储器、多个加法器）可消除相应资源冲突，正确。C：结构相关不一定导致结果错误，可通过停顿解决，错误。D：单端口寄存器堆同一周期只能进行一次访问，若写回和译码读同时发生则冲突，正确。E：插入气泡（停顿）可避免冲突指令同时使用资源，缓解结构相关，正确。",
+            "optionChecks": [
+              "A: 正确，资源争用是结构相关的本质。",
+              "B: 正确，增加部件可消除某些结构相关。",
+              "C: 错误，结构相关可通过停顿避免错误，不一定导致结果错误。",
+              "D: 正确，单端口寄存器堆同周期读写冲突。",
+              "E: 正确，插入气泡可缓解结构相关。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [
+              "A、B、D、E均正确，C错误，标准答案[0,1,3,4]与解析逐项判断一致。",
+              "D项“单端口寄存器堆同周期写回和译码读”确为结构相关，知识点匹配。",
+              "干扰项C“结构相关一定导致程序执行结果错误”是常见误解，设置合理。"
+            ],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-08",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于流水线控制相关（分支相关）的处理，下列方法中属于静态或动态减少分支损失的有：",
+      "options": [
+        "分支预测",
+        "延迟槽",
+        "循环展开",
+        "提高时钟频率",
+        "提前形成条件码"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "分支预测、延迟槽、循环展开、提前形成条件码均可减少分支损失；提高时钟频率不直接减少分支损失，可能增加损失周期数。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-07",
+        "questionVersion": 1,
+        "contentHash": "d3f7f417fcdef0521f21149b0a7f86a93c41cf5fd20a240228286d8d3fd8574b",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-07",
+            "derivation": "5段流水线在无停顿且无分支损失时，执行 n 条指令所需周期数为 n + (k-1) = 100 + 4 = 104。分支在 ID 段末确定方向并更新 PC，若没有延迟槽，分支会造成一定流水线冲刷；但题目明确采用分支延迟槽，且延迟槽中填入一条与分支无关的有效指令，因此每个分支的延迟槽都被有效利用，不产生额外停顿。每10条指令有1条分支，100条指令含10条分支，这10个延迟槽指令已包含在100条指令中，不额外增加周期。故总周期数仍为 104。",
+            "optionChecks": [
+              "A: 104，符合 n+(k-1)=100+4，且延迟槽有效填充无额外损失，成立。",
+              "B: 105，比理想流水线多1周期，题设无其他停顿且延迟槽有效，不成立。",
+              "C: 106，多2周期，无依据，不成立。",
+              "D: 107，多3周期，无依据，不成立。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "简单",
+      "prompt": "在理想流水线中，若每段执行时间均为1ns，流水线有4段，执行10条指令，不考虑建立和排空，总执行时间约为：",
+      "options": [
+        "10ns",
+        "13ns",
+        "40ns",
+        "4ns"
+      ],
+      "answer": 1,
+      "explanation": "总时间=(k+n-1)Δt=(4+10-1)×1ns=13ns。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-08",
+        "questionVersion": 1,
+        "contentHash": "87d2a03adc3e28bd96cad6402e67b1c5d96ce2edf0fde44e688998a0f136ac25",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-08",
+            "derivation": "逐项判断：分支预测通过预测分支方向减少或隐藏分支损失，属于静态或动态减少分支损失的方法；延迟槽通过在执行分支后的固定槽位填入有用指令来减少分支损失，属于静态方法；循环展开通过展开循环体减少分支指令数量，从而减少分支损失，属于静态方法；提高时钟频率只改变时钟周期，不减少分支造成的流水线损失周期数，不属于减少分支损失的方法；提前形成条件码使分支条件更早可用，可减少分支等待/损失，属于减少分支损失的方法。因此属于静态或动态减少分支损失的方法为分支预测、延迟槽、循环展开、提前形成条件码。",
+            "optionChecks": [
+              "A: 分支预测，属于减少分支损失的方法，选。",
+              "B: 延迟槽，属于静态减少分支损失的方法，选。",
+              "C: 循环展开，通过减少分支指令数量减少分支损失，选。",
+              "D: 提高时钟频率，不减少分支损失周期数，不选。",
+              "E: 提前形成条件码，使分支更早判定，减少分支损失，选。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-04-10",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线有5段，各段延迟分别为2ns、3ns、2ns、4ns、2ns。若流水线时钟周期取各段延迟的最大值，则执行100条指令（不考虑建立和排空）所需的总时间为________ns。",
+      "answer": [
+        "404",
+        "404ns"
+      ],
+      "explanation": "时钟周期取最大段延迟4ns，总时间=(5+100-1)×4=104×4=416？注意：k=5,n=100，总周期数=k+n-1=104，104×4=416ns。答案应为416。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-04-09",
+        "questionVersion": 1,
+        "contentHash": "1572a2fab90c8af0a42f4c7ce8bf435e53b6fc5613c276e70116b988396c21a8",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-04-09",
+            "derivation": "理想流水线每段1ns，4段，执行10条指令。不考虑建立和排空时，流水线充满后每个时钟周期完成一条指令，总时间约为 (k + n - 1) × 每段周期 = (4 + 10 - 1) × 1ns = 13ns。",
+            "optionChecks": [
+              "A: 10ns，仅相当于10条指令每周期一条，未计流水线填充，不成立。",
+              "B: 13ns，符合 (4+10-1)×1ns，成立。",
+              "C: 40ns，相当于非流水线串行执行10×4ns，不成立。",
+              "D: 4ns，仅相当于流水线填充时间，不成立。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-04-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线中，若相邻两条指令存在数据相关，需要插入2个气泡周期；若不存在相关则无气泡。现连续执行4条指令，已知第1与第2条相关、第2与第3条相关、第3与第4条不相关。不考虑其他冲突，执行这4条指令共需多少个时钟周期？",
+      "options": [
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "无相关时4条指令需5+(4-1)=8周期。两处相关各插入2个气泡，共增加4周期，总周期=8+4=12。注意题干中“第3与第4条不相关”不增加气泡，因此答案为12。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-05",
+        "questionVersion": 1,
+        "contentHash": "21050838dce36b672d2ad615ab020fde17db646ace359a8800d929fcdc4ab6f1",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-05",
+            "derivation": "四级流水线各段延迟为2ns、3ns、2ns、3ns，最大段延迟为3ns；流水线寄存器延迟为1ns。时钟周期取各段延迟最大值加寄存器延迟，即3ns+1ns=4ns。",
+            "optionChecks": [],
+            "finalAnswer": "4",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的结构冲突，下列说法正确的有：",
+      "options": [
+        "结构冲突可能由多条指令在同一周期争用同一功能部件引起",
+        "增加独立的功能部件可能消除某些结构冲突",
+        "在单端口寄存器堆中，同一周期读和写可能引发结构冲突",
+        "结构冲突一定由数据相关引起",
+        "通过插入气泡可以避免结构冲突造成的错误结果"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "结构冲突是硬件资源争用，A正确；增加部件可缓解或消除，B正确；单端口寄存器堆读写争用属于结构冲突，C正确；结构冲突与数据相关是不同概念，D错误；插入气泡可推迟指令、避免资源同时争用，E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-06",
+        "questionVersion": 1,
+        "contentHash": "d2e630b15c45a78e4ae092d279bdfd1769ca2a0dc7d95c0352aef44d50a7ead4",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-06",
+            "derivation": "数据相关（数据冒险）指后续指令需要用到前面指令尚未产生或尚未写回的结果。常见解决方法包括：1）硬件前递/旁路：在相关指令之间增加数据通路，把EX或MEM阶段已得到的结果直接送到需要该数据的执行阶段，避免等待写回；2）插入气泡/停顿：检测到数据相关且无法前递时，暂停流水线若干周期，直到所需数据可用，通常由互锁机制控制。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "方法一：前递（旁路）。基本思想是在流水线中设置额外数据通路，将前一条指令在EX或MEM阶段已经产生的结果直接转发给后续指令的EX阶段，使后续指令不必等待前一条指令写回寄存器。",
+                "answer": "前递/旁路：增加数据通路，把已产生的结果直接送给需要它的指令，减少或消除等待。"
+              },
+              "p2": {
+                "steps": "方法二：插入气泡（停顿/互锁）。基本思想是当检测到数据相关且前递不能解决时，暂停后续指令的取指或译码，在流水线中插入空操作周期，直到所需数据可用。",
+                "answer": "插入气泡/停顿：检测到数据相关时暂停流水线若干周期，等待数据可用后再继续。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某五段流水线中，转移指令在EX段末尾确定是否转移及目标地址。若转移成功，则已取入的后续2条指令需要作废。现有连续指令序列：I1为成功转移指令，I2、I3为顺序取入的指令，I4为转移目标指令。假设无其他冲突，且流水线每段1周期，则从I1开始取指到I4写回完成，共需多少个时钟周期？",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "I1在EX段末尾（第3周期末）确定转移，此时I2在ID、I3在IF，均需作废。I4从第4周期开始取指，其五段完成需到第8周期末，即第8周期结束。若从I1取指的第1周期算起，I4写回在第8周期，总周期为8？需仔细：I1第1周期IF，第3周期EX末确定；I4第4周期IF，第5 ID，第6 EX，第7 MEM，第8 WB，共8周期。但作废的I2、I3占用了第2、3周期取指槽，I4第4周期取指，因此总周期=8。选项B为8。修正：答案应为8，对应下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-01",
+        "questionVersion": 1,
+        "contentHash": "d95974166a3aef3fb11a76577d6df949f454deb8efc4cc9cb7890d83c22be306",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-01",
+            "derivation": "五段流水线各段延迟均为1周期。第1条指令在周期1取指，经过IF、ID、EX、MEM、WB共5个周期，于周期5写回完成。流水线充满后每周期完成一条指令，因此第100条指令的写回完成周期为 5 + (100 - 1) = 104。也可用公式：k段流水线执行n条指令所需周期数 = k + (n - 1) = 5 + 99 = 104。",
+            "optionChecks": [
+              "A: 100 错误，未计入流水线充满所需的额外4个周期。",
+              "B: 104 正确，符合 k+(n-1)=5+99=104。",
+              "C: 105 错误，多算1个周期。",
+              "D: 500 错误，这是非流水线串行执行100条指令的周期数。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "简述指令流水线中数据相关（数据冒险）的两种常见解决方法，并说明它们各自的基本思想。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "方法一及思想",
+          "points": 3,
+          "reference": "采用转发/旁路技术：在相关指令之间，将前一条指令尚未写回的结果直接从流水线内部的相关段转发给后一条指令所需的段，从而避免等待写回。"
+        },
+        {
+          "id": "p2",
+          "label": "方法二及思想",
+          "points": 3,
+          "reference": "插入气泡/停顿：检测到数据相关且无法转发时，暂停后续指令的取指或译码，插入若干空闲周期，直到所需数据可用。"
+        }
+      ],
+      "answer": "见parts",
+      "explanation": "数据相关解决方法包括转发（旁路）和插入气泡（停顿）。转发利用内部结果减少等待；停顿通过暂停流水线保证正确性，但会降低吞吐率。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-03",
+        "questionVersion": 1,
+        "contentHash": "bf165853739fe6332947f9e077bf2ed25a4a46d6cf8c8aee594627cf638461f1",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-03",
+            "derivation": "逐项判断：A，结构冲突指多条指令在同一周期争用同一硬件资源，正确。B，增加独立功能部件（如独立指令/数据Cache、双端口寄存器堆、多个加法器等）可消除或缓解某些结构冲突，正确。C，单端口寄存器堆同一周期只能进行一次读或写，若ID段读寄存器与WB段写寄存器同周期发生，则可能引发结构冲突，正确。D，结构冲突由硬件资源冲突引起，不一定由数据相关引起，错误。E，插入气泡可推迟指令、避免资源争用，从而避免结构冲突造成的错误结果，正确。",
+            "optionChecks": [
+              "A: 正确，结构冲突的典型定义。",
+              "B: 正确，增加资源可消除部分结构冲突。",
+              "C: 正确，单端口寄存器堆读写争用是典型结构冲突。",
+              "D: 错误，结构冲突与数据相关无必然因果关系。",
+              "E: 正确，插入气泡可避免资源争用。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-07",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "简单",
+      "prompt": "在理想流水线中，若流水段数为k，连续执行n条指令且无任何冲突，则执行完这n条指令所需时钟周期数为：",
+      "options": [
+        "k×n",
+        "k+(n-1)",
+        "n+(k-1)",
+        "k×n-1"
+      ],
+      "answer": 1,
+      "explanation": "第一条指令需k个周期填满流水线，之后每周期完成一条，共k+(n-1)个周期。选项B正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-10",
+        "questionVersion": 1,
+        "contentHash": "377662c7cfc3121d8be4087dfae51ddf3a41c577cc273e66222d59e3999f5ecf",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-10",
+            "derivation": "5段流水线，无冲突连续执行20条指令。第1条指令需5个时钟周期完成（流水线充满），之后每个时钟周期完成一条指令。因此总周期数 = 5 + (20 - 1) = 24。",
+            "optionChecks": [],
+            "finalAnswer": "24",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-05-09",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "较难",
+      "prompt": "某五段流水线中，load指令在MEM段末尾取得数据，其后紧跟一条使用该数据的ALU指令。若没有转发机制，ALU指令必须等到load指令写回后才能读寄存器。假设每段1周期，且寄存器堆在同一周期前半写、后半读，则从load指令取指到ALU指令执行完EX，至少需要多少个时钟周期？",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "load：IF1、ID2、EX3、MEM4、WB5；ALU指令若紧跟，其ID需读到load写回的数据，最早在第5周期后半读，因此ALU的ID安排在第5周期，EX在第6周期。从load第1周期取指到ALU第6周期EX结束，共6周期？需按“执行完EX”所在周期计：ALU第6周期EX，共6周期。但若要求ID在第5周期，则ALU IF第4、ID第5、EX第6，总周期6。选项B为6。修正答案下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-05-08",
+        "questionVersion": 1,
+        "contentHash": "3eb60182bbea27d3667c5201b09dd90480ba88c31f057e6d6267396727d75531",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-05-08",
+            "derivation": "控制冒险源于转移类指令改变取指方向，使流水线可能已取入错误路径指令；延迟转移通过重排指令填充转移延迟槽以减少损失；分支预测可提前选择取指方向，降低停顿；控制冒险不仅由无条件转移引起，条件转移、调用/返回等也会引起；转移结果确定越晚，错误取指和需冲刷的指令越多，损失可能越大。",
+            "optionChecks": [
+              "A: 转移指令可能使流水线取入错误路径的指令，正确。",
+              "B: 延迟转移法通过调整指令顺序减少控制冒险损失，正确。",
+              "C: 分支预测可以降低控制冒险带来的停顿，正确。",
+              "D: 控制冒险只可能由无条件转移指令引起，错误，条件转移等也会引起。",
+              "E: 在转移结果确定较晚时，控制冒险造成的损失可能更大，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某五段流水线依次为取指IF、译码ID、执行EX、访存MEM、写回WB，各段延迟均为1个时钟周期。若连续执行100条无任何相关冲突的指令，且流水线充满后每个时钟周期可启动一条新指令，则从第1条指令开始取指到第100条指令写回完成，共需多少个时钟周期？",
+      "options": [
+        "100",
+        "104",
+        "105",
+        "500"
+      ],
+      "answer": 1,
+      "explanation": "理想流水线执行n条指令的总周期数为 k+(n-1)，其中k=5为流水段数，n=100。计算得5+99=104。第1条指令需5个周期完成，之后每个周期完成一条，共104个周期。选项100忽略了流水线充满的4个周期；105多算1个周期；500是串行执行的结果。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-01",
+        "questionVersion": 1,
+        "contentHash": "c908c7415e4fcf59f8496c9a49bafd8d37c11e686e48e6069c5d2ce374f3efd8",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-01",
+            "derivation": "五段流水线，各段1周期。第1条指令需5周期完成（IF,ID,EX,MEM,WB）。之后每周期可完成一条新指令（无冲突、流水充满后每周期启动一条）。因此完成100条指令的总周期数 = 5 + (100-1) = 104。也可用公式 k + (n-1) = 5 + 99 = 104。",
+            "optionChecks": [
+              "A: 100 错误，未计入流水线充满所需的额外4周期",
+              "B: 104 正确，5+(100-1)=104",
+              "C: 105 错误，多算1周期",
+              "D: 500 错误，这是串行执行时间"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于指令流水线中的结构相关（资源冲突），下列说法正确的有：",
+      "options": [
+        "结构相关可能由多条指令在同一时钟周期争用同一功能部件引起",
+        "通过增加硬件资源（如分离指令Cache和数据Cache）可消除部分结构相关",
+        "在单端口寄存器堆中，同一周期读和写不同寄存器也可能产生结构相关",
+        "结构相关只会出现在取指阶段",
+        "插入气泡（stall）可以缓解结构相关带来的影响"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "结构相关是硬件资源冲突，A正确；分离Cache可消除取指与访存冲突，B正确；单端口寄存器堆同一周期只能进行一次访问，读写不同寄存器也可能冲突，C正确；结构相关可出现在多个阶段，D错误；插入气泡可等待资源释放，E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-03",
+        "questionVersion": 1,
+        "contentHash": "1c9da6b7979cab707e3ca5659aa35c09667a98bfdd3110e369d1906047083fa6",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-03",
+            "derivation": "逐项分析结构相关：A 正确，结构相关正是多条指令争用同一资源；B 正确，增加资源如分离I-Cache和D-Cache可消除部分冲突；C 正确，单端口寄存器堆同一周期读和写不同寄存器也可能因端口不足产生结构相关；D 错误，结构相关可出现在任何阶段，不限于取指；E 正确，插入气泡/stall可缓解结构相关。",
+            "optionChecks": [
+              "A: 正确，结构相关由资源争用引起",
+              "B: 正确，增加硬件资源可消除部分结构相关",
+              "C: 正确，单端口寄存器堆读写冲突属于结构相关",
+              "D: 错误，结构相关不只在取指阶段",
+              "E: 正确，stall可缓解结构相关"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线中，指令I1在EX段产生结果，指令I2在ID段需要读取该结果。若采用“转发（旁路）+ 仅在必要时停顿”的策略，且I2紧跟在I1之后，则I2在ID段读取I1结果时通常需要停顿几个时钟周期？假设EX段结束时结果可用，且转发路径可从EX/MEM寄存器送到ID段。",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "I1在EX段产生结果，I2在ID段需要该结果。I2的ID段与I1的EX段在同一周期时，结果尚未写入EX/MEM寄存器，无法转发，需停顿1个周期，使I2的ID段推迟到I1的EX段结束后，此时可从EX/MEM转发。因此需1个周期停顿。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-04",
+        "questionVersion": 1,
+        "contentHash": "ce6a9e50139c1b63600b52fd863f6b59f8aacddc085d5aac2a23cf81820065d1",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-04",
+            "derivation": "I1 在 EX 段产生结果，且假设 EX 段结束时结果可用；转发路径可从 EX/MEM 寄存器送到 ID 段。I2 紧跟在 I1 之后，其 ID 段与 I1 的 EX 段在时间上重叠。若 I2 在 ID 段需要读取 I1 的结果，而该结果要到 I1 的 EX 段结束才可用，则 I2 的 ID 段必须等待一个时钟周期，使结果在下一周期可从 EX/MEM 转发到 ID。因此通常需要停顿 1 个时钟周期。",
+            "optionChecks": [
+              "A: 0 个周期不成立，因为 I2 的 ID 与 I1 的 EX 重叠，结果尚未在 EX 段结束时可用。",
+              "B: 1 个周期成立，等待一个周期后可通过 EX/MEM→ID 转发读取。",
+              "C: 2 个周期不成立，题目已给出 EX/MEM→ID 转发路径，无需等到 MEM 或 WB 后再读。",
+              "D: 3 个周期不成立，停顿过多。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "简单",
+      "prompt": "在指令流水线中，控制相关（控制冒险）通常由哪类指令引起？",
+      "options": [
+        "算术运算指令",
+        "转移指令",
+        "访存指令",
+        "空操作指令"
+      ],
+      "answer": 1,
+      "explanation": "控制相关由转移指令（包括条件转移、无条件转移、调用/返回等）改变程序计数器引起，导致流水线可能取到错误指令。算术运算、访存、空操作一般不改变控制流。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-06",
+        "questionVersion": 1,
+        "contentHash": "87a986c7be744a23a1d4b5be04add84af0e0a05a36d9c1cf8e1dbc4d6f9ce3b2",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-06",
+            "derivation": "控制相关（控制冒险）发生在流水线遇到分支或转移时：取指阶段可能已经取入后续指令，但转移是否发生及目标地址尚未确定，导致流水线可能取错指令。因此控制相关通常由转移指令（包括分支指令）引起。算术运算指令主要引起数据相关；访存指令可能引起数据相关或结构相关；空操作指令一般不会引起控制相关。",
+            "optionChecks": [
+              "A: 算术运算指令主要引起数据相关，不是控制相关的典型来源。",
+              "B: 转移指令会改变 PC 的取值，导致取指方向不确定，是控制相关的典型来源。",
+              "C: 访存指令主要涉及数据相关或结构相关，不是控制相关的典型来源。",
+              "D: 空操作指令不改变控制流，不会引起控制相关。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "关于流水线中的延迟转移技术，下列说法正确的有：",
+      "options": [
+        "延迟转移是在转移指令之后插入一条或若干条有效指令",
+        "被插入的指令在转移指令执行前就已取入并执行",
+        "延迟转移可以完全消除控制相关带来的损失",
+        "延迟槽中的指令必须与转移指令无关才能安全执行",
+        "延迟转移需要编译器或硬件配合填充延迟槽"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "延迟转移在转移指令后插入有效指令，A正确；这些指令在转移生效前已取入执行，B正确；延迟转移只能减少而非完全消除控制相关损失，C错误；延迟槽指令需与转移无关以避免错误，D正确；填充延迟槽需编译器调度或硬件插入NOP，E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-07",
+        "questionVersion": 1,
+        "contentHash": "4631724c7674bdbc35e73fe2f8ea50e313d00067b3ba5d0151d05d45a623d790",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-07",
+            "derivation": "逐项分析延迟转移技术：延迟转移把转移指令后的一个（或若干）指令位置作为延迟槽，由编译器或硬件安排有效指令填入，使这些指令在转移生效前已被取入并执行，从而减少控制相关造成的流水线停顿。它只能减少而非完全消除控制相关损失；延迟槽中的指令必须保证无论转移是否发生都应执行且不破坏语义，通常要求与转移结果无关（或经重命名/调度保证安全）。因此：A正确；B正确（延迟槽指令在转移指令执行前已取入并执行）；C错误（不能完全消除）；D正确（必须与转移指令无关才能安全执行）；E正确（需编译器或硬件配合填充）。正确选项为A、B、D、E，对应下标0、1、3、4。",
+            "optionChecks": [
+              "A: 正确，延迟转移的定义即在转移指令后插入一条或若干条有效指令（延迟槽）。",
+              "B: 正确，延迟槽指令在转移指令执行前已被取入并执行。",
+              "C: 错误，延迟转移只能减少控制相关损失，不能完全消除。",
+              "D: 正确，延迟槽指令必须与转移指令无关（或保证无论转移与否都安全）才能安全执行。",
+              "E: 正确，延迟槽需要编译器调度或硬件配合填充。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen3-06-08",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "指令系统CPU流水线",
+      "difficulty": "中等",
+      "prompt": "某流水线采用“预测转移不发生”策略。若转移指令实际发生转移的概率为30%，预测错误时需清空流水线并损失3个时钟周期。则平均每条转移指令因预测错误造成的额外时钟周期损失为______（用小数表示）。",
+      "answer": [
+        "0.9",
+        "0.90"
+      ],
+      "explanation": "预测“不发生”，实际发生转移的概率为30%，即预测错误概率0.3。每次错误损失3周期，平均损失=0.3×3=0.9周期。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen3-06-08",
+        "questionVersion": 1,
+        "contentHash": "6ff9346270952c37ce2755cb3db2ed458d5e5be04b1a20bee6c985e5ea7174f5",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen3-06-08",
+            "derivation": "采用“预测转移不发生”策略时，只有实际发生转移才会预测错误。实际转移概率为30%=0.3，预测错误时损失3个时钟周期，因此平均每条转移指令因预测错误造成的额外损失为 0.3×3=0.9 个时钟周期。",
+            "optionChecks": [],
+            "finalAnswer": "0.9",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen3-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

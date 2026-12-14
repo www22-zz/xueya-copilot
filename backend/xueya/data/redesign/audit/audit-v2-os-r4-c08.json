@@ -1,0 +1,938 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:24:23+0800",
+  "total": 18,
+  "approved": 9,
+  "rejected": 9,
+  "questions": [
+    {
+      "id": "os-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "812426382097ee65c9b97a8d7ba8841f5412a473f042f3195206e3747f0a7eed",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n01-q1",
+          "derivation": "打开文件时，操作系统根据路径名逐级解析目录，找到文件并建立进程打开文件表项（含文件控制信息、当前读写位置等）。之后的 read/write 只需通过文件描述符索引该表项，即可直接定位文件对象并复用已建立的内核数据结构，避免重复路径解析和目录查找。文件描述符本身不决定磁盘物理布局，也不提供互斥打开或加密功能。",
+          "optionChecks": [
+            "A: 错误。磁盘连续存放由文件系统分配策略决定，与使用文件描述符无关。",
+            "B: 正确。文件描述符直接索引打开文件表项，避免每次读写重新解析路径和目录，并复用内核表项。",
+            "C: 错误。同一文件可被多个进程或同一进程多次打开，文件描述符不保证独占。",
+            "D: 错误。文件描述符不提供加密功能。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "70306ba12601a631b294388d81a4d5f11c6848eed85332712fee67dcee198e67",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "填空题可接受“文件读写位置”“文件偏移量”“文件位置”等表达；若严格按教材术语，常见答案为“文件读写位置”或“文件偏移量”。",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "derivation": "打开文件表项中保存文件的当前读写位置。每次 read/write 按当前位置访问数据，并在操作完成后将位置移动到本次操作结束处，因此下次操作从上次结束位置继续。该位置通常称为文件读写位置或文件偏移量，用指针表示。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "1. 打开文件时建立打开文件表项。\n2. 表项中记录文件当前读写位置。\n3. read/write 使用该位置访问数据。\n4. 操作完成后位置移动到本次结束处，供后续操作继续使用。\n5. 该位置通常称为文件读写位置或文件偏移量。",
+              "answer": "文件读写位置（或文件偏移量）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "填空题可接受“文件读写位置”“文件偏移量”“文件位置”等表达；若严格按教材术语，常见答案为“文件读写位置”或“文件偏移量”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:填空题可接受“文件读写位置”“文件偏移量”“文件位置”等表达；若严格按教材术语，常见答案为“文件读写位置”或“文件偏移量”。"
+      ]
+    },
+    {
+      "id": "os-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "f023575c4ee7da5c87624f4218811595dc9fa9188b44ee8b0a7d69e2baabb005",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "不同操作系统对删除已打开文件的策略不同，题目问“一般会怎样处理”，按 Unix/Linux 的延迟删除作答，并注明 Windows 可能拒绝删除。",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "derivation": "按文件系统调用的典型实现逐项说明；关闭与删除分别作用于进程的文件引用和目录/文件对象，二者语义不同。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "open：进程给出路径和访问方式；系统沿目录逐级查找并解析路径，检查权限；读取目录项和文件控制块/索引节点，建立或查找内存中的打开文件表项，记录文件位置、引用计数、访问模式等；向进程返回文件描述符/句柄。read：以文件描述符定位打开文件表项，检查可读权限和当前位置；按逻辑记录或字节范围计算磁盘块，必要时经缓冲区/缓存读取数据，进行必要的格式或边界处理；把数据复制到用户缓冲区，更新文件读写位置和统计信息，返回实际读取字节数。close：释放该进程对该文件的打开文件表项或减少引用计数；若引用计数归零，释放相关内存资源，必要时写回元数据/缓冲数据；删除进程文件描述符表中的对应项，之后该描述符不能再用于访问。",
+              "answer": "open：路径解析、权限检查、建立打开文件表项并返回文件描述符；read：定位记录/数据块，经缓冲读取并复制到用户空间，更新读写位置；close：释放打开文件表项和描述符，必要时写回元数据。"
+            },
+            "p2": {
+              "steps": "关闭文件只结束当前进程对该文件的打开引用，释放文件描述符和打开文件表资源，不改变目录结构，文件仍存在，其他进程仍可访问。删除文件是从目录中移除文件名/目录项并释放或回收文件占用的存储空间，使文件不再通过原路径可见。若删除时仍有进程打开该文件，常见实现（如 Unix/Linux）采用延迟删除：目录项被移除，但文件对象因打开引用计数仍保留，现有进程可继续读写，最后一个引用关闭后才真正释放空间；Windows 等系统可能因共享/删除标志而拒绝删除或延迟到所有句柄关闭。",
+              "answer": "关闭仅释放进程的打开引用，文件仍存在；删除移除目录项并回收文件。删除时若仍被打开，通常延迟释放，现有进程继续可用，最后关闭后才真正删除；部分系统可能拒绝删除。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "不同操作系统对删除已打开文件的策略不同，题目问“一般会怎样处理”，按 Unix/Linux 的延迟删除作答，并注明 Windows 可能拒绝删除。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:不同操作系统对删除已打开文件的策略不同，题目问“一般会怎样处理”，按 Unix/Linux 的延迟删除作答，并注明 Windows 可能拒绝删除。"
+      ]
+    },
+    {
+      "id": "os-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "bb7eead1ed722cc4f1bce3f57da429b45ddfa8f44744619e9f5fb928f1b3ad27",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q1",
+          "derivation": "需求是按记录号快速随机访问、记录定长且数量很大。流式文件没有记录定位语义；顺序文件适合顺序处理，按记录号定位通常需顺序扫描或顺序存储，随机访问不快；日志文件按时间组织，不能按记录号快速定位。索引文件为记录建立索引项，记录号可映射到存储地址，支持快速随机访问，最适合该需求。",
+          "optionChecks": [
+            "A: 无结构的流式文件按字节组织，不能按记录号快速定位，不合适。",
+            "B: 顺序文件适合顺序访问，按记录号随机访问通常需要扫描或顺序定位，不够快。",
+            "C: 索引文件通过索引表将记录号映射到存储位置，可快速随机访问，最合适。",
+            "D: 按时间排序的日志文件适合时间顺序处理，不能按记录号快速随机访问。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "1d4454eb6b729dc3bdf401e9bb2d35f4fd8a5562ab1d79927823409edd58fc5f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "derivation": "1000 条记录，每块最多 10 条，故数据块数为 1000/10 = 100。一级索引表恰好占 1 个磁盘块，说明索引项可全部装入该块，索引表本身只需读 1 次。按索引查找时，先读索引表块（1 次），再根据索引项读取目标记录所在的数据块（1 次），共 2 次。题目问“最多”，在一级索引且索引表恰好 1 块的条件下，最坏情况也是 2 次。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "dd071aee2f71d6a8b66c84fb317df031c650a686e537ff3c5734bb4ca9535ef1",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n02-q3",
+          "derivation": "分别比较三种逻辑结构，并分析树形目录的路径解析过程及线性表实现的性能问题。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "顺序文件：记录按关键字顺序或写入顺序连续存放，结构简单、存储密度高，适合批量顺序处理、全文件扫描；但按关键字随机查找需顺序扫描，效率低。索引文件：为记录建立索引表，索引项含关键字和记录地址，可快速随机查找；但需额外存储索引，且索引本身可能需要多级组织，适合随机访问频繁的场景。索引顺序文件：记录按关键字顺序存放，同时建立稀疏索引（如每块一个索引项），兼顾顺序处理和随机查找；查找时先查索引定位块，再在块内顺序查找，适合既需顺序处理又需随机查找、记录量较大的场景。",
+              "answer": "顺序文件适合顺序批量处理但随机查找慢；索引文件支持快速随机查找但有索引开销；索引顺序文件兼顾顺序处理与随机查找，适合记录量大且两种访问都有的场景。"
+            },
+            "p2": {
+              "steps": "绝对路径 /home/user/a.txt 从根目录开始解析：先读根目录，查找 home 得到其目录项（含 home 目录的物理位置）；再读 home 目录，查找 user；再读 user 目录，查找 a.txt，得到文件的物理位置（如 inode 或首块地址）。因此大致需解析根目录、home、user 三个目录，再访问 a.txt 的文件控制信息/数据。若目录采用线性表实现，每个目录内的目录项按线性表顺序存放，查找某目录项需逐项比较，平均比较次数约为表长的一半，最坏为表长；当目录项很多时，每次路径解析都要在多个目录中做线性查找，导致多次磁盘 I/O 和较多比较，故路径解析可能较慢。",
+              "answer": "需解析根目录、home、user 三个目录（再访问 a.txt）；线性表实现下目录项需逐项顺序查找，目录项多时比较次数和磁盘 I/O 增多，故路径解析可能较慢。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "30053e275e4d8c7a39d3d1fa3fe88b425bef53adc1800bd2a97e9b854f029d5b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n03-q1",
+          "derivation": "硬链接的本质是多个目录项（文件名）指向同一个 inode。A 与 B 共享同一 inode 和文件数据。删除 A 只是删除 A 对应的目录项，并将该 inode 的链接计数减 1；只有当链接计数降为 0 且没有进程打开该文件时，文件数据和 inode 才会被释放。因此 A 错误，B 正确。硬链接不是保存路径字符串的符号链接，C 错误。硬链接只能在同一文件系统（同一 inode 命名空间）内创建，不能跨文件系统，D 错误。",
+          "optionChecks": [
+            "A: 错误。删除 A 仅删除目录项并使链接计数减 1，数据不会立即释放，因为 B 仍指向同一 inode。",
+            "B: 正确。B 与 A 指向同一 inode，删除 A 后 B 仍可访问同一文件数据，inode 链接计数减 1。",
+            "C: 错误。保存路径字符串的是符号链接（软链接），硬链接是直接指向同一 inode 的目录项。",
+            "D: 错误。硬链接不能跨文件系统创建，跨文件系统只能用符号链接等方式。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "c3fe152c2de605b2b44d1ea89b940cbb7dee385ee5823cea81ba9f5038f8d4e6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c08-n03-q2",
+          "derivation": "建立硬链接时，会在目标目录中新增一个指向同一 inode 的目录项。为保证 inode 在所有链接都被删除前不被回收，文件系统必须增加该 inode 的链接计数。因此链接计数增加 1。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "硬链接创建过程：新增一个目录项指向已有 inode；inode 的 nlink 字段加 1。",
+              "answer": "增加"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "62d9530ad9f475670db7790790222d7f7f95dcc27e111a46d8316762508f1d7c",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n03-q3",
+          "derivation": "逐项判断：A：软链接（符号链接）本身是一个独立的文件，其数据内容保存的是目标文件的路径字符串，正确。B：目标文件删除后，硬链接仍指向同一 inode，只要还有链接计数，文件内容仍可访问；软链接则成为悬空链接，访问失败，二者行为不同，错误。C：ACL 可为具体用户或用户组分别设置读、写、执行等权限，粒度细于传统的三类用户权限位，正确。D：Unix 权限位按文件属主、同组用户和其他用户三类分别设置 rwx 权限，正确。因此正确选项为 A、C、D。",
+          "optionChecks": [
+            "A: 正确，软链接是独立文件，内容为目标路径",
+            "B: 错误，硬链接在目标删除后仍有效，软链接失效",
+            "C: 正确，ACL 支持按用户/用户组的细粒度权限",
+            "D: 正确，Unix 权限位分属主、同组、其他三类"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "c3347068f4be84d2fcee425405d89306d524e768ce2db51a7a1b2d24ac28ef38",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n04-q1",
+          "derivation": "inode 保存文件的元数据和数据块索引信息。文件大小、文件权限、数据块的索引指针（直接/间接索引）都保存在 inode 中。文件名保存在目录项（目录文件）中，用于将文件名映射到 inode 号，不保存在 inode 本身。因此不保存在 inode 中的是文件名。",
+          "optionChecks": [
+            "A: 文件大小保存在 inode 中",
+            "B: 文件权限保存在 inode 中",
+            "C: 文件名保存在目录项中，不在 inode 中",
+            "D: 数据块索引指针保存在 inode 中"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "3c9d0ac244f8b3bd98df593927e07b1e8a05a33cb5e2858b9e920157b52c3db9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c08-n04-q2",
+          "derivation": "磁盘块大小为 4 KB，即 4096 B；每个索引指针占 4 B。一级间接索引块本身是一个磁盘块，其中可容纳的指针数为 4096 B ÷ 4 B = 1024 个。因此该一级间接索引块最多可指向 1024 个数据块。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "5a946f55d294f2e4e94fed1761f1741dc015ce79ba8c921bcc1e9baef4e217fa",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未指定 GB/MB 的换算约定，按 1024 进制计算；若按 1000 进制，约 4.20 GB。; 题目未说明二级间接索引块是否计入 inode 可支持的最大文件大小，通常按数据块大小计算，索引块本身不计入文件内容大小。",
+        "result": {
+          "id": "os-c08-n04-q3",
+          "derivation": "先计算每个索引块可容纳的指针数：4 KB ÷ 4 B = 1024 个。直接索引可寻址 12 个数据块；一级间接索引可寻址 1024 个数据块；二级间接索引可寻址 1024×1024 个数据块。总数据块数为 12 + 1024 + 1024×1024 = 12 + 1024 + 1048576 = 1049612 个。最大文件大小为 1049612 × 4 KB = 4198448 KB，约 4099.65625 MB，约 4.0036 GB（按 1024 进制）。目录实现方面，线性表按顺序逐项比较文件名，哈希表按文件名哈希定位后在桶内查找。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "每个索引块指针数 = 4 KB / 4 B = 1024。直接索引块数 = 12；一级间接索引块数 = 1024；二级间接索引块数 = 1024 × 1024 = 1048576。总数据块数 = 12 + 1024 + 1048576 = 1049612。最大文件大小 = 1049612 × 4 KB = 4198448 KB = 4099.65625 MB ≈ 4.00 GB。",
+              "answer": "约 4.00 GB（精确为 4198448 KB，即 1049612 × 4 KB）"
+            },
+            "p2": {
+              "steps": "线性目录：将目录项按顺序存放在线性表中，查找时从头到尾逐项比较文件名，直到找到匹配项或遍历结束。优点是实现简单、结构紧凑、顺序遍历方便；缺点是查找时间复杂度为 O(n)，目录项较多时效率低。哈希目录：对文件名计算哈希值，定位到相应哈希桶，再在桶内查找匹配文件名。优点是平均查找时间复杂度接近 O(1)，适合大目录；缺点是需要处理哈希冲突，可能需要扩容或链地址法，且实现和空间开销较大。",
+              "answer": "线性目录：顺序逐项比较文件名，实现简单但查找 O(n)；哈希目录：按文件名哈希定位桶后查找，平均 O(1) 但需处理冲突且实现较复杂。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未指定 GB/MB 的换算约定，按 1024 进制计算；若按 1000 进制，约 4.20 GB。",
+            "题目未说明二级间接索引块是否计入 inode 可支持的最大文件大小，通常按数据块大小计算，索引块本身不计入文件内容大小。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未指定 GB/MB 的换算约定，按 1024 进制计算；若按 1000 进制，约 4.20 GB。; 题目未说明二级间接索引块是否计入 inode 可支持的最大文件大小，通常按数据块大小计算，索引块本身不计入文件内容大小。"
+      ]
+    },
+    {
+      "id": "os-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "58db375920a325e77ad1c3fa9f38015a88a281f3ac67a402c58d8bd578048d73",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n05-q1",
+          "derivation": "隐式链接分配把文件各盘块分散存放，每个盘块末尾保存指向下一盘块的指针。访问文件时必须从首块开始沿指针逐块查找，因此只能顺序访问；若要访问第 i 块，平均需查找约 i/2 个块，随机访问效率很低。此外，每个盘块中的指针占用该块的一部分存储空间，降低了有效存储容量。逐项判断：A 错误，隐式链接支持顺序访问；B 正确，准确概括了访问方式、随机访问效率和指针空间开销；C 错误，链接分配虽不产生外部碎片，但通常不会产生大量内部碎片，且这不是其主要缺点；D 错误，连续分配才要求文件占用连续空间，链接分配不要求。",
+          "optionChecks": [
+            "A: 错误，隐式链接分配支持顺序访问，只是不便于高效随机访问。",
+            "B: 正确，只能顺序访问，随机访问需沿指针逐块查找，效率低，且每块指针占用存储空间。",
+            "C: 错误，链接分配一般不产生大量内部碎片，且该表述不是其主要缺点。",
+            "D: 错误，要求连续磁盘空间是连续分配的特点，不是链接分配的特点。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "cc76521e5628f9aba44344b9573aaf4380fc20e6efe052048543b84d74e3a568",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c08-n05-q2",
+          "derivation": "磁盘块数为 2^20，每块对应位示图中的 1 位，因此位示图共有 2^20 位。换算为字节：2^20 位 ÷ 8 位/字节 = 2^17 字节。再换算为 KB（按 1 KB = 1024 字节 = 2^10 字节）：2^17 字节 ÷ 2^10 字节/KB = 2^7 KB = 128 KB。题目要求填整数，因此答案为 128。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "块数=2^20；位示图位数=2^20；字节数=2^20/8=2^17；KB数=2^17/2^10=2^7=128。",
+              "answer": "128"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c08-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "3aa0276498a0fad2fb25b978cb4a0174815ea0b50a53b20e70cc8f0fb9569636",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“目录”与“挂载点”均可接受，语义等价。",
+        "result": {
+          "id": "os-c08-n06-q2",
+          "derivation": "文件系统挂载（mount）是将一个文件系统的根目录关联到现有目录树中的一个目录，该目录称为挂载点（mount point）。挂载后，用户通过访问挂载点及其子路径即可访问该文件系统中的文件。因此空格应填“目录”（或“挂载点”）。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 挂载操作将文件系统的根与目录树中的某个目录关联。\n2. 该目录称为挂载点。\n3. 用户通过挂载点路径访问文件系统内容。",
+              "answer": "目录（挂载点）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "“目录”与“挂载点”均可接受，语义等价。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“目录”与“挂载点”均可接受，语义等价。"
+      ]
+    },
+    {
+      "id": "os-c08-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "03a9cf7add913c5faed0b822fb7805327906cc4c9eb6ebc9c350663ddf8c3610",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c08-n06-q3",
+          "derivation": "逐项分析：\nA. VFS（虚拟文件系统）提供统一的抽象接口，应用程序通过系统调用访问文件，无需关心底层具体文件系统类型，正确。\nB. 挂载文件系统到某目录时，该目录原有内容会被新挂载的文件系统根目录遮蔽（暂时隐藏），卸载后恢复，正确。\nC. 不同文件系统可以类型不同（如 ext4、tmpfs、procfs 等）在同一机器上共存，错误。\nD. 具体文件系统必须实现 VFS 定义的操作接口（如 inode 操作、文件读写等）才能接入，正确。",
+          "optionChecks": [
+            "A: 正确，VFS 屏蔽底层差异，提供统一接口。",
+            "B: 正确，挂载点原有内容被遮蔽，卸载后恢复。",
+            "C: 错误，不同类型的文件系统可共存。",
+            "D: 正确，具体文件系统需实现 VFS 接口。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c08-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "9e816e799e085d2cd3a9e3118d2aeb77f8dfd8838df4bcc65c1755272d6b95de",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n05-q3",
+          "derivation": "（1）成组链接法将空闲盘块按固定大小分组，每组的块号登记在下一组的空闲块中；系统在内存中保存当前组的块号表及剩余块数，分配时取表中块号，表空时把该块中登记的下一组块号调入内存，回收时反向入组。它适合大容量磁盘，是因为只需在内存中维护少量当前组信息，避免为海量空闲块建立并常驻庞大的位示图或空闲块表，空间开销小且分配回收效率较高。（2）块号 n=100，字长 32，字号=floor(100/32)=3，位号=100 mod 32=4。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 将空闲盘块按固定数量分组，每组的块号登记在下一组的空闲块中；内存中保存当前组的块号表和剩余块数。2. 分配时从当前组表中取一个空闲块号；若当前组用完，则把该空闲块中记录的下一组块号调入内存继续分配。3. 回收空闲块时将其块号登记到当前组，组满后可作为下一组的索引块。4. 大容量磁盘空闲块数量巨大，若全部登记在内存会占用过多空间；成组链接法只在内存保留当前组的少量信息，其余信息随空闲块保存在磁盘上，因此空间开销小、管理效率高。",
+              "answer": "成组链接法把空闲块分组，每组块号登记在下一组的空闲块中，内存仅保存当前组信息；分配/回收时按组调入或登记。它适合大容量磁盘，因为无需在内存中保存海量空闲块的完整位图或表，空间开销小且效率高。"
+            },
+            "p2": {
+              "steps": "字长 W=32，块号 n=100。字号 i=floor(n/W)=floor(100/32)=3；位号 j=n mod W=100-3*32=4。故对应第 3 字第 4 位。",
+              "answer": "字号 3，位号 4"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c08-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "ee1fdcbecccb73fa10143806d4fbcccb9eb889bfba0cdfddc00095f6c3dd51c3",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c08-n06-q1",
+          "derivation": "VFS 是操作系统内核中位于应用系统调用与具体文件系统之间的抽象层，定义统一的文件、目录、inode、超级块等对象和操作接口，使不同文件系统可被统一访问。逐项判断：A 描述的是具体文件系统/存储介质的职责；B 正是 VFS 的核心作用；C 分区与格式化属于磁盘管理工具或文件系统初始化职责；D VFS 不替代设备驱动，I/O 最终仍由块设备驱动完成。",
+          "optionChecks": [
+            "A: 错误，实际存储文件数据是具体文件系统和存储设备的职责，不是 VFS 的主要作用。",
+            "B: 正确，VFS 提供统一的调用接口和对象抽象，屏蔽不同具体文件系统的差异。",
+            "C: 错误，磁盘分区与格式化不属于 VFS 的职责。",
+            "D: 错误，VFS 不替代设备驱动程序，底层 I/O 仍由设备驱动完成。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c08-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

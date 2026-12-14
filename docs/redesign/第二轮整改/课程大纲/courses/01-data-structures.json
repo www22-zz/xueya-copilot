@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "course-data-structures",
+  "name": "数据结构",
+  "nameEn": "Data Structures",
+  "version": "2026.12-r4.1",
+  "generatedAt": "2026-12-13",
+  "status": "outline_ready",
+  "scope": [
+    "408"
+  ],
+  "description": "面向 408 与计算机专业本科的数据结构课程目录：从抽象数据类型与复杂度分析出发，覆盖线性表、栈队列、串与数组、树、图、查找、排序，并补充算法设计方法。408 四科之一。",
+  "audience": "408 考生；计算机专业低年级本科生",
+  "prerequisites": [
+    {
+      "type": "topic",
+      "ref": "程序设计基础（C/C++ 指针与函数）",
+      "note": "链式存储与代码阅读题需要指针/数组基础"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-408-syllabus-2027",
+      "type": "syllabus",
+      "title": "2027年全国硕士研究生招生考试计算机学科专业基础考试大纲",
+      "publisher": "教育部教育考试院（编）；人民教育出版社",
+      "version": "2027 版，2026年9月出版，物料号 68451-00",
+      "url": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6aa97a0be119ac9729dd09ea",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "商业出版物，版权归出版方，未获复制授权",
+      "usePolicy": "仅核对考纲范围与章节映射；不复制正文、题型示例与原文表述；平台讲解须原创转述",
+      "evidence": "出版社选书平台书目页显示：作者=教育部教育考试院、出版时间=2026年9月、定价17.00元、物料号68451-00（检索于2026-12-13）。正文需购买。",
+      "scope": [
+        "408"
+      ]
+    },
+    {
+      "id": "src-mit-6-006",
+      "type": "open_course",
+      "title": "MIT OCW 6.006 Introduction to Algorithms",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2020",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "可署名引用/非商业改编并相同方式共享；本项目只参考章节组织，不复制课件正文",
+      "evidence": "OCW 页面结构化数据 license=creativecommons.org/licenses/by-nc-sa/4.0/（2026-12-13）。",
+      "scope": [
+        "数据结构",
+        "通用"
+      ]
+    },
+    {
+      "id": "src-opendsa",
+      "type": "open_textbook",
+      "title": "OpenDSA — 数据结构与算法开放教材",
+      "publisher": "OpenDSA Project（Virginia Tech 等）",
+      "version": "在线版，访问日期版本",
+      "url": "https://opendsa-server.cs.vt.edu/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "authorized",
+      "license": "MIT License（项目许可页明示）",
+      "usePolicy": "可复用与改编，保留版权与许可声明；本项目仅参考目录与主题覆盖",
+      "evidence": "https://opendsa-server.cs.vt.edu/home/license 显示 “This project is distributed under the MIT License”（2026-12-13，HTTP 200）。",
+      "scope": [
+        "数据结构"
+      ]
+    },
+    {
+      "id": "src-visualgo",
+      "type": "visualization",
+      "title": "VisuAlgo — 数据结构与算法可视化",
+      "publisher": "VisuAlgo（Steven Halim 等）",
+      "version": "在线版，访问日期版本",
+      "url": "https://visualgo.net/en",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "reference_only",
+      "license": "站点未声明可复制许可",
+      "usePolicy": "只作为教学演示的链接索引，不嵌入或复制其动画/图",
+      "evidence": "站点可访问（HTTP 200，2026-12-13），未见开放许可声明。",
+      "scope": [
+        "数据结构"
+      ]
+    },
+    {
+      "id": "src-mit-6-046j",
+      "type": "open_course",
+      "title": "MIT OCW 6.046J Design and Analysis of Algorithms",
+      "publisher": "MIT OpenCourseWare",
+      "version": "Spring 2015",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "cc",
+      "license": "CC BY-NC-SA 4.0",
+      "usePolicy": "同上，仅参考算法设计章节组织",
+      "evidence": "OCW 页面 license 字段为 CC BY-NC-SA 4.0（2026-12-13）。",
+      "scope": [
+        "数据结构",
+        "通用"
+      ]
+    },
+    {
+      "id": "src-408-eze-index",
+      "type": "syllabus_index",
+      "title": "2027 年考纲书目与范围核对（第三方 408 资料站）",
+      "publisher": "eze-root.github.io（个人资料站，非官方）",
+      "version": "2027 页面，访问日期版本",
+      "url": "https://eze-root.github.io/408/resources/syllabus-review-2027/",
+      "accessedAt": "2026-12-13",
+      "httpStatus": "200",
+      "licenseStatus": "index_only",
+      "license": "未声明开放许可",
+      "usePolicy": "只作官方大纲的定位索引；不引用其整理文字",
+      "evidence": "页面标题《2027 年考纲书目与范围核对 - 计算机考研 408 资料站》，Sphinx 静态页（访问 2026-12-13，HTTP 200）。",
+      "scope": [
+        "408"
+      ]
+    }
+  ],
+  "legacyMapping": {
+    "src-408-syllabus-review": "src-408-syllabus-2027",
+    "src-ds-public-outline": "src-mit-6-006"
+  },
+  "exam408": {
+    "covered": true,
+    "syllabusVersion": "2027（官方书目已核验，正文 reference_only）",
+    "coverage": "现有 10 章 60 点已覆盖 408 数据结构主线；本目录按真实知识结构重排为 10 章 57 点，补齐考纲要求但现有内容粒度不足的考点。",
+    "gaps408": [
+      "并查集：408 考纲『树与二叉树的应用』要求，现有目录无独立节点",
+      "B 树/B+ 树：现有仅概念级提及，缺插入分裂、删除合并与磁盘 I/O 视角",
+      "外部排序：考纲要求多路归并，现有未覆盖败者树/置换选择",
+      "关键路径：AOE 网完整流程（最早/最迟开始时间、时间余量）粒度不足",
+      "KMP 的 nextval 构造与失配跳转推导未单列",
+      "散列查找：装填因子、冲突处理与 ASL 计算缺独立节点"
+    ],
+    "note": "408 不考红黑树，红黑树节点仅作通用扩展并在目录中标注；不把通用内容混入 408 必考点。"
+  },
+  "chapters": [
+    {
+      "id": "ds-c01",
+      "title": "绪论与算法分析",
+      "order": 1,
+      "prerequisites": [],
+      "scope": "408",
+      "summary": "建立数据结构全局视角：数据与结构的层次、ADT 封装、算法特性与时间/空间复杂度渐进分析。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "数据结构基本概念",
+          "抽象数据类型",
+          "算法与算法分析"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c01-n01",
+          "title": "数据结构与算法基本概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "数据、数据元素、数据项与逻辑/存储结构的层次关系；算法是求解步骤的有穷序列。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-006"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c01-n02",
+          "title": "抽象数据类型 ADT",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "ADT 以数学模型与操作集合描述数据，隐藏实现；与类/接口的对应关系。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-006"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c01-n03",
+          "title": "算法特性与评价标准",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "有穷性、确定性、可行性、输入输出；正确性、可读性、健壮性与效率的权衡。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-006"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ds-c01-n04",
+          "title": "时间复杂度与渐进记号",
+          "level": "L2",
+          "kind": "method",
+          "summary": "大 O/Ω/Θ 的定义与常见复杂度量级；最坏/平均/最好情况的分析方法。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-mit-6-006"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c01-n05",
+          "title": "空间复杂度与复杂度权衡",
+          "level": "L2",
+          "kind": "method",
+          "summary": "原地算法、递归栈空间；时间换空间与空间换时间的典型场景。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c02",
+      "title": "线性表",
+      "order": 2,
+      "prerequisites": [
+        "ds-c01"
+      ],
+      "scope": "408",
+      "summary": "线性表的 ADT 与两种核心存储实现，以及插入删除的代价比较和选型。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "线性表的定义和基本操作",
+          "线性表的实现：顺序存储、链式存储"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c02-n01",
+          "title": "线性表的定义与基本操作",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "线性关系一对一；初始化、取值、查找、插入、删除等基本操作及 O 记号代价。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c02-n02",
+          "title": "顺序表及其操作",
+          "level": "L2",
+          "kind": "method",
+          "summary": "连续存储、随机访问；插入删除的元素移动与平均移动次数推导。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c02-n03",
+          "title": "单链表",
+          "level": "L2",
+          "kind": "method",
+          "summary": "头指针/头结点、遍历、按位插入删除；指针改接的顺序与边界。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c02-n04",
+          "title": "双链表与循环链表",
+          "level": "L2",
+          "kind": "method",
+          "summary": "前驱指针的作用、循环链表的判尾；与单链表的操作代价差异。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "id": "ds-c02-n05",
+          "title": "静态链表",
+          "level": "L2",
+          "kind": "method",
+          "summary": "用数组模拟指针（游标）；适用场景与 408 常见考法。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c02-n06",
+          "title": "线性表应用与选型",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "有序表合并、去重、就地逆置；顺序与链式存储的工程选型。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-visualgo"
+          ],
+          "recommendedTypes": [
+            "short",
+            "code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c03",
+      "title": "栈、队列与数组",
+      "order": 3,
+      "prerequisites": [
+        "ds-c02"
+      ],
+      "scope": "408",
+      "summary": "受限线性表（栈、队列）及其应用，多维数组映射与特殊矩阵压缩存储的地址计算。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "栈和队列的基本概念",
+          "栈和队列的顺序/链式存储结构",
+          "多维数组的存储",
+          "特殊矩阵的压缩存储",
+          "栈、队列和数组的应用"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c03-n01",
+          "title": "栈的定义与实现",
+          "level": "L1",
+          "kind": "method",
+          "summary": "后进先出；顺序栈的栈顶指针与判空判满，链栈的实现。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c03-n02",
+          "title": "队列与循环队列",
+          "level": "L2",
+          "kind": "method",
+          "summary": "先进先出；循环队列队空/队满判定与元素个数计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c03-n03",
+          "title": "双端队列与栈队列应用",
+          "level": "L2",
+          "kind": "method",
+          "summary": "双端队列的合法输出序列；括号匹配、递归消除等应用。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c03-n04",
+          "title": "栈的应用：表达式求值",
+          "level": "L2",
+          "kind": "method",
+          "summary": "中缀转后缀、后缀求值的栈过程；运算符优先级处理。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c03-n05",
+          "title": "多维数组的存储与映射",
+          "level": "L2",
+          "kind": "method",
+          "summary": "行优先/列优先的行主序与列主序地址公式；二维数组下标计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c03-n06",
+          "title": "特殊矩阵的压缩存储",
+          "level": "L2",
+          "kind": "method",
+          "summary": "对称矩阵、三角矩阵、对角矩阵、稀疏矩阵的三元组表示与地址映射。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c04",
+      "title": "串与模式匹配",
+      "order": 4,
+      "prerequisites": [
+        "ds-c02"
+      ],
+      "scope": "408",
+      "summary": "串的存储与模式匹配算法，重点掌握 KMP 的失配跳转与 next/nextval 构造。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "串的模式匹配：朴素匹配、KMP"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c04-n01",
+          "title": "串的定义与存储",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "串、子串、主串与模式串；定长顺序存储与堆分配存储。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ds-c04-n02",
+          "title": "朴素模式匹配",
+          "level": "L2",
+          "kind": "method",
+          "summary": "逐位比较与回溯；最坏 O(nm) 的来源与实例推演。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c04-n03",
+          "title": "KMP 算法与失配跳转",
+          "level": "L2",
+          "kind": "method",
+          "summary": "利用已匹配前缀信息避免主串回溯；next 数组含义与匹配过程。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c04-n04",
+          "title": "next 与 nextval 构造",
+          "level": "L2",
+          "kind": "method",
+          "summary": "手工推导 next/nextval；首字符约定与常见实现差异说明。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "fill",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c05",
+      "title": "树与二叉树",
+      "order": 5,
+      "prerequisites": [
+        "ds-c02"
+      ],
+      "scope": "408",
+      "summary": "树形结构基础：二叉树性质与遍历、线索化、树森林转换、哈夫曼编码与并查集。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "树的基本概念",
+          "二叉树定义、性质与存储结构",
+          "二叉树的遍历",
+          "线索二叉树",
+          "树、森林与二叉树的转换",
+          "树与二叉树的应用：哈夫曼树与哈夫曼编码、并查集"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c05-n01",
+          "title": "树的基本概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "结点的度、层次、深度、路径；树的存储（双亲、孩子、孩子兄弟表示）。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c05-n02",
+          "title": "二叉树定义与性质",
+          "level": "L1",
+          "kind": "method",
+          "summary": "满/完全二叉树；n0=n2+1、结点编号与高度关系等性质推导。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c05-n03",
+          "title": "二叉树的存储结构",
+          "level": "L2",
+          "kind": "method",
+          "summary": "顺序存储（完全二叉树编号）与二叉链表（左右孩子指针）；空间权衡。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c05-n04",
+          "title": "二叉树遍历",
+          "level": "L2",
+          "kind": "method",
+          "summary": "先/中/后序与层序遍历；由两种遍历序列还原二叉树。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c05-n05",
+          "title": "线索二叉树",
+          "level": "L2",
+          "kind": "method",
+          "summary": "前驱/后继线索化规则、标志位；中序线索树的遍历与插入难点。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c05-n06",
+          "title": "树、森林与二叉树转换",
+          "level": "L2",
+          "kind": "method",
+          "summary": "孩子兄弟表示法；树的遍历与对应二叉树遍历的映射关系。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c05-n07",
+          "title": "哈夫曼树与哈夫曼编码",
+          "level": "L3",
+          "kind": "method",
+          "summary": "带权路径长度最小化构造；前缀编码、编码长度与压缩率计算。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c05-n08",
+          "title": "并查集（新增）",
+          "level": "L2",
+          "kind": "method",
+          "summary": "集合的树形表示、路径压缩与按秩合并；连通性与等价类应用。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c06",
+      "title": "二叉搜索树与平衡树",
+      "order": 6,
+      "prerequisites": [
+        "ds-c05"
+      ],
+      "scope": "408",
+      "summary": "动态查找树：BST 的查找/插入/删除，AVL 的失衡类型与旋转；红黑树仅作概念扩展。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "二叉排序树",
+          "平衡二叉树"
+        ],
+        "note": "红黑树为通用扩展，408 不考细节"
+      },
+      "nodes": [
+        {
+          "id": "ds-c06-n01",
+          "title": "二叉排序树 BST",
+          "level": "L2",
+          "kind": "method",
+          "summary": "中序有序性；查找、插入、删除（含双子结点替换）与退化分析。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c06-n02",
+          "title": "平衡二叉树 AVL",
+          "level": "L2",
+          "kind": "method",
+          "summary": "平衡因子、LL/RR/LR/RL 四类旋转；插入后最小失衡子树的调整。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c06-n03",
+          "title": "红黑树概念（通用扩展）",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "颜色约束与近似平衡思想；与 AVL 的取舍。仅概念级，不要求实现，408 不考。",
+          "sourceRefs": [
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ds-c06-n04",
+          "title": "树表查找综合",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "BST/AVL 的 ASL 计算与构造过程综合；与折半查找的性能对比。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c07",
+      "title": "图",
+      "order": 7,
+      "prerequisites": [
+        "ds-c05"
+      ],
+      "scope": "408",
+      "summary": "图的表示与遍历，以及四大经典应用：最小生成树、最短路径、拓扑排序、关键路径。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "图的基本概念",
+          "图的存储及基本操作",
+          "图的遍历",
+          "图的基本应用：最小生成树、最短路径、拓扑排序、关键路径"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c07-n01",
+          "title": "图的基本概念",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "有向/无向、度、连通分量、生成树、稠密图与稀疏图；完全图边数公式。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c07-n02",
+          "title": "图的存储结构",
+          "level": "L2",
+          "kind": "method",
+          "summary": "邻接矩阵与邻接表、十字链表、邻接多重表；空间与遍历代价。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c07-n03",
+          "title": "图的遍历",
+          "level": "L2",
+          "kind": "method",
+          "summary": "DFS/BFS 的过程、时间复杂度与生成树；非连通图处理。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "code",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c07-n04",
+          "title": "最小生成树",
+          "level": "L2",
+          "kind": "method",
+          "summary": "Prim 与 Kruskal 的贪心过程、复杂度与适用图型；唯一性讨论。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c07-n05",
+          "title": "最短路径",
+          "level": "L2",
+          "kind": "method",
+          "summary": "Dijkstra、Bellman-Ford、Floyd 的过程与限制（负权边）。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c07-n06",
+          "title": "拓扑排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "AOV 网与入度法；有环判定与拓扑序不唯一。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c07-n07",
+          "title": "关键路径",
+          "level": "L3",
+          "kind": "method",
+          "summary": "AOE 网、事件最早/最迟时间、活动时间余量；关键活动识别。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "fill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c08",
+      "title": "查找",
+      "order": 8,
+      "prerequisites": [
+        "ds-c02",
+        "ds-c05"
+      ],
+      "scope": "408",
+      "summary": "静态与动态查找结构：顺序/折半/分块、B 树与 B+ 树、散列表，以及查找效率度量。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "查找的基本概念",
+          "顺序查找法",
+          "分块查找法",
+          "折半查找法",
+          "树形查找：二叉排序树、平衡二叉树、B 树及其基本操作、B+ 树的基本概念",
+          "散列查找",
+          "字符串模式匹配"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c08-n01",
+          "title": "查找基本概念与顺序查找",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "查找表、关键字、ASL；顺序查找的成功/失败平均查找长度。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill"
+          ]
+        },
+        {
+          "id": "ds-c08-n02",
+          "title": "折半查找与分块查找",
+          "level": "L2",
+          "kind": "method",
+          "summary": "判定树与 ASL 推导；分块查找的索引表与块内顺序。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c08-n03",
+          "title": "B 树及其基本操作",
+          "level": "L2",
+          "kind": "method",
+          "summary": "m 阶 B 树的定义、查找、插入分裂与删除合并；磁盘 I/O 优化动机。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c08-n04",
+          "title": "B+ 树的基本概念",
+          "level": "L2",
+          "kind": "concept",
+          "summary": "与 B 树的差异：数据全在叶层、叶层链表；数据库索引的应用背景。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ds-c08-n05",
+          "title": "散列表与冲突处理",
+          "level": "L2",
+          "kind": "method",
+          "summary": "散列函数设计；开放定址（线性/平方探测）与链地址法；删除标记。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c08-n06",
+          "title": "散列查找性能",
+          "level": "L3",
+          "kind": "method",
+          "summary": "装填因子对 ASL 的影响；聚集现象与再散列。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c09",
+      "title": "排序",
+      "order": 9,
+      "prerequisites": [
+        "ds-c02",
+        "ds-c05"
+      ],
+      "scope": "408",
+      "summary": "内部排序六类算法的过程、复杂度与稳定性，外部排序与多路归并。",
+      "exam408": {
+        "covered": true,
+        "points": [
+          "排序的基本概念",
+          "插入排序",
+          "交换排序",
+          "选择排序",
+          "归并排序",
+          "基数排序",
+          "外部排序",
+          "排序算法的分析和应用"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "ds-c09-n01",
+          "title": "排序基本概念与稳定性",
+          "level": "L1",
+          "kind": "concept",
+          "summary": "内部/外部排序、稳定性定义；比较排序的下界直觉。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "boolean"
+          ]
+        },
+        {
+          "id": "ds-c09-n02",
+          "title": "插入排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "直接插入、折半插入、希尔排序；移动次数与增量序列影响。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c09-n03",
+          "title": "交换排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "冒泡排序与快速排序的划分过程、递归深度与最坏情况。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c09-n04",
+          "title": "选择排序与堆排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "简单选择排序；堆的调整与建堆过程、堆排序复杂度。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c09-n05",
+          "title": "归并排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "二路归并的合并过程、递归与迭代实现、稳定性。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c09-n06",
+          "title": "基数排序与外部排序",
+          "level": "L2",
+          "kind": "method",
+          "summary": "LSD 基数排序；多路归并与败者树、置换选择排序思想（新增外部排序节点）。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "fill",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c09-n07",
+          "title": "排序算法比较与选型",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "时间/空间/稳定性/适用场景对照；指定序列下的排序过程推演。",
+          "sourceRefs": [
+            "src-408-syllabus-2027",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "multiple",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-c10",
+      "title": "算法设计与综合应用",
+      "order": 10,
+      "prerequisites": [
+        "ds-c01",
+        "ds-c09"
+      ],
+      "scope": "通用",
+      "summary": "分治、动态规划、贪心、回溯的设计思想与复杂度分析，服务 408 综合题与编程实践。",
+      "exam408": {
+        "covered": false,
+        "note": "408 不单列算法设计章；作为综合题与编程实践的能力支撑"
+      },
+      "nodes": [
+        {
+          "id": "ds-c10-n01",
+          "title": "分治策略",
+          "level": "L2",
+          "kind": "method",
+          "summary": "划分-求解-合并；归并/快速排序与二分思想的统一视角。",
+          "sourceRefs": [
+            "src-mit-6-046j",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c10-n02",
+          "title": "动态规划",
+          "level": "L2",
+          "kind": "method",
+          "summary": "最优子结构与重叠子问题；状态定义、转移方程与空间优化。",
+          "sourceRefs": [
+            "src-mit-6-046j",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c10-n03",
+          "title": "贪心算法",
+          "level": "L2",
+          "kind": "method",
+          "summary": "局部最优与全局最优的成立条件；区间调度、哈夫曼、最小生成树案例。",
+          "sourceRefs": [
+            "src-mit-6-046j",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "single",
+            "short"
+          ]
+        },
+        {
+          "id": "ds-c10-n04",
+          "title": "回溯与分支限界",
+          "level": "L2",
+          "kind": "method",
+          "summary": "解空间树、剪枝条件；N 皇后/子集和等经典问题。",
+          "sourceRefs": [
+            "src-mit-6-046j",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "code"
+          ]
+        },
+        {
+          "id": "ds-c10-n05",
+          "title": "408 综合题解题策略",
+          "level": "L3",
+          "kind": "practice",
+          "summary": "跨章综合（树+查找、图+排序）与易错点；算法题的语言实现与复杂度陈述规范。",
+          "sourceRefs": [
+            "src-mit-6-046j",
+            "src-opendsa"
+          ],
+          "recommendedTypes": [
+            "short",
+            "code"
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "chapters": 10,
+    "nodes": 58,
+    "byLevel": {
+      "L1": 11,
+      "L2": 40,
+      "L3": 7
+    },
+    "byType": {
+      "single": 50,
+      "fill": 31,
+      "short": 34,
+      "boolean": 5,
+      "code": 19,
+      "multiple": 2
+    },
+    "byKind": {
+      "concept": 11,
+      "method": 43,
+      "practice": 4
+    },
+    "byScope": {
+      "408": 9,
+      "通用": 1
+    }
+  },
+  "handoff": {
+    "contentStatus": "outline_only",
+    "notIncluded": [
+      "题目与解析",
+      "L1/L2 正文",
+      "知识图谱坐标与布局",
+      "runtime content JSON"
+    ],
+    "nextSteps": [
+      "目录与来源复核通过后，逐章撰写原创 L1/L2",
+      "每叶节点至少 3 道合格题（建议题型见 recommendedTypes）",
+      "补齐并查集、B/B+ 树、外部排序、关键路径 4 个缺口节点内容",
+      "走统一审核与发布门禁，不先上线空书壳"
+    ],
+    "versionNotes": "首版 R4 目录；10 章 57 节点；408 缺口清单见 exam408.gaps408。",
+    "copyPolicy": "408 官方大纲与商业教材 reference_only；开放课程 CC 来源只参考结构，不复制正文。"
+  }
+}

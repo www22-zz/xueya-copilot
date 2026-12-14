@@ -1,0 +1,3018 @@
+{
+  "courseId": "course-deep-learning",
+  "courseName": "深度学习",
+  "total": 147,
+  "byType": {
+    "single": 49,
+    "fill": 49,
+    "multiple": 16,
+    "short": 33
+  },
+  "chapters": 10,
+  "leafNodes": 49,
+  "perNode": {
+    "dl-c01-n01": 3,
+    "dl-c01-n02": 3,
+    "dl-c01-n03": 3,
+    "dl-c01-n04": 3,
+    "dl-c02-n01": 3,
+    "dl-c02-n02": 3,
+    "dl-c02-n03": 3,
+    "dl-c02-n04": 3,
+    "dl-c02-n05": 3,
+    "dl-c03-n01": 3,
+    "dl-c03-n02": 3,
+    "dl-c03-n03": 3,
+    "dl-c03-n04": 3,
+    "dl-c03-n05": 3,
+    "dl-c03-n06": 3,
+    "dl-c04-n01": 3,
+    "dl-c04-n02": 3,
+    "dl-c04-n03": 3,
+    "dl-c04-n04": 3,
+    "dl-c04-n05": 3,
+    "dl-c04-n06": 3,
+    "dl-c05-n01": 3,
+    "dl-c05-n02": 3,
+    "dl-c05-n03": 3,
+    "dl-c05-n04": 3,
+    "dl-c05-n05": 3,
+    "dl-c06-n01": 3,
+    "dl-c06-n02": 3,
+    "dl-c06-n03": 3,
+    "dl-c06-n04": 3,
+    "dl-c07-n01": 3,
+    "dl-c07-n02": 3,
+    "dl-c07-n03": 3,
+    "dl-c07-n04": 3,
+    "dl-c07-n05": 3,
+    "dl-c07-n06": 3,
+    "dl-c08-n01": 3,
+    "dl-c08-n02": 3,
+    "dl-c08-n03": 3,
+    "dl-c08-n04": 3,
+    "dl-c09-n01": 3,
+    "dl-c09-n02": 3,
+    "dl-c09-n03": 3,
+    "dl-c09-n04": 3,
+    "dl-c10-n01": 3,
+    "dl-c10-n02": 3,
+    "dl-c10-n03": 3,
+    "dl-c10-n04": 3,
+    "dl-c10-n05": 3
+  },
+  "tasks": [
+    {
+      "planIndex": 1,
+      "qid": "dl-c01-n01-q1",
+      "nodeId": "dl-c01-n01",
+      "type": "single",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "表示学习与深度学习",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "手工特征到端到端表示学习；深度=多层非线性变换。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 2,
+      "qid": "dl-c01-n01-q2",
+      "nodeId": "dl-c01-n01",
+      "type": "fill",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "表示学习与深度学习",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "手工特征到端到端表示学习；深度=多层非线性变换。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 3,
+      "qid": "dl-c01-n01-q3",
+      "nodeId": "dl-c01-n01",
+      "type": "multiple",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "表示学习与深度学习",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "手工特征到端到端表示学习；深度=多层非线性变换。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 4,
+      "qid": "dl-c01-n02-q1",
+      "nodeId": "dl-c01-n02",
+      "type": "single",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "发展脉络与典型应用",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机、反向传播、ImageNet 与 Transformer 的里程碑；应用领域概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 5,
+      "qid": "dl-c01-n02-q2",
+      "nodeId": "dl-c01-n02",
+      "type": "fill",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "发展脉络与典型应用",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机、反向传播、ImageNet 与 Transformer 的里程碑；应用领域概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 6,
+      "qid": "dl-c01-n02-q3",
+      "nodeId": "dl-c01-n02",
+      "type": "multiple",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "发展脉络与典型应用",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机、反向传播、ImageNet 与 Transformer 的里程碑；应用领域概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 7,
+      "qid": "dl-c01-n03-q1",
+      "nodeId": "dl-c01-n03",
+      "type": "single",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "硬件与框架概览",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "CPU/GPU/TPU 的分工与显存/带宽瓶颈；PyTorch/TensorFlow 定位。仅概念，不要求 GPU 实操。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 8,
+      "qid": "dl-c01-n03-q2",
+      "nodeId": "dl-c01-n03",
+      "type": "fill",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "硬件与框架概览",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "CPU/GPU/TPU 的分工与显存/带宽瓶颈；PyTorch/TensorFlow 定位。仅概念，不要求 GPU 实操。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 9,
+      "qid": "dl-c01-n03-q3",
+      "nodeId": "dl-c01-n03",
+      "type": "multiple",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "硬件与框架概览",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "CPU/GPU/TPU 的分工与显存/带宽瓶颈；PyTorch/TensorFlow 定位。仅概念，不要求 GPU 实操。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 10,
+      "qid": "dl-c01-n04-q1",
+      "nodeId": "dl-c01-n04",
+      "type": "single",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "学习范式与工程流程",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据-模型-损失-优化-评估闭环；训练/验证/测试与迭代流程。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 11,
+      "qid": "dl-c01-n04-q2",
+      "nodeId": "dl-c01-n04",
+      "type": "fill",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "学习范式与工程流程",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据-模型-损失-优化-评估闭环；训练/验证/测试与迭代流程。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 12,
+      "qid": "dl-c01-n04-q3",
+      "nodeId": "dl-c01-n04",
+      "type": "short",
+      "chapterId": "dl-c01",
+      "chapter": "深度学习概论",
+      "title": "学习范式与工程流程",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据-模型-损失-优化-评估闭环；训练/验证/测试与迭代流程。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 13,
+      "qid": "dl-c02-n01-q1",
+      "nodeId": "dl-c02-n01",
+      "type": "single",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "张量数据结构与运算",
+      "level": "L2",
+      "kind": "method",
+      "summary": "张量维度、索引、矩阵乘法与逐元素运算；内存布局概念。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 14,
+      "qid": "dl-c02-n01-q2",
+      "nodeId": "dl-c02-n01",
+      "type": "fill",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "张量数据结构与运算",
+      "level": "L2",
+      "kind": "method",
+      "summary": "张量维度、索引、矩阵乘法与逐元素运算；内存布局概念。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 15,
+      "qid": "dl-c02-n01-q3",
+      "nodeId": "dl-c02-n01",
+      "type": "multiple",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "张量数据结构与运算",
+      "level": "L2",
+      "kind": "method",
+      "summary": "张量维度、索引、矩阵乘法与逐元素运算；内存布局概念。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 16,
+      "qid": "dl-c02-n02-q1",
+      "nodeId": "dl-c02-n02",
+      "type": "single",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "广播与形状规则",
+      "level": "L2",
+      "kind": "method",
+      "summary": "广播对齐规则、形状错误排查；批维度的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 17,
+      "qid": "dl-c02-n02-q2",
+      "nodeId": "dl-c02-n02",
+      "type": "fill",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "广播与形状规则",
+      "level": "L2",
+      "kind": "method",
+      "summary": "广播对齐规则、形状错误排查；批维度的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 18,
+      "qid": "dl-c02-n02-q3",
+      "nodeId": "dl-c02-n02",
+      "type": "multiple",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "广播与形状规则",
+      "level": "L2",
+      "kind": "method",
+      "summary": "广播对齐规则、形状错误排查；批维度的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 19,
+      "qid": "dl-c02-n03-q1",
+      "nodeId": "dl-c02-n03",
+      "type": "single",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "计算图与反向传播",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向计算图、链式法则、梯度累积；叶子节点与 detach 语义。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 20,
+      "qid": "dl-c02-n03-q2",
+      "nodeId": "dl-c02-n03",
+      "type": "fill",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "计算图与反向传播",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向计算图、链式法则、梯度累积；叶子节点与 detach 语义。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 21,
+      "qid": "dl-c02-n03-q3",
+      "nodeId": "dl-c02-n03",
+      "type": "short",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "计算图与反向传播",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向计算图、链式法则、梯度累积；叶子节点与 detach 语义。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 22,
+      "qid": "dl-c02-n04-q1",
+      "nodeId": "dl-c02-n04",
+      "type": "single",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "自动微分实现机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向/反向模式自动微分；动态图与静态图取舍。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 23,
+      "qid": "dl-c02-n04-q2",
+      "nodeId": "dl-c02-n04",
+      "type": "fill",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "自动微分实现机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向/反向模式自动微分；动态图与静态图取舍。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 24,
+      "qid": "dl-c02-n04-q3",
+      "nodeId": "dl-c02-n04",
+      "type": "short",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "自动微分实现机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "前向/反向模式自动微分；动态图与静态图取舍。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 25,
+      "qid": "dl-c02-n05-q1",
+      "nodeId": "dl-c02-n05",
+      "type": "single",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "PyTorch 张量编程（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 tensor/autograd 完成小规模梯度计算；只跑 CPU。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-pytorch",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 26,
+      "qid": "dl-c02-n05-q2",
+      "nodeId": "dl-c02-n05",
+      "type": "fill",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "PyTorch 张量编程（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 tensor/autograd 完成小规模梯度计算；只跑 CPU。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-pytorch",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 27,
+      "qid": "dl-c02-n05-q3",
+      "nodeId": "dl-c02-n05",
+      "type": "short",
+      "chapterId": "dl-c02",
+      "chapter": "张量与自动微分",
+      "title": "PyTorch 张量编程（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 tensor/autograd 完成小规模梯度计算；只跑 CPU。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-pytorch",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 28,
+      "qid": "dl-c03-n01-q1",
+      "nodeId": "dl-c03-n01",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "感知机与线性可分性",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机模型与 XOR 局限；线性可分边界。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 29,
+      "qid": "dl-c03-n01-q2",
+      "nodeId": "dl-c03-n01",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "感知机与线性可分性",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机模型与 XOR 局限；线性可分边界。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 30,
+      "qid": "dl-c03-n01-q3",
+      "nodeId": "dl-c03-n01",
+      "type": "multiple",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "感知机与线性可分性",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "感知机模型与 XOR 局限；线性可分边界。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 31,
+      "qid": "dl-c03-n02-q1",
+      "nodeId": "dl-c03-n02",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "多层感知机与万能近似",
+      "level": "L2",
+      "kind": "method",
+      "summary": "隐藏层与非线性堆叠；万能近似定理的直觉与局限。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 32,
+      "qid": "dl-c03-n02-q2",
+      "nodeId": "dl-c03-n02",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "多层感知机与万能近似",
+      "level": "L2",
+      "kind": "method",
+      "summary": "隐藏层与非线性堆叠；万能近似定理的直觉与局限。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 33,
+      "qid": "dl-c03-n02-q3",
+      "nodeId": "dl-c03-n02",
+      "type": "short",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "多层感知机与万能近似",
+      "level": "L2",
+      "kind": "method",
+      "summary": "隐藏层与非线性堆叠；万能近似定理的直觉与局限。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 34,
+      "qid": "dl-c03-n03-q1",
+      "nodeId": "dl-c03-n03",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "激活函数与非线性",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Sigmoid/Tanh/ReLU/GELU 的梯度特性与选择。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 35,
+      "qid": "dl-c03-n03-q2",
+      "nodeId": "dl-c03-n03",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "激活函数与非线性",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Sigmoid/Tanh/ReLU/GELU 的梯度特性与选择。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 36,
+      "qid": "dl-c03-n03-q3",
+      "nodeId": "dl-c03-n03",
+      "type": "multiple",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "激活函数与非线性",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Sigmoid/Tanh/ReLU/GELU 的梯度特性与选择。",
+      "recommendedTypes": [
+        "single",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 37,
+      "qid": "dl-c03-n04-q1",
+      "nodeId": "dl-c03-n04",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "损失函数与输出层设计",
+      "level": "L2",
+      "kind": "method",
+      "summary": "回归/二分类/多分类的损失与输出激活匹配；数值稳定性。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 38,
+      "qid": "dl-c03-n04-q2",
+      "nodeId": "dl-c03-n04",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "损失函数与输出层设计",
+      "level": "L2",
+      "kind": "method",
+      "summary": "回归/二分类/多分类的损失与输出激活匹配；数值稳定性。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 39,
+      "qid": "dl-c03-n04-q3",
+      "nodeId": "dl-c03-n04",
+      "type": "short",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "损失函数与输出层设计",
+      "level": "L2",
+      "kind": "method",
+      "summary": "回归/二分类/多分类的损失与输出激活匹配；数值稳定性。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 40,
+      "qid": "dl-c03-n05-q1",
+      "nodeId": "dl-c03-n05",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "参数初始化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "零初始化问题、Xavier/He 初始化；方差传播直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 41,
+      "qid": "dl-c03-n05-q2",
+      "nodeId": "dl-c03-n05",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "参数初始化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "零初始化问题、Xavier/He 初始化；方差传播直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 42,
+      "qid": "dl-c03-n05-q3",
+      "nodeId": "dl-c03-n05",
+      "type": "multiple",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "参数初始化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "零初始化问题、Xavier/He 初始化；方差传播直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 43,
+      "qid": "dl-c03-n06-q1",
+      "nodeId": "dl-c03-n06",
+      "type": "single",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "反向传播推导与实现（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "手推两层网络梯度并与 autograd 结果对照（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 44,
+      "qid": "dl-c03-n06-q2",
+      "nodeId": "dl-c03-n06",
+      "type": "fill",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "反向传播推导与实现（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "手推两层网络梯度并与 autograd 结果对照（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 45,
+      "qid": "dl-c03-n06-q3",
+      "nodeId": "dl-c03-n06",
+      "type": "short",
+      "chapterId": "dl-c03",
+      "chapter": "神经网络基础",
+      "title": "反向传播推导与实现（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "手推两层网络梯度并与 autograd 结果对照（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 46,
+      "qid": "dl-c04-n01-q1",
+      "nodeId": "dl-c04-n01",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "优化器：SGD/Momentum/Adam",
+      "level": "L2",
+      "kind": "method",
+      "summary": "一阶优化器更新规则；Adam 的偏差修正与适用场景。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 47,
+      "qid": "dl-c04-n01-q2",
+      "nodeId": "dl-c04-n01",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "优化器：SGD/Momentum/Adam",
+      "level": "L2",
+      "kind": "method",
+      "summary": "一阶优化器更新规则；Adam 的偏差修正与适用场景。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 48,
+      "qid": "dl-c04-n01-q3",
+      "nodeId": "dl-c04-n01",
+      "type": "short",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "优化器：SGD/Momentum/Adam",
+      "level": "L2",
+      "kind": "method",
+      "summary": "一阶优化器更新规则；Adam 的偏差修正与适用场景。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 49,
+      "qid": "dl-c04-n02-q1",
+      "nodeId": "dl-c04-n02",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "学习率调度",
+      "level": "L2",
+      "kind": "method",
+      "summary": "阶梯/余弦/热重启；warmup 的作用。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 50,
+      "qid": "dl-c04-n02-q2",
+      "nodeId": "dl-c04-n02",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "学习率调度",
+      "level": "L2",
+      "kind": "method",
+      "summary": "阶梯/余弦/热重启；warmup 的作用。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 51,
+      "qid": "dl-c04-n02-q3",
+      "nodeId": "dl-c04-n02",
+      "type": "multiple",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "学习率调度",
+      "level": "L2",
+      "kind": "method",
+      "summary": "阶梯/余弦/热重启；warmup 的作用。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 52,
+      "qid": "dl-c04-n03-q1",
+      "nodeId": "dl-c04-n03",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "正则化：权重衰减与 Dropout",
+      "level": "L2",
+      "kind": "method",
+      "summary": "L2 正则与权重衰减的差异；Dropout 训练/推理行为。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 53,
+      "qid": "dl-c04-n03-q2",
+      "nodeId": "dl-c04-n03",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "正则化：权重衰减与 Dropout",
+      "level": "L2",
+      "kind": "method",
+      "summary": "L2 正则与权重衰减的差异；Dropout 训练/推理行为。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 54,
+      "qid": "dl-c04-n03-q3",
+      "nodeId": "dl-c04-n03",
+      "type": "short",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "正则化：权重衰减与 Dropout",
+      "level": "L2",
+      "kind": "method",
+      "summary": "L2 正则与权重衰减的差异；Dropout 训练/推理行为。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 55,
+      "qid": "dl-c04-n04-q1",
+      "nodeId": "dl-c04-n04",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "批归一化与层归一化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "归一化位置、统计量、训练/推理差异；对优化的影响。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 56,
+      "qid": "dl-c04-n04-q2",
+      "nodeId": "dl-c04-n04",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "批归一化与层归一化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "归一化位置、统计量、训练/推理差异；对优化的影响。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 57,
+      "qid": "dl-c04-n04-q3",
+      "nodeId": "dl-c04-n04",
+      "type": "short",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "批归一化与层归一化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "归一化位置、统计量、训练/推理差异；对优化的影响。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 58,
+      "qid": "dl-c04-n05-q1",
+      "nodeId": "dl-c04-n05",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练诊断：梯度消失与爆炸",
+      "level": "L2",
+      "kind": "method",
+      "summary": "梯度监控、梯度裁剪、残差连接的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 59,
+      "qid": "dl-c04-n05-q2",
+      "nodeId": "dl-c04-n05",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练诊断：梯度消失与爆炸",
+      "level": "L2",
+      "kind": "method",
+      "summary": "梯度监控、梯度裁剪、残差连接的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 60,
+      "qid": "dl-c04-n05-q3",
+      "nodeId": "dl-c04-n05",
+      "type": "short",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练诊断：梯度消失与爆炸",
+      "level": "L2",
+      "kind": "method",
+      "summary": "梯度监控、梯度裁剪、残差连接的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 61,
+      "qid": "dl-c04-n06-q1",
+      "nodeId": "dl-c04-n06",
+      "type": "single",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练循环与超参实验（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "在 CPU 小数据集上跑训练循环并记录损失曲线，不声称 GPU 结果。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 62,
+      "qid": "dl-c04-n06-q2",
+      "nodeId": "dl-c04-n06",
+      "type": "fill",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练循环与超参实验（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "在 CPU 小数据集上跑训练循环并记录损失曲线，不声称 GPU 结果。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 63,
+      "qid": "dl-c04-n06-q3",
+      "nodeId": "dl-c04-n06",
+      "type": "short",
+      "chapterId": "dl-c04",
+      "chapter": "训练与优化",
+      "title": "训练循环与超参实验（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "在 CPU 小数据集上跑训练循环并记录损失曲线，不声称 GPU 结果。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 64,
+      "qid": "dl-c05-n01-q1",
+      "nodeId": "dl-c05-n01",
+      "type": "single",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "卷积与池化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "卷积核、步幅、填充、输出尺寸公式；池化的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 65,
+      "qid": "dl-c05-n01-q2",
+      "nodeId": "dl-c05-n01",
+      "type": "fill",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "卷积与池化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "卷积核、步幅、填充、输出尺寸公式；池化的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 66,
+      "qid": "dl-c05-n01-q3",
+      "nodeId": "dl-c05-n01",
+      "type": "short",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "卷积与池化",
+      "level": "L2",
+      "kind": "method",
+      "summary": "卷积核、步幅、填充、输出尺寸公式；池化的作用。",
+      "recommendedTypes": [
+        "single",
+        "fill",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 67,
+      "qid": "dl-c05-n02-q1",
+      "nodeId": "dl-c05-n02",
+      "type": "single",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "感受野与参数共享",
+      "level": "L2",
+      "kind": "method",
+      "summary": "感受野叠加计算；平移等变性与参数效率。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 68,
+      "qid": "dl-c05-n02-q2",
+      "nodeId": "dl-c05-n02",
+      "type": "fill",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "感受野与参数共享",
+      "level": "L2",
+      "kind": "method",
+      "summary": "感受野叠加计算；平移等变性与参数效率。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 69,
+      "qid": "dl-c05-n02-q3",
+      "nodeId": "dl-c05-n02",
+      "type": "short",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "感受野与参数共享",
+      "level": "L2",
+      "kind": "method",
+      "summary": "感受野叠加计算；平移等变性与参数效率。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 70,
+      "qid": "dl-c05-n03-q1",
+      "nodeId": "dl-c05-n03",
+      "type": "single",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "经典 CNN 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "LeNet/AlexNet/VGG/ResNet 的设计思想；残差连接与退化问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 71,
+      "qid": "dl-c05-n03-q2",
+      "nodeId": "dl-c05-n03",
+      "type": "fill",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "经典 CNN 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "LeNet/AlexNet/VGG/ResNet 的设计思想；残差连接与退化问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 72,
+      "qid": "dl-c05-n03-q3",
+      "nodeId": "dl-c05-n03",
+      "type": "short",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "经典 CNN 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "LeNet/AlexNet/VGG/ResNet 的设计思想；残差连接与退化问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 73,
+      "qid": "dl-c05-n04-q1",
+      "nodeId": "dl-c05-n04",
+      "type": "single",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "数据增强与迁移学习",
+      "level": "L2",
+      "kind": "method",
+      "summary": "翻转/裁剪/色彩扰动；预训练特征复用与微调策略。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 74,
+      "qid": "dl-c05-n04-q2",
+      "nodeId": "dl-c05-n04",
+      "type": "fill",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "数据增强与迁移学习",
+      "level": "L2",
+      "kind": "method",
+      "summary": "翻转/裁剪/色彩扰动；预训练特征复用与微调策略。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 75,
+      "qid": "dl-c05-n04-q3",
+      "nodeId": "dl-c05-n04",
+      "type": "multiple",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "数据增强与迁移学习",
+      "level": "L2",
+      "kind": "method",
+      "summary": "翻转/裁剪/色彩扰动；预训练特征复用与微调策略。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 76,
+      "qid": "dl-c05-n05-q1",
+      "nodeId": "dl-c05-n05",
+      "type": "single",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "CNN 图像分类实践（工具实现，CPU）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "用小型 CNN 在小数据集训练并报告真实 CPU 结果与误差分析。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 77,
+      "qid": "dl-c05-n05-q2",
+      "nodeId": "dl-c05-n05",
+      "type": "fill",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "CNN 图像分类实践（工具实现，CPU）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "用小型 CNN 在小数据集训练并报告真实 CPU 结果与误差分析。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 78,
+      "qid": "dl-c05-n05-q3",
+      "nodeId": "dl-c05-n05",
+      "type": "short",
+      "chapterId": "dl-c05",
+      "chapter": "卷积神经网络",
+      "title": "CNN 图像分类实践（工具实现，CPU）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "用小型 CNN 在小数据集训练并报告真实 CPU 结果与误差分析。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-cs231n"
+      ]
+    },
+    {
+      "planIndex": 79,
+      "qid": "dl-c06-n01-q1",
+      "nodeId": "dl-c06-n01",
+      "type": "single",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列建模与 RNN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "时间步展开、隐藏状态传递；长程依赖与梯度问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 80,
+      "qid": "dl-c06-n01-q2",
+      "nodeId": "dl-c06-n01",
+      "type": "fill",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列建模与 RNN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "时间步展开、隐藏状态传递；长程依赖与梯度问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 81,
+      "qid": "dl-c06-n01-q3",
+      "nodeId": "dl-c06-n01",
+      "type": "short",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列建模与 RNN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "时间步展开、隐藏状态传递；长程依赖与梯度问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 82,
+      "qid": "dl-c06-n02-q1",
+      "nodeId": "dl-c06-n02",
+      "type": "single",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "LSTM 与 GRU",
+      "level": "L2",
+      "kind": "method",
+      "summary": "门控结构与记忆单元；参数与效果比较。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 83,
+      "qid": "dl-c06-n02-q2",
+      "nodeId": "dl-c06-n02",
+      "type": "fill",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "LSTM 与 GRU",
+      "level": "L2",
+      "kind": "method",
+      "summary": "门控结构与记忆单元；参数与效果比较。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 84,
+      "qid": "dl-c06-n02-q3",
+      "nodeId": "dl-c06-n02",
+      "type": "short",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "LSTM 与 GRU",
+      "level": "L2",
+      "kind": "method",
+      "summary": "门控结构与记忆单元；参数与效果比较。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 85,
+      "qid": "dl-c06-n03-q1",
+      "nodeId": "dl-c06-n03",
+      "type": "single",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "Seq2Seq 与注意力机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码器-解码器瓶颈；注意力权重的计算与直观解释。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 86,
+      "qid": "dl-c06-n03-q2",
+      "nodeId": "dl-c06-n03",
+      "type": "fill",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "Seq2Seq 与注意力机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码器-解码器瓶颈；注意力权重的计算与直观解释。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 87,
+      "qid": "dl-c06-n03-q3",
+      "nodeId": "dl-c06-n03",
+      "type": "short",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "Seq2Seq 与注意力机制",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码器-解码器瓶颈；注意力权重的计算与直观解释。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 88,
+      "qid": "dl-c06-n04-q1",
+      "nodeId": "dl-c06-n04",
+      "type": "single",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列模型实践（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "字符级语言模型或序列分类小实验（CPU），观察记忆与梯度。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 89,
+      "qid": "dl-c06-n04-q2",
+      "nodeId": "dl-c06-n04",
+      "type": "fill",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列模型实践（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "字符级语言模型或序列分类小实验（CPU），观察记忆与梯度。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 90,
+      "qid": "dl-c06-n04-q3",
+      "nodeId": "dl-c06-n04",
+      "type": "short",
+      "chapterId": "dl-c06",
+      "chapter": "序列模型",
+      "title": "序列模型实践（工具实现）",
+      "level": "L3",
+      "kind": "practice",
+      "summary": "字符级语言模型或序列分类小实验（CPU），观察记忆与梯度。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 91,
+      "qid": "dl-c07-n01-q1",
+      "nodeId": "dl-c07-n01",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Self-Attention",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Q/K/V、缩放点积与注意力权重；复杂度 O(n²) 的来源。",
+      "recommendedTypes": [
+        "single",
+        "short",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 92,
+      "qid": "dl-c07-n01-q2",
+      "nodeId": "dl-c07-n01",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Self-Attention",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Q/K/V、缩放点积与注意力权重；复杂度 O(n²) 的来源。",
+      "recommendedTypes": [
+        "single",
+        "short",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 93,
+      "qid": "dl-c07-n01-q3",
+      "nodeId": "dl-c07-n01",
+      "type": "short",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Self-Attention",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Q/K/V、缩放点积与注意力权重；复杂度 O(n²) 的来源。",
+      "recommendedTypes": [
+        "single",
+        "short",
+        "fill"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 94,
+      "qid": "dl-c07-n02-q1",
+      "nodeId": "dl-c07-n02",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "多头注意力与位置编码",
+      "level": "L2",
+      "kind": "method",
+      "summary": "多头并行子空间；绝对/相对位置编码的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 95,
+      "qid": "dl-c07-n02-q2",
+      "nodeId": "dl-c07-n02",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "多头注意力与位置编码",
+      "level": "L2",
+      "kind": "method",
+      "summary": "多头并行子空间；绝对/相对位置编码的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 96,
+      "qid": "dl-c07-n02-q3",
+      "nodeId": "dl-c07-n02",
+      "type": "short",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "多头注意力与位置编码",
+      "level": "L2",
+      "kind": "method",
+      "summary": "多头并行子空间；绝对/相对位置编码的作用。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 97,
+      "qid": "dl-c07-n03-q1",
+      "nodeId": "dl-c07-n03",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Transformer 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "编码器/解码器块、残差与 LayerNorm、前馈层；与 RNN 的对比。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 98,
+      "qid": "dl-c07-n03-q2",
+      "nodeId": "dl-c07-n03",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Transformer 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "编码器/解码器块、残差与 LayerNorm、前馈层；与 RNN 的对比。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 99,
+      "qid": "dl-c07-n03-q3",
+      "nodeId": "dl-c07-n03",
+      "type": "short",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "Transformer 架构",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "编码器/解码器块、残差与 LayerNorm、前馈层；与 RNN 的对比。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 100,
+      "qid": "dl-c07-n04-q1",
+      "nodeId": "dl-c07-n04",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "预训练与微调范式",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "自监督预训练目标、指令微调与对齐概念；数据与算力门槛。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 101,
+      "qid": "dl-c07-n04-q2",
+      "nodeId": "dl-c07-n04",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "预训练与微调范式",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "自监督预训练目标、指令微调与对齐概念；数据与算力门槛。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 102,
+      "qid": "dl-c07-n04-q3",
+      "nodeId": "dl-c07-n04",
+      "type": "multiple",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "预训练与微调范式",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "自监督预训练目标、指令微调与对齐概念；数据与算力门槛。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 103,
+      "qid": "dl-c07-n05-q1",
+      "nodeId": "dl-c07-n05",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "参数高效微调（LoRA 概念）",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "低秩适配的动机与基本形式；只讲概念，不要求训练大模型。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 104,
+      "qid": "dl-c07-n05-q2",
+      "nodeId": "dl-c07-n05",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "参数高效微调（LoRA 概念）",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "低秩适配的动机与基本形式；只讲概念，不要求训练大模型。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 105,
+      "qid": "dl-c07-n05-q3",
+      "nodeId": "dl-c07-n05",
+      "type": "multiple",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "参数高效微调（LoRA 概念）",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "低秩适配的动机与基本形式；只讲概念，不要求训练大模型。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 106,
+      "qid": "dl-c07-n06-q1",
+      "nodeId": "dl-c07-n06",
+      "type": "single",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "注意力计算与实现（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 PyTorch 实现单头/多头注意力并对形状做单元测试（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 107,
+      "qid": "dl-c07-n06-q2",
+      "nodeId": "dl-c07-n06",
+      "type": "fill",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "注意力计算与实现（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 PyTorch 实现单头/多头注意力并对形状做单元测试（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 108,
+      "qid": "dl-c07-n06-q3",
+      "nodeId": "dl-c07-n06",
+      "type": "short",
+      "chapterId": "dl-c07",
+      "chapter": "Transformer 与大模型",
+      "title": "注意力计算与实现（工具实现）",
+      "level": "L3",
+      "kind": "tool",
+      "summary": "用 PyTorch 实现单头/多头注意力并对形状做单元测试（CPU）。",
+      "recommendedTypes": [
+        "code",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 109,
+      "qid": "dl-c08-n01-q1",
+      "nodeId": "dl-c08-n01",
+      "type": "single",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "自编码器",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码-解码重构、瓶颈表示；去噪与稀疏变体。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 110,
+      "qid": "dl-c08-n01-q2",
+      "nodeId": "dl-c08-n01",
+      "type": "fill",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "自编码器",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码-解码重构、瓶颈表示；去噪与稀疏变体。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 111,
+      "qid": "dl-c08-n01-q3",
+      "nodeId": "dl-c08-n01",
+      "type": "short",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "自编码器",
+      "level": "L2",
+      "kind": "method",
+      "summary": "编码-解码重构、瓶颈表示；去噪与稀疏变体。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 112,
+      "qid": "dl-c08-n02-q1",
+      "nodeId": "dl-c08-n02",
+      "type": "single",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "变分自编码器 VAE",
+      "level": "L2",
+      "kind": "method",
+      "summary": "变分下界 ELBO、重参数化技巧；生成质量与后验坍塌。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 113,
+      "qid": "dl-c08-n02-q2",
+      "nodeId": "dl-c08-n02",
+      "type": "fill",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "变分自编码器 VAE",
+      "level": "L2",
+      "kind": "method",
+      "summary": "变分下界 ELBO、重参数化技巧；生成质量与后验坍塌。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 114,
+      "qid": "dl-c08-n02-q3",
+      "nodeId": "dl-c08-n02",
+      "type": "short",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "变分自编码器 VAE",
+      "level": "L2",
+      "kind": "method",
+      "summary": "变分下界 ELBO、重参数化技巧；生成质量与后验坍塌。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 115,
+      "qid": "dl-c08-n03-q1",
+      "nodeId": "dl-c08-n03",
+      "type": "single",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "生成对抗网络 GAN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "生成器/判别器博弈、模式坍塌；训练稳定性问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 116,
+      "qid": "dl-c08-n03-q2",
+      "nodeId": "dl-c08-n03",
+      "type": "fill",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "生成对抗网络 GAN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "生成器/判别器博弈、模式坍塌；训练稳定性问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 117,
+      "qid": "dl-c08-n03-q3",
+      "nodeId": "dl-c08-n03",
+      "type": "short",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "生成对抗网络 GAN",
+      "level": "L2",
+      "kind": "method",
+      "summary": "生成器/判别器博弈、模式坍塌；训练稳定性问题。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 118,
+      "qid": "dl-c08-n04-q1",
+      "nodeId": "dl-c08-n04",
+      "type": "single",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "扩散模型概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "前向加噪与反向去噪、采样步数；概念级，不要求训练。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 119,
+      "qid": "dl-c08-n04-q2",
+      "nodeId": "dl-c08-n04",
+      "type": "fill",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "扩散模型概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "前向加噪与反向去噪、采样步数；概念级，不要求训练。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 120,
+      "qid": "dl-c08-n04-q3",
+      "nodeId": "dl-c08-n04",
+      "type": "multiple",
+      "chapterId": "dl-c08",
+      "chapter": "生成模型",
+      "title": "扩散模型概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "前向加噪与反向去噪、采样步数；概念级，不要求训练。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-mit-6-s191"
+      ]
+    },
+    {
+      "planIndex": 121,
+      "qid": "dl-c09-n01-q1",
+      "nodeId": "dl-c09-n01",
+      "type": "single",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "目标检测概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "候选框、锚框、IoU 与 NMS；单阶段/两阶段范式。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 122,
+      "qid": "dl-c09-n01-q2",
+      "nodeId": "dl-c09-n01",
+      "type": "fill",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "目标检测概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "候选框、锚框、IoU 与 NMS；单阶段/两阶段范式。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 123,
+      "qid": "dl-c09-n01-q3",
+      "nodeId": "dl-c09-n01",
+      "type": "short",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "目标检测概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "候选框、锚框、IoU 与 NMS；单阶段/两阶段范式。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 124,
+      "qid": "dl-c09-n02-q1",
+      "nodeId": "dl-c09-n02",
+      "type": "single",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "图像分割概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "语义/实例分割、mIoU 指标；与检测任务的区别。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 125,
+      "qid": "dl-c09-n02-q2",
+      "nodeId": "dl-c09-n02",
+      "type": "fill",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "图像分割概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "语义/实例分割、mIoU 指标；与检测任务的区别。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 126,
+      "qid": "dl-c09-n02-q3",
+      "nodeId": "dl-c09-n02",
+      "type": "multiple",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "图像分割概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "语义/实例分割、mIoU 指标；与检测任务的区别。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 127,
+      "qid": "dl-c09-n03-q1",
+      "nodeId": "dl-c09-n03",
+      "type": "single",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "多模态与 CLIP 概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "图文对比学习、零样本迁移；多模态对齐的直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 128,
+      "qid": "dl-c09-n03-q2",
+      "nodeId": "dl-c09-n03",
+      "type": "fill",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "多模态与 CLIP 概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "图文对比学习、零样本迁移；多模态对齐的直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 129,
+      "qid": "dl-c09-n03-q3",
+      "nodeId": "dl-c09-n03",
+      "type": "multiple",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "多模态与 CLIP 概念",
+      "level": "L1",
+      "kind": "concept",
+      "summary": "图文对比学习、零样本迁移；多模态对齐的直觉。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 130,
+      "qid": "dl-c09-n04-q1",
+      "nodeId": "dl-c09-n04",
+      "type": "single",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "视觉任务评估与实践边界",
+      "level": "L2",
+      "kind": "method",
+      "summary": "数据集切分、指标选择、失败案例分析；明确 CPU 小实验不能外推 SOTA 结论。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 131,
+      "qid": "dl-c09-n04-q2",
+      "nodeId": "dl-c09-n04",
+      "type": "fill",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "视觉任务评估与实践边界",
+      "level": "L2",
+      "kind": "method",
+      "summary": "数据集切分、指标选择、失败案例分析；明确 CPU 小实验不能外推 SOTA 结论。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 132,
+      "qid": "dl-c09-n04-q3",
+      "nodeId": "dl-c09-n04",
+      "type": "short",
+      "chapterId": "dl-c09",
+      "chapter": "计算机视觉与多模态",
+      "title": "视觉任务评估与实践边界",
+      "level": "L2",
+      "kind": "method",
+      "summary": "数据集切分、指标选择、失败案例分析；明确 CPU 小实验不能外推 SOTA 结论。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-cs231n",
+        "src-d2l"
+      ]
+    },
+    {
+      "planIndex": 133,
+      "qid": "dl-c10-n01-q1",
+      "nodeId": "dl-c10-n01",
+      "type": "single",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "数据管道与批处理",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Dataset/DataLoader、批大小与打乱；数据质量检查。",
+      "recommendedTypes": [
+        "single",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 134,
+      "qid": "dl-c10-n01-q2",
+      "nodeId": "dl-c10-n01",
+      "type": "fill",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "数据管道与批处理",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Dataset/DataLoader、批大小与打乱；数据质量检查。",
+      "recommendedTypes": [
+        "single",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 135,
+      "qid": "dl-c10-n01-q3",
+      "nodeId": "dl-c10-n01",
+      "type": "short",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "数据管道与批处理",
+      "level": "L2",
+      "kind": "method",
+      "summary": "Dataset/DataLoader、批大小与打乱；数据质量检查。",
+      "recommendedTypes": [
+        "single",
+        "code"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 136,
+      "qid": "dl-c10-n02-q1",
+      "nodeId": "dl-c10-n02",
+      "type": "single",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "实验管理与可复现性",
+      "level": "L2",
+      "kind": "practice",
+      "summary": "随机种子、配置记录、版本固化；结果可复现的检查清单。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 137,
+      "qid": "dl-c10-n02-q2",
+      "nodeId": "dl-c10-n02",
+      "type": "fill",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "实验管理与可复现性",
+      "level": "L2",
+      "kind": "practice",
+      "summary": "随机种子、配置记录、版本固化；结果可复现的检查清单。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 138,
+      "qid": "dl-c10-n02-q3",
+      "nodeId": "dl-c10-n02",
+      "type": "short",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "实验管理与可复现性",
+      "level": "L2",
+      "kind": "practice",
+      "summary": "随机种子、配置记录、版本固化；结果可复现的检查清单。",
+      "recommendedTypes": [
+        "short",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 139,
+      "qid": "dl-c10-n03-q1",
+      "nodeId": "dl-c10-n03",
+      "type": "single",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型评估与误差分析",
+      "level": "L2",
+      "kind": "method",
+      "summary": "总体指标之外的切片评估、混淆分析与置信度校准。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 140,
+      "qid": "dl-c10-n03-q2",
+      "nodeId": "dl-c10-n03",
+      "type": "fill",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型评估与误差分析",
+      "level": "L2",
+      "kind": "method",
+      "summary": "总体指标之外的切片评估、混淆分析与置信度校准。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 141,
+      "qid": "dl-c10-n03-q3",
+      "nodeId": "dl-c10-n03",
+      "type": "short",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型评估与误差分析",
+      "level": "L2",
+      "kind": "method",
+      "summary": "总体指标之外的切片评估、混淆分析与置信度校准。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 142,
+      "qid": "dl-c10-n04-q1",
+      "nodeId": "dl-c10-n04",
+      "type": "single",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型压缩与部署概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "量化、剪枝、蒸馏的概念与代价；CPU 部署流程概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 143,
+      "qid": "dl-c10-n04-q2",
+      "nodeId": "dl-c10-n04",
+      "type": "fill",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型压缩与部署概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "量化、剪枝、蒸馏的概念与代价；CPU 部署流程概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 144,
+      "qid": "dl-c10-n04-q3",
+      "nodeId": "dl-c10-n04",
+      "type": "multiple",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "模型压缩与部署概念",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "量化、剪枝、蒸馏的概念与代价；CPU 部署流程概览。",
+      "recommendedTypes": [
+        "single",
+        "boolean"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 145,
+      "qid": "dl-c10-n05-q1",
+      "nodeId": "dl-c10-n05",
+      "type": "single",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "负责任使用与边界说明",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据许可、隐私、偏见与算力成本；不虚构 GPU 实验与 SOTA 声明。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 146,
+      "qid": "dl-c10-n05-q2",
+      "nodeId": "dl-c10-n05",
+      "type": "fill",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "负责任使用与边界说明",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据许可、隐私、偏见与算力成本；不虚构 GPU 实验与 SOTA 声明。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    },
+    {
+      "planIndex": 147,
+      "qid": "dl-c10-n05-q3",
+      "nodeId": "dl-c10-n05",
+      "type": "short",
+      "chapterId": "dl-c10",
+      "chapter": "深度学习工程与实践",
+      "title": "负责任使用与边界说明",
+      "level": "L2",
+      "kind": "concept",
+      "summary": "数据许可、隐私、偏见与算力成本；不虚构 GPU 实验与 SOTA 声明。",
+      "recommendedTypes": [
+        "single",
+        "short"
+      ],
+      "sourceRefs": [
+        "src-d2l",
+        "src-pytorch"
+      ]
+    }
+  ]
+}

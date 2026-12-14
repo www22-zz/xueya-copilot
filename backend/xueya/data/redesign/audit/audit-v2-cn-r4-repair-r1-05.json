@@ -1,0 +1,333 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:45:20+0800",
+  "total": 6,
+  "approved": 0,
+  "rejected": 6,
+  "questions": [
+    {
+      "id": "cn-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "b5d5b6300583636f7365f4d5030a7c2033f2ec65cca070b8b9c9fb1841311a3c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未给出选项，因此以填空文本作答；常见可接受表述包括“持续存在”“一直保留”“不会被老化删除”。",
+        "result": {
+          "id": "cn-c05-n02-q1",
+          "derivation": "交换机学习源MAC地址，并在每次收到该源MAC帧时刷新对应表项时间戳。主机A此后连续通信，且相邻帧间隔均小于300秒，因此每次收到A的帧都会把老化计时重新置零，表项始终不会达到300秒老化条件。故表项会持续存在（不会被删除/老化）。",
+          "optionChecks": [],
+          "finalAnswer": "持续存在（不会被老化删除）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未给出选项，因此以填空文本作答；常见可接受表述包括“持续存在”“一直保留”“不会被老化删除”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未给出选项，因此以填空文本作答；常见可接受表述包括“持续存在”“一直保留”“不会被老化删除”。"
+      ]
+    },
+    {
+      "id": "cn-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "fc3dff02bc2d55d7a296d0008fc5c98968c7cf4e4c019d0aa8c9863b94ca36be",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按题干参数计算总时延为5.34ms，但四个选项均不接近该值，题目选项或参数存在错误；若必须在给定选项中选择，无法唯一确定正确选项。",
+        "result": {
+          "id": "cn-c05-n02-q2",
+          "derivation": "帧长1500字节=12000比特。端口速率100Mb/s，故发送时延=12000/100000000=0.00012s=0.12ms。存储转发交换机必须完整接收帧后才转发，因此总时延=发送时延+第一段传播时延+交换机接收/校验处理时延+第二段传播时延+目的端接收完整帧所需的发送时延=0.12+2+0.1+3+0.12=5.34ms。选项中没有5.34ms，说明题目选项与给定参数不一致；若按常见题型把1500字节误写为15000字节，则发送时延为1.2ms，总时延=1.2+2+0.1+3+1.2=7.5ms，仍不匹配。若把传播时延理解为2ms和3ms之外还包含其他未说明时延，或把“最接近”理解为选项集合本身有误，均无法由题干推出15.1/12.1/15.2/12.2ms。",
+          "optionChecks": [
+            "A: 15.1ms：与计算值5.34ms不符，错误",
+            "B: 12.1ms：与计算值5.34ms不符，错误",
+            "C: 15.2ms：与计算值5.34ms不符，错误",
+            "D: 12.2ms：与计算值5.34ms不符，错误"
+          ],
+          "finalAnswer": 5.34,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按题干参数计算总时延为5.34ms，但四个选项均不接近该值，题目选项或参数存在错误；若必须在给定选项中选择，无法唯一确定正确选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "按题干参数计算总时延为5.34ms（0.12+2+0.1+3+0.12），四个选项均不接近该值，标准答案0（15.1ms）无法由题干推出; 解析自相矛盾且未落实：先算出5.34ms，又强行认定15.1ms为正确答案，推导过程与结论不一致; 独立解题结果为5.34ms且判定题目选项/参数有误，与标准答案不一致; 题目选项或参数存在错误，需修正后重新命题",
+        "result": {
+          "id": "cn-c05-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "按题干参数计算总时延为5.34ms（0.12+2+0.1+3+0.12），四个选项均不接近该值，标准答案0（15.1ms）无法由题干推出",
+            "解析自相矛盾且未落实：先算出5.34ms，又强行认定15.1ms为正确答案，推导过程与结论不一致",
+            "独立解题结果为5.34ms且判定题目选项/参数有误，与标准答案不一致",
+            "题目选项或参数存在错误，需修正后重新命题"
+          ],
+          "correctedAnswer": "5.34ms（按题干参数计算；若必须在给定选项中选择则无法唯一确定）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按题干参数计算总时延为5.34ms，但四个选项均不接近该值，题目选项或参数存在错误；若必须在给定选项中选择，无法唯一确定正确选项。",
+        "semantic:按题干参数计算总时延为5.34ms（0.12+2+0.1+3+0.12），四个选项均不接近该值，标准答案0（15.1ms）无法由题干推出; 解析自相矛盾且未落实：先算出5.34ms，又强行认定15.1ms为正确答案，推导过程与结论不一致; 独立解题结果为5.34ms且判定题目选项/参数有误，与标准答案不一致; 题目选项或参数存在错误，需修正后重新命题"
+      ]
+    },
+    {
+      "id": "cn-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "3073dea9490c9f726b7cdabf6564eaf0880e6a3d5ef499b55ec5ba762b2cf9b7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c05-n03-q2",
+          "derivation": "路由器的每个接口默认隔离广播域，因此R的两个接口分别对应两个广播域。S1未划分VLAN，其下挂的3台主机处于同一广播域，故S1侧广播域数为1。S2划分为2个VLAN，每个VLAN是一个独立广播域，故S2侧广播域数为2。广播域总数为1+2=3。",
+          "optionChecks": [
+            "A: 3，符合路由器接口隔离广播域、S1一个广播域、S2两个广播域的计算结果",
+            "B: 4，错误，未正确计入S1侧仅一个广播域",
+            "C: 5，错误，将主机数或VLAN数重复计入",
+            "D: 6，错误，明显高估广播域数量"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c06-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "a07536ce3741fdd1785a3804f0ee926928078b8b8f04c1c2be930a853f64a0f8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "选项A和B的陈述均未包含错误信息，但C完整给出第4个子网的网络地址和广播地址，按单选题应选最完整准确的C。",
+        "result": {
+          "id": "cn-c06-n04-q1",
+          "derivation": "200.16.8.0/24借2位划分为4个/26子网，块大小为64。子网网络地址依次为200.16.8.0、200.16.8.64、200.16.8.128、200.16.8.192。每个/26子网地址总数为64，扣除网络地址和广播地址后可用主机数为62，满足至少50台主机。第4个子网网络地址为200.16.8.192，广播地址为200.16.8.255。",
+          "optionChecks": [
+            "A: 4个子网可用主机数均为62，满足要求，正确",
+            "B: 可用主机数62正确，但第4个子网广播地址为200.16.8.255，该表述本身正确，但选项未完整给出网络地址，仍可成立；不过与C相比，C更完整准确",
+            "C: 4个子网可用主机数均为62，第4个子网网络地址200.16.8.192、广播地址200.16.8.255，正确且完整",
+            "D: 可用主机数应为62而非64，错误"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "选项A和B的陈述均未包含错误信息，但C完整给出第4个子网的网络地址和广播地址，按单选题应选最完整准确的C。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "选项A（4个子网可用主机数均为62台，满足至少50台要求）本身是完全正确的陈述，与选项C并不矛盾，单选题存在两个正确选项，题目不唯一; 标准答案选C，但A同样正确，无法作为唯一正确答案; independent的optionChecks也承认A正确，却仍给出finalAnswer=2，与自身判断矛盾; 解析中称A错误（可用主机数是62而非64）属于误判，A选项明确写的是62台，解析与选项文本不符",
+        "result": {
+          "id": "cn-c06-n04-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "选项A（4个子网可用主机数均为62台，满足至少50台要求）本身是完全正确的陈述，与选项C并不矛盾，单选题存在两个正确选项，题目不唯一",
+            "标准答案选C，但A同样正确，无法作为唯一正确答案",
+            "independent的optionChecks也承认A正确，却仍给出finalAnswer=2，与自身判断矛盾",
+            "解析中称A错误（可用主机数是62而非64）属于误判，A选项明确写的是62台，解析与选项文本不符"
+          ],
+          "correctedAnswer": "应修改选项A使其包含错误信息（例如改为64台），或将题目改为多选/最佳选项并明确选择标准；当前标准答案应为A和C均正确"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:选项A和B的陈述均未包含错误信息，但C完整给出第4个子网的网络地址和广播地址，按单选题应选最完整准确的C。",
+        "semantic:选项A（4个子网可用主机数均为62台，满足至少50台要求）本身是完全正确的陈述，与选项C并不矛盾，单选题存在两个正确选项，题目不唯一; 标准答案选C，但A同样正确，无法作为唯一正确答案; independent的optionChecks也承认A正确，却仍给出finalAnswer=2，与自身判断矛盾; 解析中称A错误（可用主机数是62而非64）属于误判，A选项明确写的是62台，解析与选项文本不符"
+      ]
+    },
+    {
+      "id": "cn-c06-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "d24a2ef526cca27e564f53741023fd10da8f3078f774918faa753efd2c394111",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未提供主机 A 的具体 MAC 地址，因此只能以“主机 A 的 MAC 地址”作答，无法给出具体十六进制地址。",
+        "result": {
+          "id": "cn-c06-n05-q1",
+          "type": "fill",
+          "derivation": "ARP 请求以广播方式发送，目的 MAC 为 FF:FF:FF:FF:FF:FF，请求报文中的目标 IP 为 192.168.1.5，发送方 IP 为 192.168.1.10。主机 B 识别出目标 IP 是自身地址后，构造 ARP 应答，应答中的目标协议地址（TPA）为 192.168.1.10，目标硬件地址（THA）为 A 的 MAC 地址。ARP 应答通常以单播方式发送，因此以太网帧的目的 MAC 地址就是 A 的 MAC 地址，而不是广播地址。题目未给出 A 的具体 MAC 地址，故只能填写“主机 A 的 MAC 地址”。",
+          "optionChecks": [],
+          "finalAnswer": "主机 A 的 MAC 地址",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未提供主机 A 的具体 MAC 地址，因此只能以“主机 A 的 MAC 地址”作答，无法给出具体十六进制地址。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未提供主机 A 的具体 MAC 地址，因此只能以“主机 A 的 MAC 地址”作答，无法给出具体十六进制地址。"
+      ]
+    },
+    {
+      "id": "cn-c06-n07-q2",
+      "questionVersion": 1,
+      "contentHash": "9f5495400796960222dce0dd42aeafee06c9fb3d8a807bbfac32663fc6fc77b5",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n07-q2",
+          "type": "single",
+          "derivation": "目的 IP 192.168.1.200 的二进制为 11000000.10101000.00000001.11001000。逐项检查：192.168.0.0/16 要求前 16 位为 11000000.10101000，匹配；192.168.1.0/24 要求前 24 位为 11000000.10101000.00000001，匹配；192.168.1.128/25 要求前 25 位为 11000000.10101000.00000001.1，而目的地址第 25 位为 1，匹配；0.0.0.0/0 匹配任意地址。因此四条表项均匹配。按最长前缀匹配，/25 最长，故转发到下一跳 C。",
+          "optionChecks": [
+            "A: 错误。虽然 192.168.0.0/16 与 192.168.1.0/24 匹配，但 192.168.1.128/25 也匹配，且 /25 前缀更长，下一跳应为 C 而非 B。",
+            "B: 错误。192.168.1.0/24 与 192.168.1.128/25 确实匹配，但 192.168.0.0/16 和默认路由也匹配，因此“匹配两条”表述不完整；不过最终下一跳 C 正确。",
+            "C: 错误。四条表项确实都匹配，但最长前缀是 /25，下一跳应为 C，而不是默认路由的 D。",
+            "D: 错误。192.168.1.128/25 匹配，但 192.168.0.0/16、192.168.1.0/24 和 0.0.0.0/0 也匹配，并非仅匹配一条。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案标记为选项 B（index 1），但选项 B 声称“该分组匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”，遗漏了同样匹配的 192.168.0.0/16 和 0.0.0.0/0，因此该选项表述不完整、不正确；独立求解也明确指出 B 的“匹配两条”表述不完整。; 四个选项中没有严格正确的选项：A、C、D 均错误，B 的最终下一跳 C 正确但匹配集合描述错误，故本题无唯一正确选项，需修订选项或答案。; 解析先正确推导出四条表项均匹配、最长前缀 /25 对应下一跳 C，随后却判定 B 正确，与自身推导及独立结论矛盾。",
+        "result": {
+          "id": "cn-c06-n07-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案标记为选项 B（index 1），但选项 B 声称“该分组匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”，遗漏了同样匹配的 192.168.0.0/16 和 0.0.0.0/0，因此该选项表述不完整、不正确；独立求解也明确指出 B 的“匹配两条”表述不完整。",
+            "四个选项中没有严格正确的选项：A、C、D 均错误，B 的最终下一跳 C 正确但匹配集合描述错误，故本题无唯一正确选项，需修订选项或答案。",
+            "解析先正确推导出四条表项均匹配、最长前缀 /25 对应下一跳 C，随后却判定 B 正确，与自身推导及独立结论矛盾。"
+          ],
+          "correctedAnswer": "应将选项 B 改为“该分组匹配 192.168.0.0/16、192.168.1.0/24、192.168.1.128/25 和 0.0.0.0/0 四条表项，最终转发到下一跳 C”，或另设正确选项；当前四个选项均不应作为标准答案。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案标记为选项 B（index 1），但选项 B 声称“该分组匹配 192.168.1.0/24 和 192.168.1.128/25 两条表项”，遗漏了同样匹配的 192.168.0.0/16 和 0.0.0.0/0，因此该选项表述不完整、不正确；独立求解也明确指出 B 的“匹配两条”表述不完整。; 四个选项中没有严格正确的选项：A、C、D 均错误，B 的最终下一跳 C 正确但匹配集合描述错误，故本题无唯一正确选项，需修订选项或答案。; 解析先正确推导出四条表项均匹配、最长前缀 /25 对应下一跳 C，随后却判定 B 正确，与自身推导及独立结论矛盾。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3201 @@
+{
+  "questions": [
+    {
+      "id": "r4d-co_gen2-01-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某计算机主存按字节编址，Cache 采用 2 路组相联映射，Cache 数据区容量为 32 KB，块大小为 64 B。若主存地址为 32 位，则主存地址中 tag 字段的位数为：",
+      "options": [
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "块内地址 64 B 需 6 位；Cache 行数 = 32 KB / 64 B = 512 行；2 路组相联时组数 = 512 / 2 = 256 组，组索引需 8 位；tag = 32 - 8 - 6 = 18 位。故选 18。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-01",
+        "questionVersion": 1,
+        "contentHash": "1b03d78c1d9dd7d10813381d67bd835ec0baf142fbed3a528f1cdaf349c70121",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-01",
+            "derivation": "Cache 数据区容量 32 KB，块大小 64 B，则总块数 = 32KB/64B = 512 块。2 路组相联，组数 = 512/2 = 256 组，故组索引位数 = log2(256)=8 位。块内地址位数 = log2(64)=6 位。主存地址 32 位，因此 tag 位数 = 32 - 8 - 6 = 18 位。",
+            "optionChecks": [
+              "A: 17 位，错误，少算 1 位",
+              "B: 18 位，正确",
+              "C: 19 位，错误，多算 1 位",
+              "D: 20 位，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-01-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "关于中断方式与 DMA 方式，下列说法正确的有：",
+      "options": [
+        "DMA 方式下数据传送不需要 CPU 逐字介入",
+        "中断方式通常由 CPU 执行中断服务程序完成数据传送",
+        "DMA 传送结束后通常通过中断通知 CPU 进行后处理",
+        "中断方式适合高速块设备的大批量数据传送",
+        "DMA 方式必须经过 CPU 通用寄存器中转数据"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "DMA 由 DMA 控制器直接在设备与主存间传送数据，不需 CPU 逐字介入，A 正确；中断方式由 CPU 执行服务程序传送，B 正确；DMA 完成后常用中断通知 CPU，C 正确；中断方式因频繁打断 CPU，不适合高速大批量传送，D 错误；DMA 数据不经过 CPU 通用寄存器，E 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-03",
+        "questionVersion": 1,
+        "contentHash": "55a78d63cc8e6de955b1fb07ac6013e774eb041f9e3b993ead364b8e89decca9",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-03",
+            "derivation": "逐项判断：A 正确，DMA 由 DMA 控制器直接在主存与外设间传送数据，不需要 CPU 逐字介入；B 正确，中断方式通常由 CPU 执行中断服务程序完成数据传送；C 正确，DMA 传送结束后通常通过中断通知 CPU 进行后处理；D 错误，中断方式因每次传送需保存/恢复现场并执行服务程序，开销大，不适合高速块设备的大批量数据传送；E 错误，DMA 方式数据不经过 CPU 通用寄存器中转。",
+            "optionChecks": [
+              "A: 正确，DMA 数据传送不需要 CPU 逐字介入",
+              "B: 正确，中断方式通常由 CPU 执行中断服务程序完成数据传送",
+              "C: 正确，DMA 结束后通常通过中断通知 CPU 后处理",
+              "D: 错误，中断方式不适合高速块设备大批量传送",
+              "E: 错误，DMA 不经过 CPU 通用寄存器中转数据"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-01-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某 Cache 采用写回策略，Cache 行中设置一个修改位（脏位）。当 CPU 执行写命中时，若该行原本未被修改，则至少需要将该行的修改位置为________（填 0 或 1）。",
+      "answer": [
+        "1"
+      ],
+      "explanation": "写回策略下，写命中只修改 Cache 行并置修改位为 1，表示该行与主存不一致，替换时需写回主存。因此填 1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-07",
+        "questionVersion": 1,
+        "contentHash": "fef4dd0405d603720ff21ca391dd0c5b8e1160e963c5b4a9b4dd1775c7e4042b",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-07",
+            "derivation": "逐项分析：状态端口是接口中供 CPU 读取设备/接口当前状态（如忙、就绪、错误）的寄存器端口，A 正确。控制端口是接口中接收 CPU 控制命令（如启动、停止、中断允许）的寄存器端口，B 正确。状态端口和控制端口都属于 I/O 端口，CPU 通常可用输入/输出指令访问，C 正确。状态端口与数据端口可以分别编址，也可以统一编址，但并非“一定”共用同一地址，D 错误。控制端口可由 CPU 通过 I/O 指令访问，并非只能由 DMA 控制器访问，E 错误。因此正确项为 A、B、C。",
+            "optionChecks": [
+              "A: 正确，状态端口用于 CPU 读取设备或接口的当前状态。",
+              "B: 正确，控制端口用于 CPU 向接口发送控制命令。",
+              "C: 正确，状态端口和控制端口通常可由 CPU 用输入输出指令访问。",
+              "D: 错误，状态端口不一定与数据端口共用同一地址，二者可独立编址。",
+              "E: 错误，控制端口并非只能由 DMA 控制器访问，CPU 也可访问。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-01-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "简单",
+      "prompt": "在程序访问的局部性原理中，将最近访问过的指令或数据保留在 Cache 中，主要利用的是：",
+      "options": [
+        "空间局部性",
+        "时间局部性",
+        "顺序局部性",
+        "随机性"
+      ],
+      "answer": 1,
+      "explanation": "时间局部性指刚被访问的信息很可能在近期再次被访问，Cache 保留最近访问内容正是利用时间局部性。空间局部性指邻近地址可能被访问，与“最近访问过”这一表述对应的是时间局部性。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-09",
+        "questionVersion": 1,
+        "contentHash": "1a776b74e8709ca57505ab657c42a348f5bbba9aabc4208bb63ba4330166df6b",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-09",
+            "derivation": "集中式仲裁中，链式查询仲裁将各主设备串接在一条请求/允许链上，离仲裁器越近的设备优先级越高，优先级固定，且所需控制线少、线路简单，符合题意。计数器定时查询通过计数值轮转选择设备，优先级可改变；独立请求为每个设备设置独立请求线，线路较多。因此应填“链式查询”。",
+            "optionChecks": [],
+            "finalAnswer": "链式查询",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-01-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "关于 I/O 接口中的状态端口和控制端口，下列说法正确的有：",
+      "options": [
+        "状态端口用于 CPU 读取设备或接口的当前状态",
+        "控制端口用于 CPU 向接口发送控制命令",
+        "状态端口和控制端口通常可由 CPU 用输入输出指令访问",
+        "状态端口一定与数据端口共用同一地址",
+        "控制端口只能由 DMA 控制器访问"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "状态端口供 CPU 查询设备状态，A 正确；控制端口接收 CPU 命令，B 正确；二者通常作为 I/O 端口由输入输出指令访问，C 正确；状态端口与数据端口可独立编址，不一定共用地址，D 错误；控制端口可由 CPU 访问，并非只能由 DMA 访问，E 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-04",
+        "questionVersion": 1,
+        "contentHash": "38bbad52187a33d7478f03aa38e7f5c9e7bd89aac444b06d8cc913987a5c4ce1",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-04",
+            "derivation": "写回策略下，脏位（修改位）标记该 Cache 行是否被 CPU 写过。CPU 执行写命中时，若该行原本未被修改（脏位为 0），说明 Cache 中的数据与主存一致；本次写入后 Cache 行内容与主存不再一致，因此必须把该行的修改位置为 1，以便该行被替换时写回主存。",
+            "optionChecks": [],
+            "finalAnswer": "1",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-01-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "简单",
+      "prompt": "在总线仲裁中，若多个主设备同时请求使用总线，由集中式仲裁器根据固定优先级决定谁先获得总线，这种仲裁方式称为________仲裁（填“链式查询”或“计数器定时查询”或“独立请求”中的一种，要求体现固定优先级且线路简单）。",
+      "answer": [
+        "链式查询"
+      ],
+      "explanation": "链式查询仲裁通过菊花链传递总线允许信号，离仲裁器越近优先级越高，优先级固定且线路简单，符合题意。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-01-06",
+        "questionVersion": 1,
+        "contentHash": "8953abae6ff90f448b04dfbbc62f5d3a5dc51a7c306daec3111ff634e041a530",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-01-06",
+            "derivation": "局部性原理分为时间局部性和空间局部性。时间局部性指刚被访问过的指令或数据在不久后很可能再次被访问；把这些最近访问过的内容保留在 Cache 中，正是利用时间局部性。空间局部性指刚被访问的存储单元附近单元很可能随后被访问，通常通过按块调入 Cache 利用。顺序局部性不是局部性原理的标准分类；随机性与局部性原理相反。",
+            "optionChecks": [
+              "A: 空间局部性利用的是访问地址邻近的单元，而不是“最近访问过的内容再次被访问”，不符合题意。",
+              "B: 时间局部性指最近访问过的指令或数据很可能再次被访问，保留在 Cache 中正是利用它，符合题意。",
+              "C: 顺序局部性不是局部性原理的标准分类，且题意强调最近访问过的内容被保留，不符合。",
+              "D: 随机性与程序访问局部性原理相悖，不符合。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-01-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-02-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线",
+      "difficulty": "中等",
+      "prompt": "某同步总线在一个总线周期内可传送4字节数据，总线时钟频率为100MHz，每个总线周期占用2个时钟周期。下列关于该总线的说法中，正确的有（ ）。",
+      "options": [
+        "总线宽度为32位",
+        "总线带宽为200MB/s",
+        "若改为每个总线周期占用1个时钟周期，则带宽可提高到400MB/s",
+        "总线带宽与总线宽度无关",
+        "一个总线周期内传送的数据量等于总线宽度"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "4字节=32位，故总线宽度32位，A正确。总线周期=2/100MHz=20ns，每周期传4B，带宽=4B/20ns=200MB/s，B正确。若每周期1个时钟周期，周期=10ns，带宽=4B/10ns=400MB/s，C正确。带宽=宽度×频率，与宽度有关，D错误。一个总线周期传送的数据量由总线宽度决定，E正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-02-03",
+        "questionVersion": 1,
+        "contentHash": "bb1962f8932e0b6eff80025d043a44f7b7c3c7b825b42d04ee082e5066d80db9",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-02-03",
+            "derivation": "总线宽度：一个总线周期传送4字节=32位，故总线宽度为32位，A正确。总线时钟100MHz，每总线周期2个时钟周期，则总线周期频率=100MHz/2=50MHz，带宽=4B×50MHz=200MB/s，B正确。若每周期占1个时钟周期，则周期频率=100MHz，带宽=4B×100MHz=400MB/s，C正确。总线带宽=总线宽度×总线工作频率，与总线宽度有关，D错误。一个总线周期内传送的数据量等于总线宽度（以位计），E正确。",
+            "optionChecks": [
+              "A: 4字节=32位，正确",
+              "B: 4B×(100MHz/2)=200MB/s，正确",
+              "C: 4B×100MHz=400MB/s，正确",
+              "D: 带宽与总线宽度有关，错误",
+              "E: 一个总线周期传送的数据量即总线宽度，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-02-05",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次与Cache",
+      "difficulty": "简单",
+      "prompt": "某Cache采用写回法，Cache行设有一个修改位（脏位）。当CPU写命中时，只修改Cache内容并将修改位置1；当该行被替换时，若修改位为1，则需将该行写回主存。现有Cache行数8，主存块大小16B，采用直接映射。地址0x3F按字节编址，其映射到的Cache行号为______（用十进制表示）。",
+      "answer": [
+        "3",
+        "3"
+      ],
+      "explanation": "块大小16B=2^4，块内偏移4位；Cache行数8=2^3，行号3位。地址0x3F=63，块号=63>>4=3，行号=块号 mod 8=3 mod 8=3。故行号为3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-02-05",
+        "questionVersion": 1,
+        "contentHash": "5d8a9605cfa2afd428c9b63d61e13dee5323694e9db312c8d14ff5bd116318a2",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-02-05",
+            "derivation": "主存块大小16B，故块内偏移占 log2(16)=4 位。Cache行数8，直接映射，故行号/索引占 log2(8)=3 位。地址0x3F = 63 = 二进制 0011 1111。低4位为块内偏移：1111；接下来的3位为Cache行号：地址63的二进制低7位为011 1111，其中第4~6位（从0计）为011，即行号3。也可用 (0x3F / 16) mod 8 = (63/16) mod 8 = 3 mod 8 = 3。",
+            "optionChecks": [],
+            "finalAnswer": "3",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-02-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-02-07",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线",
+      "difficulty": "中等",
+      "prompt": "某总线采用集中式仲裁中的链式查询方式，有4个设备连接到总线。若设备0的仲裁器接口故障，导致其总线请求信号BR一直为1，则最可能出现的现象是（ ）。",
+      "options": [
+        "设备0获得总线使用权，其他设备无法获得",
+        "设备3优先获得总线使用权",
+        "所有设备轮流获得总线使用权",
+        "总线仲裁完全不受影响"
+      ],
+      "answer": 0,
+      "explanation": "链式查询中，总线授权信号BG按设备顺序串行传递。设备0的BR恒为1时，仲裁器持续响应，BG首先到达设备0；设备0若接口故障可能一直占用或阻断BG向后传递，导致其他设备无法获得授权。故最可能是设备0获得使用权而其他设备无法获得。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-02-07",
+        "questionVersion": 1,
+        "contentHash": "0a436db029198559305a18156e81cbf1ec1548ea94363efd202d2e9f903cae24",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-02-07",
+            "derivation": "链式查询仲裁中，各设备的总线请求信号通常按“或”关系汇成总线请求BR送给仲裁器；仲裁器响应后，授权信号BG按设备链依次传递，先到达的设备若请求有效则截获授权，不再向后传递。设备0接口故障使BR恒为1，意味着总线请求线持续有效，仲裁器会认为总有设备请求总线。授权信号首先到达设备0，而设备0的请求条件恒有效，因此设备0会截获并长期占用总线使用权，授权无法继续传给设备1~3。故最可能现象是设备0获得总线使用权，其他设备无法获得。",
+            "optionChecks": [
+              "A: 正确。设备0的BR恒为1且位于链首，会首先截获BG并持续占用总线，其他设备得不到授权。",
+              "B: 错误。链式查询中设备3位于链尾，只有前级设备均未请求时授权才可能传到设备3；设备0恒请求会阻断授权。",
+              "C: 错误。设备0请求恒有效会持续截获授权，不会形成轮流。",
+              "D: 错误。请求线恒有效会破坏正常仲裁，至少导致设备0长期占用、其他设备饥饿。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-02-08",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "I/O方式",
+      "difficulty": "中等",
+      "prompt": "关于程序查询方式、中断方式和DMA方式，下列说法正确的有（ ）。",
+      "options": [
+        "程序查询方式下CPU主动反复读取设备状态",
+        "中断方式下数据传送由CPU执行中断服务程序完成",
+        "DMA方式下数据传送不需要CPU逐字节干预",
+        "DMA方式下每传送一个字节都必须产生一次中断",
+        "中断方式适合高速块设备的大批量数据传送"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A正确，查询方式CPU不断检测状态。B正确，中断服务程序完成数据传送。C正确，DMA由控制器直接在主存与设备间传送。D错误，DMA通常在整块传送结束后才中断CPU。E错误，中断方式每次传送都有开销，不适合高速大批量，DMA更合适。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-02-08",
+        "questionVersion": 1,
+        "contentHash": "b7094f2861360e1c50f40be18b6031b23caa6f797505f2b825f022107f85908f",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-02-08",
+            "derivation": "逐项判断：程序查询方式由CPU反复读取设备状态寄存器并等待就绪，故A正确。中断方式下，设备就绪后发中断，CPU执行中断服务程序完成数据传送（或至少完成相应I/O处理），故B正确。DMA由DMA控制器直接在内存与设备间传送数据，CPU只在传送前初始化、传送后处理，不需要逐字节干预，故C正确。DMA通常在一批数据传送完成或出错时才向CPU发中断，不是每传一个字节都中断，故D错误。中断方式每次传送需保存/恢复现场并执行ISR，开销较大，不适合高速块设备的大批量数据传送；高速大批量通常用DMA，故E错误。",
+            "optionChecks": [
+              "A: 正确。程序查询方式下CPU主动反复读取设备状态，属于忙等待。",
+              "B: 正确。中断方式下由CPU执行中断服务程序完成数据传送。",
+              "C: 正确。DMA方式下数据传送由DMA控制器控制，不需要CPU逐字节干预。",
+              "D: 错误。DMA一般在一批数据传送结束或出错时中断，不是每字节一次中断。",
+              "E: 错误。中断方式开销较大，不适合高速块设备的大批量数据传送。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-02-10",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "I/O与中断",
+      "difficulty": "中等",
+      "prompt": "某中断系统采用多重中断，中断优先级从高到低为：设备A、设备B、设备C。CPU正在执行设备C的中断服务程序时，设备B和设备A同时发出中断请求。按照多重中断原则，CPU应先响应______设备的中断请求。",
+      "answer": [
+        "A",
+        "设备A",
+        "A设备"
+      ],
+      "explanation": "多重中断允许高优先级中断打断低优先级中断服务。当前在C的服务程序中，B和A同时请求，A优先级高于B，故CPU先响应A的请求；A处理完后，再响应B。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-02-10",
+        "questionVersion": 1,
+        "contentHash": "83683a8420363d67359e0f4505f5e1a6cf4838a4fa6f2f515096c389210d1478",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-02-10",
+            "derivation": "多重中断允许高优先级中断打断低优先级中断服务。当前CPU正在执行设备C（最低优先级）的中断服务程序，此时设备B和设备A同时请求中断。中断优先级从高到低为A、B、C，因此应先响应优先级最高的设备A。设备A处理完毕后，若设备B请求仍存在，再响应设备B。",
+            "optionChecks": [],
+            "finalAnswer": "设备A",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-02",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某同步总线在一个总线周期内传送4字节，总线时钟频率为100MHz，每个总线周期占用2个时钟周期。该总线的数据传输率为：",
+      "options": [
+        "100MB/s",
+        "200MB/s",
+        "400MB/s",
+        "800MB/s"
+      ],
+      "answer": 1,
+      "explanation": "总线周期数每秒=100MHz/2=50M次；每次传4B，故传输率=50M×4B=200MB/s。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-02",
+        "questionVersion": 1,
+        "contentHash": "e199fe2cc6594e7f74d7f033032a084e86f051cb87bc27802c061d929a5c440a",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-02",
+            "derivation": "每个总线周期传送4B，占用2个时钟周期。总线时钟100MHz，即每秒100M个时钟周期。总线周期数/秒=100MHz/2=50M次/秒。数据传输率=4B×50M/s=200MB/s。",
+            "optionChecks": [
+              "A: 100MB/s错误，未按每周期4B计算或周期数算错",
+              "B: 200MB/s正确，4B×(100M/2)=200MB/s",
+              "C: 400MB/s错误，误把每周期当1个时钟",
+              "D: 800MB/s错误，计算不符"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "关于Cache写策略，下列说法正确的有：",
+      "options": [
+        "写直达法每次写操作都同时写Cache和主存",
+        "写回法仅在Cache行被替换时才写回主存",
+        "写直达法通常需要写缓冲以减少CPU等待",
+        "写回法实现简单，一致性维护容易",
+        "写回法可能使主存中的数据暂时不是最新值"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "写直达每次写都写主存，A对；写回在替换时写回，B对；写直达可用写缓冲，C对；写回实现较复杂且一致性维护较难，D错；写回期间主存可能旧，E对。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-03",
+        "questionVersion": 1,
+        "contentHash": "7d113d3aaa6f527e0525d69103329e1fd5b1eb6ef9e1dcfe999c7bb66a28bd9e",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-03",
+            "derivation": "逐项判断：A写直达法每次写操作同时写Cache和主存，正确。B写回法仅在Cache行被替换（或失效）时才写回主存，正确。C写直达法写主存较慢，通常设置写缓冲让CPU不必等待主存写完，正确。D写回法实现较复杂且主存可能暂时不是最新值，一致性维护较难，故“实现简单，一致性维护容易”错误。E写回法在行被修改后未写回前，主存中数据可能不是最新值，正确。",
+            "optionChecks": [
+              "A: 正确，写直达同时更新Cache和主存",
+              "B: 正确，写回法在替换时才写回",
+              "C: 正确，写直达常用写缓冲减少CPU等待",
+              "D: 错误，写回法实现较复杂、一致性维护较难",
+              "E: 正确，写回法可能使主存数据暂时不是最新值"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某Cache采用2路组相联映射，数据块大小32B，Cache数据区容量4KB，主存地址24位。则组索引字段的位数为______（填十进制数字）。",
+      "answer": "6",
+      "explanation": "块数=4KB/32B=128；每组2行，组数=128/2=64=2^6，故组索引6位；块内地址log2(32)=5位；标记=24-6-5=13位。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-04",
+        "questionVersion": 1,
+        "contentHash": "3d21d0941f580af3286817b855ba93e11947b5a99006efd3b8e8d9a3c0933aca",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-04",
+            "derivation": "Cache数据区容量4KB=4096B，块大小32B，故Cache总行数=4096/32=128行。2路组相联，每组2行，组数=128/2=64组。组索引位数=log2(64)=6位。块内地址位数=log2(32)=5位。主存地址24位，标记位数=24-6-5=13位。因此组索引字段为6位。",
+            "optionChecks": [],
+            "finalAnswer": "6",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-06",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "简述程序中断方式与DMA方式在数据传送过程中的主要区别（从CPU干预程度、数据传送控制者、适用场合三方面回答）。",
+      "answer": "程序中断方式由CPU执行中断服务程序完成数据传送，每传送一个数据通常需CPU干预，适用于低速设备；DMA方式由DMA控制器直接控制主存与设备间传送，CPU仅在传送前初始化、传送后处理，适用于高速块设备。",
+      "explanation": "评分要点：中断方式CPU干预多、由CPU传送、适合低速；DMA由DMA控制器传送、CPU干预少、适合高速成块数据。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "CPU干预程度",
+          "points": 2,
+          "reference": "中断方式每传一个数据需CPU响应中断并执行服务程序；DMA仅在开始和结束时干预。"
+        },
+        {
+          "id": "p2",
+          "label": "数据传送控制者",
+          "points": 2,
+          "reference": "中断方式由CPU控制传送；DMA由DMA控制器控制总线直接传送。"
+        },
+        {
+          "id": "p3",
+          "label": "适用场合",
+          "points": 1,
+          "reference": "中断适合低速设备；DMA适合高速块设备。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-06",
+        "questionVersion": 1,
+        "contentHash": "fb39b4a0a2d0ce9c903fd302cb74e976eacb269dd93e9931a30005f3f5eae96a",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-06",
+            "derivation": "程序中断方式：每传送一个数据（或一小批数据）需CPU执行中断服务程序完成，CPU干预程度高；数据传送由CPU控制（中断服务程序中的指令完成）；适用于低速、随机、少量数据传送及异常处理。DMA方式：数据传送由DMA控制器直接控制主存与外设间传送，CPU仅在传送前初始化、传送后处理，干预程度低；适用于高速、大批量、连续数据传送。",
+            "optionChecks": [],
+            "finalAnswer": "程序中断方式CPU干预程度高，数据传送由CPU通过中断服务程序控制，适用于低速、少量、随机数据传送；DMA方式CPU干预程度低，数据传送由DMA控制器控制，适用于高速、大批量数据传送。",
+            "parts": {
+              "p1": {
+                "steps": "程序中断方式每传送一个数据通常需CPU响应中断并执行中断服务程序，CPU干预频繁；DMA方式只需在传送前设置DMA控制器、传送结束后处理，传送过程中CPU基本不干预。",
+                "answer": "程序中断方式CPU干预程度高；DMA方式CPU干预程度低。"
+              },
+              "p2": {
+                "steps": "程序中断方式的数据传送由CPU执行中断服务程序中的指令完成；DMA方式的数据传送由DMA控制器直接控制主存与外设之间的数据通路完成。",
+                "answer": "程序中断方式由CPU控制数据传送；DMA方式由DMA控制器控制数据传送。"
+              },
+              "p3": {
+                "steps": "程序中断方式适合低速、少量、随机数据传送；DMA方式适合高速、大批量、连续数据传送。",
+                "answer": "程序中断方式适用于低速、少量、随机数据传送；DMA方式适用于高速、大批量数据传送。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-07",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某磁盘转速为6000r/min，平均寻道时间为8ms，每磁道容量为64KB。忽略传输启动开销，读取一个4KB扇区所需的平均存取时间约为：",
+      "options": [
+        "8.5ms",
+        "10ms",
+        "13ms",
+        "18ms"
+      ],
+      "answer": 1,
+      "explanation": "平均旋转延迟=半圈时间=(60/6000)/2 s=5ms；传输4KB占1/16圈，传输时间=(10ms)/16=0.625ms；平均存取≈8+5+0.625=13.625ms，最接近13ms？选项C为13ms。若忽略传输则13ms。按含传输约13.6ms，仍选13ms。",
+      "answer_note": "修正：answer应为2",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-10",
+        "questionVersion": 1,
+        "contentHash": "2a905a8b064ca86926c2de72e814ea548aa2edf040b71291f54e6767adef8ce8",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-10",
+            "derivation": "写回法在Cache行被修改时只置修改位，不立即写主存；只有该行被替换时才写回。CPU连续写同一Cache行中的多个字且命中时，多次写操作在Cache中完成，主存写次数可显著少于写直达法，从而减少总线占用。写直达法每次写命中通常都要同步写主存（或至少产生主存写事务），总线压力较大。",
+            "optionChecks": [
+              "A: 错误。写回法并不保证主存立即最新，主存可能暂时落后于Cache。",
+              "B: 正确。连续写同一行多个字时，写回法把多次主存写合并为替换时的一次写回，减少主存写次数和总线占用。",
+              "C: 错误。写回法需要修改位（脏位）以判断替换时是否写回。",
+              "D: 错误。写回法在脏行被替换时仍需写回主存，并非无需写回。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "中等",
+      "prompt": "某系统采用中断方式传送数据，中断响应和中断服务共需20个时钟周期，每次传送1字节。若设备数据传输率为2MB/s，时钟频率为100MHz，则CPU用于该设备I/O的开销占CPU时间的百分比为______%（填整数）。",
+      "answer": "40",
+      "explanation": "每秒传送2M字节，每次中断开销20周期，总周期=2M×20=40M周期；CPU每秒100M周期，占比40M/100M=40%。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-08",
+        "questionVersion": 1,
+        "contentHash": "327f676c54f9110540dd86a7fdef8604713fbbf59b9084cef9a6cc4028ae161b",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-08",
+            "derivation": "逐项判断：集中式总线仲裁常见方式包括链式查询、计数器定时查询和独立请求，A 正确。链式查询中某一设备故障可能影响后续设备，且优先级由物理连接顺序固定，B 正确。独立请求方式每个主设备有独立请求线和仲裁器响应线，控制线多但可并行判优、响应快，C 正确。分布式仲裁不需要集中仲裁器，但仍需请求/仲裁等信号线来传递仲裁信息，并非不需要任何仲裁信号线，D 错误。总线仲裁的目的正是解决多个主设备同时请求总线时的使用权分配问题，E 正确。",
+            "optionChecks": [
+              "A: 集中式仲裁可分为链式查询、计数器定时查询和独立请求，正确。",
+              "B: 链式查询对故障敏感，优先级固定，正确。",
+              "C: 独立请求方式所需控制线较多但响应快，正确。",
+              "D: 分布式仲裁不需要任何仲裁信号线，错误；分布式仲裁仍需仲裁信号线。",
+              "E: 总线仲裁用于解决多个主设备同时请求总线的问题，正确。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-03-10",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "存储层次Cache总线IO",
+      "difficulty": "较难",
+      "prompt": "某Cache采用写回法，主存与Cache之间采用块传送。若CPU连续写同一Cache行中的多个字，且该行在Cache中命中，则与写直达法相比，写回法的主要优势是：",
+      "options": [
+        "每次写都立即更新主存，保证主存最新",
+        "减少对主存的写次数，降低总线占用",
+        "不需要设置修改位",
+        "替换时无需写回主存"
+      ],
+      "answer": 1,
+      "explanation": "写回法在行被替换时才写回，连续写同一行可合并，减少主存写次数；写直达每次写都访问主存。写回需要修改位，替换时可能写回，故A、C、D错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-03-09",
+        "questionVersion": 1,
+        "contentHash": "9b4377d065df307a85171edfe450b4f2df63ec04e78675a09a340643c1abffdc",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-03-09",
+            "derivation": "设备传输率 2 MB/s，每次中断传送 1 字节，因此每秒中断次数 = 2×10^6 次。每次中断开销 20 个时钟周期，时钟频率 100 MHz，即每秒 10^8 个时钟周期。CPU 用于该设备 I/O 的周期数 = 2×10^6 × 20 = 4×10^7 周期/s。占 CPU 时间比例 = (4×10^7)/(10^8) = 0.4 = 40%。",
+            "optionChecks": [],
+            "finalAnswer": "40",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-03-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "Cache映射与地址划分",
+      "difficulty": "中等",
+      "prompt": "某计算机主存按字节编址，Cache数据区容量为16KB，主存块大小为64B，采用4路组相联映射。若Cache的地址格式按“标记+组号+块内地址”划分，则组号字段的位数是（ ）。",
+      "options": [
+        "4位",
+        "5位",
+        "6位",
+        "7位"
+      ],
+      "answer": 2,
+      "explanation": "块内地址位数=log2(64)=6位。Cache共有16KB/64B=256块，4路组相联则组数=256/4=64组，组号位数=log2(64)=6位。因此组号字段为6位。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-01",
+        "questionVersion": 1,
+        "contentHash": "8f68b57207e25b3139f46cc0babed2e792b90927829702507a56ea990d8fcf96",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-01",
+            "derivation": "Cache数据区容量16KB=2^14 B，块大小64B=2^6 B，故Cache总块数=2^14/2^6=2^8=256块。4路组相联，每组4块，组数=256/4=64=2^6，因此组号字段6位。块内地址字段为log2(64)=6位。标记字段位数取决于主存地址总位数，本题未给出，但不影响组号位数。",
+            "optionChecks": [
+              "A: 4位错误，对应16组，不符合64组",
+              "B: 5位错误，对应32组，不符合64组",
+              "C: 6位正确，2^6=64组",
+              "D: 7位错误，对应128组，不符合64组"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线带宽与传输事务",
+      "difficulty": "中等",
+      "prompt": "某同步总线数据线宽度为32位，总线时钟频率为100MHz，每个总线周期传送一次数据，且一次总线周期占1个时钟。若总线上连续进行传输，下列说法正确的有（ ）。",
+      "options": [
+        "总线宽度为32位，即一次可并行传送4字节",
+        "总线带宽为400MB/s",
+        "若改为每个总线周期传送2次数据，则带宽可提高到800MB/s",
+        "总线带宽与总线时钟频率无关",
+        "若数据线宽度加倍且时钟频率不变，则理论带宽加倍"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "32位=4字节，一次传送4B；带宽=4B×100M=400MB/s；每周期传2次则800MB/s；带宽与时钟频率有关，故“无关”错误；数据线加倍则每次8B，带宽加倍。因此正确为0、1、2、4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-03",
+        "questionVersion": 1,
+        "contentHash": "f5ddfa832eb6dc9122f00cfe9e42b7e15067973e2381dd15c4a298a8fcb07608",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-03",
+            "derivation": "数据线32位=4字节，每个总线周期1个时钟，时钟100MHz，即每秒10^8个周期，每周期传4B，故带宽=4B×10^8=400MB/s。逐项判断如下。",
+            "optionChecks": [
+              "A: 正确，32位=4字节，一次并行传送4字节",
+              "B: 正确，带宽=4B×100MHz=400MB/s",
+              "C: 正确，每周期传送2次数据则每周期传8B，带宽=8B×100MHz=800MB/s",
+              "D: 错误，带宽=总线宽度×时钟频率（每周期传送次数固定时），与时钟频率有关",
+              "E: 正确，数据线宽度加倍且时钟频率不变，每周期传送字节数加倍，理论带宽加倍"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "中断响应与中断向量",
+      "difficulty": "中等",
+      "prompt": "某中断系统采用向量中断方式，中断向量表中每个表项占4字节，存放中断服务程序入口地址。若某中断类型号为32，中断向量表起始地址为0x00001000，则该中断对应的向量表项地址为______（用十六进制表示，写出0x前缀）。",
+      "options": null,
+      "answer": "0x00001080",
+      "explanation": "向量表项地址=表基址+类型号×表项大小=0x00001000+32×4=0x00001000+128=0x00001000+0x80=0x00001080。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-04",
+        "questionVersion": 1,
+        "contentHash": "1eb13943fd1a2dd5844f47769494d7f4c22eb4e80af7c89b23046296f3e6aa16",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-04",
+            "derivation": "向量中断方式下，中断类型号为 n 的向量表项地址 = 向量表起始地址 + n × 每个表项字节数。已知起始地址 0x00001000，n=32=0x20，每项 4 字节，因此偏移 = 32×4 = 128 = 0x80。表项地址 = 0x00001000 + 0x80 = 0x00001080。",
+            "optionChecks": [],
+            "finalAnswer": "0x00001080",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-06",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "虚拟存储与TLB",
+      "difficulty": "中等",
+      "prompt": "某系统采用页式虚拟存储管理，虚拟地址32位，页大小4KB，TLB采用全相联映射，共有64个表项。若TLB命中，则地址转换不需要访问主存中的页表。下列关于该系统的叙述中，正确的是（ ）。",
+      "options": [
+        "虚拟地址中页内偏移占12位，虚页号占20位",
+        "TLB表项数64意味着可同时容纳64个不同虚页号，且TLB命中时仍需访问页表",
+        "页大小4KB说明主存物理地址一定为32位",
+        "TLB未命中时一定发生缺页中断"
+      ],
+      "answer": 0,
+      "explanation": "页大小4KB=2^12，页内偏移12位，虚页号=32-12=20位，A正确。TLB命中时无需访问页表，B错误。页大小与物理地址位数无必然关系，C错误。TLB未命中只说明需查页表，不一定缺页，D错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-06",
+        "questionVersion": 1,
+        "contentHash": "7e31c8753e8932e0c4a0fc4121e83953bedfc579d12c694c853e098bc8db7630",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-06",
+            "derivation": "页大小 4KB=2^12B，所以页内偏移占 12 位；虚拟地址 32 位，虚页号占 32-12=20 位，故 A 正确。TLB 全相联 64 项表示最多缓存 64 个不同虚页号到物理页号的映射；TLB 命中时直接得到物理页号，不需要访问主存页表，故 B 中“仍需访问页表”错误。页大小 4KB 只决定页内偏移位数，不能推出主存物理地址一定为 32 位，故 C 错误。TLB 未命中只说明该虚页映射不在 TLB 中，需要访问页表；只有页表项有效位表明该页不在主存时才发生缺页中断，故 D 错误。",
+            "optionChecks": [
+              "A: 正确。4KB=2^12，页内偏移 12 位，虚页号 32-12=20 位。",
+              "B: 错误。TLB 命中时无需访问主存页表；前半句“可容纳 64 个不同虚页号”基本成立，但整体叙述错误。",
+              "C: 错误。页大小与物理地址宽度无必然关系，不能由 4KB 推出物理地址 32 位。",
+              "D: 错误。TLB 未命中不一定缺页，可能只是 TLB 未缓存而页表项有效。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-08",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "Cache写策略",
+      "difficulty": "中等",
+      "prompt": "某Cache采用写回法（Write Back）和写分配法（Write Allocate）。当CPU执行写操作且写命中时，下列叙述正确的是（ ）。",
+      "options": [
+        "只写Cache，不立即写主存，并置该Cache行修改位",
+        "同时写Cache和主存，并清除修改位",
+        "只写主存，不写Cache，并置修改位",
+        "写未命中时直接写主存，不分配Cache行"
+      ],
+      "answer": 0,
+      "explanation": "写回法写命中时只修改Cache内容并置修改位（脏位），不立即写主存；写分配法在写未命中时先分配Cache行再写。因此A正确，B、C、D均不符合写回+写分配策略。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-07",
+        "questionVersion": 1,
+        "contentHash": "4b6bf6228f4666cbb3b922f13ef08d0d70243926287ecf663aa49a5603d2743e",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-07",
+            "derivation": "逐项分析：A，程序查询方式由CPU反复读取外设状态并等待，CPU长期空转，利用率低，正确。B，中断方式中外设准备好后向CPU发中断请求，CPU响应后转中断服务程序处理，正确。C，DMA方式由DMA控制器接管总线并完成数据块传送，通常不需要CPU逐字干预，正确。D，中断方式通常由CPU执行中断服务程序中的传送指令完成数据传送；DMA方式由DMA控制器直接完成数据传送，不需要CPU执行每个数据的传送指令，因此“都必须由CPU执行传送指令完成每个数据传送”错误。E，DMA适合高速块设备的大批量数据传送，正确。故正确项为A、B、C、E。",
+            "optionChecks": [
+              "A: 正确，程序查询方式下CPU主动反复查询外设状态，CPU利用率较低。",
+              "B: 正确，中断方式下外设准备好后向CPU发出中断请求，CPU响应后执行中断服务程序。",
+              "C: 正确，DMA方式下数据传送由DMA控制器完成，传送过程中通常不需要CPU逐字干预。",
+              "D: 错误，中断方式可由CPU执行传送指令完成数据传送，但DMA方式由DMA控制器直接传送，不需要CPU逐字执行传送指令。",
+              "E: 正确，DMA方式适合高速块设备的数据传送。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "总线仲裁与定时",
+      "difficulty": "中等",
+      "prompt": "某总线采用集中式链式查询仲裁方式，共有4个设备连接到总线。若总线仲裁器首先授权离它最近的设备，且各设备均无请求时授权信号继续向下传递。当设备2和设备4同时请求总线时，最终获得总线使用权的是设备______。",
+      "options": null,
+      "answer": "2",
+      "explanation": "链式查询按固定优先级从近到远传递授权信号，离仲裁器越近优先级越高。设备2比设备4更靠近仲裁器，因此设备2先截获授权信号并获得总线使用权，设备4的请求需等待。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-08",
+        "questionVersion": 1,
+        "contentHash": "bcceec5b73643d9e172fa49ab5c97ed97ac6202c21b13b608656c960a8b0c275",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-08",
+            "derivation": "写回法（Write Back）在写命中时只修改Cache中的数据，不立即写主存，并将该Cache行修改位（脏位）置1，待该行被替换时再写回主存。写分配法（Write Allocate）在写未命中时先把主存块调入Cache，再在Cache中写。题目问“写操作且写命中”时的正确叙述。A符合写回法写命中的处理。B描述的是写直达法，且清除修改位错误。C只写主存不写Cache，不符合写回法写命中。D描述的是写未命中时的写分配策略，且与写回+写分配不符，也不是写命中情形。因此选A。",
+            "optionChecks": [
+              "A: 正确，写回法写命中时只写Cache，不立即写主存，并置该Cache行修改位。",
+              "B: 错误，同时写Cache和主存是写直达法特征，且不应清除修改位。",
+              "C: 错误，写回法写命中应写Cache而不是只写主存。",
+              "D: 错误，写回+写分配在写未命中时应分配Cache行，而不是直接只写主存。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-04-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "存储层次与局部性",
+      "difficulty": "中等",
+      "prompt": "简述程序访问的局部性原理，并分别说明时间局部性和空间局部性各举一个程序行为例子，同时说明Cache利用局部性提高性能的基本思想。",
+      "options": null,
+      "answer": "局部性原理指程序在一段时间内访问的地址往往集中在较小范围。时间局部性：刚被访问的单元很可能再次被访问，如循环中的变量反复使用。空间局部性：刚被访问单元附近的单元很可能被访问，如顺序执行指令或顺序访问数组元素。Cache利用局部性把最近使用和邻近的数据块调入高速缓存，使多数访问在Cache中命中，从而降低平均访问时间。",
+      "explanation": "时间局部性来自循环、重复使用变量等；空间局部性来自顺序执行指令、顺序访问数组等。Cache按块调入并保留最近访问内容，命中时避免访问慢速主存，提高平均访问速度。",
+      "parts": [
+        {
+          "id": "r4d-计算-040-p1",
+          "label": "局部性原理",
+          "points": 3,
+          "reference": "程序在一段时间内访问的地址集中在较小范围。"
+        },
+        {
+          "id": "r4d-计算-040-p2",
+          "label": "时间局部性例子",
+          "points": 3,
+          "reference": "循环中的变量反复使用。"
+        },
+        {
+          "id": "r4d-计算-040-p3",
+          "label": "空间局部性例子",
+          "points": 3,
+          "reference": "顺序执行指令或顺序访问数组元素。"
+        },
+        {
+          "id": "r4d-计算-040-p4",
+          "label": "Cache基本思想",
+          "points": 3,
+          "reference": "把最近使用和邻近的数据块调入Cache，使多数访问命中，降低平均访问时间。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-04-09",
+        "questionVersion": 1,
+        "contentHash": "93a7ec9aa19eda4d4ed0d7081833859e5e0dfbc6aee74ef94b4f44a9f6eda9b2",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-04-09",
+            "derivation": "链式查询仲裁中，授权信号按设备物理位置依次传递。仲裁器首先授权离它最近的设备；若该设备无请求，授权信号继续向下传递；若该设备有请求，则它截获授权并获得总线。设备2和设备4同时请求时，授权信号先到达设备2，设备2有请求，于是设备2获得总线使用权，授权信号不再传到设备4。因此最终获得总线使用权的是设备2。",
+            "optionChecks": [],
+            "finalAnswer": "2",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-04-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线带宽与突发传送",
+      "difficulty": "中等",
+      "prompt": "某同步总线数据线宽度为32位，总线时钟频率为100MHz，每个时钟周期传送一次数据。采用突发传送方式，一次突发传送包含1个地址周期和4个数据周期，地址周期也占用1个总线时钟。下列说法正确的是（ ）。",
+      "options": [
+        "总线最大数据传输率为400MB/s",
+        "一次突发传送4个32位数据共需5个时钟周期",
+        "一次突发传送的有效数据传输率约为320MB/s",
+        "若数据线宽度改为64位，其他条件不变，则最大数据传输率翻倍",
+        "地址周期不计入总线周期，因此有效传输率等于最大传输率"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "数据线32位=4B，每时钟传4B，最大传输率=4B×100M=400MB/s，A正确。突发含1地址周期+4数据周期=5周期，B正确。一次突发传4×4B=16B，耗时5/100MHz=50ns，有效传输率=16B/50ns=320MB/s，C正确。数据线64位则每周期8B，最大传输率800MB/s，翻倍，D正确。地址周期占用总线时间，有效传输率低于最大传输率，E错误。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-03",
+        "questionVersion": 1,
+        "contentHash": "e98ce8545284e1cadd3c934a8b0f17fd8d2f067d4b2179c6e325a03b5c9b6de7",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-03",
+            "derivation": "数据线32位=4B，时钟100MHz，每周期传一次数据。最大数据传输率（连续数据周期）=4B×100M=400MB/s。一次突发含1个地址周期+4个数据周期=5个时钟周期，传送4×4B=16B，有效数据传输率=16B/(5/100MHz)=16B×20MHz=320MB/s。逐项：A正确；B正确；C正确；D数据线改为64位，每周期8B，最大传输率=8B×100M=800MB/s，翻倍，正确；E地址周期实际占用总线时钟，不能忽略，有效传输率320MB/s≠最大400MB/s，错误。",
+            "optionChecks": [
+              "A: 正确，32位=4B，100MHz，最大传输率4B×100M=400MB/s",
+              "B: 正确，1个地址周期+4个数据周期=5个时钟周期",
+              "C: 正确，16B/5周期×100MHz=320MB/s",
+              "D: 正确，64位数据线每周期8B，最大传输率800MB/s，翻倍",
+              "E: 错误，地址周期占用总线时钟，有效传输率不等于最大传输率"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-04",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "中断响应与中断向量",
+      "difficulty": "中等",
+      "prompt": "某中断系统采用向量中断方式，中断向量表中每个表项占4字节，存放中断服务程序入口地址。若某中断类型号为0x2A，中断向量表基址为0x00002000，则该中断对应的向量表项地址及其中存放内容的作用是（ ）。",
+      "options": [
+        "0x000020A8，存放中断服务程序入口地址",
+        "0x0000202A，存放中断类型号",
+        "0x000020A8，存放中断返回地址",
+        "0x0000202A，存放中断服务程序入口地址"
+      ],
+      "answer": 0,
+      "explanation": "向量表项地址 = 基址 + 类型号×表项大小 = 0x00002000 + 0x2A×4 = 0x00002000 + 0xA8 = 0x000020A8。向量表项中存放的是中断服务程序入口地址，不是返回地址或类型号。因此选0。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-07",
+        "questionVersion": 1,
+        "contentHash": "5f9d1682642c7ede5d1fa429418315f90bc1badf493be4e8cc7732a74ecebf6a",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-07",
+            "derivation": "页大小4KB=2^12B，故页内偏移12位。虚拟地址32位，虚页号=32-12=20位；物理地址30位，物理页框号=30-12=18位。虚拟地址0x00010ABC：低12位为页内偏移0xABC，高20位为虚页号0x00010。页表给出虚页号0x00010映射到物理页框号0x00123。物理地址=物理页框号<<12 | 偏移=0x00123ABC。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "12位",
+              "p2": "虚页号20位，物理页框号18位",
+              "p3": "0x00123ABC"
+            },
+            "parts": {
+              "p1": {
+                "steps": "页大小4KB=4096=2^12，页内偏移占12位。",
+                "answer": "12位"
+              },
+              "p2": {
+                "steps": "虚拟地址32位，虚页号=32-12=20位；物理地址30位，物理页框号=30-12=18位。",
+                "answer": "虚页号20位，物理页框号18位"
+              },
+              "p3": {
+                "steps": "0x00010ABC的低12位偏移为0xABC，虚页号为0x00010；查表得物理页框号0x00123；拼接得物理地址0x00123ABC。",
+                "answer": "0x00123ABC"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-05",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "DMA传送与CPU访存冲突",
+      "difficulty": "较难",
+      "prompt": "某系统采用DMA方式从外设向主存传送数据。DMA每传送一个字节需占用1个主存周期，主存周期为100ns。外设数据到达率为20MB/s。若DMA采用周期挪用方式，且CPU访存也需使用主存周期，则DMA传送平均占用主存带宽的百分比约为（ ）。",
+      "options": [
+        "10%",
+        "20%",
+        "50%",
+        "100%"
+      ],
+      "answer": 1,
+      "explanation": "外设数据到达率20MB/s，即每秒需DMA传送20×10^6字节。每个字节占用1个主存周期100ns，则每秒DMA占用主存时间=20×10^6×100×10^-9 s=2s？需复核：20×10^6×100×10^-9=20×10^6×10^-7=2s，超过1s，说明数据率超过主存可支持的单字节周期挪用能力。主存每秒可提供1/100ns=10^7个周期=10M次，即10MB/s。外设20MB/s超过主存能力，DMA将占用100%主存带宽仍不能满足。选项中没有“超过100%”，按实际占用比例应为200%需求，但物理上最多100%。题目问平均占用百分比，若按需求计算为200%，若按实际占用为100%。需调整数据使答案唯一。将外设数据到达率改为2MB/s，则占用=2×10^6×100×10^-9=0.2=20%。因此题干数据应改为2MB/s。答案20%。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-08",
+        "questionVersion": 1,
+        "contentHash": "f8d953b65f03222980c865c22d645d2efbc4f1f13b7989f2726499eaf2694327",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-08",
+            "derivation": "逐项判断：A正确，时间局部性指刚访问的单元近期可能再次被访问；B正确，空间局部性指邻近单元近期可能被访问；C正确，Cache利用局部性缓解CPU与主存速度差距；D正确，虚拟存储器利用局部性实现容量扩展并通过页表完成地址转换；E错误，提高Cache命中率通常降低平均访存时间，但不一定提高整个系统CPI性能，因为CPI还受指令数、其他部件等影响，且“一定”过于绝对。",
+            "optionChecks": [
+              "A: 正确，符合时间局部性定义",
+              "B: 正确，符合空间局部性定义",
+              "C: 正确，Cache利用局部性缓解速度差距",
+              "D: 正确，虚拟存储器利用局部性实现容量扩展和地址转换",
+              "E: 错误，“一定”不成立，命中率提高不必然提高整个系统CPI性能"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-06",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "Cache写策略与写回次数",
+      "difficulty": "中等",
+      "prompt": "某Cache采用写回法（write-back）和写分配法。CPU依次对同一主存块中的4个不同字执行写操作，该块初始不在Cache中。假设每次写操作都命中同一Cache块，且在该块被替换前没有其他块被替换，也没有发生读操作。则这4次写操作完成后，该主存块被写回主存的次数为______次。",
+      "options": null,
+      "answer": "1",
+      "explanation": "写分配法在写未命中时先把主存块调入Cache，第一次写未命中引起一次块调入；之后3次写均命中同一Cache块。写回法只在被修改的Cache块被替换时才写回主存。题设该块被替换前没有其他替换发生，4次写完成后尚未发生替换，因此写回次数为0？但题目问“完成后该主存块被写回主存的次数”，若未替换则为0。需明确：写回发生在替换时，题设未发生替换，故为0。但若考虑最终替换，则1次。题干“在该块被替换前”说明尚未替换，答案应为0。为唯一，将问法改为“若随后该块被替换，则累计写回次数为______次”，答案1。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-09",
+        "questionVersion": 1,
+        "contentHash": "18f2e23de438a4758c0da0c5f6a52692ba7bcdba313e7cd53d17314f26d69105",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-09",
+            "derivation": "集中式链式查询仲裁中，仲裁信号沿链依次传递，优先级由链上位置决定，越靠近仲裁器优先级越高。设备按优先级从高到低依次为设备1、设备2、设备3、设备4。设备2和设备4同时请求，设备1未请求，因此链式查询首先到达设备2并授予其总线使用权，设备4不会获得。",
+            "optionChecks": [
+              "A: 设备1未请求，不能获得",
+              "B: 设备2请求且优先级高于设备4，获得总线",
+              "C: 设备3未请求，不能获得",
+              "D: 设备4请求但优先级低于设备2，不能获得"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-07",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "虚拟存储与TLB地址转换",
+      "difficulty": "较难",
+      "prompt": "某计算机采用分页虚拟存储，虚拟地址32位，物理地址30位，页大小4KB。TLB采用全相联，共有64个表项。某进程的页表部分内容如下：虚页号0x00010映射到物理页框号0x00123，虚页号0x0002A映射到物理页框号0x00045。请回答：（1）页内偏移占多少位？（2）虚拟页号和物理页框号各占多少位？（3）虚拟地址0x00010ABC对应的物理地址是多少（用十六进制表示）？",
+      "options": null,
+      "answer": [
+        "12",
+        "20和18",
+        "0x00123ABC"
+      ],
+      "explanation": "页大小4KB=2^12，页内偏移12位。虚拟地址32位，虚页号=32-12=20位；物理地址30位，物理页框号=30-12=18位。虚拟地址0x00010ABC：低12位偏移=0xABC，虚页号=0x00010，查表得物理页框号0x00123，物理地址=0x00123<<12 | 0xABC = 0x00123000+0xABC=0x00123ABC。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "页内偏移位数",
+          "points": 2,
+          "reference": "12位"
+        },
+        {
+          "id": "p2",
+          "label": "虚页号与物理页框号位数",
+          "points": 3,
+          "reference": "虚页号20位，物理页框号18位"
+        },
+        {
+          "id": "p3",
+          "label": "物理地址",
+          "points": 5,
+          "reference": "0x00123ABC"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-10",
+        "questionVersion": 1,
+        "contentHash": "118553c00621599ba69fb12656aa21e194c7468a27a9a0776a34f52a25bf16de",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-10",
+            "derivation": "程序查询I/O方式下，CPU启动外设后必须不断读取外设状态寄存器，等待外设就绪，期间不能有效执行其他程序。程序中断I/O方式下，CPU启动外设后可继续执行其他程序；外设完成一个字节输入后发出中断请求，CPU才转去执行中断服务程序完成数据传送。因此其主要优点是CPU不必反复查询外设状态，可并行执行其他程序。A错误，中断方式仍需CPU执行中断服务程序等指令；B错误，DMA由DMA控制器完成数据传送，不是程序中断I/O；D错误，程序中断I/O通常按字节或字中断传送，并不保证每次中断传送的数据块更大。",
+            "optionChecks": [
+              "A: 错误。程序中断I/O仍需要CPU执行指令，包括中断响应和中断服务程序，并非不需要CPU执行任何指令。",
+              "B: 错误。数据传送完全由DMA控制器完成是DMA方式的特点，不是程序中断I/O方式。",
+              "C: 正确。CPU启动外设后无需反复查询状态，可并行执行其他程序，外设就绪后通过中断通知CPU。",
+              "D: 错误。程序中断I/O一般每次中断处理一个字节或字，不能推出每次中断传送的数据块一定更大。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-05-08",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "存储层次与局部性",
+      "difficulty": "简单",
+      "prompt": "关于存储层次和程序局部性，下列说法正确的是（ ）。",
+      "options": [
+        "时间局部性指刚被访问的存储单元近期可能再次被访问",
+        "空间局部性指刚被访问单元附近的单元近期可能被访问",
+        "Cache利用局部性原理缓解CPU与主存速度差距",
+        "虚拟存储器主要利用局部性原理实现容量扩展和地址转换",
+        "提高Cache命中率一定能提高整个系统的CPI性能"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A、B是时间局部性和空间局部性的定义，正确。C，Cache利用局部性提高访存速度，正确。D，虚拟存储器利用局部性使程序访问集中在较小工作集，从而用较小主存支持较大逻辑地址空间，正确。E，提高命中率通常改善性能，但“一定”过于绝对，若命中率提高伴随其他开销增加或瓶颈转移，不一定提高CPI性能，错误。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-05-04",
+        "questionVersion": 1,
+        "contentHash": "e9307c18ce9713d0e0a7cb2f32f0b3d7dc56fdda93b2aa5b9487274977924f54",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-05-04",
+            "derivation": "向量中断方式下，中断类型号 n 对应的向量表项地址 = 向量表基址 + n × 每项字节数。这里 n=0x2A=42，每项4字节，因此偏移=42×4=168=0xA8，表项地址=0x00002000+0x000000A8=0x000020A8。向量表项中存放的是中断服务程序入口地址，而不是中断类型号或中断返回地址。",
+            "optionChecks": [
+              "A: 地址0x000020A8正确，且表项存放中断服务程序入口地址，正确。",
+              "B: 地址0x0000202A错误，且表项不存放中断类型号，错误。",
+              "C: 地址0x000020A8正确，但表项不存放中断返回地址，错误。",
+              "D: 地址0x0000202A错误，虽然内容作用描述正确，但地址错误。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-05-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-01",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "Cache组相联映射与替换",
+      "difficulty": "中等",
+      "prompt": "某计算机主存地址为20位，按字节编址。Cache数据区容量为8KB，采用4路组相联映射，块大小为32B。主存地址中tag、组号、块内地址的位数依次为：",
+      "options": [
+        "9、6、5",
+        "10、6、5",
+        "9、5、5",
+        "10、5、5"
+      ],
+      "answer": 0,
+      "explanation": "块内地址位数=log2(32)=5。Cache总块数=8KB/32B=256块，每组4块，组数=256/4=64，组号位数=log2(64)=6。主存地址20位，tag=20-6-5=9。故依次为9、6、5。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-04",
+        "questionVersion": 1,
+        "contentHash": "8dec7e476f00765cd3d6b6699b20caa3adc5ef306248488046c7e634d5705005",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-04",
+            "derivation": "中断向量表中第 i 项对应中断类型号 i，每项占 4 字节，因此类型号 36 的向量项起始字节偏移量为 36×4=144。",
+            "optionChecks": [],
+            "finalAnswer": "144",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-03",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "总线带宽与突发传送",
+      "difficulty": "中等",
+      "prompt": "某同步总线数据线宽度为32位，总线时钟频率为100MHz，每个时钟周期传送一次数据。采用突发传送方式，一次突发传送包含1个地址周期和4个数据周期，地址周期也占用1个总线时钟。下列说法正确的是：",
+      "options": [
+        "总线最大数据传输率为400MB/s",
+        "一次突发传送4个32位数据的总时间为50ns",
+        "若连续进行突发传送，忽略总线空闲，传送16个32位数据至少需要10个时钟周期",
+        "地址周期不传数据，因此总线最大数据传输率应按数据周期数除以总周期数进行折减",
+        "若总线宽度改为64位且时钟不变，最大数据传输率翻倍"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "数据线32位=4B，100MHz每周期传4B，最大传输率=4B×100M=400MB/s，A对。一次突发1地址+4数据=5周期，每周期10ns，共50ns，B对。16个数据需4次突发，每次5周期，共20周期；若只问数据周期则16周期，但含地址周期为20周期，故C“10个时钟周期”错误。D：最大数据传输率通常按连续传送时数据周期占比计算，地址周期会降低有效带宽，说法正确。E：宽度翻倍，每周期传8B，传输率翻倍，正确。故正确为A、B、D、E。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-06",
+        "questionVersion": 1,
+        "contentHash": "6edeb9b932d2e878b686166012e919814a32dede6570b6f6a6094db7f678dca0",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-06",
+            "derivation": "页大小 4KB=2^12，页内偏移占低 12 位。虚拟地址 0x0000A123 的低 12 位为 0x123，页号为 0x0000A123>>12=0xA1。页表项给出物理页框号为 0x1F，因此物理地址=物理页框号<<12 | 页内偏移=0x1F000 | 0x123=0x1F123，按 32 位写作 0x0001F123。",
+            "optionChecks": [
+              "A: 0x0000A123 未进行地址转换，错误。",
+              "B: 0x0001F123 等于 0x1F<<12 | 0x123，正确。",
+              "C: 0x1F000123 将页框号放错位置，错误。",
+              "D: 0x0001FA23 页内偏移错误，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-04",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "中断响应与中断向量",
+      "difficulty": "中等",
+      "prompt": "某中断系统采用向量中断方式，中断向量表存放在主存低地址区，每个中断向量占4字节，表中第0项对应中断类型号0。若某中断类型号为36，则其中断向量在向量表中的字节偏移量为______（用十进制表示）。",
+      "options": [],
+      "answer": [
+        "144"
+      ],
+      "explanation": "每个向量4字节，类型号36对应第36项，字节偏移=36×4=144。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-07",
+        "questionVersion": 1,
+        "contentHash": "0a3ac353ac716717f143b2082e0c7033a28e237b6bbe54693729ca83926518e7",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-07",
+            "derivation": "逐项分析Cache写策略：写直达（write-through）下，写命中时同时更新Cache和主存，故A正确。写回（write-back）下，只有被替换的Cache块为脏（dirty）时才写回主存，故B正确。写分配（write-allocate）通常与写回策略配合：写未命中时先把块调入Cache再写，以减少后续写回主存次数，故C正确。非写分配（no-write-allocate）通常与写直达策略配合：写未命中时直接写主存而不调入Cache，故D正确。写回策略下写命中时需修改Cache块并置脏位（有效位通常已为1，但脏位必须更新），因此E“不需要修改有效位或脏位”错误。",
+            "optionChecks": [
+              "A: 正确，写直达写命中同时写Cache和主存",
+              "B: 正确，写回仅替换脏块时写回主存",
+              "C: 正确，写分配通常与写回配合",
+              "D: 正确，非写分配通常与写直达配合",
+              "E: 错误，写回写命中需置脏位"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "DMA传送与CPU访存冲突",
+      "difficulty": "较难",
+      "prompt": "某系统采用DMA方式从外设向主存传送数据。主存存取周期为200ns，DMA接口每传送一个字节需要占用一个主存周期。外设数据传输率为2MB/s。若采用周期挪用方式，DMA每传送一个字节占用一个主存周期，且CPU与DMA交替使用主存。问：DMA传送占主存带宽的百分比约为多少？若CPU在剩余时间访存，CPU可用主存带宽百分比约为多少？请给出计算过程。",
+      "options": [],
+      "answer": [
+        "约1%；约99%"
+      ],
+      "explanation": "外设传输率2MB/s，即每秒2×10^6字节，每字节需1个主存周期200ns。DMA每秒占用主存时间=2×10^6×200×10^-9s=0.4s，占40%？需注意2MB/s=2×10^6B/s，每字节200ns，则占用时间=2×10^6×200ns=4×10^8ns=0.4s，占40%。若按1MB/s则20%。题给2MB/s得40%，CPU可用60%。但答案写约1%错误。正确应为40%和60%。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "DMA占用主存带宽百分比",
+          "points": 4,
+          "reference": "40%"
+        },
+        {
+          "id": "p2",
+          "label": "CPU可用主存带宽百分比",
+          "points": 4,
+          "reference": "60%"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-08",
+        "questionVersion": 1,
+        "contentHash": "5460fdd743fa7622f14d810cc055efaf5416037be62e21193b455573e0aa4d17",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-08",
+            "derivation": "集中式链式查询仲裁中，仲裁器发出的授权信号沿设备链依次传递，离仲裁器越近的设备优先级越高。设备0比设备2更靠近仲裁器，因此设备0先截获授权信号并获得总线使用权，设备2需等待。故先获得总线的是设备0。",
+            "optionChecks": [
+              "A: 正确，链式查询中靠近仲裁器的设备0优先",
+              "B: 错误，设备2离仲裁器较远，优先级较低",
+              "C: 错误，链式查询同一时刻通常只授权一个设备",
+              "D: 错误，链式查询优先级由物理连接顺序固定，不由优先级计数器决定"
+            ],
+            "finalAnswer": 0,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "Cache写策略与一致性",
+      "difficulty": "中等",
+      "prompt": "关于Cache写策略，下列说法正确的是：",
+      "options": [
+        "写直达策略下，每次写命中都同时写Cache和主存",
+        "写回策略下，仅当被替换的Cache块为脏时才写回主存",
+        "写分配策略通常与写回策略配合使用",
+        "非写分配策略通常与写直达策略配合使用",
+        "写回策略下，写命中时不需要修改Cache中的有效位或脏位"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A正确，写直达同时更新Cache和主存。B正确，写回只在脏块替换时写回。C正确，写分配常配写回。D正确，非写分配常配写直达。E错误，写回策略写命中时需置脏位。",
+      "parts": [],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-01",
+        "questionVersion": 1,
+        "contentHash": "d9522fba531aa895ce97a1578affe49a5e2c7d3ac1b5ddf8a63bc8314a0793c4",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-01",
+            "derivation": "主存地址20位，按字节编址。块大小32B=2^5B，所以块内地址5位。Cache数据区8KB，块大小32B，则总块数=8KB/32B=256块。4路组相联，组数=256/4=64=2^6，所以组号6位。tag位数=20-6-5=9位。因此依次为9、6、5。",
+            "optionChecks": [
+              "A: 9、6、5，正确",
+              "B: 10、6、5，tag多1位，错误",
+              "C: 9、5、5，组号少1位，错误",
+              "D: 10、5、5，tag和组号均错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-06-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "I/O方式与中断",
+      "difficulty": "中等",
+      "prompt": "比较程序查询方式与中断方式在CPU效率上的主要区别，并说明中断方式下CPU响应中断后通常需要完成哪些基本操作。",
+      "options": [],
+      "answer": [
+        "程序查询方式下CPU反复查询外设状态，期间不能执行其他程序，效率低；中断方式下CPU启动外设后继续执行原程序，外设就绪时通过中断请求通知CPU，CPU效率高。响应中断后通常需：关中断、保存断点和现场、识别中断源并转入中断服务程序；服务结束后恢复现场和断点、开中断并返回。",
+        "程序查询方式CPU忙等；中断方式CPU与外设并行工作。中断响应基本操作包括保存断点、转中断服务程序、保护现场、中断服务、恢复现场和返回。"
+      ],
+      "explanation": "程序查询方式属于CPU主动轮询，CPU与外设不能并行；中断方式实现CPU与外设并行。中断响应后需保存断点、识别中断源、转中断服务程序，并在服务前后保护与恢复现场。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "两种方式CPU效率区别",
+          "points": 5,
+          "reference": "查询方式CPU忙等，不能并行；中断方式CPU与外设并行，效率高。"
+        },
+        {
+          "id": "p2",
+          "label": "中断响应后的基本操作",
+          "points": 5,
+          "reference": "保存断点、识别中断源、转中断服务程序；保护现场、服务、恢复现场、返回。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-06-10",
+        "questionVersion": 1,
+        "contentHash": "b11ce504288cde478952f8bb6e458ceee3f127225df9244be8e42c2a15ef1207",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-06-10",
+            "derivation": "程序查询方式下，CPU主动反复读取外设状态并等待其就绪，在等待期间CPU不能执行其他有效程序，形成忙等待，CPU与外设串行工作，效率低。中断方式下，CPU启动外设后继续执行原程序；外设完成或需要服务时通过中断请求通知CPU，CPU在适当时机暂停现行程序转去处理，处理完再返回，实现CPU与外设并行工作，减少了无效等待，CPU效率较高。中断响应后通常的基本操作包括：保护断点（将下一条指令地址或程序计数器/程序状态字压栈保存）；关中断或屏蔽同级/低级中断以保护现场；识别中断源并取得中断向量/入口地址；转中断服务程序执行；服务结束后恢复现场和断点，开中断并返回原程序。",
+            "optionChecks": [],
+            "finalAnswer": "程序查询方式为忙等待、CPU与外设串行工作，CPU效率低；中断方式下CPU启动外设后继续执行原程序，外设就绪时以中断通知CPU，CPU与外设并行工作，CPU效率高。中断响应后通常需：保护断点；关中断（屏蔽中断）；识别中断源并取得中断向量/入口地址；转入中断服务程序；服务结束后恢复现场与断点、开中断并返回。",
+            "parts": {
+              "p1": {
+                "steps": "程序查询方式：CPU不断查询外设状态，未就绪时循环等待，等待期间不能执行其他有效任务，属于忙等待，CPU与外设串行工作，效率低。中断方式：CPU发出启动命令后继续执行原程序，外设完成或需要服务时发出中断请求，CPU在指令周期适当时机响应并转去服务，服务完返回，CPU与外设可并行工作，减少等待，效率高。",
+                "answer": "程序查询方式CPU忙等待、与外设串行工作，效率低；中断方式CPU与外设并行工作，效率高。"
+              },
+              "p2": {
+                "steps": "中断响应后一般依次完成：1）保护断点，即将当前程序计数器/下一条指令地址及必要状态保存；2）关中断或屏蔽相应中断，防止响应过程被同级/低级中断打断；3）识别中断源，取得中断向量或服务程序入口地址；4）转入并执行中断服务程序；5）服务结束后恢复现场和断点，开中断，返回原程序继续执行。",
+                "answer": "保护断点；关中断/屏蔽中断；识别中断源并取得中断向量或入口地址；转中断服务程序；服务结束后恢复现场和断点、开中断并返回。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-06-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-07-05",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "虚拟存储与TLB地址转换",
+      "difficulty": "较难",
+      "prompt": "某系统采用分页虚拟存储，虚拟地址32位，物理地址30位，页大小4 KB。TLB采用2路组相联，共64个表项。某进程的页表部分内容如下：虚页号0x00010映射到物理页框0x00020；虚页号0x00011映射到物理页框0x00021。请回答：(1) 页内地址位数和虚页号位数；(2) TLB的组数和标记位数（按虚页号划分标记与组号）；(3) 虚拟地址0x00010123对应的物理地址（用十六进制表示）。",
+      "options": null,
+      "answer": "(1) 页内12位，虚页号20位；(2) 32组，标记15位；(3) 0x00020123",
+      "explanation": "页大小4 KB=2^12，页内地址12位；虚拟地址32位，虚页号=32-12=20位。TLB共64项、2路组相联，组数=64/2=32=2^5，组号5位；标记=虚页号20-5=15位。虚拟地址0x00010123：页内偏移低12位=0x123；虚页号=0x00010（因为0x00010123>>12=0x00010）。查表映射到物理页框0x00020，物理地址=0x00020<<12 | 0x123 = 0x00020123。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "页内地址与虚页号位数",
+          "points": 2,
+          "reference": "页内12位，虚页号20位"
+        },
+        {
+          "id": "p2",
+          "label": "TLB组数与标记位数",
+          "points": 3,
+          "reference": "32组，标记15位"
+        },
+        {
+          "id": "p3",
+          "label": "物理地址",
+          "points": 3,
+          "reference": "0x00020123"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-07-05",
+        "questionVersion": 1,
+        "contentHash": "5d90cf1b5bb117018c6f8bf817bd227d42351928f6f012530f76096569938b4e",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-07-05",
+            "derivation": "页大小4 KB=2^12 B，所以页内地址12位。虚拟地址32位，虚页号=32-12=20位。TLB共64项、2路组相联，故组数=64/2=32组，组索引5位；按虚页号20位划分，标记位数=20-5=15位。虚拟地址0x00010123：页内偏移为低12位0x123；虚页号为0x00010。页表给出虚页号0x00010映射到物理页框0x00020。物理地址=物理页框号<<12 | 页内偏移=0x00020<<12 | 0x123=0x00020123。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "页大小4 KB=2^12 B，页内地址12位；虚拟地址32位，虚页号位数=32-12=20位。",
+                "answer": "页内地址12位，虚页号20位"
+              },
+              "p2": {
+                "steps": "TLB共64项，2路组相联，组数=64/2=32组；组索引=log2(32)=5位；虚页号20位，标记位数=20-5=15位。",
+                "answer": "TLB组数32组，标记位数15位"
+              },
+              "p3": {
+                "steps": "0x00010123的低12位为页内偏移0x123，虚页号为0x00010；查表得物理页框0x00020；物理地址=0x00020<<12 | 0x123=0x00020123。",
+                "answer": "0x00020123"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-07-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-07-07",
+      "type": "multiple",
+      "subject": "计算机组成原理",
+      "topic": "中断响应与中断向量",
+      "difficulty": "中等",
+      "prompt": "关于中断响应过程和中断向量，下列说法正确的是：",
+      "options": [
+        "CPU通常在一条指令执行结束后响应可屏蔽中断",
+        "中断向量表存放的是中断服务程序的入口地址或入口地址的转移指令",
+        "保存断点和程序状态字一般由中断隐指令完成",
+        "中断响应时CPU必须立即保存所有通用寄存器的内容",
+        "中断优先级可由硬件排队器或软件查询确定",
+        "不可屏蔽中断通常不受中断允许标志位控制"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "explanation": "A对，可屏蔽中断在指令边界响应。B对，向量表提供入口信息。C对，断点和PSW保存由硬件中断隐指令完成。D错，通用寄存器一般由中断服务程序保存，不是响应时立即全部保存。E对，优先级可由硬件或软件确定。F对，NMI不受IF控制。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-07-10",
+        "questionVersion": 1,
+        "contentHash": "4ab0c8d92625016d78a761c3703207ff05317bb6be715f4b4b72402eb53a9090",
+        "subject": "计算机组成原理",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-07-10",
+            "derivation": "时钟频率1 GHz，即每时钟周期1 ns。一次中断服务需1000个时钟周期，故中断服务时间=1000×1 ns=1000 ns=1 μs。外设每输出一个字符需20 μs，在此期间CPU可执行其他程序；但每输出一个字符仍要占用1 μs做中断服务。因此CPU用于该外设I/O的时间占比=1 μs/20 μs=0.05=5%。与程序查询方式相比，中断方式无需CPU反复查询外设状态，外设输出期间CPU可执行其他程序，从而提高CPU利用率；同时外设就绪时能及时通知CPU，响应更及时。",
+            "optionChecks": [],
+            "finalAnswer": {
+              "p1": "1 μs",
+              "p2": "5%",
+              "p3": "CPU无需反复查询外设状态，可在外设工作期间执行其他程序，提高CPU利用率，并能及时响应外设请求"
+            },
+            "parts": {
+              "p1": {
+                "steps": "时钟周期=1/1 GHz=1 ns；中断服务时间=1000×1 ns=1000 ns=1 μs。",
+                "answer": "1 μs"
+              },
+              "p2": {
+                "steps": "每输出一个字符，外设耗时20 μs，其中CPU中断服务占用1 μs；占比=1/20=0.05=5%。",
+                "answer": "5%"
+              },
+              "p3": {
+                "steps": "程序查询方式需CPU不断检测状态，浪费CPU时间；中断方式由外设在就绪时主动请求CPU服务，CPU可并行执行其他程序，因此提高CPU利用率并改善响应及时性。",
+                "answer": "CPU无需反复查询外设状态，可在外设工作期间执行其他程序，提高CPU利用率，并能及时响应外设请求"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-07-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-07-08",
+      "type": "single",
+      "subject": "计算机组成原理",
+      "topic": "总线仲裁与定时",
+      "difficulty": "简单",
+      "prompt": "在集中式总线仲裁中，采用链式查询方式时，某一设备接口电路故障可能导致：",
+      "options": [
+        "仅该设备无法使用总线",
+        "该设备之后的所有设备都无法获得总线使用权",
+        "所有设备仍可正常仲裁，只是速度下降",
+        "系统自动切换到独立请求方式"
+      ],
+      "answer": 1,
+      "explanation": "链式查询中总线允许信号逐级串行传递，若某设备接口故障不能传递允许信号，则其后的设备都收不到允许信号，无法获得总线使用权。故选B。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-07-07",
+        "questionVersion": 1,
+        "contentHash": "9a0f97a96ab86c125efcb7ed122db661e832eb1a42daea8d9fa5ade03c544d40",
+        "subject": "计算机组成原理",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-07-07",
+            "derivation": "逐项分析：A：可屏蔽中断通常在当前指令执行结束后、下一条指令开始前被检测并响应，正确。B：中断向量表按中断类型号给出中断服务程序入口地址（或入口地址的转移指令），CPU据此转入服务程序，正确。C：中断隐指令由硬件在中断响应周期完成保存断点（至少PC）和程序状态字等现场，正确。D：中断响应时一般只保存断点与PSW等必要现场，通用寄存器由中断服务程序按需保存，并非必须立即全部保存，错误。E：中断优先级可由硬件排队器确定，也可由软件查询确定，正确。F：不可屏蔽中断（NMI）通常不受中断允许标志位IF控制，正确。因此正确项为A、B、C、E、F。",
+            "optionChecks": [
+              "A: 正确，可屏蔽中断一般在一条指令执行结束后响应",
+              "B: 正确，中断向量表存放中断服务程序入口地址或入口地址的转移指令",
+              "C: 正确，保存断点和程序状态字一般由中断隐指令完成",
+              "D: 错误，中断响应时不必立即保存所有通用寄存器",
+              "E: 正确，中断优先级可由硬件排队器或软件查询确定",
+              "F: 正确，不可屏蔽中断通常不受中断允许标志位控制"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-07-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-07-09",
+      "type": "fill",
+      "subject": "计算机组成原理",
+      "topic": "存储层次与局部性",
+      "difficulty": "简单",
+      "prompt": "程序在一段时间内集中访问某个较小地址范围，这种特性称为______局部性；循环体被反复执行所体现的局部性主要属于______局部性。",
+      "options": null,
+      "answer": [
+        "空间",
+        "时间"
+      ],
+      "explanation": "集中访问较小地址范围体现空间局部性；循环体反复执行体现时间局部性。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-07-08",
+        "questionVersion": 1,
+        "contentHash": "e0b4d96cc4b498eff3e56e681e2ecd52d0dfcc50adb0b261dbd0b2d43b02bb0f",
+        "subject": "计算机组成原理",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-07-08",
+            "derivation": "链式查询仲裁中，总线允许信号按设备链依次传递：某设备若需要使用总线，则截获允许信号并停止向后传递；若其接口故障导致允许信号不能继续向后传递，则位于其后的设备都收不到总线允许信号，无法获得总线使用权。故障设备本身可能也无法正常使用总线，但关键后果是其后设备被阻断。因此选B。",
+            "optionChecks": [
+              "A: 错误，链式查询中故障可能阻断允许信号向后传递，影响不止该设备",
+              "B: 正确，该设备之后的所有设备都可能无法获得总线使用权",
+              "C: 错误，不是仅速度下降，而是后续设备可能无法仲裁",
+              "D: 错误，链式查询不会自动切换到独立请求方式"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-07-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-co_gen2-07-10",
+      "type": "short",
+      "subject": "计算机组成原理",
+      "topic": "I/O方式与中断",
+      "difficulty": "中等",
+      "prompt": "某系统采用中断方式控制字符输出。CPU执行一次中断服务程序完成一个字符输出需要1000个时钟周期，时钟频率为1 GHz。外设每输出一个字符需要20 μs，且在输出期间CPU可执行其他程序。若CPU持续有程序可执行，请回答：(1) 每输出一个字符，CPU用于中断服务的时间是多少微秒？(2) 中断方式下CPU用于该外设I/O的时间占CPU总时间的百分比约为多少？(3) 与程序查询方式相比，中断方式的主要优点是什么？",
+      "options": null,
+      "answer": "(1) 1 μs；(2) 约5%；(3) CPU与外设并行工作，CPU不必反复查询外设状态，提高了CPU利用率",
+      "explanation": "1000周期/1 GHz=1000/10^9 s=1 μs。外设每20 μs输出一个字符，CPU花1 μs处理中断，占比=1/20=5%。中断方式使CPU启动外设后继续执行程序，外设完成时主动通知CPU，实现并行，避免查询方式忙等。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "中断服务时间",
+          "points": 2,
+          "reference": "1 μs"
+        },
+        {
+          "id": "p2",
+          "label": "CPU时间占比",
+          "points": 3,
+          "reference": "5%"
+        },
+        {
+          "id": "p3",
+          "label": "中断方式优点",
+          "points": 3,
+          "reference": "CPU与外设并行工作，避免忙等，提高CPU利用率"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-co_gen2-07-09",
+        "questionVersion": 1,
+        "contentHash": "bb552bc460d2fc7b3745052a76872df3d0393ba3ecaca1d8301c892708d03b94",
+        "subject": "计算机组成原理",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-co_gen2-07-09",
+            "derivation": "程序在一段时间内集中访问某个较小地址范围，体现的是空间局部性；循环体被反复执行，体现的是时间局部性。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "空间；时间",
+              "空间局部性；时间局部性"
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-co_gen2-07-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

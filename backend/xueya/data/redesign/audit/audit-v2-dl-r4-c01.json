@@ -1,0 +1,603 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:35+0800",
+  "total": 12,
+  "approved": 10,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "dl-c01-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "06caa388f3147ab59605f06907c374d2dcf51d3146e30429995d51a253d8c1bc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n01-q1",
+          "derivation": "端到端表示学习的核心是让模型直接从原始输入学习特征表示，并把表示学习与最终预测任务放在同一个目标下联合优化，从而减少对手工特征工程的依赖。逐项检查：A 描述的是传统手工特征工程，与端到端表示学习相反；B 正确概括了自动学习特征并与预测任务联合优化；C 错误，端到端方法可用于图像、文本、音频等多种数据；D 错误，表示学习仍需要训练数据。因此选 B。",
+          "optionChecks": [
+            "A: 错误，这是人工设计特征后交给分类器的传统流程，不是端到端表示学习的特点",
+            "B: 正确，模型从原始数据自动学习特征，并与预测任务联合优化",
+            "C: 错误，端到端表示学习不限于图像，也可处理文本、音频等",
+            "D: 错误，学习有效表示需要训练数据，不能无数据训练"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "0d3adb1f0f1586c7e6b1c0c9485dd54987f8b8accd5349db5a9b0de1dfa7f48d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n01-q2",
+          "derivation": "设网络各层为线性变换 W_i x + b_i。去掉非线性激活后，复合仍为线性映射：W_L(...W_2(W_1 x+b_1)+b_2...)+b_L = (W_L...W_1)x + b'，其中 b' 为复合偏置。因此任意多层线性变换的复合等价于 1 层线性映射。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "78aeb8282576e168416381c2a50c6dee1f24e719df02b5d7c5a2f58140a3704c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c01-n02-q2",
+          "derivation": "AlexNet 是 2012 年 ImageNet 大规模图像分类竞赛中取得突破的卷积神经网络，其网络类型为深度卷积神经网络（Deep Convolutional Neural Network）。题干“深度____网络”应填“卷积神经”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "卷积神经",
+            "卷积神经网络"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c01-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "2cc6ebe6be6b871cfe5f1bca4d260398c97819d82aa4a39fc4c6bee6f4762929",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n02-q3",
+          "derivation": "逐项判断：A 图像分类与目标检测确为计算机视觉典型任务，正确；B 机器翻译与文本生成属于自然语言处理应用，正确；C 称深度学习无法用于语音识别错误，深度学习已广泛用于语音识别；D 推荐系统可用深度学习学习用户与物品表示，正确。故正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，图像分类和目标检测是计算机视觉的典型任务。",
+            "B: 正确，机器翻译和文本生成属于自然语言处理应用。",
+            "C: 错误，深度学习可用于语音识别，且已有广泛应用。",
+            "D: 正确，推荐系统可用深度学习学习用户与物品的表示。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "071c54b5e5448ff05a459474e4c0a99dec089cc7534b4f9794c0a5a4d47b1442",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n01-q3",
+          "derivation": "逐项判断：A，现代深度网络可将特征提取（表示学习）与预测头放在同一计算图中，通过损失反向传播端到端联合训练，正确。B，深度卷积网络的可视化与理论均表明浅层/底层通常学习边缘、纹理、颜色等低级模式，深层组合为更抽象语义，正确。C，表示学习是通用框架，可用于图像、文本、语音、表格数据等；表格数据也可用嵌入、深度网络等学习表示，错误。D，若去掉非线性激活，多层网络等价于单层线性变换（仿射复合仍为仿射），只能表达线性可分关系，不能表达异或，错误。因此正确项为 A、B。",
+          "optionChecks": [
+            "A: 正确，特征提取与预测可在同一网络中端到端联合训练",
+            "B: 正确，深度网络底层特征通常对应边缘、纹理等低级模式",
+            "C: 错误，表示学习不限于图像任务，也可用于表格数据等",
+            "D: 错误，去掉非线性后多层网络退化为线性模型，不能表达异或"
+          ],
+          "finalAnswer": [
+            0,
+            1
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "3a16101ec0183fb2945939832113a73d905bce91a24e84908c1f45c17a25196a",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n02-q1",
+          "derivation": "逐项判断：A，感知机是早期前馈型线性分类器，并非 RNN 的诞生标志；RNN 的发展与循环结构、时序建模相关，错误。B，ImageNet 大规模图像识别竞赛（ILSVRC）及 AlexNet 等成果显著推动了深度卷积网络的工程化应用，正确。C，Transformer 最早在 2017 年论文《Attention Is All You Need》中为机器翻译任务提出，不是语音合成，错误。D，反向传播用于神经网络训练在 20 世纪 80 年代已系统提出并推广，远早于 2012 年 AlexNet，错误。故正确选项为 B。",
+          "optionChecks": [
+            "A: 错误，感知机提出不标志 RNN 诞生",
+            "B: 正确，ImageNet 竞赛推动深度卷积网络工程化应用",
+            "C: 错误，Transformer 最早为机器翻译提出",
+            "D: 错误，反向传播在 AlexNet 之前早已提出"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "7d6900f555cf554b5c76d20f5f0642fc71fafbfdfebdbf8fabd4c9482de33834",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n03-q1",
+          "derivation": "逐项分析：A 项，GPU 具有大量并行计算核心，适合矩阵乘法、张量运算等可并行化计算，是深度学习训练与推理的常用加速硬件，正确。B 项，CPU 同样可以运行神经网络训练和推理，只是并行加速能力通常弱于 GPU，因此“只能在 GPU 上”错误。C 项，决定可训练模型最大规模的主要是 GPU 显存（或可用内存/显存总量），而不是 CPU 的显存容量；CPU 通常也不称“显存”，错误。D 项，深度学习框架可运行在 CPU、GPU 等多种硬件上，并非只能运行在 TPU 上，错误。因此正确选项为 A。",
+          "optionChecks": [
+            "A: 正确，GPU 适合大规模并行运算，常用于加速矩阵与张量计算",
+            "B: 错误，CPU 也能运行神经网络的训练和推理",
+            "C: 错误，模型规模主要受 GPU 显存等资源限制，而非 CPU 显存容量",
+            "D: 错误，深度学习框架并非只能运行在 TPU 上"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "c728486248f828a9fa0d70d4fbd4d9411cce108a7d1bb262377dd24ef3b1161b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c01-n03-q2",
+          "derivation": "在 GPU 上训练深度模型时，模型参数、梯度以及中间激活等张量通常存放在 GPU 显存（video memory / VRAM）中。显存容量不足时，无法容纳更大的批量、更多层或更大模型，常导致显存溢出。因此空格应填“显存”或“GPU 显存”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "显存",
+            "GPU 显存"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c01-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "b66b051ba1e5364f8bc2d7b28a84f04c8a296611358bc56a9e97127faa983da5",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n03-q3",
+          "derivation": "逐项判断：A，CPU 具备通用计算能力，可完成小规模模型的训练与推理，正确；B，GPU 拥有大量并行计算单元，适合矩阵乘法、卷积等规则、可并行的运算，正确；C，显存容量决定可容纳的模型参数、激活和批量大小，显存带宽影响数据搬运效率，二者都可能限制可训练模型规模，正确；D，深度学习框架之间通常可通过模型导出、ONNX 等方式迁移，且并非必须重写全部模型，说法错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，CPU 可用于小规模模型训练与推理",
+            "B: 正确，GPU 并行计算适合矩阵乘法等规则运算",
+            "C: 正确，显存容量与带宽可能限制可训练模型规模",
+            "D: 错误，框架选定后代码并非无法迁移，也不必须重写全部模型"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "862fd0dd72d1375eeedd3a65e878bc768f8781928b7da5894a759a2b40f8a44c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n04-q1",
+          "derivation": "深度学习项目通常先明确问题并收集、清洗、划分数据，再设计模型结构与损失函数，随后训练并调参，接着在验证/测试集上评估与诊断，最后部署并持续监控。选项 A 把训练放在收集数据之前，不合理；C 把评估放在训练和收集数据之前，不合理；D 把部署放在最前，不合理；B 的顺序完整且符合一般流程。",
+          "optionChecks": [
+            "A: 错误，未收集数据无法训练，顺序不合理",
+            "B: 正确，符合数据准备→模型设计→训练调参→评估诊断→部署监控的一般流程",
+            "C: 错误，评估不应先于数据收集和训练",
+            "D: 错误，部署不应先于训练和数据收集"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "9bffe59a90d2a1e48a7bfacc7a276686e9c1431e603d965a5332b519fc2fe9eb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n04-q2",
+          "derivation": "机器学习/深度学习标准流程中，训练集用于拟合模型参数；验证集用于模型选择与超参数调整，避免用测试集反复调参造成信息泄漏；测试集只在最终确定模型后评估一次，用于报告泛化性能。因此空白处应填“验证”。",
+          "optionChecks": [],
+          "finalAnswer": "验证",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c01-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "4c7319d743f7d1d495a9d63f9b37f826e4c3d1ad976c76ab492b94236c7e04cc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c01-n04-q3",
+          "derivation": "（1）训练集用于学习模型参数；验证集用于选择模型、调整超参数和早停等，不参与参数拟合；测试集用于最终一次评估泛化性能并报告指标。模型选择应依据验证集，不能依据测试集，否则测试集信息泄漏，最终指标会偏乐观。\n（2）只在训练集上评估会得到训练误差/训练集指标，它通常低于泛化误差，无法发现过拟合：模型可能记住训练样本而在新数据上表现差。检查方法：划分独立验证集（或做 k 折交叉验证），比较训练集指标与验证集指标的差距；若训练指标很高而验证指标明显较低，则说明存在过拟合/泛化问题。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "训练集：拟合模型参数；验证集：模型选择与超参数调整，并可用于早停；测试集：最终评估一次，报告泛化性能。模型选择应依据验证集，测试集不得参与调参或模型选择。",
+              "answer": "训练集用于学习参数；验证集用于模型选择与超参数调整；测试集用于最终一次性评估并报告性能。模型选择依据验证集。"
+            },
+            "p2": {
+              "steps": "只在训练集评估会报告训练集指标，通常偏乐观，不能反映泛化能力，可能掩盖过拟合。检查方法：留出独立验证集或采用交叉验证，比较训练集与验证集指标差距；差距大则提示过拟合。",
+              "answer": "问题：训练集指标偏乐观，无法发现过拟合/泛化差。检查方法：用独立验证集或交叉验证比较训练集与验证集指标差距。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c01-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

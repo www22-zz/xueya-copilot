@@ -1,0 +1,2285 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T17:12:22+0800",
+  "total": 45,
+  "approved": 34,
+  "rejected": 11,
+  "questions": [
+    {
+      "id": "co-c01-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "0c5aa61e2233368c49f53d06ab7dd343292ae3a6b054c7450f6e59add50c44a9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“编译器”是“编译程序”的同义表述，也可接受；若教材将“语言处理程序”统称为翻译程序，但题干明确限定“高级语言→汇编语言或机器代码”，最准确答案是编译程序。",
+        "result": {
+          "id": "co-c01-n1-r4q1",
+          "derivation": "题目问的是把高级语言源程序翻译成汇编语言或机器代码的系统软件。按计算机系统层次划分，语言处理层中的翻译程序包括汇编程序、编译程序和解释程序。汇编程序把汇编语言翻译成机器语言；解释程序逐句解释执行高级语言源程序，通常不生成完整的目标代码；编译程序把高级语言源程序翻译成汇编语言或机器代码（目标程序）。因此空格应填“编译程序”（也可称“编译器”）。",
+          "optionChecks": [],
+          "finalAnswer": "编译程序",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "“编译器”是“编译程序”的同义表述，也可接受；若教材将“语言处理程序”统称为翻译程序，但题干明确限定“高级语言→汇编语言或机器代码”，最准确答案是编译程序。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“编译器”是“编译程序”的同义表述，也可接受；若教材将“语言处理程序”统称为翻译程序，但题干明确限定“高级语言→汇编语言或机器代码”，最准确答案是编译程序。"
+      ]
+    },
+    {
+      "id": "co-c01-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "96f7db573618f020ec057a2aca804919f10ddc5a5baa9f25cd988d030d557b48",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“存储程序控制”“存储程序工作方式”等表述含义相同，也可接受；但标准术语为“存储程序”。",
+        "result": {
+          "id": "co-c01-n2-r4q1",
+          "derivation": "冯·诺依曼体系结构的核心思想是“存储程序”（stored-program）概念：程序（指令）和数据都以二进制形式存放在同一存储器中，计算机能够按地址顺序自动取出指令并执行。题干后半句正是对“存储程序”思想的解释，因此空格应填“存储程序”。",
+          "optionChecks": [],
+          "finalAnswer": "存储程序",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "“存储程序控制”“存储程序工作方式”等表述含义相同，也可接受；但标准术语为“存储程序”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“存储程序控制”“存储程序工作方式”等表述含义相同，也可接受；但标准术语为“存储程序”。"
+      ]
+    },
+    {
+      "id": "co-c01-n2-r4q2",
+      "questionVersion": 1,
+      "contentHash": "198b250acbb13746ec350d54b32722a0f7378e15252313eacb09ed9f4e9481d4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n2-r4q2",
+          "derivation": "本题为综合题，分两小问。p1：先依据冯·诺依曼体系结构定义列出运算器、控制器、存储器、输入设备、输出设备五大部件，再按取指、译码、执行、访存/写回的顺序说明指令执行过程。p2：先解释CPU与单一主存之间数据/指令传输带宽有限所形成的瓶颈，再比较冯·诺依曼结构与哈佛结构在指令和数据存储及访问通路上的差异。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 五大部件：运算器（ALU，完成算术逻辑运算）、控制器（CU，产生控制信号并协调各部件）、存储器（存放程序和数据）、输入设备（向计算机输入信息）、输出设备（输出处理结果）。2. 指令执行流程：控制器按程序计数器PC从存储器取出指令；对指令译码，确定操作类型和操作数地址；从寄存器或存储器取操作数；运算器执行算术或逻辑操作；将结果写回寄存器或存储器；PC更新为下一条指令地址，必要时处理跳转或中断。",
+              "answer": "五大部件为运算器、控制器、存储器、输入设备、输出设备。指令流程为取指、译码、取操作数、执行、写回结果并更新PC。"
+            },
+            "p2": {
+              "steps": "1. 冯·诺依曼瓶颈：CPU与主存之间通常只有一条共享的数据/指令传输通道，CPU速度远高于存储器访问速度，取指和取数频繁经过该通道，使存储器带宽限制整机性能。2. 主要区别：冯·诺依曼结构将指令和数据存放在同一存储器中，并共享同一总线或访问通路；哈佛结构将指令存储器和数据存储器分开，具有独立的指令和数据总线，可并行访问。",
+              "answer": "冯·诺依曼瓶颈是CPU与主存之间共享且有限的传输带宽限制性能；哈佛结构将指令和数据存储及访问通路分开，冯·诺依曼结构则统一存储并共享访问通路。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n2-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "16fc6bc5debc0e109119e93a0e29fef89232b7019adcdb96ab22d78eac5df9b4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n4-r4q1",
+          "derivation": "执行时间可由总指令数、平均CPI和主频计算。总时钟周期数 = 指令数 × CPI = 2.0×10^9 × 2 = 4.0×10^9 周期。主频 2GHz = 2.0×10^9 Hz，因此执行时间 = 4.0×10^9 / 2.0×10^9 = 2 秒。",
+          "optionChecks": [],
+          "finalAnswer": "2",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c01-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "7a063d437e2195e34e793d53b93c4eb8f0429e6c5a3a9890c5ba3fadd1ca5ccb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c01-n5-r4q1",
+          "derivation": "Amdahl 定律：整体加速比 S = 1 / [(1-p) + p/s]，其中 p=0.60，s=3。代入得 S = 1 / [0.40 + 0.60/3] = 1 / [0.40 + 0.20] = 1 / 0.60 = 5/3 ≈ 1.666666...，保留两位小数为 1.67。",
+          "optionChecks": [],
+          "finalAnswer": "1.67",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c01-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "646c4cf69d146856efb336920ec70eaebace9e502fcefc66c29f0c59c96275ab",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n3-r4q1",
+          "derivation": "IEEE 754 单精度格式：1 位符号、8 位阶码、23 位尾数。0x3F800000 = 0011 1111 1000 0000 0000 0000 0000 0000。符号位为 0；阶码字段为 0111 1111 = 127，实际指数 e = 127 - 127 = 0；尾数字段全为 0，故有效数为 1.0。真值 = (+1) × 2^0 × 1.0 = 1。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "c35fda4a718a904c4a7987ed42304dad3ad93f5a9b970baa74540afb8844f7dd",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n4-r4q1",
+          "derivation": "浮点数加减法对阶时，为避免大阶码一侧的尾数左移造成高位有效数字丢失，应将阶码较小的数的尾数右移，同时阶码加1，直至两数阶码相等，即“小阶向大阶看齐”。右移可能丢失低位精度，但这是标准对阶规则。逐项检查：A符合；B会使大阶一侧尾数左移，可能丢失高位，错误；C未规定方向，错误；D阶码不等时仅调尾数无法正确对齐，错误。",
+          "optionChecks": [
+            "A: 正确，小阶向大阶看齐，尾数右移",
+            "B: 错误，不应大阶向小阶看齐并左移尾数",
+            "C: 错误，对阶有明确方向",
+            "D: 错误，必须调整阶码使二者相等"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "0bd43d21f9c011d306fcd1436fe291b301cd8ef5e1d6f1fea6e02427747e92de",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n5-r4q1",
+          "derivation": "逐项判断：A：补码减法A-B=A+(-B)，-B通常由B按位取反并在最低位加1实现；加法器可将B取反后送入，并令进位输入Cin=1，故正确。B：ZF=1表示算术/逻辑运算结果为0，故正确。C：OF表示有符号数运算的溢出，无符号数溢出由CF（进位标志）表示，故错误。D：算术右移保持符号位，最高位补符号位；逻辑右移最高位补0，故正确。因此正确选项为A、B、D，按升序为[0,1,3]。",
+          "optionChecks": [
+            "A: 正确，补码减法可由加法器配合取反和Cin=1完成",
+            "B: 正确，ZF=1表示结果为0",
+            "C: 错误，OF表示有符号溢出，无符号溢出用CF",
+            "D: 正确，算术右移补符号位，逻辑右移补0"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "fac79d3526e7f413197e8abd04977e6ee38c061fa70c63055dcb059de30eb097",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n6-r4q1",
+          "type": "fill",
+          "prompt": "两个 8 位补码数 0111 1011 与 0100 0101 相加，按符号位判断该运算是否发生溢出，结论为____（填\"溢出\"或\"不溢出\"）。",
+          "derivation": "将两个 8 位补码数按位相加：0111 1011 + 0100 0101 = 1011 1100（逐位加法：1+1=0 进 1，1+0+1=0 进 1，0+1+1=0 进 1，1+0+1=0 进 1，1+0+1=0 进 1，1+0+1=0 进 1，0+0+1=1，0+0=0，得到 1011 1100）。两个加数的符号位均为 0（正数），而和的符号位为 1（负数），正数加正数得到负数，说明发生了溢出。也可用十进制验证：0111 1011 = 123，0100 0101 = 69，123 + 69 = 192，而 8 位补码可表示范围为 -128 到 127，192 超出范围，故溢出。",
+          "optionChecks": [],
+          "finalAnswer": "溢出",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "d975ddca89ba6a11658c1c8e14e21e2e258eb393c5ef52b39630a6718bf2160d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n7-r4q1",
+          "type": "single",
+          "prompt": "关于 CRC 校验码，下列说法正确的是：",
+          "derivation": "逐项分析：A 项描述 CRC 的基本原理，CRC 用生成多项式对数据做模 2 除法产生校验位，模 2 运算的加减按位异或且无进位、无借位，这是正确的。B 项错误，CRC 采用生成多项式，接收端余数为 0 只能说明未检测到错误，不能保证数据一定无错，因为某些错误模式可能恰好被生成多项式整除而漏检。C 项错误，CRC 主要用于检错，不能纠正所有双比特错误，纠错需要额外的编码机制。D 项错误，CRC 校验位的长度等于生成多项式的次数，而不是数据位的长度。",
+          "optionChecks": [
+            "A: 正确，CRC 用生成多项式对数据做模 2 除法产生校验位，模 2 运算的加减按位异或且无进位、无借位",
+            "B: 错误，余数为 0 只能说明未检测到错误，不能保证数据一定无错",
+            "C: 错误，CRC 主要用于检错，不能纠正所有双比特错误",
+            "D: 错误，CRC 校验位长度等于生成多项式的次数，不是数据位长度"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n8-r4q1",
+      "questionVersion": 1,
+      "contentHash": "69e64f4195c0b22764c98047c2a6d300e8486a1da7f3b509b510a0c91e5c1cfc",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n8-r4q1",
+          "derivation": "串行进位加法器中，第 i 位的进位输出依赖第 i-1 位的进位输出，进位沿位链逐级传播，延迟约为 O(n)。CLA 通过生成信号 G_i=A_iB_i 与传播信号 P_i=A_i⊕B_i（或 A_i+B_i），将各位进位写成 C_i=G_i+(P_i·C_{i-1})，并展开为 C_i=G_i+P_iG_{i-1}+P_iP_{i-1}G_{i-2}+…+P_i…P_1C_0，使各位进位可并行求出，显著缩短进位传播延迟。逐项判断：A 错误，进位信号并未消除，只是计算方式改变；B 正确；C 错误，仍需 n 个全加器（或等价的加法单元）；D 错误，最低位仍需 C_0 输入。",
+          "optionChecks": [
+            "A: 错误，进位信号仍然存在并参与求和",
+            "B: 正确，CLA 并行计算各级进位，缩短进位传播延迟",
+            "C: 错误，全加器数量不减少",
+            "D: 错误，仍需要低位进位输入 C0"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n8-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n8-r4q2",
+      "questionVersion": 1,
+      "contentHash": "cd4d3dd823034de0d421430b474f0ca878c3105b61ef22e0b7702570ca65bbce",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "co-c02-n8-r4q2",
+          "derivation": "串行进位加法器中，进位 C_i 依赖 C_{i-1}，n 位进位链延迟为 O(n)。CLA 将进位表达式展开为各位生成项与传播项的组合，使各级进位可并行计算，理论上进位延迟不再随 n 线性增长，而由固定级数的逻辑门决定，即 O(1)。",
+          "optionChecks": [],
+          "finalAnswer": "O(1)",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为 O(log n)，而 independent 推导结论为 O(1)，两者实质不一致。; 解析声称 CLA 理论进位延迟为 O(log n)，但未说明该结论依赖的实现假设（如分组/树形并行进位、门扇入受限）；若按解析所述“固定级数逻辑门”直接展开，则应为 O(1)，解析内部存在矛盾。; 题目未限定门扇入或实现结构，O(1) 与 O(log n) 均可能有依据，存在歧义，需修订题干或统一答案口径。",
+        "result": {
+          "id": "co-c02-n8-r4q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为 O(log n)，而 independent 推导结论为 O(1)，两者实质不一致。",
+            "解析声称 CLA 理论进位延迟为 O(log n)，但未说明该结论依赖的实现假设（如分组/树形并行进位、门扇入受限）；若按解析所述“固定级数逻辑门”直接展开，则应为 O(1)，解析内部存在矛盾。",
+            "题目未限定门扇入或实现结构，O(1) 与 O(log n) 均可能有依据，存在歧义，需修订题干或统一答案口径。"
+          ],
+          "correctedAnswer": "O(1)（若按解析所述固定级数门延迟的直接 CLA 展开；若限定分组/树形并行且门扇入受限，则应为 O(log n)，需明确题意）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案为 O(log n)，而 independent 推导结论为 O(1)，两者实质不一致。; 解析声称 CLA 理论进位延迟为 O(log n)，但未说明该结论依赖的实现假设（如分组/树形并行进位、门扇入受限）；若按解析所述“固定级数逻辑门”直接展开，则应为 O(1)，解析内部存在矛盾。; 题目未限定门扇入或实现结构，O(1) 与 O(log n) 均可能有依据，存在歧义，需修订题干或统一答案口径。"
+      ]
+    },
+    {
+      "id": "co-c02-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "f2bbb506ede3f622c28645ea83016eb8ab47af36282a1bc7b89866480b63db1f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "co-c02-n7-r4q2",
+          "derivation": "数据 101001 对应 M(x)=x^5+x^3+1，G(x)=x^3+x^2+1，校验位长度 r=3。先将数据左移 3 位，得到被除数 101001000。按模 2 除法（异或）除以 1101：101001000 XOR 110100000 = 011101000；11101000 XOR 11010000 = 00111000；111000 XOR 110100 = 001100；1100 XOR 1101 = 0001。余数为 001，即 3 位二进制 001。也可用多项式：x^3 M(x)=x^8+x^6+x^3，除以 x^3+x^2+1 得商 x^5+x^4+x^2+x+1，余数 1，对应 001。",
+          "optionChecks": [],
+          "finalAnswer": "001",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案 011 与独立计算结果 001 不一致，且独立推导的多项式除法与模2除法结果一致，应以 001 为准; 解析中的模2除法步骤不完整且中间结果错误，未正确完成除法，导致余数错误; 发送码字应为 101001001，而非 101001011",
+        "result": {
+          "id": "co-c02-n7-r4q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案 011 与独立计算结果 001 不一致，且独立推导的多项式除法与模2除法结果一致，应以 001 为准",
+            "解析中的模2除法步骤不完整且中间结果错误，未正确完成除法，导致余数错误",
+            "发送码字应为 101001001，而非 101001011"
+          ],
+          "correctedAnswer": "001"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案 011 与独立计算结果 001 不一致，且独立推导的多项式除法与模2除法结果一致，应以 001 为准; 解析中的模2除法步骤不完整且中间结果错误，未正确完成除法，导致余数错误; 发送码字应为 101001001，而非 101001011"
+      ]
+    },
+    {
+      "id": "co-c02-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "ae3dcc9b122518c64c5d383b9d183d2fef6d5580dff12e2c84711764c11f25fe",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n7-r4q3",
+          "derivation": "p1：数据 1010，G=1011，r=3，被除数 1010000。模 2 除法：1010000 XOR 1011000 = 0001000；1000 XOR 1011 = 0011。余数 011，故校验位为 011，发送码字为 1010011。模 2 除法只做异或，不借位、不进位、不比较大小；普通除法有借位/进位和商的数值大小判断。p2：数据 1011，r=3，校验位位置 1,2,4，数据位位置 3,5,6,7 依次为 1,0,1,1。设校验位 p1,p2,p4，按偶校验：p1=d3⊕d5⊕d7=1⊕0⊕1=0；p2=d3⊕d6⊕d7=1⊕1⊕1=1；p4=d5⊕d6⊕d7=0⊕1⊕1=0。完整海明码按位置 1..7 为 0110011。接收端计算伴随式 S=p1'⊕d3'⊕d5'⊕d7'、S2=p2'⊕d3'⊕d6'⊕d7'、S4=p4'⊕d5'⊕d6'⊕d7'，S4S2S1 的二进制值即错误位置；为 000 则无错，否则翻转该位纠正。",
+          "optionChecks": [],
+          "finalAnswer": "p1：校验位 011，发送码字 1010011；模2除法用异或，无借位/进位。p2：校验位 p1=0,p2=1,p4=0，完整海明码 0110011；接收端用伴随式 S4S2S1 定位并纠正1位错。",
+          "parts": {
+            "p1": {
+              "steps": "数据 1010 左移 3 位得 1010000，除以 1011：1010000 XOR 1011000 = 0001000；1000 XOR 1011 = 0011。余数 011。模2除法只做异或，不借位、不进位、不比较大小；普通除法有借位/进位和商的大小判断。",
+              "answer": "校验位 011，发送码字 1010011；模2除法用异或，无借位/进位。"
+            },
+            "p2": {
+              "steps": "r=3，校验位位置 1,2,4，数据位位置 3,5,6,7 为 1,0,1,1。p1=d3⊕d5⊕d7=0，p2=d3⊕d6⊕d7=1，p4=d5⊕d6⊕d7=0。完整码 0110011。接收端计算 S1=p1⊕d3⊕d5⊕d7，S2=p2⊕d3⊕d6⊕d7，S4=p4⊕d5⊕d6⊕d7，S4S2S1 指示错误位置，000 表示无错，否则翻转该位。",
+              "answer": "校验位 p1=0,p2=1,p4=0，完整海明码 0110011；用伴随式 S4S2S1 定位并纠正1位错。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c02-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "3cac2e43f66295c0046f3450360dff942484d050361baf0f57d6614bedb46f16",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n2-r4q1",
+          "derivation": "DRAM 集中刷新要求在一个刷新周期内，对全部 256 行各刷新一次。刷新周期为 2 ms = 2000 μs，因此相邻两次刷新操作（即相邻两行刷新）之间的最大允许时间间隔为 2000 μs ÷ 256 = 7.8125 μs，保留整数约为 8 μs。",
+          "optionChecks": [],
+          "finalAnswer": "8",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "48f81b4418ccd47e3e3e034038c391823116a360020fa52a7f54329e7f33ad2c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n3-r4q1",
+          "derivation": "主存容量为 1 MB = 2^20 字节，按字节编址时共有 2^20 个地址。地址线根数 n 需满足 2^n ≥ 2^20，故 n = 20。",
+          "optionChecks": [],
+          "finalAnswer": "20",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "20c6e1e50f8c3c5b77c28b11e76800e27c0cde7651c31f1f3dac8627f14ce0a6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n5-r4q1",
+          "derivation": "Cache 总容量 32KB=2^15 B，块大小 64B=2^6 B，因此 Cache 共有 2^15/2^6=2^9=512 个块。4 路组相联，组数=512/4=2^7=128 组，故组号（index）占 7 位。块内偏移占 log2(64)=6 位。主存地址 32 位，tag 位数=32-7-6=19 位。",
+          "optionChecks": [],
+          "finalAnswer": "19",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "a8088f3c7624e1f6ae8220620468c68827a5002b631ecb740680f56b285562fd",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n6-r4q1",
+          "derivation": "物理主存容量为 16MB=16×2^20 B=2^24 B，因此物理地址位数为 log2(2^24)=24 位。虚拟地址 32 位、页大小 4KB 仅用于确定虚拟页号/页内偏移划分（页内偏移 12 位，虚拟页号 20 位），不改变物理地址位数。",
+          "optionChecks": [],
+          "finalAnswer": "24",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c02-n8-r4q3",
+      "questionVersion": 1,
+      "contentHash": "c772b86496808f4f44a647ec8e533d23c6e2e5d4fc2da80b9c9685b63a0a34c0",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c02-n8-r4q3",
+          "derivation": "p1：设全加器输入为 A、B、Cin，按位异或得到 S=A⊕B⊕Cin；进位由至少两个输入为1产生，Cout=AB+BCin+ACin。定义 G=AB（产生函数），P=A⊕B（传递函数），则 S=P⊕Cin，Cout=G+P·Cin。先行进位把各位的 G、P 并行代入进位链，使进位不逐级串行等待，缩短关键路径并提高加法速度。p2：原码一位乘法只处理数值部分，符号位异或得0，故乘积为正。被乘数 X=0.1101，乘数 Y=0.1011，采用右移部分积算法，初始部分积 Z=00000（5位，含扩展位）。乘数最低位起依次为1、1、0、1：第1步加X得01101，右移得00110；第2步加X得10011，右移得01001；第3步乘数位0不加，右移得00100；第4步加X得10001，右移得01000。最终数值部分为01000，即0.1000，符号为正，乘积0.1000。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "设输入 A、B、Cin。逐位求和：S=A⊕B⊕Cin。进位：当 A、B、Cin 中至少两个为1时 Cout=1，因此 Cout=AB+BCin+ACin。定义 G=AB，P=A⊕B，则 S=P⊕Cin，Cout=G+P·Cin。先行进位利用各位 G、P 并行计算进位，避免串行进位延迟。",
+              "answer": "S=A⊕B⊕Cin；Cout=AB+BCin+ACin；G=AB，P=A⊕B，且 Cout=G+P·Cin；先行进位可并行产生进位，缩短加法延迟。"
+            },
+            "p2": {
+              "steps": "符号位均为0，乘积符号为0。X=0.1101，Y=0.1011。初始部分积 Z=00000。乘数从低位到高位：1：Z=00000+01101=01101，右移=00110；1：Z=00110+01101=10011，右移=01001；0：不加，右移=00100；1：Z=00100+01101=10001，右移=01000。最终数值部分01000，即0.1000。",
+              "answer": "0.1101×0.1011=0.1000"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p2 独立推导的乘法过程有误：0.1101×0.1011 的正确数值乘积为 0.10001111（13×11=143=10001111₂），而 independent 的逐步加/移过程与最终结果 0.1000 均错误，且与题目 explanation 中给出的 0.10001111 矛盾; independent 的 finalAnswer=0 与 p2 的错误答案 0.1000 不一致，且未给出完整正确乘积; p1 部分（全加器表达式、G/P 定义、先行进位意义）正确",
+        "result": {
+          "id": "co-c02-n8-r4q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p2 独立推导的乘法过程有误：0.1101×0.1011 的正确数值乘积为 0.10001111（13×11=143=10001111₂），而 independent 的逐步加/移过程与最终结果 0.1000 均错误，且与题目 explanation 中给出的 0.10001111 矛盾",
+            "independent 的 finalAnswer=0 与 p2 的错误答案 0.1000 不一致，且未给出完整正确乘积",
+            "p1 部分（全加器表达式、G/P 定义、先行进位意义）正确"
+          ],
+          "correctedAnswer": "p1：S=A⊕B⊕Cin，Cout=AB+BCin+ACin，G=AB，P=A⊕B，Cout=G+P·Cin；先行进位并行产生进位，缩短加法延迟。p2：0.1101×0.1011=0.10001111（符号为正）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:p2 独立推导的乘法过程有误：0.1101×0.1011 的正确数值乘积为 0.10001111（13×11=143=10001111₂），而 independent 的逐步加/移过程与最终结果 0.1000 均错误，且与题目 explanation 中给出的 0.10001111 矛盾; independent 的 finalAnswer=0 与 p2 的错误答案 0.1000 不一致，且未给出完整正确乘积; p1 部分（全加器表达式、G/P 定义、先行进位意义）正确"
+      ]
+    },
+    {
+      "id": "co-c03-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "4ed2d3fece74f8da78b4fbfd73a0a664327af28427041b78049b1b853e8a881a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "co-c03-n1-r4q1",
+          "derivation": "16根地址线可寻址 2^16=65536 个地址；按字节编址且数据线8位，每个地址对应1字节，因此容量为65536字节，即64KB。",
+          "optionChecks": [],
+          "finalAnswer": "64KB（或65536字节）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "co-c04-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "40ed02fdc0a139c61a41add38f2073f68ea8895873b3bac3c2040204fecc1fe3",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n3-r4q1",
+          "derivation": "RISC 指令系统通常具有指令长度固定、寻址方式少、只有 load/store 指令访问存储器等特点，其控制器一般采用硬布线控制器实现。",
+          "optionChecks": [],
+          "finalAnswer": "硬布线",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n3-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "5deed71c43a2769c25c40eea87e4f22ea501242ebeb73c7baa40ee33a5ead0cc",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n4-r4q1",
+          "derivation": "一条指令最多包含取指、间址、执行、中断四个机器周期，每个机器周期包含 3 个时钟周期，因此最多需要 4×3=12 个时钟周期。主频为 1GHz，时钟周期为 1/1GHz=1ns，故执行一条指令最多需要 12ns。",
+          "optionChecks": [],
+          "finalAnswer": "12",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c03-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "b90a5cefe3174e07bedc1594b979bdddc1974781571d171b109986ce3b1bd4a6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c03-n6-r4q2",
+          "derivation": "按页式虚拟存储器的地址转换机制，先区分 TLB 命中/未命中，再比较段式、页式、段页式的地址结构与表项；段页式需先查段表、再查页表。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 逻辑地址由页号 P 和页内偏移 W 组成。2. TLB 命中：用 P 查 TLB 得物理页框号 F，拼接 W 得物理地址，随后访问数据；地址转换本身不额外访存，故共 1 次访存。3. TLB 未命中：先查页表（1 次访存）得到 F，更新 TLB，再访问数据（1 次访存），共 2 次访存。",
+              "answer": "TLB 命中：1 次访存；TLB 未命中：2 次访存（查页表 1 次 + 访问数据 1 次）。"
+            },
+            "p2": {
+              "steps": "1. 段式：逻辑地址为段号+段内地址，按程序逻辑意义分段，段长可变，易实现共享与保护，但外部碎片多。2. 页式：逻辑地址为页号+页内偏移，等长分页，无外部碎片但有内部碎片，便于离散分配。3. 段页式：先分段、段内再分页，兼具二者优点，但地址转换更复杂。4. 段页式地址转换：先用段号查段表得到该段页表起始地址，再用页号查页表得到物理块号，最后拼接页内偏移。",
+              "answer": "段式按逻辑分段、段长可变；页式等长分页、无外部碎片；段页式先分段再分页。段页式需查段表和页表两级表。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c03-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "b26fe758dc8c08a03a6c55bb142f4e50201e0b0e4b684c6c46c836c7b684fcfe",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n2-r4q1",
+          "derivation": "变址寻址的有效地址 EA = 变址寄存器内容 + 形式地址。变址寄存器内容为 0x100，形式地址为 0x20（补码，正数），故 EA = 0x100 + 0x20 = 0x120。",
+          "optionChecks": [],
+          "finalAnswer": "0x120",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "65219326e9ced381a61f695355913f1b594eb57d2717373f0c048708f38ceaa4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n7-r4q1",
+          "derivation": "x86-64 的 call 指令执行时，先将紧随 call 指令之后的下一条指令地址（即返回地址）压入当前栈顶，然后跳转到目标地址。函数实参按调用约定通常通过寄存器（如 rdi、rsi、rdx 等）或栈传递，但不是 call 指令压入的内容；局部变量由被调用函数在栈帧中分配；调用者的 rbp 通常由被调用函数的 prologue（push rbp）保存，也不是 call 指令压入的内容。因此只有 B 正确。",
+          "optionChecks": [
+            "A: 错误，实参由调用约定通过寄存器或栈传递，不是 call 指令压入的内容",
+            "B: 正确，call 压入返回地址，即 call 指令的下一条指令地址",
+            "C: 错误，局部变量由被调用函数在栈帧中分配，不是 call 压入",
+            "D: 错误，调用者 rbp 通常由被调用函数 prologue 中的 push rbp 保存，不是 call 压入"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "c9f8756b9cab25eca56720d572b95c6c8920dd09ce816137476e251bc9a16c6c",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n7-r4q2",
+          "derivation": "x86-64 中，call 指令将返回地址压入栈；被调用函数执行 ret 指令时，从栈顶弹出返回地址并送入 RIP（指令指针寄存器），从而跳转回调用者继续执行。",
+          "optionChecks": [],
+          "finalAnswer": "RIP",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "13753df768ad9ad693f3af9be55c4e88fe622fcca9d3c663ac9dc1477ef23876",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n6-r4q1",
+          "derivation": "定长操作码需要为每条指令分配一个唯一的二进制编码。设操作码字段为 n 位，则最多可表示 2^n 条不同指令。题目要求表示 64 条指令，因此需要 2^n ≥ 64。由于 2^6 = 64，故 n 至少为 6 位。",
+          "optionChecks": [],
+          "finalAnswer": "6",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n6-r4q2",
+      "questionVersion": 1,
+      "contentHash": "c4ffa268286aa36dd266abf4adcbcce2b8c8b0d2a26d164966b8c01a3e36ec8a",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c04-n6-r4q2",
+          "derivation": "p1：指令字长 16 位，每个地址码 4 位。三地址指令占用 3 个地址码字段，共 12 位，因此三地址指令的操作码字段为 16 - 12 = 4 位。4 位操作码共有 16 个编码，其中 12 个用于三地址指令，剩余 16 - 12 = 4 个编码可作为二地址指令的扩展前缀。二地址指令占用 2 个地址码字段，共 8 位，因此二地址指令的操作码字段为 16 - 8 = 8 位。每个二地址前缀（4 位）可扩展出 2^4 = 16 个 8 位编码，4 个前缀共可扩展出 4 × 16 = 64 个二地址指令编码。题目要求设计 12 条二地址指令，因此剩余 64 - 12 = 52 个编码可作为一地址指令的扩展前缀。一地址指令占用 1 个地址码字段，共 4 位，因此一地址指令的操作码字段为 16 - 4 = 12 位。每个一地址前缀（8 位）可扩展出 2^4 = 16 个 12 位编码，52 个前缀共可扩展出 52 × 16 = 832 个一地址指令编码。因此一地址指令最多可以有 832 条。p2：扩展操作码的设计原则是：短操作码用于指令格式中地址字段较多的指令，长操作码用于地址字段较少的指令；通过将短操作码的某些编码保留作为扩展前缀，使剩余编码空间可继续扩展为更长的操作码，从而在固定指令字长下兼顾不同地址数指令的编码需求。短操作码不能是长操作码的前缀，是因为指令译码时需要根据操作码字段唯一确定指令格式和地址字段的划分；若短操作码是长操作码的前缀，则译码器在读取到短操作码时无法立即判断该指令是短操作码指令还是长操作码指令的前缀，会导致译码歧义，无法正确划分地址字段。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "三地址指令操作码位数 = 16 - 3×4 = 4 位，共 2^4 = 16 个编码，用去 12 个，剩 4 个作为二地址前缀。二地址指令操作码位数 = 16 - 2×4 = 8 位，每个 4 位前缀可扩展 2^4 = 16 个编码，4 个前缀共 64 个编码，用去 12 个，剩 52 个作为一地址前缀。一地址指令操作码位数 = 16 - 1×4 = 12 位，每个 8 位前缀可扩展 2^4 = 16 个编码，52 个前缀共 52×16 = 832 个编码。",
+              "answer": "832 条"
+            },
+            "p2": {
+              "steps": "扩展操作码原则：短操作码用于地址字段多的指令，长操作码用于地址字段少的指令；保留部分短操作码编码作为扩展前缀，使剩余编码空间可继续扩展为更长操作码，从而在固定指令字长下兼顾不同地址数指令的编码需求。短操作码不能是长操作码的前缀，因为译码时需根据操作码唯一确定指令格式和地址字段划分；若短操作码是长操作码的前缀，译码器读到短操作码时无法判断是短操作码指令还是长操作码指令的前缀，导致译码歧义，无法正确划分地址字段。",
+              "answer": "扩展操作码原则：短操作码用于地址字段多的指令，长操作码用于地址字段少的指令；保留部分短操作码编码作为扩展前缀，使剩余编码空间可继续扩展为更长操作码，从而在固定指令字长下兼顾不同地址数指令的编码需求。短操作码不能是长操作码的前缀，因为译码时需根据操作码唯一确定指令格式和地址字段划分；若短操作码是长操作码的前缀，译码器读到短操作码时无法判断是短操作码指令还是长操作码指令的前缀，导致译码歧义，无法正确划分地址字段。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n6-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "ccedd5f4ead53c03ea1da1e854eeeaed3a03c05fe80bd9f7e85ed33b5f806f59",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n2-r4q1",
+          "derivation": "单周期 CPU 中，每条指令在一个时钟周期内完成取指、译码、执行、访存和写回等全部阶段。为保证所有指令都能在一个周期内完成，时钟周期必须不短于任何一条指令从开始到结束所需的总时间，即执行时间最长的那条指令的执行时间（或延迟）。因此时钟周期通常较长。",
+          "optionChecks": [],
+          "finalAnswer": "执行时间",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "db1e01fe34f2e7190578bd3ac59aa91380945f78fedc3562dea538141a1712af",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "pipeline_cycles",
+            "ok": true,
+            "computed": {
+              "cycles": 104
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "pipeline_cycles",
+              "ok": true,
+              "computed": {
+                "cycles": 104
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c04-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "f27d4c29553802cf360ce33288713bbfc10145888a9770998730cdcc6024b9a4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "p1 未指定汇编方言和变量存放位置，因此给出 x86-64 System V ABI 下的典型实现；不同编译器可能生成不同寄存器分配和跳转结构。; p2 的具体栈帧布局取决于编译器、优化级别、是否使用帧指针以及是否进行尾调用优化。",
+        "result": {
+          "id": "co-c04-n7-r4q3",
+          "type": "short",
+          "derivation": "p1：先用比较指令设置条件码，再依据条件码选择跳转目标，从而把高级语言的 if/else 映射为两条汇编路径。以 x86-64 为例，设 a、b、x 分别位于 -4(%rbp)、-8(%rbp)、-12(%rbp)：cmpq -8(%rbp),-4(%rbp) 等价于计算 a-b 并设置 ZF、SF、OF、CF；jl .Ltrue 在 a<b（SF != OF）时跳转；否则执行 movq -8(%rbp),%rax; subq -4(%rbp),%rax; movq %rax,-12(%rbp) 得 x=a-b，再 jmp .Ldone；.Ltrue 执行 movq -4(%rbp),%rax; addq -8(%rbp),%rax; movq %rax,-12(%rbp) 得 x=a+b；.Ldone 为汇合点。cmp 不写回结果，只更新条件码；条件跳转读取条件码决定是否跳转。p2：x86-64 System V ABI 下典型栈帧从高地址到低地址依次为：调用者栈帧、call 压入的返回地址、被调用者保存的旧 %rbp、局部变量/临时值、被调用者保存的寄存器、调用其他函数时的参数区（若需要），%rsp 指向当前栈顶。call 指令先将返回地址压栈并跳转到目标函数；ret 从栈顶弹出返回地址并跳回。局部变量不一定在栈上：编译器可能将其放入寄存器、常量折叠、内联或优化掉；只有需要地址、跨调用保存或寄存器不足时才通常分配到栈。",
+          "optionChecks": [
+            "p1: cmp 设置条件码，jl 根据条件码跳转，两条路径分别计算 a+b 与 a-b，最后汇合。",
+            "p2: 高地址到低地址为调用者帧、返回地址、旧 rbp、局部变量、被调用者保存寄存器、参数区；call 压返回地址并跳转，ret 弹返回地址并跳回；局部变量不一定在栈上。"
+          ],
+          "finalAnswer": "p1：cmp 设置条件码，jl 依据条件码跳转，两条路径分别计算 a+b 与 a-b 后汇合。p2：高地址到低地址为调用者帧、返回地址、旧 rbp、局部变量、被调用者保存寄存器、参数区；call 压入返回地址并跳转，ret 弹出返回地址并跳回；局部变量不一定在栈上。",
+          "parts": {
+            "p1": {
+              "steps": "1. cmpq -8(%rbp),-4(%rbp) 计算 a-b 并设置条件码。2. jl .Ltrue 在 a<b 时跳转。3. .Ltrue 计算 x=a+b。4. 否则计算 x=a-b。5. 两路径在 .Ldone 汇合。",
+              "answer": "比较指令设置条件码，条件跳转依据条件码选择 a+b 或 a-b 路径。"
+            },
+            "p2": {
+              "steps": "1. 从高地址到低地址：调用者栈帧、返回地址、旧 %rbp、局部变量、被调用者保存寄存器、参数区。2. call 压入返回地址并跳转。3. ret 弹出返回地址并跳回。4. 局部变量可被放入寄存器或优化掉。",
+              "answer": "栈帧布局如上；call/ret 分别压入/弹出返回地址；局部变量不一定在栈上。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "p1 未指定汇编方言和变量存放位置，因此给出 x86-64 System V ABI 下的典型实现；不同编译器可能生成不同寄存器分配和跳转结构。",
+            "p2 的具体栈帧布局取决于编译器、优化级别、是否使用帧指针以及是否进行尾调用优化。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c04-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "p1 示例中 cmpq -8(%rbp),-4(%rbp) 的操作数顺序按 AT&T 语法实际计算 -4(%rbp)-(-8(%rbp))=a-b，与文字描述一致，但需注意 AT&T 源/目的顺序，避免读者误解。",
+            "p2 栈帧布局为典型示意，实际布局受编译器、优化级别、帧指针省略及尾调用优化影响，解析已作说明。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:p1 未指定汇编方言和变量存放位置，因此给出 x86-64 System V ABI 下的典型实现；不同编译器可能生成不同寄存器分配和跳转结构。; p2 的具体栈帧布局取决于编译器、优化级别、是否使用帧指针以及是否进行尾调用优化。"
+      ]
+    },
+    {
+      "id": "co-c05-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "0ea8990abbd716675ed080f75e0ca83f58140d19ac410e3b1fb4bd479dc869fc",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n1-r4q1",
+          "type": "multiple",
+          "derivation": "逐项判断：A 正确，PC/指令指针保存下一条待执行指令地址；B 正确，IR 保存当前正在执行的指令供译码器分析；C 正确，MAR 位数决定可寻址存储单元数，n 位 MAR 可寻址 2^n 个单元；D 错误，通用寄存器对汇编程序员可见，可直接通过指令访问。",
+          "optionChecks": [
+            "A: 正确，PC 存放下一条将要执行指令的地址。",
+            "B: 正确，IR 存放当前正在执行的指令，供译码器分析。",
+            "C: 正确，MAR 位数决定可直接寻址的存储单元数。",
+            "D: 错误，通用寄存器对汇编程序员可见，可直接访问。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "C 项严格来说还受地址总线宽度、存储器组织及字/字节寻址方式影响，但作为典型教材表述可接受，解析已给出 2^n 的标准解释。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "264b36b3820cebbf0bdfed8202b684289da3071ebba17685b2fe26adb1c08b65",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n5-r4q1",
+          "derivation": "设 load 指令在第 1 个时钟周期进入 IF，则其各阶段为：IF(1)、ID(2)、EX(3)、MEM(4)、WB(5)。load 的数据在 MEM 阶段结束时才从存储器读出，因此在第 4 个周期末才可获得。紧跟其后的指令在第 2 个周期进入 IF，第 3 个周期进入 ID，第 4 个周期进入 EX；若该指令在 EX 阶段需要 load 的结果，则必须等到第 5 个周期才能开始 EX。因此第 4 个周期必须停顿 1 个周期。即使采用转发，load 的结果也只能在 MEM 阶段结束后转发给下一条指令的 EX，无法消除这 1 个停顿周期。",
+          "optionChecks": [],
+          "finalAnswer": "1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n7-r4q1",
+      "questionVersion": 1,
+      "contentHash": "2821b7c3d4012ac58e79a5c7ee749a4353d75b63a13e6881ea503566e099bc49",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n7-r4q1",
+          "derivation": "微程序控制器将控制信号序列存放在控制存储器中，以微指令形式实现指令的控制流程。修改或扩充指令系统时，通常只需改写或增加相应的微程序，而不必重新设计硬件逻辑，因此具有较好的灵活性和可扩展性。硬布线控制器通常速度更快，但修改指令系统需要改动硬件逻辑。逐项判断：A 错误，硬布线控制器一般速度更快；B 正确，符合微程序控制器的特点；C 错误，微程序控制器需要控制存储器；D 错误，微程序控制器并非只能用于 RISC，也可用于 CISC 等处理器。",
+          "optionChecks": [
+            "A: 错误，硬布线控制器通常执行速度更快",
+            "B: 正确，修改指令系统时只需改写微程序，灵活性和可扩展性好",
+            "C: 错误，微程序控制器需要控制存储器",
+            "D: 错误，微程序控制器不限于 RISC 处理器"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n7-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c06-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "12f2af469a73cbfcf8de82126ed4eab45dc9bfad9b5c5f5dbd82192569d105ff",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "MB/s中MB按10^6字节还是2^20字节存在歧义；按常见总线带宽题的十进制约定，答案为400MB/s。",
+        "result": {
+          "id": "co-c06-n2-r4q1",
+          "derivation": "数据线宽度32位=4字节；时钟频率100MHz，每个时钟周期传送一次数据，因此每秒传送100×10^6次，每次4字节。带宽=100×10^6×4=400×10^6字节/秒=400MB/s（按1MB=10^6字节）。若按1MB=2^20字节，则约为381.47MB/s，但题目通常采用十进制单位，故填400。",
+          "optionChecks": [],
+          "finalAnswer": "400",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "MB/s中MB按10^6字节还是2^20字节存在歧义；按常见总线带宽题的十进制约定，答案为400MB/s。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c06-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:MB/s中MB按10^6字节还是2^20字节存在歧义；按常见总线带宽题的十进制约定，答案为400MB/s。"
+      ]
+    },
+    {
+      "id": "co-c06-n4-r4q1",
+      "questionVersion": 1,
+      "contentHash": "112d21d3bd4ae70b3d623b1ab452069084cb40e148a16cc491e5a68ceebb8fb6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "1MB按10^6字节还是2^20字节存在歧义；按十进制约定，答案为50%。若按2^20字节，则中断次数为2^20次/秒，占比约为52.43%。",
+        "result": {
+          "id": "co-c06-n4-r4q1",
+          "derivation": "CPU主频1GHz，即每秒10^9个时钟周期。数据传输率1MB/s，每传送1字节产生一次中断，因此每秒中断次数为1MB/s=10^6次/秒（按1MB=10^6字节）。每次中断处理需500个时钟周期，故每秒用于中断处理的时钟周期数=10^6×500=5×10^8个周期。CPU每秒总时钟周期数=10^9个。时间占比=5×10^8/10^9=0.5=50%。",
+          "optionChecks": [],
+          "finalAnswer": "50",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "1MB按10^6字节还是2^20字节存在歧义；按十进制约定，答案为50%。若按2^20字节，则中断次数为2^20次/秒，占比约为52.43%。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c06-n4-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:1MB按10^6字节还是2^20字节存在歧义；按十进制约定，答案为50%。若按2^20字节，则中断次数为2^20次/秒，占比约为52.43%。"
+      ]
+    },
+    {
+      "id": "co-c05-n7-r4q2",
+      "questionVersion": 1,
+      "contentHash": "3b0eadc27e5cd8c4ffcce28977d9a6fbe5d65bce8045b72b8136e7def9d1f213",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n7-r4q2",
+          "derivation": "控制存储器容量按“微指令条数×每条微指令字长”计算。共有32条微指令，每条40位，因此容量为32×40=1280位。若换算为字节，1280÷8=160字节，但题目要求以“位”为单位，故填1280。",
+          "optionChecks": [],
+          "finalAnswer": "1280",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n7-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c05-n7-r4q3",
+      "questionVersion": 1,
+      "contentHash": "1fc328f79b665f85fb2b8e1d91515ff2b05db9a58c16e03aa230ce9ce0fb7e9c",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c05-n7-r4q3",
+          "derivation": "硬布线控制器以组合逻辑和时序逻辑直接产生控制信号，需先明确指令系统和数据通路，再列出微操作及其时间条件，化简逻辑表达式并实现电路，最后进行时序与功能验证。其优点是控制信号产生快、指令执行速度高；缺点是逻辑电路复杂、设计调试困难，修改或扩充指令较不灵活。微程序控制器中，直接控制法使微指令的每一位直接对应一个控制信号，编码简单、并行性好，但微指令字长较大；字段直接编码法将控制信号分组，每组字段经译码产生控制信号，可缩短微指令字长，但需译码且同组信号不能同时有效。下一条微地址通常来自：顺序执行时的增量地址（PC/微地址计数器加1）、转移类微指令给出的转移地址，以及条件转移时根据状态条件选择的地址。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "1. 确定指令系统、指令格式、寻址方式及CPU数据通路。2. 对每条指令按取指、间址、执行、中断等阶段列出所需微操作，并标明节拍/时序条件。3. 将微操作表示为控制信号，建立控制信号与指令、节拍、状态条件的逻辑关系。4. 对逻辑表达式进行化简，设计组合逻辑和时序逻辑电路，产生各控制信号。5. 进行时序检查、功能仿真和硬件验证。速度方面：控制信号由逻辑电路直接产生，延迟小，指令执行速度快。灵活性方面：电路结构固定，修改指令或增加功能需要重新设计和调整逻辑，灵活性较差。",
+              "answer": "硬布线控制器设计步骤：确定指令系统和数据通路；列出各指令的微操作及时序条件；建立控制信号逻辑表达式；化简并实现组合/时序逻辑；验证。优点是控制信号产生快、执行速度高；缺点是电路复杂、设计调试困难，修改和扩展不灵活。"
+            },
+            "p2": {
+              "steps": "直接控制法：微指令的每一位直接控制一个控制信号，无需译码，控制直观、并行性好，但微指令字长较大。字段直接编码法：将控制信号分成若干字段，每个字段的编码经译码器产生控制信号，可缩短微指令字长，但需要译码，且同一字段内的信号通常不能同时有效。下一条微地址的三种形成来源：1. 顺序执行时由微地址计数器/PC加1得到；2. 转移类微指令直接给出转移地址；3. 条件转移时根据状态标志或条件选择相应地址。",
+              "answer": "直接控制法：微指令每位直接对应一个控制信号，无需译码，字长较大；字段直接编码法：控制信号分字段编码后译码，字长较短但需译码。下一条微地址来源：顺序增量地址、转移地址、条件选择地址。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c05-n7-r4q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n1-r4q1",
+      "questionVersion": 1,
+      "contentHash": "18815cca437ddefe31ea6b6a634f68fa57cdf23cc709ff5ebcacb0a706c67188",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n1-r4q1",
+          "derivation": "局部性原理分为时间局部性和空间局部性。时间局部性指近期访问过的数据或指令很可能在不久后再次被访问；空间局部性指与刚访问地址相邻的存储单元很可能随后被访问。题目中连续访问相邻地址的存储单元，符合空间局部性的定义；循环体反复执行同一段代码则符合时间局部性。",
+          "optionChecks": [],
+          "finalAnswer": "空间",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n1-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n2-r4q1",
+      "questionVersion": 1,
+      "contentHash": "3e3a86e06822aee0db83089445b4ad62b5cb2f5706955d4fc87a7aafe533aeb1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "amat_ns",
+            "ok": true,
+            "computed": {
+              "fillNs": 0.0,
+              "averageMissPenaltyNs": 100.0,
+              "amatNs": 6.0
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "amat_ns",
+              "ok": true,
+              "computed": {
+                "fillNs": 0.0,
+                "averageMissPenaltyNs": 100.0,
+                "amatNs": 6.0
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n2-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n2-r4q2",
+      "questionVersion": 1,
+      "contentHash": "a61d08af1a3f35e8e908d640a9201a36a1707b9a919b76999a88c2276bec09cc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n2-r4q2",
+          "derivation": "p1：AMAT = 命中时间 + 缺失率 × 缺失代价。提高加速效果的三种途径是降低命中时间、降低缺失率、降低缺失代价。p2：(1) AMAT = 2 + 0.04×80 = 5.2 ns；(2) AMAT = 2 + 0.03×80 = 4.4 ns；改善百分比 = (5.2-4.4)/5.2×100% ≈ 15.38%。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "设命中时间为 T_hit，缺失率为 m，缺失代价为 T_miss。一次访问命中时耗时 T_hit，缺失时耗时 T_hit + T_miss，因此 AMAT = T_hit + m×T_miss。要提高加速效果，可分别降低 T_hit、降低 m、降低 T_miss。",
+              "answer": "AMAT = 命中时间 + 缺失率 × 缺失代价；三种途径：降低命中时间、降低缺失率、降低缺失代价。"
+            },
+            "p2": {
+              "steps": "(1) AMAT = 2 + 0.04×80 = 2 + 3.2 = 5.2 ns。(2) AMAT = 2 + 0.03×80 = 2 + 2.4 = 4.4 ns。改善百分比 = (5.2-4.4)/5.2×100% = 0.8/5.2×100% ≈ 15.38%。",
+              "answer": "(1) 5.2 ns；(2) 4.4 ns，改善约 15.38%。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n2-r4q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n3-r4q1",
+      "questionVersion": 1,
+      "contentHash": "2c80b084061cc46f7d504c17a52ed071b36cd402cdbcf44e2096cb36880fc3b0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "co-c07-n3-r4q1",
+          "derivation": "两级 Cache 平均访问时间 = L1 命中时间 + L1 缺失率×(L2 命中时间 + L2 全局缺失率×主存访问时间)。代入得 1 + 0.10×(5 + 0.02×100) = 1 + 0.10×7 = 1.7 ns。",
+          "optionChecks": [],
+          "finalAnswer": "1.7",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导将 L2 全局缺失率 2% 错误地嵌套在 L1 缺失率 10% 之内，得到 1.7ns；标准答案 3.5ns 才符合全局缺失率定义（所有访问中 2% 访问主存）。; 独立结果与标准答案、解析均不一致，需修正独立解题或题目表述以明确全局/局部缺失率。",
+        "result": {
+          "id": "co-c07-n3-r4q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导将 L2 全局缺失率 2% 错误地嵌套在 L1 缺失率 10% 之内，得到 1.7ns；标准答案 3.5ns 才符合全局缺失率定义（所有访问中 2% 访问主存）。",
+            "独立结果与标准答案、解析均不一致，需修正独立解题或题目表述以明确全局/局部缺失率。"
+          ],
+          "correctedAnswer": "3.5"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导将 L2 全局缺失率 2% 错误地嵌套在 L1 缺失率 10% 之内，得到 1.7ns；标准答案 3.5ns 才符合全局缺失率定义（所有访问中 2% 访问主存）。; 独立结果与标准答案、解析均不一致，需修正独立解题或题目表述以明确全局/局部缺失率。"
+      ]
+    },
+    {
+      "id": "co-c07-n6-r4q1",
+      "questionVersion": 1,
+      "contentHash": "6bc7501c2e8299f2470b5a2c2be79c6c305bc0b67962e2e7e7797f712e75eacf",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "performance",
+            "ok": true,
+            "computed": {
+              "beforeCycles": 2000000000.0,
+              "beforeSeconds": 1.0,
+              "afterSeconds": 0.75,
+              "speedup": 1.3333333333333333
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "performance",
+              "ok": true,
+              "computed": {
+                "beforeCycles": 2000000000.0,
+                "beforeSeconds": 1.0,
+                "afterSeconds": 0.75,
+                "speedup": 1.3333333333333333
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n6-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n5-r4q1",
+      "questionVersion": 1,
+      "contentHash": "d285f89db3bc4920b45c518b6661f95bab466540b2862315331dc9af8d9e9ea5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "ok": true,
+            "computed": {
+              "lines": 2048,
+              "blockOffsetBits": 5,
+              "lineBits": 11,
+              "tagBits": 16,
+              "tagArrayBits": 36864,
+              "tagArrayBytes": 4608
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "direct_cache",
+              "ok": true,
+              "computed": {
+                "lines": 2048,
+                "blockOffsetBits": 5,
+                "lineBits": 11,
+                "tagBits": 16,
+                "tagArrayBits": 36864,
+                "tagArrayBytes": 4608
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "co-c07-n5-r4q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "co-c07-n5-r4q2",
+      "questionVersion": 1,
+      "contentHash": "47e9e65797edb61d4838b3037f9c61ef2e9f036bce654929c635170204398e00",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "co-c07-n5-r4q2",
+          "derivation": "p1：Cache 容量 64KB=2^16 B，块大小 32B=2^5 B。直接映射下 Cache 行数=2^16/2^5=2^11=2048 行。块内地址（块内偏移）需 5 位，行号需 11 位，tag=32-11-5=16 位。地址划分：A[31:16]=tag，A[15:5]=行号，A[4:0]=块内偏移，即 32=16+11+5。p2：0x12345678 的二进制为 0001 0010 0011 0100 0101 0110 0111 1000。低 5 位为 11000=0x18=24；中间 11 位为 010 0101 0110=0x256=598；高 16 位为 0x1234。Cache 初始为空，该地址尚未装入，因此访问不命中（miss），随后会将对应块调入行 598。",
+          "optionChecks": [],
+          "finalAnswer": "p1：Cache 行数 2048；tag 16 位、行号 11 位、块内地址 5 位；地址划分 A[31:16] tag、A[15:5] 行号、A[4:0] 块内地址。p2：tag=0x1234，Cache 行号=0x256（598），块内偏移=0x18（24）；初始为空，访问不命中。",
+          "parts": {
+            "p1": {
+              "steps": "64KB=2^16 B，32B=2^5 B；行数=2^16/2^5=2^11=2048。块内地址 5 位，行号 11 位，tag=32-11-5=16 位。地址划分为 A[31:16] tag、A[15:5] 行号、A[4:0] 块内地址。",
+              "answer": "Cache 行数 2048；tag 16 位、行号 11 位、块内地址 5 位；A[31:16] tag、A[15:5] 行号、A[4:0] 块内地址。"
+            },
+            "p2": {
+              "steps": "0x12345678=0001 0010 0011 0100 0101 0110 0111 1000。低 5 位=11000=0x18=24；中间 11 位=010 0101 0110=0x256=598；高 16 位=0x1234。Cache 初始为空，该块未装入，访问 miss。",
+              "answer": "tag=0x1234，Cache 行号=0x256（598），块内偏移=0x18（24）；初始为空，访问不命中。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "p2 行号计算错误：0x12345678 的中间 11 位应为 010 0101 0110 = 0x256 = 598，而标准解析给出 691，二者不一致; 标准解析的 tag=0x1234、偏移=24 与独立结果一致，但行号错误会误导地址字段划分教学",
+        "result": {
+          "id": "co-c07-n5-r4q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "p2 行号计算错误：0x12345678 的中间 11 位应为 010 0101 0110 = 0x256 = 598，而标准解析给出 691，二者不一致",
+            "标准解析的 tag=0x1234、偏移=24 与独立结果一致，但行号错误会误导地址字段划分教学"
+          ],
+          "correctedAnswer": "p1：Cache 行数 2048；tag 16 位、行号 11 位、块内地址 5 位；地址划分 A[31:16]=tag、A[15:5]=行号、A[4:0]=块内偏移。p2：tag=0x1234，Cache 行号=0x256（598），块内偏移=0x18（24）；Cache 初始为空，访问不命中（miss）。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:p2 行号计算错误：0x12345678 的中间 11 位应为 010 0101 0110 = 0x256 = 598，而标准解析给出 691，二者不一致; 标准解析的 tag=0x1234、偏移=24 与独立结果一致，但行号错误会误导地址字段划分教学"
+      ]
+    }
+  ]
+}

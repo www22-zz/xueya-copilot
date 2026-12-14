@@ -13,6 +13,7 @@ from backend.xueya.backup import create_backup, restore_backup
 from backend.xueya.common import AppError, Scope, dumps
 from backend.xueya.database import Database
 from backend.xueya.learning import SOURCES, build_plan, memory_cards, wrong_questions
+from backend.xueya.maintenance import apply as apply_maintenance, plan as maintenance_plan
 from backend.xueya.platform import Platform
 
 
@@ -21,6 +22,17 @@ def test_node_v3_snapshot_and_confirmations_are_compatible(tmp_path):
     data_dir = tmp_path / "legacy-copy"
     shutil.copytree(source, data_dir)
     expected = json.loads((data_dir / "expected.json").read_text(encoding="utf-8"))
+    # Stage 01: legacy cleanup is explicit only. An operator must review a plan,
+    # back up, and name the owners before the copied fixture is cleaned.
+    maintenance = Database(data_dir / "workspace.sqlite")
+    try:
+        preview = maintenance_plan(maintenance, data_dir)
+        owners = preview["candidateOwners"]
+        ready = maintenance_plan(maintenance, data_dir, owners=owners, residue=True)
+        apply_maintenance(maintenance, data_dir, confirmation=ready["token"],
+                          backup_root=tmp_path / "maintenance-backup", owners=owners, residue=True)
+    finally:
+        maintenance.close()
     p = Platform(data_dir)
     try:
         # Freeze the authority clock inside the original five-minute approval window.
@@ -37,7 +49,8 @@ def test_node_v3_snapshot_and_confirmations_are_compatible(tmp_path):
         assert preview["digest"] == expected["pending"]["digest"]
         receipt = p.authority.apply(scope, preview["actionId"])
         assert receipt["version"] == 1
-        assert p.db.one("SELECT count(*) n FROM audits")["n"] == 2
+        assert p.db.one("SELECT count(*) n FROM audits WHERE user_id='system'")["n"] == 1
+        assert p.db.one("SELECT count(*) n FROM audits")["n"] == 3
         assert p.migration.backup(p.user_id, expected["importHash"])["raw"]["v2"] == "public legacy fixture"
     finally:
         asyncio.run(p.close())

@@ -90,13 +90,13 @@ def test_supplemental_purge_removes_retired_revisions_but_keeps_new_bank_and_cha
         repo.ensure_course('practice:alice', {'id': 'practice-global', 'name': '练习'})
         scope = Scope(user_id='practice:alice', course_id='practice-global')
         repo.put(scope, 'event', 'new-practice', {'id': 'new-practice', 'action': 'master'})
-        purge_retired_learning(db)
+        purge_retired_learning(db, authorized=True)
         assert db.one("SELECT id FROM entities WHERE id='old-note'") is None
         assert db.one("SELECT id FROM revisions WHERE id='old-note'") is None
         assert db.one("SELECT id FROM entities WHERE id='new-practice'") is not None
         assert db.one("SELECT id FROM entities WHERE id='doc-1'") is not None
         assert db.one("SELECT user_id FROM workspaces") is not None
-        purge_retired_learning(db)
+        purge_retired_learning(db, authorized=True)
         assert db.one("SELECT id FROM entities WHERE id='new-practice'") is not None
     finally:
         db.close()
@@ -118,7 +118,7 @@ def test_residue_cleanup_removes_jobs_checkpoints_and_raw_backups_only(tmp_path)
             db.execute('INSERT INTO jobs(id,user_id,course_id,type,input,resource,status,max_attempts,idempotency_key,available_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
                        (name,user,'course-default',kind,dumps({'secret':'old chapter'}),'cpu','succeeded',1,name,0,utc_now(),utc_now()))
             db.execute('INSERT INTO job_events(job_id,event,at) VALUES(?,?,?)',(name,'{}',utc_now()))
-        purge_retired_residue(db)
+        purge_retired_residue(db, authorized=True)
         assert db.one("SELECT id FROM jobs WHERE id='retired'") is None
         assert db.one("SELECT job_id FROM job_events WHERE job_id='retired'") is None
         assert db.one("SELECT id FROM jobs WHERE id='keep-parse'") is not None
@@ -127,6 +127,6 @@ def test_residue_cleanup_removes_jobs_checkpoints_and_raw_backups_only(tmp_path)
         assert 'keep conversation' in backup and 'document metadata' in backup
         assert db.one("SELECT id FROM entities WHERE id='doc-1'") is not None
         assert db.one("SELECT value FROM meta WHERE key='local-account-v1'") is not None
-        purge_retired_residue(db)
+        purge_retired_residue(db, authorized=True)
     finally:
         db.close()

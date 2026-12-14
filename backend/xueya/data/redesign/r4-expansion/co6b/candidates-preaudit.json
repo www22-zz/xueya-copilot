@@ -1,0 +1,552 @@
+{
+  "version": "r4-expansion-co6b-20261214",
+  "generatedAt": "2026-12-14T09:56:46+0800",
+  "description": "R4 408 计算机组成原理小批 co6b 候选（10 道原创：存储层次/Cache/总线/IO），仅完成本地预检；真实 qa-v2.0 API 审核因主 Agent 停止批次指令未启动。",
+  "originalityDeclaration": "全部题目由本批独立撰写，场景、数值、选项与解析均为自拟；未复制历年真题、教材原文或既有题库模板；计算题数据完整并给出可复核步骤。",
+  "target": {
+    "batch": 10,
+    "subject": "计算机组成原理",
+    "scene": "exam408",
+    "scope": [
+      "存储层次",
+      "Cache",
+      "总线",
+      "IO"
+    ]
+  },
+  "counts": {
+    "total": 10,
+    "byType": {
+      "single": 4,
+      "fill": 2,
+      "multiple": 2,
+      "short": 2
+    },
+    "byDomain": {
+      "存储层次与Cache": 5,
+      "总线": 3,
+      "I/O": 2
+    },
+    "byDifficulty": {
+      "中等": 7,
+      "较难": 3
+    }
+  },
+  "preaudit": {
+    "status": "local_checks_only_audit_not_run",
+    "structuralIssues": [],
+    "verificationPass": [
+      "co6b-c01",
+      "co6b-c03",
+      "co6b-b01",
+      "co6b-b03",
+      "co6b-c05",
+      "co6b-i01"
+    ],
+    "dedup": {
+      "method": "prompt 2-gram Jaccard vs exam408 bank + CO course JSON + r1-leftover + other r4-expansion candidates",
+      "flagThreshold": 0.55,
+      "localFlags": [
+        {
+          "id": "co6b-c05",
+          "similarity": 0.651,
+          "nearest": "co3-m11"
+        }
+      ],
+      "nearestSimilarity": [
+        {
+          "id": "co6b-c05",
+          "maxSimilarity": 0.651,
+          "nearest": "co3-m11",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-b03",
+          "maxSimilarity": 0.535,
+          "nearest": "co3-b01",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-c03",
+          "maxSimilarity": 0.511,
+          "nearest": "co3-m03",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-b02",
+          "maxSimilarity": 0.5,
+          "nearest": "co3-b04",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-c01",
+          "maxSimilarity": 0.485,
+          "nearest": "r4x-co-m01",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-b01",
+          "maxSimilarity": 0.398,
+          "nearest": "co3-b01",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-i02",
+          "maxSimilarity": 0.346,
+          "nearest": "co3-b03",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-i01",
+          "maxSimilarity": 0.345,
+          "nearest": "co3-b08",
+          "source": "exam408-bank"
+        },
+        {
+          "id": "co6b-c04",
+          "maxSimilarity": 0.333,
+          "nearest": "co-c03-n1-q4",
+          "source": "course-co"
+        },
+        {
+          "id": "co6b-c02",
+          "maxSimilarity": 0.256,
+          "nearest": "r4s-co-s027",
+          "source": "exam408-bank"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-c01",
+      "type": "single",
+      "domain": "存储层次与Cache",
+      "difficulty": "中等",
+      "topic": "存储系统（直接映射 Cache 地址划分与标记阵列容量）",
+      "prompt": "某计算机按字节编址，主存地址为 32 位。Cache 采用直接映射方式，数据区容量为 32 KB，块大小为 64 B，写回策略下每行设置 1 位有效位和 1 位脏位。则该 Cache 的标记（tag）、行号（index）、块内地址（offset）位数，以及整个标记阵列（含有效位和脏位）的总位数分别是（ ）。",
+      "options": [
+        "tag 17 位、index 9 位、offset 6 位；标记阵列共 9728 位",
+        "tag 17 位、index 9 位、offset 6 位；标记阵列共 8704 位",
+        "tag 18 位、index 8 位、offset 6 位；标记阵列共 10240 位",
+        "tag 17 位、index 10 位、offset 5 位；标记阵列共 9728 位"
+      ],
+      "answer": 0,
+      "explanation": "Cache 行数 = 数据区容量 / 块大小 = 32 KB / 64 B = 512 行。块内地址位数 = log2(64) = 6 位；直接映射时行号位数 = log2(512) = 9 位；标记位数 = 32 - 9 - 6 = 17 位。每行标记阵列包含 17 位标记、1 位有效位和 1 位脏位，共 19 位，故标记阵列总位数 = 512 × 19 = 9728 位（即 1216 B），故选 A。B 项只计入了 512 × 17 = 8704 位标记字段，漏掉有效位与脏位；C 项把行号误算为 8 位、标记误算为 18 位；D 项把块内地址误算为 5 位、行号误算为 10 位，均与块大小 64 B 矛盾。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 32768,
+              "block_bytes": 64
+            },
+            "expect": {
+              "lines": 512,
+              "blockOffsetBits": 6,
+              "lineBits": 9,
+              "tagBits": 17,
+              "tagArrayBits": 9728,
+              "tagArrayBytes": 1216
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-c02",
+      "type": "single",
+      "domain": "存储层次与Cache",
+      "difficulty": "中等",
+      "topic": "存储系统（Cache 写回法与写直达法）",
+      "prompt": "关于 Cache 写回法（write-back）与写直达法（write-through）的叙述，正确的是（ ）。",
+      "options": [
+        "写回法写命中时只修改 Cache 行并置脏位，暂不写主存；写缺失时若采用写分配，则先调入主存块再写入",
+        "写直达法写命中时必须同时修改 Cache 和主存，因此采用该策略后不再需要替换算法",
+        "写回法通常采用非写分配方式，写缺失时直接写主存而不调入主存块",
+        "写直达法写缺失时若采用写分配，会先写主存再分配 Cache 行，且写分配与否不影响缺失代价"
+      ],
+      "answer": 0,
+      "explanation": "写回法的写命中只更新 Cache 行并把脏位置 1，被替换时才写回主存；若写缺失采用写分配，则先调入主存块再写入并置脏位，A 正确。写直达法虽然写命中时同时更新 Cache 和主存，但当需要为新块腾出空间时仍要执行替换算法，B 错误。写回法通常与写分配配合使用，写缺失时先调入主存块而不是直接写主存，C 错误。写分配会使写缺失先取回整个主存块，增加一次块填充开销；非写分配则直接写主存，两者缺失代价不同，且 D 所述顺序不成立，D 错误。故选 A。"
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-c03",
+      "type": "fill",
+      "domain": "存储层次与Cache",
+      "difficulty": "较难",
+      "topic": "存储系统（含脏块写回的平均访存时间 AMAT）",
+      "prompt": "某计算机 Cache 的命中时间为 2 ns，缺失率为 4%。每次缺失时，访问主存并启动读出的开销为 100 ns；Cache 块大小为 64 B，主存与 Cache 之间数据线宽度为 64 位，一次块填充需要 1 个地址周期和随后 8 个数据周期，总线时钟频率为 100 MHz。缺失块中有 20% 为脏块，替换时需用与块填充相同数量的总线周期写回主存。忽略其他开销，该 Cache 的平均访存时间 AMAT 为 ____ ns。",
+      "answer": [
+        "10.32",
+        "10.32 ns",
+        "10.32ns"
+      ],
+      "explanation": "总线时钟周期 = 1 / 100 MHz = 10 ns。一次块填充含 1 个地址周期和 8 个数据周期，共 9 个总线周期，填充时间 = 9 × 10 ns = 90 ns。脏块写回附加的平均时间 = 20% × 90 ns = 18 ns。每次缺失的平均代价 = 100 ns（访问主存并启动读出）+ 90 ns（块填充）+ 18 ns（脏块写回）= 208 ns。AMAT = 命中时间 + 缺失率 × 平均缺失代价 = 2 ns + 4% × 208 ns = 2 + 8.32 = 10.32 ns。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "amat_ns",
+            "params": {
+              "hit_ns": 2,
+              "miss_rate": 0.04,
+              "memory_ns": 100,
+              "fill_cycles": 9,
+              "clock_mhz": 100,
+              "dirty_ratio": 0.2
+            },
+            "expect": {
+              "fillNs": 90.0,
+              "averageMissPenaltyNs": 208.0,
+              "amatNs": 10.32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-b01",
+      "type": "fill",
+      "domain": "总线",
+      "difficulty": "中等",
+      "topic": "总线（同步总线突发传送时间）",
+      "prompt": "某同步总线时钟频率为 50 MHz，数据线宽度为 32 位。该总线每传送一个 32 位字需要 1 个地址周期和 1 个数据周期。现连续传送 2000 个 32 位字，传送期间不插入等待周期、也无总线空闲，则这次传送所需的总时间为 ____ μs。",
+      "answer": [
+        "80",
+        "80 μs",
+        "80us"
+      ],
+      "explanation": "每个 32 位字需要 2 个总线周期（1 个地址周期 + 1 个数据周期）。2000 个字共需 2000 × 2 = 4000 个总线周期。总线时钟周期 = 1 / 50 MHz = 20 ns，故总时间 = 4000 × 20 ns = 80000 ns = 80 μs。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "bus_block_time",
+            "params": {
+              "misses": 2000,
+              "dirty_misses": 0,
+              "data_cycles": 1,
+              "overhead_cycles": 1,
+              "clock_mhz": 50
+            },
+            "expect": {
+              "cycles": 4000,
+              "ns": 80000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-c04",
+      "type": "multiple",
+      "domain": "存储层次与Cache",
+      "difficulty": "中等",
+      "topic": "存储层次（多级存储层次与程序局部性）",
+      "prompt": "关于多级存储层次与程序局部性的叙述，正确的有（ ）。",
+      "options": [
+        "时间局部性是指刚被访问的存储单元很可能在不久后再次被访问，程序中的循环结构是产生时间局部性的典型来源",
+        "Cache 的命中率只由 Cache 容量决定，与块大小、替换算法以及程序的访问模式无关",
+        "多级存储层次把速度快、容量小、每位价格高的存储器放在靠近 CPU 的位置，目的是在平均访问时间、容量和成本之间取得折中",
+        "由于空间局部性，增大 Cache 块大小总能提高命中率，因此块大小越大越好"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "时间局部性源于程序中的循环和重复访问同一数据，A 正确。Cache 命中率不仅与容量有关，还受块大小、相联度、替换算法和程序访问模式影响，B 错误。多级存储层次利用局部性，把高速小容量存储器放在靠近 CPU 的位置，在速度、容量和成本之间折中，C 正确。块大小增大虽然能更好地利用空间局部性，但会使 Cache 行数减少、冲突增加，并可能装入不再使用的数据，块过大反而降低命中率，D 错误。故选 A、C。"
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-b02",
+      "type": "multiple",
+      "domain": "总线",
+      "difficulty": "中等",
+      "topic": "总线（总线特性、集中式仲裁与定时）",
+      "prompt": "关于总线特性、总线仲裁与总线定时的叙述，正确的有（ ）。",
+      "options": [
+        "总线带宽与数据线宽度、总线时钟频率有关；在每次传送所需时钟周期数不变时，数据线越宽、时钟频率越高，总线带宽越大",
+        "集中式链式查询仲裁只需少量控制线，结构简单、便于扩充，但离总线控制器越近的设备优先级越高，且某一级故障可能影响后续设备",
+        "同步总线依靠握手（应答）信号协调通信双方，因此特别适合速度差异很大的设备之间通信",
+        "总线复用指同一组信号线分时传送不同信息（如地址与数据），可减少总线信号线数量、降低布线成本"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "总线带宽取决于数据线宽度和总线时钟频率，在每次传送所需时钟周期数不变时，数据线越宽、时钟频率越高，单位时间传送的数据越多，A 正确。链式查询仲裁使用总线请求、总线允许和总线忙三根控制线，连线少、扩充方便；其优先级由设备在链上的位置决定，靠近总线控制器的设备优先级高，链上任一环节故障可能使后面的设备得不到总线允许，B 正确。同步总线用统一时钟信号协调通信，不采用握手应答；异步总线才依靠握手信号通信，因而更适合速度差异大的设备，C 错误。总线复用让同一组信号线分时传送地址和数据等信息，可减少信号线数量，D 正确。故选 A、B、D。"
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-b03",
+      "type": "single",
+      "domain": "总线",
+      "difficulty": "中等",
+      "topic": "总线（同步总线数据传输率）",
+      "prompt": "某同步总线时钟频率为 50 MHz，数据线宽度为 32 位。该总线每传送一个 32 位字需要 1 个地址周期和 1 个数据周期，连续传送时无等待周期和总线空闲。该总线传送数据的最大传输率约为（ ）。",
+      "options": [
+        "100 MB/s",
+        "200 MB/s",
+        "50 MB/s",
+        "400 MB/s"
+      ],
+      "answer": 0,
+      "explanation": "每传送一个 32 位字需要 2 个总线周期，故平均每个总线周期传送 32 位 / 2 = 16 位 = 2 B。总线时钟频率为 50 MHz，最大传输率 = 2 B × 50×10^6 /s = 100×10^6 B/s = 100 MB/s，故选 A。B 项按每个时钟周期都传送完整的 32 位字计算（200 MB/s），忽略了地址周期；C 项只按每个周期传送 1 B 估算；D 项扩大了 4 倍。均不正确。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "bus_block_time",
+            "params": {
+              "misses": 1000,
+              "dirty_misses": 0,
+              "data_cycles": 1,
+              "overhead_cycles": 1,
+              "clock_mhz": 50
+            },
+            "expect": {
+              "cycles": 2000,
+              "ns": 40000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-c05",
+      "type": "short",
+      "domain": "存储层次与Cache",
+      "difficulty": "较难",
+      "topic": "存储系统（直接映射 Cache、写回策略与 AMAT 综合）",
+      "prompt": "某计算机按字节编址，主存地址为 32 位。Cache 采用直接映射方式，数据区容量为 32 KB，块大小为 64 B，写策略为写回（write-back）并采用写分配（write-allocate）；每行设置 1 位有效位和 1 位脏位。Cache 命中时间为 2 ns，缺失率为 5%，每次缺失的平均代价为 80 ns。请回答下列问题：\n\n(1) 求 Cache 的行数，以及主存地址中标记（tag）、行号（index）、块内地址（offset）的位数；并求整个标记阵列（含每行的有效位和脏位）的总位数。\n\n(2) 求该 Cache 的平均访存时间 AMAT（单位：ns）。\n\n(3) 说明写回加写分配策略下写命中和写缺失的处理流程，并说明脏位的作用。",
+      "points": 13,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 求行数、tag/index/offset 位数与标记阵列总位数",
+          "points": 5,
+          "reference": "行数 = 32 KB / 64 B = 512；offset = 6 位，index = 9 位，tag = 32 - 9 - 6 = 17 位；标记阵列总位数 = 512 × (17 + 1 + 1) = 512 × 19 = 9728 位。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 求平均访存时间 AMAT",
+          "points": 3,
+          "reference": "AMAT = 2 ns + 5% × 80 ns = 2 + 4 = 6 ns。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 写回加写分配的写命中/写缺失流程与脏位作用",
+          "points": 5,
+          "reference": "写命中：只修改 Cache 行并置脏位为 1，不立即写主存；写缺失：先分配 Cache 行并调入主存块（写分配），再写入并置脏位；脏位为 1 表示该行内容与主存不一致，替换时必须先写回主存，脏位为 0 时可直接覆盖。"
+        }
+      ],
+      "answer": "（1）Cache 行数为 512 行；offset 6 位、index 9 位、tag 17 位；标记阵列总位数 = 512 × (17 + 1 + 1) = 9728 位。（2）AMAT = 2 ns + 5% × 80 ns = 6 ns。（3）写命中时只修改 Cache 行并置脏位为 1，不立即写主存；写缺失时先分配 Cache 行并调入主存块，再写入并置脏位；脏位为 1 表示该行已被修改、内容与主存不一致，替换时必须先写回主存，脏位为 0 时可直接覆盖。",
+      "explanation": "第 (1) 问：行数 = 数据区容量 / 块大小 = 32 KB / 64 B = 512。块内地址位数 = log2(64) = 6；直接映射时行号位数 = log2(512) = 9；标记位数 = 32 - 9 - 6 = 17。每行标记阵列含 17 位标记、1 位有效位、1 位脏位，共 19 位，故总位数 = 512 × 19 = 9728 位。第 (2) 问：AMAT = 命中时间 + 缺失率 × 缺失代价 = 2 + 0.05 × 80 = 6 ns。第 (3) 问：写回加写分配时，写命中只改 Cache 行并置脏位，主存暂不更新；写缺失先调入主存块再写入，因此写操作先落在 Cache；脏位标记该行是否被修改，替换时只把脏行写回主存，可减少主存写次数。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "direct_cache",
+            "params": {
+              "main_bits": 32,
+              "cache_bytes": 32768,
+              "block_bytes": 64
+            },
+            "expect": {
+              "lines": 512,
+              "blockOffsetBits": 6,
+              "lineBits": 9,
+              "tagBits": 17,
+              "tagArrayBits": 9728,
+              "tagArrayBytes": 1216
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "amat_ns",
+            "params": {
+              "hit_ns": 2,
+              "miss_rate": 0.05,
+              "memory_ns": 80,
+              "fill_cycles": 0,
+              "clock_mhz": 100,
+              "dirty_ratio": 0
+            },
+            "expect": {
+              "fillNs": 0.0,
+              "averageMissPenaltyNs": 80.0,
+              "amatNs": 6.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-i01",
+      "type": "short",
+      "domain": "I/O",
+      "difficulty": "较难",
+      "topic": "I/O（中断与 DMA 传送开销综合）",
+      "prompt": "某计算机用中断方式和 DMA 方式管理外设 I/O。系统总线时钟频率为 50 MHz，一次总线事务传送 1 B 需要 2 个总线周期；CPU 时钟频率为 2 GHz。请回答下列问题：\n\n(1) 采用 DMA 成组传送方式从外设向主存传送 1 KB（1024 B）数据，DMA 每传送 1 B 占用 1 次上述总线事务。忽略预处理和后处理时间，求 DMA 用于数据传送的时间（单位：μs）。\n\n(2) 若改用中断方式传送同样的 1 KB 数据，每传送 1 B 触发一次中断，每次中断处理（含保存和恢复现场）平均需要 125 个 CPU 时钟周期，求 CPU 用于中断处理的总时间（单位：ms）。\n\n(3) 比较两种方式对 CPU 占用的差异，说明 DMA 传送结束后通常如何通知 CPU，并简述 CPU 响应可屏蔽中断需要满足的条件。",
+      "points": 12,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 求 DMA 成组传送 1 KB 数据的时间",
+          "points": 4,
+          "reference": "总线周期 = 1 / 50 MHz = 20 ns；每字节 2 个总线周期；总时间 = 1024 × 2 × 20 ns = 40960 ns = 40.96 μs。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 求中断方式下 CPU 用于中断处理的总时间",
+          "points": 4,
+          "reference": "中断处理总周期数 = 1024 × 125 = 128000；CPU 时钟周期 = 1 / 2 GHz = 0.5 ns；总时间 = 128000 × 0.5 ns = 64000 ns = 0.064 ms。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 两种方式的 CPU 占用差异、DMA 完成通知与可屏蔽中断响应条件",
+          "points": 4,
+          "reference": "中断方式下 CPU 要为每个字节执行中断服务程序，占用大量 CPU 时间；DMA 由控制器接管总线成块传送，CPU 只在传送前初始化和传送结束后处理，占用远小于中断方式。DMA 结束后由 DMA 控制器向 CPU 发出中断请求（DMA 中断）通知传送完成。可屏蔽中断响应条件：当前指令执行结束、有未被屏蔽的中断请求、CPU 处于开中断状态。"
+        }
+      ],
+      "answer": "（1）DMA 传送时间 = 1024 × 2 × 20 ns = 40960 ns = 40.96 μs。（2）CPU 中断处理总时间 = 1024 × 125 × 0.5 ns = 64000 ns = 0.064 ms。（3）中断方式下 CPU 逐字节进入中断服务程序，CPU 开销大；DMA 方式由 DMA 控制器完成整块数据传送，CPU 只在传送前初始化和传送结束后处理，CPU 占用小。DMA 传送结束后通过向 CPU 发中断请求通知。可屏蔽中断响应条件：一条指令执行结束、有未被屏蔽的中断请求、CPU 处于开中断状态。",
+      "explanation": "第 (1) 问：总线时钟周期 = 1 / 50 MHz = 20 ns；每传送 1 B 需 2 个总线周期，1024 B 共 2048 个总线周期，总时间 = 2048 × 20 ns = 40960 ns = 40.96 μs。第 (2) 问：1024 B 需要 1024 次中断，每次 125 个 CPU 时钟周期，共 128000 个周期；CPU 时钟周期 = 1 / 2 GHz = 0.5 ns，故总时间 = 128000 × 0.5 ns = 64000 ns = 0.064 ms。第 (3) 问：中断方式下每传送一个字节都要保存现场、执行服务程序并恢复现场，CPU 时间开销大；DMA 方式由 DMA 控制器直接控制主存与外设间的数据传送，CPU 只做传送前初始化与传送后处理，因此占用 CPU 少得多。DMA 传送结束后通常由 DMA 控制器向 CPU 发出中断请求，通知 CPU 进行后处理。CPU 响应可屏蔽中断需满足：当前指令执行结束、有未被屏蔽的中断请求、CPU 开中断（中断允许标志为 1）。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "bus_block_time",
+            "params": {
+              "misses": 1024,
+              "dirty_misses": 0,
+              "data_cycles": 1,
+              "overhead_cycles": 1,
+              "clock_mhz": 50
+            },
+            "expect": {
+              "cycles": 2048,
+              "ns": 40960
+            }
+          },
+          {
+            "part": "p2",
+            "solver": "performance",
+            "params": {
+              "instruction_count": 128000,
+              "clock_hz": 2000000000,
+              "cpi_before": 1,
+              "cpi_after": 1
+            },
+            "expect": {
+              "beforeCycles": 128000,
+              "beforeSeconds": 6.4e-05
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "计算机组成原理",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，数值与场景均为独立设计",
+      "id": "co6b-i02",
+      "type": "single",
+      "domain": "I/O",
+      "difficulty": "中等",
+      "topic": "I/O（中断方式与 DMA 方式比较）",
+      "prompt": "关于中断方式与 DMA 方式 I/O 的叙述，正确的是（ ）。",
+      "options": [
+        "DMA 方式由 DMA 控制器控制数据在主存与外设之间直接传送，CPU 主要在传送开始前和结束后参与，适合高速块设备",
+        "中断方式下 CPU 每传送一个数据块只响应一次中断，因此比 DMA 方式更适合高速外设",
+        "DMA 控制器与 CPU 同时访问主存不会发生访存冲突，因此 DMA 方式不需要任何总线仲裁或周期挪用",
+        "中断方式由 CPU 执行程序完成数据传送，DMA 方式也必须由 CPU 执行指令逐字节搬移数据"
+      ],
+      "answer": 0,
+      "explanation": "DMA 方式下数据传送由 DMA 控制器控制，CPU 只在传送前初始化、传送结束后处理，适合高速块设备，A 正确。中断方式通常每传送一个字节或一个字就请求一次中断，频繁保存和恢复现场使 CPU 开销大，高速外设更适合 DMA，B 错误。DMA 控制器与 CPU 可能同时访问主存而产生冲突，需要总线仲裁，并采用周期挪用或成组传送等方式协调，C 错误。DMA 方式的数据传送由硬件直接完成，不需要 CPU 执行指令逐字节搬移，D 错误。故选 A。"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-13T18:46:32+0800",
+  "scope": "backend/xueya/data/redesign/courses/",
+  "status": " M backend/xueya/data/redesign/courses/computer-organization.json\n M backend/xueya/data/redesign/courses/data-structures.json\n",
+  "numstat": "552\t419\tbackend/xueya/data/redesign/courses/computer-organization.json\n1125\t810\tbackend/xueya/data/redesign/courses/data-structures.json\n",
+  "diffstat": " .../redesign/courses/computer-organization.json    |  971 +++++-----\n .../data/redesign/courses/data-structures.json     | 1935 ++++++++++++--------\n 2 files changed, 1677 insertions(+), 1229 deletions(-)\n",
+  "otherCourseFilesTouched": "no (only computer-organization.json and data-structures.json appear in status)",
+  "byteReconstruction": {
+    "computer-organization.json": true,
+    "data-structures.json": true
+  },
+  "note": "git HEAD 的课程 JSON 与写回前备份一致；json_integrity.json 用“备份 + 仅替换 approved 题”的确定性重建与当前文件逐字节相等，证明未涉及题与其他字段逐字节不变（apply --update-source 只把 approved 题的 review/audit 块写回）。"
+}

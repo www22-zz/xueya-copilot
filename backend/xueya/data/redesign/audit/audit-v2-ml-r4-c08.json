@@ -1,0 +1,1064 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:28+0800",
+  "total": 21,
+  "approved": 20,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ml-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "a0997928904f5e04243324af9fa030239b9ede84fd95f9f31297a4fa22c4be41",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n01-q1",
+          "derivation": "时间序列数据存在时间依赖，评估时必须避免用未来信息训练模型。TimeSeriesSplit 按时间前推划分训练集与验证集，训练集始终在验证集之前，符合“用过去预测未来”的评估目标。随机打乱 5 折会破坏时间顺序并造成信息泄漏；留一法逐条留出同样可能让模型使用未来样本训练；分层 K 折只保证类别比例，不保证时间顺序。因此最合适的是 A。",
+          "optionChecks": [
+            "A: 正确。TimeSeriesSplit 按时间前推，用过去数据训练、后续窗口验证，适合时间序列模型评估。",
+            "B: 错误。随机打乱会破坏时间顺序，可能用未来数据训练，导致评估偏乐观。",
+            "C: 错误。留一法逐条留出样本不保证训练数据都在验证样本之前，仍可能泄漏未来信息。",
+            "D: 错误。分层 K 折用于保持类别比例，不处理时间顺序依赖。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "6667440ef2451c2e4155cfd1e9a0f6791f51dfaf1b12d416792fdc937097f9ca",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n01-q2",
+          "derivation": "StratifiedKFold 在划分折时保持每折中各类别样本比例与总体类别比例一致，因此分类问题中为保持类别比例应使用分层 K 折交叉验证。",
+          "optionChecks": [],
+          "finalAnswer": "分层",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "8986f1a791dd3ca1cbf651cec87ec9725b366d28a7b7271a521ceb9328a69a24",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n01-q3",
+          "derivation": "（1）K 折把数据分成 K 个互斥子集，轮流用其中一个作验证集、其余 K-1 个作训练集，适合一般独立同分布数据；计算代价约为训练 K 次模型。分层 K 折在每折中尽量保持各类别比例，适合类别不平衡或分类任务，能降低折间方差；代价同样约为 K 次训练，但需按类别分层划分。LOOCV 是 K 等于样本数 n 的极端 K 折，每次只留一个样本验证，适合小样本、希望尽量利用数据且偏差较小的场景；代价是训练 n 次，通常计算量最大，且单样本验证使评估方差可能较大。\n（2）时间序列存在时间依赖和分布漂移，随机打乱会把未来信息泄漏到训练集，造成验证集不再模拟“用过去预测未来”的真实部署场景，导致泛化性能被高估。正确方式是保持时间顺序切分：可用按时间的前段训练、后段验证（如 70%/30% 或 80%/20%），或滚动/扩展窗口交叉验证：每次用 t 时刻之前的数据训练，用紧接着的未来一段验证，再沿时间向前滚动；不能随机 shuffle。",
+          "optionChecks": [],
+          "finalAnswer": "（1）K 折适用于一般独立同分布数据，训练 K 次；分层 K 折适用于类别不平衡分类，按类别比例分折，训练 K 次且折间更稳定；LOOCV 每次留一个样本，适合小样本，训练 n 次、代价最大。（2）时间序列有先后依赖，随机打乱会引入未来信息泄漏并高估性能；应按时间顺序切分，如前段训练后段验证，或采用滚动/扩展窗口的时间序列交叉验证。",
+          "parts": {
+            "p1": {
+              "steps": "比较三者：K 折为常规 K 次训练/验证；分层 K 折在每折保持类别比例，适合不平衡分类；LOOCV 为留一法，K=n，训练 n 次，适合小样本但代价高。",
+              "answer": "K 折：一般 i.i.d. 数据，代价约 K 次训练；分层 K 折：类别不平衡分类，按类别比例划分，代价约 K 次训练且更稳定；LOOCV：小样本，每次留一个样本，代价 n 次训练，通常最贵。"
+            },
+            "p2": {
+              "steps": "时间序列不能随机打乱，因为会破坏时间顺序并让未来信息进入训练；应按时间先后切分，使用前段训练、后段验证，或滚动/扩展窗口交叉验证。",
+              "answer": "不能随机打乱，否则发生未来信息泄漏、验证不再模拟真实预测场景并高估性能；正确方式是按时间顺序切分，如前段训练后段验证，或滚动/扩展窗口时间序列交叉验证。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "9a9da71da4e3eba6e9d6491ef53b999e8716ee220098c3add7c1982015538ac0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n02-q1",
+          "derivation": "数据共 100+900=1000 个样本，正类 100、负类 900。模型全部判为负类，则 TP=0，FN=100，FP=0，TN=900。准确率=(TP+TN)/总数=(0+900)/1000=0.9。精确率 P=TP/(TP+FP)=0/0，按“全判负、无正预测”的约定精确率记为 0；召回率 R=TP/(TP+FN)=0/100=0；F1=2PR/(P+R)=0。因此准确率 0.9 但 F1=0，说明类别不平衡时准确率会严重误导。逐项：A 正确；B 错，F1 不是 0.9；C 错，准确率不是 0.5；D 错，准确率不是 0。",
+          "optionChecks": [
+            "A: 准确率=(0+900)/1000=0.9，F1=0，且说明不平衡时准确率误导，成立",
+            "B: F1 不可能为 0.9，因为 TP=0，不成立",
+            "C: 准确率为 0.9 而非 0.5，不成立",
+            "D: 准确率为 0.9 而非 0，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "c6d3ab6158b431eb85bd5f559ca997106ef2fe2673ff4d0c412b4688e55ff2e9",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n02-q2",
+          "derivation": "逐项分析：A 精确率定义为 TP/(TP+FP)，表示预测为正的样本中真正为正的比例，正确。B 召回率定义为 TP/(TP+FN)，表示真实正例中被找出的比例，正确。C 宏平均先对每个类别分别计算指标再等权平均，每个类别权重相同，因此小类与大类等权，相对更重视小类表现，正确。D 微平均汇总各类 TP、FP、FN 后计算，在单标签多分类中微平均精确率=微平均召回率=微平均 F1=总体准确率，正确。E F1 越大表示模型越好，而非越差，错误。",
+          "optionChecks": [
+            "A: 正确，精确率公式与含义均正确",
+            "B: 正确，召回率公式与含义均正确",
+            "C: 正确，宏平均各类别等权，小类不被样本量稀释",
+            "D: 正确，单标签多分类微平均汇总后等价于总体准确率",
+            "E: 错误，F1 越大模型通常越好"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "075cfee8c4c9bbcf91b2486bcbcd4d4a984441e02ad9372dd1b0bc9ef82fc3bb",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n02-q3",
+          "derivation": "由混淆矩阵 TP=40，FP=10，FN=20，TN=930。总样本 N=40+10+20+930=1000。准确率=(TP+TN)/N=(40+930)/1000=0.970。精确率=TP/(TP+FP)=40/50=0.800。召回率=TP/(TP+FN)=40/60≈0.6667，保留三位为 0.667。F1=2PR/(P+R)=2×0.8×0.6667/(0.8+0.6667)≈1.0667/1.4667≈0.7273，保留三位为 0.727；也可用 2TP/(2TP+FP+FN)=80/(80+10+20)=80/110≈0.727。疾病筛查漏检代价高，应优先提高召回率、降低 FN，可适当降低判定阈值，接受一定 FP 增加；同时结合 ROC/PR 曲线与代价选择阈值，精确率作为辅助约束。",
+          "optionChecks": [],
+          "finalAnswer": "（1）准确率=0.970，精确率=0.800，召回率=0.667，F1=0.727。准确率表示全部样本中预测正确的比例；精确率表示预测为正的样本中真正为正的比例；召回率表示真实正例中被成功找出的比例；F1 是精确率与召回率的调和平均，综合二者。（2）疾病筛查漏检代价高，应优先保证较高召回率、尽量减少 FN，可适当降低判定阈值，容忍一定 FP 增加；再结合代价与 ROC/PR 曲线选择阈值，精确率作为辅助约束。",
+          "parts": {
+            "p1": {
+              "steps": "N=40+10+20+930=1000；Accuracy=(40+930)/1000=0.970；Precision=40/(40+10)=0.800；Recall=40/(40+20)=0.6667≈0.667；F1=2×0.800×0.6667/(0.800+0.6667)≈0.727。含义：准确率衡量整体判对比例；精确率衡量判为正中有多少真为正；召回率衡量真为正中有多少被找出；F1 综合精确率与召回率。",
+              "answer": "准确率=0.970，精确率=0.800，召回率=0.667，F1=0.727；准确率表示全部样本中预测正确的比例，精确率表示预测为正的样本中真正为正的比例，召回率表示真实正例中被找出的比例，F1 为精确率与召回率的调和平均。"
+            },
+            "p2": {
+              "steps": "疾病筛查中漏检（FN）代价高，应优先提高召回率，降低判定阈值以找出更多潜在患者，允许 FP 适度增加；再根据代价和 ROC/PR 曲线选择合适阈值，精确率作为辅助约束。",
+              "answer": "应优先保证较高召回率、减少漏检，可适当降低判定阈值并容忍一定假阳性；结合代价与 ROC/PR 曲线选择阈值，精确率作为辅助约束。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "3ad0e261fe89b4cb311cfd8edd117d4c7432cc5e481aadacc9caf0e8543e06e6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n03-q1",
+          "derivation": "AUC 的成对概率解释：从正例集合与负例集合中各独立随机抽取一个样本，记正例得分为 s+、负例得分为 s-，则 AUC 等于 P(s+ > s-)（若出现并列，通常按 1/2 计入）。因此它衡量的是模型把正例排在负例之前的概率，而不是某个固定阈值下的准确率、精确率或召回率。",
+          "optionChecks": [
+            "A: 正确，正是 AUC 的直观成对解释。",
+            "B: 错误，准确率依赖具体阈值和类别分布，不等于 AUC。",
+            "C: 错误，精确率是默认阈值下的指标，不是 AUC 的成对解释。",
+            "D: 错误，召回率（TPR）是默认阈值下的指标，也不是 AUC 的成对解释。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "e6415c19dd88090c5330d8db5b4842f21e8db1e31f81337060bcc2170988fc0b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n03-q2",
+          "derivation": "ROC 曲线的横轴为假正率 FPR，纵轴为真正率 TPR（即召回率）。曲线下面积即 AUC。因此空格应填“纵”。",
+          "optionChecks": [],
+          "finalAnswer": "纵",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "d6157c9932cc16119161a20b0eacc1e96ca075329c5fc1eac84737cbbe46918f",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n04-q2",
+          "derivation": "逐项分析：(1) 用测试集反复选择超参数，相当于把测试集信息泄漏进模型选择过程，测试集不再独立，最终报告的测试分数会偏乐观，正确。(2) 嵌套交叉验证的标准结构正是外层折用于估计泛化性能、内层折用于选择超参数，正确。(3) 在高维超参数空间中，网格搜索随维数指数增长，而随机搜索能在同等预算下更有效地覆盖重要维度，常优于网格搜索，正确。(4) 调参前对全量数据做标准化会把验证/测试折的统计信息泄漏到训练过程，导致评估不公正，因此该说法错误。(5) 只报告最优参数对应的单点分数而不报告标准差，无法反映性能波动与选择偏差，做法不当，该说法错误。故正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。测试集参与超参数选择会造成评估泄漏，报告分数偏乐观。",
+            "B: 正确。嵌套交叉验证外层估计泛化性能、内层选择超参数。",
+            "C: 正确。高维超参数空间中随机搜索通常比网格搜索更高效。",
+            "D: 错误。对全量数据先标准化会把验证/测试信息泄漏进训练流程，影响评估公正性。",
+            "E: 错误。应报告多次/多折结果的均值与标准差等波动信息，而非仅单点分数。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "6e82430782006b12032012931248009cc3069a892a7e2c6cc4190be843d5b177",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n04-q3",
+          "derivation": "题目描述“外层评估泛化性能、内层选择超参数”，这正是嵌套交叉验证（nested cross-validation）的定义。因此空格应填“嵌套”。",
+          "optionChecks": [],
+          "finalAnswer": "嵌套",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "170b7120926c5702c122d7b796220361d26845f36d3f094ba258d7481eaa8534",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n03-q3",
+          "derivation": "（1）ROC 曲线以假正例率 FPR=FP/(FP+TN) 为横轴、真正例率 TPR=TP/(TP+FN) 为纵轴。对每个样本按模型输出的正类得分从高到低排序，依次把阈值从无穷大逐步降低到负无穷大；每纳入一个样本，若其真实标签为正，则 TPR 增加 1/P，若为负，则 FPR 增加 1/N，由此得到一系列 (FPR,TPR) 点并连成阶梯曲线。AUC 是 ROC 曲线下面积，等价于随机抽取一个正例和一个负例时，模型给正例的得分高于负例得分的概率；也等于对正负样本对做排序正确率的期望，取值在 0.5（随机）到 1（完美排序）之间。\n（2）类别极不平衡时，负例数量 N 远大于正例数量 P。ROC 的横轴 FPR 以 N 为分母，大量负例中即使有相当多的假正例，FPR 仍可能很小，曲线看起来很好；而 PR 曲线的 Precision=TP/(TP+FP) 直接受假正例数量影响，Recall=TP/(TP+FN) 关注正例召回，因此对少数正类的识别质量更敏感，能暴露“看似 AUC 高但正例精度低”的问题。实际部署时不能只看曲线整体，应结合业务代价选择工作点：若漏报代价高则偏向高 Recall，若误报代价高则偏向高 Precision；可在验证集上按目标 Precision/Recall、F1、代价加权或固定误报率等约束选取阈值，并考虑类别先验变化与校准。",
+          "optionChecks": [],
+          "finalAnswer": "（1）ROC 以 FPR 为横轴、TPR 为纵轴，按得分排序并逐步移动阈值得到阶梯曲线；AUC 为曲线下面积，表示随机正负样本对中正例得分高于负例的概率，反映排序能力。（2）不平衡时 FPR 分母为大量负例，假正例被稀释，ROC 可能偏乐观；PR 的 Precision 直接受假正例数量影响，对少数正类更敏感。部署时按业务代价与约束（目标 Recall/Precision、F1、误报率、代价加权）在验证集上选阈值，并注意先验变化与概率校准。",
+          "parts": {
+            "p1": {
+              "steps": "定义混淆矩阵：TP、FP、TN、FN。令 TPR=TP/(TP+FN)，FPR=FP/(FP+TN)。将样本按模型正类得分降序排列，阈值从高到低移动，每经过一个样本更新 TP 或 FP，从而得到一系列 (FPR,TPR) 点；连接这些点即 ROC 曲线。AUC 为 ROC 下面积，等价于随机取一正一负样本时正例得分高于负例的概率，衡量排序能力。",
+              "answer": "ROC 曲线由不同阈值下的 (FPR,TPR) 点构成；AUC 是 ROC 下面积，表示正负样本对排序正确的概率。"
+            },
+            "p2": {
+              "steps": "不平衡时负例数 N 很大，FPR=FP/N 对假正例数量不敏感，少量正例被漏掉也不易在 ROC 上体现；PR 中 Precision=TP/(TP+FP) 直接随 FP 变化，Recall=TP/(TP+FN) 聚焦正例，因此 PR 更能反映少数类识别质量。工作点选择应结合业务代价：漏报代价高选高 Recall，误报代价高选高 Precision；也可用 F1、代价加权、固定误报率等准则在验证集上选阈值，并考虑类别先验变化和概率校准。",
+              "answer": "PR 对少数正类和假正例更敏感；部署时按业务代价与目标 Precision/Recall 等约束在验证集上选择阈值。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9039c783dac2b2a01947c9bb840b690e24052f0694b0134c1d754792757b7a8c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n04-q1",
+          "derivation": "随机搜索与网格搜索的预算通常指尝试的超参数组合数。高维超参数空间中往往只有少数超参数对性能真正重要，网格搜索在每个维度上取固定网格，组合数随维度指数增长，大量预算花在不重要维度的重复取值上；随机搜索每次独立采样，在相同预算下能让重要超参数覆盖更多不同取值，因此通常更高效。逐项检查：A 正确，说明随机搜索在重要维度上覆盖更多有效取值；B 错误，随机搜索仍需训练模型评估每组超参数；C 错误，随机搜索不保证全局最优；D 错误，网格搜索也可对连续超参数离散化处理，并非无法处理。",
+          "optionChecks": [
+            "A: 正确。高维时通常只有少数超参数重要，随机搜索用相同预算可在重要维度覆盖更多有效取值。",
+            "B: 错误。随机搜索仍需训练并评估模型。",
+            "C: 错误。随机搜索不能保证找到全局最优。",
+            "D: 错误。网格搜索可通过离散化处理连续超参数，并非无法处理。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "f6a572833a61fe4f44854c0463574dba474f635064da22afd2e6df16f87938c3",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n04-q4",
+          "derivation": "（1）网格搜索在给定离散候选集合上穷举所有组合，适合低维、候选少、需要可复现且易并行的情况；代价为各超参数候选数之积乘以每次训练/验证代价，随维数指数增长。随机搜索从给定分布独立采样固定预算个组合，适合高维、只有少数超参数重要或预算有限的情况；代价与采样次数线性相关，通常比同预算网格覆盖更广，但不保证覆盖最优点。贝叶斯优化用代理模型（如高斯过程、TPE）根据历史评估结果选择下一个候选，适合单次评估昂贵、维度中低、目标函数较平滑且可承受串行迭代的场景；计算代价包括代理模型拟合与采集函数优化开销，通常评估次数少但每次决策有额外开销，并行性较弱。（2）嵌套交叉验证流程：外层将数据划分为 K 折；对每个外层训练折，在其内部用内层交叉验证（如 L 折）在候选超参数上选择最优配置；用该配置在外层训练折上重新训练，并在对应的外层验证折上评估；汇总 K 个外层验证分数得到性能估计。普通“用 CV 调参 + 报同一 CV 分数”偏乐观，是因为同一批验证折既参与超参数选择又被用来报告性能，选择过程会挑到在该验证折上偶然表现好的配置，导致验证信息泄漏到模型选择中，报告分数不是对未见数据的无偏估计；嵌套 CV 将调参与最终评估的数据折分离，外层验证折不参与超参数选择，因此估计更接近泛化性能。",
+          "optionChecks": [],
+          "finalAnswer": "（1）网格搜索：适合低维、候选少、可并行、需穷举可复现；代价为候选组合数乘积×单次训练验证代价，随维数指数增长。随机搜索：适合高维、预算有限、仅少数超参数重要；代价与采样次数线性，覆盖更广但不保证最优。贝叶斯优化：适合单次评估昂贵、维度中低、目标较平滑；评估次数少但需代理模型与采集函数优化开销，串行性较强。（2）嵌套交叉验证：外层划分 K 折；每个外层训练折内用内层 CV 选择超参数；用选中配置在外层训练折重训并在外层验证折评估；汇总外层分数。普通“CV 调参+报同一 CV 分数”偏乐观，因为同一验证折既用于选择超参数又用于报告性能，选择偏差/信息泄漏使分数高估泛化性能；嵌套 CV 将调参与最终评估分离，外层验证折不参与调参。",
+          "parts": {
+            "p1": {
+              "steps": "比较三种策略的适用场景与计算代价：网格搜索穷举离散组合，适合低维小候选、可并行，代价随维数指数增长；随机搜索按分布采样固定预算，适合高维/预算有限，代价线性于采样次数；贝叶斯优化用代理模型序贯选点，适合评估昂贵、中低维，评估少但有代理模型与采集函数优化开销。",
+              "answer": "网格搜索适合低维、候选少、可并行、需穷举可复现，代价为候选组合数乘积×单次训练验证代价并随维数指数增长；随机搜索适合高维、预算有限、仅少数超参数重要，代价与采样次数线性，覆盖更广但不保证最优；贝叶斯优化适合单次评估昂贵、维度中低、目标较平滑，评估次数少但需代理模型与采集函数优化开销，串行性较强。"
+            },
+            "p2": {
+              "steps": "嵌套交叉验证：外层 K 折；对每个外层训练折，在其内部用内层 CV 在候选超参数上选最优配置；用该配置在外层训练折重训，在外层验证折评估；汇总 K 个外层验证分数。普通做法用同一 CV 折既调参又报告分数，验证折信息参与模型选择，产生选择偏差/信息泄漏，故偏乐观；嵌套 CV 将调参与最终评估的数据折分离，外层验证折不参与调参。",
+              "answer": "流程：外层划分 K 折；每个外层训练折内用内层 CV 选择超参数；用选中配置在外层训练折重训并在外层验证折评估；汇总外层分数。普通“CV 调参+报同一 CV 分数”偏乐观，因为同一验证折既用于选择超参数又用于报告性能，选择偏差/信息泄漏使分数高估泛化性能；嵌套 CV 将调参与最终评估分离，外层验证折不参与调参。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "3df62a1f5fafd7075f75c3ccd9ec0246a553775fa09eb4b58fdaf58defe5b988",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n05-q1",
+          "derivation": "设误差为 e_i。MAE= (1/n)Σ|e_i|，对误差取绝对值，极端误差只按线性增长；MSE= (1/n)Σe_i^2，RMSE=sqrt(MSE)，二者对极端误差平方放大，少量异常值会显著拉高指标；R²=1-Σe_i^2/Σ(y_i-ȳ)^2，其分子为平方误差和，同样受异常值强烈影响。因此对少量极端误差最稳健的是 MAE。",
+          "optionChecks": [
+            "A: MAE 对误差线性惩罚，少量极端误差影响相对最小，成立。",
+            "B: MSE 对误差平方惩罚，异常值被放大，不成立。",
+            "C: RMSE 是 MSE 的平方根，仍基于平方误差，不成立。",
+            "D: R² 基于平方误差和，异常值会显著影响，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "8f1bb3474bc9334d22b2523bee40b10cae46fe4a33aef7bfc4c759f77dbe23d1",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n05-q2",
+          "derivation": "R² 的分母 Σ(y_i−ȳ)² 是相对“始终预测训练集目标均值 ȳ”的基线平方误差。当模型预测恰好等于 ȳ 时，分子等于分母，R²=1−1=0。因此 R²=0 表示模型等价于总用训练目标值的均值进行预测。",
+          "optionChecks": [],
+          "finalAnswer": "均值",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "4edb3d5791f9f032ea4a402569c4a26ae58be955271a2e98a5854ec7a45738c6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n05-q3",
+          "derivation": "（1）设真实值 y_i、预测值 ŷ_i、样本数 n、均值 ȳ。MSE=(1/n)Σ(y_i−ŷ_i)²，量纲为 y 的平方，平方放大异常值，敏感度高；RMSE=sqrt(MSE)，量纲与 y 相同，仍对异常值较敏感但比 MSE 缓和；MAE=(1/n)Σ|y_i−ŷ_i|，量纲与 y 相同，对异常值较稳健；R²=1−Σ(y_i−ŷ_i)²/Σ(y_i−ȳ)²，无量纲，基于平方误差，对异常值敏感，且可因模型差于均值而为负。（2）误差 e=[0.5,−0.5,0,−1]，平方误差 [0.25,0.25,0,1]，绝对误差 [0.5,0.5,0,1]。n=4，Σe²=1.5，Σ|e|=2，MSE=0.375，RMSE=sqrt(0.375)=0.612372≈0.612，MAE=0.5。ȳ=(3−0.5+2+7)/4=11.5/4=2.875，Σ(y_i−ȳ)²=(0.125)²+(−3.375)²+(−0.875)²+(4.125)²=0.015625+11.390625+0.765625+17.015625=29.1875，R²=1−1.5/29.1875=1−0.0513919≈0.949。",
+          "optionChecks": [],
+          "finalAnswer": "（1）MSE=(1/n)Σ(y_i−ŷ_i)²，量纲为 y 的平方，对异常值最敏感；RMSE=sqrt(MSE)，量纲同 y，对异常值较敏感；MAE=(1/n)Σ|y_i−ŷ_i|，量纲同 y，对异常值较稳健；R²=1−Σ(y_i−ŷ_i)²/Σ(y_i−ȳ)²，无量纲，对异常值敏感，越接近1越好，可为负。（2）MSE=0.375，RMSE≈0.612，MAE=0.500，R²≈0.949。",
+          "parts": {
+            "p1": {
+              "steps": "MSE 为均方误差，平方项使大误差权重更高；RMSE 为 MSE 开方，恢复原量纲；MAE 为平均绝对误差，线性惩罚，异常值影响相对小；R² 用平方误差与总平方和比较，衡量相对均值基线的解释程度，无量纲。",
+              "answer": "MSE=(1/n)Σ(y_i−ŷ_i)²，量纲为 y²，对异常值最敏感；RMSE=sqrt(MSE)，量纲为 y，对异常值较敏感；MAE=(1/n)Σ|y_i−ŷ_i|，量纲为 y，对异常值较稳健；R²=1−Σ(y_i−ŷ_i)²/Σ(y_i−ȳ)²，无量纲，对异常值敏感，可为负。"
+            },
+            "p2": {
+              "steps": "误差 e=[0.5,−0.5,0,−1]；Σe²=0.25+0.25+0+1=1.5，MSE=1.5/4=0.375；RMSE=sqrt(0.375)≈0.612；Σ|e|=0.5+0.5+0+1=2，MAE=2/4=0.5；ȳ=2.875，Σ(y_i−ȳ)²=29.1875，R²=1−1.5/29.1875≈0.949。",
+              "answer": "MSE=0.375，RMSE≈0.612，MAE=0.500，R²≈0.949"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "2d91f6d7d9608148147aea18da2d174d3e1a66e0d5f941c1b7a1588129984043",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n06-q1",
+          "derivation": "题目描述：训练时使用了“最近一次还款状态”这一在违约发生后才更新的字段，验证 AUC 高达 0.99，但上线后性能骤降。该字段在预测时刻（违约发生前）不可得，属于把标签生成之后才产生的信息作为特征，即特征泄漏/事后信息泄漏。训练时模型利用该字段“偷看”了结果，导致验证指标虚高；上线时该字段不可用或尚未更新，性能骤降。逐项检查：A 正确指出特征泄漏且为预测时刻不可得的事后信息，最符合；B 模型容量太小导致欠拟合不会造成验证 AUC 0.99 而上线骤降，且与事后字段无关；C 训练样本数量不足通常导致泛化差但不解释该字段在违约后才更新；D 学习率过大是优化问题，不能解释使用事后字段导致的高验证 AUC 与上线骤降。因此选 A。",
+          "optionChecks": [
+            "A: 正确。该字段在违约发生后才更新，预测时刻不可得，属于特征泄漏/事后信息泄漏，能解释验证 AUC 虚高与上线骤降。",
+            "B: 错误。欠拟合通常训练与验证表现都差，不会出现验证 AUC 0.99 且由事后字段导致上线骤降。",
+            "C: 错误。样本不足不是该现象的最可能原因，且不能解释字段的时间可得性问题。",
+            "D: 错误。学习率过大属于训练优化超参数问题，与事后字段泄漏无直接关系。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "556c324eeffe20211e2f238141994d604c486af39af485042eddd589c58aa812",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n06-q2",
+          "derivation": "评估复核清单应围绕防止泄漏、保证验证可信、避免数据划分偏差和重复样本污染。逐项判断：A 检查每个特征在预测时刻是否真实可得，时间戳早于标签生成，是防止时间泄漏的核心检查，应包含；B 检查标准化、缺失值填补、目标编码是否只在训练折内部拟合，是防止预处理阶段信息泄漏的标准做法，应包含；C 按实体分组划分，避免同一实体跨训练/验证集，是防止实体级泄漏、保证泛化评估可信的检查，应包含；D 检查重复样本或近似副本，避免训练/验证间重复导致指标虚高，应包含；E 要求训练集准确率达到 100% 不是合理检查项，可能意味着过拟合或泄漏，不应作为上线前复核清单的必备检查。因此应包含 A、B、C、D，对应下标 0、1、2、3。",
+          "optionChecks": [
+            "A: 应包含。检查特征在预测时刻可得、时间戳早于标签生成，可防止时间泄漏。",
+            "B: 应包含。预处理与目标编码只在训练折内拟合，可防止预处理/目标编码泄漏。",
+            "C: 应包含。按实体分组划分可避免同一实体跨训练/验证集造成评估虚高。",
+            "D: 应包含。检查重复或近似副本可避免重复样本污染验证集。",
+            "E: 不应包含。训练集准确率达到 100% 并非合理复核目标，反而可能提示过拟合或泄漏。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "cb651199f3585a637c6232a598c47d8ec8bd377e566080591fbd708f5cd14b53",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c08-n06-q3",
+          "derivation": "题目描述的是在划分训练集与验证集之前，用全部样本计算缺失值填补参数或标准化统计量（均值、方差等），再把这些统计量用于训练和验证。这样验证集的信息通过预处理统计量进入了训练过程，属于数据泄漏（data leakage）的一种，通常称为数据泄漏或信息泄漏。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "数据",
+            "数据泄漏",
+            "信息泄漏"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c08-n06-q4",
+      "questionVersion": 1,
+      "contentHash": "6d4e16d4a23d637172ff57e83628d1c12888892543e3e5ed4f351b59945b8e27",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n06-q4",
+          "derivation": "（1）特征泄漏：训练特征中包含了预测时不可获得或与标签直接相关的信息，识别方法是检查特征生成时间与预测时间、做特征重要性/单特征AUC排查、构造时间切分验证；重复样本：同一实体或近重复样本同时出现在训练集和验证集，识别方法是按实体ID去重、检查样本哈希/近邻相似度、使用分组划分；分布漂移：验证集与训练集或线上数据分布不一致，识别方法是比较训练/验证/线上特征分布（KS、PSI、均值方差）、按时间切分并监控性能随时间变化。（2）类别不平衡验证集：不能只看准确率，应采用分层划分保持类别比例，使用PR曲线、AUC-PR、F1、召回率、精确率、混淆矩阵等指标，并按业务代价选择阈值：在验证集上计算不同阈值下的精确率/召回率/F1或期望代价，选择满足召回率下限或最小化业务代价的阈值，必要时用交叉验证稳定阈值。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "分别说明三类陷阱及识别方法：特征泄漏——检查特征可得性与时间一致性、单特征预测力、时间切分验证；重复样本——按实体ID/哈希/近邻去重，采用分组划分；分布漂移——比较训练、验证、线上特征分布（KS、PSI等）并监控时间维度性能。",
+              "answer": "特征泄漏：检查特征在预测时是否可得、是否与标签直接相关，做单特征AUC/重要性排查并用时间切分验证；重复样本：按实体ID或样本哈希去重、检查近邻相似度，采用GroupKFold等分组划分；分布漂移：比较训练/验证/线上特征分布（KS、PSI、均值方差）并按时间切分监控性能变化。"
+            },
+            "p2": {
+              "steps": "采用分层划分保持类别比例；使用PR曲线、AUC-PR、F1、召回率、精确率和混淆矩阵评估；在验证集上遍历阈值，按业务代价或召回率下限选择阈值，并用交叉验证稳定选择。",
+              "answer": "分层划分验证集，使用PR曲线、AUC-PR、F1、召回率、精确率和混淆矩阵；在验证集上遍历阈值，依据业务代价或召回率下限选择阈值，并用交叉验证稳定阈值。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n06-q5",
+      "questionVersion": 1,
+      "contentHash": "b55c1084e07c76e025354e28e7dab22bc7e3f3453e4d7e5227b9f93132bbf3c2",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n06-q5",
+          "derivation": "题目为简答题，要求给出验证集 AUC 0.99 的可信性排查步骤，以及确认存在泄漏与分布漂移后的修正措施和上线监控动作。高 AUC 本身不必然错误，但 0.99 属于异常高值，应优先检查数据泄漏、验证集构造、标签质量、特征时序、重复样本、分组切分、分布一致性和评估实现。若确认泄漏，应移除泄漏特征或重建特征生成流程，并按时间/用户/实体分组重新切分验证集；若确认分布漂移，应做训练-验证-线上分布对比、漂移特征处理、重采样或重训练、阈值校准。上线后应持续监控输入特征分布、预测分数分布、AUC/KS/PR 等指标、标签回填后的真实效果、业务指标和告警机制。",
+          "optionChecks": [],
+          "finalAnswer": "（1）排查步骤可包括：①检查验证集是否与训练集存在重复样本、同一用户/实体跨集合泄漏，改用按时间或按用户/实体分组切分；②检查特征是否包含标签泄漏或未来信息，如目标编码未折外、事后统计特征、时间戳晚于预测时点的特征；③检查标签构造与评估代码，确认正负样本定义、AUC 计算、缺失值处理和验证集标签未参与训练；④对比训练集、验证集和线上数据的特征分布与标签分布，检查分布漂移和采样偏差；⑤检查数据预处理是否在全量数据上拟合后泄漏到验证集，如标准化、特征选择、过采样在切分前完成；⑥用独立时间窗或外部数据集复验，并做简单基线、消融实验和置信区间/分层评估。\n（2）若确认泄漏：删除泄漏特征或修正特征生成流程，严格在训练折内拟合预处理与目标编码，按时间/用户/实体重新划分验证集，重新训练并用独立测试集复验。若确认分布漂移：分析漂移特征，做特征筛选、重加权/重采样、时间衰减训练或定期重训练，必要时做域适应和概率校准。上线后监控：输入特征分布漂移（PSI/KS等）、预测分数分布、缺失率与异常值、AUC/KS/PR/校准误差（标签回填后）、业务转化/风控指标、样本延迟与标签质量，并设置阈值告警、灰度发布和回滚机制。",
+          "parts": {
+            "p1": {
+              "steps": "从数据切分、特征时序、标签与评估实现、分布一致性四方面排查：检查重复样本和分组泄漏；检查未来信息和标签泄漏；复核标签定义与AUC计算；比较训练/验证/线上分布并用独立时间窗复验。",
+              "answer": "至少四项：①检查重复样本及用户/实体跨集合泄漏，采用时间或分组切分；②检查标签泄漏和未来信息特征；③复核标签构造、缺失值处理与AUC计算代码；④比较训练集、验证集、线上数据的特征和标签分布；⑤检查预处理/特征选择/过采样是否在切分前全量拟合；⑥用独立时间窗或外部数据复验并做基线/消融实验。"
+            },
+            "p2": {
+              "steps": "针对泄漏修正数据与特征流程并重新切分复验；针对漂移做分布分析、特征处理、重训练和校准；上线后建立数据分布、模型性能和业务指标监控告警。",
+              "answer": "泄漏修正：移除泄漏特征、修正特征生成与预处理折内拟合、按时间/用户/实体重新切分并复验。漂移修正：定位漂移特征，做特征筛选、重加权/重采样、时间衰减训练、定期重训练和概率校准。上线监控：监控特征分布（PSI/KS）、预测分数分布、缺失与异常、AUC/KS/PR/校准误差、业务指标和标签回填质量，设置告警、灰度发布与回滚。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

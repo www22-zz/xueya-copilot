@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:04+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c06-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "85bbb26e4b81f307ea3e20a4d3ba8a95a6d0925cc2fbe2eb7626ddf49716c0b6",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n03-q2",
+          "derivation": "多 Agent 协作的适用条件应同时满足两点：任务本身可分解为相对独立的子任务，并且拆分后能带来可测量的收益，例如上下文隔离、职责分离、并行或专业化带来的效率/质量提升。若拆分无收益，反而增加通信与协调成本。逐项看：A 说任何任务都应拆分并行，过于绝对且忽略协调成本；B 准确给出可分解与可测量收益两个条件；C 仅角色名称不同不构成真正协作，缺少任务分解与收益；D 多 Agent 通常增加通信、调度和资源开销，并非总更便宜。因此最符合的是 B。",
+          "optionChecks": [
+            "A: 错误。并非任何任务都适合拆分；拆分可能增加协调、通信和一致性成本。",
+            "B: 正确。任务可分解且分工带来可测量收益（上下文隔离、职责分离等）是多 Agent 协作的典型适用条件。",
+            "C: 错误。角色名称不同只是形式，不能说明任务可分解或协作有收益。",
+            "D: 错误。多 Agent 方案通常有额外协调开销，不能断言总比单 Agent 便宜。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "f52202d420569cfa9a10425a8a39b3953341e09e0bbb8ab3af6589f44964cef6",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n02-q3",
+          "derivation": "路由工作流模式先用分类器判断请求应进入哪个分支。分类器置信度低意味着分类结果不可靠，若强行按最高概率类别执行，可能把请求送入错误分支并放大错误；随机选择会引入不可控性；直接丢弃请求则损害可用性。工程上更合适的做法是设置默认分支或转人工兜底，使低置信度请求得到安全、可解释的处理。因此选项 B 最合适。",
+          "optionChecks": [
+            "A: 强行选择概率最高的一类继续执行——低置信度下最高概率并不可靠，可能误路由，不合适。",
+            "B: 走默认分支或转人工兜底——为低置信度提供安全兜底，符合路由工作流的稳健设计，合适。",
+            "C: 随机选择一类以增加多样性——路由需要正确性而非多样性，随机选择不可控，不合适。",
+            "D: 直接丢弃整个请求不做任何响应——损害服务可用性与用户体验，不合适。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "557c3b9dc5d8b93976b1aa78e34012353ce16a5457245fb4426ba8d04c11198c",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n03-q1",
+          "derivation": "多 Agent 协作除模型推理成本外，还会产生 Agent 间消息传递与协调的通信开销；不同 Agent 可能持有不一致的信息或上下文，导致结论冲突；多个 Agent 的决策轨迹分散，使问题定位、复现和调试显著变难。这些隐性工程成本常被低估。模型参数存储、本地磁盘占用、申请账号数量并非多 Agent 协作引入的主要新增成本。因此选 B。",
+          "optionChecks": [
+            "A: 模型参数的存储空间——通常由模型本身决定，不是引入多 Agent 协作最容易被低估的成本。",
+            "B: 通信开销、信息不一致与轨迹分散带来的调试复杂度——正是多 Agent 协作的主要隐性成本，正确。",
+            "C: 本地磁盘占用——不是多 Agent 协作的核心新增成本。",
+            "D: 申请账号的数量——与多 Agent 协作的主要工程成本无关。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

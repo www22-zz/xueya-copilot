@@ -1,0 +1,928 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:20+0800",
+  "total": 18,
+  "approved": 16,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "db-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "d61359c26c9cfb7b341af99512676c0ccf5c0aaab118cb9a70ba2f3c174cc573",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n01-q1",
+          "derivation": "SQLite 中列声明 INTEGER PRIMARY KEY 是 rowid 的别名（除非表为 WITHOUT ROWID 或声明为 INTEGER PRIMARY KEY DESC 等特殊情况）。该列自动获得唯一整数标识，插入 NULL 时自动分配 rowid，插入非整数会按类型亲和性转换或报错，但核心效果是成为 rowid 别名。",
+          "optionChecks": [
+            "A: 错误。INTEGER PRIMARY KEY 列具有 INTEGER 亲和性，但并非严格只能存 INTEGER；SQLite 类型系统是动态的，且该列作为 rowid 别名要求整数，但“严格限制、超出范围报错”不是该声明的实际效果描述。",
+            "B: 正确。INTEGER PRIMARY KEY 成为 rowid 的别名，SQLite 自动维护唯一整数标识。",
+            "C: 错误。INTEGER PRIMARY KEY 不是 NUMERIC 存储类映射，也不允许同时存入浮点数和字符串作为主键值。",
+            "D: 错误。该声明不会被忽略，会建立主键/rowid 别名约束。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "325a047b0584fe6c29c2039d72ca28747d3b74cace77f7214d54f7c2442d9e5d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c03-n01-q2",
+          "derivation": "标准 SQL 中 CHAR 是定长字符串类型，值在存储时以空格补齐到声明长度；比较两个 CHAR 值时按标准规定忽略尾部空格，因此 'ab' 补齐为 'ab   ' 后与 'ab   ' 相等。VARCHAR 是变长字符串类型，不进行空格补齐，比较时保留尾部空格，故 'ab' 与 'ab   ' 不相等。造成差异的根本原因是 CHAR 属于定长（固定长度）字符串类型。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "定长字符串",
+            "固定长度字符串",
+            "定长字符"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c03-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "35e51454cf76ff8280db9e79f922494d5fe91c2dd903e4493942d9b104629732",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n01-q3",
+          "derivation": "逐项判断：A：SQLite 采用动态类型，列声明类型通过类型亲和性映射到 INTEGER、REAL、TEXT、BLOB、NUMERIC 五种存储类，正确。B：PostgreSQL 在 SQL 标准之外提供 SERIAL（自增序列的语法糖）和 JSONB（二进制 JSON 类型）等扩展类型，正确。C：SQLite 没有原生的 DATE/TIMESTAMP 存储类，日期时间通常以 TEXT、REAL 或 INTEGER 存储，声明 DATE/TIMESTAMP 只影响类型亲和性，错误。D：SQL 标准中 NUMERIC(p,s) 的 p 是精度（总有效位数），s 是标度（小数点后位数），正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。SQLite 的存储类为 INTEGER、REAL、TEXT、BLOB、NUMERIC，声明类型按亲和性映射。",
+            "B: 正确。SERIAL 与 JSONB 均为 PostgreSQL 扩展，非 SQL 标准类型。",
+            "C: 错误。SQLite 无原生 DATE/TIMESTAMP 类型，日期时间以 TEXT/REAL/INTEGER 存储。",
+            "D: 正确。NUMERIC(p,s) 中 p 为精度、s 为标度。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "5eb7e6e0b2f0ddf0da264773e384edbf5f23b4531c1a7f239fb5ee7b8a6ff48b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n02-q1",
+          "type": "single",
+          "prompt": "在 PostgreSQL 中执行如下操作序列：BEGIN; CREATE TABLE T(a INT PRIMARY KEY); ROLLBACK; 执行后，表 T 是否存在？",
+          "options": [
+            "不存在，因为 PostgreSQL 支持事务性 DDL，CREATE TABLE 在事务内执行且可被 ROLLBACK 撤销",
+            "不存在，因为 CREATE TABLE 属于 DDL，会触发隐式提交，ROLLBACK 无法撤销",
+            "存在，因为 ROLLBACK 只回滚 DML，DDL 不受事务控制",
+            "存在，因为 PRIMARY KEY 约束使 CREATE TABLE 自动提交"
+          ],
+          "derivation": "PostgreSQL 支持事务性 DDL：在显式事务块中执行的 CREATE TABLE 属于该事务，尚未提交。执行 ROLLBACK 会撤销事务内全部更改，包括建表，因此表 T 不存在。选项 A 正确；B 错在 PostgreSQL 的 DDL 不会隐式提交；C、D 均错误，因为 DDL 受事务控制且主键约束不会导致自动提交。",
+          "optionChecks": [
+            "A: 正确。PostgreSQL 的 DDL 可回滚，ROLLBACK 撤销 CREATE TABLE。",
+            "B: 错误。PostgreSQL 不在 DDL 时隐式提交。",
+            "C: 错误。ROLLBACK 可回滚 DDL，不仅限于 DML。",
+            "D: 错误。PRIMARY KEY 不会使 CREATE TABLE 自动提交。"
+          ],
+          "finalAnswer": 0,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "5892f2fb646952764f24eafa7c7036ad450e33ce02bfadf3818c0e183f2d4b3d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n03-q1",
+          "derivation": "按 Cno 分组后：G1 有 3 行，Grade 为 80、90、NULL；G2 有 2 行，Grade 为 70、NULL；G3 有 1 行，Grade 为 95。COUNT(*) 统计组内行数，包含 NULL；COUNT(Grade) 忽略 NULL；AVG(Grade) 忽略 NULL 后对非空值求平均。因此 G1：cnt1=3，cnt2=2，avg1=(80+90)/2=85；G2：cnt1=2，cnt2=1，avg1=70/1=70；G3：cnt1=1，cnt2=1，avg1=95。HAVING COUNT(Grade)>1 只保留 G1（2>1），G2 的 COUNT(Grade)=1 不满足，G3 的 COUNT(Grade)=1 不满足。ORDER BY Cno 对最终仅一行无额外影响。故最终结果只包含 G1 一行，cnt1=3、cnt2=2、avg1=85。",
+          "optionChecks": [
+            "A: 正确。HAVING 过滤后仅 G1 满足 COUNT(Grade)=2>1，且 COUNT(*)=3、COUNT(Grade)=2、AVG(Grade)=85。",
+            "B: 错误。G2 的 COUNT(Grade)=1，不满足 HAVING COUNT(Grade)>1，不应出现在结果中。",
+            "C: 错误。HAVING 条件 COUNT(Grade)>1 会过滤掉 G2 和 G3，并非只过滤 NULL。",
+            "D: 错误。AVG 忽略 NULL，G1 的平均值为 (80+90)/2=85，不是把 NULL 当 0 或参与分母的 56.67。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "d90695d732fc9d727354eaf606dc5e20f2b8d63ab3a096ccc371c5f728398184",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n03-q2",
+          "derivation": "SQL 中判断列值是否为空必须使用 IS NULL；列名 = NULL 的结果为 UNKNOWN，WHERE 子句只保留条件为 TRUE 的行，因此不会返回空值行。题目要求填写专门的空值判断运算符，即 IS NULL。",
+          "optionChecks": [],
+          "finalAnswer": "IS NULL",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "4897be8d1903a2fa4b061fcea77e661d7dd709a18fd3c35980b1b8f5e0ea4863",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n02-q2",
+          "type": "fill",
+          "derivation": "PostgreSQL 的 ALTER TABLE ... ADD CONSTRAINT ... CHECK (...) 默认会立即校验表中已有数据。若希望先只约束新写入/更新的数据，而把已有数据的校验推迟，应使用 NOT VALID 子句。该子句使约束对已有行不立即校验，但新数据仍受约束；之后可用 ALTER TABLE ... VALIDATE CONSTRAINT 校验已有数据。",
+          "optionChecks": [],
+          "finalAnswer": "NOT VALID",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "bd90aacb18e48acd851d8637ddd86aecb5f59590d07b33468a62bef59e83920f",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n02-q3",
+          "type": "short",
+          "derivation": "（1）① 为 Student 增加 Sex 列并限制取值为 M 或 F，可用 ALTER TABLE Student ADD COLUMN Sex CHAR(1) CHECK (Sex IN ('M','F')); 也可先加列再加 CHECK 约束。② 为 SC.Score 增加 0~100 约束，可用 ALTER TABLE SC ADD CONSTRAINT chk_sc_score CHECK (Score BETWEEN 0 AND 100); 或 CHECK (Score >= 0 AND Score <= 100)。③ 在 Student.Sname 上建立普通索引，使用 CREATE INDEX idx_student_sname ON Student(Sname);。\n（2）PostgreSQL 支持事务性 DDL，因此 BEGIN 与 ROLLBACK 之间的上述 DDL 可以被 ROLLBACK 撤销。原因：PostgreSQL 将 DDL 作为事务的一部分记录在系统目录中，ROLLBACK 会回滚事务内对系统目录的修改，从而撤销新增列、约束和索引。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "① ALTER TABLE Student ADD COLUMN Sex CHAR(1) CHECK (Sex IN ('M','F')); ② ALTER TABLE SC ADD CONSTRAINT chk_sc_score CHECK (Score BETWEEN 0 AND 100); ③ CREATE INDEX idx_student_sname ON Student(Sname); （2）能撤销。PostgreSQL 的 DDL 是事务性的，ROLLBACK 会回滚事务内对系统目录的修改，从而撤销新增列、约束和索引。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "① 使用 ALTER TABLE 增加列并附带 CHECK 约束：ALTER TABLE Student ADD COLUMN Sex CHAR(1) CHECK (Sex IN ('M','F')); ② 使用 ALTER TABLE 增加命名 CHECK 约束：ALTER TABLE SC ADD CONSTRAINT chk_sc_score CHECK (Score BETWEEN 0 AND 100); ③ 使用 CREATE INDEX 建立普通索引：CREATE INDEX idx_student_sname ON Student(Sname);",
+              "answer": "① ALTER TABLE Student ADD COLUMN Sex CHAR(1) CHECK (Sex IN ('M','F')); ② ALTER TABLE SC ADD CONSTRAINT chk_sc_score CHECK (Score BETWEEN 0 AND 100); ③ CREATE INDEX idx_student_sname ON Student(Sname);"
+            },
+            "p2": {
+              "steps": "PostgreSQL 支持事务性 DDL。BEGIN 与 ROLLBACK 之间的 ALTER TABLE、CREATE INDEX 等语句对系统目录的修改属于当前事务；执行 ROLLBACK 时，这些修改被回滚，因此新增列、约束和索引均被撤销。",
+              "answer": "能撤销。因为 PostgreSQL 的 DDL 是事务性的，ROLLBACK 会回滚事务内对系统目录的修改，从而撤销上述新增列、约束和索引。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "cc99c2233767a7986f2cfc5bfb8bcd039df0c65a95fc9ff942df123b004f89e8",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "C 项中“必须与 GROUP BY 配合出现”在严格 SQL 标准/部分 DBMS 中并非绝对：没有 GROUP BY 时也可用 HAVING 过滤整表聚合结果。但结合题干“对分组后的聚合结果进行过滤”的语境，C 的核心判断为正确。",
+        "result": {
+          "id": "db-c03-n03-q3",
+          "derivation": "SQL 单表查询的逻辑处理顺序通常为 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY（实际实现可优化，但语义按此理解）。WHERE 在 SELECT 之前处理，因此 SELECT 中定义的列别名一般不能在 WHERE 中使用；ORDER BY 在 SELECT 之后处理，通常可以使用 SELECT 中定义的列别名。WHERE 不能直接使用聚合函数结果进行过滤，聚合结果应在 HAVING 中过滤。HAVING 用于对分组后的结果进行过滤，通常与 GROUP BY 配合使用；即使没有显式 GROUP BY，某些 DBMS 也允许 HAVING 对整表聚合结果过滤，但题干表述为“用于对分组后的聚合结果进行过滤，因此必须与 GROUP BY 配合出现才能对分组键之外的聚合条件筛选”，其核心语义是 HAVING 过滤分组后的聚合结果，正确。AVG(Grade) 忽略 NULL，按非 NULL 值求和并除以非 NULL 值个数，而不是除以总行数，正确。",
+          "optionChecks": [
+            "A: 正确。WHERE 逻辑上早于 SELECT，不能使用 SELECT 列别名；ORDER BY 逻辑上晚于 SELECT，通常可直接使用列别名。",
+            "B: 错误。WHERE 不能直接对聚合函数结果过滤，例如 WHERE COUNT(*) > 5 不合法，应使用 HAVING。",
+            "C: 正确。HAVING 用于过滤分组后的聚合结果，通常与 GROUP BY 配合，用于筛选分组键之外的聚合条件。",
+            "D: 正确。AVG 忽略 NULL，按非 NULL 值之和除以非 NULL 值个数计算。"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "C 项中“必须与 GROUP BY 配合出现”在严格 SQL 标准/部分 DBMS 中并非绝对：没有 GROUP BY 时也可用 HAVING 过滤整表聚合结果。但结合题干“对分组后的聚合结果进行过滤”的语境，C 的核心判断为正确。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为[0,3]，独立解题结果为[0,2,3]，两者在选项C上实质冲突。; 解析判定C错误，理由是标准SQL允许无GROUP BY时使用HAVING，且“必须与GROUP BY配合”过于绝对；但独立推导判定C正确，认为其核心语义（HAVING过滤分组后的聚合结果）成立。; 选项C表述含“必须与GROUP BY配合出现才能对分组键之外的聚合条件筛选”，该绝对化措辞与标准SQL语义存在张力，导致答案不唯一，属于歧义题。; 解析与独立结果对C的判断相反，教学上会误导学生对HAVING与GROUP BY关系的理解，不可发布。",
+        "result": {
+          "id": "db-c03-n03-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为[0,3]，独立解题结果为[0,2,3]，两者在选项C上实质冲突。",
+            "解析判定C错误，理由是标准SQL允许无GROUP BY时使用HAVING，且“必须与GROUP BY配合”过于绝对；但独立推导判定C正确，认为其核心语义（HAVING过滤分组后的聚合结果）成立。",
+            "选项C表述含“必须与GROUP BY配合出现才能对分组键之外的聚合条件筛选”，该绝对化措辞与标准SQL语义存在张力，导致答案不唯一，属于歧义题。",
+            "解析与独立结果对C的判断相反，教学上会误导学生对HAVING与GROUP BY关系的理解，不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:C 项中“必须与 GROUP BY 配合出现”在严格 SQL 标准/部分 DBMS 中并非绝对：没有 GROUP BY 时也可用 HAVING 过滤整表聚合结果。但结合题干“对分组后的聚合结果进行过滤”的语境，C 的核心判断为正确。",
+        "semantic:标准答案为[0,3]，独立解题结果为[0,2,3]，两者在选项C上实质冲突。; 解析判定C错误，理由是标准SQL允许无GROUP BY时使用HAVING，且“必须与GROUP BY配合”过于绝对；但独立推导判定C正确，认为其核心语义（HAVING过滤分组后的聚合结果）成立。; 选项C表述含“必须与GROUP BY配合出现才能对分组键之外的聚合条件筛选”，该绝对化措辞与标准SQL语义存在张力，导致答案不唯一，属于歧义题。; 解析与独立结果对C的判断相反，教学上会误导学生对HAVING与GROUP BY关系的理解，不可发布。"
+      ]
+    },
+    {
+      "id": "db-c03-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "62ebf99701d6b5dfd4d51889f7538587a628f36fcf999b81a3c643473d0ebb3e",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n04-q1",
+          "type": "single",
+          "derivation": "需求是查询所有学生及其选课情况，包括没有选课记录的学生，结果列为 Sno、Sname、Cno，未选课学生 Cno 为 NULL。应使用 Student 左外连接 SC，连接条件为 S.Sno = SC.Sno。A 是内连接，会丢失未选课学生；B 是左外连接，保留所有学生，未选课学生对应 SC 列为 NULL，满足需求；C 在左外连接后又加 WHERE Cno IS NULL，只保留未选课学生，丢失已选课学生；D 是隐式内连接，只保留有选课记录的学生。",
+          "optionChecks": [
+            "A: 错误。内连接只返回有选课记录的学生，未选课学生不会出现。",
+            "B: 正确。LEFT JOIN 保留 Student 全部行，未选课学生 Cno 为 NULL。",
+            "C: 错误。WHERE Cno IS NULL 过滤后只保留未选课学生，不能查询所有学生及其选课情况。",
+            "D: 错误。逗号连接加 WHERE 等值连接等价于内连接，只返回有选课记录的学生。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "3abfe49bbe2603a3f75f248b06862e4d9705d275fee213c817203d64cde319c4",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n04-q2",
+          "derivation": "题目要求填入一个 SQL 关键字，用于构成“判断是否存在至少一行满足条件”的子查询。SQL 中用于存在性判断的子查询是 EXISTS 子查询，其语法为 WHERE EXISTS (子查询)，语义是子查询结果是否非空，只关心是否存在行，不返回具体列值。因此填空应为 EXISTS。",
+          "optionChecks": [],
+          "finalAnswer": "EXISTS",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "bcddc6f9409e28f2d6e64ed5adfa54585455e03b6df461b95f68fcf8ffa99434",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n04-q3",
+          "derivation": "本题为简答题，分三小问。p1 要求说明相关/非相关子查询区别并各举一例；p2 要求说明 LEFT JOIN 中把右表过滤条件放在 WHERE 的后果及改正；p3 要求说明窗口函数 PARTITION BY 与 ORDER BY 的作用及计算时机。逐项作答如下。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "非相关子查询：子查询不引用外层查询的列，可独立于外层查询求值一次，外层查询再使用该子查询结果。相关子查询：子查询引用了外层查询的列，不能独立求值，需要对外层查询的每一行分别执行一次子查询。\n例1（非相关子查询）：查询选修了课程 C1 的学生，SELECT * FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Cno='C1'); 子查询只涉及 SC，不引用 Student 的列。\n例2（相关子查询）：查询成绩高于该生平均成绩的选课记录，SELECT * FROM SC x WHERE Grade > (SELECT AVG(Grade) FROM SC y WHERE y.Sno=x.Sno); 子查询引用了外层列 x.Sno。\n也可用 EXISTS 举例：SELECT * FROM Student s WHERE EXISTS (SELECT 1 FROM SC sc WHERE sc.Sno=s.Sno); 其中子查询引用外层 s.Sno，为相关子查询。",
+              "answer": "非相关子查询不引用外层列，可独立求值一次；相关子查询引用外层列，需对外层每行分别求值。例：非相关 SELECT * FROM Student WHERE Sno IN (SELECT Sno FROM SC WHERE Cno='C1')；相关 SELECT * FROM SC x WHERE Grade > (SELECT AVG(Grade) FROM SC y WHERE y.Sno=x.Sno)。"
+            },
+            "p2": {
+              "steps": "LEFT JOIN 保留左表全部行，右表不匹配时右表列补 NULL。若把只针对右表 SC 的过滤条件（如 SC.Grade>=60 或 SC.Cno='C1'）放在 WHERE 中，则对于左表在右表无匹配的行，右表列为 NULL，该 WHERE 条件对 NULL 求值不为真，这些行会被过滤掉，从而使 LEFT JOIN 在外连接语义上退化为类似 INNER JOIN，丢失左表中未匹配的行。\n改正：应把只针对右表的过滤条件放在 LEFT JOIN 的 ON 子句中，例如 Student s LEFT JOIN SC sc ON s.Sno=sc.Sno AND sc.Cno='C1'；若确实要过滤右表匹配结果但保留左表全部行，也可在 WHERE 中显式允许右表为 NULL，如 WHERE sc.Cno='C1' OR sc.Sno IS NULL，但通常推荐放入 ON。",
+              "answer": "放在 WHERE 中会过滤掉右表为 NULL 的左表未匹配行，使 LEFT JOIN 退化为内连接效果；应把右表过滤条件移到 LEFT JOIN 的 ON 子句中（或显式处理 NULL）。"
+            },
+            "p3": {
+              "steps": "OVER (PARTITION BY ... ORDER BY ...) 中，PARTITION BY 将结果集按指定列分组（分区），窗口函数在每个分区内独立计算，分区边界不跨区；ORDER BY 指定分区内行的排序，决定窗口函数（如累计和、排名、LAG/LEAD 等）的计算顺序和默认窗口范围。\n计算时机：窗口函数在 FROM、WHERE、GROUP BY、HAVING 之后，在 SELECT 列表求值阶段对查询结果（分组后或过滤后的行集）计算，并且先于外层 ORDER BY（最终排序）和 LIMIT；它不能用于 WHERE 中直接过滤，因为 WHERE 先于窗口函数计算。",
+              "answer": "PARTITION BY 将行分组，窗口函数在各分区内独立计算；ORDER BY 决定分区内计算顺序及默认窗口范围。窗口函数在 FROM/WHERE/GROUP BY/HAVING 之后、SELECT 阶段计算，先于最终 ORDER BY 和 LIMIT。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "5d9225a69a271fad680353cb7f0324f9a948f698aad899cca658160b7c3dc642",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n05-q1",
+          "derivation": "视图 HighSalary 定义为 SELECT Eid, Ename, Salary FROM Employee WHERE Salary > 10000 WITH CHECK OPTION。WITH CHECK OPTION 的作用是：通过该视图执行 INSERT 或 UPDATE 时，新行必须满足视图定义中的条件（此处为 Salary > 10000），否则拒绝操作。执行 INSERT INTO HighSalary VALUES (101, '张三', 9000) 时，新行 Salary=9000 不满足 Salary > 10000，因此插入失败。逐项检查：A 错误，列数匹配不是成功原因，且检查选项会阻止；B 错误，WITH CHECK OPTION 同时约束 INSERT 和 UPDATE；C 正确，明确说明因 Salary=9000 不满足视图条件而失败；D 错误，基于 WHERE 的视图在满足条件时通常可插入，并非任何情况下都不可插入。",
+          "optionChecks": [
+            "A: 错误。虽然三列对应，但 WITH CHECK OPTION 会检查新行是否满足 Salary > 10000，9000 不满足，插入不会成功。",
+            "B: 错误。WITH CHECK OPTION 对 INSERT 和 UPDATE 都进行约束，并非只约束 UPDATE。",
+            "C: 正确。插入行 Salary=9000 不满足视图定义条件 Salary > 10000，WITH CHECK OPTION 使该插入被拒绝。",
+            "D: 错误。视图基于 WHERE 条件并不表示任何情况下都不可插入；满足条件时通常可以插入。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "846c84bf786a679d2e7d609e0c2cf9e6c052822de67a664a571216c8b836e93b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n05-q2",
+          "derivation": "PostgreSQL 的 CREATE VIEW 语法支持 WITH CHECK OPTION，用于保证通过视图执行的 INSERT 或 UPDATE 产生的新行满足视图定义中的 WHERE 条件；不满足时报错。因此应填写的子句是 WITH CHECK OPTION。",
+          "optionChecks": [],
+          "finalAnswer": "WITH CHECK OPTION",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "bfb6512ca2629df0f5ecef2493f9b8c53d6bfeb298cd7937a67c7efbfe92b76b",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n05-q3",
+          "derivation": "逐项判断：A：SQL 的 UPDATE 语句若省略 WHERE 子句，则更新目标表中的每一行，这是标准 SQL 语义，正确。B：可更新视图的常见充分条件包括基于单表、SELECT 列表为简单列引用、不含聚合/计算列等；满足时通常可对视图执行 INSERT/UPDATE/DELETE，并传导到基表，正确（“通常”已考虑具体 DBMS 限制）。C：物化视图把查询结果实际存储，查询快，但可能与基表不一致，需要刷新同步，正确。D：DELETE 仍受约束检查影响，例如删除被外键引用的行可能违反外键约束，CHECK 约束也可能影响删除（如约束为 ON DELETE 检查），因此“可以删除任意行、不受约束限制”错误。故正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。省略 WHERE 的 UPDATE 作用于所有行。",
+            "B: 正确。单表、简单列、无聚合/计算的视图通常可更新，改动传导到基表。",
+            "C: 正确。物化视图实际存储结果，可能过期，需要刷新。",
+            "D: 错误。DELETE 仍受主键/外键/CHECK 等约束及引用完整性限制，不能任意删除。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "3494ea75faa810f7b2bf3c88cc39bb9c6b961815a8ab4b98b2fb118cb65c2605",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n06-q1",
+          "derivation": "SAVEPOINT sp1 建立一个事务内的保存点。ROLLBACK TO SAVEPOINT sp1 只把事务回滚到该保存点：撤销 sp1 之后执行的修改，保留 sp1 之前已做的修改；它不会结束整个事务，也不会隐式提交。因此对应选项 B。A 描述的是整体 ROLLBACK；C 方向相反；D 描述的是提交/回滚混合，均不符合。",
+          "optionChecks": [
+            "A: 错误。ROLLBACK TO SAVEPOINT 不撤销保存点之前的改动，也不结束事务。",
+            "B: 正确。仅撤销 sp1 之后的改动，sp1 之前的改动保留，事务继续。",
+            "C: 错误。撤销的是保存点之后的改动，而非之前。",
+            "D: 错误。该语句不隐式提交，也不持久化 sp1 之前的改动。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "b9a13ea18f0118c043582a0d9a77391e655b77aa56af60a9221dfe858e65fad2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n06-q2",
+          "derivation": "PostgreSQL 的 GRANT 语法中，WITH GRANT OPTION 子句表示被授权者不仅获得相应权限，还可以把该权限继续授予其他用户。因此若希望允许某用户将已获得的表查询权限进一步转授给其他用户，应在 GRANT 语句后附加 WITH GRANT OPTION。",
+          "optionChecks": [],
+          "finalAnswer": "WITH GRANT OPTION",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "97840ef7b722805c221554867aaceb48787b1fd0f37de0c4a0d2cc98fef1f0dc",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c03-n06-q3",
+          "derivation": "第(1)步 admin 将 SC 的 SELECT、UPDATE 授予 teacher1，并带 WITH GRANT OPTION，因此 teacher1 拥有 SELECT、UPDATE 以及转授这两项权限的权利。第(2)步 teacher1 将 SELECT 授予 teacher2，由于 teacher1 对 SELECT 有转授权，该授权有效，teacher2 获得 SELECT。第(3)步 admin 从 teacher1 收回 SELECT。PostgreSQL 中 REVOKE 默认会级联收回由被回收者转授出去的同一权限，因此 teacher2 通过 teacher1 获得的 SELECT 也被收回。teacher1 的 UPDATE 未被回收，仍保留；但 teacher1 的 SELECT 已被收回，因此不再保留 SELECT。最终 teacher1 仅保留 UPDATE 权限，teacher2 不再保留 SC 上的 SELECT 权限。第(4)步事务中先执行 grade=95 的 UPDATE，然后建立保存点 sp1，再执行 grade=88 的 UPDATE，随后 ROLLBACK TO sp1 只撤销保存点 sp1 之后的操作，即撤销 grade=88 的修改，而保留保存点之前的 grade=95 修改；最后 COMMIT 提交事务，因此 grade=95 生效，grade=88 不生效。若把 ROLLBACK TO sp1 改为 ROLLBACK，则回滚整个事务，事务开始后的所有修改都被撤销，包括 grade=95 和 grade=88 两条修改，二者均不生效。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "teacher1 原获得 SELECT、UPDATE WITH GRANT OPTION；其将 SELECT 转授给 teacher2。admin 执行 REVOKE SELECT ON SC FROM teacher1 后，teacher1 的 SELECT 被收回，且 PostgreSQL 默认级联收回 teacher2 由 teacher1 获得的 SELECT。teacher1 的 UPDATE 未被回收，仍保留。",
+              "answer": "teacher1 仅保留 UPDATE 权限；teacher2 不再保留 SELECT 权限。"
+            },
+            "p2": {
+              "steps": "事务中先修改 grade=95，再建立保存点 sp1，之后修改 grade=88；ROLLBACK TO sp1 只撤销 sp1 之后的修改，即撤销 grade=88，保留 grade=95；随后 COMMIT 提交。",
+              "answer": "grade=95 的修改生效；grade=88 的修改不生效。"
+            },
+            "p3": {
+              "steps": "ROLLBACK 不带保存点时回滚整个事务，撤销事务内所有未提交修改，包括保存点之前的 grade=95 和保存点之后的 grade=88。",
+              "answer": "两条修改均不生效，整个事务被回滚。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

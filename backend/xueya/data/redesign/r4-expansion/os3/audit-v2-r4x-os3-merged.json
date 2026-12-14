@@ -1,0 +1,1504 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:36:25+0800",
+  "description": "OS 第三批（os3）审核历史合并：同一 id 以最后一份报告为准",
+  "reports": [
+    {
+      "report": "audit-v2-r4x-os3-01.json",
+      "total": 20,
+      "approved": 20,
+      "rejected": 0,
+      "generatedAt": "2026-12-14T01:35:33+0800"
+    }
+  ],
+  "total": 20,
+  "approved": 20,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "os3-f01",
+      "questionVersion": 1,
+      "contentHash": "9116080f88c50ff816b57fd73509f3ddbefdd1dca57763fe1ee0c48b316497a5",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-f01",
+          "derivation": "块大小4KB=4096B，指针4B，故每个索引块可存4096/4=1024个块指针。直接块覆盖逻辑块0~9。一级间接块覆盖10~10+1024-1=1033。逻辑块1200>1033，因此需使用二级间接块。二级间接中，1200-10-1024=166，即二级间接下的第166个逻辑块（从0计）。二级间接根索引块中第 floor(166/1024)=0 项指向一个一级索引块，该一级索引块中第 166 mod 1024=166 项指向目标数据块。读取目标数据块需先读二级间接根索引块，再读其指向的一级索引块，最后读数据块，共3个磁盘块。inode已在内存，不计。",
+          "optionChecks": [
+            "A: 2——少算一个索引块，错误。",
+            "B: 3——二级间接根索引块+一级索引块+数据块，正确。",
+            "C: 4——多算，错误。",
+            "D: 5——多算，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-f01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-f02",
+      "questionVersion": 1,
+      "contentHash": "ea083ac5f46d886683bdd9cb7ea0af97b5e186b6e70642f6be3f5bbce8589661",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-f02",
+          "derivation": "硬链接在目录 /home/b 中新增目录项 F_h，指向 F 的 inode；该 inode 的链接计数加1。符号链接在 /home/a 中新增目录项 F_s，并为其分配新的 inode 和数据块，数据块内容为路径名 /home/a/F；F 的 inode 链接计数不因符号链接增加。原 F 的链接计数为1，建立硬链接后变为2。A 打开 F、B 打开 F_h 时，各自有独立的打开文件表项（文件描述符/打开文件控制块），但通过各自的表项中的 inode 指针指向同一个 inode；由于是两次独立 open，读写位置不共享。删除 /home/a/F 后，F 的 inode 链接计数由2减为1，文件数据仍存在，符号链接 F_s 仍可按路径 /home/a/F 访问——但注意该路径已不存在，因此按题设“F_s 内容为 /home/a/F”且 A 删除的是 /home/a/F，则符号链接解析失败，不能访问文件数据；不过若通过 F_h 仍可访问。更准确地说：符号链接本身不持有文件数据，删除源路径后 F_s 成为悬空链接，不能访问数据。B 仍打开 F_h 时，inode 链接计数为1且打开文件表项引用该 inode；当 B 关闭 F_h 后，链接计数降为0且无进程打开，文件数据块和 inode 才被真正回收。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "建立 F_h：在 /home/b 目录中增加目录项 F_h，内容为 F 的 inode 号；F 的 inode 链接计数加1。建立 F_s：在 /home/a 目录中增加目录项 F_s，并为符号链接分配新 inode 和数据块，数据块写入字符串 /home/a/F；F 的 inode 链接计数不变。原链接计数为1，故建立硬链接后 F 的 inode 链接计数为2。",
+              "answer": "F_h 新增 /home/b 目录项并修改 F 的 inode 链接计数；F_s 新增 /home/a 目录项并分配新 inode 与数据块存放路径名；F 的 inode 链接计数变为2。"
+            },
+            "p2": {
+              "steps": "两次 open 分别产生独立的打开文件表项（文件描述符表项/打开文件控制块），因此读写位置不共享；两个打开文件表项中的 inode 指针均指向同一个 inode。",
+              "answer": "打开文件表项不相同；读写位置不共享；通过打开文件表项中的 inode 指针指向同一个 inode。"
+            },
+            "p3": {
+              "steps": "删除 /home/a/F 使 F 的 inode 链接计数由2减为1，文件数据仍存在。符号链接 F_s 的内容是路径 /home/a/F，该路径已被删除，故 F_s 成为悬空符号链接，不能访问文件数据。B 仍打开 F_h 时，inode 仍被打开文件表项引用；当 B 关闭 F_h 后，链接计数为0且无打开引用，系统才回收 inode 和数据块。",
+              "answer": "F_s 不能访问文件数据（成为悬空链接）；B 关闭 F_h 后，当链接计数为0且无进程打开该文件时，文件数据才被真正删除。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-f02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-i01",
+      "questionVersion": 1,
+      "contentHash": "5ce70d929a9366b7c0dc8b133f303ef1e91d1fcf55912489a54f5ed4d5bc117a",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-i01",
+          "derivation": "通道是独立于CPU的I/O处理部件，可执行通道程序，控制多台设备进行I/O，CPU只需启动通道并在完成时处理中断，故A正确。B错误，通道方式下不是每字节中断，而是成批传输后中断。C错误，通道比DMA更强，可控制多台设备并执行通道程序，不等同于DMA。D错误，通道程序由通道执行，设备驱动程序/操作系统负责组织启动，不是用户进程直接执行。",
+          "optionChecks": [
+            "A: 正确，准确描述通道的独立处理与成批控制能力。",
+            "B: 错误，逐字节中断不符合通道方式。",
+            "C: 错误，通道与DMA不同，且通道可控制多台设备。",
+            "D: 错误，通道程序不由用户进程直接执行。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-i01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-i02",
+      "questionVersion": 1,
+      "contentHash": "27f3bfbae8d69c56eeda2795310b7bfd757521c5712772aefe3ed0934de05e6a",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-i02",
+          "derivation": "A正确：缓冲用于缓和CPU与I/O速度差异，减少中断频率和进程切换。B正确：SPOOLing用磁盘输入井/输出井模拟脱机输入输出，把独占设备逻辑上共享。C正确：设备独立性软件提供逻辑设备名到物理设备的映射。D错误：单缓冲下CPU与设备不能完全并行，双缓冲性能通常优于单缓冲。E错误：SPOOLing的输入井、输出井通常建立在磁盘上，不是内存。",
+          "optionChecks": [
+            "A: 正确。",
+            "B: 正确。",
+            "C: 正确。",
+            "D: 错误，单缓冲不能完全并行，性能不等同双缓冲。",
+            "E: 错误，输入井输出井通常在磁盘。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-i02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-m01",
+      "questionVersion": 1,
+      "contentHash": "c2a4cb47ab7e570a448f30a44350c244f3162214d350ed4538326fd214e2eb5c",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 9,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  6,
+                  2,
+                  3
+                ],
+                [
+                  6,
+                  2,
+                  3
+                ],
+                [
+                  6,
+                  2,
+                  3
+                ],
+                [
+                  6,
+                  4,
+                  3
+                ],
+                [
+                  6,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  4,
+                  5
+                ]
+              ],
+              "finalState": [
+                6,
+                4,
+                5
+              ]
+            },
+            "mismatches": {}
+          },
+          {
+            "part": "p2",
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 10,
+              "states": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  3,
+                  5
+                ],
+                [
+                  6,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  3,
+                  4
+                ]
+              ],
+              "finalState": [
+                5,
+                6,
+                3,
+                4
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 9,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    6,
+                    2,
+                    3
+                  ],
+                  [
+                    6,
+                    2,
+                    3
+                  ],
+                  [
+                    6,
+                    2,
+                    3
+                  ],
+                  [
+                    6,
+                    4,
+                    3
+                  ],
+                  [
+                    6,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    4,
+                    5
+                  ]
+                ],
+                "finalState": [
+                  6,
+                  4,
+                  5
+                ]
+              },
+              "mismatches": {}
+            },
+            {
+              "part": "p2",
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 10,
+                "states": [
+                  [
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    3,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    6,
+                    3,
+                    4
+                  ]
+                ],
+                "finalState": [
+                  5,
+                  6,
+                  3,
+                  4
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-m01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-m02",
+      "questionVersion": 1,
+      "contentHash": "0bb8ee4de9384853182a511c84f992d419b6ace5003f8c3fa442e4d3310a0956",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-m02",
+          "derivation": "逐项分析：A 有效位/存在位为0表示页不在内存，访问触发缺页异常，正确。B 修改位记录页是否被写过，换出时若为0说明与磁盘一致，可不写回，正确。C 访问位记录近期是否被访问，可作为置换参考（如Clock/NRU），正确。D 缺页异常是内部异常（故障），不是外部中断，错误。E 写时复制下父子进程初始共享只读物理页，写时触发保护异常，内核复制该页，正确。因此正确项为A、B、C、E。",
+          "optionChecks": [
+            "A: 正确，存在位为0表示不在内存，访问触发缺页异常",
+            "B: 正确，脏位为0时换出无需写回磁盘",
+            "C: 正确，访问位可作为页面置换参考",
+            "D: 错误，缺页异常属于内部异常/故障，不是外部中断",
+            "E: 正确，写时复制写共享只读页触发保护异常并由内核复制"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-m02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-m03",
+      "questionVersion": 1,
+      "contentHash": "5c14c4c4628b01a556e9d1a35c4a68ed9b9e9879eb1cdd9371e29e013c49b236",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "address_split",
+            "ok": true,
+            "computed": {
+              "pages": [
+                15
+              ],
+              "offsets": [
+                159
+              ],
+              "offsetHex": [
+                "0x9F"
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "address_split",
+              "ok": true,
+              "computed": {
+                "pages": [
+                  15
+                ],
+                "offsets": [
+                  159
+                ],
+                "offsetHex": [
+                  "0x9F"
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-m03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-m04",
+      "questionVersion": 1,
+      "contentHash": "15d5e5ddcf616b4cfbaebb53af8ea8ba30bdab8090c4a4ce16806478ea3018b7",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-m04",
+          "derivation": "初始空闲区为(0,1000)。按首次适应依次分配：A申请100KB，从(0,1000)分配，得到[0,100)，剩余空闲(100,900)。B申请200KB，从(100,900)分配，得到[100,300)，剩余空闲(300,700)。C申请50KB，从(300,700)分配，得到[300,350)，剩余空闲(350,650)。D申请80KB，从(350,650)分配，得到[350,430)，剩余空闲(430,570)。此时已分配：A[0,100)，B[100,300)，C[300,350)，D[350,430)；空闲(430,570)。B释放后，B区间[100,300)变为空闲；其前邻A[0,100)已分配，后邻C[300,350)已分配，故不与空闲区邻接，空闲链为(100,200),(430,570)。E申请120KB，首次适应从低地址查找：第一个空闲区(100,200)容量200≥120，分配E于起始地址100、大小120，即[100,220)；该空闲区剩余(220,80)。分配后空闲分区为(220,80),(430,570)。",
+          "optionChecks": [],
+          "finalAnswer": "(1) (430,570) KB；(2) (100,200) KB, (430,570) KB；(3) E 起始地址 100 KB、大小 120 KB，剩余空闲分区 (220,80) KB, (430,570) KB",
+          "parts": {
+            "p1": {
+              "steps": "A从(0,1000)取100，剩(100,900)；B从(100,900)取200，剩(300,700)；C从(300,700)取50，剩(350,650)；D从(350,650)取80，剩(430,570)。",
+              "answer": "(430,570) KB"
+            },
+            "p2": {
+              "steps": "B释放[100,300)，前后邻接的A[0,100)和C[300,350)均已分配，不能合并；空闲链按地址递增为(100,200),(430,570)。",
+              "answer": "(100,200) KB, (430,570) KB"
+            },
+            "p3": {
+              "steps": "首次适应从(100,200)分配120给E，E起始100、大小120，该空闲区剩余(220,80)；另一空闲区(430,570)不变。",
+              "answer": "E 起始地址 100 KB、大小 120 KB；剩余空闲分区 (220,80) KB, (430,570) KB"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-m04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-p01",
+      "questionVersion": 1,
+      "contentHash": "71455078f46ecf71cf96def990211fd2735530af2f4e5cf305bfbfe5bb193fd0",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-p01",
+          "derivation": "逐项分析：A 正确。子进程 exit 后进入僵尸态，内核保留其 PCB（task_struct 等）和退出状态，直到父进程 wait/waitpid 回收。B 错误。僵尸进程已终止，不占用 CPU 执行清理代码，只保留少量内核数据结构。C 错误。孤儿进程被 init（或 subreaper）收养，仍会正常终止并由收养者回收，并非“不再需要任何进程回收”。D 错误。wait() 在无已终止子进程时通常阻塞，直到有子进程终止或出错；不会立即返回 0。",
+          "optionChecks": [
+            "A: 正确，符合僵尸进程定义与 wait 回收机制",
+            "B: 错误，僵尸进程不运行、不占 CPU",
+            "C: 错误，孤儿进程仍须由收养者回收退出状态",
+            "D: 错误，wait() 默认阻塞而非立即返回 0"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-p01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-p02",
+      "questionVersion": 1,
+      "contentHash": "ba84dcc028ed9ec90bdb80ebf5bf75b5a82f72ce5e95d5ef5093d3782fd9ebba",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-p02",
+          "derivation": "逐项分析：A 错误。fork 采用写时复制，返回后并不立即复制完整物理内存，开销通常远小于全量复制。B 正确。CLONE_VM 使新旧执行流共享地址空间，但线程/执行流有各自的寄存器上下文（含栈指针），通常还通过 CLONE_FS、CLONE_FILES 等控制其他资源共享。C 错误。COW 下写操作触发缺页并复制页面，写者修改的是私有副本；共享数据仍需同步。D 错误。clone 可配合 CLONE_VM 共享地址空间，内核仍可为新执行流设置用户栈（由调用者提供或安排），并非必须独立地址空间。",
+          "optionChecks": [
+            "A: 错误，fork 使用 COW，不立即复制完整物理内存",
+            "B: 正确，CLONE_VM 共享地址空间但寄存器上下文独立",
+            "C: 错误，COW 写时复制而非直接修改共享页",
+            "D: 错误，clone 可共享地址空间，不要求独立地址空间"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-p02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-p03",
+      "questionVersion": 1,
+      "contentHash": "4377c21dcd93cf3c6abb792cd63e49d87fdf0ff2aa0012ddf12ca1810dfa148d",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-p03",
+          "derivation": "逐项分析：A 正确。运行态进程主动 sleep 或等待 I/O 会进入阻塞态。B 正确。阻塞原因解除后进入就绪态，必须被调度才能运行。C 正确。时间片用完通常由运行态转就绪态并排到就绪队列尾部。D 错误。被抢占是运行态转就绪态，不是转阻塞态。E 错误。就绪队列减少还可能因进程被调度运行、被终止、被挂起等，不唯一是运行结束。",
+          "optionChecks": [
+            "A: 正确，主动等待事件导致运行→阻塞",
+            "B: 正确，阻塞→就绪，未调度不能运行",
+            "C: 正确，时间片到导致运行→就绪并入队尾",
+            "D: 错误，抢占导致运行→就绪而非阻塞",
+            "E: 错误，就绪进程减少还有其他原因"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-p03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-p04",
+      "questionVersion": 1,
+      "contentHash": "a9b24e9f0f7e14a32a2fb974d0c5d77305c6de9242107f3eeb0f63785937341e",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-p04",
+          "derivation": "初始只有 P，共 1 个进程。P 第一次 fork 后，父子都继续执行，进程数变为 2。随后“当前存在的每个进程又各自调用一次 fork()”，即这 2 个进程各创建一个子进程，每个 fork 使进程数增加 1，共增加 2，最终为 2+2=4 个。期间无退出、无其他创建，故存活总数为 4。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-p04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-s01",
+      "questionVersion": 1,
+      "contentHash": "369807cd341263dc55ed0d1666add64db4c295168136806eaa4f0594583d17d2",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-s01",
+          "derivation": "按时间轴模拟抢占式优先级调度（数值越小优先级越高；仅新到进程优先级严格高于当前运行进程才抢占；同优先级按到达先后）。\n0ms：P1到达并运行（优先级2）。\n1ms：P2到达，优先级1<2，严格更高，抢占P1。此时P1已运行1ms，剩余3ms。P2运行。\n2ms：P3到达，优先级3>1，不抢占。P2继续。\n3ms：P4到达，优先级1，与当前P2优先级相同，不抢占（且同优先级按到达先后，P2先到）。P2继续。\n4ms：P2运行完（1~4ms共3ms），完成时刻4。就绪队列中：P1(优先级2,剩余3,到达0)、P3(优先级3,服务2,到达2)、P4(优先级1,服务1,到达3)。选优先级最高者P4（优先级1），运行1ms。\n5ms：P4完成，完成时刻5。就绪：P1(优先级2,剩余3)、P3(优先级3,服务2)。选P1运行。\n5~8ms：P1运行3ms，于8ms完成。\n8ms：P3开始运行，服务2ms，于10ms完成。\n因此P3完成时刻为10ms。\n选项检查：A: 10ms，正确；B: 9ms，错误；C: 8ms，错误；D: 12ms，错误。",
+          "optionChecks": [
+            "A: 10 ms，与模拟结果一致，成立",
+            "B: 9 ms，P3在8ms才开始，需2ms，9ms不可能完成，不成立",
+            "C: 8 ms，8ms时P1刚完成，P3尚未运行，不成立",
+            "D: 12 ms，P3实际10ms完成，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-s01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-s02",
+      "questionVersion": 1,
+      "contentHash": "852ca0cb8a14b27a283377e7eb7b2b17b28a59d533851692e63d36b04b6f5c74",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-s02",
+          "derivation": "题目要求在持续有新的短作业到达时，最可能使长作业长期得不到CPU的算法。\nFCFS：按到达顺序服务，长作业只要先到或排队即可获得CPU，不会因短作业不断到达而长期饥饿。\nRR：每个进程按时间片轮转，长作业会周期性获得时间片，不会长期饥饿。\nSJF：总是选择服务时间最短的作业。若持续有新的短作业到达，长作业的服务时间始终大于新到短作业，可能一直被推迟，导致长期得不到CPU（饥饿）。\nHRRN：响应比=(等待时间+服务时间)/服务时间，等待越久响应比越高，长作业等待足够久后会被选中，可避免饥饿。\n因此最可能使长作业长期得不到CPU的是SJF。\n选项检查：A: FCFS不会导致长作业饥饿，不成立；B: RR不会导致饥饿，不成立；C: SJF会导致长作业饥饿，成立；D: HRRN可避免饥饿，不成立。",
+          "optionChecks": [
+            "A: 先来先服务（FCFS），按到达顺序，不会因短作业持续到达而饿死长作业，不成立",
+            "B: 时间片轮转（RR），轮转分配时间片，不会饥饿，不成立",
+            "C: 短作业优先（SJF），持续短作业到达会不断优先短作业，长作业可能长期得不到CPU，成立",
+            "D: 高响应比优先（HRRN），等待时间增加会提高响应比，可避免饥饿，不成立"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-s02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-s03",
+      "questionVersion": 1,
+      "contentHash": "fb0ea69c9ea6d0e397a6e2651e25d4601b42e318c5b06b74b57cb493fa249b46",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-s03",
+          "derivation": "逐项判断：\nA：优先级反转的典型描述：高优先级任务等待低优先级任务持有的资源而阻塞，同时中优先级任务抢占该低优先级任务，使高优先级任务长时间等待。正确。\nB：优先级继承协议：当低优先级任务持有高优先级任务所需资源时，临时将持有者优先级提升到等待者（高优先级）的优先级，待释放资源后恢复。正确。\nC：优先级天花板协议：为每个互斥资源静态设定优先级天花板，其值不低于所有可能使用该资源的任务中的最高优先级。正确。\nD：优先级继承和优先级天花板主要用于缓解/避免优先级反转，不能从根本上消除死锁（死锁需破坏四个必要条件或采用死锁避免/检测机制）。错误。\nE：优先级反转并非单处理器独有，多处理器系统中同样可能发生。错误。\n因此正确项为A、B、C，对应下标0、1、2。",
+          "optionChecks": [
+            "A: 正确，符合优先级反转定义",
+            "B: 正确，符合优先级继承协议定义",
+            "C: 正确，符合优先级天花板协议定义",
+            "D: 错误，二者不能从根本上消除死锁",
+            "E: 错误，多处理器系统也可能发生优先级反转"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-s03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-s04",
+      "questionVersion": 1,
+      "contentHash": "ff648696f219e879ccf65071755c6aa807634b9c1641935ef2852b820c787b8b",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-s04",
+          "derivation": "非抢占式优先级调度（数值越小优先级越高；同优先级按到达先后；一旦运行不被抢占）。\n0ms：P1到达，就绪队列只有P1，P1开始运行（优先级3）。\n1ms：P2到达（优先级1），但P1非抢占，继续运行。\n2ms：P3到达（优先级2），P1继续运行。\n6ms：P1运行完，完成时刻6。此时就绪：P2(优先级1,服务3,到达1)、P3(优先级2,服务1,到达2)。选优先级最高P2运行。\n6~9ms：P2运行3ms，完成时刻9。\n9ms：P3运行1ms，完成时刻10。\n等待时间=开始运行时刻-到达时刻（或完成时刻-到达时刻-服务时间）：\nP1：开始0，到达0，等待0ms。\nP2：开始6，到达1，等待5ms。\nP3：开始9，到达2，等待7ms。\n平均等待时间=(0+5+7)/3=12/3=4ms。\n答案为4。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-s04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-y01",
+      "questionVersion": 1,
+      "contentHash": "1272768301a14017ef019ca80a2b4fc743b362c15fecbcba4a973ad589bfab7c",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-y01",
+          "derivation": "进程互斥的临界区管理机制通常需满足四条准则：空闲让进、忙则等待、有限等待、让权等待。空闲让进指临界区空闲且有进程请求进入时，应允许其中一个请求进程立即进入，故A正确。忙则等待指已有进程在临界区时，其他请求进程必须等待，而不是“临界区空闲也必须等待固定延迟”，故B错误。有限等待指请求进入临界区的进程应在有限时间内获得进入机会，避免饥饿；它并不要求进入临界区后必须有限时间退出或由系统强制终止，故C错误。让权等待指进程不能进入临界区时应释放CPU，避免忙等；D说必须一直忙等、不得释放CPU，正好相反，故D错误。",
+          "optionChecks": [
+            "A: 正确，符合“空闲让进”的定义。",
+            "B: 错误，把“忙则等待”曲解为临界区空闲时也要固定延迟等待。",
+            "C: 错误，“有限等待”约束的是等待进入临界区的时间，不是进入后的退出时间。",
+            "D: 错误，“让权等待”要求不能进入时释放CPU，而不是一直忙等。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-y01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-y02",
+      "questionVersion": 1,
+      "contentHash": "a91dccbaa5e7eafe3103b6aff73f41a75f8fb39b1b14784a8a3de4210dac7e5f",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os3-y02",
+          "derivation": "逐项分析资源分配图与死锁判定。A：每类资源只有一个实例时，资源分配图中的环路与死锁等价，存在环路是死锁的充要条件，正确。B：每类资源有多个实例时，环路只是死锁的必要条件而非充分条件，存在环路不一定已经死锁，正确。C：资源分配图化简后若所有进程结点都能消去，则不存在死锁，正确。D：化简后仍不能消去的进程结点属于死锁进程（处于死锁状态），正确。E：资源分配图化简的消去顺序不影响最终能否消去全部进程，不要求按进程编号顺序检查，也不会因此漏掉死锁，错误。因此正确项为A、B、C、D。",
+          "optionChecks": [
+            "A: 正确。单实例资源下，环路是死锁的充要条件。",
+            "B: 正确。多实例资源下，存在环路不一定发生死锁。",
+            "C: 正确。所有进程结点均可消去说明系统当前无死锁。",
+            "D: 正确。最终仍不可消去的进程结点即为处于死锁状态的进程。",
+            "E: 错误。化简结果与检查顺序无关，无需严格按进程编号顺序。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-y02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-y03",
+      "questionVersion": 1,
+      "contentHash": "c75fefa8f5ef9a76479307bc842bfaea088be36725c09a12ef16767c95cd9413",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": true,
+              "reason": "safe",
+              "trialAvailable": [
+                0,
+                1
+              ],
+              "trialSafe": true,
+              "trialSequence": [
+                1,
+                2,
+                3,
+                0
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": true,
+                "reason": "safe",
+                "trialAvailable": [
+                  0,
+                  1
+                ],
+                "trialSafe": true,
+                "trialSequence": [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-y03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    },
+    {
+      "id": "os3-y04",
+      "questionVersion": 1,
+      "contentHash": "79a11eef21d2bbb31b640ac418b8e1c15071933bfab25f90b06fb1a54ffb4046",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": "p1",
+            "solver": "banker_safety",
+            "ok": true,
+            "computed": {
+              "need": [
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "safe": true,
+              "sequence": [
+                2,
+                0,
+                1
+              ],
+              "work": [
+                4,
+                2,
+                2
+              ],
+              "finish": [
+                true,
+                true,
+                true
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": "p1",
+              "solver": "banker_safety",
+              "ok": true,
+              "computed": {
+                "need": [
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    0
+                  ]
+                ],
+                "safe": true,
+                "sequence": [
+                  2,
+                  0,
+                  1
+                ],
+                "work": [
+                  4,
+                  2,
+                  2
+                ],
+                "finish": [
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os3-y04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": [],
+      "_report": "audit-v2-r4x-os3-01.json"
+    }
+  ]
+}

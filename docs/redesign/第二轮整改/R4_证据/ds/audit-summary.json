@@ -1,0 +1,1096 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "files": [
+    "audit-v2-ds-r4-full-01.json",
+    "audit-v2-ds-r4-full-02.json",
+    "audit-v2-ds-r4-pilot-ds-01.json",
+    "audit-v2-ds-r4-pilot.json",
+    "audit-v2-ds-r4-retry-01.json",
+    "audit-v2-ds-r4-retry-02.json",
+    "audit-v2-ds-r4-retry-03.json",
+    "audit-v2-ds-r4-typemix-01.json"
+  ],
+  "total": 90,
+  "approved": 90,
+  "rejected": 0,
+  "approvedEver": 90,
+  "byType": {
+    "fill": {
+      "approved": 51,
+      "rejected": 0
+    },
+    "single": {
+      "approved": 13,
+      "rejected": 0
+    },
+    "short": {
+      "approved": 16,
+      "rejected": 0
+    },
+    "multiple": {
+      "approved": 10,
+      "rejected": 0
+    }
+  },
+  "byNode": {
+    "ds-c01-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c01-n4": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c01-n5": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c01-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c02-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c02-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c02-n5": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c02-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c03-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c03-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c03-n3": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c04-n1": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c03-n5": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c04-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c04-n5": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c04-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c04-n7": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c05-n1": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c05-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c05-n4": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c05-n5": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c05-n7": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c05-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c06-n3": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c06-n7": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c06-n5": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c07-n2": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c07-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c07-n5": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c08-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c08-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c07-n6": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c08-n5": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c08-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c08-n7": {
+      "approved": 3,
+      "rejected": 0
+    },
+    "ds-c09-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c09-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c09-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c09-n5": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c10-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c10-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c10-n1": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c10-n6": {
+      "approved": 2,
+      "rejected": 0
+    },
+    "ds-c02-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c02-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c01-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c01-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c03-n6": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c05-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c06-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c06-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c06-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c06-n6": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c07-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c07-n3": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c08-n1": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c08-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c09-n2": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c09-n6": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c10-n4": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "ds-c10-n5": {
+      "approved": 1,
+      "rejected": 0
+    }
+  },
+  "rejects": [],
+  "questions": [
+    {
+      "id": "ds-c01-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "4404cfe97dfcd09ac51c10b6d4ee67cf4f8d746c2df66086025b24f9e5c54a7d",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "ec36ac7b004c8b00e79a78dbee651ac63c03490d52bf7731cc3b1431365d90d4",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q2",
+      "verdict": "approved",
+      "contentHash": "920520338c87e3e6fa1bb4d643939cda991a6da921a665d209cbb56e1691fde5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n4-r4q3",
+      "verdict": "approved",
+      "contentHash": "f809f2aafc004a5d99d9ad50b0871defd7a5fa14372bd19579c8ad6639c413bb",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "67cbbb9bc09bcd57f705b45ec6162be95e5448324e7415206ff05492b77f7a02",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "6a1fa10c556e75706479d658269b053a5cbc9e740fb0254a7e896d68384e52ec",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "5e36c62d4ad118356b6f58244cf2156010ded06093d4acf90906bb07dceeac1c",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "b966c307f20cc289871140ffd2da18c48f53759de13cf3b4f798d95beb2b8b6a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "febde588d691c136563a2932e7829bd8c1998d021200b0aafc81579a3468e2ef",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "24f47c645de7e3a843b5812d37f6d98659082763756df25d1a68c548b7a9254c",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "719a70c469e2cdf076cff105beb5d14f0a9719ed7eed6fcaebfb226b91748a8f",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "28cef77ee6e54b0a54a44b3f072ae8ddef723c9e1a61a19fc8fb63bdfea8bbbe",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n5-r4q2",
+      "verdict": "approved",
+      "contentHash": "448c25468781bef4a57b71edefb05702383f870b53f3d78559de48f78cabb33c",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "5b89709af8d77c51fbdaf1b4ef87aa2f82921ab87887d89a2a4fa3fef1d7848e",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "58a3c807b53448bb796f9f283ee9b0235f6b836e3a35cd287093a7863897a3d5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "dc91b20913596f030468c97b4ee61f67deff2daf1a378fb29cc88bbe4319049f",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "4cb1326eb50f203747e562fc26160f294b8bafbe07d5f28222bbcb974d92e4f6",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n1-r4q2",
+      "verdict": "approved",
+      "contentHash": "8217ea61a4b1190bf350145fa0304a5bd57ba96572deecf1b49b3f28a245828a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n3-r4q2",
+      "verdict": "approved",
+      "contentHash": "80ee056b32cd1a29fc86fd7380cb964ea888c5dad21d72786f2effe952d360bb",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "611d6bd7d3606adf07f8a6c514e69bc0b861a0fac36bfeac5a36a66f0f13b836",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "7e51efb75b61949668f884bbc517c7645eae83cffcc0fed06a80efaed40cb560",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "199513e615cda71a00ea9564bba439712888bf766280ff73083af8335cb2a257",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "f6ef97de1f5ea70b7519e7fdf6600f3d2ac5f67dc07ee05f31a007fc75746792",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n7-r4q1",
+      "verdict": "approved",
+      "contentHash": "11a48dcd6a253375f89f48f98051b7eb8c35a509e3b7004c9825de6d2a89da43",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "07cf4e258808e17b0ff811b48cf5157d6c6b78ec2bc9463316947a0b10a5650f",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n1-r4q2",
+      "verdict": "approved",
+      "contentHash": "4c640cc0c6d20126caa7986ea2ebd76de13d4a249b8a3883e255643191f1b3cb",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n7-r4q2",
+      "verdict": "approved",
+      "contentHash": "3c2c9659b9ed0aa756edfda0cd24d47eed144a35b6b30e79e82a644b9b9382da",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n7-r4q3",
+      "verdict": "approved",
+      "contentHash": "847d8e76d4f89b4990e95f446419c906fc46b4e8251766e958eb1f936de45777",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "9f1d483f495fa8f18c6d862a2aca614a48b8184a03ef53170570053369529c88",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "6407a930ae177b37fd28d4dae34ccb1a1ddf8a2958cc6685d89120e7434d9d90",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "9df97c65243a1afd77a867bd82f442527a863bd07d4f9d7eab62aba16fdbb423",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n5-r4q2",
+      "verdict": "approved",
+      "contentHash": "820f5e0146a570beabdfb696ff9740fce2c3176e773670f3694423a60405bb5e",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n7-r4q1",
+      "verdict": "approved",
+      "contentHash": "cc8d46cdf3f099334e7b0d23d76a7214286c0741150c871a2cc0a614f6f6ea82",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n7-r4q2",
+      "verdict": "approved",
+      "contentHash": "7612bb18e03b48ebcd85ce8a70bc095fb77c69fd5e5e0c284bf15125a884e03e",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "fdb098a22081318d4d79487ec65a1bd2a3fc580a75fc0e98d43b1fb19f233a34",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "0b8c629160f9c41098995fb673af180ee081809b06d9ac9fda548c3daf6e523a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n7-r4q3",
+      "verdict": "approved",
+      "contentHash": "22e7cb52ce4bc9f01455da8505cafe582c2d904cc099f0f991b393a663abe623",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "cf2f2437503a5988cd1663aa862e9e428524ecb4d92d063b623b24abf4745685",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n3-r4q2",
+      "verdict": "approved",
+      "contentHash": "412ae10e2eb6a82a2c8c2197c525ff8ef61c674c13487bed4b086b9db002c53d",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n3-r4q3",
+      "verdict": "approved",
+      "contentHash": "cfd80741f3458ddee7c7ca2763e5b3463f185aaccfddbdaa42420c182ded55c9",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n7-r4q1",
+      "verdict": "approved",
+      "contentHash": "c766bcf47c9bae3c9a1507a5bc405a42c719de39366db258ca0d1e73b2cd9ee4",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n7-r4q2",
+      "verdict": "approved",
+      "contentHash": "2b270404a35cfe6a2be660ba9e6ab5304bd821af39086ee493c4afe47ae18325",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "158b6c8511e95ad49542562135db23110826a4c525a204491dfd02797918e32a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n5-r4q2",
+      "verdict": "approved",
+      "contentHash": "dbfb34ba212fc610f6d457717f329349f87d217a6a525986c7926d8c684a5bf3",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n2-r4q2",
+      "verdict": "approved",
+      "contentHash": "b132d133bcaf545eadca65fdf9736417f39c917d99b300e62844a5345c7921af",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n2-r4q3",
+      "verdict": "approved",
+      "contentHash": "994eb8e0529e16fc7c83bce5ad9c3fd5eabbffd4ee557750e4245da891d9e4bc",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n7-r4q3",
+      "verdict": "approved",
+      "contentHash": "b775cf406f49ec658444f7cce9bae9490107281b27247003c8aab114b59bf18f",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "0cedac904aac54acad93f5a890f804e47472c428750ceb858e910d5a3792bece",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "ea046ad4b350f5a30574bb718cc68f768aba81ad91591624dd8a29f54de4bbac",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "6e928767bf0b1652fcb1376fe1fb01dbc2a2ffb382f6d58ab3287d26959bb47f",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "a6eb24db11f9707b2621a5a35b63e66425101e207022231c4eba0f31fe99ab14",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "d942a6ab2db7a917eec217219ecc204a0f0a73b1a33fab50d8f59a69684f837b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n5-r4q2",
+      "verdict": "approved",
+      "contentHash": "650d0dde87d72e6a0c5e13baab4b039391476d1946e19735871b20d145fb3ff3",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "bf4c92b5af42a950a59ed2ab2944ca146526a604ae6dfadf3fa83c4f4952bb2e",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "f36c6ffa1b13328e7d577ec4b1fd331b8c45caffb7703cc6aaeca76dc769cc95",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "36d6824e81f44f714071edba3d76bfd54886718051101585e226576148fbb546",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "10682de525cc786a7fbf3ea39a24ba42787ab59b78d53a532dcb5ad25f14829d",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n7-r4q1",
+      "verdict": "approved",
+      "contentHash": "c776d46d91eaa6adf9001212752b6cdaa3f500021c75ad7fa0a8fc1424b4c7a5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n7-r4q2",
+      "verdict": "approved",
+      "contentHash": "0db9a297751bc0b1e53b31ff3717b0c77aba7ab7ffa6c44bed9d6341d7da5ea5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n7-r4q3",
+      "verdict": "approved",
+      "contentHash": "3058969dbc4a6697401f7284cb73a52e5365bf0196e90f865937a1653895e797",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "fbb95638b88003d61ae1b9d32263aaf7ebc8abe73a8bcfe7234fdf35698dd87a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "2122bd91f900d642356be7a1dd96e0624a0891a1f68eee3f86f32b16b991c143",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "7aac6ef8dd15481b5f86dc520fb6b4fde487e37a0d5b7f80e3f7d9d776ddcd4a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "6e1c59afe464bfb7e7f935cf5b929ea900ff62256f75bd2967e3b5a23a63c9e5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "7fe5d33b2961780e27db508b927b16954169c6b026ebbc3b6134f28b5bd8b48d",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "c6a08eae7c483d7352b51b0c94bada212b5a28fee3a8ad5f6d4fe44e3b09e4c0",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "ca2313910c3f7c7f99e21a7bb61bebe6aa9e13260b1e7900d25ba4ab7e327881",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n1-r4q2",
+      "verdict": "approved",
+      "contentHash": "9c611a90eba76a0087994e4e6417287f20354a42b771b6bcf6ca874adf84edb3",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "9f4978fb58ec3222f92f059c7d45de9cf81b8480fade54548c9e6389c8cf4f6b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "89d694198c69cf754ab2ea45433297308609e4f112f1812c843676c4c4a42e1b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "13068dda19294c2efcaae8539faa030aecbea3bb63343f381bad09b398390128",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c02-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "1f0e34f0566a6fdfebeeeeaa055d2b2e3dae640480e029a92a42fe274cf85cf5",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "ecee87a49554310350830cc46fc37175b0a28783bf2c7ed0f445d977a8ba1d95",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c01-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "74d0782305f35555ed1987e520d3be24a4f86e584037f3f41502ec301159eb6a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c03-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "47c8840db7766a353b3929aba7c038e5dc03aad2cc585782ba4bce9df4b0bf9b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c04-n6-r4q2",
+      "verdict": "approved",
+      "contentHash": "bea6dcac503535a2f07364f2c3b5a765cc1133a5bc3560074bd0b47a6f9707e6",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "16a69776a2fc0ba1bb3bda6a41e54f778393f7ce98ef9e199bac5678888f9dec",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c05-n4-r4q2",
+      "verdict": "approved",
+      "contentHash": "aabe11b5bc82d90269780551eee9f664a741b8a2c5e4f3423f1beb24496c3b32",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "385837879a1593cc4606e622247c0b4923f4fc2eb22832016c3a9ab541aac2e9",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "2ab1ee8f0bddbebb209a8f584051ec4b51dcdbb317bc55a96e39cfc190e6eab1",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "c9324cad0aeb5c72c1040705fae19ae2e90758456694c4f08397703b5dc4a7f0",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c06-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "03158d20c6e01693fc2f6c8269700fc99851dbe805f6d5649c0d2d031c4d7d53",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "9df1b3f02757f7283c178e0aa03a5669f145c4e19d4aa6dba1407d84ffe0902b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c07-n3-r4q1",
+      "verdict": "approved",
+      "contentHash": "8a4af16eac3f3d35dc29bbcdf4c5a07c231c3cad5cbe764df61670aeaef1ce3b",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n1-r4q1",
+      "verdict": "approved",
+      "contentHash": "5743b0f32b3ee498a75de90431eb112fb98504c44d0b3f9974ee90925329ae9e",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c08-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "f5fb1f92d8cd578ec011af194848f69b91306b24abbb20923a68b6d6f48cc1c2",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n2-r4q1",
+      "verdict": "approved",
+      "contentHash": "8209d5ecfe59f5022c59e90f6949c0aca75d1e717dd5d938b94600c99f087144",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c09-n6-r4q1",
+      "verdict": "approved",
+      "contentHash": "bf27166e2694dc9480748e3b5b8ba10d006428a09462cd8c403ebdbcecbd85d8",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n4-r4q1",
+      "verdict": "approved",
+      "contentHash": "9d20772b498b29291e827323d4532553553d16aafdf1a635c943062f0a656f80",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    },
+    {
+      "id": "ds-c10-n5-r4q1",
+      "verdict": "approved",
+      "contentHash": "ff07c57be69f54c3668dad0397793cc8dfb42ebf6e1f8ceaba3d605aa245415a",
+      "deterministic": "not_applicable",
+      "independent": "ok",
+      "semantic": "ok",
+      "reasons": []
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:27+0800",
+  "total": 12,
+  "approved": 11,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ml-c05-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "5f0a43aaa9f020cd583255b1e325cb83ac2adfc0e6f1664b3a521b4fc39711b4",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n01-q1",
+          "derivation": "硬间隔 SVM 采用约束 y_i(w^T x_i+b)≥1。两平行支持超平面为 w^T x+b=1 与 w^T x+b=-1，其欧氏距离为 2/‖w‖，故间隔宽度不是 1/‖w‖。最大化间隔 2/‖w‖ 等价于最小化 ‖w‖（或最小化 1/2‖w‖^2），不是最大化 ‖w‖。由 KKT/对偶理论，解只依赖满足 y_i(w^T x_i+b)=1 的支持向量；非支持向量对应乘子为 0，移走它们不改变解。支持向量只是边界上的样本，通常远少于全部训练样本，并非所有样本都会成为支持向量。",
+          "optionChecks": [
+            "A: 错误。最大间隔宽度为 2/‖w‖，不是 1/‖w‖。",
+            "B: 正确。非支持向量对应的拉格朗日乘子为 0，不进入决策函数；移走非支持向量不影响解。",
+            "C: 错误。最大化间隔等价于最小化 ‖w‖（或最小化 1/2‖w‖^2）。",
+            "D: 错误。只有位于间隔边界上的样本（可能还有少数特殊情况）是支持向量，并非所有训练样本。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "fe785b0aa3ddfbb94262d1fa2c158b4effd9c4a92fb37c20d56cdde6c1a893c0",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n01-q2",
+          "derivation": "在线性可分硬间隔 SVM 中，满足 y_i(w^T x_i+b)=1 的样本恰好位于最大间隔边界上，其对应的拉格朗日乘子通常非零，并决定最终决策边界，这类样本称为支持向量。",
+          "optionChecks": [],
+          "finalAnswer": "支持向量",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "702856e4d4ac8574567f395697b37f3c0c18d3675281a7c23723e1bdbab36228",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n01-q3",
+          "derivation": "（1）设训练集为 {(x_i,y_i)}_{i=1}^n，y_i∈{−1,+1}。硬间隔 SVM 要求存在 (w,b) 使所有样本被正确分类且满足函数间隔约束 y_i(w^T x_i+b)≥1。最大化几何间隔 2/||w|| 等价于最小化 ||w||^2/2，因此原始优化问题为：min_{w,b} (1/2)||w||^2，s.t. y_i(w^T x_i+b)≥1, i=1,...,n。最大化间隔有助于泛化：间隔越大，分类超平面对训练样本的小扰动、噪声和有限样本波动越不敏感；在统计学习理论中，大间隔对应较小的假设空间复杂度（如与间隔相关的泛化界），因此通常能获得更好的泛化性能。\n（2）支持向量是使约束 y_i(w^T x_i+b)=1 成立的样本，即位于最大间隔边界上的样本；它们决定了 w 和 b，从而决定分类超平面。对偶问题中，每个样本对应乘子 α_i≥0，KKT 互补松弛条件为 α_i[y_i(w^T x_i+b)−1]=0。对于严格位于间隔边界之外且被正确分类的样本，有 y_i(w^T x_i+b)>1，因此必须 α_i=0；只有支持向量（边界上的样本，或在软间隔情形下违反间隔约束的样本）可以有 α_i>0。于是 w=Σ_i α_i y_i x_i 只由 α_i>0 的支持向量线性组合而成，决策函数也只依赖这些支持向量，所以解具有稀疏性。",
+          "optionChecks": [],
+          "finalAnswer": "（1）min_{w,b} 1/2||w||^2 s.t. y_i(w^T x_i+b)≥1；最大化间隔使分类面对扰动更稳健，并对应更小的假设空间复杂度/更好的泛化界。（2）支持向量是使 y_i(w^T x_i+b)=1 的边界样本（软间隔下还包括违反间隔约束的样本），决定超平面；KKT 互补松弛 α_i[y_i(w^T x_i+b)−1]=0 使非支持向量 α_i=0，故 w=Σα_i y_i x_i 仅由支持向量构成，解稀疏。",
+          "parts": {
+            "p1": {
+              "steps": "写出约束 y_i(w^T x_i+b)≥1；几何间隔为 2/||w||，最大化间隔等价于最小化 1/2||w||^2。解释大间隔对扰动不敏感，并与泛化界/假设空间复杂度联系。",
+              "answer": "min_{w,b} 1/2||w||^2，s.t. y_i(w^T x_i+b)≥1, i=1,...,n；最大化间隔提高对噪声和扰动的鲁棒性，对应更小的模型复杂度，从而有助于泛化。"
+            },
+            "p2": {
+              "steps": "由约束取等号定义支持向量；写出 KKT 互补松弛条件；说明非支持向量乘子为 0，权重向量是支持向量的线性组合。",
+              "answer": "支持向量是位于间隔边界上（软间隔下还包括违反间隔约束）的样本，决定分类超平面；KKT 互补松弛条件使非支持向量对应的 α_i=0，因此 w=Σ_i α_i y_i x_i 只由支持向量组成，解具有稀疏性。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "8af91b274187a583c27c291c4fe9f785989277ee099c49e3bf74a30d20c5c71d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n02-q1",
+          "derivation": "SVM 对偶形式中，优化目标为 max_α Σ_i α_i − (1/2)Σ_iΣ_j α_iα_j y_i y_j x_i^T x_j，约束为 0≤α_i≤C、Σ_i α_i y_i=0。决策函数为 f(x)=sign(Σ_i α_i y_i x_i^T x + b)。引入核函数后，用 K(x_i,x_j)=φ(x_i)^Tφ(x_j) 替代内积 x_i^T x_j，因此优化目标和决策函数只依赖样本之间的内积或核函数值。逐项检查：A 正确；B 标签均值不出现；C 特征方差不是对偶目标的核心依赖；D 样本序号无数学意义。",
+          "optionChecks": [
+            "A: 正确，核化后目标与决策函数均通过 K(x_i,x_j) 或内积访问样本。",
+            "B: 错误，对偶目标依赖标签乘积 y_i y_j，而非标签均值。",
+            "C: 错误，目标不依赖特征方差。",
+            "D: 错误，样本序号不参与模型计算。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "e96ece898de049147964795a203987fd5034654d956ded35ccfb6358a7266169",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n02-q2",
+          "derivation": "逐项分析：A 项，SVM 对偶目标为 max_α Σα_i − 1/2 Σ_iΣ_j α_iα_j y_i y_j K(x_i,x_j)，约束 0≤α_i≤C、Σα_i y_i=0，目标中样本只通过 K(x_i,x_j)（即内积）出现，正确。B 项，RBF 核 K(x,z)=exp(−γ||x−z||²) 可展开为无穷级数，对应无穷维特征空间的内积，正确。C 项，核函数必须对应某个特征空间中的内积，需满足 Mercer 条件（对称半正定），不能任意指定，错误。D 项，决策函数 f(x)=sign(Σ_i α_i y_i K(x_i,x)+b)，求和只对 α_i>0 的样本（支持向量）有非零贡献，正确。E 项，多项式核 K(x,z)=(x·z+c)^d 对应多项式特征映射，d>1 时可拟合非线性边界，并非线性核，错误。",
+          "optionChecks": [
+            "A: 正确，对偶目标只含 K(x_i,x_j)",
+            "B: 正确，RBF 核对应无穷维特征空间",
+            "C: 错误，核函数须满足 Mercer 条件（对称半正定）",
+            "D: 正确，决策函数仅 α_i>0 的支持向量参与",
+            "E: 错误，多项式核可拟合非线性边界"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "7b63b6242ee9c4d95968b037c04d3ecd7fbab3eb2c3c4f643e55fd2cbc8c4a41",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n02-q3",
+          "derivation": "（1）SVM 原始问题（软间隔）为 min_{w,b,ξ} 1/2||w||² + CΣξ_i，s.t. y_i(w·φ(x_i)+b)≥1−ξ_i，ξ_i≥0。构造拉格朗日函数并对 w,b,ξ 求偏导置零，得到对偶问题：max_α Σ_i α_i − 1/2 Σ_iΣ_j α_iα_j y_i y_j K(x_i,x_j)，s.t. 0≤α_i≤C，Σ_i α_i y_i=0。核技巧：对偶目标与决策函数 f(x)=sign(Σ_i α_i y_i K(x_i,x)+b) 中样本只以内积 φ(x_i)·φ(x_j) 形式出现，用核函数 K(x_i,x_j)=φ(x_i)·φ(x_j) 直接计算，无需显式构造 φ(x) 及高维特征向量，从而避免高维计算开销。（2）RBF 核 K(x,z)=exp(−γ||x−z||²)。γ 过大：核宽度很小，单个样本影响范围极窄，模型对训练数据过度敏感，容易过拟合，泛化能力差；γ 过小：核宽度很大，样本间相似度趋于平缓，模型过于平滑，容易欠拟合，无法刻画局部结构。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "原始问题：min 1/2||w||²+CΣξ_i，s.t. y_i(w·φ(x_i)+b)≥1−ξ_i，ξ_i≥0。引入拉格朗日乘子 α_i≥0、μ_i≥0，对 w,b,ξ 求偏导置零得 w=Σα_i y_i φ(x_i)、Σα_i y_i=0、0≤α_i≤C。代回得对偶：max_α Σα_i−1/2Σ_iΣ_j α_iα_j y_i y_j K(x_i,x_j)，s.t. 0≤α_i≤C，Σα_i y_i=0。核技巧：目标与决策函数中只出现内积 φ(x_i)·φ(x_j)，用 K(x_i,x_j) 直接替代，无需显式构造 φ(x)。",
+              "answer": "对偶问题：max_α Σ_i α_i − 1/2 Σ_iΣ_j α_iα_j y_i y_j K(x_i,x_j)，s.t. 0≤α_i≤C，Σ_i α_i y_i=0；核技巧用 K(x_i,x_j)=φ(x_i)·φ(x_j) 直接计算内积，避免显式构造高维特征 φ(x)。"
+            },
+            "p2": {
+              "steps": "RBF 核 K(x,z)=exp(−γ||x−z||²)，γ 控制核宽度。γ 过大时核很窄，模型对训练样本过度敏感，易过拟合；γ 过小时核很宽，模型过于平滑，易欠拟合。",
+              "answer": "γ 过大：核宽度过小，模型过度敏感、易过拟合、泛化差；γ 过小：核宽度过大，模型过于平滑、易欠拟合、难以刻画局部结构。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "0c0cf6cf7517d5147d676f93b5d336d11c97b544f135db57e3a5b73a704dfbc0",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n03-q1",
+          "derivation": "软间隔 SVM 优化 min ½‖w‖² + CΣξ_i。C 控制对松弛变量（违反间隔/误分类程度）的惩罚：C 越大，Σξ_i 的代价越高，优化越不允许样本违反间隔，等价于更接近硬间隔 SVM；同时模型为降低训练误差会更贴合训练数据（尤其噪声点），因此更容易过拟合噪声。C 越小，对违反间隔的惩罚越弱，允许更多样本落在间隔内或被误分类，模型更简单、正则化相对更强，不易过拟合。故 A 正确，B 把 C 的作用说反，C 说无关错误，D 说反。",
+          "optionChecks": [
+            "A: 正确。C 增大增强对误分类/违反间隔的惩罚，趋近硬间隔，易拟合噪声而过拟合。",
+            "B: 错误。C 越大惩罚越强、约束越硬，并非正则化越强、模型越简单；C 小才是更强容忍/更简单。",
+            "C: 错误。C 直接权衡间隔宽度与误分类容忍度，二者相关。",
+            "D: 错误。C 越小容忍度越大，模型更简单，通常更不易过拟合。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "89e419aa244955b65a80c29ed6ea7f13a1e53a23fb4eaacfd04fbf4c9c85081d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ml-c05-n03-q2",
+          "derivation": "软间隔 SVM 目标 ½‖w‖² + CΣξ_i 中，C 是平衡间隔最大化项与松弛惩罚项的系数，常称为惩罚参数（或正则化参数/代价参数）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "惩罚参数",
+            "正则化参数",
+            "惩罚系数",
+            "正则化系数"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ml-c05-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "6121c43c87f91dcfbc9cfcd3afbdb4d7292d92bee06ab7eeb60f574752f5584d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n03-q3",
+          "derivation": "软间隔 SVM 的目标可写为 min_{w,b,ξ} (1/2)||w||^2 + C Σ_i ξ_i，约束 y_i(w·x_i+b) ≥ 1-ξ_i，ξ_i ≥ 0。C 控制间隔正则项与训练误分类/间隔违反惩罚的相对权重。C 越大，对误分类和间隔违反的惩罚越强，优化更偏向减少训练错误，常导致 ||w|| 增大、几何间隔 2/||w|| 变窄、支持向量更多、模型更复杂，容易拟合标签噪声；C 越小，正则相对增强，允许更多间隔违反/误分类，间隔更宽、模型更平滑、偏差增大但方差降低。对给定结果：C=1000 时训练准确率 1.00、验证 0.80，说明模型几乎完全拟合训练集（包括约 5% 标签噪声），训练-验证差距大，是过拟合/高方差表现；C=1 时训练 0.88、验证 0.87，训练与验证接近，泛化更好，说明适当容错抑制了噪声拟合。C 的选择应通过验证集（或交叉验证）在候选 C 网格上按验证性能选择，并考虑训练-验证差距；本题应优先选 C=1 附近，而非 C=1000。",
+          "optionChecks": [],
+          "finalAnswer": "（1）C 越大，误分类/间隔违反惩罚越强，间隔通常越窄、容错越小；C 越小，正则相对越强，间隔通常越宽、容错越大。（2）C=1000 训练 1.00、验证 0.80，明显过拟合标签噪声；C=1 训练 0.88、验证 0.87，泛化更好。应通过验证集/交叉验证选择 C，本题优先选 C=1 附近。",
+          "parts": {
+            "p1": {
+              "steps": "写出软间隔目标：min (1/2)||w||^2 + CΣξ_i。C 是误分类/间隔违反惩罚系数。C 增大时，为降低 Σξ_i 会牺牲间隔宽度，||w|| 增大，间隔 2/||w|| 变窄，对误分类容忍度降低；C 减小时，间隔项相对更重要，允许更多 ξ_i>0，间隔变宽，容错增大。",
+              "answer": "C 越大，误分类惩罚越强，间隔越窄、容错越小；C 越小，间隔越宽、容错越大。"
+            },
+            "p2": {
+              "steps": "比较两组：C=1000 训练准确率 1.00 而验证 0.80，训练-验证差距 0.20，说明模型过度拟合训练集，包括 5% 标签噪声；C=1 训练 0.88、验证 0.87，差距仅 0.01，泛化更好。因此 C=1000 过拟合/高方差，C=1 更合适。C 不应只看训练准确率，应在验证集或交叉验证上选择使验证性能最好的 C，并可结合训练-验证差距判断。",
+              "answer": "C=1000 过拟合标签噪声；C=1 泛化更好。应通过验证集/交叉验证选择 C，本题优先选 C=1 附近。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "90b110893a1f42794fdad42793c5694ab470ddd158ed104f2a58b486d60e09b8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n04-q1",
+          "derivation": "线性核 SVM 适合特征维度高、样本量中等且类别近似线性可分或线性边界已足够好的场景，训练和预测高效且不易过拟合。逐项判断：A 高维稀疏文本词袋、样本数千：文本特征维度常很高且稀疏，线性核 SVM 是经典强基线，计算高效，最适合优先尝试。B 需要特征重要性排序：标准 SVM 不直接提供可靠的特征重要性排序，线性 SVM 的权重可作参考但并非其首要适用场景，且题目问最适合优先尝试线性核 SVM 的场景，B 不如 A 直接。C 数百万样本且边界高度非线性：线性核可能欠拟合，且大规模核 SVM 训练代价高，应优先考虑非线性模型/核近似/树模型等，不适合优先线性核 SVM。D 需要生成与训练集同分布的新样本：这是生成模型任务，SVM 是判别模型，不适合。故正确选项为 A。",
+          "optionChecks": [
+            "A: 正确。高维稀疏文本词袋、样本量数千是线性核 SVM 的典型适用场景，训练高效且常作为强基线。",
+            "B: 不正确。SVM 主要用于分类/回归判别，不以保证给出每个特征的重要性排序为首要目标；线性权重可解释但非该场景的决定性优势。",
+            "C: 不正确。数百万样本且高度非线性时，线性核易欠拟合，核 SVM 计算代价也高，不宜优先线性核 SVM。",
+            "D: 不正确。生成同分布新样本需要生成模型，SVM 是判别模型，不能直接完成。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "115dfae1725c221211fc2221680e6cc535d0fcb764e5c0d82f6dcba49a413c61",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n04-q2",
+          "derivation": "逐项分析：A 正确，RBF 核基于样本间距离，特征量纲差异会主导距离，标准化通常是必要预处理；B 正确，核 SVM 训练需计算核矩阵/求解二次规划，样本量 n 增大时时间和内存成本明显上升；C 错误，标准 SVM 不能直接处理缺失值和类别型特征，需要缺失值填补、类别编码等预处理；D 正确，核 SVM 的预测模型通常保存支持向量及其系数，模型规模与支持向量数量有关；E 错误，训练准确率高不等于泛化好，核 SVM 可能过拟合，需用验证集/交叉验证评估泛化。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。RBF 核依赖距离度量，未标准化时量纲大的特征会主导核函数，应先标准化。",
+            "B: 正确。核 SVM 训练成本随样本量增大而明显上升，核矩阵规模为 O(n^2)，求解也随 n 增长。",
+            "C: 错误。SVM 不能直接处理缺失值和类别型特征，需要缺失值处理与编码等预处理。",
+            "D: 正确。核 SVM 的模型规模与支持向量数量有关，支持向量越多模型存储和预测开销越大。",
+            "E: 错误。训练准确率可被复杂核模型拟合得很高，但不能据此说明泛化好，可能过拟合。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "a181c9ba87a1f7ff4488f0cd8fbdebd434c60c9d05d5716a81c1b6ea762d1632",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n04-q3",
+          "derivation": "（1）从数据规模、特征维度与决策边界形状比较线性核与 RBF 核：样本量大且特征维度高时线性核训练和预测更高效，RBF 核需计算核矩阵，成本随样本量明显增加；特征维度远大于样本量时线性核常更合适，RBF 核也可用但需谨慎调参；决策边界近似线性或线性核已足够时选线性核，边界明显非线性、样本量适中时选 RBF 核。实际可用交叉验证比较二者。（2）C 与 γ 的搜索方案：对 C 和 γ 取对数网格，如 C∈{2^{-5},...,2^{15}}、γ∈{2^{-15},...,2^3}，用分层 K 折交叉验证（如 5 折或 10 折），在训练折内标准化，以验证折平均准确率或 F1 等任务指标为判据；可先粗网格再局部细化，也可用随机搜索/贝叶斯优化。最终模型选择交叉验证平均性能最好且方差较小的参数组合，必要时用“一倍标准差规则”选更简单模型，最后在全部训练数据上重训。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "数据规模：样本量大时线性核更高效，RBF 核训练成本随样本量上升明显；特征维度：高维稀疏或维度远大于样本量时优先线性核，低维非线性数据可考虑 RBF；决策边界形状：近似线性选线性核，明显非线性选 RBF。实践中用交叉验证比较候选核。",
+              "answer": "样本量大、特征维度高或边界近似线性时优先线性核；样本量适中、低维且边界明显非线性时优先 RBF 核，并以交叉验证结果为准。"
+            },
+            "p2": {
+              "steps": "对 C 与 γ 做对数网格搜索，如 C∈{2^{-5},...,2^{15}}、γ∈{2^{-15},...,2^3}；采用分层 K 折交叉验证，在每折训练集内标准化；以验证折平均准确率/F1 等指标选择，先粗网格再细化，也可随机搜索或贝叶斯优化；最终选交叉验证平均性能最好且方差较小的参数，必要时用一倍标准差规则选更简单模型，并在全训练集重训。",
+              "answer": "用分层 K 折交叉验证在对数网格上搜索 C 与 γ，以验证集平均任务指标为主要判据，兼顾方差与模型复杂度，选最优参数后全量重训。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

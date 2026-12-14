@@ -1,0 +1,174 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T12:24:25+0800",
+  "total": 3,
+  "approved": 0,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "ai408-ds-s001",
+      "questionVersion": 3,
+      "contentHash": "9733aec8a6292a6b292d34aa91ac5ef24ed8aba4d2e9ee3f6b70b841c726682f",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": 1,
+        "computedIndex": 1,
+        "computedExpression": "n-i+1",
+        "reason": "按顺序表插入移动定义 n-i+1（在 i 前）或 n-i（在 i 后）",
+        "checker": "deterministic_insertion"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ai408-ds-s001",
+          "derivation": "顺序表插入时，为给新元素腾出位置，需要将插入位置及其后的元素整体后移。插入前共有 n 个元素，新元素插入到第 i 个位置（1≤i≤n），原第 i 个至第 n 个元素均需后移一位，共 n-i+1 个元素。L 仅影响移动字节数，不影响元素个数。",
+          "optionChecks": [
+            "A: n-i，遗漏原第 i 个元素，错误",
+            "B: n-i+1，正确",
+            "C: i，与插入位置相关但不是后移元素数，错误",
+            "D: i-1，是插入位置之前的元素数，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ai408-ds-s018",
+      "questionVersion": 2,
+      "contentHash": "91064fb14bcd6eae31ecabfddec298919180951f077c5b359c6d252db8f8a9cd",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": 174,
+        "computedIndex": 0,
+        "reason": "行优先偏移 (4×8+5)×2+100=174",
+        "checker": "deterministic_array_address"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ai408-ds-s018",
+          "derivation": "按行优先存储，A[0..5][0..7] 共 6 行 8 列。A[4][5] 之前有 4 行完整元素，共 4×8=32 个；本行第 5 列之前有 5 个元素。故偏移元素数为 32+5=37，地址为 100+37×2=174。",
+          "optionChecks": [
+            "A: 174，正确",
+            "B: 160，偏移计算错误",
+            "C: 162，偏移计算错误",
+            "D: 164，偏移计算错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s018",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ai408-ds-s027",
+      "questionVersion": 2,
+      "contentHash": "1f18f74d090329e275af33955186f2f6951f6244bae95e019194ec0eab93bcc4",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "computedAnswer": "41、78、56、62",
+        "computedIndex": 0,
+        "reason": "按题目明确的中位取整约定计算出的比较序列为 41、78、56、62",
+        "checker": "deterministic_binary_search"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ai408-ds-s027",
+          "derivation": "有序表下标 1..10：12,18,25,33,41,56,62,78,89,95。low=1, high=10, mid=floor((1+10)/2)=5，比较 41；62>41，low=6。low=6, high=10, mid=floor((6+10)/2)=8，比较 78；62<78，high=7。low=6, high=7, mid=floor((6+7)/2)=6，比较 56；62>56，low=7。low=7, high=7, mid=7，比较 62，查找成功。比较序列：41、78、56、62。",
+          "optionChecks": [
+            "A: 41、78、56、62，正确",
+            "B: 41, 56, 62，遗漏 78，错误",
+            "C: 33, 56, 62，首元素错误",
+            "D: 41, 62，遗漏 78、56，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ai408-ds-s027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

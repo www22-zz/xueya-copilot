@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:14+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c06-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "b2cc1a2231bc081d0389504720b4f92fd5f124dc1baf0c6951ee045163ec384a",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n06-q2",
+          "derivation": "Agent 架构选型应遵循渐进式、以真实任务验证为导向的原则：先用最小可行结构（如单 Agent + 必要工具）在真实样例上跑通，观察失败点；再针对失败点增加工具调用、反思/重试等机制；只有在单 Agent 难以分解或确有并行/分工需求时，才引入多 Agent 与重型框架。这样可控制复杂度与成本，避免过度设计。选项 A 先定框架再想任务，本末倒置；选项 C 直接上多 Agent 框架属于过度工程；选项 D 未写需求先做压力测试，顺序不合理。只有 B 符合合理顺序。",
+          "optionChecks": [
+            "A: 不合理，先选框架再决定任务做法，违背以任务需求驱动选型的原则。",
+            "B: 合理，最小可行结构跑通真实样例→按失败点增加工具或反思→最后考虑多 Agent 与重型框架，符合渐进式选型。",
+            "C: 不合理，直接上多 Agent 框架是过度设计，未验证必要性。",
+            "D: 不合理，先做压力测试再写需求，缺少需求与基本功能验证，顺序颠倒。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "ea7ebc9a736dd06500fc76c7dce8c8eb13857adc3af56dc7674191521eed5ffd",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n05-q3",
+          "derivation": "迁移锁定成本取决于对框架专有编排抽象的依赖程度：若把核心流程、状态管理、工具调用等深度绑定到框架的编排抽象上，替换框架时需要重写这些部分，迁移成本高；若只使用框架的轻薄封装（如简单 API 包装、基础工具函数），业务逻辑与框架耦合低，迁移成本较低。因此 B 正确。A 与事实相反；C 忽略不同框架耦合度差异；D 迁移成本与需要改写的代码量、耦合范围直接相关，故错误。",
+          "optionChecks": [
+            "A: 错误。依赖越深，需要替换和重写的耦合代码越多，迁移通常越困难。",
+            "B: 正确。深度依赖编排抽象导致高迁移成本，轻薄封装则成本较低。",
+            "C: 错误。不同框架的抽象程度和耦合方式不同，迁移成本不可能完全相同。",
+            "D: 错误。迁移成本与需要改动的代码量及耦合范围密切相关。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c06-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "49a32af6974149603e193aa4c9a985e09f00a2a0a751d576ba24128e6c1f2c9d",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c06-n06-q1",
+          "derivation": "Agent 一次任务的成本不仅包括成功路径上的模型调用，还包括失败重试、重复工具调用、多轮规划/反思等额外调用。单次输入 token、输出 token、系统提示固定长度都是显式可计量的直接成本；而失败重试与重复工具调用属于动态、非确定性的额外调用，最容易被漏算。因此 B 正确。",
+          "optionChecks": [
+            "A: 单次模型调用的输入 token 是显式计费项，通常不会被漏算。",
+            "B: 正确。失败重试与重复工具调用会带来额外模型/工具调用，具有动态性，最易被漏算。",
+            "C: 输出 token 是显式计费项，通常不会被漏算。",
+            "D: 系统提示固定长度可预先统计，通常不会被漏算。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c06-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

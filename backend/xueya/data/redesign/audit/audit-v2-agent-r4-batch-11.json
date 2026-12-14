@@ -1,0 +1,166 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:52:57+0800",
+  "total": 3,
+  "approved": 3,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "4f6909a548668b277f03ed54028752187870bbc37298ce87206df854a76aa2ad",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n01-q2",
+          "derivation": "工具 schema 的核心是让模型稳定、可预测地调用工具。A：工具名应稳定且动宾明确，如 search_notes，避免 do_it 这类含糊命名，正确。B：描述应说明适用与不适用场景，帮助模型判断何时调用，正确。C：参数应声明类型、是否必填、枚举等约束，以校验和限制输入，正确。D：参数越自由越容易产生歧义和错误调用，应受 schema 约束，错误。",
+          "optionChecks": [
+            "A: 正确，工具名应稳定、动宾明确，例如 search_notes 而不是 do_it",
+            "B: 正确，描述应说明何时使用、何时不应使用，而不只是功能名称",
+            "C: 正确，参数应包含类型、是否必填与枚举等约束",
+            "D: 错误，参数并非越自由越好，自由参数会降低调用可靠性"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c02-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "bc9bb1eab3115400be298f29ffec61389b1d0b1d1183e2acd1e07163ef9acf10",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c02-n05-q3",
+          "derivation": "“结构合法但语义错误”要求输出满足 schema 的结构约束（字段齐全、类型正确、格式可解析），但字段取值在业务/语义上不成立。逐项看：A 输出根本不是合法 JSON，属于结构/语法错误；B 字段类型全部正确，说明结构合法，但日期 2026-02-30 不存在，属于语义错误，符合题意；C 缺少必填字段，属于结构错误；D 枚举值不在允许范围内，属于取值约束/语义约束错误，但通常也可视为 schema 约束错误，且不如 B 典型地体现“结构合法而语义错误”。因此选 B。",
+          "optionChecks": [
+            "A: 不是合法 JSON，属于结构/语法错误，不符合",
+            "B: 字段类型正确但日期不存在，结构合法而语义错误，符合",
+            "C: 缺少必填字段，属于结构错误，不符合",
+            "D: 枚举值越界，属于取值约束错误，不如 B 典型符合"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c02-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "97faeb18b84892b944810b7ed750f5749360aab3aae33ea45537b4538ab779b4",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n01-q1",
+          "derivation": "提高模型选对工具概率的关键是让工具的名称、描述、适用条件、参数约束和调用示例清晰可辨，降低歧义。逐项看：A 只写工具名不写描述，信息不足，模型难以判断适用场景；B 写清使用条件、参数约束并给出合法调用示例，能显著提升工具选择与参数填写正确率，最符合；C 合并成“万能工具”且参数全为自由文本，会削弱工具边界和参数约束，降低选择准确性；D 注册十个名字相近的工具会增加歧义和混淆，不利于选对工具。因此选 B。",
+          "optionChecks": [
+            "A: 信息不足，降低选择准确率，不符合",
+            "B: 条件、约束、示例齐全，最可能提高选对概率，符合",
+            "C: 万能工具和自由文本参数导致边界模糊，不符合",
+            "D: 名字相近的多个工具增加歧义，不符合"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

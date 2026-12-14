@@ -1,0 +1,890 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:02+0800",
+  "total": 18,
+  "approved": 16,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "dl-c03-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "1562ad86219e81c1be81291cebfc3d149f7316c09f4c9fd85c10d82b64b4e26f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n01-q1",
+          "derivation": "单层感知机的判别函数为 f(x)=sign(w·x+b)，其决策边界 w·x+b=0 是特征空间中的一个超平面，因此只能表示线性可分决策边界。异或问题的正负样本为 (0,0),(1,1) 与 (0,1),(1,0)，在二维平面上不存在一条直线将两类完全分开，即异或不是线性可分的，所以单层感知机无法解决。学习率、样本数量、偏置项都不是根本原因；偏置项本身感知机可以使用。",
+          "optionChecks": [
+            "A: 学习率设置不当可能导致训练过程问题，但不是单层感知机无法表示异或的根本原因。",
+            "B: 正确。异或非线性可分，而单层感知机只能表示线性决策边界。",
+            "C: 训练样本数量少不是根本原因；即使样本充足，单层感知机仍无法表示异或。",
+            "D: 错误。感知机可以使用偏置项，且是否使用偏置项不是异或不可解的根本原因。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "bd8238d87fb4375180a8761d6d625c7de279ac24c407890556d837f5d2c24d41",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n01-q2",
+          "derivation": "感知机输出由 w·x+b 的符号决定，决策边界为 w·x+b=0。在特征空间中，该方程表示一个超平面（二维时为直线，三维时为平面），因此等价于用一个超平面把两类样本分开。",
+          "optionChecks": [],
+          "finalAnswer": "超平面",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "dac5ad529aa2706f932b2d868323d5b1e12057579b199609ab1253e7f93f3d0a",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n01-q3",
+          "derivation": "逐项判断：A 对线性可分数据，感知机学习算法（如 Rosenblatt 感知机）在有限步内收敛，这是感知机收敛定理。B 错：线性可分时感知机的解不唯一，取决于初始化、样本顺序等；即使固定数据，也可能得到不同分离超平面。C 对：感知机输出是判别函数/符号或线性得分，不是经过概率校准的概率。D 错：单层感知机只能表示线性可分函数，异或问题线性不可分，不能直接解决。因此正确项为 A、C。",
+          "optionChecks": [
+            "A: 正确，感知机收敛定理保证线性可分时有限步收敛",
+            "B: 错误，感知机解通常不唯一且依赖初始化/样本顺序",
+            "C: 正确，感知机输出不是校准概率",
+            "D: 错误，单层感知机不能直接解决异或问题"
+          ],
+          "finalAnswer": [
+            0,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "eb8c3b13bb30b498f3faaa5d4c48fb924a94c33cdde616d8daa12b93cea3d89b",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n02-q1",
+          "derivation": "万能近似定理指出：具有单隐藏层的前馈神经网络，在隐藏层神经元足够多、激活函数满足非多项式（通常有界非常数）等条件下，可以以任意精度逼近紧集上的任意连续函数。A 准确。B 错：训练收敛到全局最优没有一般保证，且与定理无关。C 错：深层网络不一定比浅层泛化更好，定理不涉及泛化比较。D 错：无非线性激活时网络整体仍是线性/仿射变换，不能逼近任意连续函数。因此选 A。",
+          "optionChecks": [
+            "A: 正确，符合万能近似定理的表述",
+            "B: 错误，训练一定收敛到全局最优不成立",
+            "C: 错误，深层一定比浅层泛化好不成立",
+            "D: 错误，无非线性激活不能逼近任意连续函数"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "55e6fa43b9bb67c64e95a7d54393c22261d26b570d9a8715c794e4dc4b4f8433",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n03-q1",
+          "derivation": "ReLU 定义为 f(z)=max(0,z)。当 z>0 时 f(z)=z，导数为 1；当 z<0 时 f(z)=0，导数为 0；在 z=0 处不可导（通常取次梯度 0 或 1）。因此 A 正确。B 错：ReLU 输出范围是 [0,+∞)，不是 (0,1)，也不适合直接作为概率输出。C 错：ReLU 在 0 处不可导，且负区间梯度为 0，可能出现神经元“死亡”/梯度消失问题。D 错：ReLU 只需比较和取最大，计算代价通常低于 Sigmoid（后者含指数运算）。",
+          "optionChecks": [
+            "A: 正确。正区间导数恒为 1，负区间导数为 0。",
+            "B: 错误。输出范围是 [0,+∞)，不是 (0,1)。",
+            "C: 错误。并非处处可导（z=0 不可导），且负区间梯度为 0 可能导致梯度消失。",
+            "D: 错误。ReLU 计算代价通常低于 Sigmoid。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "fe81ad9ae12c9bc25c099650e13cd146c8434e6d36ee364052487a47b1656a0b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n03-q2",
+          "derivation": "sigma(z)=1/(1+e^{-z})。求导：sigma'(z)=sigma(z)(1-sigma(z))。令 s=sigma(z)，则 sigma'(z)=s(1-s)，这是关于 s 的二次函数，在 s=1/2 时取最大值 1/4。由于 z=0 时 sigma(0)=1/2，故导数最大值为 1/4。",
+          "optionChecks": [],
+          "finalAnswer": "1/4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "ba5d4db9b4cf7b7ee3769e93adc44b3b504ba9d08bbf9f8a8e1fec05163c6f82",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "dl-c03-n02-q2",
+          "derivation": "万能近似定理（Universal Approximation Theorem）的常见表述是：只要隐藏层足够宽，含一个隐藏层的前馈网络可以以任意精度逼近定义在紧集上的任意连续函数，但前提是激活函数必须是非线性的（且通常要求非多项式、非常数，如 sigmoid、tanh、ReLU 等）。若使用线性激活函数，多层线性网络整体仍等价于一个线性变换，无法逼近任意连续函数。因此空格应填“非线性”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "非线性",
+            "nonlinear",
+            "非线性激活函数"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "dl-c03-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "30da7df35a30aac4df485aa56352b7eec82ed775d73d9823972d966ae4e0914b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n02-q3",
+          "derivation": "（1）万能近似定理保证：①存在一个含单隐藏层的前馈网络，在隐藏层足够宽且激活函数非线性时，能以任意精度逼近紧集上的任意连续函数；②该结论对相当广泛的一类非线性激活函数成立（如 sigmoid、tanh、ReLU 等）。它不保证：①不保证存在一个能在有限数据上通过训练算法（如梯度下降）找到该逼近网络的可行学习过程；②不保证所需隐藏层宽度有限或网络规模小，也不保证泛化性能好、样本效率高。\n\n（2）输入 10 维，隐藏层 64 个单元，输出 3 类，层间全连接且都带偏置。\n输入层到隐藏层：权重形状 (10, 64)，参数量 10×64=640；偏置形状 (64,)，参数量 64；合计 704。\n隐藏层到输出层：权重形状 (64, 3)，参数量 64×3=192；偏置形状 (3,)，参数量 3；合计 195。\n总参数量 = 704 + 195 = 899。\n各层形状：输入 x: (10,)；第一层权重 W1: (10,64)，偏置 b1: (64,)；隐藏层输出 h: (64,)；第二层权重 W2: (64,3)，偏置 b2: (3,)；输出 y: (3,)。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "分别陈述万能近似定理的保证与不保证。保证：单隐藏层足够宽的非线性前馈网络可任意精度逼近紧集上的连续函数；对广泛非线性激活函数成立。不保证：训练算法一定能找到该网络；不保证网络规模小、所需宽度有限、泛化好或样本效率高。",
+              "answer": "保证：①单隐藏层足够宽的非线性前馈网络能以任意精度逼近紧集上的任意连续函数；②对 sigmoid、tanh、ReLU 等广泛非线性激活函数成立。不保证：①不保证存在能通过训练算法找到该逼近网络的可行学习过程；②不保证网络规模小、所需宽度有限，也不保证泛化性能好或样本效率高。"
+            },
+            "p2": {
+              "steps": "输入到隐藏层：W1 形状 (10,64)，参数量 10×64=640；b1 形状 (64,)，参数量 64；小计 704。隐藏层到输出层：W2 形状 (64,3)，参数量 64×3=192；b2 形状 (3,)，参数量 3；小计 195。总参数量 704+195=899。",
+              "answer": "总参数量为 899。形状：输入 (10,)；W1 (10,64)，b1 (64,)；隐藏层输出 (64,)；W2 (64,3)，b2 (3,)；输出 (3,)。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "243d9c84c16d048f96f957e35bf8749e48b5443d3332a6725ecd23ed4768f002",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n03-q3",
+          "derivation": "逐项判断：A：Tanh 函数为 (e^x-e^{-x})/(e^x+e^{-x})，关于原点对称，输出范围 (-1,1)，零均值；当 x→+∞ 趋近 1，x→-∞ 趋近 -1，两端均饱和，正确。B：ReLU 在 x<0 时输出 0、梯度 0；若学习率过大，参数更新可能使某单元对所有输入落入负区间，梯度恒为 0，无法恢复，即永久失活，正确。C：Softmax 将向量映射为概率分布，通常用于输出层配合交叉熵；隐藏层一般用 ReLU/Tanh 等，Softmax 作隐藏层激活并不常用，错误。D：二分类输出层常用 Sigmoid 输出正类概率，并搭配二元交叉熵，正确。因此正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确，Tanh 零均值且两端饱和",
+            "B: 正确，ReLU 负区间梯度为 0，学习率过大可致永久失活",
+            "C: 错误，Softmax 常用于输出层而非隐藏层激活",
+            "D: 正确，二分类常用 Sigmoid + 二元交叉熵"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "d9ad3379ead1f35e0a304962bd1dc24c84be7ecc74931d568f778e0b65dc2d0f",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n04-q1",
+          "derivation": "多分类任务要求输出各类别概率且各类概率和为 1，Softmax 正好实现该归一化；配合交叉熵损失可直接优化负对数似然，梯度形式简洁，是最常用搭配。A：Sigmoid 各输出独立，不保证和为 1，且均方误差不是多分类常用损失；B：Softmax + 交叉熵正确；C：Tanh 输出范围 (-1,1)，不作多分类概率输出；D：ReLU 输出非负但无归一化，均方误差也不适合作为多分类概率损失。故选择 B。",
+          "optionChecks": [
+            "A: 不成立，Sigmoid 输出不归一化且均方误差非多分类常用",
+            "B: 成立，Softmax 输出概率分布，交叉熵为常用损失",
+            "C: 不成立，Tanh 不适合作为多分类概率输出",
+            "D: 不成立，ReLU 无归一化且均方误差不常用"
+          ],
+          "finalAnswer": 1,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "fa270d1cbfd271d5086341ff673704722a95859369ce1ef45b7beee8e2490cfd",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n05-q1",
+          "derivation": "若把神经网络所有层的权重都初始化为 0，则同一层内各隐藏单元的输入、输出和参数完全相同。反向传播时，由于前向输出相同且损失对各同层参数的偏导形式相同，这些单元会得到相同的梯度，并在更新后继续保持相同参数，即对称性无法被打破。网络并非训练正常且收敛更快；也不一定导致梯度爆炸；偏置通常可初始化为 0，但权重全 0 会破坏隐藏单元之间的区分性，并非只影响偏置。",
+          "optionChecks": [
+            "A: 错误。全 0 初始化会使同层隐藏单元无法分化，不能认为训练正常且收敛更快。",
+            "B: 正确。同层隐藏单元得到相同梯度，对称性无法被打破。",
+            "C: 错误。全 0 初始化不必然导致梯度爆炸，典型问题是无法打破对称性。",
+            "D: 错误。权重更新同样受影响，且同层权重梯度相同导致无法学习出不同特征。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "eed681c19b777ebe0812789e85ba8d629b64ff143733b784882662ec7e3b3bd5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "也可接受“Kaiming”或“何恺明”等表述；题目括号已明确方差为 2/fan_in，因此标准名称为 He 初始化。",
+        "result": {
+          "id": "dl-c03-n05-q2",
+          "derivation": "适配 ReLU 网络、方差按 2/fan_in 缩放的常用初始化是 He 初始化（也称 Kaiming 初始化）。其思想是考虑 ReLU 将约一半激活置零，从而在每层保持激活方差稳定。",
+          "optionChecks": [],
+          "finalAnswer": "He",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "也可接受“Kaiming”或“何恺明”等表述；题目括号已明确方差为 2/fan_in，因此标准名称为 He 初始化。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:也可接受“Kaiming”或“何恺明”等表述；题目括号已明确方差为 2/fan_in，因此标准名称为 He 初始化。"
+      ]
+    },
+    {
+      "id": "dl-c03-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "281689e4ee9dd2f8ee9b9350e3317c10360972c34f692272d9c906adb2364223",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n04-q2",
+          "derivation": "二分类任务中，Sigmoid 输出可解释为样本属于正类的概率 p。与其对应的标准损失是二元交叉熵（binary cross-entropy），即 -(y log p + (1-y) log(1-p))。因此空格应填“交叉”。",
+          "optionChecks": [],
+          "finalAnswer": "交叉",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "83f7100818e7933f65b2ab8ae65d2d77af1a64b506f169a1f28f833fd3d0b880",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n04-q3",
+          "derivation": "（1）Softmax 与交叉熵组合时，损失可写成 log-sum-exp 形式，计算中可减去最大 logit 避免指数溢出；其梯度对 logits 为 softmax 概率减 one-hot 标签，形式简洁且数值稳定。若先 Softmax 再手写均方误差，概率经 Sigmoid/Softmax 饱和区时梯度会因链式法则含 p(1-p) 或类似因子而变小，且均方误差对概率的梯度在预测接近 0/1 时也可能不稳定，整体训练更易梯度消失或数值溢出。\n（2）logits=[2,1,0]，减去最大值 2 得 [0,-1,-2]，指数为 [1, e^{-1}, e^{-2}]≈[1,0.3679,0.1353]，和为 1.5032。概率分别约为 0.6652、0.2447、0.0900，保留两位小数为 [0.67, 0.24, 0.09]。",
+          "optionChecks": [],
+          "finalAnswer": "（1）Softmax+交叉熵可用 log-sum-exp 稳定计算，梯度为 softmax 输出减标签，避免饱和区梯度消失和溢出；先 Softmax 再手写均方误差在概率饱和时梯度小且数值不稳定。（2）[0.67, 0.24, 0.09]",
+          "parts": {
+            "p1": {
+              "steps": "交叉熵损失 L=-log p_y，其中 p=softmax(z)。可写为 L=logsumexp(z)-z_y，计算时减去 max(z) 防溢出；对 z 的梯度为 p-y（y 为 one-hot），梯度幅度适中且形式简洁。若先 softmax 再 MSE，链式梯度含 softmax 雅可比及概率饱和因子，预测接近 0/1 时梯度很小，且概率计算易下溢/上溢。",
+              "answer": "数值上可用 log-sum-exp 稳定计算；梯度为 softmax 概率减 one-hot 标签，避免饱和区梯度消失，优于先 Softmax 再手写均方误差。"
+            },
+            "p2": {
+              "steps": "z=[2,1,0]，m=2，e^{z-m}=[1,e^{-1},e^{-2}]≈[1,0.3679,0.1353]，S≈1.5032。p=[1/S,0.3679/S,0.1353/S]≈[0.6652,0.2447,0.0900]，保留两位小数得 [0.67,0.24,0.09]。",
+              "answer": "[0.67, 0.24, 0.09]"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "7e5d72b5f0f48ae53337c0f18d01f74c46458f253034bbcb5365344df26aab11",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n05-q3",
+          "derivation": "逐项分析：A：Xavier（Glorot）初始化通过保持前向激活方差与反向梯度方差在各层近似一致来设计方差，其推导假设激活函数在零点附近近似线性，因此适用于 tanh/sigmoid 这类对称、零均值附近近似线性的饱和激活函数；对 ReLU 类非对称激活通常用 He 初始化。故 A 正确。B：若初始化方差过大，前向各层激活值幅度会逐层放大，进入 tanh/sigmoid 的饱和区导致梯度消失，或在深层/线性近似下使梯度逐层放大引发梯度爆炸；因此“激活值饱和或引发梯度爆炸”成立。故 B 正确。C：初始化并非完全不重要；不良初始化会导致梯度消失/爆炸、训练缓慢或无法收敛，训练过程不能保证自动纠正（尤其深层网络）。故 C 错误。D：残差网络常采用方差较小的初始化（如 He 初始化按 fan_in 缩放，并配合残差分支缩放/零初始化最后一层 BN 权重等）以稳定极深网络的训练，使残差分支初始接近恒等映射、避免方差累积。故 D 正确。综上正确项为 A、B、D。",
+          "optionChecks": [
+            "A: 正确。Xavier 初始化针对 tanh/sigmoid 等零均值附近近似线性的激活函数设计，保持前向/反向方差稳定。",
+            "B: 正确。方差过大会使激活进入饱和区或使梯度逐层放大，导致饱和/梯度爆炸。",
+            "C: 错误。初始化显著影响可训练性，训练不能保证自动纠正不良初始化。",
+            "D: 正确。残差网络常用较小方差初始化（如 He 初始化、残差分支缩放/零初始化）以稳定深层训练。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "af27aec33ead67d84ff1dc9b32f3b1b3f3385456c5fccf6dae75c30014680c17",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n06-q1",
+          "derivation": "网络为 y = W2·ReLU(W1·x + b1) + b2。令 z1 = W1·x + b1，a1 = ReLU(z1)，则 y = W2·a1 + b2。反向传播按链式法则从损失 L 对输出 y 的梯度开始：先算 dL/dy；再由 dL/dy 与 y 对 a1、z1 的依赖回传到隐藏层预激活，得 dL/dz1 = (W2^T·dL/dy) ⊙ 1[z1>0]（ReLU 导数逐元素）；最后由 z1 = W1·x + b1 得 dL/dW1 = dL/dz1·x^T。该顺序与选项 B 完全一致。A 用数值差分近似并非反向传播的正确解析顺序；C“从输入层开始向前逐层累乘”方向错误，反向传播是从输出向输入回传；D 先更新 W1 再算损失违反“先前向算损失、再反向算梯度、最后更新”的顺序。故正确选项为 B。",
+          "optionChecks": [
+            "A: 错误。数值差分只是近似验证手段，不是反向传播计算 dL/dW1 的正确解析顺序。",
+            "B: 正确。先 dL/dy，再回传得 dL/dz1，最后 dL/dW1 = dL/dz1·x^T。",
+            "C: 错误。反向传播应从输出层向输入层回传，而非从输入层向前累乘。",
+            "D: 错误。必须先前向计算损失并反向求梯度，才能更新 W1；先更新再算损失顺序错误。"
+          ],
+          "finalAnswer": 1,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "c4a8ef1b3d27900ffef2f8186420dd81eb208966de4d5c6c52027296326a2fe2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n06-q2",
+          "derivation": "由链式法则，标量损失 L 对矩阵 W 的梯度满足 dL = tr((dL/dW)^T dW)。已知 y=Wx，故 dy=dW·x。又 dL=⟨dL/dy, dy⟩=(dL/dy)^T dW x=tr(x (dL/dy)^T dW)=tr(((dL/dy)x^T)^T dW)，因此 dL/dW=(dL/dy)x^T。所以横线处应填 x。",
+          "optionChecks": [],
+          "finalAnswer": "x",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "35512eba921f632f733a5109c372386e1ff28747938ab4ef73333f1736fa1ae4",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c03-n06-q3",
+          "derivation": "设 x∈R^{n}，W1∈R^{m×n}，b1∈R^{m}，h∈R^{m}，W2∈R^{k×m}，b2∈R^{k}，y_hat,y∈R^{k}。令 δ2=∂L/∂y_hat=y_hat-y∈R^{k}，则 ∂L/∂W2=δ2 h^T∈R^{k×m}；经 ReLU 反传得 δ1=(W2^T δ2)⊙1_{h>0}∈R^{m}，故 ∂L/∂W1=δ1 x^T∈R^{m×n}。形状检查用于发现转置、广播、批量维度和矩阵乘法顺序错误；autograd 对照可用同一输入和参数分别手算与自动求导，比较形状及最大绝对误差。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "unique": true,
+          "ambiguities": [],
+          "parts": {
+            "p1": {
+              "steps": "1) 前向：z1=W1x+b1，h=ReLU(z1)，y_hat=W2h+b2。2) 损失对输出梯度：δ2=∂L/∂y_hat=y_hat-y。3) 对 W2：∂L/∂W2=δ2 h^T，形状为 (k,m)。4) 对 h：∂L/∂h=W2^Tδ2；ReLU 导数逐元素为 1_{z1>0}，故 δ1=∂L/∂z1=(W2^Tδ2)⊙1_{z1>0}。5) 对 W1：∂L/∂W1=δ1 x^T，形状为 (m,n)。",
+              "answer": "dL/dW2=(y_hat-y)h^T，形状 (k,m)；dL/dW1=[(W2^T(y_hat-y))⊙1_{W1x+b1>0}]x^T，形状 (m,n)。"
+            },
+            "p2": {
+              "steps": "检查梯度形状与手推一致，可及时发现转置、广播、批量维度和矩阵乘法顺序等错误，并保证参数更新时梯度与参数同形。autograd 验证方法：固定同一 x、y 和参数 W1,b1,W2,b2，将参数设为 requires_grad=True；前向计算 h=ReLU(W1@x+b1)、y_hat=W2@h+b2、L=0.5*((y_hat-y)**2).sum()（或按题中单输出取标量）；调用 L.backward() 后取 W1.grad、W2.grad，与手算公式结果比较形状，并计算 max(abs(grad_auto-grad_manual))，应接近 0（如小于 1e-6）。",
+              "answer": "形状检查可发现转置/广播/维度/乘法顺序错误并保证梯度与参数同形；用 autograd 对同一输入前向、backward，比较自动梯度与手算梯度的形状及最大绝对误差是否接近 0。"
+            }
+          }
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

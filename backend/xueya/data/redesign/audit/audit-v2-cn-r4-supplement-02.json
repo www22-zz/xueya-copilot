@@ -1,0 +1,282 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:54:46+0800",
+  "total": 6,
+  "approved": 5,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "cn-c05-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "aef7f2e6d11496fe002bf69824f8ea18891d44dc8b11495d9a9e4d83c8fefd28",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n02-q4",
+          "derivation": "交换机自学习算法中，若目的MAC地址不在MAC地址表中，交换机无法确定该帧应从哪个端口转发，因此将帧复制并发送到除接收端口之外的所有其他端口，以确保目的主机能够收到。这种向除入端口外所有端口转发未知目的地址帧的操作称为“泛洪”（flooding）。",
+          "optionChecks": [],
+          "finalAnswer": "泛洪",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "aee2b71bc378c61f92af56a282882e5f8ed9a40f7d83e37ae9837a2ad2a7ee93",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c05-n03-q4",
+          "derivation": "交换机的每个端口是一个独立的冲突域；集线器（Hub）是共享介质设备，其下挂的所有主机处于同一个冲突域。因此：3个端口各连接一台集线器，每台集线器下挂4台主机，这3个端口各形成1个冲突域，共3个；其余21个端口各直接连接1台主机，每个端口各形成1个冲突域，共21个。冲突域总数=3+21=24个。交换机默认隔离冲突域但不隔离广播域，未划分VLAN时，整个交换机网络属于同一个广播域，因此广播域总数=1个。",
+          "optionChecks": [],
+          "finalAnswer": "24, 1",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c04-n01-q4",
+      "questionVersion": 1,
+      "contentHash": "573e84a8e7d5575ac5c91c07b85d835ccc806232f7d966479b291e1591968646",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n01-q4",
+          "derivation": "统计时分复用STDM每帧只给当前有数据的k=4个用户分配时隙，每个时隙有效数据为8比特，地址字段2比特不计入有效吞吐量。每帧有效数据量为k×b=4×8=32比特；帧率f=1000帧/秒，因此有效吞吐量为32×1000=32000比特/秒。若按线路总比特率计算，则为k×(b+2)×f=4×10×1000=40000比特/秒，但题目明确要求有效数据吞吐量，故取32000。",
+          "optionChecks": [],
+          "finalAnswer": "32000",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n01-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c04-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "7aa6eb6d1266d00332332da5da60166ab1133970fb5df3b02f00a9bbacf797ed",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c04-n02-q4",
+          "derivation": "纯ALOHA中，一个帧若要成功，其发送期间及前后各T0内都不能有其他帧发送，冲突窗口为2T0。若总产生率为G帧/时隙，则成功概率为exp(-2G)，吞吐量S=G·exp(-2G)。求最大值：dS/dG=exp(-2G)(1-2G)=0，得G=1/2；此时S_max=(1/2)·exp(-1)=1/(2e)≈0.18394，约为0.184。",
+          "optionChecks": [
+            "A: 0.184，等于1/(2e)，与推导一致，正确",
+            "B: 0.368，是时隙ALOHA的最大吞吐量1/e，不是纯ALOHA，错误",
+            "C: 0.500，无理论依据，错误",
+            "D: 0.736，约为2/e，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c04-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n05-q7",
+      "questionVersion": 1,
+      "contentHash": "6f7bb15f055724d83ec71b10bc02e67421e0f00d0a929b8d1a0ffe67eef2a842",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n05-q7",
+          "derivation": "ARP 请求用于在只知道目标 IP 地址而不知道目标 MAC 地址时获取目标 MAC 地址。由于发送方不知道目标主机的 MAC 地址，ARP 请求帧必须以广播方式发送，使同一广播域内的所有主机都能收到并检查目标 IP。以太网广播目的 MAC 地址固定为 48 位全 1，即 FF:FF:FF:FF:FF:FF。此前 A 与 B 的 ARP 交互只影响 B 的 IP-MAC 映射，不会改变向未知主机 C 发送 ARP 请求时的广播目的 MAC。",
+          "optionChecks": [],
+          "finalAnswer": "FF:FF:FF:FF:FF:FF",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n05-q7",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c06-n07-q4",
+      "questionVersion": 1,
+      "contentHash": "760e251aee48e9948936f26e93782e9d7126ad2aab803847a5d7257714597c2d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c06-n07-q4",
+          "derivation": "目的 IP 10.1.2.3 与各前缀比较：10.0.0.0/8 匹配，因为前 8 位为 10；10.1.0.0/16 匹配，因为前 16 位为 10.1；0.0.0.0/0 匹配所有地址。最长前缀匹配选择前缀长度最大的匹配项，16 位前缀长于 8 位和 0 位，因此选择 10.1.0.0/16，对应下一跳 B。",
+          "optionChecks": [],
+          "finalAnswer": "B",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c06-n07-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

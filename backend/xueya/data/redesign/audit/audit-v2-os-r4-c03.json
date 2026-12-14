@@ -1,0 +1,537 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:20:44+0800",
+  "total": 10,
+  "approved": 3,
+  "rejected": 7,
+  "questions": [
+    {
+      "id": "os-c03-n01-q5",
+      "questionVersion": 1,
+      "contentHash": "032eac042c0ef79b5e3e6b47948dea6d6db528bfdeb75a11134d679c14ce36cc",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c03-n01-q5",
+          "derivation": "带权周转时间定义为周转时间与服务时间之比，即 W = T / S。因此空格应填“服务时间 S”。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "周转时间 T = 完成时刻 - 到达时刻；服务时间 S = CPU 实际服务时长。带权周转时间 W = T / S。",
+              "answer": "服务时间 S"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n01-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c03-n02-q4",
+      "questionVersion": 1,
+      "contentHash": "c255bd96927450538ab31cd73e7d23f13b050cef4b94c2602570666965317651",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确作业执行顺序，但 FCFS 在同时到达时通常按给定顺序执行；若顺序不同，平均周转时间会变化（例如按 2、5、8 顺序为 8 ms）。按题目给出的顺序计算得 9 ms。",
+        "result": {
+          "id": "os-c03-n02-q4",
+          "derivation": "三个作业同时到达，FCFS 按给定顺序执行。作业1周转时间 5 ms；作业2周转时间 5+2=7 ms；作业3周转时间 5+2+8=15 ms。平均周转时间 = (5+7+15)/3 = 27/3 = 9 ms。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "作业1：完成时刻 5，周转 5；作业2：完成时刻 7，周转 7；作业3：完成时刻 15，周转 15；平均 = (5+7+15)/3 = 9。",
+              "answer": "9"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未明确作业执行顺序，但 FCFS 在同时到达时通常按给定顺序执行；若顺序不同，平均周转时间会变化（例如按 2、5、8 顺序为 8 ms）。按题目给出的顺序计算得 9 ms。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n02-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确作业执行顺序，但 FCFS 在同时到达时通常按给定顺序执行；若顺序不同，平均周转时间会变化（例如按 2、5、8 顺序为 8 ms）。按题目给出的顺序计算得 9 ms。"
+      ]
+    },
+    {
+      "id": "os-c03-n03-q4",
+      "questionVersion": 1,
+      "contentHash": "95fc82d537888d26332a958c1d7a15e98e0e0630474b848a6eb8814db5fe6266",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "“____开销”可填“上下文切换”“调度”或“进程切换”，其中“上下文切换”最常见且具体。",
+        "result": {
+          "id": "os-c03-n03-q4",
+          "derivation": "时间片轮转调度中，每个时间片结束时通常需要进行时钟中断处理、进程上下文切换和调度决策。时间片越小，单位时间内发生的时钟中断和上下文切换次数越多，因此调度/切换开销明显增加。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. 时间片轮转按固定时间片轮流运行就绪进程。\\n2. 每个时间片边界需要时钟中断、保存/恢复上下文并重新调度。\\n3. 时间片过小会使单位时间内时间片边界数量增加，导致上下文切换和调度开销显著上升。",
+              "answer": "上下文切换（或调度/切换）"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "“____开销”可填“上下文切换”“调度”或“进程切换”，其中“上下文切换”最常见且具体。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n03-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:“____开销”可填“上下文切换”“调度”或“进程切换”，其中“上下文切换”最常见且具体。"
+      ]
+    },
+    {
+      "id": "os-c03-n04-q4",
+      "questionVersion": 1,
+      "contentHash": "5a13596ee31dff3fbfb08d318ecab90f6be8bd227b93b3c3eee2e4962983c5f6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c03-n04-q4",
+          "derivation": "速率单调调度（RMS）是固定优先级调度策略，任务优先级按周期（或速率）分配：周期越短，速率越高，优先级越高。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "1. RMS 为周期任务分配固定优先级。\\n2. 优先级与任务周期成反比，与速率成正比。\\n3. 因此周期越短（速率越高），优先级越高。",
+              "answer": "高"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n04-q4",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c03-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "07661309fa653500a0fd3b7fd93436688e788cb70a5b77d448a4e66a085ef2b6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n05-q1",
+          "derivation": "处理器亲和性指调度器尽量让线程保持在之前运行的 CPU 上。线程在某 CPU 上运行后，其代码、数据及页表项会进入该 CPU 的私有缓存和 TLB；迁移到其他 CPU 会使这些缓存/TLB 内容失效或需要重新加载，增加访存开销。因此亲和性的主要目的是提高缓存与 TLB 命中率，而不是追求负载完全均衡、创建顺序或限制 CPU 数量。",
+          "optionChecks": [
+            "A: 错误。负载均衡是调度器的另一目标，亲和性反而可能使负载不完全相同。",
+            "B: 正确。保持在原 CPU 可利用已有缓存和 TLB 内容，提高命中率。",
+            "C: 错误。调度不保证按创建顺序执行，且与亲和性无关。",
+            "D: 错误。亲和性不等于限制进程只能使用一个 CPU，多处理器系统中进程可使用多个 CPU。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "f7fd5e35bc4f9d6675b12762b14a71bad3796b894fed66fde5f3d179d919f67d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c03-n05-q2",
+          "derivation": "多个处理器共享同一个就绪队列时，各处理器都从该队列取任务。当某个处理器空闲时，可立即从队列中取出任务执行，从而自动把工作分配给空闲处理器，实现负载均衡。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "共享就绪队列使所有处理器从同一任务池取任务；空闲处理器可随时取到待运行任务，任务不会固定绑定在某个处理器上，因此负载能够自动均衡。",
+              "answer": "均衡"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c03-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "0583e49e0e6b0c8499807e5391123bbaa14bcfced072f0fe30952331e03c45b8",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "C项若考虑超线程（SMT）等硬件多线程技术，物理同时运行的硬件线程数可能超过核数；本题按常规OS教材语境理解为不超过核数。",
+        "result": {
+          "id": "os-c03-n05-q3",
+          "derivation": "逐项分析：A错误，多核只提供并行执行资源，单线程程序通常只有一个执行流，不能自动利用多核加速；B正确，Amdahl定律 S=1/((1-p)+p/n)，当n→∞时S→1/(1-p)，串行部分决定加速比上限；C正确，同一时刻物理上真正并发执行的线程数受处理器核数限制（不考虑超线程等硬件多线程细节时，OS教材通常按核数理解）；D正确，线程迁移会使原处理器缓存中的数据失效，需重新加载，可能增加缓存失效和调度开销。",
+          "optionChecks": [
+            "A: 错误，多核不会自动加速单线程程序",
+            "B: 正确，Amdahl定律指出串行部分限制加速比上限",
+            "C: 正确，物理同时运行线程数不超过核数",
+            "D: 正确，迁移可能导致缓存失效增加开销"
+          ],
+          "finalAnswer": [
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "C项若考虑超线程（SMT）等硬件多线程技术，物理同时运行的硬件线程数可能超过核数；本题按常规OS教材语境理解为不超过核数。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:C项若考虑超线程（SMT）等硬件多线程技术，物理同时运行的硬件线程数可能超过核数；本题按常规OS教材语境理解为不超过核数。"
+      ]
+    },
+    {
+      "id": "os-c03-n06-q1",
+      "questionVersion": 1,
+      "contentHash": "f2fa83ee4dbc766c5ceac6513d720b3612d5cc06fcf052a30e23d7ccecc34ef6",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n06-q1",
+          "derivation": "（1）FCFS：P1(0-7)完成7，P2(7-11)完成11，P3(11-12)完成12。周转时间：P1=7，P2=9，P3=8，平均=(7+9+8)/3=8ms。\n（2）非抢占SJF：t=0只有P1，运行至7；t=7时P2、P3都已到达，选短的P3(1)，完成8；再P2(4)，完成12。周转：P1=7，P2=10，P3=4，平均=(7+10+4)/3=7ms。\n（3）SRTN：t=0-2 P1运行(剩5)；t=2 P2到达(剩4)<5，抢占P2；t=4 P3到达(剩1)<P2剩2，抢占P3，t=5完成；t=5 P2剩2<P1剩5，运行P2至7完成；t=7 P1剩5运行至12完成。完成时间：P1=12，P2=7，P3=5。周转：P1=12，P2=5，P3=1，平均=(12+5+1)/3=6ms。",
+          "optionChecks": [],
+          "finalAnswer": null,
+          "parts": {
+            "p1": {
+              "steps": "FCFS顺序P1→P2→P3。P1完成7，P2完成11，P3完成12。周转时间7、9、8，平均=24/3=8ms。",
+              "answer": "8 ms"
+            },
+            "p2": {
+              "steps": "非抢占SJF：t=0只有P1，运行至7；t=7时P2、P3均到达，选服务时间短的P3(1ms)完成于8；再P2(4ms)完成于12。周转时间P1=7，P2=10，P3=4，平均=21/3=7ms。",
+              "answer": "7 ms"
+            },
+            "p3": {
+              "steps": "SRTN：0-2 P1(剩5)；2-4 P2(剩2)；4-5 P3(剩1)完成；5-7 P2(剩2)完成；7-12 P1(剩5)完成。完成时间P1=12，P2=7，P3=5。周转时间12、5、1，平均=18/3=6ms。",
+              "answer": "6 ms"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "os-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "5d82fafdc4a7e15ce0cb96594ff197f273dfb600bc6076ff6849aae430d9b0c9",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "os-c03-n06-q2",
+          "derivation": "三个进程同时到达，非抢占式 SJF 按服务时间升序执行：2 ms、5 ms、8 ms。等待时间分别为 2 ms 进程 0 ms、5 ms 进程 2 ms、8 ms 进程 2+5=7 ms。平均等待时间=(0+2+7)/3=3 ms。",
+          "optionChecks": [],
+          "finalAnswer": 0,
+          "parts": {
+            "p1": {
+              "steps": "排序服务时间：2、5、8；计算各进程等待时间 0、2、7；求平均 (0+2+7)/3=3。",
+              "answer": "3"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "os-c03-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "82162214a03496d692013dd56cbdea4344f5d91efb34f180d91dc24833665c94",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "os-c03-n06-q3",
+          "derivation": "逐项分析：A 错误，抢占式调度可能使某些进程周转时间变大，例如长作业被反复抢占；B 正确，抢占式调度可让短作业或高优先级作业更快获得 CPU，缩短响应时间，但频繁切换增加上下文切换开销；C 错误，非抢占式调度也可能出现饥饿，例如短作业优先下长作业可能长期等待；D 错误，抢占式调度必须保存和恢复进程现场。",
+          "optionChecks": [
+            "A: 错误，抢占式调度不保证每个进程周转时间都不大于非抢占式调度，可能因抢占导致某些进程周转时间增大。",
+            "B: 正确，抢占式调度可缩短短作业或高优先级作业的响应时间，但会增加上下文切换开销。",
+            "C: 错误，非抢占式调度也可能出现饥饿，例如短作业优先下长作业可能长期等待。",
+            "D: 错误，抢占式调度需要保存和恢复进程现场。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "os-c03-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

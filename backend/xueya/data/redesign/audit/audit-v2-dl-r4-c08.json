@@ -1,0 +1,604 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:57:55+0800",
+  "total": 12,
+  "approved": 11,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "dl-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "6a09014d36a95b1c56660c18218af125b4ee5f1321b761d96ece786d59bb8f5d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n01-q1",
+          "derivation": "自编码器由编码器将输入 x 映射为低维隐表示 h，再由解码器重建为 x̂。其训练目标是使重建输出尽量接近原输入，即最小化重建误差（如均方误差或交叉熵）。分类准确率、生成对抗中的判别难度、参数量都不是自编码器的基本训练目标。",
+          "optionChecks": [
+            "A: 正确。自编码器最小化输入与重建输出之间的误差，这是其重构损失。",
+            "B: 错误。最大化分类准确率是分类任务目标，不是自编码器训练目标。",
+            "C: 错误。最大化生成样本与真实样本的判别难度属于生成对抗网络的思想。",
+            "D: 错误。最小化模型参数量属于模型压缩/正则化考虑，不是自编码器训练时优化的基本目标。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "c5327f0abe061d4ab9bcb530cf05fa72bf951f9038884682db68840ac3a59e98",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "若按术语习惯，也可接受“隐”或“编码”，但题干已用 bottleneck 提示，标准填“瓶颈”。",
+        "result": {
+          "id": "dl-c08-n01-q2",
+          "derivation": "自编码器的编码器把输入压缩到中间低维表示，该层/表示位于网络中间、信息通道最窄，常称为瓶颈表示（bottleneck representation），也常称隐表示/编码表示。题目已给出“（bottleneck）”，因此填“瓶颈”最直接。",
+          "optionChecks": [],
+          "finalAnswer": "瓶颈",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "若按术语习惯，也可接受“隐”或“编码”，但题干已用 bottleneck 提示，标准填“瓶颈”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:若按术语习惯，也可接受“隐”或“编码”，但题干已用 bottleneck 提示，标准填“瓶颈”。"
+      ]
+    },
+    {
+      "id": "dl-c08-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "18c17d2544de7285d064dd7cbee727b0b9a8167e7b6cd06c5820380905fe4ccb",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n02-q2",
+          "derivation": "VAE 训练时最大化对数边际似然 log p(x) 的下界，该下界称为证据下界（Evidence Lower Bound），英文缩写为 ELBO。",
+          "optionChecks": [],
+          "finalAnswer": "ELBO",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "3c58ea4b11185f50b07daae8cd2a2cecd6ad5efbbd176c5c3c52c430d41cb27b",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n02-q3",
+          "derivation": "ELBO 可由 log p(x) = ELBO + KL(q(z|x)||p(z|x)) 得到，其中 ELBO = E_{q(z|x)}[log p(x|z)] - KL(q(z|x)||p(z))。第一项为重构项，促使解码器从潜变量还原输入；第二项为 KL 项，约束近似后验接近先验。若 KL 权重过大，优化会强烈压缩 q(z|x) 使其接近先验 p(z)，导致潜变量几乎不携带输入信息，解码器忽略 z，即后验坍塌。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "ELBO 写作 E_{q(z|x)}[log p(x|z)] - KL(q(z|x)||p(z))。重构项衡量给定潜变量时重建输入的对数似然，作用为让解码器准确重构；KL 项衡量近似后验与先验的差异，作用为对潜空间正则化，使后验分布接近先验并保持连续、可采样。",
+              "answer": "ELBO = E_{q(z|x)}[log p(x|z)] - KL(q(z|x)||p(z))；重构项促使准确重构输入，KL 项正则化潜空间使其接近先验。"
+            },
+            "p2": {
+              "steps": "KL 权重过大时，KL(q(z|x)||p(z)) 在总目标中占主导。为降低该项，编码器输出会趋于先验 p(z)，使 q(z|x) 几乎不依赖 x，潜变量 z 与输入 x 近似独立。此时重构项无法通过 z 获得输入信息，解码器倾向于忽略 z 而直接建模边缘分布，表现为后验坍塌。",
+              "answer": "因为过大的 KL 权重迫使 q(z|x) 接近先验 p(z)，使潜变量几乎不携带输入信息，解码器忽略潜变量，从而发生后验坍塌。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "bf12540e9d807089da24504f4b1b0f4e437ef3bb6fa5bd33725ce6cdaaccf00d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n01-q3",
+          "type": "short",
+          "derivation": "（1）自编码器由编码器 f 和解码器 g 组成，训练目标通常是最小化重构误差 L(x, g(f(x)))。若瓶颈维度不小于输入维度且没有稀疏、噪声、KL、权重衰减等正则约束，则存在一个平凡最优解：编码器学习恒等映射（或可逆线性变换），解码器学习其逆映射，从而对任意训练样本甚至任意输入都精确重构，损失为 0。由于该解在所有可行解中损失最小，梯度下降会倾向于收敛到这类解；此时隐空间没有压缩，也没有学到有意义的低维表示，模型退化为恒等映射。\n（2）普通 AE 的训练目标是 min E_{x~p_data}[L(x, g(f(x)))]，只要求对输入本身重构好；去噪自编码器（DAE）先对输入加噪得到 x̃（如高斯噪声、masking 噪声），训练目标是 min E_{x~p_data, x̃~q(x̃|x)}[L(x, g(f(x̃)))]，即从损坏版本恢复原始干净输入，迫使编码器学习鲁棒、结构化的特征并抑制噪声。普通 AE 不能直接随机采样生成新样本的原因：普通 AE 只训练了编码器与解码器在训练数据点附近的对应关系，隐空间没有概率分布约束，编码结果可能分散、不连续、存在空洞；从先验（如标准正态）随机采样得到的 z 往往落在未训练区域，解码器没有在该区域学习过，输出可能无意义。VAE 通过 KL 正则使隐空间接近先验分布，才支持从先验采样再解码生成。",
+          "optionChecks": [],
+          "finalAnswer": "（1）瓶颈维度过大且无正则时，恒等映射（编码器≈恒等、解码器≈其逆）可使重构误差为 0，是最小损失解，故可能学成恒等映射，隐空间无压缩、无有效表示。（2）普通 AE 目标为最小化对原始输入的重构误差 E[L(x,g(f(x)))]；去噪 AE 目标为对加噪输入 x̃ 编码后重构干净输入，即 E_{x,x̃}[L(x,g(f(x̃)))]，学习去噪与鲁棒特征。普通 AE 的隐空间无概率分布约束、不连续且有空洞，直接从先验随机采样得到的 z 多落在未训练区域，解码结果无意义，故不能直接随机采样生成新样本。",
+          "parts": {
+            "p1": {
+              "steps": "写出 AE 重构损失 L(x,g(f(x)))。当瓶颈维度≥输入维度且无正则项时，取 f=id、g=id（或互逆变换）可使损失为 0，这是全局最小；因此优化会倾向该平凡解，编码不压缩、不提取有效特征，即学成恒等映射。",
+              "answer": "瓶颈过大且无正则时，恒等映射使重构误差为 0，是最优解，故 AE 可能退化为恒等映射，隐空间无压缩和有效表示。"
+            },
+            "p2": {
+              "steps": "普通 AE：min E_{x~p_data}[L(x,g(f(x)))]，只重构输入本身。去噪 AE：对 x 加噪得 x̃~q(x̃|x)，min E_{x,x̃}[L(x,g(f(x̃)))]，要求从损坏输入恢复干净输入，从而学到鲁棒、结构化特征。普通 AE 的隐空间无分布约束，编码点可能不连续、有空洞；从先验随机采样的 z 常落在未训练区域，解码器未学习该区域映射，生成结果无意义，故不能直接随机采样生成新样本。",
+              "answer": "普通 AE 最小化 E[L(x,g(f(x)))]；去噪 AE 最小化 E_{x,x̃}[L(x,g(f(x̃)))]，即从加噪输入重构干净输入。普通 AE 隐空间无概率约束、不连续且有空洞，先验随机采样的 z 多落在未训练区域，解码无意义，故不能直接随机采样生成新样本。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "d838a22cd9dca1b6aaa423f47df7e44d6380daca970f0e784fa3e6fbf637fc3c",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n02-q1",
+          "type": "single",
+          "derivation": "VAE 需要从编码器输出的近似后验 q(z|x)=N(mu, diag(sigma^2)) 中采样 z，但采样操作不可直接对 mu、sigma 求导。重参数化技巧令 eps~N(0,I)，并写 z = mu + sigma ⊙ eps，把随机性移到与参数无关的 eps 上，使 z 对 mu、sigma 可微，从而可用反向传播训练。逐项检查：A 正确；B 用 argmax(mu) 不是采样且不可微；C 直接用均值丢失随机性，不是重参数化采样；D 从数据分布直接采样与 VAE 隐变量后验采样不符。",
+          "optionChecks": [
+            "A: 正确，z = mu + sigma ⊙ eps，eps~N(0,I)，随机性独立于参数，可反向传播。",
+            "B: 错误，argmax(mu) 不是采样，且不可微。",
+            "C: 错误，直接用均值丢失随机采样，不是重参数化技巧。",
+            "D: 错误，VAE 从近似后验 N(mu,sigma^2) 采样，而非从数据分布直接采样。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "2968bb5ae3583fc50c15b3b235d7927d73703bb731de80a964dd75056d04f1b8",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n03-q1",
+          "derivation": "GAN 由生成器 G 与判别器 D 对抗训练。判别器 D 的目标是尽量区分真实样本与生成样本；生成器 G 的目标是生成足以以假乱真的样本，使判别器 D 将其判为真实。标准 minimax 目标中，G 最小化 log(1-D(G(z)))（或等价地最大化 D(G(z))），即让判别器把生成样本判为真实。",
+          "optionChecks": [
+            "A: 最小化重建误差是自编码器等重建型模型的目标，不是 GAN 中 G 的对抗训练目标，不成立。",
+            "B: 让判别器把生成样本判为真实，正是 G 的对抗目标，成立。",
+            "C: 最大化判别器自身准确率是判别器 D 的训练目标，与生成器 G 的目标相反，不成立。",
+            "D: 不断增加模型参数量不是训练目标，且与 GAN 对抗机制无关，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "37925eef68ff623bca9294d60104fd20c20d68dbc8658e671b8ccea432b418a6",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n03-q2",
+          "derivation": "GAN 训练中，若生成器只反复产生少数能骗过判别器的样本，而未能覆盖真实数据分布的多个模式，则生成样本多样性下降、丢失数据分布多样性，这一现象在生成模型文献中称为模式坍塌（mode collapse）。",
+          "optionChecks": [],
+          "finalAnswer": "模式",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "5bd510a2f99bd67d86057f5366847a2f7cda90eefffa9c6a1f3ccd882c34d499",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n03-q3",
+          "derivation": "（1）GAN 的极小极大目标为 min_G max_D V(D,G)=E_{x~p_data(x)}[log D(x)]+E_{z~p_z(z)}[log(1-D(G(z)))]，其中 D(x) 表示判别器把真实样本判为真的概率，G(z) 表示生成器把噪声 z 映射为样本。交替训练流程：每轮先固定 G，用真实样本和生成样本更新 D 以最大化 V(D,G)（或最小化 -V）；再固定 D，更新 G 以最小化 E_z[log(1-D(G(z)))]（实践中常用非饱和形式最大化 E_z[log D(G(z))]）；重复直至收敛或达到迭代次数。\n（2）判别器过强时，对生成样本 D(G(z)) 接近 0，log(1-D(G(z))) 关于 D(G(z)) 的导数约为 -1/(1-D)≈-1，但经 D 反传到 G 的梯度会因 D 对生成样本的判别饱和而变得很小，导致生成器梯度消失、难以改进。稳定化技巧可给：使用非饱和损失（G 最大化 log D(G(z))）；限制判别器能力/更新频率（如 D 与 G 更新步数比、梯度惩罚、谱归一化、标签平滑、加噪声等）。",
+          "optionChecks": [],
+          "finalAnswer": "（1）min_G max_D V(D,G)=E_{x~p_data}[log D(x)]+E_{z~p_z}[log(1-D(G(z)))]；交替训练：固定G更新D最大化V，固定D更新G最小化V（或最大化非饱和项），反复迭代。（2）D过强使D(G(z))趋近0，生成器损失饱和、梯度消失；稳定化技巧：采用非饱和损失、限制D能力/更新频率（或梯度惩罚、谱归一化、标签平滑等）。",
+          "parts": {
+            "p1": {
+              "steps": "写出期望形式目标；说明先更新D再更新G的交替优化。",
+              "answer": "min_G max_D E_{x~p_data}[log D(x)]+E_{z~p_z}[log(1-D(G(z)))]；交替训练：固定G，更新D最大化目标；固定D，更新G最小化目标（实践中常用非饱和形式），循环迭代。"
+            },
+            "p2": {
+              "steps": "分析D过强时D(G(z))接近0，log(1-D(G(z)))饱和导致对G的梯度很小；给出稳定化方法。",
+              "answer": "判别器过强会使生成样本被判定为假，生成器损失饱和、梯度消失；稳定化技巧包括使用非饱和损失、限制判别器能力或更新频率（也可用梯度惩罚、谱归一化、标签平滑等）。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "3351073729350dae4b323c06b6b968567116237bfed9775934e41a8c0833ea61",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n04-q1",
+          "derivation": "扩散模型的生成/采样过程是从纯随机噪声（通常是标准高斯噪声）开始，通过反向扩散过程迭代多步去噪，逐步得到样本。A 描述一次前向直接输出，不符合扩散采样；C 描述前向加噪过程，不是采样生成；D 描述 GAN 的对抗生成。因此正确选项为 B。",
+          "optionChecks": [
+            "A: 错误，扩散采样不是一次前向直接输出样本。",
+            "B: 正确，从随机噪声出发迭代多步去噪生成样本。",
+            "C: 错误，从真实数据逐步加噪是前向扩散过程，不是采样生成。",
+            "D: 错误，生成器与判别器对抗生成属于 GAN。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "54f3ad4690007316a39e77c3f02b50d14ddc0bdcf9588204b384c4dd97597c5f",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n04-q2",
+          "derivation": "扩散模型（如DDPM）定义前向过程 q(x_t|x_{t-1}) 为预先设定的加噪分布，训练时让网络 ε_θ(x_t,t) 去拟合从 x_0 到 x_t 过程中实际加入的噪声 ε。因此空格应填“噪声”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "噪声",
+            "加入的噪声",
+            "noise"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "dl-c08-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "1dd876243cadb08a0ff4e9d3cfcedaf310176b33b89621ea317b129f47451103",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "dl-c08-n04-q3",
+          "derivation": "逐项判断：A 前向加噪过程的转移核（如 β_t 或 α_t 调度）是预先定义、无需学习的，正确；B 反向去噪过程 p_θ(x_{t-1}|x_t) 由神经网络参数化并学习，正确；C 采样需要迭代多步，步数越多通常越慢，但离散化更细、生成质量可能更好，正确；D 扩散模型生成需要从纯噪声开始迭代多步反向去噪，并非一次前向即可生成完整样本，错误。故正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 前向加噪过程是预先定义的，不需要学习——正确",
+            "B: 反向去噪过程由网络学习——正确",
+            "C: 采样步数越多通常越慢，但生成质量可能更好——正确",
+            "D: 扩散模型一次前向即可生成完整样本——错误，需多步迭代反向去噪"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "dl-c08-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

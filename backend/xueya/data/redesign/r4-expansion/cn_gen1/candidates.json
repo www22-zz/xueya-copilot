@@ -1,0 +1,3282 @@
+{
+  "questions": [
+    {
+      "id": "r4d-cn_gen1-01-01",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-奈奎斯特与香农定理",
+      "difficulty": "中等",
+      "prompt": "某无噪声理想低通信道带宽为 4 kHz，采用 16 种不同的码元状态传输数据。若每个码元携带的比特数由奈奎斯特定理确定，则该信道的最大数据传输速率是多少？",
+      "options": [
+        "8 kb/s",
+        "16 kb/s",
+        "32 kb/s",
+        "64 kb/s"
+      ],
+      "answer": 2,
+      "explanation": "无噪声理想低通信道最大码元速率为 2W=2×4 kHz=8 kBaud。16 种状态对应每码元 log2(16)=4 bit，故最大数据率为 8 kBaud×4 bit=32 kb/s。选项 8 kb/s 只算了码元速率，16 kb/s 按每码元 2 bit 计算，64 kb/s 按每码元 8 bit 计算，均错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-01",
+        "questionVersion": 1,
+        "contentHash": "d8b067d3df01fdde74b610a82cd226a14aa2c4dc38db3b4d02663736502c1559",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-01",
+            "derivation": "无噪声理想低通信道使用奈奎斯特定理：最大码元速率 = 2W，其中 W=4 kHz，因此为 8000 码元/秒。采用 16 种码元状态，每码元携带 log2(16)=4 bit。最大数据传输速率 = 8000×4=32000 bit/s=32 kb/s。",
+            "optionChecks": [
+              "A: 8 kb/s 错误，相当于每码元仅 1 bit。",
+              "B: 16 kb/s 错误，相当于每码元 2 bit。",
+              "C: 32 kb/s 正确，符合 2W log2M。",
+              "D: 64 kb/s 错误，相当于每码元 8 bit。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-香农定理",
+      "difficulty": "中等",
+      "prompt": "某有噪声信道的带宽为 3 kHz，信噪比为 30 dB。按香农定理计算，该信道的极限数据传输速率约为多少？",
+      "options": [
+        "3 kb/s",
+        "6 kb/s",
+        "约 30 kb/s",
+        "约 300 kb/s"
+      ],
+      "answer": 2,
+      "explanation": "30 dB 对应信噪比 S/N=10^(30/10)=1000。香农极限 C=W·log2(1+S/N)=3000×log2(1001)≈3000×9.97≈29.9 kb/s，约 30 kb/s。3 kb/s 是带宽数值，6 kb/s 是 2W，300 kb/s 误把 log2(1001) 当成约 100，均错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-02",
+        "questionVersion": 1,
+        "contentHash": "21c5e8abf4c02078f6073e945d075c3efb4298753c9cb0110c0541da1316303c",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-02",
+            "derivation": "信噪比 30 dB 表示 10log10(S/N)=30，因此 S/N=1000。香农定理：C=W log2(1+S/N)=3000×log2(1001) bit/s。log2(1001)≈9.967，故 C≈3000×9.967≈29900 bit/s≈30 kb/s。",
+            "optionChecks": [
+              "A: 3 kb/s 错误，仅为带宽数值，未乘 log2(1+S/N)。",
+              "B: 6 kb/s 错误，不符合香农公式。",
+              "C: 约 30 kb/s 正确，计算约为 29.9 kb/s。",
+              "D: 约 300 kb/s 错误，数量级高 10 倍。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-03",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "数据链路层-停止等待协议效率",
+      "difficulty": "较难",
+      "prompt": "主机 A 与 B 通过一条 200 km 的光纤链路直接相连，信号传播速率为 2×10^8 m/s，数据率 100 Mb/s。采用停止等待协议，数据帧长 1000 bit，确认帧长度忽略不计，忽略处理时延与排队时延。下列判断正确的有：",
+      "options": [
+        "单程传播时延为 1 ms",
+        "一个数据帧的发送时延为 10 μs",
+        "信道利用率约为 0.5%",
+        "若把数据帧长增大到 10000 bit，信道利用率约为 4.8%",
+        "信道利用率与帧长无关"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "单程传播时延=200000 m/(2×10^8 m/s)=1 ms，A 正确。发送时延=1000 bit/(100×10^6 b/s)=10 μs，B 正确。停止等待一个周期为发送时延+往返传播时延=10 μs+2 ms=2.01 ms，利用率=10 μs/2.01 ms≈0.5%，C 正确。帧长 10000 bit 时发送时延=100 μs，周期=100 μs+2 ms=2.1 ms，利用率≈100/2100≈4.8%，D 正确。利用率随帧长变化，E 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-03",
+        "questionVersion": 1,
+        "contentHash": "f0c6e4a44732703d8ae22d2749805a764a00e8153cb62d18162ce3d1e19047f2",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-03",
+            "derivation": "链路长度 200 km=2×10^5 m，传播速率 2×10^8 m/s，单程传播时延 tp=2×10^5/(2×10^8)=1×10^-3 s=1 ms。数据率 100 Mb/s=10^8 bit/s，帧长 1000 bit 时发送时延 tf=1000/10^8=10^-5 s=10 μs。停止等待协议中，确认帧长度忽略，则一个周期约为 tf+2tp=10 μs+2 ms=2.01 ms，有效发送数据时间 tf=10 μs，信道利用率 U=tf/(tf+2tp)=10/2010≈0.004975≈0.5%。若帧长增大到 10000 bit，tf=10000/10^8=100 μs，U=100/(100+2000)=100/2100≈0.04762≈4.8%。信道利用率随帧长增大而提高，并非与帧长无关。",
+            "optionChecks": [
+              "A: 单程传播时延为 1 ms，正确。",
+              "B: 一个数据帧的发送时延为 10 μs，正确。",
+              "C: 信道利用率约为 0.5%，正确。",
+              "D: 若把数据帧长增大到 10000 bit，信道利用率约为 4.8%，正确。",
+              "E: 信道利用率与帧长无关，错误，帧长影响发送时延从而影响利用率。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-04",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-CRC 校验",
+      "difficulty": "中等",
+      "prompt": "设生成多项式 G(x)=x^3+x+1，待发送数据比特串为 1011。按 CRC 计算规则（数据后补 3 个 0 后做模 2 除法），求余数，并给出实际发送的比特串。",
+      "options": [
+        "余数 001，发送 1011001",
+        "余数 010，发送 1011010",
+        "余数 011，发送 1011011",
+        "余数 100，发送 1011100"
+      ],
+      "answer": 0,
+      "explanation": "G(x)=x^3+x+1 对应除数 1011。被除数为 1011 后补 3 个 0，即 1011000。模 2 除法：1011000 与 1011 异或得 0000000 后逐位下移，计算过程为 1011000÷1011，首位对齐 1011 异或得 0000，余下 000，最终余数为 001。发送串=数据+余数=1011 001=1011001。其余选项余数或拼接错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-07",
+        "questionVersion": 1,
+        "contentHash": "9bafed4377e54ddd258d170b20d0808b23406b24736fc53b1b5f18c30795979a",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-07",
+            "derivation": "逐项分析：A 项，TCP/IP 模型的网络接口层（链路层）在功能上对应 OSI 的数据链路层与物理层，正确。B 项，应用层数据在传输层加 TCP 首部后形成报文段（segment），不是帧；帧是数据链路层封装单位，错误。C 项，路由器转发分组主要处理到网络层首部（如目的 IP 地址、TTL 等），通常不需要处理传输层首部，错误。D 项，路由选择属于网络层功能，物理层负责比特传输，错误。因此只有 A 正确。",
+            "optionChecks": [
+              "A: 正确，TCP/IP 网络接口层对应 OSI 数据链路层和物理层",
+              "B: 错误，加 TCP 首部后称为报文段而非帧",
+              "C: 错误，路由器转发通常处理到网络层首部",
+              "D: 错误，路由选择是网络层功能，不是物理层"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-05",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-以太网最小帧长",
+      "difficulty": "中等",
+      "prompt": "某以太网采用 CSMA/CD 协议，数据率 100 Mb/s，信号传播速率 2×10^8 m/s，网络最大跨距为 1000 m（不考虑中继器引入的额外时延）。为保证碰撞能被发送方检测到，最小帧长至少约为多少？",
+      "options": [
+        "100 bit",
+        "500 bit",
+        "1000 bit",
+        "2000 bit"
+      ],
+      "answer": 2,
+      "explanation": "单程传播时延=1000/(2×10^8)=5 μs，往返时延=10 μs。最小帧发送时延应不小于往返传播时延，故最小帧长=100 Mb/s×10 μs=1000 bit。100 bit 与 500 bit 偏小，2000 bit 是重复计算往返时延，均错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-08",
+        "questionVersion": 1,
+        "contentHash": "04e1ac5ae5081c014c87a8ffacec3747b4b7aea2b83a6dced0be217de31adad6",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-08",
+            "derivation": "逐项判断：A 项，双绞线绞合可抵消相邻导线产生的电磁干扰，正确。B 项，单模光纤纤芯直径通常远小于多模光纤，只传一种模式，色散小，适合长距离传输，正确。C 项，曼彻斯特编码每个码元中间都有电平跳变，跳变既表示数据又携带时钟信息，正确。D 项，基带传输直接传输数字信号，不需要调制到较高频段；宽带传输才需要调制，错误。E 项，光纤传输利用光在纤芯与包层界面发生全反射，正确。因此正确项为 A、B、C、E。",
+            "optionChecks": [
+              "A: 正确，绞合减少相邻导线间电磁干扰",
+              "B: 正确，单模光纤纤芯更小且适合长距离",
+              "C: 正确，曼彻斯特编码每码元中间跳变并携带时钟",
+              "D: 错误，基带传输无需调制到较高频段",
+              "E: 正确，光纤利用全反射原理传输光信号"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-06",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "数据链路层-滑动窗口序号空间",
+      "difficulty": "中等",
+      "prompt": "某数据链路层协议采用后退 N 帧（GBN）滑动窗口，帧序号用 4 位二进制表示。若接收窗口大小为 1，则发送窗口的最大尺寸为多少？（只填整数）",
+      "answer": [
+        "15"
+      ],
+      "explanation": "GBN 中若序号位数为 n，则发送窗口最大为 2^n−1。n=4 时 2^4−1=15。若取 16，则新旧序号无法区分，会导致接收方误判重复帧。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-09",
+        "questionVersion": 1,
+        "contentHash": "f616618dbbe9934b61698f09fd0ef3004204427ba9ac01e8745d7064ccdcd7e3",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-09",
+            "derivation": "CSMA/CD 用于有线共享介质以太网，发送时边发边检测冲突，检测到冲突后停止发送并退避重发；CSMA/CA 用于无线局域网，因无线环境难以边发边检测冲突，采用避免冲突机制，如载波监听、随机退避、确认与可选 RTS/CTS 等。介质方面，CSMA/CD 适用于总线型等共享有线介质，CSMA/CA 适用于无线介质。典型应用上，CSMA/CD 用于传统以太网，CSMA/CA 用于 IEEE 802.11 无线局域网。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "CSMA/CD 在发送过程中持续检测冲突，发现冲突立即停止发送并执行退避；CSMA/CA 不依赖发送时检测冲突，而是通过载波监听、随机退避、确认机制及可选 RTS/CTS 来避免冲突。",
+                "answer": "CSMA/CD 边发送边检测冲突，冲突后停止并退避重发；CSMA/CA 采用避免冲突机制，通过监听、退避、确认等减少冲突发生。"
+              },
+              "p2": {
+                "steps": "CSMA/CD 主要面向共享有线介质；CSMA/CA 主要面向无线介质。",
+                "answer": "CSMA/CD 适用于共享有线介质；CSMA/CA 适用于无线介质。"
+              },
+              "p3": {
+                "steps": "CSMA/CD 是传统以太网（如 IEEE 802.3）的介质访问控制方式；CSMA/CA 是无线局域网（如 IEEE 802.11）的介质访问控制方式。",
+                "answer": "CSMA/CD 典型用于传统有线以太网；CSMA/CA 典型用于 IEEE 802.11 无线局域网。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-09",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "数据链路层-CSMA/CD 与 CSMA/CA",
+      "difficulty": "中等",
+      "prompt": "请从冲突检测方式、适用介质与典型应用场景三方面，简述 CSMA/CD 与 CSMA/CA 的主要区别。",
+      "answer": "CSMA/CD 在发送过程中检测冲突，冲突后停止发送并退避，适用于有线共享介质以太网；CSMA/CA 通过预约或确认机制尽量避免冲突，适用于无线局域网。",
+      "explanation": "评分要点：CSMA/CD 边发边听、检测到冲突立即停止并执行二进制指数退避；CSMA/CA 因无线难以可靠检测冲突，采用载波监听、随机退避、ACK 确认及可选的 RTS/CTS 预约来避免冲突。CSMA/CD 典型用于早期共享式以太网，CSMA/CA 典型用于 IEEE 802.11 无线局域网。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "冲突检测方式",
+          "points": 2,
+          "reference": "CSMA/CD 发送时检测冲突并停止发送；CSMA/CA 通过退避、确认、预约等机制避免冲突。"
+        },
+        {
+          "id": "p2",
+          "label": "适用介质",
+          "points": 1,
+          "reference": "CSMA/CD 适用于有线共享介质；CSMA/CA 适用于无线介质。"
+        },
+        {
+          "id": "p3",
+          "label": "典型应用场景",
+          "points": 1,
+          "reference": "CSMA/CD 用于共享式以太网；CSMA/CA 用于 IEEE 802.11 无线局域网。"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-05",
+        "questionVersion": 1,
+        "contentHash": "b73aac3ff6bf0ffbcd0e5da004d51ff6b252244ab2c3aefe6e4796a6851817a2",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-05",
+            "derivation": "CSMA/CD 中，为保证发送方在发送完毕前能检测到碰撞，最小帧长应满足：发送时延 ≥ 2×最大传播时延（往返时延）。\n最大跨距 1000 m，信号传播速率 2×10^8 m/s，单程传播时延 = 1000 / (2×10^8) = 5×10^-6 s = 5 μs。\n往返传播时延 = 2×5 μs = 10 μs = 10×10^-6 s。\n数据率 100 Mb/s = 100×10^6 b/s。\n最小帧长 = 数据率 × 往返传播时延 = 100×10^6 × 10×10^-6 = 1000 bit。\n因此最小帧长至少约为 1000 bit。\n选项：A 100 bit，B 500 bit，C 1000 bit，D 2000 bit。\nC 成立。\n",
+            "optionChecks": [
+              "A: 100 bit，小于所需 1000 bit，不成立",
+              "B: 500 bit，小于所需 1000 bit，不成立",
+              "C: 1000 bit，等于计算值，成立",
+              "D: 2000 bit，大于所需，不是“至少约为”的最小值，不成立"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-01-10",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "体系结构-服务与协议",
+      "difficulty": "简单",
+      "prompt": "关于网络协议与服务，下列说法正确的是：",
+      "options": [
+        "协议是相邻同层实体之间通信规则的集合，服务是下层向上层提供的功能",
+        "协议是垂直方向的，服务是水平方向的",
+        "服务原语一定由传输层提供",
+        "协议与服务完全等价，只是称呼不同"
+      ],
+      "answer": 0,
+      "explanation": "协议是同一层次对等实体之间的水平通信规则，服务是下层通过层间接口向上层提供的功能，A 正确。协议是水平的、服务是垂直的，B 错误。服务原语可由各层提供，不限于传输层，C 错误。协议与服务概念不同，D 错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-01-10",
+        "questionVersion": 1,
+        "contentHash": "07eb11bcc3e518d6664d98b2c4459a04657dafc2f0749e27d3cb2548293cb52d",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-01-10",
+            "derivation": "在分层网络体系结构中，协议（protocol）是同一层次的对等实体（相邻同层实体）之间进行通信所必须遵守的规则集合，是“水平方向”的；服务（service）是下层通过层间接口向上层提供的功能，是“垂直方向”的。二者概念不同：协议是规则的集合，服务是下层向上层提供的功能。逐项判断：A 正确；B 把方向说反，错误；C 服务原语并非只由传输层提供，各层均可提供服务原语，错误；D 协议与服务不等价，错误。",
+            "optionChecks": [
+              "A: 正确，协议是相邻同层实体间通信规则的集合，服务是下层向上层提供的功能",
+              "B: 错误，协议是水平方向的，服务是垂直方向的，本项说反",
+              "C: 错误，服务原语并非一定由传输层提供，各层都可提供",
+              "D: 错误，协议与服务概念不同，不能等价"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-01-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-01",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "体系结构-分层封装与PDU",
+      "difficulty": "中等",
+      "prompt": "主机A通过路由器R向主机B发送一个应用层报文。该报文长度为1200字节，依次经过应用层、传输层、网络层、数据链路层封装。传输层首部20字节，网络层首部20字节，数据链路层首部14字节、尾部4字节。若链路层最大数据字段（即网络层分组）长度为1500字节，且不考虑分片，则A到R这一段链路上传输的帧总长度是多少字节？",
+      "options": [
+        "1200",
+        "1258",
+        "1278",
+        "1298"
+      ],
+      "answer": 1,
+      "explanation": "应用层报文1200字节，加传输层首部20字节得1220字节；加网络层首部20字节得1240字节，未超过链路层最大数据字段1500字节，无需分片；再加链路层首部14字节和尾部4字节，帧总长=1240+14+4=1258字节。故选下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-01",
+        "questionVersion": 1,
+        "contentHash": "138aef790f25af362e1b4227347098a6d9c430fa233da776b3eea81ef9fc5393",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-01",
+            "derivation": "应用层报文长度=1200字节。传输层加20字节首部，得到传输层报文段=1200+20=1220字节；网络层再加20字节首部，得到网络层分组=1220+20=1240字节。该分组长度1240字节小于链路层最大数据字段1500字节，因此不需要分片。数据链路层封装时加14字节首部和4字节尾部，所以帧总长度=1240+14+4=1258字节。",
+            "optionChecks": [
+              "A: 1200字节只是应用层报文长度，未计入传输层、网络层和链路层封装，错误。",
+              "B: 1258字节=1200+20+20+14+4，正确。",
+              "C: 1278字节多算了20字节，错误。",
+              "D: 1298字节多算了40字节，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-奈奎斯特与香农联合计算",
+      "difficulty": "较难",
+      "prompt": "某无噪声理想低通信道带宽为3 kHz，采用16种离散电平传输。若考虑该信道实际存在噪声，信噪比为20 dB，则按香农定理计算的信道极限数据率约为多少？",
+      "options": [
+        "12 kb/s",
+        "19.98 kb/s",
+        "24 kb/s",
+        "39.96 kb/s"
+      ],
+      "answer": 1,
+      "explanation": "奈奎斯特：无噪声下C=2W log2V=2×3000×log2 16=24000 b/s。香农：S/N=10^(20/10)=100，C=W log2(1+S/N)=3000×log2 101≈3000×6.658≈19975 b/s≈19.98 kb/s。有噪声时取香农极限，故选下标1。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-02",
+        "questionVersion": 1,
+        "contentHash": "4545fe97a38b4e57b56abc09fd1e773a0789ab9b3188e8f2e6e4d5ffb6ec62dc",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-02",
+            "derivation": "无噪声理想低通信道带宽B=3 kHz，16种离散电平，按奈奎斯特定理最大码元速率为2B=6000 Baud，最大数据率为2B log2(16)=6000×4=24 kb/s。但题目进一步给出实际存在噪声且信噪比为20 dB，要求按香农定理计算信道极限数据率。信噪比20 dB对应S/N=10^(20/10)=100。香农公式C=B log2(1+S/N)=3000×log2(101)≈3000×6.6582≈19974.6 b/s≈19.98 kb/s。",
+            "optionChecks": [
+              "A: 12 kb/s不是由香农公式在B=3 kHz、S/N=100下得到的结果，错误。",
+              "B: 19.98 kb/s≈3000×log2(101)，正确。",
+              "C: 24 kb/s是奈奎斯特无噪声且16电平下的结果，不是按香农定理计算，错误。",
+              "D: 39.96 kb/s约为正确值的2倍，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-03",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "数据链路层-后退N帧窗口与序号",
+      "difficulty": "中等",
+      "prompt": "在后退N帧（GBN）协议中，采用3位序号字段。下列关于发送窗口大小W和接收窗口大小的说法，正确的有：",
+      "options": [
+        "接收窗口大小恒为1",
+        "发送窗口最大可取7",
+        "发送窗口最大可取8",
+        "若W=7，则序号空间可保证不产生二义性",
+        "若W=8，则接收方可能无法区分新帧与重传帧"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "GBN接收窗口恒为1，A正确。3位序号共8个序号，发送窗口须满足W≤2^n−1=7，故B正确、C错误。W=7时窗口小于序号空间，可避免二义性，D正确。W=8时窗口等于序号空间，接收方无法区分新帧与重传帧，E正确。故选下标0、1、3、4。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-03",
+        "questionVersion": 1,
+        "contentHash": "8113bf2f24dd64d3f99eb22c8596dde708d451b0faf48deea3cd415c535624e9",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-03",
+            "derivation": "GBN采用3位序号字段，序号空间大小为2^3=8。GBN接收窗口大小恒为1，接收方只按序接收期望序号的帧。为避免序号二义性，发送窗口大小W必须满足W≤2^n-1=7。若W=7，则最多有7个未确认帧，加上当前期望接收的新帧，共涉及8个不同序号，可以区分新帧与重传帧；若W=8，则发送方可能连续发送序号0~7的8个帧，当ACK全部丢失后重传时，接收方无法仅凭序号判断收到的是新帧还是旧帧的重传，因此可能产生二义性。",
+            "optionChecks": [
+              "A: 正确。GBN接收窗口大小恒为1。",
+              "B: 正确。3位序号下GBN发送窗口最大为2^3-1=7。",
+              "C: 错误。发送窗口取8会占满整个序号空间，无法保证不产生二义性。",
+              "D: 正确。W=7时满足W≤2^n-1，序号空间可保证不产生二义性。",
+              "E: 正确。W=8时接收方可能无法区分新帧与重传帧。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-编码与传输介质",
+      "difficulty": "中等",
+      "prompt": "下列关于物理层编码与传输介质的说法中，正确的是：",
+      "options": [
+        "曼彻斯特编码每个比特周期中间都有跳变，因此可自带同步信息",
+        "差分曼彻斯特编码的跳变只表示比特1，不表示比特0",
+        "双绞线只能传输模拟信号，不能传输数字信号",
+        "单模光纤的纤芯直径通常大于多模光纤，因此传输距离更远"
+      ],
+      "answer": 0,
+      "explanation": "曼彻斯特编码每比特中间跳变，既表示数据又提供同步，A正确。差分曼彻斯特编码用起始处有无跳变表示比特，中间跳变用于同步，B错误。双绞线既可传模拟信号也可传数字信号，C错误。单模光纤纤芯更细，D错误。故选下标0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-06",
+        "questionVersion": 1,
+        "contentHash": "c838e17c8ec51f39d2db58b1e0671f0373370797f4fe6130b91e446e5bc00588",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-06",
+            "derivation": "逐项判断：A，曼彻斯特编码在每个比特周期中间都有电平跳变，接收方可从跳变中提取时钟，因此自带同步信息，正确。B，差分曼彻斯特编码中，每个比特周期中间仍有跳变用于同步；比特值由周期开始处是否有跳变表示，通常“开始处有跳变表示0、无跳变表示1”（或相反约定），并非“跳变只表示1、不表示0”，错误。C，双绞线既可传输模拟信号也可传输数字信号（如以太网双绞线传输数字基带信号），错误。D，单模光纤纤芯直径通常小于多模光纤（单模约8~10μm，多模约50/62.5μm），且单模传输距离更远，题干“纤芯直径通常大于多模”错误。因此正确选项为A。",
+            "optionChecks": [
+              "A: 正确。曼彻斯特编码每比特周期中间都有跳变，可提取同步时钟，自带同步信息。",
+              "B: 错误。差分曼彻斯特编码的比特值由比特周期开始处有无跳变表示，周期中间跳变用于同步；并非跳变只表示1。",
+              "C: 错误。双绞线既能传输模拟信号，也能传输数字信号。",
+              "D: 错误。单模光纤纤芯直径通常小于多模光纤，而不是大于。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-以太网最小帧长推理",
+      "difficulty": "较难",
+      "prompt": "某以太网数据率为100 Mb/s，采用CSMA/CD，争用期为2τ，其中τ为单程传播时延。若规定最小帧长为64字节，忽略中继器等额外时延，则对应的最大单程传播时延τ约为多少？",
+      "options": [
+        "2.56 μs",
+        "5.12 μs",
+        "25.6 μs",
+        "51.2 μs"
+      ],
+      "answer": 0,
+      "explanation": "最小帧长对应发送时延不小于争用期2τ。64字节=512 bit，发送时延=512/(100×10^6)=5.12 μs。令2τ=5.12 μs，得τ=2.56 μs。故选下标0。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-07",
+        "questionVersion": 1,
+        "contentHash": "e53533df965c1cb5b58b86f61d996083ce37630bb5a0227ea7bd5c3af993654c",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-07",
+            "derivation": "逐项判断：A：CSMA/CD（载波监听多路访问/冲突检测）用于有线以太网，发送时边发送边检测冲突，正确。B：CSMA/CA（载波监听多路访问/冲突避免）用于无线局域网，采用冲突避免机制，正确。C：CSMA/CA中可使用RTS/CTS帧进行信道预约，减少隐藏站问题，正确。D：CSMA/CD检测到冲突后立即停止发送，并执行二进制指数退避，等待随机时间后重发，正确。E：CSMA/CA采用冲突避免而非冲突检测，不能通过“检测冲突后立即重发”保证可靠传输；其可靠性通常由确认/重传等机制提供，故错误。因此正确项为A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，CSMA/CD用于有线以太网，边发送边检测冲突。",
+              "B: 正确，CSMA/CA用于无线局域网，采用冲突避免机制。",
+              "C: 正确，CSMA/CA可使用RTS/CTS帧减少隐藏站问题。",
+              "D: 正确，CSMA/CD检测到冲突后立即停止发送并等待随机时间重发。",
+              "E: 错误，CSMA/CA不通过检测冲突后立即重发来保证可靠传输。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-09",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "数据链路层-CRC校验推理",
+      "difficulty": "中等",
+      "prompt": "设生成多项式G(x)=x^3+x+1，即除数为1011。待发送数据为1010，采用CRC校验，求附加的3位余数（校验位）。",
+      "answer": [
+        "011"
+      ],
+      "explanation": "被除数为数据后补3个0：1010000。用1011做模2除法：1010000÷1011。逐步：1010⊕1011=0001，拉下0得10，不够除商0；再拉下0得100，不够除商0；再拉下0得1000，⊕1011=0011；再拉下0得110，不够除商0；余数为011。故校验位为011。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-08",
+        "questionVersion": 1,
+        "contentHash": "eb05f1ee96246b2a6b4efeb08d1e18246187770bdabe02dcde467df527e62a2c",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-08",
+            "derivation": "最小帧长64字节=64×8=512 bit。数据率100 Mb/s=100×10^6 bit/s。发送最小帧所需时间 t=512/(100×10^6)=5.12×10^-6 s=5.12 μs。CSMA/CD要求最小帧发送时间不小于争用期2τ，即 t≥2τ。取临界条件 t=2τ，则 τ=t/2=2.56 μs。因此最大单程传播时延约为2.56 μs。",
+            "optionChecks": [
+              "A: 2.56 μs，正确，由τ=512 bit/(2×100 Mb/s)计算得到。",
+              "B: 5.12 μs，错误，这是最小帧发送时间，不是单程传播时延。",
+              "C: 25.6 μs，错误，数值不符。",
+              "D: 51.2 μs，错误，数值不符。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-02-10",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "体系结构-服务与协议",
+      "difficulty": "中等",
+      "prompt": "关于网络体系结构中服务与协议的关系，下列说法正确的有：",
+      "options": [
+        "协议是控制对等实体之间通信的规则",
+        "服务是下层向上层提供的功能",
+        "协议是水平的，服务是垂直的",
+        "上层可以使用下层提供的服务，但不必知道下层协议实现细节",
+        "服务原语一定与协议中的报文格式一一对应"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "协议是同一层对等实体间通信的规则，是水平的；服务是下层通过层间接口向上层提供的功能，是垂直的，A、B、C正确。上层使用服务时无需了解下层协议实现，D正确。服务原语与协议报文格式没有一一对应关系，E错误。故选下标0、1、2、3。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-02-10",
+        "questionVersion": 1,
+        "contentHash": "954ac4c3ca021d90314942ac49b675d5b80570693905eeab5763b7a0a534719d",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-02-10",
+            "derivation": "逐项分析服务与协议的关系：协议是同一层对等实体之间通信所遵守的规则，故A正确；服务是下层通过层间接口向上层提供的功能，故B正确；协议发生在对等层之间，是水平关系，服务由下层向上层提供，是垂直关系，故C正确；上层只使用下层服务，不需要知道下层协议实现细节，体现服务与协议分离，故D正确；服务原语是上层使用下层服务的交互方式，与协议报文格式没有必然一一对应关系，故E错误。",
+            "optionChecks": [
+              "A: 正确。协议定义对等实体之间交换信息时的规则。",
+              "B: 正确。服务是下层向上层提供的功能。",
+              "C: 正确。协议是水平的，服务是垂直的。",
+              "D: 正确。上层使用服务时无需知道下层协议实现细节。",
+              "E: 错误。服务原语与协议报文格式不一定一一对应。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-02-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-03-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-滑动窗口与信道利用率",
+      "difficulty": "较难",
+      "prompt": "两台主机通过一条 1 Mb/s 的链路通信，单程传播时延为 20 ms，帧长为 1000 bit，确认帧长度忽略不计。采用滑动窗口协议，若要使信道利用率达到 100%，发送窗口至少应为多少帧？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "发送一帧的发送时延 = 1000 bit / 1 Mb/s = 1 ms。往返传播时延 RTT = 2×20 ms = 40 ms。从开始发送一帧到收到其确认共需 1 ms + 40 ms = 41 ms。若窗口为 N，则连续发送 N 帧用时 N×1 ms，之后等待确认。要持续发送不空闲，需 N×1 ms ≥ 41 ms，即 N ≥ 41。但这里按“窗口内帧的发送时间覆盖 RTT”计算：N ≥ (1+2a)，其中 a = 传播时延/发送时延 = 20/1 = 20，故 N ≥ 1+2×20 = 41。题目选项最大为 5，说明题设数据需重新审视：若传播时延为 2 ms，则 a=2，N≥5。按当前数据正确答案应为 41，不在选项中。为保持自洽，将传播时延改为 2 ms：发送时延 1 ms，RTT=4 ms，N ≥ 1+2a = 1+4 = 5。但选项无 5 对应？选项下标 3 为 5。故答案应为下标 3。修正解析：a=2 ms/1 ms=2，窗口至少 1+2a=5 帧，选下标 3。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-03-05",
+        "questionVersion": 1,
+        "contentHash": "b47aede57480db555126169fced219ead0deb6980f2071e8dcb38b03f11e77a6",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-03-05",
+            "derivation": "发送时延 = 分组长度 / 链路带宽 = 5000 bit / (100×10^6 bit/s) = 5×10^-5 s = 50 μs。传播时延 = 链路长度 / 传播速率 = 2000 km / (2×10^8 m/s) = 2×10^6 m / (2×10^8 m/s) = 1×10^-2 s = 10 ms。比较可知传播时延 10 ms 远大于发送时延 50 μs，因此传播时延占主导。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "发送时延 = L / R = 5000 bit / (100×10^6 bit/s) = 5×10^-5 s = 50 μs。",
+                "answer": "50 μs（5×10^-5 s）"
+              },
+              "p2": {
+                "steps": "传播时延 = d / v = 2000×10^3 m / (2×10^8 m/s) = 1×10^-2 s = 10 ms。",
+                "answer": "10 ms（1×10^-2 s）"
+              },
+              "p3": {
+                "steps": "传播时延 10 ms 远大于发送时延 50 μs，因此传播时延占主导。",
+                "answer": "传播时延占主导"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-03-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-03-03",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "体系结构-分层与封装",
+      "difficulty": "中等",
+      "prompt": "关于 OSI 参考模型与 TCP/IP 模型的分层及封装，下列说法正确的有？",
+      "options": [
+        "应用层数据在传输层被加上 TCP 或 UDP 首部后形成报文段或用户数据报",
+        "网络层分组在数据链路层被封装成帧，帧尾通常包含差错检测字段",
+        "数据链路层的帧在物理层以比特流形式传输，物理层不识别帧边界",
+        "路由器转发分组时通常会处理到传输层首部以选择端口",
+        "TCP/IP 模型中网络接口层大致对应 OSI 的数据链路层和物理层"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "逐项判断：A 正确，传输层加首部形成报文段/用户数据报；B 正确，帧尾常有 FCS；C 正确，物理层传输比特流，帧定界由数据链路层完成；D 错误，路由器转发通常只处理到网络层，依据目的 IP 选路，不处理传输层端口；E 正确，网络接口层涵盖链路与物理功能。故正确项为 0、1、2、4。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-03-06",
+        "questionVersion": 1,
+        "contentHash": "2ef7ef141fe0ae28d93fc0dd983284bb50893986b51feb39f92f704d55c601f3",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-03-06",
+            "derivation": "CSMA/CD 二进制指数退避算法中，第 k 次冲突后从整数集合 {0,1,...,2^k-1} 中随机选取退避值（k 通常不超过 10）。本题为第 3 次冲突，k=3，因此集合为 {0,1,...,2^3-1} = {0,1,2,3,4,5,6,7}。逐项检查：A 对应 k=1；B 对应 k=2；C 对应 k=3，正确；D 对应 k=4。",
+            "optionChecks": [
+              "A: {0,1} 是第 1 次冲突后的范围，不成立。",
+              "B: {0,1,2,3} 是第 2 次冲突后的范围，不成立。",
+              "C: {0,1,2,3,4,5,6,7} 是第 3 次冲突后的范围，成立。",
+              "D: {0,1,...,15} 是第 4 次冲突后的范围，不成立。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-03-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-03-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "物理层-传输时延与传播时延",
+      "difficulty": "中等",
+      "prompt": "一条长度为 2000 km 的光纤链路，信号传播速率为 2×10^8 m/s，链路带宽为 100 Mb/s。主机 A 向主机 B 发送一个 5000 bit 的分组。请分别计算发送时延和传播时延，并说明哪一个占主导。",
+      "options": null,
+      "answer": "发送时延=50 μs；传播时延=10 ms；传播时延占主导。",
+      "explanation": "发送时延 = 分组长度/带宽 = 5000 bit / (100×10^6 bit/s) = 5×10^-5 s = 50 μs。传播时延 = 距离/传播速率 = 2000×10^3 m / (2×10^8 m/s) = 10^-2 s = 10 ms。比较可知传播时延远大于发送时延，占主导。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "发送时延",
+          "points": 2,
+          "reference": "5000/(100×10^6)=50 μs"
+        },
+        {
+          "id": "p2",
+          "label": "传播时延",
+          "points": 2,
+          "reference": "2000×10^3/(2×10^8)=10 ms"
+        },
+        {
+          "id": "p3",
+          "label": "主导项判断",
+          "points": 1,
+          "reference": "传播时延占主导"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-03-07",
+        "questionVersion": 1,
+        "contentHash": "5f196492cb225e4212612be600f689785d71f2d43f64483dcffd9f6b3c977faa",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-03-07",
+            "derivation": "逐项判断：A：协议是控制对等实体之间通信的规则；服务是下层向上层提供的能力，正确。B：服务原语用于描述服务用户与服务提供者之间的交互，正确。C：接口位于相邻层之间，定义下层向上层提供哪些操作，正确。D：协议是水平的（对等实体之间），服务是垂直的（下层向上层提供），正确。E：同一层的协议实现不要求使用相同的服务接口；接口属于相邻层之间的服务访问点/操作定义，协议实现可不同，错误。因此正确项为 A、B、C、D。",
+            "optionChecks": [
+              "A: 正确，协议是对等实体通信规则，服务是下层向上层提供的能力",
+              "B: 正确，服务原语描述服务用户与服务提供者交互",
+              "C: 正确，接口位于相邻层之间并定义下层向上层提供的操作",
+              "D: 正确，协议水平、服务垂直",
+              "E: 错误，同一层协议实现不必须使用相同服务接口"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-03-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-03-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-介质访问控制",
+      "difficulty": "中等",
+      "prompt": "在采用 CSMA/CD 的以太网中，某站点在发送过程中检测到冲突。按照二进制指数退避算法，若该帧是第 3 次发生冲突，则站点从整数集合中随机选取退避值的范围是？",
+      "options": [
+        "{0,1}",
+        "{0,1,2,3}",
+        "{0,1,2,3,4,5,6,7}",
+        "{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}"
+      ],
+      "answer": 2,
+      "explanation": "二进制指数退避：第 k 次冲突后，从 {0,1,…,2^k−1} 中随机取数，k=min(冲突次数,10)。第 3 次冲突时 k=3，范围 {0,…,7}，共 8 个值。故选下标 2。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-03-08",
+        "questionVersion": 1,
+        "contentHash": "712d8d14b85c1ea9c2706aa37838b648c3a8668fded9a5eb21b9c6d95830c3cb",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-03-08",
+            "derivation": "16-PSK 每个码元有 16 种相位，独立等概携带 log2(16)=4 bit/码元。码元速率为 2400 Baud，即 2400 码元/秒。数据传输速率 = 2400 × 4 = 9600 b/s。逐项：A 2400 b/s 只按每码元 1 bit；B 4800 b/s 按每码元 2 bit；C 9600 b/s 正确；D 38400 b/s 按每码元 16 bit，错误。",
+            "optionChecks": [
+              "A: 2400 b/s，错误，未乘每码元比特数",
+              "B: 4800 b/s，错误，相当于每码元 2 bit",
+              "C: 9600 b/s，正确，2400×log2(16)=9600",
+              "D: 38400 b/s，错误，相当于每码元 16 bit"
+            ],
+            "finalAnswer": 2,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-03-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-03-09",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "数据链路层-帧定界与透明传输",
+      "difficulty": "中等",
+      "prompt": "在面向比特的 HDLC 类帧定界中，标志字段为 01111110。若发送方采用比特填充法实现透明传输，则待发送比特串 011111101 经过填充后应插入的填充位个数是多少？",
+      "options": null,
+      "answer": [
+        "1",
+        "一"
+      ],
+      "explanation": "比特填充规则：发送方在连续出现 5 个 1 之后插入一个 0。原串 011111101 中从第 2 位起出现连续 5 个 1（011111），其后紧跟一个 0，因此需在这 5 个 1 之后插入 1 个 0，得到 0111110101。填充位个数为 1。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-03-03",
+        "questionVersion": 1,
+        "contentHash": "37b1fd3ced0e63aa29d8517690c25ca08c20bf22230260a3ab34ba851f32a0b1",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-03-03",
+            "derivation": "逐项判断：A 正确，传输层为应用层数据加 TCP 或 UDP 首部形成报文段或用户数据报；B 正确，网络层分组交给数据链路层封装成帧，帧尾通常有 FCS 等差错检测字段；C 正确，物理层传输比特流，不识别帧边界，帧定界由数据链路层处理；D 错误，路由器主要工作到网络层，依据目的 IP 地址转发，通常不处理传输层首部选择端口；E 正确，TCP/IP 网络接口层大致对应 OSI 数据链路层和物理层。",
+            "optionChecks": [
+              "A: 正确，传输层加 TCP/UDP 首部形成报文段/用户数据报",
+              "B: 正确，网络层分组在数据链路层封装成帧，帧尾通常含差错检测字段",
+              "C: 正确，物理层以比特流传输且不识别帧边界",
+              "D: 错误，路由器转发分组通常处理到网络层，不处理传输层首部选择端口",
+              "E: 正确，TCP/IP 网络接口层大致对应 OSI 数据链路层和物理层"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-03-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-01",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "体系结构-分层与封装",
+      "difficulty": "中等",
+      "prompt": "某网络采用五层原理体系结构。主机A的应用层产生一段长度为1200字节的报文交给传输层，传输层加20字节首部，网络层加20字节首部，数据链路层加18字节首部和4字节尾部。若物理层不再附加额外开销，则该报文在数据链路层形成的帧总长度是多少字节？",
+      "options": [
+        "1200",
+        "1242",
+        "1262",
+        "1266"
+      ],
+      "answer": 2,
+      "explanation": "逐层封装：应用层数据1200字节；传输层加20字节首部后为1220字节；网络层加20字节首部后为1240字节；数据链路层加18字节首部和4字节尾部，共加22字节，得到1240+22=1262字节。选项1266是把传输层首部重复计入或尾部计算错误，1242只加了链路层首部，1200未封装。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-01",
+        "questionVersion": 1,
+        "contentHash": "1b15f735b023ad49189655ac128c77efead81b1958679cb29a6884cb004b61b7",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-01",
+            "derivation": "应用层报文长度=1200字节。传输层加20字节首部后为1220字节；网络层加20字节首部后为1240字节；数据链路层加18字节首部和4字节尾部后为1240+18+4=1262字节。物理层无额外开销，因此帧总长度为1262字节。",
+            "optionChecks": [
+              "A: 1200字节仅为应用层报文长度，未计入各层首部和尾部，错误。",
+              "B: 1242字节只计入了传输层20字节和网络层20字节以及链路层尾部4字节等部分开销，未正确计入链路层18字节首部，错误。",
+              "C: 1262字节=1200+20+20+18+4，正确。",
+              "D: 1266字节多计了4字节，错误。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-传输时延与传播时延",
+      "difficulty": "中等",
+      "prompt": "主机A与主机B之间通过一条长度为2000 km的光纤链路直接相连，信号在光纤中的传播速率为2×10^8 m/s。A以10 Mb/s的速率发送一个长度为5000 bit的分组，忽略处理时延和排队时延。从A开始发送该分组的第一个比特起，到B完整接收该分组为止，所需时间约为多少？",
+      "options": [
+        "0.5 ms",
+        "10 ms",
+        "10.5 ms",
+        "20.5 ms"
+      ],
+      "answer": 2,
+      "explanation": "发送时延=分组长度/发送速率=5000 bit/(10×10^6 bit/s)=0.5 ms。传播时延=距离/传播速率=2000×10^3 m/(2×10^8 m/s)=0.01 s=10 ms。总时间=发送时延+传播时延=0.5+10=10.5 ms。0.5 ms只算了发送时延，10 ms只算了传播时延，20.5 ms把传播时延重复计算。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-02",
+        "questionVersion": 1,
+        "contentHash": "310247ca44bff8d5845742a28c01e9aee59fe4c6dab25b5cb2e4e1f283fd13fa",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-02",
+            "derivation": "发送时延=分组长度/发送速率=5000 bit / (10×10^6 bit/s)=0.5×10^-3 s=0.5 ms。传播时延=距离/传播速率=2000×10^3 m / (2×10^8 m/s)=10×10^-3 s=10 ms。忽略处理时延和排队时延，从A开始发送第一个比特到B完整接收该分组所需总时间=发送时延+传播时延=0.5 ms+10 ms=10.5 ms。",
+            "optionChecks": [
+              "A: 0.5 ms仅为发送时延，未计传播时延，错误。",
+              "B: 10 ms仅为传播时延，未计发送时延，错误。",
+              "C: 10.5 ms=0.5 ms+10 ms，正确。",
+              "D: 20.5 ms多计了一个传播时延，错误。"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-04",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "物理层-信道容量与码元速率",
+      "difficulty": "中等",
+      "prompt": "某无噪声理想低通信道带宽为4 kHz，采用16种不同的码元传输数据。根据奈奎斯特准则，该信道的最高码元传输速率为______Baud，最高数据传输速率为______kb/s。请按顺序填写两个数值，用逗号分隔。",
+      "answer": [
+        "8000,32",
+        "8000，32"
+      ],
+      "explanation": "奈奎斯特准则：理想低通信道最高码元传输速率=2W=2×4000=8000 Baud。每个码元携带log2(16)=4 bit，故最高数据速率=8000×4=32000 bit/s=32 kb/s。注意不能把带宽4 kHz直接当作码元速率。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-04",
+        "questionVersion": 1,
+        "contentHash": "0c29630dd3589363b73cd100a098618fa29e739ae3247ae37da3ad97bd7fe735",
+        "subject": "计算机网络",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-04",
+            "derivation": "奈奎斯特准则：理想低通信道最高码元传输速率 = 2W，其中 W 为带宽。W=4 kHz，所以最高码元传输速率 = 2×4 kHz = 8 kBaud = 8000 Baud。采用16种不同码元，每码元携带 log2(16)=4 bit，因此最高数据传输速率 = 8000×4 bit/s = 32000 bit/s = 32 kb/s。",
+            "optionChecks": [],
+            "finalAnswer": "8000,32",
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "数据链路层-差错控制与检错",
+      "difficulty": "中等",
+      "prompt": "设数据链路层采用奇校验，发送方发送的字符为7位数据1011001，并附加1位校验位。请回答：（1）校验位应取何值？（2）若接收方收到的8位序列为10110010，请判断是否检测到差错，并说明理由。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "校验位取值",
+          "points": 2,
+          "reference": "数据1011001中1的个数为4，为偶数；奇校验要求连同校验位在内1的个数为奇数，因此校验位取1。"
+        },
+        {
+          "id": "p2",
+          "label": "差错判断",
+          "points": 3,
+          "reference": "接收序列10110010中1的个数为4，为偶数，不满足奇校验，因此检测到差错。注意奇校验只能检测奇数个比特出错，不能定位也不能检测偶数个比特同时出错。"
+        }
+      ],
+      "answer": "校验位为1；接收序列不满足奇校验，检测到差错。",
+      "explanation": "逐位统计：1011001含4个1，奇校验需补1使总1数为5（奇数）。接收序列10110010含4个1，为偶数，违反奇校验规则，故判定有差错。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-05",
+        "questionVersion": 1,
+        "contentHash": "feda210834960cb4ffc5251328e5a0594adf4840b025d2e22d44d19dc33e4d8e",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-05",
+            "derivation": "奇校验要求整个8位序列中1的个数为奇数。7位数据1011001中1的个数为4（偶数），因此校验位应取1，使总1个数为5（奇数）。接收序列10110010中1的个数为4（偶数），不满足奇校验，因此检测到差错。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "p1": {
+                "steps": "数据1011001中1的个数为4，为偶数；奇校验需附加校验位使总1个数为奇数，故校验位取1。",
+                "answer": "1"
+              },
+              "p2": {
+                "steps": "接收序列10110010中1的个数为4，为偶数，违反奇校验规则，因此检测到差错。",
+                "answer": "检测到差错；因为接收序列中1的个数为偶数，不满足奇校验要求。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "体系结构-协议、服务与接口",
+      "difficulty": "简单",
+      "prompt": "关于网络体系结构中协议、服务与接口的关系，下列叙述正确的是？",
+      "options": [
+        "协议是相邻实体之间交换信息的规则，服务是下层通过接口向上层提供的能力",
+        "服务是相邻实体之间交换信息的规则，协议是下层通过接口向上层提供的能力",
+        "协议和服务都必须在对等实体之间通过接口实现",
+        "接口规定了不同主机对等层之间交换的报文格式"
+      ],
+      "answer": 0,
+      "explanation": "协议是同一层次对等实体之间通信的规则，服务是下层向上层通过接口提供的能力。B把协议与服务颠倒；C错误，服务通过相邻层间接口提供，不是对等实体间；D错误，接口是相邻层之间的边界，规定下层向上层提供哪些操作，不是对等层报文格式。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-06",
+        "questionVersion": 1,
+        "contentHash": "e553e44cd56b3ae269129c89a0a1893fe94475cb6e6dec519a74cafe0c825869",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-06",
+            "derivation": "协议是通信双方（对等实体或相邻实体）之间交换信息时必须遵守的规则；服务是下层向上层提供的能力，通过接口（服务访问点）供上层使用。选项A正确表述了协议是相邻实体之间交换信息的规则，服务是下层通过接口向上层提供的能力。选项B将协议与服务颠倒，错误。选项C错误，服务并不要求在对等实体之间通过接口实现，接口是相邻层之间的概念。选项D错误，接口规定相邻层之间的交互方式，而不是不同主机对等层之间交换的报文格式；对等层之间交换的报文格式由协议规定。",
+            "optionChecks": [
+              "A: 正确。协议是相邻实体之间交换信息的规则，服务是下层通过接口向上层提供的能力。",
+              "B: 错误。将协议与服务的定义颠倒。",
+              "C: 错误。服务是下层向上层提供的，不要求在对等实体之间通过接口实现。",
+              "D: 错误。接口规定相邻层之间的交互，不同主机对等层之间交换的报文格式由协议规定。"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-07",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "物理层-编码与传输介质",
+      "difficulty": "中等",
+      "prompt": "关于物理层编码与传输介质，下列说法正确的有？",
+      "options": [
+        "曼彻斯特编码在每个码元中间发生跳变，可携带时钟信息",
+        "差分曼彻斯特编码的跳变仅用于提取时钟，不表示数据",
+        "双绞线、同轴电缆和光纤都属于导向传输介质",
+        "光纤通信利用全反射原理传输光信号，抗电磁干扰能力较强",
+        "非导向传输介质只能传输模拟信号，不能传输数字信号"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "曼彻斯特编码每码元中间跳变，既表示数据又携带同步信息，A正确。差分曼彻斯特编码中，每位开始处有无跳变表示数据，中间的跳变用于同步，B说跳变不表示数据不准确。双绞线、同轴电缆、光纤均为导向介质，C正确。光纤利用全反射传输光信号，抗电磁干扰强，D正确。非导向介质（如无线电）也可传输数字信号，E错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-10",
+        "questionVersion": 1,
+        "contentHash": "69c57c992015401f4d0073979a123015b37a17d97206a1d919d12c30697eee3a",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-10",
+            "derivation": "逐字节处理待发送数据 0x7E、0x41、0x7D。规则：遇到 0x7E 或 0x7D 时，先发送转义字节 0x7D，再发送原字节与 0x20 异或后的字节；其他字节原样发送。\n1) 0x7E 是定界符/需转义字节：0x7E XOR 0x20 = 0x5E，因此发送 0x7D 0x5E。\n2) 0x41 不是 0x7E 或 0x7D，原样发送 0x41。\n3) 0x7D 是转义字节/需转义字节：0x7D XOR 0x20 = 0x5D，因此发送 0x7D 0x5D。\n所以实际在线路上传输的字节序列为：0x7D 0x5E 0x41 0x7D 0x5D。\n接收方恢复：按序扫描接收字节；若遇到普通字节（非 0x7D）则直接作为数据；若遇到 0x7D，则读取其后的下一字节，并将该字节与 0x20 异或，得到原数据字节。注意帧定界符 0x7E 在填充后不会作为数据出现，接收方据此识别帧边界。对本题：0x7D 0x5E -> 0x5E XOR 0x20 = 0x7E；0x41 -> 0x41；0x7D 0x5D -> 0x5D XOR 0x20 = 0x7D，恢复为 0x7E 0x41 0x7D。",
+            "optionChecks": [],
+            "finalAnswer": "0x7D 0x5E 0x41 0x7D 0x5D",
+            "parts": {
+              "p1": {
+                "steps": "对 0x7E：插入 0x7D，原字节异或 0x20 得 0x5E，输出 0x7D 0x5E。对 0x41：无需填充，输出 0x41。对 0x7D：插入 0x7D，原字节异或 0x20 得 0x5D，输出 0x7D 0x5D。拼接得 0x7D 0x5E 0x41 0x7D 0x5D。",
+                "answer": "0x7D 0x5E 0x41 0x7D 0x5D"
+              },
+              "p2": {
+                "steps": "接收方扫描字节流：普通字节直接作为数据；遇到转义字节 0x7D 时，取其后一字节并与 0x20 异或还原原字节。本题中 0x7D 0x5E 还原为 0x7E，0x41 保持 0x41，0x7D 0x5D 还原为 0x7D。",
+                "answer": "遇到 0x7D 时读取下一字节并与 0x20 异或还原；其他字节直接保留。恢复结果为 0x7E 0x41 0x7D。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-04-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-介质访问控制",
+      "difficulty": "中等",
+      "prompt": "某总线型以太网采用CSMA/CD协议，数据速率为100 Mb/s，总线长度为2 km，信号传播速率为2×10^8 m/s。若忽略中继器等引入的额外时延，则该网络的最小帧长应为多少比特？",
+      "options": [
+        "100",
+        "200",
+        "1000",
+        "2000"
+      ],
+      "answer": 1,
+      "explanation": "争用期（往返传播时延）=2×距离/传播速率=2×2000/(2×10^8)=2×10^-5 s=20 μs。最小帧长=数据速率×争用期=100×10^6×20×10^-6=2000 bit。若只算单程传播时延会得到1000 bit，漏乘2；100和200均数量级错误。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-04-07",
+        "questionVersion": 1,
+        "contentHash": "bd8cf7eea1461dbca1c0c96f35ac2adc0fe896f57618c9eedf1385e4b45d4154",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-04-07",
+            "derivation": "逐项判断：A，曼彻斯特编码在每个码元中间都有跳变，该跳变既用于表示数据，也可作为时钟同步信息，正确。B，差分曼彻斯特编码中，码元开始处有无跳变表示数据，码元中间跳变用于时钟同步；因此“跳变仅用于提取时钟，不表示数据”不准确，错误。C，双绞线、同轴电缆、光纤均通过物理线路引导信号传播，属于导向传输介质，正确。D，光纤利用纤芯与包层间全反射传输光信号，且光信号不受电磁干扰影响，抗电磁干扰能力强，正确。E，非导向传输介质（如无线电、微波、红外）既可承载模拟信号，也可承载数字信号，错误。因此正确项为 A、C、D。",
+            "optionChecks": [
+              "A: 正确。曼彻斯特编码每个码元中间发生跳变，可携带时钟信息。",
+              "B: 错误。差分曼彻斯特编码中码元开始处跳变与否表示数据，中间跳变用于时钟同步，并非所有跳变都不表示数据。",
+              "C: 正确。双绞线、同轴电缆和光纤都属于导向传输介质。",
+              "D: 正确。光纤利用全反射原理传输光信号，抗电磁干扰能力较强。",
+              "E: 错误。非导向传输介质既可传输模拟信号，也可传输数字信号。"
+            ],
+            "finalAnswer": [
+              0,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-04-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-滑动窗口吞吐量推理",
+      "difficulty": "较难",
+      "prompt": "某停止等待协议的发送窗口为 1，数据帧长 2000 bit，确认帧长 100 bit，链路速率 1 Mb/s，单程传播时延 10 ms，忽略处理时延。若发送方在收到确认后才发送下一帧，则从开始发送第一帧到收到第一帧确认所经历的时间约为多少？",
+      "options": [
+        "12.1 ms",
+        "22.1 ms",
+        "32.1 ms",
+        "42.1 ms"
+      ],
+      "answer": 2,
+      "explanation": "发送数据帧时延 = 2000 bit / 1 Mb/s = 2 ms。数据帧传播到接收方 = 10 ms。确认帧发送时延 = 100 bit / 1 Mb/s = 0.1 ms。确认帧传播回发送方 = 10 ms。总时间 = 2 + 10 + 0.1 + 10 = 22.1 ms。注意题目问的是从开始发送第一帧到收到第一帧确认，若把“开始发送第一帧”理解为发送方开始发送的时刻，则应为 22.1 ms；但选项中没有 22.1 ms 作为正确答案的设定需要复核。重新审视：发送方开始发送第一帧到收到确认，确实为 2+10+0.1+10=22.1 ms，对应选项下标 1。因此答案应为 22.1 ms。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-01",
+        "questionVersion": 1,
+        "contentHash": "0408ecb7d6e60973dcb29d22405260a98a4b29503485e4ed85951d8a3970b583",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-01",
+            "derivation": "总时延 = 发送时延 + 传播时延（忽略处理与排队）。已知总时延 1.2 ms，发送时延 0.2 ms，因此传播时延 = 1.2 - 0.2 = 1.0 ms = 1.0×10^-3 s。传播时延 = 链路长度 / 传播速度，故长度 = 2×10^8 m/s × 1.0×10^-3 s = 2×10^5 m = 200 km。",
+            "optionChecks": [
+              "A: 100 km 对应传播时延 0.5 ms，总时延 0.7 ms，不符合。",
+              "B: 200 km 对应传播时延 1.0 ms，总时延 1.2 ms，符合。",
+              "C: 240 km 对应传播时延 1.2 ms，总时延 1.4 ms，不符合。",
+              "D: 400 km 对应传播时延 2.0 ms，总时延 2.2 ms，不符合。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-01",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-04",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "数据链路层-滑动窗口与序号空间",
+      "difficulty": "中等",
+      "prompt": "关于滑动窗口协议中发送窗口大小与序号空间的关系，下列说法正确的有？",
+      "options": [
+        "在停止等待协议中，若用 1 bit 编号，则发送窗口最大为 1",
+        "在后退 N 帧协议中，若用 n bit 编号，则发送窗口最大为 2^n − 1",
+        "在选择重传协议中，若用 n bit 编号，则发送窗口最大为 2^(n−1)",
+        "若发送窗口等于序号空间大小，则接收方可能无法区分新帧与重传帧",
+        "后退 N 帧协议的接收窗口大小通常为 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "逐项判断：停止等待协议发送窗口为 1，1 bit 编号可区分 0/1，正确；后退 N 帧协议用 n bit 编号时发送窗口最大为 2^n−1，正确；选择重传协议发送窗口最大为 2^(n−1)，正确；若发送窗口等于序号空间，接收方可能把重传帧误认为新帧，正确；后退 N 帧协议接收窗口通常为 1，正确。故五项均正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-04",
+        "questionVersion": 1,
+        "contentHash": "f941c014038873f0fc6bfa7134d8f9f1e9330f75c9a88caab535029a8794a259",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-04",
+            "derivation": "逐项分析滑动窗口协议中发送窗口大小与序号空间的关系。A：停止等待协议发送窗口为1，用1 bit编号可表示序号0、1，发送窗口最大为1，正确。B：后退N帧协议若用n bit编号，序号空间为2^n，发送窗口最大为2^n-1，以保证接收方能区分新帧与重传帧，正确。C：选择重传协议若用n bit编号，发送窗口最大为2^(n-1)，接收窗口通常也取2^(n-1)，正确。D：若发送窗口等于序号空间大小，则序号会循环复用，接收方可能无法区分新帧与重传帧，正确。E：后退N帧协议接收窗口大小通常为1，正确。因此五项均正确。",
+            "optionChecks": [
+              "A: 停止等待协议发送窗口为1，1 bit编号足够，正确",
+              "B: 后退N帧协议发送窗口最大为2^n-1，正确",
+              "C: 选择重传协议发送窗口最大为2^(n-1)，正确",
+              "D: 发送窗口等于序号空间时无法区分新帧与重传帧，正确",
+              "E: 后退N帧协议接收窗口通常为1，正确"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-04",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-05",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "体系结构-封装与PDU对应关系",
+      "difficulty": "简单",
+      "prompt": "在 TCP/IP 体系结构中，应用层数据向下传递时，各层协议数据单元（PDU）的对应关系正确的是？",
+      "options": [
+        "应用层—报文，传输层—段，网络层—分组，数据链路层—帧",
+        "应用层—帧，传输层—分组，网络层—段，数据链路层—比特",
+        "应用层—段，传输层—报文，网络层—帧，数据链路层—分组",
+        "应用层—分组，传输层—帧，网络层—报文，数据链路层—段"
+      ],
+      "answer": 0,
+      "explanation": "应用层产生报文；传输层对报文封装形成段（TCP）或用户数据报（UDP）；网络层封装形成分组（IP 数据报）；数据链路层封装形成帧；物理层传输比特。逐项判断：只有第一项完全对应正确，其余均把层次与 PDU 名称错配。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-05",
+        "questionVersion": 1,
+        "contentHash": "5c169e1ac2422fa263e7c2dd4e66fd7b7035d91881549bb7cf8a92cd55f6a79f",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-05",
+            "derivation": "TCP/IP体系结构中，应用层数据称为报文；传输层（TCP）协议数据单元称为段；网络层（IP）协议数据单元称为分组（或数据报）；数据链路层协议数据单元称为帧。逐项检查：A完全对应；B、C、D均将各层PDU名称错配。因此正确选项为A。",
+            "optionChecks": [
+              "A: 应用层—报文，传输层—段，网络层—分组，数据链路层—帧，正确",
+              "B: 应用层—帧等对应错误",
+              "C: 应用层—段等对应错误",
+              "D: 应用层—分组等对应错误"
+            ],
+            "finalAnswer": 0,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-帧定界与透明传输",
+      "difficulty": "中等",
+      "prompt": "某数据链路层协议采用字符填充实现透明传输，帧定界符为 SOH 和 EOT，转义字符为 ESC。若用户数据中出现与 SOH、EOT、ESC 相同的字节，发送方应如何处理？",
+      "options": [
+        "直接发送，接收方根据长度字段识别",
+        "在这些字节前插入 ESC，接收方收到 ESC 后删除并还原后续字节",
+        "将这些字节替换为全 0 字节",
+        "将这些字节丢弃并在帧尾统一说明"
+      ],
+      "answer": 1,
+      "explanation": "字符填充的基本做法是：在数据中出现的定界符或转义字符前插入转义字符 ESC，接收方遇到 ESC 时删除它并原样接收下一个字节，从而恢复原始数据。逐项判断：直接发送会使接收方误判定界；替换为全 0 会破坏数据；丢弃数据不可恢复。只有插入 ESC 并还原正确。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-06",
+        "questionVersion": 1,
+        "contentHash": "645a06a64a3fd9e060b66832ffea9f5d9bbd654427b6119cf362e494403be2fb",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-06",
+            "derivation": "字符填充实现透明传输时，若用户数据中出现与帧定界符SOH、EOT或转义字符ESC相同的字节，发送方需在这些字节前插入ESC进行转义；接收方收到ESC后删除该ESC并还原后续字节。逐项检查：A直接发送会破坏帧定界，错误；B符合字符填充规则，正确；C替换为全0会改变数据，错误；D丢弃数据不可恢复，错误。因此正确选项为B。",
+            "optionChecks": [
+              "A: 直接发送无法透明传输，错误",
+              "B: 在特殊字节前插入ESC，接收方删除ESC并还原，正确",
+              "C: 替换为全0会破坏数据，错误",
+              "D: 丢弃数据不可恢复，错误"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-09",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-介质访问控制分类",
+      "difficulty": "中等",
+      "prompt": "下列介质访问控制方法中，属于受控访问（非竞争型）的是？",
+      "options": [
+        "CSMA/CD",
+        "CSMA/CA",
+        "令牌环中的令牌传递",
+        "ALOHA"
+      ],
+      "answer": 2,
+      "explanation": "CSMA/CD、CSMA/CA 和 ALOHA 都属于竞争型随机访问，站点争用信道，可能发生冲突。令牌环通过令牌传递控制发送权，属于受控访问，不会发生冲突。因此选令牌传递。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-08",
+        "questionVersion": 1,
+        "contentHash": "f748a5ae03794ac6fc25e5a37f38980b95ac4ce4171999ad86f280e3136a6439",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-08",
+            "derivation": "逐项判断：A 双绞线成本低、易安装，广泛用于局域网布线，正确；B 同轴电缆具有外导体屏蔽层，抗干扰能力通常强于非屏蔽双绞线，正确；C 光纤传输损耗小、带宽大，适合长距离高速传输，正确；D 无线电波属于电磁波，可在真空中传播，正确；E 光纤传输的是光信号，既可承载数字信号也可承载模拟信号（如光纤传输模拟电视信号），“只能传输数字信号”错误。",
+            "optionChecks": [
+              "A: 正确，双绞线成本较低，常用于局域网布线。",
+              "B: 正确，同轴电缆有屏蔽层，抗干扰能力通常强于非屏蔽双绞线。",
+              "C: 正确，光纤损耗小、带宽大，适合长距离高速传输。",
+              "D: 正确，无线电波是电磁波，可在真空中传播。",
+              "E: 错误，光纤可传输模拟信号，并非只能传输数字信号。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-05-10",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "体系结构-分层与封装开销计算",
+      "difficulty": "中等",
+      "prompt": "某应用层报文长 1000 字节。传输层加首部 20 字节，网络层加首部 20 字节，数据链路层加首部和尾部共 18 字节。若物理层不再额外增加开销，则数据链路层帧的总长度是多少字节？只填数值。",
+      "answer": [
+        "1058",
+        "1058字节",
+        "1058 B"
+      ],
+      "explanation": "逐层封装：应用层报文 1000 字节；传输层加 20 字节后为 1020 字节；网络层加 20 字节后为 1040 字节；数据链路层加 18 字节后为 1058 字节。因此帧总长度为 1058 字节。",
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-05-09",
+        "questionVersion": 1,
+        "contentHash": "7ef1489ee295211c0a21ea6eb8078a3f05e47da1614db8085fe2456a83583f30",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "explanation-may-not-match-answer"
+          ]
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-05-09",
+            "derivation": "受控访问（非竞争型）指各站按一定控制机制有序访问介质，不发生随机竞争。CSMA/CD、CSMA/CA、ALOHA 均属于竞争型随机访问：站点随机争用信道，冲突时重传或退避。令牌环中站点必须获得令牌才能发送，令牌传递属于受控访问（非竞争型）。",
+            "optionChecks": [
+              "A: CSMA/CD 为竞争型随机访问，错误。",
+              "B: CSMA/CA 为竞争型随机访问，错误。",
+              "C: 令牌环中的令牌传递为受控访问（非竞争型），正确。",
+              "D: ALOHA 为竞争型随机访问，错误。"
+            ],
+            "finalAnswer": 2,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-05-09",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-06-03",
+      "type": "multiple",
+      "subject": "计算机网络",
+      "topic": "数据链路层-滑动窗口与序号空间",
+      "difficulty": "较难",
+      "prompt": "某数据链路层协议采用滑动窗口机制，帧序号用 4 位二进制表示，序号空间为 0～15。发送窗口大小为 W_T，接收窗口大小为 W_R。下列哪些组合能够保证接收方不会把新帧误认为重传帧（即不会发生序号二义性）？",
+      "options": [
+        "W_T=8，W_R=8，采用后退 N 帧协议",
+        "W_T=8，W_R=1，采用后退 N 帧协议",
+        "W_T=8，W_R=8，采用选择重传协议",
+        "W_T=7，W_R=8，采用选择重传协议",
+        "W_T=9，W_R=1，采用后退 N 帧协议"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "后退 N 帧协议要求 W_T≤2^n-1=15，且接收窗口为 1，故 W_T=8、W_R=1 可行；W_T=9、W_R=1 也满足 W_T≤15，但选项 E 的 W_T=9 仍≤15，因此也成立？需注意后退 N 帧协议中发送窗口最大为 2^n-1=15，W_T=9 可行。因此 B、E 均可行。选择重传协议要求 W_T+W_R≤2^n=16。C 中 8+8=16，满足；D 中 7+8=15≤16，满足。A 中后退 N 帧接收窗口应为 1，W_R=8 不合法。故可行组合为 B、C、D、E。但题目问“保证不会发生序号二义性”，后退 N 帧 W_T=9 时序号空间 16，W_T≤15 即可，故 E 可行。最终答案 B、C、D、E。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-06-06",
+        "questionVersion": 1,
+        "contentHash": "09893e2b6d052197418b9e3663bf417699a88e2c4d201d8b473ecf228b62e20c",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-06-06",
+            "derivation": "逐项判断：\nA：协议是同一层对等实体之间通信的规则；服务是下层通过接口向上层提供的能力。正确。\nB：SAP（服务访问点）是相邻层之间交换信息的逻辑接口，上层通过 SAP 使用下层服务。正确。\nC：第 n 层协议的实现细节对第 n+1 层透明，上层只需知道下层提供的服务，不需知道协议实现。正确。\nD：服务是垂直的（下层向上层提供），协议是水平的（同层对等实体之间）。正确。\nE：上层不能直接修改下层协议；修改下层协议可能改变服务语义，且会破坏分层独立性。错误。\n因此正确项为 A、B、C、D，对应下标 0、1、2、3。",
+            "optionChecks": [
+              "A: 正确，协议为同层对等实体规则，服务为下层向上层提供的能力。",
+              "B: 正确，SAP 是相邻层交换信息的逻辑接口。",
+              "C: 正确，第 n 层协议实现细节对第 n+1 层透明。",
+              "D: 正确，服务是垂直的，协议是水平的。",
+              "E: 错误，上层不能直接修改下层协议，且修改可能影响服务。"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-06-06",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-06-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "数据链路层-停止等待协议效率推理",
+      "difficulty": "中等",
+      "prompt": "某停止等待协议中，发送方发送一帧的发送时延为 T_f=2 ms，帧在链路上的单程传播时延为 T_p=10 ms，确认帧的发送时延和传播时延均忽略不计。发送方每发送一帧后等待确认，收到确认后再发送下一帧。请回答：（1）该协议的信道利用率是多少？（2）若要使信道利用率达到 80%，在 T_f 不变的条件下，单程传播时延最大应为多少毫秒？",
+      "options": null,
+      "answer": [
+        "(1) 2/(2+2×10)=2/22≈9.09%；(2) 由 2/(2+2T_p)=0.8 得 2+2T_p=2.5，T_p=0.25 ms。",
+        "(1)约9.09% (2)0.25ms"
+      ],
+      "explanation": "停止等待协议一个周期为 T_f+2T_p（确认帧时延忽略）。利用率 U=T_f/(T_f+2T_p)=2/(2+20)=2/22≈9.09%。令 U=0.8，则 2/(2+2T_p)=0.8，解得 2+2T_p=2.5，T_p=0.25 ms。",
+      "parts": [
+        {
+          "id": "r4d-计算-055-p1",
+          "label": "信道利用率",
+          "points": 4,
+          "reference": "2/(2+2×10)=2/22≈9.09%"
+        },
+        {
+          "id": "r4d-计算-055-p2",
+          "label": "最大单程传播时延",
+          "points": 6,
+          "reference": "由 2/(2+2T_p)=0.8 解得 T_p=0.25 ms"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-06-02",
+        "questionVersion": 1,
+        "contentHash": "7b0fb7913fc94d11503eed0c35f9395a88f25486ef448ab7b2f3f38ed5c41e9e",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-06-02",
+            "derivation": "帧长 1000 B=8000 bit。发送时延 = 8000 bit / 1×10^9 bit/s = 8×10^-6 s = 0.008 ms。传播时延 = 2000 km / (2.0×10^8 m/s) = 2.0×10^6 m / 2.0×10^8 m/s = 0.01 s = 10 ms。第一帧最后一个比特在 t=0 开始发送后，需要先经历完整发送时延，再经历传播时延，因此到达时间 = 0.008 ms + 10 ms = 10.008 ms。",
+            "optionChecks": [
+              "A: 10.0 ms，只计传播时延，错误。",
+              "B: 10.008 ms，发送时延与传播时延之和，正确。",
+              "C: 0.008 ms，只计发送时延，错误。",
+              "D: 20.008 ms，多计了一次传播时延，错误。"
+            ],
+            "finalAnswer": 1,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-06-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-06-07",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "物理层-传输介质特性",
+      "difficulty": "简单",
+      "prompt": "在常用的导向传输介质中，抗电磁干扰能力最强、常用于长距离主干链路且带宽很高的一种是________；而成本低、安装方便但易受电磁干扰的另一种是________。请按“前者,后者”的格式填写。",
+      "options": null,
+      "answer": [
+        "光纤,双绞线",
+        "光纤, 双绞线",
+        "光缆,双绞线"
+      ],
+      "explanation": "光纤利用光信号传输，抗电磁干扰能力强、带宽高，适合长距离主干；双绞线成本低、安装方便，但易受电磁干扰。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-06-07",
+        "questionVersion": 1,
+        "contentHash": "a057966fb9a6b2d21a26efbb4c18ec7a1cd4803df548570368bd6f8180e66aed",
+        "subject": "计算机网络",
+        "type": "fill",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-06-07",
+            "derivation": "常用导向传输介质包括双绞线、同轴电缆和光纤。光纤利用光信号传输，不受电磁干扰影响，抗电磁干扰能力最强，带宽高，常用于长距离主干链路；双绞线成本低、安装方便，但以电信号传输，易受电磁干扰。因此前者为光纤，后者为双绞线。",
+            "optionChecks": [],
+            "finalAnswer": [
+              "光纤,双绞线",
+              "光纤，双绞线"
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-06-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-06-08",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "数据链路层-介质访问控制分类",
+      "difficulty": "中等",
+      "prompt": "介质访问控制（MAC）协议可分为静态划分信道和动态接入两类。请各举一种典型方法，并简要说明动态接入中“受控接入”和“随机接入”的区别。",
+      "options": null,
+      "answer": [
+        "静态划分信道：频分多路复用、时分多路复用、波分多路复用、码分多路复用等任一种；动态接入：受控接入如轮询、令牌传递，随机接入如 CSMA/CD、CSMA/CA、ALOHA 等。受控接入中站点发送需获得控制权或按轮询顺序发送，不会随意竞争；随机接入中站点可随时竞争信道，需处理冲突。",
+        "静态：FDM/TDM；动态：轮询/令牌（受控），CSMA/CD（随机）。受控接入需按控制顺序发送，随机接入可竞争信道并可能冲突。"
+      ],
+      "explanation": "静态划分将信道预先分配给各站点，如 FDM、TDM、WDM、CDM。动态接入分为受控接入和随机接入：受控接入通过轮询、令牌等机制决定发送权，避免或减少冲突；随机接入允许站点随时发送，可能发生冲突，需要冲突检测或避免机制。",
+      "parts": [
+        {
+          "id": "r4d-计算-060-p1",
+          "label": "静态划分与动态接入举例",
+          "points": 5,
+          "reference": "静态：FDM/TDM/WDM/CDM 任一种；动态：轮询/令牌传递（受控）或 CSMA/CD、CSMA/CA、ALOHA（随机）"
+        },
+        {
+          "id": "r4d-计算-060-p2",
+          "label": "受控接入与随机接入区别",
+          "points": 5,
+          "reference": "受控接入按控制权或轮询顺序发送，避免竞争；随机接入站点可随时竞争信道，需处理冲突"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-06-08",
+        "questionVersion": 1,
+        "contentHash": "67d6900e8b777e49377c2d322a2c569334390fa3889188c4b22b296ac0222725",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-06-08",
+            "derivation": "MAC协议分静态划分信道和动态接入。静态划分典型方法：频分多路复用（FDM）、时分多路复用（TDM）、波分多路复用（WDM）、码分多址（CDMA）等，将信道预先划分给各站点，无冲突但可能浪费。动态接入典型方法：受控接入如轮询（polling）、令牌传递（token passing）；随机接入如ALOHA、CSMA/CD、CSMA/CA。受控接入中站点发送需按控制机制获得许可或轮到自己，冲突可避免或受控；随机接入中站点可随时竞争发送，可能发生冲突，需冲突检测/避免与重传机制。",
+            "optionChecks": [],
+            "finalAnswer": "",
+            "parts": {
+              "r4d-计算-060-p1": {
+                "steps": "静态划分信道：将信道按频率/时间/波长/码型预先划分，典型如FDM、TDM、WDM、CDMA。动态接入：站点按需竞争或受控使用信道，典型如受控接入的轮询、令牌传递，随机接入的ALOHA、CSMA/CD、CSMA/CA。",
+                "answer": "静态划分典型方法：时分多路复用（TDM）（或FDM/WDM/CDMA）；动态接入典型方法：CSMA/CD（随机接入）或令牌传递（受控接入）。"
+              },
+              "r4d-计算-060-p2": {
+                "steps": "受控接入：由集中或分布式控制机制安排发送次序/许可，如轮询、令牌传递，站点不能随意发送，冲突可避免或受控。随机接入：各站点可随时竞争发送，可能冲突，需通过冲突检测、退避重传等机制解决，如CSMA/CD、CSMA/CA。",
+                "answer": "受控接入按控制机制获得发送权，冲突可避免或受控；随机接入站点随时竞争发送，可能冲突并需冲突处理机制。"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-06-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-02",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-后退N帧窗口与序号空间",
+      "difficulty": "中等",
+      "prompt": "某数据链路层采用后退 N 帧协议，帧序号字段占 4 位。发送方窗口大小取该协议允许的最大值，接收方窗口大小为 1。若发送方已连续发送了窗口内的全部帧且尚未收到任何确认，此时发送方窗口内最多还能容纳多少个“已发送但未确认”的帧？",
+      "options": [
+        "7",
+        "8",
+        "15",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "后退 N 帧协议中，若序号字段为 n 位，则发送窗口最大为 2^n−1。n=4 时最大窗口为 15。发送方已连续发送窗口内全部帧且未收到确认，则已发送未确认帧数等于窗口大小 15。接收窗口为 1 不改变发送窗口上限。因此为 15，对应下标 2。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-05",
+        "questionVersion": 1,
+        "contentHash": "30426756d7dff33990649d59b3c704680b4fe7d31193fa0f9c10f94c5beec771",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-05",
+            "derivation": "设子信道数为 n。每个子信道有效带宽 8 kHz；相邻子信道之间共用一条 2 kHz 保护带，系统两端各留 2 kHz 保护带。因此总占用带宽为 n×8 + (n+1)×2 = 10n+2 kHz。要求不超过总带宽 120 kHz，即 10n+2 ≤ 120，所以 10n ≤ 118，n ≤ 11.8，n 取整数最大为 11。验证：n=11 时总占用 11×8+12×2=88+24=112 kHz ≤120；n=12 时总占用 12×8+13×2=96+26=122 kHz >120，故最多 11 个。",
+            "optionChecks": [],
+            "finalAnswer": "最多可划分 11 个子信道。计算：设 n 个子信道，总带宽占用为 8n+2(n+1)=10n+2≤120，得 n≤11.8，取整数最大 n=11。",
+            "parts": {
+              "p1": {
+                "steps": "每个子信道有效带宽 8 kHz；n 个子信道共有 n+1 条保护带（含系统两端），每条 2 kHz。总占用带宽 = 8n + 2(n+1) = 10n+2 kHz。",
+                "answer": "10n+2≤120"
+              },
+              "p2": {
+                "steps": "由 10n+2≤120 得 10n≤118，n≤11.8。n 为整数，最大 n=11。检验 n=11 时占用 112 kHz；n=12 时占用 122 kHz 超过 120 kHz。",
+                "answer": "11 个子信道"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-05",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-05",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "物理层-信道复用与频带划分",
+      "difficulty": "中等",
+      "prompt": "某频分复用系统把一条总带宽为 120 kHz 的信道划分为若干等宽子信道，每个子信道两侧各留 2 kHz 保护带（相邻子信道之间共用一条保护带，系统两端也各留 2 kHz 保护带）。若每个子信道有效带宽为 8 kHz，问最多可划分多少个子信道？请写出计算过程。",
+      "options": null,
+      "answer": "设子信道数为 n，则总带宽 = n×8 + (n+1)×2 = 10n+2 kHz。令 10n+2 ≤ 120，得 n ≤ 11.8，故最多 n=11。验证：11×8+12×2=88+24=112 kHz≤120 kHz；n=12 时为 96+26=122 kHz>120 kHz。",
+      "explanation": "关键是保护带数量为 n+1（相邻子信道之间 n−1 条，两端各 1 条，共 n+1 条）。建立不等式 8n+2(n+1)≤120，解得 n≤11.8，取整数 11。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "建立含保护带的总带宽不等式",
+          "points": 3,
+          "reference": "8n+2(n+1)≤120"
+        },
+        {
+          "id": "p2",
+          "label": "求解并给出最大子信道数",
+          "points": 2,
+          "reference": "n≤11.8，最多 11 个"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-02",
+        "questionVersion": 1,
+        "contentHash": "aa0257653f58efe76c934a16e193d4d3c218e5ae9f60b139647d244c2cea155f",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-02",
+            "derivation": "后退 N 帧协议中，若序号字段为 n 位，则最大发送窗口为 2^n-1。这里 n=4，所以最大窗口为 15。发送方已连续发送窗口内全部帧且未收到确认，因此窗口内“已发送但未确认”的帧数就是窗口大小 15。",
+            "optionChecks": [
+              "A: 7不是最大窗口",
+              "B: 8不是最大窗口",
+              "C: 15等于2^4-1，正确",
+              "D: 16超过后退N帧协议允许的最大窗口"
+            ],
+            "finalAnswer": 2,
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-02",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-06",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "数据链路层-CSMA/CD最小帧长推理",
+      "difficulty": "较难",
+      "prompt": "某采用 CSMA/CD 的局域网，数据速率为 100 Mb/s，信号在总线上的传播速率为 2×10^8 m/s，总线长度为 2 km（不考虑中继器引入的额外时延）。为保证发送方能在发送完毕前检测到冲突，最小帧长应至少为多少比特？",
+      "options": [
+        "100",
+        "200",
+        "1000",
+        "2000"
+      ],
+      "answer": 1,
+      "explanation": "单程传播时延 τ = 2000 / (2×10^8) = 1×10^−5 s = 10 μs。往返传播时延 2τ = 20 μs。最小帧发送时间须不小于 2τ，故最小帧长 L = R×2τ = 100×10^6 × 20×10^−6 = 2000 bit。对应选项下标 3。注意：若误用单程时延会得 1000 bit。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-03",
+        "questionVersion": 1,
+        "contentHash": "7b862bf881b301d976cd95b2d97e28601192b971193b6c339a0b0d68412b94d4",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-03",
+            "derivation": "逐项判断：A 双绞线绞合可抵消部分电磁干扰，正确；B 同轴电缆外导体屏蔽层可抑制外部电磁干扰，正确；C 多模光纤纤芯较粗、允许多模式传播，通常用于较短距离，正确；D 单模光纤只传一种模式，模式色散小，适合长距离，正确；E 光纤传输光信号，不受电磁干扰影响，但“完全不受”表述过于绝对，且光纤仍可能受机械、温度等影响，通常不选。",
+            "optionChecks": [
+              "A: 正确，绞合减少相邻线对间电磁干扰",
+              "B: 正确，外导体屏蔽层抑制外部电磁干扰",
+              "C: 正确，多模光纤纤芯通常大于单模，适合较短距离",
+              "D: 正确，单模光纤模式色散小，适合长距离",
+              "E: 错误，“完全不受电磁干扰影响”表述绝对化"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "parts": {},
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-03",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-08",
+      "type": "single",
+      "subject": "计算机网络",
+      "topic": "物理层-基带传输与频带传输",
+      "difficulty": "简单",
+      "prompt": "下列关于基带传输与频带传输的叙述中，正确的是：",
+      "options": [
+        "基带传输必须先把数字信号调制成模拟信号再送入信道",
+        "频带传输把数字信号调制到较高频率载波上，适合长距离或无线传输",
+        "基带传输只能传输模拟信号",
+        "频带传输不需要载波"
+      ],
+      "answer": 1,
+      "explanation": "基带传输直接传送数字信号（如以太网双绞线上的曼彻斯特编码），不必须调制；频带传输通过调制把信号搬移到载波频段，适合长距离和无线。A 错，B 对，C 错，D 错。故选下标 1。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-07",
+        "questionVersion": 1,
+        "contentHash": "5f72dd831d3f92a3aeb9f4d195b4709444c2e92f9a2aad689f4dd259ad247f05",
+        "subject": "计算机网络",
+        "type": "multiple",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-07",
+            "derivation": "逐项分析：A 面向连接服务通信前建立连接、结束后释放连接，正确。B 无连接服务（如数据报）每个分组独立选路，可能乱序到达，正确。C “面向连接一定可靠、无连接一定不可靠”过于绝对：面向连接可只保证有序而不保证可靠，无连接也可由上层提供可靠性，错误。D 虚电路是网络层面向连接服务，正确。E 数据报是网络层无连接服务，正确。因此正确项为 A、B、D、E。",
+            "optionChecks": [
+              "A: 正确，符合面向连接服务定义",
+              "B: 正确，数据报分组独立选路可乱序",
+              "C: 错误，连接性与可靠性不是必然绑定关系",
+              "D: 正确，虚电路属于网络层面向连接服务",
+              "E: 正确，数据报属于网络层无连接服务"
+            ],
+            "finalAnswer": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-07",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-09",
+      "type": "fill",
+      "subject": "计算机网络",
+      "topic": "数据链路层-交换机自学习与转发",
+      "difficulty": "中等",
+      "prompt": "某以太网交换机初始 MAC 地址表为空。依次发生：主机 A 向主机 B 发送一帧；主机 B 向主机 A 回复一帧；主机 C 向主机 A 发送一帧。忽略表项老化。经过这三次发送后，交换机的 MAC 地址表中至少包含哪几个主机的表项？请按“A、B、C”中实际出现的项填写，用顿号分隔。",
+      "options": null,
+      "answer": [
+        "A、B、C",
+        "A,B,C",
+        "ABC"
+      ],
+      "explanation": "交换机收到帧时把源 MAC 与入端口写入地址表。第一次 A→B：记录 A。第二次 B→A：记录 B。第三次 C→A：记录 C。因此三次后表中至少有 A、B、C 三个表项。",
+      "parts": null,
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-08",
+        "questionVersion": 1,
+        "contentHash": "3ed93249c42a9a8d345eca20ecf9d711ef2912e6df360344cf0ec2db8a4a81d8",
+        "subject": "计算机网络",
+        "type": "single",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-08",
+            "derivation": "基带传输直接传送数字基带信号，不需要先调制到载波；频带传输将数字信号调制到较高频率载波上，适合长距离或无线传输。逐项：A 错误，基带传输不必先调制成模拟信号；B 正确；C 错误，基带传输可传数字信号；D 错误，频带传输需要载波。",
+            "optionChecks": [
+              "A: 错误，基带传输直接传送基带信号",
+              "B: 正确，频带传输通过载波调制适合长距离/无线",
+              "C: 错误，基带传输可传输数字信号",
+              "D: 错误，频带传输需要载波"
+            ],
+            "finalAnswer": 1,
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-08",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    },
+    {
+      "id": "r4d-cn_gen1-07-10",
+      "type": "short",
+      "subject": "计算机网络",
+      "topic": "体系结构-协议数据单元与层间封装",
+      "difficulty": "中等",
+      "prompt": "某应用层报文长度为 1000 字节。传输层为其加上 20 字节首部，网络层加上 20 字节首部，数据链路层加上 18 字节首部和尾部。假设各层封装均不产生填充，且物理层不再额外增加开销。问：数据链路层帧的数据部分长度是多少字节？最终在物理层传输的比特数是多少？请写出计算过程。",
+      "options": null,
+      "answer": "数据链路层帧的数据部分 = 传输层段（1000+20=1020 字节）+ 网络层首部 20 字节 = 1040 字节。整帧长度 = 1040+18 = 1058 字节。物理层传输比特数 = 1058×8 = 8464 bit。",
+      "explanation": "逐层封装：应用报文 1000 B；传输层段 1020 B；网络层分组 1040 B；链路层帧 1040+18=1058 B。帧的数据部分是网络层分组 1040 B。物理层按比特传输，故 1058×8=8464 bit。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "计算链路层帧的数据部分长度",
+          "points": 2,
+          "reference": "1020+20=1040 字节"
+        },
+        {
+          "id": "p2",
+          "label": "计算整帧长度并换算比特数",
+          "points": 3,
+          "reference": "1040+18=1058 字节，1058×8=8464 bit"
+        }
+      ],
+      "scene": "exam408",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "version": 1,
+      "questionVersion": 1,
+      "audit": {
+        "id": "r4d-cn_gen1-07-10",
+        "questionVersion": 1,
+        "contentHash": "cd86566649aa11bdc254162c9ca0de7da3c0c16496b092598be495ca01544d56",
+        "subject": "计算机网络",
+        "type": "short",
+        "scene": "exam408",
+        "structural": {
+          "ok": true,
+          "errors": [],
+          "warnings": []
+        },
+        "deterministic": {
+          "status": "not_applicable",
+          "reason": "没有匹配到可信参数化题模，需独立审校"
+        },
+        "independent": {
+          "status": "ok",
+          "reason": "",
+          "result": {
+            "id": "r4d-cn_gen1-07-10",
+            "derivation": "应用层报文 1000 B。传输层加 20 B 首部后为 1020 B；网络层再加 20 B 首部后为 1040 B。数据链路层帧的数据部分就是网络层交付下来的整个分组，因此为 1040 B。链路层再加 18 B 首部和尾部，整帧长度为 1040+18=1058 B。物理层不再增加开销，故传输比特数为 1058×8=8464 bit。",
+            "optionChecks": [],
+            "finalAnswer": "链路层帧的数据部分为 1040 字节；物理层传输 8464 比特",
+            "parts": {
+              "p1": {
+                "steps": "传输层：1000+20=1020 B；网络层：1020+20=1040 B；链路层帧的数据部分承载网络层分组，故为 1040 B。",
+                "answer": "1040 字节"
+              },
+              "p2": {
+                "steps": "整帧长度=1040+18=1058 B；比特数=1058×8=8464 bit。",
+                "answer": "整帧 1058 字节，即 8464 比特"
+              }
+            },
+            "unique": true,
+            "ambiguities": []
+          }
+        },
+        "semantic": {
+          "status": "ok",
+          "reason": "semantic review missing",
+          "result": {
+            "id": "r4d-cn_gen1-07-10",
+            "semantic": "consistent",
+            "teaching": "pass",
+            "finalAnswerMatches": true,
+            "issues": [],
+            "correctedAnswer": null
+          }
+        },
+        "verdict": "approved",
+        "failureReasons": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:33+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "bf57c009e88d7279621012c54e53dfde7e8d4cc924055811dbd6ec7920285f28",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n01-q1",
+          "derivation": "评估 Agent 系统需要同时衡量效果、效率、经济性、实时性和风险控制。任务成功率反映效果；步骤效率反映完成任务的路径是否简洁；成本反映资源消耗；延迟反映响应实时性；安全性反映风险与合规。仅看最终答案、token 总量或响应时间都只覆盖单一维度，不能构成“至少应包含”的指标组合。因此 B 项最完整。",
+          "optionChecks": [
+            "A: 只看最终答案是否正确，仅覆盖结果正确性，缺少效率、成本、延迟和安全性，不成立。",
+            "B: 任务成功率、步骤效率、成本、延迟与安全性，覆盖效果、效率、经济性、实时性和风险，成立。",
+            "C: 只看 token 消耗总量，仅覆盖成本的一个侧面，不成立。",
+            "D: 只看系统的响应时间，仅覆盖延迟，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c07-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "cdf85c4d02412182f3f216e766970dd7592b7773504b501f371514e7ff68318e",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c07-n05-q2",
+          "derivation": "协议安全边界要求区分“数据”与“指令”。工具返回的文本属于外部输入的数据，可能包含提示注入内容；若将其当作指令执行，就会形成新的系统约束或越权操作。因此应视为不可信数据/内容，而非指令。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "不可信数据",
+            "数据",
+            "外部数据",
+            "不可信内容"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c07-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "c2cb4c7ec545c3a590e7eec2b9c0821349c59ab58c866aedfd2bb138a8c16232",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c07-n05-q3",
+          "derivation": "接入第三方 MCP Server 的主要风险来自来源不可信、权限过大和运行行为未知。最必要的检查是：核对发布者与许可证以确认来源可信与合规；在受限环境试运行以隔离风险；先只启用只读能力以最小化权限。A 直接启用全部能力违背最小权限；C 关闭日志会削弱审计与排障；D 授予与本机程序相同权限会放大越权风险。",
+          "optionChecks": [
+            "A: 错误。直接启用全部能力扩大攻击面，违背最小权限原则。",
+            "B: 正确。核对发布者与许可证、受限环境试运行、先启用只读能力，覆盖来源可信、隔离验证和最小权限，是最必要的检查。",
+            "C: 错误。关闭日志降低可审计性，不利于发现异常。",
+            "D: 错误。自动获得与本机程序相同权限会造成权限过大和越权风险。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c07-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

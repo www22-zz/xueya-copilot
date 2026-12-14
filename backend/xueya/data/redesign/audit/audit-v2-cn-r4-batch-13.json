@@ -1,0 +1,321 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:21+0800",
+  "total": 6,
+  "approved": 4,
+  "rejected": 2,
+  "questions": [
+    {
+      "id": "cn-c07-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "bd7d7cf5a4209104b5e3342142c635e26f571b7bdc0ee0067ab5eefe632c4e47",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n04-q3",
+          "derivation": "移动 IP 中，归属代理（HA）维护移动节点归属地址与转交地址的绑定，并为移动节点代收、转发分组，A 正确。通信对端通常以移动节点的归属地址作为目的地址，由归属代理/隧道机制完成位置透明性，B 正确。转交地址可以是外地代理转交地址，也可以是配置转交地址，并非只能由移动节点自行配置，C 错误。移动节点在归属网络时，通过路由器通告中的网络前缀与归属网络前缀比较，可判断是否处于归属网络，从而无需启用移动 IP，D 正确。",
+          "optionChecks": [
+            "A: 正确，归属代理维护绑定并代收转发分组。",
+            "B: 正确，通信对端以归属地址通信，无需感知移动节点位置变化。",
+            "C: 错误，外地代理地址也可作为转交地址。",
+            "D: 正确，比较通告路由器地址/网络前缀与归属网络前缀可判断是否在归属网络。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c08-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "016429aee42ab14e28c2362a2f5121e2863645f06b147801cc8c3ec3456bbe85",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未给出远端主机 IP 地址，无法唯一表示完整 UDP 套接字；若仅表示本地端点，可写 203.0.113.7:50000。",
+        "result": {
+          "id": "cn-c08-n01-q1",
+          "derivation": "UDP 套接字由本地 IP 地址、本地端口号、远端 IP 地址、远端端口号共同标识。题目给出本地 IP 203.0.113.7、本地端口 50000、远端端口 53，但未给出远端主机 IP 地址，因此无法写出完整的唯一套接字四元组。若仅按题目给出的本地端点表示，可写为 203.0.113.7:50000；若要求完整套接字，则必须补充远端 IP。",
+          "optionChecks": [],
+          "finalAnswer": "203.0.113.7:50000（完整套接字还需远端 IP，题目未给出）",
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "题目未给出远端主机 IP 地址，无法唯一表示完整 UDP 套接字；若仅表示本地端点，可写 203.0.113.7:50000。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析将套接字定义为本地 IP 与本地端口二元组，但独立解题指出 UDP 套接字通常由四元组（本地 IP、本地端口、远端 IP、远端端口）唯一标识，且题目未给出远端 IP，无法唯一表示完整套接字; 独立解题的 finalAnswer 为 203.0.113.7:50000（并注明需远端 IP），与标准答案的 (203.0.113.7, 50000) 在形式和语义上不一致; 题目存在未落实的歧义：未给出远端主机 IP，无法唯一表示完整 UDP 套接字",
+        "result": {
+          "id": "cn-c08-n01-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析将套接字定义为本地 IP 与本地端口二元组，但独立解题指出 UDP 套接字通常由四元组（本地 IP、本地端口、远端 IP、远端端口）唯一标识，且题目未给出远端 IP，无法唯一表示完整套接字",
+            "独立解题的 finalAnswer 为 203.0.113.7:50000（并注明需远端 IP），与标准答案的 (203.0.113.7, 50000) 在形式和语义上不一致",
+            "题目存在未落实的歧义：未给出远端主机 IP，无法唯一表示完整 UDP 套接字"
+          ],
+          "correctedAnswer": "203.0.113.7:50000（完整套接字还需远端 IP，题目未给出）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未给出远端主机 IP 地址，无法唯一表示完整 UDP 套接字；若仅表示本地端点，可写 203.0.113.7:50000。",
+        "semantic:标准答案与解析将套接字定义为本地 IP 与本地端口二元组，但独立解题指出 UDP 套接字通常由四元组（本地 IP、本地端口、远端 IP、远端端口）唯一标识，且题目未给出远端 IP，无法唯一表示完整套接字; 独立解题的 finalAnswer 为 203.0.113.7:50000（并注明需远端 IP），与标准答案的 (203.0.113.7, 50000) 在形式和语义上不一致; 题目存在未落实的歧义：未给出远端主机 IP，无法唯一表示完整 UDP 套接字"
+      ]
+    },
+    {
+      "id": "cn-c08-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "1c8111bc0cc4a0b07eb1b02ba6cb611dd17067e9623edf21d85b08788195b757",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c08-n01-q2",
+          "derivation": "TCP 连接由源 IP、源端口、目的 IP、目的端口四元组唯一标识。三条连接的目的端口均为 80，源端口不同，但仅凭源端口号不能保证全局唯一；目的端口相同，不能区分；源 IP 也可能相同（例如同一客户端的不同连接），不能单独区分。因此应使用四元组区分。",
+          "optionChecks": [
+            "A: 错误，源端口号单独不足以唯一区分连接。",
+            "B: 正确，TCP 连接由四元组唯一标识。",
+            "C: 错误，三条连接目的端口均为 80。",
+            "D: 错误，源 IP 地址可能相同，不能单独区分。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c08-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "e1ad203bfedb25f3884eae0a07dbc4b76599c5ef60c8438c6c0f73207d564059",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c07-n03-q3",
+          "derivation": "IPv4 组播地址 232.1.1.1 的二进制为 11101000.00000001.00000001.00000001。以太网组播 MAC 映射规则是：固定前缀 01:00:5E，随后 23 位取 IPv4 组播地址的低 23 位。232.1.1.1 的低 23 位为 0000001.00000001.00000001，即 01:01:01，因此 MAC 为 01:00:5E:01:01:01。映射丢弃的是 IPv4 组播地址的第 24 位（从组播地址 28 位组号中看，是组号的最高位），该位可取 0 或 1，故每个 MAC 对应 2 个 IPv4 组播地址，而不是 32 个。232.1.1.1 的首字节 232 位于 224~239，属于 224.0.0.0/4，是合法 IPv4 组播地址。",
+          "optionChecks": [
+            "A: 正确。MAC 前缀固定为 01:00:5E，后 23 位取 IP 组播地址低 23 位。",
+            "B: 正确。232.1.1.1 属于 224.0.0.0/4，是合法 IPv4 组播地址。",
+            "C: 错误。丢弃第 24 位后，每个 MAC 对应 2 个组播地址，不是 32 个。",
+            "D: 错误。映射只取低 23 位，不是低 24 位，且存在地址重叠。"
+          ],
+          "finalAnswer": [
+            0,
+            1
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析将 C 判为正确，声称丢弃第 24 位后有 2^5=32 个组播地址映射到同一 MAC，但实际映射只丢弃 1 位（IPv4 组播地址第 24 位），每个 MAC 对应 2 个组播地址，C 错误; 独立推导正确指出 C 错误，正确答案应为 A、B，与标准答案 [0,1,2] 不一致; 解析中“2^5=32”与自身“丢弃第 24 位”的表述自相矛盾",
+        "result": {
+          "id": "cn-c07-n03-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析将 C 判为正确，声称丢弃第 24 位后有 2^5=32 个组播地址映射到同一 MAC，但实际映射只丢弃 1 位（IPv4 组播地址第 24 位），每个 MAC 对应 2 个组播地址，C 错误",
+            "独立推导正确指出 C 错误，正确答案应为 A、B，与标准答案 [0,1,2] 不一致",
+            "解析中“2^5=32”与自身“丢弃第 24 位”的表述自相矛盾"
+          ],
+          "correctedAnswer": [
+            0,
+            1
+          ]
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析将 C 判为正确，声称丢弃第 24 位后有 2^5=32 个组播地址映射到同一 MAC，但实际映射只丢弃 1 位（IPv4 组播地址第 24 位），每个 MAC 对应 2 个组播地址，C 错误; 独立推导正确指出 C 错误，正确答案应为 A、B，与标准答案 [0,1,2] 不一致; 解析中“2^5=32”与自身“丢弃第 24 位”的表述自相矛盾"
+      ]
+    },
+    {
+      "id": "cn-c07-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "bb87219ae07f51d5851c1c8b8f60ae416ed5535119eb33b6e08cd315bc8a7259",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n04-q1",
+          "derivation": "移动 IP 中，归属代理将发往移动节点归属地址的分组通过隧道转发到移动节点当前的转交地址。隧道外层 IP 分组的目的地址就是转交地址。题目给出移动节点自行配置的转交地址为 10.2.3.4，因此外层目的 IP 地址为 10.2.3.4。",
+          "optionChecks": [],
+          "finalAnswer": "10.2.3.4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c07-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "d3d22967f3c46fc18e6b97be0dd1c269b0940ef0c504c80027de835c642e9c0d",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c07-n04-q2",
+          "derivation": "移动节点通过外地网络路由器通告判断当前网络前缀。通告路由器地址 192.168.5.1 所在网络前缀为 192.168.5.0/24，与归属网络前缀 192.168.4.0/24 不同，因此节点处于外地网络。移动节点应获取转交地址，并向归属代理发送注册请求，由归属代理建立绑定并转发分组。移动节点通常不直接向通信对端发送注册请求更新缓存，也不应因前缀不同而丢弃通告。",
+          "optionChecks": [
+            "A: 错误。192.168.5.1 与归属网络前缀 192.168.4.0/24 不同，不能判定仍在归属网络。",
+            "B: 正确。节点在外地网络，应获取转交地址并向归属代理注册。",
+            "C: 错误。移动节点应向归属代理注册，而不是直接向通信对端发送注册请求。",
+            "D: 错误。通告路由器地址与归属网络前缀不同是正常的外地网络情况，不应丢弃。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c07-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

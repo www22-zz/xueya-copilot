@@ -1,0 +1,295 @@
+{
+  "task": "task-16 / R4-expansion CO（408 计算机组成原理专项扩容第三批）",
+  "generatedAt": "2026-12-14T01:38:33+0800",
+  "branch": "handoff/xueya-v2-exact",
+  "result": {
+    "batchTarget": 40,
+    "audited": 40,
+    "approved": 40,
+    "rejected": 0,
+    "approvedIds": [
+      "co3-d01",
+      "co3-d02",
+      "co3-d03",
+      "co3-d04",
+      "co3-d05",
+      "co3-d06",
+      "co3-d07",
+      "co3-d08",
+      "co3-d09",
+      "co3-d10",
+      "co3-d11",
+      "co3-m01",
+      "co3-m02",
+      "co3-m03",
+      "co3-m04",
+      "co3-m05",
+      "co3-m06",
+      "co3-m07",
+      "co3-m08",
+      "co3-m09",
+      "co3-m10",
+      "co3-m11",
+      "co3-i01",
+      "co3-i02",
+      "co3-i03",
+      "co3-i04",
+      "co3-i05",
+      "co3-i06",
+      "co3-i07",
+      "co3-i08",
+      "co3-i09",
+      "co3-i10",
+      "co3-b01",
+      "co3-b02",
+      "co3-b03",
+      "co3-b04",
+      "co3-b05",
+      "co3-b06",
+      "co3-b07",
+      "co3-b08"
+    ],
+    "rejectedIds": []
+  },
+  "approvedCounts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "multiple": 8,
+      "fill": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示/运算/校验": 11,
+      "存储层次/Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线/IO": 8
+    },
+    "byDifficulty": {
+      "中等": 33,
+      "较难": 7
+    }
+  },
+  "batchCounts": {
+    "total": 40,
+    "byType": {
+      "single": 20,
+      "multiple": 8,
+      "fill": 8,
+      "short": 4
+    },
+    "byDomain": {
+      "数据表示/运算/校验": 11,
+      "存储层次/Cache": 11,
+      "指令系统/CPU/流水线": 10,
+      "总线/IO": 8
+    }
+  },
+  "coverage": {
+    "数据表示/运算/校验": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "存储层次/Cache": {
+      "total": 11,
+      "types": {
+        "single": 6,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 11
+    },
+    "指令系统/CPU/流水线": {
+      "total": 10,
+      "types": {
+        "single": 5,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 10
+    },
+    "总线/IO": {
+      "total": 8,
+      "types": {
+        "single": 3,
+        "multiple": 2,
+        "fill": 2,
+        "short": 1
+      },
+      "approved": 8
+    }
+  },
+  "rejected": [],
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co3\\audit-v2-r4x-co3-01.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\co3\\audit-v2-r4x-co3-02.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-co3-01.json",
+        "total": 40,
+        "approved": 39,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T01:35:58+0800"
+      },
+      {
+        "report": "audit-v2-r4x-co3-02.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:36:47+0800"
+      }
+    ],
+    "programVerified": [
+      "co3-b08",
+      "co3-i03",
+      "co3-i09",
+      "co3-i10",
+      "co3-m03",
+      "co3-m11"
+    ],
+    "deterministicPassCount": 6,
+    "allStructuralOk": true
+  },
+  "auditHistory": {
+    "rejectedAttempts": [
+      {
+        "report": "audit-v2-r4x-co3-01.json",
+        "id": "co3-d10",
+        "type": "fill",
+        "verdict": "rejected",
+        "failureReasons": [
+          "independent:题面同时给出 D8...D1=1011 0011 与“第3、5、6、7、9、10、11、12位分别对应D1～D8”，按后者映射计算；若按前者直接映射则结果不同。"
+        ],
+        "independentStatus": "ambiguous",
+        "semanticStatus": "ok"
+      }
+    ],
+    "repairNotes": [
+      "co3-d10 首轮被独立求解判为 ambiguous：题面同时给出“D8…D1 = 1011 0011”的数值串与“第 3、5、6、7、9、10、11、12 位分别对应 D1～D8”的位置说明，两种口径可能被不同读者采用不同映射。已改为逐位固定对应（第 3 位放 D1、……、第 12 位放 D8）并直接给出各数据位取值，重新审核通过（audit-v2-r4x-co3-02.json）。"
+    ]
+  },
+  "usage": {
+    "calls": 22,
+    "cachedCalls": 0,
+    "promptTokens": 32536,
+    "completionTokens": 10252,
+    "totalTokens": 42788,
+    "listCost": 0.0110316,
+    "allowance": 0.00661896,
+    "billedCost": 0.0
+  },
+  "dedup": {
+    "method": "prompt 2-gram Jaccard vs exam408 bank + CO course JSON + co batch1",
+    "flagThreshold": 0.55,
+    "localFlags": [],
+    "maxSimilarityTop": [
+      {
+        "id": "co3-i04",
+        "maxSimilarity": 0.48,
+        "nearest": "co-c04-n3-q1",
+        "source": "course-co"
+      },
+      {
+        "id": "co3-i05",
+        "maxSimilarity": 0.478,
+        "nearest": "co-c05-n6-q2",
+        "source": "course-co"
+      },
+      {
+        "id": "co3-b04",
+        "maxSimilarity": 0.455,
+        "nearest": "co-c06-n2-q4",
+        "source": "course-co"
+      },
+      {
+        "id": "co3-d02",
+        "maxSimilarity": 0.438,
+        "nearest": "r4x-co-d04",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "co3-i03",
+        "maxSimilarity": 0.433,
+        "nearest": "r4x-co-i04",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "co3-i10",
+        "maxSimilarity": 0.425,
+        "nearest": "r4x-co-i10",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "co3-m02",
+        "maxSimilarity": 0.414,
+        "nearest": "co-c03-n5-r4q1",
+        "source": "course-co"
+      },
+      {
+        "id": "co3-m06",
+        "maxSimilarity": 0.39,
+        "nearest": "r4s-co-s028",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "co3-i02",
+        "maxSimilarity": 0.379,
+        "nearest": "r4s-co-s015",
+        "source": "exam408-bank"
+      },
+      {
+        "id": "co3-d08",
+        "maxSimilarity": 0.359,
+        "nearest": "r4x-co-d10",
+        "source": "exam408-bank"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co3\\candidates.json",
+      "sha256": "82941a8e6f45da0c589e0167535e6f74d034caba40ea59972b8cde52c854a248",
+      "bytes": 114739
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co3\\audit-v2-r4x-co3-01.json",
+      "sha256": "fdf0606122d6e6d80782104520b71ea10c8830839ddd9952ccd3fe29008de91a",
+      "bytes": 77948
+    },
+    {
+      "path": "backend\\xueya\\data\\redesign\\r4-expansion\\co3\\audit-v2-r4x-co3-02.json",
+      "sha256": "9e9c1538c99ec6dc0cfba16de634ab1a5e10782c807cdf1f4ce7ab44015ff8a5",
+      "bytes": 2329
+    }
+  ],
+  "commands": [
+    "python -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/co3/candidates-preaudit.json --batch-size 4 --workers 2 --out backend/xueya/data/redesign/r4-expansion/co3/audit-v2-r4x-co3-01.json",
+    "python -m scripts.audit_questions_v2 --source custom --file .tmp/r4-expansion/co3/candidates-preaudit.json --ids co3-d10 --batch-size 1 --workers 1 --out backend/xueya/data/redesign/r4-expansion/co3/audit-v2-r4x-co3-02.json"
+  ],
+  "externalNote": "本任务只写 backend/xueya/data/redesign/r4-expansion/co3/ 与 .tmp/r4-expansion/co3/；未写 bank / SQLite / 课程 JSON，未 commit/push。",
+  "constraints": [
+    "未写 bank / SQLite / 课程 JSON",
+    "未 commit / push",
+    "全部候选走真实 deepseek-v4.1-flash + qa-v2.0 审核，未手写 approved",
+    "仅 approved 进入 candidates.json；rejected 保留原因"
+  ],
+  "unfinished": [
+    "本批 40 道已全部通过 qa-v2.0 审核并产出 approved；按 160 道扩容目标仍差 120 道，需后续按同样流程扩批",
+    "本批候选未集成到 exam408-generated.json / 交付库（受任务约束：不写 bank / SQLite / 课程 JSON），集成需另行走 apply 流程",
+    "首轮 rejected 的 co3-d10 已修复重审通过；其首轮判定原因保留在 auditHistory.rejectedAttempts 中供追溯"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:58:52+0800",
+  "total": 1,
+  "approved": 1,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ml-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "35f59859878dcbdd179eb8025c371c0265cb23616330254708783db833b01f8e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "derivation": "题干强调公平比较三类模型时，除固定数据划分与预处理外，还需统一评价标准；AUC、F1 均属于衡量预测好坏的指标，因此空格应填“评价指标”或“性能度量”。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "评价指标",
+            "性能度量",
+            "评估指标"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

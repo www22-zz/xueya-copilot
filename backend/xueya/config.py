@@ -16,8 +16,19 @@ class Config:
     port: int = 4173
     api_key: str = ""
     tavily_api_key: str = ""
-    base_url: str = "https://api.xiaomimimo.com/v1"
-    model: str = "mimo-v2.6-flash"
+    base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    model: str = "deepseek-v4.1-flash"
+    session_id: str = "xueya-copilot"
+    # Audio/TTS stays on a separately configured provider (MiMo native audio);
+    # text models come from the main OpenAI-compatible endpoint above.
+    audio_base_url: str = ""
+    audio_api_key: str = ""
+    audio_model: str = "mimo-v2.5-tts"
+    asr_model: str = "mimo-v2.5-asr"
+    # Native image understanding/analysis uses the MiMo-native provider too.
+    image_base_url: str = ""
+    image_api_key: str = ""
+    image_model: str = "mimo-v2.6-flash"
     api_slots: int = 2
     platform_enabled: bool = True
     auto_import_demo: bool = False
@@ -61,6 +72,12 @@ class Config:
     agent_durable_enabled: bool = True
     agent_interactive_enabled: bool = True
     agent_rollout_percent: int = 100
+    # Local access protection for billable AI/parse endpoints. Tests constructing
+    # Config directly keep the legacy no-token behavior; the production host opts in
+    # through XUEYA_REQUIRE_LOCAL_TOKEN (see load_config).
+    require_local_token: bool = False
+    # Stage-01 catalog schema/API are opt-in until the production migration is approved.
+    catalog_enabled: bool = False
 
     def __post_init__(self):
         from .common import require
@@ -90,7 +107,8 @@ class Config:
         require(math.isfinite(self.api_queue_timeout) and 0 <= self.api_queue_timeout <= 60, 'AI_INVALID_BUDGET_CONFIG')
         require(math.isfinite(self.general_route_min_score) and self.general_route_min_score >= 0, 'AI_INVALID_BUDGET_CONFIG')
         for value in (self.answer_repair_enabled, self.draft_streaming, self.early_review, self.early_review_failfast,
-                      self.planner_thinking_disabled, self.answer_thinking_disabled, self.prose_review):
+                      self.planner_thinking_disabled, self.answer_thinking_disabled, self.prose_review,
+                      self.require_local_token, self.catalog_enabled):
             require(type(value) is bool, 'AI_INVALID_BUDGET_CONFIG')
 
 
@@ -109,6 +127,14 @@ def load_config() -> Config:
                   port=int(env.get("PORT", 4173)), api_key=key,
                   tavily_api_key=env.get("TAVILY_API_KEY", "").strip("\"'"),
                   base_url=env.get("MIMO_BASE_URL", Config.base_url), model=env.get("MIMO_MODEL", Config.model),
+                  session_id=env.get("MIMO_SESSION_ID", Config.session_id),
+                  audio_base_url=env.get("MIMO_AUDIO_BASE_URL", "") or env.get("MIMO_BASE_URL", Config.base_url),
+                  audio_api_key=env.get("MIMO_AUDIO_API_KEY", "") or env.get("MIMO_API_KEY", ""),
+                  audio_model=env.get("MIMO_AUDIO_MODEL", Config.audio_model),
+                  asr_model=env.get("MIMO_ASR_MODEL", Config.asr_model),
+                  image_base_url=env.get("MIMO_IMAGE_BASE_URL", "") or env.get("MIMO_AUDIO_BASE_URL", "") or env.get("MIMO_BASE_URL", Config.base_url),
+                  image_api_key=env.get("MIMO_IMAGE_API_KEY", "") or env.get("MIMO_AUDIO_API_KEY", "") or env.get("MIMO_API_KEY", ""),
+                  image_model=env.get("MIMO_IMAGE_MODEL", Config.image_model),
                   api_slots=max(1, min(8, int(env.get("API_MAX_CONCURRENT", 4)))),
                   platform_enabled=env.get("XUEYA_PLATFORM_ENABLED", "1") != "0",
                   auto_import_demo=env.get('XUEYA_AUTO_IMPORT_DEMO', '0') == '1',
@@ -147,4 +173,6 @@ def load_config() -> Config:
                   agent_decision_tokens=int(env.get('AI_AGENT_DECISION_TOKENS', 1536)),
                   agent_durable_enabled=env.get('AI_AGENT_DURABLE_ENABLED', '1') == '1',
                   agent_interactive_enabled=env.get('AI_AGENT_INTERACTIVE_ENABLED', '1') == '1',
-                  agent_rollout_percent=int(env.get('AI_AGENT_ROLLOUT_PERCENT', 100)))
+                  agent_rollout_percent=int(env.get('AI_AGENT_ROLLOUT_PERCENT', 100)),
+                  require_local_token=env.get('XUEYA_REQUIRE_LOCAL_TOKEN', '1') == '1',
+                  catalog_enabled=env.get('XUEYA_CATALOG_ENABLED', '0') == '1')

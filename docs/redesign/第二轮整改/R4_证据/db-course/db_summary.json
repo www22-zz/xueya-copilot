@@ -1,0 +1,19 @@
+{
+  "course": "course-database",
+  "chapters": 10,
+  "leafNodes": 50,
+  "questionsTotal": 150,
+  "byType": {
+    "single": 50,
+    "fill": 50,
+    "short": 25,
+    "multiple": 25
+  },
+  "auditApproved": 150,
+  "auditTotal": 150,
+  "tokenGrandTotal": 405600,
+  "opencodeListCost": 0.05981171,
+  "opencodeAllowanceConsumed": 0.035887,
+  "leafCoverageMin": 3,
+  "leafCoverageUnder3": {}
+}

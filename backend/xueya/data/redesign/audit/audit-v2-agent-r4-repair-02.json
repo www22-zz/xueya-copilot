@@ -1,0 +1,115 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T18:03:07+0800",
+  "total": 2,
+  "approved": 2,
+  "rejected": 0,
+  "questions": [
+    {
+      "id": "ag-c08-n02-q5",
+      "questionVersion": 1,
+      "contentHash": "62872de53b2b4db044a8ffb54fdef08c1bef04ec6beba4ec032031aa42c5cf2c",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c08-n02-q5",
+          "derivation": "轨迹评估关注 Agent 执行过程的可观测性与可诊断性。逐项判断：A 记录每步动作、参数摘要与工具返回状态，是复现与定位失败的基础，正确；B 记录终止原因可区分正常完成、预算耗尽、异常中止等，正确；C 无进展轮次占比是衡量循环/重复动作的重要过程指标，可用于定位设计问题，正确；D 只记录最终输出会丢失过程信息，无法评估中间决策与工具调用，错误。",
+          "optionChecks": [
+            "A: 正确，轨迹需保留每步动作、参数摘要和工具返回状态以支持复现与诊断",
+            "B: 正确，终止原因用于区分正常完成与预算耗尽等结束情形",
+            "C: 正确，无进展轮次占比可定位重复动作与循环设计问题",
+            "D: 错误，轨迹不能只记录最终输出，中间步骤对评估至关重要"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c08-n02-q5",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n06-q6",
+      "questionVersion": 1,
+      "contentHash": "f56b01ffff079db1448f56c6ae5337f3979909bda7a6807964157e292e0c6b22",
+      "subject": "AI Agent",
+      "type": "multiple",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n06-q6",
+          "derivation": "该实践强调用本地 mock 工具搭建可复核的最小 Agent 循环并进行公平评测。逐项判断：A 使用本地 mock、自构造且可复核的数据，符合最小实践要求，正确；B 固定输入与可判定验收标准是可靠评测的前提，正确；C 两版实现应在同一评测集上多次运行，比较成功率、步数与成本，控制变量且降低随机性，正确；D 编造线上部署与压测结果违反实验诚信，错误。",
+          "optionChecks": [
+            "A: 正确，本地 mock 工具与自构造可复核数据符合最小 Agent 循环实践",
+            "B: 正确，固定输入和可判定验收标准保证评测可复现、可比较",
+            "C: 正确，同一评测集多次运行后比较成功率、步数与成本是合理评测方法",
+            "D: 错误，编造线上部署与压测结果不可接受"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n06-q6",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

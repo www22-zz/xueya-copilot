@@ -1,0 +1,740 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:58:26+0800",
+  "total": 15,
+  "approved": 14,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ml-c01-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "c90f5bcf87f2f5df67457adb88bf0b19a79be027c585bc5c895c133868fbf44a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "derivation": "Mitchell 的形式化定义把机器学习系统描述为：对于任务 T、性能度量 P 和经验 E，系统利用经验 E 改进在 T 上由 P 衡量的性能。题目中“一组带标签训练样本”正是学习所依据的经验，因此对应经验 E。",
+          "optionChecks": [],
+          "finalAnswer": "经验E",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c01-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "5df6d88f72d8b301ad609ab2e90a15b43c335a6a157230f537183cf9cc4b6f76",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c01-n03-q2",
+          "derivation": "时间序列数据具有时间相关性。若随机划分或让训练集包含验证集之后时刻的数据，会造成未来信息泄漏到训练过程，使验证结果过于乐观。严格按时间先后划分、训练集只包含验证集之前时刻的数据，主要目的就是避免数据泄漏（未来信息泄漏）。",
+          "optionChecks": [],
+          "finalAnswer": "数据泄漏",
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c01-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "847cb46a783eba9bd8958ab8b4560a14ac0cbc36843294c54e2f59b09a4d7bd2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n02-q2",
+          "derivation": "高斯噪声下单个样本的似然为 p(y_i|x_i;θ)=1/(√(2π)σ) exp(-(y_i-f_θ(x_i))²/(2σ²))。N 个独立样本的负对数似然为 N log(√(2π)σ)+Σ(y_i-f_θ(x_i))²/(2σ²)。去掉与 θ 无关的常数并乘以正常数 2σ²，得到 Σ(y_i-f_θ(x_i))²。因此最大化似然等价于最小化残差平方和，即最小二乘（平方误差/均方误差，差正常数因子）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "残差平方和",
+            "平方误差损失",
+            "最小二乘损失",
+            "Σ(y_i−f_θ(x_i))²"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c02-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "7dee710e1ae7edccb9cd9329cc1e893dc82859050ad6ab99380d2dd80ebbab70",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c02-n04-q3",
+          "derivation": "约束 ‖θ‖₁≤t 在二维 θ=(θ₁,θ₂) 中即 |θ₁|+|θ₂|≤t。其边界由四条线段 θ₁+θ₂=t、θ₁−θ₂=t、−θ₁+θ₂=t、−θ₁−θ₂=t 组成，顶点为 (t,0),(0,t),(−t,0),(0,−t)，围成菱形（旋转 45° 的正方形）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "菱形",
+            "旋转45°的正方形",
+            "钻石形"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c02-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "2fa47ba48aeff35e9e308a3f3ff2f42aa4016e975dbd8273e081c1524ce8e345",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c04-n03-q2",
+          "derivation": "随机森林对每棵决策树使用自助采样（bootstrap sampling）构造训练集。对某棵树而言，原始训练集中未被该次自助采样抽中的样本称为袋外样本（out-of-bag, OOB 样本）。由于这些样本未参与该树的训练，可用它们估计该树的泛化误差，即 OOB 误差。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "袋外",
+            "袋外样本",
+            "out-of-bag",
+            "OOB"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c04-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "8a6c8cc6a72630427c279917948d55a5bd4170ff0719179885f8928fb5b91a5a",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "空缺处也可理解为“数据预处理/特征集/超参数搜索预算”等公平比较条件；按题干“同时报告训练成本与稳定性”的语境，最自然且可接受的表述为“评价指标”。",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "derivation": "公平比较单树、随机森林与 Boosting 时，除使用相同的交叉验证划分外，还应保证各模型在相同的数据预处理、特征集合、评价指标以及关键超参数搜索预算/调参条件下比较；题目强调同时报告训练成本与稳定性，因此空缺处应填“评价指标”（或等价的“评估指标/性能度量”），使比较在同一评价标准下进行。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "评价指标",
+            "评估指标",
+            "性能度量"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "空缺处也可理解为“数据预处理/特征集/超参数搜索预算”等公平比较条件；按题干“同时报告训练成本与稳定性”的语境，最自然且可接受的表述为“评价指标”。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c04-n05-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:空缺处也可理解为“数据预处理/特征集/超参数搜索预算”等公平比较条件；按题干“同时报告训练成本与稳定性”的语境，最自然且可接受的表述为“评价指标”。"
+      ]
+    },
+    {
+      "id": "ml-c03-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "bc6604acb912945150955aeffbf67202a733fa01786e3f87c9e81d3a201fdb00",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n02-q2",
+          "derivation": "逐项分析。A：sigmoid 定义 σ(z)=1/(1+e^{-z})，指数函数恒正，故 σ(z)∈(0,1)；且 σ(-z)=1/(1+e^{z})=e^{-z}/(1+e^{-z})=1-1/(1+e^{-z})=1-σ(z)，正确。B：σ'(z)=σ(z)(1-σ(z)) 正确，但交叉熵损失对 w 的梯度为 (p-y)x，不含 σ'(z) 因子；该因子在链式求导中与交叉熵导数相消，因此“梯度为 (p-y)x·σ'(z)”错误。C：单样本交叉熵 ℓ=-[y log p+(1-y)log(1-p)]，p=σ(w^T x)，对 w 求导得 (p-y)x，正确。D：sigmoid 输出在 (0,1) 内并不保证交叉熵对 w 无梯度消失；交叉熵与 sigmoid 组合的梯度为 (p-y)x，当预测极端错误时梯度可能很大，当 p≈y 时梯度小，且逻辑回归损失是凸函数，但“训练一定收敛到全局最优”还依赖优化算法与步长等条件，不能由输出范围推出，错误。E：小批量梯度为 (1/B)Σ(p_i-y_i)x_i，更新式 w←w-η·(1/B)Σ(p_i-y_i)x_i 正确。故正确项为 A、C、E。",
+          "optionChecks": [
+            "A: 正确，σ(z)=1/(1+e^{-z})∈(0,1)，且 σ(-z)=1-σ(z)",
+            "B: 错误，交叉熵对 w 的梯度为 (p-y)x，不含 σ'(z) 因子",
+            "C: 正确，单样本交叉熵对 w 的梯度为 (p-y)x",
+            "D: 错误，输出范围不能推出无梯度消失或一定收敛到全局最优",
+            "E: 正确，小批量更新式为 w←w-η·(1/B)Σ(p_i-y_i)x_i"
+          ],
+          "finalAnswer": [
+            0,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c03-n06-q2",
+      "questionVersion": 1,
+      "contentHash": "b286b861958adc2088c2e2876817cfabb8725f810e6fef0eac0786d38e945464",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c03-n06-q2",
+          "type": "fill",
+          "prompt": "使用 make_pipeline(StandardScaler(), LogisticRegression()) 做交叉验证时，每个训练折内部会重新拟合____，验证折只调用其 transform，因此不会把验证折统计量泄漏进训练。",
+          "options": null,
+          "derivation": "Pipeline 在交叉验证的每个训练折上调用 fit，StandardScaler 会仅用该训练折数据重新估计均值与标准差（即拟合标准化器/StandardScaler 的统计量）；对验证折只调用 transform，使用训练折得到的统计量，从而避免验证折信息泄漏。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "StandardScaler（标准化器）的均值与标准差",
+            "StandardScaler",
+            "标准化器"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c03-n06-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "89e419aa244955b65a80c29ed6ea7f13a1e53a23fb4eaacfd04fbf4c9c85081d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c05-n03-q2",
+          "derivation": "软间隔 SVM 的目标函数为 ½‖w‖² + C·Σξ_i。第一项控制间隔大小，第二项惩罚松弛变量（违反间隔的程度）。常数 C 用于权衡间隔最大化与训练误差惩罚，通常称为惩罚参数或正则化参数。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "惩罚参数",
+            "正则化参数",
+            "惩罚系数"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "e435c193ed56586ecbe4d8608d044c714f479a1d48e6a59aac90da17233304d2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n01-q2",
+          "derivation": "拉普拉斯平滑对类条件概率的估计为 P(x_j=v|y) = (count(x_j=v,y)+α)/(count(y)+α·N_j)，其中 N_j 是第 j 个特征可能的取值个数，分母加上 α·N_j 以保证所有取值概率之和为 1。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "该特征的取值个数",
+            "特征取值个数",
+            "N_j"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "ba1d42053e7a7b8f2fa5b8fab94441faebd3ae8470cce8eb172dba95a1aeb446",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n02-q3",
+          "derivation": "贝叶斯网络将联合分布按有向无环图分解：每个变量 Xi 在给定其父节点集合 Pa(Xi) 的条件下，与所有非后代节点条件独立。因此联合分布 P(X1,...,Xn)=∏i P(Xi | Pa(Xi))，即每个节点在“其父节点”条件下的条件概率之乘积。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "父节点",
+            "其父节点",
+            "父节点集合",
+            "其父节点集合"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c06-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "345ec9f680c42f27c89cebed5f1c3e620804948214cd6c601b04766f579ffc40",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c06-n04-q2",
+          "derivation": "逐项分析：A：EM 的 E 步构造对数似然下界并在该下界上取期望，M 步最大化该下界；由下界性质可推出每轮观测数据对数似然不下降（在标准正则条件下），正确。B：EM 是局部优化方法，通常收敛到局部最优或鞍点，且对初始化敏感，正确。C：GMM 的 EM 中 E 步给出每个样本属于各高斯分量的后验责任度（软分配），K-means 将样本硬性分配给最近簇中心（硬分配），二者关系可如此概括，正确。D：EM 的 M 步最大化的是完全数据对数似然在当前后验下的期望，即观测对数似然的下界（Q 函数），而不是直接最小化观测对数似然；该说法错误。E：GMM 中若某分量协方差矩阵退化（如仅含一个样本或样本共线），协方差可奇异，似然会发散，因此通常需要正则化；“不加任何正则也不会奇异”错误。",
+          "optionChecks": [
+            "A: 正确，EM 单调提升（或不降低）观测数据对数似然",
+            "B: 正确，EM 仅保证局部收敛且依赖初始化",
+            "C: 正确，GMM-EM 为软分配，K-means 为硬分配",
+            "D: 错误，M 步最大化的是下界/Q 函数而非直接最小化观测对数似然",
+            "E: 错误，GMM 协方差可能奇异，通常需正则化"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c06-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "21136cf15b00f9be3bd2b6944d7bf0c1141f8b1d94c5f520c8fe0a2c60b57a9e",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n01-q2",
+          "derivation": "K-means 的目标函数为 J = Σ_i Σ_{x∈C_i} ||x-μ_i||^2，其中 μ_i 是簇 C_i 的质心（中心）。因此每个样本到其所属簇“中心/质心”的距离平方之和被最小化。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "中心",
+            "质心",
+            "簇中心",
+            "簇质心"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c07-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "7ca1edd8f638e8ca52237c77a6fe8dba0710b2e4afd9628f9fe1c0f99a226169",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c07-n06-q3",
+          "derivation": "LOF 定义为样本点局部可达密度与邻居局部可达密度之比的平均值。正常点 LOF 接近 1；若样本邻域密度明显低于邻居密度，则 LOF 明显大于 1，通常判为异常。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "大于",
+            "高于",
+            ">"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c07-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ml-c08-n06-q3",
+      "questionVersion": 1,
+      "contentHash": "cb651199f3585a637c6232a598c47d8ec8bd377e566080591fbd708f5cd14b53",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ml-c08-n06-q3",
+          "derivation": "题目描述的是在划分训练集与验证集之前，利用全部样本（包括验证集）进行缺失值填补或标准化，使验证集的统计信息（如均值、方差、缺失值分布等）进入训练过程。这类因验证集信息被训练过程使用而导致评估偏乐观的问题，在机器学习中统称为数据泄漏（data leakage）。",
+          "optionChecks": [],
+          "finalAnswer": "数据",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ml-c08-n06-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

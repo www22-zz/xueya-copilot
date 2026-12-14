@@ -1,0 +1,315 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:34:18+0800",
+  "total": 6,
+  "approved": 3,
+  "rejected": 3,
+  "questions": [
+    {
+      "id": "cn-c05-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "5e4aee0b6ba46be19a2aa14ea0b99abe22bf58d1cdf53fc3a8a8c0dbd4d96a18",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n03-q1",
+          "derivation": "交换机每个端口隔离冲突域，因此20个直连主机的端口各形成1个冲突域，共20个。4个连接集线器的端口各连接一个共享式以太网段；每台集线器及其下挂5台主机（以及交换机侧端口）整体处于同一冲突域，故每台集线器形成1个冲突域，共4个。总冲突域数=20+4=24。",
+          "optionChecks": [],
+          "finalAnswer": "24",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "3073dea9490c9f726b7cdabf6564eaf0880e6a3d5ef499b55ec5ba762b2cf9b7",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "cn-c05-n03-q2",
+          "derivation": "路由器的每个接口默认隔离广播域。S1未划分VLAN，其下挂3台主机同属1个广播域；S2划分为2个VLAN，每个VLAN各自形成1个广播域，共2个广播域。路由器R的两个接口分别连接S1和S2，因此S1侧广播域与S2侧两个VLAN广播域彼此隔离。广播域总数=1+2=3。",
+          "optionChecks": [
+            "A: 3，正确，S1的1个广播域加S2的2个VLAN广播域，共3个",
+            "B: 4，错误，未多出一个广播域",
+            "C: 5，错误，主机数量不等于广播域数量",
+            "D: 6，错误，明显高估"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "cn-c05-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "f5572f603f58afb099e2a1bf12189b88d5c2e02d80373a81c65a44b80e0b5074",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n03-q3",
+          "derivation": "逐项判断：交换机端口隔离冲突域，故A正确；未划分VLAN的交换机所有端口属于同一广播域，故B正确；路由器每个接口隔离广播域，4个接口通常形成4个广播域，故C正确；集线器级联后所有端口共享同一冲突域，故D正确。",
+          "optionChecks": [
+            "A: 正确，交换机每个端口独立冲突域",
+            "B: 正确，未划分VLAN时交换机整体为一个广播域",
+            "C: 正确，路由器每个接口对应一个广播域",
+            "D: 正确，集线器级联不隔离冲突域"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "cn-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "4707b9c78f451de9aec83452db779f88a30f3b803ef3c8265a191a2b83bb3555",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未明确交换机老化计时器是否在源MAC学习时刷新；按交换机常规行为（收到该MAC作为源地址即刷新）作答。若采用不刷新的特殊实现，则答案可能为“被老化删除”，但不符合通常题意。",
+        "result": {
+          "id": "cn-c05-n02-q1",
+          "derivation": "交换机学习源MAC地址：主机A的帧从端口1进入，因此表项(A, 端口1)被建立或刷新。老化计时器通常在该MAC地址再次作为源地址出现时刷新。题目说明主机A此后连续通信，且每次发帧间隔均小于300秒，因此老化计时器不断被刷新，不会达到300秒老化阈值。目的MAC未知时的泛洪只影响转发，不改变A的源地址学习结果。",
+          "optionChecks": [],
+          "finalAnswer": "不会被老化删除（持续刷新/保持有效）",
+          "parts": {},
+          "unique": true,
+          "ambiguities": [
+            "题目未明确交换机老化计时器是否在源MAC学习时刷新；按交换机常规行为（收到该MAC作为源地址即刷新）作答。若采用不刷新的特殊实现，则答案可能为“被老化删除”，但不符合通常题意。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未明确交换机老化计时器是否在源MAC学习时刷新；按交换机常规行为（收到该MAC作为源地址即刷新）作答。若采用不刷新的特殊实现，则答案可能为“被老化删除”，但不符合通常题意。"
+      ]
+    },
+    {
+      "id": "cn-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "fc3dff02bc2d55d7a296d0008fc5c98968c7cf4e4c019d0aa8c9863b94ca36be",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按题面数据（1500字节、100Mb/s、2ms、0.1ms、3ms）计算总时延为5.22ms，四个选项均不正确，题目可能遗漏了发送时延或速率/帧长条件。",
+        "result": {
+          "id": "cn-c05-n02-q2",
+          "derivation": "帧长1500字节=12000比特。端口速率100Mb/s，发送时延=12000/100000000=0.00012s=0.12ms。A到交换机传播时延2ms，交换机接收完整帧后校验0.1ms，再转发：交换机到B传播时延3ms。总时延=0.12+2+0.1+3=5.22ms。选项中最小为12.1ms，均不接近5.22ms。若误将1500字节按1500×8=12000比特但速率按10Mb/s或重复计入发送时延，才可能得到约12.1ms；按题面数据正确值为5.22ms。",
+          "optionChecks": [
+            "A: 15.1ms，不成立，与计算值5.22ms相差很大",
+            "B: 12.1ms，不成立，与计算值5.22ms相差很大",
+            "C: 15.2ms，不成立，与计算值5.22ms相差很大",
+            "D: 12.2ms，不成立，与计算值5.22ms相差很大"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按题面数据（1500字节、100Mb/s、2ms、0.1ms、3ms）计算总时延为5.22ms，四个选项均不正确，题目可能遗漏了发送时延或速率/帧长条件。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "按题面数据（1500字节=12000bit，100Mb/s，发送/接收时延各0.12ms，传播2ms+3ms，校验0.1ms）总时延为5.22ms（若计入B端接收则5.34ms），四个选项15.1/12.1/15.2/12.2ms均不成立，标准答案0（15.1ms）无任何合理推导支持。; 解析自相矛盾且混乱：先算出5.34ms并承认选项无此值，随后强行声称正确答案为15.1ms，但列出的分项相加仍为5.46ms，与15.1ms不符，属于无效论证。; 独立求解结果（5.22ms，选项全错）与标准答案、解析均不一致，题目条件或选项存在缺失/错误，不可发布。",
+        "result": {
+          "id": "cn-c05-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "按题面数据（1500字节=12000bit，100Mb/s，发送/接收时延各0.12ms，传播2ms+3ms，校验0.1ms）总时延为5.22ms（若计入B端接收则5.34ms），四个选项15.1/12.1/15.2/12.2ms均不成立，标准答案0（15.1ms）无任何合理推导支持。",
+            "解析自相矛盾且混乱：先算出5.34ms并承认选项无此值，随后强行声称正确答案为15.1ms，但列出的分项相加仍为5.46ms，与15.1ms不符，属于无效论证。",
+            "独立求解结果（5.22ms，选项全错）与标准答案、解析均不一致，题目条件或选项存在缺失/错误，不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按题面数据（1500字节、100Mb/s、2ms、0.1ms、3ms）计算总时延为5.22ms，四个选项均不正确，题目可能遗漏了发送时延或速率/帧长条件。",
+        "semantic:按题面数据（1500字节=12000bit，100Mb/s，发送/接收时延各0.12ms，传播2ms+3ms，校验0.1ms）总时延为5.22ms（若计入B端接收则5.34ms），四个选项15.1/12.1/15.2/12.2ms均不成立，标准答案0（15.1ms）无任何合理推导支持。; 解析自相矛盾且混乱：先算出5.34ms并承认选项无此值，随后强行声称正确答案为15.1ms，但列出的分项相加仍为5.46ms，与15.1ms不符，属于无效论证。; 独立求解结果（5.22ms，选项全错）与标准答案、解析均不一致，题目条件或选项存在缺失/错误，不可发布。"
+      ]
+    },
+    {
+      "id": "cn-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "91f986c3fb82ebdcb363607348fcdd75e51c7c0436dd66af1eb8da75ffa74e14",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "cn-c05-n02-q3",
+          "derivation": "STP收敛后，S2端口2为阻塞端口，S2通过端口1连接根桥S1，S3通过端口1连接S1，S2-S3链路被逻辑阻塞。S1-S2链路故障后，S2失去根端口，STP重新计算：S2可通过端口2经S3到达根桥S1（S3端口1仍连S1），因此S2端口2被重新启用为转发状态，S2与S3间链路恢复连通。S1仍为根桥，不会因一条链路故障而改变根桥（除非S1整体失效）。",
+          "optionChecks": [
+            "A: 错误，S2端口2会被重新启用，S2-S3链路恢复可用",
+            "B: 正确，S2端口2重新启用为转发状态，恢复S2与S3间连通性",
+            "C: 错误，S2端口1已故障，不会被置为阻塞来改由端口2转发全部流量的描述不准确",
+            "D: 错误，S1仍为根桥，不会因单链路故障而改变"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "cn-c05-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

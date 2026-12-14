@@ -1,0 +1,1342 @@
+{
+  "version": "r4-expansion-os2-20261214",
+  "generatedAt": "2026-12-14T01:03:47+0800",
+  "description": "R4 408 操作系统专项扩容候选第二批（20 道原创，仅列通过 qa-v2.0 审核的 approved 题）",
+  "originalityDeclaration": "全部题目由本批独立撰写，场景、数值、选项与解析均为自拟；未复制历年真题、教材原文或既有题库模板；计算题数据完整并给出可复核步骤（FIFO 页置换、银行家算法请求判定两类题附参数化程序验证）。本文件仅含 approved 题，rejected 题的原因见 SUMMARY.json 与审核报告。",
+  "target": {
+    "batch": 20,
+    "subject": "操作系统",
+    "scene": "exam408",
+    "programTotal": 120,
+    "remainingAfterBatch": 100
+  },
+  "audit": {
+    "auditVersion": "qa-v2.0",
+    "rulesVersion": "rules-2026-12-13",
+    "model": "deepseek-v4.1-flash",
+    "provider": "OpenCode Go",
+    "reports": [
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-01.json",
+      "backend\\xueya\\data\\redesign\\r4-expansion\\os\\audit-v2-r4x-os2-02.json"
+    ],
+    "reportHistory": [
+      {
+        "report": "audit-v2-r4x-os2-01.json",
+        "total": 20,
+        "approved": 19,
+        "rejected": 1,
+        "generatedAt": "2026-12-14T01:01:44+0800"
+      },
+      {
+        "report": "audit-v2-r4x-os2-02.json",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "generatedAt": "2026-12-14T01:03:22+0800"
+      }
+    ],
+    "approved": 20,
+    "rejected": 0
+  },
+  "counts": {
+    "total": 20,
+    "byType": {
+      "single": 10,
+      "multiple": 4,
+      "fill": 4,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    },
+    "byDifficulty": {
+      "中等": 16,
+      "较难": 4
+    }
+  },
+  "batchCounts": {
+    "total": 20,
+    "byType": {
+      "single": 10,
+      "multiple": 4,
+      "fill": 4,
+      "short": 2
+    },
+    "byDomain": {
+      "进程与线程": 4,
+      "处理机调度": 4,
+      "同步与死锁": 4,
+      "内存与虚拟内存": 4,
+      "文件系统": 2,
+      "I/O 管理": 2
+    }
+  },
+  "coverage": {
+    "进程与线程": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "处理机调度": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "同步与死锁": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "内存与虚拟内存": {
+      "total": 4,
+      "types": {
+        "single": 2,
+        "multiple": 1,
+        "fill": 1,
+        "short": 0
+      },
+      "approved": 4
+    },
+    "文件系统": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    },
+    "I/O 管理": {
+      "total": 2,
+      "types": {
+        "single": 1,
+        "multiple": 0,
+        "fill": 0,
+        "short": 1
+      },
+      "approved": 2
+    }
+  },
+  "rejectedCount": 0,
+  "rejectedDetails": "见 SUMMARY.json 的 rejected 列表与审核报告 questions[].failureReasons",
+  "evidence": {
+    "programVerified": [
+      "r4x-os2-m01",
+      "r4x-os2-y02"
+    ],
+    "deterministicPass": [
+      "r4x-os2-m01",
+      "r4x-os2-y02"
+    ],
+    "nearDuplicateThreshold": 0.55
+  },
+  "questions": [
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-p01",
+      "type": "single",
+      "topic": "进程与线程（进程创建与 exec 语义）",
+      "difficulty": "中等",
+      "prompt": "在 Linux 系统中，父进程 P 调用 fork() 得到子进程 C，C 随后调用 execve() 成功装载并运行新程序。下列关于该过程的叙述中，正确的是（ ）。",
+      "options": [
+        "fork() 返回后 P 与 C 共享同一虚拟地址空间，execve() 执行后 C 才获得独立地址空间",
+        "execve() 成功后 C 的 PID 保持不变，且其已打开文件描述符表默认保留（除非描述符被标记为执行时关闭）",
+        "execve() 成功后 C 从新程序的 main 函数开始执行，但 fork() 返回时 C 也是从 main 开始执行的",
+        "fork() 创建 C 后，P 的页表被复制给 C，因此对 C 的页表修改会立即反映到 P 的页表中"
+      ],
+      "answer": 1,
+      "explanation": "fork() 后子进程获得独立的虚拟地址空间副本（采用写时复制时先共享物理页、写时再分离），并非与父进程共享同一地址空间，A 错误。execve() 用新程序替换当前进程的用户地址空间和执行上下文，但 PID、已打开文件描述符表（未设置执行时关闭标志的描述符）等进程级资源会保留，B 正确。fork() 的子进程从 fork() 调用点返回继续执行（返回值为 0），而不是从 main 开始，C 错误。fork 后父子进程的页表是各自独立的副本，一方修改页表不会反映到另一方，D 错误。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "8fc66daa099389d1553f0017ea870362e3396393c410dd327d95d6c09e7e0170",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "8fc66daa099389d1553f0017ea870362e3396393c410dd327d95d6c09e7e0170",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.177,
+        "nearest": "os-c02-n1-q1",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-p02",
+      "type": "single",
+      "topic": "进程与线程（跨进程线程切换）",
+      "difficulty": "中等",
+      "prompt": "某系统采用一对一模型实现内核级线程（每个用户线程对应一个内核线程）。线程 T1 属于进程 P1，线程 T2 属于进程 P2。当调度器把 CPU 从 T1 切换给 T2 时，下列关于该切换过程的叙述中，正确的是（ ）。",
+      "options": [
+        "只需保存并恢复 T1、T2 的通用寄存器和栈指针，无需切换页表基址寄存器",
+        "由于 T1、T2 属于不同进程，切换时需要更新地址空间相关寄存器，可能使 TLB 中部分映射失效",
+        "线程切换一定比进程切换开销更大，因为内核要为每个线程单独维护页表和打开文件表",
+        "切换后 P1 的打开文件表被销毁，P2 的打开文件表被重新创建"
+      ],
+      "answer": 1,
+      "explanation": "T1、T2 属于不同进程，切换时必须切换地址空间（更新页表基址寄存器等地址空间相关寄存器），原 TLB 中属于 P1 的部分映射可能失效，B 正确。A 描述的是同一进程内线程切换的情形，跨进程线程切换不能省略地址空间切换，A 错误。页表与打开文件表是进程级资源，并非每个线程各有一份；跨进程的线程切换开销与进程切换相当，而不是线程切换一定更大，C 错误。切换不会销毁或重建进程的打开文件表，D 错误。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "bf7f693a4e1c1865abd4df37513fa0802b28c66c2b2729ece19e7c54ec2f36f4",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "bf7f693a4e1c1865abd4df37513fa0802b28c66c2b2729ece19e7c54ec2f36f4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.211,
+        "nearest": "ai408-os-s001",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-p03",
+      "type": "multiple",
+      "topic": "进程与线程（用户级/内核级线程模型）",
+      "difficulty": "较难",
+      "prompt": "关于用户级线程（ULT）与内核级线程（KLT）及其组合模型，下列说法中正确的有（ ）。",
+      "options": [
+        "在一对一模型中，一个线程因阻塞式系统调用而阻塞时，同进程的其他线程仍可能被内核调度运行。",
+        "在多对一模型中，内核只能看到进程的一个内核执行实体，因此同一进程的多个线程无法在多核上真正并行执行。",
+        "在多对多模型中，用户线程与内核线程的数量不必相等，由线程库与内核协作完成调度。",
+        "用户级线程之间的切换必须通过系统调用陷入内核，由内核完成上下文保存与恢复。",
+        "一对一模型通常比多对一模型需要更多的内核线程和内核栈资源，线程数很大时创建开销更高。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：一对一模型中同进程的其他线程各有独立内核线程，一个线程阻塞不影响其他线程被调度。B 正确：多对一模型中内核只感知一个内核执行实体，同一进程的多个用户线程不能分派到多个处理器上并行执行。C 正确：多对多模型把用户线程复用到数量不相等（通常更少）的内核线程上，由线程库和内核协作调度。D 错误：用户级线程之间的切换在用户空间由线程库完成，通常不需要陷入内核。E 正确：一对一模型每个用户线程对应一个内核线程，需要独立的内核栈和内核调度实体，线程数很大时开销高于多对一模型。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "bb2e27c7cf1810d01a43220870f8d0b7cae06d977bb1d2d21357dccbed30abc3",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "bb2e27c7cf1810d01a43220870f8d0b7cae06d977bb1d2d21357dccbed30abc3",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.222,
+        "nearest": "r4x-co-i06",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-p04",
+      "type": "fill",
+      "topic": "进程通信（管道读写语义）",
+      "difficulty": "中等",
+      "prompt": "在 Linux 的匿名管道通信中，读端进程调用 read(fd[0], buf, n) 读取数据。若写端进程已经关闭所有指向该管道写端的文件描述符，且读端进程已把管道中剩余数据全部读完，则读端再次调用 read(fd[0], buf, n) 时返回值为 ____（填整数，表示读到的字节数）。",
+      "answer": [
+        "0",
+        "0 字节"
+      ],
+      "explanation": "管道是内核中带有读写指针的有界缓冲区。当所有指向写端的文件描述符都已关闭后，管道写端关闭：若管道中仍有数据，read 会先读出剩余数据；当数据也被读完时，read 不再阻塞等待新数据，而是返回 0，表示文件结束（EOF）。因此再次 read 的返回值为 0。注意若仍有写端进程打开着管道，读空时 read 会阻塞等待数据，而不是返回 0。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "bce42ef43d979603e56770f481f4c2eb0d236d1daeb7584c06901047b8e1f37c",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "bce42ef43d979603e56770f481f4c2eb0d236d1daeb7584c06901047b8e1f37c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.131,
+        "nearest": "os-c02-n6-q3",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-s01",
+      "type": "single",
+      "topic": "处理机调度（时间片轮转）",
+      "difficulty": "中等",
+      "prompt": "某单 CPU 系统采用时间片轮转调度，时间片 q = 3 ms，忽略上下文切换开销。4 个进程 P1、P2、P3、P4 均在 0 时刻到达，初始就绪队列顺序为 P1、P2、P3、P4，所需 CPU 时间分别为 6 ms、4 ms、9 ms、2 ms。进程用完时间片后立即排到就绪队列队尾，进程运行完毕则退出。则进程 P3 的周转时间为（ ）。",
+      "options": [
+        "21 ms",
+        "20 ms",
+        "18 ms",
+        "24 ms"
+      ],
+      "answer": 0,
+      "explanation": "按时间片轮转模拟：0~3 ms 运行 P1（余 3 ms）；3~6 ms 运行 P2（余 1 ms）；6~9 ms 运行 P3（余 6 ms）；9~11 ms 运行 P4 并完成；11~14 ms 运行 P1 并完成；14~15 ms 运行 P2 并完成；15~18 ms 运行 P3（余 3 ms）；18~21 ms 运行 P3 并完成。P3 的完成时刻为 21 ms，到达时刻为 0，故周转时间 = 21 − 0 = 21 ms。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-02.json",
+        "contentHash": "6337026de0d15ad6fa34fa22083870377bae9baa500b292a50c22fde01c2cf30",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "6337026de0d15ad6fa34fa22083870377bae9baa500b292a50c22fde01c2cf30",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-02.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.376,
+        "nearest": "ai408-os-s020",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-s02",
+      "type": "single",
+      "topic": "处理机调度（实时调度 RMS）",
+      "difficulty": "中等",
+      "prompt": "某单处理机系统有 3 个周期任务：T1 周期 40 ms、每次需执行 10 ms；T2 周期 60 ms、每次需执行 15 ms；T3 周期 120 ms、每次需执行 20 ms。假设所有任务在 0 时刻同时到达、相对截止时间等于周期、任务可抢占，采用速率单调调度（RMS）且忽略切换开销。下列判断中正确的是（ ）。",
+      "options": [
+        "总利用率为 0.667，小于 3 个任务的 RMS 可调度上限约 0.780，因此系统一定可调度",
+        "总利用率为 0.667，大于 3 个任务的 RMS 可调度上限约 0.500，因此系统不可调度",
+        "总利用率为 0.750，恰好等于 3 个任务的 RMS 可调度上限，因此系统可调度",
+        "RMS 按周期从长到短分配优先级，因此 T3 的优先级最高"
+      ],
+      "answer": 0,
+      "explanation": "总利用率 U = 10/40 + 15/60 + 20/120 = 0.25 + 0.25 + 0.1667 = 0.6667。n 个任务的 RMS 可调度充分条件为 U ≤ n(2^(1/n) − 1)，n = 3 时上限约为 3×(2^(1/3) − 1) ≈ 0.7798。由于 0.6667 < 0.7798，由该充分条件可知系统一定可调度，A 正确。B 的上限数值错误；C 的利用率算错；RMS 中周期越短优先级越高，T1 优先级最高而非 T3，D 错误。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "98db78a70b43c771f4d540248f150972edb92c75d8fb7d9975f30f4e26da7309",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "98db78a70b43c771f4d540248f150972edb92c75d8fb7d9975f30f4e26da7309",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.254,
+        "nearest": "r4s-os-s027",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-s03",
+      "type": "multiple",
+      "topic": "处理机调度（评价指标）",
+      "difficulty": "中等",
+      "prompt": "关于处理机调度的评价指标，下列说法中正确的有（ ）。",
+      "options": [
+        "周转时间等于进程完成时刻减去其到达时刻。",
+        "等待时间等于周转时间减去服务时间。",
+        "响应时间是指从进程到达至其首次获得 CPU 的时间，是交互式系统关注的重要指标。",
+        "带权周转时间等于周转时间除以服务时间，其数值可能小于 1。",
+        "在作业集合确定时，平均周转时间只取决于各作业的服务时间，与调度算法无关。"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A 正确：周转时间 = 完成时刻 − 到达时刻。B 正确：等待时间 = 周转时间 − 服务时间。C 正确：响应时间是从提交/到达请求到首次得到响应（首次获得 CPU）的时间，分时与交互式系统尤其关注。D 错误：完成时刻不早于到达时刻加服务时间，故周转时间不小于服务时间，带权周转时间不小于 1，只有在无等待时等于 1。E 错误：平均周转时间由服务时间、到达时间以及所采用的调度算法共同决定。故选 A、B、C。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "fcdf341be058320b0ec349baafab4220cfd6fd1005538018cd7093c611026707",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "fcdf341be058320b0ec349baafab4220cfd6fd1005538018cd7093c611026707",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.5,
+        "nearest": "os-c03-n1-q4",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-s04",
+      "type": "fill",
+      "topic": "处理机调度（非抢占式 SJF 计算）",
+      "difficulty": "中等",
+      "prompt": "某单 CPU 系统采用非抢占式短作业优先（SJF）调度：当 CPU 空闲时，从已到达且未运行的作业中选择服务时间最短者运行，直到其运行结束；若服务时间相同则按到达先后选择。现有 4 个作业：P1 在 0 ms 到达、服务时间 6 ms；P2 在 1 ms 到达、服务时间 3 ms；P3 在 2 ms 到达、服务时间 1 ms；P4 在 4 ms 到达、服务时间 4 ms。忽略上下文切换开销，则 4 个作业的平均周转时间为 ____ ms（填数值，可保留一位小数）。",
+      "answer": [
+        "7.5",
+        "7.5ms",
+        "7.5 ms"
+      ],
+      "explanation": "t = 0 时只有 P1 到达，运行 P1：0~6 ms。t = 6 时 P2、P3、P4 均已到达，服务时间分别为 3、1、4 ms，选择 P3：6~7 ms；再选择 P2：7~10 ms；最后 P4：10~14 ms。完成时刻 P1 = 6、P3 = 7、P2 = 10、P4 = 14，周转时间分别为 6 − 0 = 6、7 − 2 = 5、10 − 1 = 9、14 − 4 = 10 ms，平均周转时间 = (6 + 5 + 9 + 10) / 4 = 7.5 ms。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "192c72ba5cb2dbde29484980154b0fefd2b9d65e594f2a8abb3ea813d5aecc89",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "192c72ba5cb2dbde29484980154b0fefd2b9d65e594f2a8abb3ea813d5aecc89",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.17,
+        "nearest": "os-c03-n06-q2",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-y01",
+      "type": "single",
+      "topic": "同步与互斥（前趋图与信号量）",
+      "difficulty": "中等",
+      "prompt": "某程序的进程前趋关系为 P1→P2、P1→P3、P2→P4、P3→P4、P4→P5（X→Y 表示 Y 必须在 X 完成后才能开始）。若用信号量机制实现这些前趋关系，且每条前趋边对应一个信号量，则至少需要设置的信号量个数以及这些信号量的初值分别为（ ）。",
+      "options": [
+        "4 个，初值均为 1",
+        "5 个，初值均为 0",
+        "5 个，初值均为 1",
+        "6 个，初值均为 0"
+      ],
+      "answer": 1,
+      "explanation": "前趋关系图中共有 5 条有向边：P1→P2、P1→P3、P2→P4、P3→P4、P4→P5，每条边用一个信号量表示，故至少需要 5 个信号量。实现时前趋进程在完成其工作后对相应信号量执行 V 操作，后继进程在开始前执行 P 操作；为保证后继进程必须等待前趋完成，信号量初值应均为 0。若初值为 1，后继进程可能在前趋进程完成前就通过 P 操作，前趋关系无法得到保证。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "8ff6cc0f787baf8adddcd2792357bac0ce906d67f95e1c1fce4a5c5172a2e984",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "8ff6cc0f787baf8adddcd2792357bac0ce906d67f95e1c1fce4a5c5172a2e984",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.087,
+        "nearest": "os-c04-n5-q1",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-y02",
+      "type": "single",
+      "topic": "死锁（银行家算法请求判定）",
+      "difficulty": "较难",
+      "prompt": "某系统有 A、B、C 三类资源，当前可用资源向量 Available = (2, 3, 2)。系统中有 4 个进程 P0~P3，其最大需求矩阵 Max 和当前已分配矩阵 Allocation（行依次为 P0、P1、P2、P3，列依次为 A、B、C）如下：\nMax = [[4,3,2],[3,3,3],[5,2,3],[3,4,2]]\nAllocation = [[1,1,1],[1,2,1],[2,1,1],[1,2,2]]\n约定 Need = Max − Allocation。采用银行家算法：某进程提出请求 Request 时，先检查 Request ≤ Need 与 Request ≤ Available；若均通过，则进行试分配并做安全性检查（从试分配后的 Available 出发，反复寻找 Need 不超过当前可用量的进程并假定其完成、回收其 Allocation），只有分配后系统仍安全才真正分配。现进程 P1 提出请求 Request1 = (1, 0, 1)。下列关于是否应满足该请求的叙述中，正确的是（ ）。",
+      "options": [
+        "可以分配：Request1 不超过 Need1 也不超过 Available，且试分配后系统仍存在安全序列。",
+        "不能分配：Request1 超过了当前 Available。",
+        "可以分配，但分配后系统将进入不安全状态。",
+        "不能分配：Request1 超过了 P1 的 Need。"
+      ],
+      "answer": 0,
+      "explanation": "Need = Max − Allocation，得 P0 = (3,2,1)、P1 = (2,1,2)、P2 = (3,1,2)、P3 = (2,2,0)。Request1 = (1,0,1) ≤ Need1 = (2,1,2)，且 ≤ Available = (2,3,2)，两项检查通过。试分配后 Available = (1,3,1)，Allocation1 = (2,2,2)，Need1 = (1,1,1)。安全性检查：P1 的 Need 不超过 (1,3,1)，可完成并回收 (2,2,2)，Work 变为 (3,5,3)；随后 P2 可完成，Work 变为 (5,6,4)；接着 P3 可完成，Work 变为 (6,8,6)；最后 P0 可完成，全部进程均可完成，存在安全序列 P1、P2、P3、P0，故该请求可以立即分配。故选 A。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "solver": "banker_request",
+            "params": {
+              "available": [
+                2,
+                3,
+                2
+              ],
+              "maximum": [
+                [
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4,
+                  2
+                ]
+              ],
+              "allocation": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              "process": 1,
+              "request": [
+                1,
+                0,
+                1
+              ]
+            },
+            "expect": {
+              "granted": true,
+              "trialSafe": true
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "ea2403d5b380d2de7720661a430c3f86b27a616bf3978cdd60fdd923a4aa9507",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "ea2403d5b380d2de7720661a430c3f86b27a616bf3978cdd60fdd923a4aa9507",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.305,
+        "nearest": "r4-408-c2-46a",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-y03",
+      "type": "multiple",
+      "topic": "死锁（必要条件、预防、检测）",
+      "difficulty": "中等",
+      "prompt": "下列关于死锁的必要条件、预防与检测的叙述中，正确的有（ ）。",
+      "options": [
+        "死锁的四个必要条件同时满足时，系统不一定已经发生死锁。",
+        "若每类资源只有一个实例，则资源分配图中出现环路一定意味着发生死锁。",
+        "采用资源有序分配法，要求进程按资源编号递增的顺序申请资源，破坏的是循环等待条件。",
+        "银行家算法通过破坏不可剥夺条件来避免死锁。",
+        "用死锁检测算法对资源分配图进行化简，若所有进程都能被消去，则说明系统当前没有死锁。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：四个必要条件是死锁发生的必要条件而非充分条件，同时满足未必已经死锁。B 正确：每类资源只有一个实例时，资源分配图中的环路与死锁等价。C 正确：资源有序分配法规定按编号递增申请资源，破坏的是循环等待条件。D 错误：银行家算法属于死锁避免，它在每次分配前进行安全性检查，并不通过破坏不可剥夺条件来避免死锁。E 正确：检测化简时若所有进程都可消去，说明不存在循环等待，系统没有死锁。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "d8650a2289aa4c6d22da355151a2c8a431169ebb2081f4abd2307f86e0a03831",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "d8650a2289aa4c6d22da355151a2c8a431169ebb2081f4abd2307f86e0a03831",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.323,
+        "nearest": "os-c05-n1-q5",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-y04",
+      "type": "fill",
+      "topic": "死锁（资源数与死锁避免）",
+      "difficulty": "中等",
+      "prompt": "某系统有 5 个并发进程，共享同类资源（该资源有多个实例，可被不同进程同时持有）。每个进程在运行期间最多需要 3 个该类资源。为保证系统在任何执行顺序下都不会发生死锁，系统至少需要提供的该类资源总数为 ____ 个（填整数）。",
+      "answer": [
+        "11",
+        "11 个"
+      ],
+      "explanation": "考虑最坏情况：每个进程先各持有 2 个资源，共占 5 × 2 = 10 个，此时 5 个进程都再申请第 3 个资源；若系统只有 10 个资源，则所有进程都占有资源并等待，形成死锁。只要资源总数为 10 + 1 = 11 个，则最坏情况下也至少有一个进程能获得第 3 个资源并运行完毕，随后释放全部资源供其他进程使用，因此不会死锁。一般地，n 个进程、每个进程最多需要 k 个同类资源时，资源数至少为 n(k − 1) + 1，本题为 5 × (3 − 1) + 1 = 11。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "df6328fe765ef173e3eaaa07de0ecc520ddab81adc74e53149753f90e197da2f",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "df6328fe765ef173e3eaaa07de0ecc520ddab81adc74e53149753f90e197da2f",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.139,
+        "nearest": "r4s-os-s030",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-m01",
+      "type": "single",
+      "topic": "虚拟内存（FIFO 页面置换）",
+      "difficulty": "中等",
+      "prompt": "在一个采用请求分页的系统中，某进程固定获得 4 个页框，运行开始时这些页框均为空闲。该进程的页面引用串为 5，2，3，1，4，5，2，1，3，4，5，2。若换页时总是淘汰最先调入的页面（FIFO），那么整个引用串的缺页次数是（ ）。",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "按 FIFO 逐次模拟（方括号内为物理页框内容，按装入先后排列）：访问 5 缺页 [5]；访问 2 缺页 [5,2]；访问 3 缺页 [5,2,3]；访问 1 缺页 [5,2,3,1]；访问 4 缺页并淘汰最早的 5，得 [4,2,3,1]；访问 5 缺页并淘汰 2，得 [4,5,3,1]；访问 2 缺页并淘汰 3，得 [4,5,2,1]；访问 1 命中；访问 3 缺页并淘汰 1，得 [4,5,2,3]；访问 4、5、2 均命中。共缺页 8 次。故选 A。",
+      "verification": {
+        "version": 1,
+        "checks": [
+          {
+            "solver": "fifo_page",
+            "params": {
+              "sequence": [
+                5,
+                2,
+                3,
+                1,
+                4,
+                5,
+                2,
+                1,
+                3,
+                4,
+                5,
+                2
+              ],
+              "frames": 4
+            },
+            "expect": {
+              "misses": 8,
+              "finalState": [
+                4,
+                5,
+                2,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "7a0ad8bf3585548c1d42f3437b024a3b0ded81afee5286853fed8a689a2006c2",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "7a0ad8bf3585548c1d42f3437b024a3b0ded81afee5286853fed8a689a2006c2",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "pass",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": true,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.195,
+        "nearest": "os-c07-n03-q2",
+        "source": "course-os"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-m02",
+      "type": "single",
+      "topic": "虚拟内存（TLB 与有效访问时间）",
+      "difficulty": "中等",
+      "prompt": "某 32 位系统按字节编址，页面大小 4 KB，采用两级页表。TLB 访问时间为 2 ns，一次主存访问时间为 100 ns，TLB 命中率为 95%。约定：TLB 命中时只需 TLB 查找加一次主存访问取得数据；TLB 未命中时需 TLB 查找、两次页表主存访问（一级和二级页表各一次）以及一次数据主存访问。忽略缺页处理与其他开销，则平均有效访问时间（EAT）约为（ ）。",
+      "options": [
+        "112 ns",
+        "107 ns",
+        "120 ns",
+        "102 ns"
+      ],
+      "answer": 0,
+      "explanation": "TLB 命中时：2 + 100 = 102 ns；TLB 未命中时：2 + 100 + 100 + 100 = 302 ns。EAT = 0.95 × 102 + 0.05 × 302 = 96.9 + 15.1 = 112 ns。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "5fcd9a3cc2350b2a98bac360841a734e3fb984032b7c8d6aeb17bed5ea06e569",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "5fcd9a3cc2350b2a98bac360841a734e3fb984032b7c8d6aeb17bed5ea06e569",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.31,
+        "nearest": "r4s-os-s004",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-m03",
+      "type": "multiple",
+      "topic": "虚拟内存（局部性、置换算法与抖动）",
+      "difficulty": "中等",
+      "prompt": "关于虚拟内存的局部性原理、页面置换与抖动，下列说法中正确的有（ ）。",
+      "options": [
+        "虚拟内存的容量可以超过物理内存容量，但受进程虚拟地址空间大小和外部存储容量的限制。",
+        "时间局部性是指刚被访问过的存储单元在不久的将来可能再次被访问。",
+        "LRU 页面置换算法属于栈算法，因此不会出现 Belady 异常。",
+        "增加分配给进程的物理页框数，缺页率一定随之下降。",
+        "抖动（thrashing）的常见原因是分配给进程的页框数小于其工作集大小，导致频繁缺页。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A 正确：虚拟内存在逻辑上扩充内存，其容量受地址空间与外部存储容量约束，可以超过物理内存容量。B 正确：时间局部性指刚被访问的数据/指令很可能再次被访问。C 正确：LRU 属于栈算法（满足栈性质），分配页框数增加时缺页次数不会增加，不会出现 Belady 异常。D 错误：缺页率不一定随页框数增加而单调下降，FIFO 算法可能出现 Belady 异常，页框数增加时缺页次数反而增加。E 正确：分配给进程的页框数不能满足工作集需求时，进程频繁缺页并不断调入调出页面，形成抖动。故选 A、B、C、E。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "c2995c954e97a3e5e3078a07b231b1b95c9c6b9df9553f407794e87a28ab2116",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "c2995c954e97a3e5e3078a07b231b1b95c9c6b9df9553f407794e87a28ab2116",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.235,
+        "nearest": "r4s-co-s005",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-m04",
+      "type": "fill",
+      "topic": "内存管理（两级页表开销）",
+      "difficulty": "中等",
+      "prompt": "某 32 位系统按字节编址，页面大小为 4 KB，采用两级页表，虚拟地址划分为一级页号 10 位、二级页号 10 位、页内偏移 12 位，每个页表项占 4 B。页目录表常驻内存且固定占一个页面；二级页表按需分配，只为实际使用的页号范围建立。某进程仅使用虚拟地址空间的低 8 MB（即页号 0~2047），且这些页在内存中均有映射。则系统为该进程建立的页目录表与二级页表共占用 ____ KB（填整数）。",
+      "answer": [
+        "12",
+        "12KB",
+        "12 KB"
+      ],
+      "explanation": "低 8 MB = 8 × 2^20 B = 2^23 B，按 4 KB 页面划分共有 2^23 / 2^12 = 2^11 = 2048 页。页目录表：2^10 个页表项 × 4 B = 4096 B = 4 KB。二级页表：每个二级页表覆盖 2^10 = 1024 页，2048 页需要 2 个二级页表，每个占 1024 × 4 B = 4 KB，共 8 KB。合计 4 KB + 8 KB = 12 KB。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "f87a01aeac53342dc15eb3a088e549dff3d5dc3b51eeaff8e3d0f1a630997ec4",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "f87a01aeac53342dc15eb3a088e549dff3d5dc3b51eeaff8e3d0f1a630997ec4",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.26,
+        "nearest": "r4s-os-s008",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-f01",
+      "type": "single",
+      "topic": "文件系统（混合索引最大文件长度）",
+      "difficulty": "中等",
+      "prompt": "某文件系统采用混合索引分配：索引结点（inode）中设有 12 个直接块指针、1 个一级间接块指针和 1 个二级间接块指针；磁盘块大小为 4 KB（4096 B），每个块指针占 8 B，索引块与数据块大小相同，每个索引块恰好占一个磁盘块。按本文件系统结构（不计 inode 本身开销），该文件系统支持的单个文件最大长度为（ ）。",
+      "options": [
+        "1 GB + 4 MB + 48 KB",
+        "1 GB + 2 MB + 48 KB",
+        "512 MB + 2 MB + 48 KB",
+        "1 GB + 2 MB + 96 KB"
+      ],
+      "answer": 1,
+      "explanation": "每个索引块可存 4 KB / 8 B = 512 个指针。直接索引可寻址 12 × 4 KB = 48 KB；一级间接索引可寻址 512 × 4 KB = 2 MB；二级间接索引可寻址 512 × 512 × 4 KB = 262144 × 4 KB = 1 GB。故最大文件长度 = 1 GB + 2 MB + 48 KB。故选 B。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "f35fbf7bed3ba794d6afedbd9f501f0aaec8bd0ab83fc2e95443150c66617f4c",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "f35fbf7bed3ba794d6afedbd9f501f0aaec8bd0ab83fc2e95443150c66617f4c",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.429,
+        "nearest": "ai408-os-s006",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-f02",
+      "type": "short",
+      "topic": "文件系统（多级索引、位示图与链接）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某文件系统采用 UNIX 风格的多级索引分配，并用位示图管理空闲磁盘块。已知：磁盘块大小为 4 KB，每个块指针占 4 B；索引结点（inode）中设有 10 个直接块指针、1 个一级间接块指针和 1 个二级间接块指针；磁盘共有 2^24 个磁盘块（块号从 0 开始编号）；空闲空间用位示图管理，字长为 32 位，块号 n 对应位示图中的第 n/32 字第 n mod 32 位（字号、位号均从 0 开始）。请回答：\n(1) 计算该文件系统支持的单个文件最大长度；并说明读取一个文件的第 2000 个逻辑块（逻辑块号从 0 开始）时，除数据块外还需要访问哪些索引块。\n(2) 位示图共占用多少 KB 存储空间？块号 1000 对应位示图中的字号和位号分别是多少？\n(3) 该文件系统支持硬链接和符号链接：说明建立硬链接与符号链接时分别新增了哪些结构，以及删除文件后 inode 在什么条件下才会被真正回收。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 最大文件长度与二级间接索引访问路径",
+          "points": 5,
+          "reference": "每个索引块可存 4 KB / 4 B = 1024 个指针。直接索引可寻址 10 × 4 KB = 40 KB；一级间接索引可寻址 1024 × 4 KB = 4 MB；二级间接索引可寻址 1024 × 1024 × 4 KB = 4 GB。故单个文件最大长度 = 4 GB + 4 MB + 40 KB。逻辑块 0~9 由直接索引覆盖；一级间接索引覆盖逻辑块 10~1033；第 2000 个逻辑块落在二级间接索引范围内，读取时需访问 inode、inode 的二级间接指针所指向的第一层索引块，以及该块中相应表项指向的第二层索引块，共 2 个索引块（不需要访问一级间接索引块）。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) 位示图容量与块号定位",
+          "points": 3,
+          "reference": "2^24 个磁盘块对应 2^24 个二进制位，占用 2^24 / 8 B = 2 MB = 2048 KB。块号 1000 的字号 = 1000 div 32 = 31，位号 = 1000 mod 32 = 8。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 硬链接、符号链接与 inode 回收",
+          "points": 2,
+          "reference": "建立硬链接时在目录中新增一个目录项指向原文件的 inode，并把该 inode 的链接计数加 1，不复制文件数据；建立符号链接时新建一个独立文件（拥有自己的 inode），其数据内容为被链接文件的路径名。删除文件时先删除目录项并将 inode 的链接计数减 1，只有当链接计数为 0 且没有进程仍打开该文件时，inode 与数据块才会被真正回收。"
+        }
+      ],
+      "answer": "(1) 最大文件长度 = 4 GB + 4 MB + 40 KB；第 2000 个逻辑块需访问 inode、第一层索引块和对应的第二层索引块，共 2 个索引块。(2) 位示图占 2048 KB；块号 1000 的字号为 31、位号为 8。(3) 硬链接只新增目录项并增加 inode 链接计数，符号链接新建一个存放路径名的独立文件；inode 在链接计数为 0 且无进程打开该文件时才被回收。",
+      "explanation": "本题综合考查多级索引文件的最大长度与索引访问路径、位示图容量和块号换算，以及硬链接与符号链接的实现差异。关键是逐级计算索引块能寻址的数据块数、正确判断第 2000 个逻辑块落在二级间接索引范围，并按位示图字长完成字号/位号换算；此外要区分硬链接共享 inode 与符号链接使用独立 inode，以及 inode 回收需同时满足链接计数为 0 与无打开引用两个条件。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "6838b1eff78d2bc8c992bda8c2cc7cc5cadd5bfb071907b2dc0724e67dcbc3a0",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "6838b1eff78d2bc8c992bda8c2cc7cc5cadd5bfb071907b2dc0724e67dcbc3a0",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.177,
+        "nearest": "ai408b-os-s0322",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-i01",
+      "type": "single",
+      "topic": "I/O 管理（LOOK 磁盘调度）",
+      "difficulty": "中等",
+      "prompt": "某磁盘有 200 个磁道（编号 0~199），磁头当前位于 90 号磁道，正在向磁道号增大的方向移动。等待处理的磁道请求依次为 30、60、100、120、150、185。采用 LOOK 算法（磁头沿当前方向移动到该方向上最远的请求后立即反向，不移动到磁盘端点）。则磁头移动的总磁道数为（ ）。",
+      "options": [
+        "250",
+        "280",
+        "320",
+        "230"
+      ],
+      "answer": 0,
+      "explanation": "磁头从 90 号磁道向增大方向移动，依次服务 100、120、150、185，移动距离为 185 − 90 = 95；到达最远请求 185 号磁道后立即反向，依次服务 60、30，移动距离为 185 − 30 = 155。总移动距离 = 95 + 155 = 250 个磁道。故选 A。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "a19887efbfdc7f0e683e51da35ceb908b7d51ea2b3c0cc8260c3a0203b4a806a",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "a19887efbfdc7f0e683e51da35ceb908b7d51ea2b3c0cc8260c3a0203b4a806a",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.43,
+        "nearest": "ai408-os-s025",
+        "source": "exam408-bank"
+      }
+    },
+    {
+      "scene": "exam408",
+      "subject": "操作系统",
+      "sourceType": "ai_original",
+      "licenseStatus": "original",
+      "visibility": "public_fixed",
+      "questionVersion": 1,
+      "version": 1,
+      "sourceNote": "本批原创自拟，非真题原文、非教材原文，场景、数值与选项均为独立设计",
+      "id": "r4x-os2-i02",
+      "type": "short",
+      "topic": "I/O 管理（磁盘访问时间与 SCAN 调度）",
+      "difficulty": "较难",
+      "points": 10,
+      "prompt": "某磁盘有 200 个磁道（编号 0~199），转速为 6000 r/min，平均寻道时间为 6 ms，每个磁道包含 400 个扇区，每个扇区 512 B。忽略控制器延迟、排队延迟和相邻扇区之间的切换开销。请回答：\n(1) 计算读取一个扇区的平均访问时间（平均旋转延迟取旋转一周时间的一半，要求给出计算过程）。\n(2) 磁头当前位于 120 号磁道，正向磁道号增大的方向移动；当前请求队列依次为 50、180、90、140、30、110（磁道号）。采用 SCAN（电梯）算法，约定磁头先移动到磁盘最外端 199 号磁道再反向，直到服务完所有请求。写出服务顺序并计算磁头移动的总磁道数。\n(3) 若其他条件不变，仅把每个磁道的扇区数提高到 800，读取一个扇区的平均访问时间将如何变化？请分别说明传输时间与总访问时间的变化量。",
+      "parts": [
+        {
+          "id": "p1",
+          "label": "(1) 读取一个扇区的平均访问时间",
+          "points": 3,
+          "reference": "转速 6000 r/min = 100 r/s，旋转一周时间 = 1/100 s = 10 ms；平均旋转延迟 = 5 ms；读取一个扇区的传输时间 = 10 ms / 400 = 0.025 ms。平均访问时间 = 平均寻道时间 + 平均旋转延迟 + 传输时间 = 6 + 5 + 0.025 = 11.025 ms。"
+        },
+        {
+          "id": "p2",
+          "label": "(2) SCAN 服务顺序与移动距离",
+          "points": 4,
+          "reference": "磁头从 120 号磁道向增大方向移动，先服务 140、180，继续移动到端点 199 号磁道后反向；反向依次服务 110、90、50、30。服务顺序为 140、180、110、90、50、30。总移动距离 = (199 − 120) + (199 − 30) = 79 + 169 = 248 个磁道。"
+        },
+        {
+          "id": "p3",
+          "label": "(3) 扇区数加倍后的传输时间与总访问时间变化",
+          "points": 3,
+          "reference": "每磁道扇区数增加到 800 后，读取一个扇区的传输时间由 10 ms / 400 = 0.025 ms 减小为 10 ms / 800 = 0.0125 ms，减少 0.0125 ms；平均访问时间由 11.025 ms 变为 6 + 5 + 0.0125 = 11.0125 ms，仅减少 0.0125 ms，因为平均访问时间主要由平均寻道时间和平均旋转延迟决定。"
+        }
+      ],
+      "answer": "(1) 平均旋转延迟 5 ms、传输时间 0.025 ms，平均访问时间 11.025 ms。(2) 服务顺序为 140、180、110、90、50、30，总移动距离 248 个磁道。(3) 传输时间减半为 0.0125 ms，平均访问时间只减少 0.0125 ms，变为 11.0125 ms，寻道与旋转延迟占主导。",
+      "explanation": "本题综合考查磁盘访问时间的构成与 SCAN 调度。平均访问时间 = 平均寻道时间 + 平均旋转延迟 + 传输时间，其中转速决定旋转周期，传输时间由每道扇区数与旋转周期共同决定；SCAN 要求先沿当前方向服务请求并到达磁盘端点，再反向服务，因此要分别计算去程与回程距离。扇区数加倍仅使传输时间减半，对以寻道和旋转延迟为主的平均访问时间影响很小。",
+      "review": {
+        "status": "approved_v2",
+        "method": "qa-v2-independent+semantic",
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "model": "deepseek-v4.1-flash",
+        "report": "audit-v2-r4x-os2-01.json",
+        "contentHash": "8c6825d62575d7f2c0dd69e36c8b36ad4157bb45841d32d04865d7885b38d0de",
+        "auditedAt": "2026-12-14T01:03:47+0800"
+      },
+      "audit": {
+        "auditVersion": "qa-v2.0",
+        "rulesVersion": "rules-2026-12-13",
+        "contentHash": "8c6825d62575d7f2c0dd69e36c8b36ad4157bb45841d32d04865d7885b38d0de",
+        "verdict": "approved",
+        "model": null,
+        "failureReasons": [],
+        "structuralOk": true,
+        "deterministicStatus": "not_applicable",
+        "independentStatus": "ok",
+        "semanticStatus": "ok",
+        "programVerified": false,
+        "report": "audit-v2-r4x-os2-01.json"
+      },
+      "dedupCheck": {
+        "maxSimilarity": 0.264,
+        "nearest": "ai408-os-s025",
+        "source": "exam408-bank"
+      }
+    }
+  ]
+}

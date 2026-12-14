@@ -1,0 +1,810 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:55:30+0800",
+  "total": 15,
+  "approved": 9,
+  "rejected": 6,
+  "questions": [
+    {
+      "id": "db-c05-n01-q1",
+      "questionVersion": 1,
+      "contentHash": "d2aadabebd8966ab484c1ca76dd2ca91c623fb43a89aa69842cdf627c70fd7a6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n01-q1",
+          "derivation": "页大小 4096 字节，页头 32 字节，槽数组保留 20 项，每项 4 字节，共 20×4=80 字节。删除 5 条记录，每条 80 字节，共删除 5×80=400 字节；原存活记录总长 3000 字节，删除后存活记录总长 3000-400=2600 字节。按题目给定公式：剩余可用空间 = 4096 - 32 - 80 - 2600 = 1384 字节。注意删除仅标记槽为空，槽数组仍占 80 字节，因此不能把槽项空间回收。",
+          "optionChecks": [
+            "A: 1384 字节，计算为 4096-32-80-2600=1384，成立。",
+            "B: 1404 字节，相当于少扣 20 字节，不符合页头 32 与槽数组 80 的固定开销，不成立。",
+            "C: 2712 字节，未正确扣除存活记录总长或错误计算，不成立。",
+            "D: 3112 字节，明显未扣除记录数据空间，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n01-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n01-q2",
+      "questionVersion": 1,
+      "contentHash": "6efd9ffad438a6d8cd33b59393d10b6acc6bf2fc3b4119c3e6033504ba2333e5",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n01-q2",
+          "derivation": "页大小 4096 字节，页头 24 字节。槽数组最多 100 项，每项 4 字节，共 100×4=400 字节。可用于存放记录数据的最大字节数 = 页大小 - 页头 - 槽数组 = 4096 - 24 - 400 = 3672 字节。",
+          "optionChecks": [],
+          "finalAnswer": "3672",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n01-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n01-q3",
+      "questionVersion": 1,
+      "contentHash": "f41f06af67b5962071b3263b7de388b22011111e9cc300b5e0f347d356dd137e",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n01-q3",
+          "derivation": "逐项分析：A 堆文件记录无排序，全表扫描需读取文件所有页，若文件占用 N 页则 I/O 代价为 N（忽略缓冲命中），正确。B 槽化页删除记录通常将槽标记为空并加入空闲槽链，不移动其他记录，正确。C 缓冲池页表把(文件号,页号)映射到帧号；命中时 pin 计数加一即可直接使用，无需磁盘 I/O，正确。D 堆文件插入可复用删除记录留下的空闲空间（如空闲槽链），并非总是追加到文件末尾，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确，堆文件无天然顺序，全表扫描需读全部 N 页",
+            "B: 正确，槽化页删除只标记槽为空并维护空闲链，不搬动记录",
+            "C: 正确，缓冲池命中时 pin 加一直接使用，无磁盘 I/O",
+            "D: 错误，堆文件插入可复用删除留下的空闲空间，不一定追加到末尾"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n01-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n02-q1",
+      "questionVersion": 1,
+      "contentHash": "0e9593affe0a8378aacc7a25f3f3633c06f1f81decae66abc727680fa25d68b1",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n02-q1",
+          "derivation": "B+ 树树高为 3，即根、中间层、叶子层各一层。等值查找从根沿内部节点下降到叶子，最多访问 3 个节点，即 3 次页 I/O（假设每节点一页且根常驻等不计缓存）。范围查找先按等值方式定位区间起点所在叶子，然后利用叶子节点间的有序链表顺序扫描后续叶子即可。逐项：A 正确；B 错误，等值查找无需扫描全部叶子；C 错误，记录地址在叶子节点，根节点不能直接得到；D 错误，范围查找可利用叶子链表。",
+          "optionChecks": [
+            "A: 正确，等值查找最多访问根、中间层、叶子共 3 个节点；范围查找定位起点后可沿叶子链表扫描",
+            "B: 错误，等值查找沿路径下降，不扫描全部叶子",
+            "C: 错误，根节点不含记录地址，必须访问叶子",
+            "D: 错误，范围查找可利用叶子链表，无需对每个关键字回根查找"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n02-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "a0ffcb7fb96276d3fbb41ee1dbb20bb153de6a74b80817daed3d19648cec71e6",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n03-q1",
+          "derivation": "A 类查询为 status=1 的等值筛选并统计行数。status 只有 3 种取值，属于低基数属性，位图索引适合等值条件，且统计行数可利用位图按位统计，因此方案一适合 A 类查询。B 类查询为 id BETWEEN 100000 AND 200000 的范围查询，id 为唯一主键；B+ 树索引支持有序范围扫描，因此方案二适合 B 类查询。静态哈希索引只适合等值查询，不能有效支持范围查询，因此方案三不适合 B 类查询。逐项看：A 项正确；B 项错误，哈希索引不保持键的有序性；C 项错误，位图索引并非只支持范围查询，且适合低基数等值查询；D 项错误，B+ 树索引支持范围查询。",
+          "optionChecks": [
+            "A: 方案一位图索引适合 status 低基数等值统计，方案二 B+ 树适合 id 范围查询，方案三哈希不适合范围查询，正确",
+            "B: 哈希索引不保持键有序性，不能因此适合 BETWEEN 范围查询，错误",
+            "C: 位图索引适合低基数等值查询，并非只支持范围查询，错误",
+            "D: B+ 树索引支持范围查询，并非只能等值查询，错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "6642620c6989a6053574457bd406598122d693932c6fa008eec74cec93dd3abd",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n03-q2",
+          "derivation": "可扩展哈希中，若溢出桶对应的目录项独占，则进行目录翻倍：全局深度 d 加 1。当前 d=3，因此新深度 d=3+1=4。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "e314135fcb24276ff6b33e3c027ed7f65b52ab0f331df41716b17a1c5b07247c",
+      "subject": "",
+      "type": "multiple",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n03-q3",
+          "derivation": "逐项分析：A 静态哈希桶数固定，N 个记录、B 个桶，负载因子 α=N/B；当 α 过大时冲突增多，溢出链变长，查找需沿链扫描，平均代价为 O(1+链长)，正确。B 位图索引对基数为 v 的列建立 v 个位向量，每个位向量对应一个取值，长度等于表行数（每行一位），正确。C 可扩展哈希中，若溢出桶对应的目录项被多个目录项共享（即局部深度小于全局深度），插入导致溢出时仍可能产生溢出桶；共享目录项并不消除溢出桶，正确。D 哈希值本身不保持原键的排序顺序，哈希索引不能加速 ORDER BY 排序，错误。因此正确项为 A、B、C。",
+          "optionChecks": [
+            "A: 正确。静态哈希桶数固定，α=N/B 过大导致溢出链变长，查找退化为 O(1+链长)。",
+            "B: 正确。基数为 v 的列需要 v 个位向量，每个位向量长度等于表行数。",
+            "C: 正确。可扩展哈希中共享目录项对应溢出桶时，仍可能产生溢出桶。",
+            "D: 错误。哈希值无序，不能加速 ORDER BY 排序。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "f159afaa1abf40be551f771200d3c0f8afa2e3824726870bad546049688e61aa",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c05-n04-q1",
+          "derivation": "表 orders 的聚簇索引以 order_id 为键，二级索引 idx_cust(cust_id, order_date) 的叶子节点存储索引列 (cust_id, order_date) 以及主键 order_id。查询需要返回 order_id 和 order_date，条件为 cust_id=10086 且 order_date 在区间内。由于二级索引已包含 cust_id、order_date 和主键 order_id，查询所需列全部在 idx_cust 中，因此是覆盖索引，扫描该二级索引即可得到 order_id 与 order_date，无需回表。A 正确。B 说需按主键回表读取 order_id，错误，因为 order_id 已在二级索引叶子中。C 说最左前缀不满足而完全无法使用，错误，cust_id 是前导列且为等值条件，可以使用。D 说 idx_cust 可直接充当聚簇索引，错误，二级索引不能充当聚簇索引。最终选 A。",
+          "optionChecks": [
+            "A: 正确。idx_cust 包含 cust_id、order_date 和主键 order_id，查询列均被覆盖，无需回表。",
+            "B: 错误。order_id 已包含在二级索引叶子节点中，不需要回表读取。",
+            "C: 错误。cust_id 是最左前缀且为等值条件，索引可用。",
+            "D: 错误。二级索引不能充当聚簇索引。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析认为 order_id 不在 idx_cust 中、需回表，但 InnoDB 二级索引叶子节点包含主键列，idx_cust(cust_id, order_date) 实际隐含 order_id，查询列 order_id 与 order_date 均被覆盖，应为覆盖索引、无需回表。; independent 推导正确（选 A），与标准答案 B 实质冲突；解析对覆盖索引的判断错误，会误导学生。; 选项 A 表述正确，却被判为错误；选项 B 表述错误，却被判为正确，干扰项与知识点不匹配。",
+        "result": {
+          "id": "db-c05-n04-q1",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析认为 order_id 不在 idx_cust 中、需回表，但 InnoDB 二级索引叶子节点包含主键列，idx_cust(cust_id, order_date) 实际隐含 order_id，查询列 order_id 与 order_date 均被覆盖，应为覆盖索引、无需回表。",
+            "independent 推导正确（选 A），与标准答案 B 实质冲突；解析对覆盖索引的判断错误，会误导学生。",
+            "选项 A 表述正确，却被判为错误；选项 B 表述错误，却被判为正确，干扰项与知识点不匹配。"
+          ],
+          "correctedAnswer": 0
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:标准答案与解析认为 order_id 不在 idx_cust 中、需回表，但 InnoDB 二级索引叶子节点包含主键列，idx_cust(cust_id, order_date) 实际隐含 order_id，查询列 order_id 与 order_date 均被覆盖，应为覆盖索引、无需回表。; independent 推导正确（选 A），与标准答案 B 实质冲突；解析对覆盖索引的判断错误，会误导学生。; 选项 A 表述正确，却被判为错误；选项 B 表述错误，却被判为正确，干扰项与知识点不匹配。"
+      ]
+    },
+    {
+      "id": "db-c05-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "af7395520330d87147019e877535b748db55889e2067ec96d95c6c36b6df928b",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按“所有节点恰好填满”理解，总键数必须为 99×100^(h-1)，9801 不满足该形式，因此不存在这样的 B+ 树高度。若题目本意是 9801 个键且树尽量满，则需额外说明填充规则。",
+        "result": {
+          "id": "db-c05-n02-q2",
+          "derivation": "B+ 树所有节点恰好填满。内部节点最多 100 个子指针，叶子节点最多 99 个键值对。设高度为 h（根为第 1 层），则叶子层有 100^(h-1) 个叶子节点，每个叶子含 99 个键，总键数为 99 × 100^(h-1)。令 99 × 100^(h-1) = 9801，得 100^(h-1) = 9801/99 = 99。由于 100^(h-1) 是 100 的幂，而 99 不是 100 的幂，故不存在整数 h 使所有节点恰好填满且总键数为 9801。题目条件矛盾，无解。",
+          "optionChecks": [],
+          "finalAnswer": "无解（条件矛盾：99×100^(h-1)=9801 要求 100^(h-1)=99，无整数 h）",
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按“所有节点恰好填满”理解，总键数必须为 99×100^(h-1)，9801 不满足该形式，因此不存在这样的 B+ 树高度。若题目本意是 9801 个键且树尽量满，则需额外说明填充规则。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析认为 9801 个键可由 99 个满叶子（每叶 99 键）加 1 个根（100 个子指针）构成，高度为 2；但独立推导指出：若所有节点恰好填满，则高度 h 的满 B+ 树总键数必须为 99×100^(h-1)。令其等于 9801 得 100^(h-1)=99，无整数解，因此不存在满足“所有节点恰好填满”的 B+ 树。; 解析未发现题目条件矛盾，反而将 99 个叶子直接挂到根下，但根有 100 个子指针时，若所有节点恰好填满，根应有 100 个子节点而非 99 个；99 个叶子意味着根未填满，与题设“所有节点恰好填满”冲突。; 标准答案 2 与独立结果“无解”实质不一致，解析推导存",
+        "result": {
+          "id": "db-c05-n02-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析认为 9801 个键可由 99 个满叶子（每叶 99 键）加 1 个根（100 个子指针）构成，高度为 2；但独立推导指出：若所有节点恰好填满，则高度 h 的满 B+ 树总键数必须为 99×100^(h-1)。令其等于 9801 得 100^(h-1)=99，无整数解，因此不存在满足“所有节点恰好填满”的 B+ 树。",
+            "解析未发现题目条件矛盾，反而将 99 个叶子直接挂到根下，但根有 100 个子指针时，若所有节点恰好填满，根应有 100 个子节点而非 99 个；99 个叶子意味着根未填满，与题设“所有节点恰好填满”冲突。",
+            "标准答案 2 与独立结果“无解”实质不一致，解析推导存在漏洞，教学上会误导学生对 B+ 树填充条件的理解。"
+          ],
+          "correctedAnswer": "无解（条件矛盾：满树总键数须为 99×100^(h-1)，9801 不满足该形式）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按“所有节点恰好填满”理解，总键数必须为 99×100^(h-1)，9801 不满足该形式，因此不存在这样的 B+ 树高度。若题目本意是 9801 个键且树尽量满，则需额外说明填充规则。",
+        "semantic:标准答案与解析认为 9801 个键可由 99 个满叶子（每叶 99 键）加 1 个根（100 个子指针）构成，高度为 2；但独立推导指出：若所有节点恰好填满，则高度 h 的满 B+ 树总键数必须为 99×100^(h-1)。令其等于 9801 得 100^(h-1)=99，无整数解，因此不存在满足“所有节点恰好填满”的 B+ 树。; 解析未发现题目条件矛盾，反而将 99 个叶子直接挂到根下，但根有 100 个子指针时，若所有节点恰好填满，根应有 100 个子节点而非 99 个；99 个叶子意味着根未填满，与题设“所有节点恰好填满”冲突。; 标准答案 2 与独立结果“无解”实质不一致，解析推导存"
+      ]
+    },
+    {
+      "id": "db-c05-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "3a2da8b5b582968af7f104ef6366579678066f0cc5af060ec5facc5ebc26a658",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目正文范围查询写 BETWEEN 35 AND 65，而 p3 标签写“范围查询 25~65”，两处范围不一致，导致 p3 答案分别为 1 或 2。",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "derivation": "按 B+ 树规则：内部节点最多 4 键 5 指针，叶子最多 4 键值对；节点满（叶子达到 4 个键值对、内部达到 4 个键）后继续插入时分裂，中间键上提。依次插入 10,20,30,40,50,60,70,80,90。\n\n1) 插入 10,20,30,40：根即叶子，含 [10,20,30,40]，满。\n2) 插入 50：叶子满，分裂为左 [10,20]、右 [40,50]，中间键 30 上提为新根。树高 h=2。根含键 [30]，指针指向两叶。\n3) 插入 60：定位到右叶 [40,50]，插入后 [40,50,60]，未满。\n4) 插入 70：右叶变 [40,50,60,70]，满。\n5) 插入 80：右叶满，分裂为 [40,50] 与 [70,80]，中间键 60 上提到根。根变为 [30,60]，三叶：[10,20]、[40,50]、[70,80]。\n6) 插入 90：定位到最右叶 [70,80]，插入后 [70,80,90]，未满。\n\n最终树高 h=2；叶子层共 3 个叶子节点，每个叶子最多容纳 4 个键值对；叶子内容依次为 [10,20]、[40,50]、[70,80,90]。\n\n范围查询 WHERE k BETWEEN 35 AND 65：定位起点 35，应进入包含 35 的叶子。根键 [30,60]：35>30 且 35<60，进入中间叶 [40,50]。从该叶开始沿链表扫描：中间叶 [40,50] 含 40,50 在范围内；下一叶 [70,80,90] 的最小键 70>65，可停止。因此访问叶子节点数为 1。注意题目正文写 35~65，而 p3 标签写 25~65；按正文 35~65 计算为 1 个叶子。若按 25~65，则起点 25 进入第一叶 [10,20]，需访问第一叶、第二叶，第三叶最小键 70>65 停止，共 2 个叶子。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "插入过程：10,20,30,40 填满根叶；插入 50 时分裂，30 上提，树高变为 2；继续插入 60,70,80，右叶满后分裂，60 上提，根变为 [30,60]；插入 90 不引起分裂。最终高度为 2。",
+              "answer": "2"
+            },
+            "p2": {
+              "steps": "最终叶子依次为 [10,20]、[40,50]、[70,80,90]，共 3 个叶子节点；题目给定叶子节点最多容纳 4 个键值对。",
+              "answer": "3 个叶子节点，每个叶子最多 4 个键值对"
+            },
+            "p3": {
+              "steps": "按正文范围 35~65：35 位于根键 30 与 60 之间，定位到中间叶 [40,50]；该叶键 40,50 在范围内；沿链表下一叶 [70,80,90] 最小键 70>65，停止。故访问 1 个叶子。若按 p3 标签 25~65，则 25 定位到第一叶 [10,20]，需访问第一叶和第二叶，第三叶最小键 70>65 停止，共 2 个叶子。",
+              "answer": "1（按正文 35~65；若按 p3 标签 25~65 则为 2）"
+            }
+          },
+          "unique": false,
+          "ambiguities": [
+            "题目正文范围查询写 BETWEEN 35 AND 65，而 p3 标签写“范围查询 25~65”，两处范围不一致，导致 p3 答案分别为 1 或 2。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析的插入分裂过程与独立推导不一致：解析称插入 50 时首叶分裂为 [10,20] 和 [30,40,50] 并上提 30，但按“叶子满即分裂、中间键上提”规则，插入 50 后叶子 [10,20,30,40,50] 分裂应为左 [10,20]、右 [40,50]，中间键 30 上提；解析的叶子分布 [30,40] 等与独立结果不同。; 解析最终叶子为 [10,20]、[30,40]、[50,60]、[70,80,90] 共 4 个，独立推导最终叶子为 [10,20]、[40,50]、[70,80,90] 共 3 个；p2 答案“4 个叶子”与独立结果“3 个叶子”不一致。; p3 范",
+        "result": {
+          "id": "db-c05-n02-q3",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析的插入分裂过程与独立推导不一致：解析称插入 50 时首叶分裂为 [10,20] 和 [30,40,50] 并上提 30，但按“叶子满即分裂、中间键上提”规则，插入 50 后叶子 [10,20,30,40,50] 分裂应为左 [10,20]、右 [40,50]，中间键 30 上提；解析的叶子分布 [30,40] 等与独立结果不同。",
+            "解析最终叶子为 [10,20]、[30,40]、[50,60]、[70,80,90] 共 4 个，独立推导最终叶子为 [10,20]、[40,50]、[70,80,90] 共 3 个；p2 答案“4 个叶子”与独立结果“3 个叶子”不一致。",
+            "p3 范围查询存在题干内部矛盾：正文写 BETWEEN 35 AND 65，而 p3 标签写“范围查询 25~65”。解析按 35~65 得访问 2 个叶子，独立按 35~65 得访问 1 个叶子；若按 25~65 则独立得 2 个叶子。解析未在标准答案中明确统一范围，且其 p3 数值与独立推导不一致。",
+            "解析中 p1 高度 h=2 与独立结果一致，但 p2、p3 的叶子分布和访问数均与独立推导实质不一致，整体答案不可靠。"
+          ],
+          "correctedAnswer": "p1: 2；p2: 3 个叶子节点，每个叶子最多 4 个键值对；p3: 按正文 35~65 为 1 个叶子（若按 p3 标签 25~65 则为 2 个叶子）"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目正文范围查询写 BETWEEN 35 AND 65，而 p3 标签写“范围查询 25~65”，两处范围不一致，导致 p3 答案分别为 1 或 2。",
+        "semantic:标准答案与解析的插入分裂过程与独立推导不一致：解析称插入 50 时首叶分裂为 [10,20] 和 [30,40,50] 并上提 30，但按“叶子满即分裂、中间键上提”规则，插入 50 后叶子 [10,20,30,40,50] 分裂应为左 [10,20]、右 [40,50]，中间键 30 上提；解析的叶子分布 [30,40] 等与独立结果不同。; 解析最终叶子为 [10,20]、[30,40]、[50,60]、[70,80,90] 共 4 个，独立推导最终叶子为 [10,20]、[40,50]、[70,80,90] 共 3 个；p2 答案“4 个叶子”与独立结果“3 个叶子”不一致。; p3 范"
+      ]
+    },
+    {
+      "id": "db-c05-n04-q2",
+      "questionVersion": 1,
+      "contentHash": "0da9b9ba797c729219df04c3bdbd03b77f179480d3692c6c55d50479e4059bd2",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c05-n04-q2",
+          "derivation": "InnoDB 的聚簇索引叶子节点存放整行数据；二级索引叶子节点存放索引列值和主键值。通过二级索引找到主键后，再回到聚簇索引按主键查找整行，这种额外查找称为回表（回表查询）。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "回表",
+            "回表查询"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n04-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "db-c05-n04-q3",
+      "questionVersion": 1,
+      "contentHash": "5a3a774827a420270bee6939a96ca291be0eef77cb954fc48f2eeb935e572c01",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n04-q3",
+          "derivation": "InnoDB 二级索引 idx_dept_age(dept, age) 的叶子节点存储 (dept, age, 主键 sid)。覆盖索引指查询所需列均可从该二级索引获得，无需回表。查询(1)需要 sid、name，其中 name 不在 idx_dept_age 中，必须回表取 name，故不是覆盖索引。查询(2)需要 sid、age，且过滤列为 dept、age，均可由 idx_dept_age 提供（sid 为二级索引隐含主键列），无需回表，故是覆盖索引。ICP 指在存储引擎层利用索引中可用的列先过滤、减少回表/返回 Server 层的行数；对查询(2)，dept 可用于索引范围定位，age<25 也可在索引上判断，但由于该查询本身已被 idx_dept_age 覆盖、无需回表，ICP 的主要收益是减少引擎向 Server 层返回不满足 age<25 的记录（若优化器选择使用 ICP），而不是减少回表。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "查询列为 sid、name，过滤列为 dept、age。idx_dept_age 包含 dept、age 及隐含主键 sid，但不包含 name。因此必须回表到聚簇索引取 name，不能由该二级索引单独完成查询。",
+              "answer": "不是覆盖索引；因为查询需要返回 name，而 idx_dept_age 不包含 name，必须回表。"
+            },
+            "p2": {
+              "steps": "查询列为 sid、age，过滤列为 dept、age。idx_dept_age 的键为 (dept, age)，二级索引叶子节点还存放主键 sid，因此查询所需全部列均可从该索引取得，无需回表。",
+              "answer": "是覆盖索引；因为 sid、age、dept 均可由 idx_dept_age 提供（sid 为二级索引隐含的主键值），无需回表。"
+            },
+            "p3": {
+              "steps": "ICP 将部分 WHERE 条件下推到存储引擎层，在读取二级索引记录时先判断索引中可用的条件，减少无效记录向上返回或减少回表。对查询(2)，dept 和 age 都在 idx_dept_age 中，age<25 可在索引层过滤；但该查询本身是覆盖索引、无需回表，所以 ICP 的收益主要是减少引擎返回 Server 层的不满足 age<25 的记录（若使用 ICP），而非减少回表。",
+              "answer": "ICP 可在存储引擎层利用 idx_dept_age 中的 age 条件先过滤 dept='CS' 范围内的记录，减少返回 Server 层的行数；由于查询(2)已被该索引覆盖、无需回表，ICP 在此不产生减少回表的收益。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n04-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n05-q1",
+      "questionVersion": 1,
+      "contentHash": "63b43fd40ec94a8c95e7093a520ff414d9206d1cb05b44b7ab8083e37e8c2bff",
+      "subject": "",
+      "type": "single",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "db-c05-n05-q1",
+          "derivation": "全表扫描：N=1000000 行，每页 100 行，页数=1000000/100=10000 页。二级索引等值查询：NDV=50000，命中行数约 N/NDV=1000000/50000=20 行。索引定位约读 2 个索引页；由于查询列不在索引中，需要回表，每命中一行约 1 页随机 I/O，因此回表约 20 页。总读页数约 2+20=22 页，远小于全表扫描的 10000 页，所以应选索引。逐项：A 正确；B 错在把索引扫描估成约 2 页，漏算回表 20 页；C 错在把索引扫描估成 10000 页；D 错在把索引扫描估成 50000 页。",
+          "optionChecks": [
+            "A: 索引扫描约 2+20=22 页，远小于全表扫描 10000 页，应选索引，正确",
+            "B: 索引扫描约 2 页，与全表扫描 10000 页相当，两者代价接近，错误，漏算回表且 2 与 10000 并不相当",
+            "C: 索引扫描约 10000 页，与全表扫描相同，应选全表扫描，错误，估算不符",
+            "D: 索引扫描约 50000 页，大于全表扫描，应选全表扫描，错误，估算不符"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n05-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "db-c05-n05-q2",
+      "questionVersion": 1,
+      "contentHash": "a0ada29b455217ecea4212ae72aa5f5cf81dc0d59e7650ebd9fbee45291d166d",
+      "subject": "",
+      "type": "fill",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "db-c05-n05-q2",
+          "derivation": "普通二级索引 idx_status(status) 命中 20000 行，查询列不在索引中，需要逐行回表，按题给判据读代价约为 20000 次回表随机 I/O 加索引扫描，题中给出约 4 万次 I/O，明显大于全表扫描 10000 页。覆盖索引 idx_status_cover(status, order_id, amount) 包含查询所需列，可免回表，只需扫描索引叶层，题中给出约 200 页，远小于全表扫描 10000 页。因此最合适访问路径是使用覆盖索引 idx_status_cover(status, order_id, amount) 进行索引扫描。",
+          "optionChecks": [],
+          "finalAnswer": "使用覆盖索引 idx_status_cover(status, order_id, amount) 扫描",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立解题结果为“使用覆盖索引 idx_status_cover(status, order_id, amount) 扫描”，与标准答案“全表扫描”实质不一致。; 题干已给出覆盖索引读代价约 200 页，远小于全表扫描 10000 页，按题面判据最合适路径应为覆盖索引，而非全表扫描。; 解析称“若填覆盖索引则与题面‘现有一棵二级索引…需逐行回表’矛盾”，但题干同时明确给出覆盖索引及其代价，该理由不成立，解析与题面信息冲突。; 标准答案与解析均未落实覆盖索引这一更优路径，导致题目存在歧义且答案不可发布。",
+        "result": {
+          "id": "db-c05-n05-q2",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立解题结果为“使用覆盖索引 idx_status_cover(status, order_id, amount) 扫描”，与标准答案“全表扫描”实质不一致。",
+            "题干已给出覆盖索引读代价约 200 页，远小于全表扫描 10000 页，按题面判据最合适路径应为覆盖索引，而非全表扫描。",
+            "解析称“若填覆盖索引则与题面‘现有一棵二级索引…需逐行回表’矛盾”，但题干同时明确给出覆盖索引及其代价，该理由不成立，解析与题面信息冲突。",
+            "标准答案与解析均未落实覆盖索引这一更优路径，导致题目存在歧义且答案不可发布。"
+          ],
+          "correctedAnswer": "使用覆盖索引 idx_status_cover(status, order_id, amount) 扫描"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立解题结果为“使用覆盖索引 idx_status_cover(status, order_id, amount) 扫描”，与标准答案“全表扫描”实质不一致。; 题干已给出覆盖索引读代价约 200 页，远小于全表扫描 10000 页，按题面判据最合适路径应为覆盖索引，而非全表扫描。; 解析称“若填覆盖索引则与题面‘现有一棵二级索引…需逐行回表’矛盾”，但题干同时明确给出覆盖索引及其代价，该理由不成立，解析与题面信息冲突。; 标准答案与解析均未落实覆盖索引这一更优路径，导致题目存在歧义且答案不可发布。"
+      ]
+    },
+    {
+      "id": "db-c05-n05-q3",
+      "questionVersion": 1,
+      "contentHash": "911ab1e389409d6cdf0cec45e5c780d4632d49c1a4563da2b8d070367503891d",
+      "subject": "",
+      "type": "short",
+      "scene": "",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "题目未给出每行每棵索引维护的具体页写次数、页分裂概率和日志放大系数，因此(1)只能给出量级估算而非精确值。; 题目未说明未来是否完全不再查询 name、email、age，也未给出查询频率与写频率的量化比例，因此(2)的删除判断需以“业务长期几乎不查询”为前提；若未来查询需求不可忽略，则不能简单删除。; 题目未指定具体 DBMS，部分数据库不支持在线禁用单棵索引或延迟索引维护，(3)的可行性依赖具体系统能力。",
+        "result": {
+          "id": "db-c05-n05-q3",
+          "derivation": "(1) 批量插入 10 万行，每行需在 3 棵二级索引中各插入一条索引项。每插入一条索引项，需要定位到对应叶子页（索引高度 3 层，通常从根到叶约 3 次页访问/定位），并可能引起叶子页分裂、父页更新等维护成本。按“索引棵数 × 每行维护成本”估算：索引项插入次数 = 3 × 100000 = 300000 次；若每行每棵索引的维护成本按约 1 次叶子页写（含定位与可能的页分裂摊销）计，则额外写放大量级约为 3×10^5 次索引项写，即约 30 万行次索引维护；若把高度 3 的定位访问也计入，则量级为约 3×3×10^5 = 9×10^5 次页访问/写相关操作，仍为 10^5～10^6 量级。结论：额外写放大约为“3 棵索引 × 10 万行 = 30 万条索引项维护”，考虑 B+ 树定位与分裂摊销后为数十万至约百万次页操作量级。\n(2) 总代价 = 读代价 + 写代价。当前业务几乎不查询 name、email、age，因此这 3 棵索引带来的读收益很小；而批量插入 10 万行时，每行都要维护 3 棵索引，写代价显著增加（约 30 万条索引项维护，另有页分裂、日志、缓冲池污染等）。全表扫描读 20000 页是既有表规模下的读代价，与是否保留这 3 棵索引关系不大；删除索引不会增加本题所述批量插入的读代价，反而减少写代价。因此从总代价角度，若确认业务长期不按这三列查询，应删除这 3 棵索引；判断依据是：索引读收益 ≈ 0，而写维护成本随插入行数线性增长，删除后总代价下降。若未来仍有少量等值查询需求，则需权衡查询频率与写放大，不能仅凭一次批量插入永久删除。\n(3) 若保留索引，可降低写放大的可行做法包括：将批量插入改为分批提交/批量装载（如每批几千行），减少单事务日志与页分裂集中度；在批量导入前临时禁用/延迟维护非唯一二级索引（若 DBMS 支持），导入后重建索引；或使用数据库的批量导入/重建索引工具。任选一种即可，例如“分批插入并在导入期间延迟索引维护，导入完成后统一重建索引”。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 约 3×10^5 条索引项维护（考虑 3 层定位与分裂摊销为数十万至约 10^6 次页操作量级）；(2) 若业务长期不查询这三列，应删除这 3 棵索引，因为读收益近零而写代价约 30 万条索引项维护，删除可降低总代价；(3) 分批插入/批量装载，或在导入期间延迟索引维护、导入后重建索引。",
+          "parts": {
+            "p1": {
+              "steps": "插入行数 N=100000，二级索引棵数 K=3。每行每棵索引需插入 1 条索引项，故索引项维护次数 = K×N = 3×100000 = 300000。每棵索引高度 3，插入需从根定位到叶，约 3 次页访问；若计入定位访问，则页操作量级约 3×3×100000 = 900000。再考虑叶子页分裂与父页更新摊销，量级仍为 10^5～10^6。",
+              "answer": "约 30 万条索引项维护；计入 3 层定位与分裂摊销后为数十万至约 100 万次页操作量级。"
+            },
+            "p2": {
+              "steps": "总代价 = 读代价 + 写代价。读代价方面：业务几乎不查询 name、email、age，3 棵索引的读收益接近 0；全表扫描 20000 页是表本身读代价，与删不删这 3 棵索引无直接关系。写代价方面：批量插入 10 万行需维护 3×100000=300000 条索引项，并伴随页分裂、日志和缓冲池开销。因此删除这 3 棵索引可显著降低写代价而不增加本题相关读代价，总代价下降。判断依据：索引读收益是否足够大以抵消其写维护成本；本题中读收益近零，故应删除（前提是确认长期无此类查询）。",
+              "answer": "若确认业务长期不查询这三列，应删除这 3 棵索引；依据是读收益近零而写维护成本约 30 万条索引项，删除后总代价降低。"
+            },
+            "p3": {
+              "steps": "保留索引时降低写放大的思路是减少单位时间内的索引维护集中度或推迟索引维护。可行做法：将 10 万行分批插入（如每批几千行）并分批提交；或使用数据库批量导入工具；或在导入前临时禁用/延迟非唯一二级索引维护，导入完成后统一重建索引。",
+              "answer": "分批插入/批量装载，或在导入期间延迟索引维护、导入完成后重建索引。"
+            }
+          },
+          "unique": true,
+          "ambiguities": [
+            "题目未给出每行每棵索引维护的具体页写次数、页分裂概率和日志放大系数，因此(1)只能给出量级估算而非精确值。",
+            "题目未说明未来是否完全不再查询 name、email、age，也未给出查询频率与写频率的量化比例，因此(2)的删除判断需以“业务长期几乎不查询”为前提；若未来查询需求不可忽略，则不能简单删除。",
+            "题目未指定具体 DBMS，部分数据库不支持在线禁用单棵索引或延迟索引维护，(3)的可行性依赖具体系统能力。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "db-c05-n05-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "p1 的估算与解析一致：3 棵索引 × 10 万行 = 30 万条索引项维护，计入 3 层定位与分裂摊销后为 10^5～10^6 量级；解析中“树高只影响读路径而非每行写页数”与独立推导中“若计入定位访问则约 9×10^5 次页操作”并不矛盾，前者指每行每棵索引的叶子页写次数，后者是含定位访问的页操作量级，二者均落在同一量级。",
+            "p2 的删除判断以“业务长期几乎不查询”为前提，解析与独立推导均明确该前提，未把一次批量插入作为永久删除的唯一依据，教学上合理。",
+            "p3 给出分批插入/批量装载、延迟索引维护后重建等可行做法，与解析一致；题目未指定 DBMS，解析未把某一种做法说成普遍可用，仅作为可选方案，可接受。",
+            "干扰项：本题为简答题，无选项，不存在干扰项合理性问题。",
+            "知识点匹配：索引写放大、总代价=读代价+写代价、B+ 树索引维护成本，与题目考查目标一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:题目未给出每行每棵索引维护的具体页写次数、页分裂概率和日志放大系数，因此(1)只能给出量级估算而非精确值。; 题目未说明未来是否完全不再查询 name、email、age，也未给出查询频率与写频率的量化比例，因此(2)的删除判断需以“业务长期几乎不查询”为前提；若未来查询需求不可忽略，则不能简单删除。; 题目未指定具体 DBMS，部分数据库不支持在线禁用单棵索引或延迟索引维护，(3)的可行性依赖具体系统能力。"
+      ]
+    }
+  ]
+}

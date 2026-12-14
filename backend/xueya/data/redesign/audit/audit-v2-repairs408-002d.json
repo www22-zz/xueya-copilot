@@ -1,0 +1,66 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "mimo-v2.6-pro",
+  "generatedAt": "2026-12-13T16:28:41+0800",
+  "total": 1,
+  "approved": 0,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ai408b-ds-s0131",
+      "questionVersion": 2,
+      "contentHash": "3dd6cb46d447c812e9a79c9d29a90d2d78a831797a95023290a5e0f502a225ce",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ai408b-ds-s0131",
+          "derivation": "按给定出栈序列 b、d、c、a 逐步模拟栈操作。初始栈空。要先出 b，必须依次压入 a、b，此时栈自底向上为 a、b；弹出 b 后栈内为 a。接下来要出 d，而 c 尚未出栈，因此必须依次压入 c、d，此时栈自底向上为 a、c、d；弹出 d 后栈内为 a、c。随后弹出 c，栈内为 a；最后弹出 a。因此在 a 出栈的时刻，栈内自底向上为 a、c，即除 a 外还有 c。",
+          "optionChecks": [
+            "A: 错误。a 出栈前 c 已压入但尚未出栈，故栈内不只有 a。",
+            "B: 正确。a 出栈时栈内自底向上为 a、c，除 a 外还有 c。",
+            "C: 错误。d 已在 c 之前出栈，a 出栈时 d 不在栈内。",
+            "D: 错误。b 是第一个出栈元素，a 出栈时 b 不在栈内。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导与标准答案实质矛盾：独立推导在 a 出栈前已弹出 c，栈内只剩 a，应选 A（index 0），但 independent.finalAnswer 给出 1（B），且 optionChecks 误判 A 错、B 对。; 标准答案 index 0 与解析一致，但 independent 的 finalAnswer 与 optionChecks 均错误，不能发布。",
+        "result": {
+          "id": "ai408b-ds-s0131",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导与标准答案实质矛盾：独立推导在 a 出栈前已弹出 c，栈内只剩 a，应选 A（index 0），但 independent.finalAnswer 给出 1（B），且 optionChecks 误判 A 错、B 对。",
+            "标准答案 index 0 与解析一致，但 independent 的 finalAnswer 与 optionChecks 均错误，不能发布。"
+          ],
+          "correctedAnswer": 0
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致",
+        "semantic:独立推导与标准答案实质矛盾：独立推导在 a 出栈前已弹出 c，栈内只剩 a，应选 A（index 0），但 independent.finalAnswer 给出 1（B），且 optionChecks 误判 A 错、B 对。; 标准答案 index 0 与解析一致，但 independent 的 finalAnswer 与 optionChecks 均错误，不能发布。"
+      ]
+    }
+  ]
+}

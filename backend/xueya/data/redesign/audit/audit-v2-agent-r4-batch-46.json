@@ -1,0 +1,166 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:54:55+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c09-n03-q1",
+      "questionVersion": 1,
+      "contentHash": "9e313c1037f6f2a0304b14e33c720498c31baaa28de09cc19f5c0db9fa697c08",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n03-q1",
+          "derivation": "个人数据最小化原则要求数据处理目的明确、必要且适度：仅收集和保存实现特定任务所必需的个人数据，并在达到目的后及时删除或匿名化，限制保存期限。逐项判断：A“尽可能多地收集数据以备将来使用”与最小化原则相反，属于过度收集；B“只收集完成当前任务所必需的数据，并限制保存时间”准确体现必要性、目的限制和存储限制；C“把所有个人数据公开以便审计”并非最小化原则，且会扩大数据暴露；D“完全不收集任何数据”过于绝对，最小化并非禁止收集，而是限制在必要范围。因此正确选项为B，即下标1。",
+          "optionChecks": [
+            "A: 错误，尽可能多收集以备将来使用违反最小化原则",
+            "B: 正确，只收集当前任务必需数据并限制保存时间符合最小化原则",
+            "C: 错误，公开全部个人数据不是最小化原则的要求",
+            "D: 错误，最小化原则不要求完全不收集数据"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n03-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c09-n02-q2",
+      "questionVersion": 1,
+      "contentHash": "2a3d4447089829de59cfaf5c87fdb7202382de1ab2b1ef3e09185a2966ec9061",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c09-n02-q2",
+          "derivation": "题目问执行不可信代码时，除资源限制外还应默认采取的网络访问策略。不可信代码可能包含外泄数据、下载恶意载荷或依赖外部不可控服务的行为；安全默认应禁止或阻断网络访问，即默认“禁止/关闭/禁用”网络访问。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "禁止",
+            "禁用",
+            "关闭",
+            "阻断",
+            "deny",
+            "disable"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n02-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    },
+    {
+      "id": "ag-c09-n02-q3",
+      "questionVersion": 1,
+      "contentHash": "2d00f865feab3965858d1fc353aea4e9892d4f0a2870da0f74bce45198c912d0",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c09-n02-q3",
+          "derivation": "在宿主机直接执行模型生成或用户提交的代码，代码与宿主机同权限环境运行，可能读取/修改敏感文件、访问网络、执行系统命令或消耗资源；缺少隔离会带来不可控安全风险。因此核心原因是缺少隔离导致敏感文件与网络等风险。",
+          "optionChecks": [
+            "A: 运行速度通常太慢——不是不能直接执行的根本安全原因，错误。",
+            "B: 代码可能读写敏感文件或访问网络，缺少隔离会造成不可控风险——准确说明隔离缺失带来的安全风险，正确。",
+            "C: 宿主机不支持 Python——与题意无关且通常不成立，错误。",
+            "D: 模型生成的代码一定会报错——过于绝对且不是安全原因，错误。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c09-n02-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}

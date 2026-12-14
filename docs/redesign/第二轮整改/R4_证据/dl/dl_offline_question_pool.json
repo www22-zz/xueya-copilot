@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-13",
+  "status": "offline-authored candidates, NOT audited, NOT publishable",
+  "total": 147,
+  "byType": {
+    "single": 49,
+    "fill": 49,
+    "short": 33,
+    "multiple": 16
+  },
+  "leafNodes": 49,
+  "perNode": 3,
+  "nodesWithAtLeast2Types": 49,
+  "localStructuralCheck": {
+    "passed": 147,
+    "failed": 0,
+    "checker": "backend.xueya.question_audit.structural_check + 本地题型专项检查"
+  },
+  "reviewStatus": "candidate_v2 (all 147)",
+  "published": 0,
+  "approved": 0,
+  "reason": "real MiMo API HTTP 402 insufficient balance since 17:19; v2 audit cannot run; gate forbids publishing unaudited questions",
+  "files": {
+    "store": ".tmp/r4-dl/generated-questions.json",
+    "candidates": ".tmp/r4-dl/candidates/candidates-dl-dl-c01.json … candidates-dl-dl-c10.json",
+    "sourceModules": "scripts/r4/dl_questions_manual_1..5.py"
+  }
+}

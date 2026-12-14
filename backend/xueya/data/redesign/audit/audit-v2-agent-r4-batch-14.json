@@ -1,0 +1,164 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-13T17:53:07+0800",
+  "total": 3,
+  "approved": 2,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "ag-c03-n04-q1",
+      "questionVersion": 1,
+      "contentHash": "9c40455eab2e2ce27e0db65f5ca24c9d1850b75284bcfae0676dc89ceda3e786",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n04-q1",
+          "derivation": "写操作自动重试的核心风险是重复执行：若首次请求实际已成功但响应丢失，重试可能造成重复写入。因此前提是操作幂等，或通过幂等键/去重机制保证同一逻辑请求只生效一次。A 仅限制次数不能消除重复副作用；C 关闭日志与安全性无关且有害；D 明显错误。",
+          "optionChecks": [
+            "A: 错误。限制重试次数不能保证重复请求不产生重复副作用。",
+            "B: 正确。幂等性或幂等键可保证重复请求只生效一次，是自动重试写操作的必要前提。",
+            "C: 错误。关闭日志不能保证重试安全，反而降低可观测性。",
+            "D: 错误。重试并非总能成功，且写操作重试需要安全前提。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n04-q1",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n03-q2",
+      "questionVersion": 1,
+      "contentHash": "53935c188259e38ecdc56c362b4e97da43429da1844bfa7e87b64998b83e7259",
+      "subject": "AI Agent",
+      "type": "single",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "explanation-may-not-match-answer"
+        ]
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "ag-c03-n03-q2",
+          "derivation": "结构校验关注参数的形式/模式层面：类型、必填字段、JSON 语法等；语义校验关注参数取值在业务含义上是否合理、是否满足约束。逐项看：A 检查类型属于结构校验；B 检查必填字段齐全属于结构校验；C 检查日期参数是否早于当前日期，是对取值含义与业务约束的判断，属于语义校验；D 检查输出是否为合法 JSON 属于结构/语法校验。因此选 C。",
+          "optionChecks": [
+            "A: 检查参数是否为字符串类型，属于类型/结构校验，不符合。",
+            "B: 检查必填字段是否齐全，属于模式/结构校验，不符合。",
+            "C: 检查日期参数是否早于当前日期，属于取值语义与业务约束校验，符合。",
+            "D: 检查输出是否为合法 JSON，属于语法/结构校验，不符合。"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n03-q2",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "ag-c03-n03-q3",
+      "questionVersion": 1,
+      "contentHash": "bee2f50ebb28d899a3b5a472d22b156b4c55f1f79de230adec51135299fa714b",
+      "subject": "AI Agent",
+      "type": "fill",
+      "scene": "course",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "mismatch",
+        "reason": "独立求解与标准答案不一致",
+        "result": {
+          "id": "ag-c03-n03-q3",
+          "derivation": "当缺少关键参数时，Agent 不应猜测目标，而应主动向用户请求补充信息，即“询问/确认/请求澄清”。因此填入表示向用户询问或请求补充的表述。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "询问",
+            "提问",
+            "请求澄清",
+            "请求补充信息"
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "ag-c03-n03-q3",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:独立求解与标准答案不一致"
+      ]
+    }
+  ]
+}

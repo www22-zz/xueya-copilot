@@ -1,0 +1,50 @@
+{
+  "steps": {
+    "import": {
+      "exit": 0,
+      "stdout": "{\n  \"course\": \"course-deep-learning\",\n  \"dryRun\": false,\n  \"courseCreated\": true,\n  \"nodesCreated\": 59,\n  \"nodesUpdated\": 0,\n  \"questionsInserted\": 0,\n  \"questionsSkippedExisting\": 0,\n  \"questionsSkippedNotApproved\": 147,\n  \"questionConflicts\": [],\n  \"coverageGaps\": [],\n  \"sourcesAdded\": 4\n}\n",
+      "stderr": ""
+    },
+    "verifyOnly": {
+      "exit": 1,
+      "stdout": "{\n  \"courseId\": \"course-deep-learning\",\n  \"gate\": \"qa-v2.0\",\n  \"leaves\": 49,\n  \"covered\": 0,\n  \"gaps\": {\n    \"dl-c07-n01\": {\n      \"title\": \"Self-Attention\",\n      \"published\": 0\n    },\n    \"dl-c04-n01\": {\n      \"title\": \"优化器：SGD/Momentum/Adam\",\n      \"published\": 0\n    },\n    \"dl-c05-n01\": {\n      \"title\": \"卷积与池化\",\n      \"published\": 0\n    },\n    \"dl-c06-n01\": {\n      \"title\": \"序列建模与 RNN\",\n      \"published\": 0\n    },\n    \"dl-c02-n01\": {\n      \"title\": \"张量数据结构与运算\",\n      \"published\": 0\n    },\n    \"dl-c03-n01\": {\n      \"title\": \"感知机与线性可分性\",\n      \"published\": 0\n    },\n    \"dl-c10-n01\": {\n      \"title\": \"数据管道与批处理\",\n      \"published\": 0\n    },\n    \"dl-c09-n01\": {\n      \"title\": \"目标检测概念\",\n      \"published\": 0\n    },\n    \"dl-c08-n01\": {\n      \"title\": \"自编码器\",\n      \"published\": 0\n    },\n    \"dl-c01-n01\": {\n      \"title\": \"表示学习与深度学习\",\n      \"published\": 0\n    },\n    \"dl-c06-n02\": {\n      \"title\": \"LSTM 与 GRU\",\n      \"published\": 0\n    },\n    \"dl-c01-n02\": {\n      \"title\": \"发展脉络与典型应用\",\n      \"published\": 0\n    },\n    \"dl-c08-n02\": {\n      \"title\": \"变分自编码器 VAE\",\n      \"published\": 0\n    },\n    \"dl-c09-n02\": {\n      \"title\": \"图像分割概念\",\n      \"published\": 0\n    },\n    \"dl-c07-n02\": {\n      \"title\": \"多头注意力与位置编码\",\n      \"published\": 0\n    },\n    \"dl-c03-n02\": {\n      \"title\": \"多层感知机与万能近似\",\n      \"published\": 0\n    },\n    \"dl-c04-n02\": {\n      \"title\": \"学习率调度\",\n      \"published\": 0\n    },\n    \"dl-c10-n02\": {\n      \"title\": \"实验管理与可复现性\",\n      \"published\": 0\n    },\n    \"dl-c02-n02\": {\n      \"title\": \"广播与形状规则\",\n      \"published\": 0\n    },\n    \"dl-c05-n02\": {\n      \"title\": \"感受野与参数共享\",\n      \"published\": 0\n    },\n    \"dl-c06-n03\": {\n      \"title\": \"Seq2Seq 与注意力机制\",\n      \"published\": 0\n    },\n    \"dl-c07-n03\": {\n      \"title\": \"Transformer 架构\",\n      \"published\": 0\n    },\n    \"dl-c09-n03\": {\n      \"title\": \"多模态与 CLIP 概念\",\n      \"published\": 0\n    },\n    \"dl-c10-n03\": {\n      \"title\": \"模型评估与误差分析\",\n      \"published\": 0\n    },\n    \"dl-c04-n03\": {\n      \"title\": \"正则化：权重衰减与 Dropout\",\n      \"published\": 0\n    },\n    \"dl-c03-n03\": {\n      \"title\": \"激活函数与非线性\",\n      \"published\": 0\n    },\n    \"dl-c08-n03\": {\n      \"title\": \"生成对抗网络 GAN\",\n      \"published\": 0\n    },\n    \"dl-c01-n03\": {\n      \"title\": \"硬件与框架概览\",\n      \"published\": 0\n    },\n    \"dl-c05-n03\": {\n      \"title\": \"经典 CNN 架构\",\n      \"published\": 0\n    },\n    \"dl-c02-n03\": {\n      \"title\": \"计算图与反向传播\",\n      \"published\": 0\n    },\n    \"dl-c01-n04\": {\n      \"title\": \"学习范式与工程流程\",\n      \"published\": 0\n    },\n    \"dl-c06-n04\": {\n      \"title\": \"序列模型实践（工具实现）\",\n      \"published\": 0\n    },\n    \"dl-c08-n04\": {\n      \"title\": \"扩散模型概念\",\n      \"published\": 0\n    },\n    \"dl-c04-n04\": {\n      \"title\": \"批归一化与层归一化\",\n      \"published\": 0\n    },\n    \"dl-c03-n04\": {\n      \"title\": \"损失函数与输出层设计\",\n      \"published\": 0\n    },\n    \"dl-c05-n04\": {\n      \"title\": \"数据增强与迁移学习\",\n      \"published\": 0\n    },\n    \"dl-c10-n04\": {\n      \"title\": \"模型压缩与部署概念\",\n      \"published\": 0\n    },\n    \"dl-c02-n04\": {\n      \"title\": \"自动微分实现机制\",\n      \"published\": 0\n    },\n    \"dl-c09-n04\": {\n      \"title\": \"视觉任务评估与实践边界\",\n      \"published\": 0\n    },\n    \"dl-c07-n04\": {\n      \"title\": \"预训练与微调范式\",\n      \"published\": 0\n    },\n    \"dl-c05-n05\": {\n      \"title\": \"CNN 图像分类实践（工具实现，CPU）\",\n      \"published\": 0\n    },\n    \"dl-c02-n05\": {\n      \"title\": \"PyTorch 张量编程（工具实现）\",\n      \"published\": 0\n    },\n    \"dl-c03-n05\": {\n      \"title\": \"参数初始化\",\n      \"published\": 0\n    },\n    \"dl-c07-n05\": {\n      \"title\": \"参数高效微调（LoRA 概念）\",\n      \"published\": 0\n    },\n    \"dl-c04-n05\": {\n      \"title\": \"训练诊断：梯度消失与爆炸\",\n      \"published\": 0\n    },\n    \"dl-c10-n05\": {\n      \"title\": \"负责任使用与边界说明\",\n      \"published\": 0\n    },\n    \"dl-c03-n06\": {\n      \"title\": \"反向传播推导与实现（工具实现）\",\n      \"published\": 0\n    },\n    \"dl-c07-n06\": {\n      \"title\": \"注意力计算与实现（工具实现）\",\n      \"published\": 0\n    },\n    \"dl-c04-n06\": {\n      \"title\": \"训练循环与超参实验（工具实现）\",\n      \"published\": 0\n    }\n  }\n}\n",
+      "stderr": ""
+    }
+  },
+  "checks": {
+    "course": {
+      "id": "course-deep-learning",
+      "name": "深度学习",
+      "kind": "platform_course",
+      "visibility": "public",
+      "status": "published",
+      "category": "人工智能（拓展）"
+    },
+    "chapters": 10,
+    "leaves": 49,
+    "leavesWithContent": 49,
+    "questions": 0,
+    "published": 0,
+    "sources": [
+      {
+        "id": "src-cs231n",
+        "license_status": "reference_only"
+      },
+      {
+        "id": "src-d2l",
+        "license_status": "cc"
+      },
+      {
+        "id": "src-mit-6-s191",
+        "license_status": "reference_only"
+      },
+      {
+        "id": "src-pytorch",
+        "license_status": "authorized"
+      }
+    ],
+    "resourceLinks": 98,
+    "relations": 39,
+    "gate": "{\"version\":\"qa-v2.0\",\"enabledAt\":\"2026-12-13T05:52:38.662Z\"}"
+  }
+}

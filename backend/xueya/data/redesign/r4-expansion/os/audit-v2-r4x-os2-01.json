@@ -1,0 +1,1227 @@
+{
+  "auditVersion": "qa-v2.0",
+  "rulesVersion": "rules-2026-12-13",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T01:01:44+0800",
+  "total": 20,
+  "approved": 19,
+  "rejected": 1,
+  "questions": [
+    {
+      "id": "r4x-os2-p01",
+      "questionVersion": 1,
+      "contentHash": "8fc66daa099389d1553f0017ea870362e3396393c410dd327d95d6c09e7e0170",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-p01",
+          "derivation": "fork() 成功后，子进程 C 获得父进程 P 地址空间的写时复制副本，二者虚拟地址空间内容初始相同但页表/地址空间对象独立，并非共享同一虚拟地址空间；execve() 成功后，C 的 PID 不变，原打开文件描述符表默认保留（除非 FD_CLOEXEC），但原用户地址空间被新程序映像替换。fork() 返回时子进程从 fork() 调用点之后继续执行，不是从 main 开始；execve() 成功后从新程序入口（通常经启动代码再到 main）开始执行。页表在 fork 后是复制/写时复制，C 的页表修改不会立即反映到 P 的页表。",
+          "optionChecks": [
+            "A: 错误。fork() 后 P 与 C 的虚拟地址空间内容初始相同但地址空间/页表独立（写时复制），不是共享同一虚拟地址空间；execve() 替换 C 的地址空间。",
+            "B: 正确。execve() 成功不改变 PID；已打开文件描述符默认保留，除非设置了执行时关闭标志。",
+            "C: 错误。fork() 返回时 C 从 fork() 调用点之后继续执行，不是从 main 开始；execve() 后才进入新程序入口。",
+            "D: 错误。fork() 后页表是复制/写时复制，C 修改自己的页表不会立即反映到 P 的页表。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-p01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-p02",
+      "questionVersion": 1,
+      "contentHash": "bf7f693a4e1c1865abd4df37513fa0802b28c66c2b2729ece19e7c54ec2f36f4",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-p02",
+          "derivation": "T1 与 T2 属于不同进程，因此切换不仅涉及线程上下文（通用寄存器、栈指针等），还涉及进程地址空间上下文。内核需切换页表基址寄存器等地址空间相关寄存器，并可能刷新/失效 TLB 中属于旧地址空间的映射。打开文件表属于进程资源，不会因一次线程切换被销毁或重新创建。",
+          "optionChecks": [
+            "A: 错误。T1、T2 属于不同进程，切换时需切换地址空间相关寄存器，不能只保存恢复通用寄存器和栈指针。",
+            "B: 正确。不同进程的线程切换需更新地址空间相关寄存器，可能使 TLB 中部分映射失效。",
+            "C: 错误。线程切换通常比进程切换开销小；每个线程不单独维护页表和打开文件表，这些属于进程。",
+            "D: 错误。切换不会销毁 P1 的打开文件表，也不会重新创建 P2 的打开文件表。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-p02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-p03",
+      "questionVersion": 1,
+      "contentHash": "bb2e27c7cf1810d01a43220870f8d0b7cae06d977bb1d2d21357dccbed30abc3",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-p03",
+          "derivation": "逐项判断：一对一模型中每个用户线程对应一个内核线程，一个线程阻塞时内核可调度同进程其他线程；多对一模型中多个用户线程映射到一个内核执行实体，同一进程的线程不能在多核上真正并行；多对多模型中用户线程与内核线程数量不必相等，由线程库与内核协作调度；用户级线程之间的切换通常由用户态线程库完成，不必陷入内核；一对一模型需要更多内核线程和内核栈资源，线程数很大时创建开销通常更高。",
+          "optionChecks": [
+            "A: 正确。一对一模型中一个线程阻塞时，同进程其他线程仍可能被内核调度运行。",
+            "B: 正确。多对一模型中内核只看到一个内核执行实体，同进程多线程无法在多核上真正并行。",
+            "C: 正确。多对多模型中用户线程与内核线程数量不必相等，由线程库与内核协作调度。",
+            "D: 错误。用户级线程之间的切换通常由用户态线程库完成，不必通过系统调用陷入内核。",
+            "E: 正确。一对一模型通常比多对一模型需要更多内核线程和内核栈资源，线程数很大时创建开销更高。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-p03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-p04",
+      "questionVersion": 1,
+      "contentHash": "bce42ef43d979603e56770f481f4c2eb0d236d1daeb7584c06901047b8e1f37c",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-p04",
+          "derivation": "匿名管道读端在写端已全部关闭且管道中剩余数据已读完时，再次 read 会立即返回 0，表示文件结束（EOF）。",
+          "optionChecks": [],
+          "finalAnswer": "0",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-p04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-s01",
+      "questionVersion": 1,
+      "contentHash": "166d9fbfc351a999edc740ffccbc15c76a91c25d8dfdad40facd8056d52a951b",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按标准时间片轮转调度计算，P3完成时刻为21ms，周转时间为21ms，四个选项均不正确，题目无正确选项。",
+        "result": {
+          "id": "r4x-os2-s01",
+          "derivation": "时间片 q=3ms，初始就绪队列 P1,P2,P3,P4，均0时刻到达。按RR执行：0-3 P1(剩3)，队尾；3-6 P2(剩1)；6-9 P3(剩5)；9-11 P4运行2ms完成，P4周转=11；11-14 P1(剩0完成)，P1完成14；14-15 P2(剩0完成)，P2完成15；15-18 P3(剩2)；18-21 P1已完，P2已完，P3(剩0完成)，P3完成21。因此P3周转时间=完成时刻-到达时刻=21-0=21ms。选项20、18、15、23均不等于21，题目无正确选项。",
+          "optionChecks": [
+            "A: 20 ms，错误，实际为21 ms",
+            "B: 18 ms，错误，实际为21 ms",
+            "C: 15 ms，错误，实际为21 ms",
+            "D: 23 ms，错误，实际为21 ms"
+          ],
+          "finalAnswer": null,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "按标准时间片轮转调度计算，P3完成时刻为21ms，周转时间为21ms，四个选项均不正确，题目无正确选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "独立推导的P3完成时刻为21 ms，周转时间为21 ms；标准答案A（20 ms）与解析中的模拟过程均与独立结果不一致。; 解析在15~18 ms运行P3后剩余2 ms，却写成18~20 ms运行P3并完成，时间片为3 ms，剩余2 ms应在18~20 ms完成，但此前P3已运行6~9 ms（3 ms）和15~18 ms（3 ms），共6 ms，而P3总需求8 ms，剩余2 ms，18~20 ms完成，完成时刻应为20 ms？需核对：P3总需求8 ms，6~9运行3 ms，15~18运行3 ms，共6 ms，剩余2 ms，18~20运行2 ms完成，完成时刻20 ms。独立推导称15~18后剩",
+        "result": {
+          "id": "r4x-os2-s01",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "独立推导的P3完成时刻为21 ms，周转时间为21 ms；标准答案A（20 ms）与解析中的模拟过程均与独立结果不一致。",
+            "解析在15~18 ms运行P3后剩余2 ms，却写成18~20 ms运行P3并完成，时间片为3 ms，剩余2 ms应在18~20 ms完成，但此前P3已运行6~9 ms（3 ms）和15~18 ms（3 ms），共6 ms，而P3总需求8 ms，剩余2 ms，18~20 ms完成，完成时刻应为20 ms？需核对：P3总需求8 ms，6~9运行3 ms，15~18运行3 ms，共6 ms，剩余2 ms，18~20运行2 ms完成，完成时刻20 ms。独立推导称15~18后剩2，18~21运行3 ms，但P3仅剩2 ms，不应运行到21。独立推导存在算术错误。",
+            "标准答案与解析的模拟过程一致，P3完成时刻20 ms，周转时间20 ms，选A。独立推导的21 ms有误，但题目本身无问题。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按标准时间片轮转调度计算，P3完成时刻为21ms，周转时间为21ms，四个选项均不正确，题目无正确选项。",
+        "semantic:独立推导的P3完成时刻为21 ms，周转时间为21 ms；标准答案A（20 ms）与解析中的模拟过程均与独立结果不一致。; 解析在15~18 ms运行P3后剩余2 ms，却写成18~20 ms运行P3并完成，时间片为3 ms，剩余2 ms应在18~20 ms完成，但此前P3已运行6~9 ms（3 ms）和15~18 ms（3 ms），共6 ms，而P3总需求8 ms，剩余2 ms，18~20 ms完成，完成时刻应为20 ms？需核对：P3总需求8 ms，6~9运行3 ms，15~18运行3 ms，共6 ms，剩余2 ms，18~20运行2 ms完成，完成时刻20 ms。独立推导称15~18后剩"
+      ]
+    },
+    {
+      "id": "r4x-os2-s02",
+      "questionVersion": 1,
+      "contentHash": "98db78a70b43c771f4d540248f150972edb92c75d8fb7d9975f30f4e26da7309",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-s02",
+          "derivation": "各任务利用率：T1=10/40=0.25，T2=15/60=0.25，T3=20/120=1/6≈0.1667，总利用率 U=0.25+0.25+0.1667=0.6667。3个任务的RMS利用率上界为 3(2^{1/3}-1)≈0.7798。U<0.7798，因此由充分条件可知系统可调度。RMS按周期越短优先级越高，故优先级 T1>T2>T3。逐项：A 总利用率0.667小于0.780，因此系统一定可调度，正确；B 说大于0.500且不可调度，错误；C 总利用率0.750错误；D 说按周期从长到短且T3最高，错误。",
+          "optionChecks": [
+            "A: 总利用率0.667，小于3任务RMS可调度上限约0.780，因此系统一定可调度。正确。",
+            "B: 总利用率0.667，大于3任务RMS可调度上限约0.500，因此系统不可调度。错误，上限不是0.500且系统可调度。",
+            "C: 总利用率0.750，恰好等于3任务RMS可调度上限，因此系统可调度。错误，利用率不是0.750。",
+            "D: RMS按周期从长到短分配优先级，因此T3优先级最高。错误，RMS周期越短优先级越高。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-s02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-s03",
+      "questionVersion": 1,
+      "contentHash": "fcdf341be058320b0ec349baafab4220cfd6fd1005538018cd7093c611026707",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-s03",
+          "derivation": "逐项判断：A 周转时间定义为完成时刻减到达时刻，正确。B 等待时间通常为周转时间减服务时间（不含I/O等时也成立），正确。C 响应时间定义为从提交/到达至首次获得CPU的时间，是交互式系统重要指标，正确。D 带权周转时间=周转时间/服务时间，周转时间至少等于服务时间，故带权周转时间≥1，不可能小于1，错误。E 平均周转时间取决于调度算法决定的完成时刻，不同调度算法会得到不同平均周转时间，错误。",
+          "optionChecks": [
+            "A: 正确，周转时间=完成时刻-到达时刻。",
+            "B: 正确，等待时间=周转时间-服务时间。",
+            "C: 正确，响应时间为到达至首次获得CPU的时间。",
+            "D: 错误，带权周转时间不会小于1。",
+            "E: 错误，平均周转时间与调度算法有关。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-s03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-s04",
+      "questionVersion": 1,
+      "contentHash": "192c72ba5cb2dbde29484980154b0fefd2b9d65e594f2a8abb3ea813d5aecc89",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-s04",
+          "derivation": "非抢占式SJF，CPU空闲时从已到达作业中选服务时间最短者。0时刻仅P1到达，运行P1：0-6，P1完成6。6时刻已到达P2(1,3)、P3(2,1)、P4(4,4)，选最短P3，运行6-7，P3完成7。7时刻剩P2(3)、P4(4)，选P2，运行7-10，P2完成10。10时刻运行P4，10-14，P4完成14。周转时间：P1=6-0=6，P2=10-1=9，P3=7-2=5，P4=14-4=10。平均周转时间=(6+9+5+10)/4=30/4=7.5ms。",
+          "optionChecks": [],
+          "finalAnswer": "7.5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-s04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-y01",
+      "questionVersion": 1,
+      "contentHash": "8ff6cc0f787baf8adddcd2792357bac0ce906d67f95e1c1fce4a5c5172a2e984",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-y01",
+          "derivation": "前趋图有 5 条边：P1→P2、P1→P3、P2→P4、P3→P4、P4→P5。题目规定每条前趋边对应一个信号量，因此信号量个数等于边数 5。每条边表示后继进程必须等待前驱完成，故对应信号量初值应为 0，前驱完成后执行 V 操作，后继开始前执行 P 操作。若初值为 1，则后继可能在前驱完成前通过 P 操作，无法保证前趋关系。因此需要 5 个信号量，初值均为 0。",
+          "optionChecks": [
+            "A: 4 个，初值均为 1。边数为 5，且初值应为 0，错误。",
+            "B: 5 个，初值均为 0。边数 5，初值 0 能正确实现等待，正确。",
+            "C: 5 个，初值均为 1。个数对但初值错误，不能保证前趋关系。",
+            "D: 6 个，初值均为 0。个数错误，题目按每条边一个信号量只需 5 个。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-y01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-y02",
+      "questionVersion": 1,
+      "contentHash": "ea2403d5b380d2de7720661a430c3f86b27a616bf3978cdd60fdd923a4aa9507",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": null,
+            "solver": "banker_request",
+            "ok": true,
+            "computed": {
+              "granted": true,
+              "reason": "safe",
+              "trialAvailable": [
+                1,
+                3,
+                1
+              ],
+              "trialSafe": true,
+              "trialSequence": [
+                1,
+                2,
+                3,
+                0
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": null,
+              "solver": "banker_request",
+              "ok": true,
+              "computed": {
+                "granted": true,
+                "reason": "safe",
+                "trialAvailable": [
+                  1,
+                  3,
+                  1
+                ],
+                "trialSafe": true,
+                "trialSequence": [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-y02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-y03",
+      "questionVersion": 1,
+      "contentHash": "d8650a2289aa4c6d22da355151a2c8a431169ebb2081f4abd2307f86e0a03831",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-y03",
+          "derivation": "逐项分析：A，四个必要条件是死锁发生的必要条件而非充分条件，同时满足不一定已死锁，正确。B，每类资源只有一个实例时，资源分配图中的环路是死锁的充分必要条件，出现环路一定死锁，正确。C，资源有序分配法规定按编号递增申请，破坏循环等待条件，正确。D，银行家算法属于死锁避免，通过安全性检查避免进入不安全状态，并不通过破坏不可剥夺条件，错误。E，死锁检测中对资源分配图化简，若所有进程都能消去，说明当前无死锁；正确。",
+          "optionChecks": [
+            "A: 正确。四条件同时满足只是可能死锁，不是已经死锁。",
+            "B: 正确。单实例资源分配图中环路等价于死锁。",
+            "C: 正确。有序分配破坏循环等待。",
+            "D: 错误。银行家算法是死锁避免，不是破坏不可剥夺条件。",
+            "E: 正确。资源分配图可完全化简表示无死锁。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-y03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-y04",
+      "questionVersion": 1,
+      "contentHash": "df6328fe765ef173e3eaaa07de0ecc520ddab81adc74e53149753f90e197da2f",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-y04",
+          "derivation": "设系统有 m 个同类资源，5 个进程，每个进程最多需要 3 个。最坏情况下，每个进程都已持有 2 个资源（即最多需求减 1），共占用 5×2=10 个。若此时再有一个资源可用，即 m≥11，则任一进程可再获得 1 个达到其最大需求 3，完成并释放全部资源，随后其余进程依次完成，不会死锁。若 m=10，则 5 个进程各持有 2 个且都等待第 3 个，形成死锁。因此保证任何执行顺序都不死锁的最少资源数为 11。",
+          "optionChecks": [],
+          "finalAnswer": "11",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-y04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-m01",
+      "questionVersion": 1,
+      "contentHash": "7a0ad8bf3585548c1d42f3437b024a3b0ded81afee5286853fed8a689a2006c2",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "pass",
+        "reason": "",
+        "checks": [
+          {
+            "part": null,
+            "solver": "fifo_page",
+            "ok": true,
+            "computed": {
+              "misses": 8,
+              "states": [
+                [
+                  5
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  5,
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  2,
+                  3
+                ]
+              ],
+              "finalState": [
+                4,
+                5,
+                2,
+                3
+              ]
+            },
+            "mismatches": {}
+          }
+        ],
+        "checker": "deterministic_verification"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "programVerified": true,
+          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
+          "checks": [
+            {
+              "part": null,
+              "solver": "fifo_page",
+              "ok": true,
+              "computed": {
+                "misses": 8,
+                "states": [
+                  [
+                    5
+                  ],
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    5,
+                    2,
+                    3
+                  ]
+                ],
+                "finalState": [
+                  4,
+                  5,
+                  2,
+                  3
+                ]
+              },
+              "mismatches": {}
+            }
+          ]
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-m01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-m02",
+      "questionVersion": 1,
+      "contentHash": "5fcd9a3cc2350b2a98bac360841a734e3fb984032b7c8d6aeb17bed5ea06e569",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-m02",
+          "derivation": "页面大小 4 KB，两级页表。TLB 命中率 h=0.95。命中时：TLB 查找 2 ns + 一次主存访问 100 ns = 102 ns。未命中时：TLB 查找 2 ns + 一级页表主存访问 100 ns + 二级页表主存访问 100 ns + 数据主存访问 100 ns = 302 ns。EAT = 0.95×102 + 0.05×302 = 96.9 + 15.1 = 112 ns。",
+          "optionChecks": [
+            "A: 112 ns，与计算一致，成立。",
+            "B: 107 ns，不符合加权计算，不成立。",
+            "C: 120 ns，不符合加权计算，不成立。",
+            "D: 102 ns，仅为 TLB 命中时的时间，未计未命中代价，不成立。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-m02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-m03",
+      "questionVersion": 1,
+      "contentHash": "c2995c954e97a3e5e3078a07b231b1b95c9c6b9df9553f407794e87a28ab2116",
+      "subject": "操作系统",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-m03",
+          "derivation": "逐项判断：A 正确，虚拟内存容量可超过物理内存，但受进程虚拟地址空间和外部存储容量限制。B 正确，时间局部性定义如此。C 正确，LRU 是栈算法，栈算法不会产生 Belady 异常。D 错误，增加页框数通常降低缺页率，但并非“一定”单调下降，存在异常或工作集变化等情况。E 正确，抖动常见原因是分配页框数小于工作集大小。",
+          "optionChecks": [
+            "A: 正确，虚拟内存容量受虚拟地址空间和外部存储容量限制。",
+            "B: 正确，时间局部性指刚访问过的单元可能再次被访问。",
+            "C: 正确，LRU 属于栈算法，不会出现 Belady 异常。",
+            "D: 错误，增加物理页框数不保证缺页率一定下降。",
+            "E: 正确，抖动常见原因是页框数小于工作集大小。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-m03",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-m04",
+      "questionVersion": 1,
+      "contentHash": "f87a01aeac53342dc15eb3a088e549dff3d5dc3b51eeaff8e3d0f1a630997ec4",
+      "subject": "操作系统",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-m04",
+          "derivation": "页目录表固定占 1 页 = 4 KB。虚拟地址低 8 MB 对应页号 0~2047。一级页号 10 位，每项 4 B，页目录表大小 2^10×4 B=4 KB。二级页号 10 位，每个二级页表覆盖 2^10 个页 = 4 MB 虚拟地址空间。低 8 MB 使用页号 0~2047，对应一级页号 0 和 1，共需 2 个二级页表。每个二级页表占 1 页 = 4 KB，共 8 KB。总占用 = 页目录 4 KB + 二级页表 8 KB = 12 KB。",
+          "optionChecks": [],
+          "finalAnswer": "12",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-m04",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-f01",
+      "questionVersion": 1,
+      "contentHash": "f35fbf7bed3ba794d6afedbd9f501f0aaec8bd0ab83fc2e95443150c66617f4c",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-f01",
+          "derivation": "每块可存指针数 = 4096/8 = 512。直接块容量 = 12×4KB = 48KB。一级间接可寻址 512 个数据块，容量 = 512×4KB = 2MB。二级间接可寻址 512×512 个数据块，容量 = 512^2×4KB = 262144×4KB = 1GB。最大文件长度 = 1GB + 2MB + 48KB。",
+          "optionChecks": [
+            "A: 1GB+4MB+48KB，把一级间接容量误算为4MB，不成立",
+            "B: 1GB+2MB+48KB，与推导一致，成立",
+            "C: 512MB+2MB+48KB，二级间接容量少算一半，不成立",
+            "D: 1GB+2MB+96KB，直接块容量误算为96KB，不成立"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-f01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-f02",
+      "questionVersion": 1,
+      "contentHash": "6838b1eff78d2bc8c992bda8c2cc7cc5cadd5bfb071907b2dc0724e67dcbc3a0",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-f02",
+          "derivation": "(1) 每块指针数=4096/4=1024。直接容量=10×4KB=40KB；一级间接容量=1024×4KB=4MB；二级间接容量=1024^2×4KB=4GB。最大文件长度=4GB+4MB+40KB。逻辑块号从0开始，第2000个逻辑块：直接块覆盖0~9，一级间接覆盖10~1033，二级间接覆盖1034~1049610。2000落在二级间接范围。二级间接中相对块号=2000-1034=966；一级索引项=966/1024=0，二级索引项=966 mod 1024=966。因此需访问二级间接索引块（根索引块）中第0项指向的下一级索引块，再访问该索引块中第966项指向的数据块；除数据块外访问两个索引块。\n(2) 磁盘块数=2^24，位示图位数=2^24，字节数=2^24/8=2^21 B=2MB=2048KB。块号1000：字号=1000/32=31，位号=1000 mod 32=8。\n(3) 硬链接在目录中新增一个目录项，指向已有inode，并使inode链接计数加1；不复制文件数据。符号链接新建一个链接文件（通常分配新inode和数据块），其内容为原文件路径名，目录中新增指向该链接文件inode的目录项。删除文件时，删除目录项并使inode链接计数减1；只有当链接计数为0且没有进程仍打开该文件（打开计数为0）时，inode及数据块才真正回收。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "(1) 最大文件长度为4GB+4MB+40KB；读取第2000个逻辑块除数据块外还需访问二级间接索引的根索引块和其指向的下一级索引块（共2个索引块）。",
+            "(2) 位示图占用2048KB；块号1000对应字号31、位号8。",
+            "(3) 硬链接新增目录项并使inode链接计数加1；符号链接新建链接文件（新inode及存放路径名的数据块）并新增目录项。删除文件后仅当inode链接计数为0且无进程打开该文件时，inode才被真正回收。"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "指针数=4096/4=1024；直接容量=10×4KB=40KB；一级间接容量=1024×4KB=4MB；二级间接容量=1024^2×4KB=4GB；最大长度=4GB+4MB+40KB。逻辑块2000：直接0~9，一级10~1033，二级从1034起；相对二级块号=2000-1034=966，根索引项=0，二级索引项=966，故访问二级间接根索引块及其第0项指向的下一级索引块，再访问数据块。",
+              "answer": "最大文件长度=4GB+4MB+40KB；第2000个逻辑块需访问二级间接索引的根索引块和下一级索引块（共2个索引块）后访问数据块。"
+            },
+            "p2": {
+              "steps": "位示图位数=2^24，字节数=2^24/8=2^21B=2048KB。块号1000：1000÷32=31余8，所以字号31、位号8。",
+              "answer": "位示图占用2048KB；块号1000对应字号31、位号8。"
+            },
+            "p3": {
+              "steps": "硬链接：目录新增目录项指向已有inode，inode链接计数加1，不复制数据。符号链接：创建链接文件（新inode，数据块存放原路径名），目录新增指向链接文件inode的目录项。删除：目录项删除、链接计数减1；仅当链接计数为0且打开计数为0时回收inode和数据块。",
+              "answer": "硬链接新增目录项并使inode链接计数加1；符号链接新建链接文件（新inode及路径名数据块）并新增目录项；inode在链接计数为0且无进程打开时才真正回收。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-f02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-i01",
+      "questionVersion": 1,
+      "contentHash": "a19887efbfdc7f0e683e51da35ceb908b7d51ea2b3c0cc8260c3a0203b4a806a",
+      "subject": "操作系统",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-i01",
+          "derivation": "当前磁头在90，向增大方向移动。增大方向上的请求为100、120、150、185，最远到185；先服务100、120、150、185，移动距离=185-90=95。随后反向，服务剩余请求60、30，从185到60再到30，移动距离=(185-60)+(60-30)=125+30=155。总移动=95+155=250。",
+          "optionChecks": [
+            "A: 250，与LOOK计算一致，成立",
+            "B: 280，不符合LOOK路径，不成立",
+            "C: 320，不符合LOOK路径，不成立",
+            "D: 230，不符合LOOK路径，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-i01",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-os2-i02",
+      "questionVersion": 1,
+      "contentHash": "8c6825d62575d7f2c0dd69e36c8b36ad4157bb45841d32d04865d7885b38d0de",
+      "subject": "操作系统",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-os2-i02",
+          "derivation": "(1) 转速6000r/min=100r/s，旋转一周时间=1/100s=10ms，平均旋转延迟=5ms。每道400扇区，读一个扇区传输时间=10ms/400=0.025ms。平均访问时间=平均寻道6ms+平均旋转延迟5ms+传输0.025ms=11.025ms。\n(2) 当前120，向增大方向，SCAN约定先到199再反向。增大方向请求：140、180；先服务140、180，再到199，距离=(140-120)+(180-140)+(199-180)=20+40+19=79。反向服务：110、90、50、30，距离=(199-110)+(110-90)+(90-50)+(50-30)=89+20+40+20=169。总距离=79+169=248。服务顺序：140,180,199(端点),110,90,50,30；若只列请求则为140,180,110,90,50,30。\n(3) 扇区数加倍为800，旋转一周仍10ms，传输一个扇区时间=10ms/800=0.0125ms，减少0.0125ms。平均访问时间由11.025ms变为6+5+0.0125=11.0125ms，减少0.0125ms。",
+          "optionChecks": [],
+          "finalAnswer": [
+            "(1) 11.025ms",
+            "(2) 服务顺序：140、180、199（端点）、110、90、50、30；总移动248个磁道",
+            "(3) 传输时间由0.025ms降为0.0125ms，减少0.0125ms；总平均访问时间由11.025ms降为11.0125ms，减少0.0125ms"
+          ],
+          "parts": {
+            "p1": {
+              "steps": "转速6000r/min=100r/s，周期10ms；平均旋转延迟=5ms；每道400扇区，单扇区传输=10/400=0.025ms；平均访问时间=6+5+0.025=11.025ms。",
+              "answer": "11.025ms"
+            },
+            "p2": {
+              "steps": "当前120向增大方向，先服务140、180，再到199；反向服务110、90、50、30。距离：120→140=20，140→180=40，180→199=19，199→110=89，110→90=20，90→50=40，50→30=20；合计20+40+19+89+20+40+20=248。",
+              "answer": "服务顺序140、180、199、110、90、50、30；总移动248磁道。"
+            },
+            "p3": {
+              "steps": "扇区数800时，单扇区传输=10ms/800=0.0125ms；原为0.025ms，减少0.0125ms；寻道和旋转延迟不变，总访问时间减少0.0125ms。",
+              "answer": "传输时间减少0.0125ms；总平均访问时间减少0.0125ms，变为11.0125ms。"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-os2-i02",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    }
+  ]
+}
