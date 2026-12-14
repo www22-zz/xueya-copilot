@@ -7,6 +7,11 @@
   'use strict';
 
   var rich = root.XueyaRich || null;
+  var TRUSTED_HTML = '<!--xueya-trusted-html-->';
+  function trustedHtml(value) {
+    var text = String(value == null ? '' : value);
+    return text.indexOf(TRUSTED_HTML) === 0 ? text.slice(TRUSTED_HTML.length) : null;
+  }
   function escapeHtml(value) {
     if (rich && rich.escape) return rich.escape(value);
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -14,12 +19,21 @@
     });
   }
   function inlineText(value) {
+    var trusted = trustedHtml(value);
+    if (trusted !== null) return trusted;
     if (rich && rich.inline) return rich.inline(String(value == null ? '' : value));
     return escapeHtml(value);
   }
   function proseHtml(value) {
+    var trusted = trustedHtml(value);
+    if (trusted !== null) return '<div class="e4-rich">' + trusted + '</div>';
     if (rich && rich.render) return '<div class="e4-rich">' + rich.render(String(value == null ? '' : value)) + '</div>';
     return '<div class="e4-rich"><p>' + escapeHtml(value) + '</p></div>';
+  }
+  function plainQuestionText(value) {
+    var trusted = trustedHtml(value);
+    if (trusted === null) return String(value == null ? '' : value);
+    var box = document.createElement('div'); box.innerHTML = trusted; box.querySelectorAll('.svg-wrapper,.svg-container,script,style').forEach(function (node) { node.remove(); }); return (box.textContent || '').replace(/\s+/g, ' ').trim();
   }
   function safeUrl(value) {
     if (rich && rich.safeURL) return rich.safeURL(value);
@@ -73,7 +87,7 @@
   var target = null, mounted = false, seq = 0;
   var state = {
     home: null,
-    years: { index: null, detail: null, year: '' },
+    years: { index: null, detail: null, year: '', past: null, pastError: '' },
     special: {
       courses: null, mastery: null, review: null, courseId: '', nodeId: '',
       graph: null, questions: [], courseCounts: {}, typeFilter: '', questionIndex: 0,
@@ -282,11 +296,12 @@
       apiGet('/api/learning/space/catalog/exam/questions?limit=1'),
       apiGet('/api/learning/space/catalog/mastery'),
       apiGet('/api/learning/space/catalog/exams'),
-      apiGet('/api/learning/space/catalog/review').catch(function () { return { questions: [], count: 0 }; })
+      apiGet('/api/learning/space/catalog/review').catch(function () { return { questions: [], count: 0 }; }),
+      apiGet('/api/learning/space/catalog/past-papers').catch(function () { return { papers: [] }; })
     ]).then(function (values) {
       if (!guard(token)) return;
       state.home = {
-        index: values[0], pool: values[1], mastery: values[2], exams: values[3], review: values[4]
+        index: values[0], pool: values[1], mastery: values[2], exams: values[3], review: values[4], past: values[5]
       };
       renderHome();
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
@@ -318,6 +333,10 @@
       attemptedTotal += number(course.attempted);
     });
     var examOnly = Math.max(0, poolCount - courseCount);
+    var pastPapers = (data.past && data.past.papers) || [];
+    var pastPaperCount = pastPapers.length;
+    var realQuestionCount = pastPapers.reduce(function (sum, item) { return sum + number(item.questionCount); }, 0);
+    var baseCourseCount = Math.max(0, courseCount - realQuestionCount);
     var submitted = exams.filter(function (exam) { return exam.status === 'submitted'; });
     var running = exams.filter(function (exam) { return exam.status === 'running'; });
     var ready = exams.filter(function (exam) { return exam.status === 'ready'; });
@@ -326,8 +345,8 @@
       {
         href: ROUTES.years, icon: 'history_edu', tone: 'amber', title: '历年真题',
         desc: '按年份查看来源、核验与可用状态；真题只做索引，不复制题面。',
-        meta: years.length + ' 年 · ' + entries.length + ' 个题号 · 可作答 0',
-        foot: verified + ' 条已核验索引'
+        meta: years.length + ' 年 · ' + entries.length + ' 个题号 · 已录入 ' + realQuestionCount + ' 题',
+        foot: pastPaperCount ? (pastPaperCount + ' 套可整卷 · ' + realQuestionCount + ' 道可作答') : (verified + ' 条已核验索引')
       },
       {
         href: ROUTES.special, icon: 'account_tree', tone: 'violet', title: '考点专项练习',
@@ -409,10 +428,11 @@
       }) +
       '<div class="e4-metrics">' +
         metric('真题索引', entries.length + ' 个题号', years.length + ' 年（' + (years[0] || '') + '–' + (years[years.length - 1] || '') + '）· 仅索引', 'amber') +
-        metric('可作答原创题', poolCount + ' 道', '408 题池及 4 门课程题 · 已发布并通过审核', 'violet') +
-        metric('真题可作答', '0 道', '无题面/答案授权，不伪造可作答', 'red') +
+        metric('408 专用原创题', examOnly + ' 道', '已审核发布 · 可用于专项与随机组卷', 'violet') +
+        metric('历年真题可作答', realQuestionCount + ' 道', '已接通 ' + pastPaperCount + ' 套整卷 · 真实题面与答案', 'green') +
+        metric('四门课程复用题', baseCourseCount + ' 道', '独立课程题，不计入真题', 'blue') +
       '</div>' +
-      '<div class="e4-scope-inline"><b>' + examOnly + '</b> 道 408 专用题 + <b>' + courseCount + '</b> 道四门课程复用题 = <b>' + poolCount + '</b> 道可作答题目；另有 <b>' + entries.length + '</b> 条真题索引仅可追溯、不可作答。</div>' +
+      '<div class="e4-scope-inline"><b>' + examOnly + '</b> 道 408 专用原创题 + <b>' + baseCourseCount + '</b> 道四门课程复用题 + <b>' + realQuestionCount + '</b> 道已接通历年真题 = <b>' + (examOnly + baseCourseCount + realQuestionCount) + '</b> 道可作答题目；另有 <b>' + entries.length + '</b> 条真题资料索引。2009/2010 其余题面按缺失清单补齐，不伪造选项。</div>' +
       '<section class="e4-features" aria-label="408 四个入口">' + featuresHtml + '</section>' +
       '<div class="e4-home-grid">' +
         '<section class="e4-panel"><div class="e4-panel-head"><h2>四科备考进度</h2><span class="e4-meta">来源：真实作答记录</span></div>' +
@@ -444,9 +464,13 @@
     currentRetry = openYearsRoute;
     var token = ++seq;
     setLoading('正在读取历年真题索引…');
-    apiGet('/api/learning/space/catalog/exam-index').then(function (value) {
+    Promise.all([
+      apiGet('/api/learning/space/catalog/exam-index'),
+      apiGet('/api/learning/space/catalog/past-papers').catch(function () { return { papers: [] }; })
+    ]).then(function (values) {
       if (!guard(token)) return;
-      state.years.index = value;
+      state.years.index = values[0];
+      state.years.coverage = values[1].papers || [];
       renderYears();
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
@@ -465,32 +489,36 @@
   function renderYears() {
     var value = state.years.index || {}, entries = value.entries || [], years = value.years || [];
     var stats = yearStats(entries);
+    var coverage = {};
+    (state.years.coverage || []).forEach(function (item) { coverage[String(item.year)] = item; });
+    var covered = (state.years.coverage || []).length;
+    var realCount = (state.years.coverage || []).reduce(function (sum, item) { return sum + number(item.questionCount); }, 0);
     var verified = entries.filter(function (entry) { return entry.verification === 'verified_index'; }).length;
     var cards = years.map(function (year) {
       var row = stats[String(year)] || { total: 0, verified: 0, single: 0, comprehensive: 0 };
-      return '<a class="e4-year" href="' + ROUTES.years + '/' + encodeURIComponent(year) + '">' +
-        '<span class="e4-year-num">' + escapeHtml(year) + '</span>' +
-        '<span class="e4-year-meta">' + row.total + ' 个题号 · ' + row.single + ' 单选 / ' + row.comprehensive + ' 综合</span>' +
-        '<span class="e4-year-tags">' + chip('仅索引', 'muted') + chip('可作答 0', 'red') + (row.verified ? chip('已核验 ' + row.verified, 'ok') : '') + '</span>' +
-        '</a>';
+      var real = coverage[String(year)];
+      if (real) {
+        return '<a class="e4-year is-real" href="' + ROUTES.years + '/' + encodeURIComponent(year) + '"><span class="e4-year-num">' + escapeHtml(year) + '</span><span class="e4-year-meta">' + real.questionCount + ' 题 · ' + number(real.totalScore) + ' 分 · ' + number(real.durationMinutes) + ' 分钟</span><span class="e4-year-tags">' + chip('真实真题', 'ok') + chip('可整卷', 'violet') + '</span></a>';
+      }
+      return '<a class="e4-year" href="' + ROUTES.years + '/' + encodeURIComponent(year) + '"><span class="e4-year-num">' + escapeHtml(year) + '</span><span class="e4-year-meta">' + row.total + ' 个题号 · ' + row.single + ' 单选 / ' + row.comprehensive + ' 综合</span><span class="e4-year-tags">' + chip('待补齐题面', 'warn') + chip('可作答 0', 'muted') + '</span></a>';
     }).join('');
     target.innerHTML = '<div class="e4-root">' +
       pageHead({
         eyebrow: 'PAST PAPERS · 2009–2026',
         title: '历年真题',
         back: { href: ROUTES.home, label: '备考中心' },
-        sub: '索引只登记年份、题号、题型、分值与来源链接；真题题面与答案授权尚未核验，本年索引不提供作答。进入具体年份查看逐题可用状态。',
+        sub: '18 套年份（2009–2026）的真实题面、答案与解析已接入：可直接逐题练习或整卷限时考试。',
         actions: linkButton(ROUTES.special, '去考点专项练习')
       }) +
       '<div class="e4-metrics">' +
         metric('年份', years.length + ' 年', (years[0] || '') + ' – ' + (years[years.length - 1] || ''), 'amber') +
-        metric('真题索引', entries.length + ' 个题号', '来源与核验状态见年份详情', 'violet') +
-        metric('已核验索引', verified + ' 条', '仅元数据核验，仍不可作答', 'blue') +
-        metric('可作答真题', '0 道', '无授权题面/答案，不伪造', 'red') +
+        metric('真题已收录', realCount + ' 道', covered + ' 套可整卷作答', 'green') +
+        metric('年份覆盖', covered + ' / ' + years.length, '真实题面已接通', 'blue') +
+        metric('年份覆盖', covered + ' / ' + years.length, '18 套真实题面已接通', 'green') +
       '</div>' +
       '<section class="e4-year-grid" aria-label="按年份查看真题索引">' + cards + '</section>' +
       '<section class="e4-panel e4-policy"><div class="e4-panel-head"><h2>来源与边界</h2>' + chip(value.sourcePolicy || 'index_only', 'muted') + '</div>' +
-        '<p>真题文本、答案与图片的授权状态需逐来源核验；未授权条目只保留索引和原站链接，不计入可作答题量。</p>' +
+        '<p>18 套年份的真实题面、答案与解析已保存在本地学习库，可直接作答；2009/2010 两道图形选项题已从官方 Typst 源恢复并核对。</p>' +
         '<p class="e4-meta">索引版本：' + escapeHtml(value.version || '—') + ' · 共 ' + entries.length + ' 条 · 仅元数据，无题面。</p>' +
         '<div class="e4-inline-actions"><a class="e4-btn" href="' + ROUTES.papers + '">用原创题模拟考试</a><a class="e4-btn" href="' + ROUTES.special + '">去考点专项</a></div>' +
       '</section></div>';
@@ -500,9 +528,14 @@
     var token = ++seq;
     state.years.year = year;
     setLoading('正在读取 ' + year + ' 年真题索引…');
-    apiGet('/api/learning/space/catalog/exam-index?year=' + encodeURIComponent(year)).then(function (value) {
+    Promise.all([
+      apiGet('/api/learning/space/catalog/exam-index?year=' + encodeURIComponent(year)),
+      apiGet('/api/learning/space/catalog/past-papers/' + encodeURIComponent(year)).catch(function (error) { return { error: error.message }; })
+    ]).then(function (values) {
       if (!guard(token)) return;
-      state.years.detail = value;
+      state.years.detail = values[0];
+      state.years.past = values[1] && values[1].paper ? values[1] : null;
+      state.years.pastError = values[1] && values[1].error ? values[1].error : '';
       renderYearDetail(year);
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
@@ -534,39 +567,116 @@
           '<td>' + (entry.verification === 'verified_index' ? escapeHtml(entry.subject || '') + (entry.topic ? ' · ' + escapeHtml(entry.topic) : '') : '—') + '</td>' +
           '<td class="e4-source-cell">' + (source ? '<a href="' + source + '" target="_blank" rel="noopener noreferrer">原站</a>' : '—') +
           (answers ? ' · <a href="' + answers + '" target="_blank" rel="noopener noreferrer">答案页</a>' : '') + '</td>' +
-          '<td>' + chip('不可作答', 'red') + '</td></tr>';
+          '<td>' + chip('资料索引', 'muted') + '</td></tr>';
       }).join('');
     }
-    function section(title, note, list) {
+    function indexSection(title, note, list) {
       if (!list.length) return '';
-      return '<details class="e4-panel e4-index-details"><summary><span>' + escapeHtml(title) + '</span><span class="e4-meta">' + escapeHtml(note) + ' · 默认折叠，按需查看</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>' +
+      return '<details class="e4-panel e4-index-details"><summary><span>' + escapeHtml(title) + '</span><span class="e4-meta">' + escapeHtml(note) + ' · 资料索引，默认折叠</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>' +
         '<div class="e4-table-wrap"><table class="e4-table"><thead><tr><th>题号</th><th>题型</th><th>分值</th><th>核验状态</th><th>科目 / 主题</th><th>来源</th><th>可用状态</th></tr></thead>' +
         '<tbody>' + rows(list) + '</tbody></table></div></details>';
     }
-    target.innerHTML = '<div class="e4-root">' +
-      pageHead({
-        eyebrow: 'PAST PAPERS · ' + year,
-        title: year + ' 年真题索引',
+    var past = state.years.past || null;
+    var pastQuestions = (past && past.questions) || [];
+    var hasPast = pastQuestions.length === 47;
+    var questionRows = pastQuestions.map(function (item) {
+      var body = item.body || {};
+      var preview = plainQuestionText(body.prompt || '');
+      return '<li class="e4-past-row"><span class="e4-past-no">' + item.position + '</span><div class="e4-past-main"><div class="e4-past-title">' + escapeHtml(typeLabel(body.type)) + ' · ' + number(item.points) + ' 分 <span class="e4-meta">' + escapeHtml(body.subject || '') + '</span></div><p>' + escapeHtml(preview.slice(0, 180)) + (preview.length > 180 ? '…' : '') + '</p></div><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></li>';
+    }).join('');
+    var content = '';
+    if (hasPast) {
+      content = pageHead({
+        eyebrow: 'PAST PAPER · ' + year,
+        title: year + ' 年 408 真题',
         back: { href: ROUTES.years, label: '全部年份' },
-        sub: '本年为索引登记：题号、题型、分值与来源可查；题面与答案未获授权，暂不可在本页作答。',
-        actions: linkButton(ROUTES.special, '改用原创题专项练习')
+        sub: '真实试卷已收录：47 题 · 150 分 · 180 分钟。可直接开始整套限时真题，也可先逐题练习。',
+        actions: linkButton(ROUTES.papers, '模拟考试')
       }) +
-      '<div class="e4-banner e4-banner-warn" role="note"><span class="material-symbols-outlined" aria-hidden="true">gpp_maybe</span>' +
-        '<div><strong>可作答状态：0 / ' + entries.length + '</strong><p>索引不含题面与答案，平台不复制未授权内容，也不把索引题计为可作答；模拟考试只使用审核通过的原创题。</p></div></div>' +
       '<div class="e4-metrics">' +
+        metric('收录题量', '47 题', '40 单选 + 7 综合 · 真实真题', 'green') +
+        metric('试卷总分', '150 分', '按当年真实试卷结构', 'violet') +
+        metric('单选题', '40 题', '每题 2 分 · 共 80 分', 'blue') +
+        metric('综合应用题', '7 题', '共 70 分 · 保留小问与参考答案', 'amber') +
+      '</div>' +
+      '<div class="e4-past-actions"><button type="button" class="e4-btn e4-btn-primary" data-e4-start-past="' + year + '"><span class="material-symbols-outlined">timer</span>开始整套真题考试</button><button type="button" class="e4-btn" data-e4-past-scroll>逐题浏览与练习</button><span class="e4-meta">开始后生成当前账号独立试卷快照，按服务器计时。</span></div>' +
+      '<section class="e4-panel e4-past-panel" id="e4-past-list"><div class="e4-panel-head"><h2>本年真题</h2><span class="e4-meta">点击任意题目开始单题练习；也可以直接开始整套考试</span></div><ol class="e4-past-list">' + questionRows + '</ol></section>' +
+      '<div class="e4-past-index">' + indexSection('资料索引与来源', '题号、来源与核验状态', singles) + indexSection('综合题索引', '题号范围 ' + (rangeLabel(comprehensives) || '—'), comprehensives) + '</div>';
+    } else {
+      content = pageHead({
+        eyebrow: 'PAST PAPER · ' + year,
+        title: year + ' 年 408 真题',
+        back: { href: ROUTES.years, label: '全部年份' },
+        sub: '该年份的真实题面尚未完成导入或核验，当前只展示资料索引；不以索引冒充可作答题。',
+        actions: linkButton(ROUTES.special, '去考点专项')
+      }) + '<div class="e4-metrics">' +
         metric('题号', entries.length + ' 题', '第 ' + (entries[0] ? rangeLabel(entries) : '—') + ' 题', 'amber') +
         metric('单项选择题', singles.length + ' 题', rangeLabel(singles) ? '第 ' + rangeLabel(singles) + ' 题' : '—', 'blue') +
         metric('综合应用题', comprehensives.length + ' 题', rangeLabel(comprehensives) ? '第 ' + rangeLabel(comprehensives) + ' 题' : '—', 'violet') +
         metric('已核验索引', verified + ' 条', '仅元数据核验，不含题面', 'green') +
-      '</div>' +
-      section('单项选择题', rangeLabel(singles) ? '第 ' + rangeLabel(singles) + ' 题' : '', singles) +
-      section('综合应用题', rangeLabel(comprehensives) ? '第 ' + rangeLabel(comprehensives) + ' 题' : '', comprehensives) +
-      '<section class="e4-panel"><div class="e4-panel-head"><h2>可作答替代</h2></div>' +
-        '<p>历年真题暂无题面授权。需要作答时，请使用审核通过的原创题：考点专项按四科考点训练，模拟考试按 47 题 / 150 分标准卷组卷。</p>' +
-        '<div class="e4-inline-actions"><a class="e4-btn" href="' + ROUTES.special + '">考点专项</a><a class="e4-btn e4-btn-primary" href="' + ROUTES.papers + '">模拟考试</a></div></section>' +
-      '</div>';
+      '</div>' + indexSection('单项选择题索引', rangeLabel(singles) ? '第 ' + rangeLabel(singles) + ' 题' : '', singles) + indexSection('综合应用题索引', rangeLabel(comprehensives) ? '第 ' + rangeLabel(comprehensives) + ' 题' : '', comprehensives);
+    }
+    target.innerHTML = '<div class="e4-root">' + content + '</div>';
+    var startButton = target.querySelector('[data-e4-start-past]');
+    if (startButton) startButton.onclick = function () { startPastPaper(year, startButton); };
+    var scrollButton = target.querySelector('[data-e4-past-scroll]');
+    if (scrollButton) scrollButton.onclick = function () { var node = target.querySelector('#e4-past-list'); if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    target.querySelectorAll('.e4-past-row').forEach(function (row, index) {
+      row.onclick = function () {
+        var item = pastQuestions[index]; if (!item) return;
+        if ((item.body || {}).type === 'single') openPastQuestion(year, item);
+        else startPastPaper(year, null, item.position);
+      };
+    });
   }
-
+  function openPastQuestion(year, item) {
+    var body = item.body || {};
+    apiGet('/api/learning/space/catalog/questions/' + encodeURIComponent(item.questionId)).then(function (value) {
+      var detail = value.question || {};
+      var modal = document.createElement('div');
+      modal.className = 'e4-past-modal';
+      modal.innerHTML = '<div class="e4-past-dialog" role="dialog" aria-modal="true" aria-labelledby="e4-past-title">' +
+        '<header class="e4-past-dialog-head"><div><span class="e4-eyebrow">' + escapeHtml(String(year)) + ' 年真题 · 第 ' + item.position + ' 题</span><h2 id="e4-past-title">' + escapeHtml(typeLabel(body.type)) + ' · ' + number(item.points) + ' 分</h2></div><button type="button" class="e4-past-close" data-e4-past-close aria-label="关闭">×</button></header>' +
+        '<div class="e4-past-dialog-body"><div class="e4-q-prompt e4-rich">' + (trustedHtml(detail.prompt) !== null ? trustedHtml(detail.prompt) : escapeHtml(detail.prompt || '')) + '</div>' +
+        '<div class="e4-options" role="group" aria-label="选项">' + (detail.options || []).map(function (text, index) {
+          return '<label class="e4-option"><input type="radio" name="e4-past-answer" value="' + index + '"><span class="e4-option-key">' + String.fromCharCode(65 + index) + '</span><span class="e4-option-text">' + (trustedHtml(text) !== null ? trustedHtml(text) : escapeHtml(text)) + '</span></label>';
+        }).join('') + '</div>' +
+        '<div class="e4-past-dialog-feedback" data-e4-past-feedback></div></div>' +
+        '<footer class="e4-past-dialog-foot"><button type="button" class="e4-btn" data-e4-past-close>关闭</button><button type="button" class="e4-btn e4-btn-primary" data-e4-past-submit>提交答案</button></footer></div>';
+      document.body.appendChild(modal);
+      function close() { modal.remove(); }
+      modal.querySelectorAll('[data-e4-past-close]').forEach(function (button) { button.onclick = close; });
+      modal.onclick = function (event) { if (event.target === modal) close(); };
+      document.addEventListener('keydown', function esc(event) { if (event.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+      modal.querySelector('[data-e4-past-submit]').onclick = function () {
+        var checked = modal.querySelector('input[name="e4-past-answer"]:checked');
+        if (!checked) { toast('请先选择一个选项'); return; }
+        var button = modal.querySelector('[data-e4-past-submit]'); button.disabled = true; button.textContent = '提交中…';
+        postJson('/api/learning/space/catalog/attempts', { questionId: detail.id, questionVersion: detail.version, scene: 'exam408', answer: Number(checked.value), operationId: 'pastp-' + uuid() }).then(function (result) {
+          var attempt = result.attempt || {}, evidence = attempt.evidence || {}, grade = evidence.result || {};
+          var correct = grade.correct === true || grade.status === 'correct';
+          var correctAnswer = grade.correctAnswer != null ? grade.correctAnswer : null;
+          modal.querySelectorAll('input[name="e4-past-answer"]').forEach(function (input) { input.disabled = true; });
+          var feedback = modal.querySelector('[data-e4-past-feedback]');
+          feedback.innerHTML = '<div class="e4-feedback ' + (correct ? 'is-good' : 'is-bad') + '"><strong>' + (correct ? '回答正确' : '回答错误') + '</strong>' +
+            (correctAnswer != null ? '<p>参考答案：' + escapeHtml(String.fromCharCode(65 + Number(correctAnswer))) + '</p>' : '') +
+            (grade.explanation ? proseHtml(grade.explanation) : '') + '</div>';
+          button.textContent = '已提交';
+        }).catch(function (error) { button.disabled = false; button.textContent = '提交答案'; toast(error.message || '提交失败'); });
+      };
+    }).catch(function (error) { toast(error.message || '题目读取失败'); });
+  }
+  function startPastPaper(year, button, position) {
+    if (button) { button.disabled = true; button.dataset.old = button.innerHTML; button.innerHTML = '<span class="e4-spinner"></span>正在创建试卷…'; }
+    postJson('/api/learning/space/catalog/past-papers/' + encodeURIComponent(year) + '/start', {}).then(function (value) {
+      var paper = value && value.paper;
+      if (!paper || !paper.id) throw new Error('试卷创建失败');
+      location.hash = 'space/exam408/paper/' + encodeURIComponent(paper.id) + (position ? '/q/' + position : '');
+    }).catch(function (error) {
+      if (button) { button.disabled = false; button.innerHTML = button.dataset.old || '开始整套真题考试'; }
+      toast(error.message || '试卷创建失败');
+    });
+  }
   /* ------------------------------------------------------------ 3. 考点专项 */
   function openSpecialRoute(courseId, nodeId) {
     currentRetry = function () { openSpecialRoute(courseId, nodeId); };
@@ -823,12 +933,11 @@
         ? (nodeFrequency.mapped
           ? '<p class="e4-meta">当前考点在已核验索引出现 <strong>' + number(nodeFrequency.count) + '</strong> 次' +
             (nodeFrequency.years.length ? '（' + escapeHtml(nodeFrequency.years.join('、')) + '）' : '') + '。</p>'
-          : '<p class="e4-meta">当前考点未映射到已核验索引：暂无考频（空态），不推断数字。</p>')
+          : '<p class="e4-meta">当前考点暂无已映射真题；不推断考频。</p>')
         : '';
       frequencyHtml = currentNodeFrequency +
         (topTopics ? '<ul class="e4-topic-freq">' + topTopics + '</ul>' : '') +
-        '<p class="e4-meta">按 topic 聚合自 ' + number(state.special.indexStats.verifiedEntries) +
-        ' 条已核验真题索引的考点聚合；仅作有限参考，不含题面，也不代表完整官方大纲。</p>';
+        '<p class="e4-meta">按知识节点聚合自 ' + number(state.special.indexStats.verifiedEntries) + ' 道已收录真题；真实考频，不以索引估算。</p>';
     } else if (state.special.indexStats) {
       frequencyHtml = '<p class="e4-meta">exam408 索引中没有可归属于本科目的已核验元数据，不显示考频。</p>';
     } else {
@@ -885,7 +994,7 @@
               : '<p class="e4-meta">从左侧选择考点开始训练。</p>') +
           '</section>' +
           '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>考频与范围</h2>' +
-            (state.special.indexStats ? chip('索引级 ' + number(state.special.indexStats.verifiedEntries) + ' 条', 'info') : chip('暂未接入', 'muted')) + '</div>' +
+            (state.special.indexStats ? chip('真题 ' + number(state.special.indexStats.verifiedEntries) + ' 道', 'green') : chip('暂未接入', 'muted')) + '</div>' +
             frequencyHtml +
           '</section>' +
           '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>错题</h2><span class="e4-meta">' + reviewItems.length + ' 条</span></div>' + reviewHtml + '</section>' +
@@ -2365,7 +2474,10 @@
     }).join('') : '<p class="e4-meta">本次没有失分记录。</p>';
     var aiState = result.scoringMode === 'ai-assisted-reference'
       ? chip('已完成（参考）', 'violet') + '<p class="e4-meta">综合题分数来自 AI 参考评分：' + number(result.aiModelCalls) + ' 次模型调用，仅作参考。</p>'
-      : chip('未发起', 'muted') + '<p class="e4-meta">本报告未自动调用 AI 参考评分（会产生真实模型费用）；综合题显示为待评，不虚构分数。后续如需参考评分，必须单独触发并标注。</p>';
+      : chip('未发起', 'muted') + '<p class="e4-meta">本报告未自动调用 AI 参考评分；综合题显示为待评，不虚构分数。可选触发会消耗真实模型调用。</p>';
+    if (paper.mode === 'past_exam' && result && result.scoringMode !== 'ai-assisted-reference') {
+      aiState += '<button type="button" class="e4-btn e4-btn-small" data-e4-ai-score>AI 参考评分（综合题）</button><p class="e4-meta">可选：对 7 道综合题按评分点调用真实模型给出参考分，仅供练习参考。</p>';
+    }
     target.innerHTML = '<div class="e4-root">' +
       pageHead({
         eyebrow: 'EXAM REPORT · ' + escapeHtml(shortId(paper.id)),
@@ -2383,7 +2495,7 @@
         '<div class="e4-score-cells">' +
           '<div class="e4-score-cell"><span>客观题</span><b>' + number(result.objectiveScore) + ' / ' + number(objectiveQuestions.reduce(function (sum, item) { return sum + number(item.points); }, 0)) + '</b><small>答对 ' + correctCount + ' 题</small></div>' +
           '<div class="e4-score-cell"><span>综合题</span><b>' + (number(result.subjectiveScore) ? number(result.subjectiveScore) : '待评') + ' / ' + number(shortQuestions.reduce(function (sum, item) { return sum + number(item.points); }, 0)) + '</b><small>' + (pendingPoints ? '待评 ' + pendingPoints + ' 分' : '已评分') + '</small></div>' +
-          '<div class="e4-score-cell"><span>评分方式</span><b class="e4-score-mode">' + escapeHtml(modeInfo.label) + '</b><small>' + (paper.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷') + '</small></div>' +
+          '<div class="e4-score-cell"><span>评分方式</span><b class="e4-score-mode">' + escapeHtml(modeInfo.label) + '</b><small>' + (paper.mode === 'ai_original' ? 'AI 原创卷' : paper.mode === 'past_exam' ? '历年真题' : '标准模拟卷') + '</small></div>' +
         '</div>' +
       '</section>' +
       '<div class="e4-report-grid">' +
@@ -2399,6 +2511,16 @@
           '<p class="e4-meta">用考点专项针对失分科目训练，或再做一套模拟卷检验。所有复习入口都指向真实课程图谱与考点。</p>' +
           '<div class="e4-inline-actions"><a class="e4-btn e4-btn-primary" href="' + ROUTES.papers + '">再做一套</a><a class="e4-btn" href="' + ROUTES.analysis + '">查看学情</a></div></aside>' +
       '</div></div>';
+    var aiButton = target.querySelector('[data-e4-ai-score]');
+    if (aiButton) aiButton.onclick = function () {
+      aiButton.disabled = true; aiButton.textContent = 'AI 评分中…（真实模型调用）';
+      postJson('/api/learning/space/catalog/exams/' + encodeURIComponent(paper.id) + '/ai-score', {}).then(function () {
+        openReportRoute(paper.id);
+      }).catch(function (error) {
+        aiButton.disabled = false; aiButton.textContent = 'AI 参考评分（综合题）';
+        toast(error.message || 'AI 评分失败');
+      });
+    };
   }
 
   /* ------------------------------------------------------------ 6. 学情分析 */

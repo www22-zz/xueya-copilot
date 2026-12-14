@@ -483,3 +483,15 @@ html[data-theme=dark] .cc-panel,html[data-theme=dark] .cc-card,html[data-theme=d
 .ccv-stat span{font-size:11px}
 .ccv-overview-grid{gap:14px}
 @media(max-width:760px){.ccv-course-hero{grid-template-columns:1fr}.ccv-course-hero__cover{display:none}}
+
+/* Local real past-exam rich content (KaTeX HTML, SVG, tables) */
+.e4-rich .katex,.ccv-root .katex{font-size:1.05em}
+.e4-rich img,.e4-rich svg,.ccv-root .ccv-rich img,.ccv-root .ccv-rich svg{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:6px}
+.e4-rich .svg-wrapper,.e4-rich .svg-container{max-width:100%;overflow:auto;margin:10px 0}
+.e4-rich table,.ccv-root table{border-collapse:collapse;margin:10px 0;max-width:100%}
+.e4-rich td,.e4-rich th,.ccv-root td,.ccv-root th{border:1px solid rgba(148,163,184,.25);padding:5px 8px;font-size:13px}
+.e4-rich pre{white-space:pre-wrap;overflow:auto;background:#101624;border:1px solid #2f3a4d;border-radius:8px;padding:10px}
+
+/* Recovered graphical options must stay readable in the option row. */
+.e4-option-text img{max-width:130px;max-height:130px;width:auto;height:auto;display:inline-block;vertical-align:middle;margin:2px 8px 2px 0;border-radius:4px;background:#fff}
+.e4-past-dialog .e4-option-text img{max-width:160px;max-height:160px}

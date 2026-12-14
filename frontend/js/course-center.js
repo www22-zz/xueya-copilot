@@ -9,8 +9,10 @@
   var esc = root.XueyaRich && root.XueyaRich.escape ? root.XueyaRich.escape : function (value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; });
   };
-  var rich = function (value) { return root.XueyaRich && root.XueyaRich.render ? root.XueyaRich.render(value == null ? '' : value) : esc(value).replace(/\r?\n/g, '<br>'); };
-  var richInline = function (value) { return root.XueyaRich && root.XueyaRich.inline ? root.XueyaRich.inline(value == null ? '' : value) : esc(value); };
+  var TRUSTED_HTML = '<!--xueya-trusted-html-->';
+  var trustedHtml = function (value) { var text = String(value == null ? '' : value); return text.indexOf(TRUSTED_HTML) === 0 ? text.slice(TRUSTED_HTML.length) : null; };
+  var rich = function (value) { var trusted = trustedHtml(value); if (trusted !== null) return trusted; return root.XueyaRich && root.XueyaRich.render ? root.XueyaRich.render(value == null ? '' : value) : esc(value).replace(/\r?\n/g, '<br>'); };
+  var richInline = function (value) { var trusted = trustedHtml(value); if (trusted !== null) return trusted; return root.XueyaRich && root.XueyaRich.inline ? root.XueyaRich.inline(value == null ? '' : value) : esc(value); };
   var clip = function (text, limit) { var chars = Array.from(String(text == null ? '' : text)); return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : chars.join(''); };
   var uid = function () { return 'ccv-' + (root.crypto && root.crypto.randomUUID ? root.crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2)); };
   var percent = function (part, total) { total = Number(total) || 0; return total > 0 ? Math.max(0, Math.min(100, Math.round((Number(part) || 0) * 100 / total))) : 0; };

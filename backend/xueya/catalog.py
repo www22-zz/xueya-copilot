@@ -46,7 +46,7 @@ QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat
 # remain disabled here: exam papers are written by CatalogExamService.
 ATTEMPT_SCENES = ('course', 'algorithm', 'exam408')
 PUBLIC_REVIEW_STATUSES = ('approved',)
-PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa')
+PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa', 'local_reference')
 
 
 def _statements(path):
@@ -704,6 +704,38 @@ class CatalogRepository:
                              'mappedTopicCount': subject_mapped,
                              'years': sorted({str(item.get('year')) for item in subject_entries if item.get('year')}),
                              'topics': topic_rows})
+        # Real past-paper questions are now the primary frequency evidence. Index
+        # metadata stays as a secondary, explicitly labelled source.
+        real_rows = self.db.all(
+            "SELECT v.subject, qk.node_id, COUNT(*) n, GROUP_CONCAT(json_extract(v.source_ref,'$.year')) years "
+            "FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
+            "JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=v.version "
+            "WHERE q.id LIKE 'past-%' AND q.status='active' GROUP BY v.subject, qk.node_id")
+        real_subject = {}
+        for row in real_rows:
+            subject = row['subject']
+            node_id = row['node_id']
+            years = sorted({str(x) for x in str(row['years'] or '').split(',') if x})
+            node = self.db.one('SELECT id,title FROM knowledge_nodes WHERE id=?', (node_id,))
+            title = node['title'] if node else node_id
+            real_subject.setdefault(subject, []).append({'nodeId': node_id, 'nodeTitle': title,
+                                                         'count': row['n'], 'years': years})
+            bucket = nodes.setdefault(node_id, {'nodeId': node_id, 'courseId': '', 'subject': subject,
+                                                'count': 0, 'years': [], 'topics': []})
+            bucket['courseId'] = next((cid for name, cid in EXAM_408_COURSES if name == subject), bucket.get('courseId') or '')
+            bucket['count'] = row['n']
+            bucket['years'] = years
+            bucket['topics'] = [{'topic': title, 'count': row['n'], 'years': years}]
+        real_total = sum(row['n'] for row in real_rows)
+        for subject in subjects:
+            rows = real_subject.get(subject['subject'])
+            if rows:
+                index_count = subject.get('verifiedEntries', 0)
+                subject['topics'] = sorted(rows, key=lambda item: (-item['count'], item['nodeTitle']))
+                subject['verifiedEntries'] = sum(item['count'] for item in rows)
+                subject['realQuestions'] = subject['verifiedEntries']
+                subject['indexEntries'] = index_count
+                subject['topicCount'] = len(rows)
         for bucket in nodes.values():
             bucket['years'] = sorted(set(bucket['years']))
             bucket['topics'].sort(key=lambda item: (-item['count'], item['topic']))
@@ -711,7 +743,7 @@ class CatalogRepository:
                 'source': {'file': 'backend/xueya/data/redesign/exam408-index.json',
                            'version': value.get('version'), 'policy': value.get('sourcePolicy'),
                            'verification': 'verified_index'},
-                'verifiedEntries': len(verified), 'totalEntries': len(entries), 'years': year_list,
+                'verifiedEntries': real_total if real_total else len(verified), 'realQuestionCount': real_total, 'indexVerifiedEntries': len(verified), 'totalEntries': len(entries), 'years': year_list, 'realQuestionYears': sorted({str(r['year']) for r in self.db.all("SELECT DISTINCT json_extract(source_ref,'$.year') year FROM question_versions WHERE source_type='past_exam' AND json_extract(source_ref,'$.year') IS NOT NULL") if r['year']}),
                 'note': EXAM_INDEX_NOTE,
                 'mappingNote': '按 topic 与课程章节/知识点标题做规范化名称匹配（精确、连接词顺序无关或完整包含）；'
                                '匹配不唯一或无法匹配时不映射，不推断考频。',
@@ -729,7 +761,7 @@ class CatalogRepository:
         rows = self.db.all("SELECT q.id,q.current_version,v.type,v.prompt,v.topic,v.difficulty,v.review_status,v.license_status,q.visibility,q.owner_id,"
                            " qk.node_id FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
                            "JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=q.current_version "
-                           "WHERE q.status='active' AND qk.node_id IN (" + placeholders + ") ORDER BY q.id", tuple(node_ids))
+                           "WHERE q.status='active' AND v.source_type!='past_exam' AND qk.node_id IN (" + placeholders + ") ORDER BY q.id", tuple(node_ids))
         output = []
         seen = set()
         for row in rows:
@@ -744,7 +776,7 @@ class CatalogRepository:
     def exam_questions(self, owner_id, *, subject='', qtype='', topic='', limit=60):
         clauses = ["q.status='active'", "q.visibility='public_fixed'", "q.scene IN ('exam408','course')",
                    "v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络')",
-                   "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
+                   "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa','local_reference')"]
         params = []
         if subject:
             clauses.append('v.subject=?')
@@ -761,7 +793,7 @@ class CatalogRepository:
                            + ' AND '.join(clauses) + ' ORDER BY q.id LIMIT ?', tuple(params))
         base = ["q.status='active'", "q.visibility='public_fixed'", "q.scene IN ('exam408','course')",
                 "v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络')",
-                "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')"]
+                "v.review_status='approved'", "v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa','local_reference')"]
         counts = self.db.all('SELECT v.subject, v.type, COUNT(*) n FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version WHERE '
                              + ' AND '.join(base) + ' GROUP BY v.subject, v.type')
         return {'questions': rows, 'counts': counts}

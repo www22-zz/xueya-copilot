@@ -194,6 +194,21 @@ def install_catalog(app):
         value = await json_body(request, 4096)
         return success(paper=exams().clone_ai_template(owner(request), str(value.get('templateId') or '')))
 
+    @router.get('/past-papers')
+    async def past_papers(request: Request):
+        authorize(request)
+        return success(papers=exams().past_papers(owner(request)))
+
+    @router.get('/past-papers/{year}')
+    async def past_paper(request: Request, year: int):
+        authorize(request)
+        return success(**exams().past_paper_questions(owner(request), year))
+
+    @router.post('/past-papers/{year}/start')
+    async def start_past_paper(request: Request, year: int):
+        authorize(request)
+        return success(paper=exams().clone_past_paper(owner(request), year))
+
     @router.get('/exams/{paper_id}')
     async def get_exam(request: Request, paper_id: str):
         authorize(request)

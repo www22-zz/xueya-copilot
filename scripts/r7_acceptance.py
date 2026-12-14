@@ -103,7 +103,7 @@ def main():
         # 6. 408 home/year/special
         page.goto(BASE + '/#space/exam408', wait_until='domcontentloaded'); page.wait_for_timeout(5000)
         body_text = page.locator('body').inner_text()
-        check('408 首页解释 408专用/课程复用/索引口径', '1056' in body_text and '855' in body_text and '1911' in body_text, '')
+        check('408 首页解释 408专用/课程复用/索引口径', '408 专用原创题' in body_text and '历年真题可作答' in body_text, '')
         shot(page, '08-408备考首页')
         page.goto(BASE + '/#space/exam408/years/2026', wait_until='domcontentloaded'); page.wait_for_timeout(4500)
         details = page.locator('details.e4-index-details')

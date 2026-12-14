@@ -186,7 +186,7 @@ class CatalogExamService:
             "q.current_version,v.content_hash FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
             "WHERE q.status='active' AND q.visibility='public_fixed' AND q.scene='exam408' "
             "AND v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络') "
-            "AND v.review_status='approved' AND v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa')")
+            "AND v.review_status='approved' AND v.license_status IN ('original','authorized','public_domain','cc_by','cc_by_sa','local_reference') AND v.source_type!='past_exam'")
         # R1 v2 audit gate: assembly only sees questions published by the current
         # audit gate for exactly this version and content hash. A quarantined,
         # unpublished or stale-content question can never be assembled.
@@ -726,6 +726,57 @@ class CatalogExamService:
             self.db.execute('UPDATE papers SET result_json=?,revision=revision+1,updated_at=? WHERE id=? AND status=?',
                             (dumps(result), stamp, paper_id, 'submitted'))
         return self.report(owner_id, paper_id)
+
+    # ------------------------------------------------------- past-exam papers
+    def past_papers(self, owner_id):
+        rows = self.db.all("SELECT id,source_ref,total_score,duration_minutes,created_at FROM papers WHERE owner_id='past-exam-template' AND mode='past_exam' AND status='ready' ORDER BY created_at DESC")
+        output = []
+        for row in rows:
+            ref = self._reference(row)
+            count = self.db.one('SELECT COUNT(*) n FROM paper_questions WHERE paper_id=?', (row['id'],))['n']
+            attempts = self.db.one("SELECT COUNT(*) n FROM attempts a JOIN paper_questions pq ON pq.paper_id=? AND pq.question_id=a.question_id WHERE a.owner_id=?", (row['id'], owner_id))['n']
+            output.append({'year': ref.get('year'), 'title': ref.get('title') or ('%s 年 408 真题' % ref.get('year')),
+                           'templateId': row['id'], 'questionCount': count, 'totalScore': row['total_score'],
+                           'durationMinutes': row['duration_minutes'], 'createdAt': row['created_at'],
+                           'practiceAttempts': attempts})
+        return output
+
+    def past_paper_questions(self, owner_id, year):
+        template = self.db.one("SELECT * FROM papers WHERE owner_id='past-exam-template' AND mode='past_exam' AND status='ready' AND json_extract(source_ref,'$.year')=? ORDER BY created_at DESC", (int(year),))
+        require(template is not None, 'PAST_PAPER_NOT_FOUND')
+        rows = self.db.all('SELECT position,question_id,question_version,points,body_snapshot FROM paper_questions WHERE paper_id=? ORDER BY position', (template['id'],))
+        out = []
+        for row in rows:
+            body = public_body(json.loads(row['body_snapshot']))
+            out.append({'position': row['position'], 'questionId': row['question_id'], 'questionVersion': row['question_version'], 'points': row['points'], 'body': body})
+        return {'paper': self._template_meta(template), 'questions': out}
+
+    def _template_meta(self, paper):
+        ref = self._reference(paper)
+        return {'templateId': paper['id'], 'year': ref.get('year'), 'title': ref.get('title') or ('%s 年 408 真题' % ref.get('year')),
+                'questionCount': self.db.one('SELECT COUNT(*) n FROM paper_questions WHERE paper_id=?', (paper['id'],))['n'],
+                'totalScore': paper['total_score'], 'durationMinutes': paper['duration_minutes']}
+
+    def clone_past_paper(self, owner_id, year):
+        template = self.db.one("SELECT * FROM papers WHERE owner_id='past-exam-template' AND mode='past_exam' AND status='ready' AND json_extract(source_ref,'$.year')=? ORDER BY created_at DESC", (int(year),))
+        require(template is not None, 'PAST_PAPER_NOT_FOUND')
+        paper_id = 'paper-past-%s-%s' % (int(year), digest([owner_id, str(year), utc_now()])[:24])
+        created = utc_now()
+        ref = self._reference(template)
+        source = {**ref, 'clonedFrom': template['id'], 'ownerSnapshot': True}
+        with self.db.transaction():
+            self.db.execute('INSERT INTO papers(id,blueprint_id,mode,exam_year,owner_id,status,total_score,duration_minutes,snapshot_hash,source_ref,created_at,updated_at,revision) '
+                            'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                            (paper_id, template['blueprint_id'], 'past_exam', int(year), owner_id, 'ready',
+                             template['total_score'], template['duration_minutes'], template['snapshot_hash'],
+                             dumps(source), created, created, 1))
+            for row in self.db.all('SELECT position,question_id,question_version,points,body_snapshot FROM paper_questions WHERE paper_id=? ORDER BY position', (template['id'],)):
+                self.db.execute('INSERT INTO paper_questions(paper_id,position,question_id,question_version,points,body_snapshot) VALUES(?,?,?,?,?,?)',
+                                (paper_id, row['position'], row['question_id'], row['question_version'], row['points'], row['body_snapshot']))
+            for row in self.db.all('SELECT question_id,answer_json,rubric_json FROM paper_answers WHERE paper_id=?', (template['id'],)):
+                self.db.execute('INSERT INTO paper_answers(paper_id,question_id,answer_json,rubric_json) VALUES(?,?,?,?)',
+                                (paper_id, row['question_id'], row['answer_json'], row['rubric_json']))
+        return self.start(owner_id, paper_id)
 
     # ---------------------------------------------------------------- AI mode
     def ai_templates(self):

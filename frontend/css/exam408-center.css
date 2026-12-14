@@ -577,3 +577,54 @@ body.e4-sitting-active .e4-root.e4-sit { padding-bottom: 0; }
 .e4-qnav-btn{width:30px;height:28px;padding:0;border:1px solid #384258;border-radius:6px;background:#171f2e;color:#96a3ba;font-size:11.5px;cursor:pointer}
 .e4-qnav-btn:hover,.e4-qnav-btn:focus-visible{border-color:#8c80df;color:#ebe6ff;outline:none}
 .e4-qnav-btn.is-active{background:#5145cd;border-color:#5145cd;color:#fff}
+
+/* Local real past-exam rich content (KaTeX HTML, SVG, tables) */
+.e4-rich .katex,.ccv-root .katex{font-size:1.05em}
+.e4-rich img,.e4-rich svg,.ccv-root .ccv-rich img,.ccv-root .ccv-rich svg{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:6px}
+.e4-rich .svg-wrapper,.e4-rich .svg-container{max-width:100%;overflow:auto;margin:10px 0}
+.e4-rich table,.ccv-root table{border-collapse:collapse;margin:10px 0;max-width:100%}
+.e4-rich td,.e4-rich th,.ccv-root td,.ccv-root th{border:1px solid rgba(148,163,184,.25);padding:5px 8px;font-size:13px}
+.e4-rich pre{white-space:pre-wrap;overflow:auto;background:#101624;border:1px solid #2f3a4d;border-radius:8px;padding:10px}
+
+/* Real past-paper year page */
+.e4-past-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.e4-past-actions .e4-btn{display:inline-flex;align-items:center;gap:7px}
+.e4-past-actions .e4-meta{color:#8f9db3;font-size:12px}
+.e4-past-panel{padding:0 0 8px}
+.e4-past-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.e4-past-row{display:flex;align-items:center;gap:14px;padding:13px 8px;border-top:1px solid rgba(148,163,184,.12);cursor:pointer;min-width:0}
+.e4-past-row:hover{background:rgba(188,176,248,.06)}
+.e4-past-no{flex:none;width:34px;height:28px;border-radius:7px;background:#232b3d;border:1px solid #384258;display:flex;align-items:center;justify-content:center;font-size:12px;color:#b7c2d6}
+.e4-past-main{flex:1;min-width:0}
+.e4-past-title{font-size:13px;color:#dfe6f2;font-weight:600}
+.e4-past-title .e4-meta{font-weight:400;margin-left:6px;color:#8f9db3}
+.e4-past-main p{margin:4px 0 0;color:#aeb8c9;font-size:13px;line-height:1.65;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.e4-past-row>.material-symbols-outlined{color:#68758c;font-size:18px}
+.e4-past-index{margin-top:20px}
+
+/* Light exam paper: inline code from real questions must remain readable. */
+.e4-sit .e4-option-text code,.e4-sit .e4-q-prompt code,.e4-sit .e4-rich code{color:#1f2937;background:#eef2f7;border:1px solid #d8e0ea;border-radius:3px;padding:1px 4px;font-family:'Cascadia Code','Consolas',monospace;font-size:.92em}
+.e4-q .e4-option-text code{color:inherit;background:rgba(255,255,255,.08);border-radius:3px;padding:1px 3px}
+.e4-sit .e4-rich .katex{color:#1f2937}
+
+/* Past-paper single-question practice dialog */
+.e4-past-modal{position:fixed;inset:0;z-index:90;background:rgba(5,8,16,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+.e4-past-dialog{width:min(860px,96vw);max-height:88vh;overflow:auto;background:#1b2231;border:1px solid #3a465c;border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.55);color:#e7eaf3}
+.e4-past-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 22px;border-bottom:1px solid #30394b;position:sticky;top:0;background:#1b2231;z-index:1}
+.e4-past-dialog-head h2{font-size:18px;margin:3px 0 0}
+.e4-past-close{border:0;background:none;color:#9aa7bd;font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
+.e4-past-close:hover{color:#fff}
+.e4-past-dialog-body{padding:18px 22px}
+.e4-past-dialog-body .e4-q-prompt{font-size:15px;line-height:1.8;color:#e2e8f4;margin-bottom:14px}
+.e4-past-dialog-body .e4-option{background:#151c29;border-color:#334158}
+.e4-past-dialog-body .e4-option:hover{border-color:#7d70d6}
+.e4-past-dialog-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid #30394b;position:sticky;bottom:0;background:#1b2231}
+.e4-past-dialog-feedback .e4-feedback{margin-top:12px}
+
+.e4-year.is-real{border-color:rgba(131,205,179,.38);background:linear-gradient(150deg,rgba(33,72,62,.45),#1a2231 68%)}
+.e4-year.is-real .e4-year-num{color:#c8f0df}
+.e4-year.is-real:hover{border-color:#83cdb3}
+
+/* Recovered graphical options must stay readable in the option row. */
+.e4-option-text img{max-width:130px;max-height:130px;width:auto;height:auto;display:inline-block;vertical-align:middle;margin:2px 8px 2px 0;border-radius:4px;background:#fff}
+.e4-past-dialog .e4-option-text img{max-width:160px;max-height:160px}
