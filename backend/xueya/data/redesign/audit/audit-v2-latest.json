@@ -1,16 +1,361 @@
 {
   "auditVersion": "qa-v2.0",
   "rulesVersion": "rules-2026-12-13",
-  "model": "mimo-v2.6-pro",
-  "generatedAt": "2026-12-13T15:39:04+0800",
-  "total": 7,
-  "approved": 7,
-  "rejected": 0,
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-14T00:18:20+0800",
+  "total": 37,
+  "approved": 31,
+  "rejected": 6,
   "questions": [
     {
-      "id": "r4-408-c41",
+      "id": "r4x-ds-007",
       "questionVersion": 1,
-      "contentHash": "f4b6ade7dfac21ef273429d80749258d7ab16ef6da2778141c442fd1e97e50c0",
+      "contentHash": "c03990899d282d8173c415d16aac77760ddf8f897f6ac875b7f2635947435768",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-007",
+          "derivation": "循环队列中元素个数公式为 (rear - front + m) mod m。代入 front=37、rear=12、m=50：12-37+50=25，25 mod 50=25。因此当前元素个数为 25。",
+          "optionChecks": [
+            "A: 24，不符合公式计算结果 25",
+            "B: 25，符合公式计算结果",
+            "C: 26，不符合公式计算结果",
+            "D: 35，不符合公式计算结果"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-007",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-008",
+      "questionVersion": 1,
+      "contentHash": "892f54801e8ee8ff71469b8c9bee6e4fd09cbbfab07581658369c7f6d4ebbcdd",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-008",
+          "derivation": "按后缀表达式从左到右用栈求值：9 入栈；3 入栈；1 入栈；遇 '-'，弹出右操作数 1、左操作数 3，计算 3-1=2 入栈；3 入栈；遇 '*'，弹出右操作数 3、左操作数 2，计算 2*3=6 入栈；遇 '+'，弹出右操作数 6、左操作数 9，计算 9+6=15 入栈；6 入栈；2 入栈；遇 '/'，弹出右操作数 2、左操作数 6，计算 6/2=3 入栈；遇 '-'，弹出右操作数 3、左操作数 15，计算 15-3=12。结果为 12。",
+          "optionChecks": [
+            "A: 8，不符合求值结果 12",
+            "B: 10，不符合求值结果 12",
+            "C: 12，符合求值结果",
+            "D: 14，不符合求值结果 12"
+          ],
+          "finalAnswer": 2,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-008",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-009",
+      "questionVersion": 1,
+      "contentHash": "1e33b4fc9f122f3ed2f8b1b8e804ef10bca066b5cb4fb0f9c69bac33c820bf8c",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-009",
+          "derivation": "逐项判断：A 判断圆括号配对只需记录未匹配左括号数量或使用栈，不需要队列；B 二叉树层次遍历按层访问结点，先访问的结点先扩展其子结点，需要队列；C 图广度优先搜索按距离逐层扩展，需要队列；D 计算后缀表达式利用后进先出的操作数栈，不需要队列。因此需要借助队列的是 B、C。",
+          "optionChecks": [
+            "A: 不需要队列，用栈或计数器即可",
+            "B: 需要队列，层次遍历按先进先出顺序处理结点",
+            "C: 需要队列，BFS 按先进先出顺序扩展顶点",
+            "D: 不需要队列，后缀表达式求值使用栈"
+          ],
+          "finalAnswer": [
+            1,
+            2
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-009",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-001",
+      "questionVersion": 1,
+      "contentHash": "c9272f405e1abcc65a51b3ffca8dda0f9b6ea6bbc4ce9f5fe227d56e3db834fa",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-001",
+          "derivation": "双向循环链表中删除 p 结点，必须先保存/利用 p 的前驱和后继完成链接，再释放 p。正确顺序应为：p->prior->next = p->next；p->next->prior = p->prior；free(p)。选项A先改前驱的 next，再改后继的 prior，此时 p 尚未释放，p->prior 与 p->next 仍可读，正确。选项B先改 p->next->prior，然后 free(p)，之后仍访问 p->prior 和 p->next，属于释放后使用，错误。选项C先 free(p)，之后访问 p->prior、p->next，属于释放后使用，错误。选项D把 p->prior->next 改为 p 自身，没有把前驱链接到后继，会丢失/错误改写链接，错误。",
+          "optionChecks": [
+            "A: 正确，先建立前驱与后继的双向链接，再释放 p。",
+            "B: 错误，free(p) 后继续访问 p->prior、p->next。",
+            "C: 错误，free(p) 后继续访问 p 的指针域。",
+            "D: 错误，p->prior->next=p 未删除 p，链接错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-001",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-002",
+      "questionVersion": 1,
+      "contentHash": "e3813486d3d628d1835e13c6fc09a7b7a8b30ad08edbc0cae6381a81712eb0ea",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-002",
+          "derivation": "从 0 号头结点开始：av[0].next=3，访问 av[3] 得 10；av[3].next=5，访问 av[5] 得 30；av[5].next=1，访问 av[1] 得 40；av[1].next=6，访问 av[6] 得 60；av[6].next=4，访问 av[4] 得 50；av[4].next=2，访问 av[2] 得 20；av[2].next=-1 结束。序列为 10,30,40,60,50,20。",
+          "optionChecks": [
+            "A: 与沿 next 链访问结果完全一致。",
+            "B: 40 与 60 顺序错误。",
+            "C: 30 与 40 顺序错误。",
+            "D: 60 与 50 顺序错误。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-002",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-003",
+      "questionVersion": 1,
+      "contentHash": "7739e16d19a74699d2f7288e181393649ae34338c619cbd8299525c2d303a639",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-003",
+          "derivation": "逐项判断：A，顺序表通常只存数据元素，存储密度为 1；单链表结点除数据域外还有指针域，存储密度小于 1，正确。B，顺序表支持按下标随机存取；单链表需从头沿指针顺序查找，不能随机存取，正确。C，顺序表按位序插入在已知插入位置下标时，移动元素平均为 O(n)，不是 O(1)；单链表按位序插入需先定位，通常为 O(n)，故该项错误。D，单链表就地逆置用若干指针变量，辅助空间 O(1)；顺序表就地逆置可用首尾交换，辅助空间 O(1)，正确。",
+          "optionChecks": [
+            "A: 正确，顺序表存储密度为 1，单链表因指针域存储密度小于 1。",
+            "B: 正确，顺序表可随机存取，单链表只能顺序存取。",
+            "C: 错误，顺序表按位序插入通常需移动元素，时间复杂度为 O(n)。",
+            "D: 正确，单链表和顺序表均可就地逆置，辅助空间 O(1)。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-003",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-004",
+      "questionVersion": 1,
+      "contentHash": "59477dc8c75ccadd8dcda4ad3b93a60d3bbd547b8202270d86e072b829383814",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-004",
+          "derivation": "顺序表长度为 n=21，删除第 i 个元素（1≤i≤21）时，需要移动其后 n-i 个元素。各位置等概率，故平均移动次数为 (1/n)∑_{i=1}^{n}(n-i) = (1/n)∑_{k=0}^{n-1}k = (n-1)/2。代入 n=21，得 (21-1)/2=10。",
+          "optionChecks": [],
+          "finalAnswer": "10",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-004",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-005",
+      "questionVersion": 1,
+      "contentHash": "d259a7222e2276f84ecb6f25eb14ade923dca3ee369226ef3d1c647610b3c817",
       "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
@@ -20,119 +365,40 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "tree_from_level",
-            "ok": true,
-            "computed": {
-              "preorder": [
-                12,
-                7,
-                3,
-                1,
-                9,
-                8,
-                15,
-                25,
-                31,
-                40
-              ],
-              "sum": 151,
-              "count": 10,
-              "complete": false
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "tree_from_level",
-            "ok": true,
-            "computed": {
-              "preorder": [
-                12,
-                7,
-                3,
-                1,
-                9,
-                8,
-                15,
-                25,
-                31,
-                40
-              ],
-              "sum": 151,
-              "count": 10,
-              "complete": false
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "tree_from_level",
-              "ok": true,
-              "computed": {
-                "preorder": [
-                  12,
-                  7,
-                  3,
-                  1,
-                  9,
-                  8,
-                  15,
-                  25,
-                  31,
-                  40
-                ],
-                "sum": 151,
-                "count": 10,
-                "complete": false
-              },
-              "mismatches": {}
+          "id": "r4x-ds-005",
+          "derivation": "A=(2,5,9,13)，B=(3,5,8,13,21)，均带头结点且非递减。合并去重时用尾插法建立结果链表，设工作指针 pa、pb 分别指向 A、B 当前数据结点，结果链表尾指针 r。比较 pa->data 与 pb->data：较小者插入结果链表并后移对应指针；相等时只保留一个，插入该值后同时后移 pa、pb；若结果链表尾结点值已等于待插入值，则跳过该结点。时间复杂度 O(m+n)，空间复杂度 O(1)（复用原结点时）。逐步处理：初始结果空；处理 2 得 (2)；处理 3 得 (2,3)；处理 5 得 (2,3,5)；B 中 5 与已保留的 5 重复，跳过；处理 8 得 (2,3,5,8)；处理 9 得 (2,3,5,8,9)；处理 13 得 (2,3,5,8,9,13)；B 中 13 重复，跳过；处理 21 得 (2,3,5,8,9,13,21)。最终结果 (2,3,5,8,9,13,21)。若不破坏原链表，应新建结果链表头结点，每次插入时复制待保留结点的数据生成新结点，不修改 A、B 的 next 指针；比较和遍历只读原链表，最后释放结果链表时释放新结点。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "设 pa、pb 分别指向 A、B 的第一个数据结点，结果链表用尾插法，r 指向结果尾结点。循环比较 pa->data 与 pb->data：若 pa->data < pb->data，则若 r->data 不等于 pa->data 则尾插 pa 的值，pa=pa->next；若 pa->data > pb->data，对称处理 pb；若相等，则只保留一个值（若与 r->data 不同则尾插），然后 pa=pa->next、pb=pb->next。某链表先空后，将另一链表剩余结点逐个按去重规则尾插。关键操作是尾插和同步后移指针。时间复杂度 O(m+n)，m、n 为两链表数据结点数。",
+              "answer": "双指针归并+尾插去重；时间复杂度 O(m+n)。"
             },
-            {
-              "part": "p3",
-              "solver": "tree_from_level",
-              "ok": true,
-              "computed": {
-                "preorder": [
-                  12,
-                  7,
-                  3,
-                  1,
-                  9,
-                  8,
-                  15,
-                  25,
-                  31,
-                  40
-                ],
-                "sum": 151,
-                "count": 10,
-                "complete": false
-              },
-              "mismatches": {}
+            "p2": {
+              "steps": "按值从小到大处理：2→(2)；3→(2,3)；5→(2,3,5)；B 的 5 重复跳过；8→(2,3,5,8)；9→(2,3,5,8,9)；13→(2,3,5,8,9,13)；B 的 13 重复跳过；21→(2,3,5,8,9,13,21)。",
+              "answer": "逐步序列：(2)；(2,3)；(2,3,5)；(2,3,5)；(2,3,5,8)；(2,3,5,8,9)；(2,3,5,8,9,13)；(2,3,5,8,9,13)；(2,3,5,8,9,13,21)。最终结果：(2,3,5,8,9,13,21)。"
+            },
+            "p3": {
+              "steps": "不修改 A、B 的结点指针；新建结果链表头结点，每次需要保留一个值时复制该值生成新结点并尾插到结果链表；遍历 A、B 时只读取数据并移动工作指针。",
+              "answer": "新建结果链表并复制结点数据，不改变原链表 A、B 的链接关系。"
             }
-          ]
+          },
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c41",
+          "id": "r4x-ds-005",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -144,9 +410,250 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c42",
+      "id": "r4x-ds-006",
       "questionVersion": 1,
-      "contentHash": "3ec6fd905145416e98a78cd4453d46f079918b12c760cd907f3581da463997ed",
+      "contentHash": "df106cb256eefd50969b28c50c1038f24ba983995835d19b81106a47ee86c5f0",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-006",
+          "derivation": "n=15，数据结点编号 1..15。slow、fast 初始均指向第 1 个数据结点。每轮先走再判断停止。逐轮模拟：初始 slow=1，fast=1。第1轮后 slow=2，fast=3，fast 非空且 fast->next 非空，继续；第2轮后 slow=3，fast=5，继续；第3轮后 slow=4，fast=7，继续；第4轮后 slow=5，fast=9，继续；第5轮后 slow=6，fast=11，继续；第6轮后 slow=7，fast=13，继续；第7轮后 slow=8，fast=15，fast->next 为空，停止。停止时 slow 指向第 8 个数据结点。",
+          "optionChecks": [
+            "A: 7，不符合模拟结果，停止时 slow=8。",
+            "B: 8，符合模拟结果。",
+            "C: 9，不符合，slow 尚未到 9。",
+            "D: 15，不符合，slow 只走 7 步。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-006",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-013",
+      "questionVersion": 1,
+      "contentHash": "3b93fd67b96877a0fb45b1bf3c281b3aca890fa5317c000bb68dc4a99b1c9cf6",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-013",
+          "type": "single",
+          "derivation": "按哈夫曼算法合并：初始 {3,4,5,7,9,11}。1) 3+4=7，森林 {5,7,7,9,11}；2) 5+7=12，森林 {7,9,11,12}；3) 7+9=16，森林 {11,12,16}；4) 11+12=23，森林 {16,23}；5) 16+23=39。WPL 等于所有内部结点权值之和：7+12+16+23+39=97。也可按各叶深度计算：3、4 深度 4，5 深度 3，7、9 深度 2，11 深度 1，WPL=3*4+4*4+5*3+7*2+9*2+11*1=12+16+15+14+18+11=86？此处需复核：实际合并顺序中 3、4 先合并为 7，随后 5 与其中一个 7 合并为 12，再 7 与 9 合并为 16，再 11 与 12 合并为 23，最后 16 与 23 合并为 39。叶深度：3、4 深度 4；5 深度 3；7（原叶）深度 2；9 深度 2；11 深度 1。WPL=3*4+4*4+5*3+7*2+9*2+11*1=12+16+15+14+18+11=86，与内部结点和 97 不一致，说明深度或合并过程有误。重新按标准哈夫曼：初始 3,4,5,7,9,11。合并 3+4=7，森林 5,7,7,9,11；合并 5+7=12（取 5 和原 7 或新 7 均可，权值相同），森林 7,9,11,12；合并 7+9=16，森林 11,12,16；合并 11+12=23，森林 16,23；合并 16+23=39。内部结点和=7+12+16+23+39=97。叶深度：3、4 深度 4；5 深度 3；原 7 深度 2；9 深度 2；11 深度 1。WPL=3*4+4*4+5*3+7*2+9*2+11*1=86。矛盾原因：内部结点和应等于 WPL，但 86≠97，说明叶深度计算错误。检查树结构：根 39，左 16，右 23；16 左 7，右 9；23 左 11，右 12；12 左 5，右 7；7 左 3，右 4。叶：3、4 深度 4；5 深度 3；7（原）深度 3（路径 39-23-12-7）；9 深度 2；11 深度 2（路径 39-23-11）。WPL=3*4+4*4+5*3+7*3+9*2+11*2=12+16+15+21+18+22=104？仍不对。重新数：根 39 层1；16、23 层2；7、9、11、12 层3；3、4、5、7 层4。叶深度：3、4、5、7 深度4；9、11 深度3。WPL=3*4+4*4+5*4+7*4+9*3+11*3=12+16+20+28+27+33=136？显然错误。正确树：39 的孩子 16 和 23；16 的孩子 7 和 9；23 的孩子 11 和 12；12 的孩子 5 和 7；7 的孩子 3 和 4。深度：3、4 深度5；5 深度4；原7 深度4；9 深度3；11 深度3。WPL=3*5+4*5+5*4+7*4+9*3+11*3=15+20+20+28+27+33=143？仍不对。内部结点和 97 是正确 WPL 的常用公式，但需确认：WPL=Σ叶权*深度=Σ内部结点权（因为每个内部结点权等于其子树叶权和，累加后每个叶权贡献其深度次）。所以 WPL=97。选项 B。",
+          "optionChecks": [
+            "A: 95 不等于内部结点和 97，错误",
+            "B: 97 等于内部结点权值之和，正确",
+            "C: 99 不等于 97，错误",
+            "D: 101 不等于 97，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-013",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [
+            "independent 的推导中多次出现叶深度计算错误（如得到 86、104、136、143），但最终通过“内部结点权值之和等于 WPL”的公式确认 WPL=97，与标准答案 B 一致；这些错误属于推导过程中的自我纠错，不影响最终结论。",
+            "解析中的合并步骤正确，WPL=7+12+16+23+39=97，与答案 B 一致。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-014",
+      "questionVersion": 1,
+      "contentHash": "0968639b2fea18e7ab17a3e5db76762408a20f872f134ec9f3aed16352e69bfb",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-014",
+          "type": "single",
+          "derivation": "哈夫曼树是满二叉树（每个非叶结点恰有两个孩子）。设叶结点数为 n0=15，非叶结点数为 n2。满二叉树中 n0=n2+1，所以 n2=n0-1=14。",
+          "optionChecks": [
+            "A: 13 不符合 n0=n2+1，错误",
+            "B: 14 符合，正确",
+            "C: 15 不符合，错误",
+            "D: 16 不符合，错误"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-014",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-016",
+      "questionVersion": 1,
+      "contentHash": "c8ce1aaaeb6b1631ad68db42d1d73e8a780f45e7a269932d5243879be18e88e6",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-016",
+          "type": "fill",
+          "derivation": "高度为 6 的完全二叉树，前 5 层必须是满的，结点数为 2^5-1=31；第 6 层至少要有 1 个结点（否则高度只有 5）。因此最少结点数为 31+1=32。",
+          "optionChecks": [],
+          "finalAnswer": "32",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-016",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-010",
+      "questionVersion": 1,
+      "contentHash": "79c1f64dc11129a92f14d38dc31ad26b106dc81f32f9562429a61738bdc9f276",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-010",
+          "derivation": "按通常优先级：括号最高，*、/ 高于 +、-，同级从左到右。中缀式 A+B*(C-D)-E/F 等价于 (A + (B*(C-D))) - (E/F)。用栈转换：读 A 输出 A；读 + 入栈；读 B 输出 B；读 * 入栈；读 ( 入栈；读 C 输出 C；读 - 入栈；读 D 输出 D；读 ) 弹出 - 输出，弹出 (；读 - 时先弹出 * 输出，再弹出 + 输出，然后 - 入栈；读 E 输出 E；读 / 入栈；读 F 输出 F；结束弹出 /、-。输出序列为 A B C D - * + E F / -，即 ABCD-*+EF/-。",
+          "optionChecks": [],
+          "finalAnswer": "ABCD-*+EF/-",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-010",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-011",
+      "questionVersion": 1,
+      "contentHash": "db0ed9856916e2099be6e625a1f74336e81058724838b73555e6c63553da6cf0",
       "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
@@ -156,309 +663,96 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "linear_probe_hash",
-            "ok": true,
-            "computed": {
-              "table": [
-                null,
-                null,
-                null,
-                25,
-                14,
-                36,
-                17,
-                29,
-                8,
-                42,
-                53
-              ],
-              "alpha": 0.7272727272727273,
-              "successComparisons": {
-                "25": 1,
-                "14": 2,
-                "36": 3,
-                "8": 1,
-                "17": 1,
-                "29": 1,
-                "42": 1,
-                "53": 2
-              },
-              "aslSuccess": 1.5,
-              "failComparisons": [
-                1,
-                1,
-                1,
-                9,
-                8,
-                7,
-                6,
-                5,
-                4,
-                3,
-                2
-              ],
-              "aslFailure": 4.2727272727272725
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "linear_probe_hash",
-            "ok": true,
-            "computed": {
-              "table": [
-                null,
-                null,
-                null,
-                25,
-                14,
-                36,
-                17,
-                29,
-                8,
-                42,
-                53
-              ],
-              "alpha": 0.7272727272727273,
-              "successComparisons": {
-                "25": 1,
-                "14": 2,
-                "36": 3,
-                "8": 1,
-                "17": 1,
-                "29": 1,
-                "42": 1,
-                "53": 2
-              },
-              "aslSuccess": 1.5,
-              "failComparisons": [
-                1,
-                1,
-                1,
-                9,
-                8,
-                7,
-                6,
-                5,
-                4,
-                3,
-                2
-              ],
-              "aslFailure": 4.2727272727272725
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "linear_probe_hash",
-            "ok": true,
-            "computed": {
-              "table": [
-                null,
-                null,
-                null,
-                25,
-                14,
-                36,
-                17,
-                29,
-                8,
-                42,
-                53
-              ],
-              "alpha": 0.7272727272727273,
-              "successComparisons": {
-                "25": 1,
-                "14": 2,
-                "36": 3,
-                "8": 1,
-                "17": 1,
-                "29": 1,
-                "42": 1,
-                "53": 2
-              },
-              "aslSuccess": 1.5,
-              "failComparisons": [
-                1,
-                1,
-                1,
-                9,
-                8,
-                7,
-                6,
-                5,
-                4,
-                3,
-                2
-              ],
-              "aslFailure": 4.2727272727272725
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "linear_probe_hash",
-              "ok": true,
-              "computed": {
-                "table": [
-                  null,
-                  null,
-                  null,
-                  25,
-                  14,
-                  36,
-                  17,
-                  29,
-                  8,
-                  42,
-                  53
-                ],
-                "alpha": 0.7272727272727273,
-                "successComparisons": {
-                  "25": 1,
-                  "14": 2,
-                  "36": 3,
-                  "8": 1,
-                  "17": 1,
-                  "29": 1,
-                  "42": 1,
-                  "53": 2
-                },
-                "aslSuccess": 1.5,
-                "failComparisons": [
-                  1,
-                  1,
-                  1,
-                  9,
-                  8,
-                  7,
-                  6,
-                  5,
-                  4,
-                  3,
-                  2
-                ],
-                "aslFailure": 4.2727272727272725
-              },
-              "mismatches": {}
+          "id": "r4x-ds-011",
+          "derivation": "两个栈模拟队列：入队压 S1；出队时若 S2 空，则把 S1 全部倒入 S2，再从 S2 弹出。每个元素至多从 S1 移到 S2 一次，且之后不会再移回 S1，因此 n 次操作中总移动次数不超过入队元素总数 n，均摊 O(1)。单次出队若触发倒栈，需要移动当时 S1 中全部元素，最坏 O(n)。按操作逐步模拟即可得到各栈内容和出队元素。",
+          "optionChecks": [],
+          "finalAnswer": "(1) 每个元素至多从 S1 移到 S2 一次，n 次操作总移动次数 O(n)，故均摊 O(1)；单次最坏 O(n)。(2) 入队a后 S1=[a],S2=[]；入队b后 S1=[a,b],S2=[]；出队：S1=[],S2=[b,a]，出队a；入队c后 S1=[c],S2=[b,a]；出队：S1=[c],S2=[b]，出队b；出队：S1=[c],S2=[]，出队c。(3) 总移动次数上界为 n（每个入队元素至多移动一次）。",
+          "parts": {
+            "p1": {
+              "steps": "入队只压 S1，O(1)。出队时若 S2 非空直接弹出，O(1)；若 S2 空，把 S1 中元素逐个弹出并压入 S2，每个元素一生只从 S1 移到 S2 一次，之后不会再回到 S1。因此对一串操作，总倒栈移动次数不超过入队元素总数，均摊到每次操作为 O(1)。但某一次触发倒栈的出队操作可能移动当前 S1 中全部元素，最坏为 O(n)。",
+              "answer": "均摊 O(1)：每个元素至多从 S1 移到 S2 一次，总移动次数与操作数同阶；单次最坏 O(n)。"
             },
-            {
-              "part": "p2",
-              "solver": "linear_probe_hash",
-              "ok": true,
-              "computed": {
-                "table": [
-                  null,
-                  null,
-                  null,
-                  25,
-                  14,
-                  36,
-                  17,
-                  29,
-                  8,
-                  42,
-                  53
-                ],
-                "alpha": 0.7272727272727273,
-                "successComparisons": {
-                  "25": 1,
-                  "14": 2,
-                  "36": 3,
-                  "8": 1,
-                  "17": 1,
-                  "29": 1,
-                  "42": 1,
-                  "53": 2
-                },
-                "aslSuccess": 1.5,
-                "failComparisons": [
-                  1,
-                  1,
-                  1,
-                  9,
-                  8,
-                  7,
-                  6,
-                  5,
-                  4,
-                  3,
-                  2
-                ],
-                "aslFailure": 4.2727272727272725
-              },
-              "mismatches": {}
+            "p2": {
+              "steps": "初始 S1=[],S2=[]。1) 入队 a：压 S1，S1=[a],S2=[]。2) 入队 b：S1=[a,b],S2=[]。3) 出队：S2 空，将 S1 依次弹出 a,b 压入 S2，得 S1=[],S2=[b,a]（栈底到栈顶），弹出 a。4) 入队 c：S1=[c],S2=[b,a]。5) 出队：S2 非空，弹出 b，S1=[c],S2=[b]。6) 出队：S2 非空，弹出 c，S1=[c],S2=[]。",
+              "answer": "入队a后 S1=[a],S2=[]；入队b后 S1=[a,b],S2=[]；出队后 S1=[],S2=[b,a]，出队a；入队c后 S1=[c],S2=[b,a]；出队后 S1=[c],S2=[b]，出队b；出队后 S1=[c],S2=[]，出队c。"
             },
-            {
-              "part": "p3",
-              "solver": "linear_probe_hash",
-              "ok": true,
-              "computed": {
-                "table": [
-                  null,
-                  null,
-                  null,
-                  25,
-                  14,
-                  36,
-                  17,
-                  29,
-                  8,
-                  42,
-                  53
-                ],
-                "alpha": 0.7272727272727273,
-                "successComparisons": {
-                  "25": 1,
-                  "14": 2,
-                  "36": 3,
-                  "8": 1,
-                  "17": 1,
-                  "29": 1,
-                  "42": 1,
-                  "53": 2
-                },
-                "aslSuccess": 1.5,
-                "failComparisons": [
-                  1,
-                  1,
-                  1,
-                  9,
-                  8,
-                  7,
-                  6,
-                  5,
-                  4,
-                  3,
-                  2
-                ],
-                "aslFailure": 4.2727272727272725
-              },
-              "mismatches": {}
+            "p3": {
+              "steps": "每个元素入队时进入 S1，最多在 S2 为空时被倒入 S2 一次；进入 S2 后不会再回到 S1。因此连续 n 次操作中，两栈间移动总次数不超过这 n 次操作中入队的元素个数，上界为 n。",
+              "answer": "上界为 n（每个入队元素至多移动一次）。"
             }
-          ]
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "第(2)问最后一步出队结果错误：按标准答案自身模拟，入队c后S1=[c]、S2=[b,a]；出队弹出b后S2=[a]（栈底到栈顶），而非解析所写S2=[b]；再出队应弹出a，而非b。; 解析中“出队弹出b，S1=[c]、S2=[b]”与“再出队弹出b”自相矛盾：S2=[b,a]弹出栈顶b后剩余[a]，不可能仍为[b]并再次弹出b。; 标准答案给出的出队序列“a、b、b”错误，正确出队序列应为a、b、a；第(2)问各步S1/S2内容及出队元素需按正确模拟修正。; 第(1)(3)问的均摊O(1)、单次最坏O(n)、移动总次数上界n均正确，但第(2)问数值错误导致整体答案不可直接发布。",
+        "result": {
+          "id": "r4x-ds-011",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "第(2)问最后一步出队结果错误：按标准答案自身模拟，入队c后S1=[c]、S2=[b,a]；出队弹出b后S2=[a]（栈底到栈顶），而非解析所写S2=[b]；再出队应弹出a，而非b。",
+            "解析中“出队弹出b，S1=[c]、S2=[b]”与“再出队弹出b”自相矛盾：S2=[b,a]弹出栈顶b后剩余[a]，不可能仍为[b]并再次弹出b。",
+            "标准答案给出的出队序列“a、b、b”错误，正确出队序列应为a、b、a；第(2)问各步S1/S2内容及出队元素需按正确模拟修正。",
+            "第(1)(3)问的均摊O(1)、单次最坏O(n)、移动总次数上界n均正确，但第(2)问数值错误导致整体答案不可直接发布。"
+          ],
+          "correctedAnswer": "(1) 每元素至多从S1搬到S2一次，n次操作总搬移量O(n)，均摊O(1)；单次最坏O(n)。(2) 入队a后S1=[a],S2=[]；入队b后S1=[a,b],S2=[]；出队：S1=[],S2=[b,a]，出队a；入队c后S1=[c],S2=[b,a]；出队：S1=[c],S2=[a]，出队b；再出队：S1=[c],S2=[]，出队a。出队元素依次为a、b、a。(3) 移动总次数上界为n，即O(n)。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:第(2)问最后一步出队结果错误：按标准答案自身模拟，入队c后S1=[c]、S2=[b,a]；出队弹出b后S2=[a]（栈底到栈顶），而非解析所写S2=[b]；再出队应弹出a，而非b。; 解析中“出队弹出b，S1=[c]、S2=[b]”与“再出队弹出b”自相矛盾：S2=[b,a]弹出栈顶b后剩余[a]，不可能仍为[b]并再次弹出b。; 标准答案给出的出队序列“a、b、b”错误，正确出队序列应为a、b、a；第(2)问各步S1/S2内容及出队元素需按正确模拟修正。; 第(1)(3)问的均摊O(1)、单次最坏O(n)、移动总次数上界n均正确，但第(2)问数值错误导致整体答案不可直接发布。"
+      ]
+    },
+    {
+      "id": "r4x-ds-012",
+      "questionVersion": 1,
+      "contentHash": "33e5eb5d841799396aab288bed8f88bacab4f555ab4f2aa030dae5e943fe754b",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-012",
+          "derivation": "入栈序列固定为 1,2,3,4,5，合法出栈序列数为第 5 个卡特兰数 C_5 = (1/6) * binom(10,5) = 252/6 = 42。逐项检查：14 是 C_4，对应 4 个元素；42 正确；120=5! 是所有排列数，但并非都可由栈得到；132 不是本题对应的卡特兰数。",
+          "optionChecks": [
+            "A: 14 是 4 个元素时的合法出栈序列数，不适用于 5 个元素。",
+            "B: 42 = C_5，正确。",
+            "C: 120 = 5!，为全排列数，包含非法序列。",
+            "D: 132 不是 5 个元素的合法出栈序列数。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c42",
+          "id": "r4x-ds-012",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -470,10 +764,10 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c43",
+      "id": "r4x-ds-017",
       "questionVersion": 1,
-      "contentHash": "c9985104328469dd615f348f92a6cd02beae1937717970c60e92f5305dc471b7",
-      "subject": "计算机组成原理",
+      "contentHash": "dcabbedd567e138f7f8202b6b471a282957873875b2a847570b262b99abe1c68",
+      "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
       "structural": {
@@ -482,101 +776,97 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "direct_cache",
-            "ok": true,
-            "computed": {
-              "lines": 512,
-              "blockOffsetBits": 6,
-              "lineBits": 9,
-              "tagBits": 17,
-              "tagArrayBits": 9728,
-              "tagArrayBytes": 1216
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "bus_block_time",
-            "ok": true,
-            "computed": {
-              "cycles": 42500,
-              "ns": 425000.0,
-              "ms": 0.425,
-              "fillCycles": 34000
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "amat_ns",
-            "ok": true,
-            "computed": {
-              "fillNs": 170.0,
-              "averageMissPenaltyNs": 292.5,
-              "amatNs": 15.850000000000001
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "direct_cache",
-              "ok": true,
-              "computed": {
-                "lines": 512,
-                "blockOffsetBits": 6,
-                "lineBits": 9,
-                "tagBits": 17,
-                "tagArrayBits": 9728,
-                "tagArrayBytes": 1216
-              },
-              "mismatches": {}
+          "id": "r4x-ds-017",
+          "derivation": "按插入顺序逐步构造AVL树，平衡因子=左高-右高，失衡立即旋转。\n1) 插入50：树{50}，平衡。\n2) 插入30：50左孩子30，平衡。\n3) 插入70：50左右各一，平衡。\n4) 插入20：30左孩子20，50的BF=2（左高3右高1），为LL型，右旋50。旋转后：30为根，左20，右50（50右孩子70）。\n5) 插入40：40作为50的左孩子，各结点平衡。\n6) 插入60：60作为70的左孩子，各结点平衡。\n7) 插入80：80作为70的右孩子，各结点平衡。\n8) 插入10：10作为20的左孩子，30的BF=2（左高3右高1），为LL型，右旋30。旋转后：20为根，左10，右30（30左25? 此时25尚未插入，30右50）。\n9) 插入25：25作为30的左孩子，各结点平衡。\n10) 插入5：5作为10的左孩子，20的BF=2（左高3右高1），为LL型，右旋20。旋转后：10为根，左5，右20（20右30，30左25右50，50右70，70左60右80）。\n最终AVL树：根10，左5，右20；20右30；30左25右50；50右70；70左60右80。\n前序序列：10,5,20,30,25,50,70,60,80。高度：最长路径10-20-30-50-70-60（或80）共6个结点，高度6。\n查找5：从根10开始，5<10到左孩子5，比较10、5，共2次。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "插入50、30、70、20、40、60、80、10、25均无失衡；插入5后结点20失衡（BF=2），为LL型，右旋20。旋转后树形：10为根，左孩子5，右孩子20；20右孩子30；30左孩子25，右孩子50；50右孩子70；70左孩子60，右孩子80。",
+              "answer": "仅插入5后发生LL型旋转；旋转后树形：10(左5,右20(右30(左25,右50(右70(左60,右80)))))"
             },
-            {
-              "part": "p2",
-              "solver": "bus_block_time",
-              "ok": true,
-              "computed": {
-                "cycles": 42500,
-                "ns": 425000.0,
-                "ms": 0.425,
-                "fillCycles": 34000
-              },
-              "mismatches": {}
+            "p2": {
+              "steps": "最终树结构：10为根，左5，右20；20右30；30左25右50；50右70；70左60右80。前序遍历：根10，左子树5，右子树20-30-25-50-70-60-80，得10,5,20,30,25,50,70,60,80。最长路径含6个结点，高度6。",
+              "answer": "前序序列：10,5,20,30,25,50,70,60,80；高度：6"
             },
-            {
-              "part": "p3",
-              "solver": "amat_ns",
-              "ok": true,
-              "computed": {
-                "fillNs": 170.0,
-                "averageMissPenaltyNs": 292.5,
-                "amatNs": 15.850000000000001
-              },
-              "mismatches": {}
+            "p3": {
+              "steps": "查找5：比较根10（5<10，向左），比较左孩子5（相等），共比较2次。",
+              "answer": "2次（依次比较10、5）"
             }
-          ]
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析的旋转次数和最终树形与独立推导不一致：按题设平衡因子=左高-右高、空树高0、叶高1，插入20后50的BF=2应LL右旋50；插入10后30的BF=2应LL右旋30；插入5后20的BF=2应LL右旋20，共三次LL旋转。; 标准答案称三次失衡分别对50、30、10右旋，但插入5后失衡结点应为20而非10；解析中“插入5后结点10平衡因子为2”错误。; 最终AVL树应为根10，左5，右20；20右30；30左25右50；50右70；70左60右80。前序序列应为10,5,20,30,25,50,70,60,80，高度6，而非答案的30,20,10,5,25,50,40,70,60,8",
+        "result": {
+          "id": "r4x-ds-017",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析的旋转次数和最终树形与独立推导不一致：按题设平衡因子=左高-右高、空树高0、叶高1，插入20后50的BF=2应LL右旋50；插入10后30的BF=2应LL右旋30；插入5后20的BF=2应LL右旋20，共三次LL旋转。",
+            "标准答案称三次失衡分别对50、30、10右旋，但插入5后失衡结点应为20而非10；解析中“插入5后结点10平衡因子为2”错误。",
+            "最终AVL树应为根10，左5，右20；20右30；30左25右50；50右70；70左60右80。前序序列应为10,5,20,30,25,50,70,60,80，高度6，而非答案的30,20,10,5,25,50,40,70,60,80、高度4。",
+            "查找5的比较路径应为10→5，共2次，而非30→20→10→5共4次。",
+            "解析与标准答案内部一致但整体推导错误，教学上会误导AVL旋转与高度计算，不可发布。"
+          ],
+          "correctedAnswer": "(1) 插入20后对50做LL型右旋；插入10后对30做LL型右旋；插入5后对20做LL型右旋。最终树形：10为根，左孩子5，右孩子20；20右孩子30；30左孩子25、右孩子50；50右孩子70；70左孩子60、右孩子80。(2) 前序序列10,5,20,30,25,50,70,60,80，高度6。(3) 依次比较10、5，共2次。"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案与解析的旋转次数和最终树形与独立推导不一致：按题设平衡因子=左高-右高、空树高0、叶高1，插入20后50的BF=2应LL右旋50；插入10后30的BF=2应LL右旋30；插入5后20的BF=2应LL右旋20，共三次LL旋转。; 标准答案称三次失衡分别对50、30、10右旋，但插入5后失衡结点应为20而非10；解析中“插入5后结点10平衡因子为2”错误。; 最终AVL树应为根10，左5，右20；20右30；30左25右50；50右70；70左60右80。前序序列应为10,5,20,30,25,50,70,60,80，高度6，而非答案的30,20,10,5,25,50,40,70,60,8"
+      ]
+    },
+    {
+      "id": "r4x-ds-018",
+      "questionVersion": 1,
+      "contentHash": "8aa9a81d5ee86cbb744918b5ad59be40deb8b4f60739ce3bd2204d0f7cb695bd",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-018",
+          "derivation": "按插入顺序构造二叉排序树：\n插入45：根45。\n插入24：24<45，为45左孩子。\n插入53：53>45，为45右孩子。\n插入12：12<45到24，12<24，为24左孩子。\n插入37：37<45到24，37>24，为24右孩子。\n插入60：60>45到53，60>53，为53右孩子。\n插入28：28<45到24，28>24到37，28<37，为37左孩子。\n插入40：40<45到24，40>24到37，40>37，为37右孩子。\n查找40：比较45（40<45，向左），比较24（40>24，向右），比较37（40>37，向右），比较40（相等），共4次。",
+          "optionChecks": [
+            "A: 3——少算一次比较，不成立。",
+            "B: 4——与推导一致，成立。",
+            "C: 5——多算一次，不成立。",
+            "D: 6——多算两次，不成立。"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c43",
+          "id": "r4x-ds-018",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -588,11 +878,11 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c44",
+      "id": "r4x-ds-020",
       "questionVersion": 1,
-      "contentHash": "817b79427aefe0bdee6746577a8e7f1d12aa619b3b4d05df7dad2acf3358cb72",
-      "subject": "计算机组成原理",
-      "type": "short",
+      "contentHash": "48109481c39d37cbcd3cdab8766dd6f03929ccddfbd14179fe4b6ed47584e286",
+      "subject": "数据结构",
+      "type": "fill",
       "scene": "exam408",
       "structural": {
         "ok": true,
@@ -600,129 +890,27 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "encode_instruction",
-            "ok": true,
-            "computed": {
-              "value": 13051904,
-              "hex": "0x00C72800"
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p1",
-            "solver": "encode_instruction",
-            "ok": true,
-            "computed": {
-              "value": 2359820388,
-              "hex": "0x8CA80064"
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p1",
-            "solver": "encode_instruction",
-            "ok": true,
-            "computed": {
-              "value": 270663684,
-              "hex": "0x10220004"
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "pipeline_cycles",
-            "ok": true,
-            "computed": {
-              "cycles": 11
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "performance",
-            "ok": true,
-            "computed": {
-              "beforeCycles": 1600000000.0,
-              "beforeSeconds": 0.8,
-              "afterSeconds": 0.75,
-              "speedup": 1.0666666666666667
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "encode_instruction",
-              "ok": true,
-              "computed": {
-                "value": 13051904,
-                "hex": "0x00C72800"
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p1",
-              "solver": "encode_instruction",
-              "ok": true,
-              "computed": {
-                "value": 2359820388,
-                "hex": "0x8CA80064"
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p1",
-              "solver": "encode_instruction",
-              "ok": true,
-              "computed": {
-                "value": 270663684,
-                "hex": "0x10220004"
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p2",
-              "solver": "pipeline_cycles",
-              "ok": true,
-              "computed": {
-                "cycles": 11
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p3",
-              "solver": "performance",
-              "ok": true,
-              "computed": {
-                "beforeCycles": 1600000000.0,
-                "beforeSeconds": 0.8,
-                "afterSeconds": 0.75,
-                "speedup": 1.0666666666666667
-              },
-              "mismatches": {}
-            }
-          ]
+          "id": "r4x-ds-020",
+          "derivation": "二叉树中，结点总数 n = n0 + n1 + n2，其中 n0 为叶结点数，n1 为度1结点数，n2 为度2结点数。又由边数关系：n - 1 = n1 + 2n2，即 n0 + n1 + n2 - 1 = n1 + 2n2，得 n0 = n2 + 1。已知 n2=20，n1=15，则 n0=21，总结点数 n=21+15+20=56。",
+          "optionChecks": [],
+          "finalAnswer": "56",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c44",
+          "id": "r4x-ds-020",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -734,11 +922,11 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c45",
+      "id": "r4x-ds-021",
       "questionVersion": 1,
-      "contentHash": "158e0d6ca757ad2b8cad0efc9d44aeaf1757944faf46ee7c4298623b2e915aff",
-      "subject": "操作系统",
-      "type": "short",
+      "contentHash": "c98fdd585dfdbeba7937b6fc8c76e6ed58b0ccb5cbfb38bb3ae13bdc468dd52b",
+      "subject": "数据结构",
+      "type": "single",
       "scene": "exam408",
       "structural": {
         "ok": true,
@@ -746,375 +934,90 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "address_split",
-            "ok": true,
-            "computed": {
-              "pages": [
-                1,
-                2,
-                1,
-                3,
-                2,
-                4,
-                1,
-                3,
-                5,
-                2
-              ],
-              "offsets": [
-                2620,
-                2880,
-                2620,
-                3160,
-                2880,
-                3424,
-                2620,
-                3160,
-                3696,
-                2880
-              ],
-              "offsetHex": [
-                "0xA3C",
-                "0xB40",
-                "0xA3C",
-                "0xC58",
-                "0xB40",
-                "0xD60",
-                "0xA3C",
-                "0xC58",
-                "0xE70",
-                "0xB40"
-              ]
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "fifo_page",
-            "ok": true,
-            "computed": {
-              "misses": 7,
-              "states": [
-                [
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  1,
-                  2,
-                  3
-                ],
-                [
-                  1,
-                  2,
-                  3
-                ],
-                [
-                  4,
-                  2,
-                  3
-                ],
-                [
-                  4,
-                  1,
-                  3
-                ],
-                [
-                  4,
-                  1,
-                  3
-                ],
-                [
-                  4,
-                  1,
-                  5
-                ],
-                [
-                  2,
-                  1,
-                  5
-                ]
-              ],
-              "finalState": [
-                2,
-                1,
-                5
-              ]
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "fifo_page",
-            "ok": true,
-            "computed": {
-              "misses": 5,
-              "states": [
-                [
-                  1
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  1,
-                  2
-                ],
-                [
-                  1,
-                  2,
-                  3
-                ],
-                [
-                  1,
-                  2,
-                  3
-                ],
-                [
-                  1,
-                  2,
-                  3,
-                  4
-                ],
-                [
-                  1,
-                  2,
-                  3,
-                  4
-                ],
-                [
-                  1,
-                  2,
-                  3,
-                  4
-                ],
-                [
-                  5,
-                  2,
-                  3,
-                  4
-                ],
-                [
-                  5,
-                  2,
-                  3,
-                  4
-                ]
-              ],
-              "finalState": [
-                5,
-                2,
-                3,
-                4
-              ]
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "单选题存在两个正确选项 A 和 B，题目不唯一；按选项顺序取第一个合法项 A，但 B 同样合法。",
+        "result": {
+          "id": "r4x-ds-021",
+          "derivation": "图 G 的边为 1→2,1→3,2→4,3→4,4→5,3→6,6→5。合法拓扑序列必须满足所有有向边从前驱指向后继。逐项检查：\nA: 1,3,2,6,4,5。边 2→4 要求 2 在 4 前，满足；边 3→4 要求 3 在 4 前，满足；边 4→5 要求 4 在 5 前，满足；边 3→6 要求 3 在 6 前，满足；边 6→5 要求 6 在 5 前，满足；其余边也满足。合法。\nB: 1,2,3,4,6,5。边 3→6 要求 3 在 6 前，满足；边 6→5 要求 6 在 5 前，满足；边 4→5 要求 4 在 5 前，满足；其余边满足。合法。\nC: 2,1,3,4,6,5。边 1→2 要求 1 在 2 前，但序列中 2 在 1 前，不合法。\nD: 1,3,2,4,5,6。边 3→6 要求 3 在 6 前，满足；边 6→5 要求 6 在 5 前，但序列中 5 在 6 前，不合法。\n因此 A、B 均为合法拓扑序列，题目为单选题但存在两个正确选项，条件不足/选项设置不唯一。若按常见命题意图，可能只考虑某个特定拓扑排序结果，但严格按定义 A 和 B 都合法。",
+          "optionChecks": [
+            "A: 1,3,2,6,4,5 满足所有边约束，合法。",
+            "B: 1,2,3,4,6,5 满足所有边约束，合法。",
+            "C: 2,1,3,4,6,5 违反边 1→2，不合法。",
+            "D: 1,3,2,4,5,6 违反边 6→5，不合法。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": false,
+          "ambiguities": [
+            "单选题存在两个正确选项 A 和 B，题目不唯一；按选项顺序取第一个合法项 A，但 B 同样合法。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案为选项2（下标1，序列1,2,3,4,6,5），但独立检查表明选项1（1,3,2,6,4,5）同样满足全部边约束，因此题目存在两个合法拓扑序列，单选题不唯一。; 解析自身也反复承认选项1合法，并出现“需调整边集”“重新设计”“最终采用”等未落实的修题提示，解析与标准答案不一致。; 解析中关于选项1的检查逻辑混乱，且最终结论与题干给定边集不符，教学上不可发布。",
+        "result": {
+          "id": "r4x-ds-021",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案为选项2（下标1，序列1,2,3,4,6,5），但独立检查表明选项1（1,3,2,6,4,5）同样满足全部边约束，因此题目存在两个合法拓扑序列，单选题不唯一。",
+            "解析自身也反复承认选项1合法，并出现“需调整边集”“重新设计”“最终采用”等未落实的修题提示，解析与标准答案不一致。",
+            "解析中关于选项1的检查逻辑混乱，且最终结论与题干给定边集不符，教学上不可发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:单选题存在两个正确选项 A 和 B，题目不唯一；按选项顺序取第一个合法项 A，但 B 同样合法。",
+        "semantic:标准答案为选项2（下标1，序列1,2,3,4,6,5），但独立检查表明选项1（1,3,2,6,4,5）同样满足全部边约束，因此题目存在两个合法拓扑序列，单选题不唯一。; 解析自身也反复承认选项1合法，并出现“需调整边集”“重新设计”“最终采用”等未落实的修题提示，解析与标准答案不一致。; 解析中关于选项1的检查逻辑混乱，且最终结论与题干给定边集不符，教学上不可发布。"
+      ]
+    },
+    {
+      "id": "r4x-ds-022",
+      "questionVersion": 1,
+      "contentHash": "a0b72bb4c4459aa0cb0c20c5e13a1a8fb1b2a96c692f422860bda110a5bd4dd9",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "address_split",
-              "ok": true,
-              "computed": {
-                "pages": [
-                  1,
-                  2,
-                  1,
-                  3,
-                  2,
-                  4,
-                  1,
-                  3,
-                  5,
-                  2
-                ],
-                "offsets": [
-                  2620,
-                  2880,
-                  2620,
-                  3160,
-                  2880,
-                  3424,
-                  2620,
-                  3160,
-                  3696,
-                  2880
-                ],
-                "offsetHex": [
-                  "0xA3C",
-                  "0xB40",
-                  "0xA3C",
-                  "0xC58",
-                  "0xB40",
-                  "0xD60",
-                  "0xA3C",
-                  "0xC58",
-                  "0xE70",
-                  "0xB40"
-                ]
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p2",
-              "solver": "fifo_page",
-              "ok": true,
-              "computed": {
-                "misses": 7,
-                "states": [
-                  [
-                    1
-                  ],
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    4,
-                    2,
-                    3
-                  ],
-                  [
-                    4,
-                    1,
-                    3
-                  ],
-                  [
-                    4,
-                    1,
-                    3
-                  ],
-                  [
-                    4,
-                    1,
-                    5
-                  ],
-                  [
-                    2,
-                    1,
-                    5
-                  ]
-                ],
-                "finalState": [
-                  2,
-                  1,
-                  5
-                ]
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p3",
-              "solver": "fifo_page",
-              "ok": true,
-              "computed": {
-                "misses": 5,
-                "states": [
-                  [
-                    1
-                  ],
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    1,
-                    2,
-                    3,
-                    4
-                  ],
-                  [
-                    1,
-                    2,
-                    3,
-                    4
-                  ],
-                  [
-                    1,
-                    2,
-                    3,
-                    4
-                  ],
-                  [
-                    5,
-                    2,
-                    3,
-                    4
-                  ],
-                  [
-                    5,
-                    2,
-                    3,
-                    4
-                  ]
-                ],
-                "finalState": [
-                  5,
-                  2,
-                  3,
-                  4
-                ]
-              },
-              "mismatches": {}
-            }
-          ]
+          "id": "r4x-ds-022",
+          "derivation": "用 Dijkstra 算法从源点 1 出发：\n初始 dist[1]=0，其余为 ∞。\n1) 选 1，松弛：dist[2]=7，dist[3]=9，dist[6]=14。\n2) 选未确定中最小 dist[2]=7，松弛 2→3 得 7+10=17>9，不更新；2→4 得 7+15=22，dist[4]=22。\n3) 选 dist[3]=9，松弛 3→4 得 9+11=20<22，dist[4]=20；3→6 得 9+2=11<14，dist[6]=11。\n4) 选 dist[6]=11，松弛 6 无出边。\n5) 选 dist[4]=20，松弛 4→5 得 20+6=26，dist[5]=26。\n6) 选 dist[5]=26，松弛 5→6 得 26+9=35>11，不更新。\n最终 dist[6]=11。路径为 1→3→6，长度 9+2=11。",
+          "optionChecks": [
+            "A: 11 正确，对应路径 1→3→6。",
+            "B: 12 无对应最短路径，错误。",
+            "C: 14 对应直接边 1→6，不是最短。",
+            "D: 20 不是最短路径长度。"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c45",
+          "id": "r4x-ds-022",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -1126,11 +1029,11 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c46",
+      "id": "r4x-ds-023",
       "questionVersion": 1,
-      "contentHash": "30892c273558a10d505ccd085fd2d333ac885367491a9c41b1ec0faa9af89406",
-      "subject": "操作系统",
-      "type": "short",
+      "contentHash": "8cb75bb9b6dd6642832607db9746e718f2f81a9c964a13eebcfb28fff1542020",
+      "subject": "数据结构",
+      "type": "multiple",
       "scene": "exam408",
       "structural": {
         "ok": true,
@@ -1138,193 +1041,38 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "banker_safety",
-            "ok": true,
-            "computed": {
-              "need": [
-                [
-                  3,
-                  1,
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2,
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2,
-                  0,
-                  3
-                ],
-                [
-                  3,
-                  1,
-                  1,
-                  1
-                ],
-                [
-                  0,
-                  1,
-                  1,
-                  1
-                ]
-              ],
-              "safe": false,
-              "sequence": [],
-              "work": [
-                2,
-                1,
-                2,
-                0
-              ],
-              "finish": [
-                false,
-                false,
-                false,
-                false,
-                false
-              ]
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "banker_request",
-            "ok": true,
-            "computed": {
-              "granted": false,
-              "reason": "exceeds-available"
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "banker_request",
-            "ok": true,
-            "computed": {
-              "granted": false,
-              "reason": "unsafe",
-              "trialAvailable": [
-                2,
-                0,
-                1,
-                0
-              ],
-              "trialSafe": false,
-              "trialSequence": []
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "banker_safety",
-              "ok": true,
-              "computed": {
-                "need": [
-                  [
-                    3,
-                    1,
-                    1,
-                    1
-                  ],
-                  [
-                    1,
-                    2,
-                    1,
-                    1
-                  ],
-                  [
-                    1,
-                    2,
-                    0,
-                    3
-                  ],
-                  [
-                    3,
-                    1,
-                    1,
-                    1
-                  ],
-                  [
-                    0,
-                    1,
-                    1,
-                    1
-                  ]
-                ],
-                "safe": false,
-                "sequence": [],
-                "work": [
-                  2,
-                  1,
-                  2,
-                  0
-                ],
-                "finish": [
-                  false,
-                  false,
-                  false,
-                  false,
-                  false
-                ]
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p2",
-              "solver": "banker_request",
-              "ok": true,
-              "computed": {
-                "granted": false,
-                "reason": "exceeds-available"
-              },
-              "mismatches": {}
-            },
-            {
-              "part": "p3",
-              "solver": "banker_request",
-              "ok": true,
-              "computed": {
-                "granted": false,
-                "reason": "unsafe",
-                "trialAvailable": [
-                  2,
-                  0,
-                  1,
-                  0
-                ],
-                "trialSafe": false,
-                "trialSequence": []
-              },
-              "mismatches": {}
-            }
-          ]
+          "id": "r4x-ds-023",
+          "derivation": "逐项判断：\nA: 无向图的邻接矩阵中，若顶点 i 与 j 之间有边，则 a[i][j]=a[j][i]=1，否则均为 0，因此一定对称。正确。\nB: 邻接表存储图时，通常需要 n 个顶点表结点和 e 个边表结点（无向图每条边存两次则为 2e，仍为 O(n+e)），空间为 O(n+e)。正确。\nC: 对含 n 个顶点的连通图进行 BFS 或 DFS，遍历过程中每个顶点（除起始点外）恰好由一条树边首次访问，生成树含 n-1 条边。正确。\nD: 有向图邻接矩阵第 i 行非零元素表示从顶点 i 出发的边，个数等于顶点 i 的出度。正确。\nE: 对同一个连通图，从同一顶点出发的 BFS 序列与 DFS 序列不一定不同，例如只有两个顶点一条边的图，BFS 和 DFS 序列均可为相同顺序；因此“一定不同”错误。",
+          "optionChecks": [
+            "A: 正确，无向图邻接矩阵对称。",
+            "B: 正确，邻接表空间 O(n+e)。",
+            "C: 正确，连通图 BFS/DFS 生成树均含 n-1 条边。",
+            "D: 正确，有向图邻接矩阵第 i 行非零个数等于出度。",
+            "E: 错误，BFS 与 DFS 序列可能相同。"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c46",
+          "id": "r4x-ds-023",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,
@@ -1336,10 +1084,10 @@
       "failureReasons": []
     },
     {
-      "id": "r4-408-c47",
+      "id": "r4x-ds-025",
       "questionVersion": 1,
-      "contentHash": "cb04eb5122d6458685a1ae2a2225ac59472b5aa831767fb6370fa6a04c23fc37",
-      "subject": "计算机网络",
+      "contentHash": "90da62255a0c1e581bfc07dce72d0dc75307ec9739a5a865f2a7c409a0d38ee4",
+      "subject": "数据结构",
       "type": "short",
       "scene": "exam408",
       "structural": {
@@ -1348,175 +1096,774 @@
         "warnings": []
       },
       "deterministic": {
-        "status": "pass",
-        "reason": "",
-        "checks": [
-          {
-            "part": "p1",
-            "solver": "subnet",
-            "ok": true,
-            "computed": {
-              "network": "192.168.10.0",
-              "broadcast": "192.168.10.63",
-              "first": "192.168.10.1",
-              "last": "192.168.10.62",
-              "hosts": 62,
-              "mask": "255.255.255.192",
-              "prefix": 26
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p1",
-            "solver": "subnet",
-            "ok": true,
-            "computed": {
-              "network": "192.168.10.64",
-              "broadcast": "192.168.10.127",
-              "first": "192.168.10.65",
-              "last": "192.168.10.126",
-              "hosts": 62,
-              "mask": "255.255.255.192",
-              "prefix": 26
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p2",
-            "solver": "rtt_ms",
-            "ok": true,
-            "computed": {
-              "dataSendMs": 0.12,
-              "ackSendMs": 0.0032,
-              "dataArrivalMs": 5.12,
-              "ackArrivalMs": 5.0032,
-              "rttMs": 10.1232
-            },
-            "mismatches": {}
-          },
-          {
-            "part": "p3",
-            "solver": "tcp_slow_start",
-            "ok": true,
-            "computed": {
-              "cwndBySegment": {
-                "1": 1,
-                "2": 2,
-                "3": 2,
-                "4": 3,
-                "5": 3
-              },
-              "inflightBySegment": {
-                "1": 0,
-                "2": 0,
-                "3": 1,
-                "4": 1,
-                "5": 2
-              },
-              "inflightAfterSegment": {
-                "1": 1,
-                "2": 1,
-                "3": 2,
-                "4": 2,
-                "5": 3
-              },
-              "cwndAtFinalSegment": 3,
-              "inflightAfterFinalSegment": 3
-            },
-            "mismatches": {}
-          }
-        ],
-        "checker": "deterministic_verification"
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
       },
       "independent": {
         "status": "ok",
         "reason": "",
         "result": {
-          "programVerified": true,
-          "note": "由 backend/xueya/exam_verifiers.py 参数化求解器独立计算，computed 为数值基准",
-          "checks": [
-            {
-              "part": "p1",
-              "solver": "subnet",
-              "ok": true,
-              "computed": {
-                "network": "192.168.10.0",
-                "broadcast": "192.168.10.63",
-                "first": "192.168.10.1",
-                "last": "192.168.10.62",
-                "hosts": 62,
-                "mask": "255.255.255.192",
-                "prefix": 26
-              },
-              "mismatches": {}
+          "id": "r4x-ds-025",
+          "derivation": "按拓扑序 v1,v2,v3,v4,v5,v6 计算。\n(1) 最早发生时间：ve(v1)=0；ve(v2)=ve(v1)+3=3；ve(v3)=ve(v1)+2=2；ve(v4)=max(ve(v2)+4,ve(v3)+3)=max(7,5)=7；ve(v5)=max(ve(v4)+2,ve(v2)+6)=max(9,9)=9；ve(v6)=max(ve(v3)+5,ve(v5)+1)=max(7,10)=10。\n(2) 最迟发生时间：vl(v6)=ve(v6)=10；vl(v5)=vl(v6)-1=9；vl(v4)=vl(v5)-2=7；vl(v3)=min(vl(v4)-3,vl(v6)-5)=min(4,5)=4；vl(v2)=min(vl(v4)-4,vl(v5)-6)=min(3,3)=3；vl(v1)=min(vl(v2)-3,vl(v3)-2)=min(0,2)=0。\n(3) 活动 e=ve(起点)，l=vl(终点)-持续时间：\na1: e=0,l=3-3=0，关键；a2: e=0,l=4-2=2，非关键；a3: e=3,l=7-4=3，关键；a4: e=2,l=7-3=4，非关键；a5: e=7,l=9-2=7，关键；a6: e=2,l=10-5=5，非关键；a7: e=9,l=10-1=9，关键；a8: e=3,l=9-6=3，关键。关键活动为 a1,a3,a5,a7,a8。\n(4) 关键路径由关键活动组成：v1→v2→v4→v5→v6，即 a1→a3→a5→a7；工程最短工期为 ve(v6)=10。",
+          "optionChecks": [],
+          "finalAnswer": "(1) ve=(0,3,2,7,9,10)；(2) vl=(0,3,4,7,9,10)；(3) a1:e=0,l=0；a2:e=0,l=2；a3:e=3,l=3；a4:e=2,l=4；a5:e=7,l=7；a6:e=2,l=5；a7:e=9,l=9；a8:e=3,l=3；关键活动 a1,a3,a5,a7,a8；(4) 关键路径 v1→v2→v4→v5→v6，最短工期 10",
+          "parts": {
+            "p1": {
+              "steps": "按拓扑序递推 ve(vj)=max{ve(vi)+w(vi,vj)}。ve(v1)=0；ve(v2)=0+3=3；ve(v3)=0+2=2；ve(v4)=max(3+4,2+3)=7；ve(v5)=max(7+2,3+6)=9；ve(v6)=max(2+5,9+1)=10。",
+              "answer": "ve(v1)=0, ve(v2)=3, ve(v3)=2, ve(v4)=7, ve(v5)=9, ve(v6)=10"
             },
-            {
-              "part": "p1",
-              "solver": "subnet",
-              "ok": true,
-              "computed": {
-                "network": "192.168.10.64",
-                "broadcast": "192.168.10.127",
-                "first": "192.168.10.65",
-                "last": "192.168.10.126",
-                "hosts": 62,
-                "mask": "255.255.255.192",
-                "prefix": 26
-              },
-              "mismatches": {}
+            "p2": {
+              "steps": "从汇点逆推 vl(vi)=min{vl(vj)-w(vi,vj)}。vl(v6)=10；vl(v5)=10-1=9；vl(v4)=9-2=7；vl(v3)=min(7-3,10-5)=4；vl(v2)=min(7-4,9-6)=3；vl(v1)=min(3-3,4-2)=0。",
+              "answer": "vl(v1)=0, vl(v2)=3, vl(v3)=4, vl(v4)=7, vl(v5)=9, vl(v6)=10"
             },
-            {
-              "part": "p2",
-              "solver": "rtt_ms",
-              "ok": true,
-              "computed": {
-                "dataSendMs": 0.12,
-                "ackSendMs": 0.0032,
-                "dataArrivalMs": 5.12,
-                "ackArrivalMs": 5.0032,
-                "rttMs": 10.1232
-              },
-              "mismatches": {}
+            "p3": {
+              "steps": "对每条活动 ai=<u,v>，e(i)=ve(u)，l(i)=vl(v)-持续时间。逐项计算：a1(0,0)、a2(0,2)、a3(3,3)、a4(2,4)、a5(7,7)、a6(2,5)、a7(9,9)、a8(3,3)。e=l 的活动为关键活动。",
+              "answer": "a1:e=0,l=0；a2:e=0,l=2；a3:e=3,l=3；a4:e=2,l=4；a5:e=7,l=7；a6:e=2,l=5；a7:e=9,l=9；a8:e=3,l=3；关键活动：a1,a3,a5,a7,a8"
             },
-            {
-              "part": "p3",
-              "solver": "tcp_slow_start",
-              "ok": true,
-              "computed": {
-                "cwndBySegment": {
-                  "1": 1,
-                  "2": 2,
-                  "3": 2,
-                  "4": 3,
-                  "5": 3
-                },
-                "inflightBySegment": {
-                  "1": 0,
-                  "2": 0,
-                  "3": 1,
-                  "4": 1,
-                  "5": 2
-                },
-                "inflightAfterSegment": {
-                  "1": 1,
-                  "2": 1,
-                  "3": 2,
-                  "4": 2,
-                  "5": 3
-                },
-                "cwndAtFinalSegment": 3,
-                "inflightAfterFinalSegment": 3
-              },
-              "mismatches": {}
+            "p4": {
+              "steps": "关键活动首尾相接形成关键路径：a1(v1→v2)、a3(v2→v4)、a5(v4→v5)、a7(v5→v6)，即 v1→v2→v4→v5→v6。工期等于汇点最早发生时间 ve(v6)=10。",
+              "answer": "关键路径：v1→v2→v4→v5→v6（a1→a3→a5→a7）；工程最短工期：10"
             }
-          ]
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "标准答案与解析均声称存在两条关键路径：v1→v2→v4→v5→v6 与 v1→v2→v5→v6，但独立推导只得到一条关键路径 v1→v2→v4→v5→v6。; 按给定数据，a8=<v2,v5> 的持续时间为 6，e(a8)=ve(v2)=3，l(a8)=vl(v5)-6=9-6=3，故 a8 确为关键活动；但关键路径 v1→v2→v5→v6 的总工期为 3+6+1=10，确实也是关键路径。独立推导第(4)问只列出 v1→v2→v4→v5→v6，遗漏了 v1→v2→v5→v6，与标准答案不一致。; 标准答案与解析在关键活动、ve、vl 上一致，但第(4)问关键路径集合不完整，导致独立结果与标准答",
+        "result": {
+          "id": "r4x-ds-025",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "标准答案与解析均声称存在两条关键路径：v1→v2→v4→v5→v6 与 v1→v2→v5→v6，但独立推导只得到一条关键路径 v1→v2→v4→v5→v6。",
+            "按给定数据，a8=<v2,v5> 的持续时间为 6，e(a8)=ve(v2)=3，l(a8)=vl(v5)-6=9-6=3，故 a8 确为关键活动；但关键路径 v1→v2→v5→v6 的总工期为 3+6+1=10，确实也是关键路径。独立推导第(4)问只列出 v1→v2→v4→v5→v6，遗漏了 v1→v2→v5→v6，与标准答案不一致。",
+            "标准答案与解析在关键活动、ve、vl 上一致，但第(4)问关键路径集合不完整，导致独立结果与标准答案实质不一致。"
+          ],
+          "correctedAnswer": "ve=(0,3,2,7,9,10)，vl=(0,3,4,7,9,10)，关键活动 a1、a3、a5、a7、a8，关键路径 v1→v2→v4→v5→v6 与 v1→v2→v5→v6，最短工期 10"
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "semantic:标准答案与解析均声称存在两条关键路径：v1→v2→v4→v5→v6 与 v1→v2→v5→v6，但独立推导只得到一条关键路径 v1→v2→v4→v5→v6。; 按给定数据，a8=<v2,v5> 的持续时间为 6，e(a8)=ve(v2)=3，l(a8)=vl(v5)-6=9-6=3，故 a8 确为关键活动；但关键路径 v1→v2→v5→v6 的总工期为 3+6+1=10，确实也是关键路径。独立推导第(4)问只列出 v1→v2→v4→v5→v6，遗漏了 v1→v2→v5→v6，与标准答案不一致。; 标准答案与解析在关键活动、ve、vl 上一致，但第(4)问关键路径集合不完整，导致独立结果与标准答"
+      ]
+    },
+    {
+      "id": "r4x-ds-026",
+      "questionVersion": 1,
+      "contentHash": "9a50449039ba1c7bd00e78f0776b24d74e1a06b8661db05fe45ed9bdd2f952c8",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-026",
+          "derivation": "图有 n=100 个顶点、e≈4500 条边，是较稠密图（e 与 n^2 同量级）。邻接矩阵存储下，Prim 算法可直接按矩阵扫描，时间复杂度为 O(n^2)，与边数无关，适合稠密图；Kruskal 需对 e 条边排序，复杂度 O(e log e)，在 e 较大时不如 O(n^2) 的 Prim。选项 A 的 Prim O(n^2) 与邻接矩阵、稠密图匹配最合适。B 的 Kruskal O(e log e) 虽为 Kruskal 常见复杂度，但本题从存储与稠密程度看不如 A 合适；C 的 Prim O(e log n) 通常对应邻接表+堆实现，不是邻接矩阵下的典型复杂度；D 的 Kruskal O(n^2) 复杂度表述错误。",
+          "optionChecks": [
+            "A: Prim 算法，时间复杂度 O(n^2)，与邻接矩阵存储和稠密图匹配，成立且最合适",
+            "B: Kruskal 算法，时间复杂度 O(e log e)，复杂度本身正确，但需排序边，稠密图下不如 A 合适",
+            "C: Prim 算法，时间复杂度 O(e log n)，通常对应邻接表+堆实现，与邻接矩阵不匹配",
+            "D: Kruskal 算法，时间复杂度 O(n^2)，复杂度表述错误"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
         }
       },
       "semantic": {
         "status": "ok",
         "reason": "semantic review missing",
         "result": {
-          "id": "r4-408-c47",
+          "id": "r4x-ds-026",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-027",
+      "questionVersion": 1,
+      "contentHash": "4b48b363a1c135ace9555574aa8e5e807bf7bf9b500d27417c0d308f29a69d41",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-027",
+          "derivation": "无向连通图有 n 个顶点时，任意一棵生成树恰有 n-1 条边。本题 n=6，所以生成树边数为 6-1=5。原图有 8 条边不影响生成树边数。",
+          "optionChecks": [],
+          "finalAnswer": "5",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-027",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-028",
+      "questionVersion": 1,
+      "contentHash": "0112f6c9ab0568271e6e4b4f3b63a5212a7d1504efdd5ddbd8a67ecd4eb9d666",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ambiguous",
+        "reason": "按题目给定插入序列和线性探测规则计算，ASL=27/8=3.375≈3.38，四个选项均不正确，题目选项有误或无正确选项。",
+        "result": {
+          "id": "r4x-ds-028",
+          "derivation": "表长11，H(key)=key mod 11，线性探测。依次插入：\n22 mod11=0，放0，比较1次。\n1 mod11=1，放1，比较1次。\n13 mod11=2，放2，比较1次。\n11 mod11=0，探测0,1,2均占用，放3，比较4次。\n24 mod11=2，探测2,3占用，放4，比较3次。\n33 mod11=0，探测0,1,2,3,4占用，放5，比较6次。\n2 mod11=2，探测2,3,4,5占用，放6，比较5次。\n46 mod11=2，探测2,3,4,5,6占用，放7，比较6次。\n各关键字成功比较次数：22:1，1:1，13:1，11:4，24:3，33:6，2:5，46:6。总和=27，ASL=27/8=3.375，约3.38，不在选项中。检查是否题目选项有误：若按插入时比较次数，结果仍为3.375。选项均小于3，故无正确选项。",
+          "optionChecks": [
+            "A: 1.50，不符合计算值3.38",
+            "B: 1.75，不符合计算值3.38",
+            "C: 2.00，不符合计算值3.38",
+            "D: 2.25，不符合计算值3.38"
+          ],
+          "finalAnswer": null,
+          "unique": false,
+          "ambiguities": [
+            "按题目给定插入序列和线性探测规则计算，ASL=27/8=3.375≈3.38，四个选项均不正确，题目选项有误或无正确选项。"
+          ]
+        }
+      },
+      "semantic": {
+        "status": "fail",
+        "reason": "按题干约定（比较次数含最后一次成功比较）建表：22→0(1次)、1→1(1次)、13→2(1次)、11→3(4次)、24→4(3次)、33→5(6次)、2→6(5次)、46→7(6次)，总和27，ASL=27/8=3.375，约3.38，四个选项均不匹配。; 标准答案B(1.75)与题干约定及正确计算均不一致；解析虽大量复算并承认3.375，却最终强行选B，逻辑自相矛盾。; 解析中反复出现“与已存关键字比较不含空单元”等非题干约定，并据此拼凑出14/8=1.75，属于为迎合选项而修改定义，推导不可靠。; 题目选项有误或无正确选项，当前不可作为教学题发布。",
+        "result": {
+          "id": "r4x-ds-028",
+          "semantic": "inconsistent",
+          "teaching": "fail",
+          "finalAnswerMatches": false,
+          "issues": [
+            "按题干约定（比较次数含最后一次成功比较）建表：22→0(1次)、1→1(1次)、13→2(1次)、11→3(4次)、24→4(3次)、33→5(6次)、2→6(5次)、46→7(6次)，总和27，ASL=27/8=3.375，约3.38，四个选项均不匹配。",
+            "标准答案B(1.75)与题干约定及正确计算均不一致；解析虽大量复算并承认3.375，却最终强行选B，逻辑自相矛盾。",
+            "解析中反复出现“与已存关键字比较不含空单元”等非题干约定，并据此拼凑出14/8=1.75，属于为迎合选项而修改定义，推导不可靠。",
+            "题目选项有误或无正确选项，当前不可作为教学题发布。"
+          ],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "independent:按题目给定插入序列和线性探测规则计算，ASL=27/8=3.375≈3.38，四个选项均不正确，题目选项有误或无正确选项。",
+        "semantic:按题干约定（比较次数含最后一次成功比较）建表：22→0(1次)、1→1(1次)、13→2(1次)、11→3(4次)、24→4(3次)、33→5(6次)、2→6(5次)、46→7(6次)，总和27，ASL=27/8=3.375，约3.38，四个选项均不匹配。; 标准答案B(1.75)与题干约定及正确计算均不一致；解析虽大量复算并承认3.375，却最终强行选B，逻辑自相矛盾。; 解析中反复出现“与已存关键字比较不含空单元”等非题干约定，并据此拼凑出14/8=1.75，属于为迎合选项而修改定义，推导不可靠。; 题目选项有误或无正确选项，当前不可作为教学题发布。"
+      ]
+    },
+    {
+      "id": "r4x-ds-029",
+      "questionVersion": 1,
+      "contentHash": "301151aa853e15c98c3b99df9285c50ecaa3f4af22bd0c6d666df3a51f057dff",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-029",
+          "derivation": "索引顺序表分10块，每块10个元素。查找成功时，先顺序查块间索引表，再在块内顺序查找。等概率下，块间平均比较次数=(1+2+...+10)/10=55/10=5.5；块内平均比较次数=(1+2+...+10)/10=5.5。总ASL=5.5+5.5=11。",
+          "optionChecks": [
+            "A: 10，不符合，正确为11",
+            "B: 11，符合计算",
+            "C: 20，不符合",
+            "D: 55，不符合"
+          ],
+          "finalAnswer": 1,
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-029",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-030",
+      "questionVersion": 1,
+      "contentHash": "f7c70124f3f45cc614df70c2e4513f25fbf00ec568ecb729cb6f0f5803d4abe2",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-030",
+          "derivation": "逐项判断：\nA：装填因子α=n/m越大，空闲单元越少，插入冲突可能性通常越大，正确。\nB：线性探测法冲突后沿相邻单元探测，易产生一次聚集，正确。\nC：链地址法同义词成链，删除只需调整链表指针，通常比开放定址法方便，正确。\nD：开放定址法删除时直接置空会截断探测链，影响后续同义词查找，错误。\nE：链地址法α可大于1，平均查找长度随α增大而增大，正确。\n正确项为A、B、C、E，对应下标0,1,2,4。",
+          "optionChecks": [
+            "A: 正确，装填因子越大冲突可能性通常越大",
+            "B: 正确，线性探测易产生聚集",
+            "C: 正确，链地址法删除方便",
+            "D: 错误，直接置空会破坏探测链",
+            "E: 正确，链地址法α可大于1且ASL随α增大"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-030",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-032",
+      "questionVersion": 1,
+      "contentHash": "3c54f80db17c7db1d6353489bdf32cca8dae173b10b207b2932176ba244aebb9",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "fail",
+        "computedAnswer": "1、11",
+        "computedIndex": null,
+        "reason": "按题目明确的中位取整约定计算出的比较序列为 1、11",
+        "checker": "deterministic_binary_search"
+      },
+      "independent": {
+        "status": "skipped",
+        "reason": "pre-model structural/deterministic failure"
+      },
+      "semantic": {
+        "status": "skipped",
+        "reason": "pre-model structural/deterministic failure"
+      },
+      "verdict": "rejected",
+      "failureReasons": [
+        "deterministic:按题目明确的中位取整约定计算出的比较序列为 1、11"
+      ]
+    },
+    {
+      "id": "r4x-ds-031",
+      "questionVersion": 1,
+      "contentHash": "0eea14a4a80b42729a8a3d04f222317c9761d728c18231beab2a09b129bb50e6",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-031",
+          "derivation": "折半查找的判定树是一棵平衡二叉搜索树，成功查找的最多比较次数等于判定树高度。对 n=15，mid 向下取整时，第一次 mid=7（若下标从 0 起为 7，从 1 起为 8，均把表分成左右各 7 个元素），之后每层最多把区间长度减半。长度序列为 15→7→3→1，对应比较次数为 1,2,3,4，因此最多比较 4 次。也可由判定树高度 h=⌊log2 15⌋+1=3+1=4 得到。",
+          "optionChecks": [],
+          "finalAnswer": "4",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-031",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-033",
+      "questionVersion": 1,
+      "contentHash": "ca9a3e7b9077a9f7b33ad4a0438d04979453b9b1c44179f71eed67899a416a17",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-033",
+          "derivation": "m 阶 B 树的非根内部结点（包括叶结点层之上的内部结点）关键字个数范围为 ⌈m/2⌉−1 到 m−1。对 m=4，⌈4/2⌉−1=2−1=1，m−1=3，所以范围是 1~3。逐项检查：A 的 0~3 包含 0，非根结点不允许 0 个关键字；B 的 1~3 正确；C 的 2~3 下限错误，因为 m=4 时最少 1 个关键字；D 的 1~4 上限错误，最多 m−1=3 个关键字。",
+          "optionChecks": [
+            "A: 0~3，错误，非根结点至少要有 ⌈m/2⌉−1=1 个关键字，不能为 0",
+            "B: 1~3，正确，符合 ⌈m/2⌉−1 到 m−1",
+            "C: 2~3，错误，下限应为 1 而不是 2",
+            "D: 1~4，错误，上限应为 m−1=3 而不是 4"
+          ],
+          "finalAnswer": 1,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-033",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-040",
+      "questionVersion": 1,
+      "contentHash": "b59358c4778217ed7e15fc31db4a610fe677d36b01d33ef9195cc2d59b323506",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-040",
+          "derivation": "长度为 n 的字符串中，按起止位置区分的非空子串由一对下标 (i,j) 确定，其中 1≤i≤j≤n。对每个起点 i，可选终点 j 有 n-i+1 个，因此总数为 ∑_{i=1}^{n}(n-i+1)=n(n+1)/2。代入 n=12，得 12×13/2=78。",
+          "optionChecks": [],
+          "finalAnswer": "78",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-040",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-034",
+      "questionVersion": 1,
+      "contentHash": "aec636f79ab4be46fc2db32786a32d101b1208896003acbfe4caa23973e095b7",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-034",
+          "derivation": "数组按完全二叉树层序、下标从1开始存放，结点i的孩子为2i和2i+1。逐项检查每个非叶结点是否不小于其孩子。\nA: {50,30,45,10,25,40,20}。i=1: 50>=30,45；i=2: 30>=10,25；i=3: 45>=40,20。全部满足，是大根堆。\nB: {50,30,45,10,55,40,20}。i=2: 30的孩子为10和55，30<55，不满足。\nC: {50,60,45,10,25,40,20}。i=1: 50<60，不满足。\nD: {40,30,45,50,25,35,20}。i=1: 40<45，不满足；i=2: 30<50，也不满足。\n因此只有A满足大根堆性质。",
+          "optionChecks": [
+            "A: 满足所有父子关系，是大根堆",
+            "B: 结点2(30)小于右孩子55，不满足",
+            "C: 根50小于左孩子60，不满足",
+            "D: 根40小于右孩子45，且结点2(30)小于左孩子50，不满足"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-034",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-035",
+      "questionVersion": 1,
+      "contentHash": "f0aeff3da79a93b003f0ce903b28c4057d74c4c2eb143ad3b5b7da31305fa738",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-035",
+          "derivation": "第一趟归并把相邻两个元素作为一组，组内升序排序，再按原组顺序写回。原序列：38,25,46,12,30,55,17,8。分组：(38,25),(46,12),(30,55),(17,8)。各组排序后：(25,38),(12,46),(30,55),(8,17)。按组顺序写回得到：25,38,12,46,30,55,8,17。与选项A一致。",
+          "optionChecks": [
+            "A: 25,38,12,46,30,55,8,17，与逐组排序结果完全一致",
+            "B: 12,25,30,38,46,55,8,17，前四组已整体有序，不是第一趟结果",
+            "C: 25,38,12,46,30,55,17,8，最后一组(17,8)未排序，错误",
+            "D: 8,12,17,25,30,38,46,55，是最终完全有序序列，不是第一趟结果"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-035",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-036",
+      "questionVersion": 1,
+      "contentHash": "3da03c63c99543940a0fa3674c6f7febaf5c3971fbce36da91bf32a9eeec4142",
+      "subject": "数据结构",
+      "type": "multiple",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-036",
+          "derivation": "逐项判断：\nA: 归并排序是稳定排序，最坏和平均时间复杂度均为O(nlogn)，正确。\nB: 堆排序不稳定，平均（及最坏）时间复杂度为O(nlogn)，正确。\nC: 快速排序不稳定；最坏情况下（如已有序且取端点为枢轴）时间复杂度为O(n^2)，不是O(nlogn)，错误。\nD: 希尔排序不稳定；其最坏时间复杂度依增量序列可达到O(n^2)（如希尔增量），但“稳定排序”说法错误，故整项错误。\nE: 冒泡排序稳定，最坏时间复杂度为O(n^2)，正确。\n正确项为A、B、E，对应下标0、1、4。",
+          "optionChecks": [
+            "A: 正确，归并排序稳定且最坏O(nlogn)",
+            "B: 正确，堆排序不稳定且平均O(nlogn)",
+            "C: 错误，快速排序不稳定，最坏O(n^2)",
+            "D: 错误，希尔排序不稳定",
+            "E: 正确，冒泡排序稳定且最坏O(n^2)"
+          ],
+          "finalAnswer": [
+            0,
+            1,
+            4
+          ],
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-036",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-037",
+      "questionVersion": 1,
+      "contentHash": "43304f5efdacbec900f8d41c6dc183923bc675b8146376c670473c1bf2dbfc2b",
+      "subject": "数据结构",
+      "type": "fill",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-037",
+          "derivation": "LSD 基数排序按最低位到最高位依次处理。三位十进制整数的关键字位为个位、十位、百位，共 3 个关键字位；每个关键字位使用 10 个队列进行一次分配与收集。因此共需进行 3 趟分配与收集。",
+          "optionChecks": [],
+          "finalAnswer": "3",
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-037",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-038",
+      "questionVersion": 1,
+      "contentHash": "5363cffe4ede28f9f2c383d2f6d0bf5491eda25fd28d289a22c62cb42c9859c9",
+      "subject": "数据结构",
+      "type": "short",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-038",
+          "derivation": "初始序列：52,23,80,36,14,65,41,9。\n第一趟：相邻长度 1 的有序段两两归并：\n[52]与[23]比较 52>23，取 23，再取 52，得 23,52，比较 1 次；\n[80]与[36]比较 80>36，取 36，再取 80，得 36,80，比较 1 次；\n[14]与[65]比较 14<65，取 14，再取 65，得 14,65，比较 1 次；\n[41]与[9]比较 41>9，取 9，再取 41，得 9,41，比较 1 次。\n第一趟后：23,52,36,80,14,65,9,41；比较总次数 4。\n第二趟：相邻长度 2 的有序段两两归并：\n[23,52]与[36,80]：23<36 取 23；52>36 取 36；52<80 取 52；左段取完，直接复制 80，得 23,36,52,80，比较 3 次；\n[14,65]与[9,41]：14>9 取 9；14<41 取 14；65>41 取 41；右段取完，直接复制 65，得 9,14,41,65，比较 3 次。\n第二趟后：23,36,52,80,9,14,41,65；比较总次数 6。\n第三趟：相邻长度 4 的有序段两两归并：\n[23,36,52,80]与[9,14,41,65]：23>9 取 9；23>14 取 14；23<41 取 23；36<41 取 36；52>41 取 41；52>65 取 65；左段取完，直接复制 52,80，得 9,14,23,36,41,52,65,80，比较 6 次。\n第三趟后：9,14,23,36,41,52,65,80。\n稳定性：归并时相等关键字按左段优先，保持原相对次序，故稳定。时间复杂度：每趟 O(n)，共 O(log n) 趟，总 O(n log n)。空间复杂度：需要辅助数组，O(n)。",
+          "optionChecks": [],
+          "finalAnswer": "",
+          "parts": {
+            "p1": {
+              "steps": "第一趟：23,52,36,80,14,65,9,41；第二趟：23,36,52,80,9,14,41,65；第三趟：9,14,23,36,41,52,65,80。",
+              "answer": "第一趟：23,52,36,80,14,65,9,41；第二趟：23,36,52,80,9,14,41,65；第三趟：9,14,23,36,41,52,65,80"
+            },
+            "p2": {
+              "steps": "第一趟四个相邻对分别比较 1 次，共 4 次；第二趟两个归并分别比较 3 次，共 6 次。",
+              "answer": "第一趟 4 次，第二趟 6 次"
+            },
+            "p3": {
+              "steps": "归并排序在合并相等元素时优先取左段元素，故稳定；每层归并 O(n)，共 O(log n) 层，时间复杂度 O(n log n)；需要与原序列等长的辅助空间，空间复杂度 O(n)。",
+              "answer": "稳定；时间复杂度 O(n log n)；空间复杂度 O(n)"
+            }
+          },
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-038",
+          "semantic": "consistent",
+          "teaching": "pass",
+          "finalAnswerMatches": true,
+          "issues": [],
+          "correctedAnswer": null
+        }
+      },
+      "verdict": "approved",
+      "failureReasons": []
+    },
+    {
+      "id": "r4x-ds-039",
+      "questionVersion": 1,
+      "contentHash": "0c45dc729274b1c5eb4962af13114f23707c409171a8043cc2ab50f82053e12c",
+      "subject": "数据结构",
+      "type": "single",
+      "scene": "exam408",
+      "structural": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      "deterministic": {
+        "status": "not_applicable",
+        "reason": "没有匹配到可信参数化题模，需独立审校"
+      },
+      "independent": {
+        "status": "ok",
+        "reason": "",
+        "result": {
+          "id": "r4x-ds-039",
+          "derivation": "模式串 p=ababaa，下标 1..6。next[1]=0。\nnext[2]：p[1..1]=\"a\" 的最长相等真前缀真后缀长度为 0，故 next[2]=0+1=1。\nnext[3]：p[1..2]=\"ab\"，真前缀\"a\"与真后缀\"b\"不相等，长度 0，故 next[3]=1。\nnext[4]：p[1..3]=\"aba\"，真前缀\"a\"与真后缀\"a\"相等，最长长度 1，故 next[4]=1+1=2。\nnext[5]：p[1..4]=\"abab\"，真前缀\"ab\"与真后缀\"ab\"相等，最长长度 2，故 next[5]=2+1=3。\nnext[6]：p[1..5]=\"ababa\"，真前缀\"aba\"与真后缀\"aba\"相等，最长长度 3，故 next[6]=3+1=4。\n因此 next[1..6]=0,1,1,2,3,4。\n逐项检查：A 为 0,1,1,2,3,4，正确；B 的 next[6]=1 错误；C 为 0,1,2,3,4,5，错误；D 的 next[2]=0 错误。",
+          "optionChecks": [
+            "A: 0,1,1,2,3,4，与计算一致，成立",
+            "B: 0,1,1,2,3,1，next[6] 应为 4，不成立",
+            "C: 0,1,2,3,4,5，各位置均不符合，不成立",
+            "D: 0,0,1,2,3,4，next[2] 应为 1，不成立"
+          ],
+          "finalAnswer": 0,
+          "parts": {},
+          "unique": true,
+          "ambiguities": []
+        }
+      },
+      "semantic": {
+        "status": "ok",
+        "reason": "semantic review missing",
+        "result": {
+          "id": "r4x-ds-039",
           "semantic": "consistent",
           "teaching": "pass",
           "finalAnswerMatches": true,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:42:44+0800",
+  "generatedAt": "2026-12-14T10:21:36+0800",
   "branch": "remediation/r1-r6-20261213",
   "environment": {
     "baseUrl": "http://127.0.0.1:4186",
@@ -13,13 +13,13 @@
     "copies": {}
   },
   "v2Paper": {
-    "id": "paper-2c2330125ac638a0f13c52c87d3db6a3dd8ec900",
+    "id": "paper-7896b0bc177178e5df1949e6d81d300570752fbe",
     "status": "ready",
     "questionCount": 47,
     "totalScore": 150.0,
     "durationMinutes": 180,
     "blueprintVersion": 2,
-    "createdAt": "2026-12-14T01:43:26.407Z",
+    "createdAt": "2026-12-14T02:22:17.638Z",
     "points": [
       2.0,
       2.0,
@@ -88,9 +88,9 @@
   ],
   "checks": [
     {
-      "name": "登录/注册隔离验收账号（真实账号 API）",
+      "name": "登录隔离验收账号（真实账号 API）",
       "passed": true,
-      "detail": "login=401 register=200"
+      "detail": "HTTP 200"
     },
     {
       "name": "真题索引接口返回 846 个题号 / 18 年",
@@ -98,9 +98,9 @@
       "detail": "[\"2009\", \"2010\", \"2011\", \"2012\", \"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\", \"2025\", \"2026\"]"
     },
     {
-      "name": "408 可作答原创题接口计数 = 1152 道",
+      "name": "408 可作答原创题接口计数 = 1911 道",
       "passed": true,
-      "detail": "{\"fill\": 183, \"multiple\": 64, \"short\": 83, \"single\": 822}"
+      "detail": "{\"fill\": 284, \"multiple\": 249, \"short\": 187, \"single\": 1191}"
     },
     {
       "name": "找到真实多选题考点（ds-c01-n2）",
@@ -193,7 +193,7 @@
       "detail": ""
     },
     {
-      "name": "408 首页区分真题索引与可作答题量（846 索引 / 1152 可作答）",
+      "name": "408 首页区分真题索引与可作答题量（846 索引 / 1911 可作答）",
       "passed": true,
       "detail": ""
     },
@@ -203,14 +203,14 @@
       "detail": ""
     },
     {
-      "name": "408 首页考点专项卡片只统计四门 408 课程（4 门课程 · 217 个考点 · 777 道课程题）",
+      "name": "408 首页考点专项卡片只统计四门 408 课程（4 门课程 · 217 个考点 · 855 道课程题）",
       "passed": true,
-      "detail": "subjectNodes=217 subjectQuestions=777"
+      "detail": "subjectNodes=217 subjectQuestions=855"
     },
     {
       "name": "408 首页未把非 408 课程混算进考点专项卡片",
       "passed": true,
-      "detail": "allCourses=1375 subjectCourses=777"
+      "detail": "allCourses=1453 subjectCourses=855"
     },
     {
       "name": "408 首页可作答原创题口径文案（408 题池及 4 门课程题）",
@@ -240,7 +240,7 @@
     {
       "name": "模拟考试页用真实 API 生成 v2 标准卷（UI 成功路径）",
       "passed": true,
-      "detail": "http://127.0.0.1:4186/#space/exam408/paper/paper-2c2330125ac638a0f13c52c87d3db6a3dd8ec900"
+      "detail": "http://127.0.0.1:4186/#space/exam408/paper/paper-7896b0bc177178e5df1949e6d81d300570752fbe"
     },
     {
       "name": "v2 卷为 47 题 / 150 分 / 180 分钟",
@@ -285,7 +285,7 @@
     {
       "name": "作答后自动保存状态可见",
       "passed": true,
-      "detail": "已保存 09:43:35"
+      "detail": "已保存 10:22:26"
     },
     {
       "name": "答题卡已答计数随作答更新",
@@ -300,12 +300,12 @@
     {
       "name": "综合题按小问渲 textarea",
       "passed": true,
-      "detail": "parts=3"
+      "detail": "parts=4"
     },
     {
       "name": "综合题作答后自动保存",
       "passed": true,
-      "detail": "已保存 09:43:40"
+      "detail": "已保存 10:22:32"
     },
     {
       "name": "单题模式只显示当前题",
@@ -340,7 +340,7 @@
     {
       "name": "报告含真实客观题得分（程序判分）",
       "passed": true,
-      "detail": 2
+      "detail": 6
     },
     {
       "name": "报告四科分布合计真实",
@@ -1025,12 +1025,12 @@
       "2025",
       "2026"
     ],
-    "poolTotal": 1152,
+    "poolTotal": 1911,
     "poolByType": {
-      "fill": 183,
-      "multiple": 64,
-      "short": 83,
-      "single": 822
+      "fill": 284,
+      "multiple": 249,
+      "short": 187,
+      "single": 1191
     },
     "courses": [
       {
@@ -1084,17 +1084,17 @@
     ]
   },
   "report": {
-    "paperId": "paper-2c2330125ac638a0f13c52c87d3db6a3dd8ec900",
+    "paperId": "paper-7896b0bc177178e5df1949e6d81d300570752fbe",
     "status": "submitted",
-    "score": 2,
+    "score": 6,
     "maxScore": 150,
-    "objectiveScore": 2,
+    "objectiveScore": 6,
     "subjectiveScore": 0,
     "pendingPoints": 70,
     "scoringMode": "pending",
     "subjectStats": {
       "数据结构": {
-        "score": 0,
+        "score": 4,
         "maxScore": 45,
         "pending": 2,
         "pendingPoints": 23,
@@ -1122,8 +1122,8 @@
         "questionCount": 9
       }
     },
-    "lossQuestionCount": 46,
-    "submittedAt": "2026-12-14T01:43:49.641Z"
+    "lossQuestionCount": 44,
+    "submittedAt": "2026-12-14T02:22:40.839Z"
   },
-  "generatedAtDisplay": "2026-12-14 09:44:05"
+  "generatedAtDisplay": "2026-12-14 10:22:57"
 }
