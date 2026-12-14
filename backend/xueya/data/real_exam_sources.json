@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-12-14",
+  "principle": "只把明确公开的官方大纲/公开院校转载标为官方材料；Typst/22408 是第三方整理或转录，不冒充官方原始扫描件；回忆版单独标注。",
+  "sources": [
+    {
+      "id": "dzmingli-typst",
+      "title": "DzmingLi/408-official-resources",
+      "url": "https://github.com/DzmingLi/408-official-resources",
+      "kind": "third_party_transcription",
+      "usedFor": "2009–2026 题面/答案/图示交叉核验、2026 Typst 源、官方大纲转录",
+      "isOfficialOriginal": false,
+      "note": "公开 GitHub 转录整理；仓库自称官方资料，但不是考试院原始发布渠道。"
+    },
+    {
+      "id": "gtqbhksl-22408",
+      "title": "gtqbhksl/22408 questions_data.js",
+      "url": "https://github.com/gtqbhksl/22408",
+      "kind": "third_party_structured",
+      "usedFor": "2009–2025 结构化题干/选项/参考答案/解析",
+      "isOfficialOriginal": false,
+      "note": "第三方结构化整理，必须与公开答案键交叉核验。"
+    },
+    {
+      "id": "neville-rebuild",
+      "title": "neville-studio/408-exam-paper",
+      "url": "https://github.com/neville-studio/408-exam-paper",
+      "kind": "third_party_reconstruction",
+      "usedFor": "仅作公开 PDF/2026 版式与范围参考",
+      "isOfficialOriginal": false,
+      "note": "重建版，不作为题面唯一依据。"
+    },
+    {
+      "id": "xit-reprints",
+      "title": "西安工程大学历年真题公开转载页",
+      "url": "https://www.xit.edu.cn/yjsfk/kyzykwtkw/list.htm",
+      "kind": "public_institution_reprint",
+      "usedFor": "2009–2025 年份/试卷/答案 PDF 的来源登记与交叉核对",
+      "isOfficialOriginal": false,
+      "note": "高校公开转载，不是教育部教育考试院原始发布；本地只登记来源。"
+    },
+    {
+      "id": "official-2027-syllabus",
+      "title": "2027 年全国硕士研究生招生考试计算机学科专业基础考试大纲（公开转录）",
+      "url": "https://github.com/DzmingLi/408-official-resources/tree/master/考试大纲",
+      "kind": "official_material_transcription",
+      "usedFor": "408 考纲章节/范围到现有知识节点映射",
+      "isOfficialOriginal": false,
+      "note": "公开 .org 转录，与公开 PDF 大纲页对应；不冒充官方原始 PDF。"
+    }
+  ],
+  "years": {
+    "2009": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "neville-rebuild"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2010": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "neville-rebuild"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2011": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2012": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2013": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2014": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2015": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2016": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2017": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2018": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2019": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2020": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2021": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2022": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2023": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2024": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2025": {
+      "questionSource": "gtqbhksl-22408",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    },
+    "2026": {
+      "questionSource": "dzmingli-typst",
+      "crossCheck": [
+        "dzmingli-typst",
+        "xit-reprints"
+      ],
+      "answerSource": "official answer key as transcribed by dzmingli-typst",
+      "provenance": "third_party_transcription_cross_checked",
+      "recalled": false
+    }
+  },
+  "specialCases": {
+    "2026": {
+      "source": "dzmingli-typst",
+      "note": "2026 单选解析为学涯原创；官方仅提供答案键/参考解答概要。"
+    },
+    "2009-04": {
+      "recoveredFrom": "dzmingli-typst options + official answer key",
+      "answer": "B",
+      "status": "recovered"
+    },
+    "2010-03": {
+      "recoveredFrom": "dzmingli-typst options + official answer key",
+      "answer": "D",
+      "status": "recovered"
+    },
+    "2017-08": {
+      "recoveredFrom": "dzmingli-typst options + official answer key",
+      "answer": "A",
+      "status": "recovered"
+    }
+  }
+}

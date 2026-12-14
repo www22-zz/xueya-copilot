@@ -623,10 +623,15 @@
     var map = {};
     var all = S.examFrequency.nodes || {};
     Object.keys(all).forEach(function (id) { if (all[id].courseId === S.courseId) map[id] = all[id]; });
+    var syllabus = S.examFrequency.syllabus || null;
+    var syllabusSubject = null;
+    ((syllabus && syllabus.subjects) || []).forEach(function (item) { if (item.courseId === S.courseId) syllabusSubject = item; });
     return { available: true, nodes: map, verifiedEntries: S.examFrequency.verifiedEntries,
-             note: '索引考频来自 ' + S.examFrequency.verifiedEntries + ' 条已核验真题索引的 topic 聚合（仅元数据，不含题面）；' +
-               '按名称匹配到 ' + Object.keys(map).length + ' 个章节/知识点，未匹配考点不显示考频。' +
-               'syllabus_mappings 为空，不提供官方大纲范围。' };
+             syllabusReady: !!(syllabusSubject && (syllabusSubject.nodeIds || []).length),
+             syllabusNodeIds: syllabusSubject ? (syllabusSubject.nodeIds || []) : [],
+             syllabusVersion: syllabus ? syllabus.version : '',
+             note: '真题考频来自 ' + S.examFrequency.verifiedEntries + ' 道已收录真题的知识节点聚合；' +
+               '按名称匹配到 ' + Object.keys(map).length + ' 个章节/知识点，未匹配考点不显示考频。' };
   }
   function ensureQuestions() {
     if (S.questions) return Promise.resolve(S.questions);
@@ -871,7 +876,8 @@
           Object.keys(stats).forEach(function (id) { map[id] = { questionCount: stats[id].questionCount, attempted: stats[id].attempted, mastered: stats[id].mastered }; });
           return map;
         })(),
-        syllabusReady: false,
+        syllabusReady: !!(examFrequencyForMap() && examFrequencyForMap().syllabusReady),
+        syllabus: (function () { var f = examFrequencyForMap(); return f ? { ready: f.syllabusReady, nodeIds: f.syllabusNodeIds, version: f.syllabusVersion } : null; })(),
         favorites: S.favorites.slice(),
         favoriteAvailable: S.favoritesAvailable,
         frequency: examFrequencyForMap(),

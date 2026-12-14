@@ -112,3 +112,6 @@ html[data-theme=dark] .csm2-stage{background:radial-gradient(ellipse 70% 80% at 
 .csm2-card.is-entering{animation:csm2-card-in .32s cubic-bezier(.23,1,.32,1) both}
 .csm2-stage{background:radial-gradient(ellipse 70% 80% at 16% 8%,rgba(94,80,170,.22),transparent 58%),radial-gradient(ellipse 60% 70% at 88% 92%,rgba(52,92,150,.2),transparent 60%),linear-gradient(160deg,#0b1220 0%,#0f1727 48%,#080e18 100%)}
 .csm2-footer-note,.csm2-tip{color:#7f8da6}
+
+.csm2-card.is-out-syllabus{opacity:.26!important;filter:saturate(.4)}
+.csm2-card.is-out-syllabus .csm2-sub{opacity:.55}

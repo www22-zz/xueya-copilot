@@ -26,7 +26,10 @@
     var nodes = Array.isArray(opts.nodes) ? opts.nodes.slice() : [];
     var mastery = opts.mastery || {};
     var onOpenNode = typeof opts.onOpenNode === 'function' ? opts.onOpenNode : function () {};
-    var syllabusReady = !!opts.syllabusReady;
+    var syllabus = opts.syllabus || null;
+  var syllabusSet = {};
+  ((syllabus && syllabus.nodeIds) || []).forEach(function (id) { syllabusSet[id] = true; });
+  var syllabusReady = !!(opts.syllabusReady || (syllabus && syllabus.ready && Object.keys(syllabusSet).length));
     var syllabusNote = opts.syllabusNote || '考纲范围数据未接入：syllabus_mappings 为空，无法按官方考纲筛选；不伪造考纲标记。408 四门课程可在“索引考频”查看已核验真题索引的 topic 聚合（仅元数据）。';
     var favoriteIds = Object.create(null);
     (Array.isArray(opts.favorites) ? opts.favorites : []).forEach(function (id) { favoriteIds[String(id)] = true; });
@@ -255,7 +258,7 @@
       var status = statusOf(node.id);
       var stats = statsOf(node.id);
       var title = clip(node.title || '', mode === 'chapter' ? 15 : 18);
-      var cls = 'csm2-card ' + (mode === 'chapter' ? 'csm2-chapter' : 'csm2-leaf') + ' is-' + status + (expanded ? ' is-expanded' : '');
+      var cls = 'csm2-card ' + (mode === 'chapter' ? 'csm2-chapter' : 'csm2-leaf') + ' is-' + status + (expanded ? ' is-expanded' : '') + (state.syllabus && mode !== 'chapter' && Object.keys(syllabusSet).length && !syllabusSet[node.id] ? ' is-out-syllabus' : '');
       var sub = mode === 'chapter' ? chapterSubline(node) : sublineFor(node);
       var right = '';
       if (mode === 'chapter') {
@@ -485,7 +488,7 @@
       setToggle(syllabusButton, state.syllabus);
       setToggle(frequencyButton, state.frequency);
       if (state.syllabus) {
-        setBanner(syllabusReady ? '考纲范围筛选已启用。' : syllabusNote);
+        setBanner(syllabusReady ? '已按 ' + (syllabus.version || '官方') + ' 考纲范围标记：范围外知识点变暗，范围与知识点来自公开考纲转录。' : syllabusNote);
         announce('已打开考纲范围说明：当前考纲数据未接入');
       } else if (!state.frequency) {
         hideBanner();

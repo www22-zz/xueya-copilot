@@ -739,6 +739,13 @@ class CatalogRepository:
         for bucket in nodes.values():
             bucket['years'] = sorted(set(bucket['years']))
             bucket['topics'].sort(key=lambda item: (-item['count'], item['topic']))
+        syllabus = None
+        syllabus_path = Path(__file__).resolve().parent / 'data' / 'exam408-syllabus.json'
+        if syllabus_path.is_file():
+            try:
+                syllabus = json.loads(syllabus_path.read_text(encoding='utf-8'))
+            except (ValueError, OSError):
+                syllabus = None
         return {'generatedAt': utc_now(),
                 'source': {'file': 'backend/xueya/data/redesign/exam408-index.json',
                            'version': value.get('version'), 'policy': value.get('sourcePolicy'),
@@ -749,6 +756,7 @@ class CatalogRepository:
                                '匹配不唯一或无法匹配时不映射，不推断考频。',
                 'coverage': {'topics': topic_total, 'mappedTopics': mapped_topics,
                              'unmappedTopics': topic_total - mapped_topics, 'mappedNodes': len(nodes)},
+                'syllabus': syllabus,
                 'subjects': subjects, 'nodes': nodes}
 
     def course_questions(self, owner_id, course_id):
@@ -933,6 +941,7 @@ class CatalogRepository:
         created = utc_now()
         if row['type'] in OBJECTIVE_TYPES:
             result = grade_objective(question, value.get('answer'))
+            result.setdefault('explanation', row['explanation'])
             score, max_score = result.get('score'), result.get('maxScore', 1)
             status = 'graded'
             evidence = {'result': result}
