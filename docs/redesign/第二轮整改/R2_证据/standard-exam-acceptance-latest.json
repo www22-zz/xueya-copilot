@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T07:48:05.069Z",
-  "baseUrl": "http://127.0.0.1:54730",
+  "generatedAt": "2026-12-13T17:21:12.727Z",
+  "baseUrl": "http://127.0.0.1:60582",
   "database": ".tmp/r2-accept/db/workspace.sqlite",
-  "durationSeconds": 2.5,
+  "durationSeconds": 2.58,
   "steps": [
     {
       "name": "catalog-status",
@@ -12,8 +12,8 @@
         "counts": {
           "course_catalog": 8,
           "knowledge_nodes": 489,
-          "questions": 1931,
-          "question_versions": 4161,
+          "questions": 2042,
+          "question_versions": 4402,
           "papers": 21,
           "attempts": 331,
           "content_sources": 32
@@ -98,14 +98,14 @@
           "subject": "计算机组成原理",
           "points": 10.0,
           "type": "short",
-          "questionId": "r4-408-c2-43a"
+          "questionId": "r4x-co-b08"
         },
         {
           "position": 44,
           "subject": "计算机组成原理",
           "points": 13.0,
           "type": "short",
-          "questionId": "r4-408-c2-44b"
+          "questionId": "r4x-co-i10"
         },
         {
           "position": 45,
@@ -270,7 +270,7 @@
       "ok": true,
       "detail": {
         "score": 92,
-        "submittedAt": "2026-12-13T07:48:03.877Z"
+        "submittedAt": "2026-12-13T17:21:11.544Z"
       }
     },
     {

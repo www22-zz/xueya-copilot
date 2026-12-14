@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-13T09:57:09+00:00",
+  "generatedAt": "2026-12-14T01:11:26+00:00",
   "branch": "remediation/r1-r6-20261213",
   "mode": "isolated delivery-DB copy + real FastAPI service + Playwright system Chromium browser",
-  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "paidApiCalls": 0,
   "database": {
-    "source": "C:\\Users\\24210\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
-    "sourceSha256": "bcb1146298d2f03df1aa0e30e98cf869348991b5105facd9af0a4cdced57a245",
-    "copy": "C:\\Users\\24210\\Desktop\\web\\.tmp\\r6-ui\\db\\workspace.sqlite",
-    "copySha256": "7916108cbd1b68210aae4f169186df6754e26174deb682aa648d949a9cfc1608",
-    "sourceBytes": 10153984,
+    "source": "C:\\Users\\12638\\Desktop\\web\\.tmp\\delivery\\db\\workspace.sqlite",
+    "sourceSha256": "4e11f2bac35623a650dfd25711e6c442e6caea02ffd80a3876a99e28168d9280",
+    "copy": "C:\\Users\\12638\\Desktop\\web\\.tmp\\r6-ui\\db\\workspace.sqlite",
+    "copySha256": "cc842722a1f7f72f7544aedac29f80d9d636456a14a4ff9b23205821cb8c49ca",
+    "sourceBytes": 17051648,
     "note": "sqlite backup snapshot; delivery DB is opened read-only and never mutated"
   },
   "server": {
-    "baseUrl": "http://127.0.0.1:61994",
-    "port": 61994,
+    "baseUrl": "http://127.0.0.1:63333",
+    "port": 63333,
     "catalogEnabled": true
   },
   "account": {
@@ -27,7 +27,7 @@
       "name": "系统 Chromium 浏览器可用",
       "ok": true,
       "detail": {
-        "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
       }
     },
     {
@@ -35,12 +35,12 @@
       "ok": true,
       "detail": {
         "candidates": [
-          "cn-c01-n02-q2",
-          "cn-c01-n1-q1",
-          "cn-c01-n1-q3",
-          "cn-c01-n1-q5",
-          "cn-c01-n2-q1",
-          "cn-c01-n2-q5"
+          "ag-c01-n01-q1",
+          "ag-c01-n02-q1",
+          "ag-c01-n02-q3",
+          "ag-c01-n03-q1",
+          "ag-c01-n03-q2",
+          "ag-c01-n04-q1"
         ]
       }
     },
@@ -150,7 +150,7 @@
           "70\n待判分作答",
           "0\n已掌握节点",
           "1\n已学习节点",
-          "205\n未学习节点"
+          "412\n未学习节点"
         ]
       }
     },
@@ -158,7 +158,7 @@
       "name": "薄弱知识点面板显示未学习不计算百分比提示",
       "ok": true,
       "detail": {
-        "weakText": "薄弱知识点（真实错题证据）\n数据结构\n薄弱 1 · 未学习 56（不计算百分比） · 已掌握 0\n数据结构基本概念 · 真实错误 2 次 · 已作答 1 题 · 正确率 0%\n\n其余 3 门课程暂无薄弱知识点（未学习节点不显示百分比）：计算机网络 未学习 52；计算机组成原理 未学习 42；操作系统 未学习 55。"
+        "weakText": "薄弱知识点（真实错题证据）\n数据结构\n薄弱 1 · 未学习 63（不计算百分比） · 已掌握 0\n数据结构基本概念 · 真实错误 2 次 · 已作答 1 题 · 正确率 0%\n\n其余 7 门课程暂无薄弱知识点（未学习节点不显示百分比）：AI Agent 未学习 48；计算机网络 未学习 52；计算机组成原理 未学习 46；数据库 未学习 50；深度学习 未学习 49；机器学习 未学习 49；操作系统 未学习 55。"
       }
     },
     {
@@ -181,15 +181,15 @@
       "name": "掌握画像 /mastery 真实课程数与接口一致",
       "ok": true,
       "detail": {
-        "rendered": 4,
-        "api": 4
+        "rendered": 8,
+        "api": 8
       }
     },
     {
       "name": "掌握画像未作答课程的正确率显示“—”不计算百分比",
       "ok": true,
       "detail": {
-        "row": "操作系统\t211\t0\t0\t—",
+        "row": "AI Agent\t146\t0\t0\t—",
         "attempted": 0,
         "accuracy": null
       }
@@ -244,7 +244,7 @@
         "status": 200,
         "answer": 2,
         "attempt": {
-          "id": "attempt-68d3f61a92893e8bac60a80fc4e71af2db512672",
+          "id": "attempt-20b0a971e2d7a5524b71eb32241fab3a564cc68d",
           "score": 0,
           "max_score": 1,
           "grading_status": "graded"
@@ -255,7 +255,7 @@
       "name": "真实新错题显示题干/答案/解析",
       "ok": true,
       "detail": {
-        "questionId": "cn-c01-n02-q2"
+        "questionId": "ag-c01-n01-q1"
       }
     },
     {
@@ -307,7 +307,7 @@
       "detail": {
         "status": 200,
         "questionIds": [
-          "cn-c01-n02-q2"
+          "ag-c01-n01-q1"
         ]
       }
     },
@@ -315,14 +315,14 @@
       "name": "隔离题显示“已隔离”徽标与纠错说明",
       "ok": true,
       "detail": {
-        "text": "某单位新建一栋办公楼的局域网，要求任一终端接入或拔出时不影响其他终端的正常通信，且便于集中管理和故障定位。综合考虑可靠性与管理便利性，该网络最宜采用的拓扑结构是：\n\ncn-c01-n02-q2\n课程练习\n已隔离\n单选\n计算机网络\n网络分类与拓扑\n\n已隔离\n\n该历史题未通过 R1 质量门禁（v2 审核/发布门禁），已隔离且不再提供标准答案；历史作答与错题记录保留，不被静默删除。\n\nA\n总线型拓扑，所有终端共享一条总线\nB\n星型拓扑，以交换机为中心连接各终端\nC\n环型拓扑，终端依次串接成闭合环路\nD\n网状拓扑，每对终端之间都单独铺设一条链路\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-13T09:56:59.364Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-13T09:56:59.364Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答 1 次 · 最近结果 错误 · 0 / 1\n\n该题已被 R1 门禁隔离，仅保留真实历史，不提供答案与复练。"
+        "text": "关于 Agent 中模型与宿主程序的分工，下列描述最准确的是哪一项？\n\nag-c01-n01-q1\n课程练习\n已隔离\n单选\nAI Agent\nAgent 的定义与组成\n\n已隔离\n\n该历史题未通过 R1 质量门禁（v2 审核/发布门禁），已隔离且不再提供标准答案；历史作答与错题记录保留，不被静默删除。\n\nA\n模型负责执行工具并返回结果，宿主程序只负责把最终文本展示给用户\nB\n模型负责产生下一步动作的建议，宿主程序负责校验参数、执行工具并回填观察\nC\n宿主程序负责生成所有文本，模型只负责保存对话记录\nD\n模型与宿主程序的职责完全相同，可以互相替代\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-14T01:10:24.950Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-14T01:10:24.950Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答 1 次 · 最近结果 错误 · 0 / 1\n\n该题已被 R1 门禁隔离，仅保留真实历史，不提供答案与复练。"
       }
     },
     {
       "name": "隔离题不再显示答案/解析（服务端不返回 answer/explanation）",
       "ok": true,
       "detail": {
-        "text": "某单位新建一栋办公楼的局域网，要求任一终端接入或拔出时不影响其他终端的正常通信，且便于集中管理和故障定位。综合考虑可靠性与管理便利性，该网络最宜采用的拓扑结构是：\n\ncn-c01-n02-q2\n课程练习\n已隔离\n单选\n计算机网络\n网络分类与拓扑\n\n已隔离\n\n该历史题未通过 R1 质量门禁（v2 审核/发布门禁），已隔离且不再提供标准答案；历史作答与错题记录保留，不被静默删除。\n\nA\n总线型拓扑，所有终端共享一条总线\nB\n星型拓扑，以交换机为中心连接各终端\nC\n环型拓扑，终端依次串接成闭合环路\nD\n网状拓扑，每对终端之间都单独铺设一条链路\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-13T09:56:59.364Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-13T09:56:59.364Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答 1 "
+        "text": "关于 Agent 中模型与宿主程序的分工，下列描述最准确的是哪一项？\n\nag-c01-n01-q1\n课程练习\n已隔离\n单选\nAI Agent\nAgent 的定义与组成\n\n已隔离\n\n该历史题未通过 R1 质量门禁（v2 审核/发布门禁），已隔离且不再提供标准答案；历史作答与错题记录保留，不被静默删除。\n\nA\n模型负责执行工具并返回结果，宿主程序只负责把最终文本展示给用户\nB\n模型负责产生下一步动作的建议，宿主程序负责校验参数、执行工具并回填观察\nC\n宿主程序负责生成所有文本，模型只负责保存对话记录\nD\n模型与宿主程序的职责完全相同，可以互相替代\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-14T01:10:24.950Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-14T01:10:24.950Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答"
       }
     },
     {
@@ -339,7 +339,7 @@
       "name": "运行中考试题显示“考试进行中，答案暂不可见”",
       "ok": true,
       "detail": {
-        "text": "某单位新建一栋办公楼的局域网，要求任一终端接入或拔出时不影响其他终端的正常通信，且便于集中管理和故障定位。综合考虑可靠性与管理便利性，该网络最宜采用的拓扑结构是：\n\ncn-c01-n02-q2\n课程练习\n考试中 · 答案隐藏\n单选\n计算机网络\n网络分类与拓扑\n\n考试进行中，答案暂不可见\n\n该题位于运行中的考试内，按服务端规则隐藏答案、解析与复练入口，防止考试泄题。\n\nA\n总线型拓扑，所有终端共享一条总线\nB\n星型拓扑，以交换机为中心连接各终端\nC\n环型拓扑，终端依次串接成闭合环路\nD\n网状拓扑，每对终端之间都单独铺设一条链路\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-13T09:56:59.364Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-13T09:56:59.364Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答 1 次 · 最近"
+        "text": "关于 Agent 中模型与宿主程序的分工，下列描述最准确的是哪一项？\n\nag-c01-n01-q1\n课程练习\n考试中 · 答案隐藏\n单选\nAI Agent\nAgent 的定义与组成\n\n考试进行中，答案暂不可见\n\n该题位于运行中的考试内，按服务端规则隐藏答案、解析与复练入口，防止考试泄题。\n\nA\n模型负责执行工具并返回结果，宿主程序只负责把最终文本展示给用户\nB\n模型负责产生下一步动作的建议，宿主程序负责校验参数、执行工具并回填观察\nC\n宿主程序负责生成所有文本，模型只负责保存对话记录\nD\n模型与宿主程序的职责完全相同，可以互相替代\n真实错误\n1 次\n作答次数\n1 次\n最近错误\n2026-12-14T01:10:24.950Z\n题目版本\n作答 v2 · 当前 v2\n最近作答\n2026-12-14T01:10:24.950Z · 课程练习 · 0 / 1 · 错误\n\n课程练习：作答 1 次 ·"
       }
     },
     {
@@ -358,7 +358,7 @@
       "name": "复练面板使用 retry 返回的公开题体且复练中隐藏标准答案",
       "ok": true,
       "detail": {
-        "text": "复练 · 真实作答\noperationId d8148dcd…\nv3\n\n题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口，成功后自动刷新错题本与真实统计。\n\n设 D={1,2,3,4}，R={<1,2>,<1,3>,<1,4>}。按照关系特点分类，该数据结构属于：\n\nA\n集合结构\nB\n线性结构\nC\n树形结构\nD\n图状结构\n提交复练作答\n取消复练"
+        "text": "复练 · 真实作答\noperationId 08af7488…\nv3\n\n题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口（按题目真实场景提交：课程/算法/408），成功后自动刷新错题本、概览统计与薄弱知识点。\n\n设 D={1,2,3,4}，R={<1,2>,<1,3>,<1,4>}。按照关系特点分类，该数据结构属于：\n\nA\n集合结构\nB\n线性结构\nC\n树形结构\nD\n图状结构\n提交复练作答\n取消复练"
       }
     },
     {
@@ -460,7 +460,7 @@
       "ok": true,
       "detail": {
         "rows": [
-          "cn-c01-n02-q2"
+          "ag-c01-n01-q1"
         ],
         "sceneCountsCourse": 1
       }
@@ -470,13 +470,22 @@
       "ok": true,
       "detail": {
         "nodeTitle": "数据结构基本概念",
-        "weakText": "薄弱知识点（真实错题证据）\n计算机网络\n薄弱 1 · 未学习 51（不计算百分比） · 已掌握 0\n网络分类与拓扑 · 真实错误 1 次 · 已作答 1 题 · 正确率 0%\n\n其余 3 门课程暂无薄弱知识点（未学习节点不显示百分比）：计算机组成原理 未学习 42；数据结构 未学习 56；操作系统 未学习 55。"
+        "weakText": "薄弱知识点（真实错题证据）\nAI Agent\n薄弱 1 · 未学习 47（不计算百分比） · 已掌握 0\nAgent 的定义与组成 · 真实错误 1 次 · 已作答 1 题 · 正确率 0%\n\n其余 7 门课程暂无薄弱知识点（未学习节点不显示百分比）：计算机网络 未学习 52；计算机组成原理 未学习 46；数据结构 未学习 63；数据库 未学习 50；深度学习 未学习 49；机器学习 未学习 49；操作系统 未学习 55。"
       }
     },
     {
       "name": "主流程 console 无 error",
-      "ok": true,
-      "detail": [],
+      "ok": false,
+      "detail": [
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
       "soft": true
     },
     {
@@ -534,24 +543,16 @@
     },
     {
       "name": "主流程与空态流程无 console error",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "证据截图齐全",
-      "ok": true,
+      "ok": false,
       "detail": [
-        "r6-review-overview-1440x900.png",
-        "r6-review-overview-1280x800.png",
-        "r6-review-mastery-1440x900.png",
-        "r6-review-normal-answer-1440x900.png",
-        "r6-review-real-wrong-answer-1440x900.png",
-        "r6-review-quarantine-1440x900.png",
-        "r6-review-exam-hidden-1440x900.png",
-        "r6-retry-answer-1440x900.png",
-        "r6-retry-submitted-1440x900.png",
-        "r6-review-after-retry-1440x900.png",
-        "r6-review-empty-1440x900.png"
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
       ]
     }
   ],
@@ -718,7 +719,7 @@
           "reviewPending": 1,
           "masteredNodes": 0,
           "learnedNodes": 1,
-          "unlearnedNodes": 205,
+          "unlearnedNodes": 412,
           "sceneCounts": {
             "all": 16,
             "course": 1,
@@ -755,7 +756,7 @@
         "ok": true,
         "totals": {
           "weakNodes": 1,
-          "unlearnedNodes": 205,
+          "unlearnedNodes": 412,
           "masteredNodes": 0
         },
         "courses": [
@@ -763,9 +764,17 @@
             "courseId": "course-data-structures",
             "name": "数据结构",
             "weakNodes": 1,
-            "unlearnedNodes": 56,
+            "unlearnedNodes": 63,
             "masteredNodes": 0,
             "attemptedNodes": 1
+          },
+          {
+            "courseId": "course-ai-agent",
+            "name": "AI Agent",
+            "weakNodes": 0,
+            "unlearnedNodes": 48,
+            "masteredNodes": 0,
+            "attemptedNodes": 0
           },
           {
             "courseId": "course-computer-network",
@@ -779,7 +788,31 @@
             "courseId": "course-computer-organization",
             "name": "计算机组成原理",
             "weakNodes": 0,
-            "unlearnedNodes": 42,
+            "unlearnedNodes": 46,
+            "masteredNodes": 0,
+            "attemptedNodes": 0
+          },
+          {
+            "courseId": "course-database",
+            "name": "数据库",
+            "weakNodes": 0,
+            "unlearnedNodes": 50,
+            "masteredNodes": 0,
+            "attemptedNodes": 0
+          },
+          {
+            "courseId": "course-deep-learning",
+            "name": "深度学习",
+            "weakNodes": 0,
+            "unlearnedNodes": 49,
+            "masteredNodes": 0,
+            "attemptedNodes": 0
+          },
+          {
+            "courseId": "course-machine-learning",
+            "name": "机器学习",
+            "weakNodes": 0,
+            "unlearnedNodes": 49,
             "masteredNodes": 0,
             "attemptedNodes": 0
           },
@@ -797,6 +830,14 @@
         "ok": true,
         "courses": [
           {
+            "courseId": "course-ai-agent",
+            "name": "AI Agent",
+            "questionCount": 146,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "courseId": "course-operating-system",
             "name": "操作系统",
             "questionCount": 211,
@@ -805,17 +846,41 @@
             "accuracy": null
           },
           {
+            "courseId": "course-database",
+            "name": "数据库",
+            "questionCount": 150,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "courseId": "course-data-structures",
             "name": "数据结构",
-            "questionCount": 122,
+            "questionCount": 262,
             "attempted": 1,
             "mastered": 0,
             "accuracy": 0
           },
           {
+            "courseId": "course-machine-learning",
+            "name": "机器学习",
+            "questionCount": 155,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
+            "courseId": "course-deep-learning",
+            "name": "深度学习",
+            "questionCount": 147,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "courseId": "course-computer-organization",
             "name": "计算机组成原理",
-            "questionCount": 93,
+            "questionCount": 177,
             "attempted": 0,
             "mastered": 0,
             "accuracy": null
@@ -831,29 +896,57 @@
         ],
         "subjects": [
           {
+            "subject": "AI Agent",
+            "questionCount": 146,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "subject": "操作系统",
-            "questionCount": 270,
+            "questionCount": 310,
             "attempted": 13,
             "mastered": 0,
             "accuracy": 0
           },
           {
+            "subject": "数据库",
+            "questionCount": 150,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "subject": "数据结构",
-            "questionCount": 284,
+            "questionCount": 462,
             "attempted": 19,
             "mastered": 0,
             "accuracy": 0
           },
           {
+            "subject": "机器学习",
+            "questionCount": 155,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
+            "subject": "深度学习",
+            "questionCount": 147,
+            "attempted": 0,
+            "mastered": 0,
+            "accuracy": null
+          },
+          {
             "subject": "计算机组成原理",
-            "questionCount": 190,
-            "attempted": 13,
+            "questionCount": 362,
+            "attempted": 14,
             "mastered": 0,
             "accuracy": 0
           },
           {
             "subject": "计算机网络",
-            "questionCount": 262,
+            "questionCount": 302,
             "attempted": 9,
             "mastered": 0,
             "accuracy": 0
@@ -884,7 +977,7 @@
         "reviewPending": 2,
         "masteredNodes": 0,
         "learnedNodes": 2,
-        "unlearnedNodes": 204,
+        "unlearnedNodes": 411,
         "sceneCounts": {
           "all": 17,
           "course": 2,
@@ -896,7 +989,7 @@
         "unresolvedAttempts": 70,
         "latestAttempts": 112,
         "coursesWithEvidence": 2,
-        "subjectsWithEvidence": 4,
+        "subjectsWithEvidence": 5,
         "activeExamQuestions": 0,
         "evidence": {
           "attempts": "catalog attempts table (scene: course, exam408)",
@@ -965,7 +1058,7 @@
         },
         "questions": [
           {
-            "questionId": "cn-c01-n02-q2",
+            "questionId": "ag-c01-n01-q1",
             "type": "single",
             "scenes": [
               "course"
@@ -1079,7 +1172,7 @@
           "reviewPending": 2,
           "masteredNodes": 0,
           "learnedNodes": 2,
-          "unlearnedNodes": 204,
+          "unlearnedNodes": 411,
           "sceneCounts": {
             "all": 17,
             "course": 2,
@@ -1091,7 +1184,7 @@
           "unresolvedAttempts": 70,
           "latestAttempts": 112,
           "coursesWithEvidence": 2,
-          "subjectsWithEvidence": 4,
+          "subjectsWithEvidence": 5,
           "activeExamQuestions": 0,
           "evidence": {
             "attempts": "catalog attempts table (scene: course, exam408)",
@@ -1161,7 +1254,7 @@
         },
         "questions": [
           {
-            "questionId": "cn-c01-n02-q2",
+            "questionId": "ag-c01-n01-q1",
             "type": "single",
             "scenes": [
               "course"
@@ -1275,7 +1368,7 @@
           "reviewPending": 1,
           "masteredNodes": 1,
           "learnedNodes": 2,
-          "unlearnedNodes": 204,
+          "unlearnedNodes": 411,
           "sceneCounts": {
             "all": 16,
             "course": 1,
@@ -1287,7 +1380,7 @@
           "unresolvedAttempts": 70,
           "latestAttempts": 112,
           "coursesWithEvidence": 2,
-          "subjectsWithEvidence": 4,
+          "subjectsWithEvidence": 5,
           "activeExamQuestions": 0,
           "evidence": {
             "attempts": "catalog attempts table (scene: course, exam408)",
@@ -1348,7 +1441,7 @@
         },
         "questions": [
           {
-            "questionId": "cn-c01-n02-q2",
+            "questionId": "ag-c01-n01-q1",
             "type": "single",
             "scenes": [
               "course"
@@ -1462,7 +1555,7 @@
           "reviewPending": 1,
           "masteredNodes": 1,
           "learnedNodes": 2,
-          "unlearnedNodes": 204,
+          "unlearnedNodes": 411,
           "sceneCounts": {
             "all": 16,
             "course": 1,
@@ -1474,7 +1567,7 @@
           "unresolvedAttempts": 70,
           "latestAttempts": 112,
           "coursesWithEvidence": 2,
-          "subjectsWithEvidence": 4,
+          "subjectsWithEvidence": 5,
           "activeExamQuestions": 0,
           "evidence": {
             "attempts": "catalog attempts table (scene: course, exam408)",
@@ -1533,7 +1626,7 @@
       "record": {
         "status": 200,
         "questionIds": [
-          "cn-c01-n02-q2"
+          "ag-c01-n01-q1"
         ]
       }
     },
@@ -1553,7 +1646,7 @@
   "fixtures": [
     {
       "kind": "publication-status",
-      "questionId": "cn-c01-n02-q2",
+      "questionId": "ag-c01-n01-q1",
       "status": "quarantined",
       "changedRows": 1,
       "synthetic": true,
@@ -1561,7 +1654,7 @@
     },
     {
       "kind": "publication-status",
-      "questionId": "cn-c01-n02-q2",
+      "questionId": "ag-c01-n01-q1",
       "status": "published",
       "changedRows": 1,
       "synthetic": true,
@@ -1569,7 +1662,7 @@
     },
     {
       "kind": "running-exam",
-      "questionId": "cn-c01-n02-q2",
+      "questionId": "ag-c01-n01-q1",
       "paperId": "r6-ui-fixture-paper",
       "deadline": "now+3600s",
       "synthetic": true,
@@ -1663,9 +1756,27 @@
       "description": "新账号真实空态：0 作答、0 错题、不预填进度（1440x900）"
     }
   ],
-  "consoleErrors": [],
+  "consoleErrors": [
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "empty: error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
   "pageErrors": [],
-  "failure": null,
+  "failure": {
+    "error": "AssertionError('主流程与空态流程无 console error :: [\"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\"]')",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\12638\\Desktop\\web\\scripts\\r6\\ui_evidence.py\", line 776, in main\n    check('主流程与空态流程无 console error', not console_errors, console_errors[:8])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\12638\\Desktop\\web\\scripts\\r6\\ui_evidence.py\", line 91, in check\n    raise AssertionError(name + ' :: ' + json.dumps(detail, ensure_ascii=False, default=str)[:1500])\nAssertionError: 主流程与空态流程无 console error :: [\"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\", \"error: Failed to load resource: the server responded with a status of 403 (Forbidden)\"]\n"
+  },
   "testCommands": [
     "node --check frontend/js/practice-view.js",
     "node scripts/test.js --frontend",
@@ -1678,5 +1789,5 @@
     "quarantine / running-exam states are DB fixtures on the isolated copy only (marked synthetic) and are reverted after screenshots.",
     "No backend file was modified; only frontend/js/practice-view.js and frontend/css/practice.css."
   ],
-  "ok": true
+  "ok": false
 }

@@ -3,70 +3,9 @@
   "account": "r3final",
   "dataDir": ".tmp/r3-final/db",
   "snapshot": {
-    "capturedAt": "2026-12-13T18:51:36+0800",
-    "sourceMtime": "2026-12-13T18:47:58+0800",
-    "copies": {
-      ".tmp\\r3-final\\db\\workspace.sqlite": {
-        "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
-        "bytes": 15794176,
-        "counts": {
-          "course_catalog": 8,
-          "knowledge_nodes": 489,
-          "questions": 1931,
-          "question_publications": 1931,
-          "papers": 21,
-          "attempts": 331,
-          "published": 1809,
-          "quarantined": 122,
-          "active_questions": 1809,
-          "quarantined_questions": 122,
-          "leaves": 413,
-          "chapters": 76,
-          "question_versions": 4146,
-          "courses_published_public": 8,
-          "course_ids": [
-            "course-ai-agent",
-            "course-computer-network",
-            "course-computer-organization",
-            "course-data-structures",
-            "course-database",
-            "course-deep-learning",
-            "course-machine-learning",
-            "course-operating-system"
-          ]
-        }
-      },
-      ".tmp\\r3-final\\db-exam\\workspace.sqlite": {
-        "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
-        "bytes": 15794176,
-        "counts": {
-          "course_catalog": 8,
-          "knowledge_nodes": 489,
-          "questions": 1931,
-          "question_publications": 1931,
-          "papers": 21,
-          "attempts": 331,
-          "published": 1809,
-          "quarantined": 122,
-          "active_questions": 1809,
-          "quarantined_questions": 122,
-          "leaves": 413,
-          "chapters": 76,
-          "question_versions": 4146,
-          "courses_published_public": 8,
-          "course_ids": [
-            "course-ai-agent",
-            "course-computer-network",
-            "course-computer-organization",
-            "course-data-structures",
-            "course-database",
-            "course-deep-learning",
-            "course-machine-learning",
-            "course-operating-system"
-          ]
-        }
-      }
-    },
+    "capturedAt": null,
+    "sourceMtime": null,
+    "copies": {},
     "note": "交付库一致性快照（SQLite backup API），交付库本身未修改；本结果中的课程/题量数字来自该快照的 catalog 接口。"
   },
   "viewports": [
@@ -75,77 +14,10 @@
     "1280x800"
   ],
   "theme": "dark（另含浅色主题截图）",
-  "generatedAt": "2026-12-13T18:54:01",
+  "generatedAt": "2026-12-14T09:42:49",
   "paidApiCalls": 0,
   "facts": {
-    "snapshot": {
-      "capturedAt": "2026-12-13T18:51:36+0800",
-      "source": ".tmp\\delivery\\db\\workspace.sqlite",
-      "sourceMtime": "2026-12-13T18:47:58+0800",
-      "sourceBytes": 15794176,
-      "copies": {
-        ".tmp\\r3-final\\db\\workspace.sqlite": {
-          "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
-          "bytes": 15794176,
-          "counts": {
-            "course_catalog": 8,
-            "knowledge_nodes": 489,
-            "questions": 1931,
-            "question_publications": 1931,
-            "papers": 21,
-            "attempts": 331,
-            "published": 1809,
-            "quarantined": 122,
-            "active_questions": 1809,
-            "quarantined_questions": 122,
-            "leaves": 413,
-            "chapters": 76,
-            "question_versions": 4146,
-            "courses_published_public": 8,
-            "course_ids": [
-              "course-ai-agent",
-              "course-computer-network",
-              "course-computer-organization",
-              "course-data-structures",
-              "course-database",
-              "course-deep-learning",
-              "course-machine-learning",
-              "course-operating-system"
-            ]
-          }
-        },
-        ".tmp\\r3-final\\db-exam\\workspace.sqlite": {
-          "sha256": "d0117e9a41c3983da96356094e3389284ce7aa42d5202272b545c08cf6430fe3",
-          "bytes": 15794176,
-          "counts": {
-            "course_catalog": 8,
-            "knowledge_nodes": 489,
-            "questions": 1931,
-            "question_publications": 1931,
-            "papers": 21,
-            "attempts": 331,
-            "published": 1809,
-            "quarantined": 122,
-            "active_questions": 1809,
-            "quarantined_questions": 122,
-            "leaves": 413,
-            "chapters": 76,
-            "question_versions": 4146,
-            "courses_published_public": 8,
-            "course_ids": [
-              "course-ai-agent",
-              "course-computer-network",
-              "course-computer-organization",
-              "course-data-structures",
-              "course-database",
-              "course-deep-learning",
-              "course-machine-learning",
-              "course-operating-system"
-            ]
-          }
-        }
-      }
-    },
+    "snapshot": {},
     "courses": [
       {
         "id": "course-ai-agent",
@@ -3204,8 +3076,8 @@
             "visibility": "public"
           }
         ],
-        "questions": 251,
-        "progressQuestionCount": 251,
+        "questions": 262,
+        "progressQuestionCount": 262,
         "questionIds": [
           "ds-c01-n1-q3",
           "ds-c01-n1-q5",
@@ -3228,6 +3100,7 @@
           "ds-c01-n5-q2",
           "ds-c01-n5-q3",
           "ds-c01-n5-r4q1",
+          "ds-c01-n6-q1",
           "ds-c01-n6-q2",
           "ds-c01-n6-q4",
           "ds-c01-n6-r4q1",
@@ -3255,9 +3128,11 @@
           "ds-c02-n5-r4q2",
           "ds-c02-n6-q1",
           "ds-c02-n6-q10",
+          "ds-c02-n6-q9",
           "ds-c02-n6-r4q1",
           "ds-c02-n6-r4q2",
           "ds-c03-n1-q1",
+          "ds-c03-n1-q4",
           "ds-c03-n1-q5",
           "ds-c03-n1-r4q1",
           "ds-c03-n2-q1",
@@ -3281,6 +3156,7 @@
           "ds-c03-n6-r4q1",
           "ds-c04-n1-q1",
           "ds-c04-n1-q2",
+          "ds-c04-n1-q4",
           "ds-c04-n1-r4q1",
           "ds-c04-n1-r4q2",
           "ds-c04-n2-q1",
@@ -3306,6 +3182,7 @@
           "ds-c04-n7-r4q2",
           "ds-c04-n7-r4q3",
           "ds-c05-n1-q10",
+          "ds-c05-n1-q12",
           "ds-c05-n1-q13",
           "ds-c05-n1-r4q1",
           "ds-c05-n1-r4q2",
@@ -3314,6 +3191,7 @@
           "ds-c05-n2-q7",
           "ds-c05-n2-r4q1",
           "ds-c05-n3-q5",
+          "ds-c05-n3-q6",
           "ds-c05-n3-q7",
           "ds-c05-n3-r4q1",
           "ds-c05-n4-q5",
@@ -3366,6 +3244,8 @@
           "ds-c07-n1-q3",
           "ds-c07-n1-r4q1",
           "ds-c07-n2-q1",
+          "ds-c07-n2-q4",
+          "ds-c07-n2-q5",
           "ds-c07-n2-r4q1",
           "ds-c07-n2-r4q2",
           "ds-c07-n2-r4q3",
@@ -3374,6 +3254,7 @@
           "ds-c07-n3-q3",
           "ds-c07-n3-r4q1",
           "ds-c07-n4-q1",
+          "ds-c07-n4-q4",
           "ds-c07-n4-q5",
           "ds-c07-n4-r4q1",
           "ds-c07-n5-q1",
@@ -3404,6 +3285,7 @@
           "ds-c08-n5-q1",
           "ds-c08-n5-q3",
           "ds-c08-n5-r4q1",
+          "ds-c08-n6-q1",
           "ds-c08-n6-q2",
           "ds-c08-n6-q3",
           "ds-c08-n6-r4q1",
@@ -3419,6 +3301,7 @@
           "ds-c09-n2-q5",
           "ds-c09-n2-r4q1",
           "ds-c09-n3-q1",
+          "ds-c09-n3-q2",
           "ds-c09-n3-q3",
           "ds-c09-n3-r4q1",
           "ds-c09-n4-q1",
@@ -5467,8 +5350,8 @@
             "visibility": "public"
           }
         ],
-        "questions": 169,
-        "progressQuestionCount": 169,
+        "questions": 177,
+        "progressQuestionCount": 177,
         "questionIds": [
           "co-c01-n1-q1",
           "co-c01-n1-q3",
@@ -5507,6 +5390,7 @@
           "co-c02-n3-r4q1",
           "co-c02-n4-q1",
           "co-c02-n4-q3",
+          "co-c02-n4-q4",
           "co-c02-n4-r4q1",
           "co-c02-n4-r4q2",
           "co-c02-n5-q1",
@@ -5540,7 +5424,9 @@
           "co-c03-n4-q4",
           "co-c03-n5-q1",
           "co-c03-n5-q3",
+          "co-c03-n5-q4",
           "co-c03-n5-r4q1",
+          "co-c03-n6-q1",
           "co-c03-n6-q2",
           "co-c03-n6-q3",
           "co-c03-n6-r4q1",
@@ -5557,6 +5443,7 @@
           "co-c04-n3-q2",
           "co-c04-n3-q4",
           "co-c04-n3-r4q1",
+          "co-c04-n4-q1",
           "co-c04-n4-q2",
           "co-c04-n4-q4",
           "co-c04-n4-r4q1",
@@ -5564,6 +5451,7 @@
           "co-c04-n5-q3",
           "co-c04-n5-q5",
           "co-c04-n5-r4q1",
+          "co-c04-n6-q1",
           "co-c04-n6-q2",
           "co-c04-n6-q4",
           "co-c04-n6-r4q1",
@@ -5577,6 +5465,7 @@
           "co-c05-n1-r4q1",
           "co-c05-n2-q1",
           "co-c05-n2-q4",
+          "co-c05-n2-q5",
           "co-c05-n2-r4q1",
           "co-c05-n3-q1",
           "co-c05-n3-q2",
@@ -5584,8 +5473,10 @@
           "co-c05-n3-r4q1",
           "co-c05-n4-q1",
           "co-c05-n4-q2",
+          "co-c05-n4-q3",
           "co-c05-n4-r4q1",
           "co-c05-n5-q2",
+          "co-c05-n5-q3",
           "co-c05-n5-q4",
           "co-c05-n5-r4q1",
           "co-c05-n6-q1",
@@ -6473,9 +6364,9 @@
   },
   "checks": [
     {
-      "check": "测试账号注册（隔离副本）",
+      "check": "测试账号登录（隔离副本）",
       "ok": true,
-      "detail": "{\"ok\": true, \"username\": \"r3final\"}"
+      "detail": "HTTP 200"
     },
     {
       "check": "接口返回已发布公开课程 8 门",
@@ -6725,7 +6616,7 @@
     {
       "check": "详情练习实战列出真实配题",
       "ok": true,
-      "detail": "rows=4"
+      "detail": "rows=5"
     },
     {
       "check": "Esc 关闭详情弹窗",
@@ -6753,9 +6644,9 @@
       "detail": ""
     },
     {
-      "check": "练习中栏列出 251 道已发布题",
+      "check": "练习中栏列出 262 道已发布题",
       "ok": true,
-      "detail": "rows=251"
+      "detail": "rows=262"
     },
     {
       "check": "练习左章节树列出 10 章",
@@ -6877,7 +6768,7 @@
     {
       "check": "书架继续学习条记录真实上次位置",
       "ok": true,
-      "detail": "expect=数据结构 text=auto_stories\n上次学习\n数据结构 · 绪论与算法复杂度 / 逻辑结构与存储结构\n真实进度：已作答 2 / 251 题（1%）\n继续学习 →"
+      "detail": "expect=数据结构 text=auto_stories\n上次学习\n数据结构 · 绪论与算法复杂度 / 逻辑结构与存储结构\n真实进度：已作答 2 / 262 题（1%）\n继续学习 →"
     },
     {
       "check": "1664 书架渲染全部课程",
