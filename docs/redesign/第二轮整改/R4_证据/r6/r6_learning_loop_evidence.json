@@ -1,10 +1,10 @@
 {
   "task": "R6 unified learning loop · real data + synthetic flow evidence",
-  "generatedAt": "2026-12-13T08:42:22.167Z",
+  "generatedAt": "2026-12-14T01:09:26.905Z",
   "sourceDatabase": {
     "path": ".tmp\\delivery\\db\\workspace.sqlite",
-    "sizeBytes": 7540736,
-    "sha256": "9a24e75ab89a4da689ba53c0389f3928f17dcd2803a722ffd6c0a6b433d086ab",
+    "sizeBytes": 17051648,
+    "sha256": "4e11f2bac35623a650dfd25711e6c442e6caea02ffd80a3876a99e28168d9280",
     "walBytes": 0
   },
   "copyDatabase": ".tmp\\r6\\db\\delivery-copy.sqlite",
@@ -40,36 +40,36 @@
       "withPaper": 329,
       "withoutPaper": 2,
       "missingQuestionRows": 47,
-      "quarantinedQuestionAttempts": 16,
-      "publishedQuestionAttempts": 80,
+      "quarantinedQuestionAttempts": 14,
+      "publishedQuestionAttempts": 82,
       "unpublishedQuestionAttempts": 235
     },
     "publications": [
       {
         "status": "published",
-        "n": 677
+        "n": 2034
       },
       {
         "status": "quarantined",
-        "n": 181
+        "n": 88
       }
     ],
     "questions": {
-      "total": 858,
+      "total": 2122,
       "byScene": [
         {
           "scene": "course",
-          "n": 522
+          "n": 1491
         },
         {
           "scene": "exam408",
-          "n": 336
+          "n": 631
         }
       ],
       "byVisibility": [
         {
           "visibility": "public_fixed",
-          "n": 858
+          "n": 2122
         }
       ]
     },
@@ -106,7 +106,7 @@
         "key": "local-account-v1"
       }
     ],
-    "serverNow": 1797151342.153755,
+    "serverNow": 1797210566.8102229,
     "runningPaperExpired": [
       {
         "id": "paper-c3d9bee44715bbc6bb07839915fce47ffc5063f8",
@@ -121,11 +121,19 @@
     "userVersion": 3,
     "hasAttemptsTable": false,
     "catalogSchema": null,
-    "practiceEventRows": 0,
-    "practiceUserIds": [],
-    "spaceUserIds": [],
+    "practiceEventRows": 25,
+    "practiceUserIds": [
+      {
+        "user_id": "practice:123456"
+      }
+    ],
+    "spaceUserIds": [
+      {
+        "user_id": "space:123456"
+      }
+    ],
     "cleanupMarker": {
-      "value": "{\"doneAt\":\"2026-12-10T11:37:49.598Z\",\"counts\":{\"entities\":0,\"artifacts\":0,\"meta\":0,\"workspaces\":0,\"jobs\":0},\"auto\":true}"
+      "value": "{\"doneAt\":\"2026-10-24T17:38:11.687Z\",\"counts\":{\"entities\":0,\"artifacts\":0,\"meta\":6,\"workspaces\":0,\"jobs\":0},\"auto\":true}"
     },
     "legacyWorkspaceRecords": {
       "workspaces": 1,
@@ -160,7 +168,7 @@
       "reviewPending": 1,
       "masteredNodes": 0,
       "learnedNodes": 1,
-      "unlearnedNodes": 168,
+      "unlearnedNodes": 412,
       "sceneCounts": {
         "all": 16,
         "course": 1,
@@ -440,7 +448,7 @@
     "weakPoints": {
       "totals": {
         "weakNodes": 1,
-        "unlearnedNodes": 168,
+        "unlearnedNodes": 412,
         "masteredNodes": 0
       },
       "courses": [
@@ -448,7 +456,7 @@
           "courseId": "course-data-structures",
           "name": "数据结构",
           "weakNodes": 1,
-          "unlearnedNodes": 56,
+          "unlearnedNodes": 63,
           "masteredNodes": 0,
           "attemptedNodes": 1,
           "sample": [
@@ -457,7 +465,7 @@
               "title": "数据结构基本概念",
               "level": 1,
               "parentId": "ds-c01",
-              "questionCount": 2,
+              "questionCount": 3,
               "attempted": 1,
               "mastered": 0,
               "wrongCount": 2,
@@ -468,10 +476,19 @@
           ]
         },
         {
+          "courseId": "course-ai-agent",
+          "name": "AI Agent",
+          "weakNodes": 0,
+          "unlearnedNodes": 48,
+          "masteredNodes": 0,
+          "attemptedNodes": 0,
+          "sample": []
+        },
+        {
           "courseId": "course-computer-network",
           "name": "计算机网络",
           "weakNodes": 0,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 52,
           "masteredNodes": 0,
           "attemptedNodes": 0,
           "sample": []
@@ -480,7 +497,34 @@
           "courseId": "course-computer-organization",
           "name": "计算机组成原理",
           "weakNodes": 0,
-          "unlearnedNodes": 42,
+          "unlearnedNodes": 46,
+          "masteredNodes": 0,
+          "attemptedNodes": 0,
+          "sample": []
+        },
+        {
+          "courseId": "course-database",
+          "name": "数据库",
+          "weakNodes": 0,
+          "unlearnedNodes": 50,
+          "masteredNodes": 0,
+          "attemptedNodes": 0,
+          "sample": []
+        },
+        {
+          "courseId": "course-deep-learning",
+          "name": "深度学习",
+          "weakNodes": 0,
+          "unlearnedNodes": 49,
+          "masteredNodes": 0,
+          "attemptedNodes": 0,
+          "sample": []
+        },
+        {
+          "courseId": "course-machine-learning",
+          "name": "机器学习",
+          "weakNodes": 0,
+          "unlearnedNodes": 49,
           "masteredNodes": 0,
           "attemptedNodes": 0,
           "sample": []
@@ -489,7 +533,7 @@
           "courseId": "course-operating-system",
           "name": "操作系统",
           "weakNodes": 0,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 55,
           "masteredNodes": 0,
           "attemptedNodes": 0,
           "sample": []
@@ -499,88 +543,172 @@
     "mastery": {
       "courses": [
         {
-          "courseId": "course-operating-system",
-          "name": "操作系统",
-          "questionCount": 98,
+          "courseId": "course-ai-agent",
+          "name": "AI Agent",
+          "questionCount": 146,
           "attempted": 0,
           "mastered": 0,
           "accuracy": null,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 48,
+          "weakNodes": 0,
+          "masteredNodes": 0
+        },
+        {
+          "courseId": "course-operating-system",
+          "name": "操作系统",
+          "questionCount": 211,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 55,
+          "weakNodes": 0,
+          "masteredNodes": 0
+        },
+        {
+          "courseId": "course-database",
+          "name": "数据库",
+          "questionCount": 150,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 50,
           "weakNodes": 0,
           "masteredNodes": 0
         },
         {
           "courseId": "course-data-structures",
           "name": "数据结构",
-          "questionCount": 122,
+          "questionCount": 262,
           "attempted": 1,
           "mastered": 0,
           "accuracy": 0.0,
-          "unlearnedNodes": 56,
+          "unlearnedNodes": 63,
           "weakNodes": 1,
+          "masteredNodes": 0
+        },
+        {
+          "courseId": "course-machine-learning",
+          "name": "机器学习",
+          "questionCount": 155,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 49,
+          "weakNodes": 0,
+          "masteredNodes": 0
+        },
+        {
+          "courseId": "course-deep-learning",
+          "name": "深度学习",
+          "questionCount": 147,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 49,
+          "weakNodes": 0,
           "masteredNodes": 0
         },
         {
           "courseId": "course-computer-organization",
           "name": "计算机组成原理",
-          "questionCount": 93,
+          "questionCount": 177,
           "attempted": 0,
           "mastered": 0,
           "accuracy": null,
-          "unlearnedNodes": 42,
+          "unlearnedNodes": 46,
           "weakNodes": 0,
           "masteredNodes": 0
         },
         {
           "courseId": "course-computer-network",
           "name": "计算机网络",
-          "questionCount": 93,
+          "questionCount": 205,
           "attempted": 0,
           "mastered": 0,
           "accuracy": null,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 52,
           "weakNodes": 0,
           "masteredNodes": 0
         }
       ],
       "subjects": [
         {
+          "subject": "AI Agent",
+          "questionCount": 146,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 48,
+          "masteredNodes": 0,
+          "weakNodes": 0
+        },
+        {
           "subject": "操作系统",
-          "questionCount": 123,
+          "questionCount": 310,
           "attempted": 13,
           "mastered": 0,
           "accuracy": 0.0,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 55,
+          "masteredNodes": 0,
+          "weakNodes": 0
+        },
+        {
+          "subject": "数据库",
+          "questionCount": 150,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 50,
           "masteredNodes": 0,
           "weakNodes": 0
         },
         {
           "subject": "数据结构",
-          "questionCount": 280,
+          "questionCount": 462,
           "attempted": 19,
           "mastered": 0,
           "accuracy": 0.0,
-          "unlearnedNodes": 56,
+          "unlearnedNodes": 63,
           "masteredNodes": 0,
           "weakNodes": 1
         },
         {
+          "subject": "机器学习",
+          "questionCount": 155,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 49,
+          "masteredNodes": 0,
+          "weakNodes": 0
+        },
+        {
+          "subject": "深度学习",
+          "questionCount": 147,
+          "attempted": 0,
+          "mastered": 0,
+          "accuracy": null,
+          "unlearnedNodes": 49,
+          "masteredNodes": 0,
+          "weakNodes": 0
+        },
+        {
           "subject": "计算机组成原理",
-          "questionCount": 156,
-          "attempted": 13,
+          "questionCount": 362,
+          "attempted": 14,
           "mastered": 0,
           "accuracy": 0.0,
-          "unlearnedNodes": 42,
+          "unlearnedNodes": 46,
           "masteredNodes": 0,
           "weakNodes": 0
         },
         {
           "subject": "计算机网络",
-          "questionCount": 118,
+          "questionCount": 302,
           "attempted": 9,
           "mastered": 0,
           "accuracy": 0.0,
-          "unlearnedNodes": 35,
+          "unlearnedNodes": 52,
           "masteredNodes": 0,
           "weakNodes": 0
         }
@@ -636,7 +764,7 @@
     },
     "personalLinks": {
       "personalNode": "r6-evidence-personal-node",
-      "publicTarget": "cn-c01",
+      "publicTarget": "ag-c01",
       "synthetic": true,
       "created": true,
       "replayed": true,
@@ -680,7 +808,7 @@
     {
       "name": "delivery DB has a real quarantine history",
       "ok": true,
-      "detail": 16
+      "detail": 14
     },
     {
       "name": "delivery running paper is listed with its raw status",
