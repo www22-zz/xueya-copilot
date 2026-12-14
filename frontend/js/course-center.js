@@ -383,25 +383,60 @@
       error: ''
     };
   }
+  function courseKey(course) { return String((course && course.id) || '').toLowerCase(); }
   function bookArt(course) {
-    var id = String(course.id || '').toLowerCase();
+    var id = courseKey(course);
+    var svg = function (inner) { return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>'; };
     if (id.indexOf('data-structures') >= 0) {
-      return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M110 26 62 62M110 26 158 62M62 62 38 96M62 62 88 96M158 62 134 96M158 62 184 96"/></g><g fill="currentColor"><circle cx="110" cy="26" r="7"/><circle cx="62" cy="62" r="6"/><circle cx="158" cy="62" r="6"/><circle cx="38" cy="96" r="4.5"/><circle cx="88" cy="96" r="4.5"/><circle cx="134" cy="96" r="4.5"/><circle cx="184" cy="96" r="4.5"/></g></svg>';
-    }
-    if (id.indexOf('operating') >= 0) {
-      return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="42" y="30" width="136" height="24" rx="6"/><rect x="42" y="62" width="136" height="24" rx="6"/><rect x="42" y="94" width="136" height="16" rx="5"/><path d="M70 42h44M70 74h70M70 102h30"/><circle cx="156" cy="102" r="3" fill="currentColor" stroke="none"/></g></svg>';
+      return svg('<path d="M110 24 64 58M110 24 156 58M64 58 40 92M64 58 88 92M156 58 132 92M156 58 180 92"/><g fill="currentColor" stroke="none"><circle cx="110" cy="24" r="6"/><circle cx="64" cy="58" r="5"/><circle cx="156" cy="58" r="5"/><circle cx="40" cy="92" r="3.5"/><circle cx="88" cy="92" r="3.5"/><circle cx="132" cy="92" r="3.5"/><circle cx="180" cy="92" r="3.5"/></g>');
     }
     if (id.indexOf('organization') >= 0) {
-      return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="78" y="38" width="64" height="54" rx="8"/><path d="M78 56H58m-0 0v-18m0 0h20m62 18h20m0 0V38m0 0h-20M78 76H58m0 0v18m0 0h20m62-18h20m0 0v18m0 0h-20"/><path d="M98 52h24M98 64h16M98 76h20"/></g><g fill="currentColor"><circle cx="110" cy="46" r="2.4"/><circle cx="110" cy="58" r="2.4"/><circle cx="110" cy="70" r="2.4"/></g></svg>';
+      return svg('<rect x="80" y="34" width="60" height="62" rx="7"/><rect x="96" y="50" width="28" height="30" rx="3"/><path d="M80 49H61m0 0V33m0 0h19m59 16h19m0 0V33m0 0h-19M80 83H61m0 0v16m0 0h19m59-16h19m0 0v16m0 0h-19M96 42v8M124 42v8M96 80v8M124 80v8"/><g fill="currentColor" stroke="none"><circle cx="70" cy="33" r="2.4"/><circle cx="150" cy="33" r="2.4"/><circle cx="70" cy="99" r="2.4"/><circle cx="150" cy="99" r="2.4"/></g>');
+    }
+    if (id.indexOf('operating') >= 0) {
+      return svg('<path d="M28 27h136" opacity=".5"/><rect x="38" y="34" width="58" height="17" rx="4"/><rect x="104" y="34" width="34" height="17" rx="4" opacity=".55"/><rect x="56" y="61" width="82" height="17" rx="4"/><path d="M25 96h52M25 108h76M25 120h43" opacity=".55"/><path d="M154 57v50M154 70h20M154 88h20M154 106h20" opacity=".65"/><g fill="currentColor" stroke="none"><circle cx="180" cy="57" r="3"/><circle cx="180" cy="88" r="3"/><circle cx="180" cy="106" r="3"/></g>');
     }
     if (id.indexOf('network') >= 0) {
-      return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M42 34 110 62 178 34M42 96 110 68 178 96M42 34v62M178 34v62M110 62v6"/><circle cx="42" cy="34" r="6"/><circle cx="178" cy="34" r="6"/><circle cx="42" cy="96" r="6"/><circle cx="178" cy="96" r="6"/><circle cx="110" cy="65" r="9"/></g></svg>';
+      return svg('<path d="M38 30 110 61 182 30M38 100 110 69 182 100M38 30v70M182 30v70M110 61v8"/><g fill="currentColor" stroke="none"><circle cx="38" cy="30" r="5"/><circle cx="110" cy="61" r="8"/><circle cx="182" cy="30" r="5"/><circle cx="38" cy="100" r="5"/><circle cx="182" cy="100" r="5"/><circle cx="74" cy="47" r="2.2"/><circle cx="146" cy="47" r="2.2"/></g><path d="M74 47h72" stroke-dasharray="2 6" opacity=".5"/>');
     }
-    return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="110" cy="66" rx="78" ry="30" transform="rotate(-18 110 66)"/><ellipse cx="110" cy="66" rx="48" ry="18" transform="rotate(22 110 66)"/><circle cx="110" cy="66" r="9" fill="currentColor" stroke="none"/><circle cx="172" cy="48" r="4.5" fill="currentColor" stroke="none"/><circle cx="48" cy="82" r="3.5" fill="currentColor" stroke="none"/></g></svg>';
+    if (id.indexOf('database') >= 0) {
+      return svg('<rect x="22" y="24" width="82" height="26" rx="4"/><path d="M22 36h82M22 47h82" opacity=".45"/><path d="M44 50v10m0 0h26m0 0v7" opacity=".65"/><rect x="72" y="67" width="92" height="28" rx="4"/><path d="M72 80h92M72 91h92" opacity=".45"/><rect x="142" y="24" width="56" height="26" rx="4"/><path d="M142 36h56M142 47h56" opacity=".45"/><path d="M170 50v10m0 0h-52m0 0v7" opacity=".65"/><g fill="currentColor" stroke="none"><circle cx="30" cy="30" r="2"/><circle cx="80" cy="73" r="2"/><circle cx="150" cy="30" r="2"/></g>');
+    }
+    if (id.indexOf('machine-learning') >= 0) {
+      return svg('<path d="M32 18v92h164" opacity=".6"/><path d="M44 25v84M32 104h156" opacity=".28"/><path d="M48 88C82 76 94 40 126 34c28-6 40 12 60 4"/><g fill="currentColor" stroke="none"><circle cx="60" cy="74" r="4"/><circle cx="78" cy="80" r="4"/><circle cx="92" cy="60" r="4"/><circle cx="116" cy="48" r="4"/><rect x="126" y="28" width="5" height="5" transform="rotate(45 128.5 30.5)"/><rect x="152" y="34" width="5" height="5" transform="rotate(45 154.5 36.5)"/><rect x="166" y="30" width="5" height="5" transform="rotate(45 168.5 32.5)"/></g>');
+    }
+    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) {
+      return svg('<path d="M45 34 94 22 143 38 178 30M45 66 94 52 143 68 178 58M45 98 94 84 143 98 178 88M45 34v64M94 22v62M143 38v60M178 30v58"/><path d="M45 34 94 52M45 66 94 52M94 22 143 38M94 52 143 68M94 84 143 98M143 38 178 58M143 68 178 58M143 98 178 88" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="45" cy="34" r="3.5"/><circle cx="45" cy="66" r="3.5"/><circle cx="45" cy="98" r="3.5"/><circle cx="94" cy="22" r="3.5"/><circle cx="94" cy="52" r="3.5"/><circle cx="94" cy="84" r="3.5"/><circle cx="143" cy="38" r="3.5"/><circle cx="143" cy="68" r="3.5"/><circle cx="143" cy="98" r="3.5"/><circle cx="178" cy="30" r="3.5"/><circle cx="178" cy="58" r="3.5"/><circle cx="178" cy="88" r="3.5"/></g>');
+    }
+    if (id.indexOf('agent') >= 0) {
+      return svg('<rect x="82" y="44" width="56" height="44" rx="9"/><path d="M110 44V26M110 26l10-8M110 26l-10-8" opacity=".7"/><rect x="18" y="20" width="44" height="22" rx="5"/><rect x="18" y="88" width="44" height="22" rx="5"/><rect x="158" y="20" width="44" height="22" rx="5"/><rect x="158" y="88" width="44" height="22" rx="5"/><path d="M62 31h10c8 0 10 8 10 18M62 99h10c8 0 10-8 10-18M148 31h-10c-8 0-10 8-10 18M148 99h-10c-8 0-10-8-10-18" opacity=".8"/><path d="M38 20V8h36M38 110V122h36M182 20V8h-36M182 110V122h-36" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="28" cy="31" r="2.5"/><circle cx="28" cy="99" r="2.5"/><circle cx="192" cy="31" r="2.5"/><circle cx="192" cy="99" r="2.5"/><circle cx="110" cy="66" r="5"/></g>');
+    }
+    return svg('<path d="M40 78 92 42 150 54 180 92"/><ellipse cx="110" cy="70" rx="58" ry="18" transform="rotate(-12 110 70)" opacity=".5"/><circle cx="40" cy="78" r="4"/><circle cx="92" cy="42" r="4"/><circle cx="150" cy="54" r="4"/><circle cx="180" cy="92" r="4"/>');
   }
-  function bookTint(index) {
-    var palette = ['#3a2f6e', '#22384d', '#2f3355', '#3c2b4e', '#24394b', '#3a3040'];
-    return palette[index % palette.length];
+  function bookTint(course) {
+    var id = courseKey(course);
+    if (id.indexOf('data-structures') >= 0) return '#40386b';
+    if (id.indexOf('organization') >= 0) return '#29475e';
+    if (id.indexOf('operating') >= 0) return '#30504d';
+    if (id.indexOf('network') >= 0) return '#3d435f';
+    if (id.indexOf('database') >= 0) return '#51443d';
+    if (id.indexOf('machine-learning') >= 0) return '#304e60';
+    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) return '#49365b';
+    if (id.indexOf('agent') >= 0) return '#514064';
+    var hash = 0; for (var i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) % 997;
+    return ['#3a2f6e', '#22384d', '#2f3355', '#3c2b4e'][hash % 4];
+  }
+  function bookInk(course) {
+    var id = courseKey(course);
+    if (id.indexOf('data-structures') >= 0) return '#cabdf2';
+    if (id.indexOf('organization') >= 0) return '#a9d6ee';
+    if (id.indexOf('operating') >= 0) return '#a9ddcd';
+    if (id.indexOf('network') >= 0) return '#b3c6f2';
+    if (id.indexOf('database') >= 0) return '#e8c39a';
+    if (id.indexOf('machine-learning') >= 0) return '#aedae8';
+    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) return '#d9b9ee';
+    if (id.indexOf('agent') >= 0) return '#d7bcf4';
+    return '#c7bdf0';
   }
 
   function continueMarkup() {
@@ -428,7 +463,7 @@
     var personal = isPersonal(course);
     var disabled = !!counts.error;
     var lastBadge = S.last && S.last.course === course.id;
-    var inner = '<span class="ccv-book__cover" style="--ccv-book-tint:' + bookTint(index) + '">' +
+    var inner = '<span class="ccv-book__cover" style="--ccv-book-tint:' + bookTint(course) + ';--ccv-book-ink:' + bookInk(course) + '">' +
       '<span class="ccv-book__spine" aria-hidden="true"></span>' +
       '<span class="ccv-book__kicker">' + esc(personal ? '个人课程' : '平台课程') + '</span>' +
       '<strong class="ccv-book__name">' + esc(course.name) + '</strong>' +
@@ -469,10 +504,18 @@
         body = emptyState('没有匹配的课程', '换个关键词或切换分类看看。');
       } else {
         var groups = [];
+        var basicIds = ['course-data-structures', 'course-computer-organization', 'course-operating-system', 'course-computer-network', 'course-database'];
+        var frontierIds = ['course-machine-learning', 'course-deep-learning', 'course-ai-agent'];
         var platform = list.filter(function (item) { return !isPersonal(item.course); });
         var personal = list.filter(function (item) { return isPersonal(item.course); });
-        if (platform.length) groups.push('<section class="ccv-shelf-group"><h2>平台课程</h2><div class="ccv-books-grid">' + platform.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
-        if (personal.length) groups.push('<section class="ccv-shelf-group"><h2>个人课程</h2><div class="ccv-books-grid">' + personal.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
+        function groupOf(item) { var id = courseKey(item.course); return basicIds.indexOf(id) >= 0 ? 'basic' : frontierIds.indexOf(id) >= 0 ? 'frontier' : 'other'; }
+        var basic = basicIds.map(function (id) { return platform.filter(function (item) { return courseKey(item.course) === id; })[0]; }).filter(Boolean);
+        var frontier = frontierIds.map(function (id) { return platform.filter(function (item) { return courseKey(item.course) === id; })[0]; }).filter(Boolean);
+        var other = platform.filter(function (item) { return groupOf(item) === 'other'; });
+        if (basic.length) groups.push('<section class="ccv-shelf-group"><h2>计算机专业基础</h2><div class="ccv-books-grid">' + basic.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
+        if (frontier.length) groups.push('<section class="ccv-shelf-group"><h2>人工智能与前沿技术</h2><div class="ccv-books-grid">' + frontier.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
+        if (other.length) groups.push('<section class="ccv-shelf-group"><h2>其他平台课程</h2><div class="ccv-books-grid">' + other.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
+        if (personal.length) groups.push('<section class="ccv-shelf-group"><h2>我的自建课程</h2><div class="ccv-books-grid">' + personal.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
         body = groups.join('');
       }
     }
@@ -660,7 +703,7 @@
     var course = S.course || {};
     if (S.tab === 'overview') {
       return '<header class="ccv-course-hero">' +
-        '<div class="ccv-course-hero__cover" style="--ccv-book-tint:' + bookTint(0) + '"><span class="ccv-book__spine" aria-hidden="true"></span>' +
+        '<div class="ccv-course-hero__cover" style="--ccv-book-tint:' + bookTint(course) + ';--ccv-book-ink:' + bookInk(course) + '"><span class="ccv-book__spine" aria-hidden="true"></span>' +
         '<span class="ccv-book__kicker">' + esc(isPersonal(course) ? '个人课程' : '平台课程') + '</span>' +
         '<strong class="ccv-book__name">' + esc(course.name || '课程') + '</strong>' +
         '<span class="ccv-book__art" aria-hidden="true">' + bookArt(course) + '</span>' +
@@ -681,7 +724,7 @@
       '<div class="ccv-head-actions"><button type="button" class="ccv-btn" data-ccv-goto-overview>← 课程概览</button></div></header>';
   }
   function tabsMarkup() {
-    var tabs = [['overview', '课程概览'], ['graph', '知识图谱'], ['practice', '章节练习'], ['materials', '课程资料']];
+    var tabs = [['overview', '课程概览'], ['graph', '知识星轨'], ['practice', '章节练习'], ['materials', '课程资料']];
     return '<nav class="ccv-tabs" role="tablist" aria-label="课程内页">' + tabs.map(function (item) {
       var active = S.tab === item[0] || (S.tab === 'overview' && item[0] === 'overview');
       return '<button type="button" role="tab" aria-selected="' + active + '" class="ccv-tab' + (active ? ' is-active' : '') + '" data-ccv-tab="' + item[0] + '">' + item[1] + '</button>';
@@ -696,7 +739,7 @@
       bindCourse();
       return;
     }
-    var crumb = S.tab === 'overview' ? '' : '<p class="ccv-breadcrumb"><a href="#space/learn">课程书架</a><span aria-hidden="true">/</span><a href="#' + courseUrl(S.courseId) + '">' + esc(S.course.name || '课程') + '</a><span aria-hidden="true">/</span><span>' + esc({ graph: '知识图谱', practice: '章节练习', materials: '课程资料' }[S.tab] || '') + '</span></p>';
+    var crumb = S.tab === 'overview' ? '' : '<p class="ccv-breadcrumb"><a href="#space/learn">课程书架</a><span aria-hidden="true">/</span><a href="#' + courseUrl(S.courseId) + '">' + esc(S.course.name || '课程') + '</a><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '章节练习', materials: '课程资料' }[S.tab] || '') + '</span></p>';
     var tabBody;
     if (S.tab === 'graph') tabBody = graphTabMarkup();
     else if (S.tab === 'practice') tabBody = practiceTabMarkup();

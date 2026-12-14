@@ -90,3 +90,25 @@ html[data-theme=dark] .csm2-stage{background:radial-gradient(ellipse 70% 80% at 
 @media(max-width:1100px){.csm2-stage{height:clamp(430px,calc(100vh - 380px),620px);min-height:430px}.csm2-corner{display:none}}
 @media(max-width:760px){.csm2-bar{align-items:stretch}.csm2-search{max-width:none}.csm2-tip{text-align:left}.csm2-stage{height:430px}}
 @media(prefers-reduced-motion:reduce){.csm2 *,.csm2 *::before,.csm2 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* Font/contrast root-cause fix: no inherited stroke/filter/shadow on SVG text,
+   lighter weight than the previous 600; geometry and fills stay crisp at DPR 1/2. */
+.csm2-svg text{stroke:none!important;filter:none!important;text-shadow:none!important;paint-order:fill;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+.csm2-card .csm2-title{fill:#dbe4f3;font-size:15px;font-weight:500;letter-spacing:0}
+.csm2-card .csm2-sub{fill:#8f9fba;font-size:12px;font-weight:400}
+.csm2-card .csm2-count{fill:#8393ad;font-size:11.5px}
+.csm2-card .csm2-chevron{fill:#93a5c1}
+.csm2-card rect{fill:#141d2e;stroke:#35445f;stroke-width:1}
+.csm2-chapter rect{fill:#172235}
+.csm2-chapter.is-expanded rect{fill:#2b261b;stroke:#e2c27a;stroke-width:1.5;filter:drop-shadow(0 0 7px rgba(226,194,122,.22))}
+.csm2-root rect{fill:#1e2340;stroke:#e2c27a;stroke-width:1.4;filter:drop-shadow(0 0 9px rgba(226,194,122,.18))}
+.csm2-root-title{fill:#f1e9d2;font-weight:600}
+.csm2-root-eyebrow{fill:#cdb87e}
+.csm2-root-star{fill:#e2c27a}
+.csm2-rail{stroke:#4b6a7c;stroke-width:1.05;opacity:.8}
+.csm2-rail.is-active{stroke:#e2c27a;stroke-width:1.6;opacity:1;filter:drop-shadow(0 0 3px rgba(226,194,122,.38))}
+.csm2-branch.is-active{stroke:#e2c27a;stroke-width:1.45}
+.csm2-flow{stroke:#82b6c6;stroke-width:1.7;opacity:.72}
+.csm2-card.is-entering{animation:csm2-card-in .32s cubic-bezier(.23,1,.32,1) both}
+.csm2-stage{background:radial-gradient(ellipse 70% 80% at 16% 8%,rgba(94,80,170,.22),transparent 58%),radial-gradient(ellipse 60% 70% at 88% 92%,rgba(52,92,150,.2),transparent 60%),linear-gradient(160deg,#0b1220 0%,#0f1727 48%,#080e18 100%)}
+.csm2-footer-note,.csm2-tip{color:#7f8da6}

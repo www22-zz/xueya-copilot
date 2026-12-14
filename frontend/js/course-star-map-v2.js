@@ -309,7 +309,7 @@
       chapters.forEach(function (chapter) {
         var box = pos[chapter.id];
         var y = box.y + box.h / 2;
-        rails.push('<path data-csm2-key="rail:root-' + escapeHTML(chapter.id) + '" class="csm2-rail csm2-branch' + (state.path.indexOf(chapter.id) === 0 ? ' is-active' : '') + '" d="M' + trunk.x + ' ' + y + ' L' + box.x + ' ' + y + '"/>');
+        rails.push('<path data-csm2-key="rail:root-' + escapeHTML(chapter.id) + '" class="csm2-rail csm2-branch' + (state.path.indexOf(chapter.id) >= 0 ? ' is-active' : '') + '" d="M' + trunk.x + ' ' + y + ' L' + box.x + ' ' + y + '"/>');
       });
       visibleLevels.forEach(function (level, index) {
         if (!index) return;

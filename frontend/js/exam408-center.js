@@ -317,6 +317,7 @@
       nodeCount += (course.nodes || []).length;
       attemptedTotal += number(course.attempted);
     });
+    var examOnly = Math.max(0, poolCount - courseCount);
     var submitted = exams.filter(function (exam) { return exam.status === 'submitted'; });
     var running = exams.filter(function (exam) { return exam.status === 'running'; });
     var ready = exams.filter(function (exam) { return exam.status === 'ready'; });
@@ -348,6 +349,7 @@
       }
     ];
 
+    features = [features[2], features[1], features[0], features[3]];
     var featuresHtml = features.map(function (feature) {
       return '<a class="e4-feature e4-feature-' + feature.tone + '" href="' + feature.href + '">' +
         '<span class="e4-feature-icon material-symbols-outlined" aria-hidden="true">' + feature.icon + '</span>' +
@@ -410,9 +412,10 @@
         metric('可作答原创题', poolCount + ' 道', '408 题池及 4 门课程题 · 已发布并通过审核', 'violet') +
         metric('真题可作答', '0 道', '无题面/答案授权，不伪造可作答', 'red') +
       '</div>' +
+      '<div class="e4-scope-inline"><b>' + examOnly + '</b> 道 408 专用题 + <b>' + courseCount + '</b> 道四门课程复用题 = <b>' + poolCount + '</b> 道可作答题目；另有 <b>' + entries.length + '</b> 条真题索引仅可追溯、不可作答。</div>' +
       '<section class="e4-features" aria-label="408 四个入口">' + featuresHtml + '</section>' +
       '<div class="e4-home-grid">' +
-        '<section class="e4-panel"><div class="e4-panel-head"><h2>四科备考进度</h2><span class="e4-meta">来源：catalog 真实作答记录</span></div>' +
+        '<section class="e4-panel"><div class="e4-panel-head"><h2>四科备考进度</h2><span class="e4-meta">来源：真实作答记录</span></div>' +
           '<div class="e4-progress-list">' + progressHtml + '</div>' +
           '<p class="e4-footnote">未作答的科目显示“未学习”；进度只统计已发布并可作答的课程题，不预填、不估算。</p>' +
         '</section>' +
@@ -536,9 +539,9 @@
     }
     function section(title, note, list) {
       if (!list.length) return '';
-      return '<section class="e4-panel"><div class="e4-panel-head"><h2>' + escapeHtml(title) + '</h2><span class="e4-meta">' + escapeHtml(note) + '</span></div>' +
+      return '<details class="e4-panel e4-index-details"><summary><span>' + escapeHtml(title) + '</span><span class="e4-meta">' + escapeHtml(note) + ' · 默认折叠，按需查看</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>' +
         '<div class="e4-table-wrap"><table class="e4-table"><thead><tr><th>题号</th><th>题型</th><th>分值</th><th>核验状态</th><th>科目 / 主题</th><th>来源</th><th>可用状态</th></tr></thead>' +
-        '<tbody>' + rows(list) + '</tbody></table></div></section>';
+        '<tbody>' + rows(list) + '</tbody></table></div></details>';
     }
     target.innerHTML = '<div class="e4-root">' +
       pageHead({
@@ -690,7 +693,7 @@
   }
   function toggleSpecialFavorite(nodeId) {
     if (!nodeId || state.special.favoriting) return;
-    if (!state.special.favoriteAvailable) { toast('收藏功能需先迁移数据库（catalog schema v5）。'); return; }
+    if (!state.special.favoriteAvailable) { toast('收藏功能暂不可用，请刷新后重试。'); return; }
     var want = !isSpecialFavorite(nodeId);
     state.special.favoriting = true;
     postJson('/api/learning/space/catalog/favorites', { nodeId: nodeId, favorite: want }).then(function (value) {
@@ -825,14 +828,14 @@
       frequencyHtml = currentNodeFrequency +
         (topTopics ? '<ul class="e4-topic-freq">' + topTopics + '</ul>' : '') +
         '<p class="e4-meta">按 topic 聚合自 ' + number(state.special.indexStats.verifiedEntries) +
-        ' 条 verified_index 元数据；仅索引级核验，不含题面，不等同官方大纲/考频。syllabus_mappings 为空，不提供官方考纲范围。</p>';
+        ' 条已核验真题索引的考点聚合；仅作有限参考，不含题面，也不代表完整官方大纲。</p>';
     } else if (state.special.indexStats) {
       frequencyHtml = '<p class="e4-meta">exam408 索引中没有可归属于本科目的已核验元数据，不显示考频。</p>';
     } else {
-      frequencyHtml = '<p class="e4-meta">索引级考频暂不可用（接口读取失败）；不显示推断考频。syllabus_mappings 为空，不提供官方考纲范围。</p>';
+      frequencyHtml = '<p class="e4-meta">考频暂不可用；不显示推断数字，也不冒充官方大纲。</p>';
     }
     var favoritesHtml = !state.special.favoriteAvailable
-      ? '<p class="e4-meta">catalog 收藏表尚未迁移（schema v5）；当前不显示收藏状态，也不伪造收藏。</p>'
+      ? '<p class="e4-meta">收藏数据暂不可用；当前不显示收藏状态，也不伪造收藏。</p>'
       : (courseFavorites.length
         ? '<div class="e4-wrong-list">' + courseFavorites.slice(0, 6).map(function (item) {
           return '<button type="button" class="e4-wrong-item" data-e4-fav-node="' + escapeHtml(item.nodeId) + '">' +
@@ -903,6 +906,7 @@
     }
     if (!current) return '<div class="e4-panel">' + emptyState('quiz', '暂无题目', '', '') + '</div>';
     var index = Math.max(0, Math.min(state.special.questionIndex, questionList.length - 1));
+    var navHtml = '<div class="e4-qnav" role="group" aria-label="题号导航">' + questionList.map(function (item, qi) { return '<button type="button" class="e4-qnav-btn' + (qi === index ? ' is-active' : '') + '" data-e4-special-jump="' + qi + '" aria-label="第 ' + (qi + 1) + ' 题">' + (qi + 1) + '</button>'; }).join('') + '</div>';
     var detail = state.special.detail && state.special.detail.id === current.id ? state.special.detail : null;
     var result = state.special.resultQuestionId === current.id ? state.special.result : null;
     var options = result && Array.isArray(result.correctAnswer) ? result.correctAnswer : (result && typeof result.correctAnswer === 'number' ? [result.correctAnswer] : []);
@@ -945,12 +949,13 @@
       ? '<button type="button" class="e4-btn" data-e4-special-next>下一题</button><button type="button" class="e4-btn" data-e4-special-retry>重做本题</button>'
       : '<button type="button" class="e4-btn e4-btn-primary" data-e4-special-submit' + (detail ? '' : ' disabled') + '>提交答案</button><button type="button" class="e4-btn" data-e4-special-next>下一题</button>';
     return '<article class="e4-panel e4-question">' +
+      navHtml +
       '<div class="e4-q-meta"><span class="e4-chip">' + escapeHtml(typeLabel(current.type)) + '</span>' +
         '<span class="e4-meta">第 ' + (index + 1) + ' / ' + questionList.length + ' 题 · ' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(selectedNode.title) + '</span></div>' +
       '<div class="e4-question-prompt">' + proseHtml((detail && detail.prompt) || current.prompt) + '</div>' +
       (current.type === 'multiple' ? '<p class="e4-hint">多选题：请选择所有正确选项（至少 2 项）。</p>' : '') +
       optionHtml + feedback +
-      '<div class="e4-question-actions">' + actions + '</div>' +
+      '<div class="e4-question-actions">' + actions + '<button type="button" class="e4-btn" data-e4-special-feedback>反馈本题</button></div>' +
       '<p class="e4-footnote">提交后显示判定与参考答案；本页作答会计入 408 专项的真实作答记录（与课程练习分开统计）。</p>' +
       '</article>';
   }
@@ -983,6 +988,20 @@
       '<div class="e4-question-actions"><button type="button" class="e4-btn" data-e4-special-back>返回考点</button>' +
       (item.nodeId && item.courseId ? '<a class="e4-btn" href="#space/exam408/special/' + encodeURIComponent(item.courseId) + '/' + encodeURIComponent(item.nodeId) + '">去对应考点重做</a>' : '') +
       '</div></article>';
+  }
+  function saveSpecialFeedback(question) {
+    if (!question) return;
+    var note = window.prompt('请描述本题的问题（题干、选项、答案或解析）：', '');
+    if (note == null) return;
+    note = String(note).trim();
+    if (!note) return;
+    var key = 'xueya-special-feedback-v1';
+    var rows = [];
+    try { rows = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { rows = []; }
+    rows.push({ questionId: question.id, version: question.current_version || question.version || 1, note: note.slice(0, 1000), at: new Date().toISOString() });
+    rows = rows.slice(-100);
+    try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {}
+    if (window.toast) window.toast('反馈已保存到本机，感谢指出问题');
   }
   function bindSpecial() {
     if (!target) return;
@@ -1020,6 +1039,11 @@
     if (toggleTree) toggleTree.onclick = function () { state.special.treeOpen = !state.special.treeOpen; renderSpecial(); };
     var submit = target.querySelector('[data-e4-special-submit]');
     if (submit) submit.onclick = submitSpecialAnswer;
+    target.querySelectorAll('[data-e4-special-jump]').forEach(function (button) {
+      button.onclick = function () { state.special.questionIndex = Number(button.dataset.e4SpecialJump) || 0; state.special.resultQuestionId = ''; state.special.result = null; renderSpecial(); };
+    });
+    var feedbackButton = target.querySelector('[data-e4-special-feedback]');
+    if (feedbackButton) feedbackButton.onclick = function () { saveSpecialFeedback(specialCurrentQuestion()); };
     var next = target.querySelector('[data-e4-special-next]');
     if (next) next.onclick = function () {
       var list = specialFilteredQuestions();
@@ -1118,6 +1142,7 @@
       ai.detail = null; ai.detailError = ''; ai.canceling = '';
       state.papers.exams = values[0].exams || [];
       state.papers.templates = values[1].templates || [];
+      if (!state.papers.tab) state.papers.tab = 'featured';
       state.papers.error = '';
       if (values[2].error) {
         ai.unavailable = true;
@@ -1131,14 +1156,22 @@
       if (active) loadAiDetail(active.requestId);
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
+  function templateMeta(template) {
+    var source = template.source || {};
+    return { title: source.title || ('408 AI 原创模拟卷 ' + (template.id || '').slice(-2)), questions: number(source.questionCount) || 47, score: number(template.total_score) || 150, minutes: number(template.duration_minutes) || 180, source: source };
+  }
+  function featuredCard(template, index) {
+    var meta = templateMeta(template);
+    return '<article class="e4-featured-card"><div class="e4-featured-cover" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span><b>' + String(index + 1).padStart(2, '0') + '</b></div><div class="e4-featured-main"><div class="e4-featured-title"><h3>' + escapeHtml(meta.title) + '</h3>' + chip('已审核', 'ok') + '</div><p class="e4-meta">' + meta.questions + ' 题 · ' + meta.score + ' 分 · ' + meta.minutes + ' 分钟 · 原创 AI 卷</p><p class="e4-meta">开始考试后生成属于当前账号的独立快照；开考前后已作答记录互不影响。</p></div><button type="button" class="e4-btn e4-btn-primary" data-e4-start-template="' + escapeHtml(template.id) + '">开始考试</button></article>';
+  }
   function renderPapers() {
+    if (!target) return;
     var exams = state.papers.exams || [], templates = state.papers.templates || [];
     var standards = exams.filter(function (exam) { return exam.mode !== 'ai_original'; });
     var aiCopies = exams.filter(function (exam) { return exam.mode === 'ai_original'; });
-    var ready = standards.filter(function (exam) { return exam.status === 'ready'; }).length;
-    var running = standards.filter(function (exam) { return exam.status === 'running'; }).length;
-    var submitted = standards.filter(function (exam) { return exam.status === 'submitted'; }).length;
-    var ai = state.papers.ai, aiActiveCount = (ai.requests || []).filter(isAiActive).length;
+    var mine = exams.slice().sort(function (a, b) { return String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || '')); });
+    var ai = state.papers.ai || {};
+    var tab = state.papers.tab || 'featured';
     function paperRow(exam, tag) {
       var action = '进入考试', href = '#space/exam408/paper/' + encodeURIComponent(exam.id);
       if (exam.status === 'submitted') { action = '查看报告'; href = '#space/exam408/report/' + encodeURIComponent(exam.id); }
@@ -1146,64 +1179,47 @@
       else if (exam.status !== 'ready') { action = '不可进入'; href = ''; }
       var score = exam.status === 'submitted' && exam.score != null ? '得分 ' + number(exam.score) + ' / ' + number(exam.total_score) : '';
       var actionHtml = href ? '<a class="e4-btn' + (exam.status === 'running' ? ' e4-btn-primary' : '') + '" href="' + href + '">' + action + '</a>' : chip(action, 'muted');
-      return '<li class="e4-paper-row">' +
-        '<div class="e4-paper-main"><div class="e4-paper-title"><span>' + (tag || (exam.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷')) + '</span>' + chip(paperStatusLabel(exam.status), paperStatusTone(exam.status)) + '</div>' +
-        '<span class="e4-meta">' + escapeHtml(shortId(exam.id)) + ' · ' + number(exam.total_score) + ' 分 · ' + number(exam.duration_minutes) + ' 分钟' + (score ? ' · ' + escapeHtml(score) : '') + '</span>' +
-        '<span class="e4-meta">' + escapeHtml(fmtDateTime(exam.submitted_at || exam.created_at)) + '</span></div>' + actionHtml + '</li>';
+      return '<li class="e4-paper-row"><div class="e4-paper-main"><div class="e4-paper-title"><span>' + escapeHtml(tag || (exam.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷')) + '</span>' + chip(paperStatusLabel(exam.status), paperStatusTone(exam.status)) + '</div><span class="e4-meta">' + escapeHtml(shortId(exam.id)) + ' · ' + number(exam.total_score) + ' 分 · ' + number(exam.duration_minutes) + ' 分钟' + (score ? ' · ' + escapeHtml(score) : '') + '</span><span class="e4-meta">' + escapeHtml(fmtDateTime(exam.submitted_at || exam.created_at)) + '</span></div>' + actionHtml + '</li>';
     }
     var gapsHtml = '';
     if (state.papers.gaps && state.papers.gaps.length) {
-      gapsHtml = '<section class="e4-panel e4-gaps" role="alert"><div class="e4-panel-head"><h2>标准卷暂时无法生成（真实缺口）</h2>' + chip('未使用旧卷/空卷冒充', 'red') + '</div>' +
-        '<p>已发布题池未填满 v2 蓝图槽位，服务端按门禁拒绝了本次组卷。以下为接口返回的真实缺口：</p>' +
-        '<ul class="e4-gap-list">' + state.papers.gaps.map(function (gap) {
-          return '<li><b>第 ' + escapeHtml(gap.position) + ' 题</b> · ' + escapeHtml(gap.subject || '') + ' · ' + escapeHtml(typeLabel(gap.type)) + ' · ' + escapeHtml(gap.points) + ' 分 · 可选题 ' + escapeHtml(gap.eligible == null ? 0 : gap.eligible) + ' 道</li>';
-        }).join('') + '</ul>' +
-        '<p class="e4-footnote">缺口需要补齐通过 v2 审核的综合题后，由服务端按蓝图重新组卷；页面不会绕过审核门禁，也不会用旧计分试卷充当 v2 标准卷。</p></section>';
+      gapsHtml = '<section class="e4-panel e4-gaps" role="alert"><div class="e4-panel-head"><h2>标准卷暂时无法生成</h2>' + chip('服务端真实缺口', 'warn') + '</div><ul class="e4-gap-list">' + state.papers.gaps.map(function (gap) { return '<li><b>第 ' + escapeHtml(gap.position) + ' 题</b> · ' + escapeHtml(gap.subject || '') + ' · ' + escapeHtml(typeLabel(gap.type)) + ' · ' + escapeHtml(gap.points) + ' 分 · 可选 ' + escapeHtml(gap.eligible == null ? 0 : gap.eligible) + ' 道</li>'; }).join('') + '</ul><p class="e4-footnote">题目池暂未满足标准蓝图；不会用旧卷或未审核题目补位。</p></section>';
     }
-    target.innerHTML = '<div class="e4-root">' +
-      pageHead({
-        eyebrow: 'MOCK EXAM · STANDARD BLUEPRINT v2',
-        title: '模拟考试',
-        back: { href: ROUTES.home, label: '备考中心' },
-        sub: '标准模拟卷 47 题 / 150 分 / 180 分钟，题目来自审核通过的原创题；服务器计时，交卷前不下发答案。',
-        actions: '<button type="button" class="e4-btn e4-btn-primary" data-e4-create' + (state.papers.creating ? ' disabled' : '') + '>' + (state.papers.creating ? '正在组卷…' : '生成标准模拟卷') + '</button>' +
-          linkButton(ROUTES.analysis, '学情分析')
-      }) +
-      '<div class="e4-metrics">' +
-        metric('待开考', ready + ' 套', '已组卷、未开始计时', 'blue') +
-        metric('进行中', running + ' 套', '服务器时间继续计时', 'warn') +
-        metric('已交卷', submitted + ' 套', '报告为真实判分结果', 'ok') +
-        metric('实时 AI 原创卷', aiActiveCount ? aiActiveCount + ' 个进行中' : (ai.requests.length ? ai.requests.length + ' 条请求' : '可创建'), '实时命题 · 真实阶段每 2 秒刷新', 'violet') +
-      '</div>' +
-      (state.papers.error ? '<div class="e4-banner e4-banner-error" role="alert"><div><strong>组卷失败</strong><p>' + escapeHtml(state.papers.error) + '</p></div></div>' : '') +
-      gapsHtml +
-      aiSectionHtml() +
-      '<div class="e4-papers-grid">' +
-        '<section class="e4-panel"><div class="e4-panel-head"><h2>标准模拟卷</h2><span class="e4-meta">由服务端按 v2 蓝图从已发布题池组卷</span></div>' +
-          (standards.length ? '<ul class="e4-paper-list">' + standards.map(paperRow).join('') + '</ul>'
-            : emptyState('edit_note', '还没有标准模拟卷', state.papers.gaps ? '当前题池不足以生成标准卷；缺口已在上方如实列出。' : '点击右上角「生成标准模拟卷」按蓝图组卷。', '')) +
-        '</section>' +
-        '<aside class="e4-papers-side">' +
-          '<section class="e4-panel"><div class="e4-panel-head"><h2>考试规则</h2></div>' +
-            '<ul class="e4-rules"><li>整卷 47 题 / 150 分 / 180 分钟，服务器计时，刷新或断网后以服务端剩余时间为准。</li>' +
-            '<li>整卷连续滚动为主，可切换单题模式；右侧答题卡标记题目、高亮当前题。</li>' +
-            '<li>修改自动保存，也可手动保存；交卷前不展示答案与解析，考试期间关闭 AI 解题辅助。</li>' +
-            '<li>客观题程序判分；综合题交卷后记为待评，不虚构分数，AI 参考评分须单独触发并标注。</li></ul>' +
-          '</section>' +
-          '<section class="e4-panel"><div class="e4-panel-head"><h2>AI 原创卷模板 / 历史副本</h2>' + chip(templates.length ? templates.length + ' 套模板' : '无可用模板', templates.length ? 'violet' : 'muted') + '</div>' +
-            '<p class="e4-meta">预生成 AI 模板是历史离线生成、审核后入库的卷；实时 AI 原创卷不读取也不复用这些模板，两者互不替代。</p>' +
-            (templates.length ? '<p class="e4-meta">存在 ' + templates.length + ' 套已审核的预生成 AI 模板。</p>' : '<p class="e4-meta">当前没有已审核的预生成 AI 模板；旧 AI 卷已隔离，不作为新考试依据。</p>') +
-            (aiCopies.length ? '<h3 class="e4-subhead">我的 AI 原创卷副本</h3><ul class="e4-paper-list">' + aiCopies.map(function (exam) {
-              var realtime = false, list = ai.requests || [];
-              for (var i = 0; i < list.length; i += 1) if (list[i].paperId === exam.id) { realtime = true; break; }
-              return paperRow(exam, realtime ? '实时生成 AI 原创卷' : '历史 AI 原创卷副本');
-            }).join('') + '</ul>' : '<p class="e4-meta">还没有个人 AI 原创卷副本；实时命题完成后会自动出现在这里。</p>') +
-          '</section>' +
-        '</aside>' +
-      '</div></div>';
-    var create = target.querySelector('[data-e4-create]');
-    if (create) create.onclick = createStandardExam;
+    var featured = templates.length ? templates.map(featuredCard).join('') : emptyState('auto_awesome', '暂无精选模拟卷', '可先使用上方标准随机组卷，或创建 AI 实时原创卷。', '');
+    var mineHtml = mine.length ? '<ul class="e4-paper-list">' + mine.map(function (exam) { return paperRow(exam, exam.mode === 'ai_original' ? 'AI 原创卷' : '标准模拟卷'); }).join('') + '</ul>' : emptyState('edit_note', '还没有试卷', '生成标准卷或从精选卷开始考试后，记录会出现在这里。', '');
+    var tabs = [['featured', '精选模拟卷'], ['mine', '我的试卷'], ['jobs', '生成任务']];
+    target.innerHTML = '<div class="e4-root">' + pageHead({
+      eyebrow: 'MOCK EXAM · 408',
+      title: '模拟考试',
+      back: { href: ROUTES.home, label: '备考中心' },
+      sub: '47 题 · 150 分 · 180 分钟。可直接开始一套已审核的精选卷，或按标准结构随机组卷。',
+      actions: linkButton(ROUTES.analysis, '学情分析')
+    }) +
+      '<div class="e4-exam-actions"><section class="e4-exam-action is-random"><span class="e4-exam-action-icon material-symbols-outlined">shuffle</span><div><h2>标准随机组卷</h2><p>从已审核题库按 47 题 / 150 分标准结构抽题，服务器计时与答案隔离。</p></div><button type="button" class="e4-btn e4-btn-primary" data-e4-create' + (state.papers.creating ? ' disabled' : '') + '>' + (state.papers.creating ? '正在组卷…' : '生成标准模拟卷') + '</button></section><section class="e4-exam-action is-ai"><span class="e4-exam-action-icon material-symbols-outlined">auto_awesome</span><div><h2>AI 实时原创命题</h2><p>后台后台生成并逐题审核，完成后即可开考；进度、失败原因与取消均来自真实服务端。</p></div><button type="button" class="e4-btn" data-e4-open-jobs>查看生成任务</button></section></div>' +
+      (state.papers.error ? '<div class="e4-banner e4-banner-error" role="alert"><div><strong>组卷失败</strong><p>' + escapeHtml(state.papers.error) + '</p></div></div>' : '') + gapsHtml +
+      '<div class="e4-papers-tabs" role="tablist" aria-label="模拟考试">' + tabs.map(function (item) { return '<button type="button" role="tab" aria-selected="' + (tab === item[0]) + '" class="e4-papers-tab' + (tab === item[0] ? ' is-active' : '') + '" data-e4-papers-tab="' + item[0] + '">' + item[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="e4-papers-pane" data-e4-papers-pane="featured"' + (tab === 'featured' ? '' : ' hidden') + '><div class="e4-featured-list">' + featured + '</div><p class="e4-footnote">五套精选卷来自已通过真实 API 生成与审核的资产；开考时复制为当前账号的独立快照，不共享作答和成绩。</p></div>' +
+      '<div class="e4-papers-pane" data-e4-papers-pane="mine"' + (tab === 'mine' ? '' : ' hidden') + '>' + mineHtml + '</div>' +
+      '<div class="e4-papers-pane" data-e4-papers-pane="jobs"' + (tab === 'jobs' ? '' : ' hidden') + '>' + aiSectionHtml() + '</div>' +
+      '</div>';
+    var create = target.querySelector('[data-e4-create]'); if (create) create.onclick = createStandardExam;
+    var openJobs = target.querySelector('[data-e4-open-jobs]'); if (openJobs) openJobs.onclick = function () { state.papers.tab = 'jobs'; renderPapers(); };
+    target.querySelectorAll('[data-e4-papers-tab]').forEach(function (button) { button.onclick = function () { state.papers.tab = button.dataset.e4PapersTab; renderPapers(); }; });
+    target.querySelectorAll('[data-e4-start-template]').forEach(function (button) { button.onclick = function () { startFeaturedTemplate(button, button.dataset.e4StartTemplate); }; });
     bindAiEvents();
+  }
+  function startFeaturedTemplate(button, templateId) {
+    if (!button || button.disabled) return;
+    button.disabled = true; var old = button.textContent; button.textContent = '正在创建考试…';
+    rawJson('/api/learning/space/catalog/exams/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ templateId: templateId }) }).then(function (result) {
+      var data = result.data || {};
+      if (!result.ok || !data.ok || !data.paper) throw new Error((data && data.error) || ('创建失败（HTTP ' + result.status + '）'));
+      return rawJson('/api/learning/space/catalog/exams/' + encodeURIComponent(data.paper.id) + '/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function (started) {
+        var startedData = started.data || {};
+        if (!started.ok || !startedData.ok || !startedData.paper) throw new Error((startedData && startedData.error) || ('开始考试失败（HTTP ' + started.status + '）'));
+        location.hash = 'space/exam408/paper/' + encodeURIComponent(startedData.paper.id);
+      });
+    }).catch(function (error) { button.disabled = false; button.textContent = old; state.papers.error = error.message || '开始考试失败'; renderPapers(); });
   }
   function createStandardExam() {
     if (state.papers.creating) return;
@@ -1296,7 +1312,7 @@
       || /AUTH_REQUIRED|LOGIN_REQUIRED|登录状态/.test(String((error && error.message) || ''))) {
       return '登录状态已失效，请刷新页面重新登录。';
     }
-    if (code === 'AI_EXAM_INVALID_OPERATION_ID') return 'operationId 不合法，请重新创建。';
+    if (code === 'AI_EXAM_INVALID_OPERATION_ID') return '本次操作编号无效，请重新创建。';
     if (code === 'INVALID_REQUEST') return '请求参数不合法：服务端拒绝了本次请求。';
     if (code === 'AI_EXAM_JOB_UNAVAILABLE' || code === 'PLATFORM_DISABLED') return '服务端任务队列未启用，暂时无法创建实时命题任务。';
     return friendlyError((error && error.message) || '请求失败');
@@ -1421,18 +1437,18 @@
     if (ai.unavailable) return '服务端未启用实时 AI 命题接口，当前不可创建。';
     if (ai.creating) return '正在提交幂等请求，请稍候…';
     if (firstActiveAiRequest()) return '已有实时命题任务进行中；完成或取消后才能创建新任务，避免重复计费。';
-    return 'operationId 幂等：提交失败后重试不会重复创建或重复计费；真实生成会消耗模型调用（账本金额未知）。每 2 秒刷新真实进度，离开页面后停止刷新，后台任务继续。';
+    return '提交失败后可安全重试，不会重复创建任务；生成会消耗真实模型调用。进度每 2 秒刷新，离开页面后后台任务继续。';
   }
   function aiSectionHtml() {
     var ai = aiState(), list = ai.requests || [], active = firstActiveAiRequest();
     return '<section class="e4-panel e4-ai-section" data-e4-ai-section aria-labelledby="e4-ai-title">' +
       '<div class="e4-panel-head"><h2 id="e4-ai-title">实时 AI 原创卷</h2><div class="e4-ai-head-chips">' +
-        chip('R5 实时命题', 'violet') + chip('服务端后台任务', 'info') + chip('真实进度 · 可取消', 'muted') + '</div></div>' +
-      '<p class="e4-ai-lead">点击「创建实时 AI 原创卷」后，服务端会在当前账号下建立幂等命题任务，按 v2 蓝图分批实时命制整卷；每道题先经过结构校验、确定性校验、独立求解与语义审校，全部通过才在同一事务内发布为个人试卷。本区域只展示服务端返回的真实阶段、完成数量、重试与失败原因，不模拟进度、不写死题数。</p>' +
+        chip('AI 原创命题', 'violet') + chip('后台生成', 'info') + chip('真实进度', 'muted') + '</div></div>' +
+      '<p class="e4-ai-lead">点击「创建实时 AI 原创卷」后，系统会在当前账号下建立命题任务，按 47 题标准结构分批生成并逐题审核；完成后出现个人试卷。进度、完成数量和失败原因均来自服务端，不模拟进度。</p>' +
       '<div class="e4-ai-kinds">' +
-        '<div class="e4-ai-kind"><strong>标准模拟卷</strong><span>从已审核发布的 v2 题池按蓝图直接组卷，秒级完成；不实时生成题目，也不消耗命题模型调用。</span></div>' +
-        '<div class="e4-ai-kind"><strong>预生成 AI 模板</strong><span>历史离线生成、审核后入库的模板卷；当前无可用模板，本功能不读取、不复用它们。</span></div>' +
-        '<div class="e4-ai-kind is-live"><strong>实时 AI 原创卷（本区域）</strong><span>按蓝图实时命题、逐题四层审核，失败不发布整卷；有真实 token 消耗（账本金额未知，不虚构），可取消并查看真实失败原因。</span></div>' +
+        '<div class="e4-ai-kind"><strong>标准模拟卷</strong><span>从已审核题库按标准结构直接组卷，秒级完成，不消耗命题模型调用。</span></div>' +
+        '<div class="e4-ai-kind"><strong>预生成 AI 模板</strong><span>历史离线生成、审核后入库的模板卷；五套已审核模板在「精选模拟卷」中提供，实时命题不读取、不复用它们。</span></div>' +
+        '<div class="e4-ai-kind is-live"><strong>实时 AI 原创卷（本区域）</strong><span>按标准结构实时命题、逐题审核，失败不发布整卷；会消耗真实模型调用，可取消并查看真实失败原因。</span></div>' +
       '</div>' +
       '<div class="e4-ai-create-row">' +
         '<button type="button" class="e4-btn e4-btn-primary" data-e4-ai-create' + (ai.creating || active || ai.unavailable ? ' disabled' : '') + '>' +

@@ -1,0 +1,257 @@
+{
+  "baseUrl": "http://127.0.0.1:4198",
+  "checks": [
+    {
+      "name": "验收账号登录",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "顶部学习中心直达课程书架",
+      "passed": true,
+      "detail": "http://127.0.0.1:4198/#space/learn"
+    },
+    {
+      "name": "三个一级标签存在",
+      "passed": true,
+      "detail": [
+        "课程书架",
+        "视频课程",
+        "课程题库"
+      ]
+    },
+    {
+      "name": "视频标签互斥（书架隐藏）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "视频目录真实加载",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "视频真实播放器可打开（B站官方嵌入）",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "题库标签互斥（书架隐藏）",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "课程题库读取 1453 道",
+      "passed": true,
+      "detail": "共 1453 道课程题"
+    },
+    {
+      "name": "题库题目进入真实章节练习",
+      "passed": true,
+      "detail": "http://127.0.0.1:4198/#space/learn/course-ai-agent/practice/ag-c01-n01/ag-c01-n01-q1"
+    },
+    {
+      "name": "书架八门课程",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "专业基础/人工智能分类",
+      "passed": true,
+      "detail": [
+        "计算机专业基础",
+        "人工智能与前沿技术"
+      ]
+    },
+    {
+      "name": "八本书封为独立图形资产",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "课程内部四标签",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "课程概览顶部压缩",
+      "passed": true,
+      "detail": 238
+    },
+    {
+      "name": "星轨初始仅根与一级章节",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "星轨点击逐层展开",
+      "passed": true,
+      "detail": {
+        "initial": 9,
+        "expanded": 14
+      }
+    },
+    {
+      "name": "星轨文字无描边/滤镜/阴影且字重 500",
+      "passed": true,
+      "detail": {
+        "weight": "500",
+        "size": "15px",
+        "fill": "rgb(219, 228, 243)",
+        "stroke": "none",
+        "filter": "none",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "知识点宽弹窗打开",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "星轨搜索可定位知识点",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "408 首页解释 408专用/课程复用/索引口径",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "真题年份页题号明细默认折叠",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "专项题号导航",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "专项反馈按钮",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "专项提交后显示判定/解析",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "模拟考试三个互斥标签",
+      "passed": true,
+      "detail": [
+        "精选模拟卷",
+        "我的试卷",
+        "生成任务"
+      ]
+    },
+    {
+      "name": "默认精选模拟卷",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "五套精选卷全部可见",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "我的试卷仅显示当前账号真实记录",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "生成任务面板可查看真实任务",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "从精选卷创建并开考",
+      "passed": true,
+      "detail": "http://127.0.0.1:4198/#space/exam408/paper/paper-ai-c76a503c84ec0b999b6c735663159685622b"
+    },
+    {
+      "name": "试卷 47 题",
+      "passed": true,
+      "detail": 47
+    },
+    {
+      "name": "刷新续考保留作答",
+      "passed": true,
+      "detail": {
+        "before": "47",
+        "after": "47"
+      }
+    },
+    {
+      "name": "交卷后进入真实报告",
+      "passed": true,
+      "detail": "http://127.0.0.1:4198/#space/exam408/report/paper-ai-c76a503c84ec0b999b6c735663159685622b"
+    },
+    {
+      "name": "报告非空白",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "1920/1440/1280 无横向溢出",
+      "passed": true,
+      "detail": [
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "主流程无站内 console error",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "B站第三方播放器 console 已归类",
+      "passed": true,
+      "detail": [
+        "@bilibili/bili-user-fingerprint(report): report is not found"
+      ]
+    }
+  ],
+  "screenshots": [
+    "01-书架-1440.png",
+    "02-视频课程.png",
+    "02b-视频播放.png",
+    "03-课程题库.png",
+    "04-书架-八封面与前沿分类.png",
+    "05-课程概览.png",
+    "06-知识星轨-初始展开.png",
+    "07-知识点详情弹窗.png",
+    "06b-知识星轨-搜索定位.png",
+    "08-408备考首页.png",
+    "09-真题年份-默认折叠.png",
+    "10-专项练习-提交后.png",
+    "11-精选模拟卷.png",
+    "11b-我的试卷.png",
+    "11c-生成任务.png",
+    "12-精选卷开考作答.png",
+    "13-刷新续考.png",
+    "14-考试报告.png"
+  ],
+  "summary": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "consoleErrors": [
+    "@bilibili/bili-user-fingerprint(report): report is not found"
+  ]
+}
