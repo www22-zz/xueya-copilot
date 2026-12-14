@@ -14,6 +14,7 @@ SUBJECTS = [('数据结构', 'course-data-structures', '数据结构.org'),
             ('操作系统', 'course-operating-system', '操作系统.org'),
             ('计算机网络', 'course-computer-network', '计算机网络.org')]
 SYLLABUS_DIR = ROOT / '.tmp/real-408/source/408-official-resources-master/考试大纲'
+SECTION_HINTS = {'数组':'串、数组与广义表','矩阵':'串、数组与广义表','串':'串、数组与广义表','广义表':'串、数组与广义表','队列':'栈与队列','栈':'栈与队列'}
 CHAPTER_HINTS = {
  '数据结构': [('基本概念','绪论与算法复杂度'),('线性表','线性表'),('栈','栈与队列'),('队列','栈与队列'),('数组','串、数组与广义表'),('树','树与二叉树'),('图','图'),('查找','查找'),('排序','排序')],
  '计算机组成原理': [('系统概述','计算机系统概述'),('表示和运算','数据表示与运算'),('运算方法','数据表示与运算'),('存储器','存储系统'),('存储','存储系统'),('指令系统','指令系统'),('中央处理器','中央处理器'),('总线','总线与 I/O'),('输入输出','总线与 I/O'),('I/O','总线与 I/O')],
@@ -89,6 +90,12 @@ def main(argv=None):
                     if nn==sn: score=100
                     elif nn and (nn in sn or sn in nn): score=50+min(len(nn),len(sn))
                     if score>best_score: best_score=score; best=n
+                if best is None:
+                    for key,target in SECTION_HINTS.items():
+                        if key in section['title']:
+                            for n,nn in norm_nodes:
+                                if norm(n['title'])==norm(target) or norm(target) in norm(n['title']): best=n; break
+                        if best is not None: break
                 if best is None and chapter_match is not None:
                     best=chapter_match
                 ids=[best['id']] if best is not None else []

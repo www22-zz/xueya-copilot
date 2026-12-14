@@ -249,6 +249,14 @@
       "recoveredFrom": "dzmingli-typst options + official answer key",
       "answer": "A",
       "status": "recovered"
+    },
+    "2018-04": {
+      "note": "初判重复选项为 KaTeX 纯文本化误报；富内容哈希确认无重复",
+      "status": "verified"
+    },
+    "2026-06/11/12/20/28": {
+      "note": "官方答案键与教材/题面口径冲突，解析题内标记待复核",
+      "status": "pending_review"
     }
   }
 }
