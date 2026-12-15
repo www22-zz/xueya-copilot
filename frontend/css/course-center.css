@@ -71,7 +71,7 @@ html[data-theme=dark] .ccv-error{background:#3a2020;border-color:#7a3b36;color:#
 .ccv-shelf-group{margin:0 0 26px}
 .ccv-shelf-group h2{margin:16px 0 14px;font-size:19px;font-weight:700}
 .ccv-books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,220px));gap:26px 22px;align-items:start;justify-content:start}
-.ccv-book{display:flex;flex-direction:column;gap:0;border:0;background:transparent;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--stitch-on-surface);min-width:0}
+.ccv-book{display:flex;flex-direction:column;gap:0;border:0;background:transparent;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--stitch-on-surface);min-width:0;text-decoration:none}
 .ccv-book:disabled,.ccv-book.is-disabled{cursor:not-allowed}
 .ccv-book__cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:5 / 7;border-radius:5px 12px 12px 5px;overflow:hidden;padding:16px 14px 14px 20px;color:#f2efff;background:linear-gradient(145deg,var(--ccv-book-tint,#3a2f6e) 0%,#211f3d 62%,#171a2c 100%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 9px 0 rgba(255,255,255,.08),inset 12px 0 rgba(0,0,0,.18),0 14px 30px rgba(10,12,24,.28);transition:transform .2s ease,box-shadow .2s ease}
 .ccv-book:hover .ccv-book__cover{transform:translateY(-3px);box-shadow:inset 9px 0 rgba(255,255,255,.1),inset 12px 0 rgba(0,0,0,.18),0 20px 38px rgba(10,12,24,.36)}
@@ -92,6 +92,13 @@ html[data-theme=dark] .ccv-error{background:#3a2020;border-color:#7a3b36;color:#
 .ccv-book__progress-note{font-size:11.5px;color:var(--stitch-outline);margin-top:5px}
 
 /* ---------------- 课程主页 ---------------- */
+.ccv-book-actions{display:flex;align-items:stretch;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+.ccv-book-action{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;min-width:200px;min-height:68px;padding:16px 24px;border:1px solid var(--stitch-outline-variant);border-radius:14px;background:var(--stitch-surface-container-low);color:var(--stitch-on-surface);font-size:18px;font-weight:700;line-height:1.3;text-decoration:none}
+.ccv-book-action .material-symbols-outlined{font-size:26px}
+.ccv-book-action:hover{border-color:var(--stitch-primary);box-shadow:0 4px 16px #0002;text-decoration:none}
+.ccv-book-action:focus-visible{outline:2px solid var(--stitch-primary);outline-offset:4px}
+.ccv-overview-label{margin:24px 0 16px;padding:0 0 12px;border-bottom:1px solid var(--stitch-outline-variant);font-size:16px;font-weight:700;color:var(--stitch-on-surface)}
+@media(max-width:520px){.ccv-book-actions{gap:10px}.ccv-book-action{flex:1;min-width:0;min-height:60px;gap:8px;padding:14px 12px;font-size:16px}.ccv-book-action .material-symbols-outlined{font-size:22px}}
 .ccv-breadcrumb{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:var(--stitch-outline);flex-wrap:wrap}
 .ccv-breadcrumb a{color:var(--stitch-on-surface-variant);text-decoration:none}
 .ccv-breadcrumb a:hover{color:var(--stitch-primary);text-decoration:underline}
@@ -251,6 +258,9 @@ details[open] .ccv-chapter-row__chevron{transform:rotate(180deg)}
 .ccv-fill input.is-correct{border-color:#2e8a72}
 .ccv-fill input.is-wrong{border-color:var(--stitch-error,#ba1a1a)}
 .ccv-textarea-label{display:grid;gap:5px;margin:16px 0 0}
+.ccv-answer-fields{min-width:0;border:0;padding:0;margin:0}
+.ccv-answer-fields:disabled textarea{opacity:1;color:var(--stitch-on-surface);-webkit-text-fill-color:var(--stitch-on-surface)}
+.ccv-submit-error{margin:14px 0 0;padding:12px 14px;border:1px solid var(--stitch-error,#ba1a1a);border-radius:10px;color:var(--stitch-on-surface);font-size:13px;line-height:1.7}
 .ccv-textarea-label span{font-size:12px;color:var(--stitch-outline)}
 .ccv-textarea-label textarea{width:100%;border:1px solid var(--stitch-outline-variant);border-radius:10px;background:var(--stitch-surface-container-lowest);color:var(--stitch-on-surface);padding:12px;font:inherit;font-size:13.5px;line-height:1.7;resize:vertical;min-height:140px}
 .ccv-parts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
@@ -495,3 +505,5 @@ html[data-theme=dark] .cc-panel,html[data-theme=dark] .cc-card,html[data-theme=d
 /* Recovered graphical options must stay readable in the option row. */
 .e4-option-text img{max-width:130px;max-height:130px;width:auto;height:auto;display:inline-block;vertical-align:middle;margin:2px 8px 2px 0;border-radius:4px;background:#fff}
 .e4-past-dialog .e4-option-text img{max-width:160px;max-height:160px}
+.ccv-book:active .ccv-book__cover{transform:translateY(-10px) scale(1.04) rotateY(-5deg);box-shadow:0 20px 38px #0006,0 0 0 1px var(--ccv-book-ink,#b9aeff)}
+@media(prefers-reduced-motion:reduce){.ccv-book:active .ccv-book__cover{transform:none}}

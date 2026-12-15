@@ -1,6 +1,6 @@
 /* Cache only the public application shell. API responses and account data are never cached here. */
 'use strict';
-const CACHE='xueya-public-shell-20261115-course-shelf-v29';
+const CACHE='xueya-public-shell-20261215-book-pages-v33';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch('./',{cache:'reload'});
   if(!response.ok)throw Error('Shell unavailable');
@@ -8,6 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.put(new URL('./',self.location).href,response);
   const paths=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg))"/g)].map(match=>new URL(match[1],self.location).href);
   paths.push(new URL('assets/material-symbols-outlined.woff2',self.location).href);
+  for(const path of ['book.html','css/book-page.css','js/book-page.js','css/book-opening-animation.css','js/book-opening-animation.js'])paths.push(new URL(path,self.location).href);
   await cache.addAll([...new Set(paths.filter(url=>new URL(url).origin===self.location.origin))]);
   await self.skipWaiting();
 })()));
@@ -19,15 +20,16 @@ self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==self.location.origin||url.pathname.startsWith('/api/'))return;
   const navigation=request.mode==='navigate',asset=/\.(?:js|css|svg|woff2?|png|jpg|webp)$/.test(url.pathname);
+  const navigationKey=new URL(url.pathname==='/book.html'?'book.html':'./',self.location).href;
   if(!navigation&&!asset)return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     try{
       const response=await fetch(request);
-      if(response.ok&&response.type!=='opaque')await cache.put(navigation?new URL('./',self.location).href:request,response.clone());
+      if(response.ok&&response.type!=='opaque')await cache.put(navigation?navigationKey:request,response.clone());
       return response;
     }catch(error){
-      const saved=await cache.match(navigation?new URL('./',self.location).href:request);
+      const saved=await cache.match(navigation?navigationKey:request);
       if(saved)return saved;
       throw error;
     }

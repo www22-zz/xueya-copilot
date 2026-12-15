@@ -1,0 +1,32 @@
+.book-opening-scene{position:fixed;inset:0;z-index:901;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#22213b,#10131b 70%);color:#9ba8c2;cursor:pointer;touch-action:manipulation}
+.book-opening-scene::before{content:'';position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle at 18% 24%,#b9aeff 0 1px,transparent 1.5px),radial-gradient(circle at 79% 32%,#d5ccff 0 1px,transparent 1.5px),radial-gradient(circle at 28% 75%,#ffd166 0 1px,transparent 1.5px),radial-gradient(circle at 85% 72%,#b9aeff 0 1px,transparent 1.5px)}
+.book-opening-space{--book-w:clamp(160px,23vw,270px);--book-h:calc(var(--book-w)*1.4);position:relative;width:var(--book-w);height:var(--book-h);perspective:1600px;transform-style:preserve-3d;will-change:transform}
+.book-opening-book{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.book-opening-board,.book-opening-stack,.book-opening-right,.book-opening-cover,.book-opening-sheet{position:absolute;inset:0;transform-style:preserve-3d;border-radius:3px 10px 10px 3px}
+.book-opening-board{background:var(--ccv-book-tint,#3a2f6e);transform:translateZ(-5px);box-shadow:0 0 0 2px #ffffff18}
+.book-opening-stack{inset:3px 2px 1px 0;background:repeating-linear-gradient(0deg,#68718a 0 1px,#323b51 1px 3px);transform:translateZ(0);box-shadow:4px 4px 0 #222738,7px 7px 0 #4d5368}
+.book-opening-spine{position:absolute;left:-8px;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#10131b,var(--ccv-book-tint,#3a2f6e));transform:rotateY(-90deg);transform-origin:right}
+.book-opening-right{transform:translateZ(2px);overflow:hidden}
+.book-opening-paper-face{background:linear-gradient(90deg,#141b2b,#343e56 12%,#293349 85%,#38425a);border:1px solid #74809b30;border-radius:2px 9px 9px 2px}
+.book-opening-cover{transform-origin:left center;transform:translateZ(8px);will-change:transform}
+.book-opening-front.ccv-book__cover{position:absolute;inset:0;display:flex;width:100%;height:100%;box-sizing:border-box;margin:0;padding:20px 18px 18px 25px;aspect-ratio:auto;backface-visibility:hidden;transform:translateZ(1px);box-shadow:inset 9px 0 #ffffff14,inset 12px 0 #0003,0 0 0 2px #9287b32e;transition:none}
+.book-opening-front .ccv-book__name{font-size:clamp(23px,2.5vw,32px)}
+.book-opening-front .ccv-book__art svg{max-height:155px}
+.book-opening-front .ccv-book__kicker,.book-opening-front .ccv-book__imprint{font-size:12px}
+.book-opening-cover-back{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg) translateZ(1px);background:linear-gradient(90deg,#30384e,#232b40 85%,#111725);box-shadow:inset 0 0 0 12px #a49bc109,inset -12px 0 24px #0006}
+.book-opening-cover-light{position:absolute;inset:0;background:linear-gradient(100deg,#fff3,transparent 45%,#0009);pointer-events:none}
+.book-opening-sheet{transform-origin:left center;transform:translateZ(var(--depth));will-change:transform}
+.book-opening-strip{position:absolute;top:0;left:0;width:calc(var(--book-w)/4);height:100%;transform-origin:left center;transform-style:preserve-3d}
+.book-opening-strip .book-opening-strip{left:100%}
+.book-opening-strip-front,.book-opening-strip-back{position:absolute;inset:0;border:0;border-radius:0;backface-visibility:hidden;background:#303b51}
+.book-opening-strip-back{transform:rotateY(180deg);background:#30394e}
+.book-opening-strip-front::after,.book-opening-strip-back::after,.book-opening-print{content:'';position:absolute;inset:17% 14%;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 15px,#b9aeff 15px 16px,transparent 16px 30px)}
+.book-opening-cast{position:absolute;inset:0;background:linear-gradient(90deg,#000c,transparent);transform-origin:left}
+.book-opening-shadow{position:absolute;left:-10%;right:-10%;bottom:-30px;height:32px;background:radial-gradient(ellipse,#0009,transparent 70%)}
+.book-opening-hint{position:absolute;bottom:7vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.08em}
+.book-opening-pending.book-opening-revealed::before{display:none}
+.book-opening-revealed .book-header,.book-opening-revealed .book-main{opacity:1;transition:opacity .35s ease}
+.book-opening-revealed .book-main{animation:book-content-arrive .4s ease both}
+@keyframes book-content-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(max-width:600px){.book-opening-space{--book-w:clamp(140px,40vw,210px)}.book-opening-front.ccv-book__cover{padding:14px 12px 12px 18px}.book-opening-front .ccv-book__name{font-size:23px}.book-opening-front .ccv-book__kicker,.book-opening-front .ccv-book__imprint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.book-opening-scene{display:none}.book-opening-revealed .book-main{animation:none}}

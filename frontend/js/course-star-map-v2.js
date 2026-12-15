@@ -1,6 +1,6 @@
 /* Catalog knowledge star map v2 — layered expansion canvas for #space/learn/<course>/graph.
    Renders the course root plus level-1 chapters, expands one branch at a time, keeps the
-   existing layout continuous, supports wheel zoom / drag pan / fit / search / keyboard.
+   the saved single-column constellation layout, with wheel zoom / drag pan / fit / search / keyboard.
    Data comes from the real catalog graph; mastery comes from the real attempts summary.
    No demo data, no fabricated syllabus marks, no paid model calls. */
 (function () {
@@ -9,6 +9,8 @@
     function (value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
   var clip = function (text, limit) { var chars = Array.from(String(text == null ? '' : text)); return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : chars.join(''); };
   var dataKey = function (key) { return window.XueyaDataKey ? window.XueyaDataKey(key) : key; };
+  var layoutVersion = 'single-column-20261214';
+  var mapSequence = 0;
 
   var STATUS = {
     mastered: { label: '已掌握', icon: '✓' },
@@ -23,6 +25,7 @@
     var opts = options || {};
     var course = opts.course || {};
     var courseId = String(course.id || '');
+    var railGradientId = 'csm2-rail-' + (++mapSequence);
     var nodes = Array.isArray(opts.nodes) ? opts.nodes.slice() : [];
     var mastery = opts.mastery || {};
     var onOpenNode = typeof opts.onOpenNode === 'function' ? opts.onOpenNode : function () {};
@@ -60,7 +63,7 @@
       var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
       if (saved) {
         if (Array.isArray(saved.path)) state.path = saved.path.filter(function (id) { return byId[id]; });
-        if (Array.isArray(saved.view) && saved.view.length === 4 && saved.view.every(Number.isFinite)) state.view = saved.view;
+        if (saved.layout === layoutVersion && Array.isArray(saved.view) && saved.view.length === 4 && saved.view.every(Number.isFinite)) state.view = saved.view;
         if (typeof saved.mastery === 'boolean') state.mastery = saved.mastery;
       }
     } catch (error) { /* storage is a convenience only */ }
@@ -69,6 +72,7 @@
       '<div class="csm2" data-csm2>',
       '  <div class="csm2-bar">',
       '    <div class="csm2-tools" role="group" aria-label="星轨视图工具">',
+      '      <button type="button" class="csm2-btn" data-csm2-overview>课程总览</button>',
       '      <button type="button" class="csm2-btn" data-csm2-zoom="0.85" aria-label="放大星轨" title="放大">＋</button>',
       '      <button type="button" class="csm2-btn" data-csm2-zoom="1.18" aria-label="缩小星轨" title="缩小">－</button>',
       '      <button type="button" class="csm2-btn" data-csm2-fit>适应画布</button>',
@@ -85,8 +89,8 @@
       '  </div>',
       '  <div class="csm2-banner" data-csm2-banner role="status" hidden></div>',
       '  <div class="csm2-stage" data-csm2-stage>',
+      '    <div class="csm2-heading"><span>✦ 知识星轨</span><span>' + escapeHTML(course.name || '课程') + ' · ' + chapters.length + ' 章 · ' + leafTotal + ' 个知识点 · 逐层展开</span></div>',
       '    <svg class="csm2-svg" data-csm2-svg role="group" aria-label="' + escapeHTML(course.name || '课程') + '知识星轨"></svg>',
-      '    <p class="csm2-corner">' + escapeHTML(course.name || '课程') + ' · ' + chapters.length + ' 章 · ' + leafTotal + ' 个知识点</p>',
       '  </div>',
       '  <div class="csm2-foot">',
       '    <ul class="csm2-legend" aria-label="节点状态图例">',
@@ -104,6 +108,7 @@
 
     var scope = host.firstElementChild;
     var svg = scope.querySelector('[data-csm2-svg]');
+    svg.style.setProperty('--csm2-rail-gradient', 'url(#' + railGradientId + ')');
     var stage = scope.querySelector('[data-csm2-stage]');
     var searchInput = scope.querySelector('[data-csm2-search]');
     var searchClear = scope.querySelector('[data-csm2-search-clear]');
@@ -174,38 +179,24 @@
         levels.push({ parent: path[i], items: items });
       }
       visibleLevels = levels;
-      var rowH = 50, pitchGap = 22, pitch = rowH + pitchGap;
-      var rows = Math.max(1, Math.ceil(chapters.length / 2));
-      var block = rows * rowH + (rows - 1) * pitchGap;
-      H = Math.max(500, block + 150);
-      levels.forEach(function (level, index) {
-        if (!index) return;
-        H = Math.max(H, level.items.length * 50 + (level.items.length - 1) * 9 + 150);
-      });
-      var deepest = levels.length - 1;
-      W = 836 + 300 + (deepest > 1 ? (deepest - 1) * 336 : 0) + 24;
+      // Geometry from the user's archived course-graph.js: one column for each
+      // level, centered vertically, with enough space for all visible siblings.
+      var rowPitch = [78, 62, 62, 56];
+      var columnX = [350, 660, 950, 1240], columnW = [260, 250, 250, 330];
+      H = Math.max.apply(null, [640].concat(levels.map(function (level, index) {
+        return level.items.length * rowPitch[Math.min(index, 3)] + 190;
+      })));
+      W = Math.max(1620, 1240 + Math.max(0, levels.length - 4) * 360 + 380);
       pos = Object.create(null);
-      var rootBox = { x: 24, y: H / 2 - 48, w: 176, h: 96 };
-      pos['__root__'] = rootBox;
-      var top = (H - block) / 2;
-      chapters.forEach(function (chapter, i) {
-        var col = i % 2, row = Math.floor(i / 2);
-        pos[chapter.id] = { x: col === 0 ? 252 : 544, y: top + row * pitch + (col === 1 ? pitch / 2 : 0), w: 260, h: rowH, depth: 0 };
-      });
-      var centers = chapters.map(function (chapter) { return pos[chapter.id].y + pos[chapter.id].h / 2; });
-      pos['__trunk__'] = { x: 224, top: Math.min.apply(null, centers), bottom: Math.max.apply(null, centers) };
+      pos['__root__'] = { x: 60, y: H / 2 - 40, w: 250, h: 80 };
       levels.forEach(function (level, index) {
-        if (!index) return;
-        var parent = pos[level.parent];
-        if (!parent) return;
-        var count = level.items.length, leafH = 50, leafGap = 9;
-        var total = count * leafH + (count - 1) * leafGap;
-        var start = parent.y + parent.h / 2 - total / 2;
-        var topLimit = 54, bottomLimit = H - 54;
-        if (start < topLimit) start = topLimit;
-        if (start + total > bottomLimit) start = bottomLimit - total;
+        var pitch = rowPitch[Math.min(index, 3)];
+        var x = columnX[Math.min(index, 3)] + Math.max(0, index - 3) * 360;
+        var width = columnW[Math.min(index, 3)];
         level.items.forEach(function (item, row) {
-          pos[item.id] = { x: 836 + (index - 1) * 336, y: start + row * (leafH + leafGap), w: 300, h: leafH, depth: index };
+          var height = index === 0 ? 54 : hasKids(item.id) ? 48 : 44;
+          pos[item.id] = { x: x, y: (H - level.items.length * pitch) / 2 + row * pitch + (pitch - height) / 2,
+            w: width, h: height, depth: index };
         });
       });
     }
@@ -246,10 +237,6 @@
       return parts.join('，');
     }
 
-    function chapterNumber(id) {
-      var index = chapters.map(function (chapter) { return chapter.id; }).indexOf(id);
-      return index >= 0 ? String(index + 1).padStart(2, '0') : '';
-    }
     function cardMarkup(node, box, mode) {
       var x = box.x, y = box.y, w = box.w, h = box.h;
       var key = 'node:' + node.id;
@@ -257,31 +244,29 @@
       var expanded = state.path.indexOf(node.id) >= 0;
       var status = statusOf(node.id);
       var stats = statsOf(node.id);
-      var title = clip(node.title || '', mode === 'chapter' ? 15 : 18);
-      var cls = 'csm2-card ' + (mode === 'chapter' ? 'csm2-chapter' : 'csm2-leaf') + ' is-' + status + (expanded ? ' is-expanded' : '') + (state.syllabus && mode !== 'chapter' && Object.keys(syllabusSet).length && !syllabusSet[node.id] ? ' is-out-syllabus' : '');
+      var title = clip(node.title || '', Math.min(mode === 'chapter' ? 22 : 20,
+        Math.floor((w - (mode === 'chapter' ? 16 : 30) - 28) / 13)));
+      var cls = 'csm2-card ' + (mode === 'chapter' ? 'csm2-chapter' + (node.parent_id ? ' csm2-theme' : '') : 'csm2-leaf') + ' is-' + status + (expanded ? ' is-expanded' : '') + (state.syllabus && mode !== 'chapter' && Object.keys(syllabusSet).length && !syllabusSet[node.id] ? ' is-out-syllabus' : '');
       var sub = mode === 'chapter' ? chapterSubline(node) : sublineFor(node);
       var right = '';
       if (mode === 'chapter') {
         right = '<text class="csm2-chevron" x="' + (w - 20) + '" y="' + (h / 2 + 5) + '" text-anchor="middle" aria-hidden="true">' + (expanded ? '⌃' : '⌄') + '</text>';
-      } else {
-        right = '<text class="csm2-count" x="' + (w - 14) + '" y="' + (h / 2 + 4) + '" text-anchor="end">' + (stats.q ? stats.q + '题' : '—') + '</text>';
       }
-      var seqNumber = mode === 'chapter' && node.parent_id == null ? chapterNumber(node.id) : '';
-      var textX = seqNumber ? 40 : 28;
+      var textX = mode === 'chapter' ? 16 : 30;
       var favorite = favoriteAvailable && !!favoriteIds[node.id];
       var frequencyRecord = state.frequency ? frequencyNodes[node.id] : null;
       var badge = (favorite ? '★' : '') + (frequencyRecord ? (favorite ? ' ' : '') + '频' + frequencyRecord.count : '');
       var badgeMarkup = badge
         ? '<text class="csm2-count csm2-badge" x="' + (w - 14) + '" y="16" text-anchor="end" fill="#f6c453">' + escapeHTML(badge) + '</text>'
         : '';
-      var lead = seqNumber
-        ? '<rect class="csm2-seq-badge" x="10" y="' + (h / 2 - 11) + '" width="22" height="22" rx="7" aria-hidden="true"/><text class="csm2-seq" x="21" y="' + (h / 2 + 4) + '" text-anchor="middle" aria-hidden="true">' + escapeHTML(seqNumber) + '</text>'
+      var lead = mode === 'chapter'
+        ? ''
         : '<circle class="csm2-status-dot" cx="15" cy="' + (h / 2) + '" r="4" aria-hidden="true"/>';
       return '<g data-csm2-key="' + escapeHTML(key) + '" class="' + cls + '" transform="translate(' + x + ' ' + y + ')" role="button" tabindex="0" data-csm2-node="' + escapeHTML(node.id) + '" aria-label="' + escapeHTML(ariaFor(node)) + '"' + (expandable ? ' aria-expanded="' + (expanded ? 'true' : 'false') + '"' : '') + '>' +
         '<rect width="' + w + '" height="' + h + '" rx="' + (mode === 'chapter' ? 13 : 11) + '"/>' +
         lead +
-        '<text class="csm2-title" x="' + textX + '" y="22">' + escapeHTML(title) + '</text>' +
-        '<text class="csm2-sub" x="' + textX + '" y="40">' + escapeHTML(sub) + '</text>' +
+        '<text class="csm2-title" x="' + textX + '" y="' + (h / 2 - 4) + '">' + escapeHTML(title) + '</text>' +
+        '<text class="csm2-sub" x="' + textX + '" y="' + (h / 2 + 13) + '">' + escapeHTML(sub) + '</text>' +
         right +
         badgeMarkup +
         '<title>' + escapeHTML(node.title || '') + (favorite ? '（已收藏）' : '') +
@@ -297,22 +282,20 @@
     function railMarkup(from, to, active, id) {
       var d = railPath(from, to);
       return '<path data-csm2-key="rail:' + escapeHTML(id) + '" class="csm2-rail' + (active ? ' is-active' : '') + '" d="' + d + '"/>' +
-        (active ? '<path data-csm2-key="flow:' + escapeHTML(id) + '" class="csm2-flow" d="' + d + '" pathLength="1"/>' : '');
+        (active ? '<path data-csm2-key="flow:' + escapeHTML(id) + '" class="csm2-flow" d="' + d + '"/>' : '');
     }
 
     function partsMarkup() {
       var parts = [];
       var root = pos['__root__'];
+      parts.push('<defs data-csm2-key="defs"><linearGradient id="' + railGradientId + '"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>');
       parts.push('<g data-csm2-key="stars" class="csm2-stars" aria-hidden="true">' + starMarkup() + '</g>');
       var rails = [];
-      var trunk = pos['__trunk__'];
       var rootPoint = { x: root.x + root.w, y: root.y + root.h / 2 };
-      rails.push('<path data-csm2-key="trunk-link" class="csm2-rail csm2-trunk-link" d="M' + rootPoint.x + ' ' + rootPoint.y + ' L' + trunk.x + ' ' + rootPoint.y + '"/>');
-      rails.push('<path data-csm2-key="trunk" class="csm2-rail csm2-trunk" d="M' + trunk.x + ' ' + trunk.top + ' L' + trunk.x + ' ' + trunk.bottom + '"/>');
       chapters.forEach(function (chapter) {
         var box = pos[chapter.id];
         var y = box.y + box.h / 2;
-        rails.push('<path data-csm2-key="rail:root-' + escapeHTML(chapter.id) + '" class="csm2-rail csm2-branch' + (state.path.indexOf(chapter.id) >= 0 ? ' is-active' : '') + '" d="M' + trunk.x + ' ' + y + ' L' + box.x + ' ' + y + '"/>');
+        rails.push(railMarkup(rootPoint, { x: box.x, y: y }, state.path.indexOf(chapter.id) >= 0, 'root-' + chapter.id));
       });
       visibleLevels.forEach(function (level, index) {
         if (!index) return;
@@ -320,16 +303,15 @@
         if (!parent) return;
         level.items.forEach(function (item) {
           var box = pos[item.id];
-          rails.push(railMarkup({ x: parent.x + parent.w, y: parent.y + parent.h / 2 }, { x: box.x, y: box.y + box.h / 2 }, true, level.parent + '-' + item.id));
+          rails.push(railMarkup({ x: parent.x + parent.w, y: parent.y + parent.h / 2 }, { x: box.x, y: box.y + box.h / 2 }, state.path.indexOf(item.id) >= 0, level.parent + '-' + item.id));
         });
       });
       parts.push('<g data-csm2-key="rails" class="csm2-rails" aria-hidden="true">' + rails.join('') + '</g>');
       parts.push('<g data-csm2-key="cards" class="csm2-cards">' +
         '<g data-csm2-key="root" class="csm2-root" transform="translate(' + root.x + ' ' + root.y + ')">' +
-        '<rect width="' + root.w + '" height="' + root.h + '" rx="20"/>' +
-        '<text class="csm2-root-star" x="24" y="34" aria-hidden="true">✦</text>' +
-        '<text class="csm2-root-eyebrow" x="24" y="56">COURSE</text>' +
-        '<text class="csm2-root-title" x="24" y="78">' + escapeHTML(clip(course.name || '课程', 9)) + '</text>' +
+        '<rect width="' + root.w + '" height="' + root.h + '" rx="18"/>' +
+        '<text class="csm2-root-eyebrow" x="' + (root.w / 2) + '" y="30" text-anchor="middle">课程主题</text>' +
+        '<text class="csm2-root-title" x="' + (root.w / 2) + '" y="58" text-anchor="middle">' + escapeHTML(clip(course.name || '课程', 9)) + '</text>' +
         '<title>' + escapeHTML(course.name || '') + '</title></g>' +
         chapters.map(function (chapter) { return cardMarkup(chapter, pos[chapter.id], 'chapter'); }).join('') +
         visibleLevels.slice(1).map(function (level) {
@@ -342,13 +324,11 @@
     }
     function starMarkup() {
       var output = '';
-      for (var i = 0; i < 84; i += 1) {
-        var x = (i * 173 + 37) % W, y = (i * 97 + 19) % H;
-        var radius = i % 11 === 0 ? 1.8 : i % 5 === 0 ? 1.15 : 0.7;
-        output += '<circle cx="' + x + '" cy="' + y + '" r="' + radius + '"' + (i % 11 === 0 ? ' class="is-bright"' : '') + '/>';
+      for (var i = 0; i < 65; i += 1) {
+        var x = (i * 173 + 31) % W, y = (i * 97 + 17) % H;
+        var radius = i % 3 === 0 ? 1.4 : 0.7;
+        output += '<circle cx="' + x + '" cy="' + y + '" r="' + radius + '"/>';
       }
-      output += '<circle cx="' + Math.round(W * 0.82) + '" cy="' + Math.round(H * 0.16) + '" r="2.2" class="is-bright"/>';
-      output += '<circle cx="' + Math.round(W * 0.12) + '" cy="' + Math.round(H * 0.86) + '" r="2.4" class="is-bright"/>';
       return output;
     }
 
@@ -433,6 +413,12 @@
       scheduleSave();
     }
     function viewportPoint(event) {
+      var matrix = svg.getScreenCTM();
+      if (matrix) {
+        var point = svg.createSVGPoint();
+        point.x = event.clientX; point.y = event.clientY;
+        return point.matrixTransform(matrix.inverse());
+      }
       var rect = svg.getBoundingClientRect();
       var view = currentView();
       var scale = view[2] / Math.max(rect.width, 1);
@@ -444,7 +430,7 @@
     }
     function saveState() {
       try {
-        sessionStorage.setItem(storageKey, JSON.stringify({ path: state.path, view: state.view, mastery: state.mastery }));
+        sessionStorage.setItem(storageKey, JSON.stringify({ layout: layoutVersion, path: state.path, view: state.view, mastery: state.mastery }));
       } catch (error) { /* ignore quota/privacy errors */ }
     }
     function elementFor(id) {
@@ -601,6 +587,9 @@
         return;
       }
       if (event.target.closest('[data-csm2-fit]')) { fit(); announce('已适应画布'); return; }
+      if (event.target.closest('[data-csm2-overview]')) {
+        state.path = []; state.focusId = ''; draw(); fit(); announce('已返回课程总览'); return;
+      }
       if (event.target.closest('[data-csm2-mastery]')) {
         state.mastery = !state.mastery;
         masteryButton.setAttribute('aria-pressed', String(state.mastery));
@@ -673,10 +662,10 @@
     });
     svg.addEventListener('pointermove', function (event) {
       if (!drag) return;
-      var rect = svg.getBoundingClientRect();
       var view = currentView();
-      var scale = view[2] / Math.max(rect.width, 1);
-      state.view = [view[0] - (event.clientX - drag.x) * scale, view[1] - (event.clientY - drag.y) * scale, view[2], view[3]];
+      var previous = viewportPoint({ clientX: drag.x, clientY: drag.y });
+      var next = viewportPoint(event);
+      state.view = [view[0] - (next.x - previous.x), view[1] - (next.y - previous.y), view[2], view[3]];
       svg.setAttribute('viewBox', state.view.map(function (value) { return Math.round(value); }).join(' '));
       drag = { x: event.clientX, y: event.clientY };
     });
