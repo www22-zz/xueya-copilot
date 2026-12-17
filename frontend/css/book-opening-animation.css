@@ -16,7 +16,7 @@
 .book-opening-cover-back{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg) translateZ(1px);background:linear-gradient(90deg,#30384e,#232b40 85%,#111725);box-shadow:inset 0 0 0 12px #a49bc109,inset -12px 0 24px #0006}
 .book-opening-cover-light{position:absolute;inset:0;background:linear-gradient(100deg,#fff3,transparent 45%,#0009);pointer-events:none}
 .book-opening-sheet{transform-origin:left center;transform:translateZ(var(--depth));will-change:transform}
-.book-opening-strip{position:absolute;top:0;left:0;width:calc(var(--book-w)/4);height:100%;transform-origin:left center;transform-style:preserve-3d}
+.book-opening-strip{position:absolute;top:0;left:0;width:calc(var(--book-w)/3);height:100%;transform-origin:left center;transform-style:preserve-3d}
 .book-opening-strip .book-opening-strip{left:100%}
 .book-opening-strip-front,.book-opening-strip-back{position:absolute;inset:0;border:0;border-radius:0;backface-visibility:hidden;background:#303b51}
 .book-opening-strip-back{transform:rotateY(180deg);background:#30394e}
@@ -25,8 +25,8 @@
 .book-opening-shadow{position:absolute;left:-10%;right:-10%;bottom:-30px;height:32px;background:radial-gradient(ellipse,#0009,transparent 70%)}
 .book-opening-hint{position:absolute;bottom:7vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.08em}
 .book-opening-pending.book-opening-revealed::before{display:none}
-.book-opening-revealed .book-header,.book-opening-revealed .book-main{opacity:1;transition:opacity .35s ease}
-.book-opening-revealed .book-main{animation:book-content-arrive .4s ease both}
+.book-opening-revealed .book-header,.book-opening-revealed .book-main{opacity:1;transition:opacity .25s ease}
+.book-opening-revealed .book-main{animation:book-content-arrive .3s ease-out both}
 @keyframes book-content-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 @media(max-width:600px){.book-opening-space{--book-w:clamp(140px,40vw,210px)}.book-opening-front.ccv-book__cover{padding:14px 12px 12px 18px}.book-opening-front .ccv-book__name{font-size:23px}.book-opening-front .ccv-book__kicker,.book-opening-front .ccv-book__imprint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.book-opening-scene{display:none}.book-opening-revealed .book-main{animation:none}}

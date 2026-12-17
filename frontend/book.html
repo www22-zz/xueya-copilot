@@ -51,16 +51,22 @@
   <link rel="stylesheet" href="css/course-center.css">
   <link rel="stylesheet" href="css/book-page.css">
   <link rel="stylesheet" href="css/book-opening-animation.css">
+  <link rel="stylesheet" href="css/theme-presets.css">
   <script>
     (() => {
-      let choice = 'dark';
-      try { choice = localStorage.getItem('xueya-theme') || 'dark'; } catch {}
-      const theme = choice === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : choice;
-      document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
-      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      const SLUGS=['night-study','warm-paper','clean-white','eye-green','mist-blue','night-lamp'],DARK=['night-study','night-lamp'],LEGACY={light:'clean-white',dark:'night-study'};
+      let choice='night-study';
+      try { choice=localStorage.getItem('xueya-theme')||'night-study'; } catch {}
+      if(choice!=='system'&&!SLUGS.includes(choice))choice=LEGACY[choice]||'night-study';
+      const slug=choice==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'night-study':'clean-white'):choice;
+      window.XUEYA_INITIAL_PRESET=choice;window.XUEYA_INITIAL_THEME=choice;
+      document.documentElement.dataset.themePreset=slug;
+      document.documentElement.dataset.theme=DARK.includes(slug)?'dark':'light';
+      document.documentElement.style.colorScheme=document.documentElement.dataset.theme;
       window.XueyaBookPage = true;
     })();
   </script>
+  <script src="js/theme-presets.js" defer></script>
   <script src="js/ui/rich-content.js" defer></script>
   <script src="js/services/platform-client.js" defer></script>
   <script src="js/account.js" defer></script>

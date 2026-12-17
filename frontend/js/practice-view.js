@@ -151,7 +151,17 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(code==='LOGIN_REQUIRED'||code==='AUTH_REQUIRED')return '登录已失效：请重新登录后查看自己的真实错题与学情。';
     if(code==='CATALOG_SCHEMA_NOT_APPLIED'||code==='PLATFORM_DISABLED')return '当前本地服务未启用 catalog 学习闭环（需以 XUEYA_CATALOG_ENABLED=1 启动）。';
     if(code==='NOT_FOUND')return '当前本地服务版本尚未提供 learning-loop 接口，请更新后端后重试。';
+    if(error instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(String(error&&error.message||'')))return '网络连接失败，请检查本机服务是否启动，然后重试。';
     return '学习闭环数据读取失败'+(code?'（'+code+'）':'')+'：'+(error&&error.message?error.message:'未知错误')+'。可点击刷新重试。';
+  }
+  function feedbackSkeleton(kind,label,fallback){
+    const fb=window.XueyaFeedback;
+    return fb&&fb.skeleton?fb.skeleton(kind,{label:label||'正在读取',message:'正在整理你的课程资料…'}):fallback;
+  }
+  function feedbackError(title,message,retryAction,fallback){
+    const fb=window.XueyaFeedback;
+    if(fb&&fb.errorBlock)return fb.errorBlock({title,message,retryAction,retryLabel:'重试',backHref:'#space/overview'});
+    return '<div class="ll-error" role="alert"><strong>'+e(title)+'</strong><p>'+e(message||'')+'</p><button type="button" class="button button-outline button-small" data-action="'+retryAction+'">重试</button></div>';
   }
   async function llLoad(force){
     if(ll.loading)return;
@@ -210,7 +220,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return '<div class="ll-stat'+(numeric===0?' is-zero':'')+'"><b>'+(numeric==null?'—':String(numeric))+'</b><span>'+e(label)+'</span></div>';
   }
   function llHeader(){
-    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1><p class="ll-sub">统一错题视图 · 场景页签 · 真实作答与 R1 发布门禁；所有数字来自本地服务端记录</p></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled':'')+'>'+(ll.loading?'正在同步…':'刷新真实数据')+'</button></div></header>';
+    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1><p class="ll-sub">统一错题视图 · 场景页签 · 真实作答与 R1 发布门禁；所有数字来自本地服务端记录</p></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled aria-busy="true"':'')+'>'+(ll.loading?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在同步…':'刷新真实数据')+'</button></div></header>';
   }
   function llWeakPanel(){
     const data=ll.weak;
@@ -424,7 +434,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     html+='<p class="ll-prompt">'+e(llText(question.prompt))+'</p>';
     html+=llRetryOptions(question,answers);
     if(!canSubmitScene)html+='<p class="ll-note ll-note-warn">该题场景为“'+e(llSceneLabel(question.scene))+'”，服务端暂不支持该场景的独立复练作答；请从对应课程或考试入口完成作答。</p>';
-    html+='<div class="ll-retry-actions"><button type="button" class="button button-blue button-small" data-action="ll-retry-submit"'+(ll.retrySubmitting||!canSubmitScene?' disabled':'')+'>'+(ll.retrySubmitting?'正在提交…':'提交复练作答')+'</button><button type="button" class="button button-outline button-small" data-action="ll-retry-cancel"'+(ll.retrySubmitting?' disabled':'')+'>取消复练</button></div>';
+    html+='<div class="ll-retry-actions"><button type="button" class="button button-blue button-small" data-action="ll-retry-submit"'+(ll.retrySubmitting||!canSubmitScene?' disabled':'')+(ll.retrySubmitting?' aria-busy="true"':'')+'>'+(ll.retrySubmitting?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在提交…':'提交复练作答')+'</button><button type="button" class="button button-outline button-small" data-action="ll-retry-cancel"'+(ll.retrySubmitting?' disabled':'')+'>取消复练</button></div>';
     html+='</section>';
     return html;
   }
@@ -500,7 +510,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(ll.notice)notice='<div class="ll-notice ll-notice-'+e(ll.notice.kind||'info')+'" role="status">'+e(llText(ll.notice.text))+'</div>';
     if(ll.lastResult)notice+='<div class="ll-notice ll-notice-success" role="status">复练已记录：'+e(llResultText(ll.lastResult))+'</div>';
     if(ll.loading&&!ll.review)return '<section class="ll-panel">'+tabs+'<p class="ll-muted" role="status">正在读取真实错题记录…</p></section>';
-    if(ll.error)return '<section class="ll-panel">'+tabs+notice+'<div class="ll-error" role="alert"><strong>真实数据读取失败</strong><p>'+e(ll.error)+'</p><p class="ll-muted">接口：GET '+e(LL_PREFIX)+'/review | /summary | /weak-points</p><button type="button" class="button button-outline button-small" data-action="ll-refresh">重试</button></div></section>';
+    if(ll.error)return '<section class="ll-panel">'+tabs+notice+feedbackError('错题本读取失败',ll.error,'ll-refresh')+'</section>';
     if(!ll.review)return '<section class="ll-panel">'+tabs+'<p class="ll-muted">尚未读取错题数据。</p></section>';
     const items=llItems();
     if(!items.length)return '<section class="ll-panel">'+tabs+notice+llEmptyPanel()+'</section>';
@@ -508,6 +518,10 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   function renderLearningLoop(){
     if(!root)return;
+    if(ll.loading&&!ll.review&&!ll.error){
+      root.innerHTML='<div class="practice-module ll-module practice-review">'+llHeader()+feedbackSkeleton('review','正在读取错题记录','<section class="ll-panel"><p class="ll-muted" role="status">正在读取真实错题记录…</p></section>')+'</div>';
+      return;
+    }
     llEnsureSelection();
     const listPane=root.querySelector('.ll-list-pane');
     const detailPane=root.querySelector('.ll-detail');
@@ -1634,11 +1648,14 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const sameQuestion=root.dataset.renderedQuestion===(current()?.id||'');
     const openDetails=sameQuestion?[...root.querySelectorAll('details')].map(el=>el.open):[],detailScroll=sameQuestion?root.querySelector('.practice-detail-pane')?.scrollTop||0:0;
     root.dataset.renderedQuestion=current()?.id||'';
-    root.innerHTML=`<div class="practice-module ${view!=='review'&&ui.category==='hot100'?'hot100-workbench':''} ${view==='review'?'practice-review':''} ${ui.detailFullscreen&&current()?'is-fullscreen':''}">${toolbar()}${loading?'<p role="status">正在加载题库…</p>':loadError?`<p role="alert">${e(loadError)}</p>`:''}<div class="practice-split"><section class="practice-list-pane">${listRows()}</section><section class="practice-detail-pane">${detail()}</section></div></div>`;
-    listScroller().scrollTop=position().scroll||0;
-    root.querySelector('.practice-detail-pane').scrollTop=detailScroll;
+    const bankSkeleton=feedbackSkeleton('practice','正在加载题库','<div class="practice-split"><section class="practice-list-pane"><p role="status">正在加载题库…</p></section><section class="practice-detail-pane"></section></div>');
+    const bankError=feedbackError('题库读取失败',loadError,'reload-bank');
+    const bankBody=loading?bankSkeleton:loadError?bankError:'';
+    root.innerHTML=`<div class="practice-module ${view!=='review'&&ui.category==='hot100'?'hot100-workbench':''} ${view==='review'?'practice-review':''} ${ui.detailFullscreen&&current()?'is-fullscreen':''}">${toolbar()}${bankBody}${loading||loadError?'':`<div class="practice-split"><section class="practice-list-pane">${listRows()}</section><section class="practice-detail-pane">${detail()}</section></div>`}</div>`;
+    const listPane=listScroller();if(listPane)listPane.scrollTop=position().scroll||0;
+    const detailPane=root.querySelector('.practice-detail-pane');if(detailPane)detailPane.scrollTop=detailScroll;
     ensureSelectedVisible();
-    if(current()&&ui.category==='hot100'&&demoIds().includes(current().id)){
+    if(!loading&&!loadError&&current()&&ui.category==='hot100'&&demoIds().includes(current().id)){
       const link=document.createElement('a');link.className='button button-outline';link.href='/algorithm-demo.html?question='+encodeURIComponent(current().id);link.target='_blank';link.rel='noopener';link.textContent='打开交互演示';root.querySelector('.practice-detail-pane').prepend(link);
     }
     root.querySelectorAll('details').forEach((el,i)=>{el.open=Boolean(openDetails[i]);});
@@ -1660,6 +1677,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const q=current(),id=payload.id||q?.id;
     if(action.indexOf('ll-')===0){llAct(action,payload);return;}
     if(action.indexOf('cp-')===0){void cpAct(action,payload);return;}
+    if(action==='reload-bank'){if(!loading)void loadBank();return;}
     try{
       if(action==='hot-topic'){filters().tag=payload.topic||'';resetSelection();render();return;}
       if(action==='toggle-whiteboard'){
@@ -1857,13 +1875,18 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   async function initialize(){
     if(initialized)return;initialized=true;
     void ensureToolchain().then(()=>{if(root?.isConnected)render();});
-    try{await store.ready;await client.initialize();if(client.loaded)store.applyServer(client.state());await sync();}
-    catch(error){loadError=error.code==='WORKSPACE_BANK_OUTDATED'?'当前后台尚未加载新版练习题库，请重启本机服务后刷新页面。':'题库暂不可用，请启动本机服务后重试。';}
-    finally{loading=false;applyRequestedQuestion();render();}
+    await loadBank();
     window.addEventListener('online',()=>sync().then(render));
     window.addEventListener('focus',()=>sync().then(render));
     window.addEventListener('pagehide',()=>{flushWritten();flushNote();savePosition();});
     setInterval(()=>{if(document.visibilityState==='visible'){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}},5000);
+  }
+  async function loadBank(){
+    loading=true;loadError='';
+    if(root?.isConnected)render();
+    try{await store.ready;await client.initialize();if(client.loaded)store.applyServer(client.state());await sync();}
+    catch(error){loadError=error.code==='WORKSPACE_BANK_OUTDATED'?'当前后台尚未加载新版练习题库，请重启本机服务后刷新页面。':'题库暂不可用，请启动本机服务后重试。';}
+    finally{loading=false;applyRequestedQuestion();render();}
   }
   function mount(node,nextView,params={}){
     const switched=root!==node||view!==nextView;

@@ -24,11 +24,13 @@
     }
   }
   function mount() {
+    window.XueyaEntering?.hide();
     normalizeRoute();
     window.XueyaCourseCenter.unmount();
     window.XueyaCourseCenter.mount(host, location.hash.slice(1).split('/'));
   }
   function fail(message) {
+    window.XueyaEntering?.hide();
     host.replaceChildren();
     const panel = document.createElement('div');
     panel.className = 'ccv-error';

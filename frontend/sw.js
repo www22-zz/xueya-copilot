@@ -1,6 +1,6 @@
 /* Cache only the public application shell. API responses and account data are never cached here. */
 'use strict';
-const CACHE='xueya-public-shell-20261215-book-pages-v33';
+const CACHE='xueya-public-shell-20261217-theme-presets-feedback-v35';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch('./',{cache:'reload'});
   if(!response.ok)throw Error('Shell unavailable');
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.put(new URL('./',self.location).href,response);
   const paths=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg))"/g)].map(match=>new URL(match[1],self.location).href);
   paths.push(new URL('assets/material-symbols-outlined.woff2',self.location).href);
-  for(const path of ['book.html','css/book-page.css','js/book-page.js','css/book-opening-animation.css','js/book-opening-animation.js'])paths.push(new URL(path,self.location).href);
+  for(const path of ['book.html','css/book-page.css','js/book-page.js','css/book-opening-animation.css','js/book-opening-animation.js','css/theme-presets.css','js/theme-presets.js'])paths.push(new URL(path,self.location).href);
   await cache.addAll([...new Set(paths.filter(url=>new URL(url).origin===self.location.origin))]);
   await self.skipWaiting();
 })()));

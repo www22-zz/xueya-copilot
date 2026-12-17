@@ -37,7 +37,7 @@
       requestAnimationFrame(() => requestAnimationFrame(inspect));
     } else {
       animations.forEach(animation => animation.play());
-      timer = setTimeout(finish, 1800);
+      timer = setTimeout(finish, 900);
     }
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,14 +83,14 @@
     element('book-opening-spine', book);
     const right = element('book-opening-right book-opening-paper-face', book);
     element('book-opening-print', right);
-    const count = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 ? 2 : 3;
+    const count = 2;
     const sheets = [];
     for (let i = count - 1; i >= 0; i--) {
       const sheet = element('book-opening-sheet', book);
       sheet.style.setProperty('--depth', (3 + i * .6) + 'px');
       const strips = [];
       let parent = sheet;
-      for (let j = 0; j < 4; j++) {
+      for (let j = 0; j < 3; j++) {
         const strip = element('book-opening-strip', parent);
         element('book-opening-paper-face book-opening-strip-front', strip);
         element('book-opening-paper-face book-opening-strip-back', strip);
@@ -107,30 +107,30 @@
     element('book-opening-cover-back book-opening-paper-face', cover);
     element('book-opening-cover-light', front);
     const cast = element('book-opening-cast', right);
-    animate(space, [{transform:'translateY(22px) scale(.82) rotateX(12deg) rotateY(-16deg)'},
-      {transform:'translateY(0) scale(1) rotateX(0deg) rotateY(0deg)'}], 340);
-    animate(book, [{transform:'translateX(0)'},{transform:'translateX(50%)'}], 530, 280);
+    animate(space, [{transform:'translateY(16px) scale(.9) rotateX(8deg)'},
+      {transform:'translateY(0) scale(1) rotateX(0deg)'}], 300, 0, 'cubic-bezier(.22,.8,.28,1)');
+    animate(book, [{transform:'translateX(0)'},{transform:'translateX(50%)'}], 440, 30, 'cubic-bezier(.22,.8,.28,1)');
     animate(cover, [{transform:'translateZ(8px) rotateY(0deg)'},
-      {transform:'translateZ(8px) rotateY(-174deg)'}], 530, 260);
-    animate(front.lastElementChild, [{opacity:0},{opacity:.5,offset:.55},{opacity:.15}], 530, 260);
-    animate(cast, [{opacity:.65,transform:'scaleX(1)'},{opacity:.15,transform:'scaleX(.12)'}], 600, 270);
-    animate(shadow, [{transform:'translateX(0) scaleX(.8)',opacity:.65},
-      {transform:'translateX(-25%) scaleX(1.6)',opacity:.3}], 850);
+      {transform:'translateZ(8px) rotateY(-168deg)'}], 430, 90, 'cubic-bezier(.25,.7,.25,1)');
+    animate(front.lastElementChild, [{opacity:0},{opacity:.45,offset:.5},{opacity:.1}], 430, 90, 'ease-out');
+    animate(cast, [{opacity:.55,transform:'scaleX(1)'},{opacity:.08,transform:'scaleX(.1)'}], 460, 80, 'ease-out');
+    animate(shadow, [{transform:'translateX(0) scaleX(.85)',opacity:.55},
+      {transform:'translateX(-22%) scaleX(1.4)',opacity:.25}], 520, 0, 'cubic-bezier(.22,.8,.28,1)');
     sheets.forEach(({sheet, strips}, index) => {
-      const delay = 510 + index * 65;
+      const delay = 190 + index * 55;
       animate(sheet, [{transform:'translateZ(var(--depth)) rotateY(0deg)'},
-        {transform:'translateZ(' + (12 + index) + 'px) rotateY(-177deg)'}], 400, delay);
+        {transform:'translateZ(' + (10 + index) + 'px) rotateY(-170deg)'}], 330, delay, 'cubic-bezier(.22,.75,.25,1)');
       strips.slice(1).forEach((strip, segment) => {
-        animate(strip, [{transform:'rotateY(0deg)'},{transform:'rotateY(-' + (12 + segment * 5) + 'deg)',offset:.45},
-          {transform:'rotateY(0deg)'}], 400, delay);
+        animate(strip, [{transform:'rotateY(0deg)'},{transform:'rotateY(-' + (7 + segment * 4) + 'deg)',offset:.45},
+          {transform:'rotateY(0deg)'}], 330, delay, 'ease-out');
       });
     });
-    const expansion = animate(space, [{transform:'scale(1)'},{transform:'scale(' + Math.max(5, innerWidth / 250 * 1.4) + ')'}], 260, 990);
-    animate(scene, [{opacity:1},{opacity:0}], 210, 1040, 'ease-in');
+    const expansion = animate(space, [{transform:'scale(1)'},{transform:'scale(' + Math.max(4.5, innerWidth / 260 * 1.35) + ')'}], 200, 420, 'cubic-bezier(.4,0,.2,1)');
+    animate(scene, [{opacity:1},{opacity:0}], 140, 460, 'ease-in');
     // Leave the true course layout unscaled, revealing it beneath the expanding book.
     html.classList.add('book-opening-revealed');
     expansion.finished.then(finish).catch(finish);
-    timer = setTimeout(finish, 1600);
+    timer = setTimeout(finish, 900);
   }
   function inspect() {
     try {

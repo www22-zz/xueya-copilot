@@ -263,6 +263,7 @@
         ? ''
         : '<circle class="csm2-status-dot" cx="15" cy="' + (h / 2) + '" r="4" aria-hidden="true"/>';
       return '<g data-csm2-key="' + escapeHTML(key) + '" class="' + cls + '" transform="translate(' + x + ' ' + y + ')" role="button" tabindex="0" data-csm2-node="' + escapeHTML(node.id) + '" aria-label="' + escapeHTML(ariaFor(node)) + '"' + (expandable ? ' aria-expanded="' + (expanded ? 'true' : 'false') + '"' : '') + '>' +
+        '<g class="csm2-card-inner">' +
         '<rect width="' + w + '" height="' + h + '" rx="' + (mode === 'chapter' ? 13 : 11) + '"/>' +
         lead +
         '<text class="csm2-title" x="' + textX + '" y="' + (h / 2 - 4) + '">' + escapeHTML(title) + '</text>' +
@@ -272,7 +273,7 @@
         '<title>' + escapeHTML(node.title || '') + (favorite ? '（已收藏）' : '') +
         (frequencyRecord ? '（已核验索引 ' + frequencyRecord.count + ' 次，仅索引元数据）' : '') +
         (expandable ? '（' + (expanded ? '收起' : '展开') + '）' : '') + '</title>' +
-        '</g>';
+        '</g></g>';
     }
 
     function railPath(from, to) {
@@ -309,10 +310,11 @@
       parts.push('<g data-csm2-key="rails" class="csm2-rails" aria-hidden="true">' + rails.join('') + '</g>');
       parts.push('<g data-csm2-key="cards" class="csm2-cards">' +
         '<g data-csm2-key="root" class="csm2-root" transform="translate(' + root.x + ' ' + root.y + ')">' +
+        '<g class="csm2-card-inner">' +
         '<rect width="' + root.w + '" height="' + root.h + '" rx="18"/>' +
         '<text class="csm2-root-eyebrow" x="' + (root.w / 2) + '" y="30" text-anchor="middle">课程主题</text>' +
         '<text class="csm2-root-title" x="' + (root.w / 2) + '" y="58" text-anchor="middle">' + escapeHTML(clip(course.name || '课程', 9)) + '</text>' +
-        '<title>' + escapeHTML(course.name || '') + '</title></g>' +
+        '<title>' + escapeHTML(course.name || '') + '</title></g></g>' +
         chapters.map(function (chapter) { return cardMarkup(chapter, pos[chapter.id], 'chapter'); }).join('') +
         visibleLevels.slice(1).map(function (level) {
           return level.items.map(function (item) {
@@ -332,7 +334,43 @@
       return output;
     }
 
+    function enteringWave(node, key) {
+      if (node.classList.contains('csm2-root')) return 0;
+      if (node.classList.contains('csm2-rail')) return key.indexOf('rail:root-') === 0 ? 1 : 3;
+      if (node.classList.contains('csm2-chapter') && !node.classList.contains('csm2-theme')) return 2;
+      return 4;
+    }
+    function revealEntering(previous) {
+      var waves = [[], [], [], [], []];
+      Array.from(svg.querySelectorAll('[data-csm2-key]')).forEach(function (node) {
+        var key = node.getAttribute('data-csm2-key') || '';
+        if (previous[key] || !node.classList.contains('is-entering')) return;
+        waves[enteringWave(node, key)].push(node);
+      });
+      var bases = [0, 70, 170, 250, 320];
+      var steps = [0, 26, 42, 30, 32];
+      waves.forEach(function (nodes, wave) {
+        nodes.forEach(function (node, index) {
+          var delay = Math.min(700, bases[wave] + index * steps[wave]);
+          node.style.setProperty('--csm2-delay', delay + 'ms');
+          if (node.classList.contains('csm2-rail')) {
+            try { node.style.setProperty('--csm2-len', node.getTotalLength() + 'px'); } catch (error) {}
+          }
+          node.addEventListener('animationend', function clear(event) {
+            if (event.target !== node) return;
+            node.classList.remove('is-entering');
+            node.style.removeProperty('--csm2-delay');
+            node.style.removeProperty('--csm2-len');
+            node.removeEventListener('animationend', clear);
+          });
+        });
+      });
+    }
     function reconcile(parts) {
+      var previous = Object.create(null);
+      Array.from(svg.querySelectorAll('[data-csm2-key]')).forEach(function (node) {
+        previous[node.getAttribute('data-csm2-key')] = true;
+      });
       var template = document.createElement('template');
       template.innerHTML = '<svg>' + parts.join('') + '</svg>';
       var next = Array.from(template.content.firstElementChild.children);
@@ -353,11 +391,19 @@
           if (current.innerHTML !== element.innerHTML) current.innerHTML = element.innerHTML;
           fragment.appendChild(current);
         } else {
-          element.classList.add('is-entering');
           fragment.appendChild(element);
         }
       });
       svg.appendChild(fragment);
+      Array.from(svg.querySelectorAll('[data-csm2-key]')).forEach(function (node) {
+        var key = node.getAttribute('data-csm2-key') || '';
+        if (previous[key]) return;
+        if (node.classList.contains('csm2-card') || node.classList.contains('csm2-root') ||
+          node.classList.contains('csm2-rail') || node.classList.contains('csm2-flow')) {
+          node.classList.add('is-entering');
+        }
+      });
+      revealEntering(previous);
       applyView();
       restoreFocus();
     }

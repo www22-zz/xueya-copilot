@@ -11,3 +11,13 @@ html[data-theme=dark] body,html[data-theme=dark] body.in-space{background:var(--
 html[data-theme=dark] :is(.c-form,.form-field,.c-fields,.workspace-form) :is(input,textarea,select){background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
 
 .account-login{position:fixed;background:linear-gradient(145deg,var(--white),var(--paper));box-shadow:0 30px 100px #273b7526;padding:40px;max-height:90dvh;overflow:auto}.account-login::backdrop{background:#202c4d55;backdrop-filter:blur(12px)}.auth-close{position:absolute;right:18px;top:12px;background:none;border:0;font-size:28px;color:var(--muted);cursor:pointer}.account-login .eyebrow{margin:20px 0 10px;color:var(--blue)}.account-form input[aria-invalid=true]{border:1px solid #ce4055;box-shadow:0 0 0 3px #ce405512}.auth-error{color:#ce4055!important;min-height:0}.auth-error:empty{display:none}.auth-switch{text-align:center}.auth-switch button{border:0;background:none;color:var(--blue);font:inherit;cursor:pointer}.auth-space-note{display:block;color:var(--muted);font-size:11px;line-height:1.8}.account-login .account-message:empty{display:none}
+
+/* Full-screen onboarding status while the first platform bootstrap installs materials. */
+.xueya-entering{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(246,248,252,.94);backdrop-filter:blur(10px);color:var(--ink,#172036)}
+.xueya-entering__card{display:grid;justify-items:center;gap:12px;max-width:min(420px,100%);padding:32px 36px;border:1px solid var(--line,#e1e6f0);border-radius:24px;background:var(--white,#fff);box-shadow:0 24px 80px #273b7520;text-align:center}
+.xueya-entering__spinner{width:34px;height:34px;border:3px solid #dfe6f3;border-top-color:var(--blue,#4a67e8);border-radius:50%;animation:xueya-entering-spin .8s linear infinite}
+.xueya-entering strong{font-size:17px}
+.xueya-entering p{margin:0;color:var(--muted,#6c768c);font-size:13px;line-height:1.7}
+html[data-theme=dark] .xueya-entering{background:rgba(17,20,28,.94)}html[data-theme=dark] .xueya-entering__card{background:#1d222f;border-color:#343e53}
+@keyframes xueya-entering-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.xueya-entering__spinner{animation:none}}

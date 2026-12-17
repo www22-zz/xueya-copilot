@@ -96,7 +96,7 @@ def main():
                             heading_contrast = contrast['ratio']
                             assert heading_contrast >= 4.5, contrast
                             surface = page.locator('#spacePage').evaluate('(el)=>getComputedStyle(el).backgroundColor')
-                            assert surface == ('rgb(17, 20, 30)' if theme == 'dark' else 'rgb(250, 248, 255)'), surface
+                            assert surface == ('rgb(13, 22, 38)' if theme == 'dark' else 'rgb(247, 248, 250)'), surface
                             if view == 'ask':
                                 assert page.locator('#chatThread').evaluate('(el)=>el.scrollTop') == 0
                                 for selector in ('.suggest-text', '.composer textarea', '.chat-empty-card-head'):

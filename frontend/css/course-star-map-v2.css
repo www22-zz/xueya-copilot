@@ -45,8 +45,18 @@
 .csm2-card .csm2-chevron{fill:#a9b7d6;font-size:15px}
 .csm2-card:focus{outline:none}
 .csm2-card:focus-visible rect,.csm2-card.is-focused rect{stroke:#ffe0a0;stroke-width:2.2;fill:#262b47}
-.csm2-card.is-entering{animation:csm2-card-in .34s cubic-bezier(.23,1,.32,1) both}
-@keyframes csm2-card-in{from{opacity:0}to{opacity:1}}
+.csm2-card.is-entering{animation:csm2-card-fade .46s ease-out both;animation-delay:var(--csm2-delay,0ms)}
+.csm2-card.is-entering .csm2-card-inner{animation:csm2-card-rise .46s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--csm2-delay,0ms)}
+.csm2-root.is-entering{animation:csm2-root-fade .46s ease-out both;animation-delay:var(--csm2-delay,0ms)}
+.csm2-root.is-entering .csm2-card-inner{animation:csm2-root-pop .46s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--csm2-delay,0ms);transform-box:fill-box;transform-origin:center}
+.csm2-rail.is-entering{animation:csm2-rail-in .58s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--csm2-delay,0ms)}
+.csm2-flow.is-entering{animation:csm2-fade-in .3s ease-out both;animation-delay:var(--csm2-delay,0ms)}
+@keyframes csm2-card-fade{from{opacity:0}to{opacity:1}}
+@keyframes csm2-card-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes csm2-root-fade{from{opacity:0}to{opacity:1}}
+@keyframes csm2-root-pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes csm2-rail-in{from{stroke-dasharray:var(--csm2-len,320);stroke-dashoffset:var(--csm2-len,320)}to{stroke-dasharray:var(--csm2-len,320);stroke-dashoffset:0}}
+@keyframes csm2-fade-in{from{opacity:0}to{opacity:1}}
 .csm2-chapter rect{fill:#1a2438}
 .csm2-chapter.is-expanded rect{fill:#2a2a4d;stroke:#9186e0;filter:drop-shadow(0 6px 18px rgba(110,92,220,.3))}
 .csm2-leaf rect{fill:#151d2f}
@@ -96,7 +106,6 @@
 .csm2-rail{stroke:var(--csm2-rail-gradient,#38bdf8);stroke-width:1.8;opacity:1;filter:drop-shadow(0 0 4px #38bdf85a)}
 .csm2-rail.is-active{stroke:#ffe7a1;stroke-width:2.4;filter:drop-shadow(0 0 6px #ffd16677)}
 .csm2-card.is-unstarted .csm2-status-dot{fill:#68ddf4;filter:drop-shadow(0 0 4px #38bdf8)}
-.csm2-card.is-entering{animation:csm2-card-in .32s cubic-bezier(.23,1,.32,1) both}
 .csm2-stage{background:radial-gradient(ellipse at 15% 55%,#ffd16609,transparent 45%),radial-gradient(ellipse at 85% 45%,#38bdf810,transparent 50%),#070b14}
 .csm2-footer-note,.csm2-tip{color:#7f8da6}
 

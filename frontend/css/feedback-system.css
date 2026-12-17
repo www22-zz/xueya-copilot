@@ -1,0 +1,192 @@
+/* 学涯 · 骨架屏与统一反馈（Top 8 #5）
+   所有颜色走 --tp-* 主题令牌，六套预设和深/浅色都可跟随。 */
+:root {
+  --xy-sk-base: var(--tp-surface-2, var(--mist));
+  --xy-sk-shine: rgba(255, 255, 255, .12);
+  --xy-danger: rgb(var(--stitch-color-error, 217 96 63));
+  --xy-toast-bottom: 22px;
+}
+html[data-theme='light'] { --xy-sk-shine: rgba(255, 255, 255, .72); }
+
+/* ---------------------------------------------------------------- skeleton */
+.xy-sk { position: relative; display: block; width: 100%; min-width: 0; color: var(--tp-text, var(--ink)); }
+.xy-sk__shape { display: block; width: 100%; min-width: 0; }
+.xy-sk-block {
+  display: block; flex-shrink: 0; max-width: 100%; border-radius: 8px;
+  background-color: var(--xy-sk-base);
+  background-image: linear-gradient(100deg, transparent 0%, var(--xy-sk-shine) 46%, transparent 92%);
+  background-size: 200% 100%; background-repeat: no-repeat;
+  animation: xy-sk-shimmer 1.6s linear infinite;
+}
+@keyframes xy-sk-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.xy-sk-line { height: 10px; }
+.xy-sk-pill { border-radius: 999px; }
+.xy-sk-round { border-radius: 14px; }
+.xy-sk-square { border-radius: 10px; }
+.xy-sk-circle { border-radius: 50%; }
+.xy-sk-soft { opacity: .62; }
+
+.xy-sk-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.xy-sk-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.xy-sk-row--between { justify-content: space-between; }
+.xy-sk-grow { flex: 1 1 80px; min-width: 0; display: flex; flex-direction: column; }
+.xy-sk-mt { margin-top: 16px; }
+.xy-sk-mt-sm { margin-top: 8px; }
+.xy-sk-mt-lg { margin-top: 24px; }
+.xy-sk-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.xy-sk-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.xy-sk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.xy-sk-card {
+  min-width: 0; padding: 18px; border: 1px solid var(--tp-line, var(--line)); border-radius: 18px;
+  background: var(--tp-surface, var(--white));
+}
+.xy-sk-stat { padding: 14px 16px; min-height: 76px; }
+.xy-sk-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; min-height: 152px; }
+.xy-sk-hero__main { flex: 1 1 auto; min-width: 0; }
+.xy-sk-hero__side { flex: 0 0 auto; }
+.xy-sk-panel { padding: 22px; }
+.xy-sk-bubbles { display: flex; flex-direction: column; gap: 14px; }
+.xy-sk-avatar { width: 30px; height: 30px; border-radius: 50%; }
+
+/* 书架 */
+.xy-sk-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 200px)); gap: 28px 20px; justify-content: start; }
+.xy-sk-book { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.xy-sk-book__cover { width: 100%; aspect-ratio: 5 / 7; border-radius: 5px 12px 12px 5px; }
+.xy-sk-book__meta { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+
+/* 书本概览 */
+.xy-sk-course-head { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 24px; align-items: center; }
+.xy-sk-course-cover { width: 108px; aspect-ratio: 5 / 7; border-radius: 5px 12px 12px 5px; }
+.xy-sk-course-copy { min-width: 0; }
+.xy-sk-course-row { padding: 10px 0; border-bottom: 1px solid var(--tp-line, var(--line)); }
+.xy-sk-course-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.xy-sk-rows { display: flex; flex-direction: column; }
+
+/* 练习 / 错题本 */
+.xy-sk-pane { overflow: hidden; }
+.xy-sk-list { display: flex; flex-direction: column; gap: 2px; padding: 6px; }
+.xy-sk-practice-row, .xy-sk-review-row { padding: 10px 8px; border-bottom: 1px solid var(--tp-line, var(--line)); flex-wrap: nowrap; }
+.xy-sk-practice-row:last-child, .xy-sk-review-row:last-child { border-bottom: 0; }
+.xy-sk-options { display: flex; flex-direction: column; gap: 10px; }
+.xy-sk-option { padding: 10px 12px; border: 1px solid var(--tp-line, var(--line)); border-radius: 12px; }
+.xy-sk-detail { display: flex; flex-direction: column; min-width: 0; }
+
+/* 1.5 秒后的慢状态 */
+.xy-sk__slow {
+  position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 9px; max-width: calc(100% - 32px);
+  padding: 9px 15px; border: 1px solid var(--tp-line, var(--line)); border-radius: 999px;
+  background: color-mix(in srgb, var(--tp-surface, var(--white)) 92%, transparent);
+  color: var(--tp-dim, var(--muted)); box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  font-size: 13px; line-height: 1.5; text-align: center; pointer-events: none;
+  opacity: 0; animation: xy-sk-slow 0.2s ease 1.5s forwards; backdrop-filter: blur(6px);
+}
+@keyframes xy-sk-slow { to { opacity: 1; } }
+.xy-sk__dots { display: inline-flex; gap: 3px; flex: none; }
+.xy-sk__dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--tp-accent, var(--blue)); animation: xy-sk-dot 1.1s ease-in-out infinite; }
+.xy-sk__dots i:nth-child(2) { animation-delay: .15s; }
+.xy-sk__dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes xy-sk-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+/* ---------------------------------------------------------------- error block */
+.xy-error {
+  --xy-error: var(--xy-danger);
+  display: flex; align-items: flex-start; gap: 13px; min-width: 0; padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--xy-error) 45%, var(--tp-line, var(--line))); border-radius: 16px;
+  background: color-mix(in srgb, var(--xy-error) 8%, var(--tp-surface, var(--white)));
+  color: var(--tp-text, var(--ink));
+}
+.xy-error__icon {
+  flex: none; position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: color-mix(in srgb, var(--xy-error) 16%, transparent); color: var(--xy-error);
+  font-size: 14px; font-weight: 800; line-height: 1;
+}
+.xy-error__icon::before { content: '!'; }
+.xy-error__copy { flex: 1 1 auto; min-width: 0; }
+.xy-error__title { margin: 0; font-size: 15px; line-height: 1.45; color: color-mix(in srgb, var(--xy-error) 78%, var(--tp-text, var(--ink))); }
+.xy-error__message { margin: 6px 0 0; font-size: 13px; line-height: 1.75; color: var(--tp-dim, var(--muted)); overflow-wrap: anywhere; }
+.xy-error__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.xy-error__actions .button { margin: 0; }
+.xy-error__actions .button:focus-visible { outline: 2px solid var(--tp-accent, var(--blue)); outline-offset: 2px; }
+.xy-error__back { text-decoration: none; }
+
+/* ---------------------------------------------------------------- buttons */
+.xy-btn-spinner {
+  display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: xy-btn-spin .7s linear infinite;
+}
+@keyframes xy-btn-spin { to { transform: rotate(360deg); } }
+button.is-busy { opacity: .92; cursor: progress; }
+
+/* ---------------------------------------------------------------- toast */
+/* 旧版 .toast 在 styles.css:16；这里用 id+class 覆盖，保留 .show 合同。 */
+#toast.toast {
+  position: fixed; top: auto; right: 22px; left: auto; bottom: var(--xy-toast-bottom, 22px); z-index: 900;
+  display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box;
+  width: min(366px, calc(100vw - 44px)); max-width: 420px;
+  max-height: min(60vh, 420px); padding: 12px 10px 12px 14px; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--tp-line, var(--line)); border-radius: 14px;
+  background: var(--tp-surface, var(--white)); color: var(--tp-text, var(--ink));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .26), 0 2px 8px rgba(0, 0, 0, .12);
+  font-size: 13px; line-height: 1.6; letter-spacing: 0; text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+#toast.toast.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+#toast.toast.is-error { border-color: color-mix(in srgb, var(--xy-danger) 48%, var(--tp-line, var(--line))); }
+.xy-toast__icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; margin-top: 2px; border-radius: 50%;
+  background: color-mix(in srgb, var(--tp-accent, var(--blue)) 18%, transparent);
+  color: var(--tp-accent, var(--blue)); font-size: 11px; font-weight: 800; line-height: 1;
+}
+.xy-toast__icon::before { content: 'i'; font-style: normal; }
+#toast.toast.is-error .xy-toast__icon { background: color-mix(in srgb, var(--xy-danger) 16%, transparent); color: var(--xy-danger); }
+#toast.toast.is-error .xy-toast__icon::before { content: '!'; }
+#toast.toast.is-success .xy-toast__icon { background: color-mix(in srgb, var(--tp-success, var(--green)) 18%, transparent); color: var(--tp-success, var(--green)); }
+#toast.toast.is-success .xy-toast__icon::before { content: '✓'; font-size: 12px; }
+.xy-toast__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.xy-toast__title { display: block; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tp-text, var(--ink)); }
+.xy-toast__text { display: block; color: var(--tp-text, var(--ink)); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.xy-toast__action {
+  appearance: none; align-self: flex-start; margin: 4px 0 0; padding: 0; border: 0; background: none;
+  color: var(--tp-accent, var(--blue)); font: inherit; font-weight: 600; line-height: 1.5;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+#toast.toast.is-error .xy-toast__action { color: color-mix(in srgb, var(--xy-danger) 80%, var(--tp-text, var(--ink))); }
+.xy-toast__close {
+  appearance: none; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin: -2px -2px 0 0; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--tp-dim, var(--muted)); cursor: pointer;
+}
+.xy-toast__close::before { content: '×'; display: block; font-size: 17px; line-height: 1; }
+.xy-toast__close:hover { background: color-mix(in srgb, var(--tp-text, var(--ink)) 9%, transparent); color: var(--tp-text, var(--ink)); }
+.xy-toast__action:focus-visible, .xy-toast__close:focus-visible { outline: 2px solid var(--tp-accent, var(--blue)); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 960px) {
+  .xy-sk-grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .xy-sk-grid-4, .xy-sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xy-sk-hero { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px 22px; }
+  .xy-sk-hero__side { display: flex; justify-content: flex-start; }
+  .xy-sk-books { grid-template-columns: repeat(auto-fill, minmax(140px, 180px)); gap: 22px 16px; }
+}
+@media (max-width: 640px) {
+  .xy-sk-grid-4, .xy-sk-stats { grid-template-columns: minmax(0, 1fr); }
+  .xy-sk-course-head { grid-template-columns: 82px minmax(0, 1fr); gap: 16px; }
+  .xy-sk-course-cover { width: 82px; }
+  .xy-sk-card { padding: 15px; border-radius: 16px; }
+  #toast.toast { right: 14px; width: calc(100vw - 28px); }
+}
+
+/* ---------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: reduce) {
+  .xy-sk-block { animation: none; background-image: none; background-color: var(--xy-sk-base); }
+  .xy-sk__dots i { animation: none; }
+  .xy-sk__slow { animation-duration: .01s; }
+  .xy-btn-spinner { animation: none; }
+  #toast.toast { transition: none; transform: none; }
+  #toast.toast.show { transform: none; }
+}
