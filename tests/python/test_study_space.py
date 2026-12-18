@@ -31,15 +31,15 @@ def test_study_plan_lifecycle_and_constraints(client):
     token = client.get("/api/platform/bootstrap").json()["token"]
     headers = {"X-Xueya-Token": token, "X-Xueya-Account": "alice"}
 
-    # Use a rest day that is not today so the first study day has tasks on any weekday.
-    from datetime import datetime
-    rest_day = (datetime.now().isoweekday() % 7) + 1
+    # Fix the start date to a Monday so UTC and Asia/Shanghai midnight cannot
+    # change which day is a study day while this lifecycle test is running.
     draft_res = client.post("/api/learning/space/plan/draft", headers=headers, json={
         "title": "408 核心两周突击",
         "goal": "完成数据结构与计组基础复习",
         "dailyMinutes": 60,
         "daysCount": 14,
-        "restDays": [rest_day],
+        "startDate": "2026-01-05",
+        "restDays": [7],
         "subjects": ["数据结构", "计算机组成原理"]
     })
     assert draft_res.status_code == 200
