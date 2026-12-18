@@ -1,0 +1,530 @@
+/* 学涯预设主题 · 此文件由 xueya-audit/theme_presets_gen.py 生成，请勿手改 token 部分。 */
+/* theme: night-study (深夜书房) */
+html[data-theme-preset="night-study"], .xy-theme-mini[data-preset="night-study"] {
+  --tp-bg: #0D1626; --tp-surface: #152238; --tp-surface-2: #1C2C45;
+  --tp-text: #ECEAE4; --tp-dim: #A7B0C0; --tp-line: rgba(234,236,255,.13);
+  --tp-accent: #C9B8FF; --tp-accent-ink: #17142B;
+  --tp-cover: #2F6F62; --tp-cover-ink: #F5EFE3; --tp-success: #7FCBB4;
+  --tp-bar: rgba(9,17,30,.60); --tp-track: rgba(255,255,255,.10);
+}
+html[data-theme-preset="night-study"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #6F6D9C;
+  --surface-glass: linear-gradient(140deg, rgba(28 44 69,.92), rgba(21 34 56,.92));
+  --text-secondary: #BBBBBA;
+  --text-tertiary: #939598;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 201 184 255;
+  --stitch-color-primary-container: 201 184 255;
+  --stitch-color-on-primary: 23 20 43;
+  --stitch-color-on-primary-container: 23 20 43;
+  --stitch-color-primary-fixed: 60 62 92;
+  --stitch-color-primary-fixed-dim: 88 87 125;
+  --stitch-color-secondary: 201 184 255;
+  --stitch-color-secondary-container: 84 84 120;
+  --stitch-color-on-secondary: 23 20 43;
+  --stitch-color-on-secondary-container: 23 20 43;
+  --stitch-color-secondary-fixed: 54 58 86;
+  --stitch-color-secondary-fixed-dim: 84 84 120;
+  --stitch-color-tertiary: 47 111 98;
+  --stitch-color-tertiary-container: 47 111 98;
+  --stitch-color-on-tertiary: 245 239 227;
+  --stitch-color-on-tertiary-container: 245 239 227;
+  --stitch-color-tertiary-fixed: 23 47 55;
+  --stitch-color-tertiary-fixed-dim: 27 59 63;
+  --stitch-color-background: 13 22 38;
+  --stitch-color-on-background: 236 234 228;
+  --stitch-color-surface: 13 22 38;
+  --stitch-color-surface-bright: 42 55 84;
+  --stitch-color-surface-dim: 11 18 31;
+  --stitch-color-surface-container-lowest: 21 34 56;
+  --stitch-color-surface-container-low: 23 38 61;
+  --stitch-color-surface-container: 26 41 65;
+  --stitch-color-surface-container-high: 28 44 69;
+  --stitch-color-surface-container-highest: 45 58 88;
+  --stitch-color-inverse-surface: 236 234 228;
+  --stitch-color-inverse-on-surface: 13 22 38;
+  --stitch-color-inverse-primary: 116 111 157;
+  --stitch-color-on-surface: 236 234 228;
+  --stitch-color-on-surface-variant: 167 176 192;
+  --stitch-color-outline: 167 176 192;
+  --stitch-color-outline-variant: 62 69 80;
+  --stitch-color-error: 255 180 171;
+  --stitch-color-error-container: 71 60 70;
+}
+/* theme: warm-paper (暖纸) */
+html[data-theme-preset="warm-paper"], .xy-theme-mini[data-preset="warm-paper"] {
+  --tp-bg: #F5EFE3; --tp-surface: #FBF7EE; --tp-surface-2: #EFE6D6;
+  --tp-text: #2B2B27; --tp-dim: #6E675C; --tp-line: rgba(43,43,39,.15);
+  --tp-accent: #5B57C9; --tp-accent-ink: #FFFFFF;
+  --tp-cover: #2F6F62; --tp-cover-ink: #FAF5EA; --tp-success: #286153;
+  --tp-bar: rgba(255,255,255,.45); --tp-track: rgba(43,43,39,.12);
+}
+html[data-theme-preset="warm-paper"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #ABA7DC;
+  --surface-glass: linear-gradient(140deg, rgba(251 247 238,.88), rgba(251 247 238,.74));
+  --text-secondary: #605E58;
+  --text-tertiary: #8C8981;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 91 87 201;
+  --stitch-color-primary-container: 91 87 201;
+  --stitch-color-on-primary: 255 255 255;
+  --stitch-color-on-primary-container: 255 255 255;
+  --stitch-color-primary-fixed: 232 228 234;
+  --stitch-color-primary-fixed-dim: 238 234 235;
+  --stitch-color-secondary: 91 87 201;
+  --stitch-color-secondary-container: 110 106 205;
+  --stitch-color-on-secondary: 255 255 255;
+  --stitch-color-on-secondary-container: 255 255 255;
+  --stitch-color-secondary-fixed: 232 228 234;
+  --stitch-color-secondary-fixed-dim: 238 234 235;
+  --stitch-color-tertiary: 47 111 98;
+  --stitch-color-tertiary-container: 47 111 98;
+  --stitch-color-on-tertiary: 250 245 234;
+  --stitch-color-on-tertiary-container: 250 245 234;
+  --stitch-color-tertiary-fixed: 198 212 202;
+  --stitch-color-tertiary-fixed-dim: 206 217 207;
+  --stitch-color-background: 245 239 227;
+  --stitch-color-on-background: 43 43 39;
+  --stitch-color-surface: 245 239 227;
+  --stitch-color-surface-bright: 251 247 238;
+  --stitch-color-surface-dim: 243 235 222;
+  --stitch-color-surface-container-lowest: 251 247 238;
+  --stitch-color-surface-container-low: 249 245 235;
+  --stitch-color-surface-container: 242 234 220;
+  --stitch-color-surface-container-high: 239 230 214;
+  --stitch-color-surface-container-highest: 227 219 204;
+  --stitch-color-inverse-surface: 43 43 39;
+  --stitch-color-inverse-on-surface: 245 239 227;
+  --stitch-color-inverse-primary: 179 175 221;
+  --stitch-color-on-surface: 43 43 39;
+  --stitch-color-on-surface-variant: 110 103 92;
+  --stitch-color-outline: 110 103 92;
+  --stitch-color-outline-variant: 221 215 204;
+  --stitch-color-error: 186 26 26;
+  --stitch-color-error-container: 255 218 214;
+}
+/* theme: clean-white (明净白) */
+html[data-theme-preset="clean-white"], .xy-theme-mini[data-preset="clean-white"] {
+  --tp-bg: #F7F8FA; --tp-surface: #FFFFFF; --tp-surface-2: #EEF1F5;
+  --tp-text: #1F2733; --tp-dim: #5F6B7A; --tp-line: rgba(31,39,51,.13);
+  --tp-accent: #4F46B8; --tp-accent-ink: #FFFFFF;
+  --tp-cover: #3C5FA8; --tp-cover-ink: #FFFFFF; --tp-success: #206B59;
+  --tp-bar: rgba(255,255,255,.82); --tp-track: rgba(31,39,51,.10);
+}
+html[data-theme-preset="clean-white"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #A7A2DC;
+  --surface-glass: linear-gradient(140deg, rgba(255 255 255,.88), rgba(255 255 255,.74));
+  --text-secondary: #575D67;
+  --text-tertiary: #878B93;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 79 70 184;
+  --stitch-color-primary-container: 79 70 184;
+  --stitch-color-on-primary: 255 255 255;
+  --stitch-color-on-primary-container: 255 255 255;
+  --stitch-color-primary-fixed: 206 203 235;
+  --stitch-color-primary-fixed-dim: 213 211 238;
+  --stitch-color-secondary: 79 70 184;
+  --stitch-color-secondary-container: 100 92 193;
+  --stitch-color-on-secondary: 255 255 255;
+  --stitch-color-on-secondary-container: 255 255 255;
+  --stitch-color-secondary-fixed: 206 203 235;
+  --stitch-color-secondary-fixed-dim: 213 211 238;
+  --stitch-color-tertiary: 60 95 168;
+  --stitch-color-tertiary-container: 60 95 168;
+  --stitch-color-on-tertiary: 255 255 255;
+  --stitch-color-on-tertiary-container: 255 255 255;
+  --stitch-color-tertiary-fixed: 212 220 236;
+  --stitch-color-tertiary-fixed-dim: 220 226 239;
+  --stitch-color-background: 247 248 250;
+  --stitch-color-on-background: 31 39 51;
+  --stitch-color-surface: 247 248 250;
+  --stitch-color-surface-bright: 255 255 255;
+  --stitch-color-surface-dim: 243 245 248;
+  --stitch-color-surface-container-lowest: 255 255 255;
+  --stitch-color-surface-container-low: 253 253 254;
+  --stitch-color-surface-container: 242 244 248;
+  --stitch-color-surface-container-high: 238 241 245;
+  --stitch-color-surface-container-highest: 226 229 233;
+  --stitch-color-inverse-surface: 31 39 51;
+  --stitch-color-inverse-on-surface: 247 248 250;
+  --stitch-color-inverse-primary: 176 172 223;
+  --stitch-color-on-surface: 31 39 51;
+  --stitch-color-on-surface-variant: 95 107 122;
+  --stitch-color-outline: 95 107 122;
+  --stitch-color-outline-variant: 221 223 226;
+  --stitch-color-error: 186 26 26;
+  --stitch-color-error-container: 255 218 214;
+}
+/* theme: eye-green (护眼绿) */
+html[data-theme-preset="eye-green"], .xy-theme-mini[data-preset="eye-green"] {
+  --tp-bg: #E6EEDF; --tp-surface: #F3F8EE; --tp-surface-2: #DDE8D4;
+  --tp-text: #223125; --tp-dim: #566A5A; --tp-line: rgba(34,49,37,.15);
+  --tp-accent: #2F6A52; --tp-accent-ink: #FFFFFF;
+  --tp-cover: #2F6A52; --tp-cover-ink: #F2F8EC; --tp-success: #2F6A52;
+  --tp-bar: rgba(255,255,255,.50); --tp-track: rgba(34,49,37,.12);
+}
+html[data-theme-preset="eye-green"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #91B1A0;
+  --surface-glass: linear-gradient(140deg, rgba(243 248 238,.88), rgba(243 248 238,.74));
+  --text-secondary: #556255;
+  --text-tertiary: #808C7E;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 47 106 82;
+  --stitch-color-primary-container: 47 106 82;
+  --stitch-color-on-primary: 255 255 255;
+  --stitch-color-on-primary-container: 255 255 255;
+  --stitch-color-primary-fixed: 208 222 210;
+  --stitch-color-primary-fixed-dim: 216 228 216;
+  --stitch-color-secondary: 47 106 82;
+  --stitch-color-secondary-container: 71 123 101;
+  --stitch-color-on-secondary: 255 255 255;
+  --stitch-color-on-secondary-container: 255 255 255;
+  --stitch-color-secondary-fixed: 208 222 210;
+  --stitch-color-secondary-fixed-dim: 216 228 216;
+  --stitch-color-tertiary: 47 106 82;
+  --stitch-color-tertiary-container: 47 106 82;
+  --stitch-color-on-tertiary: 242 248 236;
+  --stitch-color-on-tertiary-container: 242 248 236;
+  --stitch-color-tertiary-fixed: 208 222 210;
+  --stitch-color-tertiary-fixed-dim: 216 228 216;
+  --stitch-color-background: 230 238 223;
+  --stitch-color-on-background: 34 49 37;
+  --stitch-color-surface: 230 238 223;
+  --stitch-color-surface-bright: 243 248 238;
+  --stitch-color-surface-dim: 226 236 219;
+  --stitch-color-surface-container-lowest: 243 248 238;
+  --stitch-color-surface-container-low: 239 245 234;
+  --stitch-color-surface-container: 226 235 218;
+  --stitch-color-surface-container-high: 221 232 212;
+  --stitch-color-surface-container-highest: 210 221 202;
+  --stitch-color-inverse-surface: 34 49 37;
+  --stitch-color-inverse-on-surface: 230 238 223;
+  --stitch-color-inverse-primary: 155 184 168;
+  --stitch-color-on-surface: 34 49 37;
+  --stitch-color-on-surface-variant: 86 106 90;
+  --stitch-color-outline: 86 106 90;
+  --stitch-color-outline-variant: 206 215 201;
+  --stitch-color-error: 186 26 26;
+  --stitch-color-error-container: 255 218 214;
+}
+/* theme: mist-blue (晨雾蓝) */
+html[data-theme-preset="mist-blue"], .xy-theme-mini[data-preset="mist-blue"] {
+  --tp-bg: #E8F0F9; --tp-surface: #F7FAFD; --tp-surface-2: #DCE8F5;
+  --tp-text: #1B2B3E; --tp-dim: #53677E; --tp-line: rgba(27,43,62,.14);
+  --tp-accent: #2960A0; --tp-accent-ink: #FFFFFF;
+  --tp-cover: #2F6BB0; --tp-cover-ink: #F7FBFD; --tp-success: #276D59;
+  --tp-bar: rgba(255,255,255,.55); --tp-track: rgba(27,43,62,.12);
+}
+html[data-theme-preset="mist-blue"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #90ADCE;
+  --surface-glass: linear-gradient(140deg, rgba(247 250 253,.88), rgba(247 250 253,.74));
+  --text-secondary: #505E6F;
+  --text-tertiary: #7D8A98;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 41 96 160;
+  --stitch-color-primary-container: 41 96 160;
+  --stitch-color-on-primary: 255 255 255;
+  --stitch-color-on-primary-container: 255 255 255;
+  --stitch-color-primary-fixed: 206 219 234;
+  --stitch-color-primary-fixed-dim: 214 225 238;
+  --stitch-color-secondary: 41 96 160;
+  --stitch-color-secondary-container: 66 114 171;
+  --stitch-color-on-secondary: 255 255 255;
+  --stitch-color-on-secondary-container: 255 255 255;
+  --stitch-color-secondary-fixed: 206 219 234;
+  --stitch-color-secondary-fixed-dim: 214 225 238;
+  --stitch-color-tertiary: 47 107 176;
+  --stitch-color-tertiary-container: 47 107 176;
+  --stitch-color-on-tertiary: 247 251 253;
+  --stitch-color-on-tertiary-container: 247 251 253;
+  --stitch-color-tertiary-fixed: 211 224 239;
+  --stitch-color-tertiary-fixed-dim: 219 230 242;
+  --stitch-color-background: 232 240 249;
+  --stitch-color-on-background: 27 43 62;
+  --stitch-color-surface: 232 240 249;
+  --stitch-color-surface-bright: 247 250 253;
+  --stitch-color-surface-dim: 227 237 247;
+  --stitch-color-surface-container-lowest: 247 250 253;
+  --stitch-color-surface-container-low: 243 247 252;
+  --stitch-color-surface-container: 226 236 247;
+  --stitch-color-surface-container-high: 220 232 245;
+  --stitch-color-surface-container-highest: 208 221 234;
+  --stitch-color-inverse-surface: 27 43 62;
+  --stitch-color-inverse-on-surface: 232 240 249;
+  --stitch-color-inverse-primary: 154 181 211;
+  --stitch-color-on-surface: 27 43 62;
+  --stitch-color-on-surface-variant: 83 103 126;
+  --stitch-color-outline: 83 103 126;
+  --stitch-color-outline-variant: 207 216 227;
+  --stitch-color-error: 186 26 26;
+  --stitch-color-error-container: 255 218 214;
+}
+/* theme: night-lamp (夜灯) */
+html[data-theme-preset="night-lamp"], .xy-theme-mini[data-preset="night-lamp"] {
+  --tp-bg: #1A1512; --tp-surface: #2A2019; --tp-surface-2: #362B21;
+  --tp-text: #F2E9DC; --tp-dim: #BCAB98; --tp-line: rgba(242,233,220,.14);
+  --tp-accent: #E5B36A; --tp-accent-ink: #2B1F12;
+  --tp-cover: #5E3F2E; --tp-cover-ink: #F5ECDF; --tp-success: #84C7A5;
+  --tp-bar: rgba(14,10,8,.58); --tp-track: rgba(255,255,255,.11);
+}
+html[data-theme-preset="night-lamp"] {
+  --paper: var(--tp-bg); --white: var(--tp-surface); --mist: var(--tp-surface-2);
+  --ink: var(--tp-text); --muted: var(--tp-dim); --line: var(--tp-line);
+  --blue: var(--tp-accent); --green: var(--tp-success); --lavender: #886A42;
+  --surface-glass: linear-gradient(140deg, rgba(54 43 33,.92), rgba(42 32 25,.92));
+  --text-secondary: #C2BAB0;
+  --text-tertiary: #9C948B;
+  --action-dark: var(--tp-accent); --action-dark-text: var(--tp-accent-ink);
+  --stitch-color-primary: 229 179 106;
+  --stitch-color-primary-container: 229 179 106;
+  --stitch-color-on-primary: 43 31 18;
+  --stitch-color-on-primary-container: 43 31 18;
+  --stitch-color-primary-fixed: 77 60 40;
+  --stitch-color-primary-fixed-dim: 107 84 53;
+  --stitch-color-secondary: 229 179 106;
+  --stitch-color-secondary-container: 103 81 51;
+  --stitch-color-on-secondary: 43 31 18;
+  --stitch-color-on-secondary-container: 43 31 18;
+  --stitch-color-secondary-fixed: 71 56 37;
+  --stitch-color-secondary-fixed-dim: 103 81 51;
+  --stitch-color-tertiary: 94 63 46;
+  --stitch-color-tertiary-container: 94 63 46;
+  --stitch-color-on-tertiary: 245 236 223;
+  --stitch-color-on-tertiary-container: 245 236 223;
+  --stitch-color-tertiary-fixed: 45 33 26;
+  --stitch-color-tertiary-fixed-dim: 55 39 30;
+  --stitch-color-background: 26 21 18;
+  --stitch-color-on-background: 242 233 220;
+  --stitch-color-surface: 26 21 18;
+  --stitch-color-surface-bright: 68 54 39;
+  --stitch-color-surface-dim: 21 17 15;
+  --stitch-color-surface-container-lowest: 42 32 25;
+  --stitch-color-surface-container-low: 46 36 28;
+  --stitch-color-surface-container: 50 40 31;
+  --stitch-color-surface-container-high: 54 43 33;
+  --stitch-color-surface-container-highest: 72 57 40;
+  --stitch-color-inverse-surface: 242 233 220;
+  --stitch-color-inverse-on-surface: 26 21 18;
+  --stitch-color-inverse-primary: 138 108 66;
+  --stitch-color-on-surface: 242 233 220;
+  --stitch-color-on-surface-variant: 188 171 152;
+  --stitch-color-outline: 188 171 152;
+  --stitch-color-outline-variant: 74 68 62;
+  --stitch-color-error: 255 180 171;
+  --stitch-color-error-container: 81 59 55;
+}
+/* 学涯 · 六套预设主题的静态样式（与 theme_presets_gen.py 生成的 token 合并后写入 frontend/css/theme-presets.css） */
+/* 主题只改颜色，不改信息结构、内容与排版。 */
+html[data-theme-preset] { background: var(--tp-bg); color: var(--tp-text); }
+html[data-theme-preset] body,
+html[data-theme-preset] body.in-space { background: var(--tp-bg); color: var(--tp-text); }
+html[data-theme-preset] :is(.site-header, .in-space .site-header) { background: var(--tp-bar); border-color: var(--line); color: var(--ink); }
+html[data-theme-preset][data-theme="light"] :is(.panel, .composer, .welcome-composer, .library-primary-upload, .session-panel, dialog, .app-settings, .workspace-more-panel, .course-options, .app-settings-trigger) { border-color: var(--line); }
+html[data-theme-preset] .toast { background: var(--white); color: var(--ink); border-color: var(--line); }
+html[data-theme-preset] .empty-state { background: var(--white); color: var(--muted); border-color: var(--line); }
+html[data-theme-preset] :is(.form-field, .workspace-form, .c-fields, .c-form) :is(input, textarea, select),
+html[data-theme-preset] .filter-input,
+html[data-theme-preset] .practice-controls button { background: var(--white); color: var(--ink); border-color: var(--line); }
+/* 深色预设里原来写死的蓝灰色表面，改为跟随主题的白色/次级表面 */
+html[data-theme-preset][data-theme="dark"] :is(.dialog-head, .source-dialog-footer, .c-sources li, .c-progress, .c-shortcut, .quiz-feedback, .reply-context, .workflow-details, .bank-topic, .source-location, .message.user-message .message-body, .session-item.active, .citation-chip, .scope-picker>div) { background: var(--mist); color: var(--ink); border-color: var(--line); }
+html[data-theme-preset][data-theme="dark"] .thinking-box { background: var(--white); border-color: var(--line); border-left-color: var(--blue); color: var(--muted); }
+html[data-theme-preset][data-theme="dark"] .thinking-box summary { color: var(--muted); }
+html[data-theme-preset][data-theme="dark"] .thinking-content { border-top-color: var(--line); color: var(--muted); }
+html[data-theme-preset][data-theme="dark"] .chat-scroll-bottom { background: var(--mist); border-color: var(--line); color: var(--blue); }
+html[data-theme-preset][data-theme="dark"] :is(.quiz-option, .plan-task, .memory-card, .note-review, .concept-list article, .graph-panel, .table-container, .upload-zone, .library-primary-upload, .recall-card, .c-selection, .source-preview, .search-result, .source-quote, .source-content-body) { background-color: var(--white); color: var(--ink); border-color: var(--line); }
+html[data-theme-preset][data-theme="dark"] :is(.rich-content, .rich-content p, .rich-content li, .rich-content td, .rich-content th, .c-dialog-body, .c-learning, .document-row, .library-original) { color: var(--ink); }
+html[data-theme-preset][data-theme="dark"] .rich-content :is(th, td) { border-color: var(--line); }
+html[data-theme-preset][data-theme="dark"] .rich-content th { background: var(--mist); }
+html[data-theme-preset][data-theme="dark"] .rich-content a { color: var(--blue); }
+html[data-theme-preset][data-theme="dark"] :is(.message-topline strong, .panel-toolbar strong, .quiz-option strong, .graph-panel text) { color: var(--ink); fill: var(--ink); }
+html[data-theme-preset][data-theme="dark"] :is(.wb-legacy, .quiz-option>span, .space-nav a span, .memory-card .card-label, .memory-date, .document-tags span, .expired-exam, .paper-preview, .excerpt-paper, .demo-window, .demo-sidebar, .demo-answer, .demo-question) { background: var(--mist); color: var(--ink); border-color: var(--line); }
+html[data-theme-preset][data-theme="dark"] .empty-state { background: var(--white); }
+html[data-theme-preset][data-theme="light"] :is(.quiz-option>span, .memory-card .card-label) { color: var(--muted); }
+/* 写死白色/紫色文字的主按钮，统一跟随主题的强调色与对比色 */
+html[data-theme-preset] :is(.button-blue, .send-button, .e4-btn-primary, .practice-tab.is-active, .practice-actions .button-blue, .kb-entry-actions .button:first-child, .ll-tab.is-active, .e4-qnav-btn.is-active, .kf-workspace .button-blue, .route-video-link > span:first-child, .study-plan-container .plan-view-tabs [aria-pressed="true"], .pw-review-footer .pw-adopt-primary, .companion-send-row button, .companion-today > button, .art-week .today, .art-check) { background: var(--blue); color: var(--tp-accent-ink); border-color: var(--blue); }
+html[data-theme-preset] :is(.button-blue, .send-button, .e4-btn-primary):hover { background: var(--blue); color: var(--tp-accent-ink); border-color: var(--blue); filter: brightness(.94); }
+/* 全屏等待遮罩与书本开场过渡也跟随主题，不再固定为旧蓝黑 */
+html[data-theme-preset] .xueya-entering { background: color-mix(in srgb, var(--tp-bg) 94%, transparent); }
+html[data-theme-preset] .xueya-entering__card { background: var(--white); border-color: var(--line); color: var(--ink); }
+html[data-theme-preset] .xueya-entering__spinner { border-color: var(--line); border-top-color: var(--blue); }
+html[data-theme-preset] .book-opening-pending { background: var(--tp-bg) !important; }
+html[data-theme-preset] .book-opening-pending::before { background: radial-gradient(ellipse at 50% 35%, var(--tp-surface-2), var(--tp-bg) 70%) !important; }
+/* ---------- 设置弹窗：六套主题 ---------- */
+.app-settings .xy-theme-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+.app-settings .xy-theme-head > div { min-width: 0; }
+.app-settings .xy-theme-head h3 { font-size: 16px; line-height: 1.4; margin: 0 0 4px; }
+.app-settings .xy-theme-head p { font-size: 12.5px; line-height: 1.6; margin: 0; color: var(--muted); }
+.app-settings .xy-theme-note { font-size: 12px; line-height: 1.7; margin: 0 0 14px; color: var(--muted); }
+.xy-follow { display: inline-flex; align-items: center; gap: 8px; flex: none; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); padding: 6px 11px 6px 8px; font-family: inherit; font-size: 12px; line-height: 1; cursor: pointer; white-space: nowrap; transition: border-color .18s, color .18s; }
+.xy-follow:hover { border-color: var(--blue); color: var(--ink); }
+.xy-follow-track { position: relative; display: block; width: 30px; height: 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--mist); transition: background .18s, border-color .18s; }
+.xy-follow-track i { position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform .18s, background .18s; }
+.xy-follow[aria-checked="true"] { border-color: var(--blue); color: var(--ink); }
+.xy-follow[aria-checked="true"] .xy-follow-track { background: var(--blue); border-color: var(--blue); }
+.xy-follow[aria-checked="true"] .xy-follow-track i { background: var(--tp-accent-ink); transform: translateX(14px); }
+.xy-theme-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.xy-theme-card { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--white); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; transition: border-color .18s, box-shadow .18s, transform .18s; }
+.xy-theme-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+.xy-theme-card[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 10px 24px rgba(0, 0, 0, .12); }
+.xy-follow:focus-visible, .xy-theme-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.xy-theme-mini { display: flex; flex-direction: column; height: 116px; overflow: hidden; background: var(--tp-bg); color: var(--tp-text); font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.xy-theme-mini * { box-sizing: border-box; }
+.xy-mini-bar { display: flex; align-items: center; gap: 6px; flex: none; height: 24px; min-width: 0; padding: 0 8px; border-bottom: 1px solid var(--tp-line); background: var(--tp-bar); }
+.xy-mini-brand { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 8.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.xy-mini-seal { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; background: var(--tp-cover); color: var(--tp-cover-ink); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 8px; line-height: 1; }
+.xy-mini-nav { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; color: var(--tp-dim); font-size: 7.5px; line-height: 1; white-space: nowrap; }
+.xy-mini-nav .on { color: var(--tp-text); font-weight: 600; }
+.xy-mini-avatar { display: grid; place-items: center; flex: none; width: 15px; height: 15px; margin-left: auto; border-radius: 50%; background: var(--tp-cover); color: var(--tp-cover-ink); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 7px; line-height: 1; }
+.xy-mini-body { display: flex; flex: 1; gap: 7px; min-height: 0; padding: 6px 8px 7px; }
+.xy-mini-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.xy-mini-kicker { font-size: 7px; line-height: 1.2; color: var(--tp-dim); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xy-mini-title { margin-top: 2px; font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xy-mini-note { margin-top: 3px; font-size: 7.5px; line-height: 1.3; color: var(--tp-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xy-mini-progress { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 7px; line-height: 1; color: var(--tp-dim); white-space: nowrap; }
+.xy-mini-track { display: block; flex: 1; height: 3px; border-radius: 999px; background: var(--tp-track); overflow: hidden; }
+.xy-mini-track i { display: block; width: 34%; height: 100%; border-radius: 999px; background: var(--tp-accent); }
+.xy-mini-btn { display: inline-flex; align-items: center; align-self: flex-start; height: 18px; margin-top: auto; padding: 0 7px; border-radius: 5px; background: var(--tp-accent); color: var(--tp-accent-ink); font-size: 7.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.xy-mini-cover { display: flex; flex: none; flex-direction: column; justify-content: space-between; align-self: center; width: 40px; height: 60px; padding: 5px 4px 5px 6px; border-radius: 2px 5px 5px 2px; background: linear-gradient(150deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 58%), var(--tp-cover); color: var(--tp-cover-ink); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 6.5px; line-height: 1.2; overflow: hidden; box-shadow: 0 5px 10px rgba(0, 0, 0, .16); }
+.xy-mini-cover strong { font-size: 7.5px; font-weight: 700; line-height: 1.25; }
+.xy-theme-meta { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 9px 10px 5px; }
+.xy-theme-name { flex: none; font-size: 13px; font-weight: 650; line-height: 1.2; white-space: nowrap; }
+.xy-theme-tags { display: inline-flex; align-items: center; gap: 4px; min-width: 0; margin-left: auto; }
+.xy-theme-tag { display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9px; line-height: 1.2; white-space: nowrap; }
+.xy-theme-check { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; color: transparent; font-size: 11px; line-height: 1; }
+.xy-theme-card[aria-pressed="true"] .xy-theme-check { border-color: var(--tp-accent); background: var(--tp-accent); color: var(--tp-accent-ink); }
+.xy-theme-swatches { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 2px 10px 9px; }
+.xy-theme-swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .28); }
+.xy-theme-contrast { margin-left: auto; color: var(--muted); font-size: 9.5px; line-height: 1.3; white-space: nowrap; }
+@media (max-width: 940px) {
+  .xy-theme-tags { display: none; }
+}
+@media (max-width: 860px) {
+  .xy-theme-mini { height: 98px; }
+  .xy-mini-note { display: none; }
+  .xy-mini-title { margin-top: 1px; }
+  .xy-mini-progress { margin-top: 3px; }
+  .xy-mini-btn { margin-top: 3px; }
+}
+@media (max-width: 700px) {
+  .xy-theme-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .xy-theme-mini { height: 88px; }
+  .xy-mini-nav, .xy-mini-progress, .xy-mini-note { display: none; }
+  .xy-mini-title { margin-top: 1px; }
+  .xy-mini-btn { margin-top: 3px; }
+  .xy-theme-head { flex-wrap: wrap; }
+  .app-settings .xy-theme-note { margin-bottom: 11px; }
+}
+
+/* ---------- 主题对比度：组件里写死的深浅色改为跟随预设 ---------- */
+html[data-theme-preset] .text-tertiary { color: var(--tp-success); }
+html[data-theme-preset] .text-\[\#16a34a\] { color: var(--tp-success); }
+html[data-theme-preset] :is(input, textarea)::placeholder { color: var(--tp-dim); opacity: 1; }
+/* IDE 编辑器始终是固定深色底，占位字不能跟随浅色主题的暗色 --tp-dim */
+html[data-theme-preset] .stitch-editor-textarea::placeholder { color: rgba(205, 214, 244, .62) !important; opacity: 1 !important; }
+html[data-theme-preset] .sidebar-section-title { color: var(--tp-accent); }
+html[data-theme-preset] #engineStatus.engine-status { color: var(--tp-dim); }
+html[data-theme-preset] #engineStatus.engine-status::before { background: var(--tp-dim); }
+html[data-theme-preset] #engineStatus.engine-status.online::before { background: var(--tp-success); }
+/* 侧栏激活项：stitch-theme 的白色 !important 需要更高优先级覆盖 */
+html[data-theme-preset] .stitch-sidebar .space-nav a[data-view].active,
+html[data-theme-preset] .stitch-sidebar .space-nav a[aria-current="page"] {
+  color: var(--tp-accent-ink) !important;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--tp-accent) 26%, transparent) !important;
+}
+html[data-theme-preset] .stitch-sidebar .space-nav a[data-view].active :is(.material-symbols-outlined, .sidebar-text),
+html[data-theme-preset] .stitch-sidebar .space-nav a[aria-current="page"] :is(.material-symbols-outlined, .sidebar-text) { color: inherit !important; }
+html[data-theme-preset] .stitch-capsule-btn.is-active { background: var(--blue); color: var(--tp-accent-ink); box-shadow: none; }
+html[data-theme-preset] .hot100-topic-btn.is-active .hot100-topic-count { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent); }
+html[data-theme-preset] .ll-tab.is-active .ll-tab-count { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent); }
+html[data-theme-preset] .xy-sk__slow { color: var(--tp-text); }
+/* 学习中心：标签、搜索、资源列表 */
+html[data-theme-preset] .lh-head h1 { color: var(--tp-text); }
+html[data-theme-preset] .lh-head p { color: var(--tp-dim); }
+html[data-theme-preset] .lh-tabs { border-bottom-color: var(--tp-line); }
+html[data-theme-preset] .lh-tab { color: var(--tp-dim); }
+html[data-theme-preset] .lh-tab:hover { color: var(--tp-text); }
+html[data-theme-preset] .lh-tab:focus-visible { outline-color: var(--tp-accent); }
+html[data-theme-preset] .lh-tab.is-active { color: var(--tp-text); }
+html[data-theme-preset] .lh-tab.is-active::after { background: var(--tp-accent); }
+html[data-theme-preset] .lh-search { background: var(--tp-surface); border-color: var(--tp-line); }
+html[data-theme-preset] .lh-search .material-symbols-outlined { color: var(--tp-dim); }
+html[data-theme-preset] .lh-search input { color: var(--tp-text); }
+html[data-theme-preset] .lh-bank-toolbar select { background: var(--tp-surface); border-color: var(--tp-line); color: var(--tp-text); }
+html[data-theme-preset] .lh-bank-count { color: var(--tp-dim); }
+html[data-theme-preset] .lh-bank-row { background: var(--tp-surface); border-color: var(--tp-line); color: var(--tp-text); }
+html[data-theme-preset] .lh-bank-row:hover,
+html[data-theme-preset] .lh-bank-row:focus-visible { border-color: var(--tp-accent); background: var(--tp-surface-2); }
+html[data-theme-preset] .lh-bank-type { color: var(--tp-accent); background: color-mix(in srgb, var(--tp-accent) 12%, transparent); }
+html[data-theme-preset] .lh-bank-main strong { color: var(--tp-text); }
+html[data-theme-preset] .lh-bank-main small { color: var(--tp-dim); }
+html[data-theme-preset] .lh-bank-row > .material-symbols-outlined { color: var(--tp-dim); }
+html[data-theme-preset] :is(.lh-loading, .lh-empty, .lh-note) { color: var(--tp-dim); }
+html[data-theme-preset] .lh-error { color: rgb(var(--stitch-color-error)); }
+/* 408 学习中心：页签与范围提示 */
+html[data-theme-preset] .e4-papers-tabs { border-bottom-color: var(--tp-line); }
+html[data-theme-preset] .e4-papers-tab { color: var(--tp-dim); }
+html[data-theme-preset] .e4-papers-tab.is-active { color: var(--tp-accent); }
+html[data-theme-preset] .e4-papers-tab.is-active::after { background: var(--tp-accent); }
+html[data-theme-preset] .e4-papers-tab:focus-visible { outline-color: var(--tp-accent); }
+html[data-theme-preset] .e4-scope-inline { background: color-mix(in srgb, var(--tp-accent) 7%, var(--tp-surface)); color: var(--tp-dim); border-left-color: var(--tp-accent); }
+html[data-theme-preset] .e4-scope-inline b { color: var(--tp-text); }
+/* 其余写死深色主题色值的组件 */
+html[data-theme-preset] .hot100-status-btn.is-active {
+  background: var(--tp-accent) !important;
+  color: var(--tp-accent-ink) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--tp-accent) 26%, transparent) !important;
+}
+html[data-theme-preset] .hot100-status-btn.is-active .hot100-status-badge {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+}
+html[data-theme-preset] .panel-description { color: var(--tp-dim) !important; }
+html[data-theme-preset] .ccv-book__imprint { color: rgba(255, 255, 255, .94); }
+html[data-theme-preset] .ccv-book__kicker { color: rgba(255, 255, 255, .92); }
+html[data-theme-preset] .workspace-chat .composer-web {
+  color: var(--tp-dim) !important;
+  background: transparent !important;
+  border-color: var(--tp-line) !important;
+  opacity: 1 !important;
+}
+html[data-theme-preset] .workspace-chat .composer-web:hover {
+  background: var(--tp-surface-2) !important;
+  color: var(--tp-text) !important;
+  border-color: color-mix(in srgb, var(--tp-accent) 45%, var(--tp-line)) !important;
+}
+html[data-theme-preset] .workspace-chat .composer-web.is-active,
+html[data-theme-preset] .workspace-chat .composer-web.is-active[data-toggle-web-search],
+html[data-theme-preset] .workspace-chat .composer-web.is-active.composer-fast {
+  background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface)) !important;
+  color: var(--tp-accent) !important;
+  border-color: color-mix(in srgb, var(--tp-accent) 55%, transparent) !important;
+  opacity: 1 !important;
+}
+html[data-theme-preset] .workspace-chat .composer-web:disabled { opacity: .55 !important; }
+html[data-theme-preset] [data-analysis-action="generate"]:disabled {
+  background: var(--tp-surface-2) !important;
+  color: var(--tp-dim) !important;
+  opacity: 1 !important;
+  box-shadow: inset 0 0 0 1px var(--tp-line) !important;
+}
+/* 落地页：知识宇宙的浅色文案与深色渐层按钮跟随预设，避免旧主题固定色 */
+html[data-theme-preset] #homePage :is(.knowledge-center > span, .node-subtitle, .knowledge-leaf, .universe-caption) {
+  color: var(--tp-dim) !important;
+}
+html[data-theme-preset] #homePage .button-blue {
+  background: var(--tp-accent) !important;
+  color: var(--tp-accent-ink) !important;
+  border-color: var(--tp-accent) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--tp-accent) 28%, transparent) !important;
+}

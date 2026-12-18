@@ -10,9 +10,6 @@
 .lh-tab.is-active{color:#e7eaf3;font-weight:600}
 .lh-tab.is-active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#bcb0f8;border-radius:2px}
 .lh-pane{min-width:0}
-.lh-mode-shelf .ccv-page-head{padding-top:0}
-.lh-mode-shelf .ccv-page-head .ccv-eyebrow,.lh-mode-shelf .ccv-page-head .ccv-title,.lh-mode-shelf .ccv-page-head .ccv-sub{display:none}
-.lh-mode-shelf .ccv-page-head{margin-bottom:10px}
 .lh-mode-course .lh-head,.lh-mode-course .lh-tabs{display:none}
 .lh-video-pane{padding:2px 0 24px}
 .lh-bank-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}

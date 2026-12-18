@@ -28,10 +28,12 @@
     courseId: '', tab: '', legacyProgress: false,
     course: null, graph: null, progress: null, masteryAll: null, masteryCourse: null, courseError: '', courseLoading: false,
     questions: null, questionsError: '', questionsLoading: false,
-    chapterFilter: '', nodeFilter: '', currentQuestionId: '', questionDetail: null, questionLoading: false, questionError: '', attempt: null, submitting: false,
+    chapterFilter: '', nodeFilter: '', currentQuestionId: '', questionDetail: null, questionLoading: false, questionError: '', attempt: null, submitting: false, submitError: '',
+    practiceChapterOpen: {}, practiceChapterPages: {},
     treeOpen: true, auxOpen: true,
     materials: null, materialsLoading: false, materialsError: '',
     nodeModal: null, nodeDetail: null, nodeDetailError: '', nodeTab: 'quick', nodeSources: null, nodeSourcesLoading: false,
+    readerNodeId: '', readerDetail: null, readerLoading: false, readerError: '', readerPrefs: null,
     focusNodeRequest: '', pendingPractice: null, resolving: false,
     last: null, starMap: null, programming: null, programmingError: '',
     favorites: [], favoritesAvailable: true, favoriting: false, examFrequency: null
@@ -45,8 +47,8 @@
     }
     return root.XueyaPlatform.spaceFetch(path, options || {}).then(function (response) { return response.json(); });
   }
-  function post(path, body) {
-    return api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  function post(path, body, options) {
+    return api(path, Object.assign({}, options || {}, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }));
   }
   function toast(message) { if (typeof root.toast === 'function') root.toast(message); }
   function statusIcon(status) { return { mastered: '✓', weak: '!', learning: '◔', unstarted: '○', none: '—' }[status] || '·'; }
@@ -61,6 +63,16 @@
     return '<div class="ccv-error" role="alert"><strong>' + esc(title) + '</strong><p>' + esc(detail || '') + '</p>' +
       (retryAttribute ? '<button type="button" class="ccv-btn" ' + retryAttribute + '>重新读取</button>' : '') + '</div>';
   }
+  function skeletonState(kind, label) {
+    var fb = window.XueyaFeedback;
+    if (fb && fb.skeleton) return fb.skeleton(kind, { label: label || '正在读取', message: '正在整理你的课程资料…' });
+    return loadingState(label || '正在读取…');
+  }
+  function unifiedError(title, detail, retryAttribute, backHref) {
+    var fb = window.XueyaFeedback;
+    if (fb && fb.errorBlock) return fb.errorBlock({ title: title, message: detail, retryAttribute: retryAttribute, retryLabel: '重新读取', backHref: backHref || '#space/overview' });
+    return errorState(title, detail, retryAttribute);
+  }
 
   /* ------------------------------------------------------------------ route */
   function parseRoute() {
@@ -69,7 +81,7 @@
     var courseId = parts[2] ? decodeURIComponent(parts[2]) : '';
     if (!courseId) return { shelf: true };
     var rawTab = (parts[3] || '').toLowerCase();
-    var tab = ['overview', 'graph', 'practice', 'materials', 'progress'].indexOf(rawTab) >= 0 ? rawTab : 'overview';
+    var tab = ['overview', 'graph', 'practice', 'progress', 'read'].indexOf(rawTab) >= 0 ? rawTab : 'overview';
     return {
       shelf: false, courseId: courseId, rawTab: rawTab,
       tab: tab === 'progress' ? 'overview' : tab,
@@ -82,9 +94,21 @@
     catch (error) { location.hash = hash; }
   }
   function courseUrl(courseId, suffix) { return 'space/learn/' + encodeURIComponent(courseId) + (suffix || ''); }
-  function openRoute(hash) {
-    if (String(location.hash || '').replace(/^#/, '') !== hash) replaceUrl(hash);
-    renderRoute();
+  function bookUrl(courseId, suffix) {
+    var view = String(suffix || '').split('/')[1];
+    var query = view === 'graph' || view === 'practice' || view === 'read' ? '&view=' + view : '';
+    return 'book.html?courseId=' + encodeURIComponent(courseId) + query + '#' + courseUrl(courseId, suffix);
+  }
+  function practicePath(questionId) {
+    var scope = S.nodeFilter || S.chapterFilter || '';
+    return '/practice' + (scope ? '/' + encodeURIComponent(scope) : '') + (questionId ? '/' + encodeURIComponent(questionId) : '');
+  }
+  function applyPracticeScope(scopeId) {
+    var node = nodeById()[scopeId];
+    if (!node) return false;
+    if (node.level === 0) { S.chapterFilter = scopeId; S.nodeFilter = ''; }
+    else { S.nodeFilter = scopeId; S.chapterFilter = node.parent_id || ''; }
+    return true;
   }
 
   /* ------------------------------------------------------------- last visit */
@@ -228,13 +252,15 @@
     S.courseError = ''; S.courseLoading = false;
     S.questions = null; S.questionsError = ''; S.questionsLoading = false; S.questionsPromise = null;
     S.chapterFilter = ''; S.nodeFilter = ''; S.currentQuestionId = ''; S.questionDetail = null;
-    S.questionLoading = false; S.questionError = ''; S.attempt = null; S.submitting = false;
+    S.questionLoading = false; S.questionError = ''; S.attempt = null; S.submitting = false; S.submitError = '';
     S.materials = null; S.materialsLoading = false; S.materialsError = '';
     S.programming = null; S.programmingError = ''; S._programmingLoading = false;
     S.favorites = []; S.favoritesAvailable = true; S.favoriting = false; S.examFrequency = null;
     S.nodeModal = null; S.nodeDetail = null; S.nodeDetailError = '';
     S.nodeSources = null; S.nodeSourcesLoading = false; S.nodeTab = 'quick';
     S.focusNodeRequest = ''; S.pendingPractice = null; S.resolving = false;
+    S.practiceChapterOpen = {}; S.practiceChapterPages = {};
+    S.readerNodeId = ''; S.readerDetail = null; S.readerLoading = false; S.readerError = ''; S.readerPrefs = readReaderPrefs();
     S._nodeById = null; S._nodeOrder = null; S._masteryNodes = null;
   }
   function mount(host, parts) {
@@ -267,6 +293,7 @@
     }
     var courseChanged = S.courseId !== route.courseId;
     var tabChanged = S.tab !== route.tab;
+    var previousReader = S.readerNodeId;
     S.courseId = route.courseId;
     S.tab = route.tab;
     S.legacyProgress = route.rawTab === 'progress';
@@ -276,10 +303,19 @@
       S.chapterFilter = ''; S.nodeFilter = ''; S.currentQuestionId = ''; S.attempt = null;
       S.materials = null; S.programming = null; S.programmingError = '';
       S.favorites = []; S.favoritesAvailable = true; S.favoriting = false; S.examFrequency = null;
+      S.practiceChapterOpen = {}; S.practiceChapterPages = {};
     }
     if (tabChanged) {
       if (route.tab !== 'practice') { S.currentQuestionId = ''; S.attempt = null; }
       if (route.tab === 'overview') { S.chapterFilter = ''; S.nodeFilter = ''; }
+    }
+    if (route.tab === 'read') {
+      S.readerNodeId = route.extra1 || '';
+      if (courseChanged || tabChanged || previousReader !== S.readerNodeId) {
+        S.readerDetail = null; S.readerError = ''; S.readerLoading = false;
+      }
+    } else {
+      S.readerNodeId = ''; S.readerDetail = null; S.readerError = ''; S.readerLoading = false;
     }
     S.focusNodeRequest = route.tab === 'graph' ? (route.extra1 || '') : '';
     S.pendingPractice = route.tab === 'practice' && (route.extra1 || route.extra2)
@@ -298,16 +334,19 @@
     S.resolving = true;
     S.pendingPractice = null;
     var nodes = nodeById();
-    var nodeId = nodes[pending.first] ? pending.first : '';
-    var questionId = nodeId ? pending.second : (pending.first || pending.second);
-    if (!nodes[questionId] && !(S.questions || []).some(function (q) { return q.id === questionId; })) questionId = '';
-    if (nodeId) {
-      var node = nodes[nodeId];
-      S.nodeFilter = nodeId;
-      S.chapterFilter = node.parent_id || '';
-    } else if (questionId) {
-      var question = (S.questions || []).filter(function (q) { return q.id === questionId; })[0];
-      if (question) { S.nodeFilter = question.nodeId; var parent = nodes[question.nodeId]; S.chapterFilter = parent ? (parent.parent_id || '') : ''; }
+    var questions = S.questions || [];
+    var isQuestion = function (id) { return !!id && questions.some(function (q) { return q.id === id; }); };
+    var first = pending.first || '', second = pending.second || '', questionId = '';
+    if (second) {
+      // Scope first, then question id, so chapter and node scopes both survive reload.
+      applyPracticeScope(first);
+      if (isQuestion(second)) questionId = second;
+    } else if (isQuestion(first)) {
+      // Legacy/book links with only a question id open it in the full question list.
+      questionId = first;
+      S.chapterFilter = ''; S.nodeFilter = '';
+    } else {
+      applyPracticeScope(first);
     }
     S.currentQuestionId = questionId;
     S.attempt = null;
@@ -344,7 +383,7 @@
       })
       .catch(function (error) {
         if (token !== S.token || !S.mounted) return;
-        S.shelfLoading = false; S.shelfError = error.message || '课程目录读取失败';
+        S.shelfLoading = false; S.shelfError = (window.XueyaFeedback && window.XueyaFeedback.describeError ? window.XueyaFeedback.describeError(error, '课程目录读取失败') : error.message || '课程目录读取失败');
         renderShelf();
       });
   }
@@ -449,13 +488,14 @@
         '<div class="ccv-continue__body"><small>继续学习</small><strong>还没有课程学习记录</strong><p>从下方书架选择一门课程开始；学习位置只记录在本机浏览器。</p></div></div>';
     }
     var counts = metaCounts(meta);
+    var suffix = last.node ? '/graph/' + encodeURIComponent(last.node) : last.tab === 'practice' ? '/practice' : '';
     var name = (last.courseName || meta.course.name || '课程');
     var where = [last.chapterTitle, last.nodeTitle].filter(Boolean).join(' / ') || (last.tab === 'practice' ? '章节练习' : last.tab === 'graph' ? '知识星轨' : '课程概览');
     return '<div class="ccv-continue"><span class="material-symbols-outlined ccv-continue__icon" aria-hidden="true">auto_stories</span>' +
       '<div class="ccv-continue__body"><small>上次学习</small><strong>' + esc(name) + ' · ' + esc(where) + '</strong>' +
       '<span class="ccv-bar" role="img" aria-label="已答 ' + counts.attempted + ' / ' + counts.questions + ' 题"><i style="width:' + percent(counts.attempted, counts.questions) + '%"></i></span>' +
       '<small>真实进度：已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题（' + percent(counts.attempted, counts.questions) + '%）</small></div>' +
-      '<button type="button" class="ccv-btn ccv-btn--primary" data-ccv-continue-course="' + esc(last.course) + '">继续学习 →</button></div>';
+      '<a class="ccv-btn ccv-btn--primary" data-ccv-continue-course="' + esc(last.course) + '" href="' + esc(bookUrl(last.course, suffix)) + '" target="_blank" rel="noopener">继续学习 →</a></div>';
   }
 
   function bookCardMarkup(meta, index) {
@@ -480,14 +520,11 @@
         '<span class="ccv-book__progress"><span class="ccv-bar" role="img" aria-label="学习进度 ' + p + '%"><i style="width:' + p + '%"></i></span><small>' + p + '% · 已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题</small></span>') +
       '</span>';
     if (disabled) return '<div class="ccv-book is-disabled" aria-label="' + esc(course.name) + '，内容暂不可读">' + inner + '</div>';
-    return '<button type="button" class="ccv-book" data-ccv-open-course="' + esc(course.id) + '" aria-label="打开课程 ' + esc(course.name) + '">' + inner + '</button>';
+    return '<a class="ccv-book" data-ccv-open-course="' + esc(course.id) + '" href="' + esc(bookUrl(course.id).replace('#', '&openAnimation=1#')) + '" target="_blank" rel="noopener" aria-label="打开课程 ' + esc(course.name) + '（新标签页）">' + inner + '</a>';
   }
 
   function renderShelf() {
     if (!S.host) return;
-    var head = '<header class="ccv-page-head"><div><p class="ccv-eyebrow">LEARNING LIBRARY</p><h1 class="ccv-title">课程书架</h1>' +
-      '<p class="ccv-sub">从计算机核心基础到 408 备考，按章节、知识点、练习与真实作答记录逐层学习。</p></div>' +
-      '<div class="ccv-head-actions"><a class="ccv-btn" href="#space/knowledge">个人资料库</a><a class="ccv-btn" href="#space/exam408">408 考研</a></div></header>';
     var chips = '<div class="ccv-chips" role="group" aria-label="课程分类">' + shelfFilters().map(function (item) {
       return '<button type="button" class="ccv-chip' + (S.shelfFilter === item.id ? ' is-active' : '') + '" data-ccv-shelf-filter="' + esc(item.id) + '" aria-pressed="' + (S.shelfFilter === item.id) + '">' + esc(item.label) + '</button>';
     }).join('') + '</div>';
@@ -495,9 +532,9 @@
       '<input type="search" data-ccv-shelf-search value="' + esc(S.shelfSearch) + '" placeholder="搜索课程、学科或简介" aria-label="搜索课程"></label>';
     var body;
     if (S.shelfError) {
-      body = errorState('课程书架读取失败', S.shelfError, 'data-ccv-retry-shelf');
+      body = unifiedError('课程书架读取失败', S.shelfError, 'data-ccv-retry-shelf', '#space/overview');
     } else if (!S.shelf) {
-      body = '<div class="ccv-books-grid">' + loadingState('正在读取课程目录…') + '</div>';
+      body = skeletonState('shelf', '正在读取课程目录');
     } else if (!S.shelf.length) {
       body = emptyState('暂无已发布课程', '课程目录服务可用，但当前账号没有可见的已发布课程。');
     } else {
@@ -521,7 +558,7 @@
         body = groups.join('');
       }
     }
-    S.host.innerHTML = '<div class="ccv-root">' + head + continueMarkup() +
+    S.host.innerHTML = '<div class="ccv-root">' + continueMarkup() +
       '<div class="ccv-shelf-toolbar">' + chips + search + '</div>' +
       '<p class="ccv-hint">书籍封面与学科线稿为视觉元素；章节数、知识点数与进度均读取课程目录与真实作答记录，未学习显示 0%。</p>' +
       body +
@@ -530,16 +567,6 @@
   }
   function bindShelf() {
     if (!S.host) return;
-    S.host.querySelectorAll('[data-ccv-open-course]').forEach(function (button) {
-      button.onclick = function () { openRoute(courseUrl(button.dataset.ccvOpenCourse)); };
-    });
-    var continueButton = S.host.querySelector('[data-ccv-continue-course]');
-    if (continueButton) continueButton.onclick = function () {
-      var last = S.last;
-      if (!last) return;
-      var suffix = last.node ? '/graph/' + encodeURIComponent(last.node) : last.tab === 'practice' ? '/practice' : last.tab === 'materials' ? '/materials' : '';
-      openRoute(courseUrl(last.course, suffix));
-    };
     S.host.querySelectorAll('[data-ccv-shelf-filter]').forEach(function (button) {
       button.onclick = function () { S.shelfFilter = button.dataset.ccvShelfFilter; renderShelf(); };
     });
@@ -582,7 +609,7 @@
     }).catch(function (error) {
       if (token !== S.token || !S.mounted) return;
       S.courseLoading = false;
-      S.courseError = error.message || '课程内容读取失败';
+      S.courseError = (window.XueyaFeedback && window.XueyaFeedback.describeError ? window.XueyaFeedback.describeError(error, '课程内容读取失败') : error.message || '课程内容读取失败');
       renderCourse();
     });
   }
@@ -684,16 +711,173 @@
     if (S.questionDetail && S.questionDetail.id === S.currentQuestionId) return S.questionDetail;
     return null;
   }
+  var PRACTICE_PAGE_SIZE = 20;
+  function practiceQuestionRow(id) { return (S.questions || []).filter(function (question) { return question.id === id; })[0] || null; }
+  function questionChapterId(question) {
+    var node = question ? nodeById()[question.nodeId] : null;
+    return node ? (node.level === 0 ? node.id : (node.parent_id || '')) : '';
+  }
+  function questionsOfChapter(chapterId) {
+    if (!chapterId) return [];
+    return questionsSorted().filter(function (question) {
+      var node = nodeById()[question.nodeId];
+      return node && (node.level === 0 ? node.id : node.parent_id) === chapterId;
+    });
+  }
+  function chapterQuestionStats(chapterId) {
+    var total = 0, attempted = 0, mastered = 0;
+    childNodes(chapterId).forEach(function (node) {
+      var stats = nodeStats(node.id);
+      total += stats.questionCount; attempted += stats.attempted; mastered += stats.mastered;
+    });
+    var local = questionsOfChapter(chapterId).length;
+    if (local) total = local;
+    return { total: total, attempted: Math.min(attempted, total), mastered: Math.min(mastered, total) };
+  }
+  function practiceRecommendedChapter() {
+    var recommendation = recommendNode();
+    if (recommendation && recommendation.chapter) return recommendation.chapter.id;
+    var latest = (S.progress && S.progress.latest) || [];
+    for (var index = 0; index < latest.length; index += 1) {
+      var question = practiceQuestionRow(latest[index].question_id);
+      if (question) return questionChapterId(question);
+    }
+    var chapters = chapterList();
+    return chapters.length ? chapters[0].id : '';
+  }
+  function practiceDefaultChapter() {
+    if (S.chapterFilter) return S.chapterFilter;
+    if (S.nodeFilter) { var node = nodeById()[S.nodeFilter]; if (node) return node.parent_id || ''; }
+    var question = currentQuestion() || (S.currentQuestionId ? practiceQuestionRow(S.currentQuestionId) : null);
+    if (question) return questionChapterId(question);
+    return practiceRecommendedChapter();
+  }
+  function practiceChapterIsOpen(chapterId) {
+    if (typeof S.practiceChapterOpen[chapterId] === 'boolean') return S.practiceChapterOpen[chapterId];
+    return chapterId === practiceDefaultChapter();
+  }
+  function practiceNavigationQuestions() {
+    if (S.nodeFilter || S.chapterFilter) return filteredQuestions();
+    var question = currentQuestion() || (S.currentQuestionId ? practiceQuestionRow(S.currentQuestionId) : null);
+    if (question) {
+      var chapterQuestions = questionsOfChapter(questionChapterId(question));
+      if (chapterQuestions.length) return chapterQuestions;
+    }
+    return filteredQuestions();
+  }
+  function practiceSheetQuestions() {
+    if (currentQuestion() || (S.currentQuestionId && practiceQuestionRow(S.currentQuestionId))) return practiceNavigationQuestions();
+    if (S.nodeFilter || S.chapterFilter) return filteredQuestions();
+    var chapterQuestions = questionsOfChapter(practiceDefaultChapter());
+    return chapterQuestions.length ? chapterQuestions : filteredQuestions();
+  }
+  function practiceSheetContext() {
+    var scopeNode = S.nodeFilter ? nodeById()[S.nodeFilter] : null;
+    var question = currentQuestion() || (S.currentQuestionId ? practiceQuestionRow(S.currentQuestionId) : null);
+    var chapterId = scopeNode ? (scopeNode.parent_id || '') : (S.chapterFilter || (question ? questionChapterId(question) : practiceDefaultChapter()));
+    return {
+      questions: practiceSheetQuestions(),
+      chapterId: chapterId,
+      isNode: !!scopeNode,
+      node: scopeNode,
+      title: scopeNode ? (chapterTitleOf(scopeNode.id) + ' / ' + nodeTitleOf(scopeNode.id)) : nodeTitleOf(chapterId)
+    };
+  }
+  function practiceSheetCounts(sheet) {
+    var total = sheet.questions.length, attempted = 0, correct = 0, wrong = 0, pending = 0;
+    sheet.questions.forEach(function (question) {
+      var attempt = attemptOf(question.id);
+      if (!attempt) return;
+      attempted += 1;
+      if (attempt.status === 'correct') correct += 1;
+      else if (attempt.status === 'pending') pending += 1;
+      else wrong += 1;
+    });
+    return { total: total, attempted: attempted, correct: correct, wrong: wrong, pending: pending, unanswered: Math.max(0, total - attempted), percent: total ? Math.round(attempted / total * 100) : 0 };
+  }
+  function practiceResumeTarget(list) {
+    if (!list.length) return null;
+    var index = S.currentQuestionId ? list.findIndex(function (question) { return question.id === S.currentQuestionId; }) : -1;
+    if (index < 0 && S.last && S.last.course === S.courseId && S.last.tab === 'practice' && S.last.questionId) {
+      index = list.findIndex(function (question) { return question.id === S.last.questionId; });
+    }
+    if (index < 0) {
+      var latest = (S.progress && S.progress.latest) || [];
+      for (var row = 0; row < latest.length && index < 0; row += 1) {
+        index = list.findIndex(function (question) { return question.id === latest[row].question_id; });
+      }
+    }
+    if (index < 0) index = 0;
+    return { question: list[index], index: index, total: list.length };
+  }
+  var draftMemory = Object.create(null);
+  function draftKey(question) {
+    var key = 'course-answer-draft:' + S.courseId + ':' + question.id + ':' + question.version;
+    return root.XueyaDataKey ? root.XueyaDataKey(key) : key;
+  }
+  function readDraft(question) {
+    var key = draftKey(question);
+    if (draftMemory[key]) return draftMemory[key];
+    try {
+      var draft = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (draft && Object.prototype.hasOwnProperty.call(draft, 'answer') && typeof draft.operationId === 'string') {
+        draft.persisted = true;
+        return draftMemory[key] = draft;
+      }
+    } catch (error) { /* the in-page draft still works when storage is blocked */ }
+    return null;
+  }
+  function writeDraft(question, answer) {
+    var key = draftKey(question), previous = readDraft(question);
+    var draft = { answer: answer, operationId: previous && JSON.stringify(previous.answer) === JSON.stringify(answer) ? previous.operationId : uid(), persisted: true };
+    draftMemory[key] = draft;
+    try { sessionStorage.setItem(key, JSON.stringify(draft)); }
+    catch (error) { draft.persisted = false; }
+    return draft;
+  }
+  function clearDraft(key) {
+    delete draftMemory[key];
+    try { sessionStorage.removeItem(key); } catch (error) {}
+  }
+  function submitErrorMessage(error) {
+    var code = error.code || error.message || '';
+    var messages = {
+      AUTH_REQUIRED: '登录状态已失效，请刷新页面后重新登录。',
+      AUTH_SCOPE_MISMATCH: '登录账号发生变化，请刷新页面后重新登录。',
+      STALE_QUESTION_VERSION: '题目版本已更新，请重新打开题目核对后提交。',
+      EXAM_ANSWER_FORBIDDEN: '这道题仍在未交卷的试卷中，请先交卷后再单题作答。'
+    };
+    if (messages[code]) return messages[code];
+    if (error.name === 'TimeoutError' || error.name === 'AbortError') return '请求超时，暂未确认保存结果，可以重试确认。';
+    if (/Failed to fetch|NetworkError|Load failed|SERVICE_UNAVAILABLE/i.test(code)) return '无法连接本地服务，服务恢复后可以重试。';
+    return '本次提交未确认成功，请重试。';
+  }
   function loadQuestionDetail() {
     var id = S.currentQuestionId;
     if (!id || S.questionLoading) return;
     var token = S.token;
-    S.questionLoading = true; S.questionError = '';
+    S.questionLoading = true; S.questionError = ''; S.submitError = '';
     api('/api/learning/space/catalog/questions/' + encodeURIComponent(id)).then(function (value) {
       if (token !== S.token || !S.mounted || S.currentQuestionId !== id) return;
-      S.questionLoading = false;
       var row = (S.questions || []).filter(function (item) { return item.id === id; })[0] || {};
       S.questionDetail = Object.assign({}, row, value.question || {});
+      var latest = attemptMap()[id];
+      if (!latest || latest.question_version !== S.questionDetail.version) return null;
+      // Restore the latest submitted attempt for every question type, so a
+      // reopened or refreshed question keeps its answer and graded feedback.
+      return api('/api/learning/space/catalog/attempts/' + encodeURIComponent(latest.id)).then(function (saved) {
+        if (token !== S.token || !S.mounted || S.currentQuestionId !== id) return null;
+        var draft = readDraft(S.questionDetail), attempt = saved.attempt;
+        if (!attempt || attempt.question_id !== id || attempt.question_version !== S.questionDetail.version) return null;
+        // A lost acknowledgement can leave a draft whose operation already
+        // exists on the host. Restore that receipt rather than submitting twice.
+        if (draft && draft.operationId === attempt.idempotency_key) clearDraft(draftKey(S.questionDetail));
+        return attempt;
+      }).catch(function () { return null; });
+    }).then(function (attempt) {
+      if (token !== S.token || !S.mounted || S.currentQuestionId !== id) return;
+      S.questionLoading = false;
+      S.attempt = attempt;
       renderCourse();
       var card = S.host && S.host.querySelector('[data-ccv-qcard]');
       if (card) { try { card.focus({ preventScroll: true }); } catch (error) {} }
@@ -705,6 +889,238 @@
   }
   function nodeTitleOf(id) { var node = nodeById()[id]; return node ? node.title : ''; }
   function chapterTitleOf(nodeId) { var node = nodeById()[nodeId]; return node ? nodeTitleOf(node.parent_id) : ''; }
+
+  /* --------------------------------------------------------------- reader */
+  function readerPrefsKey() { return root.XueyaDataKey ? root.XueyaDataKey('course-reader-settings') : 'course-reader-settings'; }
+  function clampReaderSetting(value, min, max, fallback, decimals) {
+    var number = Number(value);
+    if (!isFinite(number)) number = fallback;
+    number = Math.max(min, Math.min(max, number));
+    var factor = Math.pow(10, decimals || 0);
+    return Math.round(number * factor) / factor;
+  }
+  function readReaderPrefs() {
+    var prefs = { font: 16, line: 1.8, measure: 37, spacing: 0 };
+    try {
+      var saved = JSON.parse(localStorage.getItem(readerPrefsKey()) || 'null');
+      if (saved) {
+        prefs.font = clampReaderSetting(saved.font, 14, 22, 16, 0);
+        prefs.line = clampReaderSetting(saved.line, 1.5, 2.2, 1.8, 1);
+        prefs.measure = clampReaderSetting(saved.measure, 30, 40, 37, 0);
+        prefs.spacing = clampReaderSetting(saved.spacing, -0.02, 0.1, 0, 2);
+      }
+    } catch (error) { /* defaults still apply when storage is blocked */ }
+    return prefs;
+  }
+  function saveReaderPrefs(prefs) {
+    try { localStorage.setItem(readerPrefsKey(), JSON.stringify(prefs || {})); } catch (error) { /* optional persistence */ }
+  }
+  function parseCssColor(value) {
+    var match = String(value || '').match(/rgba?\(([^)]+)\)/);
+    if (!match) return null;
+    var parts = match[1].split(/[\s,\/]+/).filter(function (part) { return part !== ''; });
+    if (parts.length < 3) return null;
+    return [Number(parts[0]), Number(parts[1]), Number(parts[2]), parts.length > 3 ? Number(parts[3]) : 1];
+  }
+  function effectiveBackgroundColor(element) {
+    var current = element;
+    while (current && current.nodeType === 1) {
+      var rgba = parseCssColor(root.getComputedStyle(current).backgroundColor);
+      if (rgba && rgba[3] > 0.01) return rgba;
+      current = current.parentElement;
+    }
+    return [255, 255, 255, 1];
+  }
+  function relativeLuminance(rgba) {
+    var channels = [0, 1, 2].map(function (index) {
+      var value = Math.min(255, Math.max(0, rgba[index])) / 255;
+      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  }
+  function contrastRatio(foreground, background) {
+    var left = relativeLuminance(foreground), right = relativeLuminance(background);
+    return (Math.max(left, right) + 0.05) / (Math.min(left, right) + 0.05);
+  }
+  function formatReaderSpacing(value) {
+    var text = Number(value).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return (text === '' || text === '-0' ? '0' : text) + ' em';
+  }
+  function applyReaderPrefs() {
+    if (!S.host) return;
+    var prefs = S.readerPrefs || readReaderPrefs();
+    var article = S.host.querySelector('[data-ccv-reader-article]');
+    if (!article) return;
+    article.style.setProperty('--reader-font-size', prefs.font + 'px');
+    article.style.setProperty('--reader-line-height', String(prefs.line));
+    article.style.setProperty('--reader-measure', String(prefs.measure));
+    article.style.setProperty('--reader-letter-spacing', prefs.spacing + 'em');
+    var outputValues = { font: prefs.font + ' px', line: prefs.line.toFixed(1), measure: prefs.measure + ' 字', spacing: formatReaderSpacing(prefs.spacing) };
+    S.host.querySelectorAll('[data-ccv-reader-output]').forEach(function (output) {
+      var key = output.getAttribute('data-ccv-reader-output');
+      if (Object.prototype.hasOwnProperty.call(outputValues, key)) output.textContent = outputValues[key];
+    });
+    var content = S.host.querySelector('[data-ccv-reader-content]');
+    var contrast = S.host.querySelector('[data-ccv-reader-contrast]');
+    if (content && contrast) {
+      var foreground = parseCssColor(root.getComputedStyle(content).color);
+      var background = effectiveBackgroundColor(article);
+      if (foreground && background) {
+        var ratio = contrastRatio(foreground, background);
+        contrast.textContent = '正文对比度 ' + ratio.toFixed(1) + ' : 1 · WCAG ' + (ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : '偏低');
+      }
+    }
+  }
+  function readerMarkup() {
+    if (S.readerError) return '<div class="ccv-reader__state">' + unifiedError('文章读取失败', S.readerError, 'data-ccv-reader-retry', '#space/learn') + '</div>';
+    if (!S.readerDetail || !S.readerDetail.node) return '<div class="ccv-reader__state">' + skeletonState('course', '正在打开阅读') + '</div>';
+    var node = S.readerDetail.node;
+    var prefs = S.readerPrefs || readReaderPrefs();
+    var nodes = nodeById();
+    var course = S.course || {};
+    var chapter = node.level === 0 ? node : (nodes[node.parent_id] || null);
+    var htmlContent = node.content_l2 || node.content_l1 || node.summary || '';
+    var plain = String(htmlContent).replace(/<[^>]*>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, '');
+    var charCount = Array.from(plain).length;
+    var minutes = Math.max(1, Math.ceil(charCount / 400));
+    var body = htmlContent
+      ? '<div class="ccv-reader__content ccv-rich rich-content" data-ccv-reader-content>' + rich(htmlContent) + '</div>'
+      : emptyState('暂无正文内容', '该知识点尚未提供可阅读正文。');
+    var toc = chapterList().map(function (chapterNode) {
+      var chapterActive = chapterNode.id === node.id;
+      var chapterButton = '<button type="button" class="ccv-reader__toc-chapter' + (chapterActive ? ' is-active' : '') + '" data-ccv-read-node="' + esc(chapterNode.id) + '"' + (chapterActive ? ' aria-current="page"' : '') + '>' + esc(chapterNode.title) + '</button>';
+      var kids = childNodes(chapterNode.id);
+      var children = kids.length ? '<div class="ccv-reader__toc-children">' + kids.map(function (kid) {
+        var active = kid.id === node.id;
+        var kidStats = nodeStats(kid.id);
+        var status = nodeStatus(kid.id);
+        return '<button type="button" class="ccv-reader__toc-node' + (active ? ' is-active' : '') + '" data-ccv-read-node="' + esc(kid.id) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+          '<span class="ccv-reader__toc-dot ccv-reader__toc-dot--' + esc(status) + '" aria-hidden="true"></span>' +
+          '<span class="ccv-reader__toc-label">' + esc(kid.title) + '</span>' +
+          (kidStats.questionCount ? '<small>' + kidStats.mastered + '/' + kidStats.questionCount + '</small>' : '') +
+          '</button>';
+      }).join('') + '</div>' : '';
+      return '<div class="ccv-reader__toc-group">' + chapterButton + children + '</div>';
+    }).join('');
+    var leaves = allLeafNodes();
+    var currentIndex = -1;
+    for (var index = 0; index < leaves.length; index += 1) { if (leaves[index].id === node.id) { currentIndex = index; break; } }
+    var previous = currentIndex > 0 ? leaves[currentIndex - 1] : null;
+    var next = currentIndex >= 0 && currentIndex < leaves.length - 1 ? leaves[currentIndex + 1] : null;
+    var practiceCount = node.level === 0 ? Math.max(nodeStats(node.id).questionCount, questionsOfChapter(node.id).length) : nodeStats(node.id).questionCount;
+    var practiceLabel = node.level === 0 ? '练习本章 ' : '练习本节 ';
+    var fields = [
+      { key: 'font', label: '字号', min: 14, max: 22, step: 1, value: prefs.font, output: prefs.font + ' px' },
+      { key: 'line', label: '行高', min: 1.5, max: 2.2, step: 0.1, value: prefs.line, output: prefs.line.toFixed(1) },
+      { key: 'measure', label: '行宽', min: 30, max: 40, step: 1, value: prefs.measure, output: prefs.measure + ' 字' },
+      { key: 'spacing', label: '字距', min: -0.02, max: 0.1, step: 0.01, value: prefs.spacing, output: formatReaderSpacing(prefs.spacing) }
+    ];
+    var settings = fields.map(function (field) {
+      var id = 'ccv-reader-setting-' + field.key;
+      return '<div class="ccv-reader__field"><div class="ccv-reader__field-head"><label for="' + id + '">' + esc(field.label) + '</label><output for="' + id + '" data-ccv-reader-output="' + field.key + '">' + esc(field.output) + '</output></div>' +
+        '<input id="' + id + '" type="range" min="' + field.min + '" max="' + field.max + '" step="' + field.step + '" value="' + field.value + '" data-ccv-reader-setting="' + field.key + '"></div>';
+    }).join('');
+    return '<div class="ccv-reader">' +
+      '<aside class="ccv-reader__toc" aria-label="课程目录"><div class="ccv-reader__toc-head"><p class="ccv-eyebrow">目录</p><h2>课程目录</h2></div><div class="ccv-reader__toc-list">' + toc + '</div></aside>' +
+      '<article class="ccv-reader__article" data-ccv-reader-article style="--reader-font-size:' + prefs.font + 'px;--reader-line-height:' + prefs.line + ';--reader-measure:' + prefs.measure + ';--reader-letter-spacing:' + prefs.spacing + 'em">' +
+        '<header class="ccv-reader__head"><p class="ccv-eyebrow ccv-reader__course">' + esc((course.name || '课程') + (chapter ? ' · ' + chapter.title : '')) + '</p>' +
+        '<h1 class="ccv-reader__title">' + esc(node.title || '') + '</h1>' +
+        '<div class="ccv-reader__meta">' + statusChip(nodeStatus(node.id)) + '<span>约 ' + charCount + ' 字</span><span>阅读约 ' + minutes + ' 分钟</span></div></header>' +
+        body +
+        '<footer class="ccv-reader__foot">' +
+          '<button type="button" class="ccv-btn ccv-btn--ghost ccv-reader__step" data-ccv-read-node="' + (previous ? esc(previous.id) : '') + '"' + (previous ? '' : ' disabled') + '>← 上一节</button>' +
+          '<button type="button" class="ccv-btn ccv-btn--primary ccv-reader__practice" data-ccv-read-practice' + (practiceCount ? '' : ' disabled') + '>' + esc(practiceLabel + practiceCount + ' 题 →') + '</button>' +
+          '<button type="button" class="ccv-btn ccv-btn--ghost ccv-reader__step" data-ccv-read-node="' + (next ? esc(next.id) : '') + '"' + (next ? '' : ' disabled') + '>下一节 →</button>' +
+        '</footer>' +
+      '</article>' +
+      '<aside class="ccv-reader__settings" aria-label="阅读排版">' +
+        '<div class="ccv-reader__settings-head"><h2>阅读排版</h2><button type="button" class="ccv-btn ccv-btn--ghost ccv-reader__reset" data-ccv-reader-reset>重置</button></div>' +
+        settings +
+        '<div class="ccv-reader__contrast"><span>对比度</span><strong data-ccv-reader-contrast>计算中…</strong></div>' +
+        '<p class="ccv-reader__tip">一行 35–40 个汉字更好读。</p>' +
+      '</aside>' +
+    '</div>';
+  }
+  function loadReaderNode() {
+    if (!S.mounted || S.tab !== 'read' || !S.course) return;
+    var id = S.readerNodeId;
+    var nodes = nodeById();
+    if (!id || !nodes[id]) {
+      var recommendation = recommendNode();
+      var fallback = recommendation && recommendation.node ? recommendation.node.id : (allLeafNodes()[0] ? allLeafNodes()[0].id : '');
+      if (!fallback) {
+        if (S.readerError !== '当前课程暂无可阅读的知识点。') { S.readerLoading = false; S.readerDetail = null; S.readerError = '当前课程暂无可阅读的知识点。'; renderCourse(); }
+        return;
+      }
+      S.readerNodeId = fallback; S.readerDetail = null; S.readerError = ''; S.readerLoading = false;
+      replaceUrl(courseUrl(S.courseId, '/read/' + encodeURIComponent(fallback)));
+      renderCourse();
+      return;
+    }
+    if (S.readerLoading) return;
+    if (S.readerDetail && S.readerDetail.node && S.readerDetail.node.id === id) return;
+    var token = S.token, courseId = S.courseId;
+    S.readerLoading = true; S.readerError = '';
+    api('/api/learning/space/catalog/nodes/' + encodeURIComponent(id)).then(function (value) {
+      if (token !== S.token || !S.mounted || S.tab !== 'read' || S.courseId !== courseId || S.readerNodeId !== id) return;
+      S.readerDetail = value; S.readerLoading = false; S.readerError = '';
+      renderCourse();
+    }).catch(function (error) {
+      if (token !== S.token || !S.mounted || S.tab !== 'read' || S.courseId !== courseId || S.readerNodeId !== id) return;
+      S.readerLoading = false; S.readerError = error.message || '文章读取失败';
+      renderCourse();
+    });
+  }
+  function openReader(nodeId) {
+    var node = nodeById()[nodeId];
+    if (!node) { toast('该知识点不在当前课程图谱中。'); return; }
+    if (S.tab === 'read' && S.readerNodeId === nodeId && S.readerDetail && S.readerDetail.node && S.readerDetail.node.id === nodeId) return;
+    closeNodeModal(true);
+    S.tab = 'read'; S.readerNodeId = nodeId; S.readerDetail = null; S.readerLoading = false; S.readerError = '';
+    S.currentQuestionId = ''; S.attempt = null; S.questionDetail = null; S.questionError = ''; S.submitError = '';
+    replaceUrl(courseUrl(S.courseId, '/read/' + encodeURIComponent(nodeId)));
+    rememberVisit({ course: S.courseId, courseName: S.course ? S.course.name : '', tab: 'read', chapterTitle: node.level === 0 ? node.title : chapterTitleOf(nodeId), nodeTitle: node.title, node: nodeId });
+    renderCourse();
+  }
+  function bindReader() {
+    if (!S.host) return;
+    S.host.querySelectorAll('[data-ccv-read-node]').forEach(function (button) {
+      button.onclick = function () { var target = button.getAttribute('data-ccv-read-node'); if (target) openReader(target); };
+    });
+    var retry = S.host.querySelector('[data-ccv-reader-retry]');
+    if (retry) retry.onclick = function () { S.readerDetail = null; S.readerError = ''; S.readerLoading = false; renderCourse(); };
+    S.host.querySelectorAll('[data-ccv-reader-setting]').forEach(function (input) {
+      input.oninput = function () {
+        var prefs = S.readerPrefs || readReaderPrefs();
+        var key = input.getAttribute('data-ccv-reader-setting');
+        if (key === 'font') prefs.font = clampReaderSetting(input.value, 14, 22, 16, 0);
+        else if (key === 'line') prefs.line = clampReaderSetting(input.value, 1.5, 2.2, 1.8, 1);
+        else if (key === 'measure') prefs.measure = clampReaderSetting(input.value, 30, 40, 37, 0);
+        else if (key === 'spacing') prefs.spacing = clampReaderSetting(input.value, -0.02, 0.1, 0, 2);
+        S.readerPrefs = prefs;
+        saveReaderPrefs(prefs);
+        applyReaderPrefs();
+      };
+    });
+    var reset = S.host.querySelector('[data-ccv-reader-reset]');
+    if (reset) reset.onclick = function () {
+      S.readerPrefs = { font: 16, line: 1.8, measure: 37, spacing: 0 };
+      saveReaderPrefs(S.readerPrefs);
+      renderCourse();
+    };
+    var practiceButton = S.host.querySelector('[data-ccv-read-practice]');
+    if (practiceButton) practiceButton.onclick = function () {
+      var node = S.readerDetail && S.readerDetail.node;
+      if (!node) return;
+      ensureQuestions().then(function () {
+        if (S.tab !== 'read' || !S.readerDetail || !S.readerDetail.node || S.readerDetail.node.id !== node.id) return;
+        var list = node.level === 0 ? questionsOfChapter(node.id) : (S.questions || []).filter(function (question) { return question.nodeId === node.id; });
+        if (!list.length) { toast('本节暂无已发布题目。'); return; }
+        openPractice(node.id, list[0].id);
+      });
+    };
+    applyReaderPrefs();
+  }
 
   function courseHeadMarkup() {
     var course = S.course || {};
@@ -718,56 +1134,51 @@
         '<div class="ccv-course-hero__body"><p class="ccv-eyebrow">' + esc(course.category || 'COURSE') + '</p>' +
         '<h1 class="ccv-title">' + esc(course.name || '课程') + '</h1>' +
         '<p class="ccv-sub">' + esc(course.description || '该课程暂无简介。') + '</p>' +
-        '<div class="ccv-badges"><span class="ccv-chip">' + esc(isPersonal(course) ? '个人课程' : '平台课程') + '</span>' +
-        '<span class="ccv-chip">' + (course.status === 'published' ? '已发布 v' + esc(course.version || 1) : '未发布') + '</span>' +
-        '<span class="ccv-chip">' + chapterList().length + ' 章 · ' + allLeafNodes().length + ' 个知识点</span></div>' +
-        '<div class="ccv-hero-actions"><button type="button" class="ccv-btn ccv-btn--primary" data-ccv-continue-learn>继续学习 →</button>' +
-        '<button type="button" class="ccv-btn" data-ccv-goto-graph>打开知识星轨</button></div></div></header>';
+        '<div class="ccv-hero-actions"><button type="button" class="ccv-btn ccv-btn--primary" data-ccv-continue-learn>继续学习 →</button>' + bookActionsMarkup() + '</div></div></header>';
     }
-    var titles = { graph: ['知识星轨', '逐层展开，定位知识点与学习资源；掌握状态来自真实作答记录。'], practice: ['章节练习', '按章节与知识点精确练习；提交后由服务端判定并记录真实作答。'], materials: ['课程资料', '课程来源与编程实践；资料来源按知识点真实关联读取。'] };
+    var titles = { graph: ['知识星轨', '逐层展开，定位知识点与学习资源；掌握状态来自真实作答记录。'], practice: ['题目', '按章节与知识点精确练习；提交后由服务端记录真实作答。'] };
     var info = titles[S.tab] || titles.graph;
     return '<header class="ccv-course-head"><div><p class="ccv-eyebrow">' + esc(course.name || '课程') + '</p>' +
-      '<h1 class="ccv-title">' + esc(info[0]) + '</h1><p class="ccv-sub">' + esc(info[1]) + '</p></div>' +
-      '<div class="ccv-head-actions"><button type="button" class="ccv-btn" data-ccv-goto-overview>← 课程概览</button></div></header>';
+      '<h1 class="ccv-title">' + esc(info[0]) + '</h1><p class="ccv-sub">' + esc(info[1]) + '</p></div></header>';
   }
-  function tabsMarkup() {
-    var tabs = [['overview', '课程概览'], ['graph', '知识星轨'], ['practice', '章节练习'], ['materials', '课程资料']];
-    return '<nav class="ccv-tabs" role="tablist" aria-label="课程内页">' + tabs.map(function (item) {
-      var active = S.tab === item[0] || (S.tab === 'overview' && item[0] === 'overview');
-      return '<button type="button" role="tab" aria-selected="' + active + '" class="ccv-tab' + (active ? ' is-active' : '') + '" data-ccv-tab="' + item[0] + '">' + item[1] + '</button>';
-    }).join('') + '</nav>';
+  function bookActionsMarkup() {
+    if (S.tab !== 'overview') return '';
+    return '<a class="ccv-btn ccv-btn--ghost ccv-hero-link" data-ccv-book-graph href="' + esc(bookUrl(S.courseId, '/graph')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">hub</span><span>知识星轨</span></a>' +
+      '<a class="ccv-btn ccv-btn--ghost ccv-hero-link" data-ccv-book-practice href="' + esc(bookUrl(S.courseId, '/practice')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">quiz</span><span>题目</span></a>';
   }
   function renderCourse() {
     if (!S.host) return;
     var crumbs;
     if (S.courseLoading || !S.course) {
       crumbs = '<div class="ccv-root"><p class="ccv-breadcrumb"><a href="#space/learn">课程书架</a></p>';
-      S.host.innerHTML = crumbs + (S.courseError ? errorState('课程内容读取失败', S.courseError, 'data-ccv-retry-course') : loadingState('正在读取课程内容…')) + '</div>';
+      S.host.innerHTML = crumbs + (S.courseError ? unifiedError('课程内容读取失败', S.courseError, 'data-ccv-retry-course', '#space/learn') : skeletonState('course', '正在读取课程内容')) + '</div>';
       bindCourse();
       return;
     }
-    var crumb = S.tab === 'overview' ? '' : '<p class="ccv-breadcrumb"><a href="#space/learn">课程书架</a><span aria-hidden="true">/</span><a href="#' + courseUrl(S.courseId) + '">' + esc(S.course.name || '课程') + '</a><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '章节练习', materials: '课程资料' }[S.tab] || '') + '</span></p>';
+    var shelfUrl = root.XueyaBookPage ? './#space/learn' : '#space/learn';
+    var crumb = S.tab === 'overview' ? (root.XueyaBookPage ? '' : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">← 返回课程书架</a></p>') : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">课程书架</a><span aria-hidden="true">/</span><span>' + esc(S.course.name || '课程') + '</span><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '题目', read: '阅读' }[S.tab] || '') + '</span></p>';
     var tabBody;
-    if (S.tab === 'graph') tabBody = graphTabMarkup();
+    if (S.tab === 'read') tabBody = readerMarkup();
+    else if (S.tab === 'graph') tabBody = graphTabMarkup();
     else if (S.tab === 'practice') tabBody = practiceTabMarkup();
-    else if (S.tab === 'materials') tabBody = materialsTabMarkup();
     else tabBody = overviewMarkup();
-    S.host.innerHTML = '<div class="ccv-root">' + crumb + courseHeadMarkup() + tabsMarkup() + '<div class="ccv-tabpanel">' + tabBody + '</div></div>';
+    var overviewLabel = S.tab === 'overview' ? '<h2 class="ccv-overview-label">课程概览</h2>' : '';
+    S.host.innerHTML = '<div class="ccv-root">' + crumb + (S.tab === 'read' ? '' : courseHeadMarkup()) + overviewLabel + '<div class="ccv-tabpanel">' + tabBody + '</div></div>';
     bindCourse();
     afterRender();
   }
   function bindCourse() {
     if (!S.host) return;
-    S.host.querySelectorAll('[data-ccv-tab]').forEach(function (button) {
-      button.onclick = function () { switchTab(button.dataset.ccvTab); };
-    });
     var retry = S.host.querySelector('[data-ccv-retry-course]');
     if (retry) retry.onclick = function () { loadCourse(); };
     S.host.querySelectorAll('[data-ccv-goto-graph]').forEach(function (graphButton) { graphButton.onclick = function () { switchTab('graph'); }; });
-    var overviewButton = S.host.querySelector('[data-ccv-goto-overview]');
-    if (overviewButton) overviewButton.onclick = function () { switchTab('overview'); };
     S.host.querySelectorAll('[data-ccv-continue-learn]').forEach(function (continueButton) { continueButton.onclick = function () {
       var recommendation = recommendNode();
+      if (root.XueyaBookPage) {
+        var suffix = recommendation && recommendation.node ? '/graph/' + encodeURIComponent(recommendation.node.id) : '/graph';
+        root.open(bookUrl(S.courseId, suffix), '_blank', 'noopener');
+        return;
+      }
       if (recommendation && recommendation.node) { S.tab = 'graph'; S.focusNodeRequest = recommendation.node.id; replaceUrl(courseUrl(S.courseId, '/graph/' + encodeURIComponent(recommendation.node.id))); renderCourse(); }
       else switchTab('graph');
     }; });
@@ -777,8 +1188,13 @@
     var sheet = S.host.querySelector('[data-ccv-retry-materials]');
     if (sheet) sheet.onclick = function () { loadMaterials(); };
     if (S.tab === 'practice') bindPractice();
+    if (S.tab === 'read') bindReader();
   }
   function switchTab(tab, options) {
+    if (root.XueyaBookPage && (tab === 'graph' || tab === 'practice')) {
+      root.open(bookUrl(S.courseId, '/' + tab), '_blank', 'noopener');
+      return;
+    }
     options = options || {};
     if (S.tab === tab && !options.force) return;
     S.tab = tab;
@@ -793,7 +1209,7 @@
     if (!S.host || !S.mounted) return;
     if (S.tab === 'graph') mountGraph();
     if (S.tab === 'practice') { ensureQuestions(); if (S.currentQuestionId && !currentQuestion()) loadQuestionDetail(); }
-    if (S.tab === 'materials' && !S.materials && !S.materialsLoading) loadMaterials();
+    if (S.tab === 'read') { ensureQuestions(); loadReaderNode(); }
     if (S.tab === 'overview') loadProgrammingIfNeeded();
   }
 
@@ -950,9 +1366,13 @@
   function practiceToolbarMarkup() {
     var list = filteredQuestions();
     var index = S.currentQuestionId ? list.findIndex(function (question) { return question.id === S.currentQuestionId; }) : -1;
+    var resume = practiceResumeTarget(list);
+    var compactStats = practiceSheetCounts(practiceSheetContext());
     return '<div class="ccv-practice__bar"><div class="ccv-practice__crumb"><span class="ccv-eyebrow">章节练习</span><strong>' + esc(practiceRangeLabel()) + '</strong>' +
       '<small>' + (S.questions ? list.length + ' 题' : '读取中…') + (index >= 0 ? ' · 第 ' + (index + 1) + ' / ' + list.length + ' 题' : '') + '</small></div>' +
+      '<div class="ccv-practice__progress" data-ccv-practice-progress role="progressbar" aria-label="当前范围作答进度" aria-valuemin="0" aria-valuemax="' + compactStats.total + '" aria-valuenow="' + compactStats.attempted + '"><span class="ccv-practice__progress-label">已作答 ' + compactStats.attempted + ' / ' + compactStats.total + '</span><span class="ccv-practice__progress-track" aria-hidden="true"><i style="width:' + compactStats.percent + '%"></i></span><small>' + compactStats.percent + '%</small></div>' +
       '<div class="ccv-practice__bar-actions">' +
+      (resume ? '<button type="button" class="ccv-btn ccv-btn--primary ccv-practice__resume" data-ccv-resume-practice>继续上次：第 ' + (resume.index + 1) + ' / ' + resume.total + ' 题</button>' : '') +
       '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-tree-toggle aria-expanded="' + S.treeOpen + '">' + (S.treeOpen ? '收起章节' : '章节树') + '</button>' +
       '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-aux-toggle aria-expanded="' + S.auxOpen + '">' + (S.auxOpen ? '收起辅助' : '辅助栏') + '</button>' +
       '</div></div>';
@@ -971,24 +1391,62 @@
     if (!list.length) {
       return '<div class="ccv-panel">' + emptyState('该范围内暂无已发布题目', '换一个章节或知识点；题目必须通过发布门禁后才会出现。') + '</div>';
     }
-    var rows = list.map(function (question, index) {
-      var attempt = attemptOf(question.id);
-      var state = attempt ? (attempt.status === 'correct' ? '已答对' : attempt.status === 'pending' ? '待评阅' : '待巩固') : '未作答';
-      return '<button type="button" class="ccv-question-row" data-ccv-open-question="' + esc(question.id) + '">' +
-        '<span class="ccv-question-row__num">' + String(index + 1).padStart(2, '0') + '</span>' +
-        '<span class="ccv-question-row__body"><span class="ccv-question-row__prompt">' + esc(clip(question.prompt, 88)) + '</span>' +
-        '<span class="ccv-question-row__meta"><span class="ccv-badge">' + esc(questionTypeLabel(question)) + '</span>' +
-        '<span class="ccv-badge ccv-badge--ghost">' + esc(nodeTitleOf(question.nodeId)) + '</span>' +
-        '<span class="ccv-question-row__state' + (attempt ? (attempt.status === 'correct' ? ' is-good' : attempt.status === 'pending' ? ' is-pending' : ' is-bad') : '') + '">' + state + '</span></span></span>' +
-        '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>';
+    var chapters = chapterList();
+    var chapterPosition = {};
+    chapters.forEach(function (chapter, order) { chapterPosition[chapter.id] = order; });
+    var grouped = {};
+    list.forEach(function (question, index) {
+      var chapterId = questionChapterId(question);
+      if (!grouped[chapterId]) grouped[chapterId] = [];
+      grouped[chapterId].push({ question: question, index: index });
+    });
+    var defaultChapter = practiceDefaultChapter();
+    var groups = chapters.filter(function (chapter) { return grouped[chapter.id] && grouped[chapter.id].length; }).map(function (chapter) {
+      var entries = grouped[chapter.id];
+      var stats = { total: entries.length, attempted: 0, mastered: 0 };
+      entries.forEach(function (entry) {
+        var entryAttempt = attemptOf(entry.question.id);
+        if (!entryAttempt) return;
+        stats.attempted += 1;
+        if (entryAttempt.status === 'correct') stats.mastered += 1;
+      });
+      var open = practiceChapterIsOpen(chapter.id);
+      var pageCount = Math.max(1, Math.ceil(entries.length / PRACTICE_PAGE_SIZE));
+      var page = Math.min(Math.max(1, parseInt(S.practiceChapterPages[chapter.id], 10) || 1), pageCount);
+      S.practiceChapterPages[chapter.id] = page;
+      var pageEntries = entries.slice((page - 1) * PRACTICE_PAGE_SIZE, page * PRACTICE_PAGE_SIZE);
+      var rows = pageEntries.map(function (entry) {
+        var question = entry.question, attempt = attemptOf(question.id);
+        var state = attempt ? (attempt.status === 'correct' ? '已答对' : attempt.status === 'pending' ? '待评阅' : '待巩固') : '未作答';
+        return '<button type="button" class="ccv-question-row" data-ccv-open-question="' + esc(question.id) + '">' +
+          '<span class="ccv-question-row__num">' + String(entry.index + 1).padStart(2, '0') + '</span>' +
+          '<span class="ccv-question-row__body"><span class="ccv-question-row__prompt">' + esc(clip(question.prompt, 88)) + '</span>' +
+          '<span class="ccv-question-row__meta"><span class="ccv-badge">' + esc(questionTypeLabel(question)) + '</span>' +
+          '<span class="ccv-badge ccv-badge--ghost">' + esc(nodeTitleOf(question.nodeId)) + '</span>' +
+          '<span class="ccv-question-row__state' + (attempt ? (attempt.status === 'correct' ? ' is-good' : attempt.status === 'pending' ? ' is-pending' : ' is-bad') : '') + '">' + state + '</span></span></span>' +
+          '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>';
+      }).join('');
+      var pager = pageCount > 1 ? '<div class="ccv-list-pager"><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-chapter-prev="' + esc(chapter.id) + '"' + (page <= 1 ? ' disabled' : '') + '>上一页</button>' +
+        '<span>第 ' + page + ' / ' + pageCount + ' 页 · 每页 ' + PRACTICE_PAGE_SIZE + ' 题</span>' +
+        '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-chapter-next="' + esc(chapter.id) + '"' + (page >= pageCount ? ' disabled' : '') + '>下一页</button></div>' : '';
+      return '<section class="ccv-practice-chapter' + (open ? ' is-open' : '') + '" data-ccv-practice-chapter="' + esc(chapter.id) + '">' +
+        '<button type="button" class="ccv-list-chapter" data-ccv-list-chapter="' + esc(chapter.id) + '" aria-expanded="' + open + '">' +
+        '<span class="ccv-list-chapter__index">第 ' + ((chapterPosition[chapter.id] || 0) + 1) + ' 章</span>' +
+        '<span class="ccv-list-chapter__title">' + esc(chapter.title) + '</span>' +
+        (chapter.id === defaultChapter && stats.mastered < stats.total ? '<span class="ccv-list-chapter__flag">正在学</span>' : '') +
+        '<span class="ccv-list-chapter__meta">已作答 <b>' + stats.attempted + '</b> · 已掌握 <b>' + stats.mastered + '</b> · 共 <b>' + stats.total + '</b> 题</span>' +
+        '<span class="material-symbols-outlined ccv-list-chapter__chevron" aria-hidden="true">expand_more</span></button>' +
+        (open ? '<div class="ccv-practice-chapter__body"><div class="ccv-question-list">' + rows + '</div>' + pager + '</div>' : '') +
+      '</section>';
     }).join('');
-    return '<div class="ccv-panel"><div class="ccv-panel__head"><h2>题目列表</h2><span class="ccv-muted">' + list.length + ' 道已发布题目 · 提交后才显示答案与解析</span></div><div class="ccv-question-list">' + rows + '</div></div>';
+    return '<div class="ccv-panel ccv-practice-list"><div class="ccv-panel__head"><h2>题目列表</h2><span class="ccv-muted">共 ' + list.length + ' 道已发布题目 · 提交后显示答案与解析</span></div>' + groups + '</div>';
   }
   function optionsMarkup(question, attempt) {
     var result = attempt && attempt.evidence && attempt.evidence.result ? attempt.evidence.result : null;
     var revealed = !!result && result.status !== 'pending-review';
     var correct = revealed ? result.correctAnswer : null;
-    var selected = attempt ? attempt.answer : null;
+    var draft = attempt ? null : readDraft(question);
+    var selected = attempt ? attempt.answer : draft ? draft.answer : null;
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     if (question.type === 'single' || question.type === 'multiple' || question.type === 'boolean') {
       var options = question.type === 'boolean' ? ['正确', '错误'] : (question.options || []);
@@ -1018,7 +1476,7 @@
     }
     if (question.type === 'fill') {
       var blanks = (String(question.prompt || '').match(/____/g) || []).length || 1;
-      var answer = attempt && Array.isArray(attempt.answer) ? attempt.answer : [];
+      var answer = Array.isArray(selected) ? selected : [];
       var expected = result && Array.isArray(result.correctAnswer) ? result.correctAnswer : null;
       var html = '<div class="ccv-fills">';
       for (var index = 0; index < blanks; index += 1) {
@@ -1032,7 +1490,7 @@
       }
       return html + '</div>';
     }
-    var textValue = attempt && typeof attempt.answer === 'string' ? attempt.answer : '';
+    var textValue = typeof selected === 'string' ? selected : '';
     return '<label class="ccv-textarea-label"><span>' + (question.type === 'code' ? '代码作答' : '文字作答') + '</span>' +
       '<textarea data-ccv-text rows="' + (question.type === 'code' ? 10 : 7) + '" spellcheck="false" aria-label="作答内容" placeholder="' + (question.type === 'code' ? '写出你的实现或伪代码…' : '写出你的分析或解答…') + '">' + esc(textValue) + '</textarea></label>' +
       (question.type === 'code' ? '<p class="ccv-field-note">编程题仅保存作答文本，本版本不提供可信自动判题，不伪造得分。</p>' : '');
@@ -1041,11 +1499,11 @@
     var evidence = (attempt && attempt.evidence) || {};
     var result = evidence.result || {};
     if (!result || !result.status) {
-      return '<div class="ccv-attempt-saved" role="status">已保存作答（' + esc(attempt.grading_status || 'pending') + '）。</div>';
+      return '<div class="ccv-attempt-saved" role="status" data-ccv-feedback>已保存作答（' + esc(attempt.grading_status || 'pending') + '）。</div>';
     }
     var pending = result.status === 'pending-review' || attempt.grading_status === 'pending';
     if (pending) {
-      return '<div class="ccv-feedback is-pending" role="status"><div class="ccv-feedback__head"><strong><span aria-hidden="true">◔</span> 已提交，待复核</strong><span>服务端未自动判分，不伪造结果</span></div>' +
+      return '<div class="ccv-feedback is-pending" role="status" data-ccv-feedback><div class="ccv-feedback__head"><strong><span aria-hidden="true">◔</span> 作答已保存，待评阅</strong><span>文字题不自动判分</span></div>' +
         (result.feedback ? '<p>' + esc(result.feedback) + '</p>' : '') +
         (result.explanation ? '<div class="ccv-feedback__explain"><h4>解析</h4>' + rich(result.explanation) + '</div>' : '') + '</div>';
     }
@@ -1067,7 +1525,7 @@
       else if (question.type === 'multiple') correctText = (Array.isArray(result.correctAnswer) ? result.correctAnswer : []).map(function (index) { return answerLetter(question, index); }).join('、');
       else if (question.type === 'fill') correctText = Array.isArray(result.correctAnswer) ? result.correctAnswer.map(function (choices) { return Array.isArray(choices) ? choices[0] : choices; }).join(' / ') : String(result.correctAnswer);
     }
-    return '<div class="ccv-feedback ' + (ok ? 'is-good' : 'is-bad') + '" role="status">' +
+    return '<div class="ccv-feedback ' + (ok ? 'is-good' : 'is-bad') + '" role="status" data-ccv-feedback>' +
       '<div class="ccv-feedback__head"><strong><span aria-hidden="true">' + (ok ? '✓' : '✕') + '</span> ' + (ok ? '回答正确' : '回答错误') + '</strong><span>已记入真实作答记录</span></div>' +
       '<dl class="ccv-feedback__answer"><div><dt>你的答案</dt><dd>' + esc(answerText) + '</dd></div>' +
       (correctText ? '<div><dt>正确答案</dt><dd>' + esc(correctText) + '</dd></div>' : '') + '</dl>' +
@@ -1081,7 +1539,7 @@
     return (letters[index] || String(index)) + '. ' + clip(options[index] == null ? '' : options[index], 60);
   }
   function questionCardMarkup(question) {
-    var list = filteredQuestions();
+    var list = practiceNavigationQuestions();
     var index = list.findIndex(function (item) { return item.id === question.id; });
     var attempt = S.attempt && S.attempt.question_id === question.id ? S.attempt : null;
     var submitted = !!attempt;
@@ -1097,41 +1555,80 @@
       '<span class="ccv-badge ccv-badge--ghost">' + esc(nodeTitleOf(question.nodeId)) + '</span>' +
       (submitted ? '<span class="ccv-qcard__submitted">已提交</span>' : '') + '</div>' +
       '<div class="ccv-qcard__prompt">' + richInline(question.prompt) + '</div>' +
-      answerArea +
+      '<fieldset class="ccv-answer-fields" aria-label="作答区域"' + (S.submitting || submitted ? ' disabled' : '') + '>' + answerArea + '</fieldset>' +
+      (S.submitError ? '<p class="ccv-submit-error" role="alert">' + esc(S.submitError) + ' 作答内容已保留。</p>' : '') +
       (submitted ? feedbackMarkup(question, attempt) : '<p class="ccv-qcard__hint">答案与解析会在提交后显示；提交由服务端确定性判定客观题并记录真实作答。</p>') +
       '<footer class="ccv-qcard__foot">' +
       '<button type="button" class="ccv-btn" data-ccv-prev-question' + (index <= 0 ? ' disabled' : '') + '>← 上一题</button>' +
       '<div class="ccv-qcard__foot-main">' +
+      (submitted ? '<button type="button" class="ccv-btn" data-ccv-retry-answer>重新作答</button>' : '') +
       (submitted ? '<button type="button" class="ccv-btn ccv-btn--primary" data-ccv-next-question' + (index >= list.length - 1 ? ' disabled' : '') + '>下一题 →</button>' :
-        '<button type="button" class="ccv-btn ccv-btn--primary" data-ccv-submit' + (S.submitting ? ' disabled' : '') + '>' + (S.submitting ? '提交中…' : '提交答案') + '</button>') +
+        '<button type="button" class="ccv-btn ccv-btn--primary" data-ccv-submit' + (S.submitting ? ' disabled' : '') + '>' + (S.submitting ? '提交中…' : S.submitError ? '重试提交' : '提交答案') + '</button>') +
       '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-back-list>返回题目列表</button></div></footer></article>';
   }
   function practiceAuxMarkup() {
+    var sheet = practiceSheetContext();
+    var counts = practiceSheetCounts(sheet);
     var question = currentQuestion();
-    var nodeId = question ? question.nodeId : S.nodeFilter;
-    var node = nodeId ? nodeById()[nodeId] : null;
-    var stats = node ? nodeStats(node.id) : null;
-    var status = node ? nodeStatus(node.id) : '';
-    return '<div class="ccv-aux-head"><span class="ccv-eyebrow">辅助信息</span><button type="button" class="ccv-btn ccv-btn--ghost ccv-aux-close" data-ccv-aux-close aria-label="收起辅助栏">收起</button></div>' +
-      '<section class="ccv-aux-card"><h2>本题知识点</h2>' +
-      (node ? '<button type="button" class="ccv-aux-node" data-ccv-node="' + esc(node.id) + '"><strong>' + esc(node.title) + '</strong><small>' + esc(chapterTitleOf(node.id) || '课程知识点') + '</small></button>' +
-        '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-node="' + esc(node.id) + '">查看知识点与资料 →</button>' : '<p class="ccv-muted">先在左侧选择章节或知识点。</p>') + '</section>' +
-      '<section class="ccv-aux-card"><h2>掌握状态</h2>' + (node && stats ? statusChip(status) + '<p class="ccv-muted">真实作答：已作答 ' + stats.attempted + ' / ' + stats.questionCount + ' 题，已掌握 ' + stats.mastered + ' 题。</p>' : '<p class="ccv-muted">选择题目后显示该知识点的真实掌握状态。</p>') +
-      '<p class="ccv-field-note">掌握度只在提交作答后更新。</p></section>' +
-      '<section class="ccv-aux-card"><h2>AI 伴学</h2><p class="ccv-muted">AI 提示需要调用外部模型并可能产生费用，本次验收未启用自动调用，也不会伪造提示内容。</p>' +
-      '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-ai-hint>了解学习建议</button></section>' +
-      '<section class="ccv-aux-card"><h2>来源与资料</h2><p class="ccv-muted">资料来源按知识点真实关联读取（catalog sources 接口）。</p>' +
-      '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-open-sources' + (node ? '' : ' disabled') + '>查看本知识点参考资料</button></section>' +
-      '<section class="ccv-aux-card ccv-aux-card--note"><h2>范围</h2><p class="ccv-muted">当前练习范围：' + esc(practiceRangeLabel()) + '。题库按发布门禁过滤，未通过审核的题不会出现。</p></section>';
+    var nav = practiceNavigationQuestions();
+    var currentIndex = question ? nav.findIndex(function (item) { return item.id === question.id; }) : -1;
+    var cells = sheet.questions.map(function (item, index) {
+      var attempt = attemptOf(item.id);
+      var stateClass = attempt ? (attempt.status === 'correct' ? ' is-correct' : attempt.status === 'pending' ? ' is-pending' : ' is-wrong') : '';
+      var label = '第 ' + (index + 1) + ' 题' + (attempt ? (attempt.status === 'correct' ? '，已答对' : attempt.status === 'pending' ? '，待评阅' : '，待巩固') : '，未作答');
+      return '<button type="button" class="ccv-sheet__cell' + stateClass + (question && question.id === item.id ? ' is-current' : '') + '" data-ccv-open-question="' + esc(item.id) + '" aria-label="' + label + '"' + (question && question.id === item.id ? ' aria-current="true"' : '') + '>' + (index + 1) + '</button>';
+    }).join('');
+    var progress = sheet.isNode && sheet.node ? nodeStats(sheet.node.id) : chapterQuestionStats(sheet.chapterId);
+    var progressTotal = progress.total != null ? progress.total : progress.questionCount;
+    var progressMastered = progress.mastered || 0;
+    var progressPercent = progressTotal ? Math.round(progressMastered / progressTotal * 100) : 0;
+    var infoNodeId = question ? question.nodeId : (sheet.node ? sheet.node.id : (sheet.questions[0] ? sheet.questions[0].nodeId : ''));
+    var infoNode = infoNodeId ? nodeById()[infoNodeId] : null;
+    var range = practiceRangeLabel();
+    return '<div class="ccv-aux-head"><span class="ccv-eyebrow">答题卡</span><button type="button" class="ccv-btn ccv-btn--ghost ccv-aux-close" data-ccv-aux-close aria-label="收起答题卡">收起</button></div>' +
+      '<section class="ccv-sheet" aria-label="答题卡">' +
+        '<div class="ccv-sheet__title"><div><strong>答题卡</strong><small>' + esc(sheet.title || range) + '</small></div><span>' + counts.attempted + ' / ' + counts.total + '</span></div>' +
+        '<div class="ccv-sheet__meter" role="img" aria-label="已作答 ' + counts.attempted + ' / ' + counts.total + ' 题"><i style="width:' + counts.percent + '%"></i></div>' +
+        '<div class="ccv-sheet__stats"><div><small>已作答</small><strong>' + counts.attempted + '</strong></div><div><small>答对</small><strong>' + counts.correct + '</strong></div><div><small>答错</small><strong>' + counts.wrong + '</strong></div><div><small>未答</small><strong>' + counts.unanswered + '</strong></div></div>' +
+        (counts.pending ? '<p class="ccv-sheet__pending">其中 ' + counts.pending + ' 题待评阅，结果以服务端评阅为准。</p>' : '') +
+        '<div class="ccv-sheet__grid">' + cells + '</div>' +
+        '<p class="ccv-sheet__tip">点击题号可跳转；已答题目会自动保存，刷新后仍在原题。</p>' +
+        '<div class="ccv-sheet__nav"><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-prev-question' + (!question || currentIndex <= 0 ? ' disabled' : '') + '>← 上一题</button><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-next-question' + (!question || currentIndex < 0 || currentIndex >= nav.length - 1 ? ' disabled' : '') + '>下一题 →</button></div>' +
+        '<div class="ccv-sheet__progress"><div class="ccv-sheet__progress-head"><span>' + (sheet.isNode ? '本节进度' : '本章进度') + '</span><small>已掌握 ' + progressMastered + ' / ' + progressTotal + ' 题</small></div><div class="ccv-sheet__meter"><i style="width:' + progressPercent + '%"></i></div></div>' +
+      '</section>' +
+      '<details class="ccv-aux-more"><summary>学习辅助信息</summary><div class="ccv-aux-more__body">' +
+        (infoNode ? '<button type="button" class="ccv-aux-node" data-ccv-node="' + esc(infoNode.id) + '"><strong>' + esc(infoNode.title) + '</strong><small>' + esc(chapterTitleOf(infoNode.id) || '课程知识点') + '</small></button>' +
+          '<div class="ccv-aux-more__actions"><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-ai-hint>了解学习建议</button><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-open-sources>查看本知识点参考资料</button></div>' :
+          '<p class="ccv-muted">选择题目后显示知识点与学习辅助信息。</p>') +
+        '<p class="ccv-muted">当前练习范围：' + esc(range) + '。掌握度只在提交作答后更新。</p></div></details>';
   }
   function bindPractice() {
     if (!S.host) return;
+    S.host.querySelectorAll('.ccv-answer-fields input,.ccv-answer-fields textarea').forEach(function (input) {
+      input.oninput = function () {
+        var question = currentQuestion();
+        if (question && !S.attempt && !S.submitting) {
+          var value = collectAnswer(question, true);
+          if (value.ok) writeDraft(question, value.value);
+        }
+      };
+    });
+    var retryAnswer = S.host.querySelector('[data-ccv-retry-answer]');
+    if (retryAnswer) retryAnswer.onclick = function () {
+      var question = currentQuestion();
+      if (!question || !S.attempt) return;
+      clearDraft(draftKey(question));
+      writeDraft(question, S.attempt.answer);
+      S.attempt = null; S.submitError = '';
+      renderPracticeMainOnly();
+    };
     S.host.querySelectorAll('[data-ccv-filter-chapter]').forEach(function (button) {
       button.onclick = function () {
         var next = button.dataset.ccvFilterChapter || '';
         if (next === S.chapterFilter && !S.nodeFilter) { S.chapterFilter = ''; }
         else { S.chapterFilter = next; }
         S.nodeFilter = ''; S.currentQuestionId = ''; S.attempt = null;
+        S.practiceChapterOpen = {}; S.practiceChapterPages = {};
         replaceUrl(courseUrl(S.courseId, '/practice' + (S.chapterFilter ? '/' + encodeURIComponent(S.chapterFilter) : '')));
         renderCourse();
       };
@@ -1142,6 +1639,7 @@
         var node = nodeById()[id];
         S.nodeFilter = id; S.chapterFilter = node ? (node.parent_id || '') : '';
         S.currentQuestionId = ''; S.attempt = null;
+        S.practiceChapterOpen = {}; S.practiceChapterPages = {};
         replaceUrl(courseUrl(S.courseId, '/practice/' + encodeURIComponent(id)));
         renderCourse();
       };
@@ -1149,6 +1647,23 @@
     S.host.querySelectorAll('[data-ccv-open-question]').forEach(function (button) {
       button.onclick = function () { selectQuestion(button.dataset.ccvOpenQuestion); };
     });
+    S.host.querySelectorAll('[data-ccv-list-chapter]').forEach(function (button) {
+      button.onclick = function () {
+        var chapterId = button.dataset.ccvListChapter;
+        S.practiceChapterOpen[chapterId] = !practiceChapterIsOpen(chapterId);
+        renderPracticeMainOnly();
+      };
+    });
+    S.host.querySelectorAll('[data-ccv-chapter-prev], [data-ccv-chapter-next]').forEach(function (button) {
+      button.onclick = function () {
+        var chapterId = button.dataset.ccvChapterPrev || button.dataset.ccvChapterNext;
+        var delta = button.dataset.ccvChapterPrev ? -1 : 1;
+        S.practiceChapterPages[chapterId] = Math.max(1, (parseInt(S.practiceChapterPages[chapterId], 10) || 1) + delta);
+        renderPracticeMainOnly();
+      };
+    });
+    var resume = S.host.querySelector('[data-ccv-resume-practice]');
+    if (resume) resume.onclick = function () { var target = practiceResumeTarget(filteredQuestions()); if (target) selectQuestion(target.question.id); };
     S.host.querySelectorAll('[data-ccv-tree-toggle]').forEach(function (treeToggle) {
       treeToggle.onclick = function () { S.treeOpen = !S.treeOpen; renderCourse(); };
     });
@@ -1159,12 +1674,24 @@
     if (auxClose) auxClose.onclick = function () { S.auxOpen = false; renderCourse(); };
     var submit = S.host.querySelector('[data-ccv-submit]');
     if (submit) submit.onclick = submitAnswer;
-    var prev = S.host.querySelector('[data-ccv-prev-question]');
-    if (prev) prev.onclick = function () { moveQuestion(-1); };
-    var next = S.host.querySelector('[data-ccv-next-question]');
-    if (next) next.onclick = function () { moveQuestion(1); };
+    S.host.querySelectorAll('[data-ccv-prev-question]').forEach(function (prev) { prev.onclick = function () { moveQuestion(-1); }; });
+    S.host.querySelectorAll('[data-ccv-next-question]').forEach(function (next) { next.onclick = function () { moveQuestion(1); }; });
     var back = S.host.querySelector('[data-ccv-back-list]');
-    if (back) back.onclick = function () { S.currentQuestionId = ''; S.questionDetail = null; S.attempt = null; replaceUrl(courseUrl(S.courseId, '/practice')); renderCourse(); };
+    if (back) back.onclick = function () {
+      var current = currentQuestion();
+      if (current) {
+        var chapterId = questionChapterId(current);
+        if (chapterId) {
+          S.practiceChapterOpen[chapterId] = true;
+          var scopeQuestions = S.nodeFilter ? filteredQuestions() : questionsOfChapter(chapterId);
+          var position = scopeQuestions.findIndex(function (item) { return item.id === current.id; });
+          if (position >= 0) S.practiceChapterPages[chapterId] = Math.floor(position / PRACTICE_PAGE_SIZE) + 1;
+        }
+      }
+      S.currentQuestionId = ''; S.questionDetail = null; S.attempt = null; S.questionError = ''; S.submitError = '';
+      replaceUrl(courseUrl(S.courseId, practicePath('')));
+      renderCourse();
+    };
     var retryQuestion = S.host.querySelector('[data-ccv-retry-question]');
     if (retryQuestion) retryQuestion.onclick = function () { S.questionError = ''; S.questionLoading = false; loadQuestionDetail(); };
     var retry = S.host.querySelector('[data-ccv-retry-questions]');
@@ -1172,7 +1699,11 @@
     var ai = S.host.querySelector('[data-ccv-ai-hint]');
     if (ai) ai.onclick = function () { toast('AI 提示会调用外部模型并可能产生费用，本次验收未启用；请先阅读知识点与解析，或打开知识星轨回看前置知识。'); };
     var sources = S.host.querySelector('[data-ccv-open-sources]');
-    if (sources) sources.onclick = function () { var node = currentQuestion() ? currentQuestion().nodeId : S.nodeFilter; if (node) openNodeModal(node, sources, 'refs'); };
+    if (sources) sources.onclick = function () {
+      var node = currentQuestion() ? currentQuestion().nodeId : S.nodeFilter;
+      if (!node) { var sheetContext = practiceSheetContext(); node = sheetContext.node ? sheetContext.node.id : (sheetContext.questions[0] ? sheetContext.questions[0].nodeId : ''); }
+      if (node) openNodeModal(node, sources, 'refs');
+    };
     S.host.querySelectorAll('[data-ccv-node]').forEach(function (button) {
       button.onclick = function (event) { event.preventDefault(); openNodeModal(button.dataset.ccvNode, button); };
     });
@@ -1180,51 +1711,75 @@
   function selectQuestion(id) {
     var question = (S.questions || []).filter(function (item) { return item.id === id; })[0];
     if (!question) return;
+    var chapterId = questionChapterId(question);
+    if (chapterId) {
+      var scopeQuestions = S.chapterFilter ? filteredQuestions() : questionsOfChapter(chapterId);
+      var position = scopeQuestions.findIndex(function (item) { return item.id === id; });
+      S.practiceChapterPages[chapterId] = position >= 0 ? Math.floor(position / PRACTICE_PAGE_SIZE) + 1 : 1;
+      S.practiceChapterOpen[chapterId] = true;
+    }
     S.currentQuestionId = id;
     S.questionDetail = null;
-    S.attempt = null;
+    S.attempt = null; S.submitError = '';
     var node = nodeById()[question.nodeId];
-    var suffix = '/practice/' + (S.nodeFilter ? encodeURIComponent(S.nodeFilter) + '/' : '') + encodeURIComponent(id);
-    replaceUrl(courseUrl(S.courseId, suffix));
-    rememberVisit({ course: S.courseId, courseName: S.course ? S.course.name : '', tab: 'practice', chapterTitle: node ? nodeTitleOf(node.parent_id) : '', nodeTitle: node ? node.title : '' });
+    replaceUrl(courseUrl(S.courseId, practicePath(id)));
+    rememberVisit({ course: S.courseId, courseName: S.course ? S.course.name : '', tab: 'practice', chapterTitle: node ? nodeTitleOf(node.parent_id) : '', nodeTitle: node ? node.title : '', questionId: id });
     renderCourse();
     var card = S.host && S.host.querySelector('[data-ccv-qcard]');
     if (card) { try { card.focus({ preventScroll: true }); card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (error) {} }
   }
   function moveQuestion(delta) {
-    var list = filteredQuestions();
+    var list = practiceNavigationQuestions();
     var index = list.findIndex(function (question) { return question.id === S.currentQuestionId; });
     var next = list[index + delta];
     if (next) selectQuestion(next.id);
   }
-  function collectAnswer(question) {
+  function collectAnswer(question, draftMode) {
     if (!S.host) return { ok: false, message: '页面已刷新，请重新打开题目。' };
     if (question.type === 'single' || question.type === 'boolean') {
       var checked = S.host.querySelector('input[name="ccv-answer"]:checked');
-      if (!checked) return { ok: false, message: '请先选择一个选项。' };
+      if (!checked) return draftMode ? { ok: true, value: null } : { ok: false, message: '请先选择一个选项。' };
       return { ok: true, value: question.type === 'boolean' ? checked.value === 'true' : Number(checked.value) };
     }
     if (question.type === 'multiple') {
       var values = Array.prototype.slice.call(S.host.querySelectorAll('input[name="ccv-answer"]:checked')).map(function (input) { return Number(input.value); }).sort(function (a, b) { return a - b; });
-      if (!values.length) return { ok: false, message: '请至少选择一个选项。' };
+      if (!values.length && !draftMode) return { ok: false, message: '请至少选择一个选项。' };
       return { ok: true, value: values };
     }
     if (question.type === 'fill') {
       var inputs = Array.prototype.slice.call(S.host.querySelectorAll('[data-ccv-fill]'));
       var answers = inputs.map(function (input) { return input.value.trim(); });
-      if (answers.some(function (value) { return !value; })) return { ok: false, message: '请填写所有空格后再提交。' };
+      if (!draftMode && answers.some(function (value) { return !value; })) return { ok: false, message: '请填写所有空格后再提交。' };
       return { ok: true, value: answers };
     }
     var area = S.host.querySelector('[data-ccv-text]');
-    var text = area ? area.value.trim() : '';
-    if (!text) return { ok: false, message: '请先填写作答内容。' };
+    var text = area ? (draftMode ? area.value : area.value.trim()) : '';
+    if (!text && !draftMode) return { ok: false, message: '请先填写作答内容。' };
     return { ok: true, value: text };
+  }
+  function revealPracticeFeedback() {
+    if (!S.host) return;
+    var target = S.host.querySelector('[data-ccv-qcard] [data-ccv-feedback]');
+    if (!target) return;
+    var rect = target.getBoundingClientRect();
+    var bar = S.host.querySelector('.ccv-practice__bar');
+    var headerHeight = root.innerWidth < 761 ? 68 : 76;
+    var barHeight = bar ? bar.getBoundingClientRect().height : 58;
+    var safeTop = Math.min(headerHeight + barHeight + 14, root.innerHeight * 0.45);
+    var bottomLimit = root.innerHeight - 16;
+    if (rect.top >= safeTop && rect.bottom <= bottomLimit) return;
+    var delta = rect.top - safeTop;
+    try { root.scrollBy({ top: delta, left: 0, behavior: 'auto' }); }
+    catch (error) { root.scrollBy(0, delta); }
   }
   function submitAnswer() {
     var question = currentQuestion();
     if (!question || S.submitting) return;
     var collected = collectAnswer(question);
     if (!collected.ok) { toast(collected.message); return; }
+    var draft = writeDraft(question, collected.value), key = draftKey(question), token = S.token;
+    var current = function () { return token === S.token && S.mounted && S.currentQuestionId === question.id; };
+    S.submitError = '';
     S.submitting = true;
     renderPracticeMainOnly();
     post('/api/learning/space/catalog/attempts', {
@@ -1232,17 +1787,23 @@
       questionVersion: question.version,
       scene: 'course',
       answer: collected.value,
-      operationId: uid()
-    }).then(function (result) {
+      operationId: draft.operationId
+    }, { signal: AbortSignal.timeout(20000) }).then(function (result) {
+      if (!result.attempt || result.attempt.question_id !== question.id) throw Error('MISSING_ATTEMPT_RECEIPT');
+      clearDraft(key);
+      if (token !== S.token || !S.mounted) return;
       S.submitting = false;
-      S.attempt = result.attempt || null;
-      return reloadProgress();
-    }).then(function () {
-      S.submitting = false;
-      renderCourse();
+      if (current()) S.attempt = result.attempt;
+      return reloadProgress().then(function () {
+        if (!current()) return;
+        renderCourse();
+        revealPracticeFeedback();
+      });
     }).catch(function (error) {
+      if (token !== S.token || !S.mounted) return;
       S.submitting = false;
-      toast('提交失败：' + (error.message || '未知错误'));
+      if (!current()) return;
+      S.submitError = submitErrorMessage(error);
       renderPracticeMainOnly();
     });
   }
@@ -1250,14 +1811,21 @@
     if (!S.host) return;
     var main = S.host.querySelector('[data-ccv-practice-main]');
     if (main) main.innerHTML = practiceMainMarkup();
+    var aux = S.host.querySelector('[data-ccv-aux]');
+    if (aux) aux.innerHTML = practiceAuxMarkup();
     bindPractice();
   }
   function openPractice(nodeId, questionId) {
+    if (root.XueyaBookPage) {
+      var target = '/practice' + (nodeId ? '/' + encodeURIComponent(nodeId) : '') + (questionId ? '/' + encodeURIComponent(questionId) : '');
+      root.open(bookUrl(S.courseId, target), '_blank', 'noopener');
+      return;
+    }
     closeNodeModal(true);
     var node = nodeById()[nodeId];
     S.tab = 'practice';
-    S.nodeFilter = node ? nodeId : '';
-    S.chapterFilter = node ? (node.parent_id || '') : '';
+    S.nodeFilter = node && node.level !== 0 ? nodeId : '';
+    S.chapterFilter = node ? (node.level === 0 ? nodeId : (node.parent_id || '')) : '';
     S.currentQuestionId = questionId || '';
     S.questionDetail = null;
     S.attempt = null;
@@ -1451,6 +2019,7 @@
     var footer = modal.querySelector('[data-ccv-modal-foot]');
     if (footer) footer.innerHTML = '<div class="ccv-modal__relations"><span class="ccv-muted">前置知识：</span>' + relationChips(S.nodeDetail, 'pre') + '</div>' +
       '<div class="ccv-modal__foot-actions"><button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-modal-close>关闭</button>' +
+      '<button type="button" class="ccv-btn ccv-btn--ghost" data-ccv-open-reader>进入阅读页 →</button>' +
       '<button type="button" class="ccv-btn ccv-btn--primary" data-ccv-modal-practice data-ccv-modal-practice-first="">开始针对性练习 →</button></div>';
     bindModal();
   }
@@ -1553,6 +2122,9 @@
         });
       };
     });
+    overlay.querySelectorAll('[data-ccv-open-reader]').forEach(function (button) {
+      button.onclick = function () { if (S.nodeModal) openReader(S.nodeModal.nodeId); };
+    });
     overlay.querySelectorAll('[data-ccv-practice-question]').forEach(function (button) {
       button.onclick = function () { openPractice(S.nodeModal ? S.nodeModal.nodeId : '', button.dataset.ccvPracticeQuestion); };
     });
@@ -1594,5 +2166,12 @@
   }
 
   /* -------------------------------------------------------------- exports */
+  // A separate book tab can update the last visited node while this shelf stays
+  // open. Refresh only the visible shelf so its continue link follows that book.
+  root.addEventListener('storage', function (event) {
+    if (!S.mounted || !S.host || !S.route || !S.route.shelf || event.key !== lastKey()) return;
+    S.last = recallLast();
+    renderShelf();
+  });
   root.XueyaCourseCenter = { mount: mount, unmount: unmount };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

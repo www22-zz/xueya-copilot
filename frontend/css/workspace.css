@@ -1621,3 +1621,11 @@ body.history-layout .learning-center-shell>.space-content{flex:1;min-height:0;di
 .analysis-sidebar > details.panel input:not([type="checkbox"]) { width: 100%; min-width: 0; box-sizing: border-box; padding: 9px 10px; border: 1px solid var(--line, #cad5e2); border-radius: 9px; background: var(--surface, #fff); color: inherit; font: inherit; }
 .analysis-sidebar > details.panel input[type="checkbox"] { flex: 0 0 auto; margin-top: 3px; }
 .analysis-main .panel small { display: block; margin: 6px 0; color: var(--muted, #64748b); }
+
+/* 学习空间顶栏首页入口：深色与浅色主题都沿用当前 --tp-* 令牌 */
+.stitch-home-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--tp-dim, #94a3b8); font: inherit; font-size: 11px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease; }
+.stitch-home-link .material-symbols-outlined { font-size: 18px; line-height: 1; }
+.stitch-home-link:hover { color: var(--tp-text, #eceae4); background: var(--tp-surface-2, rgba(255, 255, 255, .08)); border-color: var(--tp-line, rgba(255, 255, 255, .13)); }
+.stitch-home-link:focus-visible { outline: 2px solid var(--tp-accent, #5b57c9); outline-offset: 2px; }
+.stitch-home-link:active { transform: translateY(1px) scale(.97); }
+@media (max-width: 1180px) { .stitch-home-link { padding: 0 7px; } .stitch-home-link .stitch-home-label { display: none; } }

@@ -26,7 +26,10 @@
   const courseQuestions=()=>viewLearning.questions;
   const allSources=()=>[...viewLearning.sources,...state.documents.filter(d=>!d.superseded&&!d.archived).flatMap(d=>Array.isArray(d.chunks)?d.chunks:[])];
   function persist(){const saved=store.persist();$('#storageNotice')?.toggleAttribute('hidden',saved);if(!saved)toast(store.error);return saved;}
-  function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
+  function toast(text,options){
+    if(window.XueyaFeedback?.toast)return window.XueyaFeedback.toast(text,options);
+    $('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);
+  }
   window.toast=toast;
   const sidebarHub=window.XueyaSidebarHub?.create({state,store,toast,platform:window.XueyaPlatform});
   window.XueyaAsk=ask;
@@ -421,8 +424,11 @@
   function showDocument(id){const doc=state.documents.find(d=>d.id===id);if(!doc)return;const source=doc.chunks?.[0]||viewLearning.sources.find(s=>s.documentId===id);openSource(source||{id:doc.id,documentId:doc.id,title:doc.name,location:doc.status,quote:'',sample:false});}
   agentRuns=window.XueyaAgentRuns?.create({state,persist,render,toast});
   function mount(){
+    window.XueyaEntering?.hide();
     agentRuns?.mount();
-    workspace.mount();practiceUI?.initialize?.();route();window.addEventListener('hashchange',route);
+    workspace.mount();practiceUI?.initialize?.();
+    try{route();}finally{window.XueyaFeedback?.finishBoot?.();}
+    window.addEventListener('hashchange',route);
     window.XueyaStudyCompanion?.mount({ask:askCompanion,getCourseId:()=>state.courseId,getBusy:()=>state.pending,openSource,navigate:hash=>{if(location.hash===hash)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=hash;}});
     if(location.protocol==='file:')$('#engineStatus').textContent='本地模式';
     else fetch('/api/health',{signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(p=>{$('#engineStatus').textContent=p.engine==='xiaomi-mimo'?'已就绪':'本地模式';

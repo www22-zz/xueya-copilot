@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" style="color-scheme:dark">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (() => {
+      const url = new URL(location.href);
+      const section = location.hash.split('/')[3];
+      let legacyShelfEntry = false;
+      try {
+        const referrer = new URL(document.referrer);
+        const navigation = performance.getEntriesByType('navigation')[0];
+        legacyShelfEntry = !url.searchParams.has('openAnimation') && referrer.origin === location.origin &&
+          ['/', '/index.html'].includes(referrer.pathname) && navigation?.type === 'navigate';
+      } catch {}
+      window.XueyaBookOpeningRequested = (url.searchParams.get('openAnimation') === '1' || legacyShelfEntry) &&
+        !url.searchParams.has('view') && (!section || section === 'overview') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      url.searchParams.delete('openAnimation');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      if (window.XueyaBookOpeningRequested) {
+        document.documentElement.classList.add('book-opening-pending');
+        const armWatchdog = () => {
+          clearTimeout(window.XueyaBookOpeningWatchdog);
+          if (document.hidden || !document.documentElement.classList.contains('book-opening-pending')) return;
+          window.XueyaBookOpeningWatchdog = setTimeout(() => {
+            window.XueyaBookOpening?.finish();
+            document.documentElement.classList.remove('book-opening-pending');
+            document.removeEventListener('visibilitychange', armWatchdog);
+          }, 6500);
+        };
+        window.XueyaBookOpeningClearWatchdog = () => {
+          clearTimeout(window.XueyaBookOpeningWatchdog);
+          document.removeEventListener('visibilitychange', armWatchdog);
+        };
+        document.addEventListener('visibilitychange', armWatchdog);
+        armWatchdog();
+      }
+    })();
+  </script>
+  <style>.book-opening-pending{background:#10131b}.book-opening-pending body{overflow:hidden}.book-opening-pending .book-main,.book-opening-pending .book-header{opacity:0}.book-opening-pending::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#22213b,#10131b 70%);z-index:900;pointer-events:none}</style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="学涯书本学习：这本书的课程内容、知识星轨与章节练习。">
+  <title>书本学习 · 学涯</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/preferences.css">
+  <link rel="stylesheet" href="css/theme-surfaces.css">
+  <link rel="stylesheet" href="css/stitch-theme.css">
+  <link rel="stylesheet" href="css/course-center.css">
+  <link rel="stylesheet" href="css/book-page.css">
+  <link rel="stylesheet" href="css/book-opening-animation.css">
+  <link rel="stylesheet" href="css/theme-presets.css">
+  <script>
+    (() => {
+      const SLUGS=['night-study','warm-paper','clean-white','eye-green','mist-blue','night-lamp'],DARK=['night-study','night-lamp'],LEGACY={light:'clean-white',dark:'night-study'};
+      let choice='night-study';
+      try { choice=localStorage.getItem('xueya-theme')||'night-study'; } catch {}
+      if(choice!=='system'&&!SLUGS.includes(choice))choice=LEGACY[choice]||'night-study';
+      const slug=choice==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'night-study':'clean-white'):choice;
+      window.XUEYA_INITIAL_PRESET=choice;window.XUEYA_INITIAL_THEME=choice;
+      document.documentElement.dataset.themePreset=slug;
+      document.documentElement.dataset.theme=DARK.includes(slug)?'dark':'light';
+      document.documentElement.style.colorScheme=document.documentElement.dataset.theme;
+      window.XueyaBookPage = true;
+    })();
+  </script>
+  <script src="js/theme-presets.js" defer></script>
+  <script src="js/ui/rich-content.js" defer></script>
+  <script src="js/services/platform-client.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/course-center.js" defer></script>
+  <script src="js/book-opening-animation.js" defer></script>
+  <script src="js/interaction-fx.js" defer></script>
+  <script src="js/book-page.js" defer></script>
+</head>
+<body class="book-page">
+  <header class="book-header">
+    <span class="book-brand"><img src="assets/mark.svg" width="30" height="30" alt="学涯"><span>学涯 · 书本学习</span></span>
+    <strong class="book-header-title" data-book-title>正在打开书本…</strong>
+    <a class="book-back" href="./#space/learn">返回书架</a>
+  </header>
+  <main id="bookContent" class="book-main" aria-label="书本内容">
+    <p class="book-loading" role="status">正在读取这本书…</p>
+  </main>
+  <p class="book-toast" data-book-toast role="status" aria-live="polite" hidden></p>
+  <noscript><p class="book-loading">请启用 JavaScript 后打开书本。</p></noscript>
+</body>
+</html>

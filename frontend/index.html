@@ -6,20 +6,22 @@
   <title>学涯 Copilot — 让知识，真正连起来</title>
   <script>
   (()=>{
+    const SLUGS=['night-study','warm-paper','clean-white','eye-green','mist-blue','night-lamp'],DARK=['night-study','night-lamp'],LEGACY={light:'clean-white',dark:'night-study'};
+    const normalize=value=>value==='system'?'system':SLUGS.includes(value)?value:(LEGACY[value]||'night-study');
     const url=new URL(location.href),requested=url.searchParams.get('theme');
-    let choice='dark';
-    try{choice=localStorage.getItem('xueya-theme')||'dark';}catch{}
-    if(['light','dark','system'].includes(requested)){
-      choice=requested;
+    let choice='night-study';
+    try{choice=normalize(localStorage.getItem('xueya-theme')||'night-study');}catch{}
+    if(SLUGS.includes(requested)||requested==='system'||Object.prototype.hasOwnProperty.call(LEGACY,requested)){
+      choice=normalize(requested);
       try{localStorage.setItem('xueya-theme',choice);}catch{}
       url.searchParams.delete('theme');
       history.replaceState(history.state,'',url);
     }
-    if(!['light','dark','system'].includes(choice))choice='dark';
-    window.XUEYA_INITIAL_THEME=choice;
-    const theme=choice==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):choice;
-    document.documentElement.dataset.theme=theme;
-    document.documentElement.style.colorScheme=theme;
+    window.XUEYA_INITIAL_PRESET=choice;window.XUEYA_INITIAL_THEME=choice;
+    const slug=choice==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'night-study':'clean-white'):choice;
+    const dark=DARK.includes(slug),root=document.documentElement,colors={'night-study':'#0D1626','warm-paper':'#F5EFE3','clean-white':'#F7F8FA','eye-green':'#E6EEDF','mist-blue':'#E8F0F9','night-lamp':'#1A1512'};
+    root.dataset.themePreset=slug;root.dataset.theme=dark?'dark':'light';root.style.colorScheme=root.dataset.theme;
+    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',colors[slug]);
   })();
   </script>
   <script>window.XUEYA_UI_BUILD='2026-11-15-unattended-overhaul-1';</script>
@@ -55,6 +57,8 @@
   <link rel="stylesheet" href="css/study-companion.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/home-motion.css">
+  <link rel="stylesheet" href="css/theme-presets.css">
+  <link rel="stylesheet" href="css/feedback-system.css">
   <noscript><style>html:not(.icons-ready) .material-symbols-outlined{visibility:visible}</style></noscript>
   <script>
   /* Runs after the stylesheets, so the @font-face is registered: reveal icon
@@ -76,6 +80,7 @@
   </script>
 
   <script src="js/workspace-appearance.js" defer></script>
+  <script src="js/ui/feedback.js" defer></script>
   <script src="js/pointer-original.js" defer></script>
   <script src="../shared/contracts/index.js" defer></script>
   <script src="../shared/fixtures/course.js" defer></script>
@@ -122,6 +127,7 @@
   <script src="js/knowledge-base.js" defer></script>
   <script src="js/services/chat-attachments.js" defer></script>
   <script src="js/experience.js" defer></script>
+  <script src="js/theme-presets.js" defer></script>
   <script src="js/preferences.js" defer></script>
   <script src="js/account.js" defer></script>
   <script src="js/chat-history-layout.js" defer></script>
@@ -142,6 +148,7 @@
   <script src="js/course-center.js" defer></script>
   <script src="js/learn-hub.js" defer></script>
 <script src="js/exam408-center.js" defer></script>
+<script src="js/interaction-fx.js" defer></script>
 <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -375,6 +382,10 @@
 
           <!-- Right: Status, Profile & Controls -->
           <div class="stitch-header-actions flex items-center gap-2 sm:gap-3 justify-end min-w-[200px]">
+            <a href="#home" id="stitchHomeLink" class="stitch-home-link" title="回到首页" aria-label="回到首页">
+              <span class="material-symbols-outlined" aria-hidden="true">home</span>
+              <span class="stitch-home-label">首页</span>
+            </a>
             <!-- Engine Sync Status -->
             <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-[11px] border border-outline-variant/30">
               <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>

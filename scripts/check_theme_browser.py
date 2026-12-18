@@ -17,7 +17,7 @@ for(const el of document.body.querySelectorAll('*')){
  const r=el.getBoundingClientRect(),style=getComputedStyle(el);if(!text||r.width<1||r.height<1||style.visibility!=='visible')continue;
  let chain=[],opacity=1;for(let p=el;p;p=p.parentElement){chain.unshift(p);opacity*=Number(getComputedStyle(p).opacity);}
  if(opacity<.9)continue;
- let bg=document.documentElement.dataset.theme==='dark'?[17,20,28]:[237,242,251];
+ let bg=rgb(getComputedStyle(document.documentElement).getPropertyValue('--paper')||'#0d1626');
  for(const p of chain)bg=over(rgb(getComputedStyle(p).backgroundColor),bg);
  const fg=over(rgb(style.color),bg),a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
  const large=parseFloat(style.fontSize)>=24||(parseFloat(style.fontSize)>=18.66&&Number(style.fontWeight)>=700),required=large?3:4.5;
