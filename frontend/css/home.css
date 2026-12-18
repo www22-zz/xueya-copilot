@@ -1770,3 +1770,72 @@ html[data-theme="dark"] #homePage .route-stop::before {
     backdrop-filter: none;
   }
 }
+
+/* Public appearance entry: switch presets before signing in. */
+#homePage .home-header-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+#homePage .home-appearance-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 13px; border: 1px solid var(--home-border, var(--line)); border-radius: 999px; background: transparent; color: var(--home-copy, var(--muted)); font: inherit; font-size: 11.5px; line-height: 1; cursor: pointer; transition: border-color .18s, color .18s, background .18s; }
+#homePage .home-appearance-icon { width: 15px; height: 15px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 0 48%, transparent 48%); }
+#homePage .home-appearance-trigger:hover { border-color: var(--blue); color: var(--ink); background: color-mix(in srgb, var(--blue) 9%, transparent); }
+#homePage .home-appearance-trigger:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 600px) {
+  #homePage .home-header-actions { gap: 8px; }
+  #homePage .home-appearance-trigger { width: 35px; min-height: 35px; padding: 0; gap: 0; }
+  #homePage .home-appearance-label { display: none; }
+}
+
+/* Every preset repaints the public homepage with its own palette, not the legacy dark blue. */
+html[data-theme-preset] body:has(#homePage:not([hidden])), html[data-theme-preset] #homePage { background: var(--tp-bg); color: var(--tp-text); }
+html[data-theme-preset] #homePage { --home-copy: var(--tp-dim); --home-panel: var(--tp-surface); --home-header-bg: var(--tp-bar); --home-border: var(--tp-line); --home-component: var(--tp-surface-2); }
+html[data-theme-preset] #homePage::before, html[data-theme-preset] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path)::before { background: radial-gradient(ellipse 70% 55% at 50% 8%, color-mix(in srgb, var(--tp-accent) 15%, transparent), transparent 72%); opacity: .8; }
+html[data-theme-preset] #homePage .home-header { background: var(--tp-bar); border-bottom-color: var(--tp-line); }
+html[data-theme-preset] #homePage .home-header .brand { color: var(--tp-text); }
+html[data-theme-preset] #homePage .home-nav { color: var(--tp-dim); }
+html[data-theme-preset] #homePage .home-nav a:hover { color: var(--tp-accent); }
+html[data-theme-preset] #homePage :is(.home-feature-copy h2, .evidence-copy h2, .learning-path-heading h2, .learning-path-cta h2, .intro-strip > p, .knowledge-center, .node-title, .node-tooltip strong, .practice-detail-head h2, .practice-row-title, .practice-prompt) { color: var(--tp-text); }
+html[data-theme-preset] #homePage :is(.hero-description, .home-feature-copy > p, .evidence-copy p, .learning-path-heading p, .demo-answer p, .demo-file, .intro-strip, .intro-strip > div, .site-footer, .node-subtitle, .knowledge-center > span, .knowledge-leaf, .universe-caption, .node-tooltip) { color: var(--tp-dim); }
+html[data-theme-preset] #homePage :is(.hero-footnote, .home-example-note, .evidence-note, .demo-sidebar > small, .demo-file small, .demo-library-status, .demo-answer-note, .practice-detail-meta, .practice-row-id, .practice-row-meta, .practice-sync, .preview-feedback, .learning-route-note) { color: var(--tp-dim); }
+html[data-theme-preset] #homePage .hero { border-color: var(--tp-line); background: linear-gradient(150deg, color-mix(in srgb, var(--tp-surface) 94%, var(--tp-accent) 6%), var(--tp-surface) 58%, color-mix(in srgb, var(--tp-bg) 72%, var(--tp-surface) 28%)); box-shadow: 0 24px 80px color-mix(in srgb, var(--tp-bg) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--tp-text) 8%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-theme-preset] #homePage .hero-keyword, html[data-theme-preset] #homePage .hero-title-accent .hero-keyword { --keyword-fill: linear-gradient(110deg, var(--tp-text) 4%, var(--tp-accent) 58%, color-mix(in srgb, var(--tp-accent) 62%, var(--tp-text)) 98%); --keyword-glow: color-mix(in srgb, var(--tp-accent) 30%, transparent); }
+html[data-theme-preset] #homePage .home-title-accent { color: var(--tp-accent); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    html[data-theme-preset] #homePage .home-title-accent { background: linear-gradient(105deg, var(--tp-text), var(--tp-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  }
+}
+html[data-theme-preset] #homePage :is(.eyebrow, .home-feature-link, .evidence-link, .preview-practice-link, .site-footer > a:last-child, .route-step, .route-icon) { color: var(--tp-accent); }
+html[data-theme-preset] #homePage .button-blue { border-color: transparent; background: linear-gradient(135deg, var(--tp-accent), color-mix(in srgb, var(--tp-accent) 78%, var(--tp-text))); box-shadow: 0 8px 24px color-mix(in srgb, var(--tp-accent) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, .16); color: var(--tp-accent-ink); }
+html[data-theme-preset] #homePage .home-feature-stage::before { background: radial-gradient(ellipse, color-mix(in srgb, var(--tp-accent) 14%, transparent), transparent 72%); }
+html[data-theme-preset] #homePage :is(.demo-heading, #demoPanel, .preview-workbench, .learning-path-cta, .route-card) { border-color: var(--tp-line); background: linear-gradient(145deg, var(--tp-surface) 0%, color-mix(in srgb, var(--tp-surface) 74%, var(--tp-bg) 26%) 100%); }
+html[data-theme-preset] #homePage :is(#demoPanel, .preview-workbench) { box-shadow: 0 24px 80px color-mix(in srgb, var(--tp-bg) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--tp-text) 8%, transparent); }
+html[data-theme-preset] #homePage .demo-heading > span { border-color: var(--tp-line); background: var(--tp-surface-2); color: var(--tp-text); }
+html[data-theme-preset] #homePage :is(.demo-sidebar, .demo-question, .demo-answer, .demo-compose, .home-practice-preview .practice-list-pane, .home-practice-preview .practice-detail) { border-color: var(--tp-line); background: var(--tp-surface-2); }
+html[data-theme-preset] #homePage .demo-question { color: var(--tp-text); }
+html[data-theme-preset] #homePage .demo-compose { color: var(--tp-dim); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tp-text) 8%, transparent); }
+html[data-theme-preset] #homePage :is(.demo-response strong, .demo-sidebar > strong) { color: var(--tp-text); }
+html[data-theme-preset] #homePage .demo-response b { color: var(--tp-accent); }
+html[data-theme-preset] #homePage .demo-source { border-color: var(--tp-line); background: color-mix(in srgb, var(--tp-accent) 14%, var(--tp-surface-2)); color: var(--tp-text); }
+html[data-theme-preset] #homePage .demo-avatar { background: var(--tp-accent); color: var(--tp-accent-ink); }
+html[data-theme-preset] #homePage :is(.home-practice-preview .practice-topic, .home-practice-preview .chip, .preview-workbench .button-outline) { border-color: var(--tp-line); background: var(--tp-surface-2); color: var(--tp-dim); }
+html[data-theme-preset] #homePage .home-practice-preview .practice-row.is-active { border-color: color-mix(in srgb, var(--tp-accent) 34%, var(--tp-line)); background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface-2)); }
+html[data-theme-preset] #homePage .home-practice-preview .practice-option { border-color: var(--tp-line); background: var(--tp-bg); color: var(--tp-text); }
+html[data-theme-preset] #homePage .home-practice-preview .practice-option.is-chosen { border-color: var(--tp-accent); background: color-mix(in srgb, var(--tp-accent) 18%, var(--tp-surface-2)); }
+html[data-theme-preset] #homePage .home-practice-preview .practice-option.is-correct { border-color: var(--green); background: color-mix(in srgb, var(--green) 13%, var(--tp-surface-2)); }
+html[data-theme-preset] #homePage .home-practice-preview .practice-option.is-wrong { border-color: var(--preview-error); background: color-mix(in srgb, var(--preview-error) 13%, var(--tp-surface-2)); }
+html[data-theme-preset] #homePage .preview-workbench [data-preview-master].is-recorded { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--tp-surface-2)); color: var(--green); }
+html[data-theme-preset] #homePage :is(.intro-strip, .site-footer) { border-color: var(--tp-line); }
+html[data-theme-preset] #homePage .route-road-edge { stroke: var(--tp-line); }
+html[data-theme-preset] #homePage :is(.route-road-center, .route-flag) { stroke: color-mix(in srgb, var(--tp-accent) 36%, var(--tp-line)); }
+html[data-theme-preset] #homePage .route-footprints { fill: var(--tp-surface-2); stroke: var(--tp-line); }
+html[data-theme-preset] #homePage .route-stop::before { border-color: var(--tp-bg); background: var(--tp-accent); }
+html[data-theme-preset] #homePage .evidence-orbit { border-color: var(--tp-line); }
+html[data-theme-preset] #homePage .excerpt-paper { border-color: var(--tp-line); background: var(--tp-surface); color: var(--tp-text); box-shadow: 0 24px 80px color-mix(in srgb, var(--tp-bg) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--tp-text) 8%, transparent); }
+html[data-theme-preset] #homePage .excerpt-paper h3 { color: var(--tp-text); }
+html[data-theme-preset] #homePage .excerpt-paper p, html[data-theme-preset] #homePage .excerpt-paper :is(.paper-top, .paper-bottom), html[data-theme-preset] #homePage .excerpt-paper > small { color: var(--tp-dim); }
+html[data-theme-preset] #homePage .excerpt-paper mark { --evidence-highlight: color-mix(in srgb, var(--tp-accent) 24%, transparent); color: var(--tp-text); }
+html[data-theme-preset] #homePage .citation-float { border-color: var(--tp-line); background: var(--tp-surface-2); color: var(--tp-text); box-shadow: 0 24px 80px color-mix(in srgb, var(--tp-bg) 55%, transparent); }
+html[data-theme-preset] #homePage .node-tooltip { border-color: var(--tp-line); background: var(--tp-surface-2); box-shadow: 0 24px 80px color-mix(in srgb, var(--tp-bg) 55%, transparent); }
+html[data-theme-preset] #homePage .node-tooltip > span, html[data-theme-preset] #homePage :is(.knowledge-node.is-active .node-title, .knowledge-node:hover .node-title, .knowledge-leaf.is-active) { color: var(--tp-accent); }
+html[data-theme-preset] #homePage .knowledge-connections path { stroke: var(--tp-line); }
+html[data-theme-preset] #homePage .universe-light { background: radial-gradient(ellipse at 48% 44%, color-mix(in srgb, var(--tp-accent) 16%, transparent), transparent 68%); }
+html[data-theme-preset] #homePage .route-card:hover { border-color: color-mix(in srgb, var(--tp-accent) 36%, var(--tp-line)); background: color-mix(in srgb, var(--tp-accent) 7%, var(--tp-surface)); }
+html[data-theme-preset] #homePage .route-card:hover h3 { color: var(--tp-accent); }

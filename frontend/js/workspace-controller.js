@@ -212,6 +212,7 @@ function createWorkspace(ctx){
       }
     },
     openSettings:()=>{
+      if(window.XueyaPreferences?.open){window.XueyaPreferences.open('general');return;}
       const btn=$('#appSettingsButton');if(btn)btn.click();
       else{$('#appSettingsDialog')?.showModal?.();}
     },
