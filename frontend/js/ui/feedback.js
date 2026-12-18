@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  const SLOW_TEXT = '正在整理你的课程资料…';
+  const SLOW_TEXT = '正在加载学习空间…';
   const state = { booted: false, queue: [], active: null, timer: 0, hideTimer: 0, moveFrame: 0 };
 
   function toastEl() { return document.getElementById('toast'); }

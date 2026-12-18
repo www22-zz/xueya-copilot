@@ -82,6 +82,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   const scale=$('#lwScaleBody');if(scale)scale.innerHTML=scaleBody();
  }
  async function api(path,value,options={}){
+  if(!token)token=window.XueyaPlatform?.token||'';
   if(!token){const r=await fetch('/api/platform/bootstrap');if(!r.ok)throw Error('请启动本地服务并登录后使用知识库');token=(await r.json()).token;}
   let response;
   try{response=await fetch('/api/platform/'+path,{method:value!==undefined?'POST':'GET',headers:{'X-Xueya-Token':token,...(value!==undefined&&!(value instanceof File)?{'Content-Type':'application/json'}:{}),...options.headers},body:value===undefined?undefined:value instanceof File?value:JSON.stringify(value)});}
@@ -91,11 +92,16 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   if(value!==undefined)window.dispatchEvent(new Event('xueya:materials-changed'));
   return result;
  }
- let countCourse='',countAt=0,countLoading=false;
+ let countCourse='',countAt=0,countLoading=false,basesRequest=null;
+ function readBases(){
+  if(!basesRequest)basesRequest=api('knowledge/bases').finally(()=>{basesRequest=null;});
+  return basesRequest;
+ }
  async function refreshCount(){
   if(!window.XueyaPlatform?.available||state.view==='knowledge'||countLoading||countCourse===state.courseId&&Date.now()-countAt<15000)return;
   const id=state.courseId;countLoading=true;
-  try{const result=await api('knowledge/catalog?'+new URLSearchParams({courseId:id}));if(state.courseId!==id)return;state.documentCount=result.summary.documents;countCourse=id;countAt=Date.now();if(!window.XueyaWorkspaceAppearance.isOriginal()&&$('#documentCount'))$('#documentCount').textContent=state.documentCount;document.querySelectorAll('[data-document-total]').forEach(el=>el.textContent=state.documentCount+' 份资料');store.persist();}catch{}finally{countLoading=false;if(state.courseId!==id)void refreshCount();}
+  if(!bases.length)void readBases().then(value=>{bases=value.bases||[];}).catch(()=>{});
+  try{const result=await api('knowledge/catalog?'+new URLSearchParams({courseId:id}));if(state.courseId!==id)return;if(course===id&&state.view!=='knowledge'){data=result;syncedAt=fmtTime(new Date());}state.documentCount=result.summary.documents;countCourse=id;countAt=Date.now();if(!window.XueyaWorkspaceAppearance.isOriginal()&&$('#documentCount'))$('#documentCount').textContent=state.documentCount;document.querySelectorAll('[data-document-total]').forEach(el=>el.textContent=state.documentCount+' 份资料');store.persist();}catch{}finally{countLoading=false;if(state.courseId!==id)void refreshCount();}
  }
  function demoNotice(){const d=data?.demoImport;if(!d)return '';const active=['preparing','running'].includes(d.status),total=Number(d.total)||17,done=Number(d.completed)||0;
   if(active)return `<div class="kb-demo-import" data-demo-status="${e(d.status)}"><strong>${d.status==='preparing'?'首次启动，正在校验演示课件':'正在准备演示知识库'}</strong><p>已准备 ${done} / ${total} 份课件${d.currentFile?' · '+e(d.currentFile):''}。完成后可直接检索，无需模型密钥。可离开本页，后台会继续处理。</p><progress max="${total}" value="${done}" aria-label="演示课件导入进度"></progress></div>`;
@@ -116,7 +122,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  async function load(full=true){
   if(loading)return;loading=true;const g=epoch,id=course;
   try{
-   if(full){bases=(await api('knowledge/bases')).bases;if(!valid(g))return;const local=store.courses.find(c=>c.id===id);if(!bases.some(c=>c.id===id)&&local){await api('courses',{id,name:local.name});bases=(await api('knowledge/bases')).bases;}for(const base of bases)store.adoptCourse(base);}
+   if(full){bases=(await readBases()).bases;if(!valid(g))return;const local=store.courses.find(c=>c.id===id);if(!bases.some(c=>c.id===id)&&local){await api('courses',{id,name:local.name});bases=(await readBases()).bases;}for(const base of bases)store.adoptCourse(base);}
    const next=await api('knowledge/catalog?'+new URLSearchParams({courseId:id}));if(!valid(g))return;
    if(data&&JSON.stringify(data.documents.map(d=>[d.id,d.version,d.archived]))!==JSON.stringify(next.documents.map(d=>[d.id,d.version,d.archived])))results=null;
    data=next;state.documentCount=n(data.summary?.documents);countCourse=id;countAt=Date.now();syncedAt=fmtTime(new Date());loadError='';store.persist();

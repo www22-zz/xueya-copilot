@@ -7,7 +7,7 @@ let status=null,enteringTimer=0,enteringShown=false;
 function showEntering(){
   if(window.XueyaFeedback?.isBootSkeletonActive?.())return;
   if(enteringTimer||enteringShown||document.querySelector('#xueyaEntering'))return;
-  enteringTimer=setTimeout(()=>{enteringTimer=0;if(enteringShown||document.querySelector('#xueyaEntering'))return;enteringShown=true;const box=document.createElement('div');box.id='xueyaEntering';box.className='xueya-entering';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<div class="xueya-entering__card"><span class="xueya-entering__spinner" aria-hidden="true"></span><strong>正在准备你的学习空间…</strong><p>首次进入需要整理课程资料，请稍候，不要关闭页面。</p></div>';document.body.append(box);},250);
+  enteringTimer=setTimeout(()=>{enteringTimer=0;if(enteringShown||document.querySelector('#xueyaEntering'))return;enteringShown=true;const box=document.createElement('div');box.id='xueyaEntering';box.className='xueya-entering';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<div class="xueya-entering__card"><span class="xueya-entering__spinner" aria-hidden="true"></span><strong>正在准备你的学习空间…</strong><p>正在加载学习空间，请稍候。</p></div>';document.body.append(box);},250);
 }
 function hideEntering(){if(enteringTimer){clearTimeout(enteringTimer);enteringTimer=0;}enteringShown=false;const box=document.querySelector('#xueyaEntering');if(box)box.remove();}
 window.XueyaEntering={show:showEntering,hide:hideEntering};
@@ -28,7 +28,7 @@ function validate(form){
 }
 document.addEventListener('input',event=>{const f=event.target.closest('[data-account-action="register"]');if(f&&['password','confirmPassword'].includes(event.target.name))validate(f);});
 document.addEventListener('submit',async event=>{const form=event.target.closest('[data-account-action]');if(!form)return;event.preventDefault();if(!validate(form))return;const button=form.querySelector('button[type=submit],button:not([type])'),root=form.closest('dialog'),message=root.querySelector('[data-account-message]'),fb=window.XueyaFeedback;if(fb?.setBusy)fb.setBusy(button,true,'正在处理…');else button.disabled=true;message.textContent='正在处理…';try{const action=form.dataset.accountAction;await request(action,Object.fromEntries(new FormData(form)),!['login','register'].includes(action));form.reset();if(['login','register'].includes(action)){root.close();root.remove();status=await request('status');identify();showEntering();loginResolve?.();loginResolve=null;}else{await refresh();root.querySelector('[data-account-message]').textContent='账号设置已保存。';}}catch(error){message.textContent=error.message;message.setAttribute('role','alert');}finally{if(fb?.setBusy)fb.setBusy(button,false);else button.disabled=false;}});
-document.addEventListener('click',async event=>{if(!event.target.closest('[data-account-logout]'))return;const b=event.target.closest('button'),fb=window.XueyaFeedback;if(fb?.setBusy)fb.setBusy(b,true,'正在退出…');else b.disabled=true;try{await request('logout',{},true);try{localStorage.removeItem('xueya-last-account');}catch{}location.reload();}catch(error){if(fb?.setBusy)fb.setBusy(b,false);else b.disabled=false;const message=document.querySelector('[data-account-message]');if(message)message.textContent=error.message;}});
+document.addEventListener('click',async event=>{if(!event.target.closest('[data-account-logout]'))return;const b=event.target.closest('button'),fb=window.XueyaFeedback;if(fb?.setBusy)fb.setBusy(b,true,'正在退出…');else b.disabled=true;try{await request('logout',{},true);window.XueyaPlatform?.clearLearningCache();try{localStorage.removeItem('xueya-last-account');}catch{}location.reload();}catch(error){if(fb?.setBusy)fb.setBusy(b,false);else b.disabled=false;const message=document.querySelector('[data-account-message]');if(message)message.textContent=error.message;}});
 let loginResolve=null;
 function showLogin(register=false){
  let dialog=document.querySelector('#accountLoginDialog');
@@ -45,6 +45,7 @@ async function gate(){
  try{status=await request('status');}catch(error){if(error.status===404)return;status=null;}
  if(status&&typeof status.configured!=='boolean')return;
  if(status?.authenticated&&(status.configured||status.username)){identify();showEntering();return;}
+ if(status?.configured&&!status.authenticated)window.XueyaPlatform?.clearLearningCache();
  if(!status){try{window.XueyaAccountId=localStorage.getItem('xueya-last-account')||'local';}catch{}return;}
  await new Promise(resolve=>{
  loginResolve=resolve;

@@ -65,7 +65,7 @@
   }
   function skeletonState(kind, label) {
     var fb = window.XueyaFeedback;
-    if (fb && fb.skeleton) return fb.skeleton(kind, { label: label || '正在读取', message: '正在整理你的课程资料…' });
+    if (fb && fb.skeleton) return fb.skeleton(kind, { label: label || '正在读取', message: '正在加载课程内容…' });
     return loadingState(label || '正在读取…');
   }
   function unifiedError(title, detail, retryAttribute, backHref) {

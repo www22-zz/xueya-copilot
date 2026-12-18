@@ -112,6 +112,11 @@ def test_catalog_two_account_permissions_attempts_and_exam_boundary(tmp_path):
         # Personal extension nodes are not exposed in a public course to other users.
         graph_a = client.get('/api/learning/space/catalog/courses/pub-course/graph', headers=alice).json()
         assert {n['id'] for n in graph_a['nodes']} == {'public-node', 'alice-personal-node'}
+        batch_a = client.get('/api/learning/space/catalog/nodes', headers=alice,
+                             params=[('id', 'public-node'), ('id', 'alice-personal-node')]).json()['results']
+        for node_id in batch_a:
+            single = client.get('/api/learning/space/catalog/nodes/' + node_id, headers=alice).json()
+            assert batch_a[node_id] == single
 
         # Attempt isolation and deterministic grading after submit (as Alice).
         created = client.post('/api/learning/space/catalog/attempts', headers=alice,
@@ -135,6 +140,12 @@ def test_catalog_two_account_permissions_attempts_and_exam_boundary(tmp_path):
         graph_b = client.get('/api/learning/space/catalog/courses/pub-course/graph', headers=bob).json()
         assert {n['id'] for n in graph_b['nodes']} == {'public-node'}
         assert client.get('/api/learning/space/catalog/nodes/alice-personal-node', headers=bob).status_code == 403
+        batch_b = client.get('/api/learning/space/catalog/nodes', headers=bob,
+                             params=[('id', 'public-node'), ('id', 'alice-personal-node')]).json()['results']
+        assert batch_b['public-node']['ok'] is True
+        assert batch_b['alice-personal-node'] == {'ok': False, 'error': 'NODE_FORBIDDEN'}
+        assert client.get('/api/learning/space/catalog/nodes', headers=bob,
+                          params=[('id', 'public-node')] * 13).json()['error'] == 'INVALID_NODE_BATCH'
 
         # Attempt constraints: stale version, idempotency conflict and active-exam answers.
         alice = _login(client, 'alice', 'Password123')

@@ -4,6 +4,270 @@
 if(location.protocol==='file:')return;
 let bootstrap,token='',etag=0,enabled=false,conflict=false,restoring=false,timer,context,chain=Promise.resolve();
 let KEY='xueya-copilot-workspace-v3',MARK='xueya-platform-sync-v1',PENDING='xueya-platform-pending-v1';
+const LEARNING_CACHE='xueya-learning-session-cache-v2';
+const catalogPrefix='/api/learning/space/catalog/';
+const learningReads=new Map(),pendingLearningReads=new Map();
+const learningRevisions={progress:'',outline:'',node:''};
+const nodeRevisions=new Map();
+const MAX_LEARNING_BYTES=64*1024*1024;
+let learningScope='',learningOwner='',learningGeneration=0,learningBytes=0,preloadTask=null;
+let learningChannel=null;
+const peerReads=new Map();
+
+function learningReadKind(path){
+  if(path==='/api/learning/space/courses')return 'progress';
+  if(!path.startsWith(catalogPrefix))return '';
+  const endpoint=path.slice(catalogPrefix.length).split('?')[0];
+  if(/^(?:mastery|review|past-papers|courses\/[^/]+\/progress|learning-loop\/(?:summary|review|weak-points|mastery)|programming\/problems)$/.test(endpoint))return 'progress';
+  if(/^(?:favorites|courses\/[^/]+\/graph)$/.test(endpoint))return 'outline';
+  if(/^nodes\/[^/]+$/.test(endpoint))return 'node';
+  if(/^(?:courses(?:\/[^/]+(?:\/(?:questions|programming))?)?|sources\/[^/]+|exam-index|exam-frequency|exam\/questions|past-papers\/\d{4}|exams\/ai\/templates)$/.test(endpoint))return 'content';
+  return '';
+}
+function currentLearningOwner(){return String(window.XueyaDataOwner||window.XueyaAccountId||'local');}
+function readLearningRevision(kind,path){
+  if(kind==='content')return '';
+  const key=LEARNING_CACHE+':'+learningScope+':'+kind;
+  let revision=learningRevisions[kind];
+  try{revision=localStorage.getItem(key)||revision;}catch{}
+  if(kind!=='node')return revision;
+  let nodeRevision=nodeRevisions.get(path)||'';
+  try{nodeRevision=localStorage.getItem(key+':'+path)||nodeRevision;}catch{}
+  return revision+'\n'+nodeRevision;
+}
+function clearReadEntries(){
+  learningGeneration++;learningReads.clear();pendingLearningReads.clear();learningBytes=0;preloadTask=null;
+  learningRevisions.progress='';learningRevisions.outline='';learningRevisions.node='';nodeRevisions.clear();
+}
+function closeLearningChannel(){
+  learningChannel?.close();learningChannel=null;
+  for(const finish of peerReads.values())finish(null);
+  peerReads.clear();
+}
+function clearLearningCache(){
+  clearReadEntries();closeLearningChannel();learningScope='';learningOwner='';
+  try{sessionStorage.removeItem(LEARNING_CACHE);sessionStorage.removeItem('xueya-learning-session-cache-v1');}catch{}
+}
+function openLearningChannel(){
+  if(learningChannel||!learningScope||typeof BroadcastChannel!=='function')return;
+  learningChannel=new BroadcastChannel('xueya-learning-'+learningScope);
+  learningChannel.onmessage=event=>{
+    const message=event.data;
+    if(!message||learningOwner!==currentLearningOwner())return;
+    if(message.type==='read'){
+      const entry=learningReads.get(message.path);
+      if(entry&&entry.revision===readLearningRevision(entry.kind,message.path))learningChannel?.postMessage({type:'reply',id:message.id,entry});
+    }else if(message.type==='reply')peerReads.get(message.id)?.(message.entry);
+  };
+}
+function readFromLearningPeer(path,kind,revision){
+  // Books open in a separate tab; ask the authenticated learning workspace for its warm data.
+    if(!learningChannel||!location.pathname.endsWith('/book.html'))return Promise.resolve(null);
+  return new Promise(resolve=>{
+    const id=Date.now()+'-'+Math.random();
+    const finish=entry=>{
+      clearTimeout(timer);peerReads.delete(id);
+      resolve(entry&&entry.kind===kind&&entry.revision===revision?entry:null);
+    };
+    const timer=setTimeout(()=>finish(null),70);
+    peerReads.set(id,finish);learningChannel.postMessage({type:'read',id,path});
+  });
+}
+async function initializeLearningCache(){
+  clearReadEntries();closeLearningChannel();learningOwner=currentLearningOwner();learningScope='';
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(learningOwner+'\n'+token));
+    learningScope=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    openLearningChannel();
+    const saved=JSON.parse(sessionStorage.getItem(LEARNING_CACHE)||'null');
+    sessionStorage.removeItem(LEARNING_CACHE);
+    sessionStorage.removeItem('xueya-learning-session-cache-v1');
+    if(performance.getEntriesByType('navigation')[0]?.type==='reload'||saved?.scope!==learningScope)return;
+    for(const [path,entry] of saved.entries||[]){
+      if(learningReadKind(path)===entry.kind&&entry.revision===readLearningRevision(entry.kind,path))rememberLearningRead(path,entry);
+    }
+  }catch{}
+}
+function isFineLearningRead(path){return /^\/api\/learning\/space\/catalog\/(?:nodes|sources)\//.test(path);}
+function removeLearningRead(path){
+  const old=learningReads.get(path);
+  if(old){learningBytes-=old.body.length*2;learningReads.delete(path);}
+}
+function rememberLearningRead(path,entry){
+  removeLearningRead(path);learningReads.set(path,entry);learningBytes+=entry.body.length*2;
+  while(learningBytes>MAX_LEARNING_BYTES||learningReads.size>1200){
+    const oldestDetail=Array.from(learningReads.keys()).find(isFineLearningRead);
+    removeLearningRead(oldestDetail||learningReads.keys().next().value);
+  }
+}
+function saveLearningCache(){
+  if(!learningScope||learningOwner!==currentLearningOwner())return;
+  try{
+    const entries=[];let size=0;
+    const reads=Array.from(learningReads).reverse().sort((a,b)=>Number(isFineLearningRead(a[0]))-Number(isFineLearningRead(b[0])));
+    for(const [path,entry] of reads){
+      if(entry.revision!==readLearningRevision(entry.kind,path))continue;
+      const bytes=entry.body.length*2+path.length*2+150;
+      if(size+bytes>2500000)continue;
+      size+=bytes;entries.unshift([path,entry]);
+    }
+    sessionStorage.setItem(LEARNING_CACHE,JSON.stringify({scope:learningScope,entries}));
+  }catch{}
+}
+window.addEventListener('pagehide',()=>{saveLearningCache();closeLearningChannel();});
+window.addEventListener('pageshow',()=>openLearningChannel());
+function invalidateLearningKind(kind){
+  learningRevisions[kind]=Date.now()+'-'+Math.random();
+  try{if(learningScope)localStorage.setItem(LEARNING_CACHE+':'+learningScope+':'+kind,learningRevisions[kind]);}catch{}
+  for(const [path,entry] of learningReads)if(entry.kind===kind)removeLearningRead(path);
+}
+function invalidateLearningMutation(path,body){
+  if(path===catalogPrefix+'favorites'){
+    invalidateLearningKind('outline');
+    let nodeId;
+    try{nodeId=JSON.parse(body).nodeId;}catch{}
+    if(nodeId){
+      const nodePath=catalogPrefix+'nodes/'+encodeURIComponent(nodeId),revision=Date.now()+'-'+Math.random();
+      nodeRevisions.set(nodePath,revision);removeLearningRead(nodePath);
+      try{if(learningScope)localStorage.setItem(LEARNING_CACHE+':'+learningScope+':node:'+nodePath,revision);}catch{}
+    }else invalidateLearningKind('node');
+  }else if(path.startsWith(catalogPrefix+'learning-loop/personal/')){invalidateLearningKind('outline');invalidateLearningKind('node');}
+  else if(path.startsWith(catalogPrefix)||path.startsWith('/api/learning/space/courses/')||path==='/api/learning/space/quiz/fixed-attempt')invalidateLearningKind('progress');
+}
+function learningResponse(entry){return new Response(entry.body,{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}});}
+async function cachedLearningRead(path,kind,load){
+  const revision=readLearningRevision(kind,path),generation=learningGeneration,owner=learningOwner;
+  const saved=learningReads.get(path);
+  if(saved&&saved.revision===revision){rememberLearningRead(path,saved);return learningResponse(saved);}
+  const key=revision+'\n'+path;
+  let pending=pendingLearningReads.get(key);
+  if(!pending){
+    pending=readFromLearningPeer(path,kind,revision).then(async remote=>{
+      const response=remote?null:await load();
+      const body=remote?remote.body:await response.text(),data=JSON.parse(body);
+      const entry={body,kind,revision};
+      if(data.ok===true&&body.length<1500000&&generation===learningGeneration&&owner===currentLearningOwner()&&revision===readLearningRevision(kind,path))rememberLearningRead(path,entry);
+      return entry;
+    }).finally(()=>{if(pendingLearningReads.get(key)===pending)pendingLearningReads.delete(key);});
+    pendingLearningReads.set(key,pending);
+  }
+  return learningResponse(await pending);
+}
+
+// Start only after the visible route has been mounted. Each level is completed
+// before discovering the next, with a small pool of low-priority requests.
+function preloadLearningPages(){
+  if(!bootstrap||!learningOwner)return Promise.resolve();
+  if(preloadTask)return preloadTask;
+  const generation=learningGeneration,owner=learningOwner;
+  const active=()=>generation===learningGeneration&&owner===currentLearningOwner();
+  const catalog=endpoint=>catalogPrefix+endpoint;
+  const coursePath=(id,part)=>catalog('courses/'+encodeURIComponent(id)+'/'+part);
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+  const waitForPaint=()=>new Promise(resolve=>{
+    if(typeof requestIdleCallback==='function')requestIdleCallback(()=>resolve(),{timeout:1000});
+    else setTimeout(resolve,0);
+  });
+  async function runPool(items,read){
+    const queue=Array.from(new Set(items)),results=new Map();let next=0;
+    async function worker(){
+      while(active()&&next<queue.length){
+        const item=queue[next++];
+        try{
+          const data=await read(item);
+          if(data&&active())results.set(item,data);
+        }catch{/* A failed preload can be retried when its page is opened. */}
+        await pause();
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+    return results;
+  }
+  async function batch(paths){
+    return runPool(paths,async path=>{
+      const response=await window.XueyaPlatform.spaceFetch(path,{priority:'low'});
+      const data=await response.json();
+      return data?.ok?data:null;
+    });
+  }
+  async function readNodeGroup(ids){
+    const waiting=[],missing=[];
+    for(const id of ids){
+      const path=catalog('nodes/'+encodeURIComponent(id)),revision=readLearningRevision('node',path);
+      const key=revision+'\n'+path,saved=learningReads.get(path),pending=pendingLearningReads.get(key);
+      if(saved?.revision===revision)waiting.push(Promise.resolve(saved));
+      else if(pending)waiting.push(pending);
+      else missing.push({id,path,key,revision});
+    }
+    if(missing.length&&active()){
+      const query=new URLSearchParams();
+      missing.forEach(node=>query.append('id',node.id));
+      const grouped=window.XueyaPlatform.spaceFetch(catalog('nodes?'+query),{priority:'low'}).then(response=>response.json()).catch(()=>null);
+      let fallback=Promise.resolve();
+      for(const node of missing){
+        let pending=grouped.then(async result=>{
+          let data=result?.results?.[node.id];
+          if(!data){
+            // Older servers still support single-node reads. Keep that fallback serialized per worker.
+            const one=fallback.then(async()=>{
+              if(!active())return null;
+              const response=await window.XueyaPlatform.spaceFetch(node.path,{priority:'low',cache:'no-store'});
+              return response.json();
+            });
+            fallback=one.catch(()=>{});data=await one;
+          }
+          if(!data?.ok)throw Object.assign(new Error(data?.error||'REQUEST_FAILED'),{code:data?.error});
+          const body=JSON.stringify(data),entry={body,kind:'node',revision:node.revision};
+          if(active()&&node.revision===readLearningRevision('node',node.path)&&body.length<1500000)rememberLearningRead(node.path,entry);
+          return entry;
+        }).finally(()=>{if(pendingLearningReads.get(node.key)===pending)pendingLearningReads.delete(node.key);});
+        pendingLearningReads.set(node.key,pending);waiting.push(pending);
+      }
+    }
+    const entries=await Promise.allSettled(waiting);
+    return entries.filter(item=>item.status==='fulfilled').map(item=>JSON.parse(item.value.body)).filter(data=>data?.ok);
+  }
+  async function nodeLevel(nodes){
+    const ids=Array.from(new Set(nodes.map(node=>node.id))),groups=[];
+    for(let index=0;index<ids.length;index+=12)groups.push(ids.slice(index,index+12));
+    const loaded=await runPool(groups,readNodeGroup);
+    return Array.from(loaded.values()).flat();
+  }
+  preloadTask=(async()=>{
+    await waitForPaint();
+    if(!active())return;
+    // Level 1: module entry data, shared counters and course/annual catalogs.
+    const roots=await batch([
+      catalog('courses'),catalog('exam-index'),catalog('past-papers'),'/api/learning/space/courses',
+      catalog('mastery'),catalog('review'),catalog('learning-loop/summary'),catalog('exam/questions?limit=1'),
+      catalog('exam-frequency'),catalog('favorites'),catalog('exams/ai/templates'),
+      catalog('learning-loop/review'),catalog('learning-loop/weak-points'),catalog('learning-loop/mastery'),
+      catalog('programming/problems?courseId=course-data-structures')
+    ]);
+    if(!active())return;
+    const courses=(roots.get(catalog('courses'))?.courses||[]).filter(course=>course.id);
+    const years=(roots.get(catalog('past-papers'))?.papers||[]).map(paper=>String(paper.year)).filter(year=>/^\d{4}$/.test(year));
+    // Level 2: the structure and progress of every course, then their banks and each annual paper.
+    const graphs=await batch(courses.flatMap(course=>[coursePath(course.id,'graph'),coursePath(course.id,'progress')]));
+    await batch([
+      ...courses.flatMap(course=>[coursePath(course.id,'questions'),coursePath(course.id,'programming')]),
+      ...years.flatMap(year=>[catalog('past-papers/'+year),catalog('exam-index?year='+year)]),
+      catalog('learning-loop/review?scene=course'),catalog('learning-loop/review?scene=exam408')
+    ]);
+    if(!active())return;
+    // Level 3 onwards: chapters, knowledge-point reading content and their sources.
+    const nodes=courses.flatMap(course=>graphs.get(coursePath(course.id,'graph'))?.nodes||[]).filter(node=>node.id);
+    const levels=Array.from(new Set(nodes.map(node=>Number(node.level)||0))).sort((a,b)=>a-b);
+    const sourceIds=new Set();
+    for(const level of levels){
+      if(!active())return;
+      const details=await nodeLevel(nodes.filter(node=>(Number(node.level)||0)===level));
+      for(const detail of details)for(const resource of detail.resources||[])if(resource.source_id)sourceIds.add(resource.source_id);
+    }
+    if(active())await batch(Array.from(sourceIds,id=>catalog('sources/'+encodeURIComponent(id))));
+  })().catch(()=>{});
+  return preloadTask;
+}
 async function request(path,{method='GET',body,signal,headers={}}={}){
   const response=await fetch('/api/platform'+path,{method,headers:{...(token?{'X-Xueya-Token':token}:{}),...(body!==undefined&&!((body instanceof Blob))?{'Content-Type':'application/json'}:{}),...headers},body:body===undefined?undefined:body instanceof Blob?body:JSON.stringify(body),signal});
   if(path.startsWith('/documents/original')){if(!response.ok)throw new Error('原件下载失败');return{blob:await response.blob()};}
@@ -69,10 +333,20 @@ window.XueyaPlatform={
   async spaceFetch(path,options={}){
     if(!bootstrap)throw Object.assign(new Error('服务未连接，请刷新页面重试。'),{code:'SERVICE_UNAVAILABLE'});
     if(!path.startsWith('/api/learning/space/'))throw new Error('无效的学习空间接口');
-    const response=await fetch(path,{...options,headers:{...options.headers,'X-Xueya-Token':token}});
-    if(!response.ok){let data;try{data=await response.clone().json();}catch{}throw Object.assign(new Error(data?.error||'学习操作未完成'),{code:data?.error});}
+    if(learningOwner&&learningOwner!==currentLearningOwner())clearLearningCache();
+    const method=(options.method||'GET').toUpperCase();
+    const load=async()=>{
+      const response=await fetch(path,{...options,headers:{...options.headers,'X-Xueya-Token':token}});
+      if(!response.ok){let data;try{data=await response.clone().json();}catch{}if(response.status===401||data?.error==='ACCOUNT_CHANGED')clearLearningCache();throw Object.assign(new Error(data?.error||'学习操作未完成'),{code:data?.error});}
+      return response;
+    };
+    const kind=method==='GET'&&Object.keys(options).every(key=>key==='method'||key==='priority')?learningReadKind(path):'';
+    if(kind&&learningOwner)return cachedLearningRead(path,kind,load);
+    const response=await load();
+    if(method!=='GET')invalidateLearningMutation(path,options.body);
     return response;
   },
+  clearLearningCache,preloadLearningPages,
   async ragRequest(path,body,{signal}={}){await ensureCourse(body.courseId);return request('/rag/'+path,{method:'POST',body,signal});},
   async learningRequest(path,{courseId='course-default',method='GET',body,signal,headers={}}={}){
     if(!bootstrap)throw Object.assign(new Error('请先启动本地服务，再刷新页面使用学习功能。'),{code:'SERVICE_UNAVAILABLE'});
@@ -84,6 +358,6 @@ window.XueyaPlatform={
   get available(){return Boolean(bootstrap);},
   get token(){return token;},
   get isRestoring(){return restoring;},
-  async initialize(){try{const scoped=window.XueyaDataKey||((key)=>key);KEY=scoped('xueya-copilot-workspace-v3');MARK=scoped('xueya-platform-sync-v1');PENDING=scoped('xueya-platform-pending-v1');bootstrap=await request('/bootstrap',{signal:AbortSignal.timeout(60000)});token=bootstrap.token;try{globalThis.__XUEYA_LOCAL_TOKEN__=token;}catch{}let marker;try{marker=JSON.parse(localStorage.getItem(MARK));}catch{}enabled=Boolean(window.XueyaDataOwner)||!!marker?.enabled;etag=marker?.version||0;if(enabled&&bootstrap.workspace&&!localStorage.getItem(PENDING)){localStorage.setItem(KEY,JSON.stringify(bootstrap.workspace.data));etag=bootstrap.workspace.version;mark();}if(!window.XueyaWorkspaceBackend)window.XueyaWorkspaceBackend=adapter;}catch{bootstrap=null;}},attach,flush
+  async initialize(){try{const scoped=window.XueyaDataKey||((key)=>key);KEY=scoped('xueya-copilot-workspace-v3');MARK=scoped('xueya-platform-sync-v1');PENDING=scoped('xueya-platform-pending-v1');bootstrap=await request('/bootstrap',{signal:AbortSignal.timeout(60000)});token=bootstrap.token;await initializeLearningCache();try{globalThis.__XUEYA_LOCAL_TOKEN__=token;}catch{}let marker;try{marker=JSON.parse(localStorage.getItem(MARK));}catch{}enabled=Boolean(window.XueyaDataOwner)||!!marker?.enabled;etag=marker?.version||0;if(enabled&&bootstrap.workspace&&!localStorage.getItem(PENDING)){localStorage.setItem(KEY,JSON.stringify(bootstrap.workspace.data));etag=bootstrap.workspace.version;mark();}if(!window.XueyaWorkspaceBackend)window.XueyaWorkspaceBackend=adapter;}catch{bootstrap=null;clearLearningCache();}},attach,flush
 };
 })();

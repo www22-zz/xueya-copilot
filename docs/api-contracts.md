@@ -681,3 +681,7 @@ POST /plan/adopt继续要求confirmed=true、业务expectedRevision及operationI
 ## 2026-11-15 可分发MD向量包
 
 `GET /api/platform/bootstrap` 兼容增加可选的 `portableCorpus`：`{status,documentIds?,skippedFiles?,sources?,packageSources?,model?,newModelRequests:0,error?}`。默认将仓库七份MD和已校验的8B/4096维向量加入当前账号默认课程，原有 `portableKnowledge` 栈与队列安装结果保持不变。原文/压缩包/内容哈希或模型身份不匹配时返回失败，不付费修复；相同文件历史被归档/删除时跳过，重复启动不重新安装。无密钥支持关键词检索；语义问题向量仍使用本机配置的匹配外部模型。`XUEYA_AUTO_IMPORT_CORPUS=0` 关闭此包自动接入。
+
+## 课程知识节点批量读取
+
+`GET /api/learning/space/catalog/nodes?id=<节点ID>&id=<节点ID>` 支持一次读取 1–12 个知识节点。返回 `{ok:true,results:{<节点ID>:{ok:true,node,relations,questions,resources,favorited,favoriteAvailable}}}`。每项沿用单节点接口的账号校验、可见范围和返回字段。不可访问或不存在的单项返回 `{ok:false,error:<错误码>}`，不影响同批其他节点。参数数量或长度无效返回 `INVALID_NODE_BATCH`。该接口供课程预加载使用，只执行本地读取。

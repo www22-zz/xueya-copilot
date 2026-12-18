@@ -72,6 +72,21 @@ def install_catalog(app):
         authorize(request)
         return success(**repo().graph(owner(request), course_id))
 
+    @router.get('/nodes')
+    async def nodes(request: Request):
+        authorize(request)
+        who = owner(request)
+        ids = request.query_params.getlist('id')
+        require(0 < len(ids) <= 12 and all(0 < len(node_id) <= 200 for node_id in ids), 'INVALID_NODE_BATCH')
+        catalog = repo()
+        results = {}
+        for node_id in dict.fromkeys(ids):
+            try:
+                results[node_id] = {'ok': True, **catalog.node(who, node_id)}
+            except AppError as error:
+                results[node_id] = {'ok': False, 'error': error.code}
+        return success(results=results)
+
     @router.get('/nodes/{node_id}')
     async def node(request: Request, node_id: str):
         authorize(request)

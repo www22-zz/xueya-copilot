@@ -156,7 +156,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   function feedbackSkeleton(kind,label,fallback){
     const fb=window.XueyaFeedback;
-    return fb&&fb.skeleton?fb.skeleton(kind,{label:label||'正在读取',message:'正在整理你的课程资料…'}):fallback;
+    return fb&&fb.skeleton?fb.skeleton(kind,{label:label||'正在读取',message:'正在加载练习内容…'}):fallback;
   }
   function feedbackError(title,message,retryAction,fallback){
     const fb=window.XueyaFeedback;
