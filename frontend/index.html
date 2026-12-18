@@ -24,6 +24,7 @@
     const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',colors[slug]);
   })();
   </script>
+  <script src="js/comfort-preferences.js"></script>
   <script>window.XUEYA_UI_BUILD='2026-11-15-unattended-overhaul-1';</script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <!-- Icon font is multi-MB; start it before the render-blocking stylesheets. -->
@@ -130,6 +131,7 @@
   <script src="js/theme-presets.js" defer></script>
   <script src="js/preferences.js" defer></script>
   <script src="js/account.js" defer></script>
+  <script src="js/preferences-extra.js" defer></script>
   <script src="js/chat-history-layout.js" defer></script>
   <script src="js/courses-workspace.js" defer></script>
   <script src="js/learning-orbit.js" defer></script>
@@ -159,7 +161,10 @@
         <div class="home-header-inner section-width">
           <a class="brand" href="#home" aria-label="学涯 Copilot 首页"><img src="assets/mark.svg" alt="" width="30" height="30"><strong>学涯<span>Copilot</span></strong></a>
           <nav class="site-nav home-nav" aria-label="首页导航"><a href="#possibilities">功能演示</a><a href="#evidence">原文引用</a><a href="#rhythm">练习巩固</a><a href="#learning-path">学习路线</a></nav>
-          <a class="button button-blue header-cta" href="#space/overview">进入学习空间 <span data-icon="arrow"></span></a>
+          <div class="home-header-actions">
+            <button type="button" class="home-appearance-trigger" data-open-settings aria-haspopup="dialog" aria-label="主题与设置" title="主题与设置"><span class="home-appearance-icon" aria-hidden="true"></span><span class="home-appearance-label">外观</span></button>
+            <a class="button button-blue header-cta" href="#space/overview">进入学习空间 <span data-icon="arrow"></span></a>
+          </div>
         </div>
       </header>
       <section class="hero section-width">

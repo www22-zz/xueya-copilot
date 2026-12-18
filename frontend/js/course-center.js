@@ -899,17 +899,18 @@
     var factor = Math.pow(10, decimals || 0);
     return Math.round(number * factor) / factor;
   }
+  function mergeReaderPrefs(prefs, saved) {
+    if (!saved || typeof saved !== 'object') return prefs;
+    if (saved.font !== undefined && saved.font !== null) prefs.font = clampReaderSetting(saved.font, 14, 22, 16, 0);
+    if (saved.line !== undefined && saved.line !== null) prefs.line = clampReaderSetting(saved.line, 1.5, 2.2, 1.8, 1);
+    if (saved.measure !== undefined && saved.measure !== null) prefs.measure = clampReaderSetting(saved.measure, 30, 40, 37, 0);
+    if (saved.spacing !== undefined && saved.spacing !== null) prefs.spacing = clampReaderSetting(saved.spacing, -0.02, 0.1, 0, 2);
+    return prefs;
+  }
   function readReaderPrefs() {
     var prefs = { font: 16, line: 1.8, measure: 37, spacing: 0 };
-    try {
-      var saved = JSON.parse(localStorage.getItem(readerPrefsKey()) || 'null');
-      if (saved) {
-        prefs.font = clampReaderSetting(saved.font, 14, 22, 16, 0);
-        prefs.line = clampReaderSetting(saved.line, 1.5, 2.2, 1.8, 1);
-        prefs.measure = clampReaderSetting(saved.measure, 30, 40, 37, 0);
-        prefs.spacing = clampReaderSetting(saved.spacing, -0.02, 0.1, 0, 2);
-      }
-    } catch (error) { /* defaults still apply when storage is blocked */ }
+    try { mergeReaderPrefs(prefs, JSON.parse(localStorage.getItem('xueya-reader-defaults') || 'null')); } catch (error) { /* global defaults are optional */ }
+    try { mergeReaderPrefs(prefs, JSON.parse(localStorage.getItem(readerPrefsKey()) || 'null')); } catch (error) { /* scoped overrides are optional */ }
     return prefs;
   }
   function saveReaderPrefs(prefs) {
@@ -2172,6 +2173,10 @@
     if (!S.mounted || !S.host || !S.route || !S.route.shelf || event.key !== lastKey()) return;
     S.last = recallLast();
     renderShelf();
+  });
+  root.addEventListener('xueya:reader-settings', function () {
+    S.readerPrefs = readReaderPrefs();
+    applyReaderPrefs();
   });
   root.XueyaCourseCenter = { mount: mount, unmount: unmount };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

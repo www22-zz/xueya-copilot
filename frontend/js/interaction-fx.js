@@ -24,7 +24,8 @@
       !document.documentElement.classList.contains('book-opening-pending');
   }
   function isEnabled() {
-    return !optedOut && !(reduceMotion && reduceMotion.matches);
+    return !optedOut && !(reduceMotion && reduceMotion.matches) &&
+      document.documentElement.dataset.motion !== 'reduce';
   }
   /** 把主题 token（#rrggbb 或 rgb()）转成带透明度的颜色，渐变边缘才不带黑边 */
   function withAlpha(color, alpha) {
@@ -164,6 +165,12 @@
     particles = [];
     if (ctx) ctx.clearRect(0, 0, width, height);
   }
+  function setEnabled(value) {
+    optedOut = !value;
+    try { localStorage.setItem(STORAGE_KEY, optedOut ? 'off' : 'on'); } catch {}
+    if (optedOut) clear();
+    return !optedOut;
+  }
   document.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || !isEnabled() || !isActive()) return;
     const target = event.target instanceof Element ? event.target : null;
@@ -196,11 +203,16 @@
     if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onChange);
     else if (reduceMotion.addListener) reduceMotion.addListener(onChange);
   }
+  window.addEventListener('xueya:motionchange', () => {
+    if (document.documentElement.dataset.motion === 'reduce') clear();
+  });
   window.addEventListener('hashchange', () => { if (!isActive()) clear(); });
   window.XueyaClickFx = {
     trigger,
     clear,
+    setEnabled,
     active: isActive,
     get enabled() { return isEnabled(); },
+    get userEnabled() { return !optedOut; },
   };
 })();
