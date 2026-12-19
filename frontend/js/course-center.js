@@ -560,7 +560,6 @@
     }
     S.host.innerHTML = '<div class="ccv-root">' + continueMarkup() +
       '<div class="ccv-shelf-toolbar">' + chips + search + '</div>' +
-      '<p class="ccv-hint">书籍封面与学科线稿为视觉元素；章节数、知识点数与进度均读取课程目录与真实作答记录，未学习显示 0%。</p>' +
       body +
       '<p class="ccv-footnote">课程正文、题目与来源来自本地 catalog 服务；未发布课程不会出现可点击空壳。</p></div>';
     bindShelf();

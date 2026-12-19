@@ -28,6 +28,31 @@ def ready(base, instance=None):
         return False
 
 
+def existing_host(metadata, timeout=30):
+    """A slow live host must never cause a second process on its database."""
+    try:
+        identity = json.loads(metadata.read_text(encoding='utf-8'))
+        base = 'http://127.0.0.1:' + str(int(identity['port']))
+        instance = identity['instanceId']
+        pid = identity['pid']
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if ready(base, instance):
+        return base
+    from backend.xueya.server import pid_alive
+    if not pid_alive(pid):
+        return None
+    print('已有本地服务正在运行，等待响应…', flush=True)
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        time.sleep(.5)
+        if ready(base, instance):
+            return base
+        if not pid_alive(pid):
+            return None
+    raise RuntimeError('已有本地服务仍在运行，但暂未响应；未重复启动，也未修改数据库。请稍后重试。')
+
+
 def main():
     os.chdir(ROOT)
     if sys.version_info < (3, 11):
@@ -50,7 +75,7 @@ def main():
     marker = ROOT/'.venv/xueya-launch-dependencies.txt'
     if not marker.exists() or marker.read_text(encoding='utf-8') != digest:
         probe = subprocess.run([str(python), '-X', 'utf8', '-c',
-            "import importlib.metadata as m,pathlib,sys; rows=[s.strip().split('==',1) for s in pathlib.Path('requirements.lock').read_text().splitlines() if '==' in s and not s.lstrip().startswith('#')]; sys.exit(any(m.version(name)!=version for name,version in rows))"], cwd=ROOT,
+            "import importlib.metadata as m,pathlib,sys; from packaging.requirements import Requirement; rows=[Requirement(s.strip()) for s in pathlib.Path('requirements.lock').read_text().splitlines() if '==' in s and not s.lstrip().startswith('#')]; sys.exit(any(m.version(r.name) not in r.specifier for r in rows if r.marker is None or r.marker.evaluate()))"], cwd=ROOT,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         # On first use the existing project environment can already be prepared.
         if marker.exists() or probe.returncode:
@@ -66,15 +91,11 @@ def main():
     config.data_dir.mkdir(parents=True, exist_ok=True)
     metadata = config.data_dir/'server.json'
     if metadata.exists():
-        try:
-            identity = json.loads(metadata.read_text(encoding='utf-8'))
-            base = 'http://127.0.0.1:'+str(int(identity['port']))
-            if ready(base, identity['instanceId']):
-                print('本地服务已经运行，正在打开星球首页。', flush=True)
-                webbrowser.open(base+'/#home')
-                return
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+        base = existing_host(metadata)
+        if base:
+            print('本地服务已经运行，正在打开星球首页。', flush=True)
+            webbrowser.open(base+'/#home')
+            return
     env = {**os.environ, 'PYTHONUTF8': '1'}
     stdout = (config.data_dir/'launcher.out.log').open('ab')
     stderr = (config.data_dir/'launcher.err.log').open('ab')

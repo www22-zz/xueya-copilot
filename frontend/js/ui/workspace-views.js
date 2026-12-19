@@ -75,7 +75,7 @@ function createViews(ctx,base){
     const userFooterHtml = `<div class="doubao-user-profile" data-open-settings role="button" tabindex="0" title="点击打开系统设置">`+
       `<div class="user-avatar-wrap">${cartoonAvatarSvg}</div>`+
       `<div class="user-info">`+
-        `<div class="user-name-row"><span class="user-nickname">学涯学习者</span><span class="user-arrow">›</span></div>`+
+        `<div class="user-name-row"><span class="user-nickname">星途学习者</span><span class="user-arrow">›</span></div>`+
         `<span class="user-badge">AI 伴学中</span>`+
       `</div>`+
       `<button type="button" class="user-settings-btn" data-open-settings aria-label="系统设置" title="系统设置">`+
@@ -85,7 +85,7 @@ function createViews(ctx,base){
 
     return `<aside id="chatHistoryPanel" class="session-panel panel doubao-sidebar" aria-label="历史对话">`+
       `<div class="doubao-sidebar-header">`+
-        `<div class="doubao-brand"><span class="doubao-brand-title">学涯 Copilot</span></div>`+
+        `<div class="doubao-brand"><span class="doubao-brand-title">星途</span></div>`+
         `<div class="doubao-header-actions">`+
           `<button type="button" class="doubao-icon-btn ${state.sessionSearchOpen?'is-active':''}" data-toggle-session-search title="搜索历史对话" aria-label="搜索历史对话"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>`+
           `<button type="button" class="doubao-icon-btn history-mobile-close" data-history-close aria-label="关闭对话历史">×</button>`+
@@ -325,7 +325,7 @@ function createViews(ctx,base){
       `<div class="overview-account-card" data-open-settings role="button" tabindex="0" title="点击打开系统设置">`+
         `<div class="user-avatar-wrap">${cartoonAvatarSvg}</div>`+
         `<div class="user-info">`+
-          `<div class="user-name-row"><span class="user-nickname">学涯学习者</span><span class="user-arrow">›</span></div>`+
+          `<div class="user-name-row"><span class="user-nickname">星途学习者</span><span class="user-arrow">›</span></div>`+
           `<span class="user-badge">AI 伴学中</span>`+
         `</div>`+
         `<button type="button" class="overview-settings-btn" data-open-settings aria-label="系统设置" title="系统设置">`+
@@ -481,7 +481,7 @@ function createViews(ctx,base){
             </div>
             <div class="sidebar-prompt-chips">
               ${getSelectionQuestions(state.sidebarAskText).map(q => `
-                <button type="button" class="sidebar-suggest-chip" data-sidebar-quick-ask="${e(q)}" data-prompt="关于「${e(state.sidebarAskText.length > 50 ? state.sidebarAskText.slice(0, 50) + '…' : state.sidebarAskText)}」：${e(q)}" title="点击立即向 Copilot 提问">
+                <button type="button" class="sidebar-suggest-chip" data-sidebar-quick-ask="${e(q)}" data-prompt="关于「${e(state.sidebarAskText.length > 50 ? state.sidebarAskText.slice(0, 50) + '…' : state.sidebarAskText)}」：${e(q)}" title="点击立即向星途提问">
                   <span>${e(q)}</span>
                   <span class="chip-arrow">↗</span>
                 </button>
@@ -528,14 +528,14 @@ function createViews(ctx,base){
     const regenSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
     const actionButtons=!isThinking&&!m.failed&&!m.cancelled?`<div class="message-actions doubao-action-bar" role="toolbar" aria-label="回答操作"><button type="button" class="action-icon-btn" data-copy-message="${index}" title="复制回答" aria-label="复制回答">${copySvg}</button><button type="button" class="action-icon-btn ${isReadingThis?'is-playing':''}" data-tts-read="${index}" title="${isReadingThis?'停止朗读':'语音朗读'}" aria-label="${isReadingThis?'停止朗读':'语音朗读'}">${ttsSvg}</button><button type="button" class="action-icon-btn ${myFeedback?.rating==='helpful'?'is-active is-helpful':''}" data-feedback="${index}" data-rating="helpful" title="赞" aria-label="赞">${thumbUpSvg}</button><button type="button" class="action-icon-btn ${myFeedback?.rating==='unhelpful'?'is-active is-unhelpful':''}" data-feedback="${index}" data-rating="unhelpful" title="踩" aria-label="踩">${thumbDownSvg}</button><button type="button" class="action-icon-btn" data-branch="${index}" title="新建分支（从此处开启新对话）" aria-label="新建分支（从此处开启新对话）">${branchSvg}</button><button type="button" class="action-icon-btn action-icon-warn ${myFeedback?.rating==='incorrect'?'is-active':''}" data-feedback="${index}" data-rating="incorrect" title="引用或内容有误（报错）" aria-label="引用或内容有误（报错）">${alertSvg}</button><button type="button" class="action-icon-btn" data-regenerate="${index}" title="重新生成" aria-label="重新生成">${regenSvg}</button></div>`:'';
     const followupBlock = (!isThinking && !m.failed && !m.cancelled && m.text && !m.artifacts?.studyPlanning && !m.artifacts?.quiz) ?
-      `<div class="suggested-followup-box" data-parent-index="${index}"><div class="suggested-followup-title"><span class="suggested-spark">✦</span><span>用户可能会提问的问题：</span></div><div class="suggested-chips">${getFollowupQuestions(m, state).map(q => `<button type="button" class="suggested-chip" data-prompt="${e(q)}" title="点击直接向 Copilot 提问"><span>${e(q)}</span><span class="chip-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></div>` : '';
+      `<div class="suggested-followup-box" data-parent-index="${index}"><div class="suggested-followup-title"><span class="suggested-spark">✦</span><span>用户可能会提问的问题：</span></div><div class="suggested-chips">${getFollowupQuestions(m, state).map(q => `<button type="button" class="suggested-chip" data-prompt="${e(q)}" title="点击直接向星途提问"><span>${e(q)}</span><span class="chip-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></div>` : '';
     const engineLabel=String(m.engine||'').replace(/^MiMo\s*/,'').trim()||'资料问答';
     const sourceCount=Array.isArray(m.sources)?m.sources.length:0;
     const metaParts=[e(engineLabel)];
     if(sourceCount>0)metaParts.push(sourceCount+' 个来源');
     if(Number.isFinite(m.timings?.totalMs))metaParts.push((m.timings.totalMs/1000).toFixed(1)+' 秒');
     const metaText=metaParts.join(' · ');
-    return `<article class="message ai-message ${isThinking?'loading-message':''}" data-message-index="${index}"><div class="message-avatar">${icon('spark')}</div><div class="message-body"><div class="message-meta"><strong>学涯 Copilot</strong><span ${isThinking?'hidden':''}>${metaText}</span></div>${thinkingBlock}<div class="rich-content">${renderedBody}${isThinking&&m.text?'<span class="stream-cursor" aria-hidden="true"></span>':''}</div>${citations(m.sources)}${globalThis.XueyaStudyChat?.markup(m)||''}${globalThis.XueyaStudyQuiz?.markup(m)||''}${globalThis.XueyaAgentRuns?.markup(m,index,interactive)||''}${actionButtons}${followupBlock}</div></article>`;
+    return `<article class="message ai-message ${isThinking?'loading-message':''}" data-message-index="${index}"><div class="message-avatar">${icon('spark')}</div><div class="message-body"><div class="message-meta"><strong>星途</strong><span ${isThinking?'hidden':''}>${metaText}</span></div>${thinkingBlock}<div class="rich-content">${renderedBody}${isThinking&&m.text?'<span class="stream-cursor" aria-hidden="true"></span>':''}</div>${citations(m.sources)}${globalThis.XueyaStudyChat?.markup(m)||''}${globalThis.XueyaStudyQuiz?.markup(m)||''}${globalThis.XueyaAgentRuns?.markup(m,index,interactive)||''}${actionButtons}${followupBlock}</div></article>`;
   }
   function explicitScope(){try{const v=JSON.parse(localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+state.courseId+':scope:'+state.sessionId)));return Array.isArray(v)?v:null;}catch{return null;}}
   
@@ -583,12 +583,10 @@ function chat(){
 
     const emptyWorkbench = `<div class="chat-empty-workbench">`+
       `<div class="chat-empty-glow-icon">`+
-        `<svg viewBox="0 0 24 24" width="28" height="28" fill="white">`+
-          `<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>`+
-        `</svg>`+
+        `<img src="assets/mark.svg" alt="" width="28" height="28">`+
       `</div>`+
       `<h1 class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</h1>`+
-      `<p class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，学涯 Copilot 为你逐层剖析理论依据与底层机理。</p>`+
+      `<p class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</p>`+
       `<div class="chat-empty-suggest-card">`+
         `<div class="chat-empty-card-head">`+
           `<div class="flex items-center gap-2">`+
@@ -602,7 +600,7 @@ function chat(){
         `</div>`+
         `<div class="chat-empty-grid" id="starterSuggestionsGrid">`+
           suggestions.map(item => `
-            <button type="button" class="suggest-card-item" data-prompt="${e(item.text)}" title="点击立即向 Copilot 提问">
+            <button type="button" class="suggest-card-item" data-prompt="${e(item.text)}" title="点击立即向星途提问">
               <span class="suggest-tag">${e(item.tag)}</span>
               <span class="suggest-text">${e(item.text)}</span>
               <span class="suggest-arrow">↗</span>
@@ -628,7 +626,7 @@ function chat(){
         `</div>`+
         `<div class="flex items-center gap-2 text-xs text-on-surface-variant whitespace-nowrap ml-auto">`+
           `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>`+
-          `<span class="hidden sm:inline">学涯 Copilot 研学工作台 · 知识库索引已就绪</span>`+
+          `<span class="hidden sm:inline">星途 研学工作台 · 知识库索引已就绪</span>`+
           `<button type="button" class="sidebar-ask-btn ${state.sidebarAskOpen?'is-active':''} ml-2" data-toggle-sidebar-ask title="打开/收起划词提问侧边栏" aria-label="打开/收起划词提问侧边栏"><span class="material-symbols-outlined text-[15px]">side_navigation</span><span>划词提问</span></button>`+
         `</div>`+
       `</div>`+

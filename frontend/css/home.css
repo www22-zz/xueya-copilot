@@ -51,11 +51,6 @@ html[data-theme="dark"] #homePage {
   color: var(--ink);
 }
 
-#homePage .home-header .brand img {
-  width: 30px;
-  height: 30px;
-}
-
 #homePage .home-nav {
   position: absolute;
   left: 50%;
@@ -804,6 +799,9 @@ html[data-theme="dark"] #homePage .home-ask-pill {
 
 #homePage .route-stop {
   position: relative;
+  margin: 0;
+  padding: 0;
+  gap: 0;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -818,6 +816,8 @@ html[data-theme="dark"] #homePage .home-ask-pill {
 #homePage .route-stop-down {
   align-items: flex-end;
 }
+
+#homePage .route-stop .route-node { margin: 0; }
 
 #homePage .route-stop::before {
   content: "";
@@ -836,20 +836,34 @@ html[data-theme="dark"] #homePage .home-ask-pill {
 
 #homePage .route-stop::after {
   content: "";
+  display: block;
   position: absolute;
   z-index: 1;
   left: 50%;
   width: 1px;
-  height: 48px;
-  background: var(--line);
+  border: 0;
+  background: color-mix(in srgb, var(--blue) 38%, var(--line));
 }
 
-#homePage .route-stop-up::after {
-  top: calc(var(--dot-y) - 48px);
-}
-
-#homePage .route-stop-down::after {
-  top: var(--dot-y);
+/* The middle track spans the space between the card and its route node. */
+@media (min-width: 801px) {
+  #homePage .route-stop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr calc(100% - var(--dot-y));
+  }
+  #homePage .route-stop-down {
+    grid-template-rows: var(--dot-y) 1fr auto;
+  }
+  #homePage .route-stop-up .route-card { margin-bottom: 0; }
+  #homePage .route-stop-down .route-card { grid-row: 3; margin-top: 0; }
+  #homePage .route-stop::after {
+    position: static;
+    grid-row: 2;
+    place-self: stretch center;
+  }
+  #homePage .route-stop-up::after { margin-top: -4px; }
+  #homePage .route-stop-down::after { margin-bottom: -34px; }
 }
 
 #homePage .route-card {
@@ -1437,11 +1451,21 @@ html[data-theme="dark"] #homePage .route-stop::before {
   #homePage .route-stop::after,
   #homePage .route-stop-up::after,
   #homePage .route-stop-down::after {
-    top: 18px;
-    bottom: 0;
+    top: 7px;
+    bottom: -7px;
     left: 10px;
     width: 1px;
     height: auto;
+  }
+
+  #homePage .route-stop .route-card::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -35px;
+    width: 35px;
+    height: 1px;
+    background: color-mix(in srgb, var(--blue) 38%, var(--line));
   }
 
   #homePage .route-stop:last-child::after {
@@ -1451,6 +1475,7 @@ html[data-theme="dark"] #homePage .route-stop::before {
   #homePage .route-card,
   #homePage .route-stop-up .route-card,
   #homePage .route-stop-down .route-card {
+    margin: 0;
     padding: 0;
     text-align: left;
     transform: none;
@@ -1503,11 +1528,6 @@ html[data-theme="dark"] #homePage .route-stop::before {
     grid-template-columns: 1fr auto;
     grid-template-rows: 62px 40px;
     gap: 0 12px;
-  }
-
-  #homePage .home-header .brand img {
-    width: 27px;
-    height: 27px;
   }
 
   #homePage .home-header .header-cta {
@@ -1839,3 +1859,40 @@ html[data-theme-preset] #homePage .knowledge-connections path { stroke: var(--tp
 html[data-theme-preset] #homePage .universe-light { background: radial-gradient(ellipse at 48% 44%, color-mix(in srgb, var(--tp-accent) 16%, transparent), transparent 68%); }
 html[data-theme-preset] #homePage .route-card:hover { border-color: color-mix(in srgb, var(--tp-accent) 36%, var(--tp-line)); background: color-mix(in srgb, var(--tp-accent) 7%, var(--tp-surface)); }
 html[data-theme-preset] #homePage .route-card:hover h3 { color: var(--tp-accent); }
+#spacePage .stitch-header-brand .brand strong,
+#homePage .home-header .brand strong { font-size: 25px; letter-spacing: .08em; font-weight: 800; }
+#spacePage .stitch-header-brand .brand img,
+#homePage .home-header .brand img { flex: none; width: 46px; height: 46px; }
+@media (max-width: 640px) {
+  #spacePage .stitch-header-brand .brand strong,
+  #homePage .home-header .brand strong { font-size: 20px; }
+  #spacePage .stitch-header-brand .brand img,
+  #homePage .home-header .brand img { width: 35px; height: 35px; }
+}
+
+/* Keep the native dialog's geometry and modal backdrop while the card is away. */
+#accountLoginDialog[data-sphere-pending] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  scrollbar-width: none;
+}
+#accountLoginDialog[data-sphere-pending] > :not(.login-sphere-layer) { visibility: hidden; }
+
+
+/* Lift only the dark landing-page examples, preserving answer feedback colors. */
+html[data-theme="dark"] #homePage :is(#possibilities, #evidence, #rhythm) {
+  --demo-base: color-mix(in srgb, var(--tp-surface, var(--white)) 94%, white);
+  --demo-raised: color-mix(in srgb, var(--tp-surface-2, var(--white)) 94%, white);
+}
+html[data-theme="dark"] #homePage :is(#possibilities, #evidence, #rhythm)
+  :is(.demo-heading, #demoPanel, .excerpt-paper, .preview-workbench) {
+  background: linear-gradient(145deg, var(--demo-base), color-mix(in srgb, var(--demo-base) 85%, var(--tp-bg, var(--paper))));
+}
+html[data-theme="dark"] #homePage :is(#possibilities, #rhythm)
+  :is(.demo-sidebar, .demo-question, .demo-answer, .demo-compose, .practice-list-pane, .practice-detail, .practice-topic, .chip) {
+  background-color: var(--demo-raised);
+}
+html[data-theme="dark"] #homePage #rhythm .practice-option:not(.is-chosen, .is-correct, .is-wrong, :hover) {
+  background-color: color-mix(in srgb, var(--tp-bg, var(--paper)) 90%, white);
+}

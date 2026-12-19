@@ -38,7 +38,10 @@
       : mode === 'bank'
         ? ['课程题库', '跨课程检索已发布题目；作答记录与章节练习共用同一份权威数据。']
         : ['课程学习', '从计算机基础到人工智能前沿'];
-    return '<header class="lh-head"><h1>' + copy[0] + '</h1><p>' + copy[1] + '</p></header>';
+    var quote = mode === 'shelf'
+      ? '<blockquote class="lh-quote" lang="en">“information is what generates information”</blockquote>'
+      : '';
+    return '<header class="lh-head"><h1>' + copy[0] + '</h1><p>' + copy[1] + '</p>' + quote + '</header>';
   }
   function renderShell() {
     if (!state.host) return;

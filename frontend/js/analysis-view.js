@@ -65,7 +65,7 @@
             </div>
             <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
               <span class="material-symbols-outlined text-[14px]">psychology</span>
-              <span>学涯 MiMo 智能体诊断引擎</span>
+              <span>星途 MiMo 智能体诊断引擎</span>
             </div>
           </div>
 

@@ -57,13 +57,13 @@
     try {
       await window.XueyaAccountReady;
       await window.XueyaPlatform.initialize();
-      if (!window.XueyaPlatform.available) throw Error('本地服务未连接，请启动学涯后重新读取。');
+      if (!window.XueyaPlatform.available) throw Error('本地服务未连接，请启动星途后重新读取。');
       const observer = new MutationObserver(() => {
         const label = host.querySelector('.ccv-course-hero h1,.ccv-course-head .ccv-eyebrow,.ccv-reader__course');
         if (label) {
           document.querySelector('[data-book-title]').textContent = label.textContent;
           const section = location.hash.split('/')[3];
-          document.title = label.textContent + ' · ' + ({graph:'知识星轨',practice:'题目',read:'阅读'}[section] || '书本') + ' · 学涯';
+          document.title = label.textContent + ' · ' + ({graph:'知识星轨',practice:'题目',read:'阅读'}[section] || '书本') + ' · 星途';
         }
       });
       observer.observe(host, {childList: true, subtree: true});

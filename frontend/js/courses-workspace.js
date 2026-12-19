@@ -763,7 +763,7 @@
         return `<div class="cs-inclass-msg is-ai">
           <div class="cs-inclass-avatar" aria-hidden="true"><span class="material-symbols-outlined">smart_toy</span></div>
           <div class="cs-inclass-bubble">
-            <div class="cs-inclass-meta"><strong>学涯 Copilot</strong><span>${escapeHTML(message.engine || '随堂伴学')}</span></div>
+            <div class="cs-inclass-meta"><strong>星途</strong><span>${escapeHTML(message.engine || '随堂伴学')}</span></div>
             ${pending}
             <div class="cs-inclass-answer">${answer}${cursor}</div>
             ${actions ? `<div class="cs-inclass-actions">${actions}</div>` : ''}
@@ -1367,7 +1367,7 @@
                     </div>
                     <div class="flex flex-col min-w-0">
                       <div class="flex items-center gap-1.5">
-                        <span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">学涯 Copilot 随堂伴学</span>
+                        <span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">星途 随堂伴学</span>
                         <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold">MiMo 3.5</span>
                       </div>
                       <div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">

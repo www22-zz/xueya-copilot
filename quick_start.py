@@ -3,6 +3,7 @@ from datetime import datetime
 from contextlib import redirect_stdout, redirect_stderr
 import json
 import os
+import socket
 from pathlib import Path
 import sys
 from urllib.request import ProxyHandler, build_opener
@@ -11,6 +12,48 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import launch
+
+
+def configure_local_delivery():
+    """Use this checkout's restored delivery without rewriting the private .env."""
+    data = ROOT / '.tmp/delivery/db'
+    if not (data / 'workspace.sqlite').is_file():
+        return
+    temporary = ROOT / '.tmp/temp'
+    temporary.mkdir(parents=True, exist_ok=True)
+    os.environ.update({
+        'XUEYA_DATA_DIR': str(data.resolve()),
+        'TEMP': str(temporary.resolve()), 'TMP': str(temporary.resolve()),
+        'XUEYA_CATALOG_ENABLED': '1',
+        'XUEYA_AUTO_IMPORT_STACK': '0', 'XUEYA_AUTO_IMPORT_CORPUS': '0',
+        'XUEYA_AUTO_IMPORT_DEMO': '0', 'XUEYA_SHARED_EMBEDDING': '0',
+    })
+    # Allow chat to load MIMO_API_KEY from .env. Keep auxiliary credentials disabled.
+    for key in ('MIMO_AUDIO_API_KEY', 'MIMO_IMAGE_API_KEY',
+                'TAVILY_API_KEY', 'RAG_EMBEDDING_API_KEY', 'RAG_RERANK_API_KEY',
+                'RAG_OCR_API_KEY'):
+        os.environ[key] = ''
+    metadata = data / 'server.json'
+    if metadata.exists():
+        try:
+            identity = json.loads(metadata.read_text(encoding='utf-8'))
+            port = int(identity['port'])
+            if launch.ready('http://127.0.0.1:' + str(port), identity['instanceId']):
+                os.environ['PORT'] = str(port)
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    for port in (4198, 4199):
+        with socket.socket() as probe:
+            if os.name == 'nt':
+                probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            try:
+                probe.bind(('127.0.0.1', port))
+            except OSError:
+                continue
+        os.environ['PORT'] = str(port)
+        return
+    raise RuntimeError('4198 和 4199 均已占用；已有服务保持运行。')
 
 
 def save_target(url, *args, **kwargs):
@@ -27,6 +70,7 @@ def save_target(url, *args, **kwargs):
 
 def main():
     os.chdir(ROOT)
+    configure_local_delivery()
     print('学涯启动器：默认浏览器 / 深色界面', flush=True)
     mode = sys.argv[1] if len(sys.argv) > 1 else '--prepare'
     if mode == '--prepare':

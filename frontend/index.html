@@ -2,8 +2,8 @@
 <html lang="zh-CN" data-theme="dark" style="color-scheme:dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafbfe">
-  <meta name="description" content="读懂课程资料，用固定题库刷题、巩固错题、随手记重点。学涯 Copilot，让每一次学习都有依据。">
-  <title>学涯 Copilot — 让知识，真正连起来</title>
+  <meta name="description" content="读懂课程资料，用固定题库刷题、巩固错题、随手记重点。星途，让每一次学习都有依据。">
+  <title>星途 — 让知识，真正连起来</title>
   <script>
   (()=>{
     const SLUGS=['night-study','warm-paper','clean-white','eye-green','mist-blue','night-lamp'],DARK=['night-study','night-lamp'],LEGACY={light:'clean-white',dark:'night-study'};
@@ -26,7 +26,7 @@
   </script>
   <script src="js/comfort-preferences.js"></script>
   <script>window.XUEYA_UI_BUILD='2026-11-15-unattended-overhaul-1';</script>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <!-- Icon font is multi-MB; start it before the render-blocking stylesheets. -->
   <link rel="preload" href="assets/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
@@ -159,7 +159,9 @@
     <div id="homePage">
       <header class="home-header">
         <div class="home-header-inner section-width">
-          <a class="brand" href="#home" aria-label="学涯 Copilot 首页"><img src="assets/mark.svg" alt="" width="30" height="30"><strong>学涯<span>Copilot</span></strong></a>
+          <a class="brand" href="#home" aria-label="星途首页">
+            <img src="assets/mark.svg" width="46" height="46" alt="">
+            <strong>星途</strong></a>
           <nav class="site-nav home-nav" aria-label="首页导航"><a href="#possibilities">功能演示</a><a href="#evidence">原文引用</a><a href="#rhythm">练习巩固</a><a href="#learning-path">学习路线</a></nav>
           <div class="home-header-actions">
             <button type="button" class="home-appearance-trigger" data-open-settings aria-haspopup="dialog" aria-label="主题与设置" title="主题与设置"><span class="home-appearance-icon" aria-hidden="true"></span><span class="home-appearance-label">外观</span></button>
@@ -188,7 +190,7 @@
       <div class="intro-strip section-width reveal"><p>一次学习，三个小步骤。</p><div><span>带着资料提问</span><span class="strip-line"></span><span>回到原文理解</span><span class="strip-line"></span><span>通过练习巩固</span></div></div>
       <section id="possibilities" class="possibilities section-width section-space" aria-labelledby="possibilitiesTitle">
         <div class="home-feature-grid home-question-grid">
-          <div class="home-feature-copy reveal"><h2 id="possibilitiesTitle">让每一份资料，<br><span class="home-title-accent">都能与你对话</span></h2><p>从一个具体问题开始。学涯会沿着你选择的课程资料查找依据，回答之后，还能回到讲义原文核对。</p><small class="home-example-note"><span class="mini-dot"></span> 示例演示 · 浏览和播放不会调用真实模型</small></div>
+          <div class="home-feature-copy reveal"><h2 id="possibilitiesTitle">让每一份资料，<br><span class="home-title-accent">都能与你对话</span></h2><p>从一个具体问题开始。星途会沿着你选择的课程资料查找依据，回答之后，还能回到讲义原文核对。</p><small class="home-example-note"><span class="mini-dot"></span> 示例演示 · 浏览和播放不会调用真实模型</small></div>
           <a class="text-link home-feature-link home-ask-link reveal" href="#space/ask" aria-label="用我的资料提问">
             <span class="home-ask-pill" aria-hidden="true"><span class="home-ask-dot"></span><span class="home-ask-labels"><span>用我的资料提问</span><span>立即上传或关联资料</span></span><span class="home-ask-arrow" data-icon="arrow"></span></span>
           </a>
@@ -215,7 +217,7 @@
       </section>
       <section id="evidence" class="evidence-section" aria-labelledby="evidenceTitle">
         <div class="evidence-inner section-width">
-          <div class="evidence-copy reveal"><h2 id="evidenceTitle">每一个答案，<br><span class="home-title-accent">都有迹可循</span></h2><p>刚才回答里的“讲义 · p.42”，对应这里的同一份示例资料。高亮句子说明了查找为什么只经过一条根到叶路径。</p><small class="evidence-note">资料不足时，学涯会明确说明，不补造出处。</small></div>
+          <div class="evidence-copy reveal"><h2 id="evidenceTitle">每一个答案，<br><span class="home-title-accent">都有迹可循</span></h2><p>刚才回答里的“讲义 · p.42”，对应这里的同一份示例资料。高亮句子说明了查找为什么只经过一条根到叶路径。</p><small class="evidence-note">资料不足时，星途会明确说明，不补造出处。</small></div>
           <div class="evidence-art reveal">
             <div class="evidence-halo" aria-hidden="true"></div>
             <div class="evidence-page-back evidence-page-far" aria-hidden="true"></div>
@@ -333,7 +335,7 @@
         <p class="learning-route-note reveal">408 外部原卷仅用于追溯考点，不与站内原创题、考点改编题混同。</p>
         <div class="learning-path-cta reveal"><div><span class="eyebrow">YOUR NEXT CHAPTER</span><h2>从下一份资料开始。</h2></div><a class="button button-blue" href="#space/overview">进入我的学习空间 <span data-icon="arrow"></span></a></div>
       </section>
-      <footer class="site-footer section-width"><a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="28" height="28"><strong>学涯<span>Copilot</span></strong></a><span>让知识，真正连起来。</span><small>© 2026 学涯 Copilot</small><a href="#space/knowledge">开始整理资料 <span data-icon="arrow"></span></a></footer>
+      <footer class="site-footer section-width"><a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="28" height="28"><strong>星途</strong></a><span>让知识，真正连起来。</span><small>© 2026 星途</small><a href="#space/knowledge">开始整理资料 <span data-icon="arrow"></span></a></footer>
     </div>
     <div id="spacePage" hidden class="stitch-ambient-bg relative min-h-screen">
       <!-- Stitch Ambient Background Glows -->
@@ -351,16 +353,9 @@
             <button id="stitchSidebarToggle" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors lg:hidden" type="button" aria-label="切换侧栏">
               <span class="material-symbols-outlined text-[20px]">menu</span>
             </button>
-            <a href="#space/overview" class="flex items-center gap-2.5">
-              <img src="assets/mark.svg" alt="学涯 Copilot" width="28" height="28" class="h-7 w-auto object-contain">
-              <div class="flex flex-col">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-headline-sm text-sm text-on-surface font-semibold tracking-tight">学涯 Copilot</span>
-                  <span class="font-label-sm text-[10px] bg-primary-fixed text-primary px-1.5 py-0.2 rounded-full font-semibold">M3</span>
-                </div>
-                <span class="font-label-sm text-[11px] text-on-surface-variant leading-none">Study Workspace</span>
-              </div>
-            </a>
+            <a class="brand" href="#space/overview" aria-label="星途工作台">
+            <img src="assets/mark.svg" width="46" height="46" alt="">
+            <strong>星途</strong></a>
           </div>
 
           <!-- Center: Mode Switcher & Global Search Trigger -->
@@ -415,7 +410,7 @@
             <!-- User Profile Pill -->
             <div class="flex items-center gap-2 pl-1 cursor-pointer" data-open-settings title="用户档案与偏好">
               <div class="profile-avatar w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary font-bold text-xs flex items-center justify-center shadow-sm ring-2 ring-primary-fixed">
-                学
+                <img src="assets/mark.svg" width="20" height="20" alt="">
               </div>
               <div class="hidden 2xl:flex flex-col text-left">
                 <span class="font-label-md text-xs font-semibold text-on-surface leading-tight">我的账号</span>
@@ -495,7 +490,7 @@
         <!-- Account and settings footer -->
         <div class="stitch-sidebar-foot">
           <button type="button" class="sidebar-account" data-open-settings title="我的账号与系统设置" aria-label="我的账号与系统设置">
-            <span class="sidebar-account-avatar" aria-hidden="true">学</span>
+            <span class="sidebar-account-avatar" aria-hidden="true"><img src="assets/mark.svg" width="20" height="20" alt=""></span>
             <span class="sidebar-account-copy">
               <span class="sidebar-account-name">我的账号</span>
               <span class="sidebar-account-meta"><span class="sidebar-sync-dot" aria-hidden="true"></span>本地学习空间</span>

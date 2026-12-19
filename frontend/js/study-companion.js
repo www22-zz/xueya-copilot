@@ -34,7 +34,7 @@
       <nav class="companion-tabs" aria-label="学习伙伴功能"><button type="button" data-companion-tab="chat" aria-pressed="true">聊一聊</button><button type="button" data-companion-tab="today" aria-pressed="false">今日学习</button></nav>
       <div class="companion-chat" data-companion-chat><div class="companion-messages" data-companion-messages role="log" aria-label="小涯对话"></div>
         <form class="companion-form" data-companion-form><label class="visually-hidden" for="companionQuestion">向小涯提问</label><textarea id="companionQuestion" data-companion-input rows="2" maxlength="2000" placeholder="问我一道题，或聊聊学习…"></textarea>
-          <div class="companion-send-row"><small>沿用学涯模型 · 发送时可能产生费用</small><button type="submit" data-companion-send disabled>发送</button><button type="button" data-companion-stop hidden>停止</button></div></form>
+          <div class="companion-send-row"><small>沿用星途模型 · 发送时可能产生费用</small><button type="submit" data-companion-send disabled>发送</button><button type="button" data-companion-stop hidden>停止</button></div></form>
       </div><div class="companion-today" data-companion-today hidden></div>
     </section>`;
     document.body.append(root);
@@ -93,7 +93,7 @@
       } catch (error) {
         if (error?.handled) { if (!destroyed) { answer.failed = true; saveMessages(); drawMessages(); setState('idle'); controls(); } return; }
         if (destroyed) return;
-        answer.failed = true; answer.text = controller.signal.aborted ? '已停止回答，不会自动重试。' : ({AI_UNAVAILABLE:'模型暂不可用，请检查学涯的模型配置。',AI_CONNECTION_FAILED:'暂时连接不上模型，请检查网络后再试。',AUTH_REQUIRED:'登录已失效，请重新登录后再问。'}[error.code || error.message] || '这次回答没有完成，请检查服务设置后再试。'); setState('idle');
+        answer.failed = true; answer.text = controller.signal.aborted ? '已停止回答，不会自动重试。' : ({AI_UNAVAILABLE:'模型暂不可用，请检查星途的模型配置。',AI_CONNECTION_FAILED:'暂时连接不上模型，请检查网络后再试。',AUTH_REQUIRED:'登录已失效，请重新登录后再问。'}[error.code || error.message] || '这次回答没有完成，请检查服务设置后再试。'); setState('idle');
       } finally { delete answer.pending; busy = false; controller = null; if (!destroyed) { saveMessages(); drawMessages(); sync(); } }
     }
     async function loadToday() {

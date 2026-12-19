@@ -248,7 +248,7 @@
             <span class="material-symbols-outlined text-[20px]">auto_stories</span>
           </div>
           <div class="flex flex-col">
-            <span class="font-semibold text-sm text-on-surface">学涯知识网络连接进度</span>
+            <span class="font-semibold text-sm text-on-surface">星途知识网络连接进度</span>
             <span class="text-xs text-on-surface-variant">已沉淀 ${sessionCount} 个对话会话 · 当前课程已关联 ${docCount} 份资料与章节</span>
           </div>
         </div>

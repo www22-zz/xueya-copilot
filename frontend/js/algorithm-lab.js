@@ -1,4 +1,4 @@
-/* 学涯 · 算法交互实验室（数据驱动 3D 演示渲染器）
+/* 星途 · 算法交互实验室（数据驱动 3D 演示渲染器）
  * 数据来源：GET /api/learning/space/algorithm-demo/{id}?sample=N 的 demo-2 schema。
  * 设计原则：
  *  - 只渲染后端提供的确定性教学快照，不执行任何用户代码；
@@ -2292,7 +2292,7 @@
       DEMO_EMPTY: '接口没有返回演示数据。',
       DEMO_SCHEMA_OLD: '演示接口返回的仍是旧版数据（缺少 demo-2 契约），暂不能播放；请等待后端追踪引擎更新后重试。',
       BAD_JSON: '接口返回了无法解析的数据，请确认后端版本与本页一致。',
-      NETWORK: '无法连接本机学涯服务，请确认后端已启动后重试。',
+      NETWORK: '无法连接本机星途服务，请确认后端已启动后重试。',
       AUTH_REQUIRED: '登录状态已失效，请重新登录后再打开演示。',
       ORIGIN_FORBIDDEN: '演示仅支持本机访问（127.0.0.1 / localhost）。',
       HTTP_404: '演示接口不存在（404），后端可能尚未部署该功能。'
@@ -2335,7 +2335,7 @@
     root.setAttribute('aria-busy', 'false');
     root.innerHTML = [
       '<section class="lab-error" role="alert">',
-      '<p class="eyebrow">学涯 / 算法交互实验室</p>',
+      '<p class="eyebrow">星途 / 算法交互实验室</p>',
       '<h1>演示暂时无法播放</h1>',
       '<p class="lab-error-message">' + esc(message) + '</p>',
       detail ? '<p class="lab-error-detail">接口信息：' + esc(detail) + '</p>' : '',
@@ -2427,13 +2427,13 @@
     }).join('');
     const vizKey = fmt(demo.viz, 40);
     const vizLabel = VIZ_LABELS[vizKey] || '数据驱动三维演示';
-    document.title = '#' + numberText + ' ' + titleText + ' · 算法交互实验室 · 学涯';
+    document.title = '#' + numberText + ' ' + titleText + ' · 算法交互实验室 · 星途';
     root.setAttribute('aria-busy', 'false');
     root.innerHTML = [
       '<section class="lab-page">',
       '<header class="lab-head">',
       '<div class="lab-title">',
-      '<p class="eyebrow">学涯 / 算法交互实验室</p>',
+      '<p class="eyebrow">星途 / 算法交互实验室</p>',
       '<h1>#' + esc(numberText) + ' ' + esc(titleText) + '</h1>',
       badges.length ? '<div class="lab-badges">' + badges.join('') + '</div>' : '',
       '</div>',

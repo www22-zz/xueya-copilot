@@ -764,6 +764,8 @@ body.in-ask .learning-shortcuts {
   animation: floatGlow 3s ease-in-out infinite alternate;
 }
 
+.chat-empty-glow-icon > img { filter: brightness(0) invert(1); }
+
 @keyframes floatGlow {
   0% { transform: translateY(0); box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.4); }
   100% { transform: translateY(-3px); box-shadow: 0 16px 36px -4px rgba(99, 102, 241, 0.55); }

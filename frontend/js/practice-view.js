@@ -220,16 +220,15 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return '<div class="ll-stat'+(numeric===0?' is-zero':'')+'"><b>'+(numeric==null?'—':String(numeric))+'</b><span>'+e(label)+'</span></div>';
   }
   function llHeader(){
-    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1><p class="ll-sub">统一错题视图 · 场景页签 · 真实作答与 R1 发布门禁；所有数字来自本地服务端记录</p></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled aria-busy="true"':'')+'>'+(ll.loading?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在同步…':'刷新真实数据')+'</button></div></header>';
+    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled aria-busy="true"':'')+'>'+(ll.loading?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在同步…':'刷新真实数据')+'</button></div></header>';
   }
   function llWeakPanel(){
     const data=ll.weak;
     if(!data)return '';
     const courses=Array.isArray(data.courses)?data.courses.filter(function(course){return Array.isArray(course.nodes);}):[];
-    if(!courses.length)return '<div class="ll-weak"><h3>薄弱知识点（真实错题证据）</h3><p class="ll-muted">暂无课程节点数据（不伪造学习进度）。</p></div>';
+    if(!courses.length)return '<div class="ll-weak"><h3>薄弱知识点</h3><p class="ll-muted">暂无课程节点数据（不伪造学习进度）。</p></div>';
     const weakCourses=courses.filter(function(course){return Number(course.weakNodes||0)>0;});
-    const rest=courses.filter(function(course){return !(Number(course.weakNodes||0)>0);});
-    let html='<div class="ll-weak"><h3>薄弱知识点（真实错题证据）</h3>';
+    let html='<div class="ll-weak"><h3>薄弱知识点</h3>';
     if(!weakCourses.length)html+='<p class="ll-muted">暂无薄弱知识点：当前没有真实错题证据。未练习节点保持“未学习”，不计算百分比。</p>';
     weakCourses.forEach(function(course){
       const nodes=(Array.isArray(course.nodes)?course.nodes:[]).filter(function(node){return node.status==='weak';}).slice(0,4);
@@ -240,9 +239,6 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       });
       html+='</ul></div>';
     });
-    if(rest.length){
-      html+='<p class="ll-muted">其余 '+rest.length+' 门课程暂无薄弱知识点（未学习节点不显示百分比）：'+rest.map(function(course){return e(course.name||course.courseId)+' 未学习 '+Number(course.unlearnedNodes||0);}).join('；')+'。</p>';
-    }
     html+='</div>';
     return html;
   }
