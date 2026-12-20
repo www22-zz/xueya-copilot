@@ -21,7 +21,7 @@ def test_launcher_opens_globe_in_both_start_paths(tmp_path, monkeypatch, already
     (tmp_path/'.venv/xueya-launch-dependencies.txt').write_text(hashlib.sha256(b'').hexdigest())
     directory = tmp_path/'data'
     directory.mkdir()
-    identity = {'port': 43210, 'instanceId': 'controlled'}
+    identity = {'pid': 1234, 'port': 43210, 'instanceId': 'controlled'}
     monkeypatch.setattr(launch, 'ROOT', tmp_path)
     monkeypatch.setattr(launch.sys, 'executable', str(python))
     monkeypatch.setattr(launch.os, 'chdir', lambda path: None)
@@ -31,15 +31,19 @@ def test_launcher_opens_globe_in_both_start_paths(tmp_path, monkeypatch, already
     monkeypatch.setattr(launch, 'ready', lambda *a: True)
     opened = []
     monkeypatch.setattr(launch.webbrowser, 'open', opened.append)
+    spawned = []
+
+    def spawn(*a, **k):
+        spawned.append(a)
+        (directory/'server.json').write_text(json.dumps(identity))
+        return SimpleNamespace(poll=lambda: None)
+
+    monkeypatch.setattr(launch.subprocess, 'Popen', spawn)
     if already_running:
         (directory/'server.json').write_text(json.dumps(identity))
-    else:
-        def spawn(*a, **k):
-            (directory/'server.json').write_text(json.dumps(identity))
-            return SimpleNamespace(poll=lambda: None)
-        monkeypatch.setattr(launch.subprocess, 'Popen', spawn)
     launch.main()
     assert opened == ['http://127.0.0.1:43210/#home']
+    assert len(spawned) == (0 if already_running else 1)
 
 
 @pytest.mark.parametrize('with_materials', [False, True, 'unrelated'])
