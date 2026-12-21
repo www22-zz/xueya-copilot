@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+  <title>二分类样本与非线性决策边界</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#fffce1" opacity=".23"/>
+    </pattern>
+    <path id="boundary" d="M-40 240C93 237 91 92 169 116S267 141 294 70Q314 18 412 18"/>
+    <circle id="a" r="6.5" fill="#fff4c5"/>
+    <path id="b" d="M0 -8.5 8 6H-8Z" fill="#123f49"/>
+  </defs>
+  <path fill="#105d6f" d="M0 0h360v280H0z"/>
+  <path fill="#e89c4e" d="M-40 240C93 237 91 92 169 116S267 141 294 70Q314 18 412 18V280H-40Z"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#boundary" stroke="#1b8c95" stroke-width="124"/>
+    <use href="#boundary" stroke="#57b9ab" stroke-width="76"/>
+    <use href="#boundary" stroke="#c7dc98" stroke-width="40"/>
+    <use href="#boundary" stroke="#fee6a2" stroke-width="19"/>
+    <use href="#boundary" stroke="#113c4c" stroke-width="3.5"/>
+  </g>
+  <path fill="url(#grid)" d="M0 0h360v280H0z"/>
+  <g stroke="#164551" stroke-width="1.6">
+    <use href="#a" x="45" y="59"/><use href="#a" x="71" y="85"/><use href="#a" x="100" y="45"/>
+    <use href="#a" x="61" y="133"/><use href="#a" x="86" y="115"/><use href="#a" x="48" y="164"/>
+    <use href="#a" x="84" y="143"/><use href="#a" x="67" y="178"/><use href="#a" x="126" y="83"/>
+    <use href="#a" x="140" y="43"/><use href="#a" x="177" y="61"/><use href="#a" x="202" y="90"/>
+    <use href="#a" x="240" y="71"/><use href="#a" x="263" y="52"/><use href="#a" x="215" y="37"/>
+    <use href="#a" x="238" y="111"/><use href="#a" x="265" y="94"/><use href="#a" x="43" y="107"/>
+  </g>
+  <g stroke="#ffedba" stroke-width="1.5">
+    <use href="#b" x="315" y="84"/><use href="#b" x="326" y="126"/><use href="#b" x="298" y="142"/>
+    <use href="#b" x="288" y="179"/><use href="#b" x="254" y="156"/><use href="#b" x="237" y="202"/>
+    <use href="#b" x="266" y="228"/><use href="#b" x="312" y="211"/><use href="#b" x="329" y="174"/>
+    <use href="#b" x="205" y="234"/><use href="#b" x="198" y="185"/><use href="#b" x="177" y="209"/>
+    <use href="#b" x="163" y="154"/><use href="#b" x="135" y="182"/><use href="#b" x="131" y="217"/>
+    <use href="#b" x="107" y="234"/><use href="#b" x="210" y="157"/><use href="#b" x="160" y="244"/>
+  </g>
+  <path d="M29 19V256H343M25 25l4-7 4 7m303 227 8 4-8 4" fill="none" stroke="#fff8d6" stroke-width="1.5"/>
+</svg>

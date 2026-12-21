@@ -31,7 +31,22 @@
     return '<div class="xy-sk-stack">' + hero + '<div class="xy-sk-grid-2">' + cards.join('') + '</div>' + skBlock('100%', 42, 'xy-sk-round') + '</div>';
   }
 
-  function shelfShape() {
+  // Shared by the initial #space/learn route and subsequent catalog loads.
+  function shelfLoader() {
+    const page = '<path d="M0 24Q36 3 84 12Q88 13 88 17V104Q88 108 84 107Q38 99 0 120Z"/>';
+    const lines = '<path class="xy-leaf-lines" d="M16 41Q40 30 72 33M16 54Q40 43 72 46M16 67Q40 56 72 59M16 80Q31 73 50 72"/>';
+    const leaf = '<svg class="xy-leaf-turn" viewBox="0 0 100 132">' + page + '</svg>';
+    return '<div class="xy-book-loader" role="status">' +
+      '<div class="xy-book-glow" aria-hidden="true"><div class="xy-book-spread">' +
+        '<svg class="xy-book-base" viewBox="-100 0 200 132">' +
+          '<path class="xy-book-board" d="M0 31Q-38 13-93 21Q-97 22-97 26V114Q-97 118-92 117Q-47 110-5 126H5Q47 110 92 117Q97 118 97 114V26Q97 22 93 21Q38 13 0 31Z"/>' +
+          '<g transform="scale(-1 1)">' + page + lines + '</g>' + page + lines +
+          '<path class="xy-book-ribbon" d="M55 105V129L63 123L71 129V105Z"/>' +
+        '</svg>' + leaf + leaf + leaf +
+      '</div></div><span>正在寻找图书</span></div>';
+  }
+
+  function videoShape() {
     const chips = [78, 58, 70, 92, 66].map(function (w) { return skBlock(w, 30, 'xy-sk-pill'); }).join('');
     const books = [];
     for (let i = 0; i < 6; i++) {
@@ -78,7 +93,8 @@
     options = options || {};
     let shape;
     if (kind === 'overview') shape = overviewShape();
-    else if (kind === 'shelf') shape = shelfShape();
+    else if (kind === 'shelf') return shelfLoader();
+    else if (kind === 'videos') shape = videoShape();
     else if (kind === 'course') shape = courseShape();
     else if (kind === 'practice') shape = practiceShape();
     else if (kind === 'review') shape = reviewShape();
@@ -153,7 +169,7 @@
     if (view === 'overview') return 'overview';
     if (view === 'review') return 'review';
     if (view === 'practice') return parts[1] ? 'practice' : 'practiceHub';
-    if (view === 'learn') return !parts[1] || parts[1] === 'videos' ? 'shelf' : 'course';
+    if (view === 'learn') return !parts[1] ? 'shelf' : parts[1] === 'videos' ? 'videos' : 'course';
     if (view === 'ask') return 'ask';
     return 'generic';
   }

@@ -336,6 +336,17 @@
     document.querySelector('[data-ai-session-section]').hidden=!(state.view==='ask'||sidebarOverview);
     document.querySelector('.learning-center-nav').hidden=!inCenter;
     const navSection=document.querySelector('#stitchNavSection');if(navSection)navSection.hidden=!inCenter;
+    const courseSection = $('#sidebarCourseTitle');
+    const inCourses = state.view === 'learn';
+    courseSection.classList.toggle('is-current-section', inCourses);
+    courseSection.classList.remove('active');
+    courseSection.removeAttribute('aria-current');
+    const coursePage = location.hash.split('/')[2];
+    const currentSubpage = ['videos', 'bank'].includes(coursePage) ? coursePage : 'shelf';
+    $$('[data-course-nav]').forEach(link => {
+      if (inCourses && link.dataset.courseNav === currentSubpage) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
     document.querySelectorAll('[data-area]').forEach(a=>a.setAttribute('aria-current',(a.dataset.area==='center')===inCenter?'page':'false'));
     syncModeSwitcher(false);
     sidebarHub?.sync(state.view);

@@ -4,7 +4,7 @@
   if (!window.XueyaBookOpeningRequested) return;
   const html = document.documentElement;
   const animations = [];
-  let scene, observer, finished = false, started = false, timer;
+  let scene, observer, preview, finished = false, started = false;
   const blocked = [...document.querySelectorAll('.book-header,.book-main')];
   const previousInert = blocked.map(node => node.inert);
   blocked.forEach(node => { node.inert = true; });
@@ -12,7 +12,7 @@
     if (finished) return;
     finished = true;
     observer?.disconnect();
-    clearTimeout(timer);
+    preview = null;
     window.XueyaBookOpeningClearWatchdog?.();
     animations.forEach(animation => animation.cancel());
     scene?.remove();
@@ -30,18 +30,20 @@
     if (finished) return;
     if (document.hidden) {
       animations.forEach(animation => animation.pause());
-      clearTimeout(timer);
     } else if (!started) {
       // A native new tab can load in the background before it is painted.
       // Begin only once the user can actually see the book.
       requestAnimationFrame(() => requestAnimationFrame(inspect));
     } else {
       animations.forEach(animation => animation.play());
-      timer = setTimeout(finish, 900);
     }
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  window.XueyaBookOpening = {finish};
+  window.XueyaBookOpening = {finish, preview(source) {
+    if (finished || started) return;
+    preview = source;
+    inspect();
+  }};
   document.addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', finish, {once: true});
@@ -71,7 +73,8 @@
     hint.className = 'book-opening-hint';
     hint.textContent = '点击或按 Esc 跳过';
     scene.append(hint);
-    const space = element('book-opening-space', scene);
+    const stage = element('book-opening-stage', scene);
+    const space = element('book-opening-space', stage);
     const shadow = element('book-opening-shadow', space);
     const book = element('book-opening-book', space);
     const tint = source.style.getPropertyValue('--ccv-book-tint');
@@ -107,34 +110,48 @@
     element('book-opening-cover-back book-opening-paper-face', cover);
     element('book-opening-cover-light', front);
     const cast = element('book-opening-cast', right);
-    animate(space, [{transform:'translateY(16px) scale(.9) rotateX(8deg)'},
-      {transform:'translateY(0) scale(1) rotateX(0deg)'}], 300, 0, 'cubic-bezier(.22,.8,.28,1)');
-    animate(book, [{transform:'translateX(0)'},{transform:'translateX(50%)'}], 440, 30, 'cubic-bezier(.22,.8,.28,1)');
+    // Match the projected front face, including its translateZ and perspective.
+    const origin = window.XueyaBookOrigin;
+    const face = front.getBoundingClientRect();
+    const travel = origin ? 420 : 220;
+    const open = travel + 55;
+    const turn = 480, stagger = 105;
+    const lastPage = open + 160 + (count - 1) * stagger + turn;
+    let from = 'translate(0,14px) scale(.92)';
+    if (origin && face.width && face.height) {
+      const dx = (origin.x + origin.w / 2) * innerWidth - (face.left + face.width / 2);
+      const dy = (origin.y + origin.h / 2) * innerHeight - (face.top + face.height / 2);
+      from = 'translate(' + dx + 'px,' + dy + 'px) scale(' +
+        origin.w * innerWidth / face.width + ',' + origin.h * innerHeight / face.height + ')';
+    }
+    animate(space, [{transform:from}, {transform:'translate(0,0) scale(1,1)'}],
+      travel, 0, 'cubic-bezier(.24,.65,.26,1)');
+    animate(book, [{transform:'translateX(0)'},{transform:'translateX(50%)'}], 550, open, 'cubic-bezier(.32,.7,.28,1)');
     animate(cover, [{transform:'translateZ(8px) rotateY(0deg)'},
-      {transform:'translateZ(8px) rotateY(-168deg)'}], 430, 90, 'cubic-bezier(.25,.7,.25,1)');
-    animate(front.lastElementChild, [{opacity:0},{opacity:.45,offset:.5},{opacity:.1}], 430, 90, 'ease-out');
-    animate(cast, [{opacity:.55,transform:'scaleX(1)'},{opacity:.08,transform:'scaleX(.1)'}], 460, 80, 'ease-out');
+      {transform:'translateZ(8px) rotateY(-168deg)'}], 555, open, 'cubic-bezier(.32,.7,.25,1)');
+    animate(front.lastElementChild, [{opacity:0},{opacity:.45,offset:.5},{opacity:.1}], 555, open, 'ease-out');
+    animate(cast, [{opacity:.55,transform:'scaleX(1)'},{opacity:.08,transform:'scaleX(.1)'}], 575, open, 'ease-out');
     animate(shadow, [{transform:'translateX(0) scaleX(.85)',opacity:.55},
-      {transform:'translateX(-22%) scaleX(1.4)',opacity:.25}], 520, 0, 'cubic-bezier(.22,.8,.28,1)');
+      {transform:'translateX(0) scaleX(1.65)',opacity:.25}], 560, open, 'cubic-bezier(.22,.8,.28,1)');
     sheets.forEach(({sheet, strips}, index) => {
-      const delay = 190 + index * 55;
+      const delay = open + 160 + index * stagger;
       animate(sheet, [{transform:'translateZ(var(--depth)) rotateY(0deg)'},
-        {transform:'translateZ(' + (10 + index) + 'px) rotateY(-170deg)'}], 330, delay, 'cubic-bezier(.22,.75,.25,1)');
+        {transform:'translateZ(' + (10 + index) + 'px) rotateY(-170deg)'}], turn, delay, 'cubic-bezier(.32,.65,.24,1)');
       strips.slice(1).forEach((strip, segment) => {
         animate(strip, [{transform:'rotateY(0deg)'},{transform:'rotateY(-' + (7 + segment * 4) + 'deg)',offset:.45},
-          {transform:'rotateY(0deg)'}], 330, delay, 'ease-out');
+          {transform:'rotateY(0deg)'}], turn, delay, 'ease-out');
       });
     });
-    const expansion = animate(space, [{transform:'scale(1)'},{transform:'scale(' + Math.max(4.5, innerWidth / 260 * 1.35) + ')'}], 200, 420, 'cubic-bezier(.4,0,.2,1)');
-    animate(scene, [{opacity:1},{opacity:0}], 140, 460, 'ease-in');
+    // Separate wrapper so the delayed zoom's backwards fill cannot cancel the flight.
+    const expansion = animate(stage, [{transform:'scale(1)'},{transform:'scale(' + Math.max(4.5, innerWidth / 260 * 1.35) + ')'}], 245, lastPage - 65, 'cubic-bezier(.4,0,.2,1)');
+    animate(scene, [{opacity:1},{opacity:0}], 190, lastPage - 20, 'ease-in');
     // Leave the true course layout unscaled, revealing it beneath the expanding book.
     html.classList.add('book-opening-revealed');
     expansion.finished.then(finish).catch(finish);
-    timer = setTimeout(finish, 900);
   }
   function inspect() {
     try {
-      const source = document.querySelector('.ccv-course-hero__cover');
+      const source = preview || document.querySelector('.ccv-course-hero__cover');
       if (source) play(source);
       else if (document.querySelector('#bookContent .ccv-error')) finish();
     } catch (_) { finish(); }

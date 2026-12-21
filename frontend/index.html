@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="css/stitch-theme.css?v=20261221-37">
   <link rel="stylesheet" href="css/course-star-map.css">
 <link rel="stylesheet" href="css/course-center.css">
+<link rel="stylesheet" href="css/course-books.css">
   <link rel="stylesheet" href="css/katex.min.css">
   <link rel="stylesheet" href="css/learn-hub.css">
 <link rel="stylesheet" href="css/exam408-center.css?v=20261221-38">
@@ -149,6 +150,7 @@
   <script src="js/sidebar-hub.js?v=20261221-30" defer></script>
   <script src="js/ui/chat-scroll.js" defer></script>
   <script src="js/study-companion.js" defer></script>
+  <script src="js/course-books.js" defer></script>
   <script src="js/course-center.js" defer></script>
   <script src="js/learn-hub.js" defer></script>
 <script src="js/exam408-center.js?v=20261221-37" defer></script>
@@ -166,8 +168,14 @@
             <strong>星途</strong></a>
           <nav class="site-nav home-nav" aria-label="首页导航"><a href="#possibilities">功能演示</a><a href="#evidence">原文引用</a><a href="#rhythm">练习巩固</a><a href="#learning-path">学习路线</a></nav>
           <div class="home-header-actions">
-            <button type="button" class="home-appearance-trigger" data-open-settings aria-haspopup="dialog" aria-label="主题与设置" title="主题与设置"><span class="home-appearance-icon" aria-hidden="true"></span><span class="home-appearance-label">外观</span></button>
-            <a class="button button-blue header-cta" href="#space/overview">进入学习空间 <span data-icon="arrow"></span></a>
+            <button type="button" class="home-appearance-trigger" data-open-settings aria-haspopup="dialog" aria-label="主题与设置" title="主题与设置">
+              <span class="home-action-beam" aria-hidden="true"></span>
+              <span class="home-appearance-icon" aria-hidden="true"></span><span class="home-appearance-label">外观</span>
+            </button>
+            <a class="button button-blue header-cta" href="#space/overview">
+              <span class="home-action-beam" aria-hidden="true"></span>
+              进入学习空间 <span data-icon="arrow"></span>
+            </a>
           </div>
         </div>
       </header>
@@ -475,7 +483,14 @@
               <span class="sidebar-section-title">学习中心</span>
             </div>
             <nav class="space-nav learning-center-nav flex flex-col gap-1" aria-label="学习中心导航">
-              <a href="#space/learn" data-view="learn" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">school</span><span class="sidebar-text">课程学习</span></a>
+              <div class="sidebar-course-group" role="group" aria-labelledby="sidebarCourseTitle">
+                <a id="sidebarCourseTitle" href="#space/learn" data-view="learn" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant" aria-label="课程学习"><span class="material-symbols-outlined" aria-hidden="true">school</span><span class="sidebar-text">课程学习</span></a>
+                <ul class="sidebar-course-links">
+                  <li><a href="#space/learn" data-course-nav="shelf" class="sidebar-nav-item" aria-label="课程书架"><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span><span class="sidebar-text">课程书架</span></a></li>
+                  <li><a href="#space/learn/videos" data-course-nav="videos" class="sidebar-nav-item" aria-label="视频课程"><span class="material-symbols-outlined" aria-hidden="true">play_circle</span><span class="sidebar-text">视频课程</span></a></li>
+                  <li><a href="#space/learn/bank" data-course-nav="bank" class="sidebar-nav-item" aria-label="课程题库"><span class="material-symbols-outlined" aria-hidden="true">quiz</span><span class="sidebar-text">课程题库</span></a></li>
+                </ul>
+              </div>
               <a href="#space/practice/hot100" data-view="algorithms" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">code</span><span class="sidebar-text">算法学习</span></a>
               <a href="#space/exam408" data-view="exam408" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">quiz</span><span class="sidebar-text">408考研学习</span></a>
               <a href="#space/review" data-view="review" class="sidebar-nav-item flex items-center gap-3 px-3 py-2 rounded-xl text-on-surface-variant"><span class="material-symbols-outlined">edit_note</span><span class="sidebar-text">错题本</span></a>

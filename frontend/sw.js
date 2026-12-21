@@ -1,6 +1,6 @@
 /* Cache only the public application shell. API responses and account data are never cached here. */
 'use strict';
-const CACHE='xueya-public-shell-20261221-qa-audit-v1';
+const CACHE='xueya-public-shell-20261221-book-merge-v1';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch('./',{cache:'reload'});
   if(!response.ok)throw Error('Shell unavailable');
@@ -8,6 +8,10 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.put(new URL('./',self.location).href,response);
   const paths=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg))"/g)].map(match=>new URL(match[1],self.location).href);
   paths.push(new URL('assets/material-symbols-outlined.woff2',self.location).href);
+  paths.push(new URL('assets/earth-night.jpg',self.location).href);
+  for(const course of ['operating-system','database','machine-learning','ai-agent']){
+    paths.push(new URL('assets/cover-'+course+'.svg',self.location).href);
+  }
   for(const path of ['book.html','css/book-page.css','js/book-page.js','css/book-opening-animation.css','js/book-opening-animation.js','css/theme-presets.css','js/theme-presets.js','js/interaction-fx.js','js/comfort-preferences.js','js/preferences-extra.js'])paths.push(new URL(path,self.location).href);
   await cache.addAll([...new Set(paths.filter(url=>new URL(url).origin===self.location.origin))]);
   await self.skipWaiting();

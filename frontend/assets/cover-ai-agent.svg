@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+  <title>智能体的推理规划、工具调用与观察反馈</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path stroke="#ffdfa4" d="M0 0V5" stroke-width="2"/>
+    </pattern>
+    <path id="arrow" d="M-6-4 0 5 6-4" fill="#ffdda1"/>
+    <circle id="port" r="4" fill="#ffe5b6"/>
+  </defs>
+  <rect width="360" height="280" fill="#68283f"/>
+  <circle cx="123" cy="128" r="104" fill="#8a3645"/>
+  <g fill="none" stroke="#efab69">
+    <circle cx="123" cy="128" r="93" stroke-dasharray="1 5" stroke-width="7"/>
+    <circle cx="123" cy="128" r="103"/>
+    <path d="M29 129H213M123 15V240" stroke-dasharray="6 4"/>
+  </g>
+  <!-- Section through the actuator, articulated neck and optical sensor. -->
+  <g stroke="#401e33" stroke-width="3" stroke-linejoin="round">
+    <path fill="#402238" d="M38 280v-25l51-24 11-62 52 11-4 49 45 25 6 26"/>
+    <path fill="#df844b" d="M74 280v-29l30-20 6-54 28 10-5 46 33 22v25"/>
+    <path fill="none" stroke="#ffe3b0" d="m97 193 51 14m-52-3 51 14m-54-3 52 14"/>
+    <path fill="#f6c07a" d="M25 282q7-34 62-50l21 17 36-14q36 6 57 47"/>
+    <path fill="url(#hatch)" d="m60 281 14-20 27 20m72 0-20-25-25 25"/>
+    <path fill="#f6ad63" d="M68 149 62 100q6-46 64-47 57-1 66 50l-4 21 16 27-14 4-2 11-8 5 5 6-6 18-34 3-46-33Z"/>
+    <path fill="#ffe4ad" d="M57 113Q53 52 115 46q56-5 75 38l-30 5-21 27-45 5-20 35-16-9Z"/>
+    <path fill="#c86141" d="M57 112 78 83l44-1 19 20-14 14-33 5-20 35-16-9Z"/>
+    <path fill="#411f33" d="m153 108 41-7-6 25-30 8-13-8Z"/>
+    <path stroke="none" fill="#fff3c4" d="m161 118 27-8-4 9-21 5Z"/>
+    <path fill="#ffe6ae" d="m126 135 22 1 18 18 23 1-3 10-19 2 17 10-6 17-32 3-30-39Z"/>
+    <path fill="#953d40" d="m111 151 18-6 18 22 18 3-10 15-14-3Z"/>
+    <path fill="#46213a" d="M54 111h40v49H54z"/>
+    <rect x="48" y="120" width="14" height="30" rx="4" fill="#d9804b"/>
+    <circle cx="100" cy="131" r="37" fill="#f5be71"/>
+    <circle cx="100" cy="131" r="29" fill="#69243b"/>
+    <circle cx="100" cy="131" r="23" stroke="#fcc78a" stroke-dasharray="2 4" fill="none"/>
+    <circle cx="100" cy="131" r="14" fill="#ffe2a8"/>
+    <path fill="none" d="m82 72 13-10h31l10 10h27m-77 0h34m-28 60h16m-8-8v16"/>
+  </g>
+  <!-- Closed loop: plan, invoke a tool, observe its result, plan again. -->
+  <g stroke="#ffdda1" fill="none" stroke-width="2.5">
+    <path d="M193 81h33V46h30M280 70v37m0 60v35m-25 27h-29v-50h-26"/>
+    <path d="M303 229h31V46h-30" stroke-dasharray="4 5"/>
+    <circle cx="280" cy="46" r="24"/><circle cx="280" cy="137" r="26"/><circle cx="280" cy="229" r="24"/>
+    <path d="M280 37v9m-11 10V46h22v10m-16 72-9 9 9 9m10-18 9 9-9 9m-2-20-6 22"/>
+    <path d="M263 229q17-21 34 0-17 21-34 0Z"/>
+  </g>
+  <use href="#port" x="280" y="36"/><use href="#port" x="269" y="56"/><use href="#port" x="291" y="56"/>
+  <circle cx="280" cy="229" r="6" fill="#ffe5b6"/>
+  <use href="#arrow" transform="translate(249 46) rotate(-90)"/><use href="#arrow" x="280" y="103"/>
+  <use href="#arrow" x="280" y="197"/><use href="#arrow" transform="translate(334 100) rotate(180)"/>
+  <use href="#arrow" transform="translate(203 179) rotate(90)"/>
+</svg>

@@ -103,7 +103,8 @@ def test_routes_follow_the_prd_route_table():
 def test_every_asset_indexed_by_index_html_exists():
     html = read('index.html')
     for value in re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', html):
-        assert (ROOT / value).exists(), f'index.html references missing {value}'
+        asset_path = value.split('?', 1)[0].split('#', 1)[0]
+        assert (ROOT / asset_path).exists(), f'index.html references missing {value}'
 
 
 def test_the_workspace_still_opens_route_never_guards_a_missing_module():

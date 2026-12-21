@@ -10,20 +10,15 @@
   .lh-mode-shelf .lh-head{display:block}
   .lh-quote{margin-top:10px;font-size:16px}
 }
-.lh-tabs{display:flex;gap:26px;border-bottom:1px solid rgba(148,163,184,.18);margin:12px 0 20px}
-.lh-tab{position:relative;background:none;border:0;padding:9px 1px 12px;color:#a3aec2;font-size:14px;cursor:pointer}
-.lh-tab:hover{color:#d8dded}
-.lh-tab:focus-visible{outline:2px solid #bcb0f8;outline-offset:3px;border-radius:4px}
-.lh-tab.is-active{color:#e7eaf3;font-weight:600}
-.lh-tab.is-active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#bcb0f8;border-radius:2px}
+.lh-head + .lh-pane{margin-top:20px}
 .lh-pane{min-width:0}
-.lh-mode-course .lh-head,.lh-mode-course .lh-tabs{display:none}
 .lh-video-pane{padding:2px 0 24px}
 .lh-bank-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
 .lh-search{display:flex;align-items:center;gap:8px;flex:1;min-width:240px;background:#1b2231;border:1px solid #384258;border-radius:9px;padding:8px 12px}
 .lh-search .material-symbols-outlined{font-size:18px;color:#8f9bb1}
-.lh-search input{background:none;border:0;outline:none;color:#e7eaf3;font-size:14px;flex:1}
-.lh-bank-toolbar select{background:#1b2231;border:1px solid #384258;border-radius:9px;color:#d7ddeb;padding:9px 12px;font-size:13px}
+.lh-search input{background:none;border:0;outline:none;color:#e7eaf3;font-size:14px;flex:1;min-width:0}
+.lh-bank-toolbar select{background:#1b2231;border:1px solid #384258;border-radius:9px;color:#d7ddeb;padding:9px 12px;font-size:13px;max-width:100%}
+.lh-bank-toolbar .practice-select{min-width:0;max-width:100%}
 .lh-bank-count{font-size:12px;color:#97a3b8;margin-left:auto}
 .lh-bank-list{display:flex;flex-direction:column;gap:8px}
 .lh-bank-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#1b2231;border:1px solid rgba(148,163,184,.14);border-radius:10px;text-decoration:none;color:inherit}
@@ -36,4 +31,10 @@
 .lh-loading,.lh-empty,.lh-error,.lh-note{padding:18px 2px;color:#97a3b8;font-size:13px}
 .lh-error{color:#f0b3b3}
 .lh-note{font-size:12px;color:#8793a8;padding:6px 2px}
-@media (max-width:700px){.lh-head h1{font-size:24px}.lh-tabs{gap:18px;overflow-x:auto}.lh-bank-toolbar{gap:8px}.lh-bank-count{margin-left:0}.lh-bank-row{padding:10px}}
+@media (max-width:700px){.lh-head h1{font-size:24px}.lh-bank-toolbar{gap:8px}.lh-bank-count{margin-left:0}.lh-bank-row{padding:10px}}
+@media (max-width:700px){
+  .lh-bank-toolbar .lh-search{flex:1 0 100%;min-width:0;box-sizing:border-box}
+  .lh-bank-toolbar > select,.lh-bank-toolbar > .practice-select{flex:1 1 92px;min-width:0}
+  .lh-bank-toolbar .practice-select-trigger{width:100%;min-width:0}
+  .lh-bank-count{flex-basis:100%}
+}

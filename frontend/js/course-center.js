@@ -390,7 +390,6 @@
       });
   }
   function shelfCourses() {
-    var courses = (S.shelfMeta || []).map(function (item) { return item.course; });
     var term = S.shelfSearch.trim().toLocaleLowerCase();
     return (S.shelfMeta || []).filter(function (item) {
       var course = item.course;
@@ -428,59 +427,64 @@
     };
   }
   function courseKey(course) { return String((course && course.id) || '').toLowerCase(); }
-  function bookArt(course) {
+  // Keep each subject's palette and illustration together across the shelf and book pages.
+  function bookDesign(course) {
     var id = courseKey(course);
-    var svg = function (inner) { return '<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>'; };
-    if (id.indexOf('data-structures') >= 0) {
-      return svg('<path d="M110 24 64 58M110 24 156 58M64 58 40 92M64 58 88 92M156 58 132 92M156 58 180 92"/><g fill="currentColor" stroke="none"><circle cx="110" cy="24" r="6"/><circle cx="64" cy="58" r="5"/><circle cx="156" cy="58" r="5"/><circle cx="40" cy="92" r="3.5"/><circle cx="88" cy="92" r="3.5"/><circle cx="132" cy="92" r="3.5"/><circle cx="180" cy="92" r="3.5"/></g>');
-    }
-    if (id.indexOf('organization') >= 0) {
-      return svg('<rect x="80" y="34" width="60" height="62" rx="7"/><rect x="96" y="50" width="28" height="30" rx="3"/><path d="M80 49H61m0 0V33m0 0h19m59 16h19m0 0V33m0 0h-19M80 83H61m0 0v16m0 0h19m59-16h19m0 0v16m0 0h-19M96 42v8M124 42v8M96 80v8M124 80v8"/><g fill="currentColor" stroke="none"><circle cx="70" cy="33" r="2.4"/><circle cx="150" cy="33" r="2.4"/><circle cx="70" cy="99" r="2.4"/><circle cx="150" cy="99" r="2.4"/></g>');
-    }
-    if (id.indexOf('operating') >= 0) {
-      return svg('<path d="M28 27h136" opacity=".5"/><rect x="38" y="34" width="58" height="17" rx="4"/><rect x="104" y="34" width="34" height="17" rx="4" opacity=".55"/><rect x="56" y="61" width="82" height="17" rx="4"/><path d="M25 96h52M25 108h76M25 120h43" opacity=".55"/><path d="M154 57v50M154 70h20M154 88h20M154 106h20" opacity=".65"/><g fill="currentColor" stroke="none"><circle cx="180" cy="57" r="3"/><circle cx="180" cy="88" r="3"/><circle cx="180" cy="106" r="3"/></g>');
-    }
-    if (id.indexOf('network') >= 0) {
-      return svg('<path d="M38 30 110 61 182 30M38 100 110 69 182 100M38 30v70M182 30v70M110 61v8"/><g fill="currentColor" stroke="none"><circle cx="38" cy="30" r="5"/><circle cx="110" cy="61" r="8"/><circle cx="182" cy="30" r="5"/><circle cx="38" cy="100" r="5"/><circle cx="182" cy="100" r="5"/><circle cx="74" cy="47" r="2.2"/><circle cx="146" cy="47" r="2.2"/></g><path d="M74 47h72" stroke-dasharray="2 6" opacity=".5"/>');
-    }
-    if (id.indexOf('database') >= 0) {
-      return svg('<rect x="22" y="24" width="82" height="26" rx="4"/><path d="M22 36h82M22 47h82" opacity=".45"/><path d="M44 50v10m0 0h26m0 0v7" opacity=".65"/><rect x="72" y="67" width="92" height="28" rx="4"/><path d="M72 80h92M72 91h92" opacity=".45"/><rect x="142" y="24" width="56" height="26" rx="4"/><path d="M142 36h56M142 47h56" opacity=".45"/><path d="M170 50v10m0 0h-52m0 0v7" opacity=".65"/><g fill="currentColor" stroke="none"><circle cx="30" cy="30" r="2"/><circle cx="80" cy="73" r="2"/><circle cx="150" cy="30" r="2"/></g>');
-    }
-    if (id.indexOf('machine-learning') >= 0) {
-      return svg('<path d="M32 18v92h164" opacity=".6"/><path d="M44 25v84M32 104h156" opacity=".28"/><path d="M48 88C82 76 94 40 126 34c28-6 40 12 60 4"/><g fill="currentColor" stroke="none"><circle cx="60" cy="74" r="4"/><circle cx="78" cy="80" r="4"/><circle cx="92" cy="60" r="4"/><circle cx="116" cy="48" r="4"/><rect x="126" y="28" width="5" height="5" transform="rotate(45 128.5 30.5)"/><rect x="152" y="34" width="5" height="5" transform="rotate(45 154.5 36.5)"/><rect x="166" y="30" width="5" height="5" transform="rotate(45 168.5 32.5)"/></g>');
-    }
-    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) {
-      return svg('<path d="M45 34 94 22 143 38 178 30M45 66 94 52 143 68 178 58M45 98 94 84 143 98 178 88M45 34v64M94 22v62M143 38v60M178 30v58"/><path d="M45 34 94 52M45 66 94 52M94 22 143 38M94 52 143 68M94 84 143 98M143 38 178 58M143 68 178 58M143 98 178 88" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="45" cy="34" r="3.5"/><circle cx="45" cy="66" r="3.5"/><circle cx="45" cy="98" r="3.5"/><circle cx="94" cy="22" r="3.5"/><circle cx="94" cy="52" r="3.5"/><circle cx="94" cy="84" r="3.5"/><circle cx="143" cy="38" r="3.5"/><circle cx="143" cy="68" r="3.5"/><circle cx="143" cy="98" r="3.5"/><circle cx="178" cy="30" r="3.5"/><circle cx="178" cy="58" r="3.5"/><circle cx="178" cy="88" r="3.5"/></g>');
-    }
-    if (id.indexOf('agent') >= 0) {
-      return svg('<rect x="82" y="44" width="56" height="44" rx="9"/><path d="M110 44V26M110 26l10-8M110 26l-10-8" opacity=".7"/><rect x="18" y="20" width="44" height="22" rx="5"/><rect x="18" y="88" width="44" height="22" rx="5"/><rect x="158" y="20" width="44" height="22" rx="5"/><rect x="158" y="88" width="44" height="22" rx="5"/><path d="M62 31h10c8 0 10 8 10 18M62 99h10c8 0 10-8 10-18M148 31h-10c-8 0-10 8-10 18M148 99h-10c-8 0-10-8-10-18" opacity=".8"/><path d="M38 20V8h36M38 110V122h36M182 20V8h-36M182 110V122h-36" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="28" cy="31" r="2.5"/><circle cx="28" cy="99" r="2.5"/><circle cx="192" cy="31" r="2.5"/><circle cx="192" cy="99" r="2.5"/><circle cx="110" cy="66" r="5"/></g>');
-    }
-    return svg('<path d="M40 78 92 42 150 54 180 92"/><ellipse cx="110" cy="70" rx="58" ry="18" transform="rotate(-12 110 70)" opacity=".5"/><circle cx="40" cy="78" r="4"/><circle cx="92" cy="42" r="4"/><circle cx="150" cy="54" r="4"/><circle cx="180" cy="92" r="4"/>');
-  }
-  function bookTint(course) {
-    var id = courseKey(course);
-    if (id.indexOf('data-structures') >= 0) return '#40386b';
-    if (id.indexOf('organization') >= 0) return '#29475e';
-    if (id.indexOf('operating') >= 0) return '#30504d';
-    if (id.indexOf('network') >= 0) return '#3d435f';
-    if (id.indexOf('database') >= 0) return '#51443d';
-    if (id.indexOf('machine-learning') >= 0) return '#304e60';
-    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) return '#49365b';
-    if (id.indexOf('agent') >= 0) return '#514064';
-    var hash = 0; for (var i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) % 997;
-    return ['#3a2f6e', '#22384d', '#2f3355', '#3c2b4e'][hash % 4];
-  }
-  function bookInk(course) {
-    var id = courseKey(course);
-    if (id.indexOf('data-structures') >= 0) return '#cabdf2';
-    if (id.indexOf('organization') >= 0) return '#a9d6ee';
-    if (id.indexOf('operating') >= 0) return '#a9ddcd';
-    if (id.indexOf('network') >= 0) return '#b3c6f2';
-    if (id.indexOf('database') >= 0) return '#e8c39a';
-    if (id.indexOf('machine-learning') >= 0) return '#aedae8';
-    if (id.indexOf('deep-learning') >= 0 || id.indexOf('deeplearning') >= 0) return '#d9b9ee';
-    if (id.indexOf('agent') >= 0) return '#d7bcf4';
-    return '#c7bdf0';
+    if (id.includes('data-structures')) return {
+      tint: '#6544b2', ink: '#e3d1ff',
+      art: '<path d="M110 24 66 64 40 104M66 64l26 40M110 24l44 40-26 40M154 64l26 40"/>' +
+        '<g fill="currentColor"><circle cx="110" cy="24" r="11"/><circle cx="66" cy="64" r="8"/><circle cx="154" cy="64" r="8"/></g>' +
+        '<g fill="var(--ccv-book-tint)"><circle cx="40" cy="104" r="6"/><circle cx="92" cy="104" r="6"/><circle cx="128" cy="104" r="6"/><circle cx="180" cy="104" r="6"/></g>'
+    };
+    if (id.includes('organization')) return {
+      tint: '#1565a4', ink: '#a8edff',
+      art: '<rect x="70" y="25" width="80" height="80" rx="10" fill="currentColor" fill-opacity=".12"/>' +
+        '<path d="M87 25V12m15 13V12m16 13V12m15 13V12M87 105v13m15-13v13m16-13v13m15-13v13M70 42H55m15 15H44m26 16H44m26 15H55M150 42h15m-15 15h26m-26 16h26m-26 15h15"/>' +
+        '<rect x="89" y="44" width="42" height="42" rx="5" fill="currentColor" fill-opacity=".32"/><path d="M98 67V53h13M122 63v14h-13"/>'
+    };
+    if (id.includes('operating')) return {
+      tint: '#087860', ink: '#adffda',
+      art: '<path opacity=".55" d="M41 78H30V15h116v10M54 93H42V30h119v10"/>' +
+        '<rect x="56" y="45" width="128" height="68" rx="7" fill="currentColor" fill-opacity=".1"/>' +
+        '<path d="M56 63h128M71 54h1m7 0h1m7 0h1M75 76l10 10-10 10m19 0h20M146 77h22v19h-22z"/>'
+    };
+    if (id.includes('network')) return {
+      tint: '#394fbb', ink: '#c1deff',
+      art: '<circle cx="110" cy="65" r="49" fill="currentColor" fill-opacity=".1"/>' +
+        '<g opacity=".7"><ellipse cx="110" cy="65" rx="23" ry="49"/><path d="M61 65h98M69 39q41 18 82 0M69 91q41-18 82 0"/></g>' +
+        '<ellipse cx="110" cy="65" rx="82" ry="21" transform="rotate(-24 110 65)"/>' +
+        '<g fill="currentColor"><circle cx="42" cy="103" r="5"/><circle cx="173" cy="25" r="6"/><circle cx="106" cy="44" r="4"/></g>'
+    };
+    if (id.includes('database')) return {
+      tint: '#ab5826', ink: '#ffe2a6',
+      art: '<path d="M56 31v66a54 17 0 0 0 108 0V31" fill="currentColor" fill-opacity=".12"/>' +
+        '<ellipse cx="110" cy="31" rx="54" ry="17" fill="currentColor" fill-opacity=".27"/>' +
+        '<path d="M56 53a54 17 0 0 0 108 0M56 75a54 17 0 0 0 108 0M72 51l9 3m-9 19 9 3m-9 19 9 3"/>'
+    };
+    if (id.includes('machine-learning')) return {
+      tint: '#117387', ink: '#a1f9ff',
+      art: '<path d="M37 14v97h151M51 96C91 88 94 35 131 35c19 0 29 12 52-5"/>' +
+        '<path d="M37 45h147M37 78h147M89 14v97M139 14v97" stroke-dasharray="2 8" opacity=".35"/>' +
+        '<g fill="currentColor" stroke="none"><circle cx="59" cy="78" r="5"/><circle cx="82" cy="93" r="5"/><circle cx="99" cy="70" r="5"/><circle cx="114" cy="49" r="5"/><circle cx="132" cy="23" r="5"/><circle cx="155" cy="53" r="5"/><circle cx="176" cy="25" r="5"/></g>'
+    };
+    if (id.includes('deep-learning') || id.includes('deeplearning')) return {
+      tint: '#933a88', ink: '#ffd0f1',
+      art: '<path d="M44 40 110 17 176 40 110 65 44 40 110 113 176 40M44 90 110 17 176 90 110 65 44 90 110 113 176 90" opacity=".7"/>' +
+        '<g fill="currentColor"><circle cx="44" cy="40" r="7"/><circle cx="44" cy="90" r="7"/><circle cx="110" cy="17" r="7"/><circle cx="110" cy="65" r="9"/><circle cx="110" cy="113" r="7"/><circle cx="176" cy="40" r="7"/><circle cx="176" cy="90" r="7"/></g>'
+    };
+    if (id.includes('agent')) return {
+      tint: '#b03e50', ink: '#ffdbba',
+      art: '<rect x="57" y="39" width="106" height="70" rx="22" fill="currentColor" fill-opacity=".15"/>' +
+        '<path d="M110 38V23M57 62H46v24h11m106-24h11v24h-11M96 89q14 11 28 0"/>' +
+        '<circle cx="110" cy="16" r="7" fill="currentColor"/><path d="M88 62v10m44-10v10" stroke-width="8"/>' +
+        '<path d="m176 12 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="currentColor" stroke="none"/>'
+    };
+    var hash = 0;
+    for (var i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) % 997;
+    return {
+      tint: ['#51418d', '#215577', '#453d78', '#733d65'][hash % 4], ink: '#e5dcff',
+      art: '<path d="M40 78 92 42 150 54 180 92"/><ellipse cx="110" cy="70" rx="58" ry="18" transform="rotate(-12 110 70)" opacity=".5"/><circle cx="40" cy="78" r="4"/><circle cx="92" cy="42" r="4"/><circle cx="150" cy="54" r="4"/><circle cx="180" cy="92" r="4"/>'
+    };
   }
 
   function continueMarkup() {
@@ -501,74 +505,54 @@
       '<a class="ccv-btn ccv-btn--primary" data-ccv-continue-course="' + esc(last.course) + '" href="' + esc(bookUrl(last.course, suffix)) + '" target="_blank" rel="noopener">继续学习 →</a></div>';
   }
 
-  function bookCardMarkup(meta, index) {
-    var course = meta.course;
-    var counts = metaCounts(meta);
-    var p = percent(counts.attempted, counts.questions);
-    var personal = isPersonal(course);
-    var disabled = !!counts.error;
-    var lastBadge = S.last && S.last.course === course.id;
-    var inner = '<span class="ccv-book__cover" style="--ccv-book-tint:' + bookTint(course) + ';--ccv-book-ink:' + bookInk(course) + '">' +
-      '<span class="ccv-book__spine" aria-hidden="true"></span>' +
-      '<span class="ccv-book__kicker">' + esc(personal ? '个人课程' : '平台课程') + '</span>' +
-      '<strong class="ccv-book__name">' + esc(course.name) + '</strong>' +
-      '<span class="ccv-book__art" aria-hidden="true">' + bookArt(course) + '</span>' +
-      '<span class="ccv-book__imprint">' + esc(course.category || '计算机核心课程') + '</span>' +
-      '</span>' +
-      '<span class="ccv-book__caption">' +
-      '<span class="ccv-book__title-row"><strong>' + esc(course.name) + '</strong>' + (lastBadge ? '<span class="ccv-chip ccv-chip--soft">上次学习</span>' : '') + '</span>' +
-      '<span class="ccv-book__meta">' + esc(course.category || '课程') + ' · ' + esc(personal ? '个人课程' : '平台课程') + '</span>' +
-      '<span class="ccv-book__stats">' + (meta.pending ? '正在读取课程统计…' : counts.error ? '内容暂不可读' : counts.chapters + ' 章 · ' + counts.nodes + ' 个知识点') + '</span>' +
-      (meta.pending ? '<span class="ccv-book__progress-note">正在读取学习进度…</span>' : counts.error ? '<span class="ccv-book__progress-note">课程内容读取失败，稍后重试</span>' :
-        '<span class="ccv-book__progress"><span class="ccv-bar" role="img" aria-label="学习进度 ' + p + '%"><i style="width:' + p + '%"></i></span><small>' + p + '% · 已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题</small></span>') +
-      '</span>';
-    if (disabled) return '<div class="ccv-book is-disabled" aria-label="' + esc(course.name) + '，内容暂不可读">' + inner + '</div>';
-    return '<a class="ccv-book" data-ccv-open-course="' + esc(course.id) + '" href="' + esc(bookUrl(course.id).replace('#', '&openAnimation=1#')) + '" target="_blank" rel="noopener" aria-label="打开课程 ' + esc(course.name) + '（新标签页）">' + inner + '</a>';
-  }
+  var books = root.createCourseBooks({esc, bookDesign, metaCounts, percent, bookUrl, isPersonal});
+  var coverMarkup = books.coverMarkup;
 
   function renderShelf() {
     if (!S.host) return;
+    if (S.shelfLoading) {
+      S.host.innerHTML = skeletonState('shelf', '正在寻找图书');
+      return;
+    }
     var chips = '<div class="ccv-chips" role="group" aria-label="课程分类">' + shelfFilters().map(function (item) {
       return '<button type="button" class="ccv-chip' + (S.shelfFilter === item.id ? ' is-active' : '') + '" data-ccv-shelf-filter="' + esc(item.id) + '" aria-pressed="' + (S.shelfFilter === item.id) + '">' + esc(item.label) + '</button>';
     }).join('') + '</div>';
     var search = '<label class="ccv-search"><span class="material-symbols-outlined" aria-hidden="true">search</span>' +
       '<input type="search" data-ccv-shelf-search value="' + esc(S.shelfSearch) + '" placeholder="搜索课程、学科或简介" aria-label="搜索课程"></label>';
-    var body;
+    var body, list = [];
     if (S.shelfError) {
       body = unifiedError('课程书架读取失败', S.shelfError, 'data-ccv-retry-shelf', '#space/overview');
-    } else if (!S.shelf) {
-      body = skeletonState('shelf', '正在读取课程目录');
-    } else if (!S.shelf.length) {
+    } else if (!S.shelf || !S.shelf.length) {
       body = emptyState('暂无已发布课程', '课程目录服务可用，但当前账号没有可见的已发布课程。');
     } else {
-      var list = shelfCourses();
+      list = shelfCourses();
       if (!list.length) {
         body = emptyState('没有匹配的课程', '换个关键词或切换分类看看。');
       } else {
-        var groups = [];
-        var basicIds = ['course-data-structures', 'course-computer-organization', 'course-operating-system', 'course-computer-network', 'course-database'];
-        var frontierIds = ['course-machine-learning', 'course-deep-learning', 'course-ai-agent'];
-        var platform = list.filter(function (item) { return !isPersonal(item.course); });
-        var personal = list.filter(function (item) { return isPersonal(item.course); });
-        function groupOf(item) { var id = courseKey(item.course); return basicIds.indexOf(id) >= 0 ? 'basic' : frontierIds.indexOf(id) >= 0 ? 'frontier' : 'other'; }
-        var basic = basicIds.map(function (id) { return platform.filter(function (item) { return courseKey(item.course) === id; })[0]; }).filter(Boolean);
-        var frontier = frontierIds.map(function (id) { return platform.filter(function (item) { return courseKey(item.course) === id; })[0]; }).filter(Boolean);
-        var other = platform.filter(function (item) { return groupOf(item) === 'other'; });
-        if (basic.length) groups.push('<section class="ccv-shelf-group"><h2>计算机专业基础</h2><div class="ccv-books-grid">' + basic.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
-        if (frontier.length) groups.push('<section class="ccv-shelf-group"><h2>人工智能与前沿技术</h2><div class="ccv-books-grid">' + frontier.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
-        if (other.length) groups.push('<section class="ccv-shelf-group"><h2>其他平台课程</h2><div class="ccv-books-grid">' + other.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
-        if (personal.length) groups.push('<section class="ccv-shelf-group"><h2>我的自建课程</h2><div class="ccv-books-grid">' + personal.map(function (item) { return bookCardMarkup(item, item.index); }).join('') + '</div></section>');
-        body = groups.join('');
+        list.sort(function (a,b) { return books.rank(a.course)-books.rank(b.course); });
+        body = books.markup(list);
       }
     }
     S.host.innerHTML = '<div class="ccv-root">' + continueMarkup() +
       '<div class="ccv-shelf-toolbar">' + chips + search + '</div>' +
-      body +
-      '<p class="ccv-footnote">课程正文、题目与来源来自本地 catalog 服务；未发布课程不会出现可点击空壳。</p></div>';
-    bindShelf();
+      body + '</div>';
+    bindShelf(list);
   }
-  function bindShelf() {
+  // Carry only viewport-relative geometry across the native noopener navigation.
+  function locateCover(event) {
+    if (event.defaultPrevented || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var link = event.currentTarget;
+    var original = link.getAttribute('href').replace(/&coverBox=[^&#]*/, '');
+    var rect = link.closest('dialog').querySelector('.cb-turn').getBoundingClientRect();
+    if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
+    var box = [rect.left / innerWidth, rect.top / innerHeight, rect.width / innerWidth, rect.height / innerHeight];
+    var href = original.replace('#', '&coverBox=' + box.map(function (v) { return Math.round(v * 10000); }).join(',') + '#');
+    link.setAttribute('href', href);
+    setTimeout(function () { if (link.getAttribute('href') === href) link.setAttribute('href', original); }, 0);
+  }
+  function bindShelf(items) {
     if (!S.host) return;
+    books.bind(S.host, items, locateCover);
     S.host.querySelectorAll('[data-ccv-shelf-filter]').forEach(function (button) {
       button.onclick = function () { S.shelfFilter = button.dataset.ccvShelfFilter; renderShelf(); };
     });
@@ -589,7 +573,14 @@
     renderCourse();
     var courseId = S.courseId;
     Promise.all([
-      api('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/graph'),
+      api('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/graph').then(function (graph) {
+        if (token === S.token && S.mounted && graph.course && root.XueyaBookOpening?.preview) {
+          var template = document.createElement('template');
+          template.innerHTML = coverMarkup(graph.course, 'ccv-book__cover');
+          root.XueyaBookOpening.preview(template.content.firstElementChild);
+        }
+        return graph;
+      }),
       api('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/progress').catch(function () { return { questionCount: 0, attempted: 0, mastered: 0, latest: [] }; }),
       api('/api/learning/space/catalog/mastery').catch(function () { return { courses: [] }; }),
       api('/api/learning/space/catalog/exam-frequency').catch(function () { return null; })
@@ -1129,25 +1120,24 @@
     var course = S.course || {};
     if (S.tab === 'overview') {
       return '<header class="ccv-course-hero">' +
-        '<div class="ccv-course-hero__cover" style="--ccv-book-tint:' + bookTint(course) + ';--ccv-book-ink:' + bookInk(course) + '"><span class="ccv-book__spine" aria-hidden="true"></span>' +
-        '<span class="ccv-book__kicker">' + esc(isPersonal(course) ? '个人课程' : '平台课程') + '</span>' +
-        '<strong class="ccv-book__name">' + esc(course.name || '课程') + '</strong>' +
-        '<span class="ccv-book__art" aria-hidden="true">' + bookArt(course) + '</span>' +
-        '<span class="ccv-book__imprint">' + esc(course.category || '计算机核心课程') + '</span></div>' +
+        coverMarkup(course, 'ccv-course-hero__cover') +
         '<div class="ccv-course-hero__body"><p class="ccv-eyebrow">' + esc(course.category || 'COURSE') + '</p>' +
-        '<h1 class="ccv-title">' + esc(course.name || '课程') + '</h1>' +
-        '<p class="ccv-sub">' + esc(course.description || '该课程暂无简介。') + '</p>' +
-        '<div class="ccv-hero-actions"><button type="button" class="ccv-btn ccv-btn--primary" data-ccv-continue-learn>继续学习 →</button>' + bookActionsMarkup() + '</div></div></header>';
+        '<h1 class="ccv-title">' + esc(course.name || '课程') + '</h1></div>' +
+        '<button type="button" class="ccv-glass-action ccv-hero-resume" data-ccv-continue-learn>' +
+        '<span class="material-symbols-outlined" aria-hidden="true">play_circle</span><span>继续学习</span></button>' +
+        bookActionsMarkup() + '</header>';
     }
-    var titles = { graph: ['知识星轨', '逐层展开，定位知识点与学习资源；掌握状态来自真实作答记录。'], practice: ['题目', '按章节与知识点精确练习；提交后由服务端记录真实作答。'] };
+    var titles = { graph: ['知识星轨', '逐层展开，定位知识点与学习资源；掌握状态来自真实作答记录。'], practice: ['题目练习', '按章节与知识点精确练习；提交后由服务端记录真实作答。'] };
     var info = titles[S.tab] || titles.graph;
     return '<header class="ccv-course-head"><div><p class="ccv-eyebrow">' + esc(course.name || '课程') + '</p>' +
       '<h1 class="ccv-title">' + esc(info[0]) + '</h1><p class="ccv-sub">' + esc(info[1]) + '</p></div></header>';
   }
   function bookActionsMarkup() {
     if (S.tab !== 'overview') return '';
-    return '<a class="ccv-btn ccv-btn--ghost ccv-hero-link" data-ccv-book-graph href="' + esc(bookUrl(S.courseId, '/graph')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">hub</span><span>知识星轨</span></a>' +
-      '<a class="ccv-btn ccv-btn--ghost ccv-hero-link" data-ccv-book-practice href="' + esc(bookUrl(S.courseId, '/practice')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">quiz</span><span>题目</span></a>';
+    var arrow = '<span class="material-symbols-outlined ccv-hero-arrow" aria-hidden="true">arrow_outward</span>';
+    return '<nav class="ccv-hero-actions" aria-label="课程学习入口">' +
+      '<a class="ccv-glass-action ccv-hero-link" data-ccv-book-graph href="' + esc(bookUrl(S.courseId, '/graph')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">hub</span>' + arrow + '<span>知识星轨</span></a>' +
+      '<a class="ccv-glass-action ccv-hero-link" data-ccv-book-practice href="' + esc(bookUrl(S.courseId, '/practice')) + '" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">quiz</span>' + arrow + '<span>题目练习</span></a></nav>';
   }
   function renderCourse() {
     if (!S.host) return;
@@ -1159,7 +1149,7 @@
       return;
     }
     var shelfUrl = root.XueyaBookPage ? './#space/learn' : '#space/learn';
-    var crumb = S.tab === 'overview' ? (root.XueyaBookPage ? '' : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">← 返回课程书架</a></p>') : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">课程书架</a><span aria-hidden="true">/</span><span>' + esc(S.course.name || '课程') + '</span><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '题目', read: '阅读' }[S.tab] || '') + '</span></p>';
+    var crumb = S.tab === 'overview' ? (root.XueyaBookPage ? '' : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">← 返回课程书架</a></p>') : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">课程书架</a><span aria-hidden="true">/</span><span>' + esc(S.course.name || '课程') + '</span><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '题目练习', read: '阅读' }[S.tab] || '') + '</span></p>';
     var tabBody;
     if (S.tab === 'read') tabBody = readerMarkup();
     else if (S.tab === 'graph') tabBody = graphTabMarkup();
@@ -1331,6 +1321,7 @@
       var children = childNodes(chapter.id);
       var total = children.reduce(function (sum, node) { return sum + (counts[node.id] || 0); }, 0);
       var selected = S.chapterFilter === chapter.id;
+      var panelId = 'ccv-points-' + chapter.id;
       var rows = children.map(function (node) {
         var qCount = counts[node.id] || 0;
         var answered = (S.questions || []).filter(function (question) { return question.nodeId === node.id && attemptedMap[question.id]; }).length;
@@ -1341,14 +1332,33 @@
           '<small>' + (qCount ? answered + '/' + qCount : '无配题') + '</small></button>';
       }).join('');
       return '<div class="ccv-tree-chapter' + (selected ? ' is-open' : '') + '">' +
-        '<button type="button" class="ccv-tree-item' + (selected && !S.nodeFilter ? ' is-active' : '') + '" data-ccv-filter-chapter="' + esc(chapter.id) + '" aria-expanded="' + selected + '">' +
+        '<button type="button" class="ccv-tree-item' + (selected && !S.nodeFilter ? ' is-active' : '') + '" data-ccv-filter-chapter="' + esc(chapter.id) + '"' +
+        (total > 0 ? ' aria-expanded="' + selected + '" aria-controls="' + esc(panelId) + '"' : '') + '>' +
         '<span class="ccv-tree-item__label">' + esc(chapter.title) + '</span><small>' + total + ' 题</small>' +
-        '<span class="material-symbols-outlined ccv-tree-item__chevron" aria-hidden="true">expand_more</span></button>' +
-        (qCountRows(children, total) ? '<div class="ccv-tree-children"' + (selected ? '' : ' hidden') + '>' + rows + '</div>' : '') + '</div>';
+        (total > 0 ? '<span class="material-symbols-outlined ccv-tree-item__chevron" aria-hidden="true">expand_more</span>' : '') + '</button>' +
+        (total > 0 ? '<div class="ccv-tree-reveal" id="' + esc(panelId) + '"' + (selected ? '' : ' inert') +
+          '><div class="ccv-tree-clip"><div class="ccv-tree-children">' + rows + '</div></div></div>' : '') + '</div>';
     }).join('');
-    function qCountRows(children, total) { return total > 0; }
     return '<button type="button" class="ccv-tree-item' + (!S.chapterFilter && !S.nodeFilter ? ' is-active' : '') + '" data-ccv-filter-chapter="">' +
       '<span class="ccv-tree-item__label">全部章节</span><small>' + (S.questions ? S.questions.length : '—') + ' 题</small></button>' + chapterRows;
+  }
+  function updatePracticeTree() {
+    var tree = S.host.querySelector('[data-ccv-tree]');
+    tree.querySelectorAll('[data-ccv-filter-chapter]').forEach(function (button) {
+      var chapterId = button.dataset.ccvFilterChapter;
+      var selected = chapterId === S.chapterFilter;
+      button.classList.toggle('is-active', selected && !S.nodeFilter);
+      var chapter = button.closest('.ccv-tree-chapter');
+      if (!chapter) return;
+      chapter.classList.toggle('is-open', selected);
+      var panel = chapter.querySelector('.ccv-tree-reveal');
+      if (!panel) return;
+      button.setAttribute('aria-expanded', String(selected));
+      panel.inert = !selected;
+    });
+    tree.querySelectorAll('[data-ccv-filter-node]').forEach(function (button) {
+      button.classList.toggle('is-active', button.dataset.ccvFilterNode === S.nodeFilter);
+    });
   }
   function practiceRangeLabel() {
     if (S.nodeFilter) return chapterTitleOf(S.nodeFilter) + ' / ' + nodeTitleOf(S.nodeFilter);
@@ -1633,7 +1643,8 @@
         S.nodeFilter = ''; S.currentQuestionId = ''; S.attempt = null;
         S.practiceChapterOpen = {}; S.practiceChapterPages = {};
         replaceUrl(courseUrl(S.courseId, '/practice' + (S.chapterFilter ? '/' + encodeURIComponent(S.chapterFilter) : '')));
-        renderCourse();
+        updatePracticeTree();
+        renderPracticeMainOnly();
       };
     });
     S.host.querySelectorAll('[data-ccv-filter-node]').forEach(function (button) {
@@ -1644,7 +1655,8 @@
         S.currentQuestionId = ''; S.attempt = null;
         S.practiceChapterOpen = {}; S.practiceChapterPages = {};
         replaceUrl(courseUrl(S.courseId, '/practice/' + encodeURIComponent(id)));
-        renderCourse();
+        updatePracticeTree();
+        renderPracticeMainOnly();
       };
     });
     S.host.querySelectorAll('[data-ccv-open-question]').forEach(function (button) {
@@ -2174,7 +2186,9 @@
   root.addEventListener('storage', function (event) {
     if (!S.mounted || !S.host || !S.route || !S.route.shelf || event.key !== lastKey()) return;
     S.last = recallLast();
-    renderShelf();
+    // Keep the current carousel position and open preview when the book tab reports progress.
+    var card = S.host.querySelector('.ccv-continue');
+    if (card) card.outerHTML = continueMarkup();
   });
   root.addEventListener('xueya:reader-settings', function () {
     S.readerPrefs = readReaderPrefs();

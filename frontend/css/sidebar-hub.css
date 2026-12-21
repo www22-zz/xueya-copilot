@@ -750,6 +750,29 @@ html[data-theme="light"] .sidebar-favorites-star {
 
 .sidebar-settings-row { width: 100%; }
 
+#spacePage .sidebar-course-group > .is-current-section { color: var(--stitch-primary); }
+#spacePage .sidebar-course-links {
+  display: grid;
+  gap: 3px;
+  margin: 2px 0 3px 21px;
+  padding: 0 0 0 9px;
+  border-inline-start: 1px solid var(--stitch-outline-variant);
+  list-style: none;
+}
+#spacePage .learning-center-nav .sidebar-course-links a {
+  min-height: 36px;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  color: var(--stitch-on-surface-variant);
+  text-decoration: none;
+}
+#spacePage .sidebar-course-links a .sidebar-text { font-size: 13px; font-weight: 500; }
+#spacePage .sidebar-course-links a .material-symbols-outlined { font-size: 17px; }
+#spacePage .sidebar-course-links a:hover { background: var(--stitch-surface-container); color: var(--stitch-on-surface); }
+#spacePage .sidebar-course-links a:focus-visible { outline: 2px solid var(--stitch-primary); outline-offset: -2px; }
+#spacePage .stitch-sidebar.collapsed .sidebar-course-links { margin: 2px 0 4px; padding: 0; border: 0; }
+
 /* ---------- Collapsed icon rail ---------- */
 #spacePage .stitch-sidebar.collapsed .stitch-sidebar-top { padding: 10px 8px 6px; }
 
