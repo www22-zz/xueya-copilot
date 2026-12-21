@@ -72,6 +72,8 @@
     }
 
     function applyExpanded() {
+      const card = document.querySelector('#stitchFavoritesCard');
+      if (card) card.classList.toggle('is-expanded', favorites.expanded);
       const toggle = document.querySelector('#stitchFavoritesToggle');
       if (toggle) toggle.setAttribute('aria-expanded', favorites.expanded ? 'true' : 'false');
       const listNode = document.querySelector('#stitchFavoritesList');
@@ -327,8 +329,28 @@
       if (input) void toggleTask(input);
     }
 
+    function bindFavoritesGlass() {
+      const card = document.querySelector('#stitchFavoritesCard');
+      if (!card || card.dataset.glassBound) return;
+      card.dataset.glassBound = '1';
+      card.addEventListener('pointermove', event => {
+        if (card.closest('.stitch-sidebar.collapsed')) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const gx = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        const gy = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+        card.style.setProperty('--fav-gx', gx.toFixed(1) + '%');
+        card.style.setProperty('--fav-gy', gy.toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--fav-gx', '24%');
+        card.style.setProperty('--fav-gy', '18%');
+      });
+    }
+
     document.addEventListener('click', handleClick);
     document.addEventListener('change', handleChange);
+    bindFavoritesGlass();
     document.addEventListener('xueya:favorites-changed', () => {
       /* A star was toggled elsewhere (for example in the graph view): re-fetch so
          the count and the list reflect the new favorites. */

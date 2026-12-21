@@ -10,9 +10,10 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  const MODES=[['lexical','关键词（本地规则）'],['hybrid','关键词＋向量'],['vector','向量'],['rerank','向量＋重排']];
  const SEARCH_WARNINGS={EMBEDDING_UNAVAILABLE:'向量服务未配置，本次使用关键词检索',VECTOR_INDEX_UNAVAILABLE:'尚未为当前模型建立向量索引，本次使用关键词检索',RERANK_UNAVAILABLE:'重排服务未配置或不可用，已保留融合排序',VECTOR_API_UNAVAILABLE:'向量调用未完成，请到任务与用量核对',RERANK_API_UNAVAILABLE:'重排调用未完成，请到任务与用量核对',RERANK_BUDGET_EXCEEDED:'候选文字超过重排预算，已保留融合排序'};
  let listOpen=true,uploadDialog=null,pendingFiles=[],uploadMessage='',uploadError=false;
- let course='',epoch=0,data=null,bases=[],timer=null,loading=false,busy=false,reader=null,chapter='',filter='',query='',results=null,notice='',token='',uploadChapter='',searchMode='lexical',externalConfirmed=false,paidConfirmed=false;
+ let course='',epoch=0,data=null,bases=[],timer=null,loading=false,busy=false,reader=null,chapter='',kindFilter='',statusFilter='',sortBy='name',filter='',query='',results=null,notice='',token='',uploadChapter='',searchMode='lexical',externalConfirmed=false,paidConfirmed=false;
  let uploadState=null,searching=false,searchError=null,searchErrorCode='',lastSearchMode='lexical',syncedAt='',focusTarget='',loadError='';
  let visualPreview=null,visualPack=null,replacementPreview=null,reviewDoc=null,reviewArtifact=null;
+ let selectedIds=new Set(),rowMenu=null,rowMenuDocId='';
  const catalogCache=new Map(),catalogPending=new Map(),catalogSeq=new Map(),basesPending={value:null},readMemo=new Map(),readInflight=new Map(),knownVersions=new Map();
  let basesCache=null,basesAt=0,cacheGeneration=0,pendingReload=null;
  const CATALOG_TTL=60000,READ_MEMO_MAX=12,CATALOG_CACHE_MAX=4;
@@ -87,7 +88,38 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    <div><dt>向量索引</dt><dd>${caps.embedding?embedded.length+' / '+embeddable.length:'未配置'}</dd></div>
   </dl>${formats.length?`<p class="lw-formats" aria-label="资料格式构成">${formats.map(([kind,count])=>`<span class="lw-chip">${KINDS[kind]} ${count}</span>`).join('')}</p>`:''}<p class="lw-hint">切片数是当前可用于检索的原文片段数。接口未返回字符数或 token 数，因此这里不展示这两项。</p>`;
  }
+ function docStatusInfo(d){
+  const task=d.task,active=task&&!['succeeded','failed','cancelled','unknown'].includes(task.status);
+  if(active)return {key:'processing',label:labels[task.status]||'处理中',tone:'processing',active:true};
+  if(d.originalAvailable===false)return {key:'missing',label:'缺原件',tone:'error',active:false};
+  if(task&&task.status==='failed')return {key:'failed',label:'处理失败',tone:'error',active:false};
+  if(!n(d.sourceCount)&&d.kind==='pdf'&&d.review?.pendingPages?.length)return {key:'review',label:'待识别',tone:'warn',active:false};
+  if(!n(d.sourceCount)&&d.review?.blankPages?.length)return {key:'ready',label:'空白页',tone:'muted',active:false};
+  if(!n(d.sourceCount))return {key:'unparsed',label:'待解析',tone:'muted',active:false};
+  if(d.reviewReady===false||(d.review?.pendingPages?.length))return {key:'review',label:'待校正',tone:'warn',active:false};
+  return {key:'ready',label:'已就绪',tone:'ready',active:false};
+ }
+ function statsStripHtml(){
+  if(!data)return '<span class="lw-v2-stat-muted">正在读取资料目录…</span>';
+  const s=data.summary||{},caps=data.capabilities||{};
+  const docs=(data.documents||[]).filter(d=>!d.archived);
+  const totalSize=docs.reduce((sum,d)=>sum+n(d.size),0);
+  const embeddable=docs.filter(d=>n(d.sourceCount)>0),embedded=embeddable.filter(d=>d.vectorReady);
+  const reviewCount=docs.filter(d=>docStatusInfo(d).key==='review').length;
+  const procCount=n(s.processing)||docs.filter(d=>docStatusInfo(d).active).length;
+  const items=[
+   `<span><strong>${docs.length}</strong> 份文档</span>`,
+   `<span><strong>${n(s.sources)}</strong> 切片</span>`,
+   `<span>${totalSize?e(fmtSize(totalSize)):'0 B'}</span>`,
+   caps.embedding?`<span>索引 <strong>${embedded.length} / ${embeddable.length}</strong> 就绪</span>`:`<span>向量未配置</span>`
+  ];
+  let badges='';
+  if(procCount>0)badges+=`<span class="lw-v2-pill is-processing">${procCount} 份处理中</span>`;
+  if(reviewCount>0)badges+=`<span class="lw-v2-pill is-warn">${reviewCount} 份待校正</span>`;
+  return items.join('<span class="lw-v2-dot" aria-hidden="true">·</span>')+badges;
+ }
  function paintPanels(){
+  const strip=$('#lwStatsStrip');if(strip)strip.innerHTML=statsStripHtml();
   const sync=syncState();
   const wrap=$('#lwSync');if(wrap)wrap.dataset.tone=sync.tone;
   const text=$('#lwSyncText');if(text)text.textContent=sync.text;
@@ -165,7 +197,27 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  }
  function chapterOptions(){
   const chapters=[...new Set((data?.documents||[]).filter(d=>!d.archived).map(d=>d.chapter).filter(Boolean))];
-  return '<option value="">全部章节</option>'+chapters.map(name=>`<option value="${e(name)}" ${name===chapter?'selected':''}>${e(name)}</option>`).join('');
+  return '<option value="">章节：全部</option>'+chapters.map(name=>`<option value="${e(name)}" ${name===chapter?'selected':''}>${e(name)}</option>`).join('');
+ }
+ function kindOptions(){
+  const present=[...new Set((data?.documents||[]).filter(d=>!d.archived).map(d=>String(d.kind||'').toLowerCase()).filter(k=>KINDS[k]))];
+  const ordered=present.length?present:Object.keys(KINDS);
+  return '<option value="">格式：全部</option>'+ordered.map(k=>`<option value="${e(k)}" ${k===kindFilter?'selected':''}>${e(KINDS[k])}</option>`).join('');
+ }
+ function statusOptions(){
+  const opts=[['ready','已就绪'],['review','待校正'],['processing','处理中'],['unparsed','待解析'],['error','需处理']];
+  return '<option value="">状态：全部</option>'+opts.map(([k,l])=>`<option value="${k}" ${k===statusFilter?'selected':''}>${l}</option>`).join('');
+ }
+ function sortOptions(){
+  const opts=[['name','排序：文件名'],['size','排序：体积'],['sources','排序：切片数'],['status','排序：状态']];
+  return opts.map(([k,l])=>`<option value="${k}" ${k===sortBy?'selected':''}>${l}</option>`).join('');
+ }
+ function baseSelectHtml(){
+  const curName=(bases.find(b=>b.id===course)||store.courses.find(c=>c.id===course))?.name||'';
+  if(bases.length>1){
+   return `<select id="kbBase" class="lw-v2-base-select" aria-label="切换资料库">${bases.map(b=>`<option value="${e(b.id)}" ${b.id===course?'selected':''}>${e(b.name)}</option>`).join('')}</select>`;
+  }
+  return curName?`<span class="lw-v2-course-chip">${e(curName)}</span>`:'';
  }
  async function load(full=true,options={}){
   const force=options.force===true;
@@ -190,39 +242,126 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   const vectorLabel=d.vectorReady?'就绪':d.indexStatus==='ready'?(data?.capabilities?.embedding?'已有缓存，当前模型不匹配':'已有缓存，服务未配置'):data?.capabilities?.embedding?'未建立':'未配置';
   return [['格式',kindLabel(d.kind)],['大小',fmtSize(d.size)],['章节',d.chapter||'—'],['切片',n(d.sourceCount)],['页数',pages?pages+(d.kind==='pptx'?' 页幻灯片':' 页'):'—'],['解析',d.task&&!['succeeded','failed','cancelled','unknown'].includes(d.task.status)?labels[d.task.status]:d.task&&['failed','cancelled','unknown'].includes(d.task.status)?labels[d.task.status]:statusText(d)],['向量索引',vectorLabel]];
  }
- function docRow(d){
+ function filteredDocs(){
+  const q=filter.trim().toLowerCase();
+  const docs=(data?.documents||[]).filter(d=>{
+   if(d.archived)return false;
+   if(chapter&&d.chapter!==chapter)return false;
+   if(kindFilter&&String(d.kind||'').toLowerCase()!==kindFilter)return false;
+   if(statusFilter){
+    const info=docStatusInfo(d);
+    if(statusFilter==='error'){if(info.tone!=='error')return false;}
+    else if(info.key!==statusFilter)return false;
+   }
+   if(q){
+    const hay=(String(d.name||'')+' '+String(d.chapter||'')).toLowerCase();
+    if(!hay.includes(q))return false;
+   }
+   return true;
+  });
+  const rank={review:0,error:1,processing:2,unparsed:3,ready:4};
+  docs.sort((a,b)=>{
+   if(sortBy==='size')return n(b.size)-n(a.size);
+   if(sortBy==='sources')return n(b.sourceCount)-n(a.sourceCount);
+   if(sortBy==='status')return (rank[docStatusInfo(a).key]??9)-(rank[docStatusInfo(b).key]??9)||String(a.name||'').localeCompare(String(b.name||''),'zh-CN');
+   return String(a.name||'').localeCompare(String(b.name||''),'zh-CN');
+  });
+  return docs;
+ }
+ function closeRowMenu(){if(rowMenu){rowMenu.remove();rowMenu=null;}rowMenuDocId='';}
+ function openRowMenu(docId,anchor){
+  const wasSame=rowMenuDocId===docId;closeRowMenu();if(wasSame)return;
+  const d=(data?.documents||[]).find(item=>item.id===docId);if(!d)return;
   const task=d.task,active=task&&!['succeeded','failed','cancelled','unknown'].includes(task.status);
-  const status=active?labels[task.status]:task&&['failed','cancelled','unknown'].includes(task.status)?labels[task.status]:statusText(d);
-  const facts=statsFacts(d).map(([key,value])=>`<div><dt>${e(key)}</dt><dd>${e(String(value))}</dd></div>`).join('');
-  return `<article class="kb-document lw-doc" data-document-id="${e(d.id)}">
-   <div class="lw-doc-main">
-    <div class="lw-doc-title"><span class="lw-kind" data-kind="${e(String(d.kind||'').toLowerCase())}">${e(kindLabel(d.kind))}</span><h3>${e(d.name)}</h3></div>
-    <dl class="lw-facts">${facts}</dl>
-    <div class="lw-doc-status"><span class="kb-status ${task?.status==='failed'?'kb-status-error':''}">${e(status)}</span>${active?`<progress max="100" value="${n(task.progress?.percent)}" aria-label="${e(d.name)}处理进度"></progress>`:''}</div>
-    ${task?.error?`<small>处理代码：${e(task.error)}</small>`:''}
-    ${d.quality?.warnings?.length?`<small>${d.kind==='pdf'?'扫描PDF仍有待识别页，请配置OCR；识别前不能作为完整知识库':'有页面尚无可读文字：可能为图片或空白，需逐页核对'}</small>`:''}
-    ${d.review?.transcribedPages.length?`<small>图片转写：${d.review.transcribedPages.length} 页（辅助识图，未独立人审）</small>`:''}
-    ${d.review?.reviewedImages?`<small>图片核查：${d.review.reviewedImages} 个引用 · 补充 ${d.review.supplementedPages.length} 页正文${d.review.partialImages?' · '+d.review.partialImages+' 个部分转写':''}${d.review.unreadableImages?' · '+d.review.unreadableImages+' 个无法辨认':''}（辅助识图，未独立人审）</small>`:''}
-    ${d.review?.blankPages.length?`<small>已核对 ${d.review.blankPages.length} 个空白页</small>`:''}
-    ${d.ocrPreparation?`<small class="kb-warning">${e(d.ocrPreparation.notice)} · 可随时查看原PDF</small>`:''}
-    ${d.pageSelection?`<small class="kb-page-selection">${e(pageSelectionText(d))}</small>`:''}
-    <small>${d.originalAvailable===false?'原件缺失：请重新上传，当前记录不计为可检索资料':!d.sourceCount?'暂无可检索正文':d.reviewReady===false?'待校正与确认：当前修订尚未用于检索':'当前修订可用于检索'}</small>
+  const canChat=Boolean(d.sourceCount&&d.reviewReady!==false);
+  const canReview=Boolean(d.sourceCount);
+  const canIndex=Boolean(data?.capabilities?.embedding&&d.reviewReady!==false);
+  const menu=document.createElement('div');
+  menu.className='lw-v2-menu';
+  menu.setAttribute('role','menu');
+  menu.innerHTML=`
+   <button type="button" role="menuitem" data-kb="read" data-id="${e(d.id)}">查看原文</button>
+   <button type="button" role="menuitem" data-kb="chat" data-id="${e(d.id)}" ${canChat?'':'disabled'}>用于问答</button>
+   <button type="button" role="menuitem" data-kb="review" data-id="${e(d.id)}" ${canReview?'':'disabled'}>校正与确认</button>
+   <hr>
+   ${!active&&task&&['failed','cancelled'].includes(task.status)&&['rag-parse','rag-visual-apply'].includes(task.type)?`<button type="button" role="menuitem" data-kb="retry" data-id="${e(task.id)}">重试本地处理</button>`:''}
+   ${!active&&d.kind==='pptx'?`<button type="button" role="menuitem" data-kb="visual-review" data-id="${e(d.id)}">图片文字补录</button>`:''}
+   ${!active?`<button type="button" role="menuitem" data-kb="parse" data-id="${e(d.id)}">重新解析</button>`:''}
+   ${!active?`<button type="button" role="menuitem" data-kb="index" data-id="${e(d.id)}" ${canIndex?'':'disabled'}>建立向量索引</button>`:''}
+   ${!active&&data?.capabilities?.ocr&&d.kind==='pdf'&&d.review?.pendingPages?.length?`<button type="button" role="menuitem" data-kb="ocr-select" data-id="${e(d.id)}">选择识别页（最多20页）</button>`:''}
+   ${!active&&d.kind==='pdf'&&data?.documents?.some(old=>old.kind==='pptx'&&!old.archived)?`<button type="button" role="menuitem" data-kb="replace-ppt" data-id="${e(d.id)}" ${d.sourceCount&&!d.review?.pendingPages?.length?'':'disabled'}>用此PDF替换旧PPT</button>`:''}
+   <hr>
+   <button type="button" role="menuitem" class="is-danger" data-kb="delete" data-id="${e(d.id)}">删除</button>`;
+  document.body.append(menu);
+  const rect=anchor.getBoundingClientRect();
+  const mw=menu.offsetWidth||168,mh=menu.offsetHeight||200;
+  const left=Math.max(12,Math.min(window.innerWidth-mw-12,rect.right-mw));
+  const top=(rect.bottom+6+mh>window.innerHeight-12)?Math.max(12,rect.top-mh-6):rect.bottom+6;
+  menu.style.left=left+'px';menu.style.top=top+'px';
+  rowMenu=menu;rowMenuDocId=docId;
+ }
+ function docRow(d){
+  const info=docStatusInfo(d);
+  const checked=selectedIds.has(d.id);
+  const kind=String(d.kind||'').toLowerCase();
+  const sizePart=fmtSize(d.size);
+  const chunkPart=n(d.sourceCount)+' 片';
+  const subHint=d.task?.error?`<small class="lw-v2-subwarn">代码：${e(d.task.error)}</small>`:d.ocrPreparation?`<small class="lw-v2-subwarn">待 OCR</small>`:'';
+  const primaryAction=info.active
+   ?`<button type="button" class="lw-v2-row-btn" data-kb="cancel" data-id="${e(d.task.id)}">取消</button>`
+   :(info.key==='review'&&n(d.sourceCount)>0
+     ?`<button type="button" class="lw-v2-row-btn is-review" data-kb="review" data-id="${e(d.id)}">校正</button>`
+     :`<button type="button" class="lw-v2-row-btn" data-kb="chat" data-id="${e(d.id)}" ${d.sourceCount&&d.reviewReady!==false?'':'disabled'}>问答</button>`);
+  return `<div class="lw-v2-row${checked?' is-selected':''}" role="row" data-document-id="${e(d.id)}">
+   <label class="lw-v2-check" role="cell" aria-label="选择 ${e(d.name)}"><input type="checkbox" data-kb-check="${e(d.id)}" ${checked?'checked':''}></label>
+   <div class="lw-v2-col-name" role="cell">
+    <span class="lw-kind" data-kind="${e(kind)}">${e(kindLabel(d.kind))}</span>
+    <button type="button" class="lw-v2-filename" data-kb="read" data-id="${e(d.id)}" title="${e(d.name)}">${e(d.name)}</button>
+    ${d.isPlatform?'<span class="lw-v2-mini-tag">公开</span>':''}
+    ${subHint}
    </div>
-   <div class="kb-row-actions lw-doc-actions">
-    ${button('查看原文','read',d.id)}${d.isPlatform?'<small>平台公开知识库资料</small>':''}
-    ${button('用于问答','chat',d.id,d.sourceCount&&d.reviewReady!==false?'':'disabled')}
-    ${button('校正与确认','review',d.id,d.sourceCount?'':'disabled')}
-    ${active?button('取消任务','cancel',task.id):`<details><summary>处理</summary>${task&&['failed','cancelled'].includes(task.status)&&['rag-parse','rag-visual-apply'].includes(task.type)?button('重试本地处理','retry',task.id):''}${d.kind==='pptx'?button('图片文字补录','visual-review',d.id):''}${button('重新解析','parse',d.id)}${button('建立向量索引','index',d.id,data?.capabilities?.embedding&&d.reviewReady!==false?'':'disabled')}${button('选择识别页（最多20页）','ocr-select',d.id,data?.capabilities?.ocr&&d.kind==='pdf'&&d.review?.pendingPages.length?'':'disabled')}${d.kind==='pdf'&&data.documents.some(old=>old.kind==='pptx'&&!old.archived)?button('用此PDF替换旧PPT','replace-ppt',d.id,d.sourceCount&&!d.review?.pendingPages.length?'':'disabled'):''}</details>`}
+   <div class="lw-v2-col-chapter" role="cell" title="${e(d.chapter||'—')}">${e(d.chapter||'—')}</div>
+   <div class="lw-v2-col-size" role="cell">${e(sizePart)} <span class="lw-v2-dot" aria-hidden="true">·</span> ${e(chunkPart)}</div>
+   <div class="lw-v2-col-status" role="cell">
+    <span class="lw-v2-status is-${info.tone}"><i aria-hidden="true"></i>${e(info.label)}</span>
+    ${info.active?`<progress max="100" value="${n(d.task?.progress?.percent)}" aria-label="${e(d.name)}处理进度"></progress>`:''}
    </div>
-   <div class="lw-doc-footer"><button type="button" class="kb-delete-button" data-kb="delete" data-id="${e(d.id)}">删除</button></div>
-  </article>`;
+   <div class="lw-v2-col-actions" role="cell">
+    ${primaryAction}
+    <button type="button" class="lw-v2-more-btn" data-kb="row-menu" data-id="${e(d.id)}" aria-label="更多操作" aria-haspopup="menu">···</button>
+   </div>
+  </div>`;
+ }
+ function batchBarHtml(){
+  const count=selectedIds.size;
+  if(!count)return '';
+  const validReady=[...selectedIds].filter(id=>{const d=(data?.documents||[]).find(x=>x.id===id);return d&&!d.archived&&d.sourceCount&&d.reviewReady!==false;});
+  return `<div class="lw-v2-batch" role="region" aria-label="批量操作">
+   <span class="lw-v2-batch-count">已选 <strong>${count}</strong> 份</span>
+   <button type="button" class="lw-v2-batch-btn" data-kb="batch-chat" ${validReady.length?'':'disabled'}>用于问答</button>
+   <button type="button" class="lw-v2-batch-btn is-danger" data-kb="batch-delete">删除</button>
+   <button type="button" class="lw-v2-batch-clear" data-kb="batch-clear" aria-label="取消选择">×</button>
+  </div>`;
+ }
+ function paintBatchBar(){
+  const host=$('#lwBatchHost');if(host)host.innerHTML=batchBarHtml();
+  const docs=filteredDocs();
+  const allCb=$('#lwSelectAll');
+  if(allCb){
+   const visCount=docs.filter(d=>selectedIds.has(d.id)).length;
+   allCb.checked=docs.length>0&&visCount===docs.length;
+   allCb.indeterminate=visCount>0&&visCount<docs.length;
+  }
  }
  function rows(){
   const target=$('#kbDocuments');if(!target)return;
-  if(!data){target.innerHTML='';return;}
-  const docs=(data.documents||[]).filter(d=>!d.archived&&(!chapter||d.chapter===chapter)&&(!filter||d.name.toLowerCase().includes(filter.toLowerCase())));
-  target.innerHTML=docs.map(docRow).join('')||'<div class="empty-state lw-empty"><h3>没有匹配的资料</h3><p>调整章节或文件名筛选，或在上方上传新的课程资料。</p></div>';
+  if(!data){target.innerHTML='<div class="lw-v2-empty">正在读取资料列表…</div>';paintBatchBar();return;}
+  const liveIds=new Set((data.documents||[]).filter(d=>!d.archived).map(d=>d.id));
+  for(const id of [...selectedIds])if(!liveIds.has(id))selectedIds.delete(id);
+  const docs=filteredDocs();
+  target.innerHTML=docs.map(docRow).join('')||'<div class="lw-v2-empty"><strong>没有匹配的资料</strong><span>调整筛选条件，或点击右上角“+ 资料上传”添加课程资料。</span></div>';
   const badge=$('#lwDocsCount');if(badge)badge.textContent=docs.length+' 份';
+  paintBatchBar();
  }
  function resultWarnings(){
   return (results?.warnings||[]).map(warning=>`<p class="kb-warning lw-warning">${e(SEARCH_WARNINGS[warning]||('检索提示：'+warning))}</p>`).join('');
@@ -266,6 +405,28 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  async function action(action,id,el){const g=epoch,idCourse=course;let ownsBusy=false;
   try{
    if(action==='close'){reader.close();return;}
+   if(action==='row-menu'){openRowMenu(id,el);return;}
+   if(action==='open-search'){
+    const caps=data?.capabilities||{};
+    const modeOpts=MODES.map(([v,l])=>`<option value="${v}" ${v===searchMode?'selected':''} ${v!=='lexical'&&!(v==='rerank'?caps.embedding&&caps.rerank:caps.embedding)?'disabled':''}>${e(l)}</option>`).join('');
+    dialog('召回测试',`<form id="kbSearch" class="lw-v2-search-form"><div class="lw-v2-search-row"><input id="kbQuery" name="query" required maxlength="500" value="${e(query)}" placeholder="输入问题测试资料片段召回…"><select id="kbMode" name="mode" aria-label="检索方式">${modeOpts}</select><button class="button button-blue button-small" type="submit">执行检索</button></div><label class="kb-api-confirm" ${searchMode==='lexical'?'hidden':''}><input type="checkbox" name="confirmedExternal" ${externalConfirmed?'checked':''}>确认将问题发送给外部向量或重排服务</label></form><div id="kbResults" class="lw-v2-results"></div>`);
+    showResults();return;
+   }
+   if(action==='batch-clear'){selectedIds.clear();rows();return;}
+   if(action==='batch-chat'){
+    const readyIds=[...selectedIds].filter(docId=>{const d=(data?.documents||[]).find(x=>x.id===docId);return d&&!d.archived&&d.sourceCount&&d.reviewReady!==false;});
+    if(!readyIds.length)throw Error('所选资料暂无可用于问答的已就绪文档');
+    const current=await api('documents?'+new URLSearchParams({courseId:idCourse}));if(!valid(g))return;
+    state.documents=[...state.documents.filter(d=>!d.remote),...current.documents];
+    state.selectedDocuments=readyIds;store.persist();
+    try{localStorage.setItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+course+':scope:'+state.sessionId),JSON.stringify(readyIds));}catch{}
+    location.hash='space/ask';window.dispatchEvent(new Event('xueya:scope-change'));return;
+   }
+   if(action==='batch-delete'){
+    const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(Boolean);
+    if(!docs.length)return;
+    dialog('批量删除资料',`<p>确认删除选中的 <strong>${docs.length}</strong> 份资料及对应的向量索引？</p><ul class="lw-v2-del-list">${docs.slice(0,8).map(d=>`<li>${e(d.name)}</li>`).join('')}${docs.length>8?`<li>… 等共 ${docs.length} 份</li>`:''}</ul><form id="kbBatchDeleteConfirm"><div class="kb-delete-actions">${button('取消','close')}<button type="submit" class="kb-delete-button">确认删除</button></div></form>`);return;
+   }
    if(action==='toggle-list'){listOpen=!listOpen;draw();return;}
    if(action==='toggle-upload'){openUploadDialog();return;}
    if(action==='upload-close'){uploadDialog?.close();return;}
@@ -386,16 +547,51 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   }catch(error){if(valid(g)){pendingFiles=files.slice(uploadState.done);uploadError=true;uploadMessage='上传未完成：'+error.message+'。已接收的文件保留，剩余文件可重试。';notice=uploadMessage;}}
   finally{uploadState=null;busy=false;if(valid(g)){renderUploadSelection();draw();await load(false);}}
  }
- document.addEventListener('click',event=>{const b=event.target.closest('[data-kb]');if(b){event.preventDefault();rememberFocus(b);void action(b.dataset.kb,b.dataset.id,b);}});
- document.addEventListener('change',event=>{const t=event.target;if(t.id==='kbFiles'){chooseUploadFiles([...t.files]);t.value='';}if(t.id==='kbBase')void select(t.value);if(t.id==='kbChapter'){chapter=t.value;results=null;rows();showResults();}if(t.id==='kbPaidConfirm')paidConfirmed=t.checked;if(t.name==='confirmedExternal'&&t.closest('#kbSearch'))externalConfirmed=t.checked;if(t.id==='kbMode'){searchMode=t.value;const label=$('.kb-api-confirm');if(label){label.hidden=t.value==='lexical';const input=label.querySelector('input');if(input)input.required=t.value!=='lexical';}}});
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('[data-kb]');
+  if(b){event.preventDefault();if(b.dataset.kb!=='row-menu')closeRowMenu();rememberFocus(b);void action(b.dataset.kb,b.dataset.id,b);}
+  else if(rowMenu&&!event.target.closest('.lw-v2-menu'))closeRowMenu();
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rowMenu)closeRowMenu();});
+ document.addEventListener('change',event=>{
+  const t=event.target;
+  if(t.id==='lwSelectAll'){
+   const docs=filteredDocs();
+   if(t.checked)docs.forEach(d=>selectedIds.add(d.id));
+   else docs.forEach(d=>selectedIds.delete(d.id));
+   rows();return;
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-kb-check')){
+   const docId=t.getAttribute('data-kb-check');
+   if(t.checked)selectedIds.add(docId);else selectedIds.delete(docId);
+   const row=t.closest('.lw-v2-row');if(row)row.classList.toggle('is-selected',t.checked);
+   paintBatchBar();return;
+  }
+  if(t.id==='kbFiles'){chooseUploadFiles([...t.files]);t.value='';}
+  if(t.id==='kbBase')void select(t.value);
+  if(t.id==='kbChapter'){chapter=t.value;results=null;rows();showResults();}
+  if(t.id==='kbKind'){kindFilter=t.value;rows();}
+  if(t.id==='kbStatus'){statusFilter=t.value;rows();}
+  if(t.id==='kbSort'){sortBy=t.value;rows();}
+  if(t.id==='kbPaidConfirm')paidConfirmed=t.checked;
+  if(t.name==='confirmedExternal'&&t.closest('#kbSearch'))externalConfirmed=t.checked;
+  if(t.id==='kbMode'){searchMode=t.value;const label=$('.kb-api-confirm');if(label){label.hidden=t.value==='lexical';const input=label.querySelector('input');if(input)input.required=t.value!=='lexical';}}
+ });
  document.addEventListener('change',event=>{if(event.target.id==='kbReviewBlock'){const b=reviewArtifact?.blocks.find(block=>block.id===event.target.value);if(b)$('#kbReviewText').value=b.text;}});
  document.addEventListener('input',event=>{if(event.target.id==='kbFilter'){filter=event.target.value;rows();}if(event.target.id==='kbUploadChapter')uploadChapter=event.target.value;if(event.target.id==='kbQuery')query=event.target.value;});
  document.addEventListener('submit',async event=>{
   if(event.target.id==='kbUploadForm'){event.preventDefault();if(!busy)void upload([...pendingFiles]);return;}
-  const f=event.target;if(!['kbSearch','kbCreate','kbVisualForm','kbCorrection','kbReviewConfirm','kbOcrBatch','kbIndexConfirm','kbDeleteConfirm'].includes(f.id))return;event.preventDefault();if(busy)return;const g=epoch,id=course,v=Object.fromEntries(new FormData(f));busy=true;const submit=f.querySelector('button[type=submit]')||f.querySelector('button');submit.disabled=true;
+  const f=event.target;if(!['kbSearch','kbCreate','kbVisualForm','kbCorrection','kbReviewConfirm','kbOcrBatch','kbIndexConfirm','kbDeleteConfirm','kbBatchDeleteConfirm'].includes(f.id))return;event.preventDefault();if(busy)return;const g=epoch,id=course,v=Object.fromEntries(new FormData(f));busy=true;const submit=f.querySelector('button[type=submit]')||f.querySelector('button');submit.disabled=true;
   try{if(f.id==='kbDeleteConfirm'){
     await api('knowledge/remove',{courseId:id,documentId:v.documentId,version:Number(v.version),confirmed:true});if(!valid(g))return;
-    state.documents=state.documents.filter(d=>d.id!==v.documentId);removeDocumentFromScopes(v.documentId);store.persist();reader.close();notice='资料及对应的向量索引已删除。';results=null;await load(false);
+    selectedIds.delete(v.documentId);state.documents=state.documents.filter(d=>d.id!==v.documentId);removeDocumentFromScopes(v.documentId);store.persist();reader.close();notice='资料及对应的向量索引已删除。';results=null;await load(false);
+   }else if(f.id==='kbBatchDeleteConfirm'){
+    const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(Boolean);
+    for(const d of docs){
+     await api('knowledge/remove',{courseId:id,documentId:d.id,version:Number(d.version),confirmed:true});
+     state.documents=state.documents.filter(x=>x.id!==d.id);removeDocumentFromScopes(d.id);selectedIds.delete(d.id);
+    }
+    if(!valid(g))return;store.persist();reader.close();notice='已删除选中的 '+docs.length+' 份资料。';results=null;await load(false);
    }else if(f.id==='kbIndexConfirm'){
     await api('knowledge/process',{courseId:id,documentId:v.documentId,version:Number(v.version),action:'index',idempotencyKey:uid(),confirmedExternal:v.confirmedExternal==='on'});if(!valid(g))return;reader.close();notice='已使用当前配置提交索引任务，优先复用已有向量缓存。';await load(false);
    }else if(f.id==='kbCorrection'){
@@ -420,33 +616,59 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   const s=data?.summary||{documents:0,sources:0,processing:0,needsReview:0},caps=data?.capabilities||{};
   const modeReady=value=>value==='lexical'||(value==='rerank'?!!caps.embedding&&!!caps.rerank:!!caps.embedding);
   if(!MODES.some(mode=>mode[0]===searchMode&&modeReady(mode[0])))searchMode='lexical';
-  root.innerHTML=`<div class="lw-page">
-   <header class="view-heading lw-heading">
-    <div class="lw-heading-copy">
-     <nav class="lw-breadcrumb" aria-label="位置"><a href="#space/materials">课程资料学习</a><span aria-hidden="true">/</span><span aria-current="page">个人资料库</span></nav>
-     <h1>个人资料库</h1>
-     <p>上传并管理课程资料，为 AI 伴学与问答提供可追溯上下文。</p>
+  root.innerHTML=`<div class="lw-page lw-v2-page">
+   <header class="lw-v2-head">
+    <div class="lw-v2-head-left">
+     <div class="lw-v2-title-row">
+      <h1>个人资料库</h1>
+      ${baseSelectHtml()}
+     </div>
+     <div id="lwStatsStrip" class="lw-v2-stats">${statsStripHtml()}</div>
     </div>
-    <div class="heading-actions lw-heading-actions">${button('刷新状态','refresh')}<button type="button" class="button button-blue button-small" data-kb="create">新建资料库</button></div>
+    <div class="lw-v2-head-actions">
+     <button type="button" class="lw-v2-icon-btn" data-kb="refresh" title="刷新状态" aria-label="刷新状态">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+     </button>
+     <button type="button" class="lw-v2-btn" data-kb="open-search">召回测试</button>
+     <button type="button" class="lw-v2-btn" data-kb="create">新建资料库</button>
+     <button id="kbUploadToggle" type="button" class="lw-v2-btn is-primary" data-kb="toggle-upload" aria-haspopup="dialog" aria-controls="kbUploadDialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>资料上传</span>
+     </button>
+    </div>
    </header>
    <div id="kbNotice" class="lw-notice" role="status" aria-live="polite">${e(notice||(!data?'正在加载知识库…':''))}${demoNotice()}</div>
    <div id="kbPracticeGeneration" class="practice-generation lw-generation" role="status" aria-live="polite"></div>
-   <div class="lw-layout">
-    <div class="lw-main">
-     <section class="panel lw-docs" ${listOpen?'':'hidden'} aria-labelledby="lwDocsTitle">
-      <div class="lw-section-head"><div><h2 id="lwDocsTitle">个人资料列表 <span class="lw-badge" id="lwDocsCount"></span></h2><p class="lw-hint">文件名、格式、大小、解析与索引状态均来自接口真实字段；接口未返回的项以“—”标出。</p></div><button id="kbUploadToggle" type="button" class="lw-upload-button" data-kb="toggle-upload" aria-haspopup="dialog" aria-controls="kbUploadDialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><span>资料上传</span></button></div>
-      <div class="kb-filters lw-filters"><label class="form-field">章节<select id="kbChapter">${chapterOptions()}</select></label><label class="form-field">筛选文件<input id="kbFilter" type="search" value="${e(filter)}" placeholder="按文件名筛选"></label></div>
-      <div id="kbDocuments" class="lw-doc-list"></div>
-       <details class="kb-advanced lw-advanced"><summary>高级处理设置</summary><label><input id="kbPaidConfirm" type="checkbox">确认下一次文字识别调用外部 API，可能产生费用</label></details>
-     </section>
+   <section class="lw-v2-toolbar" aria-label="资料筛选与排序">
+    <div class="lw-v2-toolbar-left">
+     <div class="lw-v2-search">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="kbFilter" type="search" value="${e(filter)}" placeholder="搜文件名或章节…" aria-label="搜索资料">
+     </div>
+     <select id="kbChapter" aria-label="筛选章节">${chapterOptions()}</select>
+     <select id="kbKind" aria-label="筛选格式">${kindOptions()}</select>
+     <select id="kbStatus" aria-label="筛选状态">${statusOptions()}</select>
     </div>
-    <aside class="lw-side" aria-label="知识库统计与配置">
-     <section class="panel lw-card" aria-labelledby="lwScaleTitle"><div class="lw-card-head"><h2 id="lwScaleTitle">知识库规模</h2><span class="lw-chip">实时</span></div><div id="lwScaleBody">${scaleBody()}</div></section>
-    </aside>
-   </div>
+    <div class="lw-v2-toolbar-right">
+     <select id="kbSort" aria-label="排序方式">${sortOptions()}</select>
+    </div>
+   </section>
+   <section class="lw-v2-table-card" ${listOpen?'':'hidden'} aria-label="个人资料列表">
+    <div class="lw-v2-thead" role="row">
+     <label class="lw-v2-check" role="columnheader" aria-label="全选"><input id="lwSelectAll" type="checkbox"></label>
+     <span role="columnheader">名称</span>
+     <span role="columnheader">章节</span>
+     <span role="columnheader">体积 / 切片</span>
+     <span role="columnheader">状态</span>
+     <span role="columnheader" class="is-right">操作</span>
+    </div>
+    <div id="kbDocuments" class="lw-v2-tbody" role="rowgroup"></div>
+    <details class="kb-advanced lw-v2-advanced"><summary>高级处理设置</summary><label><input id="kbPaidConfirm" type="checkbox">确认下一次文字识别调用外部 API，可能产生费用</label></details>
+   </section>
+   <div id="lwBatchHost"></div>
   </div>`;
   const setValue=(selector,value)=>{const field=$(selector);if(field)field.value=value;};
-  setValue('#kbMode',searchMode);setValue('#kbUploadChapter',uploadChapter);setValue('#kbFilter',filter);setValue('#kbChapter',chapter);
+  setValue('#kbMode',searchMode);setValue('#kbUploadChapter',uploadChapter);setValue('#kbFilter',filter);setValue('#kbChapter',chapter);setValue('#kbKind',kindFilter);setValue('#kbStatus',statusFilter);setValue('#kbSort',sortBy);
   const chapterField=$('#kbChapter');if(chapterField&&chapter&&chapterField.value!==chapter){chapter='';chapterField.value='';}
   if($('#kbPaidConfirm'))$('#kbPaidConfirm').checked=paidConfirmed;
   rows();showResults();generationRows();renderUploadProgress();refocus();
@@ -463,6 +685,6 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    return true;
   }catch{return false;}
  }
- return {refreshCount,prefetch,readCatalog:(id,force)=>readCatalog(id||state.courseId,force),mount(){clearTimeout(timer);epoch++;loading=false;if(course!==state.courseId){course=state.courseId;pendingFiles=[];uploadMessage='';uploadChapter='';data=null;results=null;chapter='';filter='';query='';notice='';syncedAt='';uploadState=null;searchError=null;searching=false;reader?.close();}uploadDialog?.close();if(state.view!=='knowledge')return;listOpen=true;if(location.protocol==='file:'){$('#spaceContent').innerHTML='<div class="panel"><h1>知识库</h1><p>请通过本机服务打开，离线预览不能读取知识库。</p></div>';return;}const root=document.createElement('div');root.id='knowledgeWorkspace';$('#spaceContent').append(root);draw();void load();}};
+ return {refreshCount,prefetch,readCatalog:(id,force)=>readCatalog(id||state.courseId,force),mount(){clearTimeout(timer);closeRowMenu();epoch++;loading=false;if(course!==state.courseId){course=state.courseId;pendingFiles=[];uploadMessage='';uploadChapter='';data=null;results=null;chapter='';kindFilter='';statusFilter='';sortBy='name';selectedIds.clear();filter='';query='';notice='';syncedAt='';uploadState=null;searchError=null;searching=false;reader?.close();}uploadDialog?.close();if(state.view!=='knowledge')return;listOpen=true;if(location.protocol==='file:'){$('#spaceContent').innerHTML='<div class="panel"><h1>知识库</h1><p>请通过本机服务打开，离线预览不能读取知识库。</p></div>';return;}const root=document.createElement('div');root.id='knowledgeWorkspace';$('#spaceContent').append(root);draw();void load();}};
 }};
 })();

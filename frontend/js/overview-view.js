@@ -16,10 +16,10 @@
     const greetingTime = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好';
 
     return `
-    <div class="stitch-overview-view flex flex-col gap-6 w-full animate-fade-in pb-12">
+    <div class="stitch-overview-view flex flex-col gap-4 w-full animate-fade-in pb-4">
       <!-- Section 1: Top Welcome & Daily Intent Bar -->
       <section class="w-full">
-        <div class="bg-surface-container-lowest/85 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-sm border border-outline-variant/30 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 relative overflow-hidden">
+        <div class="bg-surface-container-lowest/85 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-sm border border-outline-variant/30 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 relative overflow-hidden">
           <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
           
           <!-- Left Greeting & Metrics -->
@@ -47,31 +47,46 @@
             </p>
           </div>
 
-          <!-- Right Breakpoint Resumption Capsule -->
-          <div class="flex-shrink-0 flex items-center relative z-10">
-            <a class="group w-full xl:w-auto flex items-center justify-between xl:justify-start gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all shadow-sm border border-outline-variant/30" href="#space/courses">
-              <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-105 transition-transform">
-                <span class="material-symbols-outlined text-[20px]">history_toggle_off</span>
+          <!-- Right Frosted 3D Stacked Learning Heatmap -->
+          <div class="ov-heatmap-stack relative z-10 flex-shrink-0" data-ov-heatmap>
+            <div class="ov-heatmap-tabs-bar">
+              <span class="ov-heatmap-bar-label">学习活动</span>
+              <div class="ov-heatmap-tabs" role="tablist" aria-label="活动筛选">
+                <button type="button" role="tab" class="is-active" data-ov-hm-scene="all">全部</button>
+                <button type="button" role="tab" data-ov-hm-scene="course">课程</button>
+                <button type="button" role="tab" data-ov-hm-scene="algorithm">算法</button>
+                <button type="button" role="tab" data-ov-hm-scene="exam408">408</button>
               </div>
-              <div class="flex flex-col min-w-0 pr-2 text-left">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs text-on-surface-variant">课程与学习记录</span>
-                  <span class="font-code-sm text-[11px] text-primary bg-primary-fixed/60 px-1 rounded font-bold">查看</span>
-                </div>
-                <span class="font-headline-sm text-sm text-on-surface font-semibold truncate max-w-[280px]">
-                  打开课程目录与已保存进度
-                </span>
+            </div>
+            <div class="ov-hm-deck" data-ov-hm-deck>
+              <div class="ov-hm-tooltip" data-ov-hm-tip hidden></div>
+              <div class="ov-hm-layer" data-scene-card="all" data-depth="0">
+                <div class="ov-hm-layer-head"><strong>全部模块</strong><small data-hm-meta="all">最近 14 周</small></div>
+                <div class="ov-heatmap-grid" data-hm-grid="all" aria-label="全部学习活动星图"></div>
+                <div class="ov-heatmap-foot"><span data-hm-note="all">题+1 / 复练+1 / 章节+2 / 模考+5</span><div class="ov-heatmap-legend" aria-hidden="true"><span>少</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>多</span></div></div>
               </div>
-              <span class="material-symbols-outlined text-primary text-[20px] group-hover:translate-x-1 transition-transform">
-                arrow_outward
-              </span>
-            </a>
+              <div class="ov-hm-layer" data-scene-card="course" data-depth="1">
+                <div class="ov-hm-layer-head"><strong>课程学习</strong><small data-hm-meta="course">最近 14 周</small></div>
+                <div class="ov-heatmap-grid" data-hm-grid="course" aria-label="课程学习热力图"></div>
+                <div class="ov-heatmap-foot"><span data-hm-note="course">章节与视频学习记录</span><div class="ov-heatmap-legend" aria-hidden="true"><span>少</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>多</span></div></div>
+              </div>
+              <div class="ov-hm-layer" data-scene-card="algorithm" data-depth="2">
+                <div class="ov-hm-layer-head"><strong>算法学习</strong><small data-hm-meta="algorithm">最近 14 周</small></div>
+                <div class="ov-heatmap-grid" data-hm-grid="algorithm" aria-label="算法学习热力图"></div>
+                <div class="ov-heatmap-foot"><span data-hm-note="algorithm">Hot 100 与复练记录</span><div class="ov-heatmap-legend" aria-hidden="true"><span>少</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>多</span></div></div>
+              </div>
+              <div class="ov-hm-layer" data-scene-card="exam408" data-depth="3">
+                <div class="ov-hm-layer-head"><strong>408 考研</strong><small data-hm-meta="exam408">最近 14 周</small></div>
+                <div class="ov-heatmap-grid" data-hm-grid="exam408" aria-label="408 考研热力图"></div>
+                <div class="ov-heatmap-foot"><span data-hm-note="exam408">408 刷题与模考记录</span><div class="ov-heatmap-legend" aria-hidden="true"><span>少</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>多</span></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Section 2: Dual Primary Mode Trackers -->
-      <section class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Card Left: AI 伴学助手 -->
         <div class="relative bg-surface-container-lowest/85 backdrop-blur-xl rounded-2xl p-6 sm:p-7 shadow-sm border border-outline-variant/30 hover:shadow-md transition-all flex flex-col justify-between group">
           <div class="absolute -top-3 -right-3 w-28 h-28 bg-primary-fixed/20 rounded-full blur-2xl pointer-events-none"></div>
@@ -240,27 +255,6 @@
           </a>
         </div>
       </section>
-
-      <!-- Section 3: Recent Activity & Quick Stats Banner -->
-      <section class="w-full bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]">auto_stories</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-semibold text-sm text-on-surface">星途知识网络连接进度</span>
-            <span class="text-xs text-on-surface-variant">已沉淀 ${sessionCount} 个对话会话 · 当前课程已关联 ${docCount} 份资料与章节</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a href="#space/practice" class="px-3.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-all">
-            开始今日刷题
-          </a>
-          <a href="#space/analysis" class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-xs font-semibold transition-all shadow-sm">
-            查看学情分析报告
-          </a>
-        </div>
-      </section>
     </div>
     `;
   }
@@ -301,6 +295,113 @@
     input?.addEventListener('keydown', e => {
       if (e.key === 'Enter') submit();
     });
+
+    // Frosted 3D stacked learning activity heatmap deck (all -> course -> algorithm -> exam408)
+    const hmBox = root.querySelector('[data-ov-heatmap]');
+    if (hmBox) {
+      const ORDER = ['all', 'course', 'algorithm', 'exam408'];
+      const tabs = hmBox.querySelectorAll('[data-ov-hm-scene]');
+      const layers = {};
+      ORDER.forEach(sc => { layers[sc] = hmBox.querySelector('[data-scene-card="' + sc + '"]'); });
+      let activeScene = 'all';
+      const cache = {};
+
+      function placeholderDays(count) {
+        const out = [];
+        const today = new Date();
+        for (let i = count - 1; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          out.push({ date: iso, points: 0, attempts: 0, papers: 0, lessons: 0, retries: 0, level: 0 });
+        }
+        return out;
+      }
+
+      const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.8 7.8 16.2 11.2 22.5 12C16.2 12.8 12.8 16.2 12 22.5C11.2 16.2 7.8 12.8 1.5 12C7.8 11.2 11.2 7.8 12 1.5Z"/></svg>';
+      function renderCells(gridEl, days) {
+        if (!gridEl) return;
+        gridEl.innerHTML = days.map(d => {
+          const lv = Number(d.level || 0);
+          const parts = [];
+          if (d.attempts) parts.push('作答 ' + d.attempts + ' 题');
+          if (d.papers) parts.push('交卷 ' + d.papers + ' 套');
+          if (d.lessons) parts.push('完成 ' + d.lessons + ' 节');
+          if (d.retries) parts.push('复练 ' + d.retries + ' 题');
+          const detail = parts.length ? ('积分 ' + d.points + ' · ' + parts.join(' · ')) : '当日暂无学习记录';
+          const tip = d.date + ' ' + detail;
+          const inner = lv > 0 ? starSvg : '<em class="ov-hm-dot" aria-hidden="true"></em>';
+          return '<span class="ov-hm-cell" data-level="' + lv + '" data-tip-date="' + escape(d.date) + '" data-tip-detail="' + escape(detail) + '" aria-label="' + escape(tip) + '">' + inner + '</span>';
+        }).join('');
+      }
+
+      const deckEl = hmBox.querySelector('[data-ov-hm-deck]');
+      const tipEl = hmBox.querySelector('[data-ov-hm-tip]');
+      if (deckEl && tipEl) {
+        deckEl.addEventListener('mouseover', ev => {
+          const cell = ev.target?.closest?.('.ov-hm-cell');
+          if (!cell || !deckEl.contains(cell)) return;
+          const date = cell.getAttribute('data-tip-date') || '';
+          const detail = cell.getAttribute('data-tip-detail') || '';
+          tipEl.innerHTML = '<strong>' + escape(date) + '</strong><span>' + escape(detail) + '</span>';
+          tipEl.hidden = false;
+          const dr = deckEl.getBoundingClientRect();
+          const cr = cell.getBoundingClientRect();
+          const left = Math.max(8, Math.min(dr.width - 8, (cr.left - dr.left) + cr.width / 2));
+          tipEl.style.left = left + 'px';
+          tipEl.style.top = ((cr.top - dr.top) - 8) + 'px';
+        });
+        deckEl.addEventListener('mouseleave', () => { tipEl.hidden = true; });
+      }
+
+      function applyDeckDepth(frontScene) {
+        activeScene = frontScene;
+        const startIdx = ORDER.indexOf(frontScene);
+        tabs.forEach(btn => {
+          const active = btn.getAttribute('data-ov-hm-scene') === frontScene;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        for (let step = 0; step < ORDER.length; step++) {
+          const sc = ORDER[(startIdx + step) % ORDER.length];
+          const el = layers[sc];
+          if (el) el.setAttribute('data-depth', String(step));
+        }
+      }
+
+      async function fetchScene(scene) {
+        if (cache[scene]) return;
+        const gridEl = hmBox.querySelector('[data-hm-grid="' + scene + '"]');
+        const metaEl = hmBox.querySelector('[data-hm-meta="' + scene + '"]');
+        const noteEl = hmBox.querySelector('[data-hm-note="' + scene + '"]');
+        renderCells(gridEl, placeholderDays(98));
+        if (!window.XueyaPlatform?.available) return;
+        try {
+          const tz = new Date().getTimezoneOffset();
+          const res = await window.XueyaPlatform.spaceFetch('/api/learning/space/catalog/activity?scene=' + encodeURIComponent(scene) + '&days=98&tzOffsetMinutes=' + tz);
+          const data = await res.json();
+          if (!hmBox.isConnected) return;
+          cache[scene] = data;
+          const days = Array.isArray(data.days) && data.days.length ? data.days : placeholderDays(98);
+          renderCells(gridEl, days);
+          if (metaEl) metaEl.textContent = data.activeDays > 0 ? ('活跃 ' + data.activeDays + ' 天 · 连续 ' + data.streak + ' 天') : '最近 14 周';
+          if (noteEl) noteEl.textContent = data.totalPoints > 0 ? ('累计 ' + data.totalPoints + ' 积分 · 作答 ' + data.totalAttempts + ' 题') : '题+1 / 复练+1 / 章节+2 / 模考+5';
+        } catch {}
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = btn.getAttribute('data-ov-hm-scene') || 'all';
+          if (sc === activeScene) return;
+          applyDeckDepth(sc);
+          void fetchScene(sc);
+        });
+      });
+
+      applyDeckDepth('all');
+      // Load active scene immediately and warm the other 3 cards so 3D switching is instant
+      ORDER.forEach(sc => { void fetchScene(sc); });
+    }
   }
 
   window.XueyaOverview = { render, mountListeners };

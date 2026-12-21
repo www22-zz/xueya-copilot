@@ -189,7 +189,7 @@ function createWorkspace(ctx){
     toggleDeepThink:()=>{state.deepThink=!state.deepThink;persist();render();toast(state.deepThink?'深度思考已开启：模型会先推理再回答，速度较慢':'深度思考已关闭：直接综合资料回答，更快');},
     toggleStrictSources:()=>toggleStrictSources(),
     toggleStrict:()=>toggleStrictSources(),
-    newSession:()=>{store.newSession();render();},clearChat:()=>{store.newSession();render();},refreshSuggestions:()=>{state.suggestionOffset=((state.suggestionOffset||0)+4);render();},session:d=>{store.selectSession(d.session);render();},
+    newSession:()=>{store.newSession();ctx.syncPendingState?.();render();},clearChat:()=>{store.newSession();ctx.syncPendingState?.();render();},refreshSuggestions:()=>{state.suggestionOffset=((state.suggestionOffset||0)+4);render();},session:d=>{store.selectSession(d.session);ctx.syncPendingState?.();render();},
     toggleSidebar:()=>{if(typeof window.XueyaToggleSidebar==='function')window.XueyaToggleSidebar();else document.body.classList.toggle('sidebar-collapsed');},
     toggleArchived:()=>{state.archivedOpen=!state.archivedOpen;render();},
     archiveSession:d=>{const isArchived=store.toggleArchiveSession(d.archiveSession);state.activeSessionMenuId=null;render();toast(isArchived?'已归档对话':'已取消归档');},

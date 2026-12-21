@@ -65,11 +65,13 @@
       function updateIndicator() {
         indicatorFrame = 0;
         const navRect = nav.getBoundingClientRect();
+        const originX = navRect.left + nav.clientLeft;
         const active = sections.find(item => item.id === activeSection);
         if (active && !home.hidden) {
           const rect = active.link.getBoundingClientRect();
-          const x = rect.left - navRect.left;
-          indicator.style.transform = `translateX(${x}px) scaleX(${Math.max(0, rect.width)})`;
+          const x = rect.left - originX;
+          indicator.style.width = `${Math.max(0, rect.width)}px`;
+          indicator.style.transform = `translate3d(${x}px, 0, 0)`;
           indicator.classList.add('is-visible');
         } else {
           indicator.classList.remove('is-visible');
@@ -77,8 +79,9 @@
         const hovered = sections.find(item => item.id === hoveredNavItem);
         if (hovered && !home.hidden) {
           const rect = hovered.link.getBoundingClientRect();
-          const x = rect.left - navRect.left;
-          hoverIndicator.style.transform = `translateX(${x}px) translateY(-50%) scaleX(${Math.max(0, rect.width)})`;
+          const x = rect.left - originX;
+          hoverIndicator.style.width = `${Math.max(0, rect.width)}px`;
+          hoverIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
           hoverIndicator.classList.add('is-visible');
         } else {
           hoverIndicator.classList.remove('is-visible');
@@ -154,6 +157,12 @@
         });
       }
 
+      listen(nav, 'pointermove', event => {
+        if (event.pointerType !== 'mouse' || !fine.matches) return;
+        const rect = nav.getBoundingClientRect();
+        nav.style.setProperty('--glass-x', `${(event.clientX - rect.left).toFixed(1)}px`);
+        nav.style.setProperty('--glass-y', `${(event.clientY - rect.top).toFixed(1)}px`);
+      }, {passive: true});
       listen(nav, 'pointerleave', () => setHoveredNavItem(null), {passive: true});
       listen(window, 'wheel', interruptClickScroll, {passive: true});
       listen(window, 'touchstart', interruptClickScroll, {passive: true});

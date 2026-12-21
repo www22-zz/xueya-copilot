@@ -73,6 +73,24 @@ def test_delivery_launcher_leaves_occupied_port_alone(tmp_path, monkeypatch):
     assert quick_start.os.environ['PORT'] == '4199'
 
 
+def test_launcher_prefers_primary_workspace_and_preserves_embedding_key(tmp_path, monkeypatch):
+    monkeypatch.setattr(quick_start, 'ROOT', tmp_path)
+    delivery = tmp_path / '.tmp/delivery/db'
+    delivery.mkdir(parents=True)
+    (delivery / 'workspace.sqlite').touch()
+    primary = tmp_path / '.xueya-data'
+    primary.mkdir(parents=True)
+    (primary / 'workspace.sqlite').touch()
+    env = dict(os.environ)
+    env['RAG_EMBEDDING_API_KEY'] = 'configured-secret'
+    env.pop('XUEYA_DATA_DIR', None)
+    env.pop('XUEYA_USE_DELIVERY_DB', None)
+    monkeypatch.setattr(quick_start.os, 'environ', env)
+    quick_start.configure_local_delivery()
+    assert 'XUEYA_DATA_DIR' not in quick_start.os.environ
+    assert quick_start.os.environ['RAG_EMBEDDING_API_KEY'] == 'configured-secret'
+
+
 def test_slow_existing_host_is_reused(tmp_path, monkeypatch):
     from backend.xueya import server
     metadata = tmp_path / 'server.json'

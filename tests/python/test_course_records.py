@@ -76,12 +76,13 @@ def test_model_cannot_reference_another_accounts_private_course(platform):
 def test_original_course_ids_and_episode_ids_are_preserved():
     courses=platform_courses()
     playback=[c for c in courses if c.get('verification')=='verified-playback']
-    assert len(playback)==7 and sum(len(c['episodes']) for c in playback)==22
-    assert courses[0]['id']=='cs-ds-algo' and courses[0]['episodes'][0]['id']=='ds-ep-1'
+    assert len(playback)==7 and all(len(c['episodes'])==c['totalPages'] for c in playback)
+    assert courses[0]['id']=='cs-ds-algo' and 'ds-ep-1' in {ep['id'] for ep in courses[0]['episodes']}
     official=[c for c in courses if c.get('verification')=='verified-metadata']
     assert {c['id'] for c in official}=={'mooc-ds','mooc-co','mooc-os','mooc-cn'}
-    assert len(courses)==11 and all(c['sourceUrl'].startswith('https://www.icourse163.org/course/') for c in official)
-    assert all(c['episodes'][0]['sourceUrl']==c['sourceUrl'] for c in official)
+    assert len(courses)==11 and all(len(c['episodes'])==c['totalPages'] for c in official)
+    assert all(c['sourceUrl'].startswith('https://www.icourse163.org/course/') for c in official)
+    assert all(ep['sourceUrl']==c['sourceUrl'] for c in official for ep in c['episodes'])
 
 
 def test_catalog_videos_have_verified_playable_sources_and_real_covers():

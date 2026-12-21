@@ -14,6 +14,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   let lastBankRefresh=0,lastSyncAt=0;
   let entry='hub',writtenTimer=null,writtenTarget=null,requestedQuestionId=null,ensureVisiblePending=false;
   let whiteboardOpen=false,whiteboardTab='complexity',consoleTab='testcase',activeCaseIndex=0;
+  let hotSolverOpen=false,hotSolverTab='problem',hotSolverEntering=false,hotSolverEnterTimer=null;
   let runState={questionId:'',loading:false,result:null,error:''},runToken=0;
   let analysisState={key:'',loading:false,result:null,error:''},analysisToken=0;
   let toolchain=null,toolchainRequest=null;
@@ -56,6 +57,38 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const lineCount=Math.max(14,(codeText||'').split('\n').length);
     return Array.from({length:lineCount},(_,i)=>`<span>${i+1}</span>`).join('');
   }
+  function renderHot100Prompt(raw){
+    const text=String(raw||'').replace(/\r\n/g,'\n').replace(/\n*函数签名[:：]?[\s\S]*$/,'').trim();
+    if(!text)return '';
+    const blocks=text.split(/\n{2,}/).map(b=>b.trim()).filter(Boolean);
+    const out=[];
+    for(const block of blocks){
+      const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+      if(lines.length)out.push(`<p class="hot100-prompt-para">${lines.map(l=>formatInlineConstraint(l)).join('<br>')}</p>`);
+    }
+    return `<div class="hot100-prompt-body">${out.join('')}</div>`;
+  }
+  function formatInlineConstraint(raw){
+    const s=String(raw||'');
+    // Match complete mathematical/code expressions (including double subscripts,
+    // dot chains, ranges, quoted literals, and Chinese count nouns in inequalities)
+    // so an expression is never split half-inside / half-outside <code>.
+    const exprRe=/(?:-?\d+(?:\s*\*\s*10\^\d+|\^\d+)?|[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]+\]|\.[A-Za-z_]\w*|\([^)]*\))*|结点数|节点数|树中节点数|链表长度|数组长度|字符串长度|'[^']*'|"[^"]*"|\[[^\]]{1,40}\])(?:\s*(?:<=|>=|==|!=|<|>|,|\+|-|\*|×)\s*(?:-?\d+(?:\s*\*\s*10\^\d+|\^\d+)?|[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]+\]|\.[A-Za-z_]\w*|\([^)]*\))*|结点数|节点数|树中节点数|链表长度|数组长度|字符串长度|'[^']*'|"[^"]*"|\[[^\]]{1,40}\]))*/g;
+    let html='',last=0,m;
+    while((m=exprRe.exec(s))!==null){
+      if(m.index>last)html+=e(s.slice(last,m.index));
+      const tok=m[0].trim();
+      const trailing=m[0].slice(tok.length);
+      if(tok&&/[A-Za-z_<>=^\[\]'"]|\*|×/.test(tok)){
+        html+=`<code class="hot100-inline-code">${e(tok)}</code>${e(trailing)}`;
+      }else{
+        html+=e(m[0]);
+      }
+      last=m.index+m[0].length;
+    }
+    if(last<s.length)html+=e(s.slice(last));
+    return html;
+  }
   function applyRequestedQuestion(){if(requestedQuestionId&&bank().some(q=>q.id===requestedQuestionId)){position().selected=requestedQuestionId;position().completed=false;ui.selectedQuestionId=requestedQuestionId;requestedQuestionId=null;ensureVisiblePending=true;}}
   const ui=store.state.ui;
   const button=(label,action,attrs='',style='button-outline')=>`<button type="button" class="button button-small ${style}" data-action="${action}" ${attrs}>${label}</button>`;
@@ -89,7 +122,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return list;
   }
   function current(){return position().completed?null:bank().find(q=>q.id===position().selected)||null;}
-  function clearTransient(){revealed=false;attempt=null;choice=null;shortDraft='';fillDraft='';consoleTab='testcase';activeCaseIndex=0;}
+  function clearTransient(){revealed=false;attempt=null;choice=null;shortDraft='';fillDraft='';consoleTab='testcase';activeCaseIndex=0;hotSolverTab='problem';}
   function ensureSelected(){if(!bank().length)return;const f=filters(),items=pool();if(view!=='review'&&ui.category==='hot100'){f.subject='';f.type='';}for(const key of ['subject','type','difficulty','tag']){if(f[key]&&!items.some(q=>key==='tag'?(q.tags||[]).includes(f[key]):q[key]===f[key]))f[key]='';}const p=position();if(!p.completed&&!(view==='review'?listed():items).some(q=>q.id===p.selected)){p.selected=listed()[0]?.id||null;}ui.selectedQuestionId=p.selected;}
   function listScroller(){
     return root?.querySelector('.hot100-workbench .practice-list')||root?.querySelector('.practice-list-pane');
@@ -134,16 +167,72 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   const LL_ATTEMPT_SCENES=['course','algorithm','exam408'];
   const LL_TYPE_LABEL={single:'单选',multiple:'多选',fill:'填空',boolean:'判断',short:'综合应用',code:'代码'};
   const LL_SKIP_TEXT={QUESTION_NOT_FOUND:'题体已不存在（仅保留历史作答），不可复练。',QUESTION_UNAVAILABLE:'当前版本未通过发布门禁或对当前账号不可见，暂不可复练。',QUESTION_QUARANTINED:'该题已被 R1 质量门禁隔离（保留历史，不提供答案），不可复练。',ACTIVE_EXAM_QUESTION:'该题在运行中的考试内，考试结束前答案不可见、不可复练。',INVALID_ANSWER:'作答格式无效，请重新选择。',STALE_QUESTION_VERSION:'题目版本已更新，请刷新错题本后重新复练。',IDEMPOTENCY_CONFLICT:'复练请求冲突（同一 operationId 对应不同题目），请重新发起。',EXAM_ANSWER_FORBIDDEN:'该题在运行中的考试卷内，考试结束前不允许提交作答（答案隔离）。',QUESTION_FORBIDDEN:'当前账号无权作答该题（发布门禁或可见性限制），本次未提交。',INVALID_ATTEMPT_SCENE:'该题场景与服务端接受范围不一致，请刷新错题本后重新复练。'};
-  const ll={loaded:false,loading:false,error:'',errorCode:'',scene:'all',review:null,summary:null,weak:null,mastery:null,selectedId:null,retry:null,retryQuestionId:null,retryLoading:false,retryAnswers:{},retrySubmitting:false,notice:null,lastResult:null};
+  const ll={loaded:false,loading:false,error:'',errorCode:'',scene:'all',subject:'all',review:null,summary:null,weak:null,mastery:null,selectedId:null,retry:null,retryQuestionId:null,retryLoading:false,retryAnswers:{},retrySubmitting:false,notice:null,lastResult:null};
   function llAvailable(){return Boolean(window.XueyaPlatform&&window.XueyaPlatform.available);}
   function llText(value){return value==null?'':String(value);}
+  function llCleanText(value){
+    if(value==null)return '';
+    return String(value)
+      .replace(/<!--\s*xueya-trusted-html\s*-->/gi,'')
+      .replace(/<\s*br\s*\/?>/gi,'\n')
+      .replace(/<\/\s*(?:p|div|li|h[1-6])\s*>/gi,'\n')
+      .replace(/<[^>]+>/g,'')
+      .replace(/&nbsp;/gi,' ')
+      .replace(/&lt;/gi,'<')
+      .replace(/&gt;/gi,'>')
+      .replace(/&quot;/gi,'"')
+      .replace(/&#39;/gi,"'")
+      .replace(/&amp;/gi,'&')
+      .replace(/\n{3,}/g,'\n\n')
+      .trim();
+  }
+  function llFmtTime(value){
+    if(!value)return '—';
+    const d=new Date(String(value));
+    if(Number.isNaN(d.getTime()))return String(value).slice(0,16).replace('T',' ');
+    const p=n=>String(n).padStart(2,'0');
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function llFriendlyLabel(item){
+    const id=String(item&&item.questionId||'');
+    const yr=id.match(/20\d{2}/);
+    if(/^past-/i.test(id)&&yr)return yr[0]+' 年真题';
+    if(item&&item.subject)return String(item.subject);
+    if(item&&item.courseName)return String(item.courseName);
+    return llSceneLabel(item&&item.scene);
+  }
   function llTypeLabel(type){return LL_TYPE_LABEL[type]||'题目';}
   function llSceneLabel(scene){for(const pair of LL_SCENES)if(pair[0]===scene)return pair[1];return scene||'—';}
   function llSceneSubmittable(scene){return LL_ATTEMPT_SCENES.indexOf(scene)>=0;}
   function llAttemptScene(scene){return LL_ATTEMPT_SCENES.indexOf(scene)>=0?scene:'course';}
   function llOutcomeText(outcome){if(outcome==='wrong')return '错误';if(outcome==='mastered')return '正确';if(outcome==='unresolved')return '待判分';return outcome?String(outcome):'未知';}
   function llFetch(path,options){return window.XueyaPlatform.spaceFetch(path,options).then(function(response){return response.json();});}
-  function llItems(){return ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];}
+  function llSubjectOptions(){
+    const seen=new Set(),out=[];
+    const courses=ll.mastery&&Array.isArray(ll.mastery.courses)?ll.mastery.courses:[];
+    courses.forEach(function(c){
+      const id=String(c.courseId||c.id||''),label=String(c.name||id);
+      if(id&&!seen.has(id)){seen.add(id);out.push({value:id,label:label});}
+    });
+    const raw=ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];
+    raw.forEach(function(item){
+      const id=String(item.courseId||item.subject||''),label=String(item.subject||item.courseName||id);
+      if(id&&!seen.has(id)){seen.add(id);out.push({value:id,label:label});}
+    });
+    if(!out.length){
+      [['course-data-structures','数据结构'],['course-computer-organization','计算机组成原理'],['course-operating-system','操作系统'],['course-computer-network','计算机网络']].forEach(function(p){
+        out.push({value:p[0],label:p[1]});
+      });
+    }
+    return out;
+  }
+  function llItems(){
+    const list=ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];
+    if(!ll.subject||ll.subject==='all')return list;
+    return list.filter(function(item){
+      return String(item.courseId||'')===ll.subject||String(item.subject||'')===ll.subject||String(item.courseName||'')===ll.subject;
+    });
+  }
   function llCurrentRetryQuestion(){const value=ll.retry&&ll.retry.result;return value&&Array.isArray(value.questions)&&value.questions.length?value.questions[0]:null;}
   function llErrorMessage(error){
     const code=error&&error.code?String(error.code):'';
@@ -214,27 +303,32 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(prompt)return prompt.length>68?prompt.slice(0,68)+'…':prompt;
     return '历史记录 · '+item.questionId;
   }
-  function llStat(label,value){
+  function llStat(label,value,accent){
     const numeric=typeof value==='number'?value:null;
-    return '<div class="ll-stat'+(numeric===0?' is-zero':'')+'"><b>'+(numeric==null?'—':String(numeric))+'</b><span>'+e(label)+'</span></div>';
+    const cls='ll-stat'+(numeric===0?' is-zero':'')+(accent&&numeric!==0?' is-accent-'+accent:'');
+    return '<div class="'+cls+'"><b>'+(numeric==null?'—':String(numeric))+'</b><span>'+e(label)+'</span></div>';
   }
   function llHeader(){
-    return '<header class="ll-head"><div class="ll-head-title"><h1>错题本</h1></div><div class="ll-head-actions"><button type="button" class="button button-outline button-small" data-action="ll-refresh"'+(ll.loading?' disabled aria-busy="true"':'')+'>'+(ll.loading?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在同步…':'刷新真实数据')+'</button></div></header>';
+    return '';
   }
-  function llWeakPanel(){
+  function llWeakCount(){
     const data=ll.weak;
-    if(!data)return '';
+    if(!data||!Array.isArray(data.courses))return 0;
+    return data.courses.filter(function(course){return Array.isArray(course.nodes)&&Number(course.weakNodes||0)>0;}).reduce(function(sum,c){return sum+Number(c.weakNodes||0);},0);
+  }
+  function llWeakBody(){
+    const data=ll.weak;
+    if(!data)return '<p class="ll-muted">暂无薄弱知识点数据。</p>';
     const courses=Array.isArray(data.courses)?data.courses.filter(function(course){return Array.isArray(course.nodes);}):[];
-    if(!courses.length)return '<div class="ll-weak"><h3>薄弱知识点</h3><p class="ll-muted">暂无课程节点数据（不伪造学习进度）。</p></div>';
     const weakCourses=courses.filter(function(course){return Number(course.weakNodes||0)>0;});
-    let html='<div class="ll-weak"><h3>薄弱知识点</h3>';
-    if(!weakCourses.length)html+='<p class="ll-muted">暂无薄弱知识点：当前没有真实错题证据。未练习节点保持“未学习”，不计算百分比。</p>';
+    if(!weakCourses.length)return '<p class="ll-muted">目前没有需要重点巩固的薄弱考点。</p>';
+    let html='<div class="ll-weak-body ll-modal-weak-body">';
     weakCourses.forEach(function(course){
-      const nodes=(Array.isArray(course.nodes)?course.nodes:[]).filter(function(node){return node.status==='weak';}).slice(0,4);
-      html+='<div class="ll-weak-course"><div class="ll-weak-head"><strong>'+e(course.name||course.courseId)+'</strong><span>薄弱 '+Number(course.weakNodes||0)+' · 未学习 '+Number(course.unlearnedNodes||0)+'（不计算百分比） · 已掌握 '+Number(course.masteredNodes||0)+'</span></div><ul>';
+      const nodes=(Array.isArray(course.nodes)?course.nodes:[]).filter(function(node){return node.status==='weak';});
+      html+='<div class="ll-weak-course"><div class="ll-weak-head"><strong>'+e(course.name||course.courseId)+'</strong><span>薄弱 '+Number(course.weakNodes||0)+' · 已掌握 '+Number(course.masteredNodes||0)+'</span></div><ul>';
       nodes.forEach(function(node){
         const accuracy=node.accuracy==null?'—':Math.round(Number(node.accuracy)*100)+'%';
-        html+='<li>'+e(node.title||node.nodeId)+' · 真实错误 '+Number(node.wrongCount||0)+' 次 · 已作答 '+Number(node.attempted||0)+' 题 · 正确率 '+accuracy+'</li>';
+        html+='<li>'+e(node.title||node.nodeId)+' · 错 '+Number(node.wrongCount||0)+' 次 · 正确率 '+accuracy+'</li>';
       });
       html+='</ul></div>';
     });
@@ -245,66 +339,96 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(value==null)return '—';
     return Math.round(Number(value)*100)+'%';
   }
-  function llMasteryPanel(){
+  function llMasteryBody(){
     const data=ll.mastery;
-    if(!data)return '';
+    if(!data)return '<p class="ll-muted">暂无各科掌握度数据。</p>';
     const courses=Array.isArray(data.courses)?data.courses:[];
     const subjects=Array.isArray(data.subjects)?data.subjects:[];
-    if(!courses.length&&!subjects.length)return '';
-    let html='<details class="ll-mastery"><summary>课程 / 科目掌握画像（GET /mastery 真实数据）</summary><div class="ll-mastery-body"><div class="ll-mastery-scroll"><table class="ll-mastery-table"><caption>课程（数字与 CatalogRepository.mastery 逐字段一致）</caption><thead><tr><th>课程</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
+    if(!courses.length&&!subjects.length)return '<p class="ll-muted">暂无可统计的掌握度记录。</p>';
+    let html='<div class="ll-mastery-body ll-modal-mastery-body"><div class="ll-mastery-scroll"><table class="ll-mastery-table"><caption>课程掌握情况</caption><thead><tr><th>课程</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
     courses.forEach(function(course){
       html+='<tr><td>'+e(course.name||course.courseId)+'</td><td>'+Number(course.questionCount||0)+'</td><td>'+Number(course.attempted||0)+'</td><td>'+Number(course.mastered||0)+'</td><td>'+llMasteryPercent(course.accuracy)+'</td></tr>';
     });
     html+='</tbody></table>';
     if(subjects.length){
-      html+='<table class="ll-mastery-table"><caption>408 科目画像（按题面 subject 聚合）</caption><thead><tr><th>科目</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
+      html+='<table class="ll-mastery-table"><caption>408 科目掌握情况</caption><thead><tr><th>科目</th><th>题量</th><th>已作答</th><th>已掌握</th><th>正确率</th></tr></thead><tbody>';
       subjects.forEach(function(subject){
         html+='<tr><td>'+e(subject.subject||'')+'</td><td>'+Number(subject.questionCount||0)+'</td><td>'+Number(subject.attempted||0)+'</td><td>'+Number(subject.mastered||0)+'</td><td>'+llMasteryPercent(subject.accuracy)+'</td></tr>';
       });
       html+='</tbody></table>';
     }
-    html+='</div><p class="ll-muted">只统计可见且通过发布门禁的当前版本题；未作答课程/科目的正确率保持“—”（不计算百分比），quarantined 题不计入掌握。</p></div></details>';
+    html+='</div></div>';
     return html;
   }
+  function llInsightsBar(){
+    const totalWeak=llWeakCount();
+    const hasWeak=Boolean(totalWeak>0);
+    const hasMastery=Boolean(ll.mastery&&((ll.mastery.courses||[]).length||(ll.mastery.subjects||[]).length));
+    if(!hasWeak&&!hasMastery)return '';
+    let html='<div class="ll-bottom-launchers">';
+    if(hasWeak){
+      html+='<button type="button" class="ll-launcher-card" data-action="ll-open-modal" data-modal="weak"><div class="ll-launcher-copy"><strong>薄弱知识点</strong><span>'+totalWeak+' 个待巩固考点 · 点击弹窗查看</span></div><span class="ll-launcher-arrow" aria-hidden="true">↗</span></button>';
+    }
+    if(hasMastery){
+      html+='<button type="button" class="ll-launcher-card" data-action="ll-open-modal" data-modal="mastery"><div class="ll-launcher-copy"><strong>各科掌握度概览</strong><span>课程与 408 科目正确率统计 · 点击弹窗查看</span></div><span class="ll-launcher-arrow" aria-hidden="true">↗</span></button>';
+    }
+    html+='</div>';
+    return html;
+  }
+  function llInsightsModal(){
+    if(!ll.insightModal)return '';
+    const isWeak=ll.insightModal==='weak';
+    const title=isWeak?('薄弱知识点 · '+llWeakCount()+' 个待巩固考点'):'各科掌握度概览';
+    const body=isWeak?llWeakBody():llMasteryBody();
+    return '<div class="ll-modal-backdrop" data-action="ll-close-modal" role="presentation">'
+      +'<div class="ll-modal-dialog" role="dialog" aria-modal="true" aria-label="'+e(title)+'" data-action="ll-modal-stop">'
+      +'<header class="ll-modal-head"><h3>'+e(title)+'</h3><button type="button" class="ll-modal-close" data-action="ll-close-modal" aria-label="关闭窗口">×</button></header>'
+      +'<div class="ll-modal-content">'+body+'</div>'
+      +'</div></div>';
+  }
   function llSummaryPanel(){
+    const refreshBtn='<button type="button" class="ll-refresh-btn" data-action="ll-refresh"'+(ll.loading?' disabled aria-busy="true"':'')+' title="刷新学习进度">'+(ll.loading?'<span class="xy-btn-spinner" aria-hidden="true"></span>同步中…':'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>刷新</span>')+'</button>';
     if(ll.summary&&ll.summary.summary){
       const s=ll.summary.summary;
       const attempts=s.attempts&&typeof s.attempts==='object'?s.attempts:{};
-      let html='<section class="ll-panel ll-summary"><h2>学习闭环概览</h2><div class="ll-stats">';
-      html+=llStat('真实作答',attempts.total);
-      html+=llStat('去重题目',attempts.distinctQuestions);
-      html+=llStat('真实错题',s.wrongQuestions);
-      html+=llStat('待复练',s.reviewPending);
-      html+=llStat('待判分作答',s.unresolvedAttempts);
-      html+=llStat('已掌握节点',s.masteredNodes);
-      html+=llStat('已学习节点',s.learnedNodes);
-      html+=llStat('未学习节点',s.unlearnedNodes);
-      if(Number(s.quarantinedHistorical))html+=llStat('隔离历史',s.quarantinedHistorical);
-      if(Number(s.activeExamQuestions))html+=llStat('考试中隐藏',s.activeExamQuestions);
+      let html='<section class="ll-panel ll-summary"><div class="ll-section-head"><h2>学习概览</h2>'+refreshBtn+'</div><div class="ll-stats">';
+      html+=llStat('待复练错题',s.reviewPending,'rose');
+      html+=llStat('累计作答',attempts.total,'amber');
+      html+=llStat('已掌握知识点',s.masteredNodes,'green');
+      html+=llStat('待学习知识点',s.unlearnedNodes,'indigo');
+      if(Number(s.unresolvedAttempts)>0)html+=llStat('待判分作答',s.unresolvedAttempts,'amber');
+      if(Number(s.quarantinedHistorical)>0)html+=llStat('历史隔离',s.quarantinedHistorical);
+      if(Number(s.activeExamQuestions)>0)html+=llStat('考试中隐藏',s.activeExamQuestions);
       html+='</div>';
-      html+='<p class="ll-muted">口径：作答与错题来自 catalog 真实 attempts（每题取最近一次作答）；待判分单独统计，不伪造成错题；掌握画像只统计可见且过发布门禁的题；未学习节点不计算百分比；考试进行中隐藏答案。</p>';
-      if(Number(attempts.total)===0)html+='<p class="ll-note ll-note-info">当前账号尚未有真实作答记录，统计保持为 0，不预填任何进度。</p>';
-      html+=llWeakPanel();
-      html+=llMasteryPanel();
       html+='</section>';
       return html;
     }
     if(ll.error)return '';
-    let html='<section class="ll-panel"><p class="ll-muted" role="status">'+(ll.loading?'正在读取真实学习闭环统计…':'学习闭环统计尚未加载，点击“刷新真实数据”重试。')+'</p>';
-    if(ll.loaded&&!ll.summary&&!ll.loading)html+='<p class="ll-note ll-note-warn">统计接口未返回数据（/summary）。错题列表仍按真实 review 数据显示。</p>';
+    let html='<section class="ll-panel"><p class="ll-muted" role="status">'+(ll.loading?'正在读取学习进度…':'暂未加载学习进度，点击右上角“刷新”重试。')+'</p>';
+    if(ll.loaded&&!ll.summary&&!ll.loading)html+='<p class="ll-note ll-note-warn">统计暂时不可用，下方仍显示已保存的错题记录。</p>';
     html+='</section>';
     return html;
   }
   function llTabs(){
     const sceneCounts=ll.review&&ll.review.sceneCounts?ll.review.sceneCounts:null;
-    let html='<div class="ll-tabs" role="tablist" aria-label="错题场景">';
+    const subjects=llSubjectOptions();
+    const retryPool=llItems().filter(function(item){return item.questionAvailable!==false;});
+    const canRandom=retryPool.length>0;
+    let html='<div class="ll-toolbar"><div class="ll-tabs" role="tablist" aria-label="错题场景">';
     for(const pair of LL_SCENES){
       const scene=pair[0];
       const count=sceneCounts&&typeof sceneCounts[scene]==='number'?sceneCounts[scene]:null;
       const active=ll.scene===scene;
       html+='<button type="button" role="tab" aria-selected="'+active+'" class="ll-tab'+(active?' is-active':'')+'" data-action="ll-scene" data-scene="'+scene+'"><span>'+pair[1]+'</span><b class="ll-tab-count">'+(count==null?'—':String(count))+'</b></button>';
     }
-    html+='</div>';
+    html+='</div><div class="ll-toolbar-actions">';
+    html+='<button type="button" class="ll-random-btn" data-action="ll-random"'+(canRandom?'':' disabled')+' title="'+(canRandom?'从当前错题中随机抽一题开始复练':'当前筛选下暂无可复练的错题')+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>随机复练错题</span></button>';
+    html+='<select class="ll-subject-select" data-ll-subject aria-label="筛选学科"><option value="all"'+(ll.subject==='all'?' selected':'')+'>全部学科</option>';
+    subjects.forEach(function(opt){
+      html+='<option value="'+e(opt.value)+'"'+(ll.subject===opt.value?' selected':'')+'>'+e(opt.label)+'</option>';
+    });
+    html+='</select>';
+    html+='</div></div>';
     return html;
   }
   function llCounterText(){
@@ -319,10 +443,14 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function llEmptyPanel(){
     const counts=ll.review&&ll.review.counts?ll.review.counts:null;
     if(!counts)return '';
+    const docCrossSvg='<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 6H14a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h11"/><path d="M29 6l9 9v10"/><polyline points="28 6 28 16 38 16"/><line x1="31" y1="31" x2="39" y2="39"/><line x1="39" y1="31" x2="31" y2="39"/></svg>';
     if(Number(counts.all)===0){
-      return '<div class="ll-empty" role="status"><h2>暂无真实错题记录</h2><p>当前账号在 catalog 中没有“最近一次作答被判错”的题目。待判分作答单独计入待判分，不伪造成错题。</p><p class="ll-muted">完成课程练习或 408 考试后，这里会自动出现真实错题与可复练入口；未练习节点保持未学习，不预填百分比。</p><a class="text-link" href="#space/courses">去课程学习 →</a></div>';
+      return '<div class="ll-empty" role="status"><div class="ll-empty-icon-outline" aria-hidden="true">'+docCrossSvg+'</div><h2>还没有错题记录</h2><p>完成一轮课程练习或 408 真题后，做错的题目会自动归档到这里，方便随时复练巩固。</p><div class="ll-empty-actions"><a class="ll-cta-primary" href="#space/courses">去课程学习 →</a><a class="ll-cta-secondary" href="#space/exam408">进入 408 刷题</a></div></div>';
     }
-    return '<div class="ll-empty" role="status"><h2>该场景暂无真实错题</h2><p>'+e(llSceneLabel(ll.scene))+'场景当前没有最近一次作答为错的题目；请切换“全部”查看其他真实记录。</p></div>';
+    if(ll.subject&&ll.subject!=='all'){
+      return '<div class="ll-empty" role="status"><div class="ll-empty-icon-outline" aria-hidden="true">'+docCrossSvg+'</div><h2>该学科下暂无错题</h2><p>当前筛选学科暂无待复练错题，可切换回“全部学科”查看其他错题记录。</p></div>';
+    }
+    return '<div class="ll-empty" role="status"><div class="ll-empty-icon-outline" aria-hidden="true">'+docCrossSvg+'</div><h2>该分类下暂无错题</h2><p>'+e(llSceneLabel(ll.scene))+'分类目前没有待复练的错题，可以切换“全部”查看其他记录。</p></div>';
   }
   function llEnsureSelection(){
     const items=llItems();
@@ -346,9 +474,10 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function llRow(item){
     const active=item.questionId===ll.selectedId;
     let meta=llBadges(item);
-    if(Number(item.wrongCount||0)>0)meta+='<span class="ll-row-fact">真实错误 '+Number(item.wrongCount||0)+' 次</span>';
-    if(Number(item.attemptCount||0)>0)meta+='<span class="ll-row-fact">作答 '+Number(item.attemptCount||0)+' 次</span>';
-    return '<li role="option" aria-selected="'+active+'"><button type="button" class="ll-row'+(active?' is-active':'')+'" data-action="ll-select" data-id="'+e(item.questionId)+'"><span class="ll-row-id">'+e(item.questionId)+'</span><span class="ll-row-title">'+e(llScreenTitle(item))+'</span><span class="ll-row-meta">'+meta+'</span></button></li>';
+    if(Number(item.wrongCount||0)>0)meta+='<span class="ll-row-fact">错 '+Number(item.wrongCount||0)+' 次</span>';
+    const title=llCleanText(item.prompt)||llScreenTitle(item);
+    const shortTitle=title.length>56?title.slice(0,56)+'…':title;
+    return '<li role="option" aria-selected="'+active+'"><button type="button" class="ll-row'+(active?' is-active':'')+'" data-action="ll-select" data-id="'+e(item.questionId)+'"><span class="ll-row-id">'+e(llFriendlyLabel(item))+'</span><span class="ll-row-title">'+e(shortTitle)+'</span><span class="ll-row-meta">'+meta+'</span></button></li>';
   }
   function llItemNotes(item){
     let html='';
@@ -376,41 +505,35 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     let html='<ol class="ll-options">';
     options.forEach(function(option,index){
       const correct=revealAnswer!==false&&item.answer!==undefined&&correctIndexes.indexOf(index)>=0;
-      html+='<li class="ll-option'+(correct?' is-correct':'')+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span><span>'+e(llText(option))+'</span>'+(correct?'<span class="ll-option-tag">标准答案</span>':'')+'</li>';
+      html+='<li class="ll-option'+(correct?' is-correct':'')+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span><span>'+e(llCleanText(option))+'</span>'+(correct?'<span class="ll-option-tag">正确答案</span>':'')+'</li>';
     });
     html+='</ol>';
     return html;
   }
   function llAttemptFacts(item){
     let html='<dl class="ll-facts">';
-    html+='<div><dt>真实错误</dt><dd>'+Number(item.wrongCount||0)+' 次</dd></div>';
-    html+='<div><dt>作答次数</dt><dd>'+Number(item.attemptCount||0)+' 次</dd></div>';
-    html+='<div><dt>最近错误</dt><dd>'+e(llText(item.lastWrongAt)||'—')+'</dd></div>';
-    html+='<div><dt>题目版本</dt><dd>作答 v'+e(llText(item.attemptedVersion==null?'—':item.attemptedVersion))+' · 当前 v'+e(llText(item.currentVersion==null?'—':item.currentVersion))+'</dd></div>';
+    html+='<div><dt>错误次数</dt><dd>'+Number(item.wrongCount||0)+' 次</dd></div>';
+    html+='<div><dt>累计作答</dt><dd>'+Number(item.attemptCount||0)+' 次</dd></div>';
+    html+='<div><dt>最近练习</dt><dd>'+e(llFmtTime(item.lastWrongAt||item.lastAttempt?.createdAt))+'</dd></div>';
     const last=item.lastAttempt;
-    if(last)html+='<div><dt>最近作答</dt><dd>'+e(llText(last.createdAt)||'—')+' · '+e(llSceneLabel(last.scene))+' · '+(last.score==null?'未判分':e(String(last.score))+' / '+e(String(last.maxScore==null?'—':last.maxScore)))+' · '+e(llOutcomeText(last.outcome))+'</dd></div>';
+    if(last)html+='<div><dt>上次得分</dt><dd>'+(last.score==null?'待判分':e(String(last.score))+' / '+e(String(last.maxScore==null?'—':last.maxScore)))+' · '+e(llOutcomeText(last.outcome))+'</dd></div>';
     html+='</dl>';
-    const stats=item.sceneStats&&typeof item.sceneStats==='object'?item.sceneStats:{};
-    Object.keys(stats).forEach(function(scene){
-      const row=stats[scene]||{};
-      html+='<p class="ll-scene-stat">'+e(llSceneLabel(scene))+'：作答 '+Number(row.attempts||0)+' 次 · 最近结果 '+e(llOutcomeText(row.outcome))+' · '+(row.score==null?'未判分':e(String(row.score))+' / '+e(String(row.maxScore==null?'—':row.maxScore)))+'</p>';
-    });
     return html;
   }
   function llAnswerText(item){
     const answer=item.answer;
     const options=Array.isArray(item.options)?item.options:[];
     if(typeof answer==='boolean')return answer?'正确':'错误';
-    if(typeof answer==='number'&&options.length)return String.fromCharCode(65+answer)+'. '+llText(options[answer]);
+    if(typeof answer==='number'&&options.length)return String.fromCharCode(65+answer)+'. '+llCleanText(options[answer]);
     if(Array.isArray(answer)&&options.length)return answer.map(function(index){return String.fromCharCode(65+Number(index));}).join('、');
     if(Array.isArray(answer))return answer.join('；');
-    return llText(answer);
+    return llCleanText(answer);
   }
   function llAnswer(item){
     if(item.answer===undefined&&!item.explanation)return '';
-    let html='<section class="ll-answer"><h3>标准答案与解析</h3>';
-    if(item.answer!==undefined)html+='<p><strong>标准答案：</strong>'+e(llAnswerText(item))+'</p>';
-    if(item.explanation)html+='<p class="ll-explanation">'+e(llText(item.explanation))+'</p>';
+    let html='<section class="ll-answer"><h3>答案与解析</h3>';
+    if(item.answer!==undefined)html+='<p><strong>参考答案：</strong>'+e(llAnswerText(item))+'</p>';
+    if(item.explanation)html+='<p class="ll-explanation">'+e(llCleanText(item.explanation)).replace(/\n/g,'<br>')+'</p>';
     html+='</section>';
     return html;
   }
@@ -424,9 +547,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(!question)return '';
     const answers=ll.retryAnswers||{};
     const canSubmitScene=llSceneSubmittable(question.scene);
-    let html='<section class="ll-retry"><div class="ll-retry-head"><h3>复练 · 真实作答</h3><span class="ll-badge ll-badge-retry">operationId '+e(llText(ll.retry.operationId).slice(0,8))+'…</span><span class="ll-badge">'+(question.version==null?'':'v'+e(String(question.version)))+'</span></div>';
-    html+='<p class="ll-muted">题目公开题体由 learning-loop/retry 返回（不含答案/解析），复练进行中已暂时隐藏本题标准答案；提交仍走既有 catalog/attempts 接口（按题目真实场景提交：课程/算法/408），成功后自动刷新错题本、概览统计与薄弱知识点。</p>';
-    html+='<p class="ll-prompt">'+e(llText(question.prompt))+'</p>';
+    let html='<section class="ll-retry"><div class="ll-retry-head"><h3>重新作答</h3></div>';
+    html+='<p class="ll-prompt">'+e(llCleanText(question.prompt)).replace(/\n/g,'<br>')+'</p>';
     html+=llRetryOptions(question,answers);
     if(!canSubmitScene)html+='<p class="ll-note ll-note-warn">该题场景为“'+e(llSceneLabel(question.scene))+'”，服务端暂不支持该场景的独立复练作答；请从对应课程或考试入口完成作答。</p>';
     html+='<div class="ll-retry-actions"><button type="button" class="button button-blue button-small" data-action="ll-retry-submit"'+(ll.retrySubmitting||!canSubmitScene?' disabled':'')+(ll.retrySubmitting?' aria-busy="true"':'')+'>'+(ll.retrySubmitting?'<span class="xy-btn-spinner" aria-hidden="true"></span>正在提交…':'提交复练作答')+'</button><button type="button" class="button button-outline button-small" data-action="ll-retry-cancel"'+(ll.retrySubmitting?' disabled':'')+'>取消复练</button></div>';
@@ -449,7 +571,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       let html='<div class="ll-retry-options">';
       options.forEach(function(option,index){
         const active=type==='multiple'?chosen.indexOf(index)>=0:chosen===index;
-        html+='<button type="button" class="practice-option'+(active?' is-chosen':'')+'" data-action="ll-pick" data-index="'+index+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span> '+e(llText(option))+'</button>';
+        html+='<button type="button" class="practice-option'+(active?' is-chosen':'')+'" data-action="ll-pick" data-index="'+index+'"><span class="ll-option-mark">'+String.fromCharCode(65+index)+'</span> '+e(llCleanText(option))+'</button>';
       });
       html+='</div>';
       return html;
@@ -475,8 +597,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return '<textarea class="form-field" rows="4" data-ll-part="" placeholder="写出你的作答（提交后进入待判分，不计错题）">'+e(llText(stored))+'</textarea>';
   }
   function llRetryAction(item){
-    if(ll.retryLoading&&ll.retryQuestionId===item.questionId)return '<div class="ll-retry-ready"><p class="ll-muted" role="status">正在向服务端申请公开题体…</p></div>';
-    if(item.retryable)return '<div class="ll-retry-ready"><button type="button" class="button button-blue button-small" data-action="ll-retry" data-id="'+e(item.questionId)+'"'+(ll.retryLoading?' disabled':'')+'>复练这道题</button><span class="ll-muted">复练通过 learning-loop/retry 获取不含答案的公开题体，再用既有 catalog/attempts 真实提交。</span></div>';
+    if(ll.retryLoading&&ll.retryQuestionId===item.questionId)return '<div class="ll-retry-ready"><p class="ll-muted" role="status">正在准备题目…</p></div>';
+    if(item.retryable)return '<div class="ll-retry-ready"><button type="button" class="button button-blue button-small" data-action="ll-retry" data-id="'+e(item.questionId)+'"'+(ll.retryLoading?' disabled':'')+'>复练这道题</button></div>';
     return '<p class="ll-muted">'+e(llRetryBlockedText(item))+'</p>';
   }
   function llRetryBlockedText(item){
@@ -487,9 +609,9 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     return '该题当前不可复练（真实记录保留）。';
   }
   function llDetail(item){
-    if(!item)return '<p class="ll-muted">请选择左侧错题查看真实记录。</p>';
-    const title=llText(item.prompt).trim()||('历史记录 · '+item.questionId);
-    let html='<header class="ll-detail-head"><h2>'+e(title)+'</h2><p class="ll-detail-meta"><span class="ll-row-id">'+e(item.questionId)+'</span>'+llBadges(item)+'<span class="ll-badge">'+e(llTypeLabel(item.type))+'</span>'+(item.subject?'<span class="ll-badge">'+e(llText(item.subject))+'</span>':'')+(item.nodeTitle?'<span class="ll-badge">'+e(llText(item.nodeTitle))+'</span>':'')+'</p></header>';
+    if(!item)return '<p class="ll-muted">请选择左侧错题查看详情。</p>';
+    const title=llCleanText(item.prompt)||llFriendlyLabel(item);
+    let html='<header class="ll-detail-head"><h2>'+e(title).replace(/\n/g,'<br>')+'</h2><p class="ll-detail-meta">'+llBadges(item)+'<span class="ll-badge">'+e(llTypeLabel(item.type))+'</span>'+(item.subject?'<span class="ll-badge">'+e(llText(item.subject))+'</span>':'')+(item.nodeTitle?'<span class="ll-badge">'+e(llText(item.nodeTitle))+'</span>':'')+'</p></header>';
     html+=llItemNotes(item);
     const retryActive=Boolean(ll.retry&&ll.retry.questionId===item.questionId);
     html+=llOptions(item,!retryActive);
@@ -509,7 +631,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(!ll.review)return '<section class="ll-panel">'+tabs+'<p class="ll-muted">尚未读取错题数据。</p></section>';
     const items=llItems();
     if(!items.length)return '<section class="ll-panel">'+tabs+notice+llEmptyPanel()+'</section>';
-    return '<section class="ll-review-body">'+tabs+notice+llCounterText()+'<div class="ll-split"><div class="ll-list-pane"><ul class="ll-list" role="listbox" aria-label="统一错题列表">'+items.map(llRow).join('')+'</ul></div><div class="ll-detail">'+llDetail(llSelectedItem())+'</div></div></section>';
+    return '<section class="ll-review-body">'+tabs+notice+'<div class="ll-split"><div class="ll-list-pane"><ul class="ll-list" role="listbox" aria-label="错题列表">'+items.map(llRow).join('')+'</ul></div><div class="ll-detail">'+llDetail(llSelectedItem())+'</div></div></section>';
   }
   function renderLearningLoop(){
     if(!root)return;
@@ -529,7 +651,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(active.dataset.llFill!==undefined){focusSelector='[data-ll-fill="'+active.dataset.llFill+'"]';focusStart=active.selectionStart;focusEnd=active.selectionEnd;}
       else if(active.dataset.llPart!==undefined){focusSelector='[data-ll-part="'+active.dataset.llPart+'"]';focusStart=active.selectionStart;focusEnd=active.selectionEnd;}
     }
-    root.innerHTML='<div class="practice-module ll-module practice-review">'+llHeader()+llSummaryPanel()+llReviewPanel()+'</div>';
+    root.innerHTML='<div class="practice-module ll-module practice-review">'+llHeader()+llSummaryPanel()+llReviewPanel()+llInsightsBar()+llInsightsModal()+'</div>';
     const nextList=root.querySelector('.ll-list-pane');
     const nextDetail=root.querySelector('.ll-detail');
     const nextMastery=root.querySelector('.ll-mastery');
@@ -663,6 +785,9 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function llAct(action,payload){
     try{
       if(action==='ll-refresh'){ll.loaded=false;void llLoad(true);return;}
+      if(action==='ll-open-modal'){ll.insightModal=payload.modal||'';render();return;}
+      if(action==='ll-close-modal'){ll.insightModal='';render();return;}
+      if(action==='ll-modal-stop'){return;}
       if(action==='ll-scene'){
         const scene=payload.scene;
         if(!scene||scene===ll.scene)return;
@@ -682,6 +807,19 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(action==='ll-pick'){llPick(payload);return;}
       if(action==='ll-retry-cancel'){ll.retry=null;ll.retryAnswers={};if(root&&root.isConnected)render();return;}
       if(action==='ll-retry-submit'){void llSubmitRetry();return;}
+      if(action==='ll-random'){
+        const pool=llItems().filter(function(item){return item.questionAvailable!==false;});
+        if(!pool.length){
+          toast('当前筛选下暂无可复练的错题');
+          return;
+        }
+        const pick=pool[Math.floor(Math.random()*pool.length)];
+        ll.selectedId=pick.questionId;
+        ll.retry=null;ll.retryAnswers={};
+        render();
+        void llStartRetry(pick.questionId);
+        return;
+      }
     }catch(error){toast(error.message||'操作未完成');}
   }
 
@@ -1087,60 +1225,90 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function hot100Toolbar(){
     const f=filters();
     const pending=store.pendingOps;
-    const syncText=pending?'待同步'+(pending?` · ${pending}`:''):(client.online?'已同步':'本机服务未连接');
-    const allQuestions=pool();
-    const pendingCount=allQuestions.filter(q=>statusOf(q.id)==='pending').length;
-    const masteredCount=allQuestions.filter(q=>statusOf(q.id)==='mastered').length;
-    const wrongCount=allQuestions.filter(q=>statusOf(q.id)==='wrong').length;
+    const syncText=pending?'待同步'+(pending?` · ${pending}`:''):(client.online?'':'本机服务未连接');
+    const allQs=hot100Rows();
+    const total=allQs.length;
+    const doneQs=allQs.filter(q=>statusOf(q.id)==='mastered');
+    const wrongCount=allQs.filter(q=>statusOf(q.id)==='wrong').length;
+    const doneTotal=doneQs.length;
+    const pct=total?((doneTotal/total)*100).toFixed(1):'0.0';
+    const countDiff=diff=>({
+      all:allQs.filter(q=>q.difficulty===diff).length,
+      done:doneQs.filter(q=>q.difficulty===diff).length
+    });
+    const easy=countDiff('简单'),mid=countDiff('中等'),hard=countDiff('困难');
+    const segW=n=>total?((n/total)*100).toFixed(2)+'%':'0%';
+    const {topics,selected}=hot100TopicCounts();
+    const curStatus=f.status||'pending';
 
     return `
-      <div class="hot100-header flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
-        <div class="hot100-header-title flex flex-wrap items-center gap-2.5 min-w-0">
-          <h1 class="font-headline-md text-xl lg:text-2xl text-on-surface font-bold tracking-tight">力扣算法 Hot100 精选题库</h1>
+      <header class="hot100-v2-head">
+        <div class="hot100-v2-title-row">
+          <h1 class="hot100-v2-title">力扣算法 Hot100 精选题库</h1>
+          ${syncText?`<span class="practice-sync hot100-v2-sync" role="status">${e(syncText)}</span>`:''}
+          ${!client.online||pending||loadError?`<button class="hot100-v2-chip-btn" type="button" data-action="retry-sync">重试同步</button>`:''}
         </div>
+        <div class="hot100-v2-stats">
+          <span class="hot100-v2-stat">总进度：<strong>${doneTotal} / ${total}</strong> 已完成 (${pct}%)</span>
+          <span class="hot100-v2-stat is-easy">简单：<strong>${easy.done} / ${easy.all}</strong></span>
+          <span class="hot100-v2-stat is-mid">中等：<strong>${mid.done} / ${mid.all}</strong></span>
+          <span class="hot100-v2-stat is-hard">困难：<strong>${hard.done} / ${hard.all}</strong></span>
+          <a class="hot100-v2-stat is-wrong" href="#space/review/algorithms">错题本：<strong>${wrongCount}</strong> 题</a>
+        </div>
+        <div class="hot100-v2-progress" aria-label="刷题总进度 ${pct}%">
+          <span class="is-easy" style="width:${segW(easy.done)}"></span>
+          <span class="is-mid" style="width:${segW(mid.done)}"></span>
+          <span class="is-hard" style="width:${segW(hard.done)}"></span>
+        </div>
+      </header>
 
-        <div class="hot100-status-pills">
-          <button class="hot100-status-btn ${f.status==='pending'?'is-active':''}" type="button" data-action="status" data-status="pending">
-            <span>待刷</span>
-            <span class="hot100-status-badge">${pendingCount}</span>
-          </button>
-          <button class="hot100-status-btn ${f.status==='mastered'?'is-active':''}" type="button" data-action="status" data-status="mastered">
-            <span>已掌握</span>
-            <span class="hot100-status-badge">${masteredCount}</span>
-          </button>
-          <a class="hot100-status-btn" href="#space/review/${ui.category==='hot100'?'algorithms':ui.category==='exam408'?'exams':'materials'}">
-            <span>错题本</span>
-            <span class="hot100-status-badge is-wrong">${wrongCount}</span>
-            <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
-          </a>
+      <section class="hot100-v2-dock" aria-label="筛选与搜索">
+        <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="xueya-topics-gooey" x="-10%" y="-60%" width="120%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4.4" result="blur"></feGaussianBlur>
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+              <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+            </filter>
+          </defs>
+        </svg>
+        <div class="hot100-v2-search">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" data-filter="keyword" aria-label="搜索题目" placeholder="搜索题号、题目或关键字..." value="${e(f.keyword||'')}">
         </div>
-      </div>
-
-      <section class="hot100-dock">
-        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 flex-1">
-          <div class="hot100-search-wrap">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
-            <input type="search" class="form-field" data-filter="keyword" aria-label="搜索题目" placeholder="搜索题号、题名或关键词" value="${e(f.keyword||'')}">
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            ${selectFilter('difficulty','难度',DIFFICULTY.hot100)}
-            ${selectFilter('tag','标签',allTags())}
+        <div class="hot100-v2-topics" role="tablist" aria-label="专题筛选">
+          <div class="hot100-topics-track">
+            <span class="hot100-topics-gooey-wrap" aria-hidden="true">
+              <span class="hot100-topics-gooey">
+                <span class="gooey-blob is-trail"></span>
+                <span class="gooey-blob is-lead"></span>
+              </span>
+            </span>
+            <button type="button" class="hot100-v2-topic ${!selected?'is-active':''}" data-action="hot-topic" data-topic="" aria-pressed="${!selected}">全部</button>
+            ${topics.map(topic=>`<button type="button" class="hot100-v2-topic ${selected&&f.tag===topic?'is-active':''}" data-action="hot-topic" data-topic="${e(topic)}" aria-pressed="${selected&&f.tag===topic}">${e(topic)}</button>`).join('')}
           </div>
         </div>
-        <div class="hot100-actions flex flex-wrap items-center gap-2">
-          <button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs flex items-center gap-1.5 transition-colors border-0 cursor-pointer" type="button" data-action="random">
-            <span class="material-symbols-outlined text-[16px] text-primary">casino</span>
-            <span>${f.status==='mastered'?'随机回顾':'随机刷题'}</span>
+        <div class="hot100-v2-controls">
+          ${selectFilter('difficulty','难度',DIFFICULTY.hot100)}
+          <div class="hot100-v2-status-toggle" role="group" aria-label="题目状态">
+            <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="xueya-status-gooey" x="-30%" y="-60%" width="160%" height="220%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur>
+                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+                  <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+                </filter>
+              </defs>
+            </svg>
+            <span class="hot100-status-gooey" aria-hidden="true"><span class="gooey-blob is-lead"></span><span class="gooey-blob is-trail"></span></span>
+            <span class="hot100-status-neu" aria-hidden="true"></span>
+            <button type="button" class="${curStatus==='pending'?'is-active':''}" data-action="status" data-status="pending">待做</button>
+            <button type="button" class="${curStatus==='mastered'?'is-active':''}" data-action="status" data-status="mastered">已完成</button>
+          </div>
+          <button class="hot100-v2-random" type="button" data-action="random">
+            <span class="material-symbols-outlined text-[15px]">casino</span>
+            <span>随机刷题</span>
           </button>
-          <button ${client.online&&!pending&&!loadError?'hidden':''} class="h-9 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-xs flex items-center gap-1.5 transition-colors border-0 cursor-pointer" type="button" data-action="retry-sync">
-            <span class="material-symbols-outlined text-[16px]">sync</span>
-            <span>重试同步</span>
-          </button>
-          <button class="h-9 px-3 rounded-lg text-outline hover:text-error font-label-md text-xs transition-colors border-0 bg-transparent cursor-pointer" type="button" data-action="clear-filters">
-            <span>清除筛选</span>
-          </button>
-          <span class="practice-sync text-xs text-outline" role="status">${client.online&&!pending?'':e(syncText)}</span>
-          <span class="text-xs text-on-surface-variant font-code-sm font-semibold">${listed().length} 道题</span>
         </div>
       </section>
     `;
@@ -1185,41 +1353,32 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     </nav>`;
   }
   function hot100ListRows(){
-    const {selected}=hot100TopicCounts();
-    const nav=hot100TopicNav();
     const list=listed();
-    if(!list.length)return `${nav}${empty()}`;
-    const groupCounts=new Map();
-    for(const q of list){const key=q.topic||'其他';groupCounts.set(key,(groupCounts.get(key)||0)+1);}
-    let lastTopic=null;
+    const head=`<div class="hot100-v2-panel-head"><span>题目列表 (${list.length} 题)</span>${filters().tag||filters().difficulty||filters().keyword?`<button type="button" class="hot100-v2-clear" data-action="clear-filters">清除筛选</button>`:''}</div>`;
+    if(!list.length)return head+empty();
     const rows=list.map(q=>{
       const isSelected=q.id===position().selected;
       const status=statusOf(q.id);
       const num=q.leetcodeNumber||q.id.replace('h100-','').replace(/^0+/,'');
-      const topic=q.topic||'其他';
-      const heading=!selected&&topic!==lastTopic?`<li class="practice-topic hot100-topic-group" role="presentation" data-topic-group="${e(topic)}"><span>${e(topic)}</span><small>${groupCounts.get(topic)||0}</small></li>`:'';
-      lastTopic=topic;
-      return heading+`
-        <li tabindex="0" class="practice-row stitch-question-card ${isSelected?'is-active':''}" data-action="select" data-id="${e(q.id)}" role="option" aria-selected="${isSelected}">
-          <div class="stitch-row-header">
-            <div class="flex items-center gap-1.5">
-              <span class="font-code-sm text-[12px] ${isSelected?'text-primary font-bold':'text-outline'}">#${e(num)}</span>
-            </div>
-            ${status!=='pending'?'<span class="stitch-chip stitch-chip-'+status+'">'+STATUS_LABEL[status]+'</span>':''}
-          </div>
-          <div class="practice-row-title font-headline-sm text-sm ${isSelected?'text-primary font-bold':'text-on-surface font-semibold'}">${e(q.title)}${demoIds().includes(q.id)?'<span class="stitch-chip">交互演示</span>':''}</div>
-          <div class="practice-row-meta flex items-center gap-2 text-xs">
-            <span class="${q.difficulty==='简单'?'text-[#16a34a] font-semibold':q.difficulty==='中等'?'text-tertiary font-semibold':'text-error font-semibold'}">${e(q.difficulty)}</span>
-          </div>
+      const topic=q.topic||'算法';
+      const diffCls=q.difficulty==='简单'?'is-easy':q.difficulty==='中等'?'is-mid':'is-hard';
+      const statePill=status==='mastered'
+        ?'<span class="hot100-v2-state is-done" title="已完成">✓</span>'
+        :status==='wrong'
+        ?'<span class="hot100-v2-state is-wrong" title="错题">!</span>'
+        :isSelected
+        ?'<span class="hot100-v2-state is-viewing" title="正在浏览">▶</span>'
+        :'<span class="hot100-v2-state" title="待做">○</span>';
+      return `
+        <li tabindex="0" class="practice-row hot100-v2-row ${isSelected?'is-active':''}" data-action="select" data-id="${e(q.id)}" role="option" aria-selected="${isSelected}" title="#${e(num)} ${e(q.title)} · ${e(topic)}">
+          <span class="hot100-v2-num">#${e(num)}</span>
+          <span class="hot100-v2-name">${e(q.title)}</span>
+          <span class="hot100-diff-pill ${diffCls}">${e(q.difficulty)}</span>
+          ${statePill}
         </li>
       `;
     }).join('');
-    return `
-      ${nav}
-      <ul class="practice-list flex flex-col gap-2 overflow-y-auto pr-1 flex-1" role="listbox" aria-label="题目列表">
-        ${rows}
-      </ul>
-    `;
+    return `${head}<ul class="practice-list hot100-v2-list" role="listbox" aria-label="题目列表">${rows}</ul>`;
   }
 
   function listRows(){
@@ -1319,289 +1478,588 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       <div class="code-analysis-actions">${button('调用 AI 分析','analyze-code','','button-blue')}</div>
     </div>`;
   }
+  function normCode(s){return String(s||'').replace(/\r\n/g,'\n').trim();}
+  function draftKeyFor(q,lang){const l=lang||ui.language||'python';return l==='python'?q.id:(q.id+'::'+l);}
+  function getCodeDraft(q,lang){
+    if(!q)return '';
+    const l=lang||(Object.keys(q.solutions||{}).includes(ui.language)?ui.language:'python');
+    ui.fixedAiDrafts=ui.fixedAiDrafts||{};
+    const key=draftKeyFor(q,l);
+    if(ui.fixedAiDrafts[key]===undefined){
+      ui.fixedAiDrafts[key]=defaultCodeFor(q,l);
+    }
+    return ui.fixedAiDrafts[key];
+  }
+  function setCodeDraft(q,lang,code){
+    if(!q)return;
+    ui.fixedAiDrafts=ui.fixedAiDrafts||{};
+    ui.fixedAiDrafts[draftKeyFor(q,lang)]=code;
+  }
+  function hasAnyCustomDraft(q){
+    if(!q||!ui.fixedAiDrafts)return false;
+    for(const l of Object.keys(q.solutions||{python:1})){
+      const v=ui.fixedAiDrafts[draftKeyFor(q,l)];
+      if(typeof v==='string'&&v.trim()&&normCode(v)!==normCode(defaultCodeFor(q,l)))return true;
+    }
+    return false;
+  }
+  function highlightCode(code,lang){
+    const src=String(code||'');
+    const isPy=lang==='python';
+    const kwSet=new Set(isPy
+      ?['def','class','return','if','elif','else','for','while','in','not','and','or','is','None','True','False','import','from','as','pass','break','continue','lambda','try','except','finally','raise','with','yield','global','nonlocal','assert','del']
+      :['class','struct','public','private','protected','static','const','constexpr','final','virtual','override','return','if','else','for','while','do','switch','case','default','break','continue','new','delete','this','true','false','null','nullptr','void','auto','using','namespace','template','typename','include','import','package','extends','implements','throws','throw','try','catch','finally','instanceof','sizeof','inline','unsigned','signed','static_cast']);
+    const typeSet=new Set(['int','long','double','float','bool','boolean','char','byte','short','string','String','List','ArrayList','LinkedList','Map','HashMap','TreeMap','Set','HashSet','TreeSet','Deque','ArrayDeque','Queue','Stack','PriorityQueue','Optional','Tuple','Dict','Any','Callable','Iterable','Iterator','Sequence','vector','unordered_map','unordered_set','map','set','deque','queue','stack','priority_queue','pair','tuple','array','size_t','Integer','Long','Double','Boolean','Character','Object','TreeNode','ListNode','Node','Solution','self']);
+    const pattern=isPy
+      ?/(#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|@[A-Za-z_]\w*|\b[A-Za-z_]\w*\b)/g
+      :/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?(?:LL|L|U|f)?\b|#\s*[a-z]+|\b[A-Za-z_]\w*\b)/g;
+    let html='',last=0,m;
+    while((m=pattern.exec(src))!==null){
+      if(m.index>last)html+=e(src.slice(last,m.index));
+      const tok=m[0];
+      if((isPy&&tok[0]==='#')||(!isPy&&(tok.startsWith('//')||tok.startsWith('/*')))){
+        html+=`<span class="tok-cmt">${e(tok)}</span>`;
+      }else if(!isPy&&tok[0]==='#'){
+        html+=`<span class="tok-kw">${e(tok)}</span>`;
+      }else if(isPy&&tok[0]==='@'){
+        html+=`<span class="tok-fn">${e(tok)}</span>`;
+      }else if(tok[0]==='"'||tok[0]==="'"){
+        html+=`<span class="tok-str">${e(tok)}</span>`;
+      }else if(/^\d/.test(tok)){
+        html+=`<span class="tok-num">${e(tok)}</span>`;
+      }else if(kwSet.has(tok)){
+        html+=`<span class="tok-kw">${e(tok)}</span>`;
+      }else if(typeSet.has(tok)){
+        html+=`<span class="tok-type">${e(tok)}</span>`;
+      }else{
+        const nextCh=src[pattern.lastIndex];
+        if(nextCh==='(')html+=`<span class="tok-fn">${e(tok)}</span>`;
+        else html+=`<span class="tok-id">${e(tok)}</span>`;
+      }
+      last=pattern.lastIndex;
+    }
+    if(last<src.length)html+=e(src.slice(last));
+    if(src.endsWith('\n')||!src)html+='\n';
+    return html;
+  }
   function defaultCodeFor(q,language){const starter=q?.starterCode?.[language];if(typeof starter==='string'&&starter.trim())return starter;return q?.solutions?.[language]||q?.solutions?.python||'';}
-  function isTemplateCode(q,code){if(!q||typeof code!=='string'||!code.trim())return true;const candidates=[...Object.values(q.starterCode||{}),...Object.values(q.solutions||{})];return candidates.includes(code);}
-  function hot100Detail(q){
+  function isTemplateCode(q,code){if(!q||typeof code!=='string'||!code.trim())return true;const n=normCode(code);const candidates=[...Object.values(q.starterCode||{}),...Object.values(q.solutions||{})].map(normCode);return candidates.includes(n);}
+  function hot100ProblemBody(q){
+    const samples=q.samples||[];
+    const constraints=String(q.dataRange||'数据范围请对照原题标准规范').split(/[；;\n]+/).map(s=>s.trim()).filter(Boolean);
+    return `
+      <div class="hot100-solver-doc">
+        <section class="hot100-v2-doc-sec">
+          <h3>题目描述</h3>
+          ${renderHot100Prompt(q.prompt)}
+        </section>
+
+        ${samples.map((s,idx)=>`
+          <section class="hot100-v2-doc-sec">
+            <h3>示例 ${idx+1}</h3>
+            <div class="hot100-v2-example">
+              <div class="hot100-v2-ex-row"><span>输入：</span><code>${e(s.input)}</code></div>
+              <div class="hot100-v2-ex-row"><span>输出：</span><code>${e(s.output)}</code></div>
+              ${s.explanation?`<div class="hot100-v2-ex-explain">解释：${e(s.explanation)}</div>`:''}
+            </div>
+          </section>
+        `).join('')}
+
+        <section class="hot100-v2-doc-sec">
+          <h3>约束条件</h3>
+          <ul class="hot100-v2-constraints">
+            ${constraints.map(line=>`<li>${formatInlineConstraint(line)}</li>`).join('')}
+          </ul>
+        </section>
+      </div>
+    `;
+  }
+  function hot100Preview(q){
+    const num=q.leetcodeNumber||q.id.replace('h100-','').replace(/^0+/,'');
+    const hasDemo=demoIds().includes(q.id);
+    const diffCls=q.difficulty==='简单'?'is-easy':q.difficulty==='中等'?'is-mid':'is-hard';
+    const hasDraft=hasAnyCustomDraft(q);
+    const status=statusOf(q.id);
+    const samples=q.samples||[];
+    const constraints=String(q.dataRange||'数据范围请对照原题标准规范').split(/[；;\n]+/).map(s=>s.trim()).filter(Boolean);
+    const focusTags=[q.topic,...(q.tags||[])].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3).join('、');
+    return `
+      <article class="hot100-v2-preview">
+        <div class="hot100-v2-panel-head">
+          <span>题目详情预览</span>
+          ${status!=='pending'?`<span class="hot100-v2-state ${status==='mastered'?'is-done':'is-wrong'}">${status==='mastered'?'✓ 已完成':'! 错题本'}</span>`:''}
+        </div>
+        <div class="hot100-v2-preview-scroll">
+          <div class="hot100-v2-phead">
+            <div class="hot100-v2-ptitle-line">
+              <h2 class="hot100-v2-ptitle">#${e(num)}. ${e(q.title)}</h2>
+              <span class="hot100-diff-pill ${diffCls}">${e(q.difficulty)}</span>
+            </div>
+            <div class="hot100-v2-pmeta">
+              <span>内存限制 256 MB</span>
+              <span>·</span>
+              <span>时间限制 1000 ms</span>
+              ${q.leetcodeUrl?`<span>·</span><a href="${e(q.leetcodeUrl)}" target="_blank" rel="noopener noreferrer">力扣原题 ↗</a>`:''}
+            </div>
+          </div>
+
+          <div class="hot100-v2-action-strip">
+            <div class="hot100-v2-strip-meta">
+              ${focusTags?`<span>考点：<strong>${e(focusTags)}</strong></span>`:''}
+              ${samples.length?`<span>· ${samples.length} 组示例</span>`:''}
+              ${hasDraft?`<span class="text-primary">· 已有草稿</span>`:''}
+            </div>
+            <div class="hot100-v2-strip-btns">
+              <button class="hot100-v2-cta" type="button" data-action="open-solver">
+                <span>${hasDraft?'继续在 IDE 做题':'进入 IDE 开始做题'}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              ${hasDemo?`<a class="hot100-v2-subbtn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}" target="_blank" rel="noopener"><span>交互演示</span><span aria-hidden="true">▷</span></a>`:''}
+              <button class="hot100-v2-subbtn" type="button" data-action="open-solver-solution">查看题解</button>
+            </div>
+          </div>
+
+          <section class="hot100-v2-doc-sec">
+            <h3>题目描述</h3>
+            ${renderHot100Prompt(q.prompt)}
+          </section>
+
+          ${samples.map((s,idx)=>`
+            <section class="hot100-v2-doc-sec">
+              <h3>示例 ${idx+1}</h3>
+              <div class="hot100-v2-example">
+                <div class="hot100-v2-ex-row"><span>输入：</span><code>${e(s.input)}</code></div>
+                <div class="hot100-v2-ex-row"><span>输出：</span><code>${e(s.output)}</code></div>
+                ${s.explanation?`<div class="hot100-v2-ex-explain">解释：${e(s.explanation)}</div>`:''}
+              </div>
+            </section>
+          `).join('')}
+
+          <section class="hot100-v2-doc-sec">
+            <h3>约束条件</h3>
+            <ul class="hot100-v2-constraints">
+              ${constraints.map(line=>`<li>${formatInlineConstraint(line)}</li>`).join('')}
+            </ul>
+          </section>
+
+          ${q.coreIdea||q.hints?.length?`
+            <section class="hot100-v2-doc-sec">
+              <details class="hot100-v2-hint-toggle">
+                <summary>核心思路提示${q.hints?.length?`（含 ${q.hints.length} 条分步提示）`:''}</summary>
+                <div class="hot100-v2-hint-body">
+                  ${q.coreIdea?`<p>${e(q.coreIdea)}</p>`:''}
+                  ${(q.hints||[]).map((h,i)=>`<p><strong>提示 ${i+1}：</strong>${e(h)}</p>`).join('')}
+                </div>
+              </details>
+            </section>
+          `:''}
+
+          <footer class="hot100-v2-pfoot">
+            <div class="flex flex-wrap items-center gap-2">${statusActions(q)}</div>
+          </footer>
+        </div>
+      </article>
+    `;
+  }
+  function hot100SolverLeftBody(q){
+    const hints=q.hints||[];
+    const leftTab=hotSolverTab||'problem';
+    return leftTab==='hints'
+      ?(hints.length?`<div class="hot100-solver-doc">${hints.map((h,i)=>`<section class="hot100-v2-doc-sec"><h3>思路提示 ${i+1}</h3><p class="hot100-prompt-para">${formatInlineConstraint(h)}</p></section>`).join('')}</div>`:'<p class="text-xs text-on-surface-variant p-4">本题暂无分步提示。</p>')
+      :leftTab==='solution'
+      ?`<div class="hot100-solver-solution">${solutionBlock(q)||'<p class="text-xs text-on-surface-variant p-4">暂无参考题解。</p>'}</div>`
+      :leftTab==='whiteboard'
+      ?`<div class="hot100-solver-doc">
+          <section class="hot100-v2-doc-sec">
+            <h3>参考解复杂度</h3>
+            <p class="hot100-prompt-para">时间复杂度 <code class="hot100-inline-code">${e(q.complexity?.time||'见题解')}</code> · 空间复杂度 <code class="hot100-inline-code">${e(q.complexity?.space||'见题解')}</code></p>
+          </section>
+          <section class="hot100-v2-doc-sec">
+            <h3>推导关键思路</h3>
+            <p class="hot100-prompt-para">${formatInlineConstraint(q.coreIdea||'详见参考题解')}</p>
+          </section>
+          ${q.pitfalls?`<section class="hot100-v2-doc-sec"><h3>常见易错陷阱</h3><p class="hot100-prompt-para">${formatInlineConstraint(q.pitfalls)}</p></section>`:''}
+        </div>`
+      :hot100ProblemBody(q);
+  }
+  function hot100SolverLeftHtml(q){
+    const hints=q.hints||[];
+    const leftTab=hotSolverTab||'problem';
+    return `<nav class="hot100-solver-tabs" role="tablist" aria-label="题目信息">
+        <span class="hot100-left-gooey-wrap" aria-hidden="true">
+          <span class="hot100-left-gooey">
+            <span class="gooey-blob is-trail"></span>
+            <span class="gooey-blob is-lead"></span>
+          </span>
+        </span>
+        <button type="button" class="${leftTab==='problem'?'is-active':''}" data-action="hot-solver-tab" data-tab="problem" aria-selected="${leftTab==='problem'}">题面与示例</button>
+        <button type="button" class="${leftTab==='hints'?'is-active':''}" data-action="hot-solver-tab" data-tab="hints" aria-selected="${leftTab==='hints'}">提示${hints.length?` (${hints.length})`:''}</button>
+        <button type="button" class="${leftTab==='solution'?'is-active':''}" data-action="hot-solver-tab" data-tab="solution" aria-selected="${leftTab==='solution'}">官方题解</button>
+        <button type="button" class="${leftTab==='whiteboard'?'is-active':''}" data-action="hot-solver-tab" data-tab="whiteboard" aria-selected="${leftTab==='whiteboard'}">解题白板</button>
+      </nav>
+      <div class="hot100-solver-left-scroll">${hot100SolverLeftBody(q)}</div>`;
+  }
+  function hot100ConsoleTabsInner(q,currentCode){
+    const run=runFor(q);
+    const analysis=analysisFor(q,currentCode);
+    const runResult=run?.result;
+    const analysisResult=analysis.result;
+    return `<span class="hot100-console-gooey" aria-hidden="true">
+        <span class="gooey-blob is-trail"></span>
+        <span class="gooey-blob is-lead"></span>
+      </span>
+      <span class="hot100-console-neu" aria-hidden="true"></span>
+      <button class="hot100-console-tab ${consoleTab==='testcase'?'is-active':''}" type="button" data-action="console-tab" data-tab="testcase" aria-selected="${consoleTab==='testcase'}">
+        <span class="material-symbols-outlined text-[15px]">checklist</span>
+        <span>测试用例</span>
+      </button>
+      <button class="hot100-console-tab ${consoleTab==='output'?'is-active':''}" type="button" data-action="console-tab" data-tab="output" aria-selected="${consoleTab==='output'}">
+        <span class="material-symbols-outlined text-[15px] ${runResult?.passed?'text-[#4ade80]':runResult&&runResult.supported!==false?'text-[#fb7185]':'text-outline'}">${runResult?.passed?'check_circle':runResult&&runResult.supported!==false?'cancel':'radio_button_unchecked'}</span>
+        <span>执行结果</span>
+        ${runResult?.passed?'<span class="hot100-console-badge is-pass">通过</span>':runResult&&runResult.supported!==false?'<span class="hot100-console-badge is-fail">未通过</span>':''}
+      </button>
+      <button class="hot100-console-tab ${consoleTab==='diagnosis'?'is-active':''}" type="button" data-action="console-tab" data-tab="diagnosis" aria-selected="${consoleTab==='diagnosis'}">
+        <span class="material-symbols-outlined text-[15px] text-primary">psychology</span>
+        <span>AI 复杂度诊断</span>
+        ${analysisResult?'<span class="hot100-console-badge">已分析</span>':''}
+      </button>`;
+  }
+  function hot100ConsoleBodyInner(q,currentCode){
+    const samples=q.samples||[];
+    const safeIdx=Math.min(Math.max(0,activeCaseIndex),Math.max(0,samples.length-1));
+    const activeSample=samples[safeIdx]||{input:'',output:'',explanation:''};
+    if(consoleTab==='testcase'){
+      return `<div class="hot100-case-tabs" role="tablist" aria-label="测试用例切换">
+          ${samples.map((_,i)=>`<button type="button" class="hot100-case-btn ${i===safeIdx?'is-active':''}" data-action="select-case" data-index="${i}" role="tab" aria-selected="${i===safeIdx}">Case ${i+1}</button>`).join('')}
+        </div>
+        <div class="hot100-case-detail">
+          <div class="hot100-console-kv">
+            <span>输入</span>
+            <code>${e(activeSample.input)}</code>
+          </div>
+          <div class="hot100-console-kv is-expected">
+            <span>预期输出</span>
+            <code>${e(activeSample.output)}</code>
+          </div>
+        </div>`;
+    }
+    if(consoleTab==='output')return runOutputPanel(q);
+    return analysisPanel(q,currentCode);
+  }
+  function hot100SolverConsoleHtml(q,currentCode){
+    const runResult=runFor(q)?.result;
+    return `<div class="stitch-console-tabs">
+        <div class="hot100-console-tab-group" role="tablist" aria-label="控制台切换">
+          ${hot100ConsoleTabsInner(q,currentCode)}
+        </div>
+        <div class="hot100-console-meta">${runResult?`耗时 <strong>${Number(runResult.durationMs)||0} ms</strong>${typeof runResult.passedCases==='number'?` · ${runResult.passedCases}/${runResult.totalCases} 通过`:''}`:''}</div>
+      </div>
+      <div class="hot100-solver-console-body">
+        ${hot100ConsoleBodyInner(q,currentCode)}
+      </div>`;
+  }
+  let topicGooeyState={topic:null,x:0,w:0,scrollLeft:0},topicGooeyPending=false,topicGooeyTimer=null;
+  function syncTopicsGooey(instant=false){
+    const bar=root?.querySelector('.hot100-v2-topics');
+    const track=bar?.querySelector('.hot100-topics-track');
+    if(!bar||!track)return;
+    if(topicGooeyState.scrollLeft>0)bar.scrollLeft=topicGooeyState.scrollLeft;
+    const active=track.querySelector('button.hot100-v2-topic.is-active');
+    if(!active||!active.offsetWidth)return;
+    const nextTopic=active.dataset.topic||'';
+    const nextX=active.offsetLeft,nextW=active.offsetWidth;
+    const place=(x,w)=>track.querySelectorAll('.hot100-topics-gooey .gooey-blob').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+    const canAnimate=!instant&&topicGooeyState.topic!==null&&topicGooeyState.topic!==nextTopic&&topicGooeyState.w>0;
+    if(!canAnimate){
+      track.classList.add('is-instant');
+      track.classList.remove('is-moving');
+      place(nextX,nextW);
+      void track.offsetWidth;
+      track.classList.remove('is-instant');
+    }else{
+      track.classList.add('is-instant');
+      track.classList.remove('is-moving');
+      place(topicGooeyState.x,topicGooeyState.w);
+      void track.offsetWidth;
+      track.classList.remove('is-instant');
+      track.classList.add('is-moving');
+      place(nextX,nextW);
+      clearTimeout(topicGooeyTimer);
+      topicGooeyTimer=setTimeout(()=>track.classList.remove('is-moving'),540);
+    }
+    topicGooeyState={topic:nextTopic,x:nextX,w:nextW,scrollLeft:bar.scrollLeft};
+  }
+  let statusGooeyState={status:null,x:0,w:0},statusGooeyPending=false,statusGooeyTimer=null;
+  function syncStatusGooey(instant=false){
+    const group=root?.querySelector('.hot100-v2-status-toggle');
+    if(!group)return;
+    if(!group.dataset.gooeyBound){
+      group.dataset.gooeyBound='1';
+      const clear=()=>group.classList.remove('is-pressing');
+      group.addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))group.classList.add('is-pressing');});
+      ['pointerup','pointercancel','pointerleave'].forEach(evt=>group.addEventListener(evt,clear));
+    }
+    const active=group.querySelector('button.is-active');
+    if(!active||!active.offsetWidth)return;
+    const nextStatus=active.dataset.status||'pending';
+    const nextX=active.offsetLeft,nextW=active.offsetWidth;
+    const place=(x,w)=>group.querySelectorAll('.gooey-blob,.hot100-status-neu').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+    const canAnimate=!instant&&statusGooeyState.status!==null&&statusGooeyState.status!==nextStatus&&statusGooeyState.w>0;
+    if(!canAnimate){
+      group.classList.add('is-instant');
+      group.classList.remove('is-moving');
+      place(nextX,nextW);
+      void group.offsetWidth;
+      group.classList.remove('is-instant');
+    }else{
+      group.classList.add('is-instant');
+      group.classList.remove('is-moving');
+      place(statusGooeyState.x,statusGooeyState.w);
+      void group.offsetWidth;
+      group.classList.remove('is-instant');
+      group.classList.add('is-moving');
+      place(nextX,nextW);
+      clearTimeout(statusGooeyTimer);
+      statusGooeyTimer=setTimeout(()=>group.classList.remove('is-moving'),560);
+    }
+    statusGooeyState={status:nextStatus,x:nextX,w:nextW};
+  }
+  let consoleGooeyTab=null,consoleGooeyTimer=null;
+  function syncConsoleGooey(instant=false){
+    const group=root?.querySelector('.hot100-console-tab-group');
+    if(!group)return;
+    if(!group.dataset.gooeyBound){
+      group.dataset.gooeyBound='1';
+      const clear=()=>group.classList.remove('is-pressing');
+      group.addEventListener('pointerdown',ev=>{if(ev.target.closest('.hot100-console-tab'))group.classList.add('is-pressing');});
+      ['pointerup','pointercancel','pointerleave'].forEach(evt=>group.addEventListener(evt,clear));
+    }
+    const active=group.querySelector('.hot100-console-tab.is-active');
+    if(!active||!active.offsetWidth)return;
+    const nextTab=active.dataset.tab||consoleTab;
+    const x=active.offsetLeft,w=active.offsetWidth;
+    const place=()=>group.querySelectorAll('.gooey-blob,.hot100-console-neu').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+    if(instant||nextTab===consoleGooeyTab){
+      group.classList.add('is-instant');
+      group.classList.remove('is-moving');
+      place();
+      void group.offsetWidth;
+      group.classList.remove('is-instant');
+    }else{
+      group.classList.remove('is-instant');
+      group.classList.remove('is-moving');
+      void group.offsetWidth;
+      group.classList.add('is-moving');
+      place();
+      clearTimeout(consoleGooeyTimer);
+      consoleGooeyTimer=setTimeout(()=>group.classList.remove('is-moving'),560);
+    }
+    consoleGooeyTab=nextTab;
+  }
+  let leftGooeyTab=null,leftGooeyTimer=null;
+  function syncLeftTabsGooey(instant=false){
+    const nav=root?.querySelector('.hot100-solver-tabs');
+    if(!nav)return;
+    const active=nav.querySelector('button.is-active');
+    if(!active||!active.offsetWidth)return;
+    const nextTab=active.dataset.tab||hotSolverTab||'problem';
+    const x=active.offsetLeft,w=active.offsetWidth;
+    const place=()=>nav.querySelectorAll('.hot100-left-gooey .gooey-blob').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+    if(instant||nextTab===leftGooeyTab){
+      nav.classList.add('is-instant');
+      nav.classList.remove('is-moving');
+      place();
+      void nav.offsetWidth;
+      nav.classList.remove('is-instant');
+    }else{
+      nav.classList.remove('is-instant');
+      nav.classList.remove('is-moving');
+      void nav.offsetWidth;
+      nav.classList.add('is-moving');
+      place();
+      clearTimeout(leftGooeyTimer);
+      leftGooeyTimer=setTimeout(()=>nav.classList.remove('is-moving'),540);
+    }
+    leftGooeyTab=nextTab;
+  }
+  function patchSolverLeft(q){
+    const left=root?.querySelector('.hot100-solver-left');
+    if(!left){render();return;}
+    const nav=left.querySelector('.hot100-solver-tabs');
+    const scroll=left.querySelector('.hot100-solver-left-scroll');
+    if(!nav||!scroll){
+      left.innerHTML=hot100SolverLeftHtml(q);
+      syncLeftTabsGooey(true);
+      return;
+    }
+    const leftTab=hotSolverTab||'problem';
+    nav.querySelectorAll('button[data-tab]').forEach(btn=>{
+      const isAct=btn.dataset.tab===leftTab;
+      btn.classList.toggle('is-active',isAct);
+      btn.setAttribute('aria-selected',String(isAct));
+    });
+    scroll.innerHTML=hot100SolverLeftBody(q);
+    scroll.scrollTop=0;
+    syncLeftTabsGooey(false);
+  }
+  function patchSolverConsole(q){
+    const dock=root?.querySelector('.hot100-solver-console');
+    if(!dock){render();return;}
+    const languages=Object.keys(q.solutions||{});
+    const curLang=languages.includes(ui.language)?ui.language:(languages[0]||'python');
+    const code=getCodeDraft(q,curLang);
+    const group=dock.querySelector('.hot100-console-tab-group');
+    if(group){
+      group.querySelectorAll('.hot100-console-tab').forEach(btn=>{
+        const isAct=btn.dataset.tab===consoleTab;
+        btn.classList.toggle('is-active',isAct);
+        btn.setAttribute('aria-selected',String(isAct));
+      });
+      const body=dock.querySelector('.hot100-solver-console-body');
+      if(body){body.innerHTML=hot100ConsoleBodyInner(q,code);body.scrollTop=0;}
+      const meta=dock.querySelector('.hot100-console-meta');
+      const runResult=runFor(q)?.result;
+      if(meta)meta.innerHTML=runResult?`耗时 <strong>${Number(runResult.durationMs)||0} ms</strong>${typeof runResult.passedCases==='number'?` · ${runResult.passedCases}/${runResult.totalCases} 通过`:''}`:'';
+      syncConsoleGooey(false);
+    }else{
+      dock.innerHTML=hot100SolverConsoleHtml(q,code);
+      syncConsoleGooey(true);
+    }
+  }
+  function hot100Solver(q){
     const languages=Object.keys(q.solutions||{});
     const curLang=languages.includes(ui.language)?ui.language:(languages[0]||'python');
     const num=q.leetcodeNumber||q.id.replace('h100-','').replace(/^0+/,'');
-    ui.fixedAiDrafts=ui.fixedAiDrafts||{};
-    if(ui.fixedAiDrafts[q.id]===undefined){
-      ui.fixedAiDrafts[q.id]=defaultCodeFor(q,curLang);
-    }
-    const currentCode=ui.fixedAiDrafts[q.id];
-    const samples=q.samples||[];
-    const activeSample=samples[activeCaseIndex]||samples[0]||{input:'',output:'',explanation:''};
+    const currentCode=getCodeDraft(q,curLang);
     const run=runFor(q);
-    const analysis=analysisFor(q,currentCode);
     const languageReady=languageAvailable(curLang);
     const languageBlocked=!languageReady;
     const running=Boolean(run?.loading);
-    const runResult=run?.result;
-    const analysisResult=analysis.result;
+    const hasDemo=demoIds().includes(q.id);
+    const diffCls=q.difficulty==='简单'?'is-easy':q.difficulty==='中等'?'is-mid':'is-hard';
+    const items=listed();
+    const curIdx=items.findIndex(item=>item.id===q.id);
+    const hasPrev=curIdx>0,hasNext=curIdx>=0&&curIdx<items.length-1;
 
     return `
-      <article class="practice-detail">
-        <header class="practice-detail-head border-b border-surface-container pb-3">
-          <div class="hot100-detail-heading">
-            <h2 class="font-headline-lg text-xl md:text-2xl text-on-surface font-bold tracking-tight flex items-center gap-2">
-              <span>${e(num)}. ${e(q.title)}</span>
-            </h2>
-            <div class="flex flex-wrap items-center gap-2 font-body-sm text-xs text-on-surface-variant">
-              <span class="${q.difficulty==='简单'?'text-[#16a34a] font-semibold':q.difficulty==='中等'?'text-tertiary font-semibold':'text-error font-semibold'}">${e(q.difficulty)}难度</span>
-              <span>·</span>
-              <span>内存限制: 256 MB</span>
-              <span>·</span>
-              <span>时间限制: 1000 ms</span>
-            </div>
-          </div>
-          <div class="hot100-detail-actions flex flex-wrap items-center gap-2">
-            <button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors border-0 cursor-pointer" title="加入错题本" type="button" data-action="mark-wrong">
-              <span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+      <div class="hot100-solver-modal ${hotSolverEntering?'is-entering':''}" role="dialog" aria-modal="true" aria-label="${e(num)}. ${e(q.title)} 做题工作台">
+        <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="xueya-console-gooey" x="-30%" y="-60%" width="160%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4.8" result="blur"></feGaussianBlur>
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+              <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+            </filter>
+            <filter id="xueya-left-gooey" x="-30%" y="-60%" width="160%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur>
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+              <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+            </filter>
+          </defs>
+        </svg>
+        <header class="hot100-solver-topbar">
+          <div class="hot100-solver-top-left">
+            <button type="button" class="hot100-ghost-btn" data-action="close-solver">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span>返回题库</span>
             </button>
-            ${q.leetcodeUrl?`<a class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-xs transition-colors" href="${e(q.leetcodeUrl)}" target="_blank" rel="noopener noreferrer"><span>在力扣打开</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`:''}
-            ${button('返回列表','back','', 'button-outline practice-back')}
+            <div class="hot100-solver-nav">
+              <button type="button" class="stitch-ide-icon-btn" data-action="prev" ${hasPrev?'':'disabled'} title="上一题" aria-label="上一题"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+              <strong class="hot100-solver-title">#${e(num)}. ${e(q.title)}</strong>
+              <button type="button" class="stitch-ide-icon-btn" data-action="next" ${hasNext?'':'disabled'} title="下一题" aria-label="下一题"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+            </div>
+            <span class="hot100-diff-pill ${diffCls}">${e(q.difficulty)}</span>
+            ${q.topic?`<span class="hot100-topic-tag">${e(q.topic)}</span>`:''}
+          </div>
+          <div class="hot100-solver-top-right">
+            ${hasDemo?`<a class="hot100-ghost-btn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}" target="_blank" rel="noopener"><span class="material-symbols-outlined text-[15px]">auto_awesome</span><span>交互演示</span></a>`:''}
+            ${q.leetcodeUrl?`<a class="hot100-ghost-btn" href="${e(q.leetcodeUrl)}" target="_blank" rel="noopener noreferrer"><span>力扣原题</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`:''}
+            <div class="hot100-solver-status-group">${statusActions(q)}</div>
           </div>
         </header>
 
-        <div class="stitch-workbench-grid">
-          <div class="stitch-problem-left">
-            <div class="p-3.5 rounded-xl bg-surface-container-low/70 flex flex-col gap-2">
-              <div class="flex items-center gap-1.5 font-label-md text-xs text-primary font-bold">
-                <span class="material-symbols-outlined text-[17px]">description</span>
-                <span>题目描述</span>
-              </div>
-              <p class="leading-relaxed text-on-surface text-sm">${e(q.prompt)}</p>
-            </div>
+        <div class="hot100-solver-body">
+          <section class="hot100-solver-left">
+            ${hot100SolverLeftHtml(q)}
+          </section>
 
-            ${samples.map((s, idx)=>`
-              <div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container flex flex-col gap-1.5 shadow-sm">
-                <div class="flex items-center justify-between">
-                  <span class="font-label-md text-xs font-bold text-on-surface">示例 ${idx+1}</span>
-                  <span class="text-outline text-[11px] font-code-sm">Case ${idx+1}</span>
-                </div>
-                <div class="font-code-sm text-xs bg-surface-container-low p-2.5 rounded-lg leading-relaxed flex flex-col gap-1">
-                  <div><span class="text-outline font-semibold">输入:</span> <code>${e(s.input)}</code></div>
-                  <div><span class="text-outline font-semibold">输出:</span> <code>${e(s.output)}</code></div>
-                  ${s.explanation?`<div class="text-on-surface-variant mt-1 text-[11px]"><span class="text-outline font-semibold">解释:</span> ${e(s.explanation)}</div>`:''}
-                </div>
-              </div>
-            `).join('')}
-
-            <div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container flex flex-col gap-1.5 shadow-sm">
-              <div class="flex items-center gap-1.5 font-label-md text-xs font-bold text-tertiary">
-                <span class="material-symbols-outlined text-[16px]">warning</span>
-                <span>数据约束与进阶考查</span>
-              </div>
-              <ul class="list-none pl-0 flex flex-col gap-1 text-xs text-on-surface-variant font-code-sm">
-                <li class="flex items-start gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-outline mt-1.5 shrink-0"></span><span>${e(q.dataRange||'数据范围请对照原题标准规范')}</span></li>
-                ${q.coreIdea?`<li class="flex items-start gap-1.5 text-primary font-medium"><span class="material-symbols-outlined text-[15px] shrink-0">bolt</span><span>进阶：${e(q.coreIdea)}</span></li>`:''}
-              </ul>
-            </div>
-
-            ${(q.hints||[]).map((h,i)=>`
-              <details class="practice-hints rounded-xl bg-surface-container-lowest border border-surface-container p-2.5 text-xs shadow-sm">
-                <summary class="font-semibold text-primary cursor-pointer flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-[16px]">lightbulb</span>
-                  <span>思路提示 ${i+1}</span>
-                </summary>
-                <p class="mt-2 text-on-surface leading-relaxed pl-5 text-xs">${e(h)}</p>
-              </details>
-            `).join('')}
-          </div>
-
-          <div class="flex flex-col gap-3">
-            <div class="stitch-ide-container">
+          <section class="hot100-solver-right">
+            <div class="stitch-ide-container hot100-solver-ide">
               <div class="stitch-ide-toolbar">
                 <div class="flex items-center gap-2">
                   <div class="relative">
-                    <select class="appearance-none h-8 pl-2.5 pr-7 rounded bg-[#24273a] border border-[#363a4f] text-[#cdd6f4] font-code-sm text-xs font-semibold focus:outline-none cursor-pointer" data-action="language-select" aria-label="选择评测语言">
+                    <select class="stitch-ide-select" data-action="language-select" aria-label="选择评测语言">
                       ${languages.map(l=>{const capability=toolchainFor(l);const unavailable=Boolean(capability&&!capability.available);return `<option value="${l}" ${l===curLang?'selected':''} ${unavailable?'disabled':''}>${LANGUAGE_OPTION[l]||l}${unavailable?'（未检测到）':''}</option>`;}).join('')}
                     </select>
-                    <span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[#6c7086] text-[16px]">expand_more</span>
+                    <span class="stitch-ide-select-arrow material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[16px]">expand_more</span>
                   </div>
-                  <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-[#a6adc8] px-2 py-0.5 rounded bg-[#24273a]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#a6e3a1] animate-pulse"></span>
+                  <span class="stitch-ide-autosave">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>本地已自动保存</span>
                   </span>
                   ${toolchainSummary()}
                 </div>
                 <div class="flex items-center gap-1">
-                  <button class="w-7 h-7 rounded hover:bg-[#313244] text-[#a6adc8] flex items-center justify-center transition-colors border-0 bg-transparent cursor-pointer" title="重置为初始模板" type="button" data-action="reset-code-template">
+                  <button class="stitch-ide-icon-btn" title="重置为当前语言初始模板" type="button" data-action="reset-code-template">
                     <span class="material-symbols-outlined text-[16px]">restart_alt</span>
                   </button>
-                  <button class="w-7 h-7 rounded hover:bg-[#313244] text-[#a6adc8] flex items-center justify-center transition-colors border-0 bg-transparent cursor-pointer" title="代码格式化" type="button" data-action="format-code">
+                  <button class="stitch-ide-icon-btn" title="代码格式化" type="button" data-action="format-code">
                     <span class="material-symbols-outlined text-[16px]">format_align_left</span>
                   </button>
-                  <button class="w-7 h-7 rounded hover:bg-[#313244] text-[#a6adc8] flex items-center justify-center transition-colors border-0 bg-transparent cursor-pointer" title="快捷键 (Ctrl+↵ 运行)" type="button" data-action="show-shortcut-tip">
+                  <button class="stitch-ide-icon-btn" title="快捷键 (Ctrl+↵ 运行)" type="button" data-action="show-shortcut-tip">
                     <span class="material-symbols-outlined text-[16px]">keyboard</span>
                   </button>
                 </div>
               </div>
 
-              <div class="stitch-ide-editor-box">
-                <div class="stitch-editor-lines">${generateLineNumbers(currentCode)}</div>
-                <textarea class="stitch-editor-textarea" data-fixed-ai-answer rows="14" maxlength="20000" aria-label="代码与思路" placeholder="编写你的解法代码...">${e(currentCode)}</textarea>
-              </div>
-            </div>
-
-            <div class="stitch-console-dock">
-              <div class="stitch-console-tabs">
-                <div class="flex items-center gap-1.5">
-                  <button class="px-3 py-1 rounded font-label-md text-xs font-bold transition-all border-0 cursor-pointer ${consoleTab==='testcase'?'bg-surface-container-lowest text-primary shadow-sm':'text-on-surface-variant hover:text-on-surface bg-transparent'}" type="button" data-action="console-tab" data-tab="testcase">
-                    <span class="material-symbols-outlined text-[15px]">checklist</span>
-                    <span>测试用例 Testcases</span>
-                  </button>
-                  <button class="px-3 py-1 rounded font-label-md text-xs font-bold transition-all border-0 cursor-pointer flex items-center gap-1 ${consoleTab==='output'?'bg-surface-container-lowest text-primary shadow-sm':'text-on-surface-variant hover:text-on-surface bg-transparent'}" type="button" data-action="console-tab" data-tab="output">
-                    <span class="material-symbols-outlined text-[15px] ${runResult?.passed?'text-[#16a34a]':runResult&&runResult.supported!==false?'text-error':'text-outline'}">${runResult?.passed?'check_circle':runResult&&runResult.supported!==false?'cancel':'radio_button_unchecked'}</span>
-                    <span>执行结果 Output</span>
-                    ${runResult?.passed?'<span class="px-1.5 py-0.2 rounded-full bg-[#22c55e]/15 text-[#16a34a] font-code-sm text-[10px] font-bold">Passed</span>':runResult&&runResult.supported!==false?`<span class="px-1.5 py-0.2 rounded-full bg-error/10 text-error font-code-sm text-[10px] font-bold">未通过</span>`:''}
-                  </button>
-                  <button class="px-3 py-1 rounded font-label-md text-xs font-bold transition-all border-0 cursor-pointer flex items-center gap-1 ${consoleTab==='diagnosis'?'bg-surface-container-lowest text-primary shadow-sm':'text-on-surface-variant hover:text-on-surface bg-transparent'}" type="button" data-action="console-tab" data-tab="diagnosis">
-                    <span class="material-symbols-outlined text-[15px] text-tertiary">psychology</span>
-                    <span>AI 复杂度诊断</span>
-                    ${analysisResult?'<span class="px-1.5 py-0.2 rounded-full bg-primary/10 text-primary font-code-sm text-[10px] font-bold">已分析</span>':''}
-                  </button>
+              <div class="stitch-ide-editor-box hot100-solver-editor-box">
+                <div class="stitch-editor-lines" aria-hidden="true">${generateLineNumbers(currentCode)}</div>
+                <div class="hot100-hl-wrap">
+                  <pre class="hot100-hl-layer" aria-hidden="true"><code>${highlightCode(currentCode,curLang)}</code></pre>
+                  <textarea class="stitch-editor-textarea hot100-solver-textarea" data-fixed-ai-answer spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" rows="14" maxlength="20000" aria-label="代码与思路" placeholder="编写你的解法代码...">${e(currentCode)}</textarea>
                 </div>
-                ${runResult?`<div class="font-code-sm text-xs text-outline">真实耗时: <strong class="text-primary">${Number(runResult.durationMs)||0} ms</strong>${typeof runResult.passedCases==='number'?` · 用例 ${runResult.passedCases}/${runResult.totalCases} 通过`:''}</div>`:''}
-              </div>
-
-              <div class="p-3 bg-surface-container-lowest">
-                ${consoleTab==='testcase'?`
-                  <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
-                    <div class="md:col-span-7 flex flex-col gap-2 border-r md:border-surface-container pr-3">
-                      <div class="flex items-center gap-2">
-                        ${samples.map((_, i)=>`
-                          <button class="px-2.5 py-0.5 rounded-md font-code-sm text-xs font-bold border-0 cursor-pointer transition-all ${i===activeCaseIndex?'bg-primary-container text-on-primary':'bg-surface-container hover:bg-surface-container-high text-on-surface'}" type="button" data-action="select-case" data-index="${i}">Case ${i+1}</button>
-                        `).join('')}
-                      </div>
-                      <div class="font-code-sm text-xs flex flex-col gap-1">
-                        <span class="text-outline font-semibold">输入 Input:</span>
-                        <div class="p-2 rounded bg-surface-container-low text-on-surface border border-surface-container">${e(activeSample.input)}</div>
-                      </div>
-                    </div>
-                    <div class="md:col-span-5 flex flex-col gap-2 font-code-sm text-xs">
-                      <span class="text-outline font-semibold">预期输出 Expected:</span>
-                      <div class="p-2 rounded bg-surface-container-low text-[#16a34a] font-bold border border-surface-container">${e(activeSample.output)}</div>
-                    </div>
-                  </div>
-                  ${languageBlocked?`<p class="code-run-language-hint mt-2">${e(languageUnavailableText(curLang))} 可切换语言或安装编译器后点“重新检测”；仍可查看官方题解。<button type="button" class="code-run-refresh" data-action="refresh-toolchain">重新检测</button></p>`:`<p class="code-run-language-hint code-run-language-hint-ok mt-2">本机 ${e(LANGUAGE_OPTION[curLang]||curLang)} 已就绪${toolchainFor(curLang)?.version?`（${e(toolchainFor(curLang).version)}）`:''}：运行会真实编译并逐例比对。<button type="button" class="code-run-refresh" data-action="refresh-toolchain">重新检测</button></p>`}
-                `:consoleTab==='output'?`
-                  ${runOutputPanel(q)}
-                `:/* diagnosis */`
-                  ${analysisPanel(q,currentCode)}
-                `}
               </div>
             </div>
-          </div>
-        </div>
 
-        ${solutionBlock(q)}
+            <div class="stitch-console-dock hot100-solver-console">
+              ${hot100SolverConsoleHtml(q,currentCode)}
+            </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-surface-container">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="hot100-whiteboard-toggle" class="h-9 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs font-semibold flex items-center gap-1.5 border-0 cursor-pointer" type="button" data-action="toggle-whiteboard" aria-expanded="${whiteboardOpen}" ${whiteboardOpen?'aria-controls="aiWhiteboardDrawer"':''}>
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">auto_awesome</span>
-              <span>${whiteboardOpen?'收起解题白板':'解题白板'}</span>
-            </button>
-            <button class="h-9 px-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-xs flex items-center gap-1.5 transition-colors border-0 cursor-pointer" type="button" data-action="reveal">
-              <span class="material-symbols-outlined text-[17px]">menu_book</span>
-              <span>${revealed?'已展开官方题解':'查看完整官方题解'}</span>
-            </button>
-            ${languageBlocked?`<span class="code-run-language-hint" role="status">${e(languageUnavailableText(curLang))}</span>`:''}
-          </div>
-
-          <div class="flex items-center gap-2 justify-end">
-            <button class="code-run-button h-9 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm border-0 cursor-pointer" type="button" data-action="run-code" title="${languageBlocked?'当前语言未检测到本机运行环境':'快捷键 Ctrl + Enter 运行测试用例'}" ${languageBlocked||running?'disabled':''} aria-busy="${running}">
-              <span class="material-symbols-outlined text-[18px] ${running?'code-run-spin':'text-secondary'}">${running?'progress_activity':'play_arrow'}</span>
-              <span>${running?'运行中…':'运行代码'}</span>
-              <kbd class="font-code-sm text-[11px] px-1 py-0.5 rounded bg-surface-container-lowest text-outline">Ctrl+↵</kbd>
-            </button>
-            <button class="h-9 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-xs font-semibold flex items-center justify-center gap-1.5 shadow-[0_4px_16px_rgba(79,70,229,0.2)] transition-all border-0 cursor-pointer" type="button" data-action="fixed-ai-review">
-              <span class="material-symbols-outlined text-[17px]">cloud_done</span>
-              <span>保存原答案并请求 AI 评阅</span>
-            </button>
-            ${statusActions(q)}
-            <button class="h-9 px-3 rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-xs font-semibold flex items-center gap-1 transition-colors border-0 cursor-pointer" type="button" data-action="next" title="进入下一道算法题">
-              <span>下一题</span>
-              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </button>
-          </div>
-        </div>
-
-        ${whiteboardOpen?`
-          <section class="stitch-whiteboard-drawer" id="aiWhiteboardDrawer" aria-label="解题白板">
-            <div class="flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-surface-container">
+            <footer class="hot100-solver-footer">
+              <div class="hot100-solver-env">
+                ${languageBlocked?`<span class="code-run-language-hint">${e(languageUnavailableText(curLang))} <button type="button" class="code-run-refresh" data-action="refresh-toolchain">重新检测</button></span>`:`<span class="code-run-language-hint code-run-language-hint-ok">本机 ${e(LANGUAGE_OPTION[curLang]||curLang)} 就绪 <button type="button" class="code-run-refresh" data-action="refresh-toolchain">重新检测</button></span>`}
+              </div>
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
-                  <span class="material-symbols-outlined text-[17px]">auto_awesome</span>
-                </div>
-                <div>
-                  <div class="font-headline-sm text-xs font-bold text-on-surface flex items-center gap-1.5">
-                    <span>解题白板</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1">
-                <button class="w-7 h-7 rounded hover:bg-surface-container hover:text-error text-on-surface-variant flex items-center justify-center transition-colors border-0 bg-transparent cursor-pointer" type="button" data-action="toggle-whiteboard" id="hot100-whiteboard-close" aria-label="收起解题白板">
-                  <span class="material-symbols-outlined text-[18px]">close</span>
+                <button class="code-run-button h-9 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs font-medium flex items-center gap-1.5 transition-colors border-0 cursor-pointer" type="button" data-action="run-code" title="${languageBlocked?'当前语言未检测到本机运行环境':'快捷键 Ctrl + Enter 运行测试用例'}" ${languageBlocked||running?'disabled':''} aria-busy="${running}">
+                  <span class="material-symbols-outlined text-[18px] ${running?'code-run-spin':'text-secondary'}">${running?'progress_activity':'play_arrow'}</span>
+                  <span>${running?'运行中…':'运行代码'}</span>
+                  <kbd class="font-code-sm text-[10px] px-1 py-0.5 rounded bg-surface-container-lowest text-outline">Ctrl+↵</kbd>
+                </button>
+                <button class="h-9 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_16px_rgba(79,70,229,0.28)] transition-all border-0 cursor-pointer" type="button" data-action="fixed-ai-review">
+                  <span class="material-symbols-outlined text-[17px]">cloud_done</span>
+                  <span>保存并 AI 评阅</span>
                 </button>
               </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1 px-3 pt-2 bg-surface-container-low/50 border-b border-surface-container">
-              <button class="px-3 py-1.5 border-b-2 font-label-md text-xs flex items-center gap-1.5 border-0 bg-transparent cursor-pointer ${whiteboardTab==='complexity'?'border-primary text-primary font-bold':'border-transparent text-on-surface-variant hover:text-on-surface'}" type="button" data-action="whiteboard-tab" data-tab="complexity">
-                <span class="material-symbols-outlined text-[15px]">insights</span>
-                <span>复杂度</span>
-              </button>
-              <button class="px-3 py-1.5 border-b-2 font-label-md text-xs flex items-center gap-1.5 transition-colors border-0 bg-transparent cursor-pointer ${whiteboardTab==='hint'?'border-primary text-primary font-bold':'border-transparent text-on-surface-variant hover:text-on-surface'}" type="button" data-action="whiteboard-tab" data-tab="hint">
-                <span class="material-symbols-outlined text-[15px]">lightbulb</span>
-                <span>提示</span>
-              </button>
-            </div>
-
-            <div class="p-4 flex flex-col gap-3 max-h-[360px] overflow-y-auto">
-              ${whiteboardTab==='complexity'?`
-                <div class="p-3 rounded-xl bg-gradient-to-br from-primary-fixed/30 via-surface-container-low to-surface-container-lowest border border-surface-container flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="font-label-md text-xs font-bold text-primary flex items-center gap-1">
-                      <span class="material-symbols-outlined text-[15px]">verified</span>
-                      题库参考解复杂度
-                    </span>
-                    <span class="font-code-sm text-[11px] text-outline">来自官方参考解，非 AI 分析</span>
-                  </div>
-                  <p class="text-xs text-on-surface leading-relaxed">
-                    参考解的核心考点与复杂度。时间复杂度 <code class="text-primary font-code-sm font-semibold">${e(q.complexity?.time||'见题解')}</code>，空间复杂度 <code class="text-primary font-code-sm font-semibold">${e(q.complexity?.space||'见题解')}</code>。
-                  </p>
-                </div>
-                <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-on-surface">推导证明关键思路</span>
-                  </div>
-                  <p class="text-xs text-on-surface-variant leading-relaxed">${e(q.coreIdea||'详见参考题解')}</p>
-                </div>
-                ${q.pitfalls?`
-                  <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-1">
-                    <span class="font-bold text-xs text-error">常见易错陷阱</span>
-                    <p class="text-xs text-on-surface-variant leading-relaxed">${e(q.pitfalls)}</p>
-                  </div>
-                `:''}
-              `:/* hint */`
-                <div class="flex flex-col gap-2">
-                  ${(q.hints||[]).map((h,i)=>`
-                    <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container text-xs">
-                      <strong class="text-primary font-semibold">提示 ${i+1}：</strong>
-                      <p class="mt-1 text-on-surface leading-relaxed">${e(h)}</p>
-                    </div>
-                  `).join('')}
-                </div>
-              `}
-            </div>
-
+            </footer>
           </section>
-        `:''}
-      </article>
+        </div>
+      </div>
     `;
+  }
+  function hot100Detail(q){
+    return hotSolverOpen?hot100Solver(q):hot100Preview(q);
   }
 
   function detail(){
@@ -1646,13 +2104,15 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const bankSkeleton=feedbackSkeleton('practice','正在加载题库','<div class="practice-split"><section class="practice-list-pane"><p role="status">正在加载题库…</p></section><section class="practice-detail-pane"></section></div>');
     const bankError=feedbackError('题库读取失败',loadError,'reload-bank');
     const bankBody=loading?bankSkeleton:loadError?bankError:'';
+    const isHotSolver=view!=='review'&&ui.category==='hot100'&&hotSolverOpen&&Boolean(current());
+    if(!isHotSolver&&view!=='review'&&ui.category==='hot100'){const prevBar=root.querySelector('.hot100-v2-topics');if(prevBar)topicGooeyState.scrollLeft=prevBar.scrollLeft;}
+    if(typeof document!=='undefined'&&document.body)document.body.classList.toggle('hot100-solving',isHotSolver);
     root.innerHTML=`<div class="practice-module ${view!=='review'&&ui.category==='hot100'?'hot100-workbench':''} ${view==='review'?'practice-review':''} ${ui.detailFullscreen&&current()?'is-fullscreen':''}">${toolbar()}${bankBody}${loading||loadError?'':`<div class="practice-split"><section class="practice-list-pane">${listRows()}</section><section class="practice-detail-pane">${detail()}</section></div>`}</div>`;
     const listPane=listScroller();if(listPane)listPane.scrollTop=position().scroll||0;
     const detailPane=root.querySelector('.practice-detail-pane');if(detailPane)detailPane.scrollTop=detailScroll;
     ensureSelectedVisible();
-    if(!loading&&!loadError&&current()&&ui.category==='hot100'&&demoIds().includes(current().id)){
-      const link=document.createElement('a');link.className='button button-outline';link.href='/algorithm-demo.html?question='+encodeURIComponent(current().id);link.target='_blank';link.rel='noopener';link.textContent='打开交互演示';root.querySelector('.practice-detail-pane').prepend(link);
-    }
+    if(isHotSolver){syncConsoleGooey(true);syncLeftTabsGooey(true);}
+    else if(view!=='review'&&ui.category==='hot100'){syncTopicsGooey(!topicGooeyPending);topicGooeyPending=false;syncStatusGooey(!statusGooeyPending);statusGooeyPending=false;}
     root.querySelectorAll('details').forEach((el,i)=>{el.open=Boolean(openDetails[i]);});
     if(focusSelector){const input=root.querySelector(focusSelector);input?.focus({preventScroll:true});if(selection!=null&&typeof input?.setSelectionRange==='function')try{input.setSelectionRange(selection,selectionEnd);}catch{}}
   }
@@ -1674,7 +2134,12 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(action.indexOf('cp-')===0){void cpAct(action,payload);return;}
     if(action==='reload-bank'){if(!loading)void loadBank();return;}
     try{
-      if(action==='hot-topic'){filters().tag=payload.topic||'';resetSelection();render();return;}
+      if(action==='open-solver'){hotSolverOpen=true;hotSolverTab='problem';hotSolverEntering=true;clearTimeout(hotSolverEnterTimer);hotSolverEnterTimer=setTimeout(()=>{hotSolverEntering=false;root?.querySelector('.hot100-solver-modal')?.classList.remove('is-entering');},240);if(!toolchain&&!toolchainRequest)void ensureToolchain().then(()=>{if(root?.isConnected)render();});render();return;}
+      if(action==='open-solver-solution'){hotSolverOpen=true;hotSolverTab='solution';revealed=true;hotSolverEntering=true;clearTimeout(hotSolverEnterTimer);hotSolverEnterTimer=setTimeout(()=>{hotSolverEntering=false;root?.querySelector('.hot100-solver-modal')?.classList.remove('is-entering');},240);if(!toolchain&&!toolchainRequest)void ensureToolchain().then(()=>{if(root?.isConnected)render();});render();return;}
+      if(action==='close-solver'){hotSolverOpen=false;hotSolverEntering=false;clearTimeout(hotSolverEnterTimer);if(typeof document!=='undefined'&&document.body)document.body.classList.remove('hot100-solving');render();return;}
+      if(action==='hot-solver-tab'){hotSolverTab=payload.tab||'problem';if(hotSolverTab==='solution')revealed=true;if(hotSolverOpen&&q)patchSolverLeft(q);else render();return;}
+      if(action==='prev'){const items=listed(),idx=items.findIndex(item=>item.id===q?.id);if(idx>0){flushNote();clearTransient();select(items[idx-1].id,{manual:true});}return;}
+      if(action==='hot-topic'){const nextTopic=payload.topic||'';topicGooeyPending=(nextTopic!==(filters().tag||''));filters().tag=nextTopic;resetSelection();render();return;}
       if(action==='toggle-whiteboard'){
         whiteboardOpen=!whiteboardOpen;
         render();
@@ -1682,8 +2147,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
         return;
       }
       if(action==='whiteboard-tab'){whiteboardTab=payload.tab||'complexity';render();return;}
-      if(action==='console-tab'){consoleTab=payload.tab||'testcase';render();return;}
-      if(action==='select-case'){activeCaseIndex=Number(payload.index)||0;render();return;}
+      if(action==='console-tab'){consoleTab=payload.tab||'testcase';if(hotSolverOpen&&q)patchSolverConsole(q);else render();return;}
+      if(action==='select-case'){activeCaseIndex=Number(payload.index)||0;if(hotSolverOpen&&q)patchSolverConsole(q);else render();return;}
       if(action==='refresh-toolchain'){
         ensureToolchain(true).then(()=>{if(root?.isConnected)render();});
         toast('正在重新检测本机编译环境…');
@@ -1695,7 +2160,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
         if(!languageAvailable(language)){toast(languageUnavailableText(language));return;}
         if(runState.loading&&runState.questionId===q.id)return;
         if(!window.XueyaPlatform?.available){toast('本机服务未连接，无法运行代码');return;}
-        const code=ui.fixedAiDrafts?.[q.id]||'';
+        const code=getCodeDraft(q,language);
         if(!code.trim()){toast('请先编写代码');return;}
         const token=++runToken;
         runState={questionId:q.id,loading:true,result:null,error:''};consoleTab='output';render();
@@ -1719,7 +2184,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(action==='analyze-code'){
         const q=current();if(!q)return;
         if(!window.XueyaPlatform?.available){toast('本机服务未连接，无法调用 AI 分析');return;}
-        const code=ui.fixedAiDrafts?.[q.id]||'';
+        const code=getCodeDraft(q,ui.language||'python');
         if(!code.trim()){toast('请先编写代码');return;}
         const key=analysisKeyFor(q,code);
         if(payload.force!=='true'&&analysisCache.has(key)){
@@ -1750,31 +2215,32 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       }
       if(action==='reset-code-template'){
         const q=current();if(!q)return;
-        ui.fixedAiDrafts||={};ui.fixedAiDrafts[q.id]=defaultCodeFor(q,ui.language||'python');
-        store.persist();render();toast('已重置为代码初始骨架');return;
+        const lang=ui.language||'python';
+        setCodeDraft(q,lang,defaultCodeFor(q,lang));
+        store.persist();render();toast(`已重置为 ${LANGUAGE_OPTION[lang]||lang} 初始模板`);return;
       }
       if(action==='format-code'){toast('代码已对齐并格式化 (4 空格缩进)');return;}
       if(action==='show-shortcut-tip'){toast('快捷键：Ctrl + Enter 运行代码，Tab 缩进 4 空格');return;}
       if(action==='select'){flushWritten();select(id);return;}
       if(action==='fixed-ai-review'){
         const draft=ui.writtenDrafts?.[q.id]||{},saved=progress(q.id);
-        const answer=q.parts?q.parts.map(p=>p.label+'\n'+((draft.answers||saved.writtenAnswers||{})[p.id]||'')).join('\n\n'):q.type==='code'?(root.querySelector('[data-fixed-ai-answer]')?.value||ui.fixedAiDrafts?.[q.id]||''):(root.querySelector('[data-short]')?.value||shortDraft);
+        const answer=q.parts?q.parts.map(p=>p.label+'\n'+((draft.answers||saved.writtenAnswers||{})[p.id]||'')).join('\n\n'):q.type==='code'?(root.querySelector('[data-fixed-ai-answer]')?.value||getCodeDraft(q,ui.language||'python')):(root.querySelector('[data-short]')?.value||shortDraft);
         if(!answer.trim()||q.parts&&!Object.values(draft.answers||saved.writtenAnswers||{}).some(a=>a.trim())){toast('请先保存完整作答；空答案不会发起评阅');return;}
         if(!window.XueyaPlatform?.available){toast('本机服务未连接，原草稿继续保留');return;}
-        ui.fixedAiDrafts||={};ui.fixedAiDrafts[q.id]=answer;
+        if(q.type==='code')setCodeDraft(q,ui.language||'python',answer);else{ui.fixedAiDrafts||={};ui.fixedAiDrafts[q.id]=answer;}
         ui.fixedAiRequests||={};const previous=ui.fixedAiRequests[q.id];
         const request=previous?.answer===answer?previous:{answer,operationId:'fixed-assessment-'+crypto.randomUUID()};ui.fixedAiRequests[q.id]=request;store.persist();
         flushWritten();
         window.XueyaPlatform.spaceFetch('/api/learning/space/quiz/fixed-attempt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questionId:q.id,answer,operationId:request.operationId})})
-          .then(r=>r.json()).then(value=>{if(!value.ok)throw new Error(value.error);navigate('#space/practice/ai/'+value.attempt.questionId+'/'+value.attempt.id);})
+          .then(r=>r.json()).then(value=>{if(!value.ok)throw new Error(value.error);hotSolverOpen=false;if(typeof document!=='undefined'&&document.body)document.body.classList.remove('hot100-solving');navigate('#space/practice/ai/'+value.attempt.questionId+'/'+value.attempt.id);})
           .catch(error=>toast('未完成，原答案保留：'+error.message));return;
       }
       if(action==='unit'){filters().tag=payload.unit||'';resetSelection();render();return;}
       if(action==='resume-generation'){client.resumeGeneration(id).then(()=>sync(true)).then(render).catch(error=>toast(error.message||'暂时无法继续生成'));return;}
       if(action==='cancel-generation'){client.cancelGeneration(id).then(()=>sync(true)).then(render).catch(error=>toast(error.message||'暂时无法停止'));return;}
       if(action==='category'){flushNote();savePosition();clearTransient();ui.detailFullscreen=false;const category=payload.category;ui.category=category;store.persist();navigate('#space/practice/'+({basic:'foundation',hot100:'hot100',interview:'interview'})[category]);render();return;}
-      if(action==='status'||action==='show-mastered'){filters().status=action==='show-mastered'?'mastered':payload.status;resetSelection();render();return;}
-      if(action==='clear-filters'){const f=filters(),status=f.status||'pending';for(const key of Object.keys(f))f[key]='';if(view!=='review')f.status=status;resetSelection();render();return;}
+      if(action==='status'||action==='show-mastered'){const nextStatus=action==='show-mastered'?'mastered':payload.status;statusGooeyPending=(ui.category==='hot100'&&view!=='review'&&nextStatus!==filters().status);filters().status=nextStatus;resetSelection();render();return;}
+      if(action==='clear-filters'){const f=filters(),status=f.status||'pending';if(ui.category==='hot100'&&view!=='review'&&f.tag)topicGooeyPending=true;for(const key of Object.keys(f))f[key]='';if(view!=='review')f.status=status;resetSelection();render();return;}
       if(action==='random'){ui.mode='random';const picked=randomPickLocal(listed());if(picked)select(picked.id,{manual:false});else {position().completed=true;render();}return;}
       if(action==='mode'){ui.mode=payload.mode;store.persist();return;}
       if(action==='next'){advance(listed());return;}
@@ -1803,21 +2269,20 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(typeof el.hasAttribute==='function'&&el.hasAttribute('data-cp-code')){cpOnCodeInput(el);return true;}
     if(typeof el.hasAttribute==='function'&&el.hasAttribute('data-cp-language')){if(el.value!=='python')toast('当前仅支持 Python；C++/Java 明确不支持。');return true;}
     if(el.dataset.fixedAiAnswer!==undefined){
-      ui.fixedAiDrafts||={};
-      if(current())ui.fixedAiDrafts[current().id]=el.value;
+      const q=current();
+      const lang=ui.language||'python';
+      if(q)setCodeDraft(q,lang,el.value);
       store.persist();
       const lineGutter=root.querySelector('.stitch-editor-lines');
       if(lineGutter){lineGutter.innerHTML=generateLineNumbers(el.value);}
+      const hlCode=root.querySelector('.hot100-hl-layer code');
+      if(hlCode){hlCode.innerHTML=highlightCode(el.value,lang);}
       return true;
     }
     if(el.dataset.action==='language-select'){
-      const q=current();
       ui.language=el.value;
-      if(q){
-        ui.fixedAiDrafts||={};
-        const existing=ui.fixedAiDrafts[q.id];
-        if(existing===undefined||isTemplateCode(q,existing))ui.fixedAiDrafts[q.id]=defaultCodeFor(q,el.value);
-      }
+      const q=current();
+      if(q)getCodeDraft(q,el.value);
       store.persist();render();return true;
     }if(el.dataset.written!==undefined||el.dataset.selfScore!==undefined){onWrittenInput(el);return true;}if(el.dataset.fill!==undefined){fillDraft=el.value;return true;}if(el.dataset.note!==undefined){onNoteInput(el.dataset.note,el.value);return true;}if(el.dataset.short!==undefined){shortDraft=el.value;return true;}if(el.dataset.filter!==undefined){flushWritten();flushNote();const f=filters();f[el.dataset.filter]=el.value;if(['subject','type'].includes(el.dataset.filter)&&f.tag&&!pool().some(q=>(!f.subject||q.subject===f.subject)&&(!f.type||q.type===f.type)&&(q.tags||[]).includes(f.tag)))f.tag='';resetSelection();render();return true;}return false;}
   function bind(node){
@@ -1835,6 +2300,12 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
           return;
         }
         if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();void cpExecute('sample');return;}
+      }
+      if(event.key==='Escape'&&ll.insightModal){
+        event.preventDefault();act('ll-close-modal');return;
+      }
+      if(event.key==='Escape'&&hotSolverOpen&&!event.target.closest('dialog,.practice-select-menu')){
+        event.preventDefault();act('close-solver');return;
       }
       if(event.key==='Escape'&&event.target.closest('#aiWhiteboardDrawer')){
         event.preventDefault();act('toggle-whiteboard');return;
@@ -1856,6 +2327,22 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
         }
       }
     };
+    node.addEventListener('change',event=>{
+      const target=event.target;
+      if(target&&target.matches&&target.matches('[data-ll-subject]')){
+        ll.subject=target.value||'all';
+        ll.selectedId=null;ll.retry=null;ll.retryAnswers={};
+        render();
+      }
+    });
+    node.addEventListener('wheel',event=>{
+      const bar=event.target.closest&&event.target.closest('.hot100-v2-topics');
+      if(!bar||bar.scrollWidth<=bar.clientWidth)return;
+      if(Math.abs(event.deltaY)>Math.abs(event.deltaX)&&event.deltaY!==0){
+        bar.scrollLeft+=event.deltaY;
+        event.preventDefault();
+      }
+    },{passive:false});
     node.addEventListener('scroll',event=>{if(!loading&&event.target===listScroller()){position().scroll=event.target.scrollTop;store.persist();}},true);
   }
   async function sync(forceBank=false){
@@ -1870,11 +2357,11 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   async function initialize(){
     if(initialized)return;initialized=true;
-    client.subscribe?.(()=>{try{if(client.loaded&&client.state())store.applyServer(client.state());if(root?.isConnected&&!loading&&document.visibilityState==='visible')render();}catch{}});
+    client.subscribe?.(()=>{try{const prevSeq=store.state.serverSeq;if(client.loaded&&client.state())store.applyServer(client.state());if(root?.isConnected&&!loading&&document.visibilityState==='visible'&&store.state.serverSeq!==prevSeq)render();}catch{}});
     window.addEventListener('xueya:practice-changed',()=>{ll.loaded=false;});
     await loadBank();
-    window.addEventListener('online',()=>{if(root?.isConnected)sync(true).then(render);});
-    window.addEventListener('focus',()=>{if(root?.isConnected)sync(true).then(render);});
+    window.addEventListener('online',()=>{if(root?.isConnected){const seq=store.state.serverSeq,ver=client.version;sync(true).then(()=>{if(seq!==store.state.serverSeq||ver!==client.version)render();});}});
+    window.addEventListener('focus',()=>{if(root?.isConnected){const seq=store.state.serverSeq,ver=client.version;sync(true).then(()=>{if(seq!==store.state.serverSeq||ver!==client.version)render();});}});
     window.addEventListener('pagehide',()=>{flushWritten();flushNote();savePosition();});
     setInterval(()=>{if(document.visibilityState==='visible'&&root?.isConnected){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}},5000);
   }
@@ -1887,7 +2374,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   }
   function mount(node,nextView,params={}){
     const switched=root!==node||view!==nextView;
-    if(switched){flushWritten();flushNote();clearTransient();}root=node;view=nextView;
+    if(switched){flushWritten();flushNote();clearTransient();hotSolverOpen=false;if(typeof document!=='undefined'&&document.body)document.body.classList.remove('hot100-solving');}root=node;view=nextView;
     entry=nextView==='review'?'practice':params.page==='code'?'code':params.page==='materials'?'materials':params.category?'practice':'hub';
     if(nextView==='review'){ui.reviewArea=['materials','algorithms','exams'].includes(params.area)?params.area:'materials';}
     if(nextView==='review'&&!ll.loaded&&!ll.loading)void llLoad(true);
@@ -1899,7 +2386,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(!initialized)void initialize();
     else if(!loading&&Date.now()-lastSyncAt>=5000)sync().then(render);
   }
-  return {initialize,beforeRender(){flushWritten();flushNote();savePosition();},afterRender(){},mountPractice(node,params={}){mount(node,'practice',params);},mountReview(node,params={}){mount(node,'review',params);},handleAction:act,handleInput,flushNote};
+  return {initialize,beforeRender(){flushWritten();flushNote();savePosition();if(typeof location!=='undefined'&&!location.hash.includes('hot100')){hotSolverOpen=false;if(typeof document!=='undefined'&&document.body)document.body.classList.remove('hot100-solving');}},afterRender(){},mountPractice(node,params={}){mount(node,'practice',params);},mountReview(node,params={}){mount(node,'review',params);},handleAction:act,handleInput,flushNote};
 }
 return{createPracticeView,CATEGORIES,SUBJECTS,STATUS_LABEL,TYPE_LABEL};
 });

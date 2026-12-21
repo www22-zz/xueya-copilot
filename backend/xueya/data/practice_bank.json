@@ -1018,14 +1018,20 @@
       "type": "code",
       "title": "搜索二维矩阵 II",
       "difficulty": "中等",
-      "prompt": "矩阵每行从左到右递增，每列从上到下递增。判断 target 是否在矩阵中。",
+      "prompt": "编写一个高效的算法来搜索 m x n 矩阵 matrix 中的一个目标值 target。该矩阵具有以下特性：\n\n每行的元素从左到右升序排列。\n每列的元素从上到下升序排列。",
       "samples": [
         {
-          "input": "matrix=[[1,4,7],[2,5,8],[3,6,9]], target=6",
-          "output": "true"
+          "input": "matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5",
+          "output": "true",
+          "explanation": "目标值 5 位于第 2 行第 2 列（0 起始下标 [1, 1]）。"
+        },
+        {
+          "input": "matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20",
+          "output": "false",
+          "explanation": "矩阵中不存在元素 20。"
         }
       ],
-      "dataRange": "行列数 1..300，元素及 target -10^9..10^9。",
+      "dataRange": "m == matrix.length；n == matrix[i].length；1 <= n, m <= 300；-10^9 <= matrix[i][j] <= 10^9；每行的所有元素从左到右升序排列；每列的所有元素从上到下升序排列；-10^9 <= target <= 10^9",
       "hints": [
         "从右上角开始。",
         "本题不保证行末小于下一行行首，不能直接把矩阵当整体有序数组。"
@@ -1220,14 +1226,25 @@
       "type": "code",
       "title": "环形链表",
       "difficulty": "简单",
-      "prompt": "判断单链表是否存在环。pos 只用于描述尾节点连回的位置，不作为函数参数。",
+      "prompt": "给你一个链表的头节点 head，判断链表中是否有环。\n\n如果链表中有某个节点，可以通过连续跟踪 next 指针再次到达，则链表中存在环。为了表示给定链表中的环，评测系统内部使用整数 pos 来表示链表尾连接到链表中的位置（索引从 0 开始）。注意：pos 不作为参数进行传递，仅仅是为了标识链表的实际情况。如果链表中存在环，则返回 true；否则返回 false。",
       "samples": [
         {
-          "input": "head=[3,2,0,-4], pos=1",
-          "output": "true"
+          "input": "head = [3,2,0,-4], pos = 1",
+          "output": "true",
+          "explanation": "链表中有一个环，其尾部连接到第二个节点（下标 1）。"
+        },
+        {
+          "input": "head = [1,2], pos = 0",
+          "output": "true",
+          "explanation": "链表中有一个环，其尾部连接到第一个节点（下标 0）。"
+        },
+        {
+          "input": "head = [1], pos = -1",
+          "output": "false",
+          "explanation": "链表中没有环。"
         }
       ],
-      "dataRange": "节点数 0..10^4，节点值 -10^5..10^5。",
+      "dataRange": "链表中节点的数目范围是 [0, 10^4]；-10^5 <= Node.val <= 10^5；pos 为 -1 或者链表中的一个有效索引",
       "hints": [
         "快慢指针从头出发，分别走两步和一步。",
         "先移动再比较；比较节点身份而非节点值。"
@@ -1259,14 +1276,22 @@
       "type": "code",
       "title": "合并两个有序链表",
       "difficulty": "简单",
-      "prompt": "给出两个非递减单链表，将已有节点重新连接成一个有序链表并返回头节点。",
+      "prompt": "将两个升序链表合并为一个新的升序链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。",
       "samples": [
         {
-          "input": "list1=[1,2,4], list2=[1,3,4]",
+          "input": "list1 = [1,2,4], list2 = [1,3,4]",
           "output": "[1,1,2,3,4,4]"
+        },
+        {
+          "input": "list1 = [], list2 = []",
+          "output": "[]"
+        },
+        {
+          "input": "list1 = [], list2 = [0]",
+          "output": "[0]"
         }
       ],
-      "dataRange": "每条链表 0..50 个节点，值 -100..100。",
+      "dataRange": "两个链表的节点数目范围是 [0, 50]；-100 <= Node.val <= 100；list1 和 list2 均按非递减顺序排列",
       "hints": [
         "哨兵后用尾指针接入较小的头节点。",
         "返回哨兵的 next；允许空链表。"
@@ -1463,14 +1488,22 @@
       "type": "code",
       "title": "两两交换链表中的节点",
       "difficulty": "中等",
-      "prompt": "交换链表相邻的每两个节点并返回新头节点。只能更改连接，不能交换节点值。",
+      "prompt": "给你一个链表，两两交换其中相邻的节点，并返回交换后链表的头节点。你必须在不修改节点内部的值的情况下完成本题（即只能进行节点交换）。",
       "samples": [
         {
-          "input": "head=[1,2,3,4]",
+          "input": "head = [1,2,3,4]",
           "output": "[2,1,4,3]"
+        },
+        {
+          "input": "head = []",
+          "output": "[]"
+        },
+        {
+          "input": "head = [1]",
+          "output": "[1]"
         }
       ],
-      "dataRange": "节点数 0..100，节点值 0..100。",
+      "dataRange": "链表中节点的数目在范围 [0, 100] 内；0 <= Node.val <= 100",
       "hints": [
         "用哨兵记录待交换对的前驱。",
         "奇数个节点时尾节点保持原位，前驱移动到交换后的尾节点。"
@@ -1502,14 +1535,22 @@
       "type": "code",
       "title": "随机链表的复制",
       "difficulty": "中等",
-      "prompt": "深拷贝带 next 和 random 指针的链表。新节点不能指回原链表。输入二元组表示值与 random 目标下标。",
+      "prompt": "给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指针 random，该指针可以指向链表中的任何节点或空节点。\n\n构造这个链表的深拷贝。深拷贝应该正好由 n 个全新节点组成，其中每个新节点的值都设为其对应的原节点的值。新节点的 next 指针和 random 指针也都应指向复制链表中的新节点，并使原链表和复制链表中的这些指针能够表示相同的链表状态。输入用 [val, random_index] 的二元组列表表示。",
       "samples": [
         {
-          "input": "head=[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+          "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
           "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]"
+        },
+        {
+          "input": "head = [[1,1],[2,1]]",
+          "output": "[[1,1],[2,1]]"
+        },
+        {
+          "input": "head = [[3,null],[3,0],[3,null]]",
+          "output": "[[3,null],[3,0],[3,null]]"
         }
       ],
-      "dataRange": "节点数 0..1000，值 -10^4..10^4；random 可为空或指向任意节点。",
+      "dataRange": "0 <= n <= 1000；-10^4 <= Node.val <= 10^4；Node.random 为 null 或指向链表中的节点",
       "hints": [
         "在每个旧节点后插入其副本。",
         "设置 random 时所有副本都必须已插入；拆分时恢复原 next。"
@@ -1913,14 +1954,20 @@
       "type": "code",
       "title": "对称二叉树",
       "difficulty": "简单",
-      "prompt": "判断二叉树是否关于根节点左右镜像对称。输入使用层序序列，null 表示缺失节点。",
+      "prompt": "给你一个二叉树的根节点 root，检查它是否轴对称（即关于根节点左右镜像对称）。",
       "samples": [
         {
-          "input": "root=[1,2,2,3,4,4,3]",
-          "output": "true"
+          "input": "root = [1,2,2,3,4,4,3]",
+          "output": "true",
+          "explanation": "左右子树镜像对称。"
+        },
+        {
+          "input": "root = [1,2,2,null,3,null,3]",
+          "output": "false",
+          "explanation": "两个值为 3 的节点都在各自父节点的右子树上，不对称。"
         }
       ],
-      "dataRange": "节点数 1..1000，节点值 -100..100。",
+      "dataRange": "树中节点数目在范围 [1, 1000] 内；-100 <= Node.val <= 100",
       "hints": [
         "同时比较两棵子树的根值，再交叉比较左与右、右与左。",
         "不能只比较每层节点值而忽略空节点的位置。"
@@ -1952,14 +1999,19 @@
       "type": "code",
       "title": "二叉树的直径",
       "difficulty": "简单",
-      "prompt": "返回二叉树任意两节点之间最长路径的边数。路径不一定经过根节点。",
+      "prompt": "给你一棵二叉树的根节点，返回该树的直径。\n\n二叉树的直径是指树中任意两个节点之间最长路径的长度（以两节点之间的边数表示）。这条路径可能经过也可能不经过根节点 root。",
       "samples": [
         {
-          "input": "root=[1,2,3,4,5]",
-          "output": "3"
+          "input": "root = [1,2,3,4,5]",
+          "output": "3",
+          "explanation": "取路径 [4,2,1,3] 或 [5,2,1,3] 的长度，共 3 条边。"
+        },
+        {
+          "input": "root = [1,2]",
+          "output": "1"
         }
       ],
-      "dataRange": "节点数 1..10^4，值 -100..100。",
+      "dataRange": "树中节点数目在范围 [1, 10^4] 内；-100 <= Node.val <= 100",
       "hints": [
         "后序遍历返回子树高度。",
         "高度按节点数计算，左右高度之和正好是跨根路径的边数。"
@@ -1991,14 +2043,20 @@
       "type": "code",
       "title": "将有序数组转换为二叉搜索树",
       "difficulty": "简单",
-      "prompt": "将严格递增数组构造成高度平衡的二叉搜索树。返回任意合法平衡树。",
+      "prompt": "给你一个整数数组 nums，其中元素已经按升序排列，请你将其转换为一棵高度平衡的二叉搜索树（左右两个子树的高度差的绝对值不超过 1）。返回任意合法的平衡二叉搜索树即可。",
       "samples": [
         {
-          "input": "nums=[-10,-3,0,5,9]",
-          "output": "[0,-3,9,-10,null,5]（一种合法结果）"
+          "input": "nums = [-10,-3,0,5,9]",
+          "output": "[0,-3,9,-10,null,5]",
+          "explanation": "[0,-10,5,null,-3,null,9] 同样是合法答案。"
+        },
+        {
+          "input": "nums = [1,3]",
+          "output": "[3,1]",
+          "explanation": "[1,null,3] 和 [3,1] 都是高度平衡的二叉搜索树。"
         }
       ],
-      "dataRange": "数组长度 1..10^4，值 -10^4..10^4，严格递增。",
+      "dataRange": "1 <= nums.length <= 10^4；-10^4 <= nums[i] <= 10^4；nums 按严格递增顺序排列",
       "hints": [
         "取区间中点作为根。",
         "区间采用左闭右开，递归时排除中点，防止死循环。"
@@ -2236,14 +2294,22 @@
       "type": "code",
       "title": "二叉树展开为链表",
       "difficulty": "中等",
-      "prompt": "原地把二叉树展开为沿 right 连接的单链表，顺序等于原树的前序遍历，所有 left 应为空。",
+      "prompt": "给你二叉树的根结点 root，请你将它展开为一个单链表：\n\n展开后的单链表应该同样使用 TreeNode，其中 right 子指针指向链表中下一个结点，而左子指针始终为 null。\n展开后的单链表应该与二叉树先序遍历的顺序相同，并要求原地完成。",
       "samples": [
         {
-          "input": "root=[1,2,5,3,4,null,6]",
+          "input": "root = [1,2,5,3,4,null,6]",
           "output": "[1,null,2,null,3,null,4,null,5,null,6]"
+        },
+        {
+          "input": "root = []",
+          "output": "[]"
+        },
+        {
+          "input": "root = [0]",
+          "output": "[0]"
         }
       ],
-      "dataRange": "节点数 0..2000，值 -100..100。",
+      "dataRange": "树中节点数在范围 [0, 2000] 内；-100 <= Node.val <= 100",
       "hints": [
         "有左子树时找到其最右节点，将原右子树挂在其后。",
         "先接回原右子树再覆盖 root.right，避免丢失节点。"
@@ -2275,14 +2341,18 @@
       "type": "code",
       "title": "从前序与中序遍历序列构造二叉树",
       "difficulty": "中等",
-      "prompt": "给出同一棵树的前序和中序遍历，节点值互不重复，重建并返回这棵树。",
+      "prompt": "给定两个整数数组 preorder 和 inorder，其中 preorder 是二叉树的先序遍历，inorder 是同一棵树的中序遍历，请构造二叉树并返回其根节点。",
       "samples": [
         {
-          "input": "preorder=[3,9,20,15,7], inorder=[9,3,15,20,7]",
+          "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
           "output": "[3,9,20,null,null,15,7]"
+        },
+        {
+          "input": "preorder = [-1], inorder = [-1]",
+          "output": "[-1]"
         }
       ],
-      "dataRange": "长度 1..3000，值 -3000..3000，遍历合法且值唯一。",
+      "dataRange": "1 <= preorder.length <= 3000；inorder.length == preorder.length；-3000 <= preorder[i], inorder[i] <= 3000；preorder 和 inorder 均无重复元素；inorder 均出现在 preorder；preorder 保证为先序遍历，inorder 保证为中序遍历",
       "hints": [
         "前序的第一个值为根，用中序位置表划分左右子树。",
         "前序右子树起点为根起点加左子树大小再加一。"
@@ -2314,14 +2384,19 @@
       "type": "code",
       "title": "路径总和 III",
       "difficulty": "中等",
-      "prompt": "统计树中向下路径的节点值之和等于 targetSum 的路径条数。起点和终点均可为任意节点，但不能转向父节点。",
+      "prompt": "给定一个二叉树的根节点 root 和一个整数 targetSum，求该二叉树里节点值之和等于 targetSum 的路径的数目。\n\n路径不需要从根节点开始，也不需要在叶子节点结束，但是路径方向必须是向下的（只能从父节点到子节点）。",
       "samples": [
         {
-          "input": "root=[10,5,-3,3,2,null,11,3,-2,null,1], targetSum=8",
+          "input": "root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8",
+          "output": "3",
+          "explanation": "和等于 8 的路径有 3 条：[5,3]、[5,2,1]、[-3,11]。"
+        },
+        {
+          "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22",
           "output": "3"
         }
       ],
-      "dataRange": "节点数 0..1000，值 -10^9..10^9，targetSum -1000..1000。",
+      "dataRange": "二叉树的节点个数的范围是 [0, 1000]；-10^9 <= Node.val <= 10^9；-1000 <= targetSum <= 1000",
       "hints": [
         "维护当前祖先路径上的前缀和计数。",
         "前缀和需要 64 位；计数只能包含当前路径，返回父节点前必须减一。"
@@ -2450,7 +2525,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "岛屿数量",
-      "prompt": "给你一个由 1（陆地）和 0（水）组成的二维网格 grid，请你计算网格中岛屿的数量。\n\n岛屿由水平方向或竖直方向上相邻的陆地连接而成，你可以假设网格的四条边均被水包围。\n\n函数签名：\n- Python: def numIslands(self, grid: List[List[str]]) -> int\n- C++: int numIslands(vector<vector<char>>& grid)\n- Java: int numIslands(char[][] grid)\n\n返回岛屿的数量。",
+      "prompt": "给你一个由 1（陆地）和 0（水）组成的二维网格 grid，请你计算网格中岛屿的数量。\n\n岛屿由水平方向或竖直方向上相邻的陆地连接而成，你可以假设网格的四条边均被水包围。",
       "difficulty": "中等",
       "tags": [
         "图论",
@@ -2500,7 +2575,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "腐烂的橘子",
-      "prompt": "在给定的 m x n 网格 grid 中，每个单元格可以是以下三种值之一：0 表示空单元格，1 表示新鲜橘子，2 表示腐烂的橘子。\n\n每分钟，腐烂的橘子周围 4 方向相邻的新鲜橘子都会腐烂。\n\n返回直到单元格中没有新鲜橘子为止所必须经过的最小分钟数。如果不可能，返回 -1。\n\n函数签名：\n- Python: def orangesRotting(self, grid: List[List[int]]) -> int\n- C++: int orangesRotting(vector<vector<int>>& grid)\n- Java: int orangesRotting(int[][] grid)",
+      "prompt": "在给定的 m x n 网格 grid 中，每个单元格可以是以下三种值之一：0 表示空单元格，1 表示新鲜橘子，2 表示腐烂的橘子。\n\n每分钟，腐烂的橘子周围 4 方向相邻的新鲜橘子都会腐烂。\n\n返回直到单元格中没有新鲜橘子为止所必须经过的最小分钟数。如果不可能，返回 -1。",
       "difficulty": "中等",
       "tags": [
         "图论",
@@ -2555,7 +2630,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "课程表",
-      "prompt": "你这个学期必须选修 numCourses 门课程，记为 0 到 numCourses - 1。\n\n在选修某些课程之前需要一些先修课程。先修课程按数组 prerequisites 给出，其中 prerequisites[i] = [ai, bi] 表示想要学习课程 ai，必须先完成课程 bi。\n\n请判断是否可能完成所有课程的学习。如果可能返回 true，否则返回 false。\n\n函数签名：\n- Python: def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool\n- C++: bool canFinish(int numCourses, vector<vector<int>>& prerequisites)\n- Java: boolean canFinish(int numCourses, int[][] prerequisites)",
+      "prompt": "你这个学期必须选修 numCourses 门课程，记为 0 到 numCourses - 1。\n\n在选修某些课程之前需要一些先修课程。先修课程按数组 prerequisites 给出，其中 prerequisites[i] = [ai, bi] 表示想要学习课程 ai，必须先完成课程 bi。\n\n请判断是否可能完成所有课程的学习。如果可能返回 true，否则返回 false。",
       "difficulty": "中等",
       "tags": [
         "图论",
@@ -2606,14 +2681,14 @@
       "type": "code",
       "title": "实现 Trie (前缀树)",
       "difficulty": "中等",
-      "prompt": "实现 Trie：insert(word) 插入单词，search(word) 查询完整单词，startsWith(prefix) 查询是否存在该前缀。",
+      "prompt": "Trie（发音类似 \"try\"）或者说前缀树是一种树形数据结构，用于高效地存储和检索字符串数据集中的键。请你实现 Trie 类：\n\nTrie() 初始化前缀树对象。\nvoid insert(String word) 向前缀树中插入字符串 word。\nboolean search(String word) 如果字符串 word 在前缀树中返回 true，否则返回 false。\nboolean startsWith(String prefix) 如果之前已经插入的字符串 word 的前缀之一为 prefix 返回 true，否则返回 false。",
       "samples": [
         {
-          "input": "insert(\"apple\"); search(\"apple\"); search(\"app\"); startsWith(\"app\"); insert(\"app\"); search(\"app\")",
-          "output": "[true,false,true,true]"
+          "input": "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"]\n[[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]",
+          "output": "[null,null,true,false,true,null,true]"
         }
       ],
-      "dataRange": "单词和前缀由小写英文字母组成，长度 1..2000，总调用不超过 3×10^4。",
+      "dataRange": "1 <= word.length, prefix.length <= 2000；word 和 prefix 仅由小写英文字母组成；insert、search 和 startsWith 调用次数总计不超过 3 * 10^4 次",
       "hints": [
         "每个节点保存字符到子节点的映射和终止标记。",
         "存在前缀路径不等于存在完整单词。"
@@ -2644,7 +2719,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "全排列",
-      "prompt": "给定一个不含重复数字的整数数组 nums，返回其所有可能的全排列。\n\n你可以按任意顺序返回答案。全排列即列出所有可能的排列，每个数字在每种排列中恰好出现一次。\n\n函数签名：\n- Python: def permute(self, nums: List[int]) -> List[List[int]]\n- C++: vector<vector<int>> permute(vector<int>& nums)\n- Java: List<List<Integer>> permute(int[] nums)",
+      "prompt": "给定一个不含重复数字的整数数组 nums，返回其所有可能的全排列。\n\n你可以按任意顺序返回答案。全排列即列出所有可能的排列，每个数字在每种排列中恰好出现一次。",
       "difficulty": "中等",
       "tags": [
         "回溯",
@@ -2697,7 +2772,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "子集",
-      "prompt": "给你一个整数数组 nums，数组中的元素互不相同。返回该数组所有可能的子集（幂集）。\n\n解集不能包含重复的子集，你可以按任意顺序返回解集。\n\n函数签名：\n- Python: def subsets(self, nums: List[int]) -> List[List[int]]\n- C++: vector<vector<int>> subsets(vector<int>& nums)\n- Java: List<List<Integer>> subsets(int[] nums)",
+      "prompt": "给你一个整数数组 nums，数组中的元素互不相同。返回该数组所有可能的子集（幂集）。\n\n解集不能包含重复的子集，你可以按任意顺序返回解集。",
       "difficulty": "中等",
       "tags": [
         "回溯",
@@ -2746,14 +2821,22 @@
       "type": "code",
       "title": "电话号码的字母组合",
       "difficulty": "中等",
-      "prompt": "给出由 2..9 构成的数字字符串，按电话按键映射生成全部字母组合。空输入返回空列表。",
+      "prompt": "给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。答案可以按任意顺序返回。\n\n给出数字到字母的映射如下（与电话按键相同）：2->abc、3->def、4->ghi、5->jkl、6->mno、7->pqrs、8->tuv、9->wxyz。注意 1 不对应任何字母。",
       "samples": [
         {
-          "input": "digits=\"23\"",
+          "input": "digits = \"23\"",
           "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]"
+        },
+        {
+          "input": "digits = \"2\"",
+          "output": "[\"a\",\"b\",\"c\"]"
+        },
+        {
+          "input": "digits = \"\"",
+          "output": "[]"
         }
       ],
-      "dataRange": "长度 0..4，仅含数字 2..9。",
+      "dataRange": "0 <= digits.length <= 4；digits[i] 是范围 ['2', '9'] 的一个数字",
       "hints": [
         "按数字位置回溯，每层枚举该按键对应字母。",
         "7 和 9 对应四个字母；空字符串不是包含空串的一个组合。"
@@ -2785,14 +2868,23 @@
       "type": "code",
       "title": "组合总和",
       "difficulty": "中等",
-      "prompt": "给出互不相同的正整数 candidates，找出和为 target 的所有组合。同一数字可重复使用，组合不按排列重复计数。",
+      "prompt": "给你一个无重复元素的整数数组 candidates 和一个目标整数 target，找出 candidates 中可以使数字和为目标数 target 的所有不同组合，并以列表形式返回。你可以按任意顺序返回这些组合。\n\ncandidates 中的同一个数字可以无限制重复被选取。如果至少一个数字的被选数量不同，则两种组合是不同的。",
       "samples": [
         {
-          "input": "candidates=[2,3,6,7], target=7",
-          "output": "[[2,2,3],[7]]"
+          "input": "candidates = [2,3,6,7], target = 7",
+          "output": "[[2,2,3],[7]]",
+          "explanation": "2 和 3 可以形成一组候选，2 + 2 + 3 = 7；7 本身也可以作为一组候选。"
+        },
+        {
+          "input": "candidates = [2,3,5], target = 8",
+          "output": "[[2,2,2,2],[2,3,3],[3,5]]"
+        },
+        {
+          "input": "candidates = [2], target = 1",
+          "output": "[]"
         }
       ],
-      "dataRange": "候选数 1..30 个，值 2..40，target 1..40。",
+      "dataRange": "1 <= candidates.length <= 30；2 <= candidates[i] <= 40；candidates 的所有元素互不相同；1 <= target <= 40",
       "hints": [
         "排序后按非递减下标回溯。",
         "重复使用时递归传 i 而非 i+1；回溯后撤销当前选择。"
@@ -2824,14 +2916,18 @@
       "type": "code",
       "title": "括号生成",
       "difficulty": "中等",
-      "prompt": "生成由 n 对括号构成的所有合法括号字符串。",
+      "prompt": "数字 n 代表生成括号的对数，请你设计一个函数，用于能够生成所有可能的并且有效的括号组合。",
       "samples": [
         {
-          "input": "n=3",
+          "input": "n = 3",
           "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
+        },
+        {
+          "input": "n = 1",
+          "output": "[\"()\"]"
         }
       ],
-      "dataRange": "1 <= n <= 8。",
+      "dataRange": "1 <= n <= 8",
       "hints": [
         "回溯维护已用左右括号数。",
         "每个前缀右括号都不能比左括号多。"
@@ -2862,7 +2958,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "单词搜索",
-      "prompt": "给定一个 m x n 二维字符网格 board 和一个字符串单词 word。如果 word 存在于网格中，返回 true；否则返回 false。\n\n单词必须按照字母顺序通过相邻单元格（上下左右相邻）内的字母构成，且同一个单元格内的字母不允许被重复使用。\n\n函数签名：\n- Python: def exist(self, board: List[List[str]], word: str) -> bool\n- C++: bool exist(vector<vector<char>>& board, string word)\n- Java: boolean exist(char[][] board, String word)",
+      "prompt": "给定一个 m x n 二维字符网格 board 和一个字符串单词 word。如果 word 存在于网格中，返回 true；否则返回 false。\n\n单词必须按照字母顺序通过相邻单元格（上下左右相邻）内的字母构成，且同一个单元格内的字母不允许被重复使用。",
       "difficulty": "中等",
       "tags": [
         "回溯",
@@ -2917,14 +3013,18 @@
       "type": "code",
       "title": "分割回文串",
       "difficulty": "中等",
-      "prompt": "将字符串切分成若干非空回文子串，返回所有可能的切分方案。",
+      "prompt": "给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是回文串。返回 s 所有可能的分割方案。",
       "samples": [
         {
-          "input": "s=\"aab\"",
+          "input": "s = \"aab\"",
           "output": "[[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]"
+        },
+        {
+          "input": "s = \"a\"",
+          "output": "[[\"a\"]]"
         }
       ],
-      "dataRange": "长度 1..16，仅含小写英文字母。",
+      "dataRange": "1 <= s.length <= 16；s 仅由小写英文字母组成",
       "hints": [
         "先用区间动态规划预计算每个子串是否回文。",
         "预处理按左端点递减，保证内部区间已计算；收集路径副本。"
@@ -2955,7 +3055,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "N 皇后",
-      "prompt": "按照国际象棋的规则，皇后可以攻击与之处在同一行、同一列或同一斜线上的棋子。\n\nn 皇后问题研究的是如何将 n 个皇后放置在 n x n 的棋盘上，并且使皇后彼此之间不能相互攻击。\n\n给你一个整数 n，返回所有不同的 n 皇后问题的解决方案。每一种解法包含一个不同的棋子放置方案，其中 Q 和 . 分别代表皇后和空位。\n\n函数签名：\n- Python: def solveNQueens(self, n: int) -> List[List[str]]\n- C++: vector<vector<string>> solveNQueens(int n)\n- Java: List<List<String>> solveNQueens(int n)",
+      "prompt": "按照国际象棋的规则，皇后可以攻击与之处在同一行、同一列或同一斜线上的棋子。\n\nn 皇后问题研究的是如何将 n 个皇后放置在 n x n 的棋盘上，并且使皇后彼此之间不能相互攻击。\n\n给你一个整数 n，返回所有不同的 n 皇后问题的解决方案。每一种解法包含一个不同的棋子放置方案，其中 Q 和 . 分别代表皇后和空位。",
       "difficulty": "困难",
       "tags": [
         "回溯",
@@ -3461,14 +3561,22 @@
       "type": "code",
       "title": "每日温度",
       "difficulty": "中等",
-      "prompt": "对每天的温度，返回等待多少天才能出现更高温度；之后没有更高温度则为 0。",
+      "prompt": "给定一个整数数组 temperatures，表示每天的温度，返回一个数组 answer，其中 answer[i] 是指对于第 i 天，下一个更高温度出现在几天后。如果气温在这之后都不会升高，请在该位置用 0 来代替。",
       "samples": [
         {
-          "input": "temperatures=[73,74,75,71,69,72,76,73]",
+          "input": "temperatures = [73,74,75,71,69,72,76,73]",
           "output": "[1,1,4,2,1,1,0,0]"
+        },
+        {
+          "input": "temperatures = [30,40,50,60]",
+          "output": "[1,1,1,0]"
+        },
+        {
+          "input": "temperatures = [30,60,90]",
+          "output": "[1,1,0]"
         }
       ],
-      "dataRange": "天数 1..10^5，温度 30..100。",
+      "dataRange": "1 <= temperatures.length <= 10^5；30 <= temperatures[i] <= 100",
       "hints": [
         "维护温度单调不增的下标栈。",
         "相同温度不能算更高；栈中存下标以便计算距离。"
@@ -3500,14 +3608,19 @@
       "type": "code",
       "title": "柱状图中最大的矩形",
       "difficulty": "困难",
-      "prompt": "每根柱子宽为 1，给出非负高度数组，返回能被柱状图覆盖的最大矩形面积。",
+      "prompt": "给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1。\n\n求在该柱状图中，能够勾勒出来的矩形的最大面积。",
       "samples": [
         {
-          "input": "heights=[2,1,5,6,2,3]",
-          "output": "10"
+          "input": "heights = [2,1,5,6,2,3]",
+          "output": "10",
+          "explanation": "高度为 5 和 6 的两根柱子构成宽度为 2、高度为 5 的最大矩形，面积为 10。"
+        },
+        {
+          "input": "heights = [2,4]",
+          "output": "4"
         }
       ],
-      "dataRange": "长度 1..10^5，高度 0..10^4。",
+      "dataRange": "1 <= heights.length <= 10^5；0 <= heights[i] <= 10^4",
       "hints": [
         "维护递增高度的下标栈。",
         "宽度是右边界减左边界再减一；空栈左边界为 -1。"
@@ -3607,7 +3720,7 @@
           "output": "[1]"
         }
       ],
-      "dataRange": "1 <= nums.length <= 10^5，nums[i] 为 int 范围内的整数，1 <= k <= 数组中不同元素的个数，答案唯一",
+      "dataRange": "1 <= nums.length <= 10^5；k 的取值范围是 [1, 数组中不相同的元素的个数]；题目数据保证答案唯一，换句话说数组中前 k 个高频元素的集合是唯一的",
       "hints": [
         "先想想怎么统计每个元素出现了多少次。",
         "统计完频次后，问题就变成了「在若干 (元素, 频次) 中挑出频次最大的 k 个」。",
@@ -4330,7 +4443,7 @@
           "explanation": "最长有效括号子串是 '()()'，长度为 4。"
         }
       ],
-      "dataRange": "0 <= s.length <= 3 * 10^4; s[i] 为 '(' 或 ')'",
+      "dataRange": "0 <= s.length <= 3 * 10^4；s[i] 为 '(' 或 ')'",
       "hints": [
         "有效括号子串必须连续，能不能求出“以每个位置结尾”的最长有效长度？",
         "设 dp[i] 为以 s[i] 结尾的最长有效括号子串长度，只考虑 s[i] 是 ')' 的情况。",
@@ -4456,14 +4569,19 @@
       "type": "code",
       "title": "最长回文子串",
       "difficulty": "中等",
-      "prompt": "返回字符串中最长的连续回文片段；若有多个同长度结果，返回任意一个。",
+      "prompt": "给你一个字符串 s，找到 s 中最长的回文子串。如果存在多个长度相同的最长回文子串，返回其中任意一个即可。",
       "samples": [
         {
-          "input": "s=\"babad\"",
-          "output": "\"bab\"（\"aba\" 也正确）"
+          "input": "s = \"babad\"",
+          "output": "\"bab\"",
+          "explanation": "\"aba\" 同样是符合题意的答案。"
+        },
+        {
+          "input": "s = \"cbbd\"",
+          "output": "\"bb\""
         }
       ],
-      "dataRange": "长度 1..1000，仅含数字和英文字母。",
+      "dataRange": "1 <= s.length <= 1000；s 仅由数字和英文字母组成",
       "hints": [
         "枚举字符中心与字符间隙中心，双向扩展相等字符并记录最长区间。",
         "奇数和偶数长度都要扩展；不是最长回文子序列。"

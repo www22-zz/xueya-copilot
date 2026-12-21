@@ -16,6 +16,10 @@ import launch
 
 def configure_local_delivery():
     """Use this checkout's restored delivery without rewriting the private .env."""
+    # When the primary workspace DB exists, keep it and full .env credentials
+    # (including RAG embedding) unless delivery snapshot mode is explicitly requested.
+    if (ROOT / '.xueya-data/workspace.sqlite').is_file() and os.environ.get('XUEYA_USE_DELIVERY_DB') != '1':
+        return
     data = ROOT / '.tmp/delivery/db'
     if not (data / 'workspace.sqlite').is_file():
         return

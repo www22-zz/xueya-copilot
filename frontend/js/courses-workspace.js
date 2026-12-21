@@ -25,8 +25,8 @@
     {
       "id": "cs-ds-algo",
       "title": "清华大学邓俊辉《数据结构与算法》（公开课）",
-      "category": "theory",
-      "categoryName": "核心理论 / 408",
+      "category": "dsa",
+      "categoryName": "数据结构与算法",
       "level": "进阶必修",
       "badge": "408 核心 · 清华名课",
       "instructor": "清华大学 · 邓俊辉",
@@ -129,8 +129,8 @@
     {
       "id": "cs-arch-sys",
       "title": "王道计算机考研 计算机组成原理（408 核心精讲）",
-      "category": "theory",
-      "categoryName": "核心理论 / 408",
+      "category": "co",
+      "categoryName": "计算机组成原理",
       "level": "进阶必修",
       "badge": "408 核心 · 王道精讲",
       "instructor": "王道计算机教育",
@@ -271,8 +271,8 @@
     {
       "id": "cs-os-kernel",
       "title": "操作系统（哈尔滨工业大学 · 李治军公开课）",
-      "category": "theory",
-      "categoryName": "核心理论 / 408",
+      "category": "os-net",
+      "categoryName": "操作系统",
       "level": "进阶必修",
       "badge": "计算机底座 · 哈工大名课",
       "instructor": "哈尔滨工业大学 · 李治军",
@@ -356,8 +356,8 @@
     {
       "id": "cs-network-http",
       "title": "计算机网络原理：TCP/IP 协议栈（王道 408 精讲）",
-      "category": "theory",
-      "categoryName": "核心理论 / 408",
+      "category": "os-net",
+      "categoryName": "计算机网络",
       "level": "体系精讲",
       "badge": "通信基石 · 王道精讲",
       "instructor": "王道计算机教育",
@@ -440,7 +440,7 @@
     {
       "id": "cs-prog-fullstack",
       "title": "尚硅谷 TypeScript 入门与实战教程",
-      "category": "programming",
+      "category": "dev-db",
       "categoryName": "编程语言与全栈",
       "level": "实战进阶",
       "badge": "前端工程 · TS 入门到实战",
@@ -506,8 +506,8 @@
     {
       "id": "cs-sys-database",
       "title": "尚硅谷 MySQL 数据库：索引与事务精讲",
-      "category": "architecture",
-      "categoryName": "系统架构与数据库",
+      "category": "dev-db",
+      "categoryName": "数据库与系统",
       "level": "核心架构",
       "badge": "数据库调优 · 索引与事务",
       "instructor": "尚硅谷 · MySQL 教研组",
@@ -573,7 +573,7 @@
       "id": "cs-ai-agent",
       "title": "黑马程序员：大模型 RAG 与 Agent 智能体实战",
       "category": "ai-agent",
-      "categoryName": "AI 与智能体前沿",
+      "categoryName": "AI 与智能体",
       "level": "前沿实战",
       "badge": "大模型 · RAG 与 Agent 实战",
       "instructor": "黑马程序员 · AI 大模型教研组",
@@ -710,6 +710,7 @@
     let activeEpisodeId = null;
     let categoryFilter = 'all';
     let searchQuery = '';
+    let episodeSearchQuery = '';
     let isAddModalOpen = false;
     let activeSource = 'bilibili'; // 'bilibili' | 'html5'
     let mountController;
@@ -955,7 +956,7 @@
         const prog = progress[c.id];
         if (prog && prog.episodes) {
           const finished = Object.values(prog.episodes).filter(e => e.completed).length;
-          studiedEpisodes += Object.keys(prog.episodes).length;
+          studiedEpisodes += finished;
           if (finished === c.episodes.length && c.episodes.length > 0) {
             completedCount++;
           }
@@ -976,12 +977,18 @@
       const courses = getFilteredCourses();
       const progress = getProgress();
 
+      const allCourses = getAllCourses();
+      const catCounts = { all: allCourses.length };
+      for (const c of allCourses) {
+        catCounts[c.category] = (catCounts[c.category] || 0) + 1;
+      }
       const categories = [
-        { id: 'all', label: '全部体系课程' },
-        { id: 'theory', label: '计算机考研 408' },
-        { id: 'programming', label: '数据结构与算法' },
-        { id: 'architecture', label: '操作系统与网络' },
-        { id: 'ai-agent', label: 'AI 与智能体前沿' }
+        { id: 'all', label: '全部课程' },
+        { id: 'dsa', label: '数据结构与算法' },
+        { id: 'co', label: '计算机组成原理' },
+        { id: 'os-net', label: '操作系统与网络' },
+        { id: 'dev-db', label: '编程与数据库' },
+        { id: 'ai-agent', label: 'AI 与智能体' }
       ];
 
       return `
@@ -1081,8 +1088,9 @@
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5 p-1 bg-surface-container-low rounded-xl border border-outline-variant/30" role="tablist" aria-label="课程分类">
               ${categories.map(cat => `
-                <button type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${categoryFilter === cat.id ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'}" data-course-category="${cat.id}">
-                  ${cat.label}
+                <button type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${categoryFilter === cat.id ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'}" data-course-category="${cat.id}">
+                  <span>${cat.label}</span>
+                  <span class="px-1.5 py-0.2 rounded-full text-[10px] ${categoryFilter === cat.id ? 'bg-primary/15 text-primary' : 'bg-surface-container-high/70 text-outline'}">${catCounts[cat.id] || 0}</span>
                 </button>
               `).join('')}
             </div>
@@ -1093,7 +1101,7 @@
           </div>
 
           <!-- Courses Grid (Stitch Screen 1) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div class="courses-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             ${courses.length ? courses.map(c => {
               const prog = progress[c.id];
               const finishedCount = prog?.episodes ? Object.values(prog.episodes).filter(e => e.completed).length : 0;
@@ -1330,34 +1338,48 @@
 
               <!-- Course Episodes Timeline Grid -->
               <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col gap-4 shadow-sm">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary text-[22px]">format_list_bulleted</span>
                     <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">课程全集选课列表</h3>
+                    <span class="font-label-md text-xs text-on-surface-variant font-medium">共 ${course.episodes.length} 讲</span>
                   </div>
-                  <span class="font-label-md text-label-md text-on-surface-variant font-medium">精选 ${course.episodes.length} 讲 · 原视频共 ${course.totalPages || course.episodes.length} 讲</span>
+                  ${course.episodes.length > 8 ? `
+                    <div class="relative flex items-center min-w-[200px]">
+                      <span class="material-symbols-outlined text-outline absolute left-2.5 text-[16px]">search</span>
+                      <input type="search" id="episodeSearchInput" class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface text-xs outline-none border border-outline-variant/30 focus:border-primary" placeholder="搜索分集标题或集号…" value="${escapeHTML(episodeSearchQuery)}">
+                    </div>
+                  ` : ''}
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
-                  ${course.episodes.map((ep, idx) => {
-                    const epProg = courseProg.episodes?.[ep.id];
-                    const epDone = Boolean(epProg?.completed);
-                    const isCurrent = ep.id === (currentEp?.id || course.episodes[0].id);
-                    return `
-                      <button type="button" class="flex items-center justify-between p-3 rounded-xl text-left transition-all border ${isCurrent ? 'bg-primary-fixed/30 border-primary shadow-sm' : 'bg-surface-container-low/60 hover:bg-surface-container border-outline-variant/20'}" data-switch-episode="${escapeHTML(ep.id)}">
-                        <div class="flex items-center gap-3 min-w-0">
-                          <span class="w-6 h-6 rounded-lg ${isCurrent ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'} flex items-center justify-center font-code-sm text-code-sm font-bold flex-shrink-0">${idx + 1}</span>
-                          <div class="flex flex-col min-w-0">
-                            <span class="font-label-md text-label-md font-semibold truncate ${isCurrent ? 'text-primary' : 'text-on-surface'}">${escapeHTML(ep.title)}</span>
-                            <span class="text-xs text-on-surface-variant">${escapeHTML(ep.duration || '时长未提供')}</span>
+                <div id="episodeListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+                  ${(() => {
+                    const epQ = episodeSearchQuery.trim().toLowerCase();
+                    const filteredEps = epQ
+                      ? course.episodes.filter(ep => (`${ep.bpage || ''} ${ep.title || ''} ${ep.summary || ''}`).toLowerCase().includes(epQ))
+                      : course.episodes;
+                    if (!filteredEps.length) return '<div class="col-span-full py-6 text-center text-xs text-on-surface-variant">未找到匹配的分集</div>';
+                    return filteredEps.map((ep, idx) => {
+                      const epProg = courseProg.episodes?.[ep.id];
+                      const epDone = Boolean(epProg?.completed);
+                      const isCurrent = ep.id === (currentEp?.id || course.episodes[0].id);
+                      const epNum = ep.bpage || (idx + 1);
+                      return `
+                        <button type="button" class="flex items-center justify-between p-3 rounded-xl text-left transition-all border ${isCurrent ? 'bg-primary-fixed/30 border-primary shadow-sm' : 'bg-surface-container-low/60 hover:bg-surface-container border-outline-variant/20'}" data-switch-episode="${escapeHTML(ep.id)}">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <span class="min-w-[28px] h-6 px-1.5 rounded-lg ${isCurrent ? 'bg-primary text-on-primary' : epDone ? 'bg-emerald-500/15 text-emerald-400' : 'bg-surface-container text-on-surface-variant'} flex items-center justify-center font-code-sm text-[11px] font-bold flex-shrink-0">${epNum}</span>
+                            <div class="flex flex-col min-w-0">
+                              <span class="font-label-md text-label-md font-semibold truncate ${isCurrent ? 'text-primary' : 'text-on-surface'}" title="${escapeHTML(ep.title)}">${escapeHTML(ep.title)}</span>
+                              <span class="text-xs text-on-surface-variant">${escapeHTML(ep.duration || '时长未提供')}${epDone && !isCurrent ? ' · 已学完' : ''}</span>
+                            </div>
                           </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-shrink-0 ml-2">
-                          ${isCurrent ? '<span class="text-primary font-bold text-xs">正在播放</span>' : epDone ? '<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>' : '<span class="material-symbols-outlined text-outline-variant text-[18px]">play_arrow</span>'}
-                        </div>
-                      </button>
-                    `;
-                  }).join('')}
+                          <div class="flex items-center gap-1.5 flex-shrink-0 ml-2">
+                            ${isCurrent ? '<span class="text-primary font-bold text-xs">播放中</span>' : epDone ? '<span class="material-symbols-outlined text-emerald-500 text-[18px]">check_circle</span>' : '<span class="material-symbols-outlined text-outline-variant text-[18px]">play_arrow</span>'}
+                          </div>
+                        </button>
+                      `;
+                    }).join('');
+                  })()}
                 </div>
               </div>
             </div>
@@ -1467,10 +1489,11 @@
                 <label class="form-field">
                   <span>课程分类</span>
                   <select id="addCourseCategory">
-                    <option value="theory">核心理论 / 408</option>
-                    <option value="programming">编程语言与全栈</option>
-                    <option value="architecture">系统架构与数据库</option>
-                    <option value="ai-agent">AI 与智能体前沿</option>
+                    <option value="dsa">数据结构与算法</option>
+                    <option value="co">计算机组成原理</option>
+                    <option value="os-net">操作系统与网络</option>
+                    <option value="dev-db">编程与数据库</option>
+                    <option value="ai-agent">AI 与智能体</option>
                   </select>
                 </label>
                 <label class="form-field">
@@ -1762,6 +1785,16 @@
             const nextGrid = template.content.querySelector('.courses-grid');
             if (nextGrid) grid.replaceWith(nextGrid);
           }
+        } else if (e.target.id === 'episodeSearchInput') {
+          episodeSearchQuery = e.target.value;
+          const activeCourse = getAllCourses().find(c => c.id === activeCourseId);
+          const listEl = container.querySelector('#episodeListGrid');
+          if (activeCourse && listEl) {
+            const template = document.createElement('template');
+            template.innerHTML = renderPlayer(activeCourse);
+            const nextList = template.content.querySelector('#episodeListGrid');
+            if (nextList) listEl.replaceWith(nextList);
+          }
         }
       }, listenerOptions);
 
@@ -1787,10 +1820,11 @@
           }
 
           const catNameMap = {
-            theory: '核心理论 / 408',
-            programming: '编程语言与全栈',
-            architecture: '系统架构与数据库',
-            'ai-agent': 'AI 与智能体前沿'
+            dsa: '数据结构与算法',
+            co: '计算机组成原理',
+            'os-net': '操作系统与网络',
+            'dev-db': '编程与数据库',
+            'ai-agent': 'AI 与智能体'
           };
 
           const newCourse = {

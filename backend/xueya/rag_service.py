@@ -433,9 +433,23 @@ class RagService:
         started = time.perf_counter()
         rewritten = rewrite_query(query, history, new_topic=new_topic)
         timing = current_timing.get()
-        snap = await self._snapshot_cache.get_or_build_async(scope, self.embedding)
+        speculative_emb = None
+        if self._parallel_retrieval and mode != "lexical" and self.embedding and _attempt == 0:
+            has_vec = self.repo.db.one(
+                "SELECT 1 FROM entities WHERE user_id=? AND course_id=? AND kind='vector' AND deleted=0 LIMIT 1",
+                (scope.user_id, scope.course_id))
+            if has_vec:
+                speculative_emb = asyncio.create_task(self._query_vector(scope, rewritten, shared_vectors))
+        try:
+            snap = await self._snapshot_cache.get_or_build_async(scope, self.embedding)
+        except BaseException:
+            if speculative_emb is not None and not speculative_emb.done():
+                speculative_emb.cancel()
+            raise
         _retrieval_elapsed(timing, "ragSnapshot", started)
         if snap is None:
+            if speculative_emb is not None and not speculative_emb.done():
+                speculative_emb.cancel()
             if _attempt < 1:
                 return await self._search_cached(scope, query, history=history, new_topic=new_topic,
                                                  document_ids=document_ids, section=section, mode=mode,
@@ -457,6 +471,8 @@ class RagService:
         lexical_done = False
         if mode != "lexical" and self.embedding:
             if snap.vector_error:
+                if speculative_emb is not None and not speculative_emb.done():
+                    speculative_emb.cancel()
                 warnings.append("VECTOR_API_UNAVAILABLE")
             else:
                 allowed = {s["id"] for s in sources}
@@ -465,7 +481,7 @@ class RagService:
                     async def run_embedding():
                         nonlocal vector_rank
                         try:
-                            vector = await self._query_vector(scope, rewritten, shared_vectors)
+                            vector = await speculative_emb if speculative_emb is not None else await self._query_vector(scope, rewritten, shared_vectors)
                             vector_rank = await _timed_search(timing, "ragVector", exact, vector, eligible)
                         except (AppError, httpx.HTTPError, TimeoutError, ValueError):
                             warnings.append("VECTOR_API_UNAVAILABLE")
@@ -484,9 +500,15 @@ class RagService:
                         lexical_done = True
                         await run_embedding()
                 else:
+                    if speculative_emb is not None and not speculative_emb.done():
+                        speculative_emb.cancel()
                     warnings.append("VECTOR_INDEX_UNAVAILABLE")
         elif mode != "lexical":
+            if speculative_emb is not None and not speculative_emb.done():
+                speculative_emb.cancel()
             warnings.append("EMBEDDING_UNAVAILABLE")
+        elif speculative_emb is not None and not speculative_emb.done():
+            speculative_emb.cancel()
         if not lexical_done:
             lexical_rank, term_df, query_terms = await _timed_search(timing, "ragLexical", lexical, rewritten, sources, return_meta=True)
         ranked = lexical_rank if mode == "lexical" else vector_rank if mode == "vector" and vector_rank else fuse(lexical_rank, vector_rank)

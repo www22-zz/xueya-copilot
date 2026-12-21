@@ -976,7 +976,7 @@ html[data-theme="dark"] #homePage .home-ask-pill {
 html[data-theme="dark"] #homePage::before {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 100% 18% at 51% 4%, rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 75%);
+  background: radial-gradient(ellipse 100% 30% at 50% 0%, rgba(78, 76, 158, .12) 0%, transparent 72%);
   opacity: 1;
 }
 
@@ -993,7 +993,8 @@ html[data-theme="dark"] #homePage :is(.possibilities, .evidence-section, .rhythm
   bottom: 0;
   left: 50%;
   width: 100vw;
-  background: radial-gradient(ellipse 82% 72% at 51% 45%, rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 78%);
+  background: none;
+  opacity: 0;
   transform: translateX(-50%);
   pointer-events: none;
 }

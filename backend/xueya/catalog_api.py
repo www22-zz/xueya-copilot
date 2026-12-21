@@ -128,6 +128,118 @@ def install_catalog(app):
         authorize(request)
         return success(**repo().mastery(owner(request)))
 
+    @router.get('/activity')
+    async def activity_heatmap(request: Request):
+        """Return real daily learning activity buckets for the unified heatmap."""
+        from datetime import datetime, timedelta, timezone
+        authorize(request)
+        who = owner(request)
+        scene_filter = str(request.query_params.get('scene') or 'all').strip().lower()
+        if scene_filter not in ('all', 'exam408', 'course', 'algorithm'):
+            scene_filter = 'all'
+        try:
+            days = int(request.query_params.get('days') or 98)
+        except (TypeError, ValueError):
+            days = 98
+        days = max(7, min(365, days))
+        try:
+            # Match JS Date.getTimezoneOffset(): minutes to add to local time to get UTC (e.g. UTC+8 -> -480)
+            tz_offset = int(request.query_params.get('tzOffsetMinutes') or 0)
+        except (TypeError, ValueError):
+            tz_offset = 0
+        tz_offset = max(-840, min(840, tz_offset))
+        client_tz = timezone(timedelta(minutes=-tz_offset))
+
+        def bucket_scene(raw):
+            val = str(raw or '').strip().lower()
+            if val in ('exam408', 'exam', 'paper', 'past_paper', 'mock', 'mock_exam'):
+                return 'exam408'
+            if val in ('course', 'material', 'lesson', 'video'):
+                return 'course'
+            if val in ('algorithm', 'algo', 'code', 'hot100', 'practice'):
+                return 'algorithm'
+            return 'course'
+
+        def to_local_day(ts):
+            if not ts:
+                return None
+            text = str(ts).strip()
+            try:
+                if text.endswith('Z'):
+                    text = text[:-1] + '+00:00'
+                dt = datetime.fromisoformat(text)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(client_tz).date().isoformat()
+            except ValueError:
+                return text[:10] if len(text) >= 10 and text[4] == '-' and text[7] == '-' else None
+
+        today = datetime.now(client_tz).date()
+        start_date = today - timedelta(days=days - 1)
+        start_key = start_date.isoformat()
+        buckets = {}
+        for i in range(days):
+            key = (start_date + timedelta(days=i)).isoformat()
+            buckets[key] = {'date': key, 'points': 0, 'attempts': 0, 'papers': 0, 'lessons': 0, 'retries': 0}
+
+        db = app.state.platform.db
+        for row in db.all('SELECT scene, created_at FROM attempts WHERE owner_id=?', (who,)):
+            sc = bucket_scene(row.get('scene'))
+            if scene_filter != 'all' and sc != scene_filter:
+                continue
+            key = to_local_day(row.get('created_at'))
+            if key in buckets:
+                buckets[key]['attempts'] += 1
+                buckets[key]['points'] += 1
+
+        if scene_filter in ('all', 'exam408'):
+            for row in db.all("SELECT submitted_at FROM papers WHERE owner_id=? AND status='submitted' AND submitted_at IS NOT NULL", (who,)):
+                key = to_local_day(row.get('submitted_at'))
+                if key in buckets:
+                    buckets[key]['papers'] += 1
+                    buckets[key]['points'] += 5
+
+        for row in db.all('SELECT scene, action, effective_at, created_at FROM learning_events WHERE owner_id=?', (who,)):
+            sc = bucket_scene(row.get('scene'))
+            if scene_filter != 'all' and sc != scene_filter:
+                continue
+            key = to_local_day(row.get('effective_at') or row.get('created_at'))
+            if key not in buckets:
+                continue
+            action = str(row.get('action') or '').strip().lower()
+            if 'lesson' in action or 'chapter' in action or 'complete' in action or 'read' in action:
+                buckets[key]['lessons'] += 1
+                buckets[key]['points'] += 2
+            elif 'retry' in action or 'review' in action:
+                buckets[key]['retries'] += 1
+                buckets[key]['points'] += 1
+
+        day_list = list(buckets.values())
+        for item in day_list:
+            pts = item['points']
+            item['level'] = 0 if pts <= 0 else (1 if pts <= 3 else (2 if pts <= 7 else (3 if pts <= 13 else 4)))
+        active_days = sum(1 for d in day_list if d['points'] > 0)
+        total_points = sum(d['points'] for d in day_list)
+        total_attempts = sum(d['attempts'] for d in day_list)
+        total_papers = sum(d['papers'] for d in day_list)
+        streak = 0
+        for d in reversed(day_list):
+            if d['points'] > 0:
+                streak += 1
+            else:
+                break
+        return success(
+            scene=scene_filter,
+            days=day_list,
+            totalDays=days,
+            activeDays=active_days,
+            totalPoints=total_points,
+            totalAttempts=total_attempts,
+            totalPapers=total_papers,
+            streak=streak,
+            weights={'attempt': 1, 'retry': 1, 'lesson': 2, 'paper': 5},
+        )
+
     @router.get('/courses/{course_id}/programming')
     async def course_programming(request: Request, course_id: str):
         authorize(request)

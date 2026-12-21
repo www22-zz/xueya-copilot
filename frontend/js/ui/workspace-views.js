@@ -63,9 +63,11 @@ function createViews(ctx,base){
     const isMenuOpen = state.activeSessionMenuId === s.id;
     const userCount = (s.messages || []).filter(m => m.role === "user").length;
     const isBranch = Boolean(s.parentSessionId);
+    const isPendingSession = Boolean(ctx.isSessionPending?.(s.id));
     return `<div class="session-item-row ${isSelected?'active':''} ${isMenuOpen?'is-menu-open':''}">`+
-      `<button type="button" data-session="${e(s.id)}" class="session-item-btn ${isSelected?'active':''}" aria-pressed="${isSelected}" ${state.pending?'disabled':''} title="${e(s.title)}">`+
+      `<button type="button" data-session="${e(s.id)}" class="session-item-btn ${isSelected?'active':''}" aria-pressed="${isSelected}" title="${e(s.title)}${isPendingSession?'（生成中…）':''}">`+
         `<span class="session-bubble-badge ${isBranch?'badge-branch':'badge-chat'}">${isBranch?leafBranchSvg:chatBubbleSvg}</span>`+
+        (isPendingSession?'<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-label="生成中"></span>':'')+
         `<span class="session-title">${e(s.title)}</span>`+
         `<span class="session-count-tag">${userCount} 问</span>`+
         (s.pinned?`<span class="session-pinned-tag" title="已置顶">${pinIconSvg}</span>`:'')+
@@ -130,7 +132,7 @@ function createViews(ctx,base){
           `<button type="button" class="doubao-icon-btn history-mobile-close" data-history-close aria-label="关闭对话历史">×</button>`+
         `</div>`+
       `</div>`+
-      `<button type="button" class="doubao-new-chat-btn" data-new-session aria-label="开启新对话" ${state.pending?'disabled':''}>`+
+      `<button type="button" class="doubao-new-chat-btn" data-new-session aria-label="开启新对话">`+
         `<span class="doubao-new-chat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>`+
         `<span class="doubao-new-chat-text">新对话</span>`+
         `<span class="doubao-new-chat-shortcut"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>`+
@@ -149,7 +151,8 @@ function createViews(ctx,base){
   function composer(){
     const currentCourse = (state.courses || []).find(c => c.id === state.courseId);
     const courseName = currentCourse?.name || '数据结构';
-    const voice=ctx.getVoiceState?.()||{phase:'idle'},recording=voice.phase==='recording',voiceBusy=['requesting','recording','transcribing'].includes(voice.phase),locked=state.pending||voiceBusy;
+    const currentPending=Boolean(ctx.isSessionPending?ctx.isSessionPending(state.sessionId):state.pending);
+    const voice=ctx.getVoiceState?.()||{phase:'idle'},recording=voice.phase==='recording',voiceBusy=['requesting','recording','transcribing'].includes(voice.phase),locked=currentPending||voiceBusy;
     const mic='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>';
     const plusIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     const sendArrow='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
@@ -163,7 +166,7 @@ function createViews(ctx,base){
       `<div class="composer-bottom">`+
         `<div class="composer-tools">`+
           `<button type="button" class="composer-icon-button composer-add p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors" data-add-images aria-label="添加文件或图片" title="添加文件或图片（PDF、Word、TXT、Markdown）" ${locked?'disabled':''}>${plusIcon}</button>`+
-          `<button type="button" class="composer-icon-button composer-mic p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors ${recording?'is-recording':''}" data-add-audio aria-label="${recording?'停止录音并识别':voice.phase==='transcribing'?'正在识别语音':'开始录音'}" title="录音停止后识别为文字，核对后发送" aria-pressed="${recording}" ${state.pending||['requesting','transcribing'].includes(voice.phase)?'disabled':''}>${recording?'<span class="record-stop" aria-hidden="true"></span>':mic}</button>`+
+          `<button type="button" class="composer-icon-button composer-mic p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors ${recording?'is-recording':''}" data-add-audio aria-label="${recording?'停止录音并识别':voice.phase==='transcribing'?'正在识别语音':'开始录音'}" title="录音停止后识别为文字，核对后发送" aria-pressed="${recording}" ${currentPending||['requesting','transcribing'].includes(voice.phase)?'disabled':''}>${recording?'<span class="record-stop" aria-hidden="true"></span>':mic}</button>`+
           `<button type="button" class="composer-web ${state.webSearch?'is-active':''}" data-toggle-web-search aria-label="联网搜索（开启后结合互联网与课程知识库）" title="${state.webSearch?'联网搜索已开启（结合互联网与课程知识库）':'开启联网搜索（结合互联网与课程知识库）'}" aria-pressed="${Boolean(state.webSearch)}" ${locked?'disabled':''}>`+
             `<span class="text-sm">🌐</span> <span class="web-search-text">联网搜索</span>`+
           `</button>`+
@@ -176,8 +179,8 @@ function createViews(ctx,base){
           `<span class="composer-web-hint text-[11px] text-on-surface-variant hidden sm:inline" title="课程资料始终参与检索，无需开启联网搜索">课程资料默认参与检索</span>`+
         `</div>`+
         `<div class="flex items-center gap-3">`+
-          `<span class="composer-note text-xs text-on-surface-variant hidden sm:inline">${state.pending?'正在生成，可随时停止':getAttachments().length&&!window.XueyaPlatform?.available?'启动本地服务后可发送附件':'Enter 发送 · Shift + Enter 换行'}</span>`+
-          (state.pending?`<button class="stop-button" type="button" data-stop-chat>停止生成</button>`:`<button class="send-button" type="submit" aria-label="发送问题" ${voiceBusy?'disabled':''}>${sendArrow}</button>`)+
+          `<span class="composer-note text-xs text-on-surface-variant hidden sm:inline">${currentPending?'生成中 · 可继续输入排队追加或新建对话':getAttachments().length&&!window.XueyaPlatform?.available?'启动本地服务后可发送附件':'Enter 发送 · Shift + Enter 换行'}</span>`+
+          (currentPending?`<button class="stop-button" type="button" data-stop-chat>停止生成</button><button class="send-button" type="submit" aria-label="排队追加问题" title="发送后将在当前回答完成后自动继续" ${voiceBusy?'disabled':''}>${sendArrow}</button>`:`<button class="send-button" type="submit" aria-label="发送问题" ${voiceBusy?'disabled':''}>${sendArrow}</button>`)+
         `</div>`+
       `</div>`+
       (voice.phase!=='idle'?`<div class="composer-voice-status" role="status"><span data-voice-status>${e(voice.phase==='requesting'?'请允许浏览器使用麦克风…':recording?'正在录音 · 停止后识别，核对后发送':voice.phase==='transcribing'?'正在识别语音，识别后可编辑文字…':voice.error)}</span>${voice.phase==='error'&&voice.canRetry?button('重试识别','data-retry-voice'):''}${button('取消','data-cancel-voice')}</div>`:'')+
@@ -387,13 +390,22 @@ function createViews(ctx,base){
     if (Array.isArray(m.suggestedQuestions) && m.suggestedQuestions.length) {
       return m.suggestedQuestions;
     }
-    const text = (m.text || '') + ' ' + (m.title || '');
+    const text = (m.title || '') + ' ' + (m.text || '');
+    const title = String(m.title || '');
     const questions = [];
-    if (/二叉搜索树|BST|二叉树|树高|AVL|平衡树|红黑树/i.test(text)) {
+    if (/循环队列|队列|queue|FIFO|enqueue|dequeue/i.test(title)) {
+      questions.push('循环队列怎么区分队空和队满？保留一个空位与计数法有什么区别？');
+      questions.push('用数组和用链表实现队列，在时间、空间和扩容上怎么选？');
+      questions.push('为什么广度优先搜索（BFS）一定要用队列而不是栈？');
+    } else if (/栈|stack|LIFO|push|pop|括号匹配|逆波兰/i.test(title)) {
+      questions.push('如何用两个栈实现一个队列，它的均摊时间复杂度是多少？');
+      questions.push('单调栈适合解决哪些典型题目？');
+      questions.push('顺序栈和链栈在溢出处理和内存开销上有何差异？');
+    } else if (/二叉搜索树|BST|二叉树|树高|AVL|平衡树|红黑树/i.test(text)) {
       questions.push('如果二叉搜索树极度倾斜退化为链表，该如何恢复平衡？');
       questions.push('AVL 树与红黑树在插入和查找性能上有什么核心区别？');
       questions.push('如何在代码中用非递归方式实现二叉树遍历？');
-    } else if (/快速排序|归并排序|堆排序|冒泡|排序算法|时间复杂度|O\(n/i.test(text)) {
+    } else if (/快速排序|归并排序|堆排序|冒泡|选择排序|插入排序|排序算法/i.test(text)) {
       questions.push('快速排序在什么特殊数据分布下会退化到 O(n²)？');
       questions.push('归并排序和堆排序各自适用的工业级场景是什么？');
       questions.push('这几种排序算法的空间复杂度和稳定性如何对比？');
@@ -401,6 +413,10 @@ function createViews(ctx,base){
       questions.push('哈希冲突的常见解决方式（拉链法 vs 开放寻址）各有什么优缺点？');
       questions.push('当哈希表的装载因子过高时，rehash 的渐进式扩容是如何实现的？');
       questions.push('在 Java HashMap 或 Python dict 中底层是如何优化的？');
+    } else if (/链表|顺序表|线性表|单链表|双链表/i.test(title)) {
+      questions.push('单链表反转的迭代和递归写法分别需要注意哪些边界条件？');
+      questions.push('顺序表和链表在随机访问、插入删除和缓存友好性上怎么对比？');
+      questions.push('如何用快慢指针判断链表是否存在环并找到入环点？');
     } else if (/进程|线程|死锁|互斥|并发|CPU|调度/i.test(text)) {
       questions.push('死锁产生的四个必要条件是什么，如何在设计中预防？');
       questions.push('进程上下文切换与线程切换在性能开销上有何本质差异？');
@@ -570,7 +586,7 @@ function createViews(ctx,base){
     const regenSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
     const actionButtons=!isThinking&&!m.failed&&!m.cancelled?`<div class="message-actions doubao-action-bar" role="toolbar" aria-label="回答操作"><button type="button" class="action-icon-btn" data-copy-message="${index}" title="复制回答" aria-label="复制回答">${copySvg}</button><button type="button" class="action-icon-btn ${isReadingThis?'is-playing':''}" data-tts-read="${index}" title="${isReadingThis?'停止朗读':'语音朗读'}" aria-label="${isReadingThis?'停止朗读':'语音朗读'}">${ttsSvg}</button><button type="button" class="action-icon-btn ${myFeedback?.rating==='helpful'?'is-active is-helpful':''}" data-feedback="${index}" data-rating="helpful" title="赞" aria-label="赞">${thumbUpSvg}</button><button type="button" class="action-icon-btn ${myFeedback?.rating==='unhelpful'?'is-active is-unhelpful':''}" data-feedback="${index}" data-rating="unhelpful" title="踩" aria-label="踩">${thumbDownSvg}</button><button type="button" class="action-icon-btn" data-branch="${index}" title="新建分支（从此处开启新对话）" aria-label="新建分支（从此处开启新对话）">${branchSvg}</button><button type="button" class="action-icon-btn action-icon-warn ${myFeedback?.rating==='incorrect'?'is-active':''}" data-feedback="${index}" data-rating="incorrect" title="引用或内容有误（报错）" aria-label="引用或内容有误（报错）">${alertSvg}</button><button type="button" class="action-icon-btn" data-regenerate="${index}" title="重新生成" aria-label="重新生成">${regenSvg}</button></div>`:'';
     const activeEngine=String(m.engine||'').replace(/^DeepSeek\s*/,'').trim();
-    const suggestionsBlocked=isThinking||m.failed||m.cancelled||INCOMPLETE_STATUS.includes(m.answerStatus)||m.skipSuggestions===true||GUIDE_ENGINES.includes(activeEngine)||GUIDE_ENGINES.includes(m.engine);
+    const suggestionsBlocked=isThinking||m.failed||m.cancelled||INCOMPLETE_STATUS.includes(m.answerStatus)||GUIDE_ENGINES.includes(activeEngine)||GUIDE_ENGINES.includes(m.engine);
     const followupBlock = (!suggestionsBlocked && m.text && !m.artifacts?.studyPlanning && !m.artifacts?.quiz) ?
       `<div class="suggested-followup-box" data-parent-index="${index}"><div class="suggested-followup-title"><span class="suggested-spark">✦</span><span>用户可能会提问的问题：</span></div><div class="suggested-chips">${getFollowupQuestions(m, state).map(q => `<button type="button" class="suggested-chip" data-prompt="${e(q)}" title="点击直接向星途提问"><span>${e(q)}</span><span class="chip-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></div>` : '';
     const engineLabel=INCOMPLETE_STATUS.includes(m.answerStatus)&&activeEngine!=='已停止'?'回答未完成':(activeEngine||'资料问答');
@@ -663,21 +679,7 @@ function chat(){
     `</div>`;
 
     return `<div class="workspace-chat"><div class="chat-main">`+
-      `<div class="chat-top-external-bar" role="toolbar" aria-label="快捷操作">`+
-        `<div class="flex items-center gap-3 text-xs whitespace-nowrap">`+
-          `<a href="#space/analysis/plans" class="font-semibold text-primary hover:underline">我的计划</a>`+
-          `<span class="text-outline">·</span>`+
-          `<a href="#space/courses" class="text-on-surface-variant hover:text-primary transition-colors">继续学习课程</a>`+
-          `<span class="text-outline">·</span>`+
-          `<a href="#space/review" class="text-on-surface-variant hover:text-primary transition-colors">复习错题本</a>`+
-        `</div>`+
-        `<div class="flex items-center gap-2 text-xs text-on-surface-variant whitespace-nowrap ml-auto">`+
-          `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>`+
-          `<span class="hidden sm:inline">星途 研学工作台 · 知识库索引已就绪</span>`+
-          `<button type="button" class="sidebar-ask-btn ${state.sidebarAskOpen?'is-active':''} ml-2" data-toggle-sidebar-ask title="打开/收起划词提问侧边栏" aria-label="打开/收起划词提问侧边栏"><span class="material-symbols-outlined text-[15px]">side_navigation</span><span>划词提问</span></button>`+
-        `</div>`+
-      `</div>`+
-      `<div class="chat-thread" id="chatThread" data-session-id="${e(state.sessionId)}" tabindex="0" aria-label="对话记录" aria-live="polite" aria-busy="${state.pending}">`+
+      `<div class="chat-thread" id="chatThread" data-session-id="${e(state.sessionId)}" tabindex="0" aria-label="对话记录" aria-live="polite" aria-busy="${Boolean(ctx.isSessionPending?ctx.isSessionPending(state.sessionId):state.pending)}">`+
         (state.messages.length ? state.messages.map(message).join('') : emptyWorkbench)+
       `</div>`+
       composer()+
@@ -692,7 +694,7 @@ function chat(){
   function practice(){return base.renders.practice();}
   function review(){return base.renders.review();}
   function media(){return `${heading('图片、声音，也能成为学习材料。','选择文件后预览，再交给已接通的学习服务。')}<div class="media-grid">${[['transcribe','课程录音','audio/*','上传音频并转写'],['video','课程片段','video/*','提取片段要点']].map(([name,title,accept,label])=>`<section class="panel media-panel"><h2>${title}</h2><p class="panel-description">${name==='transcribe'?'保留原音频与实际片段时间，转写可修改。':'片段分析会标明实际采样与时间，不等于观察所有帧。'}</p><label class="form-field">选择本地文件<input type="file" data-media-file="${name}" accept="${accept}"></label><span class="media-filename">${e(state.mediaFiles?.[name]||'尚未选择文件')}</span>${state.mediaPreviews?.[name]?`<${name==='video'?'video':'audio'} id="mediaPreview-${name}" class="media-preview" controls preload="metadata" src="${e(state.mediaPreviews[name])}" aria-label="本地${title}预览"></${name==='video'?'video':'audio'}>`:''}${button(label,`data-media-run="${name}" ${service.capabilities[name]?'':'disabled'}`,'button-blue')}${service.capabilities[name]?'':unavailable(title+'服务')}</section>`).join('')}<section class="panel media-panel"><h2>语音讲解</h2><label class="form-field">想听的内容<textarea id="speechText" rows="4" maxlength="6000" placeholder="粘贴或输入需要讲解的重点">${e(state.speechText||'')}</textarea></label>${button('生成语音',`data-media-run="speak" ${service.capabilities.speak?'':'disabled'}`,'button-blue')}${service.capabilities.speak?'':unavailable('语音合成')}</section><section class="panel media-panel"><h2>拍照与图表问答</h2><p class="panel-description">在资料问答中添加图片，选择课程资料作为依据；先确认图像服务已接通。</p><a class="button button-outline button-small" href="#space/ask">进入图文问答 →</a>${service.capabilities.imageChat?'':unavailable('图像理解')}</section></div><div id="mediaJob">${state.mediaJob?`<section class="panel media-job" role="status"><strong>${e(state.mediaJob.label)}</strong>${state.mediaJob.running?button('停止处理','data-stop-media'):''}${state.mediaJob.error?`<p>${e(state.mediaJob.error)}</p>`:''}</section>`:''}</div>${state.mediaResults?.length?`<section class="panel media-results"><h2>处理结果</h2>${state.mediaResults.map((r,i)=>`<article><h3>${e(r.title)}</h3><div class="rich-content">${rich.render(r.text)}</div>${r.audioURL?`<audio controls src="${e(r.audioURL)}"></audio>`:''}${Array.isArray(r.segments)?r.segments.map(s=>`<p>${Number.isFinite(Number(s.start))&&r.inputToken&&r.inputToken===state.mediaTokens?.[r.kind]?button(Number(s.start).toFixed(1)+'s',`data-seek-media="${i}" data-seconds="${Math.max(0,Number(s.start))}"`):Number.isFinite(Number(s.start))?Number(s.start).toFixed(1)+'s':'时间未提供'} · ${e(s.text)}</p>`).join(''):''}${button('编辑并保存笔记',`data-media-note="${i}"`)}</article>`).join('')}</section>`:''}`;}
-  return{titles:{...base.titles,media:'录音与视频工具'},renders:{...base.renders,overview,ask:chat,chat,library,practice,review,media},documentRows,currentQuestions:base.currentQuestions};
+  return{titles:{...base.titles,media:'录音与视频工具'},renders:{...base.renders,overview,ask:chat,chat,library,practice,review,media},messageHtml:message,documentRows,currentQuestions:base.currentQuestions};
 }
 return{createViews};
 });

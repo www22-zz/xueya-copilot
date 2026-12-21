@@ -1064,7 +1064,7 @@ class Agent:
                     raw2 += chunk
                     require(len(raw2) <= 200000, "AI_INVALID_RESPONSE")
                     model_name = event.get("model", model_name)
-                    if stored and retrieved_sources:
+                    if stored and retrieved_sources and announced2:
                         if evidence_guard is not None and evidence_guard.current():
                             pass
                         elif not self.evidence_current(scope, retrieved_sources, snapshot):

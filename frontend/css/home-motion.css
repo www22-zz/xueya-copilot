@@ -49,29 +49,91 @@ html[data-theme="dark"] #homePage .home-header.is-compact {
   backdrop-filter: blur(20px) saturate(120%);
 }
 
-/* Independent shared hover and active indicators never exchange state. */
+/* Liquid Glass navigation capsule & gliding refractive lens (keeps 星途 palette). */
+#homePage .home-nav {
+  padding: 5px 6px;
+  gap: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(244, 246, 255, .38) 100%);
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(148, 163, 184, .18),
+    0 8px 24px -10px rgba(30, 41, 82, .16);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-theme="dark"] #homePage .home-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09) 0%, rgba(169, 181, 255, .04) 50%, rgba(15, 19, 34, .34) 100%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    inset 0 -1px 0 rgba(169, 181, 255, .09),
+    inset 0 10px 20px rgba(255, 255, 255, .03),
+    0 10px 30px -12px rgba(4, 8, 22, .62);
+}
+
+#homePage .home-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    140px circle at var(--glass-x, 50%) var(--glass-y, 50%),
+    rgba(255, 255, 255, .18),
+    rgba(196, 181, 253, .08) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 240ms var(--ease-standard);
+  pointer-events: none;
+}
+
+#homePage .home-nav:hover::before {
+  opacity: 1;
+}
+
 #homePage .home-nav > a {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  padding: 7px 15px;
+  border-radius: 999px;
+  line-height: 1.3;
+  transition: color 220ms var(--ease-standard), transform 140ms var(--ease-standard);
+}
+
+#homePage .home-nav > a:active {
+  transform: scale(.96);
 }
 
 #homePage .home-nav-hover-indicator {
   position: absolute;
-  z-index: 0;
-  top: 50%;
+  z-index: 1;
+  top: 5px;
+  bottom: 5px;
   left: 0;
-  width: 1px;
-  height: 48px;
-  border: 0;
-  border-radius: 0;
-  background: radial-gradient(ellipse at center, rgba(169, 181, 255, .18) 0%, rgba(116, 125, 232, .07) 45%, transparent 75%);
+  width: 0;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
   opacity: 0;
-  transform: translateX(0) translateY(-50%) scaleX(0);
-  transform-origin: left center;
+  transform: translate3d(0, 0, 0);
   transition:
-    transform 250ms var(--ease-standard),
-    opacity 200ms var(--ease-standard);
+    transform 280ms cubic-bezier(.22, 1, .36, 1),
+    width 280ms cubic-bezier(.22, 1, .36, 1),
+    opacity 180ms var(--ease-standard);
   pointer-events: none;
+}
+
+html[data-theme="dark"] #homePage .home-nav-hover-indicator {
+  background: rgba(255, 255, 255, .07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -1px 0 rgba(169, 181, 255, .05);
 }
 
 #homePage .home-nav-hover-indicator.is-visible {
@@ -82,23 +144,42 @@ html[data-theme="dark"] #homePage .home-nav a.is-hovered {
   color: #f8f8ff;
 }
 
-/* One shared indicator; JS only changes its compositor transform. */
+/* Floating liquid glass active lens; JS sets width + translate3d so radii stay crisp. */
 #homePage .home-nav-indicator {
   position: absolute;
+  z-index: 1;
   left: 0;
-  bottom: 0;
-  width: 1px;
-  height: 2px;
+  top: 5px;
+  bottom: 5px;
+  width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #a9b5ff, #cbb0f9);
-  box-shadow: 0 0 8px rgba(169, 181, 255, .18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(235, 238, 255, .66) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 0 0 1px rgba(99, 102, 241, .16),
+    0 4px 14px -4px rgba(79, 70, 229, .24);
   opacity: 0;
-  transform: translateX(0) scaleX(0);
-  transform-origin: left center;
+  transform: translate3d(0, 0, 0);
   transition:
-    transform 300ms var(--ease-standard),
-    opacity 200ms var(--ease-standard);
+    transform 360ms cubic-bezier(.22, 1, .36, 1),
+    width 360ms cubic-bezier(.22, 1, .36, 1),
+    opacity 220ms var(--ease-standard);
   pointer-events: none;
+}
+
+html[data-theme="dark"] #homePage .home-nav-indicator {
+  background: linear-gradient(
+    180deg,
+    rgba(214, 198, 255, .26) 0%,
+    rgba(169, 181, 255, .13) 56%,
+    rgba(129, 140, 248, .08) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    inset 0 -1px 0 rgba(169, 181, 255, .14),
+    inset 0 0 0 1px rgba(203, 176, 249, .24),
+    0 6px 18px -6px rgba(139, 122, 255, .42),
+    0 1px 3px rgba(0, 0, 0, .28);
 }
 
 #homePage .home-nav-indicator.is-visible {
@@ -106,12 +187,37 @@ html[data-theme="dark"] #homePage .home-nav a.is-hovered {
 }
 
 html[data-theme="dark"] #homePage .home-nav a {
-  color: #9fa4ba;
-  transition: color 200ms var(--ease-standard);
+  color: #a3a8be;
+  transition: color 220ms var(--ease-standard), transform 140ms var(--ease-standard);
 }
 
 html[data-theme="dark"] #homePage .home-nav a.is-current {
-  color: #cbb0f9;
+  color: #efe8ff;
+  font-weight: 500;
+  text-shadow: 0 0 12px rgba(203, 176, 249, .28);
+}
+
+@media (max-width: 760px) {
+  #homePage .home-nav {
+    margin: 4px auto 0;
+    gap: 2px;
+    padding: 4px;
+    width: fit-content;
+    max-width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+  }
+  #homePage .home-nav > a {
+    padding: 6px 11px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #homePage .home-nav {
+    background: #eef1ff;
+  }
+  html[data-theme="dark"] #homePage .home-nav {
+    background: #1b2236;
+  }
 }
 
 /* Content entrance is visual-only; layout containers never change size. */
@@ -218,16 +324,16 @@ html[data-theme="dark"] #homePage .home-nav a.is-current {
   left: 50%;
   width: 100vw;
   border: 0;
-  background: radial-gradient(750px circle at var(--section-mouse-x) var(--section-mouse-y), rgba(116, 125, 232, .22) 0%, rgba(85, 85, 143, .12) 40%, transparent 100%);
+  background: radial-gradient(640px circle at var(--section-mouse-x) var(--section-mouse-y), rgba(132, 138, 240, .18) 0%, rgba(78, 76, 158, .08) 38%, transparent 72%);
   opacity: 0;
   transform: translateX(-50%);
-  transition: opacity 350ms var(--ease-standard);
+  transition: opacity 380ms var(--ease-standard);
   pointer-events: none;
 }
 
 #homePage .is-section-pointer > .home-section-spotlight {
   opacity: 1;
-  transition-duration: 250ms;
+  transition-duration: 240ms;
 }
 
 /* Local spotlight layers never replace the card's own surface. */
@@ -581,7 +687,8 @@ html[data-theme="dark"] #homePage .learning-path {
 }
 
 html[data-theme="dark"] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path)::before {
-  background: radial-gradient(ellipse 82% 72% at var(--ambient-x) var(--ambient-y), rgba(78, 76, 158, .41) 0%, rgba(55, 53, 112, .27) 30%, rgba(36, 36, 63, .16) 52%, transparent 78%);
+  background: none;
+  opacity: 0;
 }
 
 html[data-theme="dark"] #homePage .route-step {

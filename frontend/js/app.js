@@ -51,8 +51,13 @@
     try{await window.XueyaPlatform.spaceFetch('/api/learning/space/plan/sync-course',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(event.detail)});}
     catch(error){toast('课程记录已保存，计划同步未完成：'+error.message);}
   });
-  const workspace=window.XueyaWorkspace.createWorkspace({state,L:viewLearning,store,e,icon,persist,toast,render,sourceById,allSources,libraryService:window.XueyaLibrary});
-  const {titles,renders,documentRows,currentQuestions}=workspace.enhance(window.XueyaViews.createViews({state,L:viewLearning,e,icon,sourceById}));
+  const activeChats=new Map();
+  const queuedAsks=new Map();
+  const askStartingSessions=new Set();
+  function isSessionPending(sessionId){return activeChats.has(String(sessionId||''));}
+  function syncPendingState(){state.pending=isSessionPending(state.sessionId);}
+  const workspace=window.XueyaWorkspace.createWorkspace({state,L:viewLearning,store,e,icon,persist,toast,render,sourceById,allSources,libraryService:window.XueyaLibrary,isSessionPending,syncPendingState});
+  const {titles,renders,documentRows,currentQuestions,messageHtml}=workspace.enhance(window.XueyaViews.createViews({state,L:viewLearning,e,icon,sourceById}));
   titles.ask='AI 助手';titles.overview='工作台概览';titles.knowledge='个人资料库';renders.knowledge=()=>'';
   renders.overview=()=>window.XueyaOverview?window.XueyaOverview.render({state,store}):'';
   renders.practice=()=>'<div id="practiceModule"></div>';
@@ -265,6 +270,61 @@
       }else if(view!=='ask'){node.insertAdjacentHTML('beforeend',`<small>没有到期的计划复习任务</small>`);}
     }catch(error){if(node.isConnected)node.insertAdjacentHTML('beforeend',`<small>计划暂未读取：${e(error.message)}</small>`);}
   }
+  let modeSwitcherReady=false,modeSwitcherArea=null,modeSwitcherTimer=null,modeSwitcherBound=false,modeSwitcherNavWidth=0;
+  function applyModeIndicatorGeometry(nav,link){
+    const x=link.offsetLeft,w=link.offsetWidth;
+    nav.querySelectorAll('.gooey-blob,.workspace-primary-neu').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+  }
+  function bindModeSwitcherPress(nav){
+    if(modeSwitcherBound||!nav)return;
+    modeSwitcherBound=true;
+    modeSwitcherNavWidth=nav.offsetWidth;
+    const clearPress=()=>nav.classList.remove('is-pressing');
+    nav.addEventListener('pointerdown',event=>{if(event.target.closest('a'))nav.classList.add('is-pressing');});
+    ['pointerup','pointercancel','pointerleave'].forEach(evt=>nav.addEventListener(evt,clearPress));
+    nav.addEventListener('blur',clearPress,true);
+    window.addEventListener('resize',()=>syncModeSwitcher(true),{passive:true});
+    document.fonts?.ready?.then(()=>syncModeSwitcher(true));
+    if(typeof ResizeObserver==='function'){
+      const ro=new ResizeObserver(()=>{
+        const w=nav.offsetWidth;
+        if(!w||nav.classList.contains('is-moving')||Math.abs(w-modeSwitcherNavWidth)<2)return;
+        modeSwitcherNavWidth=w;
+        syncModeSwitcher(true);
+      });
+      ro.observe(nav);
+    }
+  }
+  function syncModeSwitcher(instant=false){
+    const nav=document.querySelector('.workspace-primary');
+    if(!nav)return;
+    bindModeSwitcherPress(nav);
+    const active=nav.querySelector('a[aria-current="page"]');
+    if(!active||!active.offsetWidth)return;
+    modeSwitcherNavWidth=nav.offsetWidth;
+    const nextArea=active.dataset.area||null;
+    const shouldSnap=instant||!modeSwitcherReady||nextArea===modeSwitcherArea;
+    if(shouldSnap){
+      nav.classList.add('is-instant');
+      nav.classList.remove('is-moving');
+      applyModeIndicatorGeometry(nav,active);
+      void nav.offsetWidth;
+      nav.classList.remove('is-instant');
+    }else{
+      nav.classList.remove('is-instant');
+      nav.classList.remove('is-moving');
+      void nav.offsetWidth;
+      nav.classList.add('is-moving');
+      applyModeIndicatorGeometry(nav,active);
+      clearTimeout(modeSwitcherTimer);
+      modeSwitcherTimer=setTimeout(()=>nav.classList.remove('is-moving'),600);
+    }
+    modeSwitcherArea=nextArea;
+    modeSwitcherReady=true;
+  }
   let renderHold=null;
   function render(){
     if(renderHold&&renderHold.view===state.view&&renderHold.sessionId===state.sessionId)return;
@@ -277,6 +337,7 @@
     document.querySelector('.learning-center-nav').hidden=!inCenter;
     const navSection=document.querySelector('#stitchNavSection');if(navSection)navSection.hidden=!inCenter;
     document.querySelectorAll('[data-area]').forEach(a=>a.setAttribute('aria-current',(a.dataset.area==='center')===inCenter?'page':'false'));
+    syncModeSwitcher(false);
     sidebarHub?.sync(state.view);
     window.XueyaStudyCompanion?.sync();
     practiceUI?.beforeRender();
@@ -335,60 +396,62 @@
     }
     return workspace.openSource(source);
   }
-  /* One queued question slot: duplicate/additional prompts are rejected with a
-     toast while their text stays in the draft instead of overwriting the queue. */
-  let queuedAsk=null,askStarting=false;
+  /* Per-session queued follow-up slot: different sessions run independently in
+     parallel, while the same busy session queues one follow-up automatically. */
   function ask(question){
     window.XueyaAsk=ask;
     const clean=String(question==null?'':question).trim()||(workspace.attachments.length?'请根据附件内容帮我解答。':'');
     if(!clean){toast('请先输入问题');if(state.view==='ask')$('#chatInput')?.focus();return false;}
     if(!workspace.canAsk())return false;
-    if(state.pending||askStarting){
-      if(queuedAsk){
-        if(queuedAsk===clean){toast('这条问题已在排队，请等待上一条回答完成');return true;}
+    const sid=String(state.sessionId||'');
+    if(isSessionPending(sid)||askStartingSessions.has(sid)){
+      const existingQueue=queuedAsks.get(sid)||'';
+      if(existingQueue){
+        if(existingQueue===clean){toast('这条问题已在当前对话排队，请等待上一条回答完成');return true;}
         state.draft=clean;persist();
         if(state.view!=='ask')location.hash='space/ask';else render();
-        toast('已有一条问题在排队，请等待上一条回答完成后再发送；当前问题已保留在输入框');
+        toast('当前对话已有问题在排队；也可点击「新对话」另开窗口立即提问');
         return true;
       }
-      queuedAsk=clean;
-      if(!state.draft||state.draft.trim()===clean)state.draft=clean;
+      queuedAsks.set(sid,clean);
+      state.draft='';
       persist();
-      if(state.view!=='ask')location.hash='space/ask';else render();
-      toast('上一条回答仍在生成，问题已保留并排队，结束后自动发送');
+      toast('已加入当前对话队列，上一条完成后自动发送（也可新建对话同时提问）');
       return true;
     }
-    startAsk(clean,{fromQueue:false});
+    startAsk(clean,{fromQueue:false,sessionId:sid});
     return true;
   }
-  function startAsk(clean,{fromQueue=false}={}){
-    if(!fromQueue)state.draft='';
-    else if((state.draft||'').trim()===clean)state.draft='';
-    askStarting=true;
+  function startAsk(clean,{fromQueue=false,sessionId=state.sessionId}={}){
+    const sid=String(sessionId||state.sessionId||'');
+    if(!fromQueue&&state.sessionId===sid)state.draft='';
+    else if(fromQueue&&state.sessionId===sid&&(state.draft||'').trim()===clean)state.draft='';
+    askStartingSessions.add(sid);
     const releasePreload=window.XueyaPlatform?.deferLearningPreload?.();
-    void Promise.resolve(askNow(clean)).finally(()=>{askStarting=false;releasePreload?.();});
+    void Promise.resolve(askNow(clean,sid)).finally(()=>{askStartingSessions.delete(sid);releasePreload?.();});
   }
-  function settleQueuedAsk(stopped=false,reason=''){
-    if(!queuedAsk)return;
-    const next=queuedAsk;
+  function settleQueuedAsk(sid,stopped=false,reason=''){
+    const next=queuedAsks.get(sid);
+    if(!next)return;
     const prefix=reason==='cancelled'?'已停止生成。':'';
     if(stopped){
-      if(!state.draft||state.draft.trim()===next){
-        state.draft=next;queuedAsk=null;persist();
+      queuedAsks.delete(sid);
+      if(state.sessionId===sid&&(!state.draft||state.draft.trim()===next)){
+        state.draft=next;persist();
         toast(prefix+'排队的问题未自动发送，已保留在输入框。');
       }else{
         persist();
-        toast(prefix+'排队的问题未自动发送，已保留。');
+        toast(prefix+'排队的问题未自动发送。');
       }
       return;
     }
-    if(state.view==='ask'&&!$('#spacePage').hidden){
-      queuedAsk=null;
-      setTimeout(()=>{if(!state.pending&&!askStarting)startAsk(next,{fromQueue:true});},80);
-    }else if(!state.draft||state.draft.trim()===next){
-      state.draft=next;queuedAsk=null;persist();toast('排队的问题已保留在输入框');
+    queuedAsks.delete(sid);
+    if(state.sessionId===sid&&state.view==='ask'&&!$('#spacePage').hidden){
+      setTimeout(()=>{if(!isSessionPending(sid)&&!askStartingSessions.has(sid))startAsk(next,{fromQueue:true,sessionId:sid});},80);
+    }else if(state.sessionId===sid){
+      setTimeout(()=>{if(!isSessionPending(sid)&&!askStartingSessions.has(sid))startAsk(next,{fromQueue:true,sessionId:sid});},80);
     }else{
-      toast('排队的问题未自动发送，已保留在队列');
+      setTimeout(()=>{if(!isSessionPending(sid)&&!askStartingSessions.has(sid))startAsk(next,{fromQueue:true,sessionId:sid});},80);
     }
   }
   /* Every UI entry that jumps to the ask surface goes through this helper so the
@@ -408,12 +471,13 @@
     return true;
   }
   window.XueyaOpenAsk=openAsk;
-  async function askNow(clean){
+  async function askNow(clean,requestedSessionId=state.sessionId){
     const controller=new AbortController();
-    // Hold the main-platform guard synchronously before any preflight await so
-    // selectSession/switchCourse/branch/delete (all gated on state.pending)
-    // cannot switch context while document sync is in flight.
-    state.pending=true;activeChat=controller;
+    const targetSessionId=String(requestedSessionId||state.sessionId||'');
+    const targetSession=state.sessions.find(s=>s.id===targetSessionId)||null;
+    const targetMessages=targetSession?(Array.isArray(targetSession.messages)?targetSession.messages:(targetSession.messages=[])):state.messages;
+    activeChats.set(targetSessionId,{controller,session:targetSession});
+    syncPendingState();
     let ai=null,userMessage=null,batch=[],request=null,requestContext=null,synced=true,awaitedSync=false;
     try{
       requestContext={
@@ -448,33 +512,97 @@
     }catch(error){
       const cancelled=controller.signal.aborted||error?.name==='AbortError';
       const contextChanged=error?.code==='CONTEXT_CHANGED';
-      if(activeChat===controller)activeChat=undefined;
-      state.pending=false;
-      if(!contextChanged&&!state.draft)state.draft=clean;
+      if(activeChats.get(targetSessionId)?.controller===controller)activeChats.delete(targetSessionId);
+      syncPendingState();
+      if(!contextChanged&&state.sessionId===targetSessionId&&!state.draft)state.draft=clean;
       persist();
       if(contextChanged)toast('对话或课程已切换，本次问题未发送。');
       else if(cancelled)toast('已停止生成。');
       else toast('问题发送失败，请重试。');
-      if(!contextChanged)settleQueuedAsk(true,cancelled?'cancelled':'failed');
-      if(state.view==='ask'&&!$('#spacePage').hidden)render();
+      if(!contextChanged)settleQueuedAsk(targetSessionId,true,cancelled?'cancelled':'failed');
+      if(state.view==='ask'&&state.sessionId===targetSessionId&&!$('#spacePage').hidden)render();
       return;
     }
     ai={id:crypto.randomUUID(),role:'ai',text:'',reasoning:'',sources:[],engine:'正在回答',title:clean,createdAt:new Date().toISOString()};
-    state.followupIndex=null;state.pending=true;userMessage={id:crypto.randomUUID(),role:'user',text:clean,createdAt:new Date().toISOString()};batch=workspace.takeAttachments(userMessage);state.messages.push(userMessage,ai);persist();
-    if(state.view!=='ask')location.hash='space/ask';else render();
-    if(state.view==='ask')renderHold={view:state.view,sessionId:requestContext.sessionId};
-    chatScroll?.startAnswer(ai.id,requestContext.sessionId);
+    if(state.sessionId===targetSessionId)state.followupIndex=null;
+    userMessage={id:crypto.randomUUID(),role:'user',text:clean,createdAt:new Date().toISOString()};
+    batch=workspace.takeAttachments(userMessage);
+    targetMessages.push(userMessage,ai);
+    if(state.sessionId===targetSessionId&&state.messages!==targetMessages)state.messages=targetMessages;
+    if(targetSession&&targetSession.title==='新的对话'&&!targetSession.customTitle){targetSession.title=clean.slice(0,24);}
+    syncPendingState();persist();
+    if(state.sessionId===targetSessionId){
+      if(state.view!=='ask')location.hash='space/ask';else render();
+      if(state.view==='ask')renderHold={view:state.view,sessionId:requestContext.sessionId};
+      chatScroll?.startAnswer(ai.id,requestContext.sessionId);
+    }
     const thinkStart=Date.now();
     let thinkingDuration=null,thinkingCollapsed=false,paintRafId=null,paintDirty=false;
     function requestPaint(){
+      if(state.sessionId!==targetSessionId)return;
       paintDirty=true;
       if(paintRafId!==null)return;
       paintRafId=requestAnimationFrame(()=>{
         paintRafId=null;
-        if(!paintDirty||!activeChat||activeChat!==controller)return;
+        if(!paintDirty||activeChats.get(targetSessionId)?.controller!==controller||state.sessionId!==targetSessionId)return;
         paintDirty=false;
         paintAi();
       });
+    }
+    /* Reconcile rendered Markdown blocks in place so streaming updates never
+       wipe stable earlier paragraphs/code blocks or cause a full-box flash. */
+    function reconcileRichContent(richEl,html,generating){
+      const existingCursor=richEl.querySelector(':scope > .stream-cursor');
+      if(existingCursor)existingCursor.remove();
+      const tpl=document.createElement('template');
+      tpl.innerHTML=html;
+      const nextNodes=Array.from(tpl.content.childNodes);
+      const curNodes=Array.from(richEl.childNodes);
+      let i=0;
+      const shared=Math.min(curNodes.length,nextNodes.length);
+      for(;i<shared;i++){
+        const cur=curNodes[i],nxt=nextNodes[i];
+        if(cur.nodeType!==nxt.nodeType)break;
+        if(cur.nodeType===1){
+          if(cur.outerHTML!==nxt.outerHTML){richEl.replaceChild(nxt,cur);continue;}
+        }else if(cur.nodeValue!==nxt.nodeValue){
+          cur.nodeValue=nxt.nodeValue;
+        }
+      }
+      for(let j=curNodes.length-1;j>=i;j--)curNodes[j].remove();
+      for(let j=i;j<nextNodes.length;j++)richEl.appendChild(nextNodes[j]);
+      if(generating){const cursor=document.createElement('span');cursor.className='stream-cursor';cursor.setAttribute('aria-hidden','true');richEl.append(cursor);}
+    }
+    /* Patch only the finished assistant message and composer status instead of
+       tearing down and rebuilding the entire #spaceContent DOM via render(). */
+    function patchCompletedAi(targetAi){
+      if(state.view!=='ask'||$('#spacePage').hidden||typeof messageHtml!=='function')return false;
+      const idx=state.messages.indexOf(targetAi);
+      const thread=$('#chatThread');
+      const existing=thread?Array.from(thread.querySelectorAll('.ai-message')).find(el=>el.dataset.messageId===String(targetAi.id)):null;
+      if(idx<0||!existing||!thread)return false;
+      const tpl=document.createElement('template');
+      tpl.innerHTML=messageHtml(targetAi,idx);
+      const replacement=tpl.content.firstElementChild;
+      if(!replacement)return false;
+      existing.replaceWith(replacement);
+      thread.setAttribute('aria-busy',String(Boolean(state.pending)));
+      const stopBtn=$('#chatForm .stop-button');
+      if(stopBtn&&!state.pending)stopBtn.remove();
+      const sendBtn=$('#chatForm .send-button');
+      if(sendBtn&&!state.pending){
+        sendBtn.setAttribute('aria-label','发送问题');
+        sendBtn.removeAttribute('title');
+      }
+      if(!state.pending){
+        $('#chatForm')?.querySelectorAll('button[disabled]').forEach(btn=>btn.removeAttribute('disabled'));
+        const sidebarBtn=document.querySelector(`.session-item-btn[data-session="${CSS.escape(String(state.sessionId||''))}"]`);
+        sidebarBtn?.querySelector('.animate-pulse')?.remove();
+      }
+      const note=$('#chatForm .composer-note');
+      if(note&&!state.pending)note.textContent='Enter 发送 · Shift + Enter 换行';
+      icons();
+      return true;
     }
     /* Single paint path for the in-flight assistant message. Text is the
        authoritative state; this coalesces DOM writes to one paint per frame. */
@@ -512,10 +640,13 @@
           const previous=renderedRichState.get(richEl)||{};
           if(previous.key!==paintKey){
             const html=ai.text?window.XueyaRich.render(ai.text,{allowedUrls:allowedSourceUrls(ai.sources)}):'';
-            richEl.querySelector(':scope > .stream-cursor')?.remove();
-            if(html&&previous.html&&html!==previous.html&&html.startsWith(previous.html))richEl.insertAdjacentHTML('beforeend',html.slice(previous.html.length));
-            else if(previous.html!==html)richEl.innerHTML=html;
-            if(generating){const cursor=document.createElement('span');cursor.className='stream-cursor';cursor.setAttribute('aria-hidden','true');richEl.append(cursor);}
+            if(previous.html!==html){
+              reconcileRichContent(richEl,html,generating);
+            }else if(generating&&!richEl.querySelector(':scope > .stream-cursor')){
+              const cursor=document.createElement('span');cursor.className='stream-cursor';cursor.setAttribute('aria-hidden','true');richEl.append(cursor);
+            }else if(!generating){
+              richEl.querySelector(':scope > .stream-cursor')?.remove();
+            }
             renderedRichState.set(richEl,{key:paintKey,html});
           }
         }
@@ -527,14 +658,29 @@
       }
       chatScroll?.contentChanged();syncScrollButton();
     }
+    const reveal=typeof window.XueyaChat.createStreamReveal==='function'?window.XueyaChat.createStreamReveal({
+      baseCps:90,maxCps:260,freeBacklog:60,intervalMs:32,
+      reducedMotion:Boolean(window.XueyaChat.prefersReducedMotion?.()),
+      onFrame(visible){
+        ai.text=visible;
+        if(ai.text&&!thinkingDuration){thinkingDuration=Math.max(1,Math.round((Date.now()-thinkStart)/1000));ai.thinkingSeconds=thinkingDuration;}
+        requestPaint();
+      }
+    }):null;
     try{
       const stream=batch.length?((input,options)=>workspace.imageChat(input,options,batch)):chatService.stream.bind(chatService);
       const planning=!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyChat?.handle({question:clean,history:request.history,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={studyPlanning:reference};persist();}}):null;
       const quiz=!planning&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyQuiz?.tryChat({question:clean,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={quiz:reference};persist();}}):null;
       const result=planning||quiz||await stream(request,{workflow:true,signal:controller.signal,onUpdate(update){
         if(!update||typeof update!=='object')return;
+        const shownBefore=reveal?ai.text:'';
         if(typeof window.XueyaChat.applyStreamUpdate==='function')window.XueyaChat.applyStreamUpdate(ai,update);
         else{if(update.draft!==true&&typeof update.answer==='string')ai.text=update.answer;if(typeof update.draft==='boolean')ai.draft=update.draft;if(update.progress)ai.progress=update.progress;if(typeof update.reasoning==='string')ai.reasoning=update.reasoning;if(update.final===true)ai.organizing=false;}
+        if(reveal&&typeof update.answer==='string'){
+          const target=ai.text||'';
+          ai.text=shownBefore;
+          reveal.setTarget(target);
+        }
         if(update.agent){ai.agent=update.agent;ai.toolCalls=window.XueyaMCPTrace.collect(ai.toolCalls,update.agent);}
         if(update.toolCalls)ai.toolCalls=update.toolCalls;
         if(update.runId)ai.runId=update.runId;
@@ -561,20 +707,26 @@
       if(result.toolCalls)ai.toolCalls=result.toolCalls;
       if(result.runId)ai.runId=result.runId;
       if(!ai.thinkingSeconds&&!Number.isFinite(ai.timings?.totalMs))ai.thinkingSeconds=Math.max(1,Math.round((Date.now()-thinkStart)/1000));
-      $('#engineStatus').textContent=incompleteStatus?'回答未完成':result.engine==='应用信息'?'应用信息':result.online?'在线':result.workflow?'本地模式':'本地检索模式';
-      $('#engineStatus').classList.toggle('online',result.online);
+      if(state.sessionId===targetSessionId){
+        $('#engineStatus').textContent=incompleteStatus?'回答未完成':result.engine==='应用信息'?'应用信息':result.online?'在线':result.workflow?'本地模式':'本地检索模式';
+        $('#engineStatus').classList.toggle('online',result.online);
+      }
       if(suggestionsAllowed&&!suggested.length&&result.online){
         const suggestionsPromise=window.XueyaChat.requestSuggestions?.({courseId:requestContext.courseId,question:clean,answer:finalAnswer,history:request.history});
         suggestionsPromise?.then(questions=>{
           if(!Array.isArray(questions)||!questions.length)return;
           ai.suggestedQuestions=questions;
-          if(state.pending)return;
+          if(isSessionPending(targetSessionId))return;
           persist();
-          if(state.view==='ask'&&!$('#spacePage').hidden)render();
+          if(state.view==='ask'&&state.sessionId===targetSessionId&&!$('#spacePage').hidden&&!patchCompletedAi(ai))render();
         }).catch(()=>{});
       }
-      // done.answer is the authoritative calibration: replace only when it
-      // differs, never clear the message or replay it through an animation.
+      // Drain any remaining buffered stream text smoothly before authoritative
+      // calibration; never reset and replay if citations were renumbered.
+      if(reveal&&!cancelledStatus&&!failedStatus&&typeof finalAnswer==='string'&&finalAnswer){
+        if(finalAnswer.startsWith(reveal.targetText||ai.text||''))reveal.setTarget(finalAnswer);
+        await reveal.drain(controller.signal);
+      }
       ai.draft=false;ai.organizing=false;
       if(typeof finalAnswer==='string'&&finalAnswer!==ai.text)ai.text=finalAnswer;
     }catch(error){
@@ -582,20 +734,25 @@
       Object.assign(ai,{text:cancelled?'已停止生成。你可以修改问题或重新发送。':({IMAGE_MODEL_NOT_CONFIGURED:'图片服务未配置，请在更多中的服务设置查看。',ASR_NOT_CONFIGURED:'语音识别服务未配置，请在更多中的服务设置查看。',AI_UNAVAILABLE:'服务暂不可用，请在更多中的服务设置查看。'}[error?.code]||'这次回答未能完成，请检查服务设置后重试。'),reasoning:'',sources:[],engine:cancelled?'已停止':'回答未完成',cancelled,failed:!cancelled,answerStatus:cancelled?'cancelled':'unavailable',notices:Array.isArray(ai.notices)?ai.notices:[]});
       if(!state.draft)state.draft=clean;
     }finally{
+      reveal?.cancel();
       renderHold=null;
       if(paintRafId!==null){cancelAnimationFrame(paintRafId);paintRafId=null;}
       paintDirty=false;
-      if(activeChat===controller)activeChat=undefined;
+      if(activeChats.get(targetSessionId)?.controller===controller)activeChats.delete(targetSessionId);
       delete ai.progress;
       delete ai.draft;delete ai.organizing;
       if(thinkingDuration&&!ai.thinkingSeconds)ai.thinkingSeconds=thinkingDuration;
-      state.pending=false;persist();
+      syncPendingState();persist();
       const cancelled=controller.signal.aborted||Boolean(ai.cancelled);
-      settleQueuedAsk(cancelled,cancelled?'cancelled':'');
-      if(state.view==='ask'&&!$('#spacePage').hidden){
-        render();
+      settleQueuedAsk(targetSessionId,cancelled,cancelled?'cancelled':'');
+      if(state.view==='ask'&&state.sessionId===targetSessionId&&!$('#spacePage').hidden){
+        if(!patchCompletedAi(ai))render();
         chatScroll?.finishAnswer(ai.id);
         syncScrollButton();
+      }else if(state.sessionId!==targetSessionId){
+        const sidebarBtn=document.querySelector(`.session-item-btn[data-session="${CSS.escape(targetSessionId)}"]`);
+        sidebarBtn?.querySelector('.animate-pulse')?.remove();
+        toast(ai.cancelled?'后台对话已停止生成。':ai.failed?'后台对话回答未完成。':'后台对话回答已完成，点击左侧切换查看。');
       }else{
         chatScroll?.finishAnswer(ai.id);
         toast(ai.cancelled?'已停止生成。':ai.answerStatus==='partial'?'回答未完成，已保留已生成的部分内容。':ai.failed?'回答未完成，请在资料问答中重试。':'回答已准备好，可在资料问答中查看。');
@@ -633,7 +790,7 @@
     $('#spaceContent').addEventListener('drop',event=>{if(event.target.closest('#uploadZone')){event.preventDefault();$('#uploadZone').classList.remove('drag-over');upload([...event.dataTransfer.files]);}});
     document.addEventListener('click',event=>{const b=event.target.closest('button, summary[data-toggle-archived]');if(!b)return;if(b.matches('summary'))event.preventDefault();if(workspace.handleClick(b))return;const d=b.dataset;
       if('closeDialog'in d)b.closest('dialog').close();if(d.citation)openSource(sourceById(d.citation));if(d.document)showDocument(d.document);if('upload'in d)$('#fileInput').click();if(d.prompt)ask(d.prompt);
-      if('stopChat'in d)activeChat?.abort();
+      if('stopChat'in d)activeChats.get(String(state.sessionId||''))?.controller?.abort();
       if(d.openHash)openHash(d.openHash);
       if(d.mode){state.mode=d.mode;render();$('#chatInput').focus();}
 
