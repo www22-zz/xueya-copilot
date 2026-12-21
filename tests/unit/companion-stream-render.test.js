@@ -108,6 +108,7 @@ function createHarness({stored,ask}={}){
   };
   const document={
     createElement:tag=>tag==='aside'?root:makeElement(tag),
+    getElementById:()=>null,
     body:{children:[],append(node){this.children.push(node);node.parentNode=this;}},
   };
 
@@ -159,6 +160,8 @@ function createHarness({stored,ask}={}){
     getBusy:()=>false,
     navigate:()=>{},
   });
+  while(frames.length)flushNextFrame(frames);
+  canceled.length=0;
   const input=root.querySelector('[data-companion-input]');
   const form=root.querySelector('[data-companion-form]');
   const send=question=>{input.value=question;return form.requestSubmit();};
@@ -206,6 +209,9 @@ test('streaming paints coalesce per animation frame, reuse the answer article an
     },
   });
   const pending=harness.send('解释链表');
+  const isPaint=frame=>String(frame.callback).includes('paintStreamingAnswer');
+  const drainNonPaint=()=>{for(let i=harness.frames.length-1;i>=0;i--){if(!isPaint(harness.frames[i])){const [f]=harness.frames.splice(i,1);f.callback();}}};
+  drainNonPaint();
   assert.equal(harness.frames.length,1,'multiple updates in one frame schedule one paint');
   assert.equal(harness.list._articles.length,2);
   assert.equal(harness.list._articles[1]._body.writes,0,'no synchronous paint before the frame');

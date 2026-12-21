@@ -1249,14 +1249,22 @@
       "type": "code",
       "title": "合并两个有序链表",
       "difficulty": "简单",
-      "prompt": "给出两个非递减单链表，将已有节点重新连接成一个有序链表并返回头节点。",
+      "prompt": "将两个升序链表合并为一个新的升序链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。",
       "samples": [
         {
-          "input": "list1=[1,2,4], list2=[1,3,4]",
+          "input": "list1 = [1,2,4], list2 = [1,3,4]",
           "output": "[1,1,2,3,4,4]"
+        },
+        {
+          "input": "list1 = [], list2 = []",
+          "output": "[]"
+        },
+        {
+          "input": "list1 = [], list2 = [0]",
+          "output": "[0]"
         }
       ],
-      "dataRange": "每条链表 0..50 个节点，值 -100..100。",
+      "dataRange": "两个链表的节点数目范围是 [0, 50]；-100 <= Node.val <= 100；list1 和 list2 均按非递减顺序排列",
       "hints": [
         "哨兵后用尾指针接入较小的头节点。",
         "返回哨兵的 next；允许空链表。"
@@ -3758,7 +3766,7 @@
           "output": "[1]"
         }
       ],
-      "dataRange": "1 <= nums.length <= 10^5，nums[i] 为 int 范围内的整数，1 <= k <= 数组中不同元素的个数，答案唯一",
+      "dataRange": "1 <= nums.length <= 10^5；k 的取值范围是 [1, 数组中不相同的元素的个数]；题目数据保证答案唯一，换句话说数组中前 k 个高频元素的集合是唯一的",
       "hints": [
         "先想想怎么统计每个元素出现了多少次。",
         "统计完频次后，问题就变成了「在若干 (元素, 频次) 中挑出频次最大的 k 个」。",
@@ -4269,7 +4277,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "岛屿数量",
-      "prompt": "给你一个由 1（陆地）和 0（水）组成的二维网格 grid，请你计算网格中岛屿的数量。\n\n岛屿由水平方向或竖直方向上相邻的陆地连接而成，你可以假设网格的四条边均被水包围。\n\n函数签名：\n- Python: def numIslands(self, grid: List[List[str]]) -> int\n- C++: int numIslands(vector<vector<char>>& grid)\n- Java: int numIslands(char[][] grid)\n\n返回岛屿的数量。",
+      "prompt": "给你一个由 1（陆地）和 0（水）组成的二维网格 grid，请你计算网格中岛屿的数量。\n\n岛屿由水平方向或竖直方向上相邻的陆地连接而成，你可以假设网格的四条边均被水包围。",
       "difficulty": "中等",
       "tags": [
         "图",
@@ -4354,7 +4362,7 @@
       "subject": "数据结构与算法",
       "type": "code",
       "title": "课程表",
-      "prompt": "你这个学期必须选修 numCourses 门课程，记为 0 到 numCourses - 1。\n\n在选修某些课程之前需要一些先修课程。先修课程按数组 prerequisites 给出，其中 prerequisites[i] = [ai, bi] 表示想要学习课程 ai，必须先完成课程 bi。\n\n请判断是否可能完成所有课程的学习。如果可能返回 true，否则返回 false。\n\n函数签名：\n- Python: def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool\n- C++: bool canFinish(int numCourses, vector<vector<int>>& prerequisites)\n- Java: boolean canFinish(int numCourses, int[][] prerequisites)",
+      "prompt": "你这个学期必须选修 numCourses 门课程，记为 0 到 numCourses - 1。\n\n在选修某些课程之前需要一些先修课程。先修课程按数组 prerequisites 给出，其中 prerequisites[i] = [ai, bi] 表示想要学习课程 ai，必须先完成课程 bi。\n\n请判断是否可能完成所有课程的学习。如果可能返回 true，否则返回 false。",
       "difficulty": "中等",
       "tags": [
         "图",
@@ -12104,5 +12112,5 @@
       "difficulty": "基础"
     }
   ],
-  "contentHash": "b495a4c1e4617b9faaa3adfde3d2d7035db749540cfb0b177dfd5dcd08f5b29b"
+  "contentHash": "b61371d58b4938862ce0f7b958d3be59fa431964c86db1754e147802db754279"
 }

@@ -130,13 +130,16 @@ test('workspace migration preserves messages and materials while retiring old le
   assert.equal(reopened.state.documents[0].id,'private');assert.equal(JSON.parse(disk.getItem(LEGACY)).messages.length,52);
 });
 
-test('course/session switches preserve their own data and cannot run during generation',()=>{
+test('course/session switches preserve their own data and allow independent new sessions during generation',()=>{
   const {store,disk}=setup();store.state.messages.push({role:'user',text:'original question'});store.state.documents.push({id:'one',name:'first.md'});store.persist();
   const oldSession=store.state.sessionId;store.newSession();store.state.messages.push({role:'user',text:'second question'});store.persist();
   store.selectSession(oldSession);assert.equal(store.state.messages[0].text,'original question');
   const course=store.addCourse('数学');assert.equal(store.state.documents.length,0);assert.equal(store.state.cards,undefined);assert.equal(store.state.messages.length,0);
   store.state.documents.push({id:'math',name:'math.md'});store.persist();store.state.pending=true;
-  assert.equal(store.switchCourse('course-default'),false);assert.equal(store.newSession(),false);
+  assert.equal(store.switchCourse('course-default'),false);
+  const parallelSession=store.newSession();
+  assert.ok(parallelSession&&typeof parallelSession==='object'&&parallelSession.id);
+  assert.deepEqual(parallelSession.messages,[]);
   store.state.pending=false;store.switchCourse('course-default');assert.ok(store.state.documents.some(d=>d.id==='one'));assert.equal(store.state.messages[0].text,'original question');
   const reopened=createStore({storage:disk,learning:L});reopened.switchCourse(course.id);assert.equal(reopened.state.documents[0].id,'math');
   assert.equal(store.archive('course-default'),true);assert.equal(store.archive(course.id),false,'cannot archive the last active course');

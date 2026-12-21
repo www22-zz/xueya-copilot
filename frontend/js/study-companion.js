@@ -99,7 +99,7 @@
     function setState(value) { clearTimeout(timer); root.dataset.state = value; }
     function say(text) { clearTimeout(speechTimer); const speech = find('[data-companion-speech]'); speech.textContent = text; speech.hidden = false; const box = dock.getBoundingClientRect(); speech.style.transform = 'none'; speech.style.left = Math.max(12, Math.min(innerWidth - speech.offsetWidth - 12, box.left + 48 - speech.offsetWidth / 2)) - box.left + 'px'; speech.style.bottom = box.top < 70 ? 'auto' : '124px'; speech.style.top = box.top < 70 ? '124px' : 'auto'; speechTimer = setTimeout(() => { speech.hidden = true; }, 3200); }
     function composerBounds() {
-      const box = document.getElementById('chatForm')?.getBoundingClientRect();
+      const box = (typeof document.getElementById === 'function' ? document.getElementById('chatForm') : null)?.getBoundingClientRect();
       return box && box.width && box.height && box.bottom > 0 && box.top < innerHeight ? box : null;
     }
     function positionOutsideComposer(x, y, width, height) {
@@ -138,7 +138,7 @@
       if (destroyed || placeFrame !== null) return;
       placeFrame = requestAnimationFrame(() => {
         placeFrame = null;
-        const composer = document.getElementById('chatForm');
+        const composer = typeof document.getElementById === 'function' ? document.getElementById('chatForm') : null;
         if (composer !== observedComposer) {
           composerObserver?.disconnect(); observedComposer = composer;
           if (composer) composerObserver?.observe(composer);

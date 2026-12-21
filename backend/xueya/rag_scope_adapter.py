@@ -200,7 +200,7 @@ def public_api_projector(platform, course_id="course-default", *, strict_sources
     def page_projection(value):
         if not isinstance(value, dict):
             return {}
-        return {key: value[key] for key in ('number', 'originalPage', 'needsOcr', 'hasImages', 'width', 'height', 'text')
+        return {key: value[key] for key in ('number', 'originalPage', 'start', 'end', 'needsOcr', 'hasImages', 'width', 'height', 'text')
                 if key in value}
 
     def project(item, field=None):

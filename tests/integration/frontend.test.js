@@ -15,7 +15,8 @@ test('frontend assets resolve both from a local HTML file and the server homepag
     assert.equal(localURL.protocol,'file:');
     assert.ok(fs.existsSync(fileURLToPath(localURL)),`Missing local asset: ${reference}`);
     const webURL=new URL(reference,'http://127.0.0.1:4173/');
-    const expected=reference.startsWith('../shared/')?reference.slice(2):'/'+reference;
+    const assetPath=reference.split(/[?#]/)[0];
+    const expected=assetPath.startsWith('../shared/')?assetPath.slice(2):'/'+assetPath;
     assert.equal(webURL.pathname,expected,`Unexpected server asset: ${reference}`);
   }
 });

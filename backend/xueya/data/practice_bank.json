@@ -2684,8 +2684,8 @@
       "prompt": "Trie（发音类似 \"try\"）或者说前缀树是一种树形数据结构，用于高效地存储和检索字符串数据集中的键。请你实现 Trie 类：\n\nTrie() 初始化前缀树对象。\nvoid insert(String word) 向前缀树中插入字符串 word。\nboolean search(String word) 如果字符串 word 在前缀树中返回 true，否则返回 false。\nboolean startsWith(String prefix) 如果之前已经插入的字符串 word 的前缀之一为 prefix 返回 true，否则返回 false。",
       "samples": [
         {
-          "input": "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"]\n[[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]",
-          "output": "[null,null,true,false,true,null,true]"
+          "input": "insert(\"apple\"); search(\"apple\"); search(\"app\"); startsWith(\"app\"); insert(\"app\"); search(\"app\")",
+          "output": "[true,false,true,true]"
         }
       ],
       "dataRange": "1 <= word.length, prefix.length <= 2000；word 和 prefix 仅由小写英文字母组成；insert、search 和 startsWith 调用次数总计不超过 3 * 10^4 次",

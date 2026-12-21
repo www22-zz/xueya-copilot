@@ -225,9 +225,9 @@ test('followupIndex is read before history construction and only cleared after t
     assert.deepEqual(input.previousSources.map(source=>source.id),['s1']);
   }finally{restore();}
   const app=read('frontend/js/app.js');
-  const askStart=app.indexOf('function ask(question)'),askNowStart=app.indexOf('async function askNow(clean)'),uploadStart=app.indexOf('function upload(files)');
+  const askStart=app.indexOf('function ask(question)'),askNowStart=app.indexOf('async function askNow(clean'),uploadStart=app.indexOf('function upload(files)');
   const askBody=app.slice(askStart,askNowStart),askNowBody=app.slice(askNowStart,uploadStart);
-  const callPos=askBody.indexOf('askNow(clean)');
+  const callPos=askBody.indexOf('startAsk(clean')>=0?askBody.indexOf('startAsk(clean'):askBody.indexOf('askNow(clean)');
   assert.ok(callPos>0);assert.doesNotMatch(askBody.slice(0,callPos),/state\.followupIndex\s*=\s*null/);
   const historyPos=askNowBody.indexOf('workspace.historyFor(clean)'),clearPos=askNowBody.indexOf('state.followupIndex=null');
   assert.ok(historyPos===askNowBody.indexOf('workspace.historyFor(clean)')&&historyPos>=0&&clearPos>historyPos);
