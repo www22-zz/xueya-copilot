@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 import math
 import re
 import hashlib
@@ -21,6 +22,7 @@ TERMS = {"二叉搜索树": ("bst", "binary search tree", "二叉查找树"), "�
          "邻接矩阵": ("adjacency matrix",), "快速排序": ("quicksort", "quick sort"),
          "堆排序": ("heapsort", "heap sort"), "冒泡排序": ("起泡排序", "bubble sort")}
 STOP = {"什么", "怎么", "如何", "为何", "为什么", "哪里", "哪些", "这个", "那个", "请问", "一下", "可以", "是否", "介绍", "解释"}
+QUESTION_PHRASES = re.compile(r"(?:是什么|什么是|什么|什么叫|怎么样|怎么|如何|为什么|为何|有哪些|哪些|哪个|哪里|是否|吗|呢|？|\?|请问|请解释|解释一下|介绍一下)")
 
 
 def source_order(source):
@@ -30,17 +32,50 @@ def source_order(source):
             source.get('page') or 0, source.get('start', 0), source.get('end', 0), quote, source.get('id', ''))
 
 
-def terms(text, dictionary=None):
-    text = str(text).casefold()
+@lru_cache(maxsize=1024)
+def _alias_pattern(alias):
+    # Precompile and reuse the ASCII-boundary pattern. A literal alias cannot
+    # match unless it is a substring of the casefolded text, so callers may
+    # cheaply prefilter before running this regex.
+    return re.compile(r"(?<![a-z0-9])"+re.escape(alias)+r"(?![a-z0-9])")
+
+
+def _compute_terms(text, dictionary=None):
+    text = text.casefold()
     output = re.findall(r"[a-z0-9_]+(?:[.+#-][a-z0-9_]+)*", text)
     for word in re.findall(r"[\u4e00-\u9fff]+", text):
         output.extend(word[i:i+2] for i in range(len(word)-1) if word[i:i+2] not in STOP)
         if len(word) == 1 and word in ("栈", "树", "图"):
             output.append(word)
     for term, aliases in (TERMS if dictionary is None else dictionary).items():
-        if term in text or any(re.search(r"(?<![a-z0-9])"+re.escape(alias)+r"(?![a-z0-9])", text) for alias in aliases):
+        if term in text or any(alias in text and _alias_pattern(alias).search(text) for alias in aliases):
             output.append("term:"+term)
     return output
+
+
+# Cache the default-dictionary tokenization used repeatedly per source during
+# lexical scoring. Bounded so long-lived processes cannot grow without limit;
+# values are immutable tuples and callers always receive a fresh list.
+@lru_cache(maxsize=2048)
+def _cached_default_terms(text):
+    return tuple(_compute_terms(text))
+
+
+def terms(text, dictionary=None):
+    text = str(text)
+    if dictionary is not None:
+        return _compute_terms(text, dictionary)
+    return list(_cached_default_terms(text))
+
+
+terms.cache_info = _cached_default_terms.cache_info
+terms.cache_clear = _cached_default_terms.cache_clear
+
+
+def content_query_terms(query):
+    """Question-phrase-stripped query terms for relevance coverage (scoring unchanged)."""
+    cleaned = QUESTION_PHRASES.sub(" ", str(query or ""))
+    return set(terms(cleaned))
 
 
 def definition_subject(query):
@@ -119,13 +154,13 @@ def preserve_sections(query, ranked, sources):
     return [(ceiling, s) for s in chosen]+[(score, s) for score, s in ranked if s['id'] not in ids]
 
 
-def lexical(query, sources, *, limit=24):
+def lexical(query, sources, *, limit=24, return_meta=False):
     query_terms = set(terms(query))
     subject = definition_subject(query)
     if subject:
         query_terms.update(terms(subject))
     if not query_terms or not sources:
-        return []
+        return ([], {}, set()) if return_meta else []
     documents = [Counter(terms(s.get("title", "")+" "+s["quote"]+" "+" ".join(s.get("sectionPath", [])))) for s in sources]
     single_concept = str(query).strip('？?。 \t\n')
     if single_concept in ('栈', '树', '图'):
@@ -160,7 +195,37 @@ def lexical(query, sources, *, limit=24):
                 _, best = min(candidates, key=lambda row: (-defining_strength(row[1], name), -row[0], source_order(row[1])))
                 chosen.add(best['id'])
         rows = [(score+priority if source['id'] in chosen else score, source) for score, source in rows]
-    return sorted(rows, key=lambda row: (-row[0], source_order(row[1])))[:limit]
+    ordered = sorted(rows, key=lambda row: (-row[0], source_order(row[1])))[:limit]
+    if return_meta:
+        return ordered, df, content_query_terms(query)
+    return ordered
+
+
+def relevant_lexical(source, query_terms, doc_freq, source_count):
+    """Generic lexical relevance gate; no per-question keyword additions.
+
+    Accept at least two matched query terms, a dictionary term/long token, or
+    one rare term. A single common term is not sufficient course evidence.
+    Vector hits are judged separately by the existing exact cosine threshold.
+    """
+    if not query_terms:
+        return False
+    text = (str(source.get("title", "")) + " " + str(source.get("quote", "")) + " " + " ".join(source.get("sectionPath", [])))
+    matched = set(query_terms) & set(terms(text))
+    for term in query_terms:
+        if len(term) == 1 and term in ("栈", "树", "图") and term in text:
+            matched.add(term)
+    if not matched:
+        return False
+    if any(term.startswith("term:") or len(term) >= 4 for term in matched):
+        return True
+    cjk = [term for term in matched if len(term) == 2 and all("\u4e00" <= ch <= "\u9fff" for ch in term)]
+    if any(a[1:] == b[:-1] or b[1:] == a[:-1] for a in cjk for b in cjk if a != b):
+        return True  # a shared >=3-character Chinese phrase (overlapping bigrams)
+    if len(matched) >= 2 and len(matched) / max(1, len(query_terms)) >= 0.4:
+        return True
+    rare = max(1, int(source_count * 0.03))
+    return len(matched) == 1 and len(query_terms) <= 2 and any(doc_freq.get(term, 0) <= rare for term in matched)
 
 
 def normalize(vector, dimension):
@@ -226,6 +291,11 @@ def compress(query, ranked, *, budget=2000, limit=6):
                for doc, a, b in ranges):
             continue
         quote, offset = source["quote"], 0
+        # Course markdown may include hidden `<!-- kb-meta ... -->` metadata
+        # chunks (aliases/questions for navigation). They are not explanatory
+        # evidence and must not consume citation slots or be quoted as facts.
+        if quote.lstrip().startswith("<!-- kb-meta"):
+            continue
         if quote.strip() in quotes:
             continue
         # Preserve whole structured blocks. Never truncate tables, code or formulas.

@@ -65,7 +65,7 @@
             </div>
             <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
               <span class="material-symbols-outlined text-[14px]">psychology</span>
-              <span>星途 MiMo 智能体诊断引擎</span>
+              <span>星途 DeepSeek 智能体诊断引擎</span>
             </div>
           </div>
 
@@ -150,7 +150,7 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-tertiary text-[20px]">auto_stories</span>
-                <h3 class="font-headline-md text-sm text-on-surface font-bold">MiMo 综合诊断剖析</h3>
+                <h3 class="font-headline-md text-sm text-on-surface font-bold">DeepSeek 综合诊断剖析</h3>
               </div>
               <span class="text-xs text-outline">模型分析完成</span>
             </div>

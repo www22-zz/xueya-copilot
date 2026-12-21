@@ -230,8 +230,7 @@ async def test_slow_remote_retrieval_reads_six_passages_without_retry(platform, 
         config = Config(api_key='offline-only', tool_timeout=.01)
         async def stream(self, messages, **kwargs):
             calls.append(messages)
-            yield {'type': 'content', 'text': json.dumps({'answer': sources[0]['quote'], 'sources': [sources[0]['id']],
-                'claims': [{'text': sources[0]['quote'], 'evidence': [{'sourceId': sources[0]['id'], 'quote': sources[0]['quote']}]}]})}
+            yield {'type': 'content', 'text': '队列遵循先进先出[1]。'}
     rag = RagService(platform)
     rag.embedding = SimpleNamespace(settings=SimpleNamespace(timeout=.1))
     async def search(scope, query, **kwargs):
@@ -241,16 +240,24 @@ async def test_slow_remote_retrieval_reads_six_passages_without_retry(platform, 
     rag.search = search
     agent = Agent(Model(), platform)
     agent.rag = rag
-    events = [event async for event in agent.workflow({'question': '队列是什么？', 'documentIds': ['doc'], 'webSearch': True})]
+    events = [event async for event in agent.workflow({'question': '队列是什么？', 'documentIds': ['doc']})]
     result = events[-1]
     assert len(searches) == len(calls) == 1
-    assert len(json.loads(calls[0][-1]['content'])['materials']) == 6
-    assert result['verification'] == 'verbatim-only'
-    assert all(call['status'] == 'completed' for call in result['toolCalls'])
-    assert [call['tool'] for call in result['toolCalls']].count('read_source') == 6
-    assert not any(call['tool'] == 'search_web' for call in result['toolCalls'])
-    if warnings:
-        assert any(e.get('status') == 'degraded' and '关键词检索' in e.get('label', '') for e in events)
+    # New ordinary augmented prompt: shared base+role+rules system message and a
+    # bounded JSON data payload whose `sources` field carries all six passages.
+    system = calls[0][0]['content']
+    assert '直接输出自然、清楚的 Markdown 正文' in system
+    payload = json.loads(calls[0][-1]['content'].split('\n', 1)[1])
+    assert len(payload['sources']) == 6
+    assert [row['citation'] for row in payload['sources']] == [f'[{i}]' for i in range(1, 7)]
+    assert all(row['kind'] == 'course' and row['text'] for row in payload['sources'])
+    assert result['answerStatus'] == 'answered'
+    assert result['verification'] == 'sources-validated' and result['semanticReview'] == 'not_run'
+    assert result['sources'] == [sources[0]['id']]
+    assert result['sourcePolicy'] == 'augmented' and result['engine'] == 'augmented-rag'
+    assert not any(call.get('tool') == 'search_web' for call in result.get('toolCalls') or [])
+    codes = {n['code'] for n in result.get('notices') or []}
+    assert ('VECTOR_API_UNAVAILABLE' in codes) is bool(warnings)
 
 
 async def test_followup_keeps_user_anchor_even_when_generic_words_already_match(platform):
@@ -263,17 +270,18 @@ async def test_followup_keeps_user_anchor_even_when_generic_words_already_match(
     class Model:
         config = Config(api_key='offline-only')
         async def stream(self, messages, **kwargs):
-            yield {'type': 'content', 'text': json.dumps({'answer': anchor['quote'], 'sources': ['anchor'],
-                'claims': [{'text': anchor['quote'], 'evidence': [{'sourceId': 'anchor', 'quoteId': 'q0'}]}]})}
+            yield {'type': 'content', 'text': '删除最后一个结点后rear=front，下次入队时不会访问已释放的结点[1]。'}
     rag = RagService(platform)
     async def search(scope, query, **kwargs):
-        queries.append(query)
+        queries.append((query, kwargs.get('history')))
         return {'sources': [anchor], 'warnings': []}
     rag.search = search
     agent = Agent(Model(), platform);agent.rag = rag
     request = {'question': '那这样处理是为了避免下次入队时出现什么问题？', 'documentIds': ['doc'],
                'history': [{'role': 'user', 'content': '链队列删掉最后一个结点后rear指向哪里？'}]}
     events = [event async for event in agent.workflow(request)]
-    assert queries[0].startswith(request['history'][0]['content'])
-    assert request['question'] in queries[0]
+    # The previous user turn is forwarded as history so the real retriever can
+    # anchor the follow-up; the raw question stays the current question.
+    assert queries[0][0] == request['question']
+    assert queries[0][1] == request['history']
     assert events[-1]['sources'] == ['anchor']

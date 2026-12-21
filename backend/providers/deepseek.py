@@ -1,4 +1,9 @@
-"""Async MiMo transport. No automatic retries or implicit paid escalation."""
+"""Async DeepSeek-compatible transport over the configured text/media models.
+
+No automatic retries or implicit paid escalation.  Legacy native audio/image
+model identifiers (mimo-v2.x) remain external provider IDs for those features;
+text generation uses the configured DeepSeek model.
+"""
 import asyncio
 import time
 import httpx
@@ -32,10 +37,10 @@ async def sse_frames(response, signal=None):
         yield '\n'.join(data)
 
 
-class MimoProvider:
+class DeepSeekProvider:
     def __init__(self, config=None, *, transport=None):
         self.config = config or {}
-        self.model = self.config.get('model', 'mimo-v2.6-flash')
+        self.model = self.config.get('model', 'deepseek-v4.1-flash')
         self.supported = {'text': True, 'stream': True, **MODELS.get(self.model, {}), **self.config.get('capabilities', {})}
         self.transport = transport
         self.records, self.times = [], []
@@ -84,7 +89,7 @@ class MimoProvider:
         return httpx.AsyncClient(transport=self.transport, timeout=timeout, follow_redirects=False)
 
     def _request(self):
-        return {'url': self.config.get('baseURL', 'https://api.xiaomimimo.com/v1').rstrip('/')+'/chat/completions',
+        return {'url': self.config.get('baseURL', 'https://opencode.ai/inference/go/openai/v1').rstrip('/')+'/chat/completions',
                 'headers': {'Authorization': 'Bearer '+self.config.get('apiKey', ''), 'Content-Type': 'application/json'}}
 
     @staticmethod

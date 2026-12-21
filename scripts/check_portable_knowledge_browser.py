@@ -29,9 +29,7 @@ def main():
             shutil.copytree(ROOT/folder, root/folder)
         if shared:
             template = (ROOT/'.env.team-embedding.example').read_text('utf-8')
-            # This regression targets the retained 2B stack/queue fixture. The
-            # current seven-file bundle uses the new 8B example defaults.
-            template = template.replace('Qwen3-VL-Embedding-8B', 'Qwen3-VL-Embedding-2B').replace('RAG_EMBEDDING_DIMENSION=4096', 'RAG_EMBEDDING_DIMENSION=2048')
+            # The stack/queue portable bundle uses the current 8B/4096 identity.
             (root/'.env.team-embedding').write_text(template.replace('RAG_EMBEDDING_API_KEY=\n', 'RAG_EMBEDDING_API_KEY=synthetic-browser-key\n'), encoding='utf-8')
         config = Config(root=root, data_dir=directory/'brand-new-data', auto_import_stack=True)
         app = create_app(config)
@@ -63,7 +61,7 @@ def main():
                     assert browser.evaluate('document.querySelector("#lwScaleBody").textContent.includes("1 / 1")')
                     browser.click('[data-kb=index]')
                     browser.wait('!!document.querySelector("#kbIndexConfirm")')
-                    assert browser.evaluate('document.querySelector("#kbDialog").textContent.includes("Qwen3-VL-Embedding-2B")')
+                    assert browser.evaluate('document.querySelector("#kbDialog").textContent.includes("Qwen3-VL-Embedding-8B")')
                     assert browser.evaluate('document.querySelector("#kbDialog").textContent.includes("可复用 178 条已有向量，0 条需要计算")')
                     assert not browser.evaluate('document.querySelector("#kbIndexConfirm").checkValidity()')
                     browser.click('#kbIndexConfirm input[type=checkbox]')

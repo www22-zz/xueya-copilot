@@ -26,19 +26,21 @@ def test_workspace_migration_does_not_publish_fixtures(platform, workspace):
     assert platform.repo.all(platform.scope(), 'source') == []
 
 
-def test_protected_catalog_keeps_facts_without_exposing_body(client):
+def test_public_catalog_keeps_facts_and_approved_body_without_redaction(client):
     p = client.platform
-    doc = {'id': 'protected-doc', 'name': '预置.md', 'isPlatform': True, 'fileHash': 'a'*64, 'chunks': []}
+    doc = {'id': 'public-doc', 'name': '预置.md', 'isPlatform': True, 'fileHash': 'a'*64, 'chunks': []}
     p.repo.put(p.scope(), 'document', doc['id'], doc)
     from backend.xueya.rag_scope_adapter import public_api_value
     result = public_api_value(p, {**doc, 'sourceCount': 18, 'kind': 'md', 'size': 1200,
                                  'originalAvailable': True, 'reviewReady': True,
-                                 'review': {'totalPages': 0, 'pendingPages': [], 'text': 'PRIVATE_BODY'},
-                                 'text': 'PRIVATE_BODY', 'blocks': [{'text': 'PRIVATE_BODY'}]})
+                                 'review': {'totalPages': 0, 'pendingPages': [], 'text': 'PUBLIC_BODY'},
+                                 'text': 'PUBLIC_BODY', 'blocks': [{'text': 'PUBLIC_BODY'}]})
     assert result['sourceCount'] == 18 and result['originalAvailable']
     assert result['kind'] == 'md' and result['size'] == 1200
-    assert result['protected'] and result['chunks'] == []
-    assert 'PRIVATE_BODY' not in str(result)
+    # Approved public knowledge no longer gets marked protected or body-stripped.
+    assert result.get('protected') is not True
+    assert result['text'] == 'PUBLIC_BODY'
+    assert result['blocks'] == [{'text': 'PUBLIC_BODY'}]
 
 
 def test_real_upload_and_missing_original_are_distinct_from_demos(client):

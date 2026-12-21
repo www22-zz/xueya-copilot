@@ -67,7 +67,7 @@
       document.addEventListener('click',event=>{const b=event.target.closest('[data-agent-action]');if(b)void action(Number(b.dataset.agentIndex),b.dataset.agentAction);});
       document.addEventListener('submit',event=>{const form=event.target.closest('[data-agent-form]');if(form){event.preventDefault();void action(Number(form.dataset.agentIndex),form.dataset.agentForm,form);}});
       for(const message of state.messages)if(['queued','running'].includes(message.agentRun?.status))watch(message);
-      if(root.XueyaPlatform?.available)request('/features',state.courseId).then(features=>{state.agentFeatures=features;render();}).catch(()=>{});
+      if(root.XueyaPlatform?.available)request('/features',state.courseId).then(features=>{state.agentFeatures=features;if(!state.pending)render();}).catch(()=>{});
     }};
   }
   root.XueyaAgentRuns={create,markup};

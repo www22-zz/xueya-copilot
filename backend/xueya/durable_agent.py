@@ -16,6 +16,7 @@ from .execution_budget import budget_scope
 from .learning import route_task
 from .learning_integration import ScopedModel
 from .mcp_core import open_session, platform_registry
+from .rag_api import borrowed_api_permit
 
 
 class DurableAgent:
@@ -120,20 +121,23 @@ class DurableAgent:
                 budget.changed = lambda value: update(budget=value)
                 registry = platform_registry(self.p, scope, context=run['context'], rag=self.agent.rag, learning=self.host)
                 registry.allowed_tools = READ_ONLY_TOOLS
-                async with open_session(registry, timeout=self.config.tool_timeout, max_duration=budget.remaining(), allowed_tools=READ_ONLY_TOOLS) as session:
-                    tools = ReadOnlyTools(session, run['context']['library'], course_id=course,
-                        verify=lambda: self.agent.evidence_current(scope, run['context']['library'], run['snapshot']))
-                    flow = ReadOnlyWorkflow(Planner(ScopedModel(self.agent.model, scope), min(self.config.agent_decision_tokens, self.config.max_output_tokens)), tools,
-                        max_rounds=self.config.agent_max_rounds, max_replans=self.config.agent_max_replans, max_no_progress=self.config.agent_no_progress_limit, review=EvidenceReviewer(self.agent.model, scope))
-                    terminal = None
-                    async with aclosing(flow.stream(run['request'], run['context'], route_task(run['request']['question'], run['request']['mode']),
-                        restore=run['state'], checkpoint=checkpoint, single_step=True)) as events:
-                        async for event in events:
-                            if event['type'] == 'done':
-                                terminal = event
-                                if terminal.get('model') == 'external-planner':
-                                    terminal['model'] = self.config.model
-                    update(budget=budget.snapshot())
+                # The queued job already owns one api permit; pass it to nested
+                # provider calls instead of deadlocking on a second acquisition.
+                with borrowed_api_permit(self.p):
+                    async with open_session(registry, timeout=self.config.tool_timeout, max_duration=budget.remaining(), allowed_tools=READ_ONLY_TOOLS) as session:
+                        tools = ReadOnlyTools(session, run['context']['library'], course_id=course,
+                            verify=lambda: self.agent.evidence_current(scope, run['context']['library'], run['snapshot']))
+                        flow = ReadOnlyWorkflow(Planner(ScopedModel(self.agent.model, scope), min(self.config.agent_decision_tokens, self.config.max_output_tokens)), tools,
+                            max_rounds=self.config.agent_max_rounds, max_replans=self.config.agent_max_replans, max_no_progress=self.config.agent_no_progress_limit, review=EvidenceReviewer(self.agent.model, scope))
+                        terminal = None
+                        async with aclosing(flow.stream(run['request'], run['context'], route_task(run['request']['question'], run['request']['mode']),
+                            restore=run['state'], checkpoint=checkpoint, single_step=True)) as events:
+                            async for event in events:
+                                if event['type'] == 'done':
+                                    terminal = event
+                                    if terminal.get('model') == 'external-planner':
+                                        terminal['model'] = self.config.model
+                        update(budget=budget.snapshot())
             with self.p.db.transaction():
                 status = terminal['agent']['status'] if terminal else 'queued'
                 if terminal and run['state'].get('phase') == 'deciding' and terminal['agent'].get('stopReason') in (

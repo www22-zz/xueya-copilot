@@ -112,6 +112,13 @@ def test_catalog_two_account_permissions_attempts_and_exam_boundary(tmp_path):
         # Personal extension nodes are not exposed in a public course to other users.
         graph_a = client.get('/api/learning/space/catalog/courses/pub-course/graph', headers=alice).json()
         assert {n['id'] for n in graph_a['nodes']} == {'public-node', 'alice-personal-node'}
+        shelf = client.get('/api/learning/space/catalog/courses?summary=1', headers=alice).json()['courses']
+        book = next(row for row in shelf if row['id'] == 'pub-course')['shelfSummary']
+        progress = client.get('/api/learning/space/catalog/courses/pub-course/progress', headers=alice).json()
+        assert book == {'chapters': sum(n['level'] == 0 for n in graph_a['nodes']),
+                        'nodes': sum(n['level'] > 0 for n in graph_a['nodes']),
+                        'attempted': progress['attempted'], 'questions': progress['questionCount']}
+        assert 'bob-course' not in {row['id'] for row in shelf}
         batch_a = client.get('/api/learning/space/catalog/nodes', headers=alice,
                              params=[('id', 'public-node'), ('id', 'alice-personal-node')]).json()['results']
         for node_id in batch_a:

@@ -6,6 +6,7 @@ Status is always re-derived from the ordered event log, so multi-browser merges 
 deterministic and a replayed op never double-counts (PRD 10.5).
 """
 from __future__ import annotations
+import copy
 import json
 from datetime import datetime, timezone
 from .common import Scope, dumps, require, utc_now
@@ -23,6 +24,7 @@ class PracticeState:
     def __init__(self, platform):
         self.platform = platform
         self.repo = platform.repo
+        self._derived = {}
 
     def scope(self, account_id: str) -> Scope:
         require(isinstance(account_id, str) and 1 <= len(account_id) <= 64, 'INVALID_ACCOUNT')
@@ -51,9 +53,29 @@ class PracticeState:
         rows.sort(key=lambda r: (r.get('serverSeq', 0), r['id']))
         return rows
 
+    def _state_token(self, account_id):
+        # Cheap invalidation fingerprint: direct SQL/other-connection writes without
+        # our cache hooks still change count, version sum, or max rowid.
+        row = self.platform.db.one(
+            "SELECT COUNT(*) n, COALESCE(SUM(version),0) v, COALESCE(MAX(rowid),0) r "
+            "FROM entities WHERE user_id=? AND course_id=? AND kind='event' AND deleted=0",
+            ('practice:' + account_id, COURSE_ID))
+        return (row['n'], row['v'], row['r'])
+
+    def _remember(self, account_id, value, token=None):
+        if len(self._derived) >= 64:
+            self._derived.clear()
+        self._derived[account_id] = {'seq': value['serverSeq'], 'token': token if token is not None else self._state_token(account_id),
+                                     'value': copy.deepcopy(value)}
+
     def derive(self, account_id):
         """Rebuild statuses and notes from the ordered event log. Never patch fields one by one."""
         scope = self.scope(account_id)
+        seq = self.sequence(account_id)
+        token = self._state_token(account_id)
+        cached = self._derived.get(account_id)
+        if cached and cached['seq'] == seq and cached['token'] == token:
+            return copy.deepcopy(cached['value'])
         progress, notes = {}, {}
         events = self.events(scope)
         for event in events:
@@ -78,7 +100,9 @@ class PracticeState:
                             concurrent=bool(event.get('clientTs')))
             except ValueError:
                 continue
-        return {'serverSeq': self.sequence(account_id), 'statuses': progress, 'notes': notes}
+        value = {'serverSeq': seq, 'statuses': progress, 'notes': notes}
+        self._remember(account_id, value, token)
+        return value
 
     @staticmethod
     def _apply(progress, question, action, payload, *, concurrent=False):

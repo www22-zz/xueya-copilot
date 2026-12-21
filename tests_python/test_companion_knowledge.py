@@ -259,8 +259,9 @@ def test_system_question_heuristics():
 def test_real_embedding_query_hits_algorithm_learning():
     """One real embedding request (opt-in via env): 4096-dim query and a real hit."""
     import os
-    if os.environ.get("COMPANION_SKIP_REAL_EMBED") == "1":
-        pytest.skip("real embedding disabled")
+    # Billing-safe default: require an explicit opt-in before any real embedding call.
+    if os.environ.get("COMPANION_SKIP_REAL_EMBED") == "1" or os.environ.get("COMPANION_RUN_REAL_EMBED") != "1":
+        pytest.skip("real embedding disabled (set COMPANION_RUN_REAL_EMBED=1 to opt in)")
     sys.path.insert(0, str(ROOT))
     from backend.xueya.platform import Platform
     from backend.xueya.rag_http import configured_service

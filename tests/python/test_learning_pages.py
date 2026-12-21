@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from test_c_integration import upload
 
 
@@ -34,8 +34,12 @@ def upstream(request):
 
 @pytest.fixture
 def pages(tmp_path):
-    config = Config(data_dir=tmp_path/'data', api_key='controlled-test-only', base_url='https://controlled.invalid/v1')
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
+    # The image capability gate now matches the actual provider: declare the independent
+    # image endpoint explicitly so media/video tests exercise the real vision request path.
+    config = Config(data_dir=tmp_path/'data', api_key='controlled-test-only', base_url='https://controlled.invalid/v1',
+                    image_model='mimo-v2.6-flash', image_base_url='https://controlled.invalid/v1',
+                    image_api_key='controlled-image-test-only')
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
     with TestClient(app, base_url='http://127.0.0.1') as client:
         headers, doc = upload(client)
         def call(path, value=None, status=200):

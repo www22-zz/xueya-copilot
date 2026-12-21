@@ -1,4 +1,4 @@
-﻿"""Default host general-chat regressions; all upstream calls stay offline."""
+"""Default host general-chat regressions; all upstream calls stay offline."""
 import asyncio
 import json
 
@@ -8,27 +8,34 @@ import pytest
 from backend.xueya.agent import Agent
 from backend.xueya.common import AppError
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
+from backend.xueya import qa_policy as Q
 
 
 @pytest.mark.parametrize('path', ['/api/agent', '/api/agent/stream'])
-@pytest.mark.parametrize('content,reason,expected', [
-    ('今天是星期五。', 'stop', '今天是星期五。'),
-    ('雷军是小米的创始人。', 'stop', '雷军是小米的创始人。'),
-    ('引用："正文"\n路径 C:\\notes，emoji：😀', 'stop', '引用："正文"\n路径 C:\\notes，emoji：😀'),
-    ('```json\n{"answer":42}\n```', 'stop', '```json\n{"answer":42}\n```'),
-    ('   ', 'stop', '模型没有返回回答正文'),
-    ('半段回答', 'length', '回答不完整'),
+@pytest.mark.parametrize('content,reason,expected,status,engine', [
+    ('今天是星期五。', 'stop', '今天是星期五。', 'answered', 'general-chat'),
+    ('雷军是小米的创始人。', 'stop', '雷军是小米的创始人。', 'answered', 'general-chat'),
+    ('引用："正文"\n路径 C:\\notes，emoji：😀', 'stop', '引用："正文"\n路径 C:\\notes，emoji：😀', 'answered', 'general-chat'),
+    ('```json\n{"answer":42}\n```', 'stop', '```json\n{"answer":42}\n```', 'answered', 'general-chat'),
+    ('   ', 'stop', None, 'unavailable', 'general-chat-unavailable'),
+    ('半段回答', 'length', '半段回答', 'partial', 'general-chat'),
 ])
-def test_general_chat_format_on_default_http_and_sse(client, path, content, reason, expected):
+def test_general_chat_format_on_default_http_and_sse(client, path, content, reason, expected, status, engine):
     calls = []
 
     def upstream(request):
         calls.append(json.loads(request.content))
-        frame = {'choices': [{'delta': {'content': content}, 'finish_reason': reason}]}
-        return httpx.Response(200, text='data: '+json.dumps(frame)+'\n\ndata: [DONE]\n\n')
+        if reason == 'length':
+            # Delta first, then an explicit length finish: the server keeps the
+            # received prose as partial and never retries.
+            frames = [{'choices': [{'delta': {'content': content}}]},
+                      {'choices': [{'delta': {}, 'finish_reason': 'length'}]}]
+        else:
+            frames = [{'choices': [{'delta': {'content': content}, 'finish_reason': reason}]}]
+        return httpx.Response(200, text=''.join('data: '+json.dumps(f)+'\n\n' for f in frames)+'data: [DONE]\n\n')
 
-    provider = MimoProvider(Config(api_key='test-only'), client.platform, httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='test-only'), client.platform, httpx.MockTransport(upstream))
     client.app.state.agent = Agent(provider, client.platform)
     response = client.post(path, json={'question': '今天星期几'})
     assert response.status_code == 200
@@ -36,33 +43,49 @@ def test_general_chat_format_on_default_http_and_sse(client, path, content, reas
         events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith('data: ')]
         result = events[-1]
         assert result['type'] == 'done'
-        if reason != 'stop' or not content.strip():
-            assert events[-2]['status'] == 'degraded'
-            assert expected in events[-2]['label']
+        blocks = [e for e in events if e['type'] == 'content']
+        if status == 'answered':
+            assert blocks and all(b.get('format') == 'markdown' for b in blocks)
+            assert json.loads(''.join(b['text'] for b in blocks))['answer'] == content
+            assert not any(e.get('status') == 'degraded' or e['type'] == 'error' for e in events)
+        elif status == 'partial':
+            assert all(b.get('format') == 'markdown' for b in blocks)
+            assert json.loads(''.join(b['text'] for b in blocks))['answer'] == expected
+            assert any(e.get('status') == 'degraded' for e in events)
         else:
-            wrapped = ''.join(e['text'] for e in events if e['type'] == 'content')
-            assert json.loads(wrapped)['answer'] == content
+            # Empty/whitespace deltas may already have been forwarded before the
+            # server rejected them as AI_EMPTY; done must still report unavailable.
+            if blocks:
+                assert json.loads(''.join(b['text'] for b in blocks))['answer'].strip() == ''
+            assert any(e.get('status') == 'degraded' for e in events)
     else:
         result = response.json()
-    assert expected in result['answer']
+    assert result['answerStatus'] == status and result['engine'] == engine
+    assert result['sourcePolicy'] == 'augmented' and result['semanticReview'] == 'not_run'
+    if expected is not None:
+        assert result['answer'] == expected
+    else:
+        assert result['answer'] and result['reason'] == 'AI_EMPTY'
     assert 'API 配置' not in result['answer']
     assert result['sources'] == [] and result['ok'] is True
-    assert result['engine'] == ('general-chat' if reason == 'stop' and content.strip() else 'general-chat-unavailable')
     assert len(calls) == 1  # Never retry a charged request to repair its format.
     assert 'response_format' not in calls[0]
     assert calls[0]['thinking'] == {'type': 'disabled'}
-    assert '用自然连贯的中文段落回答' in calls[0]['messages'][0]['content']
+    system = calls[0]['messages'][0]['content']
+    assert Q.BASE_SYSTEM_PROMPT in system and Q.MAIN_ROLE_PROMPT in system and Q.AUGMENTED_SOURCE_RULES in system
+    data = json.loads(calls[0]['messages'][-1]['content'].split('\n', 1)[1])
+    assert data['question'] == '今天星期几' and data['sources'] == []
     assert calls[0]['stream'] is True
     assert client.platform.resources.stats()['active']['api'] == 0
 
 
-@pytest.mark.parametrize('failure,expected', [
-    ('missing-key', '尚未配置通用问答 API 密钥'),
-    ('network', '服务暂时不可用'),
-    ('http', '服务暂时不可用'),
-    ('incomplete', '回答不完整'),
+@pytest.mark.parametrize('failure,status,expected', [
+    ('missing-key', 'unavailable', '尚未配置 AI 问答服务'),
+    ('network', 'unavailable', '未能完成'),
+    ('http', 'unavailable', '未能完成'),
+    ('incomplete', 'partial', 'partial'),
 ])
-def test_general_chat_failure_messages_do_not_blame_configuration(client, failure, expected):
+def test_general_chat_failure_messages_do_not_blame_configuration(client, failure, status, expected):
     calls = []
 
     def upstream(request):
@@ -73,15 +96,20 @@ def test_general_chat_failure_messages_do_not_blame_configuration(client, failur
             return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"partial"}}]}\n\n')
         return httpx.Response(401, text='private-upstream-details')
 
-    provider = MimoProvider(Config(api_key='' if failure == 'missing-key' else 'test-only'),
+    provider = DeepSeekProvider(Config(api_key='' if failure == 'missing-key' else 'test-only'),
                             client.platform, httpx.MockTransport(upstream))
     client.app.state.agent = Agent(provider, client.platform)
     result = client.post('/api/agent', json={'question': '今天星期几'}).json()
     assert expected in result['answer']
-    assert result['engine'] == 'general-chat-unavailable'
+    assert result['answerStatus'] == status
+    assert result['engine'] == ('general-chat' if status == 'partial' else 'general-chat-unavailable')
     assert 'private-upstream-details' not in json.dumps(result)
     assert 'API 配置' not in result['answer']
     assert len(calls) == (0 if failure == 'missing-key' else 1)
+    assert result['sources'] == []
+    if status == 'partial':
+        assert result['reason'] == 'AI_INCOMPLETE' and result['verification'] == 'partial-answer'
+        assert 'ANSWER_PARTIAL' in {n['code'] for n in result.get('notices') or []}
     assert client.platform.resources.stats()['active']['api'] == 0
 
 
@@ -89,7 +117,7 @@ def test_stream_validates_format_before_dispatch():
     def upstream(request):
         pytest.fail('Invalid format must be rejected before calling the provider')
 
-    provider = MimoProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
 
     async def run():
         with pytest.raises(AppError, match='AI_INVALID_RESPONSE_FORMAT'):
@@ -105,7 +133,7 @@ def test_stream_keeps_default_thinking_for_other_tasks():
         calls.append(json.loads(request.content))
         return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"answer"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n')
 
-    provider = MimoProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
 
     async def run():
         events = [event async for event in provider.stream([{'role': 'user', 'content': '学习任务'}])]
@@ -119,7 +147,7 @@ def test_stream_rejects_invalid_thinking_before_dispatch():
     def upstream(request):
         pytest.fail('Invalid thinking mode must be rejected before dispatch')
 
-    provider = MimoProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='test-only'), transport=httpx.MockTransport(upstream))
 
     async def run():
         with pytest.raises(AppError, match='AI_INVALID_THINKING_MODE'):
@@ -148,13 +176,17 @@ def test_real_multiturn_prose_is_not_discarded_for_lacking_json(client, path, wi
         payload = json.loads(request.content)
         calls.append(payload)
         assert 'response_format' not in payload
-        assert '直接输出回答正文' in payload['messages'][0]['content']
-        assert payload['messages'][1:-1] == history
+        system = payload['messages'][0]['content']
+        assert Q.BASE_SYSTEM_PROMPT in system and Q.MAIN_ROLE_PROMPT in system and Q.AUGMENTED_SOURCE_RULES in system
+        assert payload['messages'][1]['role'] == 'user'
+        data = json.loads(payload['messages'][-1]['content'].split('\n', 1)[1])
+        assert data['question'] == '雷军是谁' and data['sources'] == []
+        assert data['history'] == history
         frames = [{'choices': [{'delta': {'content': answer[i:i+7]}}]} for i in range(0, len(answer), 7)]
         frames.append({'choices': [{'delta': {}, 'finish_reason': 'stop'}]})
         return httpx.Response(200, text=''.join('data: '+json.dumps(f)+'\n\n' for f in frames)+'data: [DONE]\n\n')
 
-    provider = MimoProvider(Config(api_key='test-only'), client.platform, httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='test-only'), client.platform, httpx.MockTransport(upstream))
     client.app.state.agent = Agent(provider, client.platform)
     response = client.post(path, json={'question': '雷军是谁', 'history': history})
     assert response.status_code == 200
@@ -163,10 +195,12 @@ def test_real_multiturn_prose_is_not_discarded_for_lacking_json(client, path, wi
         result = events[-1]
         assert json.loads(''.join(e['text'] for e in events if e['type'] == 'content')) == {'answer': answer}
         assert len([e for e in events if e['type'] == 'content']) > 2
+        assert all(e.get('format') == 'markdown' for e in events if e['type'] == 'content')
         assert not any(e.get('status') == 'degraded' or e['type'] == 'error' for e in events)
     else:
         result = response.json()
     assert result['engine'] == 'general-chat' and result['answer'] == answer
+    assert result['answerStatus'] == 'answered' and result['verification'] == 'general-knowledge'
     assert result['sources'] == [] and len(calls) == 1
 
 
@@ -208,6 +242,9 @@ def test_general_edit_followup_does_not_enter_course_planning(monkeypatch, hint,
         return [e async for e in Agent(model).workflow(value)]
 
     events = asyncio.run(run())
-    assert events[-1]['engine'] == ('general-chat' if expect_general else 'course-guard')
-    assert model.calls == int(expect_general)
-    assert bool(planning) is not expect_general
+    final = events[-1]
+    assert final['engine'] in ('general-chat', 'augmented-rag')
+    assert final['engine'] != 'course-guard' and final['sourcePolicy'] == 'augmented'
+    assert final['answerStatus'] == 'answered'
+    assert model.calls == 1
+    assert planning == []

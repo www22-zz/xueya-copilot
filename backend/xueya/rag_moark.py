@@ -27,6 +27,15 @@ class QwenEmbeddingProvider(EmbeddingProvider):
     async def embed(self, scope, texts, *, query=False):
         require(isinstance(texts, list) and 1 <= len(texts) <= 32
                 and all(isinstance(t, str) and 0 < len(t.encode()) <= 24_000 for t in texts), "INVALID_EMBEDDING_INPUT")
+        cache = getattr(self, "query_cache", None)
+        if query and cache is not None and len(texts) == 1:
+            key = cache.key(self.identity, scope, texts[0])
+            async def compute():
+                return await self._embed_uncached(scope, texts, query=query)
+            return await cache.get_or_compute(key, scope, compute)
+        return await self._embed_uncached(scope, texts, query=query)
+
+    async def _embed_uncached(self, scope, texts, *, query=False):
         # Do not send Jina-specific task/normalized fields to another provider.
         # Use native model dimensions, verified against every response below.
         data = await self.post(scope, "/embeddings", {"input": [{"text": t} for t in texts],

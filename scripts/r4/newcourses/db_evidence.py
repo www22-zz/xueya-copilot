@@ -172,7 +172,7 @@ def token_usage():
     current_totals = totals(current)
     grand_tokens = legacy_totals['totalTokens'] + current_totals['totalTokens']
     return {
-        'legacyMiMoPhase': {'buckets': legacy, **legacy_totals,
+        'legacyDeepSeekPhase': {'buckets': legacy, **legacy_totals,
                             'model': 'mimo-v2.6-flash',
                             'billing': 'Go 之前旧账号（余额不足前）真实调用；金额 unknown'},
         'opencodeGoPhase': {'buckets': current, **current_totals,
@@ -185,7 +185,7 @@ def token_usage():
         'baselineBytes': legacy_start,
         'opencodeBaselineBytes': phase_start,
         'logBytesNow': len(raw),
-        'note': '只统计本 Agent 相关 purpose（r4db:* 与 qa2:*本题 id*）；缓存命中不重复计费。2026-12-13 17:50 前后文本模型由 MiMo 切换到 OpenCode Go deepseek-v4.1-flash。',
+        'note': '只统计本 Agent 相关 purpose（r4db:* 与 qa2:*本题 id*）；缓存命中不重复计费。2026-12-13 17:50 前后文本模型由 DeepSeek 切换到 OpenCode Go deepseek-v4.1-flash。',
     }
 
 

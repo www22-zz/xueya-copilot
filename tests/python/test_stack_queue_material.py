@@ -140,8 +140,12 @@ async def test_followup_review_receives_user_goal_but_not_assistant_assertions(p
             valid = '任务要求先提交先处理' in question and '以后应该后提交先处理' not in question
             return {'content': json.dumps({'verdicts': [{'index': i, 'status': 'supported' if valid else 'unsupported'} for i in range(len(batch['claims']))]})}
     agent = Agent(Model(), platform);agent.rag = rag
-    final = [e async for e in agent.workflow({'question': '那为什么不选栈？', 'documentIds': [done['result']['documentId']],
+    # Strict is now opt-in: it alone runs claims + whole-prose semantic review.
+    final = [e async for e in agent.workflow({'question': '那为什么不选栈？', 'sourcePolicy': 'strict',
+        'documentIds': [done['result']['documentId']],
         'history': [{'role': 'user', 'content': '任务要求先提交先处理，我选择了队列。'},
                     {'role': 'assistant', 'content': '以后应该后提交先处理。'}]})][-1]
     assert questions and '那为什么不选栈' in questions[0]
+    assert '任务要求先提交先处理' in questions[0] and '以后应该后提交先处理' not in questions[0]
+    assert final['sourcePolicy'] == 'strict' and final['semanticReview'] == 'claims-and-prose'
     assert final.get('answerStatus') != 'unavailable' and final['verification'] == 'reviewed-narrative'

@@ -40,7 +40,7 @@
 
 技术约束：Python统一主程序backend/xueya/server.py，学习领域backend/agent，复用主平台SQLite/Repository/JobQueue/预算/并发/模型账本；前端HTML/CSS/JS。所有AI走外部API，不引入本地模型、GPU/CUDA、Node后端或第二数据库。新路由/DTO兼容扩展，保留原HTTP/SSE契约和所有有效回归。
 
-当前电脑是否已有 .env 和服务配置需要先检查，不假定已随 Git 同步；不要输出、提交密钥，不覆盖已有配置，也不要把真实密钥放进测试/文档；不要擅自导入、归档、替换私人资料或付费重建向量。没有额外明确预算授权，不调用真实付费API。注意配置会通过setdefault读取.env：测试进程必须显式置空真实MIMO/RAG/TAVILY等密钥，使用临时root/data_dir和mock transport，并阻断未模拟的外部HTTP；不能仅删除环境变量。不要为测试启动或修改用户正在使用的私人服务。
+当前电脑是否已有 .env 和服务配置需要先检查，不假定已随 Git 同步；不要输出、提交密钥，不覆盖已有配置，也不要把真实密钥放进测试/文档；不要擅自导入、归档、替换私人资料或付费重建向量。没有额外明确预算授权，不调用真实付费API。注意配置会通过setdefault读取.env：测试进程必须显式置空真实DEEPSEEK/RAG/TAVILY等密钥，使用临时root/data_dir和mock transport，并阻断未模拟的外部HTTP；不能仅删除环境变量。不要为测试启动或修改用户正在使用的私人服务。
 
 按规格第13节逐阶段实施，每阶段做适当验证并持续进展，最终满足第14节全部验收。运行完整python -m pytest -q（包括tests/python与tests_python）、原前端和适用浏览器检查，保留新版RAG回归。实际视频另验官方播放；受控模型测试不冒充真实模型质量。测试失败先定位，既有失败用未改基线复现并如实记录，不删除测试或排除用例来报全绿。
 

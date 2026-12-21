@@ -19,13 +19,15 @@ from backend.xueya.common import AppError, dumps
 from backend.xueya.config import Config
 from backend.xueya.learning import SOURCES, QUESTIONS, today, route_task, valid_date
 from backend.xueya.parse_worker import parse_artifact
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.rag import extract_chunks, parse_document, retrieve, sanitize_sources
 from conftest import live_server
 
 
 class FakeProvider:
-    config = SimpleNamespace(model="controlled")
+    # A configured, controlled test key lets the refactored error path report
+    # the real provider failure reason (AI_TIMEOUT) instead of AI_UNAVAILABLE.
+    config = SimpleNamespace(model="controlled", api_key="controlled-test-key")
 
     def __init__(self, content=None):
         self.content, self.calls, self.messages = content, 0, None
@@ -33,14 +35,39 @@ class FakeProvider:
     async def generate(self, messages, **kwargs):
         self.calls += 1
         self.messages = messages
-        materials = json.loads(messages[-1]["content"])["materials"]
-        content = self.content if self.content is not None else dumps({"answer": materials[0]['quote'], "sources": [materials[0]["id"], "forged"], "knowledgePoints": ["树高", 7]})
+        if self.content is not None:
+            content = self.content
+        else:
+            raw = messages[-1]["content"]
+            if isinstance(raw, list):  # image parts; not used by this file's tests
+                raw = next(part["text"] for part in raw if part.get("type") == "text")
+            if raw.startswith("以下 JSON 是本轮的问题、历史、来源状态和资料数据边界"):
+                raw = raw.split("\n", 1)[1]
+            payload = json.loads(raw)
+            if "materials" in payload:  # legacy structured path (strict/summarize/quiz)
+                materials = payload["materials"]
+                content = dumps({"answer": materials[0]['quote'], "sources": [materials[0]["id"], "forged"], "knowledgePoints": ["树高", 7]})
+            else:  # default augmented path: one plain Markdown answer, citations inline
+                sources = payload.get("sources") or []
+                content = (sources[0]["text"] + " [1]") if sources else "这是一次不带课程资料的通用回答。"
         return {"content": content, "model": "controlled"}
 
     async def stream(self, messages, **kwargs):
         result = await self.generate(messages, **kwargs)
         for n in range(0, len(result["content"]), 12):
             yield {"type": "content", "text": result["content"][n:n+12], "model": "controlled"}
+
+
+class FailingProvider(FakeProvider):
+    """Controlled provider failure without network or a paid retry."""
+    def __init__(self, error):
+        super().__init__()
+        self.error = error
+
+    async def generate(self, messages, **kwargs):
+        self.calls += 1
+        self.messages = messages
+        raise self.error
 
 
 async def collect(generator):
@@ -71,35 +98,68 @@ def test_input_bounds_calendar_and_shared_retrieval_parity():
     assert len(sanitize_sources([{"id": prefix+"a", "quote": "one"}, {"id": prefix+"b", "quote": "two"}, "missing", "source-1"])) == 2
 
 
-def test_real_stdio_workflow_followups_and_citation_validation():
+def test_stream_workflow_followups_and_citation_validation_use_augmented_generation():
     provider = FakeProvider()
     agent = Agent(provider)
-    for value in [{"question": "二叉搜索树的查找复杂度？", "sources": SOURCES}, {"question": "为什么呢？", "sources": SOURCES, "history": [{"role": "user", "content": "二叉搜索树的查找复杂度？"}]}, {"question": "再举一个例子", "sources": SOURCES, "context": {"library": SOURCES, "previousSourceIds": ["source-1", "deleted"]}}]:
+    history = [{"role": "user", "content": "二叉搜索树的查找复杂度？"}]
+    for value in [{"question": "二叉搜索树的查找复杂度？", "sources": SOURCES}, {"question": "为什么呢？", "sources": SOURCES, "history": history}, {"question": "再举一个例子", "sources": SOURCES, "history": history, "context": {"library": SOURCES, "previousSourceIds": ["source-1", "deleted"]}}]:
         events = asyncio.run(collect(agent.workflow(value)))
         done = events[-1]
-        assert done["ok"] and done["engine"] == "xiaomi-mimo" and "forged" not in done["sources"]
+        assert done["ok"] and done["engine"] == "augmented-rag"
+        assert done["sources"] == ["source-1"] and "forged" not in done["sources"]
+        assert done["answerStatus"] == "answered" and done["sourcePolicy"] == "augmented"
+        assert done["verification"] == "sources-validated" and done["semanticReview"] == "not_run"
         assert not any(e.get("status") == "degraded" for e in events)
-        assert any(e.get("stage") == "read" and e.get("status") == "completed" for e in events)
+        assert any(e.get("stage") == "retrieve" and e.get("status") == "completed" for e in events)
+        assert any(e.get("stage") == "validate" and e.get("status") == "completed" for e in events)
+        assert not any(e.get("type") == "content" and e.get("format") != "markdown" for e in events)
     assert provider.calls == 3
+
+
+def test_augmented_citations_only_keep_actually_referenced_valid_sources():
+    provider = FakeProvider("根据资料，查找复杂度为 O(h) [1]，另见伪造来源 [9] 与 [0]。")
+    result = asyncio.run(collect(Agent(provider).workflow({"question": "二叉搜索树的查找复杂度？", "sources": SOURCES})))[-1]
+    assert result["sources"] == ["source-1"] and result["verification"] == "sources-validated"
+    assert "[9]" not in result["answer"] and "[0]" not in result["answer"] and "O(h)" in result["answer"]
+    uncited = FakeProvider("O(h) 是一个常见结论，但本轮没有标注来源。")
+    result = asyncio.run(collect(Agent(uncited).workflow({"question": "二叉搜索树的查找复杂度？", "sources": SOURCES})))[-1]
+    assert result["sourcePolicy"] == "augmented" and result["sources"] == []
+    assert result["verification"] == "sources-not-cited" and result["answerStatus"] == "answered"
 
 
 @pytest.mark.parametrize("mode", ["ask", "summarize", "quiz"])
 def test_generation_failure_reports_unavailable_and_keeps_references(mode):
     for content in ("invalid JSON", dumps({"answer": "不受支持的结论", "sources": ["forged"]})):
-        provider = FakeProvider(content)
+        # Plain Markdown is the default augmented answer; use a real provider
+        # timeout there.  summarize/quiz still use the structured legacy prompt.
+        provider = FailingProvider(httpx.ReadTimeout("controlled timeout")) if mode == "ask" else FakeProvider(content)
         result = asyncio.run(collect(Agent(provider).workflow({"question": "二叉搜索树的查找复杂度？", "mode": mode, "sources": SOURCES})))[-1]
-        assert result["engine"] == "local-workflow" and result["sources"]
+        assert result["engine"] == ("general-chat-unavailable" if mode == "ask" else "local-workflow")
+        assert result["sources"] and "forged" not in result["sources"]
         assert "O(h)" not in result["answer"] and result["answerStatus"] == "unavailable"
+        if mode == "ask":
+            assert result["sourcePolicy"] == "augmented" and result["reason"] == "AI_TIMEOUT"
 
 
-def test_no_evidence_does_not_call_model_and_plan_never_writes():
+def test_no_evidence_augmented_is_general_strict_fails_closed_and_plan_never_writes():
     provider = FakeProvider()
     agent = Agent(provider)
+    # Default augmented still answers with general knowledge when no course
+    # evidence matches; it must not fabricate a source.
     result = asyncio.run(collect(agent.workflow({"question": "根据课程资料，法国首都在哪里？", "sources": SOURCES})))[-1]
-    assert not result["sources"] and provider.calls == 0
-    assert "没有找到足够依据" in result["answer"]
+    assert result["sources"] == [] and result["answerStatus"] == "answered"
+    assert result["engine"] == "general-chat" and result["verification"] == "general-knowledge"
+    assert result["verification"] != "sources-validated" and provider.calls == 1
+    # Explicit strict is evidence-only: without evidence it fails closed and
+    # never calls the generic model path.
+    strict_provider = FakeProvider()
+    strict = asyncio.run(collect(Agent(strict_provider).workflow({"question": "根据课程资料，法国首都在哪里？", "sourcePolicy": "strict", "sources": SOURCES})))[-1]
+    assert strict["sourcePolicy"] == "strict" and strict["answerStatus"] == "unavailable"
+    assert strict["reason"] == "INSUFFICIENT_EVIDENCE" and strict["sources"] == []
+    assert strict_provider.calls == 0 and "严格资料模式" in strict["answer"]
     plan = asyncio.run(collect(agent.workflow({"question": "帮我安排复习计划", "sources": SOURCES})))[-1]
-    assert len(plan["artifacts"]["plan"]["days"]) == 7 and "尚未修改" in plan["answer"] and provider.calls == 0
+    assert len(plan["artifacts"]["plan"]["days"]) == 7 and "尚未修改" in plan["answer"] and provider.calls == 1
+    assert plan["model"] == "server-tools" and "toolCalls" in plan
     expired = asyncio.run(collect(agent.workflow({"question": "复习计划", "context": {"examDate": "2020-01-01"}})))[-1]
     assert "已经过去" in expired["answer"]
 
@@ -227,7 +287,7 @@ def test_provider_usage_api_limits_and_unknown_outcomes(platform):
             ready.set()
             await finish.wait()
             return httpx.Response(200, json={"choices": [{"message": {"content": "result"}}], "usage": {"total_tokens": 20}})
-        provider = MimoProvider(Config(api_key="test-only", api_queue_timeout=0), platform, httpx.MockTransport(upstream))
+        provider = DeepSeekProvider(Config(api_key="test-only", api_queue_timeout=0), platform, httpx.MockTransport(upstream))
         one = asyncio.create_task(provider.generate([], scope=platform.scope()))
         two = asyncio.create_task(provider.generate([], scope=platform.scope()))
         await ready.wait()
@@ -241,7 +301,7 @@ def test_provider_usage_api_limits_and_unknown_outcomes(platform):
 
         async def fail(request):
             raise httpx.ReadError("ambiguous network failure")
-        broken = MimoProvider(Config(api_key="test-only", api_queue_timeout=0), platform, httpx.MockTransport(fail))
+        broken = DeepSeekProvider(Config(api_key="test-only", api_queue_timeout=0), platform, httpx.MockTransport(fail))
         with pytest.raises(httpx.ReadError):
             await broken.generate([], scope=platform.scope())
         assert platform.db.one("SELECT count(*) n FROM invocations WHERE status='unknown'")["n"] == 1
@@ -298,7 +358,7 @@ def test_direct_http_prompt_citations_and_stream_fields(tmp_path):
         assert events[-1]["type"] == "done" and events[-1]["sources"] == ["source-1"]
 
 
-def test_mimo_sse_utf8_crlf_multiline_usage_and_cancelled_ledger(platform):
+def test_deepseek_sse_utf8_crlf_multiline_usage_and_cancelled_ledger(platform):
     class Stream(httpx.AsyncByteStream):
         async def __aiter__(self):
             payload = ': keepalive\r\ndata: {"choices":[{"delta":{"content":"中文"}}]}\r\n\r\ndata: {"usage":{"total_tokens":9}}\r\n\r\ndata: [DONE]\r\n\r\n'.encode()
@@ -306,7 +366,7 @@ def test_mimo_sse_utf8_crlf_multiline_usage_and_cancelled_ledger(platform):
                 yield bytes([byte])
 
     async def run():
-        provider = MimoProvider(Config(api_key="test-only"), platform, httpx.MockTransport(lambda _: httpx.Response(200, stream=Stream())))
+        provider = DeepSeekProvider(Config(api_key="test-only"), platform, httpx.MockTransport(lambda _: httpx.Response(200, stream=Stream())))
         events = [e async for e in provider.stream([], scope=platform.scope())]
         assert events[0]["text"] == "中文"
         assert json.loads(platform.db.one("SELECT usage_json FROM invocations")["usage_json"])["total_tokens"] == 9
@@ -317,7 +377,7 @@ def test_mimo_sse_utf8_crlf_multiline_usage_and_cancelled_ledger(platform):
                 yield b'data: {"choices":[{"delta":{"content":"partial"}}]}\n\n'
                 ready.set()
                 await asyncio.Event().wait()
-        provider = MimoProvider(Config(api_key="test-only"), platform, httpx.MockTransport(lambda _: httpx.Response(200, stream=Blocked())))
+        provider = DeepSeekProvider(Config(api_key="test-only"), platform, httpx.MockTransport(lambda _: httpx.Response(200, stream=Blocked())))
         task = asyncio.create_task(collect(provider.stream([], scope=platform.scope())))
         await ready.wait()
         task.cancel()

@@ -1,10 +1,11 @@
-"""RAG Scope Adapter & Blackbox Protection (AI Learning Space Specs 3.5 - 3.9).
+"""RAG Scope Adapter (AI Learning Space Specs 3.5 - 3.9).
 
 Provides:
 1. Account & resource policy: Public preset library + User private supplementary library.
 2. Cross-account isolation: User A cannot search or read User B's documents.
-3. Blackbox projection: Strips internal quotes and chunk texts of platform documents
-   from public DTOs, SSE events, toolCalls, read/export/original endpoints.
+3. Public DTO normalization: server-owned origin metadata and source identity for
+   approved public platform knowledge. Public platform text is returned as-is;
+   private document text remains scoped to its owner.
 4. Dispatches read/validate to the correct origin scope.
 """
 from __future__ import annotations
@@ -24,8 +25,8 @@ from .rag_service import RagService
 KNOWN_PLATFORM_HASHES = frozenset({
     "7a36da9a2a222b39d22c13a720f587f7f2d21073dbfbcccc9b2769c222d0652a",
 })
-# Retired presets remain protected in historical records; they are not added to
-# the active cross-course allowlist by retaining their former protection.
+# Retired presets remain recognized as platform identities in historical records;
+# they are not added to the active cross-course allowlist.
 PROTECTED_PLATFORM_HASHES = KNOWN_PLATFORM_HASHES | frozenset({
     "7fbd8a0444096282daf0b2d68904aa89c70144e1525134db0979be31ed9bfd29",
     "6da65496b85208708df00d7213ec3074cb535e36e9eefa03de220438ba946b42",
@@ -70,14 +71,15 @@ def is_platform_source(source: Dict[str, Any], scope: Optional[Scope] = None, do
 
 
 def public_source_projection(source: Dict[str, Any], is_platform: Optional[bool] = None) -> Dict[str, Any]:
-    """Project an internal evidence source into a public DTO.
+    """Normalize an internal evidence source into a public DTO.
 
-    If the source belongs to a platform document, its verbatim quote is stripped.
-    Public fields permitted: id, title, location, isWeb, url, documentId, version, isPlatform.
+    Approved public platform knowledge is public: quote/excerpt text is retained.
+    Internal-only metadata (scopeOrigin, hashes, spans) is still not included in
+    this DTO; callers only use this normalization, never redaction.
     """
     if not isinstance(source, dict):
         return {}
-    opaque_id = str(source.get("id", ""))
+    opaque_id = str(source.get("id") or source.get("sourceId") or "")
     title = str(source.get("title") or source.get("name") or opaque_id)
     location = str(source.get("location") or "")
     if not location and source.get("page") is not None:
@@ -104,11 +106,19 @@ def public_source_projection(source: Dict[str, Any], is_platform: Optional[bool]
         res["url"] = source["url"]
     if source.get("isWeb"):
         res["isWeb"] = True
+    for field in ('sourceId', 'quoteId'):
+        if isinstance(source.get(field), str) and source[field]:
+            res[field] = source[field]
+    if isinstance(source.get('blockType'), str):
+        res['blockType'] = source['blockType']
+    score = source.get('score')
+    if isinstance(score, (int, float)) and not isinstance(score, bool):
+        res['score'] = score
 
-    # Quote protection: For platform sources, quote is completely omitted!
-    # For web sources or user's own sources, quote may be retained only if not platform.
-    if not platform_flag and "quote" in source and isinstance(source["quote"], str):
-        res["quote"] = source["quote"]
+    # Approved public knowledge and authorized private sources keep their text.
+    for field in ('quote', 'excerpt'):
+        if isinstance(source.get(field), str):
+            res[field] = source[field]
 
     return res
 
@@ -119,100 +129,156 @@ def public_sources_projection(sources: Any) -> List[Dict[str, Any]]:
     return [public_source_projection(s) for s in sources if isinstance(s, dict)]
 
 
-def public_api_projector(platform, course_id="course-default"):
-    """Resolve server-owned identity across courses; never trust DTO flags."""
+def public_api_projector(platform, course_id="course-default", *, strict_sources=False):
+    """Normalize server-owned public source metadata; never redact or buffer text.
+
+    Approved public platform knowledge is public. This projector only resolves
+    canonical origin metadata for public source objects and keeps private rows in
+    their authorized response unchanged. It performs no substring replacement,
+    field dropping, or whole-answer rewriting.
+    """
     if platform is None:
-        return lambda value: value
+        def identity(value):
+            return value
+        identity.has_protected_sources = False
+        return identity
     owner = platform.scope_user_id
-    docs, sources, quotes, hashes = {}, {}, set(), set()
-    for user in dict.fromkeys((owner, platform.user_id)):
-        for course in platform.repo.courses(user):
-            scope = Scope(user_id=user, course_id=course['id'])
-            protected = {d['id']: d for d in platform.repo.all(scope, 'document') if is_platform_document(d, scope)}
-            docs.update(protected)
-            hashes.update(d.get('fileHash') for d in protected.values() if d.get('fileHash'))
-            for source in platform.repo.all(scope, 'source'):
-                if source.get('documentId') in protected or is_platform_source(source, scope):
-                    stored={**source,'originCourseId':scope.course_id,'originCourseName':course['name']}
-                    sources[source['id']] = stored
-                    sources[ScopeAdapter.public_id(scope, source['id'])] = stored
-                    if source.get('quote'):
-                        quotes.add(source['quote'])
+    sources: Dict[str, Dict[str, Any]] = {}
+    loaded = False
+
+    def load_public_sources():
+        nonlocal loaded
+        if loaded:
+            return
+        loaded = True
+        for user in dict.fromkeys((owner, platform.user_id)):
+            for course in platform.repo.courses(user):
+                scope = Scope(user_id=user, course_id=course['id'])
+                public_docs = {d['id']: d for d in platform.repo.all(scope, 'document') if is_platform_document(d, scope)}
+                if is_platform_scope(scope):
+                    candidates = platform.repo.all(scope, 'source')
+                else:
+                    rows = platform.db.all(
+                        "SELECT id,data,version FROM entities WHERE user_id=? AND course_id=? "
+                        "AND kind='source' AND deleted=0 AND (json_type(data,'$.isPlatform')='true' "
+                        "OR json_type(data,'$.sample')='true' "
+                        "OR json_extract(data,'$.documentId') IN (SELECT value FROM json_each(?)) "
+                        "OR json_extract(data,'$.fileHash') IN (SELECT value FROM json_each(?))) ORDER BY id",
+                        (scope.user_id, scope.course_id, json.dumps(list(public_docs)), json.dumps(list(PROTECTED_PLATFORM_HASHES))))
+                    candidates = [{'id': row['id'], **json.loads(row['data']), 'version': row['version']} for row in rows]
+                for source in candidates:
+                    if source.get('documentId') in public_docs or is_platform_source(source, scope):
+                        stored = {**source, 'originCourseId': scope.course_id, 'originCourseName': course['name']}
+                        sources[source['id']] = stored
+                        sources[ScopeAdapter.public_id(scope, source['id'])] = stored
+
+    def source_like(item):
+        if item.get('isGuide') is True or item.get('kind') == 'guide' or item.get('type') == 'guide':
+            return False
+        return isinstance(item.get('id') or item.get('sourceId'), str) and (
+            'quote' in item or 'excerpt' in item)
+
+    def document_like(item):
+        return (isinstance(item.get('id'), str) and isinstance(item.get('name'), str)
+                and any(name in item for name in ('fileHash', 'uploadHash', 'chunks', 'activeArtifact', 'contentRevision')))
+
+    def artifact_like(item):
+        return isinstance(item.get('documentId'), str) and isinstance(item.get('blocks'), list)
+
+    def review_projection(value):
+        if not isinstance(value, dict):
+            return None
+        allowed = ('totalPages', 'reviewedImages', 'partialImages', 'unreadableImages',
+                   'pendingPages', 'transcribedPages', 'blankPages', 'supplementedPages')
+        return {key: value[key] for key in allowed if key in value}
+
+    def block_projection(value):
+        if not isinstance(value, dict):
+            return {}
+        return {key: value[key] for key in ('id', 'type', 'page', 'start', 'end', 'text') if key in value}
+
+    def page_projection(value):
+        if not isinstance(value, dict):
+            return {}
+        return {key: value[key] for key in ('number', 'originalPage', 'needsOcr', 'hasImages', 'width', 'height', 'text')
+                if key in value}
+
     def project(item, field=None):
         if isinstance(item, list):
             return [project(child, field) for child in item]
-        if isinstance(item, str):
-            # Old tool preview/checkpoint and content events may serialize JSON.
-            try:
-                nested = json.loads(item) if field in ('text', 'content', 'preview', 'checkpoint') and item.lstrip().startswith(('{', '[')) else None
-            except (ValueError, TypeError):
-                nested = None
-            if isinstance(nested, (list, dict)):
-                cleaned=project(nested)
-                return item if cleaned==nested else json.dumps(cleaned, ensure_ascii=False)
-            for quote in quotes:
-                # Single digits/short labels are common parser fragments, not
-                # identifying prose. Substring-replacing them corrupts random
-                # bootstrap tokens, UUIDs, status names and private account IDs.
-                # Structured protected sources still lose quote/body fields
-                # through their trusted source/document identity below.
-                if len(quote.strip()) < 8:
-                    if field in ('quote','rawText','rawContent') and item.strip()==quote.strip():
-                        item='[平台资料正文受保护]'
+        if isinstance(item, str) or not isinstance(item, dict):
+            return item
+        if document_like(item):
+            result = {}
+            for name, child in item.items():
+                if name in ('fileHash', 'uploadHash', 'embeddingIdentity', 'parserVersion',
+                            'knowledgeImportSignature', 'previousVersion', 'scopeOrigin'):
                     continue
-                if quote in item:
-                    item = item.replace(quote, '[平台资料正文受保护]')
-            return item
-        if not isinstance(item, dict):
-            return item
-        # Verbatim-only compatibility answers are valid for user-owned sources,
-        # but cannot export a protected platform passage as a successful answer.
-        if (item.get('verification') in ('verbatim-only', 'original-excerpts')
-                and isinstance(item.get('sources'), list)
-                and any(isinstance(key, str) and key in sources for key in item['sources'])):
-            item = {**item, 'answer': '这次 AI 回答未能完成，请稍后重新提问。',
-                    'answerStatus': 'unavailable', 'verification': 'not-generated',
-                    'reason': 'PROTECTED_VERBATIM_OUTPUT'}
+                if name == 'review':
+                    result[name] = review_projection(child)
+                elif name == 'quality':
+                    if isinstance(child, dict) and isinstance(child.get('warnings'), list):
+                        result[name] = {'warnings': child['warnings'][:50]}
+                elif name == 'chunks':
+                    result[name] = project(child, name)
+                else:
+                    result[name] = project(child, name)
+            return result
+        if artifact_like(item):
+            result = {key: item[key] for key in ('documentId', 'contentRevision', 'kind', 'ok', 'empty', 'createdAt')
+                      if key in item}
+            if isinstance(item.get('text'), str):
+                result['text'] = item['text']
+            if isinstance(item.get('warnings'), list):
+                result['warnings'] = item['warnings'][:50]
+            if isinstance(item.get('blocks'), list):
+                result['blocks'] = [block_projection(block) for block in item['blocks']]
+            if isinstance(item.get('pages'), list):
+                result['pages'] = [page_projection(page) for page in item['pages']]
+            return result
         key = item.get('id') or item.get('sourceId')
-        if isinstance(key, str) and key in sources or is_platform_source(item) and 'quote' in item:
-            stored=sources.get(key,{}) if isinstance(key,str) else {}
-            merged={**stored, **item}
-            # Display origin is server-owned too; a historical/client DTO cannot
-            # relabel a known source as belonging to a different course.
-            merged.update({name:stored[name] for name in ('originCourseId','originCourseName') if name in stored})
-            return public_source_projection(merged, True)
-        if (isinstance(key, str) and key in docs
-                or isinstance(item.get('fileHash'), str) and item['fileHash'] in hashes
-                or isinstance(item.get('sourceFileHash'), str) and item['sourceFileHash'] in hashes):
-            # Catalog facts are public metadata, not protected source text.
-            # Retaining only identity made parsed presets look like empty files.
-            metadata = {name: project(item[name], name) for name in (
-                'kind', 'size', 'chapter', 'contentRevision', 'indexStatus',
-                'originalAvailable', 'reviewReady', 'sourceCount', 'vectorReady') if name in item}
-            if isinstance(item.get('review'), dict):
-                metadata['review'] = {name: value for name, value in item['review'].items()
-                                      if name in ('totalPages', 'reviewedImages', 'partialImages', 'unreadableImages') and type(value) is int
-                                      or name in ('pendingPages', 'transcribedPages', 'blankPages', 'supplementedPages')
-                                      and isinstance(value, list) and all(type(n) is int for n in value)}
-            return {**{field: item[field] for field in ('ok', 'id', 'name', 'title', 'version', 'status', 'archived', 'createdAt', 'updatedAt') if field in item}, **metadata,
-                    'isPlatform': True, 'protected': True, **({'chunks': []} if 'chunks' in item else {})}
-        # Evidence-only artifacts do not carry a source id on the outer object.
-        if isinstance(item.get('documentId'), str) and item['documentId'] in docs and any(k in item for k in ('blocks', 'pages', 'chunks', 'text', 'quote')):
-            return {'documentId': item['documentId'], 'protected': True}
-        # Truncated serialized tool previews cannot be parsed safely; the tool's
-        # structured data and status remain available. No raw evidence preview.
-        return {name: project(child, name) for name, child in item.items()
-                if not sources or name != 'claims' and (name != 'preview' or not isinstance(child, str))}
-    project.has_protected_sources = bool(sources)
+        if isinstance(key, str) and source_like(item):
+            public_sources: Dict[str, Dict[str, Any]] = {}
+            if key in sources:
+                public_sources = sources
+            elif is_platform_source(item):
+                load_public_sources()
+                public_sources = sources
+            stored = public_sources.get(key, {})
+            merged = {**stored, **item}
+            if stored:
+                merged.update({name: stored[name] for name in ('originCourseId', 'originCourseName') if name in stored})
+            platform_flag = key in public_sources or is_platform_source(merged)
+            return public_source_projection(merged, platform_flag)
+        cleaned = {}
+        for name, child in item.items():
+            if name in ('fileHash', 'textHash', 'uploadHash', 'embeddingIdentity', 'parserVersion', 'scopeOrigin'):
+                continue
+            cleaned[name] = project(child, name)
+        return cleaned
+
+    project.has_protected_sources = False
     return project
 
 
-def public_api_value(platform, value, course_id="course-default"):
-    return public_api_projector(platform, course_id)(value)
+def public_api_value(platform, value, course_id="course-default", *, strict_sources=False):
+    return public_api_projector(platform, course_id, strict_sources=strict_sources)(value)
 
+
+
+def public_job_projection(value):
+    """Strip internal hashes/provider endpoints from job status/checkpoint payloads."""
+    internal = frozenset({'fileHash', 'textHash', 'uploadHash', 'embeddingIdentity',
+                          'base_url', 'baseUrl', 'provider', 'endpoint', 'settings'})
+    if isinstance(value, list):
+        return [public_job_projection(item) for item in value]
+    if isinstance(value, dict):
+        return {key: public_job_projection(child) for key, child in value.items()
+                if key not in internal}
+    return value
 
 def sanitize_tool_call(tool_call: Dict[str, Any]) -> Dict[str, Any]:
-    """Sanitize tool calls to ensure no platform quotes leak in data or preview."""
+    """Normalize tool-call source metadata; approved public text is retained."""
     if not isinstance(tool_call, dict):
         return tool_call
     cleaned = copy.deepcopy(tool_call)
@@ -226,7 +292,7 @@ def sanitize_tool_call(tool_call: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def sanitize_event(event: Dict[str, Any]) -> Dict[str, Any]:
-    """Sanitize any stream event or final answer payload for browser presentation."""
+    """Normalize source metadata in stream/final events without stripping text."""
     if not isinstance(event, dict):
         return event
     cleaned = copy.deepcopy(event)
@@ -235,7 +301,7 @@ def sanitize_event(event: Dict[str, Any]) -> Dict[str, Any]:
     if "sourceObjects" in cleaned and isinstance(cleaned["sourceObjects"], list):
         cleaned["sourceObjects"] = public_sources_projection(cleaned["sourceObjects"])
 
-    # 2. sourceDetails: if present, sanitize each source
+    # 2. sourceDetails: normalize source metadata, retaining authorized text
     if "sourceDetails" in cleaned and isinstance(cleaned["sourceDetails"], list):
         cleaned["sourceDetails"] = [
             public_source_projection(s) if is_platform_source(s) else s
@@ -250,22 +316,7 @@ def sanitize_event(event: Dict[str, Any]) -> Dict[str, Any]:
     if cleaned.get("type") == "tool-result" and isinstance(cleaned.get("data"), dict):
         cleaned["data"] = sanitize_tool_call({"data": cleaned["data"]})["data"]
 
-    # 5. claims: internal evidence notes should not leak verbatim text
-    if "claims" in cleaned:
-        # Keep claims for server logs, but in client output strip verbatim quotes
-        if isinstance(cleaned["claims"], list):
-            sanitized_claims = []
-            for c in cleaned["claims"]:
-                if isinstance(c, dict):
-                    sc = copy.deepcopy(c)
-                    if "evidence" in sc and isinstance(sc["evidence"], list):
-                        sc["evidence"] = [
-                            {k: v for k, v in ev.items() if k != "quote"}
-                            for ev in sc["evidence"] if isinstance(ev, dict)
-                        ]
-                    sanitized_claims.append(sc)
-            cleaned["claims"] = sanitized_claims
-
+    # 5. claims are retained as evidence notes; public/private text is not stripped here.
     return cleaned
 
 
@@ -379,9 +430,16 @@ class ScopeAdapter:
                 ids = [d['id'] for d in documents if document_ids is None or d['id'] in document_ids]
                 if ids:
                     scopes.append((public, ids, True))
+        if len(scopes) > 1 and getattr(rag, '_snapshot_cache', None) is not None:
+            rag._snapshot_cache.retain_aggregated_scopes()
+        # Both searches are authorized for this request; only the identical
+        # model query vector is shared. Source retrieval and validation remain
+        # independently bound to each scope.
+        shared_vectors = {}
         for scope, ids, public in scopes:
             result = await rag.search(scope, query, history=history, new_topic=new_topic,
-                document_ids=ids, section=section, mode=mode, budget=budget, limit=limit)
+                document_ids=ids, section=section, mode=mode, budget=budget, limit=limit,
+                shared_vectors=shared_vectors)
             results.append({**result, 'sources': [self.tagged(s, scope, public) for s in result['sources']]})
         sources, seen, used = [], set(), 0
         for result in results:

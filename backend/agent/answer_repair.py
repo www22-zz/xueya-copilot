@@ -113,9 +113,9 @@ def _result(selected, response, failure):
                 source_details.append(ref)
     return {'ok': True, 'answer': answer, 'sources': ids, 'sourceDetails': source_details,
             'knowledgePoints': [], 'claims': claims,
-            'model': (response.get('model') if isinstance(response, dict) else None) or 'xiaomi-mimo',
+            'model': (response.get('model') if isinstance(response, dict) else None) or 'deepseek',
             'usage': response.get('usage') if isinstance(response, dict) else None,
-            'engine': 'xiaomi-mimo', 'verification': 'repaired-excerpts',
+            'engine': 'deepseek', 'verification': 'repaired-excerpts',
             'repair': {'mode': 'excerpt', 'reason': failure}}
 
 

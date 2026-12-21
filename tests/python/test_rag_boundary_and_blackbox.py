@@ -20,7 +20,7 @@ from backend.xueya.rag_scope_adapter import (
 )
 
 
-def test_public_source_projection_protects_platform_quotes():
+def test_public_source_projection_keeps_platform_text_and_metadata():
     platform_source = {
         "id": "chunk-test1",
         "title": "数据结构与算法",
@@ -35,8 +35,9 @@ def test_public_source_projection_protects_platform_quotes():
     assert projected["title"] == "数据结构与算法"
     assert projected["location"] == "第1章第2节"
     assert projected["isPlatform"] is True
-    # Quote MUST be completely stripped for platform sources
-    assert "quote" not in projected
+    # Approved public knowledge retains its original quote text.
+    assert projected["quote"] == platform_source["quote"]
+    assert "protected" not in projected
 
     # Personal source retains quote if provided
     personal_source = {
@@ -53,7 +54,7 @@ def test_public_source_projection_protects_platform_quotes():
     assert projected_personal["isPlatform"] is False
 
 
-def test_sanitize_tool_call_and_events():
+def test_sanitize_tool_call_and_events_keep_public_text():
     tool_call = {
         "id": "1",
         "tool": "search_materials",
@@ -65,14 +66,14 @@ def test_sanitize_tool_call_and_events():
                     "id": "chunk-preset",
                     "title": "教材第3章",
                     "location": "第90页",
-                    "quote": "绝密正文不得输出",
+                    "quote": "公共平台原文保留",
                     "isPlatform": True,
                 }
             ]
         }
     }
     sanitized = sanitize_tool_call(tool_call)
-    assert "quote" not in sanitized["data"]["sources"][0]
+    assert sanitized["data"]["sources"][0]["quote"] == "公共平台原文保留"
 
     event = {
         "type": "done",
@@ -84,7 +85,7 @@ def test_sanitize_tool_call_and_events():
                 "id": "chunk-preset",
                 "title": "教材第3章",
                 "location": "第90页",
-                "quote": "绝密正文不得输出",
+                "quote": "公共平台原文保留",
                 "isPlatform": True,
             }
         ],
@@ -92,14 +93,15 @@ def test_sanitize_tool_call_and_events():
         "claims": [
             {
                 "text": "栈是先进后出",
-                "evidence": [{"sourceId": "chunk-preset", "quote": "绝密正文不得输出"}]
+                "evidence": [{"sourceId": "chunk-preset", "quote": "公共平台原文保留"}]
             }
         ]
     }
     sanitized_event = sanitize_event(event)
-    assert "quote" not in sanitized_event["sourceObjects"][0]
-    assert "quote" not in sanitized_event["toolCalls"][0]["data"]["sources"][0]
-    assert "quote" not in sanitized_event["claims"][0]["evidence"][0]
+    assert sanitized_event["answer"] == "栈是先进后出结构"
+    assert sanitized_event["sourceObjects"][0]["quote"] == "公共平台原文保留"
+    assert sanitized_event["toolCalls"][0]["data"]["sources"][0]["quote"] == "公共平台原文保留"
+    assert sanitized_event["claims"][0]["evidence"][0]["quote"] == "公共平台原文保留"
 
 
 def test_platform_blackbox_http_endpoints(tmp_path, http_root):
@@ -122,33 +124,39 @@ def test_platform_blackbox_http_endpoints(tmp_path, http_root):
         saved_doc = app.state.platform.repo.read(scope, "document", doc_id)
         app.state.platform.repo.put(scope, "document", doc_id, {**saved_doc["value"], "isPlatform": True}, saved_doc["version"])
 
-        # 2. Test original download -> Should return 403 Forbidden!
+        # 2. Public platform knowledge is approved public: original and export
+        # remain available within its owning scope and retain their text.
         res_orig = client.get(f"/api/platform/rag/original?documentId={doc_id}", headers=headers)
-        assert res_orig.status_code == 403
-        assert res_orig.json().get("error") == "FORBIDDEN_PLATFORM_DOCUMENT"
+        assert res_orig.status_code == 200
+        assert b"Platform textbook text." in res_orig.content
 
-        # 3. Test export -> Should return empty chunks and protected=True
+        # 3. Export returns real parsed chunks/text without protection stripping.
         res_exp = client.get(f"/api/platform/rag/export?documentId={doc_id}", headers=headers)
         assert res_exp.status_code == 200
-        assert res_exp.json().get("protected") is True
-        assert res_exp.json().get("chunks") == []
+        exported = res_exp.json()
+        assert "Platform textbook text." in res_exp.text
+        assert "Platform textbook text." in exported["artifact"]["text"]
+        assert exported["document"]["id"] == doc_id
 
-        # A source without its own isPlatform flag still inherits protection
-        # from the server-owned document, through read/list/search projections.
-        source = app.state.platform.repo.all(scope, 'source')[0]
+        # A source without its own isPlatform flag still inherits public platform
+        # identity from the server-owned document, through read/list/search.
+        source = next(s for s in app.state.platform.repo.all(scope, 'source')
+                      if 'Platform textbook text.' in s['quote'])
         read = client.get('/api/platform/rag/read',params={'sourceId':source['id']},headers=headers)
-        assert read.json()['protected'] is True
-        assert 'Platform textbook text.' not in read.text
+        assert read.status_code == 200
+        assert read.json()['source']['isPlatform'] is True
+        assert 'Platform textbook text.' in read.json()['source']['quote']
         entities=client.get('/api/platform/entities?kind=source',headers=headers)
-        assert 'Platform textbook text.' not in entities.text
+        assert 'Platform textbook text.' in entities.text
         from backend.xueya.rag_scope_adapter import public_api_value
         payload={'type':'done','answer':'这是AI整理的解释','sourceObjects':[{'id':source['id'],'quote':'Platform textbook text.'}],
                  'toolCalls':[{'data':{'source':{'id':source['id'],'quote':'Platform textbook text.'}}}]}
-        sanitized=public_api_value(app.state.platform,payload)
-        assert sanitized['answer']==payload['answer']
-        assert 'Platform textbook text.' not in __import__('json').dumps(sanitized)
+        projected=public_api_value(app.state.platform,payload)
+        assert projected['answer']==payload['answer']
+        assert projected['sourceObjects'][0]['quote'] == 'Platform textbook text.'
+        assert projected['toolCalls'][0]['data']['source']['quote'] == 'Platform textbook text.'
 
-        # 4. Now upload a user's personal document
+        # 4. Now upload a user's personal document; private access still works.
         personal_job = rag.upload(scope, b"# Personal\nMy private notes.", "personal_notes.md", "idemp-personal")
         asyncio.run(completed(app.state.platform, personal_job))
         personal_id = next(d["id"] for d in app.state.platform.repo.all(scope, "document") if d["name"] == "personal_notes.md")

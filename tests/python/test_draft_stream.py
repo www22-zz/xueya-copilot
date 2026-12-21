@@ -1,4 +1,10 @@
-"""Draft preview events are display-only and never become verified content."""
+"""Legacy draft previews are inert for augmented answers; only real Markdown streams.
+
+`draft_streaming` used to preview speculative claim text before verification.  The
+default augmented path is now a single Markdown generation with real content SSE, so
+no draft events are emitted for either flag value.  The strict path publishes only
+after review; the `start_early_review` helper is still exercised by its unit tests.
+"""
 import asyncio
 import json
 from types import SimpleNamespace
@@ -8,12 +14,7 @@ from backend.xueya.agent import Agent, start_early_review
 SOURCE = {'id': 'queue-1', 'documentId': 'doc-1', 'title': '队列', 'location': '第1页',
           'version': '3', 'quote': '队列遵循先进先出。队尾入队，队首出队。', 'keywords': ['队列']}
 
-RESPONSE = json.dumps({
-    'claims': [{'text': '队列是一种先进先出的结构。', 'kind': 'paraphrase',
-                'evidence': [{'sourceId': SOURCE['id'], 'quote': '队列遵循先进先出。'}]}],
-    'answer': 'DRAFT-ANSWER-TEXT',
-    'sources': [SOURCE['id']],
-}, ensure_ascii=False)
+RESPONSE = '队列是一种先进先出的结构。'
 
 
 def chunks(text, size=7):
@@ -48,28 +49,31 @@ async def _collect(stream):
     return [event async for event in stream]
 
 
-def test_draft_events_precede_done_and_stay_out_of_verified_content():
-    events = run()
-    drafts = [event for event in events if event['type'] == 'draft']
-    assert drafts and all(event.get('draft') is True for event in drafts)
-    resets = [index for index, event in enumerate(drafts) if event.get('reset') is True]
-    assert len(resets) == 1
-    # Claims are previewed first, then the preview resets to the answer prose.
-    assert '队列是一种先进先出的结构。' in ''.join(event['text'] for event in drafts[:resets[0]])
-    assert ''.join(event['text'] for event in drafts[resets[0]+1:]) == 'DRAFT-ANSWER-TEXT'
+def content_answer(events):
+    blocks = [event for event in events if event.get('type') == 'content']
+    assert blocks and all(block.get('format') == 'markdown' for block in blocks)
+    return json.loads(''.join(block.get('text', '') for block in blocks))['answer']
+
+
+def test_default_augmented_ignores_legacy_draft_streaming():
+    events = run(draft_streaming=True)
+    assert not any(event['type'] == 'draft' for event in events), \
+        'draft previews are not part of the default augmented path'
     done = events[-1]
-    assert done['type'] == 'done'
-    assert events.index(drafts[-1]) < len(events)-1
-    assert 'DRAFT-ANSWER-TEXT' not in ''.join(event.get('text', '') for event in events
-                                             if event['type'] == 'content')
-    # The rejected prose must never be published as a verified answer.
-    assert 'DRAFT-ANSWER-TEXT' not in done['answer']
-    assert done['answerStatus'] == 'unavailable'
+    assert done['type'] == 'done' and done['answer'] == RESPONSE
+    assert content_answer(events) == RESPONSE
+    assert done['sourcePolicy'] == 'augmented' and done['answerStatus'] == 'answered'
+    assert done['semanticReview'] == 'not_run'
+    assert 'claims' not in done and 'proseReview' not in done
+    # The only validate step reports source cleanup; no claims/prose review stage runs.
+    assert not any('核对 claims' in (event.get('label') or '') or '证据核对' in (event.get('label') or '')
+                   for event in events)
 
 
 def test_draft_streaming_disabled_emits_no_preview():
     events = run(draft_streaming=False)
     assert not any(event['type'] == 'draft' for event in events)
+    assert content_answer(events) == RESPONSE and events[-1]['answer'] == RESPONSE
 
 
 class Review:

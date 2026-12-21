@@ -24,7 +24,7 @@ def main():
     with (output/'server.log').open('w', encoding='utf-8') as log:
         def start():
             nonlocal process
-            process = subprocess.Popen([sys.executable, '-m', 'backend.xueya.server'], cwd=ROOT, stdout=log, stderr=log, env={**os.environ, 'PYTHONUTF8': '1', 'PORT':str(port),'XUEYA_DATA_DIR':str(data),'MIMO_API_KEY':'','XUEYA_AUTO_IMPORT_DEMO':'0'})
+            process = subprocess.Popen([sys.executable, '-m', 'backend.xueya.server'], cwd=ROOT, stdout=log, stderr=log, env={**os.environ, 'PYTHONUTF8': '1', 'PORT':str(port),'XUEYA_DATA_DIR':str(data),'DEEPSEEK_API_KEY':'','XUEYA_AUTO_IMPORT_DEMO':'0'})
             for _ in range(100):
                 try:
                     if httpx.get(base+'/api/health', timeout=1).status_code == 200:

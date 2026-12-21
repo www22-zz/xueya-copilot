@@ -87,7 +87,10 @@ def main():
     config = load_config()
     identity = json.loads((config.data_dir / 'server.json').read_text(encoding='utf-8'))
     base = 'http://127.0.0.1:' + str(int(identity['port']))
-    if not launch.ready(base, identity['instanceId']):
+    if not launch.wait_ready(base, identity['instanceId'], timeout=8.0):
+        if launch.existing_service_busy(identity):
+            print('本地服务仍在运行但当前响应较慢，页面已请求打开；如尚未加载请稍后刷新。', flush=True)
+            return
         raise RuntimeError('本地服务健康检查失败')
     with build_opener(ProxyHandler({})).open(base + '/', timeout=5) as response:
         if response.status != 200:

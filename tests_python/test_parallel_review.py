@@ -8,7 +8,7 @@ import pytest
 from backend.xueya.common import dumps
 from backend.xueya.config import Config
 from backend.xueya.evidence_review import SYSTEM, EvidenceReviewer
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.qa_latency import ResponseTiming, current_timing
 
 QUOTE = '队列遵循先进先出，入队在队尾，出队在队首。'
@@ -22,7 +22,7 @@ def claim(text, kind='paraphrase'):
 def make_reviewer(handler, **options):
     options.setdefault('api_key', 'offline-only')
     config = Config(**options)
-    return EvidenceReviewer(MimoProvider(config, transport=httpx.MockTransport(handler)), None)
+    return EvidenceReviewer(DeepSeekProvider(config, transport=httpx.MockTransport(handler)), None)
 
 
 def batch_of(body):

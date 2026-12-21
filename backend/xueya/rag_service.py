@@ -18,7 +18,22 @@ from .parse_worker import parse_artifact
 from .rag_api import borrowed_api_permit
 from .document_limits import document_limit
 from .rag_parse import KINDS, assemble, quality, structured_chunks, text_blocks
-from .rag_search import compress, conflicts, exact, fuse, lexical, normalize, preserve_definitions, preserve_sections, rewrite_query
+from .rag_search import compress, conflicts, exact, fuse, lexical, normalize, preserve_definitions, preserve_sections, relevant_lexical, rewrite_query
+from .corpus_cache import SEARCH_EXECUTOR
+from .qa_latency import current_timing
+
+
+def _retrieval_elapsed(timing, phase, started):
+    if timing is not None:
+        timing.phases[phase] = timing.phases.get(phase, 0) + (time.perf_counter() - started) * 1000
+
+
+async def _timed_search(timing, phase, func, *args, **kwargs):
+    started = time.perf_counter()
+    try:
+        return await asyncio.wrap_future(SEARCH_EXECUTOR.submit(func, *args, **kwargs))
+    finally:
+        _retrieval_elapsed(timing, phase, started)
 
 
 class RagService:
@@ -26,6 +41,8 @@ class RagService:
         self.p, self.repo = platform, platform.repo
         self.embedding, self.ocr, self.rerank = embedding, ocr, rerank
         self.on_publish = None
+        self._snapshot_cache = None
+        self._parallel_retrieval = False
         for name, handler in (("rag-parse", self.parse_job), ("rag-ocr", self.ocr_job), ("rag-index", self.index_job)):
             platform.jobs.register(name, handler)
         from .prepared_pdf import PreparedPdf
@@ -189,7 +206,7 @@ class RagService:
         doc = self._job_doc(scope, args, "rag-parse")
         progress({"percent": 10, "label": "提取结构与真实位置"})
         parsed = await parse_artifact(self.p.files.read(doc["fileHash"]), doc["kind"])
-        checkpoint({"documentId": doc["id"], "fileHash": doc["fileHash"], "stage": "parsed"})
+        checkpoint({"documentId": doc["id"], "stage": "parsed"})
         result = commit(lambda: self._publish(scope, doc, parsed))
         progress({"percent": 100, "label": "资料版本已保存"})
         return result
@@ -286,10 +303,19 @@ class RagService:
     def validate(self, scope, citation):
         require(isinstance(citation, dict), "INVALID_CITATION")
         source = self.read(scope, citation.get("id"))
-        for key in ("documentId", "documentRevision", "fileHash", "textHash", "page", "blockId", "version"):
+        for key in ("documentId", "documentRevision", "version"):
             require(key in citation and citation[key] == source.get(key), "INVALID_CITATION")
+        # Legacy raw citations carry every integrity field; projected public
+        # citations omit internal hashes/spans, so only supplied fields are
+        # compared and the quote itself must match the stored source exactly.
+        for key in ("fileHash", "textHash", "page", "blockId"):
+            if key in citation:
+                require(citation[key] == source.get(key), "INVALID_CITATION")
         start, end, quote = citation.get("start"), citation.get("end"), citation.get("quote")
-        require(type(start) is int and type(end) is int and source["start"] <= start < end <= source["end"] and isinstance(quote, str) and len(quote) == end-start and source["quote"][start-source["start"]:end-source["start"]] == quote, "INVALID_CITATION")
+        if start is None and end is None:
+            require(isinstance(quote, str) and quote == source["quote"], "INVALID_CITATION")
+        else:
+            require(type(start) is int and type(end) is int and source["start"] <= start < end <= source["end"] and isinstance(quote, str) and len(quote) == end-start and source["quote"][start-source["start"]:end-source["start"]] == quote, "INVALID_CITATION")
         return True
 
     @staticmethod
@@ -345,7 +371,10 @@ class RagService:
                     old = self.repo.read(scope, "vector", key, include_deleted=True)
                     self.repo.put(scope, "vector", key, {"identity": identity, "textHash": digest(text), "values": vector}, old["version"] if old else 0)
             commit(save_batch)
-            checkpoint({"documentId": doc["id"], "model": identity, "completed": min(offset+16, len(missing))})
+            checkpoint({"documentId": doc["id"], "model": identity.get("model") if isinstance(identity, dict) else identity,
+                        "revision": identity.get("revision") if isinstance(identity, dict) else None,
+                        "dimension": identity.get("dimension") if isinstance(identity, dict) else None,
+                        "completed": min(offset+16, len(missing))})
             progress({"percent": int(90*min(offset+16, len(missing))/max(1, len(missing))), "label": "向量批次已缓存"})
         def promote():
             current = self.document(scope, doc["id"], active=True)
@@ -355,14 +384,179 @@ class RagService:
             return {"documentId": doc["id"], "version": saved["version"], "vectorCount": len(sources), "computed": len(missing), "cached": len(unique)-len(missing)}
         return commit(promote)
 
-    async def search(self, scope, query, *, history=(), new_topic=False, document_ids=None, section=None, mode="hybrid", budget=2000, limit=6):
+    def configure_optimization(self, *, snapshot_cache=False, parallel_retrieval=False):
+        """Opt-in switches (default off). Additive so existing callers are unchanged."""
+        if snapshot_cache and self._snapshot_cache is None:
+            from .corpus_cache import CorpusSnapshotCache
+            self._snapshot_cache = CorpusSnapshotCache(self)
+        if not snapshot_cache:
+            self._snapshot_cache = None
+        self._parallel_retrieval = bool(parallel_retrieval)
+
+    def snapshot_stats(self):
+        cache = getattr(self, "_snapshot_cache", None)
+        return cache.stats() if cache is not None else {"enabled": False}
+
+    def schedule_warm(self, scope):
+        cache = getattr(self, "_snapshot_cache", None)
+        if cache is None:
+            return None
+        return cache.schedule_warm(scope, self.embedding)
+
+    async def _query_vector(self, scope, rewritten, shared_vectors):
+        """Reuse only an identical query in the current authorized search."""
+        key = (digest(self.embedding.identity, canonical=True), rewritten)
+        if shared_vectors is not None and key in shared_vectors:
+            require(shared_vectors[key] is not None, "VECTOR_API_UNAVAILABLE")
+            return shared_vectors[key]
+        timing = current_timing.get()
+        if timing is not None:
+            timing.embedding_calls += 1
+        started = time.perf_counter()
+        try:
+            vector = (await self.embedding.embed(scope, [rewritten], query=True))[0]
+        except (AppError, httpx.HTTPError, TimeoutError, ValueError):
+            if shared_vectors is not None:
+                shared_vectors[key] = None  # no automatic billable retry for another scope
+            raise
+        finally:
+            _retrieval_elapsed(timing, "ragEmbedding", started)
+        if shared_vectors is not None:
+            shared_vectors[key] = vector
+        return vector
+
+    async def _search_cached(self, scope, query, *, history=(), new_topic=False, document_ids=None, section=None, mode="hybrid", budget=2000, limit=6, _attempt=0, shared_vectors=None):
+        require(mode in ("lexical", "vector", "hybrid", "rerank"), "INVALID_SEARCH_MODE")
+        require(type(budget) is int and 32 <= budget <= 16000 and type(limit) is int and 1 <= limit <= 20, "INVALID_BUDGET")
+        require(document_ids is None or isinstance(document_ids, list) and len(document_ids) <= 100 and all(isinstance(d, str) for d in document_ids), "INVALID_FILTER")
+        require(section is None or isinstance(section, str) and len(section) <= 200, "INVALID_FILTER")
+        started = time.perf_counter()
+        rewritten = rewrite_query(query, history, new_topic=new_topic)
+        timing = current_timing.get()
+        snap = await self._snapshot_cache.get_or_build_async(scope, self.embedding)
+        _retrieval_elapsed(timing, "ragSnapshot", started)
+        if snap is None:
+            if _attempt < 1:
+                return await self._search_cached(scope, query, history=history, new_topic=new_topic,
+                                                 document_ids=document_ids, section=section, mode=mode,
+                                                 budget=budget, limit=limit, _attempt=_attempt + 1,
+                                                 shared_vectors=shared_vectors)
+            return await self._search_uncached(scope, query, history=history, new_topic=new_topic,
+                                                document_ids=document_ids, section=section, mode=mode,
+                                                budget=budget, limit=limit, shared_vectors=shared_vectors)
+        sources = snap.sources
+        if document_ids is not None:
+            selected = set(document_ids)
+            sources = [s for s in sources if s.get("documentId") in selected]
+        if section is not None:
+            sources = [s for s in sources if section in s.get("sectionPath", [])]
+        warnings, vector_rank = [], []
+        lexical_rank = []
+        term_df, query_terms = {}, set()
+        used_parallel = False
+        lexical_done = False
+        if mode != "lexical" and self.embedding:
+            if snap.vector_error:
+                warnings.append("VECTOR_API_UNAVAILABLE")
+            else:
+                allowed = {s["id"] for s in sources}
+                eligible = [(v, s) for v, s in snap.eligible if s["id"] in allowed]
+                if eligible:
+                    async def run_embedding():
+                        nonlocal vector_rank
+                        try:
+                            vector = await self._query_vector(scope, rewritten, shared_vectors)
+                            vector_rank = await _timed_search(timing, "ragVector", exact, vector, eligible)
+                        except (AppError, httpx.HTTPError, TimeoutError, ValueError):
+                            warnings.append("VECTOR_API_UNAVAILABLE")
+
+                    if self._parallel_retrieval:
+                        used_parallel = True
+                        lex_future = asyncio.create_task(_timed_search(timing, "ragLexical", lexical, rewritten, sources, limit=24, return_meta=True))
+                        try:
+                            await run_embedding()
+                        except asyncio.CancelledError:
+                            lex_future.cancel(); raise
+                        lexical_rank, term_df, query_terms = await lex_future
+                        lexical_done = True
+                    else:
+                        lexical_rank, term_df, query_terms = await _timed_search(timing, "ragLexical", lexical, rewritten, sources, return_meta=True)
+                        lexical_done = True
+                        await run_embedding()
+                else:
+                    warnings.append("VECTOR_INDEX_UNAVAILABLE")
+        elif mode != "lexical":
+            warnings.append("EMBEDDING_UNAVAILABLE")
+        if not lexical_done:
+            lexical_rank, term_df, query_terms = await _timed_search(timing, "ragLexical", lexical, rewritten, sources, return_meta=True)
+        ranked = lexical_rank if mode == "lexical" else vector_rank if mode == "vector" and vector_rank else fuse(lexical_rank, vector_rank)
+        if mode == "hybrid":
+            ranked = preserve_definitions(rewritten, ranked, lexical_rank)
+        if mode == "rerank":
+            if self.rerank and ranked:
+                try:
+                    candidates = [source for _, source in ranked[:24]]
+                    if sum(len(s["quote"].encode()) for s in candidates) <= 96_000:
+                        rerank_started = time.perf_counter()
+                        try:
+                            ranked = await self.rerank.rerank(scope, rewritten, candidates)
+                        finally:
+                            _retrieval_elapsed(timing, "ragRerank", rerank_started)
+                    else:
+                        warnings.append("RERANK_BUDGET_EXCEEDED")
+                except (AppError, httpx.HTTPError, TimeoutError, ValueError):
+                    warnings.append("RERANK_API_UNAVAILABLE")
+            else:
+                warnings.append("RERANK_UNAVAILABLE")
+        ranked = self._filter_relevant(ranked, vector_rank, sources, query_terms, term_df, warnings)
+        ranked = preserve_sections(rewritten, ranked, sources)
+        if not self._snapshot_cache.is_current(scope, snap):
+            if _attempt < 1:
+                return await self._search_cached(scope, query, history=history, new_topic=new_topic,
+                                                 document_ids=document_ids, section=section, mode=mode,
+                                                 budget=budget, limit=limit, _attempt=_attempt + 1,
+                                                 shared_vectors=shared_vectors)
+            return await self._search_uncached(scope, query, history=history, new_topic=new_topic,
+                                                document_ids=document_ids, section=section, mode=mode,
+                                                budget=budget, limit=limit, shared_vectors=shared_vectors)
+        live = [(score, source) for score, source in ranked]
+        evidence, used = compress(rewritten, live, budget=budget, limit=limit)
+        opposing = conflicts(evidence)
+        return {"schemaVersion": "rag-1", "scope": scope.wire(), "query": query, "rewrittenQuery": rewritten,
+                "sources": evidence, "status": "conflict" if opposing else "evidence_found" if evidence else "insufficient",
+                "conflicts": opposing, "warnings": warnings, "budget": {"unit": "utf8Bytes", "limit": budget, "used": used},
+                "elapsedMs": round((time.perf_counter()-started)*1000, 3),
+                "supportChecked": False, "note": "摘录与位置已核对；论断支持度由生成模块和人工验收核对。"}
+
+    async def search(self, scope, query, *, history=(), new_topic=False, document_ids=None, section=None, mode="hybrid", budget=2000, limit=6, shared_vectors=None):
+        if shared_vectors is None:
+            shared_vectors = {}
+        if getattr(self, "_snapshot_cache", None) is not None:
+            return await self._search_cached(scope, query, history=history, new_topic=new_topic,
+                                             document_ids=document_ids, section=section, mode=mode,
+                                             budget=budget, limit=limit, shared_vectors=shared_vectors)
+        return await self._search_uncached(scope, query, history=history, new_topic=new_topic,
+                                           document_ids=document_ids, section=section, mode=mode,
+                                           budget=budget, limit=limit, shared_vectors=shared_vectors)
+
+    def _filter_relevant(self, ranked, vector_rank, sources, query_terms, term_df, warnings):
+        if not ranked or not query_terms:
+            return ranked
+        vector_ids = {source["id"] for _, source in vector_rank}
+        kept = [(score, source) for score, source in ranked
+                if source["id"] in vector_ids or relevant_lexical(source, query_terms, term_df, len(sources))]
+        if len(kept) < len(ranked) and "LOW_RELEVANCE_FILTERED" not in warnings:
+            warnings.append("LOW_RELEVANCE_FILTERED")
+        return kept
+
+    async def _search_uncached(self, scope, query, *, history=(), new_topic=False, document_ids=None, section=None, mode="hybrid", budget=2000, limit=6, shared_vectors=None):
         require(mode in ("lexical", "vector", "hybrid", "rerank"), "INVALID_SEARCH_MODE")
         require(type(budget) is int and 32 <= budget <= 16000 and type(limit) is int and 1 <= limit <= 20, "INVALID_BUDGET")
         started = time.perf_counter()
         rewritten = rewrite_query(query, history, new_topic=new_topic)
         sources = self.sources(scope, document_ids=document_ids, section=section)
         warnings, vector_rank = [], []
-        lexical_rank = lexical(rewritten, sources)
+        lexical_rank, term_df, query_terms = lexical(rewritten, sources, return_meta=True)
         if mode != "lexical" and self.embedding:
             try:
                 identity = self.embedding.identity
@@ -375,7 +569,7 @@ class RagService:
                     if row and row["value"].get("identity") == identity and row["value"].get("textHash") == digest(source["quote"]):
                         eligible.append((normalize(row["value"].get("values"), identity["dimension"]), source))
                 if eligible:
-                    vector = (await self.embedding.embed(scope, [rewritten], query=True))[0]
+                    vector = await self._query_vector(scope, rewritten, shared_vectors)
                     vector_rank = exact(vector, eligible)
                 else:
                     warnings.append("VECTOR_INDEX_UNAVAILABLE")
@@ -398,6 +592,7 @@ class RagService:
                     warnings.append("RERANK_API_UNAVAILABLE")
             else:
                 warnings.append("RERANK_UNAVAILABLE")
+        ranked = self._filter_relevant(ranked, vector_rank, sources, query_terms, term_df, warnings)
         # Re-read after awaits: deletion/revision changes during an API call cannot resurrect sources.
         ranked = preserve_sections(rewritten, ranked, sources)
         live = []

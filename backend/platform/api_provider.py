@@ -15,7 +15,7 @@ class TrackedProvider:
         require(release, 'API_BUSY')
         key, at = str(uuid.uuid4()), now_iso()
         try:
-            self.platform.db.execute('INSERT INTO invocations(id,user_id,course_id,status,provider,request_hash,at,updated_at) VALUES(?,?,?,?,?,?,?,?)', (key, self.scope['userId'], self.scope['courseId'], 'pending', 'mimo', fingerprint(request['messages']), at, at))
+            self.platform.db.execute('INSERT INTO invocations(id,user_id,course_id,status,provider,request_hash,at,updated_at) VALUES(?,?,?,?,?,?,?,?)', (key, self.scope['userId'], self.scope['courseId'], 'pending', 'deepseek', fingerprint(request['messages']), at, at))
         except BaseException:
             release()
             raise

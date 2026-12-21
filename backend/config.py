@@ -15,6 +15,6 @@ def load_config(root=ROOT):
     return {'root': Path(root), 'port': int(env.get('PORT', '4173')),
             'platform': {'enabled': True, 'dataDir': Path(env.get('XUEYA_DATA_DIR', Path(root)/'.xueya-data')).resolve(), 'userId': 'local-user', 'apiSlots': max(1, min(8, int(env.get('API_MAX_CONCURRENT', '2'))))},
             'agent': {'toolTimeoutMs': max(1000, min(10000, int(env.get('MCP_TOOL_TIMEOUT_MS', '5000'))))},
-            'ai': {'apiKey': env.get('MIMO_API_KEY', ''),
-                   'baseURL': env.get('MIMO_BASE_URL', 'https://api.xiaomimimo.com/v1'),
-                   'model': env.get('MIMO_MODEL', 'mimo-v2.6-flash')}}
+            'ai': {'apiKey': env.get('DEEPSEEK_API_KEY', ''),
+                   'baseURL': env.get('DEEPSEEK_BASE_URL', 'https://opencode.ai/inference/go/openai/v1'),
+                   'model': env.get('DEEPSEEK_MODEL', 'deepseek-v4.1-flash')}}

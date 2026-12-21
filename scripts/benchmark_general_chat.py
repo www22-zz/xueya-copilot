@@ -1,4 +1,4 @@
-"""Explicitly budgeted MiMo latency comparison; never retries paid requests."""
+"""Explicitly budgeted DeepSeek latency comparison; never retries paid requests."""
 import argparse
 import asyncio
 from dataclasses import replace
@@ -15,7 +15,7 @@ from backend.xueya.common import digest
 from backend.xueya.config import load_config
 from backend.xueya.execution_budget import budget_scope
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 async def main():
@@ -37,7 +37,7 @@ async def main():
                      run_model_calls=4, max_output_tokens=512, run_output_tokens=2048,
                      run_timeout=240)
     platform = Platform(config.data_dir, recover=False)
-    provider = MimoProvider(config, platform)
+    provider = DeepSeekProvider(config, platform)
     results = []
     report = {'model': config.model, 'budget_cny': str(args.paid_budget_cny),
               'price_source': 'https://mimo.mi.com/models/zh-CN/mimo-v2.6-flash',

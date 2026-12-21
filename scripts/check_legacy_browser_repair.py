@@ -22,7 +22,7 @@ def main():
     if not (source/'tests/e2e'/f'{test}.js').is_file():raise ValueError('Browser source is missing')
     runtime = Path(playwright.__file__).parent / 'driver' / 'package'
     env = os.environ.copy()
-    for key in ('MIMO_API_KEY', 'RAG_OCR_API_KEY', 'RAG_EMBEDDING_API_KEY', 'RAG_RERANK_API_KEY', 'TAVILY_API_KEY'):
+    for key in ('DEEPSEEK_API_KEY', 'RAG_OCR_API_KEY', 'RAG_EMBEDDING_API_KEY', 'RAG_RERANK_API_KEY', 'TAVILY_API_KEY'):
         env[key] = ''
     from .browser_runtime import browser_path
     env['CHROME_PATH'] = browser_path()

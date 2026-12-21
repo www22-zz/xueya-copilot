@@ -4,7 +4,7 @@ r"""R3 408 / 考试域最终视觉验收（最新交付库快照，真实浏览�
 隔离服务 127.0.0.1:4186 / 数据目录 .tmp/r3-final/db-exam（交付库一致性快照副本）；
 真实账号登录、真实 UI 组卷（POST /api/.../exams）、真实开考/作答/自动保存/刷新续考/
 交卷/报告，并在 1440x900 / 1664x915 / 1280x800 截图，采集 console/pageerror 与横向溢出。
-不调用付费 AI（服务以空 MIMO_API_KEY 启动），报告保持“综合题待评/未发起”。
+不调用付费 AI（服务以空 DEEPSEEK_API_KEY 启动），报告保持“综合题待评/未发起”。
 
 用法：
     .venv\Scripts\python.exe -X utf8 scripts/r3/final_exam_evidence.py
@@ -442,7 +442,7 @@ def main():
         ctx2.close()
         result['notes'].append('旧版 UI 基线截图与 v2 历史证据保留在 R3_证据/exam408-v2/（含 v2 题池补齐前真实 409 缺口截图），本目录只放本轮快照的新版证据。')
         result['notes'].append('测试账号仅在 .tmp/r3-final/db-exam 隔离快照副本中注册/登录；交付库 .tmp/delivery/db 未修改。')
-        result['notes'].append('本流程未调用付费 AI 参考评分接口（服务以空 MIMO_API_KEY 启动，预算 0）；报告显示“未发起”，综合题待评。')
+        result['notes'].append('本流程未调用付费 AI 参考评分接口（服务以空 DEEPSEEK_API_KEY 启动，预算 0）；报告显示“未发起”，综合题待评。')
         browser.close()
 
 

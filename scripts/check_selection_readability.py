@@ -94,7 +94,7 @@ def main():
                  '具体来说，AVL 树通过检查平衡因子发现失衡，并要求调整后左、右子树高度差不超过 1。\n\n'
                  '```c\nint height(struct Node *n) {\n  return n ? n->height : 0;\n}\n```\n\n'
                  '- 若路径是“左一左”，对失衡节点做一次右单旋。\n- 若路径是“左一右”，先左旋再右旋。',
-            engine='MiMo 通用问答', sources=[]),
+            engine='DeepSeek 通用问答', sources=[]),
     ]
     fixtures = {'version': 3, 'activeId': 'course-default', 'courses': [
         dict(id='course-default', name='数据结构', archived=False,

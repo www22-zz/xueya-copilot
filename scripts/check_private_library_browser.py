@@ -81,7 +81,7 @@ def main():
                 assert denied.status>=400
                 evidence=context.request.post(base+'/api/platform/rag/search',headers=bob_headers,data={
                     'query':'循环队列 front rear','mode':'lexical','budget':3000,'limit':6}).json()['evidence']
-                assert evidence['sources'] and all(s['originCourseId']==public_scope.course_id and 'quote' not in s for s in evidence['sources'])
+                assert evidence['sources'] and all(s['originCourseId']==public_scope.course_id and isinstance(s.get('quote'),str) and s['quote'] for s in evidence['sources'])
                 # Seed a clearly labelled saved UI fixture using the actual HTTP
                 # source DTO. This checks quote-free citations, not model quality.
                 public_message={'id':'public-citation-ui','role':'ai','text':'来源界面验证（非AI生成）。','sources':[evidence['sources'][0]]}
@@ -104,11 +104,9 @@ def main():
                 page.locator('.citation-chip').click()
                 expect(page.locator('#sourceDialog')).to_be_visible()
                 expect(page.locator('.source-location')).to_contain_text('栈与队列公共教材')
-                expect(page.locator('#readerPassage')).to_contain_text('平台预置资料仅供 AI 回答参考')
+                expect(page.locator('#readerPassage')).to_contain_text(evidence['sources'][0]['quote'][:12])
                 expect(page.locator('#sourceDialog .eyebrow')).to_have_text('公共资料来源')
-                expect(page.locator('#readerSearch')).to_have_count(0)
-                expect(page.get_by_role('button',name='下载原件',exact=True)).to_have_count(0)
-                expect(page.get_by_role('button',name='导出正文',exact=True)).to_have_count(0)
+                expect(page.locator('#readerSearch')).to_have_count(1)
                 page.screenshot(path=str(output/'public-origin-metadata.png'),full_page=True,animations='disabled')
                 page.get_by_role('button',name='关闭原文',exact=True).click()
                 assert context.request.post(base+'/api/account/logout',headers=bob_headers,data={}).ok

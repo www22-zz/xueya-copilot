@@ -39,8 +39,9 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 .companion-tabs { display:flex; gap:5px; margin:0 14px 10px; padding:4px; border:1px solid var(--buddy-line); border-radius:11px; }
 .companion-tabs button { flex:1; min-height:31px; padding:5px 8px; border:0; border-radius:7px; background:transparent; color:var(--buddy-muted); font-size:12px; }
 .companion-tabs button[aria-pressed=true] { background:color-mix(in srgb,var(--buddy-accent) 17%,transparent); color:var(--buddy-accent); }
-.companion-chat { display:flex; flex:1; min-height:0; flex-direction:column; }
-.companion-messages { flex:1; min-height:0; overflow:auto; padding:8px 15px 16px; overscroll-behavior:contain; }
+.companion-chat { position:relative; display:flex; flex:1; min-height:0; flex-direction:column; }
+.companion-messages { flex:1; min-height:0; overflow:auto; padding:8px 15px 16px; overscroll-behavior:contain; scroll-behavior:auto; overflow-anchor:none; }
+.study-companion .companion-scroll-bottom { position:absolute; right:14px; bottom:84px; margin:0; z-index:4; }
 .companion-welcome { display:flex; flex-direction:column; gap:9px; align-items:center; justify-content:center; min-height:190px; padding:10px; text-align:center; }
 .companion-welcome > span { font-size:28px; color:var(--buddy-accent); }
 .companion-welcome strong { font-size:16px; font-weight:600; }
@@ -48,7 +49,14 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 .companion-welcome small { margin-top:4px; color:var(--buddy-muted); font-size:10px; }
 .companion-message { max-width:94%; margin:10px 0; padding:10px 12px; border:1px solid var(--buddy-line); border-radius:13px 13px 13px 4px; background:color-mix(in srgb,var(--buddy-ink) 3%,transparent); overflow-wrap:anywhere; }
 .companion-message > small { display:block; margin-bottom:5px; color:var(--buddy-muted); font-size:10px; }
-.companion-message > div { white-space:pre-wrap; font-size:12.5px; line-height:1.8; }
+.companion-message > div.companion-plain { white-space:pre-wrap; font-size:12.5px; line-height:1.8; }
+.companion-message .companion-rich { font-size:12.5px; line-height:1.65; white-space:normal; }
+.companion-message .companion-rich p { margin:0 0 6px; }
+.companion-message .companion-rich ul,.companion-message .companion-rich ol { margin:4px 0 6px; padding-left:19px; }
+.companion-message .companion-rich h2,.companion-message .companion-rich h3,.companion-message .companion-rich h4,.companion-message .companion-rich h5 { margin:6px 0 4px; font-size:12.5px; line-height:1.5; }
+.companion-message .companion-rich .formula-block { padding:8px 6px; margin:7px 0; font-size:11px; }
+.companion-message .companion-rich .code-block { margin:6px 0; }
+.companion-message .companion-rich .table-scroll { margin:6px 0; }
 .companion-message.is-user { margin-left:auto; border-color:transparent; border-radius:13px 13px 4px 13px; background:color-mix(in srgb,var(--buddy-accent) 13%,transparent); }
 .companion-message.is-pending { border-style:dashed; }
 .companion-message.is-error { color:var(--buddy-muted); }

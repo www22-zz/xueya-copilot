@@ -9,7 +9,7 @@ import struct
 import zlib
 from backend.config import load_config, ROOT
 from backend.core import require, now_iso
-from backend.providers import MimoProvider, MimoSpeech
+from backend.providers import DeepSeekProvider, DeepSeekSpeech
 
 
 def synthetic_image():
@@ -32,8 +32,8 @@ async def checks(output):
     ledger_file = output/'budget.json'
     ledger = json.loads(ledger_file.read_text(encoding='utf-8-sig')) if ledger_file.exists() else {'budgetCny': 10, 'reservations': []}
     report = {'runtime': 'python', 'startedAt': now_iso(), 'budgetCny': 10, 'syntheticInputs': True, 'results': [], 'notes': ['No retries. Each bounded tiny request reserves 0.1 CNY; historical reservations retained.', 'Actual invoice is not available; public domestic prices used for estimates only.']}
-    model = MimoProvider({**config, 'thinking': {'type': 'disabled'}, 'maxOutputTokens': 512, 'maxRequests': 4})
-    speech = MimoSpeech({**config, 'maxOutputTokens': 512, 'maxRequests': 1})
+    model = DeepSeekProvider({**config, 'thinking': {'type': 'disabled'}, 'maxOutputTokens': 512, 'maxRequests': 4})
+    speech = DeepSeekSpeech({**config, 'maxOutputTokens': 512, 'maxRequests': 1})
     stopped = False
 
     async def run(name, fn):

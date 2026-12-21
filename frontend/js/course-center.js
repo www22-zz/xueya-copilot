@@ -359,16 +359,18 @@
     var token = ++S.token;
     S.shelfLoading = true; S.shelfError = ''; S.shelf = null; S.shelfMeta = null;
     renderShelf();
-    Promise.all([api('/api/learning/space/catalog/courses'), api('/api/learning/space/catalog/mastery').catch(function () { return { courses: [] }; })])
-      .then(function (values) {
+    api('/api/learning/space/catalog/courses?summary=1')
+      .then(function (value) {
         if (token !== S.token || !S.mounted) return null;
-        var courses = (values[0].courses || []).filter(function (course) {
+        var courses = (value.courses || []).filter(function (course) {
           if (course.visibility === 'personal') return true;
           return course.visibility === 'public' && course.status === 'published';
         });
         S.shelf = courses;
-        S.masteryAll = values[1] || { courses: [] };
+        S.shelfMeta = courses.map(function (course, index) { return { course: course, index: index, summary: course.shelfSummary, pending: !course.shelfSummary }; });
+        renderShelf();
         return Promise.all(courses.map(function (course, index) {
+          if (course.shelfSummary) return { course: course, index: index, summary: course.shelfSummary };
           return Promise.all([
             api('/api/learning/space/catalog/courses/' + encodeURIComponent(course.id) + '/graph').catch(function (error) { return { error: error }; }),
             api('/api/learning/space/catalog/courses/' + encodeURIComponent(course.id) + '/progress').catch(function () { return null; })
@@ -413,6 +415,7 @@
     return options;
   }
   function metaCounts(meta) {
+    if (meta && meta.summary) return { ...meta.summary, error: '' };
     if (!meta || !meta.graph || meta.graph.error) return { chapters: 0, nodes: 0, attempted: 0, questions: 0, error: (meta && meta.graph && meta.graph.error) ? meta.graph.error.message : '' };
     var nodes = meta.graph.nodes || [];
     var progress = meta.progress || {};
@@ -493,8 +496,8 @@
     var where = [last.chapterTitle, last.nodeTitle].filter(Boolean).join(' / ') || (last.tab === 'practice' ? '章节练习' : last.tab === 'graph' ? '知识星轨' : '课程概览');
     return '<div class="ccv-continue"><span class="material-symbols-outlined ccv-continue__icon" aria-hidden="true">auto_stories</span>' +
       '<div class="ccv-continue__body"><small>上次学习</small><strong>' + esc(name) + ' · ' + esc(where) + '</strong>' +
-      '<span class="ccv-bar" role="img" aria-label="已答 ' + counts.attempted + ' / ' + counts.questions + ' 题"><i style="width:' + percent(counts.attempted, counts.questions) + '%"></i></span>' +
-      '<small>真实进度：已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题（' + percent(counts.attempted, counts.questions) + '%）</small></div>' +
+      (meta.pending ? '<small>正在读取学习进度…</small>' : '<span class="ccv-bar" role="img" aria-label="已答 ' + counts.attempted + ' / ' + counts.questions + ' 题"><i style="width:' + percent(counts.attempted, counts.questions) + '%"></i></span>' +
+      '<small>真实进度：已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题（' + percent(counts.attempted, counts.questions) + '%）</small>') + '</div>' +
       '<a class="ccv-btn ccv-btn--primary" data-ccv-continue-course="' + esc(last.course) + '" href="' + esc(bookUrl(last.course, suffix)) + '" target="_blank" rel="noopener">继续学习 →</a></div>';
   }
 
@@ -515,8 +518,8 @@
       '<span class="ccv-book__caption">' +
       '<span class="ccv-book__title-row"><strong>' + esc(course.name) + '</strong>' + (lastBadge ? '<span class="ccv-chip ccv-chip--soft">上次学习</span>' : '') + '</span>' +
       '<span class="ccv-book__meta">' + esc(course.category || '课程') + ' · ' + esc(personal ? '个人课程' : '平台课程') + '</span>' +
-      '<span class="ccv-book__stats">' + (counts.error ? '内容暂不可读' : counts.chapters + ' 章 · ' + counts.nodes + ' 个知识点') + '</span>' +
-      (counts.error ? '<span class="ccv-book__progress-note">课程内容读取失败，稍后重试</span>' :
+      '<span class="ccv-book__stats">' + (meta.pending ? '正在读取课程统计…' : counts.error ? '内容暂不可读' : counts.chapters + ' 章 · ' + counts.nodes + ' 个知识点') + '</span>' +
+      (meta.pending ? '<span class="ccv-book__progress-note">正在读取学习进度…</span>' : counts.error ? '<span class="ccv-book__progress-note">课程内容读取失败，稍后重试</span>' :
         '<span class="ccv-book__progress"><span class="ccv-bar" role="img" aria-label="学习进度 ' + p + '%"><i style="width:' + p + '%"></i></span><small>' + p + '% · 已作答 ' + counts.attempted + ' / ' + counts.questions + ' 题</small></span>') +
       '</span>';
     if (disabled) return '<div class="ccv-book is-disabled" aria-label="' + esc(course.name) + '，内容暂不可读">' + inner + '</div>';

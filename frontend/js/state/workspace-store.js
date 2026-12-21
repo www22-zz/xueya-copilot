@@ -2,7 +2,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.XueyaWorkspaceStore=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const KEY='xueya-copilot-workspace-v3',LEGACY='xueya-copilot-state-v2';
-const fields=['documents','documentCount','messages','sessions','sessionId','courseId','libraryTags','mediaResults','feedback'];
+const fields=['documents','documentCount','messages','sessions','sessionId','courseId','libraryTags','mediaResults','feedback','webSearch','deepThink','strictSources'];
 const clone=value=>JSON.parse(JSON.stringify(value));
 function createStore({storage,learning:L,accountId=globalThis.XueyaDataOwner||'',id=()=>globalThis.crypto.randomUUID(),now=()=>new Date().toISOString()}={}){
   const scoped=key=>accountId?key+':'+accountId:key;
@@ -30,11 +30,12 @@ function createStore({storage,learning:L,accountId=globalThis.XueyaDataOwner||''
     retainedArchive.keys[k]=v;
     try{storage.setItem(archiveKey,JSON.stringify(retainedArchive));}catch{throw Error('无法保留旧学习记录，请先导出浏览器备份并释放存储空间');}
   }try{storage.setItem(k,JSON.stringify(clean));}catch{error='旧版数据清理失败，请释放浏览器存储空间后刷新';}}}
-  const defaults=()=>({documents:[],documentCount:null,messages:[],sessions:[],sessionId:'',libraryTags:[],mediaResults:[],feedback:[]});
+  const defaults=()=>({documents:[],documentCount:null,messages:[],sessions:[],sessionId:'',libraryTags:[],mediaResults:[],feedback:[],webSearch:false,deepThink:false,strictSources:false});
   function normalize(value={}){
     const result={...defaults(),...value};
     for(const key of ['cards','bank','records','notes','plan','plans','planHistory','graph','chapters','reviewLog','quizDraft','corrections','examRun','quizFilter','quizPool','quizIndex'])delete result[key];
     for(const field of ['documents','messages','sessions','libraryTags','mediaResults','feedback'])if(!Array.isArray(result[field]))result[field]=[];
+    for(const field of ['webSearch','deepThink','strictSources'])result[field]=result[field]===true;
     result.documents=result.documents.filter(d=>d&&!(d.status==='示例已索引'&&!d.fileHash&&!d.chunks?.length&&L.documents.some(s=>s.id===d.id&&s.name===d.name)));
     result.sessions=result.sessions.filter(s=>s&&typeof s.id==='string'&&Array.isArray(s.messages));
     if(!result.sessions.length)result.sessions=[{id:id(),title:String(result.messages.find(m=>m.role==='user')?.text||'新的对话').slice(0,40),messages:clone(result.messages),createdAt:now()}];
@@ -62,8 +63,9 @@ function createStore({storage,learning:L,accountId=globalThis.XueyaDataOwner||''
   function persist(){
     sync();error='';
     try{storage.setItem(KEY,JSON.stringify({version:3,activeId,courses}));}catch{error='浏览器空间不足或禁止保存。请先导出备份，本次修改暂未持久保存。';return false;}
-    // Preserve the legacy key and full history for existing integrations; v3 is authoritative.
-    try{storage.setItem(LEGACY,JSON.stringify(snapshot()));}catch{/* A compatibility mirror must not invalidate the durable v3 save. */}
+    // Keep the legacy mirror only for plain-localStorage fallback/tests.  With the
+    // IndexedDB facade the full payload lives once in IDB and v3 is authoritative.
+    if(!storage.large){try{storage.setItem(LEGACY,JSON.stringify(snapshot()));}catch{/* A compatibility mirror must not invalidate the durable v3 save. */}}
     if(typeof globalThis.dispatchEvent==='function')globalThis.dispatchEvent(new Event('xueya:workspace-save'));
     return true;
   }

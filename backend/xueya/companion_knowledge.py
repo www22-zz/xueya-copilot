@@ -20,10 +20,12 @@ import json
 import logging
 import math
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .rag_search import exact, lexical, terms
+from .qa_policy import KNOWN_PAGE_HASHES, normalize_page, planner_context_query
 
 log = logging.getLogger(__name__)
 
@@ -36,6 +38,17 @@ VECTOR_THRESHOLD = .18
 HYBRID_THRESHOLD = .30
 LEXICAL_TITLE_BOOST = .10
 MAX_PER_DOCUMENT = 2
+# Local high-confidence lexical gate: exact/clear guide questions are answerable
+# from the shipped index without a remote query-embedding round trip.  Thresholds
+# are deliberately conservative; anything ambiguous still uses vectors.  The raw
+# keyword score is BM25-style and index-scale dependent, so a high raw score can
+# approve a single-topic match even when the normalized blend is modest.
+LEXICAL_GATE_MIN_SCORE = .55
+LEXICAL_GATE_MIN_KEYWORD = 2.0
+LEXICAL_GATE_STRONG_KEYWORD = 6.0
+# Index/FAQ/overview documents summarize many features; only approve a local
+# lexical short-circuit when a feature-specific guide chunk ranks first.
+_INDEX_DOC_PREFIXES = ("01-", "02-", "14-", "15-", "16-")
 ZH_PAIR = re.compile(r"[\u4e00-\u9fff]{2}")
 
 
@@ -47,36 +60,101 @@ def _pairs(text: str) -> set[str]:
     return pairs
 
 # Only real, reachable front-end routes may become clickable links (AGENT_PLAN §2.3).
-KNOWN_ROUTES = frozenset("""
-#space/overview #space/ask #space/courses #space/materials #space/materials/corpus
-#space/materials/video #space/materials/plan #space/practice #space/practice/hot100
-#space/practice/exam408 #space/practice/foundation #space/practice/interview
-#space/practice/legacy #space/practice/ai #space/review #space/review/materials
-#space/review/algorithms #space/review/exams #space/exams #space/knowledge
-#space/analysis #space/analysis/plans #space/frameworks #space/media
-""".split())
+# Keep one canonical whitelist with the shared QA policy so the companion cannot
+# drift back to a stale/private route set.
+KNOWN_ROUTES = frozenset(route for route in KNOWN_PAGE_HASHES if route.startswith("#space/"))
 ROUTE_RE = re.compile(r"^#space/[a-z0-9][a-z0-9/_-]*$")
 
-SYSTEM_NOUNS = (
-    "功能", "入口", "页面", "路由", "界面", "按钮", "菜单", "侧栏", "设置", "账号",
-    "资料库", "知识库", "错题本", "题库", "学习计划", "计划", "学情分析", "分析报告",
-    "课程", "视频课", "桌宠", "小涯", "助手", "导出", "导入", "上传", "签到", "框架",
-    "知识框架", "算法学习", "算法练习", "408", "练习", "检索", "搜索", "笔记", "随手记",
-    "小测", "模拟考试", "学习路线", "今日学习", "主题", "快捷键", "历史记录", "对话",
-    "附件", "深度思考", "联网", "模式", "数据", "备份", "登录", "注册", "系统", "学涯",
-)
-SYSTEM_MARKERS = ("哪里", "在哪", "怎么", "如何", "入口", "功能", "怎么用", "怎么打开", "有没有",
-                  "支持", "可以", "能做什么", "是什么", "介绍一下", "找不到", "位置", "教程", "步骤")
 
 
-def is_system_question(question: str) -> bool:
-    """Cheap language heuristic before spending one embedding call on a chat message."""
-    text = str(question or "").strip().casefold()
-    if not text:
+_FOLLOWUP_RE = re.compile(
+    r"^(?:那|这|它|这个|那个|这里|那里|上面|前面|刚才|然后|还有|再|顺便).{0,28}$|"
+    r"^(?:那|它|这个|那里|这里)?(?:怎么用|怎么打开|在哪里|在哪|在哪里打开|还能做什么|呢|可以吗|"
+    r"怎么操作|如何操作|怎么查看|如何查看|怎么设置|如何设置|怎么进入|如何进入|入口在哪|入口在哪里|在哪打开|"
+    r"如何使用|怎么使用)[？?。!！\s]*$")
+_TECH_TERM_RE = re.compile(
+    r"java|python|c\+\+|javascript|tcp|算法|数据结构|线程|指针|二叉树|链表|排序|队列|栈|编译|复杂度", re.I)
+
+
+def _last_user(history) -> str:
+    if not isinstance(history, list):
+        return ""
+    for item in reversed(history):
+        if isinstance(item, dict) and item.get("role") == "user" and isinstance(item.get("content"), str):
+            return item["content"].strip()[:500]
+    return ""
+
+
+def is_system_question(question, history=None, page=None) -> bool:
+    """Route system-guide questions while contextually resolving short follow-ups.
+
+    A standalone technical/study question never becomes a system question just
+    because a previous unrelated page exists.  Short follow-ups inherit the
+    previous user turn's system nature (or the validated current page context).
+    """
+    from .qa_policy import main_is_system_question
+    current = str(question or "").strip()
+    if not current:
         return False
-    if not any(noun in question for noun in SYSTEM_NOUNS):
+    normalized_page = normalize_page(page)
+    if main_is_system_question(current, normalized_page):
+        return True
+    previous = _last_user(history)
+    compact_current = re.sub(r"\s+", "", current)
+    if (normalized_page and len(compact_current) <= 24 and not _TECH_TERM_RE.search(current)
+            and re.search(r"^(?:那|这个|这里|它|那个)|哪里|在哪|怎么用|怎么打开|打开|入口", current)):
+        return True
+    # An independent technical/study question is never a system follow-up, even
+    # when it is short and the previous turn or current page was about a feature.
+    # (e.g. "Java 怎么设置线程优先级？" after asking where 学习计划 is).
+    if _TECH_TERM_RE.search(current):
         return False
-    return any(marker in text for marker in SYSTEM_MARKERS)
+    if not previous:
+        return False
+    followup = bool(_FOLLOWUP_RE.match(current))
+    if not followup:
+        return False
+    if main_is_system_question(previous + " " + current, normalized_page):
+        return True
+    if normalized_page and main_is_system_question(previous, normalized_page) and re.search(
+            r"那|它|这个|那里|这里|在哪|哪里|怎么用|怎么打开|入口|打开|操作", current):
+        return True
+    return False
+
+
+
+
+def _is_guide_followup(current: str) -> bool:
+    """A short standalone system question is not a follow-up.
+
+    Do not prepend the previous unrelated user turn (or the current page) just
+    because a standalone question is short like「算法练习在哪里」.  Only clear
+    pronouns/continuations (e.g.「那在哪里打开」) inherit prior context.
+    """
+    return bool(_FOLLOWUP_RE.match(str(current or "").strip()))
+
+
+def gate_query(question, history=None) -> str:
+    """Gate coverage on the actual feature request, including follow-up context."""
+    current = str(question or "").strip()
+    previous = _last_user(history)
+    if previous and _is_guide_followup(current):
+        return (previous + " " + current).strip()[:500]
+    return current[:500]
+
+
+def guide_query(question, history=None, page=None) -> str:
+    """Keep independent questions clean; use prior/page hints only for follow-ups."""
+    current = str(question or "").strip()
+    normalized_page = normalize_page(page)
+    previous = _last_user(history)
+    followup = bool(previous) and _is_guide_followup(current)
+    page_reference = bool(normalized_page) and bool(re.search(r"这里|当前页|本页|这个页面|当前页面|页面上", current))
+    if followup or page_reference:
+        return planner_context_query(current, history, normalized_page)[:500]
+    return current[:500]
+
+
 
 
 @dataclass
@@ -143,8 +221,11 @@ def load_index(directory: Path) -> dict:
             "contentHash": str(row.get("contentHash") or ""),
             "quote": text,
         })
+    corpus = " ".join(row.get("feature", "") + " " + row.get("title", "") + " " +
+                      " ".join(row.get("sectionPath") or []) + " " + row.get("text", "")
+                      for row in rows).casefold()
     return {"manifest": manifest, "rows": rows, "matrix": matrix, "dimension": dimension,
-            "directory": str(directory)}
+            "directory": str(directory), "corpus": corpus}
 
 
 def _route_ok(route: str) -> bool:
@@ -200,13 +281,18 @@ class GuideKnowledge:
     """Lazy, injectable retrieval over the system-guide vectors."""
 
     def __init__(self, root: Path, *, data_dir: Path | None = None, identity: dict | None = None,
-                 embed_query=None, limit: int = DEFAULT_LIMIT):
+                 embed_query=None, limit: int = DEFAULT_LIMIT, lexical_gate: bool = True,
+                 lexical_gate_min_score: float = LEXICAL_GATE_MIN_SCORE,
+                 lexical_gate_min_keyword: float = LEXICAL_GATE_MIN_KEYWORD):
         self.root = Path(root)
         self.bundled = self.root / "materials" / "system-guide"
         self.override = (Path(data_dir) / "system-guide") if data_dir else None
         self.identity = identity or None
         self.embed_query = embed_query
         self.limit = max(1, min(MAX_LIMIT, int(limit)))
+        self.lexical_gate = bool(lexical_gate)
+        self.lexical_gate_min_score = float(lexical_gate_min_score)
+        self.lexical_gate_min_keyword = float(lexical_gate_min_keyword)
         self._loaded: dict | None = None
         self._error: str | None = None
         self._lock = asyncio.Lock()
@@ -256,7 +342,7 @@ class GuideKnowledge:
     def known_areas(self, limit: int = 8) -> list[dict]:
         """Distinct guide areas for a "not found" answer; index/FAQ docs are skipped."""
         rows = (self._loaded or {}).get("rows") or []
-        skip = ("01-", "02-", "14-", "15-", "16-")
+        skip = _INDEX_DOC_PREFIXES
         doc_routes: dict[str, list[str]] = {}
         for row in rows:
             bucket = doc_routes.setdefault(row.get("docPath", ""), [])
@@ -294,16 +380,22 @@ class GuideKnowledge:
                 return False
         return True
 
-    async def _vector(self, query: str, warnings: list[str]) -> list[float] | None:
-        index = self._loaded or {}
+    def _vector_ready(self, warnings: list[str]) -> bool:
+        """Cheap local checks before any remote embedding call; preserves warnings."""
         if not self.identity:
             warnings.append("SYSTEM_GUIDE_EMBEDDING_UNAVAILABLE")
-            return None
+            return False
         if not self._embedding_usable():
             warnings.append("SYSTEM_GUIDE_VECTOR_IDENTITY_MISMATCH")
-            return None
+            return False
         if not callable(self.embed_query):
             warnings.append("SYSTEM_GUIDE_EMBEDDING_UNAVAILABLE")
+            return False
+        return True
+
+    async def _vector(self, query: str, warnings: list[str], *, ready: bool = False) -> list[float] | None:
+        index = self._loaded or {}
+        if not ready and not self._vector_ready(warnings):
             return None
         try:
             vector = await self.embed_query(query)
@@ -321,7 +413,40 @@ class GuideKnowledge:
             return None
         return [value / norm for value in values]
 
-    async def search(self, query: str, *, limit: int | None = None) -> GuideSearchResult:
+    def _local_score(self, entry: dict, heading_pairs: dict[str, set[str]], query_pairs: set[str],
+                     *, with_vector: bool) -> float:
+        row = entry["row"]
+        heading_ratio = min(1.0, len((heading_pairs.get(row["id"]) or set())) / max(1, len(query_pairs)))
+        meta_ratio = float(entry.get("meta") or 0.0)
+        if with_vector:
+            combined = .58 * entry["vector"] + .22 * entry["keyword"] + .12 * meta_ratio + .08 * heading_ratio + entry["title"]
+        else:
+            combined = .42 * entry["keyword"] + .32 * meta_ratio + .16 * heading_ratio + entry["title"]
+        # Prefer chunks that carry a real page route: they are the actionable ones.
+        if _route_ok(row.get("route") or ""):
+            combined += .03
+        return combined
+
+    def _local_gate_hit(self, top_score: float, max_keyword: float, top_row: dict, text: str, phrases: list[str],
+                        doc_routes: dict[str, list[str]]) -> bool:
+        """Only short-circuit vectors for unambiguous, feature-specific local hits."""
+        if not self.lexical_gate:
+            return False
+        if top_score < self.lexical_gate_min_score and max_keyword < LEXICAL_GATE_STRONG_KEYWORD:
+            return False
+        if str(top_row.get("docPath") or "").startswith(_INDEX_DOC_PREFIXES):
+            return False
+        if not _route_ok(_pick_route(top_row, text, doc_routes)):
+            return False
+        substantive = [phrase for phrase in phrases
+                       if str(phrase).strip().casefold() not in _GENERIC_PHRASES]
+        if not substantive:
+            return False
+        row_text = " ".join([top_row.get("feature", ""), top_row.get("title", ""),
+                             " ".join(top_row.get("sectionPath") or []), top_row.get("text", "")]).casefold()
+        return all(_phrase_covered(phrase, row_text) for phrase in substantive)
+
+    async def search(self, query: str, *, limit: int | None = None, gate_text: str | None = None) -> GuideSearchResult:
         text = str(query or "").strip()
         limit = max(1, min(MAX_LIMIT, int(limit or self.limit)))
         if not text:
@@ -334,20 +459,33 @@ class GuideKnowledge:
         rows, matrix = index["rows"], index["matrix"]
         manifest = index.get("manifest") or {}
         warnings: list[str] = []
-        vector = await self._vector(text, warnings)
+        ready = self._vector_ready(warnings)
+        phrases = _content_phrases(gate_text if gate_text is not None else text)
+        corpus = index.get("corpus")
+        if not isinstance(corpus, str):
+            corpus = " ".join(row.get("feature", "") + " " + row.get("title", "") + " " +
+                              " ".join(row.get("sectionPath") or []) + " " + row.get("text", "")
+                              for row in rows).casefold()
+        # A system question whose substantive phrases never appear in the guide is
+        # treated as "not found": semantic similarity alone must not invent an
+        # entry point for a feature the system does not have (e.g. 直播课).
+        # It also never needs a remote query embedding.
+        if phrases and not _substantive_phrases_allowed(phrases, corpus):
+            warnings.append("SYSTEM_GUIDE_NO_SUBSTANTIVE_COVERAGE")
+            warnings.append("SYSTEM_GUIDE_NO_MATCH")
+            return GuideSearchResult(status="not_found", mode="lexical", warnings=warnings, query=text,
+                                     index_at=str(manifest.get("builtAt") or ""), model=str(manifest.get("model") or ""),
+                                     dimension=int(manifest.get("dimension") or 0))
 
         keyword_rows = lexical(text, rows, limit=16)
         max_keyword = max((score for score, _ in keyword_rows), default=0.0)
         query_pairs = _pairs(text)
+        query_terms = set(terms(text))
         scores: dict[str, dict] = {}
 
         def bucket(row: dict) -> dict:
             return scores.setdefault(row["id"], {"row": row, "vector": 0.0, "keyword": 0.0, "title": 0.0})
 
-        if vector is not None:
-            for score, row in exact(vector, list(zip(matrix, rows)), limit=16, threshold=VECTOR_THRESHOLD):
-                bucket(row)["vector"] = float(score)
-        query_terms = set(terms(text))
         heading_pairs: dict[str, set[str]] = {}
         meta_terms: dict[str, set[str]] = {}
         for row in rows:
@@ -364,31 +502,40 @@ class GuideKnowledge:
             if query_terms:
                 entry["meta"] = len(query_terms & (meta_terms.get(row["id"]) or set())) / len(query_terms)
 
-        ranked: list[tuple[float, dict]] = []
-        for entry in scores.values():
-            row = entry["row"]
-            heading_ratio = min(1.0, len((heading_pairs.get(row["id"]) or set())) / max(1, len(query_pairs)))
-            meta_ratio = float(entry.get("meta") or 0.0)
-            if vector is None:
-                combined = .42 * entry["keyword"] + .32 * meta_ratio + .16 * heading_ratio + entry["title"]
-            else:
-                combined = .58 * entry["vector"] + .22 * entry["keyword"] + .12 * meta_ratio + .08 * heading_ratio + entry["title"]
-            # Prefer chunks that carry a real page route: they are the actionable ones.
-            if _route_ok(row.get("route") or ""):
-                combined += .03
-            if combined <= 0:
-                continue
-            ranked.append((combined, row))
-        ranked.sort(key=lambda item: (-item[0], item[1].get("docPath", ""), item[1].get("id", "")))
-
-        mode = "hybrid" if vector is not None else "lexical"
-        threshold = HYBRID_THRESHOLD if vector is not None else .02
         doc_routes: dict[str, list[str]] = {}
         for row in rows:
             bucket_routes = doc_routes.setdefault(row.get("docPath", ""), [])
             for route in [row.get("route") or ""] + list(row.get("routes") or []):
                 if _route_ok(route) and route not in bucket_routes:
                     bucket_routes.append(route)
+
+        local_ranked = sorted(
+            ((self._local_score(entry, heading_pairs, query_pairs, with_vector=False), entry["row"])
+             for entry in scores.values()),
+            key=lambda item: (-item[0], item[1].get("docPath", ""), item[1].get("id", "")))
+        gate_skip = False
+        if ready and self.lexical_gate and phrases and max_keyword >= self.lexical_gate_min_keyword and local_ranked:
+            top_score, top_row = local_ranked[0]
+            gate_skip = self._local_gate_hit(top_score, max_keyword, top_row, text, phrases, doc_routes)
+
+        vector = None
+        if ready and not gate_skip:
+            vector = await self._vector(text, warnings, ready=True)
+        ranked: list[tuple[float, dict]] = []
+        if vector is None:
+            ranked = local_ranked
+        else:
+            for score, row in exact(vector, list(zip(matrix, rows)), limit=16, threshold=VECTOR_THRESHOLD):
+                bucket(row)["vector"] = float(score)
+            for entry in scores.values():
+                combined = self._local_score(entry, heading_pairs, query_pairs, with_vector=True)
+                if combined <= 0:
+                    continue
+                ranked.append((combined, entry["row"]))
+            ranked.sort(key=lambda item: (-item[0], item[1].get("docPath", ""), item[1].get("id", "")))
+
+        mode = "hybrid" if vector is not None else "lexical"
+        threshold = HYBRID_THRESHOLD if vector is not None else .02
         matches: list[dict] = []
         per_document: dict[str, int] = {}
         for score, row in ranked:
@@ -413,17 +560,7 @@ class GuideKnowledge:
             })
             if len(matches) >= limit:
                 break
-        # A system question whose substantive phrases never appear in the guide is
-        # treated as "not found": semantic similarity alone must not invent an
-        # entry point for a feature the system does not have (e.g. 直播课).
-        phrases = _content_phrases(text)
-        corpus = " ".join(row.get("feature", "") + " " + row.get("title", "") + " " +
-                          " ".join(row.get("sectionPath") or []) + " " + row.get("text", "")
-                          for row in rows).casefold()
-        if phrases and not all(_phrase_covered(phrase, corpus) for phrase in phrases):
-            matches = []
-            warnings.append("SYSTEM_GUIDE_NO_SUBSTANTIVE_COVERAGE")
-        elif max_keyword <= 0:
+        if max_keyword <= 0:
             matches = []
             warnings.append("SYSTEM_GUIDE_LOW_KEYWORD_MATCH")
         if not matches:
@@ -440,7 +577,8 @@ PHRASE_STOP = ("有没有", "能不能", "哪些", "什么", "怎么", "如何",
                "提供", "实现", "可以", "使用", "打开", "找到", "查找", "查看", "设置", "建立",
                "制定", "开始", "完成", "保存", "删除", "修改", "管理", "生成", "功能", "入口",
                "页面", "位置", "步骤", "方法", "教程", "介绍", "系统", "学涯", "这个", "那个",
-               "一下", "多少", "几个", "几种", "几道", "能", "做", "用", "我", "你", "它", "想", "要", "请",
+               "一下", "多少", "几个", "几种", "几道", "这里", "那里", "当前页", "本页",
+               "能", "做", "用", "我", "你", "它", "想", "要", "请",
                "问", "里", "中", "上", "下", "的", "了", "是", "有", "和", "与", "或", "在",
                "吗", "呢", "吧",
                # Sentence glue: dropping it keeps the content words of a natural
@@ -456,6 +594,49 @@ def _content_phrases(question: str) -> list[str]:
         text = text.replace(stop, " ")
     phrases = [part.strip() for part in re.split(r"[^\u4e00-\u9fffA-Za-z0-9]+", text) if part.strip()]
     return [phrase for phrase in phrases if len(phrase) >= 2][:6]
+
+
+_ALLOWED_MODIFIERS = {
+    "pdf", "word", "doc", "docx", "markdown", "md", "txt", "csv", "xlsx", "excel", "ppt",
+    "pptx", "jpg", "jpeg", "png", "webp", "zip", "json", "html", "mp3", "wav", "mp4",
+}
+_UNKNOWN_FEATURE_SUFFIX_RE = re.compile(
+    r"(?:功能|模式|系统|平台|工具|助手|中心|商城|直播|投影|班级|社区|会员|学院|课堂|课程|老师|ai|会员)$", re.I)
+
+
+# Generic/action words alone are not substantive guide coverage.  A request
+# such as 全息投影学习模式怎么开启 must not pass merely because 开启 appears.
+_GENERIC_PHRASES = {
+    "小涯", "学涯", "ai", "功能", "页面", "入口", "系统", "学习", "课程", "打开",
+    "关闭", "开启", "导出", "导入", "上传", "下载", "删除", "保存", "修改", "设置",
+    "查看", "搜索", "练习", "复习", "计划", "笔记", "错题", "资料", "知识", "模式",
+    "方法", "怎么", "如何", "可以", "支持", "操作", "步骤", "流程", "教程", "应用",
+    "平台", "中心", "任务", "内容", "记录", "管理", "创建", "开始", "完成", "使用",
+    "获取", "查找", "生成", "进入", "返回", "切换", "选择", "添加", "移除", "编辑",
+    "确认", "取消", "更多", "相关", "主要", "正常", "需要", "问题", "答案", "选项",
+    "按钮", "菜单", "历史", "个人", "账户", "账号", "登录", "注册", "用", "做", "看",
+    "查", "找", "弄", "搞", "改", "换", "写", "读", "点", "按", "开", "关",
+}
+
+
+def _substantive_phrases_allowed(phrases: list[str], corpus: str) -> bool:
+    covered = [_phrase_covered(phrase, corpus) for phrase in phrases]
+    substantive = [str(phrase).strip().casefold() for phrase, ok in zip(phrases, covered)
+                   if ok and str(phrase).strip().casefold() not in _GENERIC_PHRASES]
+    if not substantive:
+        return False
+    for phrase, ok in zip(phrases, covered):
+        if ok:
+            continue
+        value = str(phrase).strip().casefold()
+        if value in _ALLOWED_MODIFIERS:
+            continue
+        if re.fullmatch(r"[a-z0-9_.-]{1,12}", value):
+            # Short ascii tokens are usually formats/qualifiers (PDF, CSV...).
+            continue
+        if len(value) >= 4 or _UNKNOWN_FEATURE_SUFFIX_RE.search(value):
+            return False
+    return True
 
 
 def _phrase_covered(phrase: str, corpus: str) -> bool:

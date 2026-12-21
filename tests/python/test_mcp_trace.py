@@ -1,9 +1,13 @@
-"""Trace real MCP attempts without changing existing workflow contracts."""
-import asyncio
+"""Trace real read-only tool attempts without leaking evidence or faking success.
+
+The default augmented answer path no longer opens an MCP session.  Fixed
+learning-data queries, explicit web search and the explicitly requested Planner
+are the remaining consumers of the trace contract.
+"""
+import json
 from contextlib import asynccontextmanager
 
-from test_api_agent import Agent, FakeProvider, SOURCES, collect
-from test_agent_p1 import host, ask, plan, call, finish
+from test_agent_p1 import host, ask, plan, call, finish, SOURCE
 from backend.xueya.common import AppError
 
 
@@ -21,23 +25,31 @@ def test_dynamic_stream_exposes_arguments_before_observation_and_correlates_roun
             assert decision['arguments'] == observation['arguments']
 
 
-def test_fixed_workflow_reports_running_and_completed_actual_calls_without_dynamic_agent():
-    events = asyncio.run(collect(Agent(FakeProvider()).workflow({
-        'question': '二叉搜索树的查找复杂度？', 'sources': SOURCES})))
-    pending = next(e['toolCalls'] for e in events if e.get('stage') == 'tool')
-    assert pending[0]['status'] == 'running'
-    done = events[-1]
-    assert 'agent' not in done
-    assert done['toolCalls'][0]['tool'] == 'search_materials'
-    assert done['toolCalls'][0]['arguments']['query']
-    assert all(c['status'] == 'completed' and 'data' in c for c in done['toolCalls'])
-    assert any(c['tool'] == 'read_source' for c in done['toolCalls'])
-    assert pending[0]['status'] == 'running'  # Earlier SSE snapshots are immutable.
+def test_fixed_data_tool_trace_reports_running_and_completed_actual_calls_without_dynamic_agent(host):
+    with host() as (client, requests, _):
+        result, events = ask(client, '查看我的错题', stream=True)
+        pending = next(e['toolCalls'] for e in events if e.get('stage') == 'tool' and e.get('toolCalls'))
+        assert pending[0]['status'] == 'running'
+        assert pending[0]['tool'] == 'list_wrong_questions'
+        assert pending[0]['arguments'] == {'limit': 20}
+        done = events[-1]
+        assert done['type'] == 'done'
+        assert 'agent' not in done and requests == []
+        assert done['sourcePolicy'] == 'augmented' and done['semanticReview'] == 'not_run'
+        assert done['model'] == 'server-tools' and done['engine'] == 'learning-data'
+        calls = done['toolCalls']
+        assert calls[0]['tool'] == 'list_wrong_questions'
+        assert calls[0]['arguments'] == {'limit': 20}
+        assert calls[0]['status'] == 'completed' and 'data' in calls[0]
+        assert pending[0]['status'] == 'running'  # Earlier SSE snapshots are immutable.
+        assert set(calls[0]['data']) <= {'count', 'topics'}
+        assert SOURCE['quote'] not in json.dumps(result, ensure_ascii=False)
+        assert SOURCE['quote'] not in json.dumps(events, ensure_ascii=False)
 
 
-def test_fixed_workflow_keeps_failed_tool_record_when_answer_falls_back(monkeypatch):
+def test_fixed_data_tool_keeps_failed_tool_record_when_answer_is_unavailable(host, monkeypatch):
     class Broken:
-        definitions = {'search_materials': {}}
+        definitions = {'list_wrong_questions': {}}
 
         async def call(self, *args, **kwargs):
             raise AppError('MCP_BUSY')
@@ -47,12 +59,17 @@ def test_fixed_workflow_keeps_failed_tool_record_when_answer_falls_back(monkeypa
         yield Broken()
 
     monkeypatch.setattr('backend.xueya.agent.open_session', unavailable)
-    events = asyncio.run(collect(Agent(FakeProvider()).workflow({
-        'question': '二叉搜索树的查找复杂度？', 'sources': SOURCES})))
-    call = events[-1]['toolCalls'][0]
-    assert call['status'] == 'failed' and call['data']['error'] == 'MCP_BUSY'
-    assert call['tool'] == 'search_materials'
-    assert any(e.get('status') == 'degraded' for e in events)
+    with host() as (client, requests, _):
+        result, events = ask(client, '查看我的错题', stream=True)
+        assert result['answerStatus'] == 'unavailable' and result['reason'] == 'MCP_BUSY'
+        assert result['sources'] == []
+        assert result['engine'] == 'learning-data'
+        assert any(e.get('status') == 'degraded' for e in events)
+        call = result['toolCalls'][0]
+        assert call['tool'] == 'list_wrong_questions'
+        assert call['arguments'] == {'limit': 20}
+        assert call['status'] == 'failed' and call['data']['error'] == 'MCP_BUSY'
+        assert requests == []
 
 
 def test_ten_tool_results_survive_final_trace_while_model_observations_stay_bounded(host):
@@ -75,5 +92,5 @@ def test_ten_tool_results_survive_final_trace_while_model_observations_stay_boun
         observations = result['agent']['observations']
         assert len(observations) == 10
         assert [o['round'] for o in observations] == list(range(1, 11))
-        sent = __import__('json').loads(requests[-1]['messages'][-1]['content'])
+        sent = json.loads(requests[-1]['messages'][-1]['content'])
         assert len(sent['state']['observations']) == 8

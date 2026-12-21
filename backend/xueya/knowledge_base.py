@@ -248,8 +248,10 @@ def install_knowledge_base(app):
                 chapter_ids = {d['id'] for d in kb.p.repo.all(scope, 'document') if document_chapter(d) == chapter and not d.get('archived') and not d.get('superseded')}
                 require(ids is None or isinstance(ids, list) and all(isinstance(i, str) for i in ids), 'INVALID_DOCUMENT_IDS')
                 ids = sorted(chapter_ids if ids is None else chapter_ids.intersection(ids))
-            return success(evidence=await connected_work(request, kb.rag.search(scope, value.get('query'), document_ids=ids,
-                           mode=mode, budget=8000, limit=8)))
+            evidence = await connected_work(request, kb.rag.search(scope, value.get('query'), document_ids=ids,
+                           mode=mode, budget=8000, limit=8))
+            from .rag_scope_adapter import public_api_value
+            return success(evidence=public_api_value(kb.p, evidence, scope.course_id))
         if operation == 'process' and post:
             action = value.get('action')
             require(action in ('parse', 'index', 'ocr'), 'INVALID_PROCESS_ACTION')

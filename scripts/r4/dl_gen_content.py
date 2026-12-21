@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为 49 个深度学习课程叶节点生成原创 L1/L2 教学内容（真实 MiMo API，小批量 4 节点，可续跑）。
+"""为 49 个深度学习课程叶节点生成原创 L1/L2 教学内容（真实 DeepSeek API，小批量 4 节点，可续跑）。
 
 输出 .tmp/r4-dl/content-pack.json，键为 node id，值为：
   goals[], contentL1, contentL2, example, misconceptions[], difficulty

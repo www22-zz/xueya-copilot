@@ -1,6 +1,6 @@
 """Offline original L1/L2 content for AI Agent chapters 1-2 (ag-c01, ag-c02).
 
-Written by the task owner without any paid model call (MiMo API was blocked by HTTP 402).
+Written by the task owner without any paid model call (DeepSeek API was blocked by HTTP 402).
 Each entry is original prose; source concepts follow the outline's registered sources and
 their license policy (see scripts/r4/agent_common.py SOURCE_POLICY). No vendor text is copied,
 no invented deployment/attack/benchmark numbers, and general principles are kept separate from

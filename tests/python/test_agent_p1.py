@@ -14,11 +14,18 @@ from backend.xueya.common import dumps, utc_now
 from backend.xueya.config import Config
 from backend.xueya.learning import today, add_days
 from backend.xueya.mcp_core import CONNECTIONS
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.agent.tool_adapter import READ_ONLY_TOOLS
 from scripts.readonly_agent_fixture import planner_response
 
 SOURCE = {'id': 'p1-source', 'title': '队列', 'location': '章节1', 'quote': '队列遵循先进先出，先入队的元素先出队。', 'keywords': ['队列', '先进先出']}
+
+# Under the refactored policy, only an explicit multi-dependency learning task
+# enters the read-only Planner.  PLANNER_QUESTION stays on the "ask" intent so
+# host requirements remain ('evidence',), as most scripts below assume.
+PLANNER_QUESTION = '结合队列知识图谱和我的正确率，给我学习建议'
+REVIEW_PLANNER_QUESTION = '结合知识图谱和学习情况，分析并给出学习建议'
+PLAN_QUESTION = '结合知识图谱和学习进度，安排复习计划'
 
 
 def plan(ids, requirements=('evidence',)):
@@ -43,7 +50,9 @@ def host(tmp_path):
             payload = json.loads(request.content)
             captured.append(payload)
             if 'xueya.readonly-agent.v1' not in str(payload['messages'][0]['content']):
-                result = dumps({'answer': SOURCE['quote'], 'sources': [SOURCE['id']]})
+                # Default augmented path: one plain Markdown generation with a
+                # valid [1] citation, never the legacy claims JSON envelope.
+                result = SOURCE['quote'] + ' [1]'
                 if payload.get('stream'):
                     return httpx.Response(200, text='data: '+dumps({'choices': [{'delta': {'content': result}}]})+'\n\ndata: [DONE]\n\n')
                 return httpx.Response(200, json={'choices': [{'message': {'content': result}, 'finish_reason': 'stop'}]})
@@ -56,7 +65,7 @@ def host(tmp_path):
             return httpx.Response(200, json={'choices': [{'message': {'content': dumps(decision)}, 'finish_reason': 'stop'}],
                 'usage': {'prompt_tokens': 50, 'completion_tokens': 100}})
         config = Config(data_dir=tmp_path/('data-'+str(len(list(tmp_path.iterdir())))), api_key='offline-only', **options)
-        app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
+        app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
         with TestClient(app, base_url='http://127.0.0.1') as client:
             p = app.state.platform
             platform.append(p)
@@ -67,7 +76,7 @@ def host(tmp_path):
     return start
 
 
-def ask(client, question='帮我学习队列这一章', stream=False, **body):
+def ask(client, question=PLANNER_QUESTION, stream=False, **body):
     response = client.post('/api/agent'+('/stream' if stream else ''), json={'question': question, **body})
     assert response.status_code == 200, response.text
     if not stream:
@@ -77,32 +86,53 @@ def ask(client, question='帮我学习队列这一章', stream=False, **body):
     return events[-1], events
 
 
-@pytest.mark.parametrize('question,expected', [
-    ('帮我学习队列这一章', {'search_materials', 'read_source'}),
-    ('分析队列错题并准备巩固资料', {'search_materials', 'read_source', 'analyze_progress', 'list_wrong_questions'}),
-    ('根据错题安排备考复习计划', {'analyze_progress', 'list_wrong_questions', 'build_review_plan'})])
+@pytest.mark.parametrize('question,kind,tools', [
+    ('帮我学习队列这一章', 'augmented', []),
+    ('查看我的错题', 'fixed-data', ['list_wrong_questions']),
+    ('两周后考试，每天40分钟，安排队列复习计划', 'fixed-study', ['analyze_progress', 'build_review_plan']),
+    ('根据错题安排备考复习计划', 'planner', ['analyze_progress', 'list_wrong_questions', 'build_review_plan'])])
 @pytest.mark.parametrize('stream', [False, True])
-def test_three_learning_scenarios_choose_tools_and_keep_existing_contract(host, question, expected, stream):
+def test_new_policy_routes_learning_scenarios_and_keeps_contract(host, question, kind, tools, stream):
     with host() as (client, requests, p):
         result, events = ask(client, question, stream)
-        assert result['agent']['status'] == 'completed', result
-        used = {o['tool'] for o in result['agent']['observations'] if 'tool' in o}
-        assert used >= expected and used <= READ_ONLY_TOOLS
-        assert set(('answer', 'sources', 'knowledgePoints', 'model', 'workflow')) <= result.keys()
-        if 'read_source' in expected:
-            assert SOURCE['quote'] in result['answer'] and result['sources'] == [SOURCE['id']]
-        if 'build_review_plan' in expected:
-            assert result['artifacts']['plan']['days'] and '尚未修改' in result['answer']
-        assert result['agent']['decisionCount'] == len(requests)
-        assert p.repo.all(p.scope(), 'note') == [] and p.repo.all(p.scope(), 'plan') == []
-        run = p.repo.all(p.scope(), 'run')[0]
-        assert run['status'] == 'succeeded' and run['result']['agent']['plan']
-        assert p.repo.all(p.scope(), 'checkpoint')[0]['agent']['decisionCount']
-        assert len(p.db.all('SELECT id FROM invocations')) == len(requests)
-        assert all(r['max_completion_tokens'] == 1536 for r in requests)
-        if stream:
-            assert {e['type'] for e in events} <= {'workflow', 'content', 'done'}
-            assert any(e.get('stage') == 'observe' for e in events)
+        assert result['ok'] is True
+        assert set(('answer', 'sources', 'knowledgePoints', 'model', 'workflow', 'sourcePolicy')) <= result.keys()
+        if kind == 'augmented':
+            assert 'agent' not in result and 'toolCalls' not in result
+            assert result['sourcePolicy'] == 'augmented' and result['semanticReview'] == 'not_run'
+            assert result['engine'] == 'augmented-rag' and result['verification'] == 'sources-validated'
+            assert result['answer'] == SOURCE['quote'] + ' [1]' and result['sources'] == [SOURCE['id']]
+            assert len(requests) == result['timings']['modelCalls'] == 1
+            assert all('xueya.readonly-agent.v1' not in str(r['messages'][0]['content']) for r in requests)
+        elif kind == 'planner':
+            assert result['agent']['status'] == 'completed', result
+            used = [o['tool'] for o in result['agent']['observations'] if 'tool' in o]
+            assert used == tools and set(used) <= READ_ONLY_TOOLS
+            assert result['agent']['decisionCount'] == len(requests)
+            assert result['sourcePolicy'] == 'augmented'
+            assert p.repo.all(p.scope(), 'note') == [] and p.repo.all(p.scope(), 'plan') == []
+            run = p.repo.all(p.scope(), 'run')[0]
+            assert run['status'] == 'succeeded' and run['result']['agent']['plan']
+            checkpoints = p.repo.all(p.scope(), 'checkpoint')
+            assert any('agent' in cp and cp['agent']['decisionCount'] for cp in checkpoints)
+            assert len(p.db.all('SELECT id FROM invocations')) == len(requests)
+            assert all(r['max_completion_tokens'] == 1536 for r in requests)
+            if stream:
+                assert {e['type'] for e in events} <= {'workflow', 'content', 'done'}
+                assert any(e.get('stage') == 'observe' for e in events)
+        else:
+            assert 'agent' not in result and requests == []
+            assert result['model'] == 'server-tools' and result['verification'] == 'server-tool-results'
+            assert result['engine'] == ('learning-data' if kind == 'fixed-data' else 'local-workflow')
+            assert [c['tool'] for c in result['toolCalls']] == tools
+            assert all(c['status'] == 'completed' and 'data' in c for c in result['toolCalls'])
+            assert p.repo.all(p.scope(), 'note') == [] and p.repo.all(p.scope(), 'plan') == []
+            assert p.repo.all(p.scope(), 'run')[0]['status'] == 'succeeded'
+            if kind == 'fixed-study':
+                assert result['artifacts']['plan']['days'] and '尚未修改' in result['answer']
+            if stream:
+                assert any(e.get('stage') == 'tool' and e.get('toolCalls') for e in events)
+                assert sum(e['type'] == 'done' for e in events) == 1
 
 
 def test_empty_search_changes_plan_and_query_from_observation(host):
@@ -140,7 +170,7 @@ def test_readonly_plan_can_use_proposed_time_settings_without_saving(host):
             return {'action': call('schedule', 'build_review_plan', examDate=exam, minutes=40)}
         return {'action': finish()}
     with host(script) as (client, _, p):
-        result, _ = ask(client, '两周后考试，每天40分钟，安排队列复习计划')
+        result, _ = ask(client, PLAN_QUESTION)
         assert result['agent']['status'] == 'completed'
         assert result['artifacts']['plan']['examDate'] == exam and result['artifacts']['plan']['minutes'] == 40
         assert not p.repo.all(p.scope(), 'plan') and p.repo.get_workspace(p.user_id) is None
@@ -250,12 +280,18 @@ def test_malformed_and_unknown_model_outcomes_do_not_trigger_paid_repair(host):
 
 def test_server_can_disable_planner_and_greetings_keep_zero_model_calls(host):
     with host(agent_planning_enabled=False) as (client, captured, _):
+        # The explicit multi-dependency request cannot start the Planner when the
+        # server switch is off; it falls back to fixed read-only data tools.
         result, _ = ask(client)
-        assert 'agent' not in result and SOURCE['quote'] in result['answer']
-        assert len(captured) == 1
+        assert 'agent' not in result and captured == []
+        assert result['model'] == 'server-tools' and result['toolCalls']
+        assert all(c['status'] == 'completed' for c in result['toolCalls'])
     with host() as (client, captured, _):
+        result, _ = ask(client, '帮我学习队列这一章')
+        assert 'agent' not in result and len(captured) == 1
+        assert result['sourcePolicy'] == 'augmented' and SOURCE['quote'] in result['answer']
         result, _ = ask(client, '你好')
-        assert 'agent' not in result and len(captured) == 0
+        assert 'agent' not in result and len(captured) == 1
 
 
 @pytest.mark.parametrize('correct,expected', [(False, 'read_source'), (True, 'get_review_queue')])
@@ -272,7 +308,7 @@ def test_same_goal_selects_different_next_tool_from_real_grade(host, correct, ex
     with host(script) as (client, _, p):
         row = p.repo.read(p.scope(), 'attempt', 'p1-a')
         p.repo.put(p.scope(), 'attempt', 'p1-a', {**row['value'], 'correct': correct}, row['version'])
-        result, _ = ask(client, '分析队列学习情况')
+        result, _ = ask(client, REVIEW_PLANNER_QUESTION)
         assert result['agent']['status'] == 'completed'
         assert [o['tool'] for o in result['agent']['observations']] == ['analyze_progress', expected]
         assert result['artifacts']['progress']['correct'] == int(correct)
@@ -304,9 +340,9 @@ async def test_cancelled_planning_releases_model_mcp_and_records_cancelled_run(t
     from backend.xueya.platform import Platform
     p = Platform(tmp_path)
     p.repo.put(p.scope(), 'source', SOURCE['id'], SOURCE, 0)
-    provider = MimoProvider(config, p, httpx.MockTransport(blocked))
+    provider = DeepSeekProvider(config, p, httpx.MockTransport(blocked))
     async def collect():
-        async with aclosing(Agent(provider, p).workflow({'question': '学习队列'})) as events:
+        async with aclosing(Agent(provider, p).workflow({'question': PLANNER_QUESTION})) as events:
             return [event async for event in events]
     try:
         task = asyncio.create_task(collect())

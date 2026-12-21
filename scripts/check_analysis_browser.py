@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright, expect
 from backend.xueya.app import create_app
 from backend.xueya.common import require
 from backend.xueya.config import Config, load_config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.agent.data_structure_bank import PACKAGE_FILE, TEXTBOOK_HASH
 from backend.xueya.curated_practice import CuratedPractice
 
@@ -44,7 +44,7 @@ class ControlledProvider:
         return {'content': '建议先用自己的话解释概念，再重新完成题目。只有对错记录时，错因仍需核实。', 'model': 'controlled'}
 
 
-class MeteredProvider(MimoProvider):
+class MeteredProvider(DeepSeekProvider):
     def __init__(self, config, ledger):
         super().__init__(config)
         self.ledger = ledger

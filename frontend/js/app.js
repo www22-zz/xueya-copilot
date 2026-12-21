@@ -1,13 +1,26 @@
 (async() => {
   'use strict';
-  if(location.protocol!=='file:'&&navigator.serviceWorker)navigator.serviceWorker.register('/sw.js').catch(()=>{});
   await window.XueyaAccountReady;
+  let storage;try{storage=window.localStorage;}catch{storage={getItem(){return null;},setItem(){throw new Error('STORAGE_UNAVAILABLE');}};}
+  // Open/hydrate the IndexedDB workspace in parallel with the account/bootstrap
+  // network call; platform initialization awaits this promise before touching
+  // workspace keys.  Failures keep the previous localStorage path.
+  window.XueyaWorkspaceReady=(async()=>{
+    if(window.XueyaDataOwner && window.XueyaBrowserCache?.open){
+      try{const browserCache=await window.XueyaBrowserCache.open({storage,owner:window.XueyaDataOwner,accountId:window.XueyaAccountId||''});if(browserCache){storage=browserCache;window.XueyaWorkspaceStorage=browserCache;}}catch(error){console.warn('browser cache unavailable',error);}
+    }
+    return storage;
+  })();
   await window.XueyaPlatform?.initialize();
+  await window.XueyaWorkspaceReady;
+  window.XueyaWorkspaceReady=null;
   const L=window.XueyaLearning,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
   const icons=()=>window.XueyaIcons?.();
   const e=window.XueyaRich.escape;
   const icon=name=>`<span data-icon="${name}"></span>`;
-  let storage;try{storage=window.localStorage;}catch{storage={getItem(){return null;},setItem(){throw new Error('STORAGE_UNAVAILABLE');}};}
+  const httpURL=value=>{try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';}catch{return '';}};
+  const allowedSourceUrls=sources=>(sources||[]).flatMap(source=>{const urls=[];if(typeof source?.url==='string'&&/^https?:\/\//i.test(source.url))urls.push(source.url);if(typeof source?.location==='string'&&/^https?:\/\//i.test(source.location))urls.push(source.location);return urls;});
+  function openHash(hash){if(typeof hash!=='string'||!/^#(?:space\/[A-Za-z0-9_\/-]+|home)$/.test(hash)||hash.includes('..'))return false;if(location.hash===hash)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=hash;return true;}
   const store=window.XueyaWorkspaceStore.createStore({storage,learning:L}),state=store.state;
   window.addEventListener('xueya:quiz-attempt',event=>{
     const {messageId,questionId,attemptId}=event.detail;
@@ -31,6 +44,7 @@
     $('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);
   }
   window.toast=toast;
+  window.addEventListener('xueya:browser-cache-error',event=>{const notice=$('#storageNotice');if(notice){notice.hidden=false;const box=notice.querySelector('div,span');if(box)box.textContent='浏览器大容量缓存写入失败；修改已尝试写入本地降级副本，请尽快导出备份并释放浏览器存储空间。';}try{toast(event.detail?.message||'浏览器大容量缓存写入失败，请导出备份。');}catch{}});
   const sidebarHub=window.XueyaSidebarHub?.create({state,store,toast,platform:window.XueyaPlatform});
   window.XueyaAsk=ask;
   window.addEventListener('xueya:course-completed',async event=>{
@@ -48,16 +62,54 @@
   titles.exams='408考研学习';renders.exams=()=>'<div id="examLearning"></div>';
   const chatService=window.XueyaChat.createChatService();
   const chatHelpers=window.XueyaChat;
-  const typewriter=typeof chatHelpers?.createTypewriter==='function'?chatHelpers.createTypewriter({reducedMotion:typeof chatHelpers.prefersReducedMotion==='function'?chatHelpers.prefersReducedMotion(window):false}):null;
+  const renderedRichState=new WeakMap();
+  const chatScroll=window.XueyaChatScroll?.create({
+    getContainer:()=>$('#chatThread'),
+    itemSelector:'[data-message-id]',
+    topOffset:12,
+    onChange:()=>syncScrollButton()
+  })||null;
+  function syncScrollButton(){
+    if(!chatScroll)return;
+    const thread=$('#chatThread'),bottom=$('#chatScrollBottom');
+    if(!thread){bottom?.remove();return;}
+    const show=state.view==='ask'&&!$('#spacePage').hidden&&Boolean(state.messages.length)&&chatScroll.getState().canJumpToLatest;
+    if(!show){bottom?.remove();return;}
+    if(bottom&&thread.contains(bottom))return;
+    const btn=document.createElement('button');btn.type='button';btn.id='chatScrollBottom';btn.className='chat-scroll-bottom';btn.setAttribute('aria-label','回到底部');btn.textContent='↓ 回到最新';
+    btn.onclick=()=>{chatScroll.jumpToLatest();syncScrollButton();};
+    thread.append(btn);
+  }
+  /* Confirm the scoped document version (catalog metadata only; full chunks
+     are fetched only when versions changed).  A failure is already surfaced by
+     the workspace controller; callers then let the backend use its current
+     authorized course scope instead of sending a stale default document list. */
+  async function syncBeforeAsk(){
+    if(!window.XueyaPlatform?.available||typeof workspace.syncDocuments!=='function')return true;
+    try{await workspace.syncDocuments();return true;}catch{return false;}
+  }
+  /* Default sends use the backend's authoritative course scope immediately;
+     hydrate/verify the local document list in parallel.  The workspace
+     controller surfaces failures and keeps the scope dirty for retry. */
+  function syncInBackground(){
+    if(!window.XueyaPlatform?.available||typeof workspace.syncDocuments!=='function')return;
+    try{const task=workspace.syncDocuments({background:true,whenStale:true});if(task&&typeof task.catch==='function')task.catch(()=>{});}catch{}
+  }
   /* Page-scoped answer stream for surfaces that render answers themselves (video
      courses). It never touches the global chat state or the route. */
   async function askInline(question,{courseId,history=[],previousSources=[],onUpdate=()=>{},signal}={}){
     const clean=String(question||'').trim();
     if(!clean)throw new Error('EMPTY_QUESTION');
-    const request={courseId:typeof courseId==='string'&&courseId?courseId:state.courseId,question:clean,mode:'ask',sources:allSources(),history:Array.isArray(history)?history:[],previousSources:Array.isArray(previousSources)?previousSources:[],learning:{questions:[],records:[]},webSearch:false,deepThink:false};
+    const releasePreload=window.XueyaPlatform?.deferLearningPreload?.();
+    try{
+    const needsSync=Boolean(state.selectedDocuments?.length||workspace.uploadPending);
+    let synced=true,awaitedSync=false;
+    if(needsSync){awaitedSync=true;synced=await syncBeforeAsk();}else syncInBackground();
+    const request={courseId:typeof courseId==='string'&&courseId?courseId:state.courseId,question:clean,mode:'ask',scopeKind:'default',sources:allSources(),history:Array.isArray(history)?history:[],previousSources:Array.isArray(previousSources)?previousSources:[],learning:{questions:[],records:[]},webSearch:false,deepThink:false,page:location.hash,sourcePolicy:state.strictSources?'strict':'augmented'};
     const documents=state.documents.filter(document=>document.remote&&!document.superseded&&!document.archived).map(document=>document.id);
-    if(documents.length)request.documentIds=documents;
-    return chatService.stream(request,{workflow:true,signal,onUpdate});
+    if(awaitedSync&&synced&&documents.length)request.documentIds=documents;
+    return await chatService.stream(request,{workflow:true,signal,onUpdate});
+    }finally{releasePreload?.();}
   }
   window.XueyaAskInline=askInline;
   /* Companion (小涯) chat: system-guide knowledge first, ordinary chat fallback.
@@ -66,31 +118,104 @@
   async function askCompanion(question,{courseId,history=[],previousSources=[],onUpdate=()=>{},signal}={}){
     const clean=String(question||'').trim();
     if(!clean)throw new Error('EMPTY_QUESTION');
+    const releasePreload=window.XueyaPlatform?.deferLearningPreload?.();
+    try{
     const platform=window.XueyaPlatform;
     if(platform?.available){
-      try{
-        const response=await platform.spaceFetch('/api/learning/space/companion/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:clean,history:Array.isArray(history)?history:[],courseId:typeof courseId==='string'&&courseId?courseId:state.courseId}),signal});
-        const value=await response.json().catch(()=>null);
-        if(response.ok&&value?.ok){
-          const reply=value.reply||value;
-          if(typeof reply?.answer==='string'&&reply.answer.trim()){
-            const answer={answer:reply.answer,sources:Array.isArray(reply.sources)?reply.sources:[],engine:reply.engine||'系统百科',online:reply.route!=='system',links:Array.isArray(reply.links)?reply.links:[],route:reply.route||'general',status:reply.status||'ok',...(reply.answerStatus?{answerStatus:reply.answerStatus}:{})};
-            if(typeof onUpdate==='function')onUpdate({answer:answer.answer});
-            return answer;
+      const payload={question:clean,history:Array.isArray(history)?history:[],courseId:typeof courseId==='string'&&courseId?courseId:state.courseId,page:location.hash};
+      const normalizeReply=reply=>{
+        if(!reply||typeof reply!=='object')return null;
+        const mapped=typeof chatHelpers?.mapCompanionReply==='function'?chatHelpers.mapCompanionReply(reply):reply;
+        const usable=typeof mapped?.answer==='string'&&(mapped.answer.trim()||mapped.status==='unavailable'||mapped.answerStatus==='unavailable'||mapped.status==='not_found');
+        if(!usable)return null;
+        return {...mapped,sources:Array.isArray(mapped.sources)?mapped.sources:[],links:Array.isArray(mapped.links)?mapped.links:[],online:Boolean(mapped.online),route:mapped.route||'general',status:mapped.status||'ok',...(mapped.answerStatus?{answerStatus:mapped.answerStatus}:{})};
+      };
+      const partialReply=()=>({answer:text,status:'partial',answerStatus:'partial',route:'general',online:false,sources:[],links:[],knowledgePoints:[]});
+      const codedError=(code)=>{const value=new Error(code||'AI_UNAVAILABLE');value.code=code||'AI_UNAVAILABLE';value.permanent=true;return value;};
+      const timeoutSignal=typeof AbortSignal?.timeout==='function'?AbortSignal.timeout(330000):null;
+      const requestSignal=(timeoutSignal&&signal&&typeof AbortSignal?.any==='function')?AbortSignal.any([signal,timeoutSignal]):(signal||timeoutSignal||undefined);
+      const timeoutError=()=>{if(timeoutSignal?.aborted&&!signal?.aborted)return codedError('AI_TIMEOUT');return null;};
+      let text='',fallbackAllowed=true,responseReceived=false;
+      if(typeof window.XueyaSSE?.readSSE==='function'){
+        try{
+          const response=await platform.spaceFetch('/api/learning/space/companion/stream',{method:'POST',headers:{'Content-Type':'application/json',Accept:'text/event-stream'},body:JSON.stringify(payload),signal:requestSignal});
+          responseReceived=true;
+          if(!response.ok){
+            if(![404,405].includes(response.status)){
+              const value=await response.json().catch(()=>null);
+              throw codedError(value?.error||'AI_UNAVAILABLE');
+            }
+          }else if(response.headers.get('content-type')?.includes('text/event-stream')&&response.body){
+            fallbackAllowed=false;
+            let finalReply=null, streamError=null;
+            for await(const data of window.XueyaSSE.readSSE(response.body,{signal:requestSignal})){
+              let event; try{event=JSON.parse(data);}catch{continue;}
+              if(event.type==='workflow'){
+                if(event.resetAnswer===true){
+                  text='';
+                  if(typeof onUpdate==='function')onUpdate({answer:'',draft:false,progress:typeof event.label==='string'?event.label:''});
+                }else if(typeof event.label==='string'&&event.label&&typeof onUpdate==='function'){
+                  onUpdate({progress:event.label});
+                }
+              }else if(event.type==='content'&&typeof event.text==='string'){
+                text+=event.text; if(text)onUpdate({answer:text});
+              }else if(event.type==='done'&&event.reply){
+                finalReply=event.reply;
+              }else if(event.type==='error'){
+                streamError=event.error||'AI_UNAVAILABLE';
+                if(event.partial)break;
+                throw codedError(streamError);
+              }
+            }
+            if(finalReply){
+              const answer=normalizeReply(finalReply);
+              if(answer){if(answer.answer!==text&&typeof onUpdate==='function')onUpdate({answer:answer.answer});return answer;}
+            }
+            if(text.trim())return partialReply();
+            if(streamError)throw codedError(streamError);
           }
+        }catch(error){
+          if(signal?.aborted)throw error;
+          if(text.trim())return partialReply();
+          const timedOut=timeoutError();if(timedOut)throw timedOut;
+          if(error?.name==='AbortError'&&!responseReceived)throw error;
+          if(error?.permanent||!fallbackAllowed)throw error;
         }
-      }catch(error){
-        if(signal?.aborted||error.name==='AbortError')throw error;
+      }
+      if(fallbackAllowed){
+        try{
+          const response=await platform.spaceFetch('/api/learning/space/companion/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:requestSignal});
+          if(response.ok){
+            const value=await response.json().catch(()=>null);
+            if(value?.ok){
+              const answer=normalizeReply(value.reply||value);
+              if(answer){if(typeof onUpdate==='function')onUpdate({answer:answer.answer});return answer;}
+            }
+            throw codedError(value?.error||'AI_UNAVAILABLE');
+          }
+          if(![404,405].includes(response.status)){
+            const value=await response.json().catch(()=>null);
+            throw codedError(value?.error||'AI_UNAVAILABLE');
+          }
+        }catch(error){
+          if(signal?.aborted)throw error;
+          const timedOut=timeoutError();if(timedOut)throw timedOut;
+          if(error?.name==='AbortError')throw error;
+          if(error?.permanent)throw error;
+          if(![404,405].includes(error?.status))throw codedError('AI_CONNECTION_FAILED');
+        }
       }
     }
-    return askInline(clean,{courseId,history,previousSources,onUpdate,signal});
+    return await askInline(clean,{courseId,history,previousSources,onUpdate,signal});
+    }finally{releasePreload?.();}
   }
   window.XueyaAskCompanion=askCompanion;
   const experience=window.XueyaExperience?.create({state});
   let activeChat;
   const historyLayout=window.XueyaHistoryLayout?.create();
   const searchUI=window.XueyaPlatform?.available?window.XueyaSearchWorkspace?.create({state,store,toast}):null;
-  const practiceClient=window.XueyaPracticeClient?.createPracticeClient({accountId:window.XueyaAccountId||'local',getCourseId:()=>state.courseId,workspaceMode:true});
+  const practiceClient=window.XueyaPracticeClient?.createPracticeClient({accountId:window.XueyaAccountId||'local',storage,getCourseId:()=>state.courseId,workspaceMode:true});
+  practiceClient?.setToken(window.XueyaPlatform?.token);
   const practiceStore=window.XueyaPracticeStore?.createStore({storage,accountId:window.XueyaAccountId||'local'});
   const practiceUI=window.XueyaPracticeView?.createPracticeView({store:practiceStore,client:practiceClient,toast,navigate:hash=>{location.hash=hash;}});
   const analysisUI=window.XueyaAnalysis?.create({client:practiceClient,store:practiceStore,navigate:hash=>{location.hash=hash;},accountId:window.XueyaAccountId||'local'});
@@ -107,7 +232,7 @@
 
   const workbench=window.XueyaPlatform?.available?window.XueyaWorkbench?.create({state,store,toast}):null;
   const libraryUI=window.XueyaPlatform?.available?window.XueyaLibraryWorkspace?.create({state,store,toast}):null;
-  const knowledgeUI=window.XueyaKnowledgeBase?.create({state,store,toast,render});
+  const knowledgeUI=window.XueyaKnowledgeBase?.create({state,store,toast,render});window.XueyaKnowledgeUI=knowledgeUI;
   const materialLink=document.querySelector('[data-view="library"]');if(materialLink){materialLink.href='#space/knowledge';materialLink.dataset.view='knowledge';}
   const mediaUI=window.XueyaPlatform?.available?window.XueyaMediaWorkspace?.create({state,store,toast}):null;
   let frameworkUI; titles.frameworks='知识框架历史';renders.frameworks=()=>'<div id="frameworkHistory"></div>';
@@ -140,7 +265,10 @@
       }else if(view!=='ask'){node.insertAdjacentHTML('beforeend',`<small>没有到期的计划复习任务</small>`);}
     }catch(error){if(node.isConnected)node.insertAdjacentHTML('beforeend',`<small>计划暂未读取：${e(error.message)}</small>`);}
   }
+  let renderHold=null;
   function render(){
+    if(renderHold&&renderHold.view===state.view&&renderHold.sessionId===state.sessionId)return;
+    renderHold=null;
     window.XueyaMaterialLearning?.unmount();window.XueyaLearnHub?.unmount();window.XueyaCourseCenter?.unmount();window.XueyaExam408?.unmount();analysisUI?.unmount();frameworkUI?.unmount?.();
     const inCenter=['exams','exam408','algorithms','materials','courses','learn','practice','review','analysis','knowledge','frameworks'].includes(state.view);
     const sidebarOverview=state.view==='overview';
@@ -152,7 +280,7 @@
     sidebarHub?.sync(state.view);
     window.XueyaStudyCompanion?.sync();
     practiceUI?.beforeRender();
-    const prior=$('#chatThread'),sameSession=prior?.dataset.sessionId===state.sessionId,scrollTop=prior?.scrollTop||0,nearBottom=!prior||prior.scrollHeight-prior.scrollTop-prior.clientHeight<90;
+    chatScroll?.beforeRender({sessionId:state.sessionId});
     const pool=currentQuestions();if(state.quizIndex>=pool.length)state.quizIndex=0;
     workspace.beforeRender();$('#spaceContent').innerHTML=renders[state.view]();$('#documentCount').textContent=window.XueyaWorkspaceAppearance.isOriginal()?state.documents.filter(d=>!d.superseded).length:Number.isInteger(state.documentCount)?state.documentCount:window.XueyaPlatform?.available?'…':state.documents.filter(d=>!d.superseded&&!d.archived).length;icons();if(state.view==='exams')window.XueyaExamWorkspace.mount($('#examLearning'),location.hash.split('/')[2]);if(state.view==='algorithms')window.XueyaAlgorithmDemo.mount($('#algorithmLearning'),location.hash.split('/')[2]);if(state.view==='materials')window.XueyaMaterialLearning.mount($('#materialLearning'),state.courseId);if(state.view==='learn')window.XueyaLearnHub?.mount($('#learnHub'),location.hash.split('/'));if(state.view==='exam408')window.XueyaExam408?.mount($('#exam408Center'),location.hash.split('/'));workspace.afterRender();workbench?.prepare();libraryUI?.mount();workbench?.mount();experience?.mount();mediaUI?.mount();historyLayout?.mount();knowledgeUI?.mount();if(!window.XueyaWorkspaceAppearance.isOriginal())knowledgeUI?.refreshCount();const practiceModule=$('#practiceModule');if(practiceModule){if(state.view==='practice'&&location.hash.split('/')[2]==='ai')window.XueyaStudyQuiz?.directory(practiceModule,location.hash.split('/')[3],location.hash.split('/')[4]);else if(state.view==='review')practiceUI?.mountReview(practiceModule,{area:location.hash.split('/')[2]});else practiceUI?.mountPractice(practiceModule,{page:location.hash.split('/')[2],questionId:decodeURIComponent(location.hash.split('/')[3]||''),category:({foundation:'basic',interview:'interview',legacy:'legacy',hot100:'hot100',exam408:'exam408'})[location.hash.split('/')[2]]});}
     if(['knowledge','courses','analysis','frameworks','practice'].includes(state.view)){
@@ -168,7 +296,7 @@
         content.append(workflow);window.XueyaMaterialLearning?.mountWorkflow(navigation);
       }
     }
-    const thread=$('#chatThread');if(thread)thread.scrollTop=!state.messages.length?0:!sameSession||nearBottom?thread.scrollHeight:scrollTop;
+    chatScroll?.afterRender({sessionId:state.sessionId});
     agentRuns?.refresh();
     if(state.view==='analysis')analysisUI?.mount($('#analysisModule'));
     if(state.view==='courses')coursesUI?.mount();
@@ -189,6 +317,7 @@
 
     window.XueyaStudyChat?.recover(state,persist,render);
     window.XueyaStudyQuiz?.mount($('#chatThread'));window.XueyaStudyQuiz?.recover(state,persist,render);
+    syncScrollButton();
   }
   let initialRoute=true;function route(){const parts=location.hash.replace(/^#/,'').split('/');
     // Legacy learning entry points now forward to the confirmed three-tab shell.
@@ -198,27 +327,69 @@
   function sourceById(id){return [...viewLearning.sources,...state.documents.flatMap(d=>d.chunks||[])].find(s=>s.id===id)||state.messages.flatMap(m=>m.sources||[]).find(s=>s.id===id)||(id?.startsWith('web-')?{id,title:'全网搜索网页',location:'互联网搜索',isWeb:true}:null);}
   function openSource(source){
     if(!source)return;
-    const url=source.url||(typeof source.location==='string'&&source.location.startsWith('http')?source.location:'');
+    const quote=typeof source.quote==='string'&&source.quote?source.quote:(typeof source.excerpt==='string'?source.excerpt:(typeof source.content==='string'?source.content:''));
+    if(quote&&quote!==source.quote)source={...source,quote};
+    const url=httpURL(source.url||(typeof source.location==='string'&&/^https?:\/\//i.test(source.location)?source.location:''));
     if(source.isWeb||url){
       if(url){window.open(url,'_blank','noopener,noreferrer');return;}
     }
     return workspace.openSource(source);
   }
-  /* One pending question slot: a second entry is queued instead of silently dropped. */
-  let queuedAsk=null;
+  /* One queued question slot: duplicate/additional prompts are rejected with a
+     toast while their text stays in the draft instead of overwriting the queue. */
+  let queuedAsk=null,askStarting=false;
   function ask(question){
     window.XueyaAsk=ask;
     const clean=String(question==null?'':question).trim()||(workspace.attachments.length?'请根据附件内容帮我解答。':'');
     if(!clean){toast('请先输入问题');if(state.view==='ask')$('#chatInput')?.focus();return false;}
     if(!workspace.canAsk())return false;
-    if(state.pending){
-      queuedAsk=clean;state.draft=clean;persist();
+    if(state.pending||askStarting){
+      if(queuedAsk){
+        if(queuedAsk===clean){toast('这条问题已在排队，请等待上一条回答完成');return true;}
+        state.draft=clean;persist();
+        if(state.view!=='ask')location.hash='space/ask';else render();
+        toast('已有一条问题在排队，请等待上一条回答完成后再发送；当前问题已保留在输入框');
+        return true;
+      }
+      queuedAsk=clean;
+      if(!state.draft||state.draft.trim()===clean)state.draft=clean;
+      persist();
       if(state.view!=='ask')location.hash='space/ask';else render();
       toast('上一条回答仍在生成，问题已保留并排队，结束后自动发送');
       return true;
     }
-    state.draft='';state.followupIndex=null;
-    askNow(clean);return true;
+    startAsk(clean,{fromQueue:false});
+    return true;
+  }
+  function startAsk(clean,{fromQueue=false}={}){
+    if(!fromQueue)state.draft='';
+    else if((state.draft||'').trim()===clean)state.draft='';
+    askStarting=true;
+    const releasePreload=window.XueyaPlatform?.deferLearningPreload?.();
+    void Promise.resolve(askNow(clean)).finally(()=>{askStarting=false;releasePreload?.();});
+  }
+  function settleQueuedAsk(stopped=false,reason=''){
+    if(!queuedAsk)return;
+    const next=queuedAsk;
+    const prefix=reason==='cancelled'?'已停止生成。':'';
+    if(stopped){
+      if(!state.draft||state.draft.trim()===next){
+        state.draft=next;queuedAsk=null;persist();
+        toast(prefix+'排队的问题未自动发送，已保留在输入框。');
+      }else{
+        persist();
+        toast(prefix+'排队的问题未自动发送，已保留。');
+      }
+      return;
+    }
+    if(state.view==='ask'&&!$('#spacePage').hidden){
+      queuedAsk=null;
+      setTimeout(()=>{if(!state.pending&&!askStarting)startAsk(next,{fromQueue:true});},80);
+    }else if(!state.draft||state.draft.trim()===next){
+      state.draft=next;queuedAsk=null;persist();toast('排队的问题已保留在输入框');
+    }else{
+      toast('排队的问题未自动发送，已保留在队列');
+    }
   }
   /* Every UI entry that jumps to the ask surface goes through this helper so the
      question survives the route render and is never lost on a busy assistant. */
@@ -238,59 +409,88 @@
   }
   window.XueyaOpenAsk=openAsk;
   async function askNow(clean){
-    const {history,previousSources,previousAnswerKind}=workspace.historyFor(clean);
-    const sources=state.selectedDocuments.length?allSources().filter(s=>state.selectedDocuments.includes(s.documentId)):allSources();
-    const request={courseId:state.courseId,question:clean,mode:state.mode,sources,history,previousSources,previousAnswerKind,learning:{questions:[],records:[]},webSearch:Boolean(state.webSearch),deepThink:Boolean(state.deepThink)};
-    const courseDocuments=state.documents.filter(d=>d.remote&&!d.superseded&&!d.archived).map(d=>d.id);
-    if(courseDocuments.length)request.documentIds=state.selectedDocuments.length?[...state.selectedDocuments]:courseDocuments;
-    try{const scope=JSON.parse(localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+state.courseId+':scope:'+state.sessionId)));if(Array.isArray(scope))request.documentIds=scope;else if(state.selectedDocuments.length)request.documentIds=[...state.selectedDocuments];}catch{}
-    const ai={id:crypto.randomUUID(),role:'ai',text:'',reasoning:'',sources:[],engine:'正在回答',title:clean,createdAt:new Date().toISOString()};
-    const controller=new AbortController();activeChat=controller;
-    state.draft='';state.followupIndex=null;state.pending=true;const userMessage={id:crypto.randomUUID(),role:'user',text:clean,createdAt:new Date().toISOString()};const batch=workspace.takeAttachments(userMessage);state.messages.push(userMessage,ai);persist();
+    const controller=new AbortController();
+    // Hold the main-platform guard synchronously before any preflight await so
+    // selectSession/switchCourse/branch/delete (all gated on state.pending)
+    // cannot switch context while document sync is in flight.
+    state.pending=true;activeChat=controller;
+    let ai=null,userMessage=null,batch=[],request=null,requestContext=null,synced=true,awaitedSync=false;
+    try{
+      requestContext={
+        sessionId:state.sessionId,
+        courseId:state.courseId,
+        mode:state.mode,
+        webSearch:Boolean(state.webSearch),
+        deepThink:Boolean(state.deepThink),
+        sourcePolicy:state.strictSources?'strict':'augmented',
+        page:location.hash,
+        selectedDocuments:[...(state.selectedDocuments||[])]
+      };
+      let storedScope=null;
+      try{const raw=localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+requestContext.courseId+':scope:'+requestContext.sessionId));if(raw!==null&&raw!==undefined){const scope=JSON.parse(raw);if(Array.isArray(scope))storedScope=scope;}}catch{}
+      const explicitScope=requestContext.selectedDocuments.length>0||storedScope!==null;
+      const needsDocumentSync=explicitScope||Boolean(workspace.attachments?.length||workspace.uploadPending);
+      // History belongs to the snapshot session and must be read before the
+      // await; verified unchanged below before any request/message mutation.
+      const {history,previousSources,previousAnswerKind}=workspace.historyFor(clean);
+      if(needsDocumentSync){awaitedSync=true;synced=await syncBeforeAsk();}else syncInBackground();
+      controller.signal.throwIfAborted();
+      if(state.sessionId!==requestContext.sessionId||state.courseId!==requestContext.courseId){
+        const error=new Error('对话或课程已切换');error.name='AbortError';error.code='CONTEXT_CHANGED';throw error;
+      }
+      const sources=state.selectedDocuments.length?allSources().filter(s=>requestContext.selectedDocuments.includes(s.documentId)):allSources();
+      const courseDocuments=state.documents.filter(d=>d.remote&&!d.superseded&&!d.archived).map(d=>d.id);
+      const scopeKind=explicitScope?'explicit':(awaitedSync&&synced&&!courseDocuments.length?'none':'default');
+      request={courseId:requestContext.courseId,question:clean,mode:requestContext.mode,sources,history,previousSources,previousAnswerKind,learning:{questions:[],records:[]},webSearch:requestContext.webSearch,deepThink:requestContext.deepThink,page:requestContext.page,sourcePolicy:requestContext.sourcePolicy,scopeKind};
+      const includeDocuments=explicitScope||(awaitedSync&&synced);
+      if(includeDocuments&&courseDocuments.length)request.documentIds=requestContext.selectedDocuments.length?[...requestContext.selectedDocuments]:courseDocuments;
+      if(includeDocuments&&storedScope!==null)request.documentIds=storedScope;
+    }catch(error){
+      const cancelled=controller.signal.aborted||error?.name==='AbortError';
+      const contextChanged=error?.code==='CONTEXT_CHANGED';
+      if(activeChat===controller)activeChat=undefined;
+      state.pending=false;
+      if(!contextChanged&&!state.draft)state.draft=clean;
+      persist();
+      if(contextChanged)toast('对话或课程已切换，本次问题未发送。');
+      else if(cancelled)toast('已停止生成。');
+      else toast('问题发送失败，请重试。');
+      if(!contextChanged)settleQueuedAsk(true,cancelled?'cancelled':'failed');
+      if(state.view==='ask'&&!$('#spacePage').hidden)render();
+      return;
+    }
+    ai={id:crypto.randomUUID(),role:'ai',text:'',reasoning:'',sources:[],engine:'正在回答',title:clean,createdAt:new Date().toISOString()};
+    state.followupIndex=null;state.pending=true;userMessage={id:crypto.randomUUID(),role:'user',text:clean,createdAt:new Date().toISOString()};batch=workspace.takeAttachments(userMessage);state.messages.push(userMessage,ai);persist();
     if(state.view!=='ask')location.hash='space/ask';else render();
+    if(state.view==='ask')renderHold={view:state.view,sessionId:requestContext.sessionId};
+    chatScroll?.startAnswer(ai.id,requestContext.sessionId);
     const thinkStart=Date.now();
-    let thinkingDuration=null,userScrolledUp=false,isProgrammaticScroll=false,scrollRafId=null,typing=false,thinkingCollapsed=false;
-    const thread=$('#chatThread');
-    function updateScrollState(){
-      if(isProgrammaticScroll){isProgrammaticScroll=false;return;}
-      const t=$('#chatThread');if(!t)return;
-      const dist=t.scrollHeight-t.scrollTop-t.clientHeight;
-      if(dist>80){userScrolledUp=true;showScrollBottomButton();}
-      else if(dist<=30){userScrolledUp=false;hideScrollBottomButton();}
+    let thinkingDuration=null,thinkingCollapsed=false,paintRafId=null,paintDirty=false;
+    function requestPaint(){
+      paintDirty=true;
+      if(paintRafId!==null)return;
+      paintRafId=requestAnimationFrame(()=>{
+        paintRafId=null;
+        if(!paintDirty||!activeChat||activeChat!==controller)return;
+        paintDirty=false;
+        paintAi();
+      });
     }
-    function onWheel(e){
-      if(e.deltaY<0){userScrolledUp=true;showScrollBottomButton();}
-      else if(e.deltaY>0){const t=$('#chatThread');if(t&&(t.scrollHeight-t.scrollTop-t.clientHeight<=40)){userScrolledUp=false;hideScrollBottomButton();}}
-    }
-    function onTouch(){
-      const t=$('#chatThread');if(!t)return;
-      if(t.scrollHeight-t.scrollTop-t.clientHeight>80){userScrolledUp=true;showScrollBottomButton();}
-    }
-    function showScrollBottomButton(){
-      const t=$('#chatThread');if(!t||$('#chatScrollBottom')||!state.pending)return;
-      const btn=document.createElement('button');btn.type='button';btn.id='chatScrollBottom';btn.className='chat-scroll-bottom';btn.setAttribute('aria-label','回到底部');btn.innerHTML='↓ 回到最新';
-      btn.onclick=()=>{userScrolledUp=false;isProgrammaticScroll=true;t.scrollTop=t.scrollHeight;btn.remove();};
-      t.append(btn);
-    }
-    function hideScrollBottomButton(){$('#chatScrollBottom')?.remove();}
-    if(thread){
-      thread.addEventListener('scroll',updateScrollState,{passive:true});
-      thread.addEventListener('wheel',onWheel,{passive:true});
-      thread.addEventListener('touchmove',onTouch,{passive:true});
-    }
-    /* Single paint path for the in-flight assistant message: streaming updates, the
-       final-answer typewriter and the done transition all go through here. */
+    /* Single paint path for the in-flight assistant message. Text is the
+       authoritative state; this coalesces DOM writes to one paint per frame. */
     function paintAi(){
-      if(state.view!=='ask')return;
-      const body=$$('#chatThread .ai-message .message-body').at(-1);
+      if(state.view!=='ask'){chatScroll?.contentChanged();syncScrollButton();return;}
+      const article=$$('#chatThread .ai-message').find(el=>el.dataset.messageId===String(ai.id));
+      const body=article?.querySelector('.message-body');
       if(body){
         const generating=ai.engine==='正在回答';
+        const streamedChars=ai.text?ai.text.length:0;
         const thinkingText=ai.reasoning||ai.progress||'';
         const showThinking=Boolean(generating||thinkingText);
         let thinkingBox=body.querySelector('.thinking-box');
         if(showThinking){
           const durationSec=Number.isFinite(ai.thinkingSeconds)?ai.thinkingSeconds:Number.isFinite(ai.timings?.totalMs)?Math.max(1,Math.round(ai.timings.totalMs/1000)):null;
-          const label=generating?'思考中…':('已思考'+(durationSec?'（用时 '+durationSec+' 秒）':''));
+          const label=generating?(streamedChars?'正在输出… 已显示 '+streamedChars+' 字':'思考中…'):('已思考'+(durationSec?'（用时 '+durationSec+' 秒）':''));
           const content=thinkingText||'正在思考并核查课程依据…';
           if(!thinkingBox){
             const meta=body.querySelector('.message-meta');
@@ -301,14 +501,23 @@
           }
           const lbl=thinkingBox.querySelector('.thinking-label');if(lbl)lbl.textContent=label;
           const cnt=thinkingBox.querySelector('.thinking-content');if(cnt)cnt.textContent=content;
-          if(generating)thinkingBox.open=true;
-          else if(!thinkingCollapsed){thinkingBox.open=false;thinkingCollapsed=true;}
+          // Auto-open only when the box is first created; never force a
+          // user-collapsed thinking panel open again on later paint frames.
+          if(!generating&&!thinkingCollapsed){thinkingBox.open=false;thinkingCollapsed=true;}
         }else if(thinkingBox)thinkingBox.remove();
         let richEl=body.querySelector('.rich-content');
         if(richEl){
           richEl.hidden=false;
-          if(ai.text)richEl.innerHTML=window.XueyaRich.render(ai.text)+((generating||typing)?'<span class="stream-cursor" aria-hidden="true"></span>':'');
-          else richEl.innerHTML='';
+          const paintKey=(ai.text||'')+'\u0000'+(generating?1:0);
+          const previous=renderedRichState.get(richEl)||{};
+          if(previous.key!==paintKey){
+            const html=ai.text?window.XueyaRich.render(ai.text,{allowedUrls:allowedSourceUrls(ai.sources)}):'';
+            richEl.querySelector(':scope > .stream-cursor')?.remove();
+            if(html&&previous.html&&html!==previous.html&&html.startsWith(previous.html))richEl.insertAdjacentHTML('beforeend',html.slice(previous.html.length));
+            else if(previous.html!==html)richEl.innerHTML=html;
+            if(generating){const cursor=document.createElement('span');cursor.className='stream-cursor';cursor.setAttribute('aria-hidden','true');richEl.append(cursor);}
+            renderedRichState.set(richEl,{key:paintKey,html});
+          }
         }
         let draftBadge=body.querySelector('.draft-badge');
         if(ai.draft){
@@ -316,105 +525,81 @@
         }else if(draftBadge)draftBadge.remove();
         const streamP=body.querySelector('.stream-text');if(streamP)streamP.hidden=true;
       }
-      const t=$('#chatThread');
-      if(t&&!userScrolledUp&&!scrollRafId){
-        scrollRafId=requestAnimationFrame(()=>{
-          scrollRafId=null;
-          if(!userScrolledUp&&t){
-            isProgrammaticScroll=true;
-            t.scrollTop=t.scrollHeight;
-            const activeMsg=body?.closest('.ai-message');
-            if(activeMsg){
-              const rect=activeMsg.getBoundingClientRect();
-              if(rect.bottom>window.innerHeight-24)window.scrollBy({top:rect.bottom-(window.innerHeight-24),behavior:'instant'});
-            }
-          }
-        });
-      }
+      chatScroll?.contentChanged();syncScrollButton();
     }
     try{
       const stream=batch.length?((input,options)=>workspace.imageChat(input,options,batch)):chatService.stream.bind(chatService);
-      const planning=!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyChat?.handle({question:clean,history:request.history,sessionId:state.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={studyPlanning:reference};persist();}}):null;
-      const quiz=!planning&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyQuiz?.tryChat({question:clean,sessionId:state.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={quiz:reference};persist();}}):null;
+      const planning=!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyChat?.handle({question:clean,history:request.history,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={studyPlanning:reference};persist();}}):null;
+      const quiz=!planning&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyQuiz?.tryChat({question:clean,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={quiz:reference};persist();}}):null;
       const result=planning||quiz||await stream(request,{workflow:true,signal:controller.signal,onUpdate(update){
         if(!update||typeof update!=='object')return;
         if(typeof window.XueyaChat.applyStreamUpdate==='function')window.XueyaChat.applyStreamUpdate(ai,update);
-        else{if(typeof update.answer==='string')ai.text=update.answer;if(typeof update.draft==='boolean')ai.draft=update.draft;if(update.progress)ai.progress=update.progress;if(typeof update.reasoning==='string')ai.reasoning=update.reasoning;}
+        else{if(update.draft!==true&&typeof update.answer==='string')ai.text=update.answer;if(typeof update.draft==='boolean')ai.draft=update.draft;if(update.progress)ai.progress=update.progress;if(typeof update.reasoning==='string')ai.reasoning=update.reasoning;if(update.final===true)ai.organizing=false;}
         if(update.agent){ai.agent=update.agent;ai.toolCalls=window.XueyaMCPTrace.collect(ai.toolCalls,update.agent);}
         if(update.toolCalls)ai.toolCalls=update.toolCalls;
         if(update.runId)ai.runId=update.runId;
         if(update.agent||update.toolCalls)persist();
-        if(ai.text&&!thinkingDuration){
-          thinkingDuration=Math.max(1,Math.round((Date.now()-thinkStart)/1000));
-          ai.thinkingSeconds=thinkingDuration;
-        }
-        paintAi();
+        if(ai.text&&!thinkingDuration){thinkingDuration=Math.max(1,Math.round((Date.now()-thinkStart)/1000));ai.thinkingSeconds=thinkingDuration;}
+        requestPaint();
       }});
       controller.signal.throwIfAborted();
       if(result.transcript)userMessage.transcript=result.transcript;
       const finalAnswer=typeof result.answer==='string'?result.answer:'';
-      const suggested=Array.isArray(result.suggestedQuestions)?result.suggestedQuestions.filter(item=>typeof item==='string'&&item.trim()).slice(0,3):[];
-      Object.assign(ai,{reasoning:result.reasoning||'',sources:result.sources,engine:result.engine,failed:result.answerStatus==='unavailable',...(result.answerStatus?{answerStatus:result.answerStatus}:{}),...(result.reason?{reason:result.reason}:{}),...(result.verification?{verification:result.verification}:{}),...(result.fallback?{fallback:result.fallback}:{}),...(result.timings?{timings:result.timings}:{}),...(result.agent?{agent:result.agent}:{}),...(result.workflow?{workflow:result.workflow}:{}),...(result.artifacts?{artifacts:result.artifacts}:{})});
+      const answerStatus=['answered','partial','unavailable','stale','cancelled'].includes(result.answerStatus)?result.answerStatus:'';
+      const incompleteStatus=['partial','unavailable','stale','cancelled'].includes(answerStatus);
+      const failedStatus=answerStatus==='unavailable'||answerStatus==='stale';
+      const cancelledStatus=answerStatus==='cancelled';
+      const guideEngine=['系统指南','系统指南未收录','学习数据'].includes(result.engine);
+      const notices=Array.isArray(result.notices)?result.notices:[];
+      const resultLinks=Array.isArray(result.links)?result.links:[];
+      const suggestionsAllowed=!incompleteStatus&&!guideEngine&&result.skipSuggestions!==true&&result.online===true&&!result.artifacts?.studyPlanning&&!result.artifacts?.quiz;
+      const suggested=suggestionsAllowed&&Array.isArray(result.suggestedQuestions)?result.suggestedQuestions.filter(item=>typeof item==='string'&&item.trim()).slice(0,3):[];
+      Object.assign(ai,{reasoning:result.reasoning||'',sources:Array.isArray(result.sources)?result.sources:[],engine:result.engine,failed:failedStatus,...(cancelledStatus?{cancelled:true}:{}),...(answerStatus?{answerStatus}:{}),notices,links:resultLinks,...(result.webStatus?{webStatus:result.webStatus}:{}),...(result.retrieval?{retrieval:result.retrieval}:{}),...(result.sourcePolicy?{sourcePolicy:result.sourcePolicy}:{}),...(result.scopeKind?{scopeKind:result.scopeKind}:{}),...(typeof result.deepThinkApplied==='boolean'?{deepThinkApplied:result.deepThinkApplied}:{}),...(result.skipSuggestions===true?{skipSuggestions:true}:{}),...(result.reason?{reason:result.reason}:{}),...(result.verification?{verification:result.verification}:{}),...(result.fallback?{fallback:result.fallback}:{}),...(result.timings?{timings:result.timings}:{}),...(result.agent?{agent:result.agent}:{}),...(result.workflow?{workflow:result.workflow}:{}),...(result.artifacts?{artifacts:result.artifacts}:{}),...(result.semanticReview?{semanticReview:result.semanticReview}:{})});
       ai.draft=false;
       if(suggested.length)ai.suggestedQuestions=suggested;
       if(result.agent)ai.toolCalls=window.XueyaMCPTrace.collect(ai.toolCalls,result.agent);
       if(result.toolCalls)ai.toolCalls=result.toolCalls;
       if(result.runId)ai.runId=result.runId;
       if(!ai.thinkingSeconds&&!Number.isFinite(ai.timings?.totalMs))ai.thinkingSeconds=Math.max(1,Math.round((Date.now()-thinkStart)/1000));
-      $('#engineStatus').textContent=result.answerStatus==='unavailable'?'回答未完成':result.engine==='应用信息'?'应用信息':result.online?'在线':result.workflow?'本地模式':'本地检索模式';
+      $('#engineStatus').textContent=incompleteStatus?'回答未完成':result.engine==='应用信息'?'应用信息':result.online?'在线':result.workflow?'本地模式':'本地检索模式';
       $('#engineStatus').classList.toggle('online',result.online);
-      if(!suggested.length&&result.online&&!result.artifacts?.studyPlanning&&!result.artifacts?.quiz){
-        const suggestionsPromise=window.XueyaChat.requestSuggestions?.({courseId:state.courseId,question:clean,answer:finalAnswer,history:request.history});
+      if(suggestionsAllowed&&!suggested.length&&result.online){
+        const suggestionsPromise=window.XueyaChat.requestSuggestions?.({courseId:requestContext.courseId,question:clean,answer:finalAnswer,history:request.history});
         suggestionsPromise?.then(questions=>{
           if(!Array.isArray(questions)||!questions.length)return;
           ai.suggestedQuestions=questions;
           if(state.pending)return;
           persist();
           if(state.view==='ask'&&!$('#spacePage').hidden)render();
-        });
+        }).catch(()=>{});
       }
-      paintAi();
-      // Always replay the verified final answer from the beginning unless the
-      // same prose was already painted progressively by streamed content
-      // events (general/联网 answers). Re-typing an already typed answer would
-      // visibly duplicate it.
-      const alreadyTyped=result.streamed===true&&typeof ai.text==='string'&&ai.text.trim()!==''&&
-        (ai.text===finalAnswer||finalAnswer.startsWith(ai.text));
-      typing=true;
-      if(typewriter&&!ai.failed&&!ai.cancelled&&!alreadyTyped){
-        ai.text='';
-        paintAi();
-        await typewriter.start(finalAnswer,partial=>{ai.text=partial;paintAi();},{signal:controller.signal});
-      }else ai.text=finalAnswer;
-      typing=false;
-      ai.text=finalAnswer;
-      paintAi();
+      // done.answer is the authoritative calibration: replace only when it
+      // differs, never clear the message or replay it through an animation.
+      ai.draft=false;ai.organizing=false;
+      if(typeof finalAnswer==='string'&&finalAnswer!==ai.text)ai.text=finalAnswer;
     }catch(error){
-      const cancelled=controller.signal.aborted||error.name==='AbortError';
-      Object.assign(ai,{text:cancelled?'已停止生成。你可以修改问题或重新发送。':({IMAGE_MODEL_NOT_CONFIGURED:'图片服务未配置，请在更多中的服务设置查看。',ASR_NOT_CONFIGURED:'语音识别服务未配置，请在更多中的服务设置查看。',AI_UNAVAILABLE:'服务暂不可用，请在更多中的服务设置查看。'}[error.code]||'这次回答未能完成，请检查服务设置后重试。'),reasoning:'',sources:[],engine:cancelled?'已停止':'回答未完成',cancelled,failed:!cancelled});
+      const cancelled=controller.signal.aborted||error?.name==='AbortError';
+      Object.assign(ai,{text:cancelled?'已停止生成。你可以修改问题或重新发送。':({IMAGE_MODEL_NOT_CONFIGURED:'图片服务未配置，请在更多中的服务设置查看。',ASR_NOT_CONFIGURED:'语音识别服务未配置，请在更多中的服务设置查看。',AI_UNAVAILABLE:'服务暂不可用，请在更多中的服务设置查看。'}[error?.code]||'这次回答未能完成，请检查服务设置后重试。'),reasoning:'',sources:[],engine:cancelled?'已停止':'回答未完成',cancelled,failed:!cancelled,answerStatus:cancelled?'cancelled':'unavailable',notices:Array.isArray(ai.notices)?ai.notices:[]});
       if(!state.draft)state.draft=clean;
     }finally{
-      if(scrollRafId){cancelAnimationFrame(scrollRafId);scrollRafId=null;}
-      hideScrollBottomButton();
-      const t=$('#chatThread');
-      if(t){
-        t.removeEventListener('scroll',updateScrollState);
-        t.removeEventListener('wheel',onWheel);
-        t.removeEventListener('touchmove',onTouch);
-      }
+      renderHold=null;
+      if(paintRafId!==null){cancelAnimationFrame(paintRafId);paintRafId=null;}
+      paintDirty=false;
       if(activeChat===controller)activeChat=undefined;
-      if(ai.reasoning)delete ai.progress;
+      delete ai.progress;
       delete ai.draft;delete ai.organizing;
       if(thinkingDuration&&!ai.thinkingSeconds)ai.thinkingSeconds=thinkingDuration;
       state.pending=false;persist();
-      if(queuedAsk){const next=queuedAsk;queuedAsk=null;if(state.view==='ask'&&!$('#spacePage').hidden)setTimeout(()=>{if(!state.pending)ask(next);},80);else{state.draft=next;persist();toast('排队的问题已保留在输入框');}}
+      const cancelled=controller.signal.aborted||Boolean(ai.cancelled);
+      settleQueuedAsk(cancelled,cancelled?'cancelled':'');
       if(state.view==='ask'&&!$('#spacePage').hidden){
         render();
-        if(!userScrolledUp){
-          const currThread=$('#chatThread');
-          if(currThread)currThread.scrollTop=currThread.scrollHeight;
-        }
-      }else toast(ai.cancelled?'已停止生成。':ai.failed?'回答未完成，请在资料问答中重试。':'回答已准备好，可在资料问答中查看。');
+        chatScroll?.finishAnswer(ai.id);
+        syncScrollButton();
+      }else{
+        chatScroll?.finishAnswer(ai.id);
+        toast(ai.cancelled?'已停止生成。':ai.answerStatus==='partial'?'回答未完成，已保留已生成的部分内容。':ai.failed?'回答未完成，请在资料问答中重试。':'回答已准备好，可在资料问答中查看。');
+      }
     }
   }
 
@@ -426,12 +611,18 @@
   function mount(){
     window.XueyaEntering?.hide();
     agentRuns?.mount();
-    workspace.mount();practiceUI?.initialize?.();
+    workspace.mount();
     try{route();}finally{window.XueyaFeedback?.finishBoot?.();}
+    // Background, non-blocking: verify document revisions using the lightweight
+    // knowledge catalog; full documents are fetched only when revisions changed.
+    setTimeout(()=>{try{void workspace.syncDocuments?.({background:true});}catch{}},1500);
+    // Shell precaching repeats many asset downloads; defer it until the first
+    // route has had an opportunity to load and paint.
+    if(location.protocol!=='file:'&&navigator.serviceWorker)setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),5000);
     window.addEventListener('hashchange',route);
-    window.XueyaStudyCompanion?.mount({ask:askCompanion,getCourseId:()=>state.courseId,getBusy:()=>state.pending,openSource,navigate:hash=>{if(location.hash===hash)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=hash;}});
+    window.XueyaStudyCompanion?.mount({ask:askCompanion,getCourseId:()=>state.courseId,getBusy:()=>state.pending,openSource,navigate:openHash});
     if(location.protocol==='file:')$('#engineStatus').textContent='本地模式';
-    else fetch('/api/health',{signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(p=>{$('#engineStatus').textContent=p.engine==='xiaomi-mimo'?'已就绪':'本地模式';
+    else fetch('/api/health',{signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(p=>{$('#engineStatus').textContent=p.engine==='deepseek'?'已就绪':'本地模式';
       if(p.uiBuild&&window.XUEYA_UI_BUILD&&p.uiBuild!==window.XUEYA_UI_BUILD){try{const key='xueya-ui-build-reload';if(sessionStorage.getItem(key)!==p.uiBuild){sessionStorage.setItem(key,p.uiBuild);location.reload();}}catch{}}}).catch(()=>{$('#engineStatus').textContent='本地模式';});
     $('#spaceContent').addEventListener('submit',event=>{event.preventDefault();if(workspace.handleSubmit(event))return;if(event.target.id==='chatForm')ask($('#chatInput').value);});
     $('#spaceContent').addEventListener('input',event=>{if(workspace.handleInput(event))return;if(event.target.id==='chatInput')state.draft=event.target.value;if(event.target.id==='librarySearch'){state.libraryQuery=event.target.value;$('#documentList').innerHTML=documentRows(state.libraryQuery);icons();}if(event.target.id==='cardSearch'){state.cardQuery=event.target.value;$('#cardList').innerHTML=cardRows(state.cardQuery);icons();}});
@@ -443,6 +634,7 @@
     document.addEventListener('click',event=>{const b=event.target.closest('button, summary[data-toggle-archived]');if(!b)return;if(b.matches('summary'))event.preventDefault();if(workspace.handleClick(b))return;const d=b.dataset;
       if('closeDialog'in d)b.closest('dialog').close();if(d.citation)openSource(sourceById(d.citation));if(d.document)showDocument(d.document);if('upload'in d)$('#fileInput').click();if(d.prompt)ask(d.prompt);
       if('stopChat'in d)activeChat?.abort();
+      if(d.openHash)openHash(d.openHash);
       if(d.mode){state.mode=d.mode;render();$('#chatInput').focus();}
 
 

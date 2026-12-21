@@ -7,7 +7,7 @@ import pytest
 
 from backend.xueya.agent import Agent
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.common import dumps
 
 SOURCE = {'id': 'early-source', 'documentId': 'early-doc', 'title': '队列', 'location': '第1页',
@@ -52,7 +52,8 @@ def transport(captured, generation, *, repair=False):
 
 
 def workflow_request():
-    return {'question': '队列是什么？', 'sources': [{**SOURCE}], 'documentIds': [SOURCE['documentId']]}
+    return {'question': '队列是什么？', 'sources': [{**SOURCE}], 'documentIds': [SOURCE['documentId']],
+            'sourcePolicy': 'strict'}
 
 
 async def run(tmp_path, *, repair):
@@ -66,7 +67,7 @@ async def run(tmp_path, *, repair):
                         answer_thinking_disabled=True)
         generation = Generation()
         captured = []
-        agent = Agent(MimoProvider(config, platform, httpx.MockTransport(transport(captured, generation, repair=repair))), platform)
+        agent = Agent(DeepSeekProvider(config, platform, httpx.MockTransport(transport(captured, generation, repair=repair))), platform)
         events = []
         async with asyncio.timeout(10):
             async for event in agent.workflow(workflow_request()):
@@ -85,6 +86,9 @@ async def test_failfast_stops_generation_and_falls_back_without_repair(tmp_path)
     done = events[-1]
     assert done['type'] == 'done' and done['answerStatus'] == 'unavailable'
     assert done['reason'] == 'CLAIMS_NEED_REVIEW'
+    assert done['sourcePolicy'] == 'strict' and done['semanticReview'] == 'claims-and-prose'
+    assert done['verification'] == 'not-generated'
+    assert len([body for body in captured if body.get('stream')]) == 1, 'no retry or general fallback generation'
     assert '保守修复器' not in ''.join(body['messages'][0]['content'] for body in captured)
 
 
@@ -95,5 +99,37 @@ async def test_failfast_repairs_from_excerpts_instead_of_finishing_generation(tm
     done = events[-1]
     assert done['type'] == 'done'
     assert done['verification'] == 'repaired-excerpts'
+    assert done['answerStatus'] == 'answered'
+    assert done['sourcePolicy'] == 'strict' and done['semanticReview'] == 'excerpt-repair'
+    assert done['repair']['mode'] == 'excerpt'
     assert done['answer'] == '队列遵循先进先出。 [1]'
     assert any('保守修复器' in body['messages'][0]['content'] for body in captured)
+
+
+class PlainModel:
+    """Streaming model with no reviewer endpoint: early flags must not be consulted."""
+    def __init__(self, captured):
+        self.captured = captured
+        self.config = Config(api_key='fixture-only', early_review=True, early_review_failfast=True,
+                             draft_streaming=True)
+
+    async def stream(self, messages, **options):
+        self.captured.append(('stream', messages))
+        yield {'type': 'content', 'text': '队列遵循先进先出。', 'model': 'controlled'}
+
+    async def generate(self, *args, **kwargs):
+        self.captured.append(('generate', args))
+        raise AssertionError('augmented answers must not invoke claims review')
+
+
+@pytest.mark.asyncio
+async def test_legacy_early_review_flags_are_inert_for_default_augmented_answers():
+    captured = []
+    model = PlainModel(captured)
+    events = [event async for event in Agent(model).workflow(
+        {'question': '队列是什么？', 'context': {'library': [SOURCE]}})]
+    done = events[-1]
+    assert done['answerStatus'] == 'answered' and done['sourcePolicy'] == 'augmented'
+    assert done['semanticReview'] == 'not_run' and 'claims' not in done
+    assert [name for name, _ in captured] == ['stream'], 'no reviewer or draft-claims generate call'
+    assert not any(event.get('type') in ('draft',) for event in events)

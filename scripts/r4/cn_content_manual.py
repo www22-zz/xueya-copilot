@@ -1,6 +1,6 @@
 """Hand-authored content for nodes whose API drafts were truncated by the provider.
 
-The MiMo flash endpoint intermittently returned half-written JSON for these nodes
+The DeepSeek flash endpoint intermittently returned half-written JSON for these nodes
 (documented in R4_CN_课程建设记录.md). The teaching text below is original and written
 directly by the R4 content agent; it is merged into .tmp/r4-cn/content-pack.json.
 """

@@ -16,8 +16,9 @@ from .jobs import TERMINAL
 from .mcp_core import open_session, platform_registry
 from .parse_worker import parse_artifact
 from .platform import Platform
-from .provider import MimoProvider
+from .provider import DeepSeekProvider
 from .execution_budget import BudgetMiddleware
+from .qa_latency import QATimingMiddleware, current_timing
 
 PUBLIC_SHARED = frozenset("/shared/learning.js /shared/contracts/index.js /shared/fixtures/course.js /shared/rag/index.js /shared/agent/local-answer.js /shared/agent/sse.js /shared/agent/context.js /shared/agent/tasks.js".split())
 # Billable local endpoints: loopback Host is always required; the app token is
@@ -102,10 +103,14 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         app.state.platform = platform
         if platform:
             platform.jobs.budget_config = config
+            try:
+                platform.resources.set_reserved_text_slots(getattr(config, 'text_reserved_slots', 0))
+            except Exception:
+                pass
         from .account import LocalAccount
         app.state.account = LocalAccount(platform) if platform else None
-        app.state.provider = provider or MimoProvider(config, platform)
-        if isinstance(app.state.provider, MimoProvider):
+        app.state.provider = provider or DeepSeekProvider(config, platform)
+        if isinstance(app.state.provider, DeepSeekProvider):
             app.state.provider.platform = platform
         app.state.agent = Agent(app.state.provider, platform)
         app.state.token = secrets.token_hex(32)
@@ -119,7 +124,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             app.state.analysis_schedule.start()
         async with AsyncExitStack() as resources:
             try:
-                if isinstance(app.state.provider, MimoProvider):
+                if isinstance(app.state.provider, DeepSeekProvider):
                     await resources.enter_async_context(app.state.provider.connection_pool())
                 yield
             finally:
@@ -159,7 +164,12 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         # Stage-01 compatibility boundary: a running, not-yet-expired exam blocks
         # server-side AI solving for the authenticated account. The complete exam
         # workflow/AI policy remains stage 06 scope.
-        if account is not None and account.record() and request.url.path.startswith(('/api/ai', '/api/agent', '/api/topics', '/api/questions', '/api/suggestions')):
+        ai_exam_path = request.url.path.startswith(('/api/ai', '/api/agent', '/api/topics', '/api/questions', '/api/suggestions',
+                                                     '/api/learning/chat/respond',
+                                                     '/api/learning/space/companion/chat',
+                                                     '/api/learning/space/companion/stream',
+                                                     '/api/learning/agent-runs'))
+        if account is not None and account.record() and ai_exam_path:
             record = account.current(request)
             if record is not None and getattr(app.state, 'platform', None) is not None:
                 from .exam_state import active_exams, catalog_active_exam
@@ -182,7 +192,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
     @app.get("/api/health")
     async def health():
         platform = app.state.platform
-        return success(engine="xiaomi-mimo" if config.api_key else "local-fallback", model=config.model,
+        return success(engine="deepseek" if config.api_key else "local-fallback", model=config.model,
                        uiBuild=UI_BUILD,
                        ragGeneralFallbackEnabled=config.rag_general_fallback,
                        maintenance=getattr(platform, 'maintenance', None) if platform else None,
@@ -266,6 +276,9 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         require(task in ("ai", "ai/stream", "agent", "agent/stream", "topics", "questions", "suggestions", "agent/suggestions"), "NOT_FOUND")
         value = await json_body(request)
         agent = app.state.agent
+        timing = current_timing.get()
+        if timing:
+            timing.mark('handlerReady')
         if task in ("suggestions", "agent/suggestions"):
             try:
                 return await connected_work(request, agent.suggestions(value))
@@ -280,13 +293,19 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         normalize_request(value)
         iterator = agent.workflow(value) if task.startswith("agent") else agent.direct(value, stream=task.endswith("stream"))
         from .rag_scope_adapter import public_api_projector
-        public = public_api_projector(app.state.platform, value.get('courseId') or 'course-default')
+        public = public_api_projector(app.state.platform, value.get('courseId') or 'course-default', strict_sources=True)
         if task.endswith("stream"):
             async def events():
                 try:
                     async with aclosing(iterator):
                         async for event in iterator:
-                            yield "data: "+dumps(public(event))+"\n\n"
+                            frame = "data: "+dumps(public(event))+"\n\n"
+                            if timing:
+                                if event.get('type') == 'content':
+                                    timing.mark('firstSseContent')
+                                elif event.get('type') == 'done':
+                                    timing.mark('sseDone')
+                            yield frame
                 except Exception as error:
                     code = ai_error_code(error, ('NO_SOURCES', 'EMPTY_QUESTION', 'AI_INVALID_RESPONSE'))
                     yield "data: "+dumps({"type": "error", "error": code})+"\n\n"
@@ -304,6 +323,19 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             code = ai_error_code(error, ('NO_SOURCES', 'EMPTY_QUESTION'))
             return {"ok": False, "error": code, "engine": "local-fallback"}
 
+    def schedule_snapshot_warm(course_id=None):
+        try:
+            rag = getattr(app.state, "rag", None)
+            cache = getattr(rag, "_snapshot_cache", None)
+            platform = getattr(app.state, "platform", None)
+            if rag is None or cache is None or platform is None:
+                return
+            cid = course_id if isinstance(course_id, str) and course_id else "course-default"
+            scope = platform.scope(cid)
+            cache.schedule_warm(scope, getattr(rag, "embedding", None), db_path=str(platform.data_dir / "workspace.sqlite"))
+        except Exception:
+            return
+
     async def platform_route(request, path):
         result = await internal_platform_route(request, path)
         if isinstance(result, dict):
@@ -320,7 +352,10 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             prepared = await portable.ensure(user_id) if portable else None
             corpus = getattr(app.state, 'portable_corpus', None)
             prepared_corpus = await corpus.ensure(user_id) if corpus else None
-            return success(token=app.state.token, schemaVersion="1.0", workspace=repo.get_workspace(user_id), courses=repo.courses(user_id), jobs=p.jobs.list(user_id), resources=p.resources.stats(), **({'portableKnowledge': prepared} if prepared else {}), **({'portableCorpus': prepared_corpus} if prepared_corpus else {}))
+            workspace = repo.get_workspace(user_id)
+            schedule_snapshot_warm(((workspace or {}).get('data') or {}).get('activeId') or 'course-default')
+            from .rag_scope_adapter import public_job_projection
+            return success(token=app.state.token, schemaVersion="1.0", workspace=workspace, courses=repo.courses(user_id), jobs=public_job_projection(p.jobs.list(user_id)), resources=p.resources.stats(), **({'portableKnowledge': prepared} if prepared else {}), **({'portableCorpus': prepared_corpus} if prepared_corpus else {}))
         require(secrets.compare_digest(request.headers.get("x-xueya-token", ""), app.state.token), "AUTH_REQUIRED")
         binary = path in ("/documents/upload", "/documents/import-original")
         value = {}
@@ -331,9 +366,13 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         scope = lambda: p.scope(course_id)
         if path == "/workspace":
             if method == "GET":
-                return success(workspace=repo.get_workspace(user_id))
+                workspace = repo.get_workspace(user_id)
+                schedule_snapshot_warm(((workspace or {}).get('data') or {}).get('activeId') or course_id)
+                return success(workspace=workspace)
             if method == "PUT":
-                return success(workspace=repo.save_workspace(user_id, value.get("workspace"), value.get("expectedVersion")))
+                saved = repo.save_workspace(user_id, value.get("workspace"), value.get("expectedVersion"))
+                schedule_snapshot_warm(((saved.get('workspace') or {}).get('data') or {}).get('activeId') or course_id)
+                return success(workspace=saved)
         if path == "/migration/preview" and method == "POST":
             return success(preview=p.migration.preview(user_id, value))
         if path == "/migration/apply" and method == "POST":
@@ -364,10 +403,6 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             return success(documents=[d for d in repo.all(scope(), "document") if not is_demo_placeholder(d)])
         if path == "/documents/original" and method == "GET":
             doc = p.document(scope(), query.get("documentId"))
-            from .rag_scope_adapter import is_platform_document
-            if is_platform_document(doc, scope()):
-                from fastapi.responses import JSONResponse
-                return JSONResponse({"ok": False, "error": "FORBIDDEN_PLATFORM_DOCUMENT"}, status_code=403)
             return Response(p.files.read(doc.get("fileHash")), media_type="application/octet-stream", headers={"Content-Disposition": "attachment; filename*=UTF-8''"+quote(doc["name"], safe="")})
         if path == "/documents/update" and method == "POST":
             require(type(value.get("version")) is int and value["version"] > 0, "INVALID_VERSION")
@@ -389,16 +424,19 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                         repo.put(scope(), "source", source["id"], source, deleted=True)
             return success(removed=True, retainedForRecovery=True)
         if path == "/jobs":
+            from .rag_scope_adapter import public_job_projection
             if method == "GET":
-                return success(jobs=p.jobs.list(user_id))
+                return success(jobs=public_job_projection(p.jobs.list(user_id)))
             if method == "POST":
-                return success(job=p.jobs.submit(user_id, value))
+                return success(job=public_job_projection(p.jobs.submit(user_id, value)))
         if path == "/jobs/status" and method == "GET":
+            from .rag_scope_adapter import public_job_projection
             job = p.jobs.get(query.get("id"), user_id)
             require(job is not None, "JOB_NOT_FOUND")
-            return success(job=job)
+            return success(job=public_job_projection(job))
         if path in ("/jobs/cancel", "/jobs/retry") and method == "POST":
-            return success(job=(p.jobs.cancel if path.endswith("cancel") else p.jobs.retry)(value.get("id"), user_id))
+            from .rag_scope_adapter import public_job_projection
+            return success(job=public_job_projection((p.jobs.cancel if path.endswith("cancel") else p.jobs.retry)(value.get("id"), user_id)))
         if path == "/jobs/events" and method == "GET":
             try:
                 seq = int(request.headers.get("last-event-id") or query.get("after") or "0")
@@ -412,7 +450,8 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                     batch = p.jobs.events(query.get("id"), user_id, seq)
                     for event in batch:
                         seq = event["seq"]
-                        yield f"id: {seq}\ndata: {dumps(event)}\n\n"
+                        from .rag_scope_adapter import public_job_projection
+                        yield f"id: {seq}\ndata: {dumps(public_job_projection(event))}\n\n"
                     if len(batch) < 100 and p.jobs.get(query.get("id"), user_id)["status"] in TERMINAL:
                         break
                     await asyncio.sleep(.3)
@@ -472,7 +511,16 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             # take seconds on Windows, which left icon ligature names visible.
             headers = {"Cache-Control": "public, max-age=31536000, immutable"}
             return Response(content=target.read_bytes(), media_type=media_type or "font/woff2", headers=headers)
-        return FileResponse(target, media_type=media_type, headers={"Cache-Control": "no-cache"})
+        # The application shell includes dozens of small JS/CSS files. Reuse
+        # the stat/ETag on refresh and avoid the streamed file-response path for
+        # these small resources, while retaining range/HEAD support.
+        stat = target.stat()
+        response = FileResponse(target, media_type=media_type, headers={"Cache-Control": "no-cache"}, stat_result=stat)
+        if request.headers.get('if-none-match') == response.headers.get('etag'):
+            return Response(status_code=304, headers={key: response.headers[key] for key in ('etag', 'cache-control', 'last-modified')})
+        if suffix in ('.js', '.css', '.html') and request.method == 'GET' and not request.headers.get('range') and stat.st_size <= 1024 * 1024:
+            return Response(content=target.read_bytes(), media_type=media_type or 'text/html; charset=utf-8', headers=dict(response.headers))
+        return response
     if config.platform_enabled:
         from .rag_http import install_rag
         from .learning_integration import install_learning
@@ -503,4 +551,5 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             install_code_practice(app)
         from .companion_api import install_companion
         install_companion(app)
+    app.add_middleware(QATimingMiddleware)
     return app

@@ -228,7 +228,7 @@ def assemble(outline, content, plan, report_records, report_path):
             'auditVersion': 'qa-v2.0',
             'verifierModel': (report_records and next(iter(report_records.values())).get('model')) or 'deepseek-v4.1-flash',
             'generationModel': 'mixed: mimo-v2.6-pro-ultraspeed (37 题，旧端点 402 前生成) + agent_authored offline (118 题)',
-            'note': '37 题由真实 API（旧 MiMo 官方端点，402 前）分批生成，118 题离线原创撰写；全部逐题经 audit_questions_v2（qa-v2.0 独立求解+语义审校，deepseek-v4.1-flash）通过后入课；未通过题不发布。',
+            'note': '37 题由真实 API（旧 DeepSeek 官方端点，402 前）分批生成，118 题离线原创撰写；全部逐题经 audit_questions_v2（qa-v2.0 独立求解+语义审校，deepseek-v4.1-flash）通过后入课；未通过题不发布。',
         },
         'rejectedCandidates': [{'id': question.get('id'),
                                  'failureReasons': (question.get('audit') or {}).get('failureReasons') or []}

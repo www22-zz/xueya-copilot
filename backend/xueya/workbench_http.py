@@ -12,12 +12,12 @@ def capabilities(app):
     config, rag = app.state.config, app.state.rag
     from .invocation_context import configuration_identity
     # Never return credentials, endpoints, file contents or Config's repr.
-    from backend.providers.mimo import MODELS
+    from backend.providers.deepseek import MODELS
     image = bool(config.api_key and MODELS.get(config.model, {}).get('image'))
-    values = [('text', '文字与课程学习', bool(config.api_key), config.model, 'MIMO'),
-              ('image', '图片理解', image, config.model, 'MIMO'),
-              ('asr', '录音转写', bool(config.api_key), 'mimo-v2.5-asr', 'MIMO'),
-              ('tts', '语音讲解', bool(config.api_key), 'mimo-v2.5-tts', 'MIMO')]
+    values = [('text', '文字与课程学习', bool(config.api_key), config.model, 'DEEPSEEK'),
+              ('image', '图片理解', image, config.model, 'DEEPSEEK'),
+              ('asr', '录音转写', bool(config.api_key), 'mimo-v2.5-asr', 'AUDIO'),
+              ('tts', '语音讲解', bool(config.api_key), 'mimo-v2.5-tts', 'AUDIO')]
     for name, label in [('embedding', '向量检索'), ('rerank', '检索重排'), ('ocr', '扫描件识别')]:
         provider = getattr(rag, name, None)
         values.append((name, label, bool(provider and provider.settings.key), provider.settings.model if provider else '', 'RAG_'+name.upper()))

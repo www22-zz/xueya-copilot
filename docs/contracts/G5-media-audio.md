@@ -59,4 +59,4 @@ WAV 边界从真实采样数计算，分段最大7MB，自动缩小过大段长�
 
 专项：`python -m pytest -q tests/python/test_media_workspace.py`；浏览器：`python -m scripts.check_media_browser`。浏览器需要 Chrome，全部使用临时库、真实自编 PCM/Chrome录制WebM及受控上游，不读真实密钥。
 
-参考：[MiMo 官方 TTS 文档](https://mimo.mi.com/docs/en-US/quick-start/usage-guide/audio/speech-synthesis-v2.5)，核对 assistant 文本、WAV 与现有音色；[MDN decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) 与 [OfflineAudioContext](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext)，用于普通 CPU 音频解码/重采样。未引入声音克隆。
+参考：[DeepSeek 官方 TTS 文档](https://mimo.mi.com/docs/en-US/quick-start/usage-guide/audio/speech-synthesis-v2.5)，核对 assistant 文本、WAV 与现有音色；[MDN decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) 与 [OfflineAudioContext](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext)，用于普通 CPU 音频解码/重采样。未引入声音克隆。

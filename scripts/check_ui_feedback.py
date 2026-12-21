@@ -54,7 +54,7 @@ def main():
         contentRevision=1, status='已解析，可检索', size=100, sourceCount=1, chunks=[],
         review=dict(pendingPages=[], transcribedPages=[], blankPages=[], supplementedPages=[]), quality={}) for i in (1, 2)]
     catalog = dict(ok=True, documents=documents, summary=dict(documents=2, sources=2, processing=0, needsReview=0), capabilities={})
-    messages = [dict(role='user',text='给我出一道有关指针的题目'), dict(role='ai',text='## 指针练习\n\n在 C 语言中，请判断 `x` 的值。\n\n```c\nint x = 3;\nint *p = &x;\n*p = 5;\n```\n\n- 先观察指针指向哪个变量。\n- 再说明赋值如何改变原变量。',engine='MiMo 通用问答',sources=[])]
+    messages = [dict(role='user',text='给我出一道有关指针的题目'), dict(role='ai',text='## 指针练习\n\n在 C 语言中，请判断 `x` 的值。\n\n```c\nint x = 3;\nint *p = &x;\n*p = 5;\n```\n\n- 先观察指针指向哪个变量。\n- 再说明赋值如何改变原变量。',engine='DeepSeek 通用问答',sources=[])]
     fixtures = {'version':3,'activeId':'course-default','courses':[
         dict(id='course-default',name='数据结构',archived=False,data=dict(documents=[],sessionId='chat-1',sessions=[dict(id='chat-1',title='指针练习',messages=messages),dict(id='chat-2',title='另一个对话',messages=[])])),
         dict(id='course-other',name='其他课程',archived=False,data=dict(documents=[],sessions=[]))]}

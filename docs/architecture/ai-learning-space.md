@@ -216,7 +216,7 @@ AI 助手（默认首页）
 | 问答运行 | AI_RUN_MAX_MODEL_CALLS=16；AI_RAG_GENERAL_FALLBACK=1；其他预算/价格等既有设置保留 |
 
 - 配置已写入本机忽略的 `.env`，不代表运行中进程已经热更新，也不代表远端模型可用、账户有额度或索引已就绪。本次不重启用户服务、不导入/索引正式资料、不做真实付费调用。
-- 仓库配置加载通过 `setdefault` 从 `.env` 补充缺失环境项。测试仅删除进程里的 API_KEY 不够：必须在隔离测试进程显式置空 MIMO_API_KEY、RAG_OCR_API_KEY、RAG_EMBEDDING_API_KEY、RAG_RERANK_API_KEY、TAVILY_API_KEY 等真实服务入口，并使用临时 Config.root/data_dir 和受控 transport；禁止通过修改用户 `.env` 来隔离测试。
+- 仓库配置加载通过 `setdefault` 从 `.env` 补充缺失环境项。测试仅删除进程里的 API_KEY 不够：必须在隔离测试进程显式置空 DEEPSEEK_API_KEY、RAG_OCR_API_KEY、RAG_EMBEDDING_API_KEY、RAG_RERANK_API_KEY、TAVILY_API_KEY 等真实服务入口，并使用临时 Config.root/data_dir 和受控 transport；禁止通过修改用户 `.env` 来隔离测试。
 - 本次只核对源码/合同、配置落盘和受控协议行为。MinerU/Qwen、通用兜底、正文发布、已有向量缓存专项共39项通过，未发起未模拟 HTTP 请求。不将历史真实评测或受控通过冒充本次真实模型质量、全量回归或黑盒/账号隔离已完成。
 
 ## 4. 课程学习

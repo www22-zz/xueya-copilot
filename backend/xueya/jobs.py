@@ -35,14 +35,18 @@ class JobQueue:
     def event(self, job_id, value):
         self.db.execute("INSERT INTO job_events(job_id,event,at) VALUES(?,?,?)", (job_id, dumps(value), utc_now()))
 
-    def get(self, job_id, user_id):
-        r = self.db.one("SELECT * FROM jobs WHERE id=? AND user_id=?", (job_id, user_id))
-        if not r:
+    @staticmethod
+    def _project(row):
+        if not row:
             return None
-        return {"id": r["id"], "courseId": r["course_id"], "type": r["type"], "status": r["status"], "progress": json.loads(r["progress"]), "checkpoint": json.loads(r["checkpoint"]), "result": json.loads(r["result"]) if r["result"] else None, "error": r["error"], "attempts": r["attempts"], "resource": r["resource"], "leaseUntil": r["lease_until"], "createdAt": r["created_at"], "updatedAt": r["updated_at"]}
+        return {"id": row["id"], "courseId": row["course_id"], "type": row["type"], "status": row["status"], "progress": json.loads(row["progress"]), "checkpoint": json.loads(row["checkpoint"]), "result": json.loads(row["result"]) if row["result"] else None, "error": row["error"], "attempts": row["attempts"], "resource": row["resource"], "leaseUntil": row["lease_until"], "createdAt": row["created_at"], "updatedAt": row["updated_at"]}
+
+    def get(self, job_id, user_id):
+        return self._project(self.db.one("SELECT * FROM jobs WHERE id=? AND user_id=?", (job_id, user_id)))
 
     def list(self, user_id):
-        return [self.get(r["id"], user_id) for r in self.db.all("SELECT id FROM jobs WHERE user_id=? ORDER BY created_at DESC LIMIT 100", (user_id,))]
+        return [job for row in self.db.all("SELECT * FROM jobs WHERE user_id=? ORDER BY created_at DESC LIMIT 100", (user_id,))
+                if (job := self._project(row)) is not None]
 
     def register(self, name, handler, *, timeout=None):
         require(name not in self.handlers and callable(handler), "INVALID_JOB_HANDLER")

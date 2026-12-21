@@ -15,7 +15,7 @@ from types import SimpleNamespace
 from backend.xueya.common import AppError
 from backend.xueya.config import load_config
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.space_planning import ConversationPlanning
 from backend.xueya.space_quiz import SpaceQuiz
 from backend.xueya.framework_jobs import FrameworkJobs
@@ -24,7 +24,7 @@ from backend.xueya.practice_analysis import PracticeAnalysis
 ROOT=Path(__file__).resolve().parents[1]
 
 
-class BoundedProvider(MimoProvider):
+class BoundedProvider(DeepSeekProvider):
     def __init__(self,config,platform,limit):
         super().__init__(config,platform);self.calls=0;self.limit=limit
 

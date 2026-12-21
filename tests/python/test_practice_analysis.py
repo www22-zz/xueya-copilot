@@ -11,7 +11,7 @@ from backend.agent.practice_analysis import build_snapshot, validate_report
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
 from backend.xueya.practice_bank import bank
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 NOW = datetime(2026, 10, 27, 4, tzinfo=timezone.utc)
@@ -202,7 +202,7 @@ def test_single_api_slot_uses_host_ledger_and_nonreasoning_transport(tmp_path):
         return httpx.Response(200, json={'choices': [{'message': {'content': content}, 'finish_reason': 'stop'}],
                                          'usage': {'prompt_tokens': 100, 'completion_tokens': 100}})
 
-    provider = MimoProvider(config, transport=httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(config, transport=httpx.MockTransport(upstream))
     app = create_app(config, provider=provider)
     with TestClient(app, base_url='http://127.0.0.1') as client:
         client.headers['X-Xueya-Token'] = client.get('/api/platform/bootstrap').json()['token']

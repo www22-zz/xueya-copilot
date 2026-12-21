@@ -23,7 +23,7 @@ import uvicorn
 from websockets.sync.client import connect
 from backend.xueya.app import create_app
 from backend.xueya.config import Config, ROOT
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.rag_http import install_rag
 from backend.xueya.rag_service import RagService
 
@@ -53,7 +53,7 @@ def upstream(request):
 @contextmanager
 def server(directory, upstream_handler=None):
     config = Config(data_dir=directory/'data', api_key='controlled-test-only', model='mimo-v2.6-flash', base_url='https://controlled.invalid/v1')
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream_handler or upstream)))
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream_handler or upstream)))
     install_rag(app, service_factory=RagService)
     sock = socket.socket()
     sock.bind(('127.0.0.1', 0))

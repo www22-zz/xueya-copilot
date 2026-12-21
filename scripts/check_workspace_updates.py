@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright, expect
 
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='xueya-workspace-updates-', ignore_cleanup_errors=True) as directory:
         config = Config(data_dir=Path(directory), api_key='controlled-only')
-        app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)))
+        app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)))
         sock = socket.socket()
         sock.bind(('127.0.0.1', 0))
         base = 'http://127.0.0.1:' + str(sock.getsockname()[1])

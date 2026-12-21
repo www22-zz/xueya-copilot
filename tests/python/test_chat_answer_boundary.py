@@ -9,7 +9,7 @@ import pytest
 from backend.xueya.agent import Agent
 from backend.xueya.chat_policy import assistant_identity_question
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 @pytest.mark.parametrize('question', ['你的大语言模型是？', '你的模型是？', '你用的是什么模型？',
@@ -18,7 +18,7 @@ async def test_identity_uses_host_config_without_search_or_model(platform, monke
     platform.repo.put(platform.scope(), 'source', 'model-word', {'id': 'model-word', 'title': '数据模型',
         'quote': '很多实际问题抽象的数据模型是树结构。大语言模型课程内容。', 'location': '第1页'})
     class Model:
-        config = Config(api_key='offline-only', model='mimo-v2.6-flash')
+        config = Config(api_key='offline-only', model='deepseek-v4.1-flash')
         async def stream(self, *args, **kwargs):
             pytest.fail('Assistant identity must not call the text provider')
             yield
@@ -27,7 +27,7 @@ async def test_identity_uses_host_config_without_search_or_model(platform, monke
     monkeypatch.setattr('backend.xueya.agent.retrieve', no_search)
     result = [e async for e in Agent(Model(), platform).workflow({'question': question})][-1]
     assert result['engine'] == 'assistant-info'
-    assert 'mimo-v2.6-flash' in result['answer'] and '小米 MiMO' in result['answer']
+    assert 'deepseek-v4.1-flash' in result['answer'] and 'DeepSeek' in result['answer']
     assert result['sources'] == result['sourceDetails'] == []
     assert result['timings']['modelCalls'] == 0
 
@@ -46,14 +46,16 @@ async def test_generation_failure_keeps_reference_separate_from_answer(platform)
     def unavailable(request):
         calls.append(request)
         return httpx.Response(503)
-    provider = MimoProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(unavailable))
+    provider = DeepSeekProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(unavailable))
     events = [e async for e in Agent(provider, platform).workflow({'question': '根据教材解释队列', 'sources': [source]})]
     result = events[-1]
     assert result['answerStatus'] == 'unavailable' and result['verification'] == 'not-generated'
     assert '未能完成' in result['answer'] and len(result['answer']) < 150
     assert source['quote'] not in result['answer'] and '根据当前资料，可以' not in result['answer']
+    assert result['sources'] == [source['id']], 'reference passages stay attached to the failed answer'
     assert result['sourceDetails'][0]['id'] == source['id']
     assert result['sourceDetails'][0]['quote'] == source['quote']
+    assert result['engine'] == 'general-chat-unavailable' and 'fallback' not in result
     assert len(calls) == 1  # An upstream failure is not retried.
 
 
@@ -66,7 +68,7 @@ const assert=require('node:assert/strict');
 const {createChatService}=require('./frontend/js/services/chat-service.js');
 (async()=>{
  const fresh={id:'new-server-hit',title:'教材',quote:'队列在队尾入队，在队头出队。',location:'实际第92页',documentId:'book',keywords:['队列']};
- const result={type:'done',ok:true,engine:'xiaomi-mimo',answer:'可以把队列看成排队：从队尾加入，从队头离开。 [1]',sources:[fresh.id],sourceDetails:[fresh,{...fresh,id:'not-cited'}]};
+ const result={type:'done',ok:true,engine:'deepseek',answer:'可以把队列看成排队：从队尾加入，从队头离开。 [1]',sources:[fresh.id],sourceDetails:[fresh,{...fresh,id:'not-cited'}]};
  const service=createChatService({fetchImpl:async()=>new Response('data: '+JSON.stringify(result)+'\n\n',{headers:{'Content-Type':'text/event-stream'}})});
  const answer=await service.stream({question:'队列是什么？',sources:[]},{workflow:true});
  assert.deepEqual(answer.sources,[fresh]);assert.equal(answer.online,true);
@@ -74,7 +76,7 @@ const {createChatService}=require('./frontend/js/services/chat-service.js');
  const failed=await failing.stream({question:'队列是什么？',sources:[fresh]},{workflow:true});
  assert.equal(failed.answerStatus,'unavailable');assert.equal(failed.engine,'回答未完成');
  assert.equal(failed.answer.includes(fresh.quote),false);assert.equal(failed.online,false);
- const infoService=createChatService({fetchImpl:async()=>new Response('data: '+JSON.stringify({type:'done',ok:true,answer:'当前模型是小米MiMO。',sources:[],engine:'assistant-info'})+'\n\n',{headers:{'Content-Type':'text/event-stream'}})});
+ const infoService=createChatService({fetchImpl:async()=>new Response('data: '+JSON.stringify({type:'done',ok:true,answer:'当前模型是小米DeepSeek。',sources:[],engine:'assistant-info'})+'\n\n',{headers:{'Content-Type':'text/event-stream'}})});
  const info=await infoService.stream({question:'你的大语言模型是？',sources:[]},{workflow:true});
  assert.equal(info.engine,'应用信息');assert.equal(info.sources.length,0);assert.equal(info.online,false);
 })();
@@ -98,7 +100,7 @@ const {createChatService}=require('./frontend/js/services/chat-service.js');
    {sources:[pdf.id,web.id],sourceDetails:[pdf],sourceObjects:[web,extra]},
    {sources:[web.id],sourceDetails:[],sourceObjects:[web,extra]}
  ]){
-   const result={type:'done',ok:true,engine:'xiaomi-mimo',answer:'队列遵循先进先出。 [1]',...payload};
+   const result={type:'done',ok:true,engine:'deepseek',answer:'队列遵循先进先出。 [1]',...payload};
    const service=createChatService({fetchImpl:async()=>new Response('data: '+JSON.stringify(result)+'\n\n',{headers:{'Content-Type':'text/event-stream'}})});
    const answer=await service.stream({question:'队列是什么？',sources:[],webSearch:true},{workflow:true});
    assert.deepEqual(answer.sources,payload.sources.length===2?[pdf,web]:[web]);
@@ -112,6 +114,7 @@ const {createChatService}=require('./frontend/js/services/chat-service.js');
 
 
 async def test_document_scope_searches_beyond_browser_preview_and_first_48_sources(platform):
+    stale_preview = '过时的浏览器预览。'
     for n in range(60):
         platform.repo.put(platform.scope(), 'source', f'a-{n:02}', {'id': f'a-{n:02}', 'documentId': 'book',
             'title': '教材', 'quote': '这部分只讲顺序表。', 'location': '第1页'})
@@ -123,14 +126,22 @@ async def test_document_scope_searches_beyond_browser_preview_and_first_48_sourc
         config = Config(api_key='offline-only')
         async def stream(self, value, **kwargs):
             messages.append(value)
-            yield {'type': 'content', 'text': json.dumps({'answer': correct['quote'], 'sources': [correct['id']],
-                'claims': [{'text': correct['quote'], 'evidence': [{'sourceId': correct['id'], 'quote': correct['quote']}]}]})}
+            assert value[-1]['role'] == 'user'
+            guidance, raw = value[-1]['content'].split('\n', 1)
+            assert guidance.startswith('以下 JSON 是本轮的问题、历史、来源状态和资料数据边界')
+            payload = json.loads(raw)
+            prompt_sources = payload['sources']
+            assert prompt_sources[0]['kind'] == 'course'
+            assert prompt_sources[0]['text'] == correct['quote']
+            assert stale_preview not in json.dumps(payload, ensure_ascii=False)
+            yield {'type': 'content', 'text': '栈是后进先出的线性表，只在栈顶插入和删除[1]。'}
     result = [e async for e in Agent(Model(), platform).workflow({'question': '栈是什么？', 'documentIds': ['book'],
-        'context': {'library': [{'id': 'a-00', 'quote': '过时的浏览器预览。'}]}})][-1]
+        'context': {'library': [{'id': 'a-00', 'quote': stale_preview}]}})][-1]
     assert result['sources'] == [correct['id']]
     assert result['sourceDetails'][0]['id'] == correct['id']
-    materials = json.loads(messages[0][-1]['content'])['materials']
-    assert materials[0]['id'] == correct['id']
+    assert result['engine'] == 'augmented-rag' and result['answerStatus'] == 'answered'
+    assert result['verification'] == 'sources-validated'
+    assert len(messages) == 1 and stale_preview not in json.dumps(messages[0], ensure_ascii=False)
 
 
 def test_definition_question_prefers_defining_prose_over_dense_stack_code():

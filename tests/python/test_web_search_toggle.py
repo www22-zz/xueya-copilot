@@ -238,7 +238,7 @@ def test_browser_default_off_then_explicit_web_search_payload() -> None:
     output.mkdir(parents=True, exist_ok=True)
     # 隔离子进程：清空模型/搜索/共享向量密钥，测试不会产生任何付费请求。
     safe_env = {
-        "MIMO_API_KEY": "",
+        "DEEPSEEK_API_KEY": "",
         "TAVILY_API_KEY": "",
         "RAG_EMBEDDING_API_KEY": "",
         "RAG_OCR_API_KEY": "",

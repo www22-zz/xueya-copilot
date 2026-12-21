@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from backend.xueya.app import create_app
 from backend.xueya.common import dumps
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from scripts.readonly_agent_fixture import planner_response
 
 SOURCE = {'id': 'explain-source', 'title': '队列', 'location': '第2页',
@@ -46,7 +46,7 @@ def host(tmp_path, claims, verdict='supported', *, options=None, on_review=None,
             return httpx.Response(200, text='data: '+dumps({'choices': [{'delta': {'content': content}, 'finish_reason': 'stop'}]})+'\n\ndata: [DONE]\n\n')
         return httpx.Response(200, json={'choices': [{'message': {'content': content}, 'finish_reason': 'stop'}]})
     config = Config(data_dir=tmp_path, api_key='offline-only', **(options or {}))
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
     return app, calls
 
 
@@ -54,7 +54,10 @@ def ask(app, path='/api/agent/stream', question='队列是什么？'):
     with TestClient(app, base_url='http://127.0.0.1') as client:
         p = app.state.platform
         p.repo.put(p.scope(), 'source', SOURCE['id'], SOURCE, 0)
-        response = client.post(path, json={'question': question, 'sources': [SOURCE]})
+        # Strict evidence-only review is now opt-in; the augmented default is one
+        # Markdown generation without claims/review.  /api/ai keeps its legacy
+        # compatibility contract and ignores sourcePolicy.
+        response = client.post(path, json={'question': question, 'sources': [SOURCE], 'sourcePolicy': 'strict'})
         assert response.status_code == 200
         if path.endswith('/stream'):
             events = [json.loads(f[6:]) for f in response.text.split('\n\n') if f.startswith('data: ')]
@@ -130,13 +133,17 @@ def test_source_changed_during_review_is_not_published(tmp_path):
     assert TEXT not in dumps(events) and len(calls) == 2
 
 
-def test_complex_agent_uses_the_same_review_and_keeps_planning(tmp_path):
-    app, calls = host(tmp_path, [claim()], complex_task=True)
-    result, _ = ask(app, question='跨章节综合分析队列')
-    assert result['agent']['decisionCount'] >= 3
+def test_complex_question_uses_the_same_strict_review_without_planner(tmp_path):
+    # Complex wording alone no longer enters the Planner.  A strict request is
+    # still one generation + one claims/prose review; no read-only Planner
+    # tools or extra agent rounds are started for an ordinary explanation.
+    app, calls = host(tmp_path, [claim()])
+    result, _ = ask(app, question='跨章节综合分析队列，严格依据教材说明入队和出队规则')
+    assert result['sourcePolicy'] == 'strict' and result['answerStatus'] == 'answered'
     assert result['verification'] == 'reviewed-narrative'
     assert TEXT in result['answer'] and result['sources'] == [SOURCE['id']]
-    assert len(calls) == result['agent']['decisionCount']+1
+    assert len(calls) == 2
+    assert 'agent' not in result
 
 
 @pytest.mark.parametrize('verdicts', [
@@ -182,10 +189,10 @@ async def test_cancel_during_review_releases_slot_without_publishing_paraphrase(
         content = dumps({'answer': TEXT, 'claims': [claim()], 'sources': [SOURCE['id']]})
         return httpx.Response(200, text='data: '+dumps({'choices': [{'delta': {'content': content}, 'finish_reason': 'stop'}]})+'\n\ndata: [DONE]\n\n')
     config = Config(api_key='offline-only')
-    provider = MimoProvider(config, platform, transport=httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(config, platform, transport=httpx.MockTransport(upstream))
     platform.repo.put(platform.scope(), 'source', SOURCE['id'], SOURCE, 0)
     async def collect():
-        async for event in Agent(provider, platform).workflow({'question': '队列是什么？', 'sources': [SOURCE]}):
+        async for event in Agent(provider, platform).workflow({'question': '队列是什么？', 'sources': [SOURCE], 'sourcePolicy': 'strict'}):
             if event['type'] == 'content':
                 published.append(event)
     task = asyncio.create_task(collect())

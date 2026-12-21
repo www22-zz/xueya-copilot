@@ -1,6 +1,6 @@
 """Hand-authored supplemental questions for the last few coverage gaps.
 
-The MiMo generation endpoint intermittently truncated batches, leaving a handful of
+The DeepSeek generation endpoint intermittently truncated batches, leaving a handful of
 nodes below 3 approved questions. These 17 questions are written directly by the R4
 content agent (original, unambiguous, no calculation that depends on hidden rounding)
 and still go through the same qa-v2 audit gate before they can be published.

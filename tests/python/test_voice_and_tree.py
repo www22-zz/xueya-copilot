@@ -9,7 +9,7 @@ import pytest
 
 from backend.xueya.agent import Agent
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.rag_search import definition_subject, lexical
 
 
@@ -30,7 +30,7 @@ async def test_chat_timeout_is_explicit_unknown_and_not_retried(platform):
     def timeout(request):
         calls.append(request)
         raise httpx.ReadTimeout('controlled timeout', request=request)
-    provider = MimoProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(timeout))
+    provider = DeepSeekProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(timeout))
     result = [e async for e in Agent(provider, platform).workflow({'question': '树的概念是什么', 'sources': [source]})][-1]
     assert result['reason'] == 'AI_TIMEOUT' and result['answerStatus'] == 'unavailable'
     assert '超时' in result['answer'] and '没有自动重试' in result['answer']

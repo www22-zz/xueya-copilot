@@ -7,7 +7,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import io
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 import json
@@ -74,6 +74,35 @@ class ApiSettings:
 class ApiClient:
     def __init__(self, platform, settings: ApiSettings, *, transport=None, name="rag-api"):
         self.platform, self.settings, self.transport, self.name = platform, settings, transport, name
+        self.reuse_http = False
+        self._http_client = None
+        self._http_client_loop = None
+        self.query_cache = None
+
+    def _new_http_client(self):
+        return httpx.AsyncClient(timeout=self.settings.timeout, follow_redirects=False, transport=self.transport,
+                                 headers={"Authorization": "Bearer "+self.settings.key})
+
+    async def aclose(self):
+        client = self._http_client
+        self._http_client = None
+        self._http_client_loop = None
+        if client is not None and not client.is_closed:
+            await client.aclose()
+
+    @asynccontextmanager
+    async def _client(self):
+        if not self.reuse_http:
+            async with self._new_http_client() as client:
+                yield client
+            return
+        loop = asyncio.get_running_loop()
+        if self._http_client is None or self._http_client.is_closed or self._http_client_loop is not loop:
+            if self._http_client is not None and not self._http_client.is_closed:
+                await self._http_client.aclose()
+            self._http_client = self._new_http_client()
+            self._http_client_loop = loop
+        yield self._http_client
 
     @property
     def identity(self):
@@ -119,8 +148,7 @@ class ApiClient:
                 attach_invocation(self.platform, scope, request_id, capability=purpose, model=self.settings.model,
                                   base_url=self.settings.base_url, key=self.settings.key)
             async with asyncio.timeout(min(self.settings.timeout, budget.remaining() if budget else self.settings.timeout)):
-                async with httpx.AsyncClient(timeout=self.settings.timeout, follow_redirects=False, transport=self.transport,
-                                             headers={"Authorization": "Bearer "+self.settings.key}) as client:
+                async with self._client() as client:
                     sent = True
                     value = await operation(client, request_id)
                     usage = value.get("usage", value.get("usage_info"))
@@ -144,6 +172,15 @@ class EmbeddingProvider(ApiClient):
 
     async def embed(self, scope, texts, *, query=False):
         require(isinstance(texts, list) and 1 <= len(texts) <= 32 and all(isinstance(t, str) and 0 < len(t.encode()) <= 24_000 for t in texts), "INVALID_EMBEDDING_INPUT")
+        cache = getattr(self, "query_cache", None)
+        if query and cache is not None and len(texts) == 1:
+            key = cache.key(self.identity, scope, texts[0])
+            async def compute():
+                return await self._embed_uncached(scope, texts, query=query)
+            return await cache.get_or_compute(key, scope, compute)
+        return await self._embed_uncached(scope, texts, query=query)
+
+    async def _embed_uncached(self, scope, texts, *, query=False):
         data = await self.post(scope, "/embeddings", {"input": texts, "task": "retrieval.query" if query else "retrieval.passage",
                                                    "dimensions": self.settings.dimension, "normalized": True, "embedding_type": "float"})
         require(data.get("model", self.settings.model) == self.settings.model, "EMBEDDING_MODEL_MISMATCH")

@@ -22,7 +22,7 @@
 
 ## 启动
 
-仓库随附[七份数据结构MD及预计算向量](资料库/portable/README.md)：518个片段、500条去重向量、Qwen3-VL-Embedding-8B/4096维。拉取后首次登录自动安装，不重新计算文档向量；已有账号也可增量加入，保留历史。语义查询仍需要自己的embedding密钥生成问题向量；无密钥可用关键词检索。原有栈与队列2B资料包继续保留，两种模型的缓存不混用。
+仓库随附[七份数据结构MD及预计算向量](资料库/portable/README.md)：518个片段、500条去重向量、Qwen3-VL-Embedding-8B/4096维。拉取后首次登录自动安装，不重新计算文档向量；已有账号也可增量加入，保留历史。语义查询仍需要自己的embedding密钥生成问题向量；无密钥可用关键词检索。栈与队列资料包已同步更新为 Qwen3-VL-Embedding-8B/4096维缓存，旧账号已有的 2B 缓存不会被误用。
 
 Windows 双击根目录的 **一键启动学涯.cmd**，或安装 Python 3.11+ 后在项目根目录运行：
 
@@ -69,15 +69,15 @@ python -m venv .venv
 
 仓库自带 [栈与队列知识库.md](materials/stack-queue/栈与队列知识库.md)，归在“数据结构”科目下，章节为“栈与队列”；已安装的旧版本会自动修正科目名称，保留原资料、引用和学习记录。用户自行导入的同科目 Markdown 会在课程书架与知识图谱中合并展示。未生成资料知识点时，图谱直接从已校验正文的章节标题展开第三层目录，显示中文章节名，点击可读正文摘要；每组最多12个节点，支持切换和缩放。目录节点不调用模型、不生成题目、不计入AI提取进度；已有资料知识点优先展示。其他随仓库保留的课件、教材默认不接入产品。课件包默认不自动导入（`XUEYA_AUTO_IMPORT_DEMO=0`）；显式本机接入使用 `scripts.sync_local_knowledge`，只选择该 Markdown。私人数据库不随 Git 同步。
 
-仓库另提供[可分发向量资料包](materials/stack-queue/portable/README.md)：首次启动并进入新账号会自动解析这份 Markdown、导入已有的 178 条向量，无需重新向量化文档。语义查询和缺失片段的向量化仍需要外部服务密钥。本机 `.env` 的非空 `RAG_EMBEDDING_API_KEY` 优先，否则可读取单独安全配置的 `.env.team-embedding`；默认模型为 Qwen3-VL-Embedding-2B（2048维）。设置 `XUEYA_SHARED_EMBEDDING=0` 可禁用备用团队配置，`XUEYA_AUTO_IMPORT_STACK=0` 可关闭资料自动安装。仅拉取仓库不会取得真实密钥。
+仓库另提供[可分发向量资料包](materials/stack-queue/portable/README.md)：首次启动并进入新账号会自动解析这份 Markdown、导入已有的 178 条向量，无需重新向量化文档。语义查询和缺失片段的向量化仍需要外部服务密钥。本机 `.env` 的非空 `RAG_EMBEDDING_API_KEY` 优先，否则可读取单独安全配置的 `.env.team-embedding`；默认模型为 Qwen3-VL-Embedding-8B（4096维）。设置 `XUEYA_SHARED_EMBEDDING=0` 可禁用备用团队配置，`XUEYA_AUTO_IMPORT_STACK=0` 可关闭资料自动安装。仅拉取仓库不会取得真实密钥。
 
-点击“建立向量索引”会先展示当前模型、可复用向量数量和需要计算的数量，确认后提交；重新解析会使当前修订的索引状态失效，重新建立时复用匹配缓存。只有缺失向量才调用外部 API。所有真实服务密钥、私人账号、聊天和运行数据库只在本机配置或保存。问答生成还需配置 `MIMO_API_KEY`。
+点击“建立向量索引”会先展示当前模型、可复用向量数量和需要计算的数量，确认后提交；重新解析会使当前修订的索引状态失效，重新建立时复用匹配缓存。只有缺失向量才调用外部 API。所有真实服务密钥、私人账号、聊天和运行数据库只在本机配置或保存。问答生成还需配置 `DEEPSEEK_API_KEY`。
 
 知识库支持最大64MiB的PDF；扫描教材须先完成文字识别，之后才能预览并确认替换旧PPT资料。OCR每次仅处理显式选择的一批，不会自动调用整本教材；未配置服务时显示待识别。接口、当前扫描教材准备状态及限制见 [PDF教材换库](docs/contracts/pdf-knowledge.md)。
 
 “栈与队列”可直接使用新编写的 [Markdown知识库](materials/stack-queue/栈与队列知识库.md)，包含基础概念补课、核心实现、进阶算法和13个可分别编译的C++17完整程序，无需OCR。使用、验证与RAG接入方式见 [教材说明](materials/stack-queue/README.md)。
 
-演示可使用 [提问清单](materials/stack-queue/演示提问清单.md) 或 [直接复制的问题](materials/stack-queue/演示问题.txt)，分别注明历史真实问答与本地规则验证。本机已启用`AI_RAG_GENERAL_FALLBACK=1`：资料不足或回答未完成时，最多切换一次不带课程引用的MiMo自主回答；不会重放原超时请求，界面明确区分资料回答与自主回答。
+演示可使用 [提问清单](materials/stack-queue/演示提问清单.md) 或 [直接复制的问题](materials/stack-queue/演示问题.txt)，分别注明历史真实问答与本地规则验证。本机已启用`AI_RAG_GENERAL_FALLBACK=1`：资料不足或回答未完成时，最多切换一次不带课程引用的DeepSeek自主回答；不会重放原超时请求，界面明确区分资料回答与自主回答。
 
 ## 验证
 

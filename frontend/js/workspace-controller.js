@@ -6,6 +6,8 @@ function createWorkspace(ctx){
   const {state,L,store,e,icon,persist,toast,render,sourceById,allSources,libraryService}=ctx;
   // 联网搜索是显式可选项：首次进入（undefined）一律关闭，课程资料检索不依赖它。
   if(state.webSearch!==true)state.webSearch=false;
+  if(state.deepThink!==true)state.deepThink=false;
+  if(state.strictSources!==true)state.strictSources=false;
   const rich=globalThis.XueyaRich,service=globalThis.XueyaWorkspaceService.createService({adapter:globalThis.XueyaWorkspaceBackend||{}}),cache=globalThis.XueyaFileCache.createCache();
   const $=s=>document.querySelector(s),id=()=>crypto.randomUUID();
   let attachments=[],queue=[],uploading=false,nextUpload=null,editorSubmit,readerURL,mediaController;
@@ -26,10 +28,11 @@ function createWorkspace(ctx){
   function field(label,name,value='',{textarea=false,type='text',required=false}={}){return `<label class="form-field">${e(label)}${textarea?`<textarea name="${name}" rows="6" ${required?'required':''}>${e(value)}</textarea>`:`<input name="${name}" type="${type}" value="${e(value)}" ${required?'required':''} maxlength="${name==='title'?160:1000}">`}</label>`;}
   function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function editDocument(documentId){const doc=state.documents.find(d=>d.id===documentId);if(!doc)return;
-    openEditor('整理资料',field('文件显示名称','title',doc.name,{required:true})+field('章节','chapter',doc.chapter||'')+field('标签（逗号分隔）','tags',(doc.tags||[]).join('，')),async data=>{const metadata={name:String(data.get('title')).trim(),chapter:String(data.get('chapter')).trim(),tags:String(data.get('tags')).split(/[,，]/).map(s=>s.trim()).filter(Boolean)};if(!metadata.name)throw new Error('资料名称不能为空。');if(doc.remote&&service.capabilities.updateDocument)await service.call('updateDocument',{courseId:state.courseId,documentId:doc.id,version:doc.version||1,metadata});else if(doc.remote)doc.uiMetadata=metadata;Object.assign(doc,metadata);persist();render();if(doc.remote&&!service.capabilities.updateDocument)toast('整理已保存在当前浏览器，尚未同步服务端。');});
+    openEditor('整理资料',field('文件显示名称','title',doc.name,{required:true})+field('章节','chapter',doc.chapter||'')+field('标签（逗号分隔）','tags',(doc.tags||[]).join('，')),async data=>{const metadata={name:String(data.get('title')).trim(),chapter:String(data.get('chapter')).trim(),tags:String(data.get('tags')).split(/[,，]/).map(s=>s.trim()).filter(Boolean)};if(!metadata.name)throw new Error('资料名称不能为空。');const serverUpdate=Boolean(doc.remote&&service.capabilities.updateDocument);if(serverUpdate){invalidateDocumentsSync();await service.call('updateDocument',{courseId:state.courseId,documentId:doc.id,version:doc.version||1,metadata});}else if(doc.remote)doc.uiMetadata=metadata;Object.assign(doc,metadata);persist();render();if(serverUpdate)markDocumentsDirty();else if(doc.remote)toast('整理已保存在当前浏览器，尚未同步服务端。');});
   }
   async function upload(files,{existing=null}={}){
     if(uploading){toast('正在处理上一批资料，请稍候。');return;}uploading=true;const courseId=state.courseId;
+    if(service.capabilities.uploadDocument)invalidateDocumentsSync();
     queue=Array.from(files).map(file=>({id:id(),file,name:file.name,status:'等待处理',progress:0}));
     const refresh=()=>{if(state.view==='library'){$('#uploadProgress').innerHTML=views.queue?views.queue():'';render();}};
     refresh();
@@ -51,20 +54,23 @@ function createWorkspace(ctx){
         item.status=doc.chunks?.length?'已解析，可检索':doc.status+' · 原件'+(doc.originalAvailable?'已缓存':'未缓存');item.progress=100;
       }catch(error){item.status=error.message||'文件读取失败';item.failed=true;item.progress=0;}
       refresh();
-    }}finally{uploading=false;persist();refresh();toast(queue.some(item=>item.failed)?'部分资料未完成，可在处理列表重试。':'这批资料已处理，请查看每份资料的状态。');}
+    }}finally{uploading=false;persist();refresh();if(courseId===state.courseId&&service.capabilities.uploadDocument)markDocumentsDirty();toast(queue.some(item=>item.failed)?'部分资料未完成，可在处理列表重试。':'这批资料已处理，请查看每份资料的状态。');}
   }
   async function openSource(source){
     if(!source)return;
-    const url=source.url||(typeof source.location==='string'&&source.location.startsWith('http')?source.location:'');
+    const quote=typeof source.quote==='string'&&source.quote?source.quote:(typeof source.excerpt==='string'?source.excerpt:(typeof source.content==='string'?source.content:''));
+    if(quote&&quote!==source.quote)source={...source,quote};
+    const rawURL=source.url||(typeof source.location==='string'&&source.location.startsWith('http')?source.location:'');
+    let url='';try{const parsed=new URL(rawURL);if(['http:','https:'].includes(parsed.protocol)&&!parsed.username&&!parsed.password)url=parsed.href;}catch{}
     if(source.isWeb||url){
       if(url){window.open(url,'_blank','noopener,noreferrer');return;}
     }
     state.activeSource=source;const doc=state.documents.find(d=>d.id===source.documentId||d.id===source.id);
     if(readerURL){URL.revokeObjectURL(readerURL);readerURL=null;}
-    const chunks=!source.isPlatform&&doc?.chunks?.length?doc.chunks:[source];
-    const passageText=source.isPlatform?'平台预置资料仅供 AI 回答参考，这里保留来源名称和位置。你可以继续提问，了解相关知识。':source.quote||'尚未解析出正文。可下载原件核对，或重选文件重试。';
-    $('#sourceContent').innerHTML=`<div class="source-content-body"><h2>${e(doc?.name||source.title)}</h2><p class="source-location">${e(source.location||doc?.status||'原文片段')}${source.isPlatform&&source.originCourseName?' · '+e(source.originCourseName):''} · ${doc?.superseded?'历史版本':doc?'v'+(Number(doc.version)||1):'保存的引用快照'}</p><div class="reader-tools">${doc&&!source.isPlatform?newButton('下载原件',`data-original="${e(doc.id)}" ${doc.originalAvailable||service.capabilities.original?'':'disabled'}`):''}${doc?.chunks?.length&&!source.isPlatform?newButton('导出正文',`data-export-document="${e(doc.id)}"`):''}${doc&&!source.sample&&!source.isPlatform?newButton('纠错草稿',`data-correct-source="${e(doc.id)}"`):''}</div>${source.isPlatform?'':'<label class="form-field">搜索原文<input type="search" id="readerSearch" placeholder="查找片段中的文字"></label>'}${chunks.length>1?`<label class="form-field">切换片段<select id="readerSection">${chunks.map((s,i)=>`<option value="${i}" ${s.id===source.id?'selected':''}>${e(s.location||'文本片段 '+(i+1))}</option>`).join('')}</select></label>`:''}<div id="readerPassage"><blockquote class="source-quote">${e(passageText)}</blockquote></div><div id="readerMedia"></div><p class="source-footnote">${source.sample?'内置课程示例。':source.isPlatform?'平台受保护知识库来源；可查阅定位和讲解，不提供整书导出。':doc?'正文位置由当前解析器提供；没有真实页码时只显示片段，不推断页码。':'原资料可能已移除；这里保留当时引用的文本快照。'}</p>${doc?.corrections?.length?`<p class="capability-note">已有${doc.corrections.length}份纠错草稿${doc.corrections.some(c=>!c.applied)?'，未接通重建的修改不会替换检索原文':''}。</p>`:''}</div>`;
-    $('#sourceSave').hidden=source.isPlatform||!source.quote;$('#sourceDialog').setAttribute('aria-label',source.isPlatform?'资料来源':'资料原文');$('#sourceDialog .eyebrow').textContent=source.isPlatform?'公共资料来源':'回到原文';$('#sourceDialog').showModal();
+    const chunks=doc?.chunks?.length?doc.chunks:[source];
+    const passageText=source.quote||'尚未解析出正文。可下载原件核对，或重选文件重试。';
+    $('#sourceContent').innerHTML=`<div class="source-content-body"><h2>${e(doc?.name||source.title)}</h2><p class="source-location">${e(source.location||doc?.status||'原文片段')}${source.isPlatform&&source.originCourseName?' · '+e(source.originCourseName):''} · ${doc?.superseded?'历史版本':doc?'v'+(Number(doc.version)||1):'保存的引用快照'}</p><div class="reader-tools">${doc?newButton('下载原件',`data-original="${e(doc.id)}" ${doc.originalAvailable||service.capabilities.original?'':'disabled'}`):''}${doc?.chunks?.length?newButton('导出正文',`data-export-document="${e(doc.id)}"`):''}${doc&&!source.sample&&!source.isPlatform?newButton('纠错草稿',`data-correct-source="${e(doc.id)}"`):''}</div><label class="form-field">搜索原文<input type="search" id="readerSearch" placeholder="查找片段中的文字"></label>${chunks.length>1?`<label class="form-field">切换片段<select id="readerSection">${chunks.map((s,i)=>`<option value="${i}" ${s.id===source.id?'selected':''}>${e(s.location||'文本片段 '+(i+1))}</option>`).join('')}</select></label>`:''}<div id="readerPassage"><blockquote class="source-quote">${e(passageText)}</blockquote></div><div id="readerMedia"></div><p class="source-footnote">${source.sample?'内置课程示例。':source.isPlatform?'平台公开知识库来源；可查阅来源位置与正文。':doc?'正文位置由当前解析器提供；没有真实页码时只显示片段，不推断页码。':'原资料可能已移除；这里保留当时引用的文本快照。'}</p>${doc?.corrections?.length?`<p class="capability-note">已有${doc.corrections.length}份纠错草稿${doc.corrections.some(c=>!c.applied)?'，未接通重建的修改不会替换检索原文':''}。</p>`:''}</div>`;
+    $('#sourceSave').hidden=!source.quote;$('#sourceDialog').setAttribute('aria-label',source.isPlatform?'资料来源':'资料原文');$('#sourceDialog .eyebrow').textContent=source.isPlatform?'公共资料来源':'回到原文';$('#sourceDialog').showModal();
     $('#readerSection')?.addEventListener('change',event=>{state.activeSource=chunks[Number(event.target.value)];$('#readerSearch').value='';$('#readerPassage').innerHTML=`<blockquote class="source-quote">${e(state.activeSource.quote)}</blockquote>`;});
     $('#readerSearch')?.addEventListener('input',event=>{const quote=state.activeSource.quote||'',query=event.target.value.trim();$('#readerPassage').innerHTML=`<blockquote class="source-quote">${query?quote.split(query).map(e).join('<mark>'+e(query)+'</mark>'):e(quote)}</blockquote>`;});
   }
@@ -103,7 +109,7 @@ function createWorkspace(ctx){
     const start=input.selectionStart,end=input.selectionEnd;state.draft=input.value;persist();
     attachImages(files).then(()=>{const current=$('#chatInput');if(current){current.focus({preventScroll:true});current.setSelectionRange(start,end);}}).catch(notifyError);
   }
-  function historyFor(question){const index=Number.isInteger(state.followupIndex)?state.followupIndex:state.messages.length-1;const messages=state.messages.slice(0,index+1).filter(m=>!m.failed&&!m.cancelled);const latest=[...messages].reverse().find(m=>m.role==='ai');const prior=Number.isInteger(state.followupIndex)?state.messages[state.followupIndex]:[...messages].reverse().find(m=>m.role==='ai'&&m.sources?.length);const generalEngine=['通用回答','自主回答','应用信息','MiMo 通用问答','MiMo 自主回答'].includes(latest?.engine);return{history:messages.slice(-12).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text})),previousSources:generalEngine?[]:prior?.sources||[],...(generalEngine?{previousAnswerKind:'general'}:{}),question};}
+  function historyFor(question){const index=Number.isInteger(state.followupIndex)?state.followupIndex:state.messages.length-1;const messages=state.messages.slice(0,index+1).filter(m=>!m.failed&&!m.cancelled);const latest=[...messages].reverse().find(m=>m.role==='ai');const prior=Number.isInteger(state.followupIndex)?state.messages[state.followupIndex]:[...messages].reverse().find(m=>m.role==='ai'&&m.sources?.length);const generalEngine=['通用回答','自主回答','应用信息','DeepSeek 通用问答','DeepSeek 自主回答','系统指南','系统指南未收录','学习数据'].includes(latest?.engine);return{history:messages.slice(-12).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text})),previousSources:generalEngine?[]:prior?.sources||[],...(generalEngine?{previousAnswerKind:'general'}:{}),question};}
   async function imageChat(request,options,batch){
     const sent=batch||attachments;
     if(globalThis.XueyaChatAttachments){
@@ -165,9 +171,24 @@ function createWorkspace(ctx){
     const pool=[...L.questions,...state.bank];if(!pool.length){toast('先添加自测题或接通学习计划服务，再生成有依据的安排。');return true;}
     planPreview(L.buildPlan(date,minutes,state.records,L.today(),pool),date,minutes);return true;
   }
+  function removeDocumentFromScopes(documentId){
+    state.selectedDocuments=(state.selectedDocuments||[]).filter(value=>value!==documentId);
+    for(const session of state.sessions||[])if(Array.isArray(session.scopeDocumentIds))session.scopeDocumentIds=session.scopeDocumentIds.filter(value=>value!==documentId);
+    try{
+      const keyFor=sessionId=>(globalThis.XueyaDataKey||((key)=>key))('xueya-c-learning:'+state.courseId+':scope:'+sessionId);
+      const sessionIds=new Set([state.sessionId,...(state.sessions||[]).map(session=>session.id)]);
+      for(const sessionId of sessionIds){const key=keyFor(sessionId);const raw=localStorage.getItem(key);if(raw==null)continue;let value;try{value=JSON.parse(raw);}catch{continue;}if(Array.isArray(value)&&value.includes(documentId))localStorage.setItem(key,JSON.stringify(value.filter(item=>item!==documentId)));}
+    }catch{}
+  }
+  function toggleStrictSources(){
+    state.strictSources=!Boolean(state.strictSources);persist();render();
+    toast(state.strictSources?'仅资料已开启：只依据课程资料与系统指南回答，不联网、不补充外部知识':'仅资料已关闭：结合课程资料回答，资料不足时可补充通用知识');
+  }
   const actions={
     toggleWebSearch:()=>{state.webSearch=!Boolean(state.webSearch);persist();render();toast(state.webSearch?'联网搜索已开启（课程知识库始终参与检索）':'联网搜索已关闭（课程知识库始终参与检索）');},
     toggleDeepThink:()=>{state.deepThink=!state.deepThink;persist();render();toast(state.deepThink?'深度思考已开启：模型会先推理再回答，速度较慢':'深度思考已关闭：直接综合资料回答，更快');},
+    toggleStrictSources:()=>toggleStrictSources(),
+    toggleStrict:()=>toggleStrictSources(),
     newSession:()=>{store.newSession();render();},clearChat:()=>{store.newSession();render();},refreshSuggestions:()=>{state.suggestionOffset=((state.suggestionOffset||0)+4);render();},session:d=>{store.selectSession(d.session);render();},
     toggleSidebar:()=>{if(typeof window.XueyaToggleSidebar==='function')window.XueyaToggleSidebar();else document.body.classList.toggle('sidebar-collapsed');},
     toggleArchived:()=>{state.archivedOpen=!state.archivedOpen;render();},
@@ -230,7 +251,7 @@ function createWorkspace(ctx){
     mediaRun:d=>mediaRun(d.mediaRun),stopMedia:()=>mediaController?.abort(),seekMedia:d=>{const result=state.mediaResults[Number(d.seekMedia)],element=result&&$('#mediaPreview-'+result.kind);if(!element||state.mediaTokens?.[result.kind]!==result.inputToken)return;const seconds=Math.max(0,Number(d.seconds)||0);element.currentTime=Number.isFinite(element.duration)?Math.min(seconds,element.duration):seconds;element.focus();},mediaNote:d=>{const result=state.mediaResults[Number(d.mediaNote)];if(result)editCard(null,{title:result.title,text:result.text+'\n'+(result.segments||[]).map(s=>`[${Number.isFinite(Number(s.start))?Number(s.start).toFixed(1)+'s':'时间未提供'}] ${s.text}`).join('\n'),category:'多模态笔记'});}
   };
   function handleClick(button){const data=button.dataset;
-    if(data.removeDocument){const doc=state.documents.find(doc=>doc.id===data.removeDocument);if(!doc)return true;if(uploading||state.pending||state.working){toast('请等待当前处理完成后再移除资料。');return true;}if(doc.remote&&!service.capabilities.removeDocument){toast('服务端资料删除尚未接通，本次未移除。');return true;}openEditor('移除课程资料',`<p>移除“${e(doc.name)}”？这会移除${doc.remote?'服务端资料与':'本地'}原件与检索正文，已保存笔记仍保留引用快照。</p>`,async()=>{if(doc.remote){const result=await service.call('removeDocument',{courseId:state.courseId,documentId:doc.id,version:doc.version||1});if(result.removed!==true)throw new Error('服务端未确认删除，当前记录仍保留。');}await cache.remove(doc.id).catch(()=>{});state.documents=state.documents.filter(d=>d.id!==doc.id);state.selectedDocuments=state.selectedDocuments.filter(v=>v!==doc.id);state.bankTopics=[];state.bankSelected=[];persist();render();toast('资料已移除。');},{submit:'确认移除'});return true;}
+    if(data.removeDocument){const doc=state.documents.find(doc=>doc.id===data.removeDocument);if(!doc)return true;if(uploading||state.pending||state.working){toast('请等待当前处理完成后再移除资料。');return true;}if(doc.remote&&!service.capabilities.removeDocument){toast('服务端资料删除尚未接通，本次未移除。');return true;}openEditor('移除课程资料',`<p>移除“${e(doc.name)}”？这会移除${doc.remote?'服务端资料与':'本地'}原件与检索正文，已保存笔记仍保留引用快照。</p>`,async()=>{if(doc.remote){invalidateDocumentsSync();const result=await service.call('removeDocument',{courseId:state.courseId,documentId:doc.id,version:doc.version||1});if(result.removed!==true)throw new Error('服务端未确认删除，当前记录仍保留。');}await cache.remove(doc.id).catch(()=>{});state.documents=state.documents.filter(d=>d.id!==doc.id);removeDocumentFromScopes(doc.id);state.bankTopics=[];state.bankSelected=[];persist();render();if(doc.remote)markDocumentsDirty();toast('资料已移除。');},{submit:'确认移除'});return true;}
     if(data.removeCard){const card=state.cards.find(c=>c.id===data.removeCard);openEditor('移除知识卡片',`<p>确认移除“${e(card?.title)}”及其编辑版本？</p>`,()=>{state.cards=state.cards.filter(c=>c.id!==data.removeCard);persist();render();},{submit:'确认移除'});return true;}
     if('submitAnswer'in data){const q=questionPool()[state.quizIndex];if(q&&state.selected!==null&&!state.submitted){state.submitted=true;recordAnswer(q,state.selected===q.answer,state.selected);render();}return true;}
     if('nextQuestion'in data){const q=questionPool()[state.quizIndex];if(q)delete state.quizDraft[q.id];persist();return false;}
@@ -335,7 +356,171 @@ function createWorkspace(ctx){
     globalThis.addEventListener('beforeunload',()=>{if(!globalThis.XueyaPlatform?.isRestoring)persist();});
   }
   function takeAttachments(message){const batch=attachments;attachments=[];message.images=messageImages?.remember(batch,message.id)||[];message.attachmentNames=batch.filter(a=>!a.file.type.startsWith('image/')).map(a=>a.file.name);for(const a of batch)if(!a.file.type.startsWith('image/'))URL.revokeObjectURL(a.url);return batch;}
-  return{takeAttachments,get versionUploadPending(){return !!nextUpload;},enhance,beforeRender,afterRender,mount,handleClick,handleInput,handleChange,handleSubmit,upload:files=>{const existing=nextUpload;nextUpload=null;return upload(files,{existing});},openSource,historyFor,get service(){return service;},get attachments(){return attachments;},imageChat,canAsk(){if(voice?.busy){toast('请先停止录音并等待文字识别，核对后再发送。');return false;}if(attachments.length&&!(globalThis.XueyaChatAttachments&&globalThis.XueyaPlatform?.available)&&!service.capabilities.imageChat){toast('图像服务尚未接通，请移除图片发送文字，或配置图像服务后重试。');return false;}return true;}};
+  // Server documents remain authoritative.  Every send confirms the scoped
+  // metadata revision from the catalog; the full document payload (chunks) is
+  // only requested when the revision signature differs.  Mutations abort stale
+  // flights, mark the scope dirty and schedule one coalesced background check.
+  // Concurrent callers share one flight; responses from another course/account
+  // or an invalidated revision are discarded.
+  let docsSynced={key:'',courseId:'',owner:'',signature:'',ready:false,dirty:true,at:0,flight:null};
+  let docsSyncGeneration=0,docsSyncTimer=null,docsSyncNotified=false;
+  function docsEnv(){return typeof window!=='undefined'?window:globalThis;}
+  function docsScope(){
+    const env=docsEnv(),platform=env.XueyaPlatform||null;
+    const courseId=String(state.courseId||''),owner=String(env.XueyaDataOwner||env.XueyaAccountId||''),token=String(platform?.token||'');
+    return{env,platform,courseId,owner,token,key:courseId+'\u0000'+owner+'\u0000'+token};
+  }
+  function docsAbortReason(){try{return new DOMException('资料已更新','AbortError');}catch{const error=new Error('资料已更新');error.name='AbortError';return error;}}
+  function cancelDocsTimer(){if(docsSyncTimer){clearTimeout(docsSyncTimer);docsSyncTimer=null;}}
+  function abortDocsFlight(){const flight=docsSynced.flight;if(!flight)return;docsSynced.flight=null;try{flight.controller.abort(docsAbortReason());}catch{}}
+  function resetDocsScope(scope){
+    abortDocsFlight();cancelDocsTimer();docsSyncGeneration++;
+    docsSynced={key:scope.key,courseId:scope.courseId,owner:scope.owner,signature:'',ready:false,dirty:true,at:0,flight:null};
+  }
+  function currentDocsScope(){
+    const scope=docsScope();
+    if(docsSynced.key!==scope.key||docsSynced.courseId!==scope.courseId)resetDocsScope(scope);
+    return scope;
+  }
+  function invalidateDocumentsSync(){
+    const scope=currentDocsScope();
+    docsSyncGeneration++;abortDocsFlight();
+    docsSynced.ready=false;docsSynced.dirty=true;
+    return scope;
+  }
+  function notifyDocsFailure(error){
+    if(docsSyncNotified)return;
+    docsSyncNotified=true;
+    try{toast?.('资料目录同步未完成：'+((error&&error.message)||'服务暂不可用')+'。问答将使用服务端当前授权范围。');}catch{}
+  }
+  function docSignature(rows){
+    return(Array.isArray(rows)?rows:[]).filter(row=>row&&typeof row==='object'&&typeof row.id==='string'&&!row.superseded)
+      .map(row=>[row.id,String(row.version??''),String(row.contentRevision??''),row.archived?1:0].join(':')).sort().join('|');
+  }
+  function localDocumentSignature(){return docSignature(state.documents.filter(doc=>doc&&doc.remote));}
+  async function readServerCatalog(scope,signal,fresh=false){
+    const knowledgeUI=scope.env.XueyaKnowledgeUI;
+    if(knowledgeUI&&typeof knowledgeUI.readCatalog==='function'){
+      const value=await knowledgeUI.readCatalog(scope.courseId,!!fresh);
+      if(signal?.aborted)throw Object.assign(new Error('Aborted'),{name:'AbortError'});
+      if(!value?.ok)throw Object.assign(new Error(value?.error||'CATALOG_FAILED'),{code:value?.error});
+      return value;
+    }
+    const fetchImpl=scope.env.fetch||globalThis.fetch;
+    const response=await fetchImpl.call(scope.env,'/api/platform/knowledge/catalog?'+new URLSearchParams({courseId:scope.courseId}),{headers:scope.token?{'X-Xueya-Token':scope.token}:{},cache:'no-store',signal});
+    let value=null;try{value=await response.json();}catch{}
+    if(!response.ok||!value?.ok){const error=new Error(value?.error||('HTTP_'+response.status));error.code=value?.error||('HTTP_'+response.status);throw error;}
+    return value;
+  }
+  function applyDocumentList(list){
+    const env=docsEnv(),remote=list.map(globalThis.XueyaWorkspaceService.normalizeDocument).map(doc=>{
+      const old=state.documents.find(item=>item.id===doc.id);
+      return {...doc,...old?.uiMetadata,uiMetadata:old?.uiMetadata,originalAvailable:doc.originalAvailable||old?.originalAvailable,remote:true};
+    });
+    const ids=new Set(remote.map(doc=>doc.id));
+    if(ids.size!==remote.length)return false;
+    state.documents=[...remote,...state.documents.filter(doc=>!doc.remote&&!ids.has(doc.id))];
+    const validIds=new Set([...ids,...state.documents.filter(doc=>!doc.remote).map(doc=>doc.id)]);
+    if(Array.isArray(state.selectedDocuments))state.selectedDocuments=state.selectedDocuments.filter(id=>validIds.has(id));
+    try{const storage=env.localStorage;if(storage){const scopeKey=(env.XueyaDataKey||(k=>k))('xueya-c-learning:'+state.courseId+':scope:'+state.sessionId);const raw=storage.getItem(scopeKey);if(raw!==null){const stored=JSON.parse(raw);if(Array.isArray(stored)){const kept=stored.filter(id=>validIds.has(id));if(kept.length)storage.setItem(scopeKey,JSON.stringify(kept));else storage.removeItem(scopeKey);}}}}catch{}
+    persist();
+    return true;
+  }
+  async function performDocsSync(scope,generation,force,signal,fresh=false){
+    if(signal?.aborted)return{ok:false,stale:true};
+    const catalog=await readServerCatalog(scope,signal,!!fresh);
+    if(signal?.aborted||generation!==docsSyncGeneration||docsScope().key!==scope.key)return{ok:false,stale:true};
+    const meta=docSignature(catalog.documents||[]);
+    // Do not apply a transient placeholder list while a local upload is in
+    // flight; the upload itself invalidates and schedules reconciliation.
+    if(uploading&&state.courseId===scope.courseId){docsSynced.ready=false;docsSynced.dirty=true;return{ok:true,deferred:true};}
+    let confirmed=meta;
+    if(force||localDocumentSignature()!==meta){
+      const result=await service.call('listDocuments',{courseId:scope.courseId},{signal});
+      if(signal?.aborted||generation!==docsSyncGeneration||docsScope().key!==scope.key)return{ok:false,stale:true};
+      if(uploading&&state.courseId===scope.courseId){docsSynced.ready=false;docsSynced.dirty=true;return{ok:true,deferred:true};}
+      const list=Array.isArray(result)?result:result&&result.documents;
+      if(!Array.isArray(list)||!applyDocumentList(list))throw Object.assign(new Error('资料目录返回无效列表，请重试。'),{code:'INVALID_DOCUMENT_LIST'});
+      confirmed=localDocumentSignature();
+    }
+    if(signal?.aborted||generation!==docsSyncGeneration||docsScope().key!==scope.key)return{ok:false,stale:true};
+    docsSynced.courseId=scope.courseId;docsSynced.owner=scope.owner;docsSynced.signature=confirmed;docsSynced.ready=true;docsSynced.dirty=false;docsSynced.at=Date.now();docsSyncNotified=false;
+    return{ok:true};
+  }
+  function startDocsFlight(scope,generation,force,fresh=false){
+    cancelDocsTimer();
+    const controller=new AbortController();
+    const flight={key:scope.key,generation,force:!!force,fresh:!!fresh,controller,settled:false,promise:null};
+    let work;
+    try{work=Promise.resolve(performDocsSync(scope,generation,!!force,controller.signal,!!fresh));}catch(error){work=Promise.reject(error);}
+    flight.promise=work.catch(error=>{
+      if(controller.signal.aborted||error?.name==='AbortError')return{ok:false,stale:true};
+      if(generation===docsSyncGeneration&&docsSynced.key===scope.key){docsSynced.ready=false;docsSynced.dirty=true;}
+      return{ok:false,error};
+    }).finally(()=>{flight.settled=true;if(docsSynced.flight===flight)docsSynced.flight=null;});
+    docsSynced.flight=flight;
+    return flight;
+  }
+  async function syncDocuments(options={}){
+    const background=options.background===true,force=options.force===true,whenStale=options.whenStale===true,fresh=options.fresh===true;
+    let scope=currentDocsScope();
+    if(!scope.platform?.available)return true;
+    // Event-driven fast path: the scope was confirmed for the current server
+    // revision and no local mutation/scope change invalidated it. Explicit
+    // background verification still refreshes the catalog; fire-and-forget
+    // pre-send hydration may opt into the stale-only path.
+    if(!force&&!fresh&&!docsSynced.flight&&docsSynced.ready&&!docsSynced.dirty&&docsSynced.signature===localDocumentSignature()&&(!background||whenStale))return true;
+    if(background){
+      const existing=docsSynced.flight;
+      if(existing&&existing.key===scope.key&&existing.generation===docsSyncGeneration&&(!force||existing.force)&&(!fresh||existing.fresh))return true;
+      const flight=startDocsFlight(scope,docsSyncGeneration,force,fresh);
+      flight.promise.then(result=>{if(result&&!result.ok&&!result.stale)notifyDocsFailure(result.error);});
+      return true;
+    }
+    for(let attempt=0;attempt<4;attempt++){
+      scope=currentDocsScope();
+      if(!scope.platform?.available)return true;
+      const generation=docsSyncGeneration;
+      if(!background&&!force&&!fresh&&!docsSynced.flight&&docsSynced.ready&&!docsSynced.dirty&&docsSynced.signature===localDocumentSignature())return true;
+      let flight=docsSynced.flight;
+      if(flight&&flight.key===scope.key&&flight.generation===generation&&(!force||flight.force)&&(!fresh||flight.fresh)){
+        // Coalesce with the in-flight or forced task for this exact scope/revision.
+      }else if(flight&&flight.key===scope.key&&flight.generation===generation&&((force&&!flight.force)||(fresh&&!flight.fresh))){
+        await flight.promise;
+        scope=currentDocsScope();
+        if(!scope.platform?.available)return true;
+        if(docsSyncGeneration!==generation)continue;
+        flight=startDocsFlight(scope,generation,force,fresh);
+      }else{
+        flight=startDocsFlight(scope,generation,force,fresh);
+      }
+      const result=await flight.promise;
+      if(result?.stale)continue;
+      if(result?.ok)return true;
+      const error=result?.error||new Error('资料目录同步失败，请稍后重试。');
+      notifyDocsFailure(error);
+      throw error;
+    }
+    const error=Object.assign(new Error('资料目录正在更新，请稍后重试。'),{code:'SYNC_STALE'});
+    notifyDocsFailure(error);
+    throw error;
+  }
+  function markDocumentsDirty(){
+    invalidateDocumentsSync();
+    cancelDocsTimer();
+    docsSyncTimer=setTimeout(()=>{docsSyncTimer=null;void syncDocuments({background:true});},700);
+  }
+  function reconcileOnReturn(){
+    const scope=currentDocsScope();
+    if(!scope.platform?.available||docsSynced.flight)return;
+    if(docsSynced.ready&&!docsSynced.dirty&&Date.now()-(docsSynced.at||0)<15000)return;
+    invalidateDocumentsSync();
+    void syncDocuments({background:true,fresh:true});
+  }
+  try{globalThis.addEventListener('xueya:materials-changed',markDocumentsDirty);}catch{}
+  try{globalThis.addEventListener('focus',reconcileOnReturn);}catch{}
+  try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reconcileOnReturn();});}catch{}
+  return{takeAttachments,get versionUploadPending(){return !!nextUpload;},get uploadPending(){return uploading||!!nextUpload;},enhance,beforeRender,afterRender,mount,handleClick,handleInput,handleChange,handleSubmit,upload:files=>{const existing=nextUpload;nextUpload=null;return upload(files,{existing});},openSource,historyFor,removeDocumentFromScopes,syncDocuments,get service(){return service;},get attachments(){return attachments;},imageChat,canAsk(){if(voice?.busy){toast('请先停止录音并等待文字识别，核对后再发送。');return false;}if(attachments.length&&!(globalThis.XueyaChatAttachments&&globalThis.XueyaPlatform?.available)&&!service.capabilities.imageChat){toast('图像服务尚未接通，请移除图片发送文字，或配置图像服务后重试。');return false;}return true;}};
 }
 return{createWorkspace};
 });

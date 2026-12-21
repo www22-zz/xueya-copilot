@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 def seed(client, course="course-default", sid="original", text="光合作用发生在叶绿体。"):
@@ -143,7 +143,7 @@ def test_controlled_model_quality_and_paid_unknown_are_separate(tmp_path, invali
         source = json.loads(payload["messages"][-1]["content"])["materials"][0]
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({"claims": [{"text": source["quote"], "evidence": [{"sourceId": source["id"], "quote": source["quote"]}]}]})}}], "usage": {"total_tokens": 12}})
     config = Config(data_dir=tmp_path/"controlled", api_key="controlled-only")
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)))
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)))
     with TestClient(app, base_url="http://127.0.0.1") as c:
         c.platform, c.platform_headers = app.state.platform, {"X-Xueya-Token": c.get("/api/platform/bootstrap").json()["token"]}
         seed(c)

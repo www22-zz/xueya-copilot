@@ -18,7 +18,7 @@ from backend.xueya.config import Config
 from backend.xueya.execution_budget import BudgetMiddleware, budget_scope, current_budget
 from backend.xueya.gateway import ToolGateway
 from backend.xueya.mcp_core import Registry, open_session, obj
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.rag_api import EmbeddingProvider, ApiSettings
 from backend.xueya.rag_api import borrowed_api_permit
 
@@ -56,7 +56,7 @@ def test_valid_source_id_cannot_publish_unsupported_text(tmp_path, stream, claim
         answer['claims'] = claims
     transport, requests = controlled(answer)
     config = Config(data_dir=tmp_path, platform_enabled=False, api_key='offline-only')
-    app = create_app(config, provider=MimoProvider(config, transport=transport))
+    app = create_app(config, provider=DeepSeekProvider(config, transport=transport))
     with TestClient(app, base_url='http://127.0.0.1') as client:
         response = client.post('/api/ai'+('/stream' if stream else ''), json={'question': '队列', 'sources': [SOURCE]})
         assert response.status_code == 200
@@ -93,7 +93,7 @@ async def test_checked_claims_rebuild_body_and_reject_fabricated_quote():
                                       ('content_filter', 'AI_INVALID_RESPONSE')])
 async def test_provider_rejects_unusable_completion_and_keeps_usage(platform, stream, finish, code):
     transport, captured = controlled({'answer': FORGED}, finish=finish)
-    provider = MimoProvider(Config(api_key='offline-only'), platform, transport)
+    provider = DeepSeekProvider(Config(api_key='offline-only'), platform, transport)
     with pytest.raises(AppError, match=code):
         if stream:
             async for _ in provider.stream([], scope=platform.scope()):
@@ -109,7 +109,7 @@ async def test_provider_rejects_unusable_completion_and_keeps_usage(platform, st
 
 async def test_eof_without_completion_is_unknown_and_not_retried(platform):
     transport, captured = controlled({'answer': FORGED}, stream_finish=False)
-    provider = MimoProvider(Config(api_key='offline-only'), platform, transport)
+    provider = DeepSeekProvider(Config(api_key='offline-only'), platform, transport)
     with pytest.raises(AppError, match='AI_INCOMPLETE'):
         async for _ in provider.stream([], scope=platform.scope()):
             pass
@@ -120,7 +120,7 @@ async def test_eof_without_completion_is_unknown_and_not_retried(platform):
 async def test_unexpected_tool_payload_is_never_executed():
     transport, captured = controlled({'answer': 'ignored'}, tool_calls=[{'function': {'name': 'apply_action', 'arguments': '{}'}}])
     with pytest.raises(AppError, match='AI_UNEXPECTED_TOOL_CALL'):
-        await MimoProvider(Config(api_key='offline-only'), transport=transport).generate([])
+        await DeepSeekProvider(Config(api_key='offline-only'), transport=transport).generate([])
     assert len(captured) == 1
 
 
@@ -129,7 +129,7 @@ async def test_unexpected_tool_payload_is_never_executed():
 async def test_parallel_children_cannot_overspend_shared_reservations(changes, code):
     config = replace(Config(api_key='offline-only'), **changes)
     transport, captured = controlled({'answer': 'ok'})
-    provider = MimoProvider(config, transport=transport)
+    provider = DeepSeekProvider(config, transport=transport)
     with budget_scope(config) as budget:
         results = await asyncio.gather(provider.generate([]), provider.generate([]), return_exceptions=True)
         assert sum(isinstance(r, dict) for r in results) == 1
@@ -145,7 +145,7 @@ async def test_budget_denial_precedes_transport_and_releases_api_slot(platform, 
     config = replace(Config(api_key='offline-only'), **changes)
     transport, captured = controlled({'answer': 'ok'})
     with budget_scope(config), pytest.raises(AppError, match=code):
-        await MimoProvider(config, platform, transport).generate([], scope=platform.scope())
+        await DeepSeekProvider(config, platform, transport).generate([], scope=platform.scope())
     assert captured == [] and not platform.db.all('SELECT id FROM invocations')
     assert platform.resources.active['api'] == 0
 
@@ -156,7 +156,7 @@ async def test_unknown_call_keeps_reserved_cost_and_has_no_paid_retry(platform):
         captured.append(request)
         raise httpx.ReadError('offline ambiguity')
     config = Config(api_key='offline-only', run_budget_cny='.005', input_cny_per_million='1', output_cny_per_million='1')
-    provider = MimoProvider(config, platform, httpx.MockTransport(broken))
+    provider = DeepSeekProvider(config, platform, httpx.MockTransport(broken))
     with budget_scope(config) as budget:
         with pytest.raises(httpx.ReadError):
             await provider.generate([], scope=platform.scope())
@@ -206,7 +206,7 @@ async def test_model_readonly_session_and_tool_budget_preserve_host_write_author
 async def test_http_budget_survives_stream_headers_and_isolated_between_requests():
     config = Config(api_key='offline-only', run_model_calls=1)
     transport, captured = controlled({'answer': 'ok'})
-    provider = MimoProvider(config, transport=transport)
+    provider = DeepSeekProvider(config, transport=transport)
     app = FastAPI()
     app.add_middleware(BudgetMiddleware, config=config)
     @app.get('/api/probe')
@@ -235,7 +235,7 @@ async def test_source_revision_change_even_with_same_quote_blocks_publication(pl
         p.repo.put(scope, 'source', SOURCE['id'], {**row['value'], 'revisionNote': 'changed'}, row['version'])
         transport, _ = controlled({'answer': SOURCE['quote'], 'sources': [SOURCE['id']]})
         return transport.handle_request(request)
-    agent = Agent(MimoProvider(config, p, httpx.MockTransport(upstream)), p)
+    agent = Agent(DeepSeekProvider(config, p, httpx.MockTransport(upstream)), p)
     with pytest.raises(AppError, match='STALE_EVIDENCE'):
         async with aclosing(agent.direct({'question': '队列', 'sources': [SOURCE]}, stream=stream)) as events:
             async for event in events:
@@ -252,7 +252,7 @@ def test_invalid_host_budget_configuration_fails_closed(changes):
 async def test_real_background_job_shares_one_budget_and_existing_api_permit(platform):
     config = Config(api_key='offline-only', run_model_calls=1)
     transport, captured = controlled({'answer': 'ok'})
-    provider = MimoProvider(config, platform, transport)
+    provider = DeepSeekProvider(config, platform, transport)
     platform.jobs.budget_config = config
     async def handler(scope, value, **callbacks):
         with borrowed_api_permit(platform):
@@ -288,7 +288,7 @@ async def test_provider_reported_output_overrun_is_unusable(platform, stream):
         if stream:
             return httpx.Response(200, text='data: '+dumps(payload)+'\n\ndata: [DONE]\n\n')
         return httpx.Response(200, json=payload)
-    provider = MimoProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key='offline-only'), platform, httpx.MockTransport(upstream))
     with pytest.raises(AppError, match='AI_OUTPUT_BUDGET_EXCEEDED'):
         if stream:
             async for _ in provider.stream([], scope=platform.scope()):

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def launch(directory, logs):
     env = {**os.environ, 'XUEYA_DATA_DIR': str(directory/'data'), 'PORT': '0',
            'XUEYA_PLATFORM_ENABLED': '1', 'PYTHONUTF8': '1', 'XUEYA_AUTO_IMPORT_DEMO': '1',
-           'MIMO_API_KEY': '', 'RAG_EMBEDDING_API_KEY': '', 'RAG_RERANK_API_KEY': '', 'RAG_OCR_API_KEY': ''}
+           'DEEPSEEK_API_KEY': '', 'RAG_EMBEDDING_API_KEY': '', 'RAG_RERANK_API_KEY': '', 'RAG_OCR_API_KEY': ''}
     process = subprocess.Popen([sys.executable, '-X', 'utf8', '-m', 'backend.xueya.server'],
         cwd=ROOT, env=env, stdout=logs, stderr=logs,
         creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)

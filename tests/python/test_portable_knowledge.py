@@ -27,9 +27,44 @@ def test_distributable_bundle_is_bound_to_exact_material_and_model():
     content, manifest, cache = load_bundle(ROOT)
     assert hashlib.sha256(content).hexdigest() == manifest['materialSha256']
     assert len(cache['rows']) == cache['sourceCount'] == 178
-    assert cache['identity']['dimension'] == 2048
+    assert cache['identity']['model'] == 'Qwen3-VL-Embedding-8B'
+    assert cache['identity']['dimension'] == 4096
     # Teaching vectors carry content hashes and values, never account scope/keys.
     assert all(set(r) == {'id','identity','textHash','values'} for r in cache['rows'])
+
+
+def test_host_falls_back_to_data_directory_when_configured_temp_is_unusable(tmp_path, monkeypatch):
+    import os
+    import tempfile
+    from backend.xueya.server import prepare_temp_directory
+    unavailable = tmp_path/'not-a-directory'
+    unavailable.write_text('file')
+    for name in ('TMP', 'TEMP', 'TMPDIR', 'SQLITE_TMPDIR'):
+        monkeypatch.setenv(name, str(unavailable))
+    monkeypatch.setattr(tempfile, 'tempdir', None)
+    prepare_temp_directory(tmp_path/'data')
+    expected = tmp_path/'data'/'temp'
+    assert Path(os.environ['TMP']) == Path(os.environ['TEMP']) == expected
+    assert Path(os.environ['SQLITE_TMPDIR']) == expected
+    assert Path(tempfile.gettempdir()) == expected
+    assert list(expected.iterdir()) == []
+
+
+def test_host_uses_workspace_temp_even_when_system_temp_is_writable(tmp_path, monkeypatch):
+    import os
+    import tempfile
+    from backend.xueya.server import prepare_temp_directory
+    system_temp = tmp_path/'system-temp'
+    system_temp.mkdir()
+    for name in ('TMP', 'TEMP', 'TMPDIR', 'SQLITE_TMPDIR'):
+        monkeypatch.setenv(name, str(system_temp))
+    monkeypatch.setattr(tempfile, 'tempdir', None)
+
+    prepare_temp_directory(tmp_path/'workspace')
+
+    expected = tmp_path/'workspace'/'temp'
+    assert all(Path(os.environ[name]) == expected for name in ('TMP', 'TEMP', 'TMPDIR', 'SQLITE_TMPDIR'))
+    assert Path(tempfile.gettempdir()) == expected
 
 
 def test_fresh_clone_accounts_get_cache_without_model_calls_and_restart_is_idempotent(tmp_path):
@@ -40,11 +75,16 @@ def test_fresh_clone_accounts_get_cache_without_model_calls_and_restart_is_idemp
         boot = client.get('/api/platform/bootstrap').json()
         assert boot['portableKnowledge']['status'] == 'completed'
         assert boot['portableKnowledge']['newModelRequests'] == 0
+        assert boot['portableKnowledge']['sources'] == 178
+        assert boot['portableKnowledge']['model'] == 'Qwen3-VL-Embedding-8B'
         p = client.app.state.platform
         owner = next(r['user_id'] for r in p.db.all("SELECT user_id FROM courses WHERE user_id LIKE 'account-%'"))
         scope = Scope(user_id=owner, course_id='course-default')
         docs = p.repo.all(scope, 'document')
         assert len(docs) == 1 and docs[0]['indexStatus'] == 'ready'
+        assert docs[0]['embeddingIdentity']['model'] == 'Qwen3-VL-Embedding-8B'
+        assert docs[0]['embeddingIdentity']['dimension'] == 4096
+        assert len(docs[0]['chunks']) == 178
         assert len(p.repo.all(scope, 'vector')) == 178
         assert p.repo.courses(owner)[0]['name'] == '数据结构'
         assert docs[0]['name'] == '栈与队列知识库.md' and docs[0]['chapter'] == '栈与队列'
@@ -57,7 +97,7 @@ def test_fresh_clone_accounts_get_cache_without_model_calls_and_restart_is_idemp
             payload = json.loads(request.content); calls.append(payload)
             return httpx.Response(200, json={'model': identity['model'], 'data': [{'index':0,'embedding':vector}]})
         rag = client.app.state.rag
-        rag.embedding = QwenEmbeddingProvider(p, ApiSettings(key='test-only', model=identity['model'], base_url=identity['provider'], dimension=2048), transport=httpx.MockTransport(upstream))
+        rag.embedding = QwenEmbeddingProvider(p, ApiSettings(key='test-only', model=identity['model'], base_url=identity['provider'], dimension=identity['dimension']), transport=httpx.MockTransport(upstream))
         result = asyncio.run(rag.search(scope, '循环队列', mode='vector'))
         assert result['sources'] and not result['warnings']
         assert len(calls) == 1 and len(calls[0]['input']) == 1

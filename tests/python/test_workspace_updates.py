@@ -12,12 +12,12 @@ from fastapi.testclient import TestClient
 from backend.xueya.agent import Agent
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 def speech_app(tmp_path, handler, **options):
     config = Config(data_dir=tmp_path, api_key='controlled-only', api_slots=1, **options)
-    provider = MimoProvider(config, transport=httpx.MockTransport(handler))
+    provider = DeepSeekProvider(config, transport=httpx.MockTransport(handler))
     return create_app(config, provider=provider)
 
 

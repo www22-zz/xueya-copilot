@@ -99,7 +99,7 @@ def main(argv=None):
               'single': sum(1 for item in merged if item.get('type') == 'single'),
               'short': sum(1 for item in merged if item.get('type') == 'short')}
     payload = {'version': base.get('version') or 'exam408-generated-20261213',
-               'generatedBy': 'mimo:' + bank.DEFAULT_MODEL, 'verifier': 'mimo:' + bank.STRONG_MODEL,
+               'generatedBy': 'deepseek:' + bank.DEFAULT_MODEL, 'verifier': 'deepseek:' + bank.STRONG_MODEL,
                'questions': merged, 'rejected': rejected, 'counts': counts,
                'expansion': {'perSubjectTarget': options.per_subject, 'at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}}
     Path(options.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')

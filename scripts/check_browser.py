@@ -48,7 +48,7 @@ def main():
                     page.get_by_role('button', name='发送问题', exact=True).wait_for(timeout=30000)
                     return page.locator('.ai-message').last
                 expect(ask('你好')).to_contain_text('你好')
-                expect(ask('怎样养成早睡习惯？')).to_contain_text('MiMo 通用问答')
+                expect(ask('怎样养成早睡习惯？')).to_contain_text('DeepSeek 通用问答')
                 page.get_by_role('link', name='课程资料', exact=False).first.click()
                 quote = '拓扑排序每轮选择入度为零的顶点，移除该顶点和出边，再更新相邻顶点的入度。'
                 page.locator('#fileInput').set_input_files({'name': '协作验证.md', 'mimeType': 'text/markdown', 'buffer': quote.encode()})

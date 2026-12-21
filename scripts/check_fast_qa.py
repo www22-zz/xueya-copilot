@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 from backend.xueya.app import create_app
 from backend.xueya.common import dumps
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from scripts.readonly_agent_fixture import planner_response
 
 
@@ -52,7 +52,7 @@ def main():
             explanation = '可以把队列想成排队的队伍：先到的先离开，后来的人接在队伍末尾。' if '简单' in question else None
             return httpx.Response(200, stream=HeldStream(source, release, explanation), headers={'Content-Type': 'text/event-stream'})
         config = Config(data_dir=Path(directory), api_key='controlled-only')
-        app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)))
+        app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)))
         sock = socket.socket()
         sock.bind(('127.0.0.1', 0))
         base = 'http://127.0.0.1:'+str(sock.getsockname()[1])

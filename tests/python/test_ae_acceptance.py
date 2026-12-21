@@ -47,13 +47,16 @@ def test_default_upload_uses_b_and_failed_replacement_keeps_evidence(client):
     assert client.platform.repo.read(client.platform.scope(), 'artifact', original['activeArtifact']) is None
 
 
-def test_main_agent_general_greeting_and_course_refusal():
+def test_main_agent_general_greeting_and_strict_course_refusal():
     class Provider:
         config = SimpleNamespace(model='controlled')
         calls = 0
         async def stream(self, messages, **kwargs):
             self.calls += 1
-            assert '通用问答' in messages[0]['content']
+            from backend.xueya import qa_policy as Q
+            assert Q.BASE_SYSTEM_PROMPT in messages[0]['content']
+            assert Q.MAIN_ROLE_PROMPT in messages[0]['content']
+            assert Q.AUGMENTED_SOURCE_RULES in messages[0]['content']
             yield {'type': 'content', 'text': '巴黎。', 'model': 'controlled'}
     provider = Provider()
     async def call(value):
@@ -63,8 +66,16 @@ def test_main_agent_general_greeting_and_course_refusal():
     assert '你好' in greeting['answer'] and provider.calls == 0
     result = asyncio.run(call({'question': '法国首都在哪里？'}))
     assert result['engine'] == 'general-chat' and not result['sources'] and provider.calls == 1
-    refused = asyncio.run(call({'question': '根据讲义，法国首都在哪里？'}))
-    assert not refused['sources'] and provider.calls == 1
+    assert result['answerStatus'] == 'answered' and result['verification'] == 'general-knowledge'
+    # Saying "根据讲义" without any supplied evidence is an ordinary augmented
+    # question (one generation, no fabricated sources/citations).
+    claimed = asyncio.run(call({'question': '根据讲义，法国首都在哪里？'}))
+    assert claimed['engine'] == 'general-chat' and not claimed['sources'] and provider.calls == 2
+    # Explicit evidence-only mode without evidence fails closed: no generation,
+    # no general fallback and no fabricated sources.
+    refused = asyncio.run(call({'question': '只依据讲义，法国首都在哪里？'}))
+    assert refused['answerStatus'] == 'unavailable' and refused['reason'] == 'INSUFFICIENT_EVIDENCE'
+    assert refused['sourcePolicy'] == 'strict' and not refused['sources'] and provider.calls == 2
 
 
 def test_mcp_reads_c_artifacts_and_isolates_courses(client):
@@ -156,9 +167,12 @@ def test_agent_does_not_publish_deleted_evidence_after_model_returns(platform):
         async def stream(self, messages, **kwargs):
             row = p.repo.read(p.scope(), 'source', 'bst')
             p.repo.put(p.scope(), 'source', 'bst', row['value'], row['version'], deleted=True)
-            yield {'type': 'content', 'text': json.dumps({'answer': 'BST lookup is O(h).', 'sources': ['bst']})}
+            yield {'type': 'content', 'text': 'BST lookup is O(h).[1]', 'model': 'controlled'}
     async def check():
         async with aclosing(Agent(Provider(), p).workflow({'question': 'BST lookup?', 'sources': ['bst']})) as events:
             result = [e async for e in events][-1]
-        assert not result['sources'] and '更新或移除' in result['answer']
+        assert result['answerStatus'] == 'stale' and result['reason'] == 'STALE_EVIDENCE'
+        assert result['sources'] == [] and result['sourceDetails'] == []
+        assert '[1]' not in result['answer']
+        assert 'STALE_EVIDENCE' in {item['code'] for item in result.get('notices') or []}
     asyncio.run(check())

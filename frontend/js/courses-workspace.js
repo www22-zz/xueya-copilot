@@ -750,8 +750,14 @@
         if (message.role === 'user') {
           return `<div class="cs-inclass-msg is-user"><div class="cs-inclass-user-bubble">${escapeHTML(message.text)}</div></div>`;
         }
+        const allowedUrls = (message.sources || []).flatMap(source => {
+          const urls = [];
+          if (typeof source?.url === 'string' && /^https?:\/\//i.test(source.url)) urls.push(source.url);
+          if (typeof source?.location === 'string' && /^https?:\/\//i.test(source.location)) urls.push(source.location);
+          return urls;
+        });
         const answer = message.text
-          ? (window.XueyaRich?.render ? window.XueyaRich.render(message.text) : `<p>${escapeHTML(message.text)}</p>`)
+          ? (window.XueyaRich?.render ? window.XueyaRich.render(message.text, { allowedUrls }) : `<p>${escapeHTML(message.text)}</p>`)
           : '';
         const pending = message.pending
           ? `<div class="cs-inclass-pending" role="status"><span class="cs-inclass-typing" aria-hidden="true"><i></i><i></i><i></i></span><span>${escapeHTML(message.progress || '正在回答…')}</span></div>`
@@ -1368,7 +1374,7 @@
                     <div class="flex flex-col min-w-0">
                       <div class="flex items-center gap-1.5">
                         <span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">星途 随堂伴学</span>
-                        <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold">MiMo 3.5</span>
+                        <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold">DeepSeek 3.5</span>
                       </div>
                       <div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>

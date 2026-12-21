@@ -190,8 +190,8 @@ def build():
                                 'verifiedAt': __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),
                                 'independentParts': solved[key].get('parts')}
             approved.append(record)
-    payload = {'version': 'exam408-generated-20261213', 'generatedBy': 'mimo:' + DEFAULT_MODEL,
-               'verifier': 'mimo:' + STRONG_MODEL, 'questions': approved, 'rejected': rejected,
+    payload = {'version': 'exam408-generated-20261213', 'generatedBy': 'deepseek:' + DEFAULT_MODEL,
+               'verifier': 'deepseek:' + STRONG_MODEL, 'questions': approved, 'rejected': rejected,
                'counts': {'approved': len(approved), 'rejected': len(rejected),
                           'single': sum(1 for q in approved if q['type'] == 'single'),
                           'short': sum(1 for q in approved if q['type'] == 'short')}}

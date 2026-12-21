@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 import time
@@ -18,10 +19,10 @@ def run(command):
         raise RuntimeError('环境准备失败，请查看上方提示。')
 
 
-def ready(base, instance=None):
+def ready(base, instance=None, timeout=2.0):
     try:
         opener = build_opener(ProxyHandler({}))
-        with opener.open(base+'/api/health', timeout=1) as response:
+        with opener.open(base+'/api/health', timeout=timeout) as response:
             value = json.load(response)
         return value.get('ok') is True and (not instance or value.get('instanceId') == instance)
     except (OSError, ValueError):
@@ -51,6 +52,80 @@ def existing_host(metadata, timeout=30):
         if not pid_alive(pid):
             return None
     raise RuntimeError('已有本地服务仍在运行，但暂未响应；未重复启动，也未修改数据库。请稍后重试。')
+
+
+def wait_ready(base, instance=None, timeout=5.0, interval=.25):
+    """Give an existing or freshly starting service time to answer a slow health check."""
+    deadline = time.monotonic() + max(0.1, timeout)
+    while True:
+        # Call with the original two positional arguments so existing launcher
+        # callers/mocks that monkeypatch ready(base, instance) keep working.
+        if ready(base, instance):
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(interval)
+
+
+def process_alive(pid):
+    """Return whether the published service PID is still alive (Windows-safe)."""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    if os.name == 'nt':
+        try:
+            import ctypes
+            from ctypes import wintypes
+            kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+            kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+            kernel.OpenProcess.restype = wintypes.HANDLE
+            kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+            kernel.GetExitCodeProcess.restype = wintypes.BOOL
+            kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+            kernel.CloseHandle.restype = wintypes.BOOL
+            handle = kernel.OpenProcess(0x1000, False, pid)
+            if not handle:
+                return ctypes.get_last_error() != 87  # access denied still means alive
+            try:
+                code = wintypes.DWORD()
+                return not kernel.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value == 259
+            finally:
+                kernel.CloseHandle(handle)
+        except Exception:
+            return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+
+
+def port_open(port, timeout=.5):
+    try:
+        with socket.create_connection(('127.0.0.1', int(port)), timeout=timeout):
+            return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def existing_service_busy(identity):
+    """The published service PID is alive and listening, even if health timed out."""
+    try:
+        return bool(identity.get('pid')) and process_alive(identity['pid']) and port_open(identity['port'])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False
+
+
+def open_existing_busy(base):
+    print('本地服务已经运行（当前响应较慢），正在直接打开星球首页；如页面未加载请稍后刷新。', flush=True)
+    webbrowser.open(base+'/#home')
 
 
 def main():
@@ -91,11 +166,21 @@ def main():
     config.data_dir.mkdir(parents=True, exist_ok=True)
     metadata = config.data_dir/'server.json'
     if metadata.exists():
-        base = existing_host(metadata)
-        if base:
-            print('本地服务已经运行，正在打开星球首页。', flush=True)
-            webbrowser.open(base+'/#home')
-            return
+        try:
+            identity = json.loads(metadata.read_text(encoding='utf-8'))
+            base = 'http://127.0.0.1:'+str(int(identity['port']))
+            if wait_ready(base, identity['instanceId'], timeout=4.0):
+                print('本地服务已经运行，正在打开星球首页。', flush=True)
+                webbrowser.open(base+'/#home')
+                return
+            if existing_service_busy(identity):
+                # A healthy service can be busy in a long synchronous read; a
+                # second launcher must reuse it rather than spawn a duplicate
+                # process that the single-instance lock immediately rejects.
+                open_existing_busy(base)
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     env = {**os.environ, 'PYTHONUTF8': '1'}
     stdout = (config.data_dir/'launcher.out.log').open('ab')
     stderr = (config.data_dir/'launcher.err.log').open('ab')
@@ -119,8 +204,31 @@ def main():
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         if process.poll() is not None:
+            # A second launcher can lose the single-instance race to a healthy
+            # service that was briefly too busy for the first health probe.  Re-check
+            # the published instance before treating the fast exit as a failure.
+            try:
+                identity = json.loads(metadata.read_text(encoding='utf-8'))
+                base = 'http://127.0.0.1:'+str(int(identity['port']))
+                if wait_ready(base, identity['instanceId'], timeout=3.0):
+                    print('本地服务已经运行，正在打开星球首页。', flush=True)
+                    webbrowser.open(base+'/#home')
+                    return
+                if existing_service_busy(identity):
+                    open_existing_busy(base)
+                    return
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
             break
         time.sleep(.2)
+    if metadata.exists():
+        try:
+            identity = json.loads(metadata.read_text(encoding='utf-8'))
+            if existing_service_busy(identity):
+                open_existing_busy('http://127.0.0.1:'+str(int(identity['port'])))
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     raise RuntimeError('服务未能启动。请查看 '+str(config.data_dir/'launcher.err.log')+'；可能有其他程序占用了端口。')
 
 

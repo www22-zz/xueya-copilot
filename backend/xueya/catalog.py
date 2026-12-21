@@ -46,6 +46,7 @@ QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat
 # remain disabled here: exam papers are written by CatalogExamService.
 ATTEMPT_SCENES = ('course', 'algorithm', 'exam408')
 PUBLIC_REVIEW_STATUSES = ('approved',)
+_QUERY_UNSET = object()
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa', 'local_reference')
 
 
@@ -307,11 +308,12 @@ class CatalogRepository:
         except (ValueError, TypeError):
             return None
 
-    def publication_ok(self, question_id, version=None, content_hash=None):
-        gate = self.audit_gate_version()
+    def publication_ok(self, question_id, version=None, content_hash=None, *, gate=_QUERY_UNSET, publication=_QUERY_UNSET):
+        if gate is _QUERY_UNSET:
+            gate = self.audit_gate_version()
         if not gate:
             return True
-        row = self.db.one('SELECT * FROM question_publications WHERE question_id=?', (question_id,))
+        row = self.db.one('SELECT * FROM question_publications WHERE question_id=?', (question_id,)) if publication is _QUERY_UNSET else publication
         if not row or row.get('status') != 'published':
             return False
         if version is not None and int(row.get('question_version') or -1) != int(version):
@@ -319,6 +321,20 @@ class CatalogRepository:
         if content_hash is not None and row.get('content_hash') != content_hash:
             return False
         return True
+
+    def _publication_map(self, question_ids, gate):
+        if not gate:
+            return {}
+        ids = list(dict.fromkeys(str(value) for value in question_ids if value))
+        publications = {}
+        for start in range(0, len(ids), 400):
+            chunk = ids[start:start + 400]
+            marks = ','.join('?' for _ in chunk)
+            rows = self.db.all('SELECT question_id,question_version,content_hash,status FROM question_publications '
+                               'WHERE question_id IN (' + marks + ')', tuple(chunk))
+            for row in rows:
+                publications[row['question_id']] = row
+        return publications
 
     def set_audit_gate(self, version='qa-v2.0'):
         require(bool(version), 'INVALID_AUDIT_GATE_VERSION')
@@ -513,14 +529,19 @@ class CatalogRepository:
             cache[node['id']] = visible
         return visible
 
-    def _question_allowed(self, owner_id, row):
+    def _question_allowed(self, owner_id, row, *, gate=_QUERY_UNSET, publications=None):
         if row.get('visibility') == 'personal':
             return row.get('owner_id') == owner_id
         if row.get('visibility') == 'public_fixed':
-            return (row.get('review_status') in PUBLIC_REVIEW_STATUSES
-                    and row.get('license_status') in PUBLIC_LICENSE_STATUSES
-                    and self.publication_ok(row.get('id') or row.get('question_id'), row.get('version'),
-                                            row.get('content_hash')))
+            question_id = row.get('id') or row.get('question_id')
+            if not (row.get('review_status') in PUBLIC_REVIEW_STATUSES
+                    and row.get('license_status') in PUBLIC_LICENSE_STATUSES):
+                return False
+            if gate is _QUERY_UNSET:
+                gate = self.audit_gate_version()
+            publication = publications.get(question_id) if publications is not None else _QUERY_UNSET
+            return self.publication_ok(question_id, row.get('version'), row.get('content_hash'),
+                                       gate=gate, publication=publication)
         return False
 
     def _exam_username(self, owner_id):
@@ -540,6 +561,17 @@ class CatalogRepository:
         row = self._course(course_id)
         require(self._course_visible(owner_id, row), 'COURSE_FORBIDDEN')
         return row
+
+    def shelf_summary(self, owner_id, course_id):
+        """Aggregate the same visible course content and real progress for a book card."""
+        self.course(owner_id, course_id)
+        cache = {}
+        nodes = [row for row in self.db.all('SELECT * FROM knowledge_nodes WHERE course_id=?', (course_id,))
+                 if self._node_visible(owner_id, row, cache)]
+        progress = self.course_progress(owner_id, course_id)
+        return {'chapters': sum(node['level'] == 0 for node in nodes),
+                'nodes': sum(node['level'] > 0 for node in nodes),
+                'attempted': progress['attempted'], 'questions': progress['questionCount']}
 
     def graph(self, owner_id, course_id):
         course = self.course(owner_id, course_id)
@@ -581,14 +613,20 @@ class CatalogRepository:
                 relations.append(edge)
         # The visibility/owner/version/content_hash columns are required by _question_allowed
         # and publication_ok; omitting them made every node question look forbidden.
+        # Select the node's distinct question/version links once. The previous
+        # correlated IN query scanned the entire link table for every active
+        # question, monopolizing the event loop during batched node preloads.
         linked = self.db.all("SELECT q.id,q.current_version,v.version AS version,v.type,v.prompt,v.topic,v.difficulty,"
                              "v.review_status,v.license_status,v.content_hash,q.visibility,q.owner_id "
-                             "FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
-                             "WHERE q.status='active' AND q.id IN (SELECT question_id FROM question_knowledge "
-                             "WHERE node_id=? AND question_version=q.current_version) ORDER BY q.id",
+                             "FROM (SELECT DISTINCT question_id,question_version FROM question_knowledge WHERE node_id=?) qk "
+                             "JOIN questions q ON q.id=qk.question_id AND q.current_version=qk.question_version "
+                             "JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
+                             "WHERE q.status='active' ORDER BY q.id",
                              (node_id,))
+        gate = self.audit_gate_version()
+        publications = self._publication_map([item['id'] for item in linked], gate)
         questions = [{key: item[key] for key in ('id', 'type', 'current_version', 'prompt', 'topic', 'difficulty')}
-                     for item in linked if self._question_allowed(owner_id, item)]
+                     for item in linked if self._question_allowed(owner_id, item, gate=gate, publications=publications)]
         resources = []
         for item in self.db.all("SELECT id,kind,source_id,document_id,anchor,permission FROM resource_links WHERE node_id=? ORDER BY id", (node_id,)):
             if item['permission'] == 'public':
@@ -759,26 +797,31 @@ class CatalogRepository:
                 'syllabus': syllabus,
                 'subjects': subjects, 'nodes': nodes}
 
-    def course_questions(self, owner_id, course_id):
+    def course_questions(self, owner_id, course_id, *, include_content=True):
         course = self.course(owner_id, course_id)
         node_rows = self.db.all('SELECT id FROM knowledge_nodes WHERE course_id=?', (course_id,))
         node_ids = [row['id'] for row in node_rows]
         if not node_ids:
             return {'course': course, 'questions': []}
         placeholders = ','.join('?' for _ in node_ids)
-        rows = self.db.all("SELECT q.id,q.current_version,v.type,v.prompt,v.topic,v.difficulty,v.review_status,v.license_status,q.visibility,q.owner_id,"
-                           " qk.node_id FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
+        fields = 'q.id,q.current_version,v.review_status,v.license_status,q.visibility,q.owner_id'
+        if include_content:
+            fields += ',v.type,v.prompt,v.topic,v.difficulty,qk.node_id'
+        rows = self.db.all("SELECT " + fields + " FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
                            "JOIN question_knowledge qk ON qk.question_id=q.id AND qk.question_version=q.current_version "
                            "WHERE q.status='active' AND v.source_type!='past_exam' AND qk.node_id IN (" + placeholders + ") ORDER BY q.id", tuple(node_ids))
         output = []
         seen = set()
+        gate = self.audit_gate_version()
+        publications = self._publication_map([row['id'] for row in rows], gate)
         for row in rows:
-            if row['id'] in seen or not self._question_allowed(owner_id, row):
+            if row['id'] in seen or not self._question_allowed(owner_id, row, gate=gate, publications=publications):
                 continue
             seen.add(row['id'])
-            output.append({'id': row['id'], 'version': row['current_version'], 'type': row['type'],
-                           'prompt': row['prompt'], 'topic': row['topic'], 'difficulty': row['difficulty'],
-                           'nodeId': row['node_id']})
+            item = {'id': row['id'], 'version': row['current_version']}
+            if include_content:
+                item.update(type=row['type'], prompt=row['prompt'], topic=row['topic'], difficulty=row['difficulty'], nodeId=row['node_id'])
+            output.append(item)
         return {'course': course, 'questions': output}
 
     def exam_questions(self, owner_id, *, subject='', qtype='', topic='', limit=60):
@@ -807,7 +850,7 @@ class CatalogRepository:
         return {'questions': rows, 'counts': counts}
 
     def course_progress(self, owner_id, course_id):
-        questions = self.course_questions(owner_id, course_id)['questions']
+        questions = self.course_questions(owner_id, course_id, include_content=False)['questions']
         by_id = {item['id']: item for item in questions}
         attempts = []
         if by_id:
@@ -838,9 +881,11 @@ class CatalogRepository:
             from .exam_state import active_question_ids
             active = active_question_ids(self.db, username)
         output = []
+        gate = self.audit_gate_version()
+        publications = self._publication_map([row['question_id'] for row in rows], gate)
         for row in rows:
             question = self.question_row(row['question_id'])
-            if question is None or not self._question_allowed(owner_id, question):
+            if question is None or not self._question_allowed(owner_id, question, gate=gate, publications=publications):
                 continue
             wrong = row['grading_status'] == 'pending' or row['score'] is None or row['score'] < (row['max_score'] or 0)
             if not wrong:
@@ -864,12 +909,12 @@ class CatalogRepository:
             output.append(item)
         return {'questions': output, 'count': len(output), 'activeExamQuestions': len(active)}
 
-    def mastery(self, owner_id):
+    def mastery(self, owner_id, *, question_ids_by_course=None):
         courses = self.visible_courses(owner_id)
         output = []
         for course in courses:
-            questions = self.course_questions(owner_id, course['id'])['questions']
-            ids = {item['id'] for item in questions}
+            ids = question_ids_by_course.get(course['id'], set()) if question_ids_by_course is not None else {
+                item['id'] for item in self.course_questions(owner_id, course['id'], include_content=False)['questions']}
             if not ids:
                 continue
             placeholders = ','.join('?' for _ in ids)
@@ -880,10 +925,13 @@ class CatalogRepository:
             attempted = len(latest)
             mastered = sum(1 for row in latest.values() if row['grading_status'] == 'graded' and row['score'] is not None and row['score'] >= (row['max_score'] or 0))
             nodes = self.db.all('SELECT id,title,parent_id FROM knowledge_nodes WHERE course_id=? AND level>=1 ORDER BY parent_id,sort,title', (course['id'],))
+            node_questions = {}
+            for row in self.db.all('SELECT qk.node_id,qk.question_id FROM question_knowledge qk '
+                                   'JOIN knowledge_nodes n ON n.id=qk.node_id WHERE n.course_id=?', (course['id'],)):
+                node_questions.setdefault(row['node_id'], set()).add(row['question_id'])
             node_stats = []
             for node in nodes:
-                node_questions = self.db.all('SELECT question_id FROM question_knowledge WHERE node_id=?', (node['id'],))
-                node_ids = {row['question_id'] for row in node_questions} & ids
+                node_ids = node_questions.get(node['id'], set()) & ids
                 if not node_ids:
                     continue
                 node_latest = {qid: latest[qid] for qid in node_ids if qid in latest}

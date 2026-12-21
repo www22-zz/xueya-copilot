@@ -9,7 +9,7 @@ from backend.platform.resources import Resources as PlatformResources
 from backend.xueya.common import AppError
 from backend.xueya.config import Config
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.resources import Resources
 
 
@@ -128,7 +128,7 @@ async def test_provider_queues_instead_of_failing_when_slot_is_busy(platform):
         return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}],
                                          "usage": {"prompt_tokens": 3, "completion_tokens": 2}})
 
-    provider = MimoProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=1),
+    provider = DeepSeekProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=1),
                             platform, httpx.MockTransport(upstream))
     first = asyncio.create_task(provider.generate([], scope=platform.scope()))
     await started.wait()
@@ -147,7 +147,7 @@ async def test_provider_queues_instead_of_failing_when_slot_is_busy(platform):
 
 async def test_provider_queue_timeout_returns_api_busy_without_ledger_row(platform):
     calls = []
-    provider = MimoProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=.05),
+    provider = DeepSeekProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=.05),
                             platform, httpx.MockTransport(lambda request: calls.append(request)))
     held = platform.resources.acquire("api")
     try:
@@ -164,7 +164,7 @@ async def test_provider_queue_timeout_returns_api_busy_without_ledger_row(platfo
 
 async def test_provider_keeps_legacy_fail_fast_with_zero_queue_timeout(platform):
     calls = []
-    provider = MimoProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=0),
+    provider = DeepSeekProvider(Config(api_key="test-only", api_slots=1, api_queue_timeout=0),
                             platform, httpx.MockTransport(lambda request: calls.append(request)))
     held = platform.resources.acquire("api")
     try:

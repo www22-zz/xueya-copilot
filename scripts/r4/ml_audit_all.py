@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """批量运行 R4 机器学习候选题的 qa-v2.0 真实审核（scripts.audit_questions_v2）。
 
-前置：MiMo API 可用且已获授权。审核固定 STRONG_MODEL=mimo-v2.6-pro（由
+前置：DeepSeek API 可用且已获授权。审核固定 STRONG_MODEL=mimo-v2.6-pro（由
 audit_questions_v2 决定），默认 --batch-size 2 --workers 2。逐章生成报告
 backend/xueya/data/redesign/audit/audit-v2-ml-r4-<chapter>.json；
 rejected 按 failureReasons 修题后可用 --input + --ids 定向重审（只重审失败 id）。

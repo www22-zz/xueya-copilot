@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 MARKER = 'portable-stack-queue-v1'
 SUBJECT = '数据结构'
 MATERIAL_HASH = '7a36da9a2a222b39d22c13a720f587f7f2d21073dbfbcccc9b2769c222d0652a'
-MAX_CACHE = 16*1024*1024
+MAX_CACHE = 64*1024*1024
 
 
 def load_bundle(root):
@@ -39,7 +39,7 @@ def load_bundle(root):
     require(cache.get('schema') == 'validated-vector-cache-v1' and cache['materialSha256'] == manifest['materialSha256']
             and cache['identity'] == manifest['identity'] and cache['sourceCount'] == manifest['sourceCount'], 'PORTABLE_CACHE_IDENTITY_MISMATCH')
     identity = cache['identity']
-    require(identity.get('model') == 'Qwen3-VL-Embedding-2B' and identity.get('dimension') == 2048
+    require(identity.get('model') == 'Qwen3-VL-Embedding-8B' and identity.get('dimension') == 4096
             and identity.get('adapter') == 'moark-qwen-text-v2', 'PORTABLE_MODEL_MISMATCH')
     return content, manifest, cache
 
@@ -50,7 +50,7 @@ class PortableKnowledge:
         self.locks = {}
         self.loaded = None
 
-    async def ensure(self, owner):
+    async def ensure(self, owner, *, retry_failed=False):
         if not self.config.auto_import_stack:
             return None
         async with self.locks.setdefault(owner, asyncio.Lock()):
@@ -60,7 +60,9 @@ class PortableKnowledge:
             if prior:
                 if prior['value'].get('status') == 'completed':
                     self.repair_subject(scope)
-                return prior['value']
+                if not retry_failed or prior['value'].get('status') != 'failed':
+                    return prior['value']
+            receipt_version = prior['version'] if prior else 0
             # Even archived/deleted history must not be silently repopulated.
             existing = self.p.repo.all(scope, 'document')
             matching = [d for d in existing if d.get('fileHash') == MATERIAL_HASH
@@ -90,13 +92,13 @@ class PortableKnowledge:
                     else:
                         raise RuntimeError('PORTABLE_PARSE_TIMEOUT')
                     doc = self.kb.rag.document(scope, uploaded['documentId'])
-                result = self.publish(scope, doc, manifest, cache)
+                result = self.publish(scope, doc, manifest, cache, receipt_version=receipt_version)
                 return result
             except Exception as error:
                 code = getattr(error, 'code', 'PORTABLE_IMPORT_FAILED')
                 log.warning('Portable knowledge installation stopped: %s', code)
                 result = {'status': 'failed', 'error': code}
-                self.p.repo.put(scope, 'artifact', MARKER, result, 0)
+                self.p.repo.put(scope, 'artifact', MARKER, result, receipt_version)
                 return result
 
     def repair_subject(self, scope):
@@ -109,7 +111,7 @@ class PortableKnowledge:
             self.p.repo.put(scope, 'artifact', profile_id, {**old['value'], 'name': SUBJECT}, old['version'])
             self.p.repo.ensure_course(scope.user_id, {'id': scope.course_id, 'name': SUBJECT})
 
-    def publish(self, scope, doc, manifest, cache):
+    def publish(self, scope, doc, manifest, cache, *, receipt_version=0):
         rag = self.kb.rag
         sources = rag.sources(scope, document_ids=[doc['id']])
         identity = cache['identity']
@@ -144,5 +146,5 @@ class PortableKnowledge:
             if not old or old['value'] != profile:
                 self.p.repo.put(scope, 'artifact', profile_id, profile, old['version'] if old else 0)
             self.p.repo.ensure_course(scope.user_id, {'id': scope.course_id, 'name': name})
-            self.p.repo.put(scope, 'artifact', MARKER, result, 0)
+            self.p.repo.put(scope, 'artifact', MARKER, result, receipt_version)
         return result

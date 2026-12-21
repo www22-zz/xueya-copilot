@@ -140,7 +140,9 @@ async def _finalize_once(content, sources, model, *, review=None, signal=None, q
             cited.add(number)
             return f'[{number}]'
         blocks = re.split(r'(```.*?```|`[^`]*`)', prose, flags=re.S)
-        answer = ''.join(block if i % 2 else re.sub(r'(?<![\w])\[(\d+)\](?!\()', citation, block)
+        # Chinese characters count as \w in Python; use an ASCII identifier boundary
+        # so a citation immediately after Chinese prose (e.g. 元素[1]) is remapped too.
+        answer = ''.join(block if i % 2 else re.sub(r'(?<![A-Za-z0-9_])\[(\d+)\](?!\()', citation, block)
                          for i, block in enumerate(blocks))
         answer += ''.join(f' [{i}]' for i in range(1, len(ids)+1) if i not in cited)
     if omitted:
@@ -152,6 +154,6 @@ async def _finalize_once(content, sources, model, *, review=None, signal=None, q
                     else 'claims-supported-prose' if narrative and not prose_review
                     else 'verbatim-only' if all(c['kind'] == 'excerpt' for c in checked) else 'reviewed-claims')
     return {'ok': True, 'answer': answer, 'sources': ids, 'sourceDetails': [allowed[key] for key in ids], 'knowledgePoints': [p for p in points if isinstance(p, str) and any(p in allowed[key]['quote'] for key in ids)][:8] if isinstance(points, list) else [],
-            'model': model, 'claims': checked, 'omittedClaims': omitted, 'suggestedQuestions': suggestions(parsed), 'verification': verification, 'engine': 'xiaomi-mimo',
+            'model': model, 'claims': checked, 'omittedClaims': omitted, 'suggestedQuestions': suggestions(parsed), 'verification': verification, 'engine': 'deepseek',
             **({'proseReview': 'skipped'} if narrative and not prose_review else {}),
             **({'answerStatus': 'unavailable', 'reason': 'CLAIMS_NEED_REVIEW'} if omitted else {})}

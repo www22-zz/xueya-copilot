@@ -19,7 +19,7 @@ from backend.xueya.config import load_config
 from backend.xueya.execution_budget import budget_scope
 from backend.xueya.learning import SOURCES
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 async def main():
@@ -55,7 +55,7 @@ async def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
 
-    class TracedProvider(MimoProvider):
+    class TracedProvider(DeepSeekProvider):
         row = None
 
         def new_client(self, timeout):

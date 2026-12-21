@@ -7,7 +7,7 @@ from backend.xueya.app import create_app
 from backend.xueya.common import AppError, Scope
 from backend.xueya.config import Config
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from test_material_learning import Model
 
 
@@ -19,7 +19,7 @@ async def test_connectivity_probe_has_no_credentials_content_or_invocation(tmp_p
     config = Config(data_dir=tmp_path,api_key='secret-key',base_url='https://provider.invalid/v1?private=hidden')
     platform = Platform(tmp_path,preserve_legacy_data=True)
     try:
-        provider = MimoProvider(config,platform,httpx.MockTransport(receive))
+        provider = DeepSeekProvider(config,platform,httpx.MockTransport(receive))
         assert await provider.probe_connectivity()=={'connected':True,'httpStatus':404,'inference':False}
         assert len(requests)==1
         assert requests[0].method=='GET' and str(requests[0].url)=='https://provider.invalid/'
@@ -36,7 +36,7 @@ async def test_transport_error_records_class_without_sensitive_message(tmp_path)
     config = Config(data_dir=tmp_path,api_key=secret,base_url='https://provider.invalid/v1')
     platform = Platform(tmp_path,preserve_legacy_data=True)
     try:
-        provider = MimoProvider(config,platform,httpx.MockTransport(broken))
+        provider = DeepSeekProvider(config,platform,httpx.MockTransport(broken))
         with pytest.raises(AppError,match='AI_CONNECTION_FAILED'):
             await provider.probe_connectivity()
         assert not platform.db.all('SELECT id FROM invocations')
@@ -149,7 +149,7 @@ def test_plan_connection_drop_keeps_unknown_ledger_and_explains_old_jobs(tmp_pat
                   base_url='https://provider.invalid/v1',preserve_legacy_data=True,auto_import_demo=False)
     app=create_app(config,start_jobs=False)
     with TestClient(app,base_url='http://127.0.0.1') as client:
-        app.state.provider=MimoProvider(config,app.state.platform,httpx.MockTransport(receive))
+        app.state.provider=DeepSeekProvider(config,app.state.platform,httpx.MockTransport(receive))
         client.post('/api/account/register',json={'username':'planner','password':'Fixture123','confirmPassword':'Fixture123'})
         client.headers['X-Xueya-Token']=client.get('/api/platform/bootstrap').json()['token']
         assert client.get('/api/learning/space/plan/connectivity').json()['connected'] is True
