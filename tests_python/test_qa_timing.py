@@ -1,6 +1,7 @@
 """ResponseTiming token/counter accrual and one-per-call provider wiring."""
 import asyncio
 import json
+import logging
 
 import httpx
 import pytest
@@ -111,7 +112,12 @@ async def test_provider_accrues_usage_for_streamed_calls(platform):
     assert timing.prompt_tokens == 3 and timing.output_tokens == 2
 
 
-def test_http_request_id_correlates_sse_and_cleanup(tmp_path, caplog):
+def test_http_request_id_correlates_sse_and_cleanup(tmp_path, caplog, monkeypatch):
+    # Earlier live-server fixtures configure uvicorn.error with level=CRITICAL and propagate=False.
+    uvicorn_error = logging.getLogger('uvicorn.error')
+    monkeypatch.setattr(uvicorn_error, 'propagate', True)
+    monkeypatch.setattr(uvicorn_error, 'disabled', False)
+    caplog.set_level(logging.WARNING, logger='uvicorn.error')
     config = Config(data_dir=tmp_path, api_key='fixture-only', qa_auto_rag=True)
     upstream = httpx.MockTransport(lambda request: httpx.Response(200, text=(
         'data: {"choices":[{"delta":{"content":"Hello"}}]}\n\n'
