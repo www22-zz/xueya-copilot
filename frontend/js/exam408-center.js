@@ -476,15 +476,14 @@
         '</aside>' +
       '</div></div>';
 
-    var resumeCard = target.querySelector('.e4-wb-resume');
-    if (resumeCard) {
-      resumeCard.addEventListener('pointermove', function (event) {
-        var rect = resumeCard.getBoundingClientRect();
+    target.querySelectorAll('.e4-wb-resume, .e4-countdown-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        resumeCard.style.setProperty('--spot-x', (event.clientX - rect.left).toFixed(1) + 'px');
-        resumeCard.style.setProperty('--spot-y', (event.clientY - rect.top).toFixed(1) + 'px');
+        card.style.setProperty('--spot-x', (event.clientX - rect.left).toFixed(1) + 'px');
+        card.style.setProperty('--spot-y', (event.clientY - rect.top).toFixed(1) + 'px');
       });
-    }
+    });
 
     var cdInput = target.querySelector('[data-e4-cd-input]');
     var cdDays = target.querySelector('[data-e4-cd-days]');

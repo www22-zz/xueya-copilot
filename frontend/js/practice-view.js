@@ -226,8 +226,46 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     }
     return out;
   }
+  let llGooeyState={scene:null,x:0,w:0},llGooeyPending=false,llGooeyTimer=null;
+  function syncLlTabsGooey(instant=false){
+    const bar=root?.querySelector('.ll-tabs');
+    if(!bar)return;
+    const active=bar.querySelector('.ll-tab.is-active');
+    if(!active||!active.offsetWidth)return;
+    const nextScene=active.dataset.scene||ll.scene||'all';
+    const nextX=active.offsetLeft,nextW=active.offsetWidth;
+    const place=(x,w)=>bar.querySelectorAll('.ll-tabs-gooey .gooey-blob').forEach(el=>{
+      el.style.width=`${w}px`;
+      el.style.transform=`translate3d(${x}px,0,0)`;
+    });
+    const canAnimate=!instant&&llGooeyState.scene!==null&&llGooeyState.scene!==nextScene&&llGooeyState.w>0;
+    if(!canAnimate){
+      bar.classList.add('is-instant');
+      bar.classList.remove('is-moving');
+      place(nextX,nextW);
+      void bar.offsetWidth;
+      bar.classList.remove('is-instant');
+    }else{
+      bar.classList.add('is-instant');
+      bar.classList.remove('is-moving');
+      place(llGooeyState.x,llGooeyState.w);
+      void bar.offsetWidth;
+      bar.classList.remove('is-instant');
+      bar.classList.add('is-moving');
+      place(nextX,nextW);
+      clearTimeout(llGooeyTimer);
+      llGooeyTimer=setTimeout(()=>bar.classList.remove('is-moving'),540);
+    }
+    llGooeyState={scene:nextScene,x:nextX,w:nextW};
+  }
   function llItems(){
-    const list=ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];
+    let list=ll.review&&Array.isArray(ll.review.questions)?ll.review.questions:[];
+    if(ll.scene&&ll.scene!=='all'){
+      list=list.filter(function(item){
+        const scenes=Array.isArray(item.scenes)?item.scenes:(item.scene?[item.scene]:[]);
+        return scenes.indexOf(ll.scene)!==-1;
+      });
+    }
     if(!ll.subject||ll.subject==='all')return list;
     return list.filter(function(item){
       return String(item.courseId||'')===ll.subject||String(item.subject||'')===ll.subject||String(item.courseName||'')===ll.subject;
@@ -264,7 +302,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     ll.loading=true;ll.error='';ll.errorCode='';
     if(root&&root.isConnected)render();
     try{
-      const review=await llFetch(LL_PREFIX+'/review?overview=1'+(ll.scene==='all'?'':'&scene='+encodeURIComponent(ll.scene)));
+      const review=await llFetch(LL_PREFIX+'/review?overview=1');
       if(!review||review.ok!==true)throw Object.assign(new Error('review 接口未返回 ok'),{code:review&&review.error});
       ll.review=review;
       // Older hosts can still provide the individual read endpoints.
@@ -415,6 +453,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     const retryPool=llItems().filter(function(item){return item.questionAvailable!==false;});
     const canRandom=retryPool.length>0;
     let html='<div class="ll-toolbar"><div class="ll-tabs" role="tablist" aria-label="错题场景">';
+    html+='<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="xueya-ll-gooey" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></defs></svg>';
+    html+='<span class="ll-tabs-gooey" aria-hidden="true"><span class="gooey-blob is-trail"></span><span class="gooey-blob is-lead"></span></span>';
     for(const pair of LL_SCENES){
       const scene=pair[0];
       const count=sceneCounts&&typeof sceneCounts[scene]==='number'?sceneCounts[scene]:null;
@@ -652,6 +692,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       else if(active.dataset.llPart!==undefined){focusSelector='[data-ll-part="'+active.dataset.llPart+'"]';focusStart=active.selectionStart;focusEnd=active.selectionEnd;}
     }
     root.innerHTML='<div class="practice-module ll-module practice-review">'+llHeader()+llSummaryPanel()+llReviewPanel()+llInsightsBar()+llInsightsModal()+'</div>';
+    syncLlTabsGooey(!llGooeyPending);llGooeyPending=false;
     const nextList=root.querySelector('.ll-list-pane');
     const nextDetail=root.querySelector('.ll-detail');
     const nextMastery=root.querySelector('.ll-mastery');
@@ -791,8 +832,10 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(action==='ll-scene'){
         const scene=payload.scene;
         if(!scene||scene===ll.scene)return;
-        ll.scene=scene;ll.selectedId=null;ll.retry=null;ll.retryAnswers={};ll.loaded=false;
-        void llLoad(true);
+        ll.scene=scene;ll.selectedId=null;ll.retry=null;ll.retryAnswers={};
+        llGooeyPending=true;
+        if(ll.review&&Array.isArray(ll.review.questions)){render();}
+        else{ll.loaded=false;void llLoad(true);}
         return;
       }
       if(action==='ll-select'){

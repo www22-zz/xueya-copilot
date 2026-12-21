@@ -207,6 +207,30 @@
     if (document.documentElement.dataset.motion === 'reduce') clear();
   });
   window.addEventListener('hashchange', () => { if (!isActive()) clear(); });
+
+  /* Chromatic refraction lens on the AI chat empty-state hero text */
+  let activeRefract = null;
+  function clearRefract() {
+    if (activeRefract) {
+      activeRefract.classList.remove('is-refracting');
+      activeRefract = null;
+    }
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (reduceMotion && reduceMotion.matches) { clearRefract(); return; }
+    const target = event.target instanceof Element ? event.target.closest('[data-refract-hero]') : null;
+    if (!target) { clearRefract(); return; }
+    if (activeRefract && activeRefract !== target) activeRefract.classList.remove('is-refracting');
+    activeRefract = target;
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    target.style.setProperty('--rx', (event.clientX - rect.left).toFixed(1) + 'px');
+    target.style.setProperty('--ry', (event.clientY - rect.top).toFixed(1) + 'px');
+    target.classList.add('is-refracting');
+  }, { passive: true });
+  document.addEventListener('pointerleave', clearRefract);
+  window.addEventListener('blur', clearRefract);
+
   window.XueyaClickFx = {
     trigger,
     clear,

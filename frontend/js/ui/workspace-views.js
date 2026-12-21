@@ -648,8 +648,35 @@ function chat(){
       `<div class="chat-empty-glow-icon">`+
         `<img src="assets/mark.svg" alt="" width="28" height="28">`+
       `</div>`+
-      `<h1 class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</h1>`+
-      `<p class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</p>`+
+      `<div class="chat-hero-refract" data-refract-hero>`+
+        `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">`+
+          `<defs>`+
+            `<filter id="xueya-prism-warp" x="-15%" y="-35%" width="130%" height="170%">`+
+              `<feTurbulence type="fractalNoise" baseFrequency="0.016 0.042" numOctaves="2" seed="7" result="noise"/>`+
+              `<feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>`+
+            `</filter>`+
+          `</defs>`+
+        `</svg>`+
+        `<div class="chat-hero-base">`+
+          `<h1 class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</h1>`+
+          `<p class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</p>`+
+        `</div>`+
+        `<div class="chat-hero-prism" aria-hidden="true">`+
+          `<div class="chat-hero-channel is-r">`+
+            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
+            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
+          `</div>`+
+          `<div class="chat-hero-channel is-g">`+
+            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
+            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
+          `</div>`+
+          `<div class="chat-hero-channel is-b">`+
+            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
+            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
+          `</div>`+
+        `</div>`+
+        `<div class="chat-hero-lens" aria-hidden="true"></div>`+
+      `</div>`+
       `<div class="chat-empty-suggest-card">`+
         `<div class="chat-empty-card-head">`+
           `<div class="flex items-center gap-2">`+

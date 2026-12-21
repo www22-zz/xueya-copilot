@@ -52,6 +52,17 @@
             <div class="ov-heatmap-tabs-bar">
               <span class="ov-heatmap-bar-label">学习活动</span>
               <div class="ov-heatmap-tabs" role="tablist" aria-label="活动筛选">
+                <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <filter id="xueya-ov-hm-gooey" x="-30%" y="-60%" width="160%" height="220%">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="3.8" result="blur"></feGaussianBlur>
+                      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+                      <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+                    </filter>
+                  </defs>
+                </svg>
+                <span class="ov-hm-gooey-wrap" aria-hidden="true"><span class="ov-hm-gooey"><span class="gooey-blob is-trail"></span><span class="gooey-blob is-lead"></span></span></span>
+                <span class="ov-hm-neu" aria-hidden="true"></span>
                 <button type="button" role="tab" class="is-active" data-ov-hm-scene="all">全部</button>
                 <button type="button" role="tab" data-ov-hm-scene="course">课程</button>
                 <button type="button" role="tab" data-ov-hm-scene="algorithm">算法</button>
@@ -354,7 +365,43 @@
         deckEl.addEventListener('mouseleave', () => { tipEl.hidden = true; });
       }
 
-      function applyDeckDepth(frontScene) {
+      const hmTabsWrap = hmBox.querySelector('.ov-heatmap-tabs');
+      if (hmTabsWrap && !hmTabsWrap.dataset.neuBound) {
+        hmTabsWrap.dataset.neuBound = '1';
+        const clearPress = () => hmTabsWrap.classList.remove('is-pressing');
+        hmTabsWrap.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) hmTabsWrap.classList.add('is-pressing'); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => hmTabsWrap.addEventListener(evt, clearPress));
+      }
+      let hmGooeyScene = null, hmGooeyTimer = null;
+      function syncHmGooey(instant) {
+        if (!hmTabsWrap) return;
+        const activeBtn = hmTabsWrap.querySelector('button.is-active');
+        if (!activeBtn || !activeBtn.offsetWidth) return;
+        const sc = activeBtn.getAttribute('data-ov-hm-scene') || 'all';
+        const x = activeBtn.offsetLeft, w = activeBtn.offsetWidth;
+        const place = () => hmTabsWrap.querySelectorAll('.ov-hm-gooey .gooey-blob, .ov-hm-neu').forEach(el => {
+          el.style.width = w + 'px';
+          el.style.transform = 'translate3d(' + x + 'px,0,0)';
+        });
+        if (instant || hmGooeyScene === null || hmGooeyScene === sc) {
+          hmTabsWrap.classList.add('is-instant');
+          hmTabsWrap.classList.remove('is-moving');
+          place();
+          void hmTabsWrap.offsetWidth;
+          hmTabsWrap.classList.remove('is-instant');
+        } else {
+          hmTabsWrap.classList.remove('is-instant');
+          hmTabsWrap.classList.remove('is-moving');
+          void hmTabsWrap.offsetWidth;
+          hmTabsWrap.classList.add('is-moving');
+          place();
+          clearTimeout(hmGooeyTimer);
+          hmGooeyTimer = setTimeout(() => hmTabsWrap.classList.remove('is-moving'), 500);
+        }
+        hmGooeyScene = sc;
+      }
+
+      function applyDeckDepth(frontScene, instantGooey) {
         activeScene = frontScene;
         const startIdx = ORDER.indexOf(frontScene);
         tabs.forEach(btn => {
@@ -362,6 +409,7 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+        syncHmGooey(Boolean(instantGooey));
         for (let step = 0; step < ORDER.length; step++) {
           const sc = ORDER[(startIdx + step) % ORDER.length];
           const el = layers[sc];
@@ -398,7 +446,7 @@
         });
       });
 
-      applyDeckDepth('all');
+      applyDeckDepth('all', true);
       // Load active scene immediately and warm the other 3 cards so 3D switching is instant
       ORDER.forEach(sc => { void fetchScene(sc); });
     }

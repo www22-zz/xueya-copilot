@@ -937,6 +937,122 @@ body.in-ask .learning-shortcuts {
   100% { transform: translateY(-3px); box-shadow: 0 16px 36px -4px rgba(99, 102, 241, 0.55); }
 }
 
+.chat-hero-refract {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  isolation: isolate;
+  --rx: 50%;
+  --ry: 50%;
+}
+
+.chat-hero-base {
+  position: relative;
+  z-index: 1;
+}
+
+.chat-hero-refract.is-refracting .chat-hero-base {
+  -webkit-mask-image: radial-gradient(circle 88px at var(--rx) var(--ry), transparent 0%, transparent 40%, #000 78%);
+  mask-image: radial-gradient(circle 88px at var(--rx) var(--ry), transparent 0%, transparent 40%, #000 78%);
+}
+
+.chat-hero-prism {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  -webkit-mask-image: radial-gradient(circle 92px at var(--rx) var(--ry), #000 0%, #000 44%, rgba(0, 0, 0, 0.5) 72%, transparent 100%);
+  mask-image: radial-gradient(circle 92px at var(--rx) var(--ry), #000 0%, #000 44%, rgba(0, 0, 0, 0.5) 72%, transparent 100%);
+}
+
+.chat-hero-refract.is-refracting .chat-hero-prism {
+  opacity: 1;
+}
+
+.chat-hero-channel {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  filter: url(#xueya-prism-warp);
+  will-change: transform;
+}
+
+.chat-hero-channel.is-r {
+  color: #ff5b6e;
+  transform: translate3d(-2.6px, -0.9px, 0) scale(1.014);
+}
+.chat-hero-channel.is-r .chat-empty-headline,
+.chat-hero-channel.is-r .chat-empty-subtitle { color: #ff6b7e; }
+
+.chat-hero-channel.is-g {
+  color: #5ef2c8;
+  transform: translate3d(0, 0, 0) scale(1.01);
+}
+.chat-hero-channel.is-g .chat-empty-headline,
+.chat-hero-channel.is-g .chat-empty-subtitle { color: #68f5cd; }
+
+.chat-hero-channel.is-b {
+  color: #4aa8ff;
+  transform: translate3d(2.6px, 0.9px, 0) scale(1.014);
+}
+.chat-hero-channel.is-b .chat-empty-headline,
+.chat-hero-channel.is-b .chat-empty-subtitle { color: #5eb4ff; }
+
+html[data-theme="light"] .chat-hero-channel {
+  mix-blend-mode: multiply;
+}
+html[data-theme="light"] .chat-hero-channel.is-r .chat-empty-headline,
+html[data-theme="light"] .chat-hero-channel.is-r .chat-empty-subtitle { color: #e11d48; }
+html[data-theme="light"] .chat-hero-channel.is-g .chat-empty-headline,
+html[data-theme="light"] .chat-hero-channel.is-g .chat-empty-subtitle { color: #059669; }
+html[data-theme="light"] .chat-hero-channel.is-b .chat-empty-headline,
+html[data-theme="light"] .chat-hero-channel.is-b .chat-empty-subtitle { color: #2563eb; }
+
+.chat-hero-lens {
+  position: absolute;
+  left: var(--rx);
+  top: var(--ry);
+  width: 152px;
+  height: 152px;
+  transform: translate(-50%, -50%) scale(0.92);
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.11), rgba(147, 197, 253, 0.04) 48%, rgba(244, 114, 182, 0.03) 76%, transparent 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 224, 255, 0.24),
+    inset 2px 2px 10px rgba(96, 165, 250, 0.16),
+    inset -2px -2px 10px rgba(251, 113, 133, 0.16),
+    0 8px 26px rgba(4, 8, 22, 0.22);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-hero-refract.is-refracting .chat-hero-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+html[data-theme="light"] .chat-hero-lens {
+  box-shadow:
+    inset 0 0 0 1px rgba(99, 102, 241, 0.22),
+    inset 2px 2px 8px rgba(59, 130, 246, 0.16),
+    inset -2px -2px 8px rgba(244, 63, 94, 0.14),
+    0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-hero-prism,
+  .chat-hero-lens { display: none !important; }
+  .chat-hero-refract.is-refracting .chat-hero-base {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .chat-empty-headline {
   font-size: clamp(26px, 3.5vw, 34px);
   font-weight: 800;
@@ -950,7 +1066,7 @@ body.in-ask .learning-shortcuts {
   font-size: 14px;
   color: var(--stitch-on-surface-variant);
   max-width: 620px;
-  margin: 0 auto 28px;
+  margin: 0 auto;
   line-height: 1.6;
 }
 
