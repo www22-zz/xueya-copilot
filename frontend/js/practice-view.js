@@ -11,6 +11,7 @@ const esc=s=>e(s);
 function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   let root=null,view='practice',revealed=false,attempt=null,choice=null,shortDraft='',fillDraft='',noteTimer=null,noteTarget=null;
   let loading=true,loadError='',saving=new Set(),noteErrors=new Set(),syncing=false,initialized=false,pendingRender=false;
+  let lastBankRefresh=0,lastSyncAt=0;
   let entry='hub',writtenTimer=null,writtenTarget=null,requestedQuestionId=null,ensureVisiblePending=false;
   let whiteboardOpen=false,whiteboardTab='complexity',consoleTab='testcase',activeCaseIndex=0;
   let runState={questionId:'',loading:false,result:null,error:''},runToken=0;
@@ -173,23 +174,21 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     }
     ll.loading=true;ll.error='';ll.errorCode='';
     if(root&&root.isConnected)render();
-    const sceneQuery=ll.scene==='all'?'':'?scene='+encodeURIComponent(ll.scene);
     try{
-      const responses=await Promise.all([
-        llFetch(LL_PREFIX+'/review'+sceneQuery),
-        llFetch(LL_PREFIX+'/summary'),
-        llFetch(LL_PREFIX+'/weak-points'),
-        llFetch(LL_PREFIX+'/mastery').catch(function(){return null;})
-      ]);
-      const review=responses[0];
-      const summary=responses[1];
-      const weak=responses[2];
-      const mastery=responses[3];
+      const review=await llFetch(LL_PREFIX+'/review?overview=1'+(ll.scene==='all'?'':'&scene='+encodeURIComponent(ll.scene)));
       if(!review||review.ok!==true)throw Object.assign(new Error('review 接口未返回 ok'),{code:review&&review.error});
       ll.review=review;
-      ll.summary=summary&&summary.ok?summary:null;
-      ll.weak=weak&&weak.ok?weak:null;
-      ll.mastery=mastery&&mastery.ok?mastery:null;
+      // Older hosts can still provide the individual read endpoints.
+      if(review.overview){
+        ll.summary=review.overview.summary;
+        ll.weak=review.overview.weak;
+        ll.mastery=review.overview.mastery;
+      }else{
+        const [summary,weak,mastery]=await Promise.all([llFetch(LL_PREFIX+'/summary'),llFetch(LL_PREFIX+'/weak-points'),llFetch(LL_PREFIX+'/mastery').catch(()=>null)]);
+        ll.summary=summary&&summary.ok?summary:null;
+        ll.weak=weak&&weak.ok?weak:null;
+        ll.mastery=mastery&&mastery.ok?mastery:null;
+      }
       ll.loaded=true;
       if(ll.selectedId&&!llItems().some(function(item){return item.questionId===ll.selectedId;}))ll.selectedId=null;
     }catch(error){
@@ -733,7 +732,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function cpDraftKey(){try{return (window.XueyaDataKey||function(key){return key;})('xueya-code-practice-drafts-v1');}catch(error){return 'xueya-code-practice-drafts-v1';}}
   function cpLoadDrafts(){
     try{
-      const raw=localStorage.getItem(cpDraftKey());
+      const raw=(window.XueyaWorkspaceStorage||localStorage).getItem(cpDraftKey());
       const value=raw?JSON.parse(raw):null;
       if(value&&typeof value==='object'&&!Array.isArray(value))for(const id of Object.keys(value))if(typeof value[id]==='string')cp.drafts[id]=value[id];
     }catch(error){}
@@ -741,12 +740,12 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
   function cpSaveDrafts(){
     clearTimeout(cpDraftTimer);
     cpDraftTimer=setTimeout(function(){
-      try{localStorage.setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
+      try{(window.XueyaWorkspaceStorage||localStorage).setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
     },400);
   }
   function cpSaveDraftsNow(){
     clearTimeout(cpDraftTimer);
-    try{localStorage.setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
+    try{(window.XueyaWorkspaceStorage||localStorage).setItem(cpDraftKey(),JSON.stringify(cp.drafts));}catch(error){}
   }
   function cpSkeleton(problem){
     const judge=problem&&problem.judge?problem.judge:{};
@@ -1775,8 +1774,8 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
           .catch(error=>toast('未完成，原答案保留：'+error.message));return;
       }
       if(action==='unit'){filters().tag=payload.unit||'';resetSelection();render();return;}
-      if(action==='resume-generation'){client.resumeGeneration(id).then(()=>sync()).then(render).catch(error=>toast(error.message||'暂时无法继续生成'));return;}
-      if(action==='cancel-generation'){client.cancelGeneration(id).then(()=>sync()).then(render).catch(error=>toast(error.message||'暂时无法停止'));return;}
+      if(action==='resume-generation'){client.resumeGeneration(id).then(()=>sync(true)).then(render).catch(error=>toast(error.message||'暂时无法继续生成'));return;}
+      if(action==='cancel-generation'){client.cancelGeneration(id).then(()=>sync(true)).then(render).catch(error=>toast(error.message||'暂时无法停止'));return;}
       if(action==='category'){flushNote();savePosition();clearTransient();ui.detailFullscreen=false;const category=payload.category;ui.category=category;store.persist();navigate('#space/practice/'+({basic:'foundation',hot100:'hot100',interview:'interview'})[category]);render();return;}
       if(action==='status'||action==='show-mastered'){filters().status=action==='show-mastered'?'mastered':payload.status;resetSelection();render();return;}
       if(action==='clear-filters'){const f=filters(),status=f.status||'pending';for(const key of Object.keys(f))f[key]='';if(view!=='review')f.status=status;resetSelection();render();return;}
@@ -1794,7 +1793,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
       if(action==='keep-server'||action==='keep-conflict'){flushNote();store.clearDraft(id);const note=store.state.notes[id];const text=action==='keep-server'?note.text:note.conflicts[Number(payload.index)].text;store.chooseConflict(id,text);flushOps().then(render);render();return;}
       if(action==='back'){flushNote();ui.detailFullscreen=false;store.persist();render();return;}
       if(action==='wrong-sort'){ui.wrongSort=payload.sort;resetSelection();render();return;}
-      if(action==='retry-sync'){sync().then(render);return;}
+      if(action==='retry-sync'){sync(true).then(render);return;}
       if(action==='login'){flushNote();window.XueyaAccount?.login();return;}
       if(['master','conquer','fuzzy','mark-wrong','reset'].includes(action)){
         const previous=listed();flushNote();store.push(action,id,{questionType:q.type});
@@ -1863,30 +1862,32 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     };
     node.addEventListener('scroll',event=>{if(!loading&&event.target===listScroller()){position().scroll=event.target.scrollTop;store.persist();}},true);
   }
-  async function sync(){
+  async function sync(forceBank=false){
     if(syncing||root?.querySelector('.practice-select-trigger[aria-expanded=true]'))return;syncing=true;
-    try{for(const [id,draft] of Object.entries(ui.writtenDrafts||{})){if(draft.dirty){writtenTarget=id;flushWritten();}}const before=JSON.stringify(store.state.statuses),version=client.version;await store.flush(client);const state=await client.refreshState();store.applyServer(state);await client.refreshBank?.();
+    try{for(const [id,draft] of Object.entries(ui.writtenDrafts||{})){if(draft.dirty){writtenTarget=id;flushWritten();}}const before=JSON.stringify(store.state.statuses),version=client.version;await store.flush(client);const state=await client.refreshState();store.applyServer(state);
+      if(forceBank||Date.now()-lastBankRefresh>=30000){await client.refreshBank?.();lastBankRefresh=Date.now();}
       if(version!==client.version){clearTransient();ensureSelected();}
       if(before!==JSON.stringify(store.state.statuses)){const p=position(),list=listed();if(p.completed&&list.length||p.selected&&!list.some(q=>q.id===p.selected)&&!(attempt&&statusOf(p.selected)==='wrong')){flushNote();clearTransient();p.completed=false;p.selected=list[0]?.id||null;ui.selectedQuestionId=p.selected;store.persist();}}
       for(const id of Object.keys(store.state.drafts)){if(store.queuedNote(id,store.draft(id))||store.rejectedNote(id,store.draft(id)))continue;noteTarget=id;flushNote();}loadError='';}
     catch{if(store.pendingOps&&root?.isConnected){const label=root.querySelector('.practice-sync');if(label)label.textContent='待同步 · '+store.pendingOps;}}
-    finally{syncing=false;}
+    finally{syncing=false;lastSyncAt=Date.now();}
   }
   async function initialize(){
     if(initialized)return;initialized=true;
-    void ensureToolchain().then(()=>{if(root?.isConnected)render();});
+    client.subscribe?.(()=>{try{if(client.loaded&&client.state())store.applyServer(client.state());if(root?.isConnected&&!loading&&document.visibilityState==='visible')render();}catch{}});
+    window.addEventListener('xueya:practice-changed',()=>{ll.loaded=false;});
     await loadBank();
-    window.addEventListener('online',()=>sync().then(render));
-    window.addEventListener('focus',()=>sync().then(render));
+    window.addEventListener('online',()=>{if(root?.isConnected)sync(true).then(render);});
+    window.addEventListener('focus',()=>{if(root?.isConnected)sync(true).then(render);});
     window.addEventListener('pagehide',()=>{flushWritten();flushNote();savePosition();});
-    setInterval(()=>{if(document.visibilityState==='visible'){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}},5000);
+    setInterval(()=>{if(document.visibilityState==='visible'&&root?.isConnected){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}},5000);
   }
   async function loadBank(){
     loading=true;loadError='';
     if(root?.isConnected)render();
-    try{await store.ready;await client.initialize();if(client.loaded)store.applyServer(client.state());await sync();}
-    catch(error){loadError=error.code==='WORKSPACE_BANK_OUTDATED'?'当前后台尚未加载新版练习题库，请重启本机服务后刷新页面。':'题库暂不可用，请启动本机服务后重试。';}
-    finally{loading=false;applyRequestedQuestion();render();}
+    try{await store.ready;await client.initialize({cacheFirst:true});lastBankRefresh=Date.now();lastSyncAt=Date.now();if(client.loaded)store.applyServer(client.state());}
+    catch(error){loadError=error.code==='WORKSPACE_BANK_OUTDATED'?'当前后台尚未加载新版练习题库，请重启本机服务后刷新页面。':['AUTH_REQUIRED','ACCOUNT_CHANGED','LOGIN_REQUIRED'].includes(error.code)?'登录状态已失效，请刷新页面并重新登录。':'题库请求未完成，请重试同步。';}
+    finally{loading=false;applyRequestedQuestion();render();if(!loadError&&store.pendingOps&&root?.isConnected)void sync().then(render);}
   }
   function mount(node,nextView,params={}){
     const switched=root!==node||view!==nextView;
@@ -1898,7 +1899,9 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(category&&category!==ui.category){ui.category=category;clearTransient();}
     if(switched)ui.detailFullscreen=false;
     ensureSelected();applyRequestedQuestion();bind(node);render();store.persist();
-    if(initialized&&!loading)sync().then(render);
+    if(entry==='code'&&!toolchain&&!toolchainRequest)void ensureToolchain().then(()=>{if(root?.isConnected)render();});
+    if(!initialized)void initialize();
+    else if(!loading&&Date.now()-lastSyncAt>=5000)sync().then(render);
   }
   return {initialize,beforeRender(){flushWritten();flushNote();savePosition();},afterRender(){},mountPractice(node,params={}){mount(node,'practice',params);},mountReview(node,params={}){mount(node,'review',params);},handleAction:act,handleInput,flushNote};
 }

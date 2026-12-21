@@ -1,6 +1,6 @@
 """Generate original L1/L2 teaching content for the 52 outline nodes.
 
-Real MiMo API calls in small batches (4 nodes), cached through scripts/ai_content_client.py.
+Real DeepSeek API calls in small batches (4 nodes), cached through scripts/ai_content_client.py.
 Output: .tmp/r4-cn/content-pack.json  (resumable: existing node ids are skipped).
 Content is original AI-authored text (not copied from textbooks); source ids only mark
 which outline sources informed the topic.

@@ -1838,7 +1838,7 @@ def check_pages(checker, harness):
 class OfflineLab:
     def __init__(self, name='overhaul-offline'):
         self.server = Server(fresh=True, name=name, env={
-            'MIMO_API_KEY': '', 'TAVILY_API_KEY': '', 'XUEYA_AUTO_IMPORT_CORPUS': '0',
+            'DEEPSEEK_API_KEY': '', 'TAVILY_API_KEY': '', 'XUEYA_AUTO_IMPORT_CORPUS': '0',
             'XUEYA_AUTO_IMPORT_STACK': '0', 'XUEYA_AUTO_IMPORT_DEMO': '0'})
         self.session = None
 

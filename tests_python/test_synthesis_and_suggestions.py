@@ -86,7 +86,7 @@ def test_suggestions_http_route_returns_llm_questions(tmp_path):
     from fastapi.testclient import TestClient
     from backend.xueya.app import create_app
     from backend.xueya.config import Config
-    from backend.xueya.provider import MimoProvider
+    from backend.xueya.provider import DeepSeekProvider
 
     calls = []
 
@@ -97,7 +97,7 @@ def test_suggestions_http_route_returns_llm_questions(tmp_path):
         return httpx.Response(200, json={'choices': [{'message': {'content': content}, 'finish_reason': 'stop'}]})
 
     config = Config(data_dir=tmp_path / 'data', api_key='fixture-only')
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)), start_jobs=False)
     with TestClient(app, base_url='http://127.0.0.1') as client:
         response = client.post('/api/agent/suggestions', json={'question': 'AVL 怎么旋转？',
                                                                'answer': '先判断失衡类型再旋转。'})

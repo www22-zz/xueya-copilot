@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.xueya.app import create_app
 from backend.xueya.config import Config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 def call(c, path, value=None, course="course-default"):
@@ -145,7 +145,7 @@ def test_controlled_model_one_slot_usage_and_unknown_no_replay(tmp_path, failure
         source = json.loads(payload["messages"][-1]["content"])["sources"][0]
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({"claims": [{"text": source["quote"], "evidence": [{"sourceId": source["id"], "quote": source["quote"]}]}]})}}], "usage": {"total_tokens": 14}})
     config = Config(data_dir=tmp_path/"api", api_key="controlled-only", api_slots=1)
-    app = create_app(config, provider=MimoProvider(config, transport=httpx.MockTransport(upstream)))
+    app = create_app(config, provider=DeepSeekProvider(config, transport=httpx.MockTransport(upstream)))
     with TestClient(app, base_url="http://127.0.0.1") as c:
         c.platform, c.platform_headers = app.state.platform, {"X-Xueya-Token": c.get("/api/platform/bootstrap").json()["token"]}
         seed(c)

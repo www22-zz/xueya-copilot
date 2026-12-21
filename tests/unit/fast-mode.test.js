@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const C = require('../../shared/contracts/index.js');
 const { createChatService } = require('../../frontend/js/services/chat-service.js');
 
-const done = { type: 'done', ok: true, engine: 'xiaomi-mimo', answer: '回答。', sources: [], knowledgePoints: [] };
+const done = { type: 'done', ok: true, engine: 'deepseek', answer: '回答。', sources: [], knowledgePoints: [] };
 
 function streamBody(text) {
   const bytes = new TextEncoder().encode(text);

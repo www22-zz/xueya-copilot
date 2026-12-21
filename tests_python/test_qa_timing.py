@@ -1,12 +1,15 @@
 """ResponseTiming token/counter accrual and one-per-call provider wiring."""
 import asyncio
+import json
 
 import httpx
 import pytest
+from fastapi.testclient import TestClient
 
 from backend.xueya.config import Config
+from backend.xueya.app import create_app
 from backend.xueya.platform import Platform
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 from backend.xueya.qa_latency import ResponseTiming, current_timing
 
 LEGACY_KEYS = {"route", "totalMs", "firstContentMs", "firstModelTokenMs", "modelMs", "modelCalls", "phasesMs"}
@@ -56,7 +59,7 @@ async def test_provider_accrues_usage_exactly_once_for_generate(platform):
             "choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 7, "completion_tokens": 5, "total_tokens": 12}})
 
-    provider = MimoProvider(Config(api_key="test-only"), platform, httpx.MockTransport(upstream))
+    provider = DeepSeekProvider(Config(api_key="test-only"), platform, httpx.MockTransport(upstream))
     timing = ResponseTiming()
     token = current_timing.set(timing)
     try:
@@ -74,7 +77,7 @@ async def test_provider_counts_failures_without_accruing_unknown_usage(platform)
     def broken(request):
         raise httpx.ReadError("controlled network failure")
 
-    provider = MimoProvider(Config(api_key="test-only"), platform, httpx.MockTransport(broken))
+    provider = DeepSeekProvider(Config(api_key="test-only"), platform, httpx.MockTransport(broken))
     timing = ResponseTiming()
     token = current_timing.set(timing)
     try:
@@ -95,7 +98,7 @@ async def test_provider_accrues_usage_for_streamed_calls(platform):
             yield b'data: {"choices":[{"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2}}\n\n'
             yield b'data: [DONE]\n\n'
 
-    provider = MimoProvider(Config(api_key="test-only"), platform,
+    provider = DeepSeekProvider(Config(api_key="test-only"), platform,
                             httpx.MockTransport(lambda request: httpx.Response(200, stream=Body())))
     timing = ResponseTiming()
     token = current_timing.set(timing)
@@ -106,3 +109,29 @@ async def test_provider_accrues_usage_for_streamed_calls(platform):
     assert any(event["type"] == "content" for event in events)
     assert timing.model_calls == 1
     assert timing.prompt_tokens == 3 and timing.output_tokens == 2
+
+
+def test_http_request_id_correlates_sse_and_cleanup(tmp_path, caplog):
+    config = Config(data_dir=tmp_path, api_key='fixture-only', qa_auto_rag=True)
+    upstream = httpx.MockTransport(lambda request: httpx.Response(200, text=(
+        'data: {"choices":[{"delta":{"content":"Hello"}}]}\n\n'
+        'data: {"choices":[{"delta":{},"finish_reason":"stop"}],'
+        '"usage":{"prompt_tokens":4,"completion_tokens":1}}\n\n'
+        'data: [DONE]\n\n')))
+    app = create_app(config, provider=DeepSeekProvider(config, transport=upstream), start_jobs=False)
+    with TestClient(app) as client:
+        response = client.post('/api/agent/stream', json={
+            'question': 'What is sorting?', 'mode': 'ask', 'sourcePolicy': 'augmented',
+            'scopeKind': 'default', 'courseId': 'course-default', 'sources': []})
+    assert response.status_code == 200
+    events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith('data: ')]
+    done = next(event for event in events if event['type'] == 'done')
+    request_id = response.headers['x-request-id']
+    assert done['timings']['requestId'] == request_id
+    record = next(json.loads(row.message.split('qa_request ', 1)[1]) for row in caplog.records
+                  if row.message.startswith('qa_request '))
+    assert record['requestId'] == request_id
+    assert record['milestonesMs']['cleanupCompleted'] >= record['milestonesMs']['firstSseContent']
+    model_call = record['modelTimeline'][0]
+    assert model_call['httpDispatchMs'] <= model_call['firstBodyTokenMs'] <= model_call['resourcesReleasedMs']
+    assert record['modelCalls'] == 1 and record['outputTokens'] == 1

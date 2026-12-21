@@ -83,18 +83,19 @@ def test_two_accounts_search_and_read_public_metadata_at_actual_origin(library):
             'query':'循环队列 front rear','mode':'lexical','budget':3000,'limit':8})
         assert response.status_code==200,response.text
         evidence=response.json()['evidence'];assert evidence['sources']
-        assert all(s['isPlatform'] and 'quote' not in s for s in evidence['sources'])
+        assert all(s['isPlatform'] and s.get('quote') for s in evidence['sources'])
         assert all(s['originCourseId']==original.course_id for s in evidence['sources'])
         assert private_job['result']['documentId'] not in response.text
         read=client.get('/api/platform/rag/read?sourceId='+public['id'],headers=headers)
-        assert read.status_code==200 and read.json()['protected'] and 'quote' not in read.json()['source']
+        assert read.status_code==200 and read.json().get('protected') is not True
+        assert read.json()['source'].get('quote')
         assert read.json()['source']['originCourseId']==original.course_id
         raw=adapter.resolve_source(public['id'],'course-default')[1]
         assert client.get('/api/platform/rag/read?sourceId='+raw,headers=headers).status_code>=400
         for kind in ('original','export'):
             assert client.get('/api/platform/rag/'+kind+'?documentId='+document['id'],headers=headers).status_code>=400
         tool=client.post('/api/platform/tools/call',headers=headers,json={'name':'read_source','arguments':{'sourceId':public['id']}})
-        assert tool.status_code==200 and 'quote' not in tool.text
+        assert tool.status_code==200 and tool.json()['data']['source'].get('quote')
         assert original.course_id in tool.text
     # Request scopes do not alter either the origin or the legacy identity.
     assert p.user_id=='local-user' and rag.document(original,document['id'])['fileHash'] in KNOWN_PLATFORM_HASHES
@@ -134,10 +135,10 @@ def test_duplicate_approved_imports_are_one_hit_but_keep_independent_aliases(lib
     evidence=asyncio.run(adapter.search(rag,'course-default','循环队列 front rear',mode='lexical',budget=8000,limit=20))
     keys=[adapter.evidence_key(s) for s in evidence['sources']]
     assert len(keys)==len(set(keys)) and evidence['budget']['used']<=8000
-    # Metadata projection never takes the caller's relabelled origin.
+    # Metadata projection never takes the caller's relabelled origin; public text stays.
     with bind_owner(adapter.current_user_id):
         projected=public_api_value(p,{**selected[0],'originCourseId':'forged','originCourseName':'forged'})
-    assert projected['originCourseId']==original.course_id and 'quote' not in projected
+    assert projected['originCourseId']==original.course_id and projected.get('quote')==selected[0]['quote']
 
 
 @pytest.mark.parametrize('mutation',['archive-course','archive-document','remove-document','unapproved-hash','unconfirmed-revision'])

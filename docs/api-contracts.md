@@ -1,4 +1,4 @@
-﻿# 模块接口约定
+# 模块接口约定
 
 ## 2026-11-09 学习工作台：代码运行、AI 复杂度和思维导图
 
@@ -150,7 +150,7 @@ AI组卷候选经过科目筛选及数量限制。返回的ID必须存在于提�
 ### GET /api/health
 
 ```js
-{ ok: true, engine: 'xiaomi-mimo', model: 'mimo-v2.6-flash' }
+{ ok: true, engine: 'deepseek', model: 'mimo-v2.6-flash' }
 ```
 
 没有配置密钥时 `engine` 为 `local-fallback`。配置存在只代表已配置，不保证上游在线。
@@ -264,7 +264,7 @@ await agent.practice("topics", request)
 await agent.practice("questions", request)
 ```
 
-Agent负责规范化、编排、提示词、答案/引用检查与练习；普通学习规则在`learning.py`，MiMo传输在`provider.py`。课程文本/模型输出不会隐式触发任意工具。内部异常使用安全AppError代码，取消使用asyncio任务取消并关闭底层请求。
+Agent负责规范化、编排、提示词、答案/引用检查与练习；普通学习规则在`learning.py`，DeepSeek传输在`provider.py`。课程文本/模型输出不会隐式触发任意工具。内部异常使用安全AppError代码，取消使用asyncio任务取消并关闭底层请求。
 
 ```python
 await provider.generate(messages, scope=scope, temperature=.2, timeout=25)
@@ -272,7 +272,7 @@ async for event in provider.stream(messages, scope=scope, timeout=60):
     ...
 ```
 
-模型返回原始文本，Agent检查最终结构。MimoProvider的httpx传输可注入受控Mock；正式密钥/URL/model仅服务端从.env读取。API并发和调用状态/usage记录统一接E，未知付费请求不自动重试。
+模型返回原始文本，Agent检查最终结构。DeepSeekProvider的httpx传输可注入受控Mock；正式密钥/URL/model仅服务端从.env读取。API并发和调用状态/usage记录统一接E，未知付费请求不自动重试。
 
 前端问答服务 `createChatService(options?)`：
 
@@ -309,7 +309,7 @@ await chat.stream(request, {onUpdate({answer,reasoning}) { /* 更新 UI */ }})
 
 ```js
 {
-  engine: 'xiaomi-mimo', // 或 local-workflow，明确表示本地工具/规则结果
+  engine: 'deepseek', // 或 local-workflow，明确表示本地工具/规则结果
   workflow: {intent:'ask',steps:[{stage:'read',label:'原文和引用位置已核对',status:'completed'}]},
   artifacts: {progress:{total:1,correct:0,weakTopics:['中序遍历'],dueTopics:[]},plan:{examDate:'2026-11-08',minutes:30,days:[]}}
 }
@@ -356,13 +356,13 @@ G5 复用同一学习主平台，新增分段媒体任务与有出处复习音�
 
 #### 可选：知识库失败后的单次自主回答（2026-10-31）
 
-宿主开关`AI_RAG_GENERAL_FALLBACK=1`启用网页文字问答的单次MiMo自主回答；客户端不能修改这个开关。它覆盖资料不足、证据核对失败、模型引文格式错误、文字生成超时或不完整，以及只读规划未生成答案。原本正常的资料回答继续保留引用。图片、学习记录写操作及需要用户确认的任务不因此自动改用通用回答。
+宿主开关`AI_RAG_GENERAL_FALLBACK=1`启用网页文字问答的单次DeepSeek自主回答；客户端不能修改这个开关。它覆盖资料不足、证据核对失败、模型引文格式错误、文字生成超时或不完整，以及只读规划未生成答案。原本正常的资料回答继续保留引用。图片、学习记录写操作及需要用户确认的任务不因此自动改用通用回答。
 
 切换前关闭原生成器及工具会话，新请求只携带问题和对话语境，不携带当前检索材料/证据包。旧的超时请求不重放；最多新发一次不同的通用请求（90秒上限），共用原调用数、token、时间和费用预算。取消、权限错误、资料版本失效及已耗尽的预算不触发额外请求。新请求仍失败时返回未完成，不循环重试。
 
 成功的自主回答固定以“模型自主回答（未使用知识库证据）”标注，`engine='general-chat'`、`verification='general-knowledge-not-course-verified'`，`sources/sourceObjects/sourceDetails/claims`均为空。可选`fallback={from:'course-rag',reason,attempts:1,sameRequestReplayed:false}`记录原失败原因，不能把该结果宣称为知识库支持的答案。
 
-沿用既有SSE事件类型：切换的`workflow`帧可增加`resetAnswer:true`，客户端先清空原答案/推理增量，再接收新的`content`，以最终`done`为准；旧客户端仍可依据最终done替换正文。浏览器显示“MiMo 自主回答”，后续通用追问不继承更早的课程引用。主聊天流的等待上限调整为240秒，用户取消保持有效。`/api/health`可选返回`ragGeneralFallbackEnabled`，用于核对当前宿主开关是否已加载。
+沿用既有SSE事件类型：切换的`workflow`帧可增加`resetAnswer:true`，客户端先清空原答案/推理增量，再接收新的`content`，以最终`done`为准；旧客户端仍可依据最终done替换正文。浏览器显示“DeepSeek 自主回答”，后续通用追问不继承更早的课程引用。主聊天流的等待上限调整为240秒，用户取消保持有效。`/api/health`可选返回`ragGeneralFallbackEnabled`，用于核对当前宿主开关是否已加载。
 
 主服务通用聊天请求显式设置 `thinking: {type: "disabled"}`，并引导简单问题简短作答以减少等待；仍调用同一外部模型并由宿主保证 JSON 接口、流式事件和调用账本。课程资料问答及学习规划不自动套用此设置，继续使用原有推理模式。该优化不承诺固定响应时间，网络和服务端排队仍影响延迟。
 
@@ -685,3 +685,83 @@ POST /plan/adopt继续要求confirmed=true、业务expectedRevision及operationI
 ## 课程知识节点批量读取
 
 `GET /api/learning/space/catalog/nodes?id=<节点ID>&id=<节点ID>` 支持一次读取 1–12 个知识节点。返回 `{ok:true,results:{<节点ID>:{ok:true,node,relations,questions,resources,favorited,favoriteAvailable}}}`。每项沿用单节点接口的账号校验、可见范围和返回字段。不可访问或不存在的单项返回 `{ok:false,error:<错误码>}`，不影响同批其他节点。参数数量或长度无效返回 `INVALID_NODE_BATCH`。该接口供课程预加载使用，只执行本地读取。
+
+---
+
+## 2026-12-19 问答链路重构后的当前协议（覆盖前述冲突条目）
+
+本节是当前实现的权威契约。旧条目中关于默认资料问答必须 claims/整段审核、失败后自动切无引用通用回答、48 条上下文、fastMode 降低核对、默认启用深度思考、模型名决定能力等描述仅属于历史实现或兼容旧模式（mode=summarize/quiz、/api/ai 兼容路径），以本节为准。
+
+### 1. 主问答 POST /api/agent/stream 与 /api/agent（mode=ask）
+
+请求在既有 question/history/sources/courseId/documentIds/context/webSearch/deepThink 之外增加可选：
+
+- sourcePolicy: "augmented" | "strict"。缺省为 augmented；显式 strict 或问题含“仅依据教材/只按课本/只按资料/不要外部知识/引用原文/第X页原文是什么/原话是什么/只回答教材内容”等严格意图时自动 strict，且严格意图优先于显式 sourcePolicy:"augmented" 与 webSearch:true。普通“结合教材”“根据资料”不自动 strict；“仅联网/不要联网”另行处理。
+- scopeKind: "default" | "explicit" | "none"，仅元数据与缓存隔离，不授予任何权限。documentIds 仍由服务端在已授权课程范围内过滤；context 与 sources 不能扩大范围。
+- page: 当前页面路由提示（如 #space/review 或视图别名），仅作追问/指南语境；服务端 normalize_page 只接受已知路由与前缀，未知值丢弃，不用于权限判断。
+
+默认资料范围：顶层 request.sources 只是前端预取/预览命中提示，不再作为平台默认检索的排他筛选（也不能扩大范围）；只有显式 documentIds（空数组表示不选资料）或显式非空 context.library 才收窄默认全授权课程范围（空 context.library 不收窄）。前端提问前会静默调用 workspace.syncDocuments() 同步服务器课程资料；未显式选择范围时默认发送当前课程全部可用（remote 且未归档/未替代）的 documentIds 并置 scopeKind="default"（无可用资料时不发送 documentIds、scopeKind="none"），页面内联提问同样先同步并发送全部可用 documentIds。已上传并确认当前修订的资料因此自动进入默认范围，无需再点“用于问答”；点“用于问答”仍会把该资料设为显式选择（scopeKind="explicit"）。
+
+普通 augmented 成功路径：
+1. 一次文本生成（含身份/问候等固定回复则 0 次）；不进入 Planner、不建立课程 MCP 搜索会话、不做 claims/整段语义审核、不写普通答案缓存。
+2. 全授权作用域检索：通过 ScopeAdapter 对当前用户、当前课程、documentIds/选中范围检索，再以授权关键词召回补全未索引/新上传片段；上下文上限为 retrieval_limit（默认 4，来源字节预算 9000），不再受 normalize_context 的 48 条预截断限制。历史追问仅合并当前范围仍有效的前序来源。
+3. webSearch=false 永不联网；webSearch=true 且非 strict、非“不要联网”、且可安全提取公开问题时，才在课程检索之外执行一次公开查询；课程与网页来源进入同一次生成。strict 请求即使 webSearch=true 也跳过网络并返回 webStatus.skipped + WEB_SEARCH_SKIPPED notice。
+4. 公开查询只由当前问题清洗得到，不包含 history、课程原文/私有笔记、用户记录、账号或密钥；疑似私有查询（我的笔记/密码/账号/学习记录等）或与所给原文有较长重合时跳过并提示，不把敏感标记发给搜索。搜索失败/未配置/无相关结果分别报告，不把模型知识冒充实时查证。
+5. 发送 system=共享基础提示词+主助手角色+来源规则；user=带边界说明的 JSON（question、最近 8 条 history、sources、webSearch 状态、notices、retrieval/calculation 上下文）。资料、历史与问题均在数据边界内，不作为新系统指令。
+6. SSE 增量：生成期间每个模型文本块发送 {type:"content", text:"{\"answer\":\"...\"} 的 JSON 分片", format:"markdown", model}；收到 done 时 answer 是清理后的最终正文。客户端按流式增量立即绘制，done 只覆盖最终文本，不重复追加、不重播打字机；不发送 draft。非代码区只保留合法引用并在 done 前压缩重排为 1..K 连续编号（如原 [1] 与 [3] → 最终 [1] 与 [2]），越界如 [99] 清理；代码块/行内代码中的 [n] 不改写。
+7. done 关键字段：
+   - ok:true, answer, answerStatus:"answered"|"partial"|"unavailable"|"stale", reason?, error 固定码
+   - engine: augmented-rag（有实际引用的课程资料回答）| augmented-web（有实际引用的网页或联网回答）| general-chat（无来源/未引用通用回答）| general-chat-unavailable | local-workflow（规则/固定工具）；system-guide、guide-not-found、learning-data 等专用值见下
+   - sources: 普通 augmented 成功/partial 时只含最终正文实际引用且通过服务端校验的来源 ID，按原候选编号升序（与最终正文编号对应：原 [1] 与 [3] 压缩为 [1] 与 [2]，sources 第 i 项对应正文 [i]）；没有引用则 []。sourceObjects 与 sources 同序（同时含 course 与 web 时按最终编号顺序保留，可区分 isWeb/url 与课程位置）；sourceDetails 仍由宿主按 sources 顺序补充完整原文；公共库来源继续经过 public_api_projector 脱敏。普通 augmented 成功/partial 的 citedSources 为与 sources 同序的 [1..K] 连续编号数组（无引用为 []），stale 的 citedSources 为 []；没有其它编号映射字段，压缩结果直接体现在正文与上述数组顺序中。
+   - verification: sources-validated（程序核对 ID/范围/版本/位置；不代表整段语义已审核）| sources-not-cited | general-knowledge | partial-answer | not-generated | guide-source/guide-no-source | server-tool-results 等；semanticReview: 普通 augmented/本地路径为 "not_run"，strict 为 "claims-and-prose" 或 "excerpt-repair"（见下）
+   - sourcePolicy, scopeKind, webStatus:{status:"disabled"|"ok"|"no_results"|"failed"|"skipped", reason?}, retrieval:{status,warnings,conflicts}, notices:[{code,message}], deepThinkApplied, links?, timings, workflow, runId, toolCalls?
+   - 状态语义：partial=已流出的部分正文保留，不写成功/不缓存/不重试/不请求推荐；unavailable=未生成可用正文，保留已校验的候选参考来源；stale=生成期间资料变更/删除，按下方 stale 契约撤回正文与引用；cancelled 由连接中断/取消产生，不写 done 成功也不写缓存。HTTP ok=true 仅表示请求已处理，客户端必须检查 answerStatus。
+
+严格资料路径（sourcePolicy=strict；严格意图优先于显式 augmented/webSearch）：
+- 只检索授权课程资料，不联网、不包含网页来源；无依据直接 unavailable/INSUFFICIENT_EVIDENCE，不调用模型、不切换到无引用通用答案、不调用通用回退。
+- 有依据时使用共享基础提示词+角色+严格资料指令，一次生成结构化 answerable/answer/sources/claims，逐字/位置与 claims 语义核对，并对整段正文做语义审核（即使 fastMode/配置 prose_review=0 也审核）；可做至多一次基于原文章来源的摘录修复。任何审核失败、缺证据、模型输出非法都 fail-closed：unavailable/not-generated 或 stale，绝不通用回退。
+- strict 成功 done：sourcePolicy="strict"；审核通过且未修复时 semanticReview="claims-and-prose"、verification="reviewed-narrative"；摘录修复时 verification="repaired-excerpts"、semanticReview="excerpt-repair"（见下）。sources/sourceObjects 只含最终正文实际引用且通过校验的来源，顺序与最终正文编号/result.sources 一致（不是 evidence 检索顺序，也不能塞入未引用候选），正文与 sources 按该顺序编号为 1..K（strict 不另返回 citedSources）。reviewed-narrative 的 [n] 按 ASCII 标识符边界重映射，中文紧邻的 [n]（如“元素[1]”）会正确映射，不再在文末重复追加 [1] [2] 尾注；代码块/行内代码内的 [n] 不改写；仅对确实未在正文标注的 ids 按既有逻辑补尾部 [n]。SSE 只在核对完成后发送已核验的 JSON content 分片；不发送 draft。未找到、审核失败、过期等分支均带 webStatus/notices/retrieval。
+- 摘录修复：verification="repaired-excerpts" 时 semanticReview="excerpt-repair"（不再是 "claims-and-prose"），本次生成（非缓存命中）结果带 repair:{mode:"excerpt",reason}（repair.mode="excerpt"）；即使结果没有 repair 字段、只有 verification="repaired-excerpts"（例如缓存命中；缓存不保留 repair）也按 "excerpt-repair" 处理。缓存写入/命中保持同一语义：缓存保留 verification="repaired-excerpts"，命中时仍返回 semanticReview="excerpt-repair"。UI 对含 verification="repaired-excerpts" 的消息显示“本轮模型正文未通过核对，当前展示的是服务器逐字核对后的原文摘录，未将未核验正文作为答案发布。”
+- 缓存：augmented 从不读写答案缓存；strict 可缓存（含摘录修复结果），键包含 scope(user/course)、question、evidence snapshot、model、history、policy 版本、sourcePolicy、deepThink 及实际 thinking 模式、scopeKind；使用前必须重新校验权限/证据当前性；取消、断流、unavailable、stale、Web 请求不写缓存。缓存版本 answer-cache-v3（本轮为作废会保留旧中文紧邻引用重复尾注的 v2 条目而升级），旧 v1/v2 条目不复用。
+
+失败与部分状态：
+- 模型中断/超时/预算不足：已有正文时 done answerStatus="partial"、verification="partial-answer"、reason=固定码，sources 只保留该正文中已引用且有效的来源，notices 含 ANSWER_PARTIAL；无正文时 unavailable，保留候选参考来源、notices、无自动通用回退/无自动重试。不写缓存。
+- stale（普通 augmented）：生成过程中（流式期间或收尾复核）发现课程资料修订/删除/失效时，done.answer 改为固定撤回说明“资料在生成过程中发生变化，已停止生成并撤回本轮正文与引用。请重新选择或确认有效资料后再提问。”，不得保留旧正文或旧引用；answerStatus="stale"、reason="STALE_EVIDENCE"、verification="not-generated"、sources=[]、sourceObjects=[]、citedSources=[]、semanticReview="not_run"、skipSuggestions=true，notices 含 {code:"STALE_EVIDENCE", message:"资料在生成过程中发生变化，已停止生成并撤回本轮正文与引用。"}，不缓存、不重试、不通用回退；前端收到 done 后用该说明替换流中旧正文与旧引用。
+- strict 既有 stale 分支与文案保持不变：answer 为“资料已更新或移除，请重新选择有效资料后再提问。”，answerStatus="stale"、reason="STALE_EVIDENCE"、verification="not-generated"、sources=[]、sourceObjects=[]、semanticReview="claims-and-prose"，不发布旧正文、不写缓存。
+- 用户取消/断流：服务端不 yield done；运行记录 interrupted/cancelled，不写缓存；前端保留已显示部分并标未完成，不调用通用回退。
+- 建议：done 不带 suggestedQuestions 时前端在 done 后异步调用 /api/agent/suggestions（不阻塞正文、失败静默、静态兜底）；partial/unavailable/stale、guide/learning-data 或 skipSuggestions=true 时不请求。
+
+### 2. 小涯 POST /api/learning/space/companion/chat（独立于课程 RAG）
+
+请求 {question, history?, courseId?, page?, deepThink?}；保留 host/token 校验。不联网、不读课程资料、不自动进入 Planner。
+
+- 分类：明确系统功能/页面/操作/指南词（错题本、算法练习、导出笔记、学习计划、历史记录、设置、小涯功能等）→ system；普通学习/编程题（Java 怎么设置线程优先级、快速排序/数据结构/二叉搜索树是什么）→ general；短追问（那在哪里打开/那怎么用/它是什么等）结合上一 user 与校验后 page 判定；追问 query 才拼接上一问/page 提示，独立问题不混 page；page 仅语境不授权。保守分类不因“设置/课程/数据/怎么”误判。
+- 指南短语覆盖门禁：至少一个真正的实质短语在真实指南语料中覆盖（小涯/学涯/AI/功能/页面/入口/学习/课程/动作词如开启/导出等单通用词不算）；允许真实功能附加格式修饰（如导出笔记成PDF）；未知功能（全息投影学习模式、直播课、AI画图等）一律 not_found，不编造入口。允许同义表述的真实功能由指南检索决定；来源仅真实指南条目，links 仅白名单真实路由。
+- system 成功 status="ok", route="system", engine="guide-rag"|"local-guide", answerStatus="answered"；sources 每项含 id/title/location/path/route/quote/excerpt/isGuide/kind='guide'/steps/section/docTitle；quote 与 excerpt 同内容；links [{title,hash}]。模型失败时用确定性本地指南回答并 warning/open 固定 code SYSTEM_GUIDE_MODEL_UNAVAILABLE，engine=local-guide，不把失败当 model 成功。
+- 未找到 status="not_found", route="system", engine="guide-not-found", answerStatus="not_found", answer 精确为共享 not_found_text，sources=[]，links 为已知区域白名单；不编造。
+- general 成功 status="ok", route="general", engine="general-chat", answerStatus="answered", sources=[], links=[]；共享基础提示词+小涯角色+无资料规则，历史/问题在 JSON 数据边界，一次流式/生成收集、非联网；不得声称查看课程资料或实时查证。
+- general 失败 status="unavailable", route="general", engine="general-unavailable", answerStatus="unavailable", reason 固定码（AI_UNAVAILABLE/AI_TIMEOUT/API_BUSY 等），warnings=["GENERAL_CHAT_UNAVAILABLE"]，固定不可用文案，sources=[], links=[]；前端必须走失败态，不能当普通成功。
+- 可选 deepThink 仅在 qa_policy 能力确认 enabled 时传 enabled，否则 disabled 并附 notice；默认 disabled。page 未知值被忽略。
+
+### 3. 联网、深度思考与图片
+
+- webStatus.status：disabled（未开启）/skipped（strict 或用户要求不联网或私密查询，带 reason：STRICT_SOURCE_POLICY|USER_REQUESTED_OFFLINE|PRIVATE_QUERY|EMPTY_QUERY）/ok/no_results/failed（reason：WEB_SEARCH_NOT_CONFIGURED|WEB_SEARCH_FAILED|WEB_SEARCH_TIMEOUT）。失败与无结果区分，对应 notice code：WEB_SEARCH_EMPTY、WEB_SEARCH_NOT_CONFIGURED、WEB_SEARCH_FAILED、WEB_SEARCH_SKIPPED、WEB_SEARCH_PRIVATE_SKIPPED。搜索调用经现有 search_web 授权网关/预算；失败不重试，不外发私有内容/历史，不在日志中记录查询原文或密钥。
+- 深度思考：AI_THINKING_CAPABILITY=unknown|disabled|enabled（默认 unknown）。仅显式 deepThink:true 且未配置关闭且能力=enabled 时发送 thinking={type:"enabled"}；默认/unknown/disabled 发 disabled 并给 DEEP_THINK_UNAVAILABLE/DEEP_THINK_DISABLED notice，deepThinkApplied=unavailable/disabled，不凭省略字段或模型名冒充启用。fastMode 不再否决 deepThink；deepThink 与 web/课程范围/sourcePolicy 独立。Planner/审核员固定 disabled。
+- 图片 POST /api/learning/chat/respond：门控与实际请求一致。仅当主 provider 的模型本身就是视觉模型，或显式配置独立图片 provider（IMAGE_BASE_URL + IMAGE_API_KEY + 视觉 IMAGE_MODEL）时才可用；load_config 不再把主/音频 base/key 隐式继承给图片。未配置返回 IMAGE_MODEL_NOT_CONFIGURED（503/400），不得只凭遗留 image_model 名向文本模型发图。有资料时默认走新 augmented/严格策略；图片始终是用户输入而非课程证据，不自动写成绩/掌握度；保留媒体版本校验、invocation capability=image 与账本/预算。media 工作区能力 image 与 chat_respond 使用同一判定。
+
+### 4. 固定学习数据工具、Planner 与考试限制
+
+- 个人数据简单查询（我的/昨天错题、学习进度/学情、到期复习队列、知识图谱等）走固定只读工具（list_wrong_questions/analyze_progress/get_review_queue/get_course_graph），一次读取、不调用模型、不写库；空结果是真实结果（“当前没有记录到错题”等）；工具不可用明确 unavailable，不用推测替代真实记录。学习计划/复习预览仍由固定只读工具+本地规则生成（未写入），或显式多步任务由 Planner 生成预览。
+- 只有明确多步骤且存在多类学习数据依赖的任务（如“分析错题、进度并结合考试日期安排复习”，至少两个学习数据域+组合连接词+计划/分析/复习动作）才进入只读 Planner；普通问题即使含详细/代码/证明/推导/总结/逐步/跨章等字样也不自动触发。Planner 工具白名单仍为只读集合，预算/步数/无进展上限、快照/脱敏、禁止写操作不变；Planner 失败不通用回退。
+- 考试锁：账号在有效考试中时，/api/ai*、/api/agent*、/api/topics、/api/questions、/api/suggestions、/api/learning/chat/respond、/api/learning/space/companion/chat、/api/learning/agent-runs* 一律 409 EXAM_AI_FORBIDDEN；过期后恢复。鉴权、Origin、账号范围、受保护来源脱敏与客户端不能指定身份/权限/预算/资料范围不变；page/scopeKind/documentIds 绝不扩权。未知工具/写工具不在任何固定路径白名单中。
+
+### 5. 兼容与废弃
+
+- /api/ai、/api/ai/stream 及 mode=summarize/quiz 的旧结构化/非流式契约保留兼容（见历史章节与旧测试），不属于本次默认 ask 的普通问答链路；旧 direct 路径不替代 /api/agent/stream。
+- 旧回答缓存 v1、默认 ask 的 draft 预览（draft 事件）、claims JSON、fastMode 降低正文审核、48 条上下文召回、失败后自动无引用通用回退、按模型名/省略字段推断思考能力：不再作为主问答行为；相关旧测试已迁移或删除过时断言，安全边界保留。
+- 普通问答的 UI 新开关“仅资料”（strictSources）默认关闭并随工作区持久化；联网/深度思考开关默认关闭并持久化。来源 chips、行内 [n]、占位/参考列表不得被表述为已通过整段语义审核；模型生成的 URL 仅当等于当前消息合法来源 URL 时才可点击，假 URL/越界引用不可点击。
+
+### 6. 前端消息字段与展示
+
+- chat-service 的 done 映射把 verification 与 semanticReview 写入返回结果/消息状态（app.js 也据此把两者保存进会话消息）：semanticReview 接受字符串或对象并原样透传，当前服务端主问答取值为普通 augmented/本地 "not_run"、strict "claims-and-prose" 或 "excerpt-repair"；verification 为 "repaired-excerpts" 时消息保留该值。摘录修复提示由 verification="repaired-excerpts" 触发，UI 显示“本轮模型正文未通过核对，当前展示的是服务器逐字核对后的原文摘录，未将未核验正文作为答案发布。”
+- 来源 chips 按消息 sources 顺序显示 [1]…[K] 连续编号前缀，点击按来源 id 打开原文/网页；行内 [n] 仍是 Markdown 文本标记，不可点击。收到 stale done 时 chat-service 用 done.answer（撤回说明）覆盖流中已显示的旧正文，并按空 sources 清除旧来源。

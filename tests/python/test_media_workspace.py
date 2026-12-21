@@ -47,7 +47,9 @@ def test_account_protects_g5_and_preserves_unassigned_legacy_course_data(media_c
 
 @pytest.fixture
 def media_client(tmp_path):
-    app = create_app(Config(data_dir=tmp_path/'g5', api_key='controlled-only', api_slots=1))
+    app = create_app(Config(data_dir=tmp_path/'g5', api_key='controlled-only', api_slots=1,
+                            image_model='mimo-v2.6-flash', image_base_url='https://controlled.invalid/v1',
+                            image_api_key='controlled-image-only'))
     calls, controls = [], {'failAt': None, 'blockAt': None}
     async def handler(request):
         value = json.loads(request.content); calls.append(value)

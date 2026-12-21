@@ -474,9 +474,9 @@ class LearningLoopService:
                 for scene, value in counts.items()}
 
     # ---------------------------------------------------------------- summary
-    def summary(self, owner_id):
-        data = self.review_data(owner_id)
-        mastery = self.mastery(owner_id)
+    def summary(self, owner_id, *, review_data=None, mastery_data=None):
+        data = review_data if review_data is not None else self.review_data(owner_id)
+        mastery = mastery_data if mastery_data is not None else self.mastery(owner_id)
         nodes = [node for course in mastery['courses'] for node in course['nodes']]
         learned = sum(1 for node in nodes if node['status'] in ('mastered', 'weak', 'pending'))
         return {
@@ -509,10 +509,10 @@ class LearningLoopService:
         }
 
     # ----------------------------------------------------------------- review
-    def review(self, owner_id, *, scene='all', limit=100):
+    def review(self, owner_id, *, scene='all', limit=100, review_data=None):
         require(scene in REVIEW_SCENES, 'INVALID_SCENE')
         limit = max(1, min(MAX_REVIEW_LIMIT, int(limit)))
-        data = self.review_data(owner_id)
+        data = review_data if review_data is not None else self.review_data(owner_id)
         if scene == 'all':
             items = data['items']
         else:
@@ -531,8 +531,8 @@ class LearningLoopService:
         }
 
     # ------------------------------------------------------------ weak points
-    def weak_points(self, owner_id):
-        mastery = self.mastery(owner_id)
+    def weak_points(self, owner_id, *, mastery_data=None):
+        mastery = mastery_data if mastery_data is not None else self.mastery(owner_id)
         courses = []
         for course in mastery['courses']:
             nodes = course['nodes']
@@ -562,6 +562,15 @@ class LearningLoopService:
             },
         }
 
+    def review_overview(self, owner_id, *, scene='all', limit=100):
+        """Calculate the review and mastery evidence once for the full review page."""
+        data = self.review_data(owner_id)
+        mastery = self.mastery(owner_id)
+        return {**self.review(owner_id, scene=scene, limit=limit, review_data=data),
+                'overview': {'summary': self.summary(owner_id, review_data=data, mastery_data=mastery),
+                             'weak': self.weak_points(owner_id, mastery_data=mastery),
+                             'mastery': mastery}}
+
     # ---------------------------------------------------------------- mastery
     def _visible_question_map(self, owner_id):
         """Visible question rows for an owner, keyed by id (publication gate applied)."""
@@ -571,8 +580,10 @@ class LearningLoopService:
             " FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version"
             " WHERE q.status='active'")
         output = {}
+        gate = self.repo.audit_gate_version()
+        publications = self.repo._publication_map([row['id'] for row in rows], gate)
         for row in rows:
-            if self.repo._question_allowed(owner_id, row):
+            if self.repo._question_allowed(owner_id, row, gate=gate, publications=publications):
                 output[row['id']] = row
         return output
 
@@ -652,7 +663,11 @@ class LearningLoopService:
         percentage anywhere.
         """
         self.ensure_schema()
-        base = self.repo.mastery(owner_id)
+        question_ids_by_course = {
+            course['id']: {question['id'] for question in self.repo.course_questions(owner_id, course['id'], include_content=False)['questions']}
+            for course in self.repo.visible_courses(owner_id)
+        }
+        base = self.repo.mastery(owner_id, question_ids_by_course=question_ids_by_course)
         visible = self._visible_question_map(owner_id)
         attempts = self.db.all('SELECT * FROM attempts WHERE owner_id=? ORDER BY created_at, rowid', (owner_id,))
         latest = {}
@@ -661,8 +676,7 @@ class LearningLoopService:
         courses = []
         node_status = {}
         for course in base['courses']:
-            course_questions = self.repo.course_questions(owner_id, course['courseId'])['questions']
-            question_ids = {item['id'] for item in course_questions}
+            question_ids = question_ids_by_course[course['courseId']]
             nodes = self._course_node_stats(owner_id, course['courseId'], question_ids, latest)
             for node in nodes:
                 node_status[node['nodeId']] = node['status']
@@ -688,15 +702,19 @@ class LearningLoopService:
                 continue
             subject_questions.setdefault(subject, set()).add(qid)
         output = []
+        all_qids = sorted({qid for qids in subject_questions.values() for qid in qids})
+        first_nodes = {}
+        for start in range(0, len(all_qids), 400):
+            chunk = all_qids[start:start + 400]
+            marks = ','.join('?' for _ in chunk)
+            for row in self.db.all('SELECT question_id,node_id FROM question_knowledge WHERE question_id IN (' + marks + ') '
+                                   'ORDER BY question_id,question_version,node_id,role,part_id', tuple(chunk)):
+                first_nodes.setdefault(row['question_id'], row['node_id'])
         for subject in sorted(subject_questions):
             qids = subject_questions[subject]
             attempted = [qid for qid in qids if qid in latest]
             mastered = [qid for qid in attempted if self._outcome(latest[qid]) == 'mastered']
-            node_ids = set()
-            for qid in qids:
-                row = self.db.one('SELECT node_id FROM question_knowledge WHERE question_id=? LIMIT 1', (qid,))
-                if row:
-                    node_ids.add(row['node_id'])
+            node_ids = {first_nodes[qid] for qid in qids if qid in first_nodes}
             statuses = [node_status[node_id] for node_id in node_ids if node_id in node_status]
             output.append({
                 'subject': subject,
@@ -1005,7 +1023,10 @@ def install_learning_loop(app):
             limit = int(request.query_params.get('limit', '100') or 100)
         except ValueError as error:
             raise AppError('INVALID_LIMIT') from error
-        return success(**service().review(owner(request), scene=scene, limit=limit))
+        who = owner(request)
+        if request.query_params.get('overview') == '1':
+            return success(**service().review_overview(who, scene=scene, limit=limit))
+        return success(**service().review(who, scene=scene, limit=limit))
 
     @router.get('/weak-points')
     async def weak_points(request: Request):

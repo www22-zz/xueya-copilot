@@ -4,7 +4,7 @@
 
 ## 已有功能
 
-资料问答、总结、开放练习：判断任务 → MCP 搜索 → 按来源 ID 读取并核对原文 → 关闭工具连接 → 调用 MiMo → 检查最终 JSON 与引用。
+资料问答、总结、开放练习：判断任务 → MCP 搜索 → 按来源 ID 读取并核对原文 → 关闭工具连接 → 调用 DeepSeek → 检查最终 JSON 与引用。
 
 薄弱点分析、复习计划：MCP 读取作答与题目 → 计算统计 → 按上海日期、考试日期和每日时长生成预览。此流程不需要模型密钥，也不会自动保存计划。
 
@@ -38,7 +38,7 @@ HTTP 地址仍为 `/api/ai`、`/api/ai/stream`、`/api/agent`、`/api/agent/stre
 | --- | --- |
 | `backend/xueya/agent.py` | C：路由、追问、编排、回退、出题、结果检查 |
 | `backend/xueya/learning.py` | C：日期、统计和学习规则 |
-| `backend/xueya/provider.py` | C：MiMo API、SSE、取消与用量 |
+| `backend/xueya/provider.py` | C：DeepSeek API、SSE、取消与用量 |
 | `backend/xueya/mcp_core.py`、`mcp_server.py` | D：注册、会话、发现和 stdio |
 | `backend/xueya/mcp_http.py`、`gateway.py`、`actions.py` | D：HTTP、调用治理、确认流程 |
 | `backend/xueya/app.py`、`platform.py` | E：HTTP 与存储接线 |

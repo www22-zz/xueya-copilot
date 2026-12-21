@@ -3,6 +3,7 @@ import base64
 import secrets
 import re
 from contextlib import aclosing
+from dataclasses import replace
 
 from fastapi import APIRouter, Request
 from .agent import Agent, normalize_request
@@ -38,6 +39,39 @@ class ImageConversation:
                 yield event
 
 
+def image_provider_for(app):
+    """Return a provider whose actual model/base/key support image input.
+
+    The legacy config.image_model gate could claim image support while the
+    request still used the main text model.  Use an explicitly configured
+    independent image provider, or the main provider only when that same model
+    is declared image-capable; otherwise image chat is truthfully unavailable.
+    """
+    existing = getattr(app.state, 'image_provider', None)
+    if existing is not None:
+        return existing
+    from backend.providers.deepseek import MODELS
+    main = app.state.provider
+    config = app.state.config
+    model = getattr(config, 'image_model', '') or ''
+    base = getattr(config, 'image_base_url', '') or ''
+    key = getattr(config, 'image_api_key', '') or ''
+    main_config = getattr(main, 'config', None)
+    main_model = getattr(main_config, 'model', '') or getattr(config, 'model', '')
+    if not model or not MODELS.get(model, {}).get('image'):
+        return None
+    if main_model == model:
+        return main
+    if not (base and key):
+        return None
+    from .provider import DeepSeekProvider
+    image_config = replace(config, model=model, base_url=base, api_key=key)
+    provider = DeepSeekProvider(image_config, platform=getattr(main, 'platform', None) or app.state.platform,
+                            transport=getattr(main, 'transport', None))
+    app.state.image_provider = provider
+    return provider
+
+
 def install_chat_attachments(app):
     router = APIRouter()
 
@@ -46,15 +80,12 @@ def install_chat_attachments(app):
         require(bool(re.fullmatch(r'(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?', request.headers.get('host', ''))), 'ORIGIN_FORBIDDEN')
         require(secrets.compare_digest(request.headers.get('x-xueya-token', ''), app.state.token), 'AUTH_REQUIRED')
         from .app import json_body, connected_work
-        from backend.providers.mimo import MODELS
         value = await json_body(request)
         course = request.query_params.get('courseId', 'course-default')
         require('courseId' not in value or value['courseId'] == course, 'COURSE_MISMATCH')
         scope = app.state.platform.scope(course)
-        config = app.state.config
-        image_model = getattr(config, 'image_model', '') or config.model
-        image_key = getattr(config, 'image_api_key', '') or config.api_key
-        require(image_key and MODELS.get(image_model, {}).get('image'), 'IMAGE_MODEL_NOT_CONFIGURED')
+        image_provider = image_provider_for(app)
+        require(image_provider is not None, 'IMAGE_MODEL_NOT_CONFIGURED')
         media = value.pop('media', None)
         require(isinstance(media, list) and 0 < len(media) <= 4, 'INVALID_CHAT_IMAGES')
         images, revisions, total = [], [], 0
@@ -71,7 +102,7 @@ def install_chat_attachments(app):
             revisions.append((ref['id'], row['revision']))
         value['courseId'] = course
         normalized = normalize_request(value)
-        agent = Agent(ImageConversation(app.state.provider, images), app.state.platform)
+        agent = Agent(ImageConversation(image_provider, images), app.state.platform)
         agent.rag, agent.learning = app.state.rag, app.state.learning
         library = agent.current_library(scope)
         if isinstance(value.get('documentIds'), list):
@@ -91,6 +122,10 @@ def install_chat_attachments(app):
                     result['online'] = result.get('engine') not in ('local-workflow', 'general-chat-unavailable')
                     result['engine'] = 'image-chat' if result['online'] else 'local-workflow'
                     result['modality'] = 'image-text'
+                    result.setdefault('sourcePolicy', 'augmented')
+                    result.setdefault('scopeKind', 'default')
+                    result.setdefault('semanticReview', 'not_run')
+                    result.setdefault('answerStatus', 'answered' if result.get('online') else 'unavailable')
                     result['verification'] = result.get('verification', 'course-citations-only') if result.get('sources') else 'image-not-course-verified'
                     # Let the workflow exit its MCP session before returning.
                     # Closing at `done` can interrupt a no-evidence fallback that

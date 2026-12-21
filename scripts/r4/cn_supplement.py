@@ -1,6 +1,6 @@
 """Generate supplemental questions for leaf nodes still below 3 approved (or single-typed).
 
-Runs after the v2 audit + repair rounds. Uses the same real MiMo API and the same
+Runs after the v2 audit + repair rounds. Uses the same real DeepSeek API and the same
 structural precheck; outputs .tmp/r4-cn/supplement-questions.json (ids continue the
 nodeId-q<index> sequence) and audit chunks audit-v2-cn-r4-supplement-<n>.json.
 """

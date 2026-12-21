@@ -35,4 +35,4 @@
 
 每次请求前保守预留人民币1元，使用主平台预算对单次调用执行同样上限；累计预留3元，未超过授权上限。两个成功调用供应商报告共17940 tokens，按2026-10-21官方国内价格（输入1元/百万、输出2元/百万）估算合计0.020157元；首轮未知调用未退款或当成零费用。估算不是实际账单。
 
-价格来源：[MiMo 官方按量计费说明](https://mimo.mi.com/docs/en-US/price/pay-as-you-go)。验收预算预留和实际 usage 保存在 test-results/analysis-live/budget.json，未修改 .env 或输出密钥。
+价格来源：[DeepSeek 官方按量计费说明](https://mimo.mi.com/docs/en-US/price/pay-as-you-go)。验收预算预留和实际 usage 保存在 test-results/analysis-live/budget.json，未修改 .env 或输出密钥。

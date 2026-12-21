@@ -1,4 +1,4 @@
-"""Small, cached client for the project's configured MiMo API.
+"""Small, cached client for the project's configured DeepSeek API.
 
 Used by night content generation only. It never prints the API key and records
 model, tokens and call purpose in .tmp/ai-content/calls.jsonl. No pricing is known
@@ -20,7 +20,7 @@ CACHE = ROOT / '.tmp' / 'ai-content' / 'cache'
 LOG = ROOT / '.tmp' / 'ai-content' / 'calls.jsonl'
 DEFAULT_MODEL = 'deepseek-v4.1-flash'
 STRONG_MODEL = 'deepseek-v4.1-flash'
-SESSION_ID_ENV = 'MIMO_SESSION_ID'
+SESSION_ID_ENV = 'DEEPSEEK_SESSION_ID'
 DEFAULT_SESSION_SEED = 'xueya-copilot'
 
 
@@ -55,11 +55,11 @@ def load_env():
             if '=' in line and not line.lstrip().startswith('#'):
                 key, value = line.split('=', 1)
                 values[key.strip()] = value.strip().strip('"\'')
-    base = values.get('MIMO_BASE_URL') or os.environ.get('MIMO_BASE_URL')
-    key = values.get('MIMO_API_KEY') or os.environ.get('MIMO_API_KEY')
-    model = values.get('MIMO_MODEL') or os.environ.get('MIMO_MODEL') or 'deepseek-v4.1-flash'
+    base = values.get('DEEPSEEK_BASE_URL') or os.environ.get('DEEPSEEK_BASE_URL')
+    key = values.get('DEEPSEEK_API_KEY') or os.environ.get('DEEPSEEK_API_KEY')
+    model = values.get('DEEPSEEK_MODEL') or os.environ.get('DEEPSEEK_MODEL') or 'deepseek-v4.1-flash'
     if not base or not key:
-        raise RuntimeError('MIMO_API_NOT_CONFIGURED')
+        raise RuntimeError('DEEPSEEK_API_NOT_CONFIGURED')
     return base.rstrip('/'), key, model
 
 

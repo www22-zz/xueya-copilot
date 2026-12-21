@@ -117,7 +117,7 @@ def token_usage():
 
     2026-12-13 lead 统一切换到 OpenCode Go（deepseek-v4.1-flash）后，usage 带
     opencode.list_cost（挂牌价）与 opencode.allowance（Go 订阅实际扣减额度），cost=0 表示由 Go 额度覆盖。
-    本函数分别累计 mimo 旧端点阶段（无 billing）与 OpenCode 阶段，不虚构金额。
+    本函数分别累计 deepseek 旧端点阶段（无 billing）与 OpenCode 阶段，不虚构金额。
     """
     baseline = load_json(BASELINE) if BASELINE.exists() else {'callsLogBytes': 0}
     baseline_bytes = int(baseline.get('callsLogBytes') or 0)
@@ -129,7 +129,7 @@ def token_usage():
     text = raw[baseline_bytes:].decode('utf-8', errors='replace')
     buckets = {}
     unbilled = {'calls': 0, 'cachedCalls': 0, 'promptTokens': 0, 'completionTokens': 0,
-                'models': {}, 'note': '端点切换前的 mimo 调用，供应商未返回 billing（金额 unknown）'}
+                'models': {}, 'note': '端点切换前的 deepseek 调用，供应商未返回 billing（金额 unknown）'}
     for line in text.splitlines():
         if not line.strip():
             continue
@@ -194,8 +194,8 @@ def token_usage():
         'note': ('只统计 baseline 之后本 Agent 相关 purpose（r4dl:* 与 qa2:*本题 id*）的调用；'
                  '缓存命中不重复计费。2026-12-13 lead 统一切换文本模型为 deepseek-v4.1-flash。'),
         'modelSwitch': {'at': '2026-12-13T17:5x+0800', 'from': ['mimo-v2.6-flash', 'mimo-v2.6-pro'],
-                        'to': 'deepseek-v4.1-flash', 'reason': 'MiMo 账号余额 402；用户要求统一切换 OpenCode Go',
-                        'scope': '文本生成与审核；TTS/ASR 仍为独立 MiMo 音频账号'},
+                        'to': 'deepseek-v4.1-flash', 'reason': 'DeepSeek 账号余额 402；用户要求统一切换 OpenCode Go',
+                        'scope': '文本生成与审核；TTS/ASR 仍为独立 DeepSeek 音频账号'},
     }
 
 

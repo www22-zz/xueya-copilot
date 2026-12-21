@@ -1,7 +1,7 @@
 """R5 realtime AI original exam · real user path evidence runner.
 
 Copies the delivery database copy to the isolated .tmp/r5/db directory, starts the real
-application with load_config() (real MiMo provider from .env, real token/catalog gates),
+application with load_config() (real DeepSeek provider from .env, real token/catalog gates),
 registers a fresh local account through the real account HTTP API on that copy, submits a
 realtime AI exam request, polls the real stage/progress, then opens / saves / submits the
 generated paper. Evidence JSON, poll log and invocation/token statistics are written to
@@ -206,9 +206,9 @@ class RealtimeExamRunner:
         if not config.api_key:
             self.evidence['status'] = 'blocked'
             self.evidence['error'] = {'type': 'NoApiKey',
-                                      'message': 'MIMO_API_KEY 未配置，真实路径未执行'}
+                                      'message': 'DEEPSEEK_API_KEY 未配置，真实路径未执行'}
             self.save()
-            print('MIMO_API_KEY missing; real path was not executed', flush=True)
+            print('DEEPSEEK_API_KEY missing; real path was not executed', flush=True)
             return 3
         self.step('resume-database' if self.resume else 'copy-database',
                   database=str(database), ok=database.exists())

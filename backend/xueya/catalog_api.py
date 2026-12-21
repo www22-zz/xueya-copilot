@@ -57,7 +57,10 @@ def install_catalog(app):
     async def courses(request: Request):
         authorize(request)
         who = owner(request)
-        rows = repo().visible_courses(who)
+        catalog = repo()
+        rows = catalog.visible_courses(who)
+        if request.query_params.get('summary') == '1':
+            rows = [{**row, 'shelfSummary': catalog.shelf_summary(who, row['id'])} for row in rows]
         return success(courses=[{**row,
                                  'published': row['visibility'] == 'public' and row['status'] == 'published',
                                  'catalogOnly': row['kind'] == 'video_catalog'} for row in rows])

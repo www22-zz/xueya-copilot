@@ -366,7 +366,7 @@ def merge(course_file):
     questions = [item for chapter in chapters for item in chapter['questions']]
     payload = {'course': COURSE, 'chapters': chapters, 'questions': questions,
                'sources': COURSE_SOURCES,
-               'generatedBy': 'mimo:' + DEFAULT_MODEL, 'verifier': 'mimo:' + STRONG_MODEL}
+               'generatedBy': 'deepseek:' + DEFAULT_MODEL, 'verifier': 'deepseek:' + STRONG_MODEL}
     course_file.parent.mkdir(parents=True, exist_ok=True)
     course_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
     return payload

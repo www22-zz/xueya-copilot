@@ -19,7 +19,7 @@ def token_usage(key):
     """Sum real API usage for R4 DS/CO audit calls (purpose tags identify our questions).
 
     New model calls (OpenCode Go, deepseek-v4.1-flash) return billing.list_cost and
-    billing.allowance with cost=0 (covered by the Go subscription). Older MiMo calls
+    billing.allowance with cost=0 (covered by the Go subscription). Older DeepSeek calls
     returned no price at all; both kinds are reported separately instead of inventing
     a cost.
     """
@@ -71,7 +71,7 @@ def token_usage(key):
     elif len(billed) == len(rows):
         amount = ('OpenCode Go 订阅额度覆盖：每次响应 cost=0，账面 list_cost/allowance 已记录（见本文件）')
     elif billed:
-        amount = '部分调用由 OpenCode Go 额度覆盖（cost=0, list_cost/allowance 已记录），早期 MiMo 直连调用金额 unknown'
+        amount = '部分调用由 OpenCode Go 额度覆盖（cost=0, list_cost/allowance 已记录），早期 DeepSeek 直连调用金额 unknown'
     else:
         amount = 'unknown（供应商响应未返回费用）'
     return {'calls': len(rows),

@@ -1,4 +1,4 @@
-﻿const test=require('node:test');
+const test=require('node:test');
 const assert=require('node:assert/strict');
 const {readSSE}=require('../../shared/agent/sse.js');
 const {createChatService}=require('../../frontend/js/services/chat-service.js');
@@ -56,17 +56,26 @@ test('streamed chat renders answer text and accepts only a validated completion 
   assert.equal(sent.sources[0].id,'source-1');
 });
 
-test('stream EOF, malformed events and server errors show failure while retaining reference passages',async()=>{
-  const cases=[event({type:'content',text:'{"answer":"半段回答'}),'data: broken JSON\n\n',event({type:'error',error:'AI_UNAVAILABLE'})];
-  for(const stream of cases){
-    const service=createChatService({fetchImpl:async()=>new Response(body(stream),{headers:{'Content-Type':'text/event-stream'}})});
-    const result=await service.stream({question:'二叉搜索树的查找复杂度？',sources:L.sources});
+test('stream EOF after content keeps a partial result while failures without content stay unavailable',async()=>{
+  const serviceFor=stream=>createChatService({fetchImpl:async()=>new Response(body(stream),{headers:{'Content-Type':'text/event-stream'}})});
+  const partial=await serviceFor(event({type:'content',text:'{"answer":"半段回答'})).stream({question:'二叉搜索树的查找复杂度？',sources:L.sources});
+  assert.equal(partial.online,false);
+  assert.equal(partial.answerStatus,'partial');
+  assert.equal(partial.engine,'回答未完成');
+  assert.equal(partial.answer,'半段回答');
+  assert.equal(partial.answer.includes(partial.sources[0]?.quote),false);
+  assert.equal(partial.streamed,true);
+  assert.ok(partial.notices.some(notice=>notice.code==='STREAM_INTERRUPTED'));
+  assert.equal(partial.skipSuggestions,true);
+  assert.equal(partial.sources.length,0);
+  for(const stream of ['data: broken JSON\n\n',event({type:'error',error:'AI_UNAVAILABLE'})]){
+    const result=await serviceFor(stream).stream({question:'二叉搜索树的查找复杂度？',sources:L.sources});
     assert.equal(result.online,false);
     assert.equal(result.answerStatus,'unavailable');
     assert.equal(result.engine,'回答未完成');
-    assert.equal(result.answer.includes(result.sources[0]?.quote),false);
-    assert.equal(result.answer.includes('半段回答'),false);
-    assert.ok(result.sources.length);
+    assert.equal(result.answer.includes(L.sources[0]?.quote),false);
+    assert.deepEqual(result.sources,[]);
+    assert.equal(result.answer.includes('相关资料保留在下方'),false);
   }
 });
 
@@ -95,6 +104,21 @@ test('fixed practice client loads the built-in bank and uses its cached copy off
   await service.initialize();assert.equal(service.bank()[0].id,'h100-01');
   const offline=createPracticeClient({storage,request:async()=>{throw Error('offline');}});
   await offline.initialize();assert.equal(offline.bank()[0].id,'h100-01');assert.equal(offline.online,false);
+});
+
+test('practice reuses the authenticated workspace token for its initial bank load',async()=>{
+  const requests=[];
+  const service=createPracticeClient({storage:{getItem:()=>null,setItem(){}},request:async(path,options)=>{
+    requests.push(path);
+    assert.equal(options.headers['X-Xueya-Token'],'workspace-token');
+    if(path==='/api/practice/bank')return {ok:true,version:'current',questions:[{id:'h100-01'}]};
+    if(path==='/api/practice/state')return {ok:true,statuses:{},notes:{},serverSeq:0};
+    assert.fail('an already authenticated workspace must not bootstrap again');
+  }});
+  service.setToken('workspace-token');
+  await service.initialize();
+  assert.deepEqual(requests,['/api/practice/bank','/api/practice/state']);
+  assert.equal(service.bank().length,1);
 });
 
 test('workspace practice rejects an old backend and incomplete cached bank instead of an empty 408 list',async()=>{
@@ -163,7 +187,7 @@ test('workflow browser includes valid previous sources but does not resurrect de
     }});
     const result=await service.stream({question:'再解释一下',sources,previousSources:[L.sources[0]]},{workflow:true});
     assert.deepEqual(sent.context.previousSourceIds,sources.length?['source-1']:[]);
-    assert.deepEqual(result.sources.map(source=>source.id),sources.length?['source-1']:[]);
+    assert.deepEqual(result.sources,[]);
   }
 });
 
@@ -171,8 +195,37 @@ test('stream timeout falls back locally while a user cancellation wins over a qu
   const stalled=createChatService({streamTimeoutMs:15,fetchImpl:async()=>new Response(new ReadableStream(),{headers:{'Content-Type':'text/event-stream'}})});
   const result=await stalled.stream({question:'二叉搜索树',sources:L.sources});
   assert.equal(result.online,false);
-  assert.ok(result.sources.length);
+  assert.deepEqual(result.sources,[]);
+  assert.match(result.answer,/未完成/);
   const controller=new AbortController();
   const service=createChatService({fetchImpl:async()=>new Response(body(event({type:'content',text:'{"answer":"partial'})+event({type:'done',ok:true,answer:'should be cancelled',sources:[]})),{headers:{'Content-Type':'text/event-stream'}})});
   await assert.rejects(service.stream({question:'二叉搜索树',sources:L.sources},{signal:controller.signal,onUpdate(){controller.abort();}}),error=>error.name==='AbortError');
+});
+
+test('a throwing UI update handler cannot abort or break a healthy answer stream',async()=>{
+  const content=event({type:'content',text:'{"answer":"第一句。'})
+    +event({type:'content',text:'第二句。"}'})
+    +event({type:'done',ok:true,answer:'第一句。第二句。',answerStatus:'answered',sources:[],knowledgePoints:[],model:'controlled'});
+  const service=createChatService({fetchImpl:async()=>new Response(body(content),{headers:{'Content-Type':'text/event-stream'}})});
+  const originalError=console.error;let reported=0;console.error=()=>{reported+=1;};
+  let updates=0;
+  try{
+    const result=await service.stream({question:'测试更新异常。',sources:L.sources},{onUpdate(){updates+=1;throw new Error('UI_UPDATE_FAILED');}});
+    assert.equal(result.answerStatus,'answered');
+    assert.equal(result.answer,'第一句。第二句。');
+    assert.ok(updates>0);
+    assert.ok(reported>0);
+  }finally{console.error=originalError;}
+});
+
+test('an interrupted stream salvages a received JSON answer even when update callbacks failed',async()=>{
+  const content=event({type:'content',text:'{"answer":"已经收到的半段'});
+  const service=createChatService({fetchImpl:async()=>new Response(body(content),{headers:{'Content-Type':'text/event-stream'}})});
+  const originalError=console.error;console.error=()=>{};
+  try{
+    const result=await service.stream({question:'测试部分保留。',sources:L.sources},{onUpdate(){throw new Error('UI_UPDATE_FAILED');}});
+    assert.equal(result.answerStatus,'partial');
+    assert.equal(result.answer,'已经收到的半段');
+    assert.ok(result.notices.some(notice=>notice.code==='STREAM_INTERRUPTED'));
+  }finally{console.error=originalError;}
 });

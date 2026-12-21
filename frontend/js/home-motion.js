@@ -163,7 +163,7 @@
       listen(window, 'resize', queueIndicator, {passive: true});
       listen(window, 'hashchange', () => {
         clickScroll = null;
-        update();
+        requestAnimationFrame(() => { if (!home.hidden) update(); });
       });
       if ('ResizeObserver' in window) {
         const resize = observe(new ResizeObserver(queueIndicator));
@@ -621,7 +621,7 @@
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (document.hidden) return;
+        if (document.hidden || home.hidden) return;
         navigation.update();
         parallax.update();
         evidenceDepth.update();

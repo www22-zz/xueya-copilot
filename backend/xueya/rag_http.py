@@ -36,7 +36,8 @@ def read_env_file(file):
     return values
 
 
-def configured_service(platform, root):
+def configured_service(platform, root, *, connection_reuse=False, query_cache=False,
+                       query_cache_ttl=600.0, query_cache_max_entries=128):
     env = {**read_env_file(root / '.env'), **os.environ}
     # Optional team credentials are provisioned separately and stay outside Git.
     # Use the whole provider group, so a blank local template cannot mix providers.
@@ -57,9 +58,19 @@ def configured_service(platform, root):
                          (4096 if "8B" in env.get("RAG_EMBEDDING_MODEL", "") else 2048) if embedding_kind == "moark-qwen" else 1024)
     rerank = settings("RAG_RERANK", "https://api.jina.ai/v1")
     ocr = settings("RAG_OCR", "https://api.moark.com/v1" if ocr_kind == "moark-mineru" else "https://api.mistral.ai/v1")
-    return RagService(platform, embedding=(QwenEmbeddingProvider(platform, embedding, name="moark-qwen-embedding") if embedding_kind == "moark-qwen" else EmbeddingProvider(platform, embedding, name="jina-embedding")) if embedding else None,
-                      rerank=RerankProvider(platform, rerank, name="jina-rerank") if rerank else None,
-                      ocr=(MinerUProvider(platform, ocr, name="moark-mineru-ocr") if ocr_kind == "moark-mineru" else OcrProvider(platform, ocr, name="mistral-ocr")) if ocr else None)
+    rag = RagService(platform, embedding=(QwenEmbeddingProvider(platform, embedding, name="moark-qwen-embedding") if embedding_kind == "moark-qwen" else EmbeddingProvider(platform, embedding, name="jina-embedding")) if embedding else None,
+                     rerank=RerankProvider(platform, rerank, name="jina-rerank") if rerank else None,
+                     ocr=(MinerUProvider(platform, ocr, name="moark-mineru-ocr") if ocr_kind == "moark-mineru" else OcrProvider(platform, ocr, name="mistral-ocr")) if ocr else None)
+    for provider in (rag.embedding, rag.rerank, rag.ocr):
+        if provider is not None:
+            provider.reuse_http = bool(connection_reuse)
+    if query_cache and rag.embedding is not None:
+        from .embedding_cache import EmbeddingQueryCache
+        dimension = getattr(getattr(rag.embedding, "settings", None), "dimension", None)
+        rag.embedding.query_cache = EmbeddingQueryCache(ttl=query_cache_ttl,
+                                                       max_entries=query_cache_max_entries,
+                                                       dimension=dimension)
+    return rag
 
 
 def install_rag(app, *, service_factory=None):
@@ -76,8 +87,27 @@ def install_rag(app, *, service_factory=None):
         async with previous(host):
             require(host.state.platform is not None, "RAG_REQUIRES_PLATFORM")
             factory = host.state.rag_service_factory
-            host.state.rag = factory(host.state.platform) if factory else configured_service(host.state.platform, host.state.config.root)
-            yield
+            config = host.state.config
+            host.state.rag = (factory(host.state.platform) if factory else configured_service(
+                host.state.platform, config.root,
+                connection_reuse=getattr(config, "embedding_connection_reuse", False),
+                query_cache=getattr(config, "embedding_query_cache", False),
+                query_cache_ttl=getattr(config, "embedding_query_cache_ttl", 600.0),
+                query_cache_max_entries=getattr(config, "embedding_query_cache_max_entries", 128)))
+            if hasattr(host.state.rag, "configure_optimization"):
+                host.state.rag.configure_optimization(
+                    snapshot_cache=getattr(config, "retrieval_snapshot_cache", False),
+                    parallel_retrieval=getattr(config, "retrieval_parallel", False))
+            try:
+                yield
+            finally:
+                for provider in (getattr(host.state.rag, "embedding", None), getattr(host.state.rag, "rerank", None), getattr(host.state.rag, "ocr", None)):
+                    closer = getattr(provider, "aclose", None)
+                    if callable(closer):
+                        try:
+                            await closer()
+                        except Exception:
+                            pass
     app.router.lifespan_context = lifespan
     router = APIRouter(prefix="/api/platform/rag")
 
@@ -110,16 +140,24 @@ def install_rag(app, *, service_factory=None):
             from .rag_scope_adapter import public_api_value
             return success(evidence=public_api_value(rag.p,evidence,scope.course_id))
         if operation == "read" and not post:
-            from .rag_scope_adapter import is_platform_source, public_source_projection
+            from .rag_scope_adapter import ScopeAdapter, is_platform_source, public_source_projection
             source_id = q.get("sourceId")
-            from .rag_scope_adapter import ScopeAdapter
             adapter = ScopeAdapter(rag.p, scope.user_id)
             origin, original = adapter.resolve_source(source_id, scope.course_id)
             source = adapter.read(rag, source_id, scope.course_id)
             doc = rag.document(origin, source.get('documentId'), active=True) if source.get('documentId') else None
-            if is_platform_source(source, origin, doc):
-                return success(source=public_source_projection(source, True), protected=True)
-            return success(**rag.context(origin, original))
+            context = rag.context(origin, original)
+            public_platform = is_platform_source(source, origin, doc)
+            safe_source = public_source_projection(source, public_platform)
+            if not public_platform:
+                for field in ('start', 'end', 'blockId'):
+                    if field in source:
+                        safe_source[field] = source[field]
+            parent = context.get('parent') or {}
+            safe_parent = {key: parent[key] for key in ('id', 'type', 'text', 'start', 'end', 'page') if key in parent}
+            original_info = context.get('original') or {}
+            safe_original = {key: original_info[key] for key in ('documentId', 'page') if key in original_info}
+            return success(source=safe_source, parent=safe_parent, original=safe_original)
         if operation == "validate" and post:
             from .rag_scope_adapter import ScopeAdapter
             adapter = ScopeAdapter(rag.p, scope.user_id)
@@ -130,17 +168,10 @@ def install_rag(app, *, service_factory=None):
                 valid = False
             return success(valid=valid)
         if operation == "export" and not post:
-            from .rag_scope_adapter import is_platform_document
-            doc = rag.document(scope, q.get("documentId"), active=True)
-            if is_platform_document(doc, scope):
-                return success(id=doc["id"], name=doc["name"], protected=True, chunks=[])
-            return success(**rag.export(scope, q.get("documentId")))
+            from .rag_scope_adapter import public_api_value
+            return success(**public_api_value(rag.p, rag.export(scope, q.get("documentId")), scope.course_id))
         if operation == "original" and not post:
-            from .rag_scope_adapter import is_platform_document
-            from fastapi.responses import JSONResponse
             doc = rag.document(scope, q.get("documentId"), active=True)
-            if is_platform_document(doc, scope):
-                return JSONResponse({"ok": False, "error": "FORBIDDEN_PLATFORM_DOCUMENT"}, status_code=403)
             return Response(rag.p.files.read(doc["fileHash"]), media_type="application/octet-stream", headers={"Content-Disposition": "attachment; filename*=UTF-8''"+quote(doc["name"], safe="")})
         if operation == "correct" and post:
             require(type(value.get("version")) is int and value["version"] > 0, "INVALID_VERSION")

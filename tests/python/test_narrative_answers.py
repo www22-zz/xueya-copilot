@@ -46,7 +46,7 @@ async def test_code_subscripts_survive_narrative_review():
     assert result['answer'] == prose + ' [1]'
 
 @pytest.mark.asyncio
-async def test_document_question_sends_mimo_prose_to_sse(platform):
+async def test_document_question_sends_deepseek_prose_to_sse(platform):
     rag = RagService(platform)
     job = await completed(platform, rag.upload(platform.scope(), '# Stack\n\n栈遵循后进先出，取栈顶只读取而不删除，出栈会删除栈顶。'.encode(), 'stack.md', 'narrative'))
     source = next(s for s in rag.sources(platform.scope()) if s['blockType'] == 'paragraph')
@@ -63,37 +63,35 @@ async def test_document_question_sends_mimo_prose_to_sse(platform):
             body = json.loads(messages[-1]['content'])
             return {'content': json.dumps({'verdicts': [{'index': i, 'status': 'supported'} for i in range(len(body['claims']))]})}
     agent = Agent(Model(), platform); agent.rag = rag
-    events = [e async for e in agent.workflow({'question': '解释栈的顺序和取栈顶与出栈的区别', 'documentIds': [job['result']['documentId']]})]
+    events = [e async for e in agent.workflow({'question': '解释栈的顺序和取栈顶与出栈的区别',
+                                                'documentIds': [job['result']['documentId']], 'sourcePolicy': 'strict'})]
     final = events[-1]
     assert final['answer'] == PROSE + ' [1]'
     assert json.loads(''.join(e['text'] for e in events if e['type'] == 'content'))['answer'] == final['answer']
     assert final['sources'] == [source['id']]
+    assert final['sourcePolicy'] == 'strict' and final['semanticReview'] == 'claims-and-prose'
     assert 'claims只是后台证据核对笔记' in calls[0][0]['content']
 
 @pytest.mark.asyncio
-async def test_connection_failure_switches_to_source_free_request_on_fresh_client(platform):
+async def test_connection_failure_does_not_retry_or_switch_to_a_source_free_general_request(platform):
     import httpx
-    from backend.xueya.provider import MimoProvider
-    from test_rag_general_fallback import course, wire_text
-    rag, doc = await course(platform)
+    from backend.xueya.provider import DeepSeekProvider
+    stack = {'id': 'narrative-stack-source', 'documentId': 'narrative-stack-doc', 'title': '栈',
+             'location': '第1页', 'quote': '栈遵循后进先出，只在栈顶插入和删除。', 'keywords': ['栈', '后进先出']}
+    platform.repo.put(platform.scope(), 'source', stack['id'], stack, 0)
     requests = []
     def upstream(request):
         requests.append(json.loads(request.content))
-        if len(requests) == 1:
-            raise httpx.RemoteProtocolError('controlled disconnect')
-        return wire_text('A stack is last in, first out.')
-    class Provider(MimoProvider):
-        clients = 0
-        def new_client(self, timeout):
-            self.clients += 1
-            return super().new_client(timeout)
-    provider = Provider(Config(api_key='fixture-only', rag_general_fallback=True), platform, httpx.MockTransport(upstream))
-    agent = Agent(provider, platform); agent.rag = rag
+        raise httpx.RemoteProtocolError('controlled disconnect')
+    provider = DeepSeekProvider(Config(api_key='fixture-only', rag_general_fallback=True), platform, httpx.MockTransport(upstream))
+    agent = Agent(provider, platform)
     async with provider.connection_pool():
-        final = [e async for e in agent.workflow({'question': '解释栈的操作顺序', 'documentIds': [doc]})][-1]
-    assert len(requests) == 2 and provider.clients == 2
-    assert final['engine'] == 'general-chat' and final['sources'] == []
-    assert requests[0]['messages'] != requests[1]['messages']
+        final = [e async for e in agent.workflow({'question': '栈遵循什么原则？', 'documentIds': [stack['documentId']]})][-1]
+    assert len(requests) == 1, 'augmented failure must not retry or switch to a source-free general request'
+    assert final['answerStatus'] == 'unavailable' and final['sourcePolicy'] == 'augmented'
+    assert final['engine'] == 'general-chat-unavailable' and final['verification'] == 'not-generated'
+    assert 'fallback' not in final
+    assert final['sources'] == [stack['id']], 'already-retrieved evidence remains visible for the user to verify'
 
 @pytest.mark.asyncio
 async def test_inline_citations_remain_inline_without_duplicate_trailer():
@@ -108,7 +106,7 @@ async def test_prose_cannot_smuggle_unknown_citation():
         await finalize_answer(json.dumps(payload('Unsupported source [99]')), [SOURCE], 'fixture', review=Reviewer(), narrative=True)
 
 @pytest.mark.asyncio
-async def test_numeric_course_answer_is_integrated_by_mimo_before_publication(platform):
+async def test_numeric_course_answer_is_integrated_by_deepseek_before_publication(platform):
     from scripts.eval_stack_queue import chapter_sources
     _, parsed, doc, _ = chapter_sources(corrected=True)
     rag = RagService(platform)
@@ -131,8 +129,10 @@ async def test_numeric_course_answer_is_integrated_by_mimo_before_publication(pl
             batch = json.loads(messages[-1]['content'])['claims']
             return {'content': json.dumps({'verdicts': [{'index': i, 'status': 'supported'} for i in range(len(batch))]})}
     agent = Agent(Model(), platform); agent.rag = rag
-    final = [e async for e in agent.workflow({'question': '循环队列数组长度为8，front=6，rear=2，有多少元素，最多存几个？', 'documentIds': [doc['id']]})][-1]
+    final = [e async for e in agent.workflow({'question': '循环队列数组长度为8，front=6，rear=2，有多少元素，最多存几个？',
+                                                'documentIds': [doc['id']], 'sourcePolicy': 'strict'})][-1]
     assert len(calls) == 1
     assert '独立核算' in calls[0][0]['content']
     assert final['answer'].startswith(prose)
-    assert final['engine'] == 'xiaomi-mimo' and final['verification'] == 'reviewed-narrative'
+    assert final['engine'] == 'deepseek' and final['verification'] == 'reviewed-narrative'
+    assert final['sourcePolicy'] == 'strict' and final['semanticReview'] == 'claims-and-prose'

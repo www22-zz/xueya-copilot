@@ -4,6 +4,8 @@ import json
 import os
 import secrets
 import socket
+import tempfile
+from pathlib import Path
 from uuid import uuid4
 import uvicorn
 from .app import create_app
@@ -41,9 +43,31 @@ def pid_alive(pid):
         return True
 
 
+def prepare_temp_directory(data_dir):
+    """Keep SQLite and parser temporary files writable on Windows local hosts."""
+    def check(directory):
+        probe = directory / ('xueya-temp-' + uuid4().hex)
+        with probe.open('xb'):
+            pass
+        probe.unlink()
+
+    # A successful Python file probe in the system TEMP directory is not
+    # sufficient for SQLite's temporary files during a large transaction.
+    # Keep both SQLite and parser temporaries in the workspace's writable
+    # local data directory, including when Windows TEMP is configured.
+    directory = data_dir / 'temp'
+    directory.mkdir(parents=True, exist_ok=True)
+    check(directory)
+    for name in ('TMP', 'TEMP', 'TMPDIR', 'SQLITE_TMPDIR'):
+        os.environ[name] = str(directory)
+    tempfile.tempdir = str(directory)
+
+
 async def serve():
     config = load_config()
     config.data_dir.mkdir(parents=True, exist_ok=True)
+    if os.name == 'nt':
+        prepare_temp_directory(config.data_dir)
     lock = config.data_dir / "server.json"
     if lock.exists():
         old = json.loads(lock.read_text(encoding="utf-8"))

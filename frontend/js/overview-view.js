@@ -89,7 +89,7 @@
               </div>
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-primary text-xs font-semibold">
                 <span class="material-symbols-outlined text-[13px]">neurology</span>
-                MiMo 启发式引擎就绪
+                DeepSeek 启发式引擎就绪
               </span>
             </div>
             

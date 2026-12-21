@@ -4,6 +4,7 @@
 const BANK='xueya-practice-bank';
 function createPracticeClient({request,storage=globalThis.localStorage,accountId='local',getCourseId=null,workspaceMode=false,now=()=>new Date().toISOString()}={}){
   let token='',loaded=false,bank=null,bankVersion='',serverState={serverSeq:0,statuses:{},notes:{}},online=globalThis.navigator?globalThis.navigator.onLine!==false:true;
+  let authVerifiedAt=0;
   const listeners=new Set();
   let catalogInfo={generations:[]},loadedCourse=null;
   const course=()=>workspaceMode?'workspace-v1':getCourseId?.()||'';
@@ -24,16 +25,18 @@ function createPracticeClient({request,storage=globalThis.localStorage,accountId
     const body=options.body===undefined?undefined:JSON.stringify(options.body);
     options.signal?.throwIfAborted();
     if(request){const result=await request(path,{...options,headers,body});options.signal?.throwIfAborted();return result;}
-    const response=await fetch(path,{method:options.method||'GET',headers,body,signal:options.signal||AbortSignal.timeout(options.timeout||5000)});
+    const response=await fetch(path,{method:options.method||'GET',headers,body,signal:options.signal||AbortSignal.timeout(options.timeout||10000)});
     let data;try{data=await response.json();}catch{throw Object.assign(new Error('PRACTICE_RESPONSE_INVALID'),{code:'PRACTICE_RESPONSE_INVALID'});}
     if(!response.ok||!data.ok)throw Object.assign(new Error(data.error||'PRACTICE_REQUEST_FAILED'),{code:data.error||'PRACTICE_REQUEST_FAILED'});
     return data;
   }
   function call(path,options={}){return send('/api/practice'+path,options);}
-  async function authenticate(){
-    const status=await send('/api/account/status',{timeout:3000});
-    if((status.username||'local')!==accountId||(status.configured&&!status.authenticated))throw Object.assign(Error('请重新登录原账号后同步'),{code:'AUTH_REQUIRED'});
-    const boot=await send('/api/platform/bootstrap',{timeout:3000});token=boot.token||'';
+  async function authenticate(force=false){
+    if(token&&!force&&authVerifiedAt&&Date.now()-authVerifiedAt<60000)return;
+    const status=await send('/api/account/status',{timeout:10000});
+    if((status.username||'local')!==accountId||(status.configured&&!status.authenticated)){authVerifiedAt=0;throw Object.assign(Error('请重新登录原账号后同步'),{code:'AUTH_REQUIRED'});}
+    if(!token){const boot=await send('/api/platform/bootstrap',{timeout:60000});token=boot.token||'';}
+    authVerifiedAt=Date.now();
   }
   async function refreshState(){await authenticate();const result=await call('/state');serverState=result;loaded=true;online=true;return result;}
   async function refreshBank(){
@@ -43,17 +46,34 @@ function createPracticeClient({request,storage=globalThis.localStorage,accountId
     if(requestedCourse===course()&&catalog?.ok)saveCache(catalog.version,catalog.questions,catalog);
     return catalog;
   }
-  async function initialize(){
-    try{await authenticate();}catch{offline();}
+  async function refreshInBackground(refreshBankFirst=true){
     try{
+      if(!token)await authenticate();
+      if(refreshBankFirst)await refreshBank();
+      else await authenticate();
+      const state=await call('/state');
+      if(state&&state.ok){serverState=state;loaded=true;online=true;authVerifiedAt=Date.now();}
+    }catch{offline();}
+    finally{emit();}
+  }
+  async function initialize(options={}){
+    const cached=loadCache();
+    if(options.cacheFirst&&cached){
+      online=globalThis.navigator?globalThis.navigator.onLine!==false:true;
+      emit();
+      void refreshInBackground(false);
+      return {version:bankVersion,count:(bank||[]).length};
+    }
+    try{
+      if(!token)await authenticate();
       await refreshBank();
     }catch(error){
-      if(!loadCache())throw error.code==='WORKSPACE_BANK_OUTDATED'?error:Object.assign(new Error('BANK_UNAVAILABLE'),{code:'BANK_UNAVAILABLE'});
+      if(!cached&&!loadCache())throw ['WORKSPACE_BANK_OUTDATED','AUTH_REQUIRED','LOGIN_REQUIRED','ACCOUNT_CHANGED'].includes(error.code)?error:Object.assign(new Error('BANK_UNAVAILABLE'),{code:'BANK_UNAVAILABLE'});
       offline();
     }
     try{
       const state=await call('/state');
-      if(state&&state.ok){serverState=state;loaded=true;online=true;}
+      if(state&&state.ok){serverState=state;loaded=true;online=true;authVerifiedAt=Date.now();}
     }catch{offline();}
     emit();
     return {version:bankVersion,count:(bank||[]).length};
@@ -75,6 +95,7 @@ function createPracticeClient({request,storage=globalThis.localStorage,accountId
         await authenticate();
         const result=await call('/ops',{method:'POST',body:{ops,deviceTag:now()}});
         online=true;emit();
+        try{if(typeof globalThis.dispatchEvent==='function'&&typeof Event==='function')globalThis.dispatchEvent(new Event('xueya:practice-changed'));}catch{}
         return result;
       }catch(error){offline();throw error;}
     },
@@ -82,7 +103,7 @@ function createPracticeClient({request,storage=globalThis.localStorage,accountId
       const result=await call('/notes/'+encodeURIComponent(questionId),{signal});
       return result&&result.ok?result.note:null;
     },
-    setToken(value){token=value||'';},
+    setToken(value){const next=value||'';if(next!==token)authVerifiedAt=0;token=next;},
     async analysisList(){await authenticate();return call('/analysis');},
     async analysisSources(){await authenticate();return call('/analysis/sources');},
     async updateAnalysisSchedule(value){await authenticate();return call('/analysis/schedule',{method:'POST',body:value});},

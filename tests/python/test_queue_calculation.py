@@ -1,5 +1,6 @@
 """Independent local checks for the narrowly supported textbook conventions."""
 import pytest
+import json
 from backend.xueya.queue_calculation import answer
 from backend.xueya.agent import Agent
 from backend.xueya.config import Config
@@ -107,21 +108,39 @@ async def test_calculation_does_not_read_beyond_a_narrow_source_selection(platfo
     assert result.get('verification') != 'calculated-from-cited-rules'
 
 
-async def test_host_only_rule_sources_are_not_forwarded_to_the_planner(platform, monkeypatch):
+async def test_host_only_rule_sources_are_not_forwarded_to_default_augmented_generation(platform, monkeypatch):
     _, parsed, doc, _ = chapter_sources(corrected=True)
     rag = RagService(platform)
     platform.repo.put(platform.scope(), 'document', doc['id'], {**doc, 'contentRevision': 0, 'kind': 'pdf',
         'fileHash': parsed['fileHash'], 'chunks': [], 'originalAvailable': False}, 0)
     with platform.db.transaction():
         rag._publish(platform.scope(), rag.document(platform.scope(), doc['id']), parsed)
-    captured = []
+    planner_calls, prompts = [], []
     async def planner(agent, request, context, scope, stored):
-        captured.append((dict(request), context))
+        planner_calls.append((dict(request), context))
         yield {'type': 'done', 'ok': True, 'answer': '受控结果', 'sources': [], 'engine': 'local-workflow', 'model': 'controlled'}
     monkeypatch.setattr('backend.xueya.learning_integration.stream_readonly_agent', planner)
     class Model:
         config = Config(api_key='offline-only')
+        async def stream(self, messages, **kwargs):
+            prompts.append(messages)
+            yield {'type': 'content', 'text': '循环队列遵循先进先出，队满时保留一个空位 [1]。', 'model': 'controlled'}
     agent = Agent(Model(), platform);agent.rag = rag
-    _ = [event async for event in agent.workflow({'question': '跨文档解释循环队列并证明算法正确性', 'documentIds': [doc['id']]})]
-    assert captured and '_calculationSources' not in captured[0][0]
-    assert len(captured[0][1]['library']) <= 48
+    events = [event async for event in agent.workflow({'question': '跨文档解释循环队列并证明算法正确性', 'documentIds': [doc['id']]})]
+    result = events[-1]
+    # 新协议：这句话不是显式多步学习规划任务，不应自动进入 Planner，而是普通一次 Markdown 生成。
+    assert planner_calls == []
+    assert len(prompts) == 1 and 'agent' not in result
+    assert result['engine'] == 'augmented-rag' and result['answerStatus'] == 'answered'
+    assert result['verification'] == 'sources-validated' and result['sourcePolicy'] == 'augmented'
+    assert 'calculation' not in result
+    # 该次生成的提示只带当前检索命中的少量资料；不得把 _calculationSources 整库 host-only 规则发给模型。
+    prompt_text = prompts[0][-1]['content']
+    prompt = json.loads(prompt_text.split('\n', 1)[1])
+    assert '_calculationSources' not in prompt_text and 'calculationSources' not in prompt
+    assert set(prompt) <= {'question', 'history', 'sources', 'webSearch', 'notices', 'taskContext'}
+    all_sources = rag.sources(platform.scope())
+    assert 0 < len(prompt['sources']) <= 6 < len(all_sources)
+    prompt_texts = [row['text'] for row in prompt['sources']]
+    assert any(source['quote'] not in prompt_text for source in all_sources)
+    assert [row['citation'] for row in prompt['sources']] == ['[%d]' % index for index in range(1, len(prompt['sources']) + 1)]

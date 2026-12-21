@@ -1,4 +1,4 @@
-r"""真实 MiMo TTS / ASR / 图像理解链路验证（任务卡 task-26）。
+r"""真实 DeepSeek TTS / ASR / 图像理解链路验证（任务卡 task-26）。
 
 做法（与任务卡一致）：
 1. load_config() 覆盖 data_dir 到 .tmp/media-verify/<run>/data，真实 create_app + TestClient；
@@ -12,9 +12,9 @@ r"""真实 MiMo TTS / ASR / 图像理解链路验证（任务卡 task-26）。
 证据中不写入 API Key、Authorization、完整音频 base64。
 
 运行：
-  .venv\Scripts\python.exe scripts\r7\verify_mimo_media_chain.py
+  .venv\Scripts\python.exe scripts\r7\verify_deepseek_media_chain.py
 只根据已有原始结果重算检查项（不发起任何调用）：
-  .venv\Scripts\python.exe scripts\r7\verify_mimo_media_chain.py --recompute .tmp/media-verify/<run>
+  .venv\Scripts\python.exe scripts\r7\verify_deepseek_media_chain.py --recompute .tmp/media-verify/<run>
 """
 from __future__ import annotations
 
@@ -40,11 +40,11 @@ import httpx
 from fastapi.testclient import TestClient
 
 from backend.agent.media_audio import wav_info
-from backend.providers.mimo import MODELS
+from backend.providers.deepseek import MODELS
 from backend.xueya.account_scope import account_owner, bind_owner
 from backend.xueya.app import create_app
 from backend.xueya.config import load_config
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 TTS_TEXT = "三角形有三条边，三个内角的和是一百八十度。"
 TTS_VOICES = ("mimo_default", "冰糖", "苏打")
@@ -157,7 +157,7 @@ def evaluate(results):
 
     check("text_model_is_deepseek_v4.1-flash", cfg.get("textModel") == TEXT_MODEL, cfg.get("textModel"))
     check("text_base_url_is_opencode", "opencode.ai" in host_of(cfg.get("textBaseUrl")), host_of(cfg.get("textBaseUrl")))
-    check("audio_base_url_is_mimo", host_of(cfg.get("audioBaseUrl")) == "api.xiaomimimo.com",
+    check("audio_base_url_is_deepseek", host_of(cfg.get("audioBaseUrl")) == "api.xiaomimimo.com",
           host_of(cfg.get("audioBaseUrl")))
     check("audio_model_is_mimo-v2.5-tts", cfg.get("audioModel") == "mimo-v2.5-tts", cfg.get("audioModel"))
     check("asr_model_is_mimo-v2.5-asr", cfg.get("asrModel") == "mimo-v2.5-asr", cfg.get("asrModel"))
@@ -168,7 +168,7 @@ def evaluate(results):
           {"audio": cfg.get("audioKeyPresent"), "image": cfg.get("imageKeyPresent")})
     check("audio_base_url_not_text_base_url",
           host_of(cfg.get("audioBaseUrl")) != host_of(cfg.get("textBaseUrl")), None)
-    check("audio_image_base_urls_are_mimo", host_of(cfg.get("imageBaseUrl")) == "api.xiaomimimo.com",
+    check("audio_image_base_urls_are_deepseek", host_of(cfg.get("imageBaseUrl")) == "api.xiaomimimo.com",
           host_of(cfg.get("imageBaseUrl")))
 
     account = results.get("account") or {}
@@ -216,13 +216,13 @@ def evaluate(results):
     asr_calls = [c for c in calls if c.get("model") == cfg.get("asrModel")]
     image_calls = [c for c in calls if c.get("model") == cfg.get("imageModel")]
     text_calls = [c for c in calls if c.get("model") == cfg.get("textModel")]
-    check("tts_calls_hit_mimo_base_url",
+    check("tts_calls_hit_deepseek_base_url",
           len(tts_calls) == len(TTS_VOICES) and all(c["host"] == "api.xiaomimimo.com" and c["status"] == 200 for c in tts_calls),
           [{"host": c["host"], "model": c["model"], "status": c["status"]} for c in tts_calls])
-    check("asr_call_hit_mimo_base_url",
+    check("asr_call_hit_deepseek_base_url",
           len(asr_calls) == 1 and asr_calls[0]["host"] == "api.xiaomimimo.com" and asr_calls[0]["status"] == 200,
           [{"host": c["host"], "model": c["model"], "status": c["status"]} for c in asr_calls])
-    check("image_call_hit_mimo_base_url",
+    check("image_call_hit_deepseek_base_url",
           len(image_calls) == 1 and image_calls[0]["host"] == "api.xiaomimimo.com" and image_calls[0]["status"] == 200,
           [{"host": c["host"], "model": c["model"], "status": c["status"]} for c in image_calls])
     check("text_call_hit_opencode_with_text_model",
@@ -230,7 +230,7 @@ def evaluate(results):
           [{"host": c["host"], "path": c["path"], "model": c["model"], "status": c["status"]} for c in text_calls])
     check("no_media_model_on_text_endpoint", all("opencode.ai" not in c["host"] for c in tts_calls + asr_calls + image_calls),
           [c["host"] for c in tts_calls + asr_calls + image_calls])
-    check("no_mimo_text_model_on_opencode_endpoint", all("xiaomimimo" not in c["host"] for c in text_calls),
+    check("no_deepseek_text_model_on_opencode_endpoint", all("xiaomideepseek" not in c["host"] for c in text_calls),
           [c["host"] for c in text_calls])
 
     media = [item for item in invocations if item.get("capability") in ("tts", "asr", "image")]
@@ -305,14 +305,14 @@ def write_evidence(results):
     results.setdefault("artifacts", {})["results"] = rel(results_path)
     docs_dir = ROOT / "docs" / "redesign" / "第二轮整改" / "R4_证据" / "media"
     docs_dir.mkdir(parents=True, exist_ok=True)
-    evidence_path = docs_dir / ("mimo-media-verification-" + str(results["runId"]) + ".json")
+    evidence_path = docs_dir / ("deepseek-media-verification-" + str(results["runId"]) + ".json")
     results["artifacts"]["evidence"] = rel(evidence_path)
     evidence_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     return results
 
 
 def main():
-    parser = argparse.ArgumentParser(description="真实 MiMo TTS/ASR/图像理解链路验证")
+    parser = argparse.ArgumentParser(description="真实 DeepSeek TTS/ASR/图像理解链路验证")
     parser.add_argument("--image", default=str(ROOT / ".tmp" / "media-verify" / "inputs" / "arithmetic.png"))
     parser.add_argument("--text-max-tokens", type=int, default=256, help="文本探针 max_output_tokens（仅 1 次调用）")
     parser.add_argument("--recompute", default="", help="已有 run 目录：只重算检查项，不发起任何调用")
@@ -372,7 +372,7 @@ def main():
     }
 
     recorder = RecordingTransport()
-    provider = MimoProvider(config, transport=recorder)
+    provider = DeepSeekProvider(config, transport=recorder)
     app = create_app(config, provider=provider, start_jobs=False)
     username = "mediaverify-" + run_id
 

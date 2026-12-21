@@ -1,4 +1,4 @@
-"""Explicit one-shot MiMo fallback, isolated from course evidence and citations."""
+"""Explicit one-shot DeepSeek fallback, isolated from course evidence and citations."""
 from contextlib import aclosing
 import json
 import logging
@@ -13,6 +13,7 @@ REASONS = frozenset({
     'AI_INVALID_RESPONSE', 'AI_INVALID_RESPONSE_FORMAT', 'INVALID_CLAIM_EVIDENCE',
     'INVALID_CLAIMS', 'UNSUPPORTED_CLAIM', 'INVALID_CITATION',
     'AI_UNEXPECTED_TOOL_CALL', 'AI_GENERATION_FAILED', 'AI_TIMEOUT', 'AI_UNAVAILABLE',
+    'AI_CONNECTION_FAILED',
 })
 PREFIX = ''
 
@@ -93,7 +94,7 @@ async def stream_general_fallback(agent, request, scope, failure):
                        'verification': 'general-knowledge-not-course-verified', 'fallback': metadata,
                        'workflow': {'intent': 'general-fallback', 'steps': steps}}
                 return
-        steps.append({'stage': 'general-fallback', 'status': 'degraded', 'label': 'MiMo自主回答也未完成，已停止自动调用'})
+        steps.append({'stage': 'general-fallback', 'status': 'degraded', 'label': 'DeepSeek自主回答也未完成，已停止自动调用'})
         yield {'type': 'workflow', **steps[-1], 'resetAnswer': True, 'fallback': metadata}
         yield {'type': 'done', 'ok': True, 'answer': '本轮回答未能完成。已停止自动调用，没有循环重试；请稍后手动重试。',
                'sources': [], 'sourceObjects': [], 'sourceDetails': [], 'claims': [], 'knowledgePoints': [],

@@ -115,7 +115,7 @@ test('ordinary conversation follow-up carries its kind through the browser reque
   const autonomous=workspace.historyFor('那再举个例子');
   assert.equal(autonomous.previousAnswerKind,'general');
   assert.deepEqual(autonomous.previousSources,[],'do not resurrect an older RAG citation');
-  state.messages.push({role:'ai',engine:'MiMo 自主回答',text:'旧版本保存的自主回答。',sources:[]});
+  state.messages.push({role:'ai',engine:'DeepSeek 自主回答',text:'旧版本保存的自主回答。',sources:[]});
   assert.equal(workspace.historyFor('旧记录还能继续追问吗').previousAnswerKind,'general','legacy branded engines keep their general meaning');
 });
 

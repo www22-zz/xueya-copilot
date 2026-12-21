@@ -572,10 +572,19 @@ def test_http_install_auth_isolation_links_and_retry(tmp_path):
         assert bob_summary['summary']['attempts']['total'] == 0
         assert bob_summary['summary']['masteredNodes'] == 0
         assert client.get(API + '/review', headers=bob).json()['count'] == 0
+        bob_overview = client.get(API + '/review?overview=1', headers=bob).json()
+        assert bob_overview['count'] == 0
+        assert bob_overview['overview']['summary']['summary'] == bob_summary['summary']
         alice = _login(client, 'alice', 'Password123')
         review = client.get(API + '/review', headers=alice).json()
         assert review['count'] == 1 and review['questions'][0]['questionId'] == 'q-wrong'
         assert review['questions'][0]['answer'] == 0
+        overview = client.get(API + '/review?overview=1', headers=alice).json()
+        assert overview['questions'] == review['questions']
+        assert overview['overview']['summary']['summary'] == summary['summary']
+        for name, endpoint in [('weak', '/weak-points'), ('mastery', '/mastery')]:
+            separate = client.get(API + endpoint, headers=alice).json()
+            assert overview['overview'][name] == {key: value for key, value in separate.items() if key != 'ok'}
         # Retry: public body only, idempotent, never crosses owners.
         retry = client.post(API + '/retry', headers=alice,
                             json={'questionIds': ['q-wrong', 'q-personal'], 'operationId': 'http-retry-1',

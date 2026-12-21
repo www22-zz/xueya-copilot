@@ -1,19 +1,19 @@
 {
   "schema": "portable-stack-queue-v1",
   "materialSha256": "7a36da9a2a222b39d22c13a720f587f7f2d21073dbfbcccc9b2769c222d0652a",
-  "cacheSha256": "9aa69ea8996b1425fcfabd58b08d71220012848a60cad0c24945d15fa1f11414",
-  "compressedSha256": "b7d88f50f1f465983b7d04f86d6cc3e26dce70f50b11d7fd5b6a713216170926",
+  "cacheSha256": "555b91497b05cc5c18e05d0e1faa6edf72b635667906cbfaada1a2db1cbe7f6a",
+  "compressedSha256": "a69a265bd72db23a521543b966cd5e2d13d25ff574f35e8345de0472d7b656cd",
   "sourceCount": 178,
   "identity": {
     "provider": "https://api.moark.com/v1",
-    "model": "Qwen3-VL-Embedding-2B",
+    "model": "Qwen3-VL-Embedding-8B",
     "revision": "1",
     "adapter": "moark-qwen-text-v2",
-    "dimension": 2048,
+    "dimension": 4096,
     "normalized": true,
     "documentTask": "text",
     "queryTask": "text"
   },
-  "uncompressedBytes": 11512084,
+  "uncompressedBytes": 15706329,
   "vectorFile": "vectors.json.gz"
 }

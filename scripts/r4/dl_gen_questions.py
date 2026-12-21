@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为深度学习课程 147 个命题槽生成原创候选题目（真实 MiMo API，小批量 3 题，可续跑）。
+"""为深度学习课程 147 个命题槽生成原创候选题目（真实 DeepSeek API，小批量 3 题，可续跑）。
 
 - 输入：.tmp/r4-dl/plan.json（49 叶 × 3 题：single + fill + short/multiple）与 content-pack.json
 - 每题先过本地生产结构检查（backend.xueya.question_audit.structural_check）与题型专项检查，

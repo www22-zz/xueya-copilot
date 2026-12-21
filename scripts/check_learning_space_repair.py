@@ -11,7 +11,7 @@ import tempfile
 import threading
 import time
 
-for key in ('MIMO_API_KEY', 'RAG_OCR_API_KEY', 'RAG_EMBEDDING_API_KEY', 'RAG_RERANK_API_KEY', 'TAVILY_API_KEY'):
+for key in ('DEEPSEEK_API_KEY', 'RAG_OCR_API_KEY', 'RAG_EMBEDDING_API_KEY', 'RAG_RERANK_API_KEY', 'TAVILY_API_KEY'):
     os.environ[key] = ''
 
 import uvicorn

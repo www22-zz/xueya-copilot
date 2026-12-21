@@ -7,9 +7,17 @@ from backend.core import require, fingerprint, clone, date_at, now_iso, DomainEr
 from backend.agent.assessment import validate_question
 from backend.agent.concepts import validate_graph, build_learning_path
 from backend.agent.media_service import MediaService
-from backend.providers.mimo import MimoProvider as NativeProvider, MODELS
+from backend.providers.deepseek import DeepSeekProvider as NativeProvider, MODELS
 from .common import AppError
 from .execution_budget import current_budget
+
+
+def _image_available(app):
+    try:
+        from .chat_attachments import image_provider_for
+        return image_provider_for(app) is not None
+    except Exception:
+        return False
 
 
 class TrackedNativeModel:
@@ -47,7 +55,7 @@ class TrackedNativeModel:
 
 class Speech:
     def __init__(self, host, course):
-        # Audio stays on the configured native-audio provider (MiMo) even though
+        # Audio stays on the configured native-audio provider (DeepSeek) even though
         # the text model now comes from the OpenAI-compatible OpenCode Go endpoint.
         config = host.app.state.config
         audio_key = getattr(config, 'audio_api_key', '') or config.api_key
@@ -110,12 +118,17 @@ class LearningPages:
         config = self.h.app.state.config
         audio_key = getattr(config, 'audio_api_key', '') or config.api_key
         speech = Speech(self.h, course) if audio_key else None
-        image_key = getattr(config, 'image_api_key', '') or config.api_key
-        image_base = getattr(config, 'image_base_url', '') or config.base_url
-        image_model = getattr(config, 'image_model', 'mimo-v2.6-flash')
-        return MediaService(self.resolve_media,
-                            image_model=TrackedNativeModel(self.h, course, image_model, base_url=image_base, api_key=image_key)
-                            if image_key and MODELS.get(image_model, {}).get('image') else None,
+        vision = None
+        try:
+            from .chat_attachments import image_provider_for
+            provider = image_provider_for(self.h.app)
+            provider_config = getattr(provider, 'config', None) if provider is not None else None
+            if provider_config is not None and getattr(provider_config, 'api_key', ''):
+                vision = TrackedNativeModel(self.h, course, provider_config.model,
+                                            base_url=provider_config.base_url, api_key=provider_config.api_key)
+        except Exception:
+            vision = None
+        return MediaService(self.resolve_media, image_model=vision,
                             asr=speech, tts=speech, cache=self.h.checkpoints)
 
     async def resolve_media(self, value, signal=None):
@@ -160,13 +173,15 @@ class LearningPages:
                     rows = [r for r in rows if r.get('kind') in kinds]
                 rows.sort(key=lambda r: r['id'])
                 config = self.h.app.state.config
-                return {'artifacts': rows[:20], 'hasMore': len(rows) > 20, 'nextArtifact': rows[19]['id'] if len(rows) > 20 else None, 'sources': sources,
+                result = {'artifacts': rows[:20], 'hasMore': len(rows) > 20, 'nextArtifact': rows[19]['id'] if len(rows) > 20 else None, 'sources': sources,
                     'runs': sorted(self.h.runs.all(course), key=lambda r: r['updatedAt'], reverse=True)[:30],
                     'graph': await self.graph(course), 'feedback': await service.feedback.get(course),
                     'documents': [d for d in self.p.repo.all(scope, 'document') if not d.get('superseded') and not d.get('archived')],
                     'ragCapabilities': {'ocr': bool(getattr(self.h.app.state.rag, 'ocr', None)), 'embedding': bool(getattr(self.h.app.state.rag, 'embedding', None))},
-                    'capabilities': {'model': bool(config.api_key), 'image': bool(config.api_key and MODELS.get(config.model, {}).get('image')),
+                    'capabilities': {'model': bool(config.api_key), 'image': _image_available(self.h.app),
                                      'speech': bool(config.api_key), 'mediaTestAdapter': bool(getattr(self.h.app.state, 'learning_media_factory', None))}}
+                from .rag_scope_adapter import public_api_value
+                return public_api_value(self.p, result, course)
             if path == 'artifacts':
                 key = query.get('id')
                 if key:

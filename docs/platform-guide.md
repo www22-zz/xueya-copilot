@@ -17,7 +17,7 @@ python -m venv .venv
 
 从旧版本切换前先安全停止旧服务、备份；保留原数据目录、.env和访问地址。Python直接兼容SQLite v3和workspace v3，不清空浏览器存储；详见[迁移记录](delivery/FINAL-DELIVERY.md)。
 
-`.env.example`列出MiMo、工具超时、API并发和数据目录选项。真实`.env`不提交。`API_MAX_CONCURRENT=2`是所有模型调用共用的默认并发许可；普通解析CPU并发2。API忙时明确失败/回退，不建立无界等待队列。
+`.env.example`列出 DeepSeek 文字模型、音频/图像服务、工具超时、API并发和数据目录选项。真实`.env`不提交。`API_MAX_CONCURRENT=2`是所有模型调用共用的默认并发许可；普通解析CPU并发2。API忙时明确失败/回退，不建立无界等待队列。
 
 默认`.xueya-data/`（Git忽略）包含：
 

@@ -61,7 +61,7 @@ def upload(app, client, headers, path='/api/platform/knowledge/upload', key='upl
     return client.get('/api/platform/jobs/status?id='+job['id'], headers=headers).json()['job']
 
 
-def test_short_numeric_protected_fragment_does_not_corrupt_service_identity(library):
+def test_short_numeric_public_fragment_does_not_corrupt_service_identity(library):
     app,client,_=library;p=app.state.platform;scope=p.scope()
     doc=next(d for d in p.repo.all(scope,'document') if d.get('isPlatform'))
     short={'id':'protected-short-fragment','documentId':doc['id'],'quote':'2','fileHash':doc['fileHash']}
@@ -74,8 +74,9 @@ def test_short_numeric_protected_fragment_does_not_corrupt_service_identity(libr
     projected=public_api_value(p,{'instanceId':identity,'token':'a2'*32,'username':'study2',
                                   'text':'PLATFORM_INTERNAL_6293 栈只能在一端插入删除。'})
     assert projected['instanceId']==identity and projected['token']=='a2'*32 and projected['username']=='study2'
-    assert 'PLATFORM_INTERNAL_6293' not in projected['text']
-    assert 'quote' not in public_api_value(p,short)
+    # Approved public platform text is not replaced; service identity/tokens stay intact.
+    assert projected['text']=='PLATFORM_INTERNAL_6293 栈只能在一端插入删除。'
+    assert public_api_value(p,short)['quote']=='2'
 
 
 @pytest.mark.parametrize('path', ['/api/platform/knowledge/upload', '/api/platform/rag/upload', '/api/platform/documents/upload'])
@@ -113,7 +114,9 @@ def test_upload_read_search_jobs_and_old_routes_are_account_scoped(library, path
         assert 'ALICE_PRIVATE_8137' not in response.text
     assert not client.post('/api/platform/rag/validate', headers=bob, json={'citation':source}).json()['valid']
     evidence = client.post('/api/platform/rag/search', headers=bob, json={'query':'栈', 'mode':'lexical'}).json()['evidence']
-    assert evidence['sources'] and all(s['isPlatform'] and 'quote' not in s for s in evidence['sources'])
+    assert evidence['sources'] and all(s['isPlatform'] for s in evidence['sources'])
+    assert all(s.get('quote') for s in evidence['sources'])
+    assert any('PLATFORM_INTERNAL_6293' in s['quote'] for s in evidence['sources'])
     assert 'ALICE_PRIVATE_8137' not in json.dumps(evidence)
     for route in ['knowledge/search', 'rag/search']:
         response = client.post('/api/platform/'+route, headers=bob, json={'query':'ALICE_PRIVATE_8137', 'mode':'lexical', 'documentIds':[document_id]})
@@ -141,10 +144,12 @@ def test_public_aliases_revalidate_at_original_scope_and_never_share_unassigned_
         assert {s['id'] for s in library_sources} == {s['id'] for s in sources}
         snapshot = app.state.agent.evidence_snapshot(p.scope(), [public])
         assert app.state.agent.evidence_current(p.scope(), [public], snapshot)
-    # Neither alias nor a guessed raw public source ID opens protected text.
+    # Public alias resolves to its origin; raw private/other-scope ids stay blocked.
     raw = next(s for s in p.repo.all(p.scope(), 'source') if s.get('documentId') == public['documentId'])
     read = client.get('/api/platform/rag/read?sourceId='+public['id'], headers=headers)
-    assert read.status_code == 200 and 'quote' not in read.json()['source']
+    assert read.status_code == 200
+    assert read.json()['source']['id'] == public['id']
+    assert 'quote' in read.json()['source'] and read.json()['source']['quote']
     assert client.get('/api/platform/rag/read?sourceId='+raw['id'], headers=headers).status_code >= 400
     original_scope, _ = adapter.resolve_source(public['id'], 'course-default')
     doc = rag.document(original_scope, public['documentId'])
@@ -153,25 +158,38 @@ def test_public_aliases_revalidate_at_original_scope_and_never_share_unassigned_
         assert not app.state.agent.evidence_current(p.scope(), [public], snapshot)
 
 
-def test_all_old_public_outputs_project_sources_artifacts_and_serialized_previews(library):
+def test_public_outputs_keep_approved_text_and_normalize_metadata(library):
     app, client, _ = library
     p = app.state.platform
     doc = next(d for d in p.repo.all(p.scope(), 'document') if d.get('isPlatform'))
     source = next(s for s in p.repo.all(p.scope(), 'source') if s['documentId'] == doc['id'])
     token = client.get('/api/platform/bootstrap').json()['token']; headers={'X-Xueya-Token':token}
-    for url in ['/api/platform/library/read?documentId='+doc['id'], '/api/platform/knowledge/catalog',
-                '/api/platform/rag/export?documentId='+doc['id'], '/api/learning/workspace',
-                '/api/platform/entities?kind=artifact', '/api/platform/entities?kind=source']:
+    for url in ['/api/platform/library/read?documentId='+doc['id'],
+                '/api/platform/rag/export?documentId='+doc['id'],
+                '/api/platform/entities?kind=source']:
         response = client.get(url, headers=headers)
-        assert response.status_code == 200, response.text
-        assert 'PLATFORM_INTERNAL_6293' not in response.text, (url, response.text)
+        assert response.status_code == 200, (url, response.text)
+        assert 'PLATFORM_INTERNAL_6293' in response.text, (url, response.text)
+    for url in ['/api/platform/knowledge/catalog', '/api/learning/workspace',
+                '/api/platform/entities?kind=artifact']:
+        response = client.get(url, headers=headers)
+        assert response.status_code == 200, (url, response.text)
     payload={'claims':[{'evidence':[{'sourceId':source['id'], 'quote':source['quote']}]}],
              'toolCalls':[{'preview':json.dumps({'source':source}), 'data':{'sources':[source]}}],
              'checkpoint':{'text':source['quote']}, 'content':json.dumps({'documentId':doc['id'], 'blocks':[{'text':source['quote']}]})}
-    assert 'PLATFORM_INTERNAL_6293' not in json.dumps(public_api_value(p, payload))
-    # MCP HTTP endpoint uses the same boundary; internal tools retain the real text.
+    projected = public_api_value(p, payload)
+    assert 'PLATFORM_INTERNAL_6293' in json.dumps(projected)
+    assert projected['claims'][0]['evidence'][0]['quote'] == source['quote']
+    # Scoped tool output keeps public text while preserving opaque source identity.
     result=client.post('/api/platform/tools/call',headers=headers,json={'name':'read_source','arguments':{'sourceId':source['id']}})
-    assert result.status_code==200 and 'PLATFORM_INTERNAL_6293' not in result.text
+    assert result.status_code==200 and 'PLATFORM_INTERNAL_6293' in result.text
+    assert result.json()['data']['source']['quote'] == source['quote']
+    # Private legacy data remains inaccessible without its owner scope.
+    legacy_source = next(s for s in p.repo.all(p.scope(), 'source') if 'OLD_UNASSIGNED' in s.get('quote', ''))
+    bobby = login(client, 'bobby', True)
+    assert 'OLD_UNASSIGNED_PRIVATE_8542' not in client.post('/api/platform/rag/search', headers=bobby,
+                                                           json={'query':'OLD_UNASSIGNED', 'mode':'lexical'}).text
+    assert client.get('/api/platform/rag/read?sourceId='+legacy_source['id'], headers=bobby).status_code >= 400
 
 
 def test_rename_and_restart_preserve_private_owner_and_legacy_rows(library):
@@ -204,7 +222,7 @@ def test_concurrent_contexts_do_not_change_legacy_platform_identity(library):
     assert p.scope().user_id == p.user_id == 'local-user'
 
 
-def test_protected_sse_holds_split_evidence_and_preserves_verified_narrative(library):
+def test_public_sse_passes_split_content_and_verified_narrative_without_buffer(library):
     from backend.xueya.account_scope import AccountBoundaryMiddleware
     app, _, _ = library
     source = next(s for s in app.state.platform.repo.all(app.state.platform.scope(), 'source') if 'PLATFORM_INTERNAL' in s['quote'])
@@ -213,7 +231,7 @@ def test_protected_sse_holds_split_evidence_and_preserves_verified_narrative(lib
         events = [{'type':'content','text':'{"answer":"PLATFORM_INTERNAL_'},
                   {'type':'content','text':'6293 原文片段"}'},
                   {'type':'done','ok':True,'answer':'栈可以从受限端访问，因此后放入的元素先取出。',
-                   'sources':[source['id']], 'sourceDetails':[source], 'verification':'reviewed-claims'}]
+                   'sources':[source['id']], 'sourceDetails':[source], 'verification':'reviewed-narrative'}]
         data = ''.join('data: '+json.dumps(e,ensure_ascii=False)+'\n\n' for e in events).encode()
         for index in range(0,len(data),7):
             await send({'type':'http.response.body','body':data[index:index+7],'more_body':True})
@@ -226,10 +244,12 @@ def test_protected_sse_holds_split_evidence_and_preserves_verified_narrative(lib
     middleware=AccountBoundaryMiddleware(response, app)
     asyncio.run(middleware({'type':'http','path':'/api/agent/stream','headers':[], 'method':'POST','query_string':b''},receive,send))
     data=b''.join(m.get('body',b'') for m in collected).decode()
-    assert 'PLATFORM_INTERNAL' not in data and 'quote' not in data
     events=[json.loads(line[6:]) for line in data.splitlines() if line.startswith('data: ')]
-    assert [e['type'] for e in events] == ['content','done']
+    assert [e['type'] for e in events] == ['content','content','done']
+    assert events[0]['text'] == '{"answer":"PLATFORM_INTERNAL_'
+    assert events[1]['text'] == '6293 原文片段"}'
     assert '栈可以从受限端访问' in events[-1]['answer']
+    assert events[-1]['sourceDetails'][0]['quote'] == source['quote']
 
 
 def test_protected_material_cannot_drive_legacy_question_generation(library):

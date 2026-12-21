@@ -21,5 +21,7 @@ def test_book_document_and_assets_are_served_without_exposing_private_files(tmp_
             asset = client.get(path)
             assert asset.status_code == 200
             assert asset.headers['content-type'].startswith(media_type)
+            refreshed = client.get(path, headers={'If-None-Match': asset.headers['etag']})
+            assert refreshed.status_code == 304 and refreshed.content == b''
         for path in ('/.env', '/.tmp/delivery/db/workspace.sqlite', '/private-book.html'):
             assert client.get(path).status_code == 404

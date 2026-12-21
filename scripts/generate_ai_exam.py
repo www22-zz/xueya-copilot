@@ -191,7 +191,7 @@ def build():
     paper_id = 'ai-exam-' + time.strftime('%Y%m%d-%H%M%S')
     payload = {'id': paper_id, 'mode': 'ai_original', 'blueprintId': BLUEPRINT['id'], 'totalScore': 150,
                'durationMinutes': 180, 'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
-               'generatedBy': 'mimo:' + DEFAULT_MODEL, 'verifier': 'mimo:' + STRONG_MODEL,
+               'generatedBy': 'deepseek:' + DEFAULT_MODEL, 'verifier': 'deepseek:' + STRONG_MODEL,
                'review': {'status': 'reviewed', 'method': 'independent-solve+blueprint-v1',
                           'questionCount': 47, 'totalScore': 150, 'rejectedCount': len(rejected)},
                'questions': selected, 'rejected': rejected,

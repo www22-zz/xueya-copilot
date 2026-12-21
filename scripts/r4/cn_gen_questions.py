@@ -1,6 +1,6 @@
 """Generate original R4 exam/course questions for the 10x52 outline nodes.
 
-Small batches (4 questions) through the real MiMo API (cache in .tmp/ai-content/cache).
+Small batches (4 questions) through the real DeepSeek API (cache in .tmp/ai-content/cache).
 Every generated item is checked locally with the production structural_check before it is
 written to a candidates file, so only structurally plausible questions cost audit tokens.
 Outputs (resumable):

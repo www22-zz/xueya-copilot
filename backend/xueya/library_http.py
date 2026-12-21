@@ -147,14 +147,19 @@ def install_library(app):
             return success(job=job)
         if operation == 'read' and not post:
             doc = library.rag.document(scope, q.get('documentId'))
-            versions = p.db.all("SELECT version,data,at FROM revisions WHERE user_id=? AND course_id=? AND kind='document' AND id=? ORDER BY version DESC LIMIT 100", (scope.user_id, scope.course_id, doc['id']))
+            versions = p.db.all("SELECT version,at FROM revisions WHERE user_id=? AND course_id=? AND kind='document' AND id=? ORDER BY version DESC LIMIT 100", (scope.user_id, scope.course_id, doc['id']))
             requested = q.get('version')
             if requested:
                 row = next((r for r in versions if str(r['version']) == requested), None)
                 require(row, 'DOCUMENT_VERSION_NOT_FOUND')
-                doc = {**json.loads(row['data']), 'version': row['version']}
+                historical_row = p.db.one("SELECT data FROM revisions WHERE user_id=? AND course_id=? AND kind='document' AND id=? AND version=?", (scope.user_id, scope.course_id, doc['id'], row['version']))
+                require(historical_row is not None, 'DOCUMENT_VERSION_NOT_FOUND')
+                doc = {**json.loads(historical_row['data']), 'version': row['version']}
             artifact = p.repo.read(scope, 'artifact', doc.get('activeArtifact', ''), include_deleted=True) if doc.get('activeArtifact') else None
-            return success(document=doc, artifact=artifact['value'] if artifact else None,
+            value_doc = {'document': doc, 'artifact': artifact['value'] if artifact else None}
+            from .rag_scope_adapter import public_api_value
+            projected = public_api_value(p, value_doc, scope.course_id)
+            return success(document=projected['document'], artifact=projected.get('artifact'),
                 versions=[{'version': r['version'], 'at': r['at']} for r in versions], historical=bool(requested or doc.get('superseded') or doc.get('archived')))
         if operation == 'media-link' and post:
             require(value.get('confirmed') is True, 'CONFIRMATION_REQUIRED')

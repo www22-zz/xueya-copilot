@@ -147,6 +147,10 @@ async def main(args=None):
         return
     platform = Platform(config.data_dir, config.api_slots, recover=False, preserve_legacy_data=config.preserve_legacy_data)
     try:
+        platform.resources.set_reserved_text_slots(getattr(config, 'text_reserved_slots', 0))
+    except Exception:
+        pass
+    try:
         if command == "init":
             print(dumps({"ok": True, "dataDir": str(config.data_dir), "courses": platform.repo.courses(platform.user_id)}))
         elif command == "export":

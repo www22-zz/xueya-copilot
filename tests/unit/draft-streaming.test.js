@@ -16,7 +16,7 @@ test('draft events stream an unverified preview and the final done.answer overri
   const stream=event({type:'workflow',stage:'generate',status:'running',label:'正在生成回答',model:'controlled'})
     +event({type:'draft',text:'队列是一种',draft:true,model:'controlled'})
     +event({type:'draft',text:'先进先出的线性表。',draft:true,model:'controlled'})
-    +event({type:'done',ok:true,engine:'xiaomi-mimo',answer:doneAnswer,sources:[],knowledgePoints:[],model:'controlled'});
+    +event({type:'done',ok:true,engine:'deepseek',answer:doneAnswer,sources:[],knowledgePoints:[],model:'controlled'});
   const result=await serviceFor(stream).stream({question:'解释队列。',sources:[]},{onUpdate:update=>updates.push(update)});
   const drafts=updates.filter(update=>update.draft===true);
   assert.deepEqual(drafts.map(update=>update.answer),['队列是一种','队列是一种先进先出的线性表。']);
@@ -34,7 +34,7 @@ test('draft text is never parsed as a JSON answer',async()=>{
   const updates=[];
   const doneAnswer='真实最终回答。';
   const stream=event({type:'draft',text:'{"answer":"伪造的草稿答案"}',draft:true})
-    +event({type:'done',ok:true,engine:'xiaomi-mimo',answer:doneAnswer,sources:[]});
+    +event({type:'done',ok:true,engine:'deepseek',answer:doneAnswer,sources:[]});
   const result=await serviceFor(stream).stream({question:'解释队列。',sources:[]},{onUpdate:update=>updates.push(update)});
   assert.equal(updates.find(update=>update.draft===true).answer,'{"answer":"伪造的草稿答案"}');
   assert.equal(result.answer,doneAnswer);
@@ -82,7 +82,7 @@ test('a stream that fails or ends after a draft discards the draft text and fall
     const result=await serviceFor(stream).stream({question:'二叉搜索树的查找复杂度？',sources:L.sources},{onUpdate:update=>updates.push(update)});
     assert.equal(result.online,false);
     assert.equal(result.answer.includes('未核对的草稿'),false);
-    assert.ok(result.sources.length);
+    assert.deepEqual(result.sources,[]);
     const cleared=updates.at(-1);
     assert.equal(cleared.answer,'');
     assert.equal(cleared.draft,false);
@@ -95,7 +95,7 @@ test('content-only streams keep the exact pre-draft onUpdate payloads',async()=>
   const stream=event({type:'workflow',stage:'review',status:'running',label:'正在核对依据'})
     +event({type:'content',text:'{"answer":"查找需要'})
     +event({type:'content',text:' O(h)。","sources":["source-1"]}'})
-    +event({type:'done',ok:true,engine:'xiaomi-mimo',answer:'查找需要 O(h)。',sources:['source-1'],knowledgePoints:[],model:'controlled'});
+    +event({type:'done',ok:true,engine:'deepseek',answer:'查找需要 O(h)。',sources:['source-1'],knowledgePoints:[],model:'controlled'});
   const result=await serviceFor(stream).stream({question:'二叉搜索树的查找复杂度？',sources:L.sources},{onUpdate:update=>updates.push(update)});
   assert.equal(result.answer,'查找需要 O(h)。');
   assert.deepEqual(result.sources.map(source=>source.id),['source-1']);
@@ -123,7 +123,7 @@ test('draft reset clears the claim preview before the answer typewriter starts',
   const stream=event({type:'draft',text:'先出现的 claims 摘录',draft:true})
     +event({type:'draft',text:'',draft:true,reset:true})
     +event({type:'draft',text:'真正的答案开头',draft:true})
-    +event({type:'done',ok:true,engine:'xiaomi-mimo',answer:'真正的答案。',sources:[]});
+    +event({type:'done',ok:true,engine:'deepseek',answer:'真正的答案。',sources:[]});
   const result=await serviceFor(stream).stream({question:'解释队列。',sources:[]},{onUpdate:update=>updates.push(update)});
   const resetIndex=updates.findIndex(update=>update.answer===''&&update.draft===true);
   assert.ok(resetIndex>0);

@@ -1,8 +1,8 @@
-/* Floating action tooltip on text selection (Doubao-style): Copy, Read Aloud (TTS with mimo-v2.5-tts), Follow-up */
+/* Floating action tooltip on text selection (Doubao-style): Copy, Read Aloud (backend TTS), Follow-up */
 (() => {
   'use strict';
 
-  // --- TTS Engine (mimo-v2.5-tts with browser Web Speech fallback) ---
+  // --- TTS Engine (backend TTS with browser Web Speech fallback) ---
   const listeners = new Set();
   let activeAudio = null;
   let activeUtterance = null;
@@ -97,7 +97,7 @@
     currentText = rawText;
     notify();
 
-    // 1. Try backend MiMo TTS (mimo-v2.5-tts)
+    // 1. Try backend TTS (legacy native audio model ID retained upstream)
     try {
       const bootstrap = await fetch('/api/platform/bootstrap', {signal: controller.signal});
       if (!bootstrap.ok) throw Error('TTS_BOOTSTRAP_UNAVAILABLE');
@@ -179,7 +179,7 @@
         <span>追问</span>
       </button>
       <div class="selection-tooltip-divider"></div>
-      <button type="button" class="selection-tooltip-btn" data-action="read" title="朗读选中文本 (mimo-v2.5-tts)">
+      <button type="button" class="selection-tooltip-btn" data-action="read" title="朗读选中文本">
         <svg class="tts-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
         <span class="tts-label">朗读</span>
       </button>

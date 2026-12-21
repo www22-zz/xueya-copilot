@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为 50 个数据库课程叶节点生成原创 L1/L2 教学内容（真实 MiMo API，小批量，可续跑）。
+"""为 50 个数据库课程叶节点生成原创 L1/L2 教学内容（真实 DeepSeek API，小批量，可续跑）。
 
 输出 .tmp/r4-db/content-pack.json，键为 node id，值为：
   goals[], contentL1, contentL2, example, misconceptions[], difficulty

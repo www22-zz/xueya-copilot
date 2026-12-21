@@ -1,4 +1,4 @@
-from .mimo import MimoProvider
-from .speech import MimoSpeech
+from .deepseek import DeepSeekProvider
+from .speech import DeepSeekSpeech
 
-__all__ = ['MimoProvider', 'MimoSpeech']
+__all__ = ['DeepSeekProvider', 'DeepSeekSpeech']

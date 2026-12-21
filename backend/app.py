@@ -11,7 +11,7 @@ from .config import load_config
 from .contracts import LIMITS, normalize_chat_request
 from .core import DomainError, Cancellation, dumps
 from .rag import RagService
-from .providers import MimoProvider
+from .providers import DeepSeekProvider
 from .mcp import ToolGateway
 from .agent.agent import Agent
 from .agent.learning_workflow import LearningWorkflow
@@ -22,7 +22,7 @@ PUBLIC_SHARED = {'/shared/learning.js', '/shared/contracts/index.js', '/shared/f
 def create_app(config=None, rag=None, tools=None, model=None, learning_handler=None, platform=None):
     config = config or load_config()
     rag, tools = rag or RagService(), tools or ToolGateway()
-    model = model or MimoProvider(config['ai'])
+    model = model or DeepSeekProvider(config['ai'])
     if platform is None and config.get('platform', {}).get('enabled'):
         from .platform import Platform
         options = config['platform']
@@ -79,7 +79,7 @@ def create_app(config=None, rag=None, tools=None, model=None, learning_handler=N
 
     @app.get('/api/health')
     async def health():
-        return {'ok': True, 'engine': 'xiaomi-mimo' if config['ai'].get('apiKey') else 'local-fallback', 'model': config['ai'].get('model'), 'runtime': 'python',
+        return {'ok': True, 'engine': 'deepseek' if config['ai'].get('apiKey') else 'local-fallback', 'model': config['ai'].get('model'), 'runtime': 'python',
                 **({'instanceId': app.state.instance_id} if getattr(app.state, 'instance_id', None) else {}),
                 **({'platform': {'schemaVersion': '1.0', 'storage': 'sqlite', 'inference': 'external-api-only', 'resources': platform.resources.stats()}} if platform else {})}
 

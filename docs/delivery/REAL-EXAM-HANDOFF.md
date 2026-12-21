@@ -69,7 +69,7 @@ Copy-Item C:\Users\<用户>\Downloads\xueya_real_exam_20261214\assets\past*.png 
 Copy-Item .env.example .env
 ~~~
 
-至少在 .env 设置自己的 MIMO_API_KEY；不配置模型时，课程、真题练习、整卷考试和客观题报告仍可用；AI 助手、AI 参考评分、实时命题需要模型密钥。.env 永远不提交。
+至少在 .env 设置自己的 DEEPSEEK_API_KEY；不配置模型时，课程、真题练习、整卷考试和客观题报告仍可用；AI 助手、AI 参考评分、实时命题需要模型密钥。.env 永远不提交。
 
 隔离服务启动：
 

@@ -43,6 +43,26 @@ class Repository:
         name = profile.get('name')
         return name if profile.get('kind') == 'source-bound-knowledge-base' and isinstance(name, str) and 0 < len(name) <= 100 else fallback
 
+    def _course_names(self, user_id, course_ids):
+        ids = list(dict.fromkeys(str(value) for value in course_ids if value is not None))
+        if not ids:
+            return {}
+        marks = ','.join('?' for _ in ids)
+        rows = self.db.all(
+            "SELECT course_id,data FROM entities WHERE user_id=? AND kind='artifact' "
+            "AND id='source-bound-knowledge-base' AND deleted=0 AND course_id IN (" + marks + ")",
+            (user_id, *ids))
+        names = {}
+        for row in rows:
+            try:
+                profile = json.loads(row['data'])
+            except (ValueError, TypeError):
+                continue
+            name = profile.get('name')
+            if profile.get('kind') == 'source-bound-knowledge-base' and isinstance(name, str) and 0 < len(name) <= 100:
+                names[row['course_id']] = name
+        return names
+
     def ensure_course(self, user_id, course):
         identifier(user_id)
         identifier(course.get("id"))
@@ -50,7 +70,9 @@ class Repository:
         self.db.execute("INSERT INTO courses(user_id,id,name,archived) VALUES(?,?,?,?) ON CONFLICT(user_id,id) DO UPDATE SET name=excluded.name,archived=excluded.archived,version=courses.version+1", (user_id, course["id"], self.course_name(user_id, course['id'], course['name']), int(bool(course.get("archived")))))
 
     def courses(self, user_id):
-        return [{**r, "name": self.course_name(user_id, r['id'], r['name']), "archived": bool(r["archived"])} for r in self.db.all("SELECT id,name,archived,version FROM courses WHERE user_id=? ORDER BY id", (user_id,))]
+        rows = self.db.all("SELECT id,name,archived,version FROM courses WHERE user_id=? ORDER BY id", (user_id,))
+        names = self._course_names(user_id, [row['id'] for row in rows])
+        return [{**row, "name": names.get(row['id'], row['name']), "archived": bool(row["archived"])} for row in rows]
 
     def read(self, scope, kind, entity_id, *, include_deleted=False):
         self.require_course(scope, archived=True)
@@ -107,8 +129,9 @@ class Repository:
         if not row:
             return None
         data = json.loads(row['data'])
+        names = self._course_names(user_id, [course['id'] for course in data['courses']])
         for course in data['courses']:
-            course['name'] = self.course_name(user_id, course['id'], course['name'])
+            course['name'] = names.get(course['id'], course['name'])
         return {"version": row["version"], "data": data, "updatedAt": row["updated_at"]}
 
     def save_workspace(self, user_id, value, expected_version=0):

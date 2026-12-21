@@ -4,12 +4,12 @@ import json
 import httpx
 import pytest
 from backend.core import DomainError, Cancellation, dumps
-from backend.providers import MimoProvider, MimoSpeech
+from backend.providers import DeepSeekProvider, DeepSeekSpeech
 from backend.providers.router import ModelRouter
 
 
 def provider(handler, **options):
-    return MimoProvider({'apiKey': 'test-only', 'model': 'mimo-v2.6-flash', **options}, transport=httpx.MockTransport(handler))
+    return DeepSeekProvider({'apiKey': 'test-only', 'model': 'mimo-v2.6-flash', **options}, transport=httpx.MockTransport(handler))
 
 
 async def test_provider_parameters_usage_and_no_paid_retry():
@@ -87,7 +87,7 @@ async def test_speech_uses_different_models_and_real_audio_fields():
         if body['model'] == 'mimo-v2.5-tts':
             return httpx.Response(200, json={'choices': [{'message': {'audio': {'data': base64.b64encode(wav).decode()}}, 'finish_reason': 'stop'}]})
         return httpx.Response(200, json={'choices': [{'message': {'content': '三加二等于五'}, 'finish_reason': 'stop'}]})
-    speech = MimoSpeech({'apiKey': 'test'}, httpx.MockTransport(upstream))
+    speech = DeepSeekSpeech({'apiKey': 'test'}, httpx.MockTransport(upstream))
     audio = await speech.synthesize({'text': '三加二等于五'})
     text = await speech.transcribe({'audio': 'data:audio/wav;base64,'+audio['data']})
     assert '三加二' in text['text']

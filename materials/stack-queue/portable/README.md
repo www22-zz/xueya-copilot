@@ -2,7 +2,7 @@
 
 仅对应上一层的《栈与队列知识库.md》，不接入其他教材或课件。
 
-- `vectors.json.gz`：已有真实 Qwen3-VL-Embedding-2B 向量缓存，178 条、2048 维，gzip 压缩约 3.2 MB；不包含账号、密钥、会话、私人数据库或本机文档 ID。
+- `vectors.json.gz`：已有真实 Qwen3-VL-Embedding-8B 向量缓存，178 条、4096 维，gzip 压缩约 4 MB；不包含账号、密钥、会话、私人数据库或本机文档 ID。
 - `manifest.json`：原文、压缩包及展开后缓存的 SHA256，以及完整模型身份。
 
 普通 `git clone` / `git pull` 会取得本目录，不需要 Git LFS。新电脑复制根目录 `.env.example` 为 `.env` 后启动项目、注册本机账号，首次打开会通过现有 CPU 解析和 FileStore/SQLite 自动接入这一个文件并导入已有向量。不会重新调用模型计算 178 个片段的向量；重复启动不重复导入，用户归档后的资料不会自动恢复。已有其他资料历史的课程不会被本资料包覆盖。`XUEYA_AUTO_IMPORT_STACK=0` 可关闭自动接入。
@@ -12,8 +12,8 @@
 ```dotenv
 RAG_EMBEDDING_PROVIDER=moark-qwen
 RAG_EMBEDDING_BASE_URL=https://api.moark.com/v1
-RAG_EMBEDDING_MODEL=Qwen3-VL-Embedding-2B
-RAG_EMBEDDING_DIMENSION=2048
+RAG_EMBEDDING_MODEL=Qwen3-VL-Embedding-8B
+RAG_EMBEDDING_DIMENSION=4096
 RAG_EMBEDDING_REVISION=1
 ```
 

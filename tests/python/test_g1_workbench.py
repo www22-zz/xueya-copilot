@@ -2,7 +2,7 @@ import json
 import time
 from dataclasses import replace
 import httpx
-from backend.xueya.provider import MimoProvider
+from backend.xueya.provider import DeepSeekProvider
 
 
 def test_capability_status_and_local_check_never_echo_credentials(client):
@@ -48,7 +48,7 @@ def test_actual_ledger_context_links_job_and_verifies_only_matching_capability(c
     config = replace(client.app.state.config, api_key='controlled-private-credential', base_url='https://controlled.invalid/v1')
     client.app.state.config = config
     transport = httpx.MockTransport(lambda request: httpx.Response(200, json={'choices': [{'message': {'content': 'ok'}}], 'usage': {'prompt_tokens': 3, 'completion_tokens': 1}}))
-    provider = MimoProvider(config, p, transport=transport)
+    provider = DeepSeekProvider(config, p, transport=transport)
     async def handler(scope, args, **callbacks):
         await provider.generate([{'role': 'user', 'content': 'controlled fixture'}], scope=scope)
         return {'completed': True}

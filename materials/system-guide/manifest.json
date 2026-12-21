@@ -1,9 +1,9 @@
 {
  "adapter": "moark-qwen-text-v2",
  "builder": "scripts/build_system_guide_vectors.py",
- "builtAt": "2026-11-15T10:27:58.685068+00:00",
- "chunkCount": 131,
- "contentHash": "c5463e629f61a92ccde9210bd532dcca0195595200169a30ab5da11ae9a627e0",
+ "builtAt": "2026-12-19T10:03:40.222582+00:00",
+ "chunkCount": 140,
+ "contentHash": "33d83803df6765f2a38e5a8ceece8f0fbce712e4159b7098dec82e26eb70c48f",
  "dimension": 4096,
  "documentCount": 17,
  "documents": [
@@ -22,7 +22,7 @@
   {
    "chunkCount": 9,
    "path": "02-页面与路由目录.md",
-   "sha256": "5cfaac9100d599290c584a6d7dd27097344ddc890ecc9bccf3b1ebcbe133e8c6",
+   "sha256": "9b8d0c16dea6494e1f1ec08c845407ec4b9b826621d041dfc52c9d8037399752",
    "title": "页面与路由目录"
   },
   {
@@ -56,15 +56,15 @@
    "title": "练习与错题本"
   },
   {
-   "chunkCount": 7,
+   "chunkCount": 8,
    "path": "08-个人资料库.md",
-   "sha256": "d793876209254edf0c601e6ffa50575ac0dd552449f52e7d5caa196bfbb9bbb5",
+   "sha256": "620f00b90afc742afbc3de0ca4fe18c0fd620cf39bca73eb9cf86773db503277",
    "title": "个人资料库"
   },
   {
-   "chunkCount": 7,
+   "chunkCount": 8,
    "path": "09-AI助手与主问答.md",
-   "sha256": "9dc92969acb0faaf8555ebc02abfcae88d604e4822716dbb80a1b2a345e31f26",
+   "sha256": "35fb3d64521bfd2104b63fe850dd896a49dd3fba1d9de501bd4c7b9e2569083b",
    "title": "AI 助手与主问答"
   },
   {
@@ -86,15 +86,15 @@
    "title": "账号、设置与数据"
   },
   {
-   "chunkCount": 8,
+   "chunkCount": 9,
    "path": "13-桌宠小涯系统助手.md",
-   "sha256": "04b49b9a2ca775e4bed27a1403aa9a86447408e07b37d370149fb67072b99b2c",
+   "sha256": "bdf67bba3642fc393621fbab077042b38d38275b969197dbf41ba1e22262ef0e",
    "title": "桌宠小涯系统助手"
   },
   {
-   "chunkCount": 9,
+   "chunkCount": 12,
    "path": "14-常见问题FAQ.md",
-   "sha256": "018f5ddeb29b18be5e6bec0fc422e7d545e605bdf78eab62cb7be651a3293d72",
+   "sha256": "696796c9f97dbef3afa90bc302e1e72a2e69f29b140d1d423fbb6c9942844257",
    "title": "常见问题 FAQ"
   },
   {
@@ -104,9 +104,9 @@
    "title": "功能位置索引"
   },
   {
-   "chunkCount": 9,
+   "chunkCount": 12,
    "path": "16-功能限制与未实现.md",
-   "sha256": "425853850d9f202df926dee751e171fd8f5abfd63c7ddd213feaba463bf49417",
+   "sha256": "e865a189e877799e921355df974f5e6a267a29251513c229bd4281450b030485",
    "title": "功能限制与未实现"
   }
  ],
@@ -122,10 +122,10 @@
   "revision": "1"
  },
  "model": "Qwen3-VL-Embedding-8B",
- "newEmbeddingRequests": 2,
- "reusedChunks": 129,
+ "newEmbeddingRequests": 39,
+ "reusedChunks": 101,
  "schema": "system-guide-vectors-v1",
  "vectorFile": "vectors.json",
- "vectorsBytes": 11754997,
- "vectorsSha256": "63bb0a21e2e457994893d6a9643286a4555fb0988d24f90b12e4f904e394a0de"
+ "vectorsBytes": 12571939,
+ "vectorsSha256": "e93898df72705d80f142d964fdb64d5ccb73b49b00299e1f2155a69f6cc9c9c4"
 }

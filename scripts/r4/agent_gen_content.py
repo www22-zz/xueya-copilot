@@ -1,6 +1,6 @@
 """Generate original L1/L2 course content for the 48 AI Agent outline nodes (real API).
 
-Batches of three nodes per call through the configured MiMo API (scripts/ai_content_client.py,
+Batches of three nodes per call through the configured DeepSeek API (scripts/ai_content_client.py,
 which caches by exact prompt/model in .tmp/ai-content/cache). Every node is validated locally
 (lengths, required fields, no placeholder text) before it enters .tmp/r4-agent/content-pack.json;
 weak/truncated nodes can be re-generated with --repair.

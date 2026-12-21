@@ -1,13 +1,13 @@
 import base64
 import re
-from .mimo import MimoProvider
+from .deepseek import DeepSeekProvider
 from ..core import require
 
 
-class MimoSpeech:
+class DeepSeekSpeech:
     def __init__(self, config, transport=None):
-        self.recognition = MimoProvider({**config, 'model': config.get('asrModel', 'mimo-v2.5-asr')}, transport=transport)
-        self.synthesis = MimoProvider({**config, 'model': config.get('ttsModel', 'mimo-v2.5-tts')}, transport=transport)
+        self.recognition = DeepSeekProvider({**config, 'model': config.get('asrModel', 'mimo-v2.5-asr')}, transport=transport)
+        self.synthesis = DeepSeekProvider({**config, 'model': config.get('ttsModel', 'mimo-v2.5-tts')}, transport=transport)
 
     async def transcribe(self, request):
         audio, language = request.get('audio'), request.get('language', 'auto')

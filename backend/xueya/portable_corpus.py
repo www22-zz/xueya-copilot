@@ -57,7 +57,7 @@ class PortableCorpus:
         self.kb, self.p, self.config = knowledge, knowledge.p, config
         self.loaded, self.locks = None, {}
 
-    async def ensure(self, owner):
+    async def ensure(self, owner, *, retry_failed=False):
         if not self.config.auto_import_corpus or not (self.config.root/'资料库/portable/manifest.json').is_file():
             return None
         async with self.locks.setdefault(owner, asyncio.Lock()):
@@ -65,8 +65,9 @@ class PortableCorpus:
             self.p.repo.require_course(scope)
             # The top-level receipt also avoids repeated large bundle reads.
             receipt = self.p.repo.read(scope, 'artifact', MARKER)
-            if receipt:
+            if receipt and (not retry_failed or receipt['value'].get('status') != 'failed'):
                 return receipt['value']
+            receipt_version = receipt['version'] if receipt else 0
             try:
                 if self.loaded is None:
                     self.loaded = await asyncio.to_thread(load_corpus, self.config.root)
@@ -102,13 +103,13 @@ class PortableCorpus:
                 result = {'status': 'completed', 'documentIds': installed, 'skippedFiles': skipped,
                           'sources': sum(d['sourceCount'] for d in manifest['documents'] if d['file'] not in skipped),
                           'packageSources': manifest['sourceCount'], 'model': manifest['identity']['model'], 'newModelRequests': 0}
-                self.p.repo.put(scope, 'artifact', MARKER, result, 0)
+                self.p.repo.put(scope, 'artifact', MARKER, result, receipt_version)
                 return result
             except Exception as error:
                 code = getattr(error, 'code', 'CORPUS_IMPORT_FAILED')
                 log.warning('Portable corpus installation stopped: %s', code)
                 result = {'status': 'failed', 'error': code, 'newModelRequests': 0}
-                self.p.repo.put(scope, 'artifact', MARKER, result, 0)
+                self.p.repo.put(scope, 'artifact', MARKER, result, receipt_version)
                 return result
 
     def publish(self, scope, doc, item, identity, rows):

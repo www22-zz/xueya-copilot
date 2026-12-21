@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""为数据库课程 150 个命题槽生成原创候选题目（真实 MiMo API，小批量 4 题，可续跑）。
+"""为数据库课程 150 个命题槽生成原创候选题目（真实 DeepSeek API，小批量 4 题，可续跑）。
 
 - 输入：.tmp/r4-db/plan.json（50 叶 × 3 题：single/fill + multiple/short）与 content-pack.json
 - 每题先过本地生产结构检查（backend.xueya.question_audit.structural_check）与题型专项检查，
