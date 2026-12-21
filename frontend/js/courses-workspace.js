@@ -714,6 +714,46 @@
     let isAddModalOpen = false;
     let activeSource = 'bilibili'; // 'bilibili' | 'html5'
     let mountController;
+    let catGooeyState = { id: null, x: 0, y: 0, w: 0, h: 0 };
+    let catGooeyPending = false;
+    let catGooeyTimer = null;
+    function syncCatGooey(instant, container) {
+      const bar = typeof container?.querySelector === 'function' ? container.querySelector('.cv-cat-tabs') : null;
+      if (!bar) return;
+      const active = bar.querySelector('.cv-cat-tab.is-active');
+      if (!active || !active.offsetWidth) return;
+      const nextId = active.dataset.courseCategory || categoryFilter || 'all';
+      const nextX = active.offsetLeft;
+      const nextY = active.offsetTop;
+      const nextW = active.offsetWidth;
+      const nextH = active.offsetHeight;
+      const place = (x, y, w, h) => {
+        bar.querySelectorAll('.cv-cat-gooey .gooey-blob').forEach(el => {
+          el.style.width = `${w}px`;
+          el.style.height = `${h}px`;
+          el.style.transform = `translate3d(${x}px,${y}px,0)`;
+        });
+      };
+      const canAnimate = !instant && catGooeyState.id !== null && catGooeyState.id !== nextId && catGooeyState.w > 0;
+      if (!canAnimate) {
+        bar.classList.add('is-instant');
+        bar.classList.remove('is-moving');
+        place(nextX, nextY, nextW, nextH);
+        void bar.offsetWidth;
+        bar.classList.remove('is-instant');
+      } else {
+        bar.classList.add('is-instant');
+        bar.classList.remove('is-moving');
+        place(catGooeyState.x, catGooeyState.y, catGooeyState.w, catGooeyState.h);
+        void bar.offsetWidth;
+        bar.classList.remove('is-instant');
+        bar.classList.add('is-moving');
+        place(nextX, nextY, nextW, nextH);
+        clearTimeout(catGooeyTimer);
+        catGooeyTimer = setTimeout(() => bar.classList.remove('is-moving'), 540);
+      }
+      catGooeyState = { id: nextId, x: nextX, y: nextY, w: nextW, h: nextH };
+    }
     const localVideosMap = {}; // key: "courseId:epId" -> { url, name }
     /* Per-lecture in-class Q&A. Answers render inside the course page instead of
        navigating to the global AI assistant, so video playback is never lost. */
@@ -994,7 +1034,7 @@
       return `
         <div class="courses-container flex flex-col gap-6 animate-fade-in pb-12">
           <!-- Top Metrics & Action Hero Banner (Stitch Screen 1) -->
-          <section class="relative w-full rounded-2xl bg-surface-container-lowest/90 backdrop-blur-xl shadow-sm border border-outline-variant/30 p-6 lg:p-7 overflow-hidden">
+          <section class="cv-hero relative w-full rounded-2xl bg-surface-container-lowest/90 backdrop-blur-xl shadow-sm border border-outline-variant/30 p-6 lg:p-7 overflow-hidden">
             <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
             <div class="absolute right-1/3 -bottom-28 w-72 h-72 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
 
@@ -1018,7 +1058,7 @@
 
                 <!-- Integrated Progress Metrics Strip -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low/70 border border-outline-variant/20">
+                  <div class="cv-metric-card flex items-center gap-3 p-3 rounded-xl">
                     <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
                       <span class="material-symbols-outlined text-[20px]">school</span>
                     </div>
@@ -1028,7 +1068,7 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low/70 border border-outline-variant/20">
+                  <div class="cv-metric-card flex items-center gap-3 p-3 rounded-xl">
                     <div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
                       <span class="material-symbols-outlined text-[20px]">schedule</span>
                     </div>
@@ -1038,7 +1078,7 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low/70 border border-outline-variant/20">
+                  <div class="cv-metric-card flex items-center justify-between p-3 rounded-xl">
                     <div class="flex flex-col">
                       <span class="text-xs text-outline">综合完成进度</span>
                       <span class="text-lg text-primary font-bold tracking-tight">${stats.percentage}%</span>
@@ -1086,18 +1126,20 @@
 
           <!-- Toolbar: Categories and Search (Stitch Screen 1) -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-1.5 p-1 bg-surface-container-low rounded-xl border border-outline-variant/30" role="tablist" aria-label="课程分类">
+            <div class="cv-cat-tabs" role="tablist" aria-label="课程分类">
+              <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="xueya-cv-gooey" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></defs></svg>
+              <span class="cv-cat-gooey" aria-hidden="true"><span class="gooey-blob is-lead"></span><span class="gooey-blob is-trail"></span></span>
               ${categories.map(cat => `
-                <button type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${categoryFilter === cat.id ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'}" data-course-category="${cat.id}">
+                <button type="button" class="cv-cat-tab${categoryFilter === cat.id ? ' is-active' : ''}" role="tab" aria-selected="${categoryFilter === cat.id}" data-course-category="${cat.id}">
                   <span>${cat.label}</span>
-                  <span class="px-1.5 py-0.2 rounded-full text-[10px] ${categoryFilter === cat.id ? 'bg-primary/15 text-primary' : 'bg-surface-container-high/70 text-outline'}">${catCounts[cat.id] || 0}</span>
+                  <span class="cv-cat-count">${catCounts[cat.id] || 0}</span>
                 </button>
               `).join('')}
             </div>
-            <div class="relative flex items-center min-w-[260px]">
-              <span class="material-symbols-outlined text-outline absolute left-3 text-[18px]">search</span>
-              <input type="search" class="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface text-xs outline-none border border-outline-variant/30 focus:border-primary shadow-sm" id="courseSearchInput" placeholder="搜索课程名称、知识点或讲师…" value="${escapeHTML(searchQuery)}">
-            </div>
+            <label class="cv-search">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input type="search" id="courseSearchInput" placeholder="搜索课程名称、知识点或讲师…" value="${escapeHTML(searchQuery)}" aria-label="搜索课程">
+            </label>
           </div>
 
           <!-- Courses Grid (Stitch Screen 1) -->
@@ -1602,9 +1644,22 @@
       }
       if(typeof window!=='undefined'&&!mount._routeListener){
         mount._routeListener=true;window.addEventListener('hashchange',()=>{
-          if(!location.hash.startsWith('#space/courses')){serverData=null;if(!embedded)mountController?.abort();}
+          if(!location.hash.startsWith('#space/courses')&&!location.hash.startsWith('#space/learn/videos')){serverData=null;if(!embedded)mountController?.abort();}
         });
       }
+
+      if (typeof container.querySelectorAll === 'function') {
+        container.querySelectorAll('.cv-metric-card').forEach(card => {
+          card.addEventListener('pointermove', event => {
+            const rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            card.style.setProperty('--spot-x', `${(event.clientX - rect.left).toFixed(1)}px`);
+            card.style.setProperty('--spot-y', `${(event.clientY - rect.top).toFixed(1)}px`);
+          }, listenerOptions);
+        });
+      }
+      syncCatGooey(!catGooeyPending, container);
+      catGooeyPending = false;
 
       const route=typeof location!=='undefined'?location.hash.split('/'):[];
       if(!embedded&&route[2]&&getAllCourses().some(c=>c.id===decodeURIComponent(route[2]))){
@@ -1650,7 +1705,10 @@
         // Category click
         const catBtn = e.target.closest('[data-course-category]');
         if (catBtn) {
-          categoryFilter = catBtn.dataset.courseCategory;
+          const nextCat = catBtn.dataset.courseCategory;
+          if (nextCat === categoryFilter) return;
+          categoryFilter = nextCat;
+          catGooeyPending = true;
           if (render) render();
           return;
         }

@@ -508,13 +508,57 @@
   var books = root.createCourseBooks({esc, bookDesign, metaCounts, percent, bookUrl, isPersonal});
   var coverMarkup = books.coverMarkup;
 
+  var shelfGooeyState = { id: null, x: 0, y: 0, w: 0, h: 0 };
+  var shelfGooeyPending = false;
+  var shelfGooeyTimer = null;
+  function syncShelfGooey(instant) {
+    if (!S.host) return;
+    var bar = S.host.querySelector('.ccv-chips');
+    if (!bar) return;
+    var active = bar.querySelector('.ccv-chip.is-active');
+    if (!active || !active.offsetWidth) return;
+    var nextId = active.dataset.ccvShelfFilter || S.shelfFilter || 'all';
+    var nextX = active.offsetLeft;
+    var nextY = active.offsetTop;
+    var nextW = active.offsetWidth;
+    var nextH = active.offsetHeight;
+    var place = function (x, y, w, h) {
+      bar.querySelectorAll('.ccv-chips-gooey .gooey-blob').forEach(function (el) {
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+        el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      });
+    };
+    var canAnimate = !instant && shelfGooeyState.id !== null && shelfGooeyState.id !== nextId && shelfGooeyState.w > 0;
+    if (!canAnimate) {
+      bar.classList.add('is-instant');
+      bar.classList.remove('is-moving');
+      place(nextX, nextY, nextW, nextH);
+      void bar.offsetWidth;
+      bar.classList.remove('is-instant');
+    } else {
+      bar.classList.add('is-instant');
+      bar.classList.remove('is-moving');
+      place(shelfGooeyState.x, shelfGooeyState.y, shelfGooeyState.w, shelfGooeyState.h);
+      void bar.offsetWidth;
+      bar.classList.remove('is-instant');
+      bar.classList.add('is-moving');
+      place(nextX, nextY, nextW, nextH);
+      clearTimeout(shelfGooeyTimer);
+      shelfGooeyTimer = setTimeout(function () { bar.classList.remove('is-moving'); }, 540);
+    }
+    shelfGooeyState = { id: nextId, x: nextX, y: nextY, w: nextW, h: nextH };
+  }
+
   function renderShelf() {
     if (!S.host) return;
     if (S.shelfLoading) {
       S.host.innerHTML = skeletonState('shelf', '正在寻找图书');
       return;
     }
-    var chips = '<div class="ccv-chips" role="group" aria-label="课程分类">' + shelfFilters().map(function (item) {
+    var gooeySvg = '<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="xueya-ccv-gooey" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></defs></svg>';
+    var gooeyLayer = '<span class="ccv-chips-gooey" aria-hidden="true"><span class="gooey-blob is-lead"></span><span class="gooey-blob is-trail"></span></span>';
+    var chips = '<div class="ccv-chips" role="group" aria-label="课程分类">' + gooeySvg + gooeyLayer + shelfFilters().map(function (item) {
       return '<button type="button" class="ccv-chip' + (S.shelfFilter === item.id ? ' is-active' : '') + '" data-ccv-shelf-filter="' + esc(item.id) + '" aria-pressed="' + (S.shelfFilter === item.id) + '">' + esc(item.label) + '</button>';
     }).join('') + '</div>';
     var search = '<label class="ccv-search"><span class="material-symbols-outlined" aria-hidden="true">search</span>' +
@@ -553,13 +597,29 @@
   function bindShelf(items) {
     if (!S.host) return;
     books.bind(S.host, items, locateCover);
+    S.host.querySelectorAll('.ccv-continue').forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        card.style.setProperty('--spot-x', (event.clientX - rect.left).toFixed(1) + 'px');
+        card.style.setProperty('--spot-y', (event.clientY - rect.top).toFixed(1) + 'px');
+      });
+    });
     S.host.querySelectorAll('[data-ccv-shelf-filter]').forEach(function (button) {
-      button.onclick = function () { S.shelfFilter = button.dataset.ccvShelfFilter; renderShelf(); };
+      button.onclick = function () {
+        var next = button.dataset.ccvShelfFilter;
+        if (next === S.shelfFilter) return;
+        S.shelfFilter = next;
+        shelfGooeyPending = true;
+        renderShelf();
+      };
     });
     var search = S.host.querySelector('[data-ccv-shelf-search]');
     if (search) search.oninput = function () { S.shelfSearch = search.value; var active = document.activeElement === search; renderShelf(); if (active) { var next = S.host.querySelector('[data-ccv-shelf-search]'); if (next) { next.focus({ preventScroll: true }); next.setSelectionRange(next.value.length, next.value.length); } } };
     var retry = S.host.querySelector('[data-ccv-retry-shelf]');
     if (retry) retry.onclick = function () { loadShelf(); };
+    syncShelfGooey(!shelfGooeyPending);
+    shelfGooeyPending = false;
   }
 
   /* ----------------------------------------------------------------- course */

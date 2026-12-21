@@ -151,11 +151,45 @@
       find('[data-companion-send]').hidden = busy; find('[data-companion-stop]').hidden = !busy;
       find('[data-companion-status]').textContent = busy ? '正在思考…' : '你的学习伙伴';
     }
-    function companionBody(row) {
-      if (row.role === 'assistant' && row.text && globalThis.XueyaRich && typeof globalThis.XueyaRich.render === 'function') {
-        try { return `<div class="companion-rich rich-content">${globalThis.XueyaRich.render(row.text, {allowedUrls: []})}</div>`; } catch { /* fall back to escaped text */ }
+    const ROUTE_LABELS = [
+      ['#space/practice/hot100', '算法学习'],
+      ['#space/practice/exam408', '408考研学习'],
+      ['#space/materials/corpus', '课程书架'],
+      ['#space/materials/plan', '制定学习计划'],
+      ['#space/analysis/plans', '我的学习计划'],
+      ['#space/learn/videos', '视频课程'],
+      ['#space/learn/bank', '课程题库'],
+      ['#space/algorithms', '算法学习'],
+      ['#space/frameworks', '知识框架'],
+      ['#space/knowledge', '个人资料库'],
+      ['#space/materials', '课程学习'],
+      ['#space/analysis', '学情分析'],
+      ['#space/overview', '学习概览'],
+      ['#space/practice', '专项练习'],
+      ['#space/exam408', '408考研学习'],
+      ['#space/courses', '视频课程'],
+      ['#space/review', '错题本'],
+      ['#space/exams', '408模拟考试'],
+      ['#space/learn', '课程学习'],
+      ['#space/ask', 'AI 伴学助手'],
+    ];
+    function humanizeCompanionText(text) {
+      let out = String(text || '');
+      for (const [route, label] of ROUTE_LABELS) {
+        const escaped = route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp('`' + escaped + '(?:/[^`\\s]*)?`', 'gi'), '「' + label + '」');
+        out = out.replace(new RegExp(escaped + '(?:/[a-z0-9/_-]+)?', 'gi'), '「' + label + '」');
       }
-      return `<div class="companion-plain">${escape(row.text || '正在想一想…')}</div>`;
+      out = out.replace(/`#space\/[^`\s]+`/gi, '对应页面').replace(/#space\/[a-z0-9/_-]+/gi, '对应页面');
+      out = out.replace(/(?<![A-Za-z0-9_])(?:\s*\[[1-9]\d?\])+(?=\s|$|[。，；：！？、,.!?;:）)])/g, '');
+      return out.trim();
+    }
+    function companionBody(row) {
+      const displayText = row.role === 'assistant' && row.text ? humanizeCompanionText(row.text) : row.text;
+      if (row.role === 'assistant' && displayText && globalThis.XueyaRich && typeof globalThis.XueyaRich.render === 'function') {
+        try { return `<div class="companion-rich rich-content">${globalThis.XueyaRich.render(displayText, {allowedUrls: []})}</div>`; } catch { /* fall back to escaped text */ }
+      }
+      return `<div class="companion-plain">${escape(displayText || '正在想一想…')}</div>`;
     }
     function companionMessageHtml(row, index) {
       const id = ensureMessageId(row);
