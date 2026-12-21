@@ -16,6 +16,13 @@
       window.XueyaBookOpeningRequested = (url.searchParams.get('openAnimation') === '1' || legacyShelfEntry) &&
         !url.searchParams.has('view') && (!section || section === 'overview') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const box = (url.searchParams.get('coverBox') || '').split(',').map(Number);
+      if (window.XueyaBookOpeningRequested && box.length === 4 && box.every(Number.isInteger)) {
+        const [x, y, w, h] = box.map(value => value / 10000);
+        if (w > 0 && w <= 1 && h > 0 && h <= 2 && x < 1 && y < 1 && x + w > 0 && y + h > 0)
+          window.XueyaBookOrigin = {x, y, w, h};
+      }
+      url.searchParams.delete('coverBox');
       url.searchParams.delete('openAnimation');
       history.replaceState(history.state, '', url.pathname + url.search + url.hash);
       if (window.XueyaBookOpeningRequested) {
@@ -51,6 +58,7 @@
   <link rel="stylesheet" href="css/course-center.css">
   <link rel="stylesheet" href="css/book-page.css">
   <link rel="stylesheet" href="css/book-opening-animation.css">
+  <link rel="stylesheet" href="css/course-books.css">
   <link rel="stylesheet" href="css/theme-presets.css">
   <script>
     (() => {
@@ -71,6 +79,7 @@
   <script src="js/ui/rich-content.js" defer></script>
   <script src="js/services/platform-client.js" defer></script>
   <script src="js/account.js" defer></script>
+  <script src="js/course-books.js" defer></script>
   <script src="js/course-center.js" defer></script>
   <script src="js/book-opening-animation.js" defer></script>
   <script src="js/interaction-fx.js" defer></script>

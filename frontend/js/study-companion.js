@@ -6,7 +6,7 @@
   function create({ask, getCourseId = () => 'course-default', getBusy = () => false, navigate = hash => { location.hash = hash; }, openSource = () => {}} = {}) {
     const key = (window.XueyaDataKey || (k => k))('study-companion-v1');
     let preferences = {}, course = String(getCourseId()), messages = [], busy = false, controller, timer, speechTimer, destroyed = false;
-    let todayPlan = null, todayStage = null, todayDate = '', tab = 'chat', opened = false, lastDrag = false;
+    let opened = false, lastDrag = false;
     try { const saved = JSON.parse(localStorage.getItem(key) || '{}'); preferences = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}; } catch {}
     const root = document.createElement('aside');
     root.className = 'study-companion'; root.dataset.state = 'idle'; root.setAttribute('aria-label', '小涯学习伙伴');
@@ -31,11 +31,10 @@
     </div><button type="button" class="companion-restore" data-companion-restore aria-label="展开小涯学习伙伴" hidden>✦ 小涯</button>
     <section class="companion-panel" data-companion-panel role="dialog" aria-modal="false" aria-labelledby="companionTitle" hidden>
       <header class="companion-header"><div><span class="companion-status-dot"></span><strong id="companionTitle">小涯</strong><small data-companion-status>你的学习伙伴</small></div><button type="button" data-companion-close aria-label="收起小涯对话">×</button></header>
-      <nav class="companion-tabs" aria-label="学习伙伴功能"><button type="button" data-companion-tab="chat" aria-pressed="true">聊一聊</button><button type="button" data-companion-tab="today" aria-pressed="false">今日学习</button></nav>
       <div class="companion-chat" data-companion-chat><div class="companion-messages" data-companion-messages role="log" aria-label="小涯对话"></div>
         <form class="companion-form" data-companion-form><label class="visually-hidden" for="companionQuestion">向小涯提问</label><textarea id="companionQuestion" data-companion-input rows="2" maxlength="2000" placeholder="问我一道题，或聊聊学习…"></textarea>
           <div class="companion-send-row"><small>沿用星途模型 · 发送时可能产生费用</small><button type="submit" data-companion-send disabled>发送</button><button type="button" data-companion-stop hidden>停止</button></div></form>
-      </div><div class="companion-today" data-companion-today hidden></div>
+      </div>
     </section>`;
     document.body.append(root);
     const find = selector => root.querySelector(selector), dock = find('[data-companion-dock]'), panel = find('[data-companion-panel]'), input = find('[data-companion-input]');
@@ -64,13 +63,13 @@
     }
     function drawMessages() {
       const list = find('[data-companion-messages]'), nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-      list.innerHTML = messages.length ? messages.map((row, index) => `<article class="companion-message is-${row.role}${row.failed ? ' is-error' : ''}${row.pending ? ' is-pending' : ''}"><small>${row.role === 'user' ? '你' : '小涯'}${row.pending ? ' · 回答核对中' : (row.meta ? ' · ' + escape(row.meta) : '')}</small><div>${escape(row.text || '正在想一想…')}</div>${row.links?.length ? `<div class="companion-links" role="group" aria-label="可打开的页面">${row.links.map((link, linkIndex) => `<button type="button" data-companion-link="${index}:${linkIndex}" style="display:inline-block;margin:6px 4px 0 0;padding:5px 9px;border:1px solid var(--buddy-line);border-radius:7px;background:transparent;color:var(--buddy-accent);font-size:11px;line-height:1.4">${escape(link.title)} →</button>`).join('')}</div>` : ''}${row.sources?.length ? `<details><summary>系统百科依据 ${row.sources.length} 处</summary>${row.sources.map((source, sourceIndex) => `<button type="button" data-companion-source="${index}:${sourceIndex}">${escape(source.title || '资料原文')} · ${escape(source.location || '查看出处')}</button>`).join('')}</details>` : ''}</article>`).join('') : '<div class="companion-welcome"><span>✦</span><strong>你好，我是小涯。</strong><p>可以陪你解题、梳理知识，也能帮你打开今天的学习任务。</p><small>点击发送后才会请求模型。</small></div>';
+      list.innerHTML = messages.length ? messages.map((row, index) => `<article class="companion-message is-${row.role}${row.failed ? ' is-error' : ''}${row.pending ? ' is-pending' : ''}"><small>${row.role === 'user' ? '你' : '小涯'}${row.pending ? ' · 回答核对中' : (row.meta ? ' · ' + escape(row.meta) : '')}</small><div>${escape(row.text || '正在想一想…')}</div>${row.links?.length ? `<div class="companion-links" role="group" aria-label="可打开的页面">${row.links.map((link, linkIndex) => `<button type="button" data-companion-link="${index}:${linkIndex}" style="display:inline-block;margin:6px 4px 0 0;padding:5px 9px;border:1px solid var(--buddy-line);border-radius:7px;background:transparent;color:var(--buddy-accent);font-size:11px;line-height:1.4">${escape(link.title)} →</button>`).join('')}</div>` : ''}${row.sources?.length ? `<details><summary>系统百科依据 ${row.sources.length} 处</summary>${row.sources.map((source, sourceIndex) => `<button type="button" data-companion-source="${index}:${sourceIndex}">${escape(source.title || '资料原文')} · ${escape(source.location || '查看出处')}</button>`).join('')}</details>` : ''}</article>`).join('') : '<div class="companion-welcome"><span>✦</span><strong>你好，我是小涯。</strong><p>可以问我怎么解题、梳理知识点，或查找学习资料。</p><small>点击发送后才会请求模型。</small></div>';
       list.querySelectorAll('[data-companion-source]').forEach(button => button.onclick = () => { const [row, source] = button.dataset.companionSource.split(':').map(Number); const value = messages[row]?.sources?.[source]; if (value) { if (typeof value.hash === 'string' && /^#space\//.test(value.hash)) navigate(value.hash); else openSource(value); } });
       list.querySelectorAll('[data-companion-link]').forEach(button => button.onclick = () => { const [row, link] = button.dataset.companionLink.split(':').map(Number); const value = messages[row]?.links?.[link]; if (value && typeof value.hash === 'string' && /^#space\//.test(value.hash)) { toggle(false); navigate(value.hash); } });
       if (nearBottom || busy) list.scrollTop = list.scrollHeight;
     }
     function sync() { if (destroyed) return; const next = String(getCourseId()); if (next !== course && !busy) { course = next; loadMessages(); drawMessages(); } controls(); }
-    function toggle(force) { sync(); opened = force ?? !opened; panel.hidden = !opened; find('[data-companion-robot]').setAttribute('aria-expanded', String(opened)); if (opened) { placePanel(); if (tab === 'chat') input.focus(); else loadToday(); } }
+    function toggle(force) { sync(); opened = force ?? !opened; panel.hidden = !opened; find('[data-companion-robot]').setAttribute('aria-expanded', String(opened)); if (opened) { placePanel(); input.focus(); } }
     function wave() { if (busy) { say('我正在认真想这道题。'); return; } setState('wave'); say('你好呀，今天也一起学一点吧。'); timer = setTimeout(() => setState('idle'), 1800); }
     async function send(event) {
       event.preventDefault(); sync(); const question = input.value.trim();
@@ -96,21 +95,6 @@
         answer.failed = true; answer.text = controller.signal.aborted ? '已停止回答，不会自动重试。' : ({AI_UNAVAILABLE:'模型暂不可用，请检查星途的模型配置。',AI_CONNECTION_FAILED:'暂时连接不上模型，请检查网络后再试。',AUTH_REQUIRED:'登录已失效，请重新登录后再问。'}[error.code || error.message] || '这次回答没有完成，请检查服务设置后再试。'); setState('idle');
       } finally { delete answer.pending; busy = false; controller = null; if (!destroyed) { saveMessages(); drawMessages(); sync(); } }
     }
-    async function loadToday() {
-      const target = find('[data-companion-today]'); target.innerHTML = '<p role="status">正在读取今日学习安排…</p>';
-      try {
-        const response = await window.XueyaPlatform.spaceFetch('/api/learning/space/plan/list'), value = await response.json();
-        if (!response.ok || !value.ok) throw Error('READ_FAILED'); if (destroyed) return;
-        todayPlan = value.active; todayDate = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Shanghai'});
-        const day = todayPlan?.days?.find(row => row.date === todayDate), tasks = day?.tasks || [];
-        todayStage = todayPlan?.learningRoute?.phases?.flatMap(phase => phase.stages || []).find(stage => stage.nodes?.some(node => node.date === todayDate && !node.completed)) || todayPlan?.learningRoute?.phases?.flatMap(phase => phase.stages || []).find(stage => stage.nodes?.some(node => node.date === todayDate));
-        target.innerHTML = `<span class="companion-day-label">${escape(todayDate)} · 今日学习</span><h4>${escape(todayPlan?.title || '还没有正在执行的计划')}</h4>${tasks.length ? `<p>${tasks.filter(t => t.completed).length} / ${tasks.length} 项已完成 · 预计 ${tasks.reduce((sum, t) => sum + (t.minutes || 0), 0)} 分钟</p><ul>${tasks.map(task => `<li><span>${task.completed ? '✓' : '○'}</span>${escape(task.title)}</li>`).join('')}</ul>` : `<p>${day?.isRestDay ? '今天是休息日，好好放松一下。' : todayPlan ? '今天没有已安排的任务，可以查看完整计划。' : '先定一个学习目标，我会在这里帮你找到每天的任务。'}</p>`}<button type="button" data-companion-start>${tasks.length && todayStage ? '开始今日学习' : todayPlan ? '查看学习计划' : '去定制学习计划'} →</button>`;
-        target.querySelector('[data-companion-start]').onclick = () => {
-          if (todayStage && tasks.length) { const routeKey = (window.XueyaDataKey || (k => k))('learning-route:' + todayPlan.id); sessionStorage.setItem(routeKey, todayStage.id); sessionStorage.setItem(routeKey + ':date', todayDate); sessionStorage.removeItem(routeKey + ':node'); }
-          toggle(false); navigate(todayPlan ? '#space/analysis/plans' : '#space/materials/plan');
-        };
-      } catch { if (!destroyed) { target.innerHTML = '<p>今日学习安排暂时无法读取。</p><button type="button" data-companion-retry>重试读取</button>'; target.querySelector('button').onclick = loadToday; } }
-    }
     find('[data-companion-form]').onsubmit = send; input.oninput = controls;
     find('[data-companion-stop]').onclick = () => controller?.abort();
     input.onkeydown = event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); find('[data-companion-form]').requestSubmit(); } };
@@ -119,7 +103,6 @@
     find('[data-companion-minimize]').onclick = () => { toggle(false); preferences.compact = true; dock.hidden = true; find('[data-companion-restore]').hidden = false; savePreferences(); };
     find('[data-companion-restore]').onclick = () => { preferences.compact = false; dock.hidden = false; find('[data-companion-restore]').hidden = true; placeDock(); savePreferences(); };
     root.onkeydown = event => { if (event.key === 'Escape' && opened) { event.preventDefault(); event.stopPropagation(); toggle(false); find('[data-companion-robot]').focus(); } };
-    root.querySelectorAll('[data-companion-tab]').forEach(button => button.onclick = () => { tab = button.dataset.companionTab; root.querySelectorAll('[data-companion-tab]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); find('[data-companion-chat]').hidden = tab !== 'chat'; find('[data-companion-today]').hidden = tab !== 'today'; if (tab === 'today') loadToday(); else input.focus(); });
     const robot = find('[data-companion-robot]'); let drag;
     robot.onpointerdown = event => { if (event.button !== 0) return; event.preventDefault(); event.stopPropagation(); drag = {x:event.clientX, y:event.clientY, left:preferences.x, top:preferences.y}; lastDrag = false; try { robot.setPointerCapture(event.pointerId); } catch {} };
     const moveDrag = event => { if (!drag) return; const dx = event.clientX - drag.x, dy = event.clientY - drag.y; if (Math.hypot(dx,dy) > 6) lastDrag = true; if (lastDrag) placeDock(drag.left + dx, drag.top + dy); };

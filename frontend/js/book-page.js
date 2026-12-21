@@ -63,7 +63,7 @@
         if (label) {
           document.querySelector('[data-book-title]').textContent = label.textContent;
           const section = location.hash.split('/')[3];
-          document.title = label.textContent + ' · ' + ({graph:'知识星轨',practice:'题目',read:'阅读'}[section] || '书本') + ' · 星途';
+          document.title = label.textContent + ' · ' + ({graph:'知识星轨',practice:'题目练习',read:'阅读'}[section] || '书本') + ' · 星途';
         }
       });
       observer.observe(host, {childList: true, subtree: true});

@@ -48,7 +48,78 @@ html[data-theme='light'] { --xy-sk-shine: rgba(255, 255, 255, .72); }
 .xy-sk-bubbles { display: flex; flex-direction: column; gap: 14px; }
 .xy-sk-avatar { width: 30px; height: 30px; border-radius: 50%; }
 
-/* 书架 */
+/* 课程书架。书页共用同一条书脊，视角略微俯视。 */
+.xy-book-loader {
+  --book-light: var(--tp-accent, var(--stitch-primary));
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: clamp(260px, 57vh, 620px);
+  gap: 32px;
+  color: var(--tp-text, var(--stitch-on-surface));
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .14em;
+}
+.xy-book-glow {
+  position: relative;
+  width: clamp(142px, 15vw, 186px);
+  aspect-ratio: 200 / 132;
+  perspective: 550px;
+  color: var(--book-light);
+}
+.xy-book-glow::before, .xy-book-glow::after {
+  content: "";
+  position: absolute;
+  background: radial-gradient(ellipse, currentColor, transparent 70%);
+  pointer-events: none;
+}
+.xy-book-glow::before { inset: -62% -35%; opacity: .15; }
+.xy-book-glow::after { inset: 96% -5% -11%; opacity: .28; }
+.xy-book-spread {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(24deg);
+}
+.xy-book-spread svg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.xy-book-spread .xy-book-base { left: 0; width: 100%; }
+.xy-book-board { fill: currentColor; fill-opacity: .12; stroke-width: 2.5; }
+.xy-book-ribbon { fill: var(--tp-success, #62c7b5); stroke: none; }
+.xy-leaf-lines { fill: none; opacity: .54; stroke-linecap: round; stroke-width: 2; }
+.xy-book-spread .xy-leaf-turn {
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform: rotateY(-18deg);
+  fill: color-mix(in srgb, currentColor 27%, transparent);
+}
+.xy-leaf-turn:nth-of-type(3) { animation-delay: -.48s; transform: rotateY(-140deg); }
+.xy-leaf-turn:nth-of-type(4) { animation-delay: -.96s; transform: rotateY(-162deg); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .xy-leaf-turn {
+    animation-name: xy-turn-page;
+    animation-duration: 2.4s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes xy-turn-page {
+  0%, 20% { transform: rotateY(-4deg); }
+  80%, 100% { transform: rotateY(-176deg); }
+}
+
+/* 视频课程 */
 .xy-sk-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 200px)); gap: 28px 20px; justify-content: start; }
 .xy-sk-book { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .xy-sk-book__cover { width: 100%; aspect-ratio: 5 / 7; border-radius: 5px 12px 12px 5px; }

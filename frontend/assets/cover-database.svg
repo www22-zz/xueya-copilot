@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+  <title>学生与课程经由选课记录形成多对多关系</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1" fill="#e8c593" opacity=".4"/>
+    </pattern>
+    <g id="entity">
+      <rect width="126" height="95" x="3" y="6" fill="#311c43"/>
+      <rect width="126" height="95" fill="#f8ebce"/>
+      <path d="M0 0h126v29H0z" fill="#e4b870"/>
+      <path d="M0 29h126M0 51h126M0 73h126M37 29v66" fill="none" stroke="#76416d" stroke-width="1.6"/>
+      <path d="M47 40h62M47 62h44M47 84h53" stroke="#865679" stroke-width="4.5"/>
+      <path d="M14 62h9m-9 22h9" stroke="#c28f7a" stroke-width="4"/>
+      <g fill="none" stroke="#733361" stroke-width="2.7">
+        <circle cx="12" cy="40" r="5"/><path d="M17 40h13m-4 0v5m-5-5v4"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="360" height="280" fill="#604167"/>
+  <rect width="360" height="280" fill="url(#dots)"/>
+  <use href="#entity" x="33" y="23"/><use href="#entity" x="207" y="23"/>
+  <g stroke="#f7d884" stroke-width="3" fill="none">
+    <path d="M76 118v24h76v27M286 118v24h-65v27"/>
+    <path d="M66 128h20M276 128h20M142 169l10-14 10 14M211 169l10-14 10 14"/>
+  </g>
+  <rect x="113" y="175" width="148" height="86" fill="#311c43"/>
+  <path fill="#f8ebce" d="M109 169h148v86H109z"/>
+  <path fill="#8fcdba" d="M109 169h148v29H109z"/>
+  <path stroke="#734267" stroke-width="1.6" fill="none" d="M109 198h148m-148 29h148m-75-29v57"/>
+  <g font-family="Georgia,serif" font-weight="bold" font-size="17" text-anchor="middle" fill="#482440">
+    <text x="96" y="44">Student</text><text x="270" y="44">Course</text><text x="183" y="190">Enrollment</text>
+    <text x="145" y="218">S01</text><text x="219" y="218">C02</text>
+    <text x="145" y="246">S01</text><text x="219" y="246">C03</text>
+  </g>
+</svg>

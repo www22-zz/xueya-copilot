@@ -36,9 +36,6 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 .study-companion[data-state=thinking] .companion-status-dot { background:#a6a2fa; }
 .companion-header > button { width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--buddy-muted); font-size:22px; }
 .companion-header > button:hover { background:#8c8eff16; }
-.companion-tabs { display:flex; gap:5px; margin:0 14px 10px; padding:4px; border:1px solid var(--buddy-line); border-radius:11px; }
-.companion-tabs button { flex:1; min-height:31px; padding:5px 8px; border:0; border-radius:7px; background:transparent; color:var(--buddy-muted); font-size:12px; }
-.companion-tabs button[aria-pressed=true] { background:color-mix(in srgb,var(--buddy-accent) 17%,transparent); color:var(--buddy-accent); }
 .companion-chat { display:flex; flex:1; min-height:0; flex-direction:column; }
 .companion-messages { flex:1; min-height:0; overflow:auto; padding:8px 15px 16px; overscroll-behavior:contain; }
 .companion-welcome { display:flex; flex-direction:column; gap:9px; align-items:center; justify-content:center; min-height:190px; padding:10px; text-align:center; }
@@ -59,14 +56,7 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 .companion-form textarea::placeholder { color:var(--buddy-muted); opacity:.75; }
 .companion-send-row { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px; }
 .companion-send-row small { color:var(--buddy-muted); font-size:9px; line-height:1.5; }
-.companion-send-row button,.companion-today > button { flex:none; min-height:30px; padding:5px 12px; border:0; border-radius:8px; background:#6972d7; color:#fff; font-size:12px; }
-.companion-today { min-height:0; flex:1; padding:10px 18px 20px; overflow:auto; }
-.companion-day-label { color:var(--buddy-accent); font-size:11px; }
-.study-companion .companion-today h4 { margin:12px 0 8px; font-size:16px; color:var(--buddy-ink); overflow-wrap:anywhere; }
-.companion-today p { font-size:12px; line-height:1.8; color:var(--buddy-muted); }
-.companion-today ul { display:grid; gap:9px; list-style:none; padding:0; margin:15px 0 20px; }
-.companion-today li { display:flex; align-items:flex-start; gap:8px; padding:9px; border:1px solid var(--buddy-line); border-radius:9px; font-size:12px; line-height:1.7; }
-.companion-today li span { color:var(--buddy-accent); }
+.companion-send-row button { flex:none; min-height:30px; padding:5px 12px; border:0; border-radius:8px; background:#6972d7; color:#fff; font-size:12px; }
 @keyframes companion-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
 @keyframes companion-shadow { 0%,100% { transform:scaleX(1); opacity:.2; } 50% { transform:scaleX(.88); opacity:.14; } }
 @keyframes companion-blink { 0%,43%,47%,100% { opacity:1; } 45% { opacity:.25; } }

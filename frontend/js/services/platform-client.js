@@ -157,10 +157,13 @@ async function cachedLearningRead(path,kind,load){
 // Start only after the visible route has been mounted. Each level is completed
 // before discovering the next, with a small pool of low-priority requests.
 function preloadLearningPages(){
-  if(!bootstrap||!learningOwner)return Promise.resolve();
+  // The shelf already warms every book's graph, progress and mastery. Bulk reads
+  // for other modules can block even the new tab's HTML on the local server.
+  const onShelf=()=>/^#space\/learn(?:\/|$)/.test(location.hash||'');
+  if(!bootstrap||!learningOwner||onShelf())return Promise.resolve();
   if(preloadTask)return preloadTask;
   const generation=learningGeneration,owner=learningOwner;
-  const active=()=>generation===learningGeneration&&owner===currentLearningOwner();
+  const active=()=>generation===learningGeneration&&owner===currentLearningOwner()&&!onShelf();
   const catalog=endpoint=>catalogPrefix+endpoint;
   const coursePath=(id,part)=>catalog('courses/'+encodeURIComponent(id)+'/'+part);
   const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -172,6 +175,10 @@ function preloadLearningPages(){
     const queue=Array.from(new Set(items)),results=new Map();let next=0;
     async function worker(){
       while(active()&&next<queue.length){
+        if(window.document?.hidden){
+          await new Promise(resolve=>window.document.addEventListener('visibilitychange',resolve,{once:true}));
+          continue;
+        }
         const item=queue[next++];
         try{
           const data=await read(item);
@@ -249,6 +256,7 @@ function preloadLearningPages(){
     const years=(roots.get(catalog('past-papers'))?.papers||[]).map(paper=>String(paper.year)).filter(year=>/^\d{4}$/.test(year));
     // Level 2: the structure and progress of every course, then their banks and each annual paper.
     const graphs=await batch(courses.flatMap(course=>[coursePath(course.id,'graph'),coursePath(course.id,'progress')]));
+    if(!active())return;
     await batch([
       ...courses.flatMap(course=>[coursePath(course.id,'questions'),coursePath(course.id,'programming')]),
       ...years.flatMap(year=>[catalog('past-papers/'+year),catalog('exam-index?year='+year)]),
@@ -265,7 +273,9 @@ function preloadLearningPages(){
       for(const detail of details)for(const resource of detail.resources||[])if(resource.source_id)sourceIds.add(resource.source_id);
     }
     if(active())await batch(Array.from(sourceIds,id=>catalog('sources/'+encodeURIComponent(id))));
-  })().catch(()=>{});
+  })().catch(()=>{}).finally(()=>{
+    if(generation===learningGeneration&&onShelf())preloadTask=null;
+  });
   return preloadTask;
 }
 async function request(path,{method='GET',body,signal,headers={}}={}){

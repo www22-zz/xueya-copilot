@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280">
+  <title>三个进程轮转占用处理器的时间片</title>
+  <defs>
+    <pattern id="ticks" width="8" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0v12" stroke="#ffddac" stroke-width="2"/>
+    </pattern>
+    <pattern id="waiting" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v6" stroke="#ffce92" stroke-width="2" opacity=".38"/>
+    </pattern>
+    <g id="chip" stroke="#ffdc99" stroke-width="2.5" fill="none">
+      <rect x="-16" y="-16" width="32" height="32" rx="3"/>
+      <path d="M-7-22v6m7-6v6m7-6v6m-14 32v6m7-6v6m7-6v6M-22-7h6m-6 7h6m-6 7h6m32-14h6m-6 7h6m-6 7h6"/>
+      <path d="M-8-8H8V8H-8Z" fill="#ffdc99"/>
+    </g>
+  </defs>
+  <path fill="#902f26" d="M0 0h360v280H0z"/>
+  <path fill="url(#ticks)" d="M80 24h256v8H80zM80 250h256v8H80z"/>
+  <g stroke="#ffdfa0" fill="none">
+    <path d="M80 32V240M112 32V240M144 32V240M176 32V240M208 32V240M240 32V240M272 32V240M304 32V240M336 32V240" opacity=".42" stroke-dasharray="3 4"/>
+    <path d="M80 32H336M80 250H336m-7-5 7 5-7 5M30 177H336" stroke-width="1.6"/>
+    <path fill="url(#waiting)" d="M80 44H336V70H80ZM80 91H336V117H80ZM80 138H336V164H80Z"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="23" font-weight="bold" fill="#fff1c5">
+    <text x="32" y="65">P₁</text><text x="32" y="112">P₂</text><text x="32" y="159">P₃</text>
+  </g>
+  <g stroke="#682325" stroke-width="1.5">
+    <path fill="#ffdc88" d="M80 44h32v26H80zM176 44h32v26h-32zM272 44h32v26h-32zM80 196h32v36H80zM176 196h32v36h-32zM272 196h32v36h-32z"/>
+    <path fill="#76c6bf" d="M112 91h32v26h-32zM208 91h32v26h-32zM304 91h32v26h-32zM112 196h32v36h-32zM208 196h32v36h-32zM304 196h32v36h-32z"/>
+    <path fill="#fa9061" d="M144 138h32v26h-32zM240 138h32v26h-32zM144 196h32v36h-32zM240 196h32v36h-32z"/>
+  </g>
+  <path d="M96 70v123m32-76v76m32-29v29m32-123v123m32-76v76m32-29v29m32-123v123m32-76v76" stroke="#fff0b8" stroke-dasharray="2 4" stroke-width="2" fill="none"/>
+  <use href="#chip" x="46" y="214"/>
+</svg>

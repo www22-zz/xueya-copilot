@@ -1,0 +1,299 @@
+/* A shared printed jacket, scaled by its physical face rather than the viewport. */
+.cb-volume, .cb-print, .cb-slot, .cb-shelf, .cb-dialog {box-sizing:border-box}
+.cb-volume, .cb-print, .cb-slot {user-select:none;-webkit-user-select:none}
+.ccv-course-hero .ccv-course-hero__cover {position:relative;width:100%}
+.cb-volume {--half:calc(var(--book-width)*var(--thickness)/2);display:block;position:absolute;inset:0;transform-style:preserve-3d}
+.cb-volume > * {display:block;position:absolute;backface-visibility:hidden}
+.cb-volume .ccv-book__cover, .ccv-course-hero .ccv-course-hero__cover,
+.book-opening-front.ccv-book__cover {
+  padding:0;
+  display:block;
+  overflow:hidden;
+  border:0;
+  border-radius:1px 3px 3px 1px;
+  container-type:inline-size;
+  background:var(--ccv-book-tint);
+  color:#fff8e8;
+}
+.cb-volume .ccv-book__cover {inset:0;transform:translateZ(var(--half))}
+.cb-print {
+  --paper:#f1ead7;
+  --title-color:var(--ccv-book-tint);
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--paper);
+  color:var(--title-color);
+  text-align:left;
+  line-height:1.2;
+  font-family:Georgia,"Songti SC",SimSun,serif;
+}
+[data-edition="1"] .cb-print {--paper:#d7e6e5}
+[data-edition="3"] .cb-print,[data-edition="6"] .cb-print {--paper:var(--ccv-book-tint);--title-color:#fcf6e5}
+[data-edition="5"] .cb-print {--paper:#e3ead2}
+[data-edition="7"] .cb-print {--paper:#eed9bd}
+.cb-print::after,.cb-back::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,#0006,transparent 1.4%,#fff2 2.3%,#0003 3.4%,#0001 4.5%,#fff2 5.2%,transparent 7%,transparent 98%,#0002),
+    repeating-linear-gradient(15deg,transparent 0 1px,#43230309 1px 2px),
+    repeating-linear-gradient(86deg,transparent 0 2px,#ffffff09 2px 3px);
+  box-shadow:inset 0 0 2px #291c1266;
+}
+.cb-series, .cb-imprint {
+  display:flex;
+  align-items:center;
+  font:600 3.8cqw/1.3 "Microsoft YaHei",sans-serif;
+  letter-spacing:.1em;
+}
+.cb-series {margin:7cqw 6cqw 0 10cqw;border-top:1.1cqw solid;padding-top:2cqw;justify-content:space-between}
+.cb-series b {font:700 6cqw Georgia,serif}
+.cb-print .ccv-book__name, .book-opening-front .cb-print .ccv-book__name {
+  margin:7cqw 3cqw 0 9cqw;
+  font:700 12.1cqw/1.14 "Songti SC",SimSun,serif;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  max-height:2.28em;
+  overflow:hidden;
+  color:inherit;
+}
+.cb-english {font:italic 5.1cqw/1.1 Georgia,serif;margin:2cqw 4cqw 5cqw 10cqw}
+.cb-plate {
+  display:grid;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  place-items:center;
+  background-color:var(--ccv-book-tint);
+  color:var(--ccv-book-ink);
+}
+.cb-plate :is(svg,img) {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.cb-earth {background:#000 url('../assets/earth-night.jpg') center/cover no-repeat}
+.cb-imprint {margin:0 6cqw 0 9cqw;height:14cqw;gap:1.6cqw}
+.cb-imprint i {font:7cqw/1 Georgia}
+.cb-imprint small {margin-left:auto;font-size:3.7cqw}
+.cb-back,.cb-spine {
+  background:var(--ccv-book-tint);
+  color:#fff7e9;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:Georgia,"Songti SC",SimSun,serif;
+}
+.cb-back {
+  inset:0;
+  transform:rotateY(180deg) translateZ(var(--half));
+  border-radius:3px 1px 1px 3px;
+  flex-direction:column;
+  padding:10%;
+  text-align:left;
+  container-type:inline-size;
+  box-shadow:inset 0 0 0 1px #0003;
+}
+.cb-back small {width:100%;letter-spacing:.1em;font-size:5cqw;color:var(--ccv-book-ink)}
+.cb-back b {margin-top:9cqw;font-size:12cqw;overflow-wrap:anywhere;text-wrap:balance;max-height:2.7em;overflow:hidden}
+.cb-back em {font-size:6cqw}
+.cb-back svg {width:55%;height:32cqw;flex:none;color:var(--ccv-book-ink)}
+.cb-back span {line-height:1.65;font-size:5cqw;overflow-wrap:anywhere;max-height:6.6em;overflow:hidden}
+.cb-spine {
+  top:0;
+  height:100%;
+  width:calc(2 * var(--half));
+  left:calc(-1 * var(--half));
+  transform:rotateY(-90deg);
+  writing-mode:vertical-rl;
+  padding:8% 0;
+  background-image:linear-gradient(90deg,#0005,#ffffff16 40%,#0002 90%,#0005);
+  font-size:min(calc(var(--half)*1.06),calc(var(--book-width)*.094));
+  color:var(--ccv-book-ink);
+}
+.cb-spine b {text-orientation:upright}
+.cb-spine strong {letter-spacing:.14em;color:white;overflow:hidden;white-space:nowrap;max-height:70%}
+.cb-pages,.cb-top,.cb-bottom {
+  background-color:#f4eddb;
+  border:2px solid var(--ccv-book-tint);
+  box-shadow:inset 0 0 6px #55351055;
+}
+.cb-pages {
+  top:0;right:calc(-1 * var(--half));width:calc(2 * var(--half));height:100%;transform:rotateY(90deg);
+  background-image:repeating-linear-gradient(90deg,#51291333 0 1px,transparent 1px 3px);
+}
+.cb-top,.cb-bottom {
+  width:100%;left:0;height:calc(2 * var(--half));
+  background-image:repeating-linear-gradient(0deg,#51291333 0 1px,transparent 1px 3px);
+}
+.cb-top {top:calc(-1 * var(--half));transform:rotateX(90deg)}
+.cb-bottom {bottom:calc(-1 * var(--half));transform:rotateX(-90deg)}
+
+/* Circular track. Keep the controls and caption still while the books move. */
+.cb-shelf {
+  --ground:color-mix(in srgb,var(--shelf-color) 62%,#101620);
+  container-type:inline-size;
+  position:relative;
+  isolation:isolate;
+  margin:18px 0 0;
+  border-radius:18px;
+  color:#fdf8ee;
+  background-color:var(--ground);
+  background-image:radial-gradient(ellipse at 50% 45%,#fff1,transparent 75%);
+  transition:background-color .65s;
+}
+html[data-theme="light"] .cb-shelf {--ground:color-mix(in srgb,var(--shelf-color) 21%,#fffaf0);color:#211e19}
+.cb-caption {display:grid;justify-items:center;gap:7px;padding:clamp(24px,3.2cqw,50px) 12px 0;text-align:center}
+.cb-caption strong {font:700 clamp(24px,2.6cqw,40px)/1.25 "Songti SC",SimSun,serif;letter-spacing:.08em}
+.cb-caption span {font-size:12px;opacity:.8;letter-spacing:.06em}
+.cb-stage {
+  --book-width:clamp(174px,19.6cqw,310px);
+  position:relative;
+  overflow:clip;
+  padding-block:clamp(24px,3cqw,48px);
+}
+.cb-stage::before {
+  content:"";
+  position:absolute;
+  inset:78% 0 0;
+  background:linear-gradient(#0002,transparent 10%,#ffffff07);
+  border-top:1px solid #ffffff10;
+}
+.cb-track {position:relative;height:calc(var(--book-width)*1.4);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cb-slot {
+  position:absolute;
+  top:0;
+  left:calc(50% - var(--book-width) / 2);
+  width:var(--book-width);
+  height:100%;
+  border:0;
+  background:none;
+  padding:0;
+  cursor:pointer;
+  will-change:transform;
+  perspective:1050px;
+}
+/* The desktop button hover rule also animates transforms. Only the carousel
+   may position a book, or a recycled slot will tween across the entire row. */
+.cb-track button.cb-slot {transition-property:filter,box-shadow}
+.cb-slot[inert] {visibility:hidden;pointer-events:none;will-change:auto}
+.cb-track.dragging,.cb-track.dragging .cb-slot {cursor:grabbing}
+.cb-slot::before,.cb-turn::before {
+  content:"";
+  position:absolute;
+  left:-6%;right:-6%;height:8%;bottom:-4%;
+  background:radial-gradient(ellipse,#0a0604a6,transparent 70%);
+  filter:blur(4px);
+}
+.cb-slot .cb-volume {pointer-events:none}
+.cb-slot .ccv-book__cover {box-shadow:0 8px 18px #0003}
+.cb-controls {display:flex;justify-content:center;align-items:center;gap:20px;position:relative;padding:0 0 24px;font-size:12px}
+.cb-prev {order:-1}
+.cb-index {font:16px Georgia,serif}
+.cb-controls span:nth-child(2){position:absolute;left:3%;opacity:.8}
+.cb-prev,.cb-next,.cb-close,.cb-angles button {
+  display:grid;
+  place-items:center;
+  padding:0;
+  width:42px;
+  height:42px;
+  background:transparent;
+  color:inherit;
+  border:1px solid color-mix(in srgb,currentColor 34%,transparent);
+  border-radius:50%;
+  cursor:pointer;
+}
+.cb-controls button[aria-disabled="true"] {opacity:.35;cursor:default}
+.cb-shelf :is(.cb-prev,.cb-next,.cb-close,.cb-angles button):not([aria-disabled="true"]):hover {background:#ffffff20;border-color:currentColor}
+@container (width < 700px) {
+  .cb-stage {--book-width:clamp(145px,48cqw,218px)}
+  .cb-controls {padding:0 14px 18px;gap:12px}
+  .cb-controls span:nth-child(2){display:none}
+  .cb-prev,.cb-next {width:36px;height:36px}
+  .cb-index {font-size:13px}
+}
+
+/* The native dialog isolates keyboard focus and keeps the original carousel mounted. */
+html:has(.cb-dialog[open]) {overflow:hidden}
+.cb-shelf dialog.cb-dialog {
+  width:100vw;height:100dvh;max-width:none;max-height:none;
+  inset:0;margin:0;padding:0;border:0;
+  background:radial-gradient(ellipse at 74% 46%,#ffffff12,transparent 53%),var(--ground);
+  backdrop-filter:none;
+  color:inherit;
+  overscroll-behavior:contain;
+}
+.cb-dialog::backdrop {background:var(--ground)}
+.cb-inspect {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:min(7vw,110px);
+  align-items:center;
+  margin:auto;
+  width:min(84%,1200px);
+  min-height:100%;
+  padding:64px 0;
+}
+.cb-close {position:absolute;right:3vw;top:3vh;z-index:1}
+.cb-info {min-width:0;overflow-wrap:anywhere}
+.cb-info > small {font-size:14px;letter-spacing:.16em;opacity:.8}
+.cb-info h2 {font:700 clamp(32px,4.2vw,64px)/1.25 "Songti SC",SimSun,serif;color:inherit;letter-spacing:.04em;margin:14px 0}
+.cb-info > p {font-size:15px;line-height:1.95;opacity:.87;margin:0 0 26px}
+.cb-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 28px;padding:20px 0;border-block:1px solid #92928c66}
+.cb-stats dt {font-size:13px;opacity:.8}
+.cb-stats dd {margin:4px 0 0;font:32px Georgia,serif}
+.cb-progress {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:10px}
+.cb-progress b {margin-left:8px}
+.cb-info .ccv-bar {background:#8886}
+.cb-info .ccv-bar i {background:currentColor}
+.cb-start {
+  display:inline-flex;gap:24px;align-items:center;
+  margin-top:32px;
+  padding:14px 26px;
+  border-radius:32px;
+  background:#faf5e8;
+  color:#21292c;
+  font-size:16px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 8px 16px #0001;
+}
+html[data-theme="light"] .cb-start {background:var(--shelf-color);color:white}
+.cb-start:hover {transform:translateY(-2px)}
+.cb-display {display:grid;justify-items:center;gap:16px;min-width:0}
+.cb-turn {
+  --book-width:min(30vw,44vh,385px);
+  position:relative;
+  width:var(--book-width);
+  aspect-ratio:5/7;
+  perspective:1250px;
+  cursor:grab;
+  touch-action:none;
+  margin:16px 0 30px;
+}
+.cb-turn .cb-volume {transition:none}
+.cb-turn.dragging {cursor:grabbing}
+.cb-angles {display:flex;gap:8px}
+.cb-angles button {border-radius:24px;font-size:13px;width:auto;height:34px;padding:0 16px}
+.cb-display > small {display:flex;align-items:center;gap:7px;font-size:12px;opacity:.75}
+.cb-display > small .material-symbols-outlined {font-size:18px}
+@media (max-width:760px) {
+  .cb-inspect {width:min(90%,510px);grid-template-columns:1fr;gap:20px;padding:56px 0 30px}
+  .cb-display {grid-row:1;gap:9px}
+  .cb-turn {--book-width:min(51vw,26vh,238px);margin:0 0 10px}
+  .cb-info h2 {margin:5px 0 8px;font-size:29px}
+  .cb-info > p {font-size:14px;line-height:1.65;margin-bottom:14px}
+  .cb-stats {padding:10px 0;margin-bottom:14px}
+  .cb-stats dd {font-size:24px}
+  .cb-start {display:flex;justify-content:center;margin-top:18px}
+  .cb-close {top:10px;right:10px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion="reduce"]) .cb-dialog[open] .cb-turn {animation:cb-arrive .55s cubic-bezier(.18,.7,.25,1)}
+  html:not([data-motion="reduce"]) .cb-dialog[open] .cb-info {animation:cb-fade .52s ease-out}
+}
+@keyframes cb-arrive {from {transform:translate(var(--origin-x),var(--origin-y)) scale(var(--origin-scale))}}
+@keyframes cb-fade {from {transform:translateY(12px);opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  .cb-shelf,.cb-shelf * {transition:none!important}
+}

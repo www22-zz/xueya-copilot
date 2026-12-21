@@ -1,14 +1,8 @@
-/* Learning center shell: shelf / video / question-bank tabs + legacy-route compatibility.
-   The shelf and course internals stay owned by XueyaCourseCenter; this shell only adds the
-   three mutually-exclusive top-level learning tabs required by the product closure spec. */
+/* Course learning routes for the shelf, videos, and question bank.
+   The shelf and course internals are owned by XueyaCourseCenter. */
 (function (root) {
   'use strict';
-  var TAB_META = [
-    { id: 'shelf', label: '课程书架', hash: '#space/learn' },
-    { id: 'videos', label: '视频课程', hash: '#space/learn/videos' },
-    { id: 'bank', label: '课程题库', hash: '#space/learn/bank' }
-  ];
-  var state = { host: null, parts: [], mode: '', videoUI: null, bank: null, bankLoading: false, bankError: '', query: '', type: '', difficulty: '', mounted: false, token: 0 };
+  var state = { host: null, parts: [], mode: '', videoUI: null, bank: null, bankLoading: false, bankError: '', query: '', subject: '', type: '', difficulty: '', mounted: false, token: 0 };
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function platform() { return root.XueyaPlatform; }
@@ -25,12 +19,6 @@
     if (tail[0] === 'bank') return 'bank';
     if (tail[0]) return 'course';
     return 'shelf';
-  }
-  function tabsMarkup(mode) {
-    return '<nav class="lh-tabs" role="tablist" aria-label="课程学习功能区">' + TAB_META.map(function (tab) {
-      var active = (mode === 'shelf' || mode === 'course') ? tab.id === 'shelf' : tab.id === mode;
-      return '<button type="button" role="tab" aria-selected="' + active + '" class="lh-tab' + (active ? ' is-active' : '') + '" data-lh-tab="' + tab.id + '">' + tab.label + '</button>';
-    }).join('') + '</nav>';
   }
   function pageHead(mode) {
     var copy = mode === 'videos'
@@ -66,8 +54,7 @@
     } else {
       body = '<section class="lh-pane lh-shelf-pane" id="lhShelfPane" aria-label="课程书架"><div id="lhShelfHost"></div></section>';
     }
-    state.host.innerHTML = '<div class="lh-shell">' + pageHead(state.mode) + tabsMarkup(state.mode) + body + '</div>';
-    bindTabs();
+    state.host.innerHTML = '<div class="lh-shell">' + pageHead(state.mode) + body + '</div>';
     if (state.mode === 'videos') mountVideos();
     else if (state.mode === 'bank') { bindBank(); loadBank(); }
     else if (state.mode === 'shelf') {
@@ -77,14 +64,6 @@
         state.host.querySelector('#lhShelfHost').innerHTML = '<p class="lh-error">课程模块加载中…</p>';
       }
     }
-  }
-  function bindTabs() {
-    state.host.querySelectorAll('[data-lh-tab]').forEach(function (button) {
-      button.onclick = function () {
-        var meta = TAB_META.filter(function (item) { return item.id === button.dataset.lhTab; })[0];
-        if (meta && location.hash !== meta.hash) location.hash = meta.hash;
-      };
-    });
   }
   function mountVideos() {
     var pane = state.host.querySelector('#lhVideoPane');
@@ -107,18 +86,37 @@
   }
   function bankMarkup() {
     return '<div class="lh-bank-toolbar"><label class="lh-search"><span class="material-symbols-outlined">search</span><input type="search" data-lh-bank-query placeholder="搜索题干、知识点" aria-label="搜索课程题目"></label>' +
+      '<select data-lh-bank-subject aria-label="科目" disabled><option value="">全部科目</option></select>' +
       '<select data-lh-bank-type aria-label="题型"><option value="">全部题型</option><option value="single">单选题</option><option value="multiple">多选题</option><option value="fill">填空题</option><option value="short">简答题</option><option value="code">编程题</option></select>' +
       '<select data-lh-bank-difficulty aria-label="难度"><option value="">全部难度</option><option value="简单">简单</option><option value="中等">中等</option><option value="困难">困难</option></select>' +
-      '<span class="lh-bank-count" data-lh-bank-count>正在读取题库…</span></div>' +
-      '<div class="lh-bank-list" data-lh-bank-list><div class="lh-loading">正在读取 8 门课程的已发布题目…</div></div>';
+      '<span class="lh-bank-count" data-lh-bank-count role="status">正在读取题库…</span></div>' +
+      '<div class="lh-bank-list" data-lh-bank-list><div class="lh-loading">正在读取已发布题目…</div></div>';
   }
   function bindBank() {
     var query = state.host.querySelector('[data-lh-bank-query]');
+    var subject = state.host.querySelector('[data-lh-bank-subject]');
     var type = state.host.querySelector('[data-lh-bank-type]');
     var difficulty = state.host.querySelector('[data-lh-bank-difficulty]');
-    if (query) query.oninput = function () { state.query = query.value; paintBank(); };
-    if (type) type.onchange = function () { state.type = type.value; paintBank(); };
-    if (difficulty) difficulty.onchange = function () { state.difficulty = difficulty.value; paintBank(); };
+    query.value = state.query;
+    type.value = state.type;
+    difficulty.value = state.difficulty;
+    query.oninput = function () { state.query = query.value; paintBank(); };
+    subject.onchange = function () { state.subject = subject.value; paintBank(); };
+    type.onchange = function () { state.type = type.value; paintBank(); };
+    difficulty.onchange = function () { state.difficulty = difficulty.value; paintBank(); };
+  }
+  function populateSubjects() {
+    var select = state.host.querySelector('[data-lh-bank-subject]');
+    var subjects = new Map(state.bank.map(function (item) { return [item.courseId, item.courseName]; }));
+    subjects.forEach(function (name, id) {
+      var option = document.createElement('option');
+      option.value = id;
+      option.textContent = name || id;
+      select.append(option);
+    });
+    if (!subjects.has(state.subject)) state.subject = '';
+    select.value = state.subject;
+    select.disabled = !subjects.size;
   }
   function loadBank() {
     var token = state.token;
@@ -134,6 +132,7 @@
       if (token !== state.token) return;
       state.bank = [].concat.apply([], groups);
       state.bankLoading = false;
+      populateSubjects();
       paintBank();
     }).catch(function (error) {
       if (token !== state.token) return;
@@ -151,6 +150,7 @@
     var query = state.query.trim().toLowerCase();
     return list.filter(function (item) {
       var question = item.question;
+      if (state.subject && item.courseId !== state.subject) return false;
       if (state.type && question.type !== state.type) return false;
       if (state.difficulty && difficultyOf(question) !== state.difficulty) return false;
       if (query && (String(question.prompt || '') + ' ' + String(question.topic || '') + ' ' + String(question.subject || '') + ' ' + String(item.courseName || '')).toLowerCase().indexOf(query) < 0) return false;
@@ -161,8 +161,12 @@
     var host = state.host && state.host.querySelector('[data-lh-bank-list]');
     var count = state.host && state.host.querySelector('[data-lh-bank-count]');
     if (!host || !count) return;
-    if (state.bankLoading) { host.innerHTML = '<div class="lh-loading">正在读取 8 门课程的已发布题目…</div>'; return; }
-    if (state.bankError) { host.innerHTML = '<div class="lh-error">' + esc(state.bankError) + '</div>'; return; }
+    if (state.bankLoading) return;
+    if (state.bankError) {
+      count.textContent = '题库读取失败';
+      host.innerHTML = '<div class="lh-error">' + esc(state.bankError) + '</div>';
+      return;
+    }
     var list = filteredBank();
     count.textContent = '共 ' + list.length + ' 道课程题';
     if (!list.length) { host.innerHTML = '<div class="lh-empty">没有匹配的已发布题目。可调整筛选条件，或到课程内章节练习查看。</div>'; return; }
@@ -171,7 +175,7 @@
       var tag = ({ single: '单选', multiple: '多选', fill: '填空', short: '简答', code: '编程' })[question.type] || question.type || '题目';
       var href = '#space/learn/' + encodeURIComponent(item.courseId) + '/practice/' + encodeURIComponent(question.nodeId || '') + '/' + encodeURIComponent(question.id);
       return '<a class="lh-bank-row" href="' + esc(href) + '"><span class="lh-bank-type">' + tag + '</span><span class="lh-bank-main"><strong>' + esc(String(question.prompt || '').slice(0, 140)) + '</strong><small>' + esc(item.courseName || '') + ' · ' + esc(question.topic || question.subject || '') + ' · ' + esc(difficultyOf(question)) + '</small></span><span class="material-symbols-outlined">chevron_right</span></a>';
-    }).join('') + (list.length > 200 ? '<p class="lh-note">当前显示前 200 道；可继续搜索缩小范围。</p>' : '');
+    }).join('') + (list.length > 200 ? '<p class="lh-note">当前显示前 200 道，可通过搜索或筛选缩小范围。</p>' : '');
   }
   function unmount() {
     state.token += 1;

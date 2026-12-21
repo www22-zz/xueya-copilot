@@ -105,12 +105,14 @@ code, kbd, pre, .font-code-sm {
   z-index: 50;
 }
 
+#spacePage { --stitch-sidebar-width: 224px; }
+
 #spacePage .stitch-sidebar {
   position: fixed;
   top: 64px;
   bottom: 0;
   left: 0;
-  width: 260px;
+  width: var(--stitch-sidebar-width);
   background: rgb(var(--stitch-color-surface-container-lowest) / 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -136,7 +138,7 @@ code, kbd, pre, .font-code-sm {
 }
 
 #spacePage .stitch-main-content {
-  margin-left: 260px;
+  margin-left: var(--stitch-sidebar-width);
   padding-top: 64px;
   min-height: 100vh;
   transition: margin-left 0.25s ease;
@@ -1841,7 +1843,7 @@ body.in-space #spacePage:not([hidden]) { width: 100% !important; max-width: none
   background: radial-gradient(ellipse at 50% 0, rgb(var(--stitch-color-primary-fixed) / .3), transparent 65%), var(--stitch-background);
 }
 #spacePage :is(h1,h2,h3,h4) { color: var(--stitch-on-surface); }
-#spacePage .stitch-main-content { width: calc(100% - 260px); }
+#spacePage .stitch-main-content { width: calc(100% - var(--stitch-sidebar-width)); }
 #spacePage .stitch-sidebar.collapsed ~ .stitch-main-content { width: calc(100% - 72px); }
 #spacePage :is(.session-title,.session-item strong) { color: var(--stitch-on-surface); }
 #spacePage .stitch-sidebar { background: rgb(var(--stitch-color-surface-container-lowest) / .97); }

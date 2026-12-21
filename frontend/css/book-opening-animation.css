@@ -1,6 +1,7 @@
 .book-opening-scene{position:fixed;inset:0;z-index:901;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#22213b,#10131b 70%);color:#9ba8c2;cursor:pointer;touch-action:manipulation}
 .book-opening-scene::before{content:'';position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle at 18% 24%,#b9aeff 0 1px,transparent 1.5px),radial-gradient(circle at 79% 32%,#d5ccff 0 1px,transparent 1.5px),radial-gradient(circle at 28% 75%,#ffd166 0 1px,transparent 1.5px),radial-gradient(circle at 85% 72%,#b9aeff 0 1px,transparent 1.5px)}
-.book-opening-space{--book-w:clamp(160px,23vw,270px);--book-h:calc(var(--book-w)*1.4);position:relative;width:var(--book-w);height:var(--book-h);perspective:1600px;transform-style:preserve-3d;will-change:transform}
+.book-opening-stage{will-change:transform}
+.book-opening-space{--book-w:min(48vh,clamp(160px,23vw,270px));--book-h:calc(var(--book-w)*1.4);position:relative;width:var(--book-w);height:var(--book-h);perspective:1600px;transform-style:preserve-3d;will-change:transform}
 .book-opening-book{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .book-opening-board,.book-opening-stack,.book-opening-right,.book-opening-cover,.book-opening-sheet{position:absolute;inset:0;transform-style:preserve-3d;border-radius:3px 10px 10px 3px}
 .book-opening-board{background:var(--ccv-book-tint,#3a2f6e);transform:translateZ(-5px);box-shadow:0 0 0 2px #ffffff18}
@@ -21,6 +22,13 @@
 .book-opening-strip-front,.book-opening-strip-back{position:absolute;inset:0;border:0;border-radius:0;backface-visibility:hidden;background:#303b51}
 .book-opening-strip-back{transform:rotateY(180deg);background:#30394e}
 .book-opening-strip-front::after,.book-opening-strip-back::after,.book-opening-print{content:'';position:absolute;inset:17% 14%;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 15px,#b9aeff 15px 16px,transparent 16px 30px)}
+.book-opening-strip-front,.book-opening-strip-back{background:linear-gradient(90deg,#20293d,#394762 24%,#34405a 72%,#465572) var(--paper-x,0%) center / 300% 100%}
+.book-opening-strip .book-opening-strip{--paper-x:50%}
+.book-opening-strip .book-opening-strip .book-opening-strip{--paper-x:100%}
+.book-opening-strip-back{background-image:linear-gradient(270deg,#1e2638,#39435b 24%,#323c54 72%,#414e69);background-position-x:calc(100% - var(--paper-x,0%))}
+.book-opening-strip-front::after,.book-opening-strip-back::after{inset-inline:0}
+.book-opening-sheet>.book-opening-strip>.book-opening-strip-front::after,.book-opening-strip:not(:has(.book-opening-strip))>.book-opening-strip-back::after{left:42%}
+.book-opening-sheet>.book-opening-strip>.book-opening-strip-back::after,.book-opening-strip:not(:has(.book-opening-strip))>.book-opening-strip-front::after{right:42%}
 .book-opening-cast{position:absolute;inset:0;background:linear-gradient(90deg,#000c,transparent);transform-origin:left}
 .book-opening-shadow{position:absolute;left:-10%;right:-10%;bottom:-30px;height:32px;background:radial-gradient(ellipse,#0009,transparent 70%)}
 .book-opening-hint{position:absolute;bottom:7vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.08em}
@@ -28,5 +36,5 @@
 .book-opening-revealed .book-header,.book-opening-revealed .book-main{opacity:1;transition:opacity .25s ease}
 .book-opening-revealed .book-main{animation:book-content-arrive .3s ease-out both}
 @keyframes book-content-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-@media(max-width:600px){.book-opening-space{--book-w:clamp(140px,40vw,210px)}.book-opening-front.ccv-book__cover{padding:14px 12px 12px 18px}.book-opening-front .ccv-book__name{font-size:23px}.book-opening-front .ccv-book__kicker,.book-opening-front .ccv-book__imprint{font-size:10px}}
+@media(max-width:600px){.book-opening-space{--book-w:min(45vw,48vh,210px)}.book-opening-front.ccv-book__cover{padding:14px 12px 12px 18px}.book-opening-front .ccv-book__name{font-size:clamp(18px,5.8vw,23px)}.book-opening-front .ccv-book__kicker,.book-opening-front .ccv-book__imprint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.book-opening-scene{display:none}.book-opening-revealed .book-main{animation:none}}

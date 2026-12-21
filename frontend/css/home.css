@@ -1797,6 +1797,49 @@ html[data-theme="dark"] #homePage .route-stop::before {
 #homePage .home-appearance-icon { width: 15px; height: 15px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 0 48%, transparent 48%); }
 #homePage .home-appearance-trigger:hover { border-color: var(--blue); color: var(--ink); background: color-mix(in srgb, var(--blue) 9%, transparent); }
 #homePage .home-appearance-trigger:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* The highlight follows the pill at constant speed. Only its halo extends beyond the rim. */
+#homePage .home-action-beam { display: none; }
+@keyframes home-action-orbit {
+  to { offset-distance: 100%; }
+}
+@supports (offset-path: inset(0 round 999px)) and (mask-composite: exclude) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    html:not([data-motion="reduce"]) #homePage .home-header-actions > :is(.home-appearance-trigger, .header-cta) {
+      position: relative;
+    }
+    #homePage .home-appearance-trigger { --beam-delay: -2.5s; }
+    html:not([data-motion="reduce"]) #homePage .home-action-beam {
+      display: block;
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 2px;
+      pointer-events: none;
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask-composite: exclude;
+    }
+    html:not([data-motion="reduce"]) #homePage .home-action-beam::before,
+    html:not([data-motion="reduce"]) #homePage .home-header-actions > :is(.home-appearance-trigger, .header-cta)::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      offset-path: inset(0 round 999px);
+      animation: home-action-orbit 5s linear var(--beam-delay, 0s) infinite;
+      background: radial-gradient(closest-side, #cef8ff, #76ddfff2 24%, #518dffbf 58%, transparent);
+    }
+    html:not([data-motion="reduce"]) #homePage .home-header-actions > :is(.home-appearance-trigger, .header-cta)::after {
+      height: 18px;
+      background: radial-gradient(closest-side, #63dcff59, #4684ff2e 55%, transparent);
+      filter: blur(5px);
+    }
+  }
+}
+
 @media (max-width: 600px) {
   #homePage .home-header-actions { gap: 8px; }
   #homePage .home-appearance-trigger { width: 35px; min-height: 35px; padding: 0; gap: 0; }

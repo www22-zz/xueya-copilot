@@ -351,7 +351,7 @@ html[data-theme-preset][data-theme="dark"] :is(.wb-legacy, .quiz-option>span, .s
 html[data-theme-preset][data-theme="dark"] .empty-state { background: var(--white); }
 html[data-theme-preset][data-theme="light"] :is(.quiz-option>span, .memory-card .card-label) { color: var(--muted); }
 /* 写死白色/紫色文字的主按钮，统一跟随主题的强调色与对比色 */
-html[data-theme-preset] :is(.button-blue, .send-button, .e4-btn-primary, .practice-tab.is-active, .practice-actions .button-blue, .kb-entry-actions .button:first-child, .ll-tab.is-active, .e4-qnav-btn.is-active, .kf-workspace .button-blue, .route-video-link > span:first-child, .study-plan-container .plan-view-tabs [aria-pressed="true"], .pw-review-footer .pw-adopt-primary, .companion-send-row button, .companion-today > button, .art-week .today, .art-check) { background: var(--blue); color: var(--tp-accent-ink); border-color: var(--blue); }
+html[data-theme-preset] :is(.button-blue, .send-button, .e4-btn-primary, .practice-tab.is-active, .practice-actions .button-blue, .kb-entry-actions .button:first-child, .ll-tab.is-active, .e4-qnav-btn.is-active, .kf-workspace .button-blue, .route-video-link > span:first-child, .study-plan-container .plan-view-tabs [aria-pressed="true"], .pw-review-footer .pw-adopt-primary, .companion-send-row button, .art-week .today, .art-check) { background: var(--blue); color: var(--tp-accent-ink); border-color: var(--blue); }
 html[data-theme-preset] :is(.button-blue, .send-button, .e4-btn-primary):hover { background: var(--blue); color: var(--tp-accent-ink); border-color: var(--blue); filter: brightness(.94); }
 /* 全屏等待遮罩与书本开场过渡也跟随主题，不再固定为旧蓝黑 */
 html[data-theme-preset] .xueya-entering { background: color-mix(in srgb, var(--tp-bg) 94%, transparent); }
@@ -447,15 +447,9 @@ html[data-theme-preset] .stitch-capsule-btn.is-active { background: var(--blue);
 html[data-theme-preset] .hot100-topic-btn.is-active .hot100-topic-count { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent); }
 html[data-theme-preset] .ll-tab.is-active .ll-tab-count { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent); }
 html[data-theme-preset] .xy-sk__slow { color: var(--tp-text); }
-/* 学习中心：标签、搜索、资源列表 */
+/* 学习中心：搜索与资源列表 */
 html[data-theme-preset] .lh-head h1 { color: var(--tp-text); }
 html[data-theme-preset] .lh-head p { color: var(--tp-dim); }
-html[data-theme-preset] .lh-tabs { border-bottom-color: var(--tp-line); }
-html[data-theme-preset] .lh-tab { color: var(--tp-dim); }
-html[data-theme-preset] .lh-tab:hover { color: var(--tp-text); }
-html[data-theme-preset] .lh-tab:focus-visible { outline-color: var(--tp-accent); }
-html[data-theme-preset] .lh-tab.is-active { color: var(--tp-text); }
-html[data-theme-preset] .lh-tab.is-active::after { background: var(--tp-accent); }
 html[data-theme-preset] .lh-search { background: var(--tp-surface); border-color: var(--tp-line); }
 html[data-theme-preset] .lh-search .material-symbols-outlined { color: var(--tp-dim); }
 html[data-theme-preset] .lh-search input { color: var(--tp-text); }
