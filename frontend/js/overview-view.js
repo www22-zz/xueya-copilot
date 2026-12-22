@@ -3,11 +3,24 @@
   'use strict';
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  function getOverviewPrompts(state) {
+    if (window.XueyaPromptRecs && typeof window.XueyaPromptRecs.get === 'function') {
+      return window.XueyaPromptRecs.get(state, { count: 3, sessionKey: 'overview' }).items;
+    }
+    return [
+      { tag: '数据结构', text: '二叉搜索树查找复杂度为什么是 O(log n)？' },
+      { tag: '数据结构', text: '解析 AVL 树 LL/RR 旋转平衡机制' },
+      { tag: '操作系统', text: '操作系统虚拟内存段页式地址转换图解' }
+    ];
+  }
+  function renderOverviewChips(items) {
+    return items.map(item => `<button class="overview-prompt-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed hover:text-primary text-on-surface text-xs transition-all border border-outline-variant/20 shadow-sm text-left" type="button" data-prompt="${escape(item.text)}">${escape(item.text)}</button>`).join('');
+  }
+
   function render(ctx) {
-    const { state, store } = ctx;
-    const currentCourse = store.courses.find(c => c.id === state.courseId) || { name: '数据结构' };
-    const docCount = state.documents?.filter(d => !d.superseded && !d.archived).length || 0;
+    const { state } = ctx;
     const sessionCount = state.sessions?.filter(s => !s.archived).length || 0;
+    const quickPrompts = getOverviewPrompts(state);
 
     // Date and Greeting
     const now = new Date();
@@ -40,10 +53,10 @@
             </div>
             
             <h1 class="font-display-lg text-2xl sm:text-3xl text-on-surface tracking-tight font-bold mt-1">
-              ${greetingTime}，<span class="bg-gradient-to-r from-primary to-tertiary bg-clip-text text-transparent">${escape(window.XueyaAccountId||'同学')}</span>。今天想从哪里开始深潜？
+              ${greetingTime}，<span class="bg-gradient-to-r from-primary to-tertiary bg-clip-text text-transparent">${escape(window.XueyaAccountId||'同学')}</span>，今天想点亮哪个知识点？
             </h1>
             <p class="font-body-md text-sm text-on-surface-variant">
-              结合资料、知识点练习与计划安排学习。当前问答课程：<strong class="text-primary font-semibold">${escape(currentCourse.name)}</strong>（${docCount} 份资料在录）。
+              结合资料、知识点练习与计划安排学习。
             </p>
           </div>
 
@@ -140,16 +153,8 @@
                   <span class="material-symbols-outlined text-[13px] text-primary">lightbulb</span>
                   快速点火探索节点：
                 </span>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <button class="overview-prompt-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed hover:text-primary text-on-surface text-xs transition-all border border-outline-variant/20 shadow-sm text-left" type="button" data-prompt="二叉搜索树查找复杂度为什么是 O(log n)？">
-                    二叉搜索树查找复杂度为什么是 O(log n)？
-                  </button>
-                  <button class="overview-prompt-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed hover:text-primary text-on-surface text-xs transition-all border border-outline-variant/20 shadow-sm text-left" type="button" data-prompt="解析 AVL 树 LL/RR 旋转平衡机制">
-                    解析 AVL 树 LL/RR 旋转平衡机制
-                  </button>
-                  <button class="overview-prompt-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed hover:text-primary text-on-surface text-xs transition-all border border-outline-variant/20 shadow-sm text-left" type="button" data-prompt="操作系统虚拟内存段页式地址转换图解">
-                    操作系统虚拟内存段页式地址转换图解
-                  </button>
+                <div class="flex flex-wrap gap-1.5 pt-0.5" data-ov-prompt-chips>
+                  ${renderOverviewChips(quickPrompts)}
                 </div>
               </div>
             </div>
@@ -287,12 +292,21 @@
       return true;
     }
 
-    // Handle suggestion prompt chips
-    root.querySelectorAll('.overview-prompt-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
+    // Handle suggestion prompt chips via delegation so live recommendation updates stay clickable
+    const chipBox = root.querySelector('[data-ov-prompt-chips]');
+    if (chipBox) {
+      chipBox.addEventListener('click', event => {
+        const btn = event.target.closest('.overview-prompt-chip');
+        if (!btn) return;
         askFromOverview(btn.getAttribute('data-prompt'));
       });
-    });
+      if (window.XueyaPromptRecs && typeof window.XueyaPromptRecs.ensureLoaded === 'function') {
+        window.XueyaPromptRecs.ensureLoaded(() => {
+          if (!chipBox.isConnected) return;
+          chipBox.innerHTML = renderOverviewChips(getOverviewPrompts(ctx.state));
+        });
+      }
+    }
 
     // Handle overview input submit
     const input = root.querySelector('#overviewPromptInput');

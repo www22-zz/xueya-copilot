@@ -264,9 +264,9 @@ html[data-theme="light"] .ov-heatmap-tabs button.is-active{color:#3730a3}
 .ov-hm-layer-head strong{font-size:12px;font-weight:600;color:#f1f5f9}
 .ov-hm-layer-head small{font-size:10.5px;color:#94a3b8}
 .ov-hm-layer[data-depth="0"]{z-index:4;opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0deg);pointer-events:auto}
-.ov-hm-layer[data-depth="1"]{z-index:3;opacity:.72;transform:translate3d(0,-7px,-26px) scale(.96) rotateX(3deg);pointer-events:none;filter:brightness(.9)}
-.ov-hm-layer[data-depth="2"]{z-index:2;opacity:.48;transform:translate3d(0,-13px,-52px) scale(.92) rotateX(5deg);pointer-events:none;filter:brightness(.8)}
-.ov-hm-layer[data-depth="3"]{z-index:1;opacity:.26;transform:translate3d(0,-18px,-76px) scale(.88) rotateX(7deg);pointer-events:none;filter:brightness(.7)}
+.ov-hm-layer[data-depth="1"]{z-index:3;opacity:.84;transform:translate3d(0,-11px,-22px) scale(.955) rotateX(2deg);border-color:rgba(255,255,255,.2);pointer-events:none;filter:brightness(.92)}
+.ov-hm-layer[data-depth="2"]{z-index:2;opacity:.66;transform:translate3d(0,-21px,-44px) scale(.91) rotateX(3.5deg);border-color:rgba(255,255,255,.18);pointer-events:none;filter:brightness(.84)}
+.ov-hm-layer[data-depth="3"]{z-index:1;opacity:.46;transform:translate3d(0,-30px,-66px) scale(.865) rotateX(5deg);border-color:rgba(255,255,255,.15);pointer-events:none;filter:brightness(.76)}
 .ov-hm-layer .ov-heatmap-grid{justify-content:center}
 @media (prefers-reduced-motion:reduce){
   .ov-hm-layer{transition:none}
@@ -298,7 +298,7 @@ html[data-theme=dark] .ll-weak-details+.ll-mastery{margin-top:8px}
 
 /* Option C: Xingtu Stardust-to-Star heatmap cells (dot when idle, 4-point star when active) */
 .ov-heatmap-stack{width:392px!important;max-width:100%;gap:6px!important}
-.ov-hm-deck{height:184px!important;margin-top:6px!important}
+.ov-hm-deck{height:184px!important;margin-top:32px!important}
 .ov-hm-layer{padding:11px 14px!important;gap:7px!important}
 .ov-hm-layer .ov-heatmap-grid{grid-template-rows:repeat(7,14px)!important;grid-auto-columns:14px!important;gap:4px!important}
 .ov-hm-layer .ov-hm-cell{width:14px!important;height:14px!important;border-radius:0!important;background:transparent!important;display:grid;place-items:center;cursor:pointer;transition:transform .16s ease}

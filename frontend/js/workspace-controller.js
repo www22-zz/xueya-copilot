@@ -189,7 +189,7 @@ function createWorkspace(ctx){
     toggleDeepThink:()=>{state.deepThink=!state.deepThink;persist();render();toast(state.deepThink?'深度思考已开启：模型会先推理再回答，速度较慢':'深度思考已关闭：直接综合资料回答，更快');},
     toggleStrictSources:()=>toggleStrictSources(),
     toggleStrict:()=>toggleStrictSources(),
-    newSession:()=>{store.newSession();ctx.syncPendingState?.();render();},clearChat:()=>{store.newSession();ctx.syncPendingState?.();render();},refreshSuggestions:()=>{state.suggestionOffset=((state.suggestionOffset||0)+4);render();},session:d=>{store.selectSession(d.session);ctx.syncPendingState?.();render();},
+    newSession:()=>{store.newSession();ctx.syncPendingState?.();render();},clearChat:()=>{store.newSession();ctx.syncPendingState?.();render();},refreshSuggestions:()=>{if(window.XueyaPromptRecs?.refresh)window.XueyaPromptRecs.refresh(state.sessionId);else state.suggestionOffset=((state.suggestionOffset||0)+4);render();},session:d=>{store.selectSession(d.session);ctx.syncPendingState?.();render();},
     toggleSidebar:()=>{if(typeof window.XueyaToggleSidebar==='function')window.XueyaToggleSidebar();else document.body.classList.toggle('sidebar-collapsed');},
     toggleArchived:()=>{state.archivedOpen=!state.archivedOpen;render();},
     archiveSession:d=>{const isArchived=store.toggleArchiveSession(d.archiveSession);state.activeSessionMenuId=null;render();toast(isArchived?'已归档对话':'已取消归档');},
@@ -270,9 +270,113 @@ function createWorkspace(ctx){
     const dialog=document.createElement('dialog');dialog.id='workspaceDialog';dialog.className='source-dialog workspace-dialog';dialog.setAttribute('aria-labelledby','workspaceDialogTitle');dialog.innerHTML=`<div class="dialog-head"><h2 id="workspaceDialogTitle"></h2><button type="button" class="icon-button" data-close-dialog aria-label="关闭编辑面板">×</button></div><div id="workspaceDialogBody"></div>`;document.body.append(dialog);
     dialog.addEventListener('submit',async event=>{if(event.target.id!=='workspaceForm')return;event.preventDefault();if(!editorSubmit)return;const submit=event.submitter;if(submit)submit.disabled=true;try{const result=await editorSubmit(new FormData(event.target));if(result!==false)dialog.close();}catch(error){$('#editorError').textContent=error.message||'保存失败，请重试。';}finally{if(submit)submit.disabled=false;}});
 
+    let sidebarAskController = null;
+    let sidebarAskSeq = 0;
+    let sidebarAskPaintFrame = null;
+    function escapeSa(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function paintSidebarThread(scrollBottom) {
+      const box = $('[data-sidebar-ask-thread]');
+      if (!box) return;
+      const list = Array.isArray(state.sidebarAskMessages) ? state.sidebarAskMessages : [];
+      if (!list.length) {
+        box.innerHTML = '<p class="sa-thread-hint">点下方推荐词句，或在底部输入你的疑问，这里会独立作答、不打断主对话。</p>';
+        return;
+      }
+      box.innerHTML = list.map(msg => {
+        if (msg.role === 'user') return `<div class="sa-msg is-user"><div class="sa-bubble">${escapeSa(msg.text)}</div></div>`;
+        const body = msg.text && globalThis.XueyaRich && typeof globalThis.XueyaRich.render === 'function'
+          ? globalThis.XueyaRich.render(msg.text, { allowedUrls: [] })
+          : escapeSa(msg.text || (msg.pending ? '正在思考…' : ''));
+        return `<div class="sa-msg is-ai${msg.failed ? ' is-error' : ''}" data-sa-msg-id="${escapeSa(msg.id || '')}">` +
+          `<div class="sa-ai-head"><span class="sa-ai-avatar" aria-hidden="true">✦</span><strong>星途 AI</strong></div>` +
+          `<div class="sa-ai-body rich-content">${body}${msg.pending && msg.text ? '<span class="stream-cursor" aria-hidden="true"></span>' : ''}</div>` +
+          `</div>`;
+      }).join('');
+      if (scrollBottom) {
+        const scroller = box.closest('.sidebar-ask-body');
+        if (scroller) scroller.scrollTop = scroller.scrollHeight;
+      }
+    }
+    async function askInSidebar(displayQuestion, apiQuestion) {
+      if (state.sidebarAskPending) return;
+      const userText = String(displayQuestion || '').trim();
+      if (!userText) return;
+      if (typeof globalThis.XueyaAskCompanion !== 'function') {
+        if (globalThis.XueyaAsk) globalThis.XueyaAsk(apiQuestion || userText);
+        return;
+      }
+      if (!Array.isArray(state.sidebarAskMessages)) state.sidebarAskMessages = [];
+      const history = state.sidebarAskMessages
+        .filter(m => !m.pending && !m.failed && m.text)
+        .slice(-8)
+        .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: String(m.text).slice(0, 2000) }));
+      const userMsg = { id: 'sa-u-' + (++sidebarAskSeq), role: 'user', text: userText };
+      const aiMsg = { id: 'sa-a-' + (++sidebarAskSeq), role: 'ai', text: '', pending: true };
+      state.sidebarAskMessages.push(userMsg, aiMsg);
+      state.sidebarAskDraft = '';
+      state.sidebarAskPending = true;
+      sidebarAskController = new AbortController();
+      render();
+      paintSidebarThread(true);
+      const topic = globalThis.XueyaSidebarRecs?.deriveSidebarTopic ? globalThis.XueyaSidebarRecs.deriveSidebarTopic(state) : '';
+      const snippet = state.sidebarAskText ? state.sidebarAskText.slice(0, 180) : '';
+      const fullPrompt = apiQuestion || (snippet
+        ? `我正在阅读「${topic || '当前回答'}」，划选了这段内容：\n「${snippet}」\n\n我的追问：${userText}\n\n请直接围绕选中内容和问题精炼解答。`
+        : userText);
+      const schedulePaint = () => {
+        if (sidebarAskPaintFrame !== null) return;
+        sidebarAskPaintFrame = requestAnimationFrame(() => {
+          sidebarAskPaintFrame = null;
+          paintSidebarThread(true);
+        });
+      };
+      try {
+        const result = await globalThis.XueyaAskCompanion(fullPrompt, {
+          courseId: state.courseId,
+          history,
+          signal: sidebarAskController.signal,
+          onUpdate(update) {
+            if (!update || typeof update.answer !== 'string' || update.draft === true) return;
+            if (aiMsg.text === update.answer) return;
+            aiMsg.text = update.answer;
+            schedulePaint();
+          }
+        });
+        if (sidebarAskController?.signal.aborted) {
+          aiMsg.text = aiMsg.text || '已停止回答。';
+          aiMsg.failed = true;
+        } else if (result && typeof result.answer === 'string' && result.answer.trim()) {
+          aiMsg.text = result.answer;
+          aiMsg.failed = Boolean(result.failed && result.answerStatus !== 'partial');
+        } else {
+          aiMsg.text = (result && result.answer) || '暂时没能生成回答，请稍后再试。';
+          aiMsg.failed = true;
+        }
+      } catch (err) {
+        aiMsg.text = sidebarAskController?.signal.aborted ? '已停止回答。' : '回答未完成，请检查模型设置或网络后重试。';
+        aiMsg.failed = true;
+      } finally {
+        delete aiMsg.pending;
+        if (sidebarAskPaintFrame !== null) { cancelAnimationFrame(sidebarAskPaintFrame); sidebarAskPaintFrame = null; }
+        state.sidebarAskPending = false;
+        sidebarAskController = null;
+        render();
+        paintSidebarThread(true);
+      }
+    }
+
     globalThis.addEventListener('xueya:sidebar-ask', event => {
       const { text, messageIndex } = event.detail || {};
       if (!text) return;
+      const changed = text !== state.sidebarAskText;
+      if (changed) {
+        sidebarAskController?.abort();
+        state.sidebarAskPending = false;
+        state.sidebarAskMessages = [];
+        state.sidebarAskDraft = '';
+      }
       state.sidebarAskOpen = true;
       state.sidebarAskText = text;
       state.sidebarAskIndex = messageIndex;
@@ -283,12 +387,8 @@ function createWorkspace(ctx){
       }
       setTimeout(() => {
         const inp = $('#sidebarAskInput');
-        if (inp) {
-          inp.focus();
-          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }, 50);
-      toast('已开启侧边提问助手');
+        if (inp) inp.focus();
+      }, 40);
     });
 
     document.addEventListener('click', event => {
@@ -299,6 +399,25 @@ function createWorkspace(ctx){
       }
       if (event.target.closest('[data-close-sidebar-ask]')) {
         state.sidebarAskOpen = false;
+        render();
+        return;
+      }
+      const chip = event.target.closest('[data-sidebar-chip-prompt]');
+      if (chip) {
+        const promptText = chip.getAttribute('data-sidebar-chip-prompt');
+        const label = chip.textContent.trim();
+        askInSidebar(label, promptText);
+        return;
+      }
+      if (event.target.closest('[data-sidebar-stop]')) {
+        sidebarAskController?.abort();
+        return;
+      }
+      if (event.target.closest('[data-sidebar-clear-thread]')) {
+        sidebarAskController?.abort();
+        state.sidebarAskPending = false;
+        state.sidebarAskMessages = [];
+        state.sidebarAskDraft = '';
         render();
         return;
       }
@@ -313,7 +432,6 @@ function createWorkspace(ctx){
           try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch {}
           inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-        toast('已带入主输入框');
         return;
       }
     });
@@ -322,12 +440,16 @@ function createWorkspace(ctx){
       if (event.target.id === 'sidebarAskForm') {
         event.preventDefault();
         const custom = $('#sidebarAskInput')?.value?.trim();
-        const snippet = state.sidebarAskText ? (state.sidebarAskText.length > 80 ? state.sidebarAskText.slice(0, 80) + '…' : state.sidebarAskText) : '';
-        const question = custom ? ('关于「' + snippet + '」：' + custom) : ('请详细讲解选中的知识点「' + snippet + '」的核心原理、应用场景与注意事项。');
-        state.sidebarAskDraft = '';
-        if (globalThis.XueyaAsk) {
-          globalThis.XueyaAsk(question);
-        }
+        if (!custom && !state.sidebarAskText) return;
+        const display = custom || '请通俗讲解选中内容的核心原理与易错点';
+        askInSidebar(display, '');
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.target.id === 'sidebarAskInput' && event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        $('#sidebarAskForm')?.requestSubmit();
       }
     });
 

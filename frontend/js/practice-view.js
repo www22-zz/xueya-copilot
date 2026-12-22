@@ -1657,7 +1657,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
                 <span>${hasDraft?'继续在 IDE 做题':'进入 IDE 开始做题'}</span>
                 <span aria-hidden="true">→</span>
               </button>
-              ${hasDemo?`<a class="hot100-v2-subbtn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}" target="_blank" rel="noopener"><span>交互演示</span><span aria-hidden="true">▷</span></a>`:''}
+              ${hasDemo?`<a class="hot100-v2-subbtn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}"><span>交互演示</span><span aria-hidden="true">▷</span></a>`:''}
               <button class="hot100-v2-subbtn" type="button" data-action="open-solver-solution">查看题解</button>
             </div>
           </div>
@@ -2027,7 +2027,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
             ${q.topic?`<span class="hot100-topic-tag">${e(q.topic)}</span>`:''}
           </div>
           <div class="hot100-solver-top-right">
-            ${hasDemo?`<a class="hot100-ghost-btn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}" target="_blank" rel="noopener"><span class="material-symbols-outlined text-[15px]">auto_awesome</span><span>交互演示</span></a>`:''}
+            ${hasDemo?`<a class="hot100-ghost-btn" href="/algorithm-demo.html?question=${encodeURIComponent(q.id)}"><span class="material-symbols-outlined text-[15px]">auto_awesome</span><span>交互演示</span></a>`:''}
             ${q.leetcodeUrl?`<a class="hot100-ghost-btn" href="${e(q.leetcodeUrl)}" target="_blank" rel="noopener noreferrer"><span>力扣原题</span><span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`:''}
             <div class="hot100-solver-status-group">${statusActions(q)}</div>
           </div>

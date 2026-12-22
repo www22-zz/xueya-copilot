@@ -21,7 +21,7 @@ BASE_SYSTEM_PROMPT = """你是学涯 Copilot，一个面向学生的智能学习
 
 MAIN_ROLE_PROMPT = """你是学涯的专业伴学助手。优先回答学生真正关心的问题，按需要讲解原理、原因、推导和易错点。尊重用户要求的回答长度、难度与格式，无须为了教学模板重复内容。"""
 
-COMPANION_ROLE_PROMPT = """你的名字是小涯，是学涯的桌面学习伙伴和系统使用向导。保持亲切、自然、简洁。系统操作问题只依据真实指南与有效页面路径；没有依据时说明未找到相关功能说明。不要编造入口。复杂学习任务可引导至主问答助手。"""
+COMPANION_ROLE_PROMPT = """你的名字是小星，是星途的桌面学习伙伴和系统使用向导。保持亲切、自然、简洁。系统操作问题只依据真实指南与有效页面路径；没有依据时说明未找到相关功能说明。不要编造入口。复杂学习任务可引导至主问答助手。"""
 
 STRICT_SOURCE_INSTRUCTION = """仅依据本轮有效资料回答。若资料只支持部分问题，回答可支持的部分，并明确说明剩余不足；不得引用无关片段或引入资料外知识。无法支持任何核心结论时 answerable=false，sources/claims 为空。
 输出符合给定 JSON schema 的 answerable、answer、sources 和 claims。每条资料结论使用给定 citationId/quoteId，摘录须逐字对应，改写或直接推导应标为相应 kind 并保持条件及范围。正文中的资料事实必须被引文支持，不得把示例数值当作当前题设结论。"""
@@ -405,7 +405,7 @@ _STRONG_SYSTEM_MARKERS = (
     "怎么启用", "如何启用", "怎么关闭", "如何关闭", "怎么删除", "如何删除",
     "怎么查看", "如何查看", "怎么进入", "如何进入",
 )
-_PLATFORM_CUES = ("小涯", "学涯", "平台", "这个页面", "当前页面", "页面", "入口", "按钮",
+_PLATFORM_CUES = ("小星", "小涯", "星途", "学涯", "平台", "这个页面", "当前页面", "页面", "入口", "按钮",
                   "菜单", "侧栏", "界面", "应用里", "系统里", "系统设置", "账号设置")
 _TECH_SUBJECT_RE = re.compile(
     r"(?:java|python|c\+\+|c#|javascript|typescript|golang|rust|sql|html|css|excel|word|"
@@ -446,7 +446,7 @@ def main_is_system_question(question, page=None):
     # UI/location wording routes them to the guide.  This keeps "帮我安排复习计划"
     # and explicit multi-step Planner tasks out of the guide branch.
     plan_features = ("学习计划", "复习计划")
-    brand_features = ("学涯", "小涯")
+    brand_features = ("星途", "小星", "学涯", "小涯")
     ui_features = tuple(term for term in _GUIDE_FEATURE_TERMS
                         if term not in plan_features and term not in brand_features)
     ui_feature = any(term in text for term in ui_features)

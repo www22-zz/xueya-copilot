@@ -1,0 +1,1330 @@
+/* 星途 · 方案 B 实体双页对开书本阅读器（Book Spread Reader v2）。
+   特性：
+   - 黑纸（默认暗色）：Moleskine 式哑光黑曜石笔记本 + 暖象牙白字 + 极细点阵纸纹
+   - 米白纸：温润未涂布书纸 + 深炭墨字
+   - 物理细节：纸面拱起明暗弧度、SVG 纸纤维噪点、四边纸叠厚度、书槽压痕、书桌台灯柔光
+   - 四角真实触感：悬停三角翘角（Dog-ear Peel）+ 鼠标按住拖拽实时翻页 + 轻点翻页 + 惯性回弹
+   - 柔纸 4 段级联弯曲 3D 翻页（GPU 合成 60fps，可随时打断） */
+
+/* ---------------- 顶部视图切换条（滚动模式备用） ---------------- */
+.ccv-reader-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:0 0 10px;
+}
+.ccv-reader-bar__info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--stitch-on-surface-variant);
+  min-width:0;
+}
+.ccv-reader-bar__info strong{
+  color:var(--stitch-on-surface);
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ccv-reader-bar__actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+/* ---------------- 新拟态（Neumorphism）+ 黏性融合（Gooey Metaball）切换胶囊 ---------------- */
+.ccv-reader-seg{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  padding:4px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(145deg, color-mix(in srgb, var(--stitch-surface-container-low,#161b2a) 90%, #000 10%), color-mix(in srgb, var(--stitch-surface-container,#1c2335) 94%, #fff 6%));
+  box-shadow:
+    inset 3px 3px 7px rgba(0,0,0,.56),
+    inset -2px -2px 5px rgba(255,255,255,.07),
+    0 1px 0 rgba(255,255,255,.05);
+  gap:2px;
+  isolation:isolate;
+}
+html[data-theme="light"] .ccv-reader-seg{
+  border-color:rgba(15,23,42,.06);
+  background:linear-gradient(145deg, #e5e8ef, #f3f5fa);
+  box-shadow:
+    inset 2.5px 2.5px 6px rgba(15,23,42,.14),
+    inset -2.5px -2.5px 6px rgba(255,255,255,.92),
+    0 1px 0 rgba(255,255,255,.8);
+}
+.ccv-seg-gooey-shadow{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.42)) drop-shadow(-1px -1px 2px rgba(255,255,255,.18));
+}
+html[data-theme="light"] .ccv-seg-gooey-shadow{
+  filter:drop-shadow(2px 3px 6px rgba(15,23,42,.22)) drop-shadow(-1.5px -1.5px 3px rgba(255,255,255,.85));
+}
+.ccv-seg-gooey{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  filter:url(#xueya-reader-gooey);
+}
+.ccv-seg-gooey .gooey-blob{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-radius:999px;
+  background:linear-gradient(155deg, color-mix(in srgb, var(--stitch-primary) 86%, #fff 18%) 0%, var(--stitch-primary) 58%, color-mix(in srgb, var(--stitch-primary) 84%, #000 16%) 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45), inset 0 -1px 2px rgba(0,0,0,.18);
+  transform:translate3d(0,0,0);
+  transform-origin:center center;
+  will-change:transform,width;
+}
+.ccv-seg-gooey .gooey-blob.is-lead{
+  transition:transform .34s cubic-bezier(.32,1.34,.56,1), width .34s cubic-bezier(.32,1.34,.56,1), height .34s cubic-bezier(.32,1.34,.56,1);
+}
+.ccv-seg-gooey .gooey-blob.is-trail{
+  transition:transform .52s cubic-bezier(.22,1,.36,1) .045s, width .52s cubic-bezier(.22,1,.36,1) .045s, height .52s cubic-bezier(.22,1,.36,1) .045s;
+}
+.ccv-reader-seg.is-moving .ccv-seg-gooey .gooey-blob.is-trail{
+  animation:xueyaGooeyPinch .52s cubic-bezier(.22,1,.36,1);
+}
+.ccv-reader-seg.is-instant .gooey-blob{
+  transition:none!important;
+  animation:none!important;
+}
+.ccv-reader-seg button{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 12px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--stitch-on-surface-variant);
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:color .22s ease, transform .14s ease;
+}
+.ccv-reader-seg button:hover{color:var(--stitch-on-surface)}
+.ccv-reader-seg button:active{transform:scale(.96)}
+.ccv-reader-seg button.is-active{
+  background:transparent!important;
+  color:var(--stitch-on-primary);
+  text-shadow:0 1px 0 rgba(255,255,255,.22);
+  box-shadow:none!important;
+}
+.ccv-reader-seg button.is-active:hover{color:var(--stitch-on-primary)}
+.ccv-reader-seg .material-symbols-outlined{font-size:15px}
+@media(prefers-reduced-motion: reduce){
+  .ccv-seg-gooey .gooey-blob,
+  .ccv-reader-seg button{transition:none!important;animation:none!important}
+}
+
+/* 顶栏嵌入的纸张/模式切换（仅在 book.html 阅读页显示） */
+.book-header-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:none;
+}
+.book-header-controls:empty{display:none}
+.book-header-controls .ccv-reader-seg{
+  padding:4px;
+}
+.book-header-controls .ccv-reader-seg button{
+  padding:5px 12px;
+  font-size:11.5px;
+}
+
+/* 阅读器开启时去除顶部冗余空间，让整本书最大化占据视口高度与宽度 */
+.book-page:has(.ccv-book-stage) .book-header{min-height:48px;padding:7px 22px;gap:14px}
+.book-main:has(.ccv-book-stage){padding:8px 14px 10px;max-width:none}
+.ccv-root:has(.ccv-book-stage){padding:0}
+.ccv-root:has(.ccv-book-stage) > .ccv-breadcrumb{display:none}
+.ccv-root:has(.ccv-book-stage) > .ccv-tabpanel{padding-top:0}
+
+/* ---------------- 书桌舞台（静态台灯柔光 + 极淡切割垫网格） ---------------- */
+.ccv-book-stage{
+  --book-tint:#234642;
+  --book-ink:#e9bd6d;
+  /* 默认黑纸：Moleskine 哑光黑曜石笔记本 + 暖象牙白字 */
+  --paper-bg:#161618;
+  --paper-bg-edge:#0d0d0f;
+  --paper-fg:#ede9df;
+  --paper-muted:#9f9a90;
+  --paper-dim:#757168;
+  --paper-rule:rgba(237,233,223,.12);
+  --paper-soft:rgba(237,233,223,.042);
+  --paper-accent:var(--book-ink);
+  --paper-stack:#202024;
+  --paper-stack-line:rgba(255,255,255,.075);
+  --paper-back-peel:#242428;
+  --paper-dot:rgba(237,233,223,.055);
+  --spine-shadow:rgba(0,0,0,.62);
+  --mat-line:rgba(255,255,255,.028);
+  position:relative;
+  border-radius:18px;
+  padding:14px 56px 14px;
+  overflow:visible;
+  isolation:isolate;
+  background:
+    radial-gradient(960px 640px at 26% 14%, rgba(255,244,218,.08), transparent 62%),
+    radial-gradient(880px 580px at 84% 88%, rgba(0,0,0,.42), transparent 68%),
+    repeating-linear-gradient(0deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    linear-gradient(155deg, color-mix(in srgb, var(--book-tint) 24%, #0f1012), #0e1012 58%, color-mix(in srgb, var(--book-tint) 16%, #0b0c0e));
+  border:1px solid color-mix(in srgb, var(--book-ink) 14%, rgba(255,255,255,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 22px 54px rgba(0,0,0,.38);
+}
+
+/* 轻浅主题桌面 */
+html[data-theme="light"] .ccv-book-stage{
+  --mat-line:rgba(255,255,255,.14);
+  background:
+    radial-gradient(940px 600px at 22% 12%, rgba(255,250,235,.18), transparent 60%),
+    radial-gradient(760px 520px at 88% 92%, rgba(0,0,0,.22), transparent 66%),
+    repeating-linear-gradient(0deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    linear-gradient(150deg, color-mix(in srgb, var(--book-tint) 82%, #1a2d29), color-mix(in srgb, var(--book-tint) 66%, #101f1c));
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 20px 50px rgba(15,23,42,.22);
+}
+
+/* 米白纸质书页（呼应图1与图2封面） */
+.ccv-book-stage[data-paper="cream"]{
+  --paper-bg:#f6f1e5;
+  --paper-bg-edge:#e9dfd0;
+  --paper-fg:#1f2725;
+  --paper-muted:#545f5b;
+  --paper-dim:#78817c;
+  --paper-rule:rgba(35,70,66,.16);
+  --paper-soft:rgba(35,70,66,.05);
+  --paper-accent:color-mix(in srgb, var(--book-tint) 88%, #121c1a);
+  --paper-stack:#e1d7c2;
+  --paper-stack-line:rgba(70,56,36,.18);
+  --paper-back-peel:#ede5d4;
+  --paper-dot:rgba(35,70,66,.04);
+  --spine-shadow:rgba(36,28,16,.28);
+}
+html[data-theme="dark"] .ccv-book-stage[data-paper="cream"]{
+  --mat-line:rgba(255,248,232,.05);
+  background:
+    radial-gradient(940px 620px at 24% 12%, rgba(255,244,218,.11), transparent 62%),
+    radial-gradient(800px 520px at 86% 88%, rgba(0,0,0,.38), transparent 68%),
+    repeating-linear-gradient(0deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, var(--mat-line) 0 1px, transparent 1px 36px),
+    linear-gradient(155deg, color-mix(in srgb, var(--book-tint) 48%, #0f1317), color-mix(in srgb, var(--book-tint) 30%, #0e1216));
+}
+
+/* 舞台内 fallback 控制栏（仅在没有 .book-header 的主站 SPA 中显示） */
+.ccv-book-stage__top{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  margin:0 0 8px;
+}
+.ccv-book-stage__top .ccv-reader-seg{
+  background:rgba(15,20,32,.46);
+  border-color:rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+}
+.ccv-book-stage__top .ccv-reader-seg button{
+  padding:3px 10px;
+  font-size:11.5px;
+  color:rgba(235,240,250,.76);
+}
+.ccv-book-stage__top .ccv-reader-seg button:hover{color:#fff}
+.ccv-book-stage__top .ccv-reader-seg button.is-active{
+  background:rgba(255,255,255,.92);
+  color:#18202c;
+}
+
+/* 非缓存章节异步读取提示 */
+.ccv-book-loading-pill{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:16;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(15,17,20,.88);
+  border:1px solid rgba(255,255,255,.16);
+  color:#ede9df;
+  font-size:11.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .16s ease;
+}
+.ccv-book-stage.is-fetching .ccv-book-loading-pill{opacity:1}
+.ccv-book-loading-pill .ccv-spinner{width:12px;height:12px;border-width:1.5px}
+
+/* ---------------- 外侧圆形翻页箭头（呼应图1） ---------------- */
+.ccv-book-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:12;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.9);
+  color:#181a1e;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.32);
+  transition:transform .18s cubic-bezier(.22,1,.36,1), background .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.ccv-book-nav--prev{left:12px}
+.ccv-book-nav--next{right:12px}
+.ccv-book-nav:hover:not(:disabled){
+  transform:translateY(-50%) scale(1.08);
+  background:#ffffff;
+  box-shadow:0 12px 26px rgba(0,0,0,.4);
+}
+.ccv-book-nav:active:not(:disabled){transform:translateY(-50%) scale(.95)}
+.ccv-book-nav:disabled{opacity:.25;cursor:not-allowed;box-shadow:none}
+.ccv-book-nav .material-symbols-outlined{font-size:21px}
+
+/* ---------------- 书本主体外壳（Hardcover Spread） ---------------- */
+.ccv-spread-wrap{
+  position:relative;
+  max-width:1480px;
+  margin:0 auto;
+}
+
+/* 顶部外露纸质书签标签 */
+.ccv-book-tabs{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 28px;
+  margin-bottom:-5px;
+  pointer-events:none;
+}
+.ccv-book-tabs__group{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  pointer-events:auto;
+}
+.ccv-book-tab{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 13px 10px;
+  border:1px solid rgba(0,0,0,.14);
+  border-bottom:0;
+  border-radius:9px 9px 0 0;
+  background:#efe8d6;
+  color:#25312e;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.02em;
+  cursor:pointer;
+  box-shadow:0 -2px 10px rgba(0,0,0,.16);
+  transform:translateY(0);
+  transition:transform .18s cubic-bezier(.22,1,.36,1), background .16s ease, color .16s ease;
+}
+.ccv-book-tab:hover:not(:disabled),
+.ccv-book-tab.is-active{transform:translateY(-3px)}
+.ccv-book-tab:disabled{opacity:.5;cursor:not-allowed}
+.ccv-book-tab--toc{background:#e5ecdf;color:#1e3a34}
+.ccv-book-tab--refs{background:#f1e8d6;color:#4a3b22}
+.ccv-book-tab--practice{background:var(--book-ink);color:#1f2120}
+.ccv-book-tab--fav{background:#f4e3df;color:#6a2f29;padding:6px 12px 10px}
+.ccv-book-tab--fav.is-on{background:#e89b86;color:#381611}
+.ccv-book-tab--aa{background:#e2e5ea;color:#1e232a}
+.ccv-book-tab .material-symbols-outlined{font-size:15px}
+.ccv-book-stage:not([data-paper="cream"]) .ccv-book-tab{
+  border-color:rgba(255,255,255,.1);
+  background:#222226;
+  color:#e2ddd2;
+  box-shadow:0 -4px 12px rgba(0,0,0,.28);
+}
+.ccv-book-stage:not([data-paper="cream"]) .ccv-book-tab--practice{background:var(--book-ink);color:#181715}
+.ccv-book-stage:not([data-paper="cream"]) .ccv-book-tab--fav.is-on{background:#d68875;color:#2b120e}
+.ccv-book-stage:not([data-paper="cream"]) .ccv-book-tab.is-active{
+  background:color-mix(in srgb, var(--book-ink) 26%, #242428);
+  color:#ffffff;
+}
+
+/* 硬壳精装书板（带细织布纹 + 内凹书槽阴影 + 真实落桌厚影） */
+.ccv-spread-cover{
+  position:relative;
+  z-index:4;
+  border-radius:16px;
+  padding:9px 13px 14px;
+  background:
+    repeating-linear-gradient(15deg, transparent 0 1px, rgba(255,255,255,.028) 1px 2px),
+    repeating-linear-gradient(86deg, transparent 0 2px, rgba(0,0,0,.075) 2px 3px),
+    linear-gradient(160deg, color-mix(in srgb, var(--book-tint) 92%, #fff 8%), color-mix(in srgb, var(--book-tint) 82%, #000 18%));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -3px 8px rgba(0,0,0,.4),
+    0 28px 64px rgba(0,0,0,.55),
+    0 8px 20px rgba(0,0,0,.32);
+}
+
+/* 底部露出的丝带书签 */
+.ccv-spread-cover::after{
+  content:"";
+  position:absolute;
+  bottom:-14px;
+  left:50%;
+  width:13px;
+  height:18px;
+  transform:translateX(-50%);
+  border-radius:0 0 1px 1px;
+  background:linear-gradient(90deg, rgba(0,0,0,.28), var(--book-ink) 32%, color-mix(in srgb, var(--book-ink) 74%, #000) 74%, rgba(0,0,0,.28));
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 68%, 0 100%);
+  box-shadow:0 4px 10px rgba(0,0,0,.38);
+  pointer-events:none;
+  z-index:1;
+}
+
+/* 3D 翻页舞台容器 */
+.ccv-spread-inner{
+  position:relative;
+  z-index:3;
+  perspective:2200px;
+  perspective-origin:50% 48%;
+  height:clamp(580px, calc(100vh - 150px), 900px);
+}
+
+/* 左右 + 底部四边真实纸叠厚度 */
+.ccv-spread{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  height:100%;
+  border-radius:10px;
+  background:var(--paper-bg);
+  box-shadow:
+    /* 左页叠层 */
+    -3px 0 0 var(--paper-stack),
+    -4px 0 0 var(--paper-stack-line),
+    -6px 0 0 var(--paper-stack),
+    -7px 0 0 var(--paper-stack-line),
+    /* 右页叠层 */
+    3px 0 0 var(--paper-stack),
+    4px 0 0 var(--paper-stack-line),
+    6px 0 0 var(--paper-stack),
+    7px 0 0 var(--paper-stack-line),
+    /* 底部书口切边厚度 */
+    0 2px 0 var(--paper-stack),
+    0 3px 0 var(--paper-stack-line),
+    0 5px 0 var(--paper-stack),
+    0 6px 0 var(--paper-stack-line),
+    0 8px 16px rgba(0,0,0,.32);
+  overflow:hidden;
+}
+
+/* 极细微 SVG 纸纤维噪点层（不糊字） */
+.ccv-spread::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  opacity:.038;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* 书脊中缝立体凹影 */
+.ccv-spread__spine{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:54px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--spine-shadow) 12%, transparent) 18%,
+    color-mix(in srgb, var(--spine-shadow) 48%, transparent) 46%,
+    rgba(0,0,0,.52) 50%,
+    color-mix(in srgb, var(--spine-shadow) 42%, transparent) 54%,
+    rgba(255,255,255,.06) 63%,
+    transparent 100%);
+  pointer-events:none;
+  z-index:5;
+}
+.ccv-book-stage[data-paper="cream"] .ccv-spread__spine{
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(50,38,20,.05) 18%,
+    rgba(42,30,14,.18) 46%,
+    rgba(30,22,12,.3) 50%,
+    rgba(42,30,14,.15) 54%,
+    rgba(255,255,255,.45) 62%,
+    transparent 100%);
+}
+
+/* 单页通用 + 纸面拱起明暗弧度 */
+.ccv-page{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+  color:var(--paper-fg);
+  background:var(--paper-bg);
+}
+.ccv-page::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+}
+.ccv-page--left{
+  background:linear-gradient(90deg,
+    var(--paper-bg-edge) 0%,
+    var(--paper-bg) 4%,
+    color-mix(in srgb, var(--paper-bg) 96%, #fff 4%) 42%,
+    var(--paper-bg) 82%,
+    var(--paper-bg-edge) 100%);
+}
+.ccv-page--left::after{
+  background:linear-gradient(90deg,
+    rgba(0,0,0,.16) 0%,
+    transparent 5%,
+    rgba(255,255,255,.028) 38%,
+    transparent 74%,
+    rgba(0,0,0,.22) 100%);
+}
+.ccv-page--right{
+  background:linear-gradient(90deg,
+    var(--paper-bg-edge) 0%,
+    var(--paper-bg) 18%,
+    color-mix(in srgb, var(--paper-bg) 96%, #fff 4%) 58%,
+    var(--paper-bg) 96%,
+    var(--paper-bg-edge) 100%);
+}
+.ccv-page--right::after{
+  background:linear-gradient(90deg,
+    rgba(0,0,0,.22) 0%,
+    transparent 26%,
+    rgba(255,255,255,.028) 62%,
+    transparent 95%,
+    rgba(0,0,0,.16) 100%);
+}
+.ccv-book-stage[data-paper="cream"] .ccv-page--left::after{
+  background:linear-gradient(90deg, rgba(60,44,24,.06) 0%, transparent 5%, rgba(255,255,255,.32) 38%, transparent 74%, rgba(60,44,24,.12) 100%);
+}
+.ccv-book-stage[data-paper="cream"] .ccv-page--right::after{
+  background:linear-gradient(90deg, rgba(60,44,24,.12) 0%, transparent 26%, rgba(255,255,255,.32) 62%, transparent 95%, rgba(60,44,24,.06) 100%);
+}
+
+.ccv-page__head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 32px 9px;
+  font-size:11px;
+  color:var(--paper-dim);
+  border-bottom:1px solid var(--paper-rule);
+}
+.ccv-page--left .ccv-page__head{padding-right:38px}
+.ccv-page--right .ccv-page__head{padding-left:38px}
+.ccv-page__folio{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.ccv-page__stamp{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 7px;
+  border-radius:3px;
+  border:1px solid var(--paper-rule);
+  color:var(--paper-fg);
+  font-weight:700;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.ccv-page__chapter{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:60%;
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  letter-spacing:.02em;
+}
+
+/* 可独立轻滚动的页芯 + 笔记本极细点阵纸纹 */
+.ccv-page__scroll{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:20px 32px 22px;
+  background-image:radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size:22px 22px;
+  background-position:11px 11px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--paper-rule) transparent;
+}
+.ccv-page--left .ccv-page__scroll{padding-right:38px}
+.ccv-page--right .ccv-page__scroll{padding-left:38px}
+.ccv-page__scroll::-webkit-scrollbar{width:5px}
+.ccv-page__scroll::-webkit-scrollbar-track{background:transparent}
+.ccv-page__scroll::-webkit-scrollbar-thumb{background:var(--paper-rule);border-radius:99px}
+
+/* 页内标题与元数据（印刷排版，去网页胶囊感） */
+.ccv-page__title{
+  margin:0 0 10px;
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  font-size:clamp(23px,2.2vw,30px);
+  font-weight:700;
+  line-height:1.28;
+  letter-spacing:.015em;
+  color:var(--paper-fg);
+  overflow-wrap:anywhere;
+}
+.ccv-page__meta{
+  display:flex;
+  align-items:center;
+  gap:6px 10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+  font-size:12px;
+  color:var(--paper-muted);
+}
+.ccv-page__meta .ccv-status{
+  padding:1px 8px;
+  border-radius:4px;
+  font-size:11px;
+}
+.ccv-book-stage[data-paper="cream"] .ccv-status--mastered{color:#1f6f59}
+.ccv-book-stage[data-paper="cream"] .ccv-status--weak{color:#8a5d14}
+.ccv-book-stage[data-paper="cream"] .ccv-status--learning{color:#285f8a}
+.ccv-book-stage[data-paper="cream"] .ccv-status--unstarted{color:#5e6863}
+.ccv-book-stage[data-paper="cream"] .ccv-status--none{color:#78837e}
+
+/* 正文排版 */
+.ccv-page__section-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 10px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--paper-accent);
+}
+.ccv-page__section-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--paper-rule);
+}
+.ccv-page__body.ccv-rich{
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  font-size:var(--reader-font-size,16px);
+  line-height:var(--reader-line-height,1.82);
+  letter-spacing:var(--reader-letter-spacing,0);
+  color:var(--paper-fg);
+  max-width:calc(var(--reader-measure,37) * 1em);
+  overflow-wrap:anywhere;
+}
+.ccv-page__body.ccv-rich p{margin:0 0 1.05em}
+.ccv-page__body.ccv-rich :is(h2,h3,h4){
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  color:var(--paper-fg);
+  line-height:1.4;
+}
+.ccv-page__body.ccv-rich h2{margin:1.25em 0 .45em;font-size:1.26em}
+.ccv-page__body.ccv-rich h3{margin:1.05em 0 .38em;font-size:1.12em}
+.ccv-page__body.ccv-rich :is(ul,ol){margin:.35em 0 .95em;padding-left:1.4em}
+.ccv-page__body.ccv-rich li{margin:.3em 0}
+.ccv-page__body.ccv-rich a{color:var(--paper-accent);text-decoration:underline;text-underline-offset:2px}
+.ccv-page__body.ccv-rich blockquote{
+  margin:.95em 0;
+  padding:.55em 1em;
+  border-left:2.5px solid var(--paper-accent);
+  border-radius:0 4px 4px 0;
+  background:var(--paper-soft);
+  color:var(--paper-muted);
+}
+.ccv-page__body.ccv-rich :not(pre)>code{
+  padding:.08em .34em;
+  border-bottom:1px solid var(--paper-rule);
+  border-radius:3px;
+  background:var(--paper-soft);
+  color:var(--paper-fg);
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:.86em;
+}
+.ccv-page__body.ccv-rich .code-block{
+  margin:.95em 0;
+  border:1px solid var(--paper-rule);
+  background:color-mix(in srgb, var(--paper-bg-edge) 70%, transparent);
+  border-radius:6px;
+}
+.ccv-page__body.ccv-rich .code-block pre{
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:.82em;
+  line-height:1.65;
+  color:var(--paper-fg);
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+.ccv-page__body.ccv-rich .code-block pre code{background:transparent;border:0;padding:0;color:inherit}
+.ccv-page__body.ccv-rich .formula-block{
+  background:var(--paper-soft);
+  border:1px solid var(--paper-rule);
+  color:var(--paper-fg);
+  border-radius:6px;
+}
+.ccv-page__body.ccv-rich .table-scroll{border-color:var(--paper-rule);background:transparent}
+.ccv-page__body.ccv-rich .table-scroll :is(th,td){
+  font-size:.9em;
+  border-color:var(--paper-rule);
+  color:var(--paper-fg);
+}
+.ccv-page__body.ccv-rich img,
+.ccv-page__body.ccv-rich svg{max-width:100%;height:auto;border-radius:4px}
+
+/* 左页辅助内容（去圆角卡片框，改为书籍边注/脚注印刷风） */
+.ccv-page__goals{
+  margin-top:20px;
+  padding:11px 14px 11px 16px;
+  border:0;
+  border-left:2.5px solid var(--paper-accent);
+  border-radius:0 4px 4px 0;
+  background:var(--paper-soft);
+}
+.ccv-page__goals h3{
+  margin:0 0 6px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--paper-accent);
+}
+.ccv-page__goals ul{
+  margin:0;
+  padding-left:18px;
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--paper-fg);
+}
+.ccv-page__goals li + li{margin-top:3px}
+
+.ccv-page__rels{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding-top:12px;
+  border-top:1px dashed var(--paper-rule);
+}
+.ccv-page__rels h4{
+  margin:0 0 6px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--paper-dim);
+}
+.ccv-page__rels .ccv-muted{color:var(--paper-dim);font-size:12px}
+/* 印刷式脚注链接（去掉药丸胶囊框） */
+.ccv-page__rels .ccv-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  border:0;
+  border-bottom:1px solid color-mix(in srgb, var(--paper-accent) 45%, transparent);
+  border-radius:0;
+  color:var(--paper-fg);
+  background:transparent;
+  margin:0 10px 4px 0;
+  font-size:12.5px;
+  padding:1px 0;
+  transition:color .14s ease, border-color .14s ease;
+}
+.ccv-page__rels .ccv-chip::after{content:"↗";font-size:10px;opacity:.6;color:var(--paper-accent)}
+.ccv-page__rels .ccv-chip:hover{border-color:var(--paper-accent);color:var(--paper-accent)}
+
+.ccv-page__freq{
+  margin-top:14px;
+  padding:8px 0 0;
+  border:0;
+  border-top:1px dotted var(--paper-rule);
+  font-size:11.5px;
+  line-height:1.6;
+  color:var(--paper-dim);
+}
+.ccv-page__freq strong{color:var(--paper-muted)}
+
+.ccv-page__empty-note{
+  padding:26px 18px;
+  border-left:2px dashed var(--paper-rule);
+  color:var(--paper-muted);
+  font-family:'Noto Serif SC','Songti SC',Georgia,serif;
+  font-size:13.5px;
+  line-height:1.75;
+}
+.ccv-page__empty-note strong{
+  display:block;
+  margin-bottom:4px;
+  color:var(--paper-fg);
+  font-size:14.5px;
+}
+
+/* 页脚页码与轻量化眉脚操作 */
+.ccv-page__foot{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 32px 11px;
+  border-top:1px solid var(--paper-rule);
+  background:var(--paper-bg);
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--paper-dim);
+  font-variant-numeric:tabular-nums;
+}
+.ccv-page--left .ccv-page__foot{padding-right:38px}
+.ccv-page--right .ccv-page__foot{padding-left:38px}
+.ccv-page__foot-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:inherit;
+}
+.ccv-page__mini-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 6px;
+  border-radius:5px;
+  border:0;
+  background:transparent;
+  color:var(--paper-muted);
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:0;
+  cursor:pointer;
+  transition:color .16s ease, background .16s ease, transform .16s ease;
+}
+.ccv-page__mini-btn:hover:not(:disabled){color:var(--paper-accent);background:var(--paper-soft)}
+.ccv-page__mini-btn:disabled{opacity:.35;cursor:not-allowed}
+.ccv-page__mini-btn--primary{
+  padding:4px 12px;
+  border-radius:6px;
+  background:var(--book-ink);
+  color:#181715;
+  font-weight:700;
+}
+.ccv-page__mini-btn--primary:hover:not(:disabled){
+  background:var(--book-ink);
+  color:#181715;
+  filter:brightness(1.06);
+  transform:scale(1.03);
+}
+
+/* ---------------- 四角真实触感热区（Dog-ear Hover Peel + Drag） ---------------- */
+.ccv-corner{
+  position:absolute;
+  z-index:14;
+  width:92px;
+  height:92px;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  overflow:visible;
+}
+.ccv-corner:active{cursor:grabbing}
+.ccv-corner:disabled{display:none}
+.ccv-corner--tr{top:0;right:0}
+.ccv-corner--br{bottom:0;right:0}
+.ccv-corner--tl{top:0;left:0}
+.ccv-corner--bl{bottom:0;left:0}
+
+/* 掀角露出的底层暗影 + 卷起的背面三角纸角 */
+.ccv-corner__peel,
+.ccv-corner__back{
+  position:absolute;
+  width:0;
+  height:0;
+  pointer-events:none;
+  transition:width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+  opacity:0;
+}
+.ccv-corner:hover .ccv-corner__peel,
+.ccv-corner:hover .ccv-corner__back,
+.ccv-corner:focus-visible .ccv-corner__peel,
+.ccv-corner:focus-visible .ccv-corner__back{
+  width:46px;
+  height:46px;
+  opacity:1;
+}
+.ccv-corner:focus-visible{outline:none}
+.ccv-corner:focus-visible .ccv-corner__back{box-shadow:0 0 0 2px var(--book-ink)}
+
+/* 右上角（翻下一页） */
+.ccv-corner--tr .ccv-corner__peel{
+  top:0;right:0;
+  background:linear-gradient(225deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.32) 44%, transparent 52%);
+  border-top-right-radius:10px;
+}
+.ccv-corner--tr .ccv-corner__back{
+  top:0;right:0;
+  background:linear-gradient(45deg,
+    var(--paper-back-peel) 0%,
+    color-mix(in srgb, var(--paper-back-peel) 86%, #fff 14%) 42%,
+    rgba(0,0,0,.22) 50%,
+    transparent 51%);
+  box-shadow:-4px 6px 12px rgba(0,0,0,.32);
+}
+/* 右下角（翻下一页） */
+.ccv-corner--br .ccv-corner__peel{
+  bottom:0;right:0;
+  background:linear-gradient(315deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.32) 44%, transparent 52%);
+  border-bottom-right-radius:10px;
+}
+.ccv-corner--br .ccv-corner__back{
+  bottom:0;right:0;
+  background:linear-gradient(135deg,
+    var(--paper-back-peel) 0%,
+    color-mix(in srgb, var(--paper-back-peel) 86%, #fff 14%) 42%,
+    rgba(0,0,0,.22) 50%,
+    transparent 51%);
+  box-shadow:-4px -6px 12px rgba(0,0,0,.32);
+}
+/* 左上角（翻上一页） */
+.ccv-corner--tl .ccv-corner__peel{
+  top:0;left:0;
+  background:linear-gradient(135deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.32) 44%, transparent 52%);
+  border-top-left-radius:10px;
+}
+.ccv-corner--tl .ccv-corner__back{
+  top:0;left:0;
+  background:linear-gradient(315deg,
+    var(--paper-back-peel) 0%,
+    color-mix(in srgb, var(--paper-back-peel) 86%, #fff 14%) 42%,
+    rgba(0,0,0,.22) 50%,
+    transparent 51%);
+  box-shadow:4px 6px 12px rgba(0,0,0,.32);
+}
+/* 左下角（翻上一页） */
+.ccv-corner--bl .ccv-corner__peel{
+  bottom:0;left:0;
+  background:linear-gradient(45deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.32) 44%, transparent 52%);
+  border-bottom-left-radius:10px;
+}
+.ccv-corner--bl .ccv-corner__back{
+  bottom:0;left:0;
+  background:linear-gradient(225deg,
+    var(--paper-back-peel) 0%,
+    color-mix(in srgb, var(--paper-back-peel) 86%, #fff 14%) 42%,
+    rgba(0,0,0,.22) 50%,
+    transparent 51%);
+  box-shadow:4px -6px 12px rgba(0,0,0,.32);
+}
+
+/* 正在拖拽翻页时暂时隐藏四角提示三角 */
+.ccv-spread-inner.is-flipping .ccv-corner{pointer-events:none;opacity:0}
+
+/* ---------------- 底部页码进度条 ---------------- */
+.ccv-spread-progress{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:18px;
+  font-size:11.5px;
+  color:rgba(237,233,223,.62);
+  font-variant-numeric:tabular-nums;
+}
+.ccv-spread-progress__track{
+  width:130px;
+  height:3px;
+  border-radius:99px;
+  background:rgba(255,255,255,.16);
+  overflow:hidden;
+}
+.ccv-spread-progress__track i{
+  display:block;
+  height:100%;
+  border-radius:99px;
+  background:var(--book-ink);
+  transition:width .28s ease;
+}
+.ccv-spread-progress kbd{
+  padding:1px 5px;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:10px;
+}
+
+/* ---------------- 4 段级联柔纸弯曲 3D 翻页叶片（GPU 合成 60fps） ---------------- */
+.ccv-curl-root{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:11;
+  pointer-events:none;
+  transform-style:preserve-3d;
+}
+.ccv-curl-root--next{left:50%}
+.ccv-curl-root--prev{left:0}
+
+.ccv-curl-strip{
+  position:absolute;
+  top:0;
+  bottom:0;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+/* 根 strip 占半页宽的 25% */
+.ccv-curl-root > .ccv-curl-strip{width:25%}
+/* 嵌套子 strip 与父 strip 等宽（各占父 100%） */
+.ccv-curl-strip > .ccv-curl-strip{width:100%}
+
+.ccv-curl-root--next > .ccv-curl-strip{left:0;transform-origin:left center}
+.ccv-curl-root--next .ccv-curl-strip > .ccv-curl-strip{left:100%;transform-origin:left center}
+
+.ccv-curl-root--prev > .ccv-curl-strip{right:0;transform-origin:right center}
+.ccv-curl-root--prev .ccv-curl-strip > .ccv-curl-strip{right:100%;transform-origin:right center}
+
+.ccv-curl-face{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:var(--paper-bg);
+}
+.ccv-curl-face--front{transform:rotateY(0deg)}
+.ccv-curl-face--back{transform:rotateY(180deg)}
+
+/* 切片内还原完整单页宽度（4 倍切片宽 = 1 个完整半页），严格对齐像素 */
+.ccv-curl-slice{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:400%;
+  pointer-events:none;
+}
+.ccv-curl-slice > .ccv-page{height:100%;width:100%}
+.ccv-curl-slice > .ccv-page::after{opacity:.7}
+
+/* 切片内动态光影遮罩 */
+.ccv-curl-shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  will-change:opacity;
+}
+.ccv-curl-face--front .ccv-curl-shade{
+  background:linear-gradient(90deg, rgba(0,0,0,.38), rgba(255,255,255,.06) 50%, rgba(0,0,0,.22));
+}
+.ccv-curl-face--back .ccv-curl-shade{
+  background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.06) 50%, rgba(0,0,0,.38));
+}
+
+/* 落在底部书页上的移动投影 */
+.ccv-flip-cast{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:6;
+  pointer-events:none;
+  will-change:opacity;
+}
+.ccv-flip-cast--left{
+  left:0;
+  border-radius:10px 0 0 10px;
+  background:linear-gradient(270deg, rgba(0,0,0,.52), rgba(0,0,0,.2) 44%, transparent 84%);
+}
+.ccv-flip-cast--right{
+  left:50%;
+  border-radius:0 10px 10px 0;
+  background:linear-gradient(90deg, rgba(0,0,0,.52), rgba(0,0,0,.2) 44%, transparent 84%);
+}
+
+/* ---------------- 悬浮抽屉：目录 / 排版 Aa / 参考资料 ---------------- */
+.ccv-book-drawer-backdrop{
+  position:absolute;
+  inset:0;
+  z-index:18;
+  border-radius:18px;
+  background:rgba(0,0,0,.34);
+  backdrop-filter:blur(2px);
+  animation:ccvDrawerFade .18s ease;
+}
+.ccv-book-drawer{
+  position:absolute;
+  top:16px;
+  bottom:16px;
+  z-index:20;
+  width:min(320px, calc(100% - 32px));
+  display:flex;
+  flex-direction:column;
+  border-radius:14px;
+  border:1px solid var(--stitch-outline-variant);
+  background:var(--stitch-surface-container-lowest);
+  color:var(--stitch-on-surface);
+  box-shadow:0 24px 60px rgba(0,0,0,.44);
+  overflow:hidden;
+  animation:ccvDrawerSlide .22s cubic-bezier(.22,1,.36,1);
+}
+.ccv-book-drawer--left{left:16px;--from:-18px}
+.ccv-book-drawer--right{right:16px;--from:18px}
+.ccv-book-drawer__head{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--stitch-outline-variant);
+}
+.ccv-book-drawer__head h2{margin:0;font-size:15px;font-weight:700}
+.ccv-book-drawer__body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  padding:14px 16px;
+}
+.ccv-paper-toggle{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:6px;
+  margin-bottom:12px;
+}
+.ccv-paper-toggle button{
+  padding:7px 6px;
+  border-radius:9px;
+  border:1px solid var(--stitch-outline-variant);
+  background:var(--stitch-surface-container-low);
+  color:var(--stitch-on-surface-variant);
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.ccv-paper-toggle button.is-active{
+  border-color:var(--stitch-primary);
+  background:color-mix(in srgb, var(--stitch-primary) 16%, var(--stitch-surface-container-low));
+  color:var(--stitch-primary);
+}
+@keyframes ccvDrawerFade{from{opacity:0}to{opacity:1}}
+@keyframes ccvDrawerSlide{from{opacity:0;transform:translateX(var(--from,-16px))}to{opacity:1;transform:translateX(0)}}
+
+/* ---------------- 响应式降级 ---------------- */
+@media(max-width:1120px){
+  .ccv-book-stage{padding:12px 18px 22px}
+  .ccv-book-nav{
+    top:auto;
+    bottom:12px;
+    transform:none;
+    width:38px;
+    height:38px;
+  }
+  .ccv-book-nav:hover:not(:disabled){transform:scale(1.06)}
+  .ccv-book-nav:active:not(:disabled){transform:scale(.95)}
+  .ccv-book-nav--prev{left:20px}
+  .ccv-book-nav--next{right:20px}
+  .ccv-spread-progress{padding:0 54px}
+}
+@media(max-width:960px){
+  .ccv-spread-inner{height:auto}
+  .ccv-spread{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    height:auto;
+  }
+  .ccv-spread__spine,
+  .ccv-spread-cover::after,
+  .ccv-curl-root,
+  .ccv-flip-cast,
+  .ccv-corner{display:none!important}
+  .ccv-page{height:auto}
+  .ccv-page--left{border-bottom:1px dashed var(--paper-rule)}
+  .ccv-page__head,
+  .ccv-page__scroll,
+  .ccv-page__foot,
+  .ccv-page--left .ccv-page__head,
+  .ccv-page--right .ccv-page__head,
+  .ccv-page--left .ccv-page__scroll,
+  .ccv-page--right .ccv-page__scroll,
+  .ccv-page--left .ccv-page__foot,
+  .ccv-page--right .ccv-page__foot{
+    padding-left:22px;
+    padding-right:22px;
+  }
+  .ccv-page__scroll{overflow:visible}
+  .ccv-page__rels{grid-template-columns:1fr}
+  .ccv-book-tabs{padding:0 12px}
+  .ccv-book-tab{font-size:11.5px;padding:6px 10px 9px}
+}
+@media(prefers-reduced-motion: reduce){
+  .ccv-curl-root,
+  .ccv-flip-cast,
+  .ccv-corner{display:none!important}
+  .ccv-book-drawer,
+  .ccv-book-drawer-backdrop{animation:none!important}
+  .ccv-book-nav,
+  .ccv-book-tab,
+  .ccv-page__mini-btn,
+  .ccv-spread-progress__track i,
+  .ccv-book-loading-pill{transition:none!important}
+}
+
+/* ---------------- 纸张前景/背景高优先级锁定（防止外层深/浅主题覆盖书页内文字与代码块） ---------------- */
+html[data-theme-preset] .ccv-book-stage .ccv-page,
+html[data-theme-preset] .ccv-book-stage .ccv-page__title,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content :is(p,li,td,th,div,span,strong,em,b,i,h1,h2,h3,h4,h5,h6),
+html[data-theme-preset] .ccv-book-stage .ccv-page__goals :is(h3,li,strong) {
+  color: var(--paper-fg) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__goals h3,
+html[data-theme-preset] .ccv-book-stage .ccv-page__section-label,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content a {
+  color: var(--paper-accent) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__meta,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content blockquote,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content blockquote :is(p,li,span),
+html[data-theme-preset] .ccv-book-stage .ccv-page__freq {
+  color: var(--paper-muted) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__head,
+html[data-theme-preset] .ccv-book-stage .ccv-page__foot,
+html[data-theme-preset] .ccv-book-stage .ccv-page__rels h4,
+html[data-theme-preset] .ccv-book-stage .ccv-page__rels .ccv-muted {
+  color: var(--paper-dim) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__rels .ccv-chip {
+  color: var(--paper-fg) !important;
+  border-color: color-mix(in srgb, var(--paper-accent) 45%, transparent) !important;
+  background: transparent !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__rels .ccv-chip:hover {
+  color: var(--paper-accent) !important;
+  border-color: var(--paper-accent) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .code-block,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .formula-block {
+  background: var(--paper-soft) !important;
+  border-color: var(--paper-rule) !important;
+  color: var(--paper-fg) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .code-block figcaption {
+  background: transparent !important;
+  border-bottom: 1px solid var(--paper-rule) !important;
+  color: var(--paper-muted) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .code-block pre,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .code-block pre code {
+  background: transparent !important;
+  color: var(--paper-fg) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content :not(pre) > code {
+  background: var(--paper-soft) !important;
+  color: var(--paper-fg) !important;
+  border-color: var(--paper-rule) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content .table-scroll,
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content table {
+  background: transparent !important;
+  border-color: var(--paper-rule) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content :is(th,td) {
+  border-color: var(--paper-rule) !important;
+  color: var(--paper-fg) !important;
+}
+html[data-theme-preset] .ccv-book-stage .ccv-page__body.rich-content th {
+  background: var(--paper-soft) !important;
+}
+/* 米白纸下的代码块与引用底色再微暖一层，阅读更舒服 */
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content .code-block,
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content .formula-block {
+  background: #ede6d6 !important;
+  border-color: rgba(35,70,66,.16) !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__goals {
+  background: rgba(35,70,66,.055) !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content :is(p,li,td,th) {
+  color: #242e2c !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__title,
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content :is(h1,h2,h3,h4,strong,b) {
+  color: #18211f !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content .code-block pre,
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-page__body.rich-content .code-block pre code {
+  color: #1e2826 !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-status--unstarted {
+  color: #4f5954 !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-status--learning {
+  color: #245780 !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-status--weak {
+  color: #855712 !important;
+}
+html[data-theme-preset] .ccv-book-stage[data-paper="cream"] .ccv-status--mastered {
+  color: #1c6a54 !important;
+}

@@ -131,21 +131,51 @@
 
 /* Circular track. Keep the controls and caption still while the books move. */
 .cb-shelf {
+  --cb-sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ground:color-mix(in srgb,var(--shelf-color) 62%,#101620);
   container-type:inline-size;
   position:relative;
   isolation:isolate;
   margin:18px 0 0;
   border-radius:18px;
+  font-family:var(--cb-sans);
   color:#fdf8ee;
   background-color:var(--ground);
   background-image:radial-gradient(ellipse at 50% 45%,#fff1,transparent 75%);
   transition:background-color .65s;
 }
 html[data-theme="light"] .cb-shelf {--ground:color-mix(in srgb,var(--shelf-color) 21%,#fffaf0);color:#211e19}
-.cb-caption {display:grid;justify-items:center;gap:7px;padding:clamp(24px,3.2cqw,50px) 12px 0;text-align:center}
-.cb-caption strong {font:700 clamp(24px,2.6cqw,40px)/1.25 "Songti SC",SimSun,serif;letter-spacing:.08em}
-.cb-caption span {font-size:12px;opacity:.8;letter-spacing:.06em}
+/* 锁定标题区高度，确保切换任意中/英文书名与分类时书架总高度完全一致 */
+.cb-caption {
+  display:grid;
+  justify-items:center;
+  align-content:end;
+  gap:6px;
+  height:clamp(88px,9cqw,124px);
+  padding:clamp(20px,2.4cqw,34px) 16px 0;
+  text-align:center;
+  box-sizing:border-box;
+}
+/* OpenAI / Figma UI3 风格：无衬线紧凑字距 + 克制字重（500–600），去掉锯齿感 SimSun */
+.cb-caption strong {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:1.18em;
+  font:600 clamp(26px,2.7cqw,38px)/1.18 var(--cb-sans);
+  letter-spacing:-.025em;
+  white-space:nowrap;
+}
+.cb-caption span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:1.45em;
+  font:400 13.5px/1.45 var(--cb-sans);
+  opacity:.76;
+  letter-spacing:-.005em;
+  white-space:nowrap;
+}
 .cb-stage {
   --book-width:clamp(174px,19.6cqw,310px);
   position:relative;
@@ -187,10 +217,9 @@ html[data-theme="light"] .cb-shelf {--ground:color-mix(in srgb,var(--shelf-color
 }
 .cb-slot .cb-volume {pointer-events:none}
 .cb-slot .ccv-book__cover {box-shadow:0 8px 18px #0003}
-.cb-controls {display:flex;justify-content:center;align-items:center;gap:20px;position:relative;padding:0 0 24px;font-size:12px}
+.cb-controls {display:flex;justify-content:center;align-items:center;gap:20px;position:relative;width:max-content;max-width:100%;margin-inline:auto;height:66px;padding:0 52px 24px;font-size:12px;box-sizing:border-box}
 .cb-prev {order:-1}
-.cb-index {font:16px Georgia,serif}
-.cb-controls span:nth-child(2){position:absolute;left:3%;opacity:.8}
+.cb-index {font:500 13px/1 var(--cb-sans);font-variant-numeric:tabular-nums;opacity:.82;letter-spacing:.06em}
 .cb-prev,.cb-next,.cb-close,.cb-angles button {
   display:grid;
   place-items:center;
@@ -203,12 +232,73 @@ html[data-theme="light"] .cb-shelf {--ground:color-mix(in srgb,var(--shelf-color
   border-radius:50%;
   cursor:pointer;
 }
-.cb-controls button[aria-disabled="true"] {opacity:.35;cursor:default}
-.cb-shelf :is(.cb-prev,.cb-next,.cb-close,.cb-angles button):not([aria-disabled="true"]):hover {background:#ffffff20;border-color:currentColor}
+/* 液态玻璃（Liquid Glass）翻书箭头：平时保持高透明弱存在，仅鼠标靠近控制区或箭头时浮现 */
+.cb-controls :is(.cb-prev,.cb-next) {
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 52%,rgba(255,255,255,.12) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.42),
+    inset 0 -1px 2px rgba(255,255,255,.08),
+    0 6px 18px rgba(0,0,0,.22);
+  opacity:.2;
+  transform:scale(.94);
+  pointer-events:auto;
+  transition:opacity .26s ease,transform .28s cubic-bezier(.22,1.2,.36,1),background .2s ease,border-color .2s ease,box-shadow .22s ease;
+}
+html[data-theme="light"] .cb-controls :is(.cb-prev,.cb-next) {
+  background:linear-gradient(145deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.32) 55%,rgba(255,255,255,.5) 100%);
+  border-color:rgba(255,255,255,.8);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255,255,255,.92),
+    inset 0 -1px 2px rgba(15,23,42,.08),
+    0 6px 18px rgba(15,23,42,.14);
+  opacity:.26;
+}
+.cb-controls button[aria-disabled="true"] {
+  opacity:.1;
+  cursor:default;
+}
+.cb-controls:hover :is(.cb-prev,.cb-next),
+.cb-controls:focus-within :is(.cb-prev,.cb-next) {
+  opacity:.86;
+  transform:scale(1);
+}
+.cb-controls:hover button[aria-disabled="true"],
+.cb-controls:focus-within button[aria-disabled="true"] {
+  opacity:.28;
+  cursor:default;
+}
+.cb-controls :is(.cb-prev,.cb-next):not([aria-disabled="true"]):hover {
+  opacity:1;
+  transform:scale(1.1);
+  background:linear-gradient(145deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.12) 52%,rgba(255,255,255,.22) 100%);
+  border-color:rgba(255,255,255,.52);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.72),
+    inset 0 -1px 3px rgba(255,255,255,.16),
+    0 12px 28px rgba(0,0,0,.36);
+}
+html[data-theme="light"] .cb-controls :is(.cb-prev,.cb-next):not([aria-disabled="true"]):hover {
+  opacity:1;
+  background:linear-gradient(145deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.7) 100%);
+  box-shadow:
+    inset 0 1px 2px #fff,
+    0 10px 26px rgba(15,23,42,.22);
+}
+.cb-controls :is(.cb-prev,.cb-next):not([aria-disabled="true"]):active {transform:scale(.94)}
+@media (hover: none) {
+  .cb-controls :is(.cb-prev,.cb-next) {opacity:.92;transform:scale(1)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-controls :is(.cb-prev,.cb-next) {transition:none}
+}
+.cb-shelf :is(.cb-close,.cb-angles button):not([aria-disabled="true"]):hover {background:#ffffff20;border-color:currentColor}
 @container (width < 700px) {
   .cb-stage {--book-width:clamp(145px,48cqw,218px)}
   .cb-controls {padding:0 14px 18px;gap:12px}
-  .cb-controls span:nth-child(2){display:none}
   .cb-prev,.cb-next {width:36px;height:36px}
   .cb-index {font-size:13px}
 }
@@ -235,14 +325,19 @@ html:has(.cb-dialog[open]) {overflow:hidden}
   padding:64px 0;
 }
 .cb-close {position:absolute;right:3vw;top:3vh;z-index:1}
-.cb-info {min-width:0;overflow-wrap:anywhere}
-.cb-info > small {font-size:14px;letter-spacing:.16em;opacity:.8}
-.cb-info h2 {font:700 clamp(32px,4.2vw,64px)/1.25 "Songti SC",SimSun,serif;color:inherit;letter-spacing:.04em;margin:14px 0}
-.cb-info > p {font-size:15px;line-height:1.95;opacity:.87;margin:0 0 26px}
-.cb-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 28px;padding:20px 0;border-block:1px solid #92928c66}
-.cb-stats dt {font-size:13px;opacity:.8}
-.cb-stats dd {margin:4px 0 0;font:32px Georgia,serif}
-.cb-progress {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:10px}
+.cb-info {min-width:0;overflow-wrap:anywhere;font-family:var(--cb-sans)}
+.cb-info > small {font-size:12.5px;font-weight:500;letter-spacing:.04em;opacity:.72}
+.cb-info h2 {font:600 clamp(32px,3.6vw,48px)/1.12 var(--cb-sans);color:inherit;letter-spacing:-.03em;margin:10px 0 14px}
+.cb-info > p {font-size:15px;font-weight:400;line-height:1.68;max-width:46ch;opacity:.84;margin:0 0 26px}
+.cb-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 24px;padding:18px 0;border-block:1px solid #92928c44}
+.cb-stats dt {font-size:12px;font-weight:500;letter-spacing:.02em;opacity:.68}
+.cb-stats dd {margin:5px 0 0;font:600 28px/1.15 var(--cb-sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cb-progress {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;margin-bottom:10px}
+/* 仅课程书架顶部工具条与续学横幅试用 OpenAI / Figma 字体体系，不影响其他模块 */
+.ccv-root:has(.cb-shelf) .ccv-continue__body small {font-family:"Inter","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;font-size:12.5px;font-weight:400;font-variant-numeric:tabular-nums}
+.ccv-root:has(.cb-shelf) .ccv-continue__body strong {font-family:"Inter","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.ccv-root:has(.cb-shelf) .ccv-shelf-toolbar .ccv-chip {font-family:"Inter","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:-.005em}
+.ccv-root:has(.cb-shelf) .ccv-shelf-toolbar .ccv-search input {font-family:"Inter","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;font-size:13.5px;font-weight:400}
 .cb-progress b {margin-left:8px}
 .cb-info .ccv-bar {background:#8886}
 .cb-info .ccv-bar i {background:currentColor}

@@ -120,7 +120,7 @@ window.createCourseBooks = function ({esc, bookDesign, metaCounts, percent, book
     return '<section class="cb-shelf" aria-label="课程书架" aria-roledescription="轮播图">'+
       '<div class="cb-caption" aria-live="polite" aria-atomic="true"></div>'+
       '<div class="cb-stage"><div class="cb-track">'+tracks+'</div></div>'+
-      '<div class="cb-controls"><span class="cb-index"></span><span>点击书本查看详情</span>'+arrows+'</div>'+
+      '<div class="cb-controls"><span class="cb-index"></span>'+arrows+'</div>'+
       '<dialog class="cb-dialog" aria-labelledby="cb-title"></dialog></section>';
   }
   function bindRotation(dialog,stage) {
@@ -206,15 +206,16 @@ window.createCourseBooks = function ({esc, bookDesign, metaCounts, percent, book
   }
 
   function inspect(dialog,item,origin,locateCover) {
-    const {course,progress}=item;
+    const {course,progress,summary}=item;
     const counts=metaCounts(item);
+    const hasProgress=Boolean(progress || summary);
     const p=percent(counts.attempted,counts.questions);
     const info=counts.error ? '<p>暂时无法读取课程，请稍后重试。</p>' :
       '<dl class="cb-stats"><div><dt>章节</dt><dd>'+counts.chapters+'</dd></div><div><dt>知识点</dt><dd>'+counts.nodes+'</dd></div>'+
-      '<div><dt>练习题</dt><dd>'+ (progress?counts.questions:'—')+'</dd></div></dl>'+
-      (progress ? '<div class="cb-progress"><span>学习进度 <b>'+p+'%</b></span><span>已作答 '+counts.attempted+' / '+counts.questions+' 题</span></div>'+
+      '<div><dt>练习题</dt><dd>'+ (hasProgress?counts.questions:'—')+'</dd></div></dl>'+
+      (hasProgress ? '<div class="cb-progress"><span>学习进度 <b>'+p+'%</b></span><span>已作答 '+counts.attempted+' / '+counts.questions+' 题</span></div>'+
       '<div class="ccv-bar"><i style="width:'+p+'%"></i></div>' : '<p>暂时无法读取学习进度</p>')+
-      '<a class="cb-start" href="'+esc(bookUrl(course.id).replace('#','&openAnimation=1#'))+'" target="_blank" rel="noopener">开始学习 '+icon('arrow_forward')+'</a>';
+      '<a class="cb-start" href="'+esc(bookUrl(course.id).replace('#','&openAnimation=1#'))+'">开始学习 '+icon('arrow_forward')+'</a>';
     dialog.innerHTML='<div class="cb-inspect"><button type="button" class="cb-close" aria-label="关闭预览">'+icon('close')+'</button>'+
       '<section class="cb-info"><small>'+esc(course.category || '个人课程')+'</small><h2 id="cb-title">'+esc(course.name)+'</h2>'+
       '<p>'+esc(course.description || '该课程暂无简介。')+'</p>'+info+'</section>'+
@@ -402,5 +403,11 @@ window.createCourseBooks = function ({esc, bookDesign, metaCounts, percent, book
       if((dialog.open || pendingOpen) && e.cancelable)e.preventDefault();
     },{passive:false});
   }
-  return {coverMarkup,markup,bind,rank};
+  function palette(course) {
+    const n = series(course || {});
+    if (n >= 0) return { tint: editions[n][2], ink: editions[n][3], english: editions[n][1], tags: editions[n][4], edition: n };
+    const fallback = bookDesign(course || {});
+    return { tint: fallback.tint || '#234642', ink: fallback.ink || '#e9bd6d', english: '', tags: '', edition: -1 };
+  }
+  return {coverMarkup,markup,bind,rank,palette};
 };

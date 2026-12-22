@@ -611,7 +611,7 @@
         sidebarBtn?.querySelector('.animate-pulse')?.remove();
       }
       const note=$('#chatForm .composer-note');
-      if(note&&!state.pending)note.textContent='Enter 发送 · Shift + Enter 换行';
+      if(note&&!state.pending){note.textContent='';note.hidden=true;}
       icons();
       return true;
     }

@@ -7,7 +7,9 @@ const THEMES = [
   { slug: "clean-white", name: "明净白", tags: ["日间", "清透"], dark: false, bg: "#F7F8FA", surface: "#FFFFFF", accent: "#4F46B8", text: "#1F2733", contrast: "14.2" },
   { slug: "eye-green", name: "护眼绿", tags: ["护眼", "柔绿"], dark: false, bg: "#E6EEDF", surface: "#F3F8EE", accent: "#2F6A52", text: "#223125", contrast: "11.5" },
   { slug: "mist-blue", name: "晨雾蓝", tags: ["清爽", "晨间"], dark: false, bg: "#E8F0F9", surface: "#F7FAFD", accent: "#2F6BB0", text: "#1B2B3E", contrast: "12.5" },
-  { slug: "night-lamp", name: "夜灯", tags: ["夜晚", "暖棕"], dark: true, bg: "#1A1512", surface: "#2A2019", accent: "#E5B36A", text: "#F2E9DC", contrast: "15.1" }
+  { slug: "night-lamp", name: "夜灯", tags: ["夜晚", "暖棕"], dark: true, bg: "#1A1512", surface: "#2A2019", accent: "#E5B36A", text: "#F2E9DC", contrast: "15.1" },
+  { slug: "geek-black", name: "极客黑", tags: ["Linear", "曜石"], dark: true, bg: "#08090A", surface: "#111214", accent: "#F4F5F6", text: "#F7F8F8", contrast: "18.7" },
+  { slug: "cobalt-dark", name: "深炭钴蓝", tags: ["工程", "钴蓝"], dark: true, bg: "#0F1115", surface: "#161A22", accent: "#4C8DFF", text: "#ECEFF4", contrast: "16.4" }
 ];
 const BY_SLUG = Object.fromEntries(THEMES.map(theme => [theme.slug, theme]));
 const LEGACY = { dark: "night-study", light: "clean-white", system: "system" };

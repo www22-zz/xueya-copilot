@@ -149,16 +149,15 @@ function createViews(ctx,base){
     `<button type="button" class="history-backdrop" data-history-close aria-label="关闭对话历史"></button>`;
   }
   function composer(){
-    const currentCourse = (state.courses || []).find(c => c.id === state.courseId);
-    const courseName = currentCourse?.name || '数据结构';
     const currentPending=Boolean(ctx.isSessionPending?ctx.isSessionPending(state.sessionId):state.pending);
+    const noteText=currentPending?'生成中 · 可继续输入排队追加或新建对话':(getAttachments().length&&!window.XueyaPlatform?.available?'启动本地服务后可发送附件':'');
     const voice=ctx.getVoiceState?.()||{phase:'idle'},recording=voice.phase==='recording',voiceBusy=['requesting','recording','transcribing'].includes(voice.phase),locked=currentPending||voiceBusy;
     const mic='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>';
     const plusIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     const sendArrow='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
     return `<form id="chatForm" class="composer">`+
       `<label class="sr-only" for="chatInput">输入课程问题</label>`+
-      `<textarea id="chatInput" aria-label="输入课程问题" placeholder="问一个关于${e(courseName)}的问题，或选择一条旧回答继续追问…" rows="2" maxlength="4000">${e(state.draft)}</textarea>`+
+      `<textarea id="chatInput" aria-label="输入课程问题" placeholder="输入你想问的问题，或选择一条旧回答继续追问…" rows="2" maxlength="4000">${e(state.draft)}</textarea>`+
       (state.followupIndex!==null&&state.followupIndex!==undefined?`<div class="reply-context">正在追问：${e(state.messages[state.followupIndex]?.title||'指定回答')}${button('取消','data-cancel-followup')}</div>`:'')+
       `<div class="attachment-list">${getAttachments().map((a,i)=>`<div class="image-attachment">${a.file.type.startsWith('audio/')||/\.(wav|mp3)$/i.test(a.file.name)?`<audio controls preload="metadata" src="${e(a.url)}" aria-label="待提问语音：${e(a.file.name)}"></audio>`:a.file.type.startsWith('image/')?`<img src="${e(a.url)}" alt="待提问图片：${e(a.file.name)}">`:'<span class="composer-file-icon" aria-hidden="true">'+icon('file')+'</span>'}<span>${e(a.file.name)}</span><button type="button" data-remove-image="${i}" aria-label="移除附件 ${e(a.file.name)}" ${locked?'disabled':''}>×</button></div>`).join('')}</div>`+
       `<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,.pdf,.docx,.txt,.md,.markdown" multiple hidden>`+
@@ -176,10 +175,9 @@ function createViews(ctx,base){
           `<button type="button" class="composer-web composer-strict ${state.strictSources?'is-active':''}" data-toggle-strict aria-label="仅资料（仅依据课程/指南回答，不联网、不补充外部知识）" title="${state.strictSources?'仅资料已开启：仅依据课程/指南回答（课程资料与系统指南），不联网、不补充外部知识':'开启仅资料：仅依据课程/指南回答（课程资料与系统指南），不联网、不补充外部知识'}" aria-pressed="${Boolean(state.strictSources)}" ${locked?'disabled':''}>`+
             `<span class="text-sm">📚</span> <span class="web-search-text">仅资料</span>`+
           `</button>`+
-          `<span class="composer-web-hint text-[11px] text-on-surface-variant hidden sm:inline" title="课程资料始终参与检索，无需开启联网搜索">课程资料默认参与检索</span>`+
         `</div>`+
         `<div class="flex items-center gap-3">`+
-          `<span class="composer-note text-xs text-on-surface-variant hidden sm:inline">${currentPending?'生成中 · 可继续输入排队追加或新建对话':getAttachments().length&&!window.XueyaPlatform?.available?'启动本地服务后可发送附件':'Enter 发送 · Shift + Enter 换行'}</span>`+
+          `<span class="composer-note text-xs text-on-surface-variant hidden sm:inline"${noteText?'':' hidden'}>${noteText}</span>`+
           (currentPending?`<button class="stop-button" type="button" data-stop-chat>停止生成</button><button class="send-button" type="submit" aria-label="排队追加问题" title="发送后将在当前回答完成后自动继续" ${voiceBusy?'disabled':''}>${sendArrow}</button>`:`<button class="send-button" type="submit" aria-label="发送问题" ${voiceBusy?'disabled':''}>${sendArrow}</button>`)+
         `</div>`+
       `</div>`+
@@ -444,121 +442,181 @@ function createViews(ctx,base){
   }
 
   function getInitialCourseSuggestions(state) {
-    const list = [
-      { tag: '进阶', text: '继续深入探索上次学习: 「AVL 树与红黑树在插入和查找性能上有何差异？」' },
-      { tag: '复杂度', text: '二叉搜索树查找的时间复杂度为什么是 O(log n)？最坏情况如何退化？' },
-      { tag: '工程实践', text: '红黑树相比 AVL 树为什么在插入删除频繁时性能通常更好？' },
-      { tag: '平衡旋转', text: '平衡二叉树（AVL）失衡时如何判断进行单旋（LL/RR）和双旋（LR/RL）？' },
-      { tag: '核心原理', text: '哈夫曼树的构造规则与带权路径长度（WPL）如何计算？' },
-      { tag: '算法对比', text: '快速排序在什么特殊数据分布下会退化到 O(n²)？如何规避？' },
-      { tag: '底层机理', text: '虚拟内存分页管理中，快表（TLB）是如何加速地址转换的？' },
-      { tag: '网络协议', text: '为什么 TCP 握手需要三次，而挥手需要四次？TIME_WAIT 状态有何作用？' }
-    ];
-
-    const pastUserQuestions = (state.sessions || [])
-      .filter(s => s.id !== state.sessionId)
-      .flatMap(s => (s.messages || []).filter(m => m.role === 'user').map(m => m.text))
-      .filter(Boolean);
-
-    if (pastUserQuestions.length) {
-      const recent = pastUserQuestions[pastUserQuestions.length - 1];
-      if (recent && !list.some(item => item.text.includes(recent.slice(0, 15)))) {
-        list[0] = { tag: '进阶', text: `继续深入探索上次学习: 「${recent.slice(0, 26)}」` };
-      }
+    if (window.XueyaPromptRecs && typeof window.XueyaPromptRecs.get === 'function') {
+      return window.XueyaPromptRecs.get(state, { count: 4, sessionKey: state.sessionId });
     }
-
-    const offset = Number(state.suggestionOffset || 0) % list.length;
-    const rotated = [...list.slice(offset), ...list.slice(0, offset)];
-    return rotated.slice(0, 4);
+    return {
+      label: '猜你想问 · 跨学科精选问题',
+      items: [
+        { tag: '数据结构', text: '红黑树相比 AVL 树为什么在插入删除频繁时性能通常更好？' },
+        { tag: '操作系统', text: '虚拟内存分页管理中，快表（TLB）是如何加速地址转换的？' },
+        { tag: '计算机网络', text: '为什么 TCP 握手需要三次，而挥手需要四次？TIME_WAIT 状态有何作用？' },
+        { tag: '数据库', text: 'MySQL InnoDB 的 B+ 树索引相比哈希索引在范围查询上有什么优势？' }
+      ]
+    };
+  }
+  function renderStarterCards(items) {
+    return items.map(item => `
+            <button type="button" class="suggest-card-item" data-prompt="${e(item.text)}" title="点击立即向星途提问">
+              <span class="suggest-tag">${e(item.tag)}</span>
+              <span class="suggest-text">${e(item.text)}</span>
+              <span class="suggest-arrow">↗</span>
+            </button>
+          `).join('');
   }
 
-  function getSelectionQuestions(rawText) {
-    const text = (rawText || '').trim();
-    if (/树|AVL|红黑树|平衡/i.test(text)) {
-      return [
-        '为什么需要这种平衡机制，与普通二叉树有何区别？',
-        '失衡调整时的旋转操作与复杂度是如何保证的？',
-        '在工业级软件（如数据库/Linux内核）中如何应用？',
-        '有哪些经典考查题型与易错点？'
-      ];
+  function deriveSidebarTopic(state) {
+    const msgs = Array.isArray(state.messages) ? state.messages : [];
+    const idx = Number.isInteger(state.sidebarAskIndex) ? state.sidebarAskIndex : -1;
+    const aiMsg = (idx >= 0 && msgs[idx]?.role === 'ai') ? msgs[idx] : [...msgs].reverse().find(m => m && m.role === 'ai');
+    if (aiMsg) {
+      const headingMatch = String(aiMsg.text || '').match(/^#{1,3}\s+([^\n(（]{2,26})/m);
+      if (headingMatch && headingMatch[1]) return headingMatch[1].trim();
+      const aiIdx = msgs.indexOf(aiMsg);
+      for (let i = aiIdx - 1; i >= 0; i -= 1) {
+        if (msgs[i]?.role === 'user' && msgs[i].text) {
+          return msgs[i].text.replace(/\s+/g, ' ').trim().slice(0, 22);
+        }
+      }
     }
-    if (/O\(|复杂度|时间|空间/i.test(text)) {
-      return [
-        '最坏情况、最好情况与均摊复杂度各是多少？',
-        '在海量数据或极端分布下是否会发生性能退化？',
-        '有没有空间换时间或进一步常数级优化的策略？',
-        '如何通过推导或数学归纳法证明这一复杂度？'
-      ];
+    const course = (state.courses || []).find(c => c.id === state.courseId);
+    return course?.name || '';
+  }
+
+  function getSelectionQuestions(rawText, topicTitle = '', sourceText = '') {
+    const text = String(rawText || '').trim();
+    const context = (text + ' ' + topicTitle + ' ' + String(sourceText || '').slice(0, 700));
+    const chips = [];
+    const seen = new Set();
+    const add = (icon, label, prompt) => {
+      if (chips.length >= 3 || seen.has(label)) return;
+      seen.add(label);
+      chips.push({ icon, label, prompt });
+    };
+
+    // 1. Sentence intent signals (from the highlighted snippet itself)
+    if (/就像|好比|仿佛|犹如|类似|比喻|一样|形象|通俗/.test(text)) {
+      add('💡', '举个生活例子', `为什么说「${text.slice(0, 24)}」？结合「${topicTitle || '这个概念'}」，再用一个直观例子帮我彻底理解这个比喻，以及它有哪些不严谨的地方。`);
+    } else if (/[a-z_][a-z0-9_]*\s*\[|\b(for|while|def|function|return|if)\b|==|!=|\+\+|->/.test(text)) {
+      add('🧩', '逐行拆解代码', `请结合「${topicTitle || '当前内容'}」逐行解释这段代码的执行逻辑、关键变量变化与边界条件。`);
+    } else if (/O\(|复杂度|均摊|最坏|最好|概率|推导|公式|log|n²/.test(text)) {
+      add('📐', '推导复杂度', `请把这里提到的复杂度或公式一步步推导出来，并说明最坏/最好情况是否会退化。`);
     }
-    if (/TCP|HTTP|网络|握手|协议/i.test(text)) {
-      return [
-        '该协议机制的设计初衷和要解决的核心痛点是什么？',
-        '报文交互的具体流程与状态转换是怎样的？',
-        '当网络出现丢包、超时或高延迟时如何应对？',
-        '与其它同类协议相比有什么优劣势？'
-      ];
+
+    // 2. Domain / topic signals (from snippet + surrounding answer title/body)
+    if (/排序|冒泡|快排|快速排序|归并|堆排序|插入排序|选择排序|希尔|基数/.test(context)) {
+      add('⚡', '算法执行流程', `以一个小数组为例，逐步演示「${topicTitle || '该排序算法'}」每一轮的比较、交换和范围变化。`);
+      add('💡', '举个生活例子', `用更直观的生活类比解释「${topicTitle || '该排序算法'}」的核心思想，以及它和常见排序算法的区别。`);
+      add('⚠️', '408考研常考点', `总结「${topicTitle || '该排序算法'}」的时间/空间复杂度、稳定性以及 408 考研常见易错点。`);
+    } else if (/树|AVL|红黑树|BST|二叉|图|DFS|BFS|Dijkstra|迪杰斯特拉|拓扑|生成树/i.test(context)) {
+      add('⚡', '画清执行流程', `用简单示例分步演示「${topicTitle || '该结构/算法'}」的核心操作与状态变化。`);
+      add('⚖️', '对比同类结构', `对比「${topicTitle || '该结构'}」与相近数据结构在适用场景和性能上的核心差异。`);
+      add('⚠️', '408考研常考点', `总结「${topicTitle || '该知识点'}」的高频考查形式与容易踩坑的边界条件。`);
+    } else if (/链表|顺序表|数组|栈|队列|哈希|散列|hash/i.test(context)) {
+      add('⚡', '底层内存与步骤', `讲清「${topicTitle || '该数据结构'}」在内存中的布局与核心操作步骤。`);
+      add('💡', '举个生活例子', `用一个贴近生活的例子解释「${topicTitle || '该概念'}」，顺便说明常见误区。`);
+      add('⚠️', '408考研常考点', `总结「${topicTitle || '该数据结构'}」的判空/判满、扩容或指针边界等常考点。`);
+    } else if (/动态规划|DP|背包|贪心|状态转移/i.test(context)) {
+      add('⚡', '状态转移怎么推', `带我一步步推导「${topicTitle || '这个 DP 问题'}」的状态定义、转移方程与初始化。`);
+      add('🧩', '空间优化技巧', `讲解这里能不能做滚动数组/一维空间压缩，以及遍历顺序要注意什么。`);
+      add('⚠️', '常见易错点', `列举这类题最容易写错的边界条件与贪心/DP 辨析要点。`);
+    } else if (/进程|线程|死锁|内存|分页|分段|TLB|调度|文件系统|中断|互斥|信号量/i.test(context)) {
+      add('⚡', '内核执行流程', `结合操作系统底层机制，梳理「${topicTitle || '该机制'}」的完整执行与状态转换流程。`);
+      add('💡', '通俗类比理解', `用直观例子解释「${topicTitle || '该机制'}」要解决的核心痛点。`);
+      add('⚠️', '408考研常考点', `总结「${topicTitle || '该知识点'}」在 408 里的常见计算题与概念辨析易错点。`);
+    } else if (/TCP|UDP|HTTP|HTTPS|IP|路由|握手|挥手|拥塞|DNS|OSI|协议/i.test(context)) {
+      add('⚡', '报文交互流程', `按时序拆解「${topicTitle || '该协议机制'}」的关键报文交互与状态变化。`);
+      add('🛠️', '异常情况处理', `当出现丢包、超时或高延迟时，这一机制是怎么应对和保障可靠性的？`);
+      add('⚠️', '408考研常考点', `总结「${topicTitle || '该知识点'}」最常考的参数计算与概念陷阱。`);
+    } else if (/CPU|流水线|Cache|指令|总线|补码|浮点|寻址|中断/i.test(context)) {
+      add('⚡', '硬件数据通路', `拆解「${topicTitle || '该机制'}」在 CPU/存储层次中的数据流转过程。`);
+      add('⚠️', '408考研常考点', `总结这里的典型计算题型与容易忽略的细节（如溢出、对齐、命中率）。`);
+      add('💡', '举个直观例子', `用更易懂的例子解释这里为什么需要这样设计。`);
+    } else if (/SQL|索引|B\+|事务|MVCC|范式|隔离级别|数据库/i.test(context)) {
+      add('⚡', '底层执行原理', `结合存储引擎与索引结构，讲清「${topicTitle || '该机制'}」是怎么执行的。`);
+      add('🛠️', '工程实战坑点', `在实际业务高并发/大数据量场景下，这里容易出现什么性能或一致性问题？`);
+      add('💡', '举个直观例子', `用一条具体表结构和查询示例来说明它的效果。`);
+    } else if (/梯度|损失|正则|Attention|Transformer|CNN|RNN|Agent|RAG|ReAct|Embedding/i.test(context)) {
+      add('💡', '直觉与原理', `用直觉和简洁公式解释「${topicTitle || '该概念'}」为什么有效。`);
+      add('🛠️', '工程落地细节', `在真实训练或部署链路中，它常见的调参/设计坑点有哪些？`);
+      add('⚖️', '对比替代方案', `和传统方法或同类架构相比，它的核心取舍是什么？`);
     }
-    if (/进程|线程|锁|并发|内存/i.test(text)) {
-      return [
-        '它在操作系统底层是如何调度和分配资源的？',
-        '高并发场景下可能产生什么竞态条件或死锁风险？',
-        '硬件 CPU 或内核做了哪些加速优化？',
-        '有什么最佳实践来保障并发安全性？'
-      ];
+
+    // 3. Universal fallbacks to ensure 3 useful chips
+    add('💡', '举个生活例子', `用通俗易懂的生活例子解释「${text.slice(0, 30)}」。`);
+    add('⚡', '底层执行流程', `拆解这段话背后对应的核心原理与执行步骤。`);
+    add('⚠️', '常见易错考点', `针对这段内容，有哪些容易混淆的误区或常考点？`);
+    return chips;
+  }
+
+  globalThis.XueyaSidebarRecs = { deriveSidebarTopic, getSelectionQuestions };
+
+  function renderSidebarAskMessage(msg) {
+    if (msg.role === 'user') {
+      return `<div class="sa-msg is-user"><div class="sa-bubble">${e(msg.text)}</div></div>`;
     }
-    return [
-      '请用通俗的语言深度剖析其核心含义',
-      '它的工作底层原理与算法执行流程是什么？',
-      '在实际生产工程或系统设计中有哪些应用？',
-      '有哪些常见的设计陷阱或易错考点？'
-    ];
+    const thinking = Boolean(msg.pending);
+    const body = msg.text && globalThis.XueyaRich && typeof globalThis.XueyaRich.render === 'function'
+      ? globalThis.XueyaRich.render(msg.text, { allowedUrls: [] })
+      : e(msg.text || (thinking ? '正在思考…' : ''));
+    return `<div class="sa-msg is-ai${msg.failed ? ' is-error' : ''}" data-sa-msg-id="${e(msg.id || '')}">` +
+      `<div class="sa-ai-head"><span class="sa-ai-avatar" aria-hidden="true">${icon('spark')}</span><strong>星途 AI</strong></div>` +
+      `<div class="sa-ai-body rich-content">${body}${thinking && msg.text ? '<span class="stream-cursor" aria-hidden="true"></span>' : ''}</div>` +
+      `</div>`;
   }
 
   function sidebarAskPanel() {
-    return `<aside id="chatSidebarAskPanel" class="chat-sidebar-ask-panel ${state.sidebarAskOpen?'is-open':''}" aria-label="侧边栏划词提问" ${state.sidebarAskOpen?'':'hidden'}>`+
+    const msgs = Array.isArray(state.messages) ? state.messages : [];
+    const idx = Number.isInteger(state.sidebarAskIndex) ? state.sidebarAskIndex : -1;
+    const sourceMsg = (idx >= 0 && msgs[idx]?.role === 'ai') ? msgs[idx] : [...msgs].reverse().find(m => m && m.role === 'ai');
+    const topicTitle = state.sidebarAskText ? deriveSidebarTopic(state) : '';
+    const chips = state.sidebarAskText ? getSelectionQuestions(state.sidebarAskText, topicTitle, sourceMsg?.text || '') : [];
+    const thread = Array.isArray(state.sidebarAskMessages) ? state.sidebarAskMessages : [];
+    const busy = Boolean(state.sidebarAskPending);
+
+    return `<aside id="chatSidebarAskPanel" class="chat-sidebar-ask-panel ${state.sidebarAskOpen?'is-open':''}" aria-label="划词追问" ${state.sidebarAskOpen?'':'hidden'}>`+
       `<div class="sidebar-ask-header">`+
         `<div class="sidebar-ask-title-group">`+
-          `<span class="sidebar-ask-badge">划词提问</span>`+
-          `<h3 class="sidebar-ask-title">侧边提问助手</h3>`+
+          `<span class="sa-head-spark" aria-hidden="true">${icon('spark')}</span>`+
+          `<h3 class="sidebar-ask-title">划词追问</h3>`+
+          `<span class="sidebar-ask-badge">独立对话</span>`+
         `</div>`+
-        `<button type="button" class="sidebar-ask-close" data-close-sidebar-ask aria-label="关闭侧边提问">×</button>`+
+        `<button type="button" class="sidebar-ask-close" data-close-sidebar-ask aria-label="关闭划词追问">×</button>`+
       `</div>`+
       `<div class="sidebar-ask-body">`+
         (state.sidebarAskText ? `
           <div class="sidebar-ask-quote-card">
             <div class="quote-card-header">
-              <span class="quote-icon">“</span>
-              <span>选中的重点内容</span>
+              <span class="quote-icon" aria-hidden="true">❝</span>
+              <span>选中内容</span>
             </div>
             <blockquote class="quote-card-text">${e(state.sidebarAskText)}</blockquote>
+            ${topicTitle ? `<div class="quote-card-source">《${e(topicTitle)}》</div>` : ''}
           </div>
-          <div class="sidebar-ask-prompt-section">
-            <div class="sidebar-section-title">
-              <span class="sparkle-icon">💡</span>
-              <span>针对所选词句的提问推荐：</span>
-            </div>
-            <div class="sidebar-prompt-chips">
-              ${getSelectionQuestions(state.sidebarAskText).map(q => `
-                <button type="button" class="sidebar-suggest-chip" data-sidebar-quick-ask="${e(q)}" data-prompt="关于「${e(state.sidebarAskText.length > 50 ? state.sidebarAskText.slice(0, 50) + '…' : state.sidebarAskText)}」：${e(q)}" title="点击立即向星途提问">
-                  <span>${e(q)}</span>
-                  <span class="chip-arrow">↗</span>
-                </button>
-              `).join('')}
-            </div>
+          <div class="sidebar-ask-thread" data-sidebar-ask-thread role="log" aria-label="划词追问对话">
+            ${thread.length ? thread.map(renderSidebarAskMessage).join('') : '<p class="sa-thread-hint">点下方推荐词句，或在底部输入你的疑问，这里会独立作答、不打断主对话。</p>'}
           </div>
         ` : `
           <div class="sidebar-ask-empty-guide">
-            <div class="empty-guide-icon">💡</div>
-            <h4>划词提问助手已就绪</h4>
-            <p>在左侧对话中用鼠标划选任意词句，点击浮动菜单中的<strong>【侧边提问】</strong>，即可针对所选内容在此深度剖析。</p>
+            <div class="empty-guide-icon">✦</div>
+            <h4>划词追问已就绪</h4>
+            <p>在左侧回答中划选任意词句，点击<strong>【侧边提问】</strong>，即可在此独立追问、不影响主对话。</p>
           </div>
         `)+
-        `<form id="sidebarAskForm" class="sidebar-ask-form">`+
-          `<label class="sr-only" for="sidebarAskInput">侧边提问输入框</label>`+
-          `<textarea id="sidebarAskInput" class="sidebar-ask-textarea" placeholder="${state.sidebarAskText ? '输入你想对选中内容具体追问的问题…' : '输入你想提问的课程问题…'}" rows="3" maxlength="4000">${e(state.sidebarAskDraft||'')}</textarea>`+
-          `<div class="sidebar-ask-actions">`+
-            (state.sidebarAskText ? `<button type="button" class="button button-outline button-small" data-sidebar-fill-composer>填入主输入框</button>` : '')+
-            `<button type="submit" class="button button-blue button-small" ${state.pending?'disabled':''}>立即提问</button>`+
+      `</div>`+
+      `<div class="sidebar-ask-footer">`+
+        (chips.length ? `<div class="sidebar-ask-chip-row">${chips.map(c => `<button type="button" class="sa-pill-chip" data-sidebar-chip-prompt="${e(c.prompt)}" title="${e(c.prompt)}" ${busy?'disabled':''}><span class="sa-chip-ico" aria-hidden="true">${c.icon}</span><span>${e(c.label)}</span></button>`).join('')}</div>` : '')+
+        `<form id="sidebarAskForm" class="sidebar-ask-composer">`+
+          `<label class="sr-only" for="sidebarAskInput">侧边追问输入框</label>`+
+          `<textarea id="sidebarAskInput" class="sidebar-ask-textarea" placeholder="${state.sidebarAskText ? '输入对选中内容继续追问的问题…' : '先在左侧划选内容，或直接输入问题…'}" rows="2" maxlength="4000">${e(state.sidebarAskDraft||'')}</textarea>`+
+          `<div class="sa-composer-bar">`+
+            `<div class="sa-composer-tools">`+
+              `<button type="button" class="sa-tool-btn" data-sidebar-clear-thread title="清空当前追问记录" aria-label="清空当前追问记录" ${thread.length||state.sidebarAskDraft?'':'disabled'}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></svg></button>`+
+              (state.sidebarAskText ? `<button type="button" class="sa-tool-btn" data-sidebar-fill-composer title="带入主输入框" aria-label="带入主输入框"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>` : '')+
+            `</div>`+
+            (busy
+              ? `<button type="button" class="sa-send-btn is-stop" data-sidebar-stop>停止</button>`
+              : `<button type="submit" class="sa-send-btn" data-sidebar-send><span>发送</span><span aria-hidden="true">→</span></button>`)+
           `</div>`+
         `</form>`+
       `</div>`+
@@ -640,48 +698,28 @@ function createViews(ctx,base){
   }
   globalThis.XueyaWorkspaceSessionList = renderSessionListContent;
 function chat(){
-    const currentCourse = (state.courses || []).find(c => c.id === state.courseId);
-    const courseName = currentCourse?.name || '数据结构';
-    const suggestions = getInitialCourseSuggestions(state);
+    const rec = getInitialCourseSuggestions(state);
+    if (!state.messages.length && window.XueyaPromptRecs && typeof window.XueyaPromptRecs.ensureLoaded === 'function') {
+      window.XueyaPromptRecs.ensureLoaded(() => {
+        const grid = document.getElementById('starterSuggestionsGrid');
+        if (!grid) return;
+        const next = getInitialCourseSuggestions(state);
+        grid.innerHTML = renderStarterCards(next.items);
+        const sub = document.querySelector('[data-suggest-subtitle]');
+        if (sub) sub.textContent = next.label;
+      });
+    }
 
     const emptyWorkbench = `<div class="chat-empty-workbench">`+
       `<div class="chat-empty-glow-icon">`+
         `<img src="assets/mark.svg" alt="" width="28" height="28">`+
       `</div>`+
-      `<div class="chat-hero-refract" data-refract-hero>`+
-        `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">`+
-          `<defs>`+
-            `<filter id="xueya-prism-warp" x="-15%" y="-35%" width="130%" height="170%">`+
-              `<feTurbulence type="fractalNoise" baseFrequency="0.016 0.042" numOctaves="2" seed="7" result="noise"/>`+
-              `<feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>`+
-            `</filter>`+
-          `</defs>`+
-        `</svg>`+
-        `<div class="chat-hero-base">`+
-          `<h1 class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</h1>`+
-          `<p class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</p>`+
-        `</div>`+
-        `<div class="chat-hero-prism" aria-hidden="true">`+
-          `<div class="chat-hero-channel is-r">`+
-            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
-            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
-          `</div>`+
-          `<div class="chat-hero-channel is-g">`+
-            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
-            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
-          `</div>`+
-          `<div class="chat-hero-channel is-b">`+
-            `<div class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</div>`+
-            `<div class="chat-empty-subtitle">围绕课程资料与计算机核心知识点，星途为你逐层剖析理论依据与底层机理。</div>`+
-          `</div>`+
-        `</div>`+
-        `<div class="chat-hero-lens" aria-hidden="true"></div>`+
-      `</div>`+
+      `<h1 class="chat-empty-headline font-headline-lg">从一个问题开始，走向真正理解。</h1>`+
       `<div class="chat-empty-suggest-card">`+
         `<div class="chat-empty-card-head">`+
           `<div class="flex items-center gap-2">`+
             `<span class="w-2 h-2 rounded-full bg-indigo-600"></span>`+
-            `<span class="text-xs font-bold text-on-surface">猜你想问 · 根据课程进度与历史记忆推荐</span>`+
+            `<span class="text-xs font-bold text-on-surface" data-suggest-subtitle>${e(rec.label)}</span>`+
           `</div>`+
           `<button type="button" class="text-xs text-on-surface-variant hover:text-primary flex items-center gap-1.5 transition-colors cursor-pointer py-1 px-2 rounded-lg hover:bg-primary-fixed/50" data-refresh-suggestions title="换一批推荐问题">`+
             `<span class="material-symbols-outlined text-[15px]">sync</span>`+
@@ -689,19 +727,8 @@ function chat(){
           `</button>`+
         `</div>`+
         `<div class="chat-empty-grid" id="starterSuggestionsGrid">`+
-          suggestions.map(item => `
-            <button type="button" class="suggest-card-item" data-prompt="${e(item.text)}" title="点击立即向星途提问">
-              <span class="suggest-tag">${e(item.tag)}</span>
-              <span class="suggest-text">${e(item.text)}</span>
-              <span class="suggest-arrow">↗</span>
-            </button>
-          `).join('')+
+          renderStarterCards(rec.items)+
         `</div>`+
-      `</div>`+
-      `<div class="chat-empty-sublinks">`+
-        `<a href="#space/knowledge"><span class="material-symbols-outlined text-[16px]">folder_open</span><span>整理当前课程资料 →</span></a>`+
-        `<span class="text-outline">|</span>`+
-        `<a href="#space/courses"><span class="material-symbols-outlined text-[16px]">play_circle</span><span>进入配套视频学堂 →</span></a>`+
       `</div>`+
     `</div>`;
 
