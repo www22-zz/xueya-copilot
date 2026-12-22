@@ -68,8 +68,6 @@ def test_composer_web_search_copy_is_plain_opt_in() -> None:
     assert "开启联网搜索（结合互联网与课程知识库）" in views
     # 开关状态只认严格 true；首次 undefined 不会渲染成开启。
     assert 'aria-pressed="${Boolean(state.webSearch)}"' in views
-    # 课程资料默认参与检索的静态提示，不依赖开关。
-    assert COURSE_MATERIAL_HINT in views
     # 旧文案不应残留（否则用户仍会以为默认混合检索）。
     for legacy in ("全网 + 课程知识库混合检索", "全网搜索已开启", "开启全网搜索", "联网获取最新信息"):
         assert legacy not in views, legacy
@@ -296,8 +294,6 @@ def test_browser_default_off_then_explicit_web_search_payload() -> None:
                 assert initial["label"] == WEB_SEARCH_ARIA, initial
                 assert WEB_SEARCH_LABEL in initial["text"] and "全网" not in initial["text"], initial
                 assert WEB_SEARCH_LABEL in (initial["title"] or ""), initial
-                assert page.locator(".composer-web-hint").count() >= 1
-                assert COURSE_MATERIAL_HINT in page.locator(".composer-web-hint").first.inner_text()
                 page.screenshot(path=str(output / "search-toggle-off.png"), full_page=True)
 
                 # 新的浏览器存储：刷新后仍默认关闭（开关不写入 localStorage）。

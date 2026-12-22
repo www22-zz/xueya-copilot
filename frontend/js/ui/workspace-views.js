@@ -442,8 +442,8 @@ function createViews(ctx,base){
   }
 
   function getInitialCourseSuggestions(state) {
-    if (window.XueyaPromptRecs && typeof window.XueyaPromptRecs.get === 'function') {
-      return window.XueyaPromptRecs.get(state, { count: 4, sessionKey: state.sessionId });
+    if (globalThis.XueyaPromptRecs && typeof globalThis.XueyaPromptRecs.get === 'function') {
+      return globalThis.XueyaPromptRecs.get(state, { count: 4, sessionKey: state.sessionId });
     }
     return {
       label: '猜你想问 · 跨学科精选问题',
@@ -699,8 +699,8 @@ function createViews(ctx,base){
   globalThis.XueyaWorkspaceSessionList = renderSessionListContent;
 function chat(){
     const rec = getInitialCourseSuggestions(state);
-    if (!state.messages.length && window.XueyaPromptRecs && typeof window.XueyaPromptRecs.ensureLoaded === 'function') {
-      window.XueyaPromptRecs.ensureLoaded(() => {
+    if (!state.messages.length && globalThis.XueyaPromptRecs && typeof globalThis.XueyaPromptRecs.ensureLoaded === 'function') {
+      globalThis.XueyaPromptRecs.ensureLoaded(() => {
         const grid = document.getElementById('starterSuggestionsGrid');
         if (!grid) return;
         const next = getInitialCourseSuggestions(state);
