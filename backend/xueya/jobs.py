@@ -45,7 +45,7 @@ class JobQueue:
         return self._project(self.db.one("SELECT * FROM jobs WHERE id=? AND user_id=?", (job_id, user_id)))
 
     def list(self, user_id):
-        return [job for row in self.db.all("SELECT * FROM jobs WHERE user_id=? ORDER BY created_at DESC LIMIT 100", (user_id,))
+        return [job for row in self.db.all("SELECT * FROM jobs WHERE user_id=? ORDER BY created_at DESC, rowid DESC LIMIT 100", (user_id,))
                 if (job := self._project(row)) is not None]
 
     def register(self, name, handler, *, timeout=None):
@@ -152,7 +152,7 @@ class JobQueue:
         if self.stopped:
             return
         self.recover()
-        for row in self.db.all("SELECT * FROM jobs WHERE status='queued' AND available_at<=? ORDER BY created_at LIMIT 50", (self.now(),)):
+        for row in self.db.all("SELECT * FROM jobs WHERE status='queued' AND available_at<=? ORDER BY created_at, rowid LIMIT 50", (self.now(),)):
             if row["type"] not in self.handlers or row["id"] in self.active:
                 continue
             release = self.resources.acquire(row["resource"])
