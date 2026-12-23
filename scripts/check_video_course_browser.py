@@ -12,6 +12,7 @@ the stream endpoint is mocked, so no paid API is touched.
 """
 import hashlib
 import json
+import re
 import socket
 import tempfile
 import threading
@@ -29,8 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'test-results/video-course'
 USERNAME = 'coursefixture'
 COURSE = 'cs-arch-sys'
-EPISODE = 'arch-ep-1'
-COURSE_HASH = f'#space/courses/{COURSE}/{EPISODE}'
+COURSE_HASH = '#space/learn/videos'
 SESSIONS = 40
 
 
@@ -123,7 +123,12 @@ def main():
 
                 # ---------- the course page top no longer carries banners ----------
                 page.goto(base + '/' + COURSE_HASH)
+                course_card = page.locator(f'[data-enter-course="{COURSE}"]')
+                course_card.click()
                 expect(page.locator('[data-back-to-catalog]')).to_be_visible()
+                expect(page.locator('.cv-course-progress a')).to_have_count(0)
+                expect(page.locator('#csBilibiliPlayer')).to_have_attribute('src', re.compile(r'[?&]autoplay=1(?:&|$)'))
+                first_title = page.locator('[data-switch-episode] [title]').first.get_attribute('title')
                 expect(page.locator('[data-ask-in-class]').first).to_be_visible()
                 page_text = page.locator('#spaceContent').inner_text()
                 assert '课程与手动完成记录保存在当前账号' not in page_text, 'account banner must be gone'
@@ -135,21 +140,80 @@ def main():
                 assert page.locator('[data-switch-source="algo-demo"]').count() == 0, 'demo tab must be gone'
                 assert page.locator('#algoCanvas').count() == 0, 'demo canvas must be gone'
                 assert '算法机制' not in page_text
+                def check_companion_height():
+                    video = page.locator('.cv-viewport').bounding_box()
+                    panel = page.locator('.cv-companion').bounding_box()
+                    assert abs(panel['y'] - video['y']) < 1, (panel, video)
+                    assert abs(panel['height'] - video['height']) < 1, (panel, video)
+                    field = page.locator('#inClassCustomInput').bounding_box()
+                    assert panel['y'] <= field['y'] < field['y'] + field['height'] <= panel['y'] + panel['height']
+
+                check_companion_height()
                 page.screenshot(path=str(OUT / 'course-player.png'))
                 checks.append('algorithm-demo-entry-removed')
 
                 # ---------- the catalog page top no longer carries the banner ----------
-                page.goto(base + '/#space/courses')
-                page.reload()
-                expect(page.locator('.courses-container')).to_be_visible()
-                catalog_text = page.locator('#spaceContent').inner_text()
+                page.locator('[data-back-to-catalog]').click()
+                expect(course_card).to_be_visible()
+                catalog_text = page.locator('#lhVideoPane').inner_text()
                 assert '课程与手动完成记录保存在当前账号' not in catalog_text
-                assert '配套视频课程' in catalog_text
+                assert '配套视频课程' not in catalog_text
+                assert '进入伴学播放' not in catalog_text
+                assert '站内通过 B 站' not in catalog_text
+                expect(page.locator('[data-open-add-course]')).to_be_visible()
+                courses = json.loads((ROOT / 'frontend/data/video-courses.json').read_text(encoding='utf-8'))
+                for course in courses:
+                    seconds = sum(sum(int(part) * 60**i for i, part in enumerate(reversed(ep['duration'].split(':'))))
+                                  for ep in course['episodes'])
+                    hours, rest = divmod(seconds, 3600)
+                    minutes, seconds = divmod(rest, 60)
+                    cover = page.locator(f'[data-enter-course="{course["id"]}"] .cv-cover')
+                    expect(cover.locator('.cv-duration')).to_have_text(f'{hours:02}:{minutes:02}:{seconds:02}')
+                checks.append('cover-duration-includes-every-episode')
                 page.screenshot(path=str(OUT / 'course-catalog.png'))
                 checks.append('catalog-banner-removed')
 
+                # Recommendations are limited to other published courses, independent of filters.
+                known = {course['id'] for course in courses}
+                related = page.locator('.cv-related [data-enter-course]')
+                for course in courses:
+                    page.locator(f'.courses-grid [data-enter-course="{course["id"]}"]').click()
+                    expect(related).to_have_count(2)
+                    ids = [card.get_attribute('data-enter-course') for card in related.all()]
+                    assert len(set(ids)) == 2 and set(ids) <= known - {course['id']}, ids
+                    expect(related.locator('.cv-duration')).to_have_count(2)
+                    if course['id'] == 'cs-ds-algo':
+                        page.locator('[data-switch-episode="ds-ep-1"]').click()
+                        expect(page.locator('.cv-details')).not_to_contain_text('本节核心考点')
+                        title = page.locator('.cv-now-playing strong')
+                        title.evaluate('el => el.style.maxWidth = "160px"')
+                        assert title.bounding_box()['height'] > 30
+                    for width in (1024, 1280, 1920, 1440):
+                        page.set_viewport_size({'width': width, 'height': 1000})
+                        offsets = page.evaluate("""() => {
+                            const box = selector => document.querySelector(selector).getBoundingClientRect();
+                            const picker = box('.cv-episodes');
+                            const covers = [...document.querySelectorAll('.cv-related .cv-cover')];
+                            return [picker.top - box('.cv-related .cv-cover').top,
+                                    picker.bottom - box('.cv-related .cv-course:last-child .cv-title').bottom,
+                                    box('.cv-now-playing').top - box('.cv-related h3').top,
+                                    ...covers.map(el => {
+                                        const rect = el.getBoundingClientRect();
+                                        return rect.height - rect.width * 9 / 16;
+                                    })];
+                        }""")
+                        assert all(abs(offset) < 1 for offset in offsets), (course['id'], width, offsets)
+                    if course['id'] == 'cs-sys-database':
+                        assert ids == ['cs-ds-algo', 'mooc-os']
+                        related.first.click()
+                        expect(page.locator('.cv-progress h2')).to_contain_text('数据结构与算法')
+                        expect(page.locator('#csBilibiliPlayer')).to_have_attribute('src', re.compile('autoplay=1'))
+                        expect(related).to_have_count(2)
+                    page.locator('[data-back-to-catalog]').click()
+                checks.append('two-related-courses-and-switch')
+
                 # ---------- quick question is answered on the same page ----------
-                page.goto(base + '/' + COURSE_HASH)
+                course_card.press('Enter')
                 expect(page.locator('[data-ask-in-class]').first).to_be_visible()
                 chip_question = page.locator('[data-ask-in-class]').first.inner_text().strip()
                 page.locator('[data-ask-in-class]').first.click()
@@ -159,7 +223,7 @@ def main():
                 expect(thread_box.locator('.cs-inclass-answer').first).to_contain_text('随堂回答')
                 expect(thread_box.locator('.cs-inclass-user-bubble').first).to_contain_text(chip_question[:12])
                 assert page.evaluate('() => location.hash') == COURSE_HASH, 'quick ask must not navigate away'
-                assert stream_questions and '第 01 讲' in stream_questions[-1]
+                assert stream_questions and first_title in stream_questions[-1]
                 page.screenshot(path=str(OUT / 'course-inclass-quick.png'))
                 checks.append('quick-question-answered-inline')
 
@@ -169,17 +233,33 @@ def main():
                 expect(thread_box.locator('.cs-inclass-answer')).to_have_count(2)
                 expect(thread_box.locator('.cs-inclass-user-bubble')).to_have_count(2)
                 assert page.evaluate('() => location.hash') == COURSE_HASH, 'custom ask must not navigate away'
-                assert 'CPI 和 MIPS' in stream_questions[-1] and '第 01 讲' in stream_questions[-1]
+                assert 'CPI 和 MIPS' in stream_questions[-1] and first_title in stream_questions[-1]
                 assert page.locator('#inClassCustomInput').input_value() == ''
                 page.screenshot(path=str(OUT / 'course-inclass-custom.png'))
                 checks.append('custom-question-answered-inline')
+                for width in (1024, 1280, 1920, 1440):
+                    page.set_viewport_size({'width': width, 'height': 1000})
+                    check_companion_height()
+                    assert page.locator('.cv-discussion').evaluate("""node => {
+                        node.scrollTop = node.scrollHeight;
+                        return node.clientHeight > 0 && node.scrollTop > 0;
+                    }""")
+                checks.append('companion-matches-video-and-scrolls')
 
-                # ---------- the thread survives a full re-render ----------
-                page.locator('[data-toggle-ep-complete]').click()
+                # Completion must leave both the video and the conversation intact.
+                player = page.locator('#csBilibiliPlayer')
+                original = player.element_handle()
+                progress = page.locator('.cv-progress progress')
+                expect(progress).to_have_attribute('value', '0')
+                mark = page.locator('[data-toggle-ep-complete]').first
+                mark.click()
+                expect(mark).to_have_attribute('aria-pressed', 'true')
+                expect(progress).to_have_attribute('value', '1')
+                assert original.evaluate('node => node === document.querySelector("#csBilibiliPlayer")')
                 expect(page.locator('#csInClassThread')).to_be_visible()
                 expect(thread_box.locator('.cs-inclass-answer')).to_have_count(2)
                 assert page.evaluate('() => location.hash') == COURSE_HASH
-                checks.append('in-class-thread-survives-rerender')
+                checks.append('mark-keeps-player-and-thread')
 
                 # ---------- the thread can be cleared ----------
                 page.locator('[data-inclass-clear]').click()
@@ -187,12 +267,85 @@ def main():
                 checks.append('in-class-thread-clear')
 
                 # ---------- every video course uses the same inline thread ----------
-                page.goto(base + '/#space/courses/cs-ds-algo/ds-ep-2')
+                page.locator('[data-back-to-catalog]').click()
+                page.locator('[data-enter-course="cs-ds-algo"]').click()
+                expect(progress).to_have_attribute('value', '0')
+                expect(progress).to_have_attribute('max', '474')
+                assert '关联学习闭环推荐' not in page.locator('#lhVideoPane').inner_text()
+                groups = page.locator('[data-episode-page]')
+                episodes = page.locator('[data-switch-episode]')
+                expect(groups).to_have_count(10)
+                expect(groups.last).to_have_text('451–474')
+                expect(episodes).to_have_count(50)
+                original = player.element_handle()
+                groups.last.click()
+                expect(episodes).to_have_count(24)
+                expect(episodes.first.locator('.cv-episode-number')).to_have_text('451')
+                mark.click()
+                expect(progress).to_have_attribute('value', '1')
+                expect(mark).to_have_attribute('aria-pressed', 'true')
+                page.locator('.cv-episodes').screenshot(path=OUT / 'episodes-last.png')
+                search = page.locator('#episodeSearchInput')
+                search.fill('51')
+                expect(episodes).to_have_count(1)
+                expect(episodes.first.locator('.cv-episode-number')).to_have_text('51')
+                mark.click()
+                expect(progress).to_have_attribute('value', '2')
+                expect(search).to_have_value('51')
+                fold = page.locator('[data-fold-episodes]')
+                fold.click()
+                expect(episodes.first).to_be_hidden()
+                expect(search).to_be_hidden()
+                fold.click()
+                expect(search).to_have_value('51')
+                expect(mark).to_have_attribute('aria-pressed', 'true')
+                mark.click()
+                expect(progress).to_have_attribute('value', '1')
+                search.fill('没有这个分集')
+                expect(page.locator('.cv-no-results')).to_be_visible()
+                search.fill('概论')
+                expect(episodes.first).to_contain_text('概论')
+                search.clear()
+                assert original.evaluate('node => node === document.querySelector("#csBilibiliPlayer")')
+                checks.append('groups-search-collapse-and-independent-marks')
+                page.reload()
+                page.locator('[data-enter-course="cs-ds-algo"]').click()
+                expect(progress).to_have_attribute('value', '1')
+                expect(groups.nth(1)).to_have_attribute('aria-pressed', 'true')
+                groups.last.click()
+                expect(mark).to_have_attribute('aria-pressed', 'true')
+                checks.append('course-progress-persisted')
+                for width in (1440, 1024, 390, 320):
+                    page.set_viewport_size({'width': width, 'height': 1000})
+                    page.evaluate("theme => window.XueyaThemes.applyTheme(theme)",
+                                  'night-study' if width in (1440, 390) else 'clean-white')
+                    page.wait_for_timeout(450)  # Allow the site's theme transition to finish.
+                    page.locator('.cv-episodes').screenshot(path=OUT / f'episodes-{width}.png')
+                    page.locator('.cv-course-progress').screenshot(path=OUT / f'progress-{width}.png')
+                    assert page.evaluate("""() => {
+                        const box = sel => document.querySelector(sel).getBoundingClientRect();
+                        return box('.cv-episodes .cv-search span').right < box('#episodeSearchInput').left
+                            && box('.cv-episodes').right <= innerWidth
+                            && box('.cv-course-progress').right <= innerWidth
+                            && [...document.querySelectorAll('.cv-episode')].every(row =>
+                                row.scrollWidth <= row.clientWidth + 1 &&
+                                (row.querySelector('[title]').getBoundingClientRect().right <=
+                                 row.querySelector('.cv-mark').getBoundingClientRect().left + 1 ||
+                                 row.querySelector('.cv-mark').getBoundingClientRect().right <=
+                                 row.querySelector('[title]').getBoundingClientRect().left));
+                    }"""), width
+                checks.append('episode-layout-desktop-and-mobile')
+                page.set_viewport_size({'width': 1440, 'height': 1000})
+                episodes.last.click()
+                expect(page.locator('.cv-open-episode')).to_have_attribute('href', re.compile(r'[?&]p=474$'))
+                groups.first.click()
+                episodes.nth(1).click()
+                expect(page.locator('.cv-open-episode')).to_have_attribute('href', re.compile(r'[?&]p=2$'))
                 expect(page.locator('[data-ask-in-class]').first).to_be_visible()
                 page.locator('[data-ask-in-class]').nth(1).click()
                 expect(page.locator('#csInClassThread')).to_be_visible()
                 expect(page.locator('#csInClassThread .cs-inclass-answer')).to_have_count(1)
-                assert page.evaluate('() => location.hash') == '#space/courses/cs-ds-algo/ds-ep-2'
+                assert page.evaluate('() => location.hash') == COURSE_HASH
                 checks.append('inline-thread-applies-to-every-video-course')
 
                 # ---------- the Ask sidebar scrolls with a real mouse wheel ----------
