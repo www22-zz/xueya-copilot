@@ -625,12 +625,14 @@ class LearningLoopService:
             mastered = [qid for qid in attempted if self._outcome(latest[qid]) == 'mastered']
             if not attempted:
                 status = 'unlearned'
-            elif len(mastered) == len(attempted):
+            elif len(mastered) >= len(linked):
                 status = 'mastered'
             elif any(self._outcome(latest[qid]) == 'wrong' for qid in attempted):
                 status = 'weak'
-            else:
+            elif any(self._outcome(latest[qid]) == 'pending' for qid in attempted):
                 status = 'pending'
+            else:
+                status = 'learning'
             wrong_count = 0
             last_wrong = None
             for qid in linked:

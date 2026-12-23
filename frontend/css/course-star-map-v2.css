@@ -11,9 +11,14 @@
 .csm2-toggle[aria-pressed="true"]{background:var(--stitch-primary);border-color:var(--stitch-primary);color:var(--stitch-on-primary)}
 .csm2-toggle[aria-pressed="true"]:hover{color:var(--stitch-on-primary)}
 .csm2-search{position:relative;display:flex;align-items:center;gap:6px;flex:1 1 240px;max-width:360px;min-width:200px;border:1px solid var(--stitch-outline-variant);border-radius:11px;background:var(--stitch-surface-container-low);padding:0 10px;color:var(--stitch-on-surface)}
-.csm2-search:focus-within{border-color:var(--stitch-primary)}
+.csm2-search:focus-within{border-color:var(--stitch-primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--stitch-primary) 20%,transparent)}
 .csm2-search-icon{font-size:16px;color:var(--stitch-outline)}
-.csm2-search input{flex:1;min-width:0;border:0;background:transparent;color:inherit;padding:9px 0;font:inherit;font-size:13px;outline:none}
+.csm2-search input{flex:1;min-width:0;border:0;background:transparent;color:inherit;padding:9px 0;font:inherit;font-size:13px;outline:none;box-shadow:none}
+html .csm2-search input,
+html[data-theme] .csm2-search input,
+html[data-theme] .csm2-search input:hover,
+html[data-theme] .csm2-search input:focus,
+html[data-theme] .csm2-search input:focus-visible{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:none!important}
 .csm2-search input::placeholder{color:var(--stitch-outline)}
 .csm2-search-clear{border:0;background:transparent;color:var(--stitch-outline);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:6px}
 .csm2-search-clear:hover{color:var(--stitch-on-surface)}

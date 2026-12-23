@@ -365,7 +365,7 @@ def test_http_exam408_retry_then_real_attempt_updates_loop(tmp_path):
         after_weak = client.get(API + '/weak-points', headers=alice).json()
         node = next(node for course in after_weak['courses'] for node in course['nodes']
                     if node['nodeId'] == 'c1-n1')
-        assert node['status'] == 'mastered' and node['mastered'] == 1
+        assert node['status'] == 'learning' and node['mastered'] == 1
         # Server-persisted: a later read is identical (no client-side illusion).
         assert client.get(API + '/review?scene=exam408', headers=alice).json()['count'] == 0
 

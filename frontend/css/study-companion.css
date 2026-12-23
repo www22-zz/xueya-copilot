@@ -151,7 +151,7 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 .companion-message .companion-rich .formula-block { padding:8px 6px; margin:7px 0; font-size:11px; }
 .companion-message .companion-rich .code-block { margin:6px 0; }
 .companion-message .companion-rich .table-scroll { margin:6px 0; }
-.companion-message.is-user { margin-left:auto; padding:9px 12px; border-color:transparent; border-radius:13px 13px 4px 13px; background:color-mix(in srgb,var(--buddy-accent) 13%,transparent); }
+.companion-message.is-user { width:fit-content; max-width:82%; margin-left:auto; padding:8px 13px; border-color:transparent; border-radius:13px 13px 4px 13px; background:color-mix(in srgb,var(--buddy-accent) 16%,transparent); }
 .companion-message.is-pending { border-style:dashed; }
 .companion-message.is-error { color:var(--buddy-muted); }
 .companion-message details { margin-top:8px; font-size:11px; color:var(--buddy-muted); }

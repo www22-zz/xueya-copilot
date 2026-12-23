@@ -1,10 +1,13 @@
 /* A shared printed jacket, scaled by its physical face rather than the viewport. */
 .cb-volume, .cb-print, .cb-slot, .cb-shelf, .cb-dialog {box-sizing:border-box}
 .cb-volume, .cb-print, .cb-slot {user-select:none;-webkit-user-select:none}
-.ccv-course-hero .ccv-course-hero__cover {position:relative;width:100%}
+.ccv-course-hero .ccv-course-hero__cover,
+.ccv-hero-compact .ccv-hero-compact__cover {position:relative;width:100%}
+.ccv-hero-compact .ccv-hero-compact__cover {width:104px}
 .cb-volume {--half:calc(var(--book-width)*var(--thickness)/2);display:block;position:absolute;inset:0;transform-style:preserve-3d}
 .cb-volume > * {display:block;position:absolute;backface-visibility:hidden}
 .cb-volume .ccv-book__cover, .ccv-course-hero .ccv-course-hero__cover,
+.ccv-hero-compact .ccv-hero-compact__cover,
 .book-opening-front.ccv-book__cover {
   padding:0;
   display:block;
