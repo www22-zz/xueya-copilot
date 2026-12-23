@@ -20,6 +20,21 @@
     const value=await response.json();if(!value.ok)throw new Error(value.error||'COURSE_NOT_SAVED');return value;
   }
 
+  // Pair alternate lectures on the same subject with a closely related topic.
+  const RELATED_COURSE_IDS = {
+    'cs-ds-algo': ['mooc-ds', 'cs-sys-database'],
+    'mooc-ds': ['cs-ds-algo', 'cs-sys-database'],
+    'cs-arch-sys': ['mooc-co', 'cs-os-kernel'],
+    'mooc-co': ['cs-arch-sys', 'mooc-os'],
+    'cs-os-kernel': ['mooc-os', 'cs-arch-sys'],
+    'mooc-os': ['cs-os-kernel', 'mooc-co'],
+    'cs-network-http': ['mooc-cn', 'cs-os-kernel'],
+    'mooc-cn': ['cs-network-http', 'mooc-os'],
+    'cs-prog-fullstack': ['cs-ds-algo', 'cs-network-http'],
+    'cs-sys-database': ['cs-ds-algo', 'mooc-os'],
+    'cs-ai-agent': ['cs-sys-database', 'cs-ds-algo']
+  };
+
   // Built-in curated Computer Science courses with Bilibili authoritative lectures & online fallback
   const BUILTIN_COURSES = [
     {
@@ -705,14 +720,20 @@
     } catch {}
   }
 
-  function createCoursesWorkspace({ state, store, toast, ask, render, navigate, host=null, subjects=null, embedded=false }) {
+  function createCoursesWorkspace({ state, store, toast, ask, render, navigate, host=null, subjects=null, embedded=false, pageTitle='' }) {
+    const heading = pageTitle ? `<header class="lh-head"><h1>${escapeHTML(pageTitle)}</h1></header>` : '';
     let activeCourseId = null;
     let activeEpisodeId = null;
     let categoryFilter = 'all';
     let searchQuery = '';
+    const PAGE_SIZE = 50;
     let episodeSearchQuery = '';
+    let episodePage = null;
+    let episodesCollapsed = false;
+    const savingMarks = new Set();
     let isAddModalOpen = false;
     let activeSource = 'bilibili'; // 'bilibili' | 'html5'
+    let playOnOpen = false;
     let mountController;
     let catGooeyState = { id: null, x: 0, y: 0, w: 0, h: 0 };
     let catGooeyPending = false;
@@ -727,6 +748,10 @@
       const nextY = active.offsetTop;
       const nextW = active.offsetWidth;
       const nextH = active.offsetHeight;
+      const scroller = bar.parentElement;
+      if (nextX + nextW > scroller.clientWidth) {
+        scroller.scrollLeft = nextX - (scroller.clientWidth - nextW) / 2;
+      }
       const place = (x, y, w, h) => {
         bar.querySelectorAll('.cv-cat-gooey .gooey-blob').forEach(el => {
           el.style.width = `${w}px`;
@@ -840,8 +865,9 @@
         <div class="cs-inclass-list">${renderInClassMessages(thread)}</div>`;
       const list = container.querySelector('.cs-inclass-list');
       if (list) list.scrollTop = list.scrollHeight;
+      const discussion = container.closest('.cv-discussion');
+      if (discussion) discussion.scrollTop = discussion.scrollHeight;
     }
-
     function scheduleInClassPaint() {
       if (inClassPaintFrame) return;
       inClassPaintFrame = requestAnimationFrame(() => {
@@ -984,39 +1010,66 @@
       });
     }
 
-    function calculateStats() {
-      const courses = getAllCourses();
-      const progress = getProgress();
-      let completedCount = 0;
-      let totalEpisodes = 0;
-      let studiedEpisodes = 0;
+    function courseDuration(course) {
+      const episodes = course.episodes || [];
+      // The offline catalog may contain only selected episodes.
+      if (course.totalPages > episodes.length) return '';
+      let seconds = 0;
+      for (const ep of episodes) {
+        const parts = /^(?:(\d+):)?(\d{1,2}):([0-5]\d)$/.exec(ep.duration);
+        if (!parts) return '';
+        seconds += Number(parts[1] || 0) * 3600 + Number(parts[2]) * 60 + Number(parts[3]);
+      }
+      if (!seconds) return '';
+      return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(n => String(n).padStart(2, '0')).join(':');
+    }
 
-      courses.forEach(c => {
-        totalEpisodes += c.episodes.length;
-        const prog = progress[c.id];
-        if (prog && prog.episodes) {
-          const finished = Object.values(prog.episodes).filter(e => e.completed).length;
-          studiedEpisodes += finished;
-          if (finished === c.episodes.length && c.episodes.length > 0) {
-            completedCount++;
-          }
-        }
-      });
+    function renderRelatedCourses(course) {
+      const candidates = getAllCourses().filter(c => c.platform && c.id !== course.id && c.episodes?.length);
+      const preferred = RELATED_COURSE_IDS[course.id] || [];
+      const ids = new Set([...preferred, ...candidates.filter(c => c.category === course.category).map(c => c.id)]);
+      const related = [...ids].map(id => candidates.find(c => c.id === id)).filter(Boolean).slice(0, 2);
+      if (!related.length) return '';
+      return `
+        <section class="cv-related lg:col-span-4" aria-label="相关视频">
+          <h3>相关视频</h3>
+          <div class="cv-related-list">
+            ${related.map(c => renderCourseCard(c, true)).join('')}
+          </div>
+        </section>`;
+    }
 
-      return {
-        totalCourses: courses.length,
-        completedCount,
-        studiedEpisodes,
-        totalEpisodes,
-        percentage: totalEpisodes > 0 ? Math.min(100, Math.round((studiedEpisodes / totalEpisodes) * 100)) : 0
-      };
+    function renderCourseCard(course, compact = false) {
+      const duration = courseDuration(course);
+      let description = course.description || '';
+      if (course.platform) {
+        // Built-in descriptions repeat the title before the topic list and end with player instructions.
+        description = description.split('站内通过 B 站')[0].trim();
+        description = description.slice(description.lastIndexOf('：') + 1).trim();
+      }
+      const id = escapeHTML(course.id);
+      return `
+        <button type="button" class="cv-course" data-enter-course="${id}" data-course-card-id="${id}"
+                aria-label="播放 ${escapeHTML(course.title)}${duration ? `，总时长 ${duration}` : ''}">
+          <span class="cv-cover" style="background: ${escapeHTML(course.coverGradient || '#334155')}">
+            <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
+            ${course.cover ? `<img src="${escapeHTML(course.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+            ${duration ? `<span class="cv-duration">${duration}</span>` : ''}
+          </span>
+          <span class="cv-title" title="${escapeHTML(course.title)}">${escapeHTML(course.title)}</span>
+          ${!compact && description ? `<span class="cv-description" title="${escapeHTML(description)}">${escapeHTML(description)}</span>` : ''}
+          ${!compact && course.instructor ? `
+            <span class="cv-author">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              ${escapeHTML(course.instructor)}
+            </span>` : ''}
+        </button>
+      `;
     }
 
     function renderCatalog() {
-      const stats = calculateStats();
       const courses = getFilteredCourses();
-      const progress = getProgress();
-
       const allCourses = getAllCourses();
       const catCounts = { all: allCourses.length };
       for (const c of allCourses) {
@@ -1032,185 +1085,42 @@
       ];
 
       return `
-        <div class="courses-container flex flex-col gap-6 animate-fade-in pb-12">
-          <!-- Top Metrics & Action Hero Banner (Stitch Screen 1) -->
-          <section class="cv-hero relative w-full rounded-2xl bg-surface-container-lowest/90 backdrop-blur-xl shadow-sm border border-outline-variant/30 p-6 lg:p-7 overflow-hidden">
-            <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
-            <div class="absolute right-1/3 -bottom-28 w-72 h-72 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-              <!-- Left: Academic Mission & Progress Stream -->
-              <div class="flex-1 flex flex-col gap-3 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-xs font-semibold">
-                    <span class="material-symbols-outlined text-[15px]">terminal</span>
-                    课程视频目录
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-code-sm text-xs">
-                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                    全部课程均可站内播放
-                  </span>
-                </div>
-                <div class="flex flex-col gap-1">
-                  <h1 class="font-display-lg text-2xl lg:text-3xl text-on-surface tracking-tight font-bold">配套视频课程</h1>
-                  <p class="font-body-md text-sm text-on-surface-variant">按课程和主题查找视频；全部课程通过 B 站官方嵌入播放器在线播放，不下载视频到本地。</p>
-                </div>
-
-                <!-- Integrated Progress Metrics Strip -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div class="cv-metric-card flex items-center gap-3 p-3 rounded-xl">
-                    <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
-                      <span class="material-symbols-outlined text-[20px]">school</span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs text-outline">已录入体系课程</span>
-                      <span class="text-lg text-on-surface font-bold tracking-tight">${stats.totalCourses} <span class="text-xs font-normal text-on-surface-variant">门精选</span></span>
-                    </div>
-                  </div>
-
-                  <div class="cv-metric-card flex items-center gap-3 p-3 rounded-xl">
-                    <div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
-                      <span class="material-symbols-outlined text-[20px]">schedule</span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs text-outline">手动标记完成</span>
-                      <span class="text-lg text-on-surface font-bold tracking-tight">${stats.studiedEpisodes} <span class="text-xs font-normal text-on-surface-variant">/ ${stats.totalEpisodes} 课时</span></span>
-                    </div>
-                  </div>
-
-                  <div class="cv-metric-card flex items-center justify-between p-3 rounded-xl">
-                    <div class="flex flex-col">
-                      <span class="text-xs text-outline">综合完成进度</span>
-                      <span class="text-lg text-primary font-bold tracking-tight">${stats.percentage}%</span>
-                    </div>
-                    <div class="relative w-10 h-10 flex items-center justify-center">
-                      <svg class="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
-                        <circle class="text-surface-container-high" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-width="3"></circle>
-                        <circle class="text-primary" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="87.96" stroke-dashoffset="${87.96 * (1 - stats.percentage / 100)}" stroke-linecap="round" stroke-width="3.5"></circle>
-                      </svg>
-                      <span class="material-symbols-outlined absolute text-[15px] text-primary">flag</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Linear Progress Bar -->
-                <div class="flex flex-col gap-1 pt-1">
-                  <div class="flex items-center justify-between text-xs text-on-surface-variant">
-                    <span>课程手动完成记录</span>
-                    <span class="font-code-sm text-outline font-medium">按自己的学习计划安排</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-700" style="width: ${stats.percentage}%;"></div>
-                  </div>
-                </div>
+        <div class="courses-container animate-fade-in">
+          <div class="cv-toolbar">
+            ${heading}
+            <div class="cv-actions">
+              <div class="cv-course-count">
+                <span class="material-symbols-outlined" aria-hidden="true">video_library</span>
+                已录入课程 <strong>${allCourses.length}</strong>
               </div>
-
-              <!-- Right: Rapid Action Hub -->
-              <div class="flex flex-col sm:flex-row xl:flex-col gap-2.5 xl:w-72 shrink-0">
-                <button class="group relative flex items-center justify-between w-full px-4 py-3 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-[0_6px_20px_rgba(79,70,229,0.25)] hover:bg-primary-container transition-all" type="button" data-open-add-course>
-                  <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center">
-                      <span class="material-symbols-outlined text-[18px]">add_circle</span>
-                    </div>
-                    <span>添加自定义视频课</span>
-                  </div>
-                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                </button>
-                <div class="p-3 rounded-xl bg-surface-container-low text-on-surface-variant flex items-center gap-2 border border-outline-variant/20">
-                  <span class="material-symbols-outlined text-[18px] text-tertiary">psychology</span>
-                  <span class="text-xs leading-snug">支持随堂切片标记与 AI 启发式问答</span>
-                </div>
-              </div>
+              <button type="button" class="cv-add" data-open-add-course>
+                <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                添加自定义课程
+              </button>
             </div>
-          </section>
-
-          <!-- Toolbar: Categories and Search (Stitch Screen 1) -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div class="cv-cat-tabs" role="tablist" aria-label="课程分类">
-              <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="xueya-cv-gooey" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></defs></svg>
-              <span class="cv-cat-gooey" aria-hidden="true"><span class="gooey-blob is-lead"></span><span class="gooey-blob is-trail"></span></span>
-              ${categories.map(cat => `
-                <button type="button" class="cv-cat-tab${categoryFilter === cat.id ? ' is-active' : ''}" role="tab" aria-selected="${categoryFilter === cat.id}" data-course-category="${cat.id}">
-                  <span>${cat.label}</span>
-                  <span class="cv-cat-count">${catCounts[cat.id] || 0}</span>
-                </button>
-              `).join('')}
-            </div>
-            <label class="cv-search">
-              <span class="material-symbols-outlined" aria-hidden="true">search</span>
-              <input type="search" id="courseSearchInput" placeholder="搜索课程名称、知识点或讲师…" value="${escapeHTML(searchQuery)}" aria-label="搜索课程">
-            </label>
           </div>
 
-          <!-- Courses Grid (Stitch Screen 1) -->
-          <div class="courses-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            ${courses.length ? courses.map(c => {
-              const prog = progress[c.id];
-              const finishedCount = prog?.episodes ? Object.values(prog.episodes).filter(e => e.completed).length : 0;
-              const percent = c.episodes.length ? Math.round((finishedCount / c.episodes.length) * 100) : 0;
-              return `
-                <article class="stitch-card flex flex-col justify-between overflow-hidden group hover:-translate-y-1 transition-all" data-course-card-id="${escapeHTML(c.id)}">
-                  <div>
-                    <!-- Course Header Cover -->
-                    <div class="relative h-40 p-4 flex flex-col justify-between overflow-hidden" style="background: ${escapeHTML(c.coverGradient || '#1e293b')};">
-                      ${c.cover ? `<img src="${escapeHTML(c.cover)}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 pointer-events-none"></div>
-                      <div class="flex items-center justify-between relative z-10">
-                        <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary font-bold text-[11px]">${escapeHTML(c.badge || c.categoryName)}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px]">${escapeHTML(c.level || '精选')}</span>
-                      </div>
-                      <div class="flex items-center justify-center relative z-10">
-                        <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
-                          <span class="material-symbols-outlined text-[28px]">play_arrow</span>
-                        </div>
-                      </div>
-                      <div class="flex items-center justify-between gap-3 text-white/90 text-xs relative z-10">
-                        <span class="flex items-center gap-1 min-w-0"><span class="material-symbols-outlined text-[14px]">timer</span><span class="truncate">${escapeHTML(c.duration || (c.episodes.length + ' 讲精选'))}</span></span>
-                        <span class="font-code-sm text-[11px] flex-shrink-0">${escapeHTML(c.sourceUrl ? '原站课程 · 站内可播' : 'B 站官方嵌入 · 站内可播')}</span>
-                      </div>
-                    </div>
+          <div class="cv-filters">
+            <label class="cv-search">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input type="search" id="courseSearchInput" placeholder="搜索课程、知识点或讲师" value="${escapeHTML(searchQuery)}" aria-label="搜索课程">
+            </label>
+            <div class="cv-categories">
+              <div class="cv-cat-tabs" role="tablist" aria-label="课程分类">
+                <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false"><defs><filter id="xueya-cv-gooey" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix><feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></defs></svg>
+                <span class="cv-cat-gooey" aria-hidden="true"><span class="gooey-blob is-lead"></span><span class="gooey-blob is-trail"></span></span>
+                ${categories.map(cat => `
+                  <button type="button" class="cv-cat-tab${categoryFilter === cat.id ? ' is-active' : ''}" role="tab" aria-selected="${categoryFilter === cat.id}" data-course-category="${cat.id}">
+                    <span>${cat.label}</span>
+                    <span class="cv-cat-count">${catCounts[cat.id] || 0}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
 
-                    <!-- Course Body -->
-                    <div class="p-5 flex flex-col gap-2">
-                      <span class="text-xs text-primary font-semibold tracking-wider uppercase">${escapeHTML(c.categoryName)}</span>
-                      <h3 class="font-headline-sm text-base text-on-surface font-bold line-clamp-1" title="${escapeHTML(c.title)}">${escapeHTML(c.title)}</h3>
-                      <p class="text-xs text-on-surface-variant line-clamp-2">${escapeHTML(c.description || '深入剖析核心原理与工程实操，配套边看边问 AI 答疑。')}</p>
-                      
-                      <!-- Tags -->
-                      <div class="flex flex-wrap gap-1.5 pt-1">
-                        ${(c.tags || []).slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant text-[11px]">${escapeHTML(t)}</span>`).join('')}
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Course Footer -->
-                  <div class="p-5 pt-0 flex flex-col gap-3">
-                    ${percent > 0 ? `
-                      <div class="flex flex-col gap-1">
-                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant">
-                          <span>已学进度</span>
-                          <span class="font-code-sm text-primary font-bold">${percent}%</span>
-                        </div>
-                        <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
-                          <div class="h-full bg-primary rounded-full transition-all" style="width: ${percent}%;"></div>
-                        </div>
-                      </div>
-                    ` : ''}
-
-                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
-                      <div class="flex items-center gap-1.5 text-xs text-on-surface-variant">
-                        <span class="material-symbols-outlined text-[16px]">person</span>
-                        <span class="truncate max-w-[120px]">${escapeHTML(c.instructor || '讲师信息未提供')}</span>
-                      </div>
-                      <button type="button" class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-semibold text-xs flex items-center gap-1 hover:bg-primary-container transition-all shadow-sm" data-enter-course="${escapeHTML(c.id)}">
-                        <span>${percent > 0 ? (percent === 100 ? '复习课程' : `继续学习 (${percent}%)`) : '进入伴学播放'}</span>
-                        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              `;
-            }).join('') : `
+          <div class="courses-grid">
+            ${courses.length ? courses.map(c => renderCourseCard(c)).join('') : `
               <div class="col-span-full p-12 text-center flex flex-col items-center justify-center gap-3 bg-surface-container-lowest rounded-2xl border border-outline-variant/30">
                 <span class="material-symbols-outlined text-4xl text-outline">search_off</span>
                 <h3 class="text-base font-bold text-on-surface">未找到匹配的计算机课程</h3>
@@ -1222,213 +1132,154 @@
       `;
     }
 
+
+    function renderCourseProgress(course) {
+      const marks = getProgress()[course.id]?.episodes || {};
+      const total = course.episodes.length;
+      const done = course.episodes.filter(ep => marks[ep.id]?.completed).length;
+      const percent = total ? Math.round(done * 1000 / total) / 10 : 0;
+      return `
+        <div class="cv-progress-line">
+          <h2>${escapeHTML(course.title)}</h2>
+          <span>已看完 <strong>${done}</strong> / ${total} 集 <b>${percent}%</b></span>
+        </div>
+        <progress aria-label="本课程已标记完成的集数" max="${total || 1}" value="${done}"></progress>`;
+    }
+
+    function renderEpisodeResults(course) {
+      const query = episodeSearchQuery.trim().toLowerCase();
+      const marks = getProgress()[course.id]?.episodes || {};
+      const rows = course.episodes.map((ep, i) => ({ ep, number: ep.bpage || i + 1 }));
+      const matches = !query ? rows : rows.filter(({ ep, number }) =>
+        /^\d+$/.test(query) ? Number(number) === Number(query) : ep.title.toLowerCase().includes(query));
+      if (!matches.length) return '<p class="cv-no-results" role="status">未找到匹配的分集</p>';
+
+      const current = matches.findIndex(({ ep }) => ep.id === activeEpisodeId);
+      const page = episodePage ?? Math.floor(Math.max(0, current) / PAGE_SIZE);
+      const start = page * PAGE_SIZE;
+      const groups = Math.ceil(matches.length / PAGE_SIZE);
+      return `
+        ${query ? `<span class="cv-match-count" role="status">找到 ${matches.length} 集</span>` : ''}
+        ${groups > 1 ? `<div class="cv-ranges" role="group" aria-label="${query ? '搜索结果分组' : '分集范围'}">
+          ${Array.from({length: groups}, (_, i) => `
+            <button type="button" data-episode-page="${i}" aria-pressed="${i === page}">
+              ${i * PAGE_SIZE + 1}–${Math.min(matches.length, (i + 1) * PAGE_SIZE)}
+            </button>`).join('')}
+        </div>` : ''}
+        <div id="episodeListGrid" class="cv-episode-grid">
+          ${matches.slice(start, start + PAGE_SIZE).map(({ ep, number }) => {
+            const selected = ep.id === activeEpisodeId;
+            const done = Boolean(marks[ep.id]?.completed);
+            return `
+              <div class="cv-episode${selected ? ' is-current' : ''}">
+                <button type="button" class="cv-episode-play" data-switch-episode="${escapeHTML(ep.id)}" aria-current="${selected}">
+                  <span class="cv-episode-number">${escapeHTML(number)}</span>
+                  <span class="cv-episode-info">
+                    <span title="${escapeHTML(ep.title)}">${escapeHTML(ep.title)}</span>
+                    <small>${selected ? '<b>当前播放</b>' : ''}${escapeHTML(ep.duration || '')}</small>
+                  </span>
+                </button>
+                <button type="button" class="cv-mark" data-toggle-ep-complete="${escapeHTML(ep.id)}"
+                  aria-label="标记第 ${escapeHTML(number)} 集已完成" aria-pressed="${done}" title="${done ? '取消完成' : '标记已完成'}">
+                  <span class="material-symbols-outlined" aria-hidden="true">check</span>
+                </button>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function renderEpisodePicker(course) {
+      return `
+        <section class="cv-episodes" aria-label="课程选集">
+          <div class="cv-episodes-head">
+            <h3>课程选集 <small>共 ${course.episodes.length} 集</small></h3>
+            <label class="cv-search" ${episodesCollapsed ? 'hidden' : ''}>
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input type="search" id="episodeSearchInput" placeholder="搜索分集标题或集号" aria-label="搜索分集标题或集号" value="${escapeHTML(episodeSearchQuery)}">
+            </label>
+            <button type="button" data-fold-episodes aria-expanded="${!episodesCollapsed}" aria-controls="episodeResults">
+              <span>${episodesCollapsed ? '展开' : '收起'}</span>
+              <span class="material-symbols-outlined" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+          <div id="episodeResults" ${episodesCollapsed ? 'hidden' : ''}>${renderEpisodeResults(course)}</div>
+        </section>`;
+    }
+
     function renderPlayer(course) {
-      const progress = getProgress();
-      const courseProg = progress[course.id] || { episodes: {} };
       const currentEp = course.episodes.find(e => e.id === activeEpisodeId) || course.episodes[0];
-      const isCompleted = Boolean(courseProg.episodes[currentEp?.id]?.completed);
       const localKey = course.id + ':' + currentEp?.id;
       const localVideo = localVideosMap[localKey];
-      const hasLocalVideo = Boolean(localVideo?.url);
       const videoSrc = localVideo?.url || currentEp?.videoUrl || '';
       const bvid = currentEp?.bvid || course.bvid || '';
       const bpage = currentEp?.bpage || 1;
+      const source = bvid ? activeSource : 'html5';
+      const bilibiliUrl = bvid ? `https://www.bilibili.com/video/${encodeURIComponent(bvid)}/?p=${encodeURIComponent(bpage)}` : '';
 
       return `
-        <div class="w-full max-w-[1680px] mx-auto px-4 lg:px-6 py-4 flex flex-col gap-5 animate-fade-in">
-          <!-- Meta Bar: Lecture Context & Quick Actions (Stitch Screen 3) -->
-          <section class="w-full bg-surface-container-lowest/90 backdrop-blur-xl rounded-2xl p-4 lg:p-5 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 min-w-0">
-              <button type="button" class="h-10 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-2 transition-all shadow-sm flex-shrink-0" data-back-to-catalog title="返回课程列表">
-                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-                <span>返回目录</span>
-              </button>
-
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary via-primary-container to-tertiary-container flex items-center justify-center text-on-primary shadow-md flex-shrink-0">
-                <span class="material-symbols-outlined text-[22px]">play_circle</span>
-              </div>
-
-              <div class="flex flex-col min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate max-w-[460px]">
-                    ${escapeHTML(currentEp?.title || course.title)}
-                  </span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-md text-label-md font-semibold">
-                    ${escapeHTML(course.categoryName || '408 核心考点')}
-                  </span>
-                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
-                    ${escapeHTML(course.instructor || '讲师信息未提供')} · ${escapeHTML(course.title)}
-                  </span>
-                </div>
-                <div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm mt-1">
-                  <span class="flex items-center gap-1 font-code-sm text-code-sm text-primary font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    ${escapeHTML(currentEp?.duration || '时长未提供')}
-                  </span>
-                  <span class="text-outline-variant">•</span>
-                  <span class="truncate max-w-[600px]">${escapeHTML(currentEp?.summary || course.description)}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Cluster -->
-            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap self-end xl:self-auto">
-              <button type="button" class="h-9 px-3 rounded-lg ${isCompleted ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface'} font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-toggle-ep-complete="${escapeHTML(currentEp?.id)}">
-                <span class="material-symbols-outlined text-[18px]">${isCompleted ? 'check_circle' : 'radio_button_unchecked'}</span>
-                <span>${isCompleted ? '已学完' : '标记已学完'}</span>
-              </button>
-
-              <a href="#space/knowledge" class="h-9 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm">
-                <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
-                <span>讲义资料</span>
-              </a>
-
-              ${course.sourceUrl ? `<a href="${escapeHTML(course.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="h-9 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm">
-                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
-                <span>原站课程页</span>
-              </a>` : ''}
-
-              <a href="#space/practice" class="h-9 px-3 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all">
-                <span class="material-symbols-outlined text-[18px]">quiz</span>
-                <span>随堂练习</span>
-              </a>
-            </div>
+        <div class="cv-player-shell w-full max-w-[1680px] mx-auto px-4 lg:px-6 py-4 flex flex-col gap-5 animate-fade-in">
+          <section class="cv-course-progress">
+            <button type="button" class="cv-player-action" data-back-to-catalog>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>返回目录
+            </button>
+            <div class="cv-progress" aria-live="polite">${renderCourseProgress(course)}</div>
           </section>
-
           <!-- Source Switcher Bar -->
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1">
             <div class="flex items-center gap-2 p-1 bg-surface-container-low rounded-xl border border-outline-variant/30 flex-wrap">
-              <button type="button" class="px-3.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all ${activeSource === 'bilibili' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}" data-switch-source="bilibili" ${bvid ? '' : 'disabled'}>
+              <button type="button" class="px-3.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all ${source === 'bilibili' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}" data-switch-source="bilibili" ${bvid ? '' : 'disabled'}>
                 <span class="material-symbols-outlined text-[16px]">live_tv</span>
                 <span>B 站在线高清播放器</span>
               </button>
-              <button type="button" class="px-3.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all ${activeSource === 'html5' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}" data-switch-source="html5">
+              <button type="button" class="px-3.5 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all ${source === 'html5' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}" data-switch-source="html5">
                 <span class="material-symbols-outlined text-[16px]">video_library</span>
                 <span>本地无损 / HTML5 播放器</span>
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <label class="h-8 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:border-primary text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 cursor-pointer shadow-sm transition-all" title="选取电脑中的视频文件，零网络延迟流畅播放">
-                <span class="material-symbols-outlined text-[16px] text-primary">folder_open</span>
-                <span>选取本地视频文件</span>
-                <input type="file" id="localVideoFileInput" accept="video/mp4,video/webm,video/ogg,video/mkv,.mp4,.webm,.mkv,.mov" hidden>
-              </label>
-              ${localVideo?.name ? `<span class="text-xs text-on-surface-variant max-w-[200px] truncate" title="${escapeHTML(localVideo.name)}">已载入：${escapeHTML(localVideo.name)}</span>` : ''}
+            <div class="cv-player-actions">
+              ${course.sourceUrl ? `<a href="${escapeHTML(course.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="cv-player-action">
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>原站课程页
+              </a>` : ''}
+              ${bilibiliUrl ? `<a href="${bilibiliUrl}" target="_blank" rel="noopener noreferrer" class="cv-player-action cv-open-episode">
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>在 B 站打开本集
+              </a>` : ''}
             </div>
           </div>
-
           <!-- Main Dual Workbench: Left (65%) Video & Materials, Right (35%) AI Copilot -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full items-start">
-            <!-- Left Column (Lecture & Materials - col-span-8) -->
-            <div class="lg:col-span-8 flex flex-col gap-4 min-w-0">
-              <!-- Video Player Viewport Container -->
-              <div class="relative w-full rounded-2xl overflow-hidden bg-inverse-surface shadow-2xl flex flex-col group border border-slate-800">
-                <div class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
-                  ${activeSource === 'bilibili' && bvid ? `
-                    <iframe id="csBilibiliPlayer" class="w-full h-full border-0" src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=${encodeURIComponent(bpage)}&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
-                  ` : course.sourceUrl ? `
-                    <div class="w-full h-full bg-slate-950 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                      <span class="material-symbols-outlined text-4xl text-slate-400">live_tv</span>
-                      <p class="text-sm text-slate-300">当前浏览器未能加载站内嵌入播放器，可前往官方原站观看。</p>
-                      <a class="button button-blue" href="${escapeHTML(course.sourceUrl)}" target="_blank" rel="noopener noreferrer">前往原站课程</a>
-                    </div>
-                  ` : videoSrc ? `
-                    <video id="csVideoPlayer" class="w-full h-full object-contain" controls preload="metadata" src="${escapeHTML(videoSrc)}">
-                      <p>您的浏览器不支持 HTML5 视频播放。</p>
-                    </video>
-                  ` : `
-                    <div class="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex flex-col items-center justify-center p-6 text-center text-white">
-                      <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl mb-3 shadow-inner">🎬</div>
-                      <h3 class="text-lg font-bold">${activeSource === 'html5' ? '选取电脑上的视频文件即可立即播放' : '当前课程暂未提供站内播放源'}</h3>
-                      <p class="text-sm text-slate-400 mt-1 mb-4 max-w-md">支持电脑中的 MP4、WebM、MKV 视频文件，零网络延迟，超清流畅播放！</p>
-                      <label class="px-4 py-2 rounded-xl bg-primary text-white font-semibold cursor-pointer hover:bg-primary-container transition shadow flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px]">upload_file</span>
-                        <span>选取电脑上的视频文件</span>
-                        <input type="file" id="localVideoFileInputInner" accept="video/*" hidden>
-                      </label>
-                    </div>
-                  `}
-
-                  <!-- Floating Live Indicator Overlay -->
-                  <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                    <div class="flex items-center gap-2 pointer-events-auto">
-                      <span class="px-2.5 py-1 rounded-md bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm text-white">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        ${activeSource==='html5'?'HTML5 本机播放':'B 站官方嵌入 · 已核验可播'}
-                      </span>
-                      <span class="px-2.5 py-1 rounded-md bg-primary/85 backdrop-blur-md text-white font-label-sm text-label-sm font-semibold">
-                        当前：${escapeHTML(currentEp?.title || '正在学习')}
-                      </span>
-                    </div>
+            <!-- Video Player Viewport Container -->
+            <div class="cv-viewport lg:col-span-8 min-w-0 relative w-full rounded-2xl overflow-hidden bg-inverse-surface shadow-2xl flex flex-col group border border-slate-800">
+              <div class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
+                ${source === 'bilibili' ? `
+                  <iframe id="csBilibiliPlayer" class="w-full h-full border-0" title="${escapeHTML(currentEp?.title || course.title)}" src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&p=${encodeURIComponent(bpage)}&danmaku=0&autoplay=${playOnOpen ? 1 : 0}" allow="autoplay; fullscreen" allowfullscreen sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+                ` : videoSrc ? `
+                  <video id="csVideoPlayer" class="w-full h-full object-contain" controls playsinline ${playOnOpen ? 'autoplay' : ''} preload="metadata" src="${escapeHTML(videoSrc)}">
+                    <p>您的浏览器不支持 HTML5 视频播放。</p>
+                  </video>
+                ` : `
+                  <div class="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex flex-col items-center justify-center text-center">
+                    <p class="text-sm text-slate-400 mb-4">支持 MP4、WebM 等格式</p>
+                    <label class="px-4 py-2 rounded-xl bg-primary text-white font-semibold cursor-pointer hover:bg-primary-container transition shadow flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                      <span>选取电脑上的视频文件</span>
+                      <input type="file" id="localVideoFileInput" accept="video/*,.mkv,.mov" hidden>
+                    </label>
                   </div>
-                </div>
-              </div>
-
-              <!-- Keypoints Tags Strip -->
-              ${currentEp?.keyPoints?.length ? `
-                <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm">
-                  <div class="flex items-center gap-1.5 text-primary font-label-md text-label-md font-semibold flex-shrink-0">
-                    <span class="material-symbols-outlined text-[18px]">key</span>
-                    <span>本节核心考点：</span>
-                  </div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    ${currentEp.keyPoints.map(kp => `<span class="px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm border border-outline-variant/20">${escapeHTML(kp)}</span>`).join('')}
-                  </div>
-                </div>
-              ` : ''}
-
-              <!-- Course Episodes Timeline Grid -->
-              <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col gap-4 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary text-[22px]">format_list_bulleted</span>
-                    <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">课程全集选课列表</h3>
-                    <span class="font-label-md text-xs text-on-surface-variant font-medium">共 ${course.episodes.length} 讲</span>
-                  </div>
-                  ${course.episodes.length > 8 ? `
-                    <div class="relative flex items-center min-w-[200px]">
-                      <span class="material-symbols-outlined text-outline absolute left-2.5 text-[16px]">search</span>
-                      <input type="search" id="episodeSearchInput" class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface text-xs outline-none border border-outline-variant/30 focus:border-primary" placeholder="搜索分集标题或集号…" value="${escapeHTML(episodeSearchQuery)}">
-                    </div>
-                  ` : ''}
-                </div>
-
-                <div id="episodeListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
-                  ${(() => {
-                    const epQ = episodeSearchQuery.trim().toLowerCase();
-                    const filteredEps = epQ
-                      ? course.episodes.filter(ep => (`${ep.bpage || ''} ${ep.title || ''} ${ep.summary || ''}`).toLowerCase().includes(epQ))
-                      : course.episodes;
-                    if (!filteredEps.length) return '<div class="col-span-full py-6 text-center text-xs text-on-surface-variant">未找到匹配的分集</div>';
-                    return filteredEps.map((ep, idx) => {
-                      const epProg = courseProg.episodes?.[ep.id];
-                      const epDone = Boolean(epProg?.completed);
-                      const isCurrent = ep.id === (currentEp?.id || course.episodes[0].id);
-                      const epNum = ep.bpage || (idx + 1);
-                      return `
-                        <button type="button" class="flex items-center justify-between p-3 rounded-xl text-left transition-all border ${isCurrent ? 'bg-primary-fixed/30 border-primary shadow-sm' : 'bg-surface-container-low/60 hover:bg-surface-container border-outline-variant/20'}" data-switch-episode="${escapeHTML(ep.id)}">
-                          <div class="flex items-center gap-3 min-w-0">
-                            <span class="min-w-[28px] h-6 px-1.5 rounded-lg ${isCurrent ? 'bg-primary text-on-primary' : epDone ? 'bg-emerald-500/15 text-emerald-400' : 'bg-surface-container text-on-surface-variant'} flex items-center justify-center font-code-sm text-[11px] font-bold flex-shrink-0">${epNum}</span>
-                            <div class="flex flex-col min-w-0">
-                              <span class="font-label-md text-label-md font-semibold truncate ${isCurrent ? 'text-primary' : 'text-on-surface'}" title="${escapeHTML(ep.title)}">${escapeHTML(ep.title)}</span>
-                              <span class="text-xs text-on-surface-variant">${escapeHTML(ep.duration || '时长未提供')}${epDone && !isCurrent ? ' · 已学完' : ''}</span>
-                            </div>
-                          </div>
-                          <div class="flex items-center gap-1.5 flex-shrink-0 ml-2">
-                            ${isCurrent ? '<span class="text-primary font-bold text-xs">播放中</span>' : epDone ? '<span class="material-symbols-outlined text-emerald-500 text-[18px]">check_circle</span>' : '<span class="material-symbols-outlined text-outline-variant text-[18px]">play_arrow</span>'}
-                          </div>
-                        </button>
-                      `;
-                    }).join('');
-                  })()}
-                </div>
+                `}
               </div>
             </div>
-
-            <!-- Right Column: AI Copilot Companion Workbench (col-span-4) -->
-            <div class="lg:col-span-4 flex flex-col gap-4 min-w-0">
-              <div class="w-full bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-[0_12px_32px_-4px_rgba(79,70,229,0.08)] border border-outline-variant/30 flex flex-col">
+            <div class="cv-details lg:col-span-8">
+              <div class="cv-now-playing">
+                <strong title="${escapeHTML(currentEp?.title)}">${escapeHTML(currentEp?.title)}</strong>
+                ${source === 'html5' && videoSrc ? `<label class="cv-player-action">
+                  <span class="material-symbols-outlined" aria-hidden="true">folder_open</span>更换视频
+                  <input type="file" id="localVideoFileInput" accept="video/*,.mkv,.mov" hidden>
+                </label>` : ''}
+              </div>
+              ${renderEpisodePicker(course)}
+            </div>
+            <aside class="cv-companion min-w-0 w-full bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-[0_12px_32px_-4px_rgba(79,70,229,0.08)] border border-outline-variant/30 flex flex-col">
                 <!-- Copilot Header -->
                 <div class="p-4 rounded-t-2xl bg-surface-container-lowest flex items-center justify-between gap-3 border-b border-outline-variant/20">
                   <div class="flex items-center gap-3 min-w-0">
@@ -1448,29 +1299,30 @@
                   </div>
                 </div>
 
-                <!-- Smart Quick Chips Capsule Bar -->
-                <div class="px-4 py-2.5 bg-surface-container-low flex flex-col gap-2 border-b border-outline-variant/20">
-                  <div class="flex items-center gap-1 text-xs text-primary font-semibold">
-                    <span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
-                    <span>针对本节快速提问（点击即答）：</span>
+                <div class="cv-discussion">
+                  <!-- Smart Quick Chips Capsule Bar -->
+                  <div class="cv-prompts px-4 py-2.5 bg-surface-container-low flex flex-col gap-2 border-b border-outline-variant/20">
+                    <div class="flex items-center gap-1 text-xs text-primary font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
+                      <span>针对本节快速提问（点击即答）：</span>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      ${(currentEp?.copilotPrompts || [
+                        `请结合《${escapeHTML(course.title)}》本节内容，通俗讲解其核心原理。`,
+                        `本节知识点在实际生产或考研 408 中有什么典型应用和性能陷阱？`,
+                        `能根据本节知识点为我出两道期末复习或面试高频题吗？`
+                      ]).map(q => `
+                        <button type="button" class="px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-primary-fixed/30 text-on-surface hover:text-primary font-label-sm text-label-sm flex items-center justify-between gap-2 shadow-sm transition-all text-left border border-outline-variant/20 group" data-ask-in-class="${encodeURIComponent(q)}">
+                          <span class="truncate">${escapeHTML(q)}</span>
+                          <span class="material-symbols-outlined text-[14px] text-outline-variant group-hover:text-primary flex-shrink-0">arrow_forward</span>
+                        </button>
+                      `).join('')}
+                    </div>
                   </div>
-                  <div class="flex flex-col gap-1.5">
-                    ${(currentEp?.copilotPrompts || [
-                      `请结合《${escapeHTML(course.title)}》本节内容，通俗讲解其核心原理。`,
-                      `本节知识点在实际生产或考研 408 中有什么典型应用和性能陷阱？`,
-                      `能根据本节知识点为我出两道期末复习或面试高频题吗？`
-                    ]).map(q => `
-                      <button type="button" class="px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-primary-fixed/30 text-on-surface hover:text-primary font-label-sm text-label-sm flex items-center justify-between gap-2 shadow-sm transition-all text-left border border-outline-variant/20 group" data-ask-in-class="${encodeURIComponent(q)}">
-                        <span class="truncate">${escapeHTML(q)}</span>
-                        <span class="material-symbols-outlined text-[14px] text-outline-variant group-hover:text-primary flex-shrink-0">arrow_forward</span>
-                      </button>
-                    `).join('')}
-                  </div>
+
+                  <!-- In-class answers stay on this page so the video never stops -->
+                  <div id="csInClassThread" class="cs-inclass" role="log" aria-live="polite" aria-label="本节随堂问答" hidden></div>
                 </div>
-
-                <!-- In-class answers stay on this page so the video never stops -->
-                <div id="csInClassThread" class="cs-inclass" role="log" aria-live="polite" aria-label="本节随堂问答" hidden></div>
-
                 <!-- Copilot In-Class Custom Question Input -->
                 <div class="p-4 flex flex-col gap-3">
                   <div class="relative w-full">
@@ -1488,31 +1340,12 @@
                     </a>
                   </div>
                 </div>
-              </div>
-
-              <!-- Quick Link Card to Review and Analysis -->
-              <div class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col gap-2.5 shadow-sm">
-                <div class="flex items-center gap-2 text-on-surface font-semibold text-sm">
-                  <span class="material-symbols-outlined text-primary text-[18px]">insights</span>
-                  <span>关联学习闭环推荐</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <a href="#space/review" class="p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs text-on-surface font-medium flex flex-col gap-1 transition">
-                    <span class="text-primary font-bold">错题复习本</span>
-                    <span class="text-on-surface-variant">艾宾浩斯智能循环</span>
-                  </a>
-                  <a href="#space/analysis" class="p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs text-on-surface font-medium flex flex-col gap-1 transition">
-                    <span class="text-primary font-bold">AI 学情报告</span>
-                    <span class="text-on-surface-variant">知识断层靶向诊断</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            </aside>
+            ${renderRelatedCourses(course)}
           </div>
         </div>
       `;
     }
-
     function renderAddModal() {
       if (!isAddModalOpen) return '';
       return `
@@ -1586,10 +1419,11 @@
       }
       const privateControl=activeCourse&&!activeCourse.platform&&online()?`<button type="button" class="button button-small button-outline" data-delete-private-course="${escapeHTML(activeCourse.id)}">删除本人私人课程</button>`:'';
       let contextBanner='';try{const ctx=JSON.parse(sessionStorage.getItem((window.XueyaDataKey||((k)=>k))('xueya-video-context'))||'null');if(ctx&&activeCourse?.id===ctx.courseId&&ctx.returnHash?.startsWith('#space/'))contextBanner=`<p class="panel">关联学习位置：${escapeHTML(ctx.label)} · 已核验课程入口，尚未定位到该学习位置的具体分集。<a href="${escapeHTML(ctx.returnHash)}" data-video-learning-return>返回原学习位置</a></p>`;}catch{}
-      return contextBanner+privateControl+(activeCourse ? renderPlayer(activeCourse) : renderCatalog()) + renderAddModal();
+      return contextBanner+privateControl+(activeCourse ? heading + renderPlayer(activeCourse) : renderCatalog()) + renderAddModal();
     }
 
     function mount() {
+      playOnOpen = false;
       const container = host || document.getElementById('spaceContent');
       if (!container) return;
       mountController?.abort();
@@ -1648,22 +1482,20 @@
         });
       }
 
-      if (typeof container.querySelectorAll === 'function') {
-        container.querySelectorAll('.cv-metric-card').forEach(card => {
-          card.addEventListener('pointermove', event => {
-            const rect = card.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            card.style.setProperty('--spot-x', `${(event.clientX - rect.left).toFixed(1)}px`);
-            card.style.setProperty('--spot-y', `${(event.clientY - rect.top).toFixed(1)}px`);
-          }, listenerOptions);
-        });
-      }
       syncCatGooey(!catGooeyPending, container);
       catGooeyPending = false;
 
       const route=typeof location!=='undefined'?location.hash.split('/'):[];
       if(!embedded&&route[2]&&getAllCourses().some(c=>c.id===decodeURIComponent(route[2]))){
         activeCourseId=decodeURIComponent(route[2]);activeEpisodeId=decodeURIComponent(route[3]||'')||getAllCourses().find(c=>c.id===activeCourseId).episodes[0]?.id;
+      }
+
+      // Bring a resumed episode into view without scrolling the player off screen.
+      const grid = container.querySelector?.('#episodeListGrid');
+      const currentRow = grid?.querySelector('.is-current');
+      if (currentRow) {
+        const offset = currentRow.getBoundingClientRect().top - grid.getBoundingClientRect().top;
+        if (offset + currentRow.offsetHeight > grid.clientHeight) grid.scrollTop = offset - 3;
       }
 
       // Restore the in-class answer thread after every re-render.
@@ -1685,12 +1517,64 @@
         }
       };
 
-      const fileInp1 = document.getElementById('localVideoFileInput');
-      if (fileInp1) fileInp1.onchange = handleFileSelect;
+      const fileInput = document.getElementById('localVideoFileInput');
+      if (fileInput) fileInput.onchange = handleFileSelect;
 
-      const fileInp2 = document.getElementById('localVideoFileInputInner');
-      if (fileInp2) fileInp2.onchange = handleFileSelect;
+      function refreshEpisodes() {
+        const course = getAllCourses().find(c => c.id === activeCourseId);
+        const results = container.querySelector('#episodeResults');
+        if (course && results) results.innerHTML = renderEpisodeResults(course);
+      }
 
+      // Update only the progress and mark so the player and search stay mounted.
+      async function toggleCompletion(button) {
+        const courseId = activeCourseId;
+        const episodeId = button.dataset.toggleEpComplete;
+        const owner = getAccountId();
+        const key = JSON.stringify([owner, courseId, episodeId]);
+        if (!episodeId || savingMarks.has(key)) return;
+        const prior = getProgress()[courseId]?.episodes?.[episodeId];
+        const completed = !prior?.completed;
+        savingMarks.add(key);
+        button.disabled = true;
+        try {
+          if (online()) {
+            const value = await api('/progress', {
+              courseId, episodeId, completed, expectedRevision: prior?.revision || 0, operationId: operation()
+            });
+            if (owner !== getAccountId() || !serverCurrent()) return;
+            const record = serverData.progress[courseId] ||= { episodes: {} };
+            record.episodes[episodeId] = value.progress;
+            record.lastEpisodeId = episodeId;
+          } else {
+            saveProgress(courseId, episodeId, prior?.seconds || 0, completed);
+          }
+        } catch (error) {
+          if (owner !== getAccountId()) return;
+          if (error.message === 'COURSE_REVISION_CONFLICT') {
+            const latest = await api('').catch(() => null);
+            if (owner !== getAccountId() || !serverCurrent()) return;
+            if (latest) serverData.progress[courseId] = latest.progress[courseId];
+            toast?.('进度已变化，请确认后重新标记');
+          } else {
+            toast?.('未保存：' + error.message);
+          }
+        } finally {
+          savingMarks.delete(key);
+          button.disabled = false;
+        }
+        if (owner !== getAccountId() || activeCourseId !== courseId) return;
+        const course = getAllCourses().find(c => c.id === courseId);
+        const bar = container.querySelector?.('.cv-progress');
+        if (!course || !bar) return;
+        bar.innerHTML = renderCourseProgress(course);
+        const marks = getProgress()[courseId]?.episodes || {};
+        container.querySelectorAll('[data-toggle-ep-complete]').forEach(mark => {
+          const done = Boolean(marks[mark.dataset.toggleEpComplete]?.completed);
+          mark.setAttribute('aria-pressed', String(done));
+          mark.title = done ? '取消完成' : '标记已完成';
+        });
+      }
       // Click delegations
       container.addEventListener('click', e => {
         if(!embedded&&typeof location!=='undefined'&&!location.hash.startsWith('#space/courses'))return;
@@ -1721,8 +1605,12 @@
             activeCourseId = cid;
             const c = getAllCourses().find(item => item.id === cid);
             const prog = getProgress()[cid];
-            activeEpisodeId = prog?.lastEpisodeId || c?.episodes[0]?.id;
+            activeEpisodeId = c?.episodes.find(ep => ep.id === prog?.lastEpisodeId)?.id || c?.episodes[0]?.id;
+            episodePage = null;
+            episodeSearchQuery = '';
+            episodesCollapsed = false;
             activeSource = 'bilibili';
+            playOnOpen = true;
             if (render) render();
             if(typeof scrollTo==='function')scrollTo({top:0,behavior:'instant'});
             return;
@@ -1738,35 +1626,40 @@
           return;
         }
 
-        // Switch episode
+        const fold = e.target.closest('[data-fold-episodes]');
+        if (fold) {
+          episodesCollapsed = !episodesCollapsed;
+          fold.setAttribute('aria-expanded', String(!episodesCollapsed));
+          fold.firstElementChild.textContent = episodesCollapsed ? '展开' : '收起';
+          container.querySelector('#episodeResults').hidden = episodesCollapsed;
+          container.querySelector('.cv-episodes .cv-search').hidden = episodesCollapsed;
+          return;
+        }
+
+        const group = e.target.closest('[data-episode-page]');
+        if (group) {
+          episodePage = Number(group.dataset.episodePage);
+          refreshEpisodes();
+          container.querySelector('.cv-ranges [aria-pressed="true"]')?.focus({ preventScroll: true });
+          return;
+        }
+
         const epBtn = e.target.closest('[data-switch-episode]');
         if (epBtn) {
+          if (activeEpisodeId === epBtn.dataset.switchEpisode) return;
           activeEpisodeId = epBtn.dataset.switchEpisode;
-          if (render) render();
+          episodePage = null;
+          playOnOpen = true;
+          render?.();
+          container.querySelector?.('.cv-viewport')?.scrollIntoView({ block: 'nearest' });
           return;
         }
 
-        // Toggle episode complete
         const toggleBtn = e.target.closest('[data-toggle-ep-complete]');
-        if (toggleBtn) {
-          const epId = toggleBtn.dataset.toggleEpComplete;
-          if (activeCourseId && epId) {
-            const currentProg = getProgress()[activeCourseId]?.episodes?.[epId]?.completed;
-            if(online()){
-              toggleBtn.disabled=true;
-              const courseId=activeCourseId,owner=getAccountId(),prior=getProgress()[courseId]?.episodes?.[epId];
-              api('/progress',{courseId,episodeId:epId,completed:!currentProg,expectedRevision:prior?.revision||0,operationId:operation()})
-                .then(value=>{if(owner!==getAccountId())return;const c=serverData.progress[courseId]||={episodes:{}};c.episodes[epId]=value.progress;c.lastEpisodeId=epId;toast?.('完成状态与计划已保存');if(render)render();})
-                .catch(error=>{toast?.('未保存：'+error.message);serverData=null;if(render)render();});
-            }else{
-              saveProgress(activeCourseId, epId, 0, !currentProg);
-              if (toast) toast(!currentProg ? '已标记为学完！' : '已重置学习状态');
-              if (render) render();
-            }
-          }
+        if (toggleBtn && activeCourseId) {
+          toggleCompletion(toggleBtn);
           return;
         }
-
         // Open add modal
         const addBtn = e.target.closest('[data-open-add-course]');
         if (addBtn) {
@@ -1845,17 +1738,10 @@
           }
         } else if (e.target.id === 'episodeSearchInput') {
           episodeSearchQuery = e.target.value;
-          const activeCourse = getAllCourses().find(c => c.id === activeCourseId);
-          const listEl = container.querySelector('#episodeListGrid');
-          if (activeCourse && listEl) {
-            const template = document.createElement('template');
-            template.innerHTML = renderPlayer(activeCourse);
-            const nextList = template.content.querySelector('#episodeListGrid');
-            if (nextList) listEl.replaceWith(nextList);
-          }
+          episodePage = episodeSearchQuery.trim() ? 0 : null;
+          refreshEpisodes();
         }
       }, listenerOptions);
-
       // Submit add course form
       container.addEventListener('submit', async e => {
         if (e.target.id === 'addCourseForm') {
@@ -1928,6 +1814,9 @@
           isAddModalOpen = false;
           activeCourseId = newCourse.id;
           activeEpisodeId = newCourse.episodes[0].id;
+          episodePage = null;
+          episodeSearchQuery = '';
+          episodesCollapsed = false;
           activeSource = bvMatch ? 'bilibili' : (rawUrl.startsWith('http') ? 'html5' : 'bilibili');
           if (toast) toast('课程添加成功，已为您开启视频播放！');
           if (render) render();

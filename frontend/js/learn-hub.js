@@ -21,11 +21,10 @@
     return 'shelf';
   }
   function pageHead(mode) {
-    var copy = mode === 'videos'
-      ? ['视频课程', '沿用原有视频目录、播放、进度与伴学能力；没有真实视频的科目不生成占位内容。']
-      : mode === 'bank'
-        ? ['课程题库', '选择章节开始练习，作答记录与课程同步。']
-        : ['课程学习', '从计算机基础到人工智能前沿'];
+    if (mode === 'videos') return '';
+    var copy = mode === 'bank'
+      ? ['课程题库', '选择章节开始练习，作答记录与课程同步。']
+      : ['课程学习', '从计算机基础到人工智能前沿'];
     var motto = { shelf: 'information is what generates information', bank: 'Every skill begins with a single question.' }[mode];
     var quote = motto ? '<blockquote class="lh-quote" lang="en">“' + motto + '”</blockquote>' : '';
     return '<header class="lh-head"><h1>' + copy[0] + '</h1><p>' + copy[1] + '</p>' + quote + '</header>';
@@ -73,7 +72,7 @@
       toast: function (message) { if (root.toast) root.toast(message); },
       ask: root.XueyaAsk, render: function () { renderVideosOnly(); },
       navigate: function (hash) { location.hash = hash; },
-      host: pane, embedded: true
+      host: pane, embedded: true, pageTitle: '视频课程'
     });
     pane.innerHTML = state.videoUI.render();
     try { state.videoUI.mount(); } catch (error) { pane.insertAdjacentHTML('afterbegin', '<p class="lh-error">视频模块初始化失败：' + esc(error.message) + '</p>'); }

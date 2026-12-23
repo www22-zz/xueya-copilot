@@ -42,16 +42,16 @@ def main():
         shot(page, '01-书架-1440')
 
         # 2. mutually exclusive tabs
-        page.locator('[data-lh-tab="videos"]').click(); page.wait_for_timeout(4500)
+        page.locator('[data-course-nav="videos"]').click()
+        video_buttons = page.locator('#lhVideoPane [data-enter-course]')
+        video_buttons.first.wait_for()
         check('视频标签互斥（书架隐藏）', page.locator('[data-ccv-open-course]').count() == 0 and page.locator('.lh-bank-row').count() == 0)
-        check('视频目录真实加载', page.locator('#lhVideoPane').inner_text().find('配套视频课程') >= 0)
+        check('视频目录真实加载', video_buttons.count() > 0)
         shot(page, '02-视频课程')
-        video_buttons = page.locator('button:has-text("进入伴学播放")')
-        if video_buttons.count():
-            video_buttons.first.click(); page.wait_for_timeout(4500)
+        video_buttons.first.click()
         check('视频真实播放器可打开（B站官方嵌入）', page.locator('#csVideoPlayer, iframe').count() > 0, page.locator('iframe').count())
         shot(page, '02b-视频播放')
-        page.locator('[data-lh-tab="bank"]').click(); page.wait_for_timeout(7000)
+        page.locator('[data-course-nav="bank"]').click(); page.wait_for_timeout(7000)
         bank_count = page.locator('.lh-bank-row').count()
         check('题库标签互斥（书架隐藏）', bank_count > 0 and page.locator('[data-ccv-open-course]').count() == 0, bank_count)
         check('AI Agent 首组显示九章', page.locator('.lh-bank-grid').first.locator('.lh-bank-row').count() == 9)
