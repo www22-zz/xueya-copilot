@@ -1,0 +1,724 @@
+/* 学涯主题适配（最后加载）
+ * 让首页、408、概览、复习与课程书架的近期组件跟随六套主题；
+ * 去掉固定紫光/多色渐变/无限动效与过重阴影，统一面板、描边、文字与强调色。
+ */
+html[data-theme-preset] {
+  --adapt-amber: #9a6a1e;
+  --adapt-red: #b23c4a;
+}
+html[data-theme="dark"][data-theme-preset] {
+  --adapt-amber: #e6bd73;
+  --adapt-red: #fda4af;
+}
+
+/* ---------------- 首页：降低渐变与光效 ---------------- */
+html[data-theme-preset] #homePage::before {
+  background: radial-gradient(900px circle at 82% -10%, color-mix(in srgb, var(--tp-accent) 8%, transparent), transparent 70%);
+  opacity: 1;
+}
+html[data-theme-preset] #homePage :is(.possibilities, .evidence-section, .rhythm-section, .learning-path)::before {
+  background: none;
+  opacity: 1;
+}
+html[data-theme-preset] #homePage .hero {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme-preset] #homePage .hero-keyword,
+html[data-theme-preset] #homePage .home-title-accent {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--tp-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+  text-shadow: none !important;
+  --keyword-fill: none;
+  --keyword-glow: transparent;
+}
+html[data-theme-preset] #homePage .home-action-beam { display: none !important; }
+html[data-theme-preset] #homePage .home-header-actions > :is(.home-appearance-trigger, .header-cta)::after {
+  content: none !important;
+  animation: none !important;
+  background: none !important;
+}
+html[data-theme-preset] #homePage .button-blue {
+  background: var(--tp-accent);
+  border-color: transparent;
+  box-shadow: none !important;
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] #homePage .home-feature-stage::before { background: none; }
+html[data-theme-preset] #homePage :is(.demo-heading, #demoPanel, .preview-workbench, .learning-path-cta, .route-card) {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #homePage .excerpt-paper,
+html[data-theme-preset] #homePage .citation-float,
+html[data-theme-preset] #homePage .node-tooltip {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #homePage .citation-float,
+html[data-theme-preset] #homePage .node-tooltip { background: var(--tp-surface-2); }
+html[data-theme-preset] #homePage .universe-light { background: none; }
+
+/* ---------------- 408：英雄区、工作台、计分卡片 ---------------- */
+html[data-theme-preset] #spacePage .e4-root .e4-hero {
+  border-color: var(--tp-line);
+  background: var(--tp-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-hero::before,
+html[data-theme-preset] #spacePage .e4-root .e4-hero::after { content: none; display: none; }
+html[data-theme-preset] #spacePage .e4-root .e4-hero-copy .e4-eyebrow { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-hero-copy h2 { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-hero-copy h2 span {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--tp-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme-preset] #spacePage .e4-root .e4-hero-lead { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-hero-tags span {
+  border-color: var(--tp-line);
+  background: var(--tp-surface-2);
+  color: var(--tp-dim);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-hero-ring {
+  background: conic-gradient(var(--tp-accent) calc(var(--e4-pct, 0) * 1%), color-mix(in srgb, var(--tp-text) 12%, transparent) 0);
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root .e4-hero-ring-inner {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-hero-ring-inner strong { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-hero-ring-inner span,
+html[data-theme-preset] #spacePage .e4-root .e4-hero-ring-inner small { color: var(--tp-dim); }
+
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-head-main h1,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-top-left h1,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-num strong,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi b { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-sub,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi span,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi small,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-label,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-num span,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-input,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-ratio small,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject-foot,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-weak-inline,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi-val small { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi b.is-rose { color: var(--adapt-red); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-kpi-strip,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume-tag { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume strong { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume::before,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume::after,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-card::before,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-card::after {
+  content: none;
+  display: none;
+  opacity: 0 !important;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume:hover {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  transform: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume .e4-btn-primary:hover {
+  transform: none;
+  filter: brightness(.94);
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-resume .e4-btn-primary:active { transform: none; }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-card {
+  background: var(--tp-surface) !important;
+  border-color: var(--tp-line) !important;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-countdown-card:hover {
+  border-color: var(--tp-line) !important;
+  transform: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-grid > * > .e4-wb-entry,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-side .e4-wb-entry { background: var(--tp-surface); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject:hover,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry:hover {
+  background: var(--tp-surface-2);
+  border-color: color-mix(in srgb, var(--tp-accent) 42%, var(--tp-line));
+  transform: none;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry:active { transform: none; }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry-head { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry-head .material-symbols-outlined,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry p { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-entry-cta { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-ratio { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wrong-pill {
+  background: color-mix(in srgb, var(--adapt-red) 14%, transparent);
+  color: var(--adapt-red);
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-recent-row { border-bottom-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-recent-title { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-recent-score { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-empty-inline { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-prog-btn {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-dim);
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-prog-btn:hover,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject .e4-prog-btn:hover {
+  background: color-mix(in srgb, var(--tp-accent) 12%, var(--tp-surface-2));
+  border-color: color-mix(in srgb, var(--tp-accent) 45%, var(--tp-line));
+  color: var(--tp-text);
+  transform: none;
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject .e4-prog-btn:active { transform: none; }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-title-line { border-color: var(--tp-line); }
+
+/* 工作台掌握度条：统一强调色、去掉流光与呼吸动画 */
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-star-track { background: var(--tp-track); }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-star-fill,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-fill-blue,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-fill-violet,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-fill-cyan,
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-fill-green {
+  background: var(--tp-accent);
+  animation: none;
+  filter: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-star-fill::after { display: none; animation: none; }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject:hover .e4-star-fill { filter: none; }
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-star-tip {
+  color: var(--tp-text);
+  text-shadow: none;
+  animation: none;
+}
+html[data-theme-preset] #spacePage .e4-root.e4-wb-v3 .e4-wb-subject:hover .e4-star-tip { text-shadow: none; }
+
+/* 计划状态标签：由固定黄/紫/绿改为半透明主题色 */
+html[data-theme-preset] #spacePage .e4-root .e4-plan-state.is-due {
+  color: var(--adapt-amber);
+  background: color-mix(in srgb, var(--adapt-amber) 14%, transparent);
+  border-color: color-mix(in srgb, var(--adapt-amber) 36%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-plan-state.is-scheduled {
+  color: var(--tp-accent);
+  background: color-mix(in srgb, var(--tp-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tp-accent) 36%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-plan-state.is-mastered {
+  color: var(--tp-success);
+  background: color-mix(in srgb, var(--tp-success) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tp-success) 36%, transparent);
+}
+
+/* 做题区：底栏/抽屉/进度条跟随主题 */
+html[data-theme-preset] #spacePage .e4-root.e4-sit { background: var(--tp-bg); }
+html[data-theme-preset] #spacePage .e4-root .e4-sit-progress-copy { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-sit-progress-copy b { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-sit-meter { background: var(--tp-track); }
+html[data-theme-preset] #spacePage .e4-root .e4-sit-meter i { background: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-quick-nav {
+  background: var(--tp-surface);
+  border-top-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-quick-btn {
+  border-color: var(--tp-line);
+  background: var(--tp-surface-2);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-quick-btn:hover {
+  border-color: var(--tp-accent);
+  background: color-mix(in srgb, var(--tp-accent) 12%, var(--tp-surface-2));
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-quick-pos { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-focus-bar {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-sheet {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-sheet-tools { background: var(--tp-surface-2); border-bottom-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root .e4-sheet-filter[aria-pressed="true"] {
+  border-color: var(--tp-accent);
+  background: color-mix(in srgb, var(--tp-accent) 16%, transparent);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-sheet-scrim { background: rgba(0, 0, 0, .45); }
+html[data-theme-preset] #spacePage .e4-root .e4-sheet-num.is-answered {
+  border-color: color-mix(in srgb, var(--tp-success) 60%, var(--tp-line));
+  background: color-mix(in srgb, var(--tp-success) 14%, var(--tp-surface));
+  color: var(--tp-success);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-sheet-legend i.is-answered {
+  border-color: color-mix(in srgb, var(--tp-success) 60%, var(--tp-line));
+  background: color-mix(in srgb, var(--tp-success) 18%, transparent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn.is-correct:not(.is-active) { border-color: color-mix(in srgb, var(--tp-success) 60%, var(--tp-line)); }
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn.is-wrong:not(.is-active) { border-color: color-mix(in srgb, var(--e4-red) 65%, var(--tp-line)); }
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn.is-pending:not(.is-active) { border-color: color-mix(in srgb, var(--adapt-amber) 65%, var(--tp-line)); }
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-legend i.is-correct { background: var(--tp-success); }
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-legend i.is-pending { background: var(--adapt-amber); }
+@media (max-width: 720px) {
+  html[data-theme-preset] #spacePage .e4-root .e4-sheet { box-shadow: 0 -8px 24px rgba(0, 0, 0, .22); }
+}
+
+/* ---------------- 复习：标签页、空状态、错题本弹窗 ---------------- */
+html[data-theme-preset] .ll-tabs {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: none;
+}
+html[data-theme-preset] .ll-tabs-gooey .gooey-blob { background: var(--tp-accent); }
+html[data-theme-preset] .ll-tab:not(.is-active) { color: var(--tp-dim); }
+html[data-theme-preset] .ll-tab:not(.is-active):hover { color: var(--tp-text); }
+html[data-theme-preset] .ll-tab.is-active { color: var(--tp-accent-ink) !important; }
+html[data-theme-preset] .ll-tab.is-active .ll-tab-count { color: inherit; background: transparent; }
+html[data-theme-preset] .ll-empty {
+  background: var(--tp-surface) !important;
+  border-color: var(--tp-line) !important;
+}
+html[data-theme-preset] .ll-empty-icon-outline { color: var(--tp-dim); }
+html[data-theme-preset] .ll-empty h2 { color: var(--tp-text); }
+html[data-theme-preset] .ll-empty p { color: var(--tp-dim); }
+html[data-theme-preset] .ll-empty-actions .ll-cta-primary {
+  background: var(--tp-accent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] .ll-empty-actions .ll-cta-secondary {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] .ll-launcher-card {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+}
+html[data-theme-preset] .ll-launcher-card:hover {
+  background: var(--tp-surface-2);
+  border-color: color-mix(in srgb, var(--tp-accent) 42%, var(--tp-line));
+  transform: none;
+}
+html[data-theme-preset] .ll-launcher-copy strong { color: var(--tp-text); }
+html[data-theme-preset] .ll-launcher-copy span { color: var(--tp-dim); }
+html[data-theme-preset] .ll-launcher-arrow {
+  background: color-mix(in srgb, var(--tp-accent) 12%, transparent);
+  color: var(--tp-accent);
+}
+html[data-theme-preset] .ll-modal-backdrop {
+  background: rgba(0, 0, 0, .45);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme-preset] .ll-modal-dialog {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+html[data-theme-preset] .ll-modal-head {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] .ll-modal-weak-body .ll-weak-course {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] .ll-modal-weak-body .ll-weak-head { color: var(--tp-text); }
+
+/* ---------------- 概览：热力图面板、星点与浮层 ---------------- */
+html[data-theme-preset] .ov-heatmap-card {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] .ov-heatmap-title span,
+html[data-theme-preset] .ov-heatmap-bar-label { color: var(--tp-text); }
+html[data-theme-preset] .ov-heatmap-title small { color: var(--tp-dim); }
+html[data-theme-preset] .ov-hm-layer {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tp-text) 8%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme-preset] .ov-hm-layer-head strong { color: var(--tp-text); }
+html[data-theme-preset] .ov-hm-layer-head small { color: var(--tp-dim); }
+html[data-theme-preset] .ov-heatmap-tabs {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  box-shadow: none;
+}
+html[data-theme-preset] .ov-hm-gooey-wrap,
+html[data-theme-preset] .ov-hm-neu { display: none; }
+html[data-theme-preset] .ov-heatmap-tabs button:not(.is-active) { color: var(--tp-dim); }
+html[data-theme-preset] .ov-heatmap-tabs button:not(.is-active):hover { color: var(--tp-text); }
+html[data-theme-preset] .ov-heatmap-tabs button.is-active {
+  background: var(--tp-accent) !important;
+  color: var(--tp-accent-ink) !important;
+  transform: none;
+}
+html[data-theme-preset] .ov-hm-tooltip {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme-preset] .ov-hm-tooltip strong { color: var(--tp-text); }
+html[data-theme-preset] .ov-hm-tooltip span { color: var(--tp-dim); }
+html[data-theme-preset] .ov-hm-dot { background: color-mix(in srgb, var(--tp-text) 28%, transparent); }
+html[data-theme-preset] .ov-hm-layer .ov-hm-cell:hover .ov-hm-dot { background: color-mix(in srgb, var(--tp-text) 65%, transparent); }
+html[data-theme-preset] .ov-hm-cell[data-level="1"] svg { color: var(--tp-accent); opacity: .5; filter: none; }
+html[data-theme-preset] .ov-hm-cell[data-level="2"] svg { color: var(--tp-accent); opacity: .7; filter: none; }
+html[data-theme-preset] .ov-hm-cell[data-level="3"] svg { color: var(--tp-accent); opacity: .88; filter: none; }
+html[data-theme-preset] .ov-hm-cell[data-level="4"] svg { color: var(--tp-accent); opacity: 1; filter: none; }
+html[data-theme-preset] .ov-heatmap-legend i[data-level="0"] { background: color-mix(in srgb, var(--tp-text) 28%, transparent) !important; }
+html[data-theme-preset] .ov-heatmap-legend i[data-level="1"],
+html[data-theme-preset] .ov-heatmap-legend i[data-level="2"],
+html[data-theme-preset] .ov-heatmap-legend i[data-level="3"],
+html[data-theme-preset] .ov-heatmap-legend i[data-level="4"] {
+  background: var(--tp-accent) !important;
+  filter: none;
+}
+html[data-theme-preset] .ov-heatmap-legend i[data-level="1"] { opacity: .5; }
+html[data-theme-preset] .ov-heatmap-legend i[data-level="2"] { opacity: .7; }
+html[data-theme-preset] .ov-heatmap-legend i[data-level="3"] { opacity: .88; }
+html[data-theme-preset] .ov-heatmap-legend i[data-level="4"] { opacity: 1; }
+html[data-theme-preset] .ov-heatmap-foot { color: var(--tp-dim); }
+
+/* ---------------- 学习中心：搜索框、继续学习卡、书架 ---------------- */
+html[data-theme-preset] .ccv-search {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] .ccv-search:hover {
+  background: var(--tp-surface-2);
+  border-color: color-mix(in srgb, var(--tp-accent) 35%, var(--tp-line));
+}
+html[data-theme-preset] .ccv-search:focus-within {
+  background: var(--tp-surface);
+  border-color: var(--tp-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tp-accent) 16%, transparent);
+}
+html[data-theme-preset] .ccv-search .material-symbols-outlined { color: var(--tp-dim); }
+html[data-theme-preset] .ccv-continue {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] .ccv-continue::before,
+html[data-theme-preset] .ccv-continue::after {
+  content: none;
+  display: none;
+  opacity: 0 !important;
+  animation: none !important;
+}
+html[data-theme-preset] .ccv-continue:hover { border-color: color-mix(in srgb, var(--tp-accent) 42%, var(--tp-line)); }
+html[data-theme-preset] .ccv-continue__icon {
+  background: var(--tp-accent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] .ccv-continue__body small { color: var(--tp-dim); }
+html[data-theme-preset] .ccv-continue__body strong { color: var(--tp-text); }
+html[data-theme-preset] .ccv-continue__body p { color: var(--tp-dim); }
+html[data-theme-preset] .ccv-continue__body .ccv-bar { background: var(--tp-track); }
+html[data-theme-preset] .ccv-continue__body .ccv-bar i { background: var(--tp-accent); }
+html[data-theme-preset] .ccv-chip:hover { border-color: var(--tp-accent); color: var(--tp-accent); }
+
+html[data-theme-preset] .cb-shelf {
+  --ground: color-mix(in srgb, var(--shelf-color, var(--tp-accent)) 9%, var(--tp-surface));
+  color: var(--tp-text);
+  background-color: var(--ground);
+  background-image: none;
+  box-shadow: inset 0 0 0 1px var(--tp-line);
+}
+html[data-theme-preset] .cb-shelf :is(.cb-prev, .cb-next, .cb-close, .cb-angles button):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--tp-accent) 12%, transparent);
+  border-color: var(--tp-accent);
+}
+html[data-theme-preset] .cb-shelf dialog.cb-dialog {
+  background: var(--tp-bg);
+  color: var(--tp-text);
+}
+html[data-theme-preset] .cb-dialog::backdrop { background: var(--tp-bg); }
+html[data-theme-preset] .cb-info .ccv-bar { background: var(--tp-track); }
+html[data-theme-preset] .cb-info .ccv-bar i { background: var(--tp-accent); }
+html[data-theme-preset] .cb-stats { border-color: var(--tp-line); }
+html[data-theme-preset] .cb-start {
+  background: var(--tp-accent);
+  color: var(--tp-accent-ink);
+  box-shadow: none;
+}
+html[data-theme-preset] .cb-start:hover { transform: none; filter: brightness(.94); }
+
+/* ---------------- 全局背景：单一强调色微光，去掉四色氛围与漂移动画 ---------------- */
+html[data-theme-preset] body.in-space { background: var(--tp-bg); }
+html[data-theme-preset] #spacePage { background-color: var(--tp-bg); }
+html[data-theme-preset] #spacePage.stitch-ambient-bg {
+  background: radial-gradient(1100px 520px at 82% -8%, color-mix(in srgb, var(--tp-accent) 9%, transparent), transparent 70%), var(--tp-bg) !important;
+}
+html[data-theme-preset] #spacePage::before { display: none !important; animation: none !important; }
+
+/* ---------------- 408：模考入口、页签、试卷列表与封面 ---------------- */
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action.is-random,
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action.is-ai {
+  background: color-mix(in srgb, var(--tp-accent) 7%, var(--tp-surface));
+}
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action-icon { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action h2 { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-exam-action p { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-papers-tabs { border-bottom-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root .e4-papers-tab { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-papers-tab.is-active { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-papers-tab.is-active::after { background: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-papers-tab:focus-visible { outline-color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card:hover {
+  background: var(--tp-surface-2);
+  border-color: color-mix(in srgb, var(--tp-accent) 42%, var(--tp-line));
+}
+html[data-theme-preset] #spacePage .e4-root .e4-featured-cover {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tp-accent) 22%, var(--tp-surface-2)), var(--tp-surface-2) 70%);
+  border-color: var(--tp-line);
+  color: var(--tp-accent);
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root .e4-featured-cover b { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-title h3 { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-main .e4-meta { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root :is(.e4-cover-0, .e4-cover-1, .e4-cover-2, .e4-cover-3, .e4-cover-4) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tp-accent) 30%, var(--tp-surface-2)), var(--tp-surface-2) 72%);
+  border-color: var(--tp-line);
+  box-shadow: none;
+}
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card-v2 .e4-cover-star { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card-v2 .e4-cover-kicker { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card-v2 .e4-featured-cover b { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-featured-card-v2 .e4-featured-cover i { border-color: color-mix(in srgb, var(--tp-accent) 32%, transparent); }
+html[data-theme-preset] #spacePage .e4-root .e4-cover-foot { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-index-details > summary {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-index-details > summary > .e4-meta,
+html[data-theme-preset] #spacePage .e4-root .e4-index-details > summary > .material-symbols-outlined { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-index-details .e4-table-wrap { border-color: var(--tp-line); }
+
+/* ---------------- 408：真题导航、年份卷、真题弹窗 ---------------- */
+html[data-theme-preset] #spacePage .e4-root .e4-qnav { border-bottom-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-dim);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn:hover,
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn:focus-visible {
+  border-color: var(--tp-accent);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn.is-active {
+  background: var(--tp-accent);
+  border-color: var(--tp-accent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-past-actions .e4-meta { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-row { border-top-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-row:hover { background: color-mix(in srgb, var(--tp-accent) 6%, transparent); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-no {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-dim);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-past-title { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-title .e4-meta { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-main p { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-row > .material-symbols-outlined { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .3);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-head,
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-foot {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-head h2 { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-close { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-close:hover { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-q-prompt { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-option {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-option:hover { border-color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-dialog .e4-rich pre {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-year.is-real {
+  background: color-mix(in srgb, var(--tp-success) 8%, var(--tp-surface));
+  border-color: color-mix(in srgb, var(--tp-success) 38%, var(--tp-line));
+}
+html[data-theme-preset] #spacePage .e4-root .e4-year.is-real .e4-year-num { color: var(--tp-success); }
+html[data-theme-preset] #spacePage .e4-root .e4-year.is-real:hover { border-color: var(--tp-success); }
+
+/* ---------------- 408：概览进度与现代图标 ---------------- */
+html[data-theme-preset] .e4-overview-v2 .e4-prog-row-modern { background: transparent; }
+html[data-theme-preset] .e4-overview-v2 .e4-prog-row-modern:hover { background: var(--tp-surface-2); }
+html[data-theme-preset] .e4-overview-v2 .e4-prog-count { color: var(--tp-dim); }
+html[data-theme-preset] .e4-overview-v2 .e4-prog-btn {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] .e4-overview-v2 .e4-prog-btn:hover {
+  background: color-mix(in srgb, var(--tp-accent) 10%, var(--tp-surface-2));
+  border-color: var(--tp-accent);
+  color: var(--tp-accent);
+}
+html[data-theme-preset] .e4-overview-v2 :is(.e4-tone-blue, .e4-tone-violet, .e4-tone-cyan) {
+  background: color-mix(in srgb, var(--tp-accent) 12%, transparent);
+  color: var(--tp-accent);
+}
+html[data-theme-preset] .e4-overview-v2 .e4-tone-green {
+  background: color-mix(in srgb, var(--tp-success) 12%, transparent);
+  color: var(--tp-success);
+}
+
+/* ---------------- 408：错因诊断与变式训练 ---------------- */
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis {
+  background: var(--tp-surface-2);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis-head strong { color: var(--tp-text); }
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-meta,
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-diagnosis-label,
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-variant-list > p.e4-meta { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-cause {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-cause:hover { border-color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-cause.is-active {
+  background: var(--tp-accent);
+  border-color: var(--tp-accent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-textarea {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-textarea::placeholder { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis-actions .e4-btn {
+  background: var(--tp-accent);
+  border-color: var(--tp-accent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-diag-error { color: var(--e4-red); }
+html[data-theme-preset] #spacePage .e4-root .e4-diagnosis .e4-variant-list { border-top-color: var(--tp-line); }
+html[data-theme-preset] #spacePage .e4-root .e4-variant-item {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-variant-item:hover {
+  background: color-mix(in srgb, var(--tp-accent) 6%, var(--tp-surface));
+  border-color: var(--tp-accent);
+}
+html[data-theme-preset] #spacePage .e4-root .e4-variant-item small { color: var(--tp-dim); }
+html[data-theme-preset] #spacePage .e4-root .e4-variant-item em { color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-variant-card {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+  box-shadow: none;
+}
+
+/* ---------------- Hot100 与视频课程：强调色与分类页签 ---------------- */
+html[data-theme-preset] .hot100-v2-cta {
+  background: var(--tp-accent);
+  color: var(--tp-accent-ink);
+  box-shadow: none;
+}
+html[data-theme-preset] .hot100-v2-cta:hover { transform: none; filter: none; opacity: .9; }
+html[data-theme-preset] .cv-cat-tabs {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+}
+html[data-theme-preset] .cv-cat-gooey .gooey-blob { background: var(--tp-accent); }
+html[data-theme-preset] .cv-cat-tab { color: var(--tp-dim); }
+html[data-theme-preset] .cv-cat-tab:hover { color: var(--tp-text); }
+html[data-theme-preset] .cv-cat-tab.is-active {
+  color: var(--tp-accent-ink) !important;
+}
+html[data-theme-preset] .cv-cat-count {
+  background: color-mix(in srgb, var(--tp-text) 10%, transparent);
+  color: var(--tp-dim);
+}
+html[data-theme-preset] .cv-cat-tab.is-active .cv-cat-count {
+  background: color-mix(in srgb, var(--tp-accent-ink) 16%, transparent);
+  color: var(--tp-accent-ink);
+}
+html[data-theme-preset] .cv-search {
+  background: var(--tp-surface);
+  border-color: var(--tp-line);
+  color: var(--tp-text);
+}
+html[data-theme-preset] .cv-search:hover {
+  background: var(--tp-surface-2);
+  border-color: color-mix(in srgb, var(--tp-accent) 38%, var(--tp-line));
+}
+html[data-theme-preset] .cv-search:focus-within {
+  background: var(--tp-surface);
+  border-color: var(--tp-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tp-accent) 16%, transparent);
+}
+html[data-theme-preset] .cv-search .material-symbols-outlined,
+html[data-theme-preset] .cv-search input::placeholder { color: var(--tp-dim); }

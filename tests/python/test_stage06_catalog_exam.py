@@ -337,6 +337,117 @@ def test_publication_gate_filters_assembly_pool(tmp_path):
         database.close()
 
 
+def test_standard_paper_injects_missed_knowledge_as_fresh_questions(tmp_path):
+    """The owner's recent wrong knowledge points return in new published questions."""
+    database = seed(tmp_path)
+    try:
+        repo = CatalogRepository(database).ensure_schema()
+        for node_id, title in (('node-ds', '线性表'), ('node-co', 'Cache 映射'),
+                               ('node-os', '进程调度'), ('node-cn', 'TCP 拥塞控制')):
+            repo.add_node({'id': node_id, 'courseId': 'ds', 'title': title})
+        for question_id, node_id in (('q-ds-s00', 'node-ds'), ('q-ds-s01', 'node-ds'),
+                                     ('q-co-s00', 'node-co'), ('q-co-s01', 'node-co'),
+                                     ('q-os-s00', 'node-os'), ('q-os-s01', 'node-os'),
+                                     ('q-cn-s00', 'node-cn'), ('q-cn-s01', 'node-cn')):
+            database.execute('INSERT OR IGNORE INTO question_knowledge(question_id,question_version,node_id,role,part_id) '
+                             'VALUES(?,?,?,?,?)', (question_id, 1, node_id, 'primary', ''))
+        for index, (question_id, score, created_at) in enumerate((
+                ('q-ds-s00', 0, '2026-12-20T10:01:00Z'),
+                ('q-co-s00', 0, '2026-12-20T10:02:00Z'),
+                ('q-os-s00', 0, '2026-12-20T10:03:00Z'),
+                ('q-cn-s00', 0, '2026-12-20T10:04:00Z'),
+                ('q-cn-s00', 2, '2026-12-20T10:08:00Z'))):
+            database.execute('INSERT INTO attempts(id,owner_id,scene,question_id,question_version,paper_id,answer_json,score,'
+                             'max_score,grading_method,grading_status,idempotency_key,created_at) '
+                             'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                             ('review-seed-%d' % index, 'owner-a', 'exam408', question_id, 1, None,
+                              json.dumps(0), score, 2, 'deterministic-v1', 'graded',
+                              'review-seed-op-%d' % index, created_at))
+        service = CatalogExamService(database)
+        paper = service.create_standard('owner-a', seed='review-insert-seed')
+        assert [item['nodeId'] for item in paper['reviewInjections']] == ['node-ds', 'node-co', 'node-os']
+        assert [item['nodeTitle'] for item in paper['reviewInjections']] == ['线性表', 'Cache 映射', '进程调度']
+        source = json.loads(database.one('SELECT source_ref FROM papers WHERE id=?', (paper['id'],))['source_ref'])
+        injections = source['reviewInjections']
+        assert [(item['nodeId'], item['questionId'], item['sourceQuestionId']) for item in injections] == [
+            ('node-ds', 'q-ds-s01', 'q-ds-s00'), ('node-co', 'q-co-s01', 'q-co-s00'),
+            ('node-os', 'q-os-s01', 'q-os-s00')]
+        assert all(item['questionId'] != item['sourceQuestionId'] for item in injections)
+        question_ids = [item['questionId'] for item in paper['questions']]
+        assert len(question_ids) == 47 and len(set(question_ids)) == 47
+        for item in injections:
+            assert item['questionId'] in question_ids
+            assert source['slots'][item['position'] - 1]['questionId'] == item['questionId']
+        # No cross-account leakage: another owner has no missed knowledge points.
+        other = service.create_standard('owner-b', seed='review-insert-seed')
+        assert other['reviewInjections'] == []
+        # A question that is currently in a running paper cannot be injected again.
+        service.start('owner-a', paper['id'])
+        active_paper = service.create_standard('owner-a', seed='review-active-seed')
+        assert active_paper['reviewInjections'] == []
+    finally:
+        database.close()
+
+
+def test_review_injection_advances_parent_only_when_answer_correct(tmp_path):
+    database = seed(tmp_path)
+    try:
+        repo = CatalogRepository(database).ensure_schema()
+        for node_id, title in (('node-ds', '线性表'), ('node-co', 'Cache 映射'),
+                               ('node-os', '进程调度'), ('node-cn', 'TCP 拥塞控制')):
+            repo.add_node({'id': node_id, 'courseId': 'ds', 'title': title})
+        for question_id, node_id in (('q-ds-s00', 'node-ds'), ('q-ds-s01', 'node-ds'),
+                                     ('q-co-s00', 'node-co'), ('q-co-s01', 'node-co'),
+                                     ('q-os-s00', 'node-os'), ('q-os-s01', 'node-os'),
+                                     ('q-cn-s00', 'node-cn'), ('q-cn-s01', 'node-cn')):
+            database.execute('INSERT OR IGNORE INTO question_knowledge(question_id,question_version,node_id,role,part_id) '
+                             'VALUES(?,?,?,?,?)', (question_id, 1, node_id, 'primary', ''))
+        for index, question_id in enumerate(('q-ds-s00', 'q-co-s00', 'q-os-s00', 'q-cn-s00')):
+            database.execute('INSERT INTO attempts(id,owner_id,scene,question_id,question_version,paper_id,answer_json,score,'
+                             'max_score,grading_method,grading_status,idempotency_key,created_at) '
+                             'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                             ('promote-seed-%d' % index, 'owner-a', 'exam408', question_id, 1, None,
+                              json.dumps(0), 0, 2, 'deterministic-v1', 'graded',
+                              'promote-seed-op-%d' % index, '2026-12-20T10:0%d:00Z' % index))
+        service = CatalogExamService(database)
+        paper = service.create_standard('owner-a', seed='review-promotion-seed')
+        source_ref = json.loads(database.one('SELECT source_ref FROM papers WHERE id=?', (paper['id'],))['source_ref'])
+        by_source = {item['sourceQuestionId']: item['questionId'] for item in source_ref['reviewInjections']}
+        assert set(by_source) == {'q-ds-s00', 'q-co-s00', 'q-os-s00', 'q-cn-s00'}
+        service.start('owner-a', paper['id'])
+        answers = {}
+        for source_id, question_id in by_source.items():
+            row = database.one('SELECT answer_json FROM paper_answers WHERE paper_id=? AND question_id=?',
+                               (paper['id'], question_id))
+            right = json.loads(row['answer_json'])
+            answers[question_id] = right if source_id != 'q-cn-s00' else (right + 1) % 4
+        service.save_answers('owner-a', paper['id'], answers)
+        service.submit('owner-a', paper['id'])
+        plan = service.repo.review_plan('owner-a')
+        stages = {item['questionId']: item for item in plan['questions']}
+        for source_id in ('q-ds-s00', 'q-co-s00', 'q-os-s00'):
+            assert stages[source_id]['stage'] == 1 and stages[source_id]['dueDays'] == 3
+        assert stages['q-cn-s00']['stage'] == 0 and stages['q-cn-s00']['dueDays'] == 2
+        wrong_attempt = database.one('SELECT evidence_json FROM attempts WHERE owner_id=? AND paper_id=? AND question_id=?',
+                                     ('owner-a', paper['id'], by_source['q-cn-s00']))
+        wrong_evidence = json.loads(wrong_attempt['evidence_json'])
+        assert wrong_evidence['reviewParentQuestionId'] == 'q-cn-s00' and wrong_evidence['reviewStage'] == 0
+    finally:
+        database.close()
+
+
+@pytest.mark.parametrize(('subject', 'topic', 'expected'), [
+    ('数据结构', '散列表查找', 'ds-c07'),
+    ('计算机组成原理', '五级流水线 CPU 性能', 'co-c05'),
+    ('操作系统', '银行家算法与死锁', 'os-c05'),
+    ('计算机网络', 'TCP 传输层可靠传输', 'cn-c08'),
+    ('计算机网络', 'HTTP 应用层请求', 'cn-c09'),
+    ('计算机网络', '没有关键词的主题', ''),
+])
+def test_standard_topic_chapter_fallback_mapping(subject, topic, expected):
+    assert CatalogExamService._infer_knowledge_node(subject, topic) == expected
+
+
 # --------------------------------------------------------------------- isolation
 def test_answer_isolation_refresh_and_cross_account(service, db):
     paper = service.create_standard('owner-a', seed='isolation-seed')
