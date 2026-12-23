@@ -2523,9 +2523,9 @@
       return;
     }
     var shelfUrl = root.XueyaBookPage ? './#space/learn' : '#space/learn';
-    var practicePage = S.tab === 'practice';
-    var parentUrl = practicePage ? shelfUrl + '/bank' : shelfUrl;
-    var parentLabel = practicePage ? '课程题库' : '课程书架';
+    var practiceFromBank = S.tab === 'practice' && !root.XueyaBookPage;
+    var parentUrl = practiceFromBank ? shelfUrl + '/bank' : shelfUrl;
+    var parentLabel = practiceFromBank ? '课程题库' : '课程书架';
     var crumb = S.tab === 'overview' ? (root.XueyaBookPage ? '' : '<p class="ccv-breadcrumb"><a href="' + shelfUrl + '">← 返回课程书架</a></p>') : '<p class="ccv-breadcrumb"><a href="' + parentUrl + '">' + parentLabel + '</a><span aria-hidden="true">/</span><a href="' + esc(bookUrl(S.courseId, '')) + '">' + esc(S.course.name || '课程') + '</a><span aria-hidden="true">/</span><span>' + esc({ graph: '知识星轨', practice: '题目练习', read: '阅读' }[S.tab] || '') + '</span></p>';
     var tabBody;
     if (S.tab === 'read') tabBody = readerMarkup();
