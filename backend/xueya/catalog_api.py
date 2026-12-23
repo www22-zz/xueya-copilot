@@ -128,6 +128,37 @@ def install_catalog(app):
         authorize(request)
         return success(**repo().mastery(owner(request)))
 
+    @router.post('/review/diagnose')
+    async def review_diagnose(request: Request):
+        authorize(request)
+        value = await json_body(request, 4096)
+        attempt_id = str(value.get('attemptId') or '').strip()
+        require(bool(attempt_id), 'ATTEMPT_NOT_FOUND')
+        return success(attempt=repo().diagnose_attempt(owner(request), attempt_id, value))
+
+    @router.get('/review/plan')
+    async def review_plan(request: Request):
+        authorize(request)
+        who = owner(request)
+        payload = repo().review_plan(who)
+        active = catalog_active_question_ids(app.state.platform.db, who)
+        if active:
+            for item in payload.get('questions') or []:
+                if item.get('questionId') in active:
+                    item['answerHidden'] = True
+                    item.pop('answer', None)
+                    item.pop('explanation', None)
+        return success(**payload)
+
+    @router.get('/review/variants')
+    async def review_variants(request: Request):
+        authorize(request)
+        question_id = str(request.query_params.get('questionId') or '').strip()
+        require(bool(question_id), 'QUESTION_NOT_FOUND')
+        payload = repo().review_variants(owner(request), question_id,
+                                         exclude=str(request.query_params.get('exclude') or '').strip())
+        return success(**payload)
+
     @router.get('/activity')
     async def activity_heatmap(request: Request):
         """Return real daily learning activity buckets for the unified heatmap."""

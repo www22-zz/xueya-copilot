@@ -83,6 +83,8 @@
     analysis: '#space/exam408/analysis'
   };
   var TYPE_LABEL = { single: '单项选择', multiple: '多项选择', boolean: '判断', fill: '填空', short: '综合应用', comprehensive: '综合应用' };
+  var REVIEW_CAUSE_LABEL = { concept: '概念不清', careless: '审题粗心', method: '方法不当', calculation: '计算失误', other: '其他原因' };
+  var REVIEW_STATUS_LABEL = { due: '待回访', scheduled: '已排期', pending: '待判定', mastered: '已掌握' };
 
   var target = null, mounted = false, seq = 0;
   var state = {
@@ -94,7 +96,11 @@
       detail: null, detailId: '', detailLoading: '', detailError: '',
       result: null, resultQuestionId: '', reviewItem: null,
       favorites: [], favoriteAvailable: true, favoriting: false, indexStats: null,
-      openChapters: {}, treeOpen: true, filtersOpen: false
+      openChapters: {}, treeOpen: true, filtersOpen: false,
+      plan: null, planError: '', attemptId: '', selectedCause: '', causeNote: '',
+      diagnosisSaving: false, diagnosisSaved: false, diagnosisError: '',
+      variants: [], variantsLoading: false, variantError: '', reviewTarget: null, variant: null,
+      rounds: {}, drafts: {}, focus: false
     },
     papers: {
       exams: null, templates: null, gaps: null, creating: false, error: '',
@@ -250,6 +256,7 @@
       flushDraftKeepalive();
     }
     leaveSitting();
+    state.special.focus = false;
     target = null; currentRetry = null;
   }
   function stopExamClock() { if (state.exam.timer) { clearInterval(state.exam.timer); state.exam.timer = null; } }
@@ -465,6 +472,17 @@
           '<input type="date" class="e4-countdown-input" data-e4-cd-input value="' + escapeHtml(savedDate) + '" aria-label="目标初试日期">' +
         '</div>' +
       '</header>' +
+      '<section class="e4-hero" aria-label="408 备考总览">' +
+        '<div class="e4-hero-copy">' +
+          '<p class="e4-eyebrow">STARWAY · 408 冲刺</p>' +
+          '<h2>把不会的题，<span>练成能拿的分。</span></h2>' +
+          '<p class="e4-hero-lead">先做考点专项把薄弱点击亮，再用全真模拟校准节奏；错题按 2 / 3 天节奏回访，直到真正掌握。</p>' +
+          '<div class="e4-hero-actions"><a class="e4-btn e4-btn-primary" href="' + ROUTES.special + '">开始考点专项 →</a><a class="e4-btn" href="' + ROUTES.papers + '">进入全真模考</a></div>' +
+          '<div class="e4-hero-tags"><span>错题待复习 <b>' + reviewList.length + '</b></span><span>已交卷 <b>' + submitted.length + '</b> 套</span><span>真题 <b>' + years.length + '</b> 年</span></div>' +
+        '</div>' +
+        '<div class="e4-hero-ring-wrap"><div class="e4-hero-ring" style="--e4-pct:' + overallPct + '"><div class="e4-hero-ring-inner"><strong>' + overallPct + '%</strong><span>408 总进度</span></div></div>' +
+          '<p class="e4-meta">已作答 ' + attemptedTotal + ' / ' + totalAnswerable.toLocaleString('en-US') + ' 题</p></div>' +
+      '</section>' +
       resumeBannerHtml +
       '<div class="e4-wb-grid">' +
         '<section class="e4-panel e4-progress-panel"><div class="e4-panel-head"><h2>四科备考进度与核心考点</h2></div>' +
@@ -476,7 +494,7 @@
         '</aside>' +
       '</div></div>';
 
-    target.querySelectorAll('.e4-wb-resume, .e4-countdown-card').forEach(function (card) {
+    target.querySelectorAll('.e4-wb-resume, .e4-countdown-card, .e4-hero').forEach(function (card) {
       card.addEventListener('pointermove', function (event) {
         var rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
@@ -559,13 +577,12 @@
       '<div class="e4-metrics">' +
         metric('年份', years.length + ' 年', (years[0] || '') + ' – ' + (years[years.length - 1] || ''), 'amber') +
         metric('真题已收录', realCount + ' 道', covered + ' 套可整卷作答', 'green') +
-        metric('年份覆盖', covered + ' / ' + years.length, '真实题面已接通', 'blue') +
-        metric('年份覆盖', covered + ' / ' + years.length, '18 套真实题面已接通', 'green') +
+        metric('题面已接通', covered + ' / ' + years.length, '18 套真实题面与解析', 'blue') +
       '</div>' +
       '<section class="e4-year-grid" aria-label="按年份查看真题索引">' + cards + '</section>' +
       '<section class="e4-panel e4-policy"><div class="e4-panel-head"><h2>来源与边界</h2>' + chip(value.sourcePolicy || 'index_only', 'muted') + '</div>' +
         '<p>18 套年份的真实题面、答案与解析已保存在本地学习库，可直接作答；2009/2010 两道图形选项题已从官方 Typst 源恢复并核对。</p>' +
-        '<p class="e4-meta">索引版本：' + escapeHtml(value.version || '—') + ' · 共 ' + entries.length + ' 条 · 仅元数据，无题面。</p>' +
+        '<p class="e4-meta">索引版本：' + escapeHtml(value.version || '—') + ' · 共 ' + entries.length + ' 条 · 真实题面与答案解析已接入本地学习库。</p>' +
         '<div class="e4-inline-actions"><a class="e4-btn" href="' + ROUTES.papers + '">用原创题模拟考试</a><a class="e4-btn" href="' + ROUTES.special + '">去考点专项</a></div>' +
       '</section></div>';
   }
@@ -733,6 +750,7 @@
     var courseQuestionRequests = SUBJECTS.map(function (item) {
       return apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(item.id) + '/questions').catch(function () { return { questions: [] }; });
     });
+    var planRequest = apiGet('/api/learning/space/catalog/review/plan').catch(function () { return null; });
     Promise.all([
       apiGet('/api/learning/space/catalog/courses'),
       apiGet('/api/learning/space/catalog/mastery'),
@@ -740,7 +758,7 @@
       apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/graph'),
       apiGet('/api/learning/space/catalog/exam-frequency').catch(function () { return null; }),
       apiGet('/api/learning/space/catalog/favorites').catch(function () { return { favorites: [], available: false }; })
-    ].concat(courseQuestionRequests)).then(function (values) {
+    ].concat(courseQuestionRequests).concat([planRequest])).then(function (values) {
       if (!guard(token)) return;
       var counts = {}, lists = {};
       SUBJECTS.forEach(function (item, index) {
@@ -776,6 +794,22 @@
       state.special.result = null;
       state.special.resultQuestionId = '';
       state.special.reviewItem = null;
+      state.special.plan = values[6 + SUBJECTS.length] || null;
+      state.special.planError = '';
+      state.special.attemptId = '';
+      state.special.selectedCause = '';
+      state.special.causeNote = '';
+      state.special.diagnosisSaving = false;
+      state.special.diagnosisSaved = false;
+      state.special.diagnosisError = '';
+      state.special.variants = [];
+      state.special.variantsLoading = false;
+      state.special.variantError = '';
+      state.special.reviewTarget = null;
+      state.special.variant = null;
+      state.special.rounds = {};
+      state.special.drafts = {};
+      state.special.focus = false;
       state.special.openChapters = {};
       renderSpecial();
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
@@ -813,6 +847,109 @@
     if (!list.length) return null;
     var index = Math.max(0, Math.min(state.special.questionIndex, list.length - 1));
     return list[index];
+  }
+  function specialRoundsFor(nodeId) {
+    var rounds = state.special.rounds || {};
+    return rounds[nodeId] || {};
+  }
+  function specialRoundRecord(nodeId, questionId) {
+    if (!nodeId || !questionId) return null;
+    return specialRoundsFor(nodeId)[questionId] || null;
+  }
+  function rememberSpecialRound(nodeId, questionId, patch) {
+    if (!nodeId || !questionId) return null;
+    if (!state.special.rounds) state.special.rounds = {};
+    var map = state.special.rounds[nodeId] || (state.special.rounds[nodeId] = {});
+    var record = map[questionId] || {
+      result: null, attemptId: '', selectedCause: '', causeNote: '',
+      diagnosisSaved: false, variants: [], variantError: ''
+    };
+    Object.keys(patch || {}).forEach(function (key) { record[key] = patch[key]; });
+    map[questionId] = record;
+    return record;
+  }
+  function forgetSpecialRound(nodeId, questionId) {
+    var map = state.special.rounds && state.special.rounds[nodeId];
+    if (!map) return;
+    delete map[questionId];
+    if (!Object.keys(map).length) delete state.special.rounds[nodeId];
+  }
+  function specialRoundMark(record) {
+    if (!record || !record.result) return '';
+    if (record.result.status === 'graded') return record.result.correct ? 'correct' : 'wrong';
+    return 'pending';
+  }
+  function specialRoundSummary(questionList) {
+    var map = specialRoundsFor(state.special.nodeId);
+    var total = questionList.length, answered = 0, correct = 0, pending = 0;
+    questionList.forEach(function (question) {
+      var record = map[question.id];
+      if (!record || !record.result) return;
+      answered += 1;
+      if (record.result.status === 'graded') {
+        if (record.result.correct) correct += 1;
+      } else {
+        pending += 1;
+      }
+    });
+    return { total: total, answered: answered, correct: correct, pending: pending };
+  }
+  function specialRoundSummaryText(questionList) {
+    var summary = specialRoundSummary(questionList);
+    return '本轮 ' + summary.answered + ' / ' + summary.total + ' · 答对 ' + summary.correct +
+      (summary.pending ? ' · 待复核 ' + summary.pending : '');
+  }
+  function specialDraftsFor(nodeId) {
+    var drafts = state.special.drafts || {};
+    return drafts[nodeId] || {};
+  }
+  function specialDraftFor(nodeId, questionId) {
+    if (!nodeId || !questionId) return [];
+    var values = specialDraftsFor(nodeId)[questionId];
+    return Array.isArray(values) ? values : [];
+  }
+  function setSpecialDraft(nodeId, questionId, values) {
+    if (!nodeId || !questionId) return;
+    if (!state.special.drafts) state.special.drafts = {};
+    var map = state.special.drafts[nodeId] || (state.special.drafts[nodeId] = {});
+    if (values && values.length) map[questionId] = values;
+    else {
+      delete map[questionId];
+      if (!Object.keys(map).length) delete state.special.drafts[nodeId];
+    }
+  }
+  function applySpecialRound(nodeId, questionId) {
+    var record = specialRoundRecord(nodeId, questionId);
+    state.special.result = record && record.result ? record.result : null;
+    state.special.resultQuestionId = record && record.result ? questionId : '';
+    state.special.attemptId = record ? record.attemptId || '' : '';
+    state.special.selectedCause = record ? record.selectedCause || '' : '';
+    state.special.causeNote = record ? record.causeNote || '' : '';
+    state.special.diagnosisSaved = !!(record && record.diagnosisSaved);
+    state.special.diagnosisError = '';
+    state.special.variants = record && Array.isArray(record.variants) ? record.variants.slice() : [];
+    state.special.variantsLoading = false;
+    state.special.variantError = record && record.variantError ? record.variantError : '';
+    state.special.variant = null;
+    state.special.reviewItem = null;
+  }
+  function updateCurrentSpecialRound(patch) {
+    var qid = state.special.resultQuestionId;
+    if (!qid || !specialRoundRecord(state.special.nodeId, qid)) return;
+    rememberSpecialRound(state.special.nodeId, qid, patch);
+  }
+  function specialOnQuestion(nodeId, questionId) {
+    if (!mounted || !target || !questionId) return false;
+    if (state.special.variant || state.special.reviewItem) return false;
+    if (state.special.nodeId !== nodeId) return false;
+    var current = specialCurrentQuestion();
+    return !!(current && current.id === questionId);
+  }
+  function specialViewingQuestion(nodeId, questionId, attemptId) {
+    if (!specialOnQuestion(nodeId, questionId)) return false;
+    if (state.special.resultQuestionId !== questionId) return false;
+    if (attemptId != null && state.special.attemptId !== attemptId) return false;
+    return true;
   }
   function specialMasteryNode(nodeId) {
     var courses = (state.special.mastery && state.special.mastery.courses) || [];
@@ -896,15 +1033,35 @@
       renderSpecial();
     });
   }
+  function showSpecialQuestionAt(index) {
+    var list = specialFilteredQuestions();
+    if (!list.length) {
+      state.special.questionIndex = 0;
+      applySpecialRound(state.special.nodeId, '');
+      resetSpecialDetail();
+      renderSpecial();
+      return;
+    }
+    var next = Number(index);
+    if (!isFinite(next)) next = 0;
+    state.special.questionIndex = ((next % list.length) + list.length) % list.length;
+    var current = list[state.special.questionIndex];
+    applySpecialRound(state.special.nodeId, current ? current.id : '');
+    resetSpecialDetail();
+    renderSpecial();
+  }
   function setSpecialNode(nodeId) {
     state.special.nodeId = nodeId;
     state.special.questionIndex = 0;
-    state.special.result = null;
-    state.special.resultQuestionId = '';
-    state.special.reviewItem = null;
-    resetSpecialDetail();
     replaceHash('space/exam408/special/' + encodeURIComponent(state.special.courseId) + '/' + encodeURIComponent(nodeId));
-    renderSpecial();
+    showSpecialQuestionAt(0);
+  }
+  function specialFocusBarHtml(subject, selectedNode, questionList) {
+    return '<div class="e4-focus-bar" role="region" aria-label="专注刷题控制栏">' +
+      '<div class="e4-focus-info"><span class="e4-focus-eyebrow">FOCUS DRILL</span>' +
+      '<strong class="e4-focus-title">' + escapeHtml(subject.name) + ' · ' + escapeHtml(selectedNode ? selectedNode.title : '未选择考点') + '</strong>' +
+      '<span class="e4-focus-summary" role="status" aria-live="polite">' + escapeHtml(specialRoundSummaryText(questionList)) + '</span></div>' +
+      '<button type="button" class="e4-btn e4-focus-exit" data-e4-focus-toggle aria-pressed="true">退出专注</button></div>';
   }
   function renderSpecial() {
     var courseId = state.special.courseId;
@@ -915,6 +1072,7 @@
     var questionList = specialFilteredQuestions();
     var current = specialCurrentQuestion();
     var totalQuestions = leafNodes.reduce(function (sum, node) { return sum + specialNodeQuestions(node.id).length; }, 0);
+    var focusBar = state.special.focus ? specialFocusBarHtml(subject, selectedNode, questionList) : '';
 
     var subjectTabs = SUBJECTS.map(function (item) {
       var questionsCount = item.id === courseId ? totalQuestions : number((state.special.courseCounts || {})[item.id]);
@@ -1004,13 +1162,14 @@
         '<span class="e4-meta">错 ' + number(item.wrongCount) + ' 次 · ' + escapeHtml(typeLabel(item.type)) + '</span></button>';
     }).join('') + '</div>' : '<p class="e4-meta">本科目暂无关联错题。完成练习后，答错的课程题会自动出现在这里。</p>';
 
-    target.innerHTML = '<div class="e4-root">' +
+    target.innerHTML = '<div class="e4-root' + (state.special.focus ? ' is-special-focus' : '') + '">' + focusBar +
       pageHead({
         eyebrow: 'TOPIC DRILL · ' + escapeHtml(subject.name),
         title: '408 考点专项',
         back: { href: ROUTES.home, label: '备考中心' },
         sub: '四科 → 章节 → 考点逐层训练；题目来自审核通过的原创题，提交后显示判定、参考答案与解析。',
-        actions: '<button type="button" class="e4-btn" data-e4-toggle-tree aria-pressed="' + (state.special.treeOpen ? 'false' : 'true') + '">' + (state.special.treeOpen ? '收起考点树' : '展开考点树') + '</button>' +
+        actions: '<button type="button" class="e4-btn" data-e4-focus-toggle aria-pressed="' + (state.special.focus ? 'true' : 'false') + '">' + (state.special.focus ? '退出专注' : '专注刷题') + '</button>' +
+          '<button type="button" class="e4-btn" data-e4-toggle-tree aria-pressed="' + (state.special.treeOpen ? 'false' : 'true') + '">' + (state.special.treeOpen ? '收起考点树' : '展开考点树') + '</button>' +
           linkButton(ROUTES.papers, '去模拟考试')
       }) +
       '<div class="e4-special' + (state.special.treeOpen ? '' : ' is-tree-collapsed') + '">' +
@@ -1029,6 +1188,7 @@
         '</aside>' +
         '<section class="e4-special-main" aria-label="专项答题区">' + specialMainHtml(current, questionList, selectedNode, chapterOfNode) + '</section>' +
         '<aside class="e4-special-side" aria-label="考点信息与错题">' +
+          '<section class="e4-panel e4-side-panel e4-plan-panel"><div class="e4-panel-head"><h2>回访计划</h2>' + chip('2 / 3 天', 'muted') + '</div>' + specialPlanHtml() + '</section>' +
           '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>当前考点</h2></div>' +
             (selectedNode ? '<h3 class="e4-side-title">' + escapeHtml(selectedNode.title) + '</h3>' +
               '<p class="e4-meta">' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(subject.name) + ' · ' + number(specialNodeQuestions(selectedNode.id).length) + ' 道课程题</p>' +
@@ -1052,6 +1212,7 @@
     bindSpecial();
   }
   function specialMainHtml(current, questionList, selectedNode, chapterOfNode) {
+    if (state.special.variant) return specialVariantHtml();
     if (state.special.reviewItem) return specialReviewCardHtml(state.special.reviewItem);
     if (!selectedNode) {
       return '<div class="e4-panel">' + emptyState('account_tree', '选择一个考点', '左侧按「科目 → 章节 → 考点」选择，或在筛选里缩小题型。', '') + '</div>';
@@ -1061,11 +1222,19 @@
     }
     if (!current) return '<div class="e4-panel">' + emptyState('quiz', '暂无题目', '', '') + '</div>';
     var index = Math.max(0, Math.min(state.special.questionIndex, questionList.length - 1));
-    var navHtml = '<div class="e4-qnav" role="group" aria-label="题号导航">' + questionList.map(function (item, qi) { return '<button type="button" class="e4-qnav-btn' + (qi === index ? ' is-active' : '') + '" data-e4-special-jump="' + qi + '" aria-label="第 ' + (qi + 1) + ' 题">' + (qi + 1) + '</button>'; }).join('') + '</div>';
+    var navHtml = '<div class="e4-qnav-head"><span class="e4-qnav-summary" role="status" aria-live="polite">' + escapeHtml(specialRoundSummaryText(questionList)) + '</span>' +
+      '<span class="e4-qnav-legend" aria-hidden="true"><i class="is-correct"></i>答对<i class="is-wrong"></i>答错<i class="is-pending"></i>待复核</span></div>' +
+      '<div class="e4-qnav" role="group" aria-label="题号导航">' + questionList.map(function (item, qi) {
+        var mark = specialRoundMark(specialRoundRecord(state.special.nodeId, item.id));
+        var markLabel = mark === 'correct' ? '答对' : (mark === 'wrong' ? '答错' : (mark === 'pending' ? '待复核' : '未作答'));
+        return '<button type="button" class="e4-qnav-btn' + (qi === index ? ' is-active' : '') + (mark ? ' is-' + mark : '') +
+          '" data-e4-special-jump="' + qi + '" aria-label="第 ' + (qi + 1) + ' 题，' + markLabel + '" title="第 ' + (qi + 1) + ' 题 · ' + markLabel + '">' + (qi + 1) + '</button>';
+      }).join('') + '</div>';
     var detail = state.special.detail && state.special.detail.id === current.id ? state.special.detail : null;
     var result = state.special.resultQuestionId === current.id ? state.special.result : null;
     var options = result && Array.isArray(result.correctAnswer) ? result.correctAnswer : (result && typeof result.correctAnswer === 'number' ? [result.correctAnswer] : []);
     var userAnswer = result && result.userAnswer != null ? result.userAnswer : null;
+    var draft = specialDraftFor(state.special.nodeId, current.id);
     var optionHtml = '';
     if (!detail) {
       optionHtml = '<div class="e4-detail-loading" role="status"><span class="e4-spinner" aria-hidden="true"></span><span>' +
@@ -1076,15 +1245,18 @@
         var inputType = current.type === 'multiple' ? 'checkbox' : 'radio';
         var isCorrect = result && options.indexOf(optionIndex) !== -1;
         var isWrongPick = result && userAnswer != null && (Array.isArray(userAnswer) ? userAnswer.indexOf(optionIndex) !== -1 : Number(userAnswer) === optionIndex) && !isCorrect;
-        return '<label class="e4-option' + (isCorrect ? ' is-correct' : '') + (isWrongPick ? ' is-wrong' : '') + '">' +
-          '<input type="' + inputType + '" name="e4-special-answer" value="' + optionIndex + '" data-e4-option="' + optionIndex + '"' + (result ? ' disabled' : '') + '>' +
+        var isChecked = !result && draft.indexOf(String(optionIndex)) !== -1;
+        return '<label class="e4-option' + (isChecked ? ' is-checked' : '') + (isCorrect ? ' is-correct' : '') + (isWrongPick ? ' is-wrong' : '') + '">' +
+          '<input type="' + inputType + '" name="e4-special-answer" value="' + optionIndex + '" data-e4-option="' + optionIndex + '"' + (isChecked ? ' checked' : '') + (result ? ' disabled' : '') + '>' +
           '<span class="e4-option-key">' + String.fromCharCode(65 + optionIndex) + '</span>' +
           '<span class="e4-option-text">' + inlineText(text) + '</span></label>';
       }).join('') + '</div>';
     } else if (current.type === 'boolean') {
+      var trueChecked = !result && draft.indexOf('true') !== -1;
+      var falseChecked = !result && draft.indexOf('false') !== -1;
       optionHtml = '<div class="e4-options" role="group" aria-label="判断">' +
-        '<label class="e4-option"><input type="radio" name="e4-special-answer" value="true" data-e4-option="true"' + (result ? ' disabled' : '') + '><span class="e4-option-key">T</span><span class="e4-option-text">正确</span></label>' +
-        '<label class="e4-option"><input type="radio" name="e4-special-answer" value="false" data-e4-option="false"' + (result ? ' disabled' : '') + '><span class="e4-option-key">F</span><span class="e4-option-text">错误</span></label></div>';
+        '<label class="e4-option' + (trueChecked ? ' is-checked' : '') + '"><input type="radio" name="e4-special-answer" value="true" data-e4-option="true"' + (trueChecked ? ' checked' : '') + (result ? ' disabled' : '') + '><span class="e4-option-key">T</span><span class="e4-option-text">正确</span></label>' +
+        '<label class="e4-option' + (falseChecked ? ' is-checked' : '') + '"><input type="radio" name="e4-special-answer" value="false" data-e4-option="false"' + (falseChecked ? ' checked' : '') + (result ? ' disabled' : '') + '><span class="e4-option-key">F</span><span class="e4-option-text">错误</span></label></div>';
     } else {
       optionHtml = '<div class="e4-banner e4-banner-warn" role="note"><div><strong>该题型暂不支持在专项中作答</strong><p>当前专项支持单选、多选与判断题；其它题型请到课程练习或模拟考试完成。</p></div></div>';
     }
@@ -1103,6 +1275,13 @@
     var actions = result
       ? '<button type="button" class="e4-btn" data-e4-special-next>下一题</button><button type="button" class="e4-btn" data-e4-special-retry>重做本题</button>'
       : '<button type="button" class="e4-btn e4-btn-primary" data-e4-special-submit' + (detail ? '' : ' disabled') + '>提交答案</button><button type="button" class="e4-btn" data-e4-special-next>下一题</button>';
+    var keyParts = [];
+    if (current.type === 'single' || current.type === 'multiple') keyParts.push('<kbd>A</kbd>–<kbd>D</kbd> 选择');
+    if (current.type === 'boolean') keyParts.push('<kbd>T</kbd> / <kbd>F</kbd> 判断');
+    if (result) keyParts.push('<kbd>Enter</kbd> 下一题');
+    else if (current.type === 'single' || current.type === 'multiple' || current.type === 'boolean') keyParts.push('<kbd>Enter</kbd> 提交');
+    if (state.special.focus) keyParts.push('<kbd>Esc</kbd> 退出专注');
+    var keyHint = keyParts.length ? '<p class="e4-keyhint"><span>键盘</span>' + keyParts.join('<i>·</i>') + '</p>' : '';
     return '<article class="e4-panel e4-question">' +
       navHtml +
       '<div class="e4-q-meta"><span class="e4-chip">' + escapeHtml(typeLabel(current.type)) + '</span>' +
@@ -1110,9 +1289,261 @@
       '<div class="e4-question-prompt">' + proseHtml((detail && detail.prompt) || current.prompt) + '</div>' +
       (current.type === 'multiple' ? '<p class="e4-hint">多选题：请选择所有正确选项（至少 2 项）。</p>' : '') +
       optionHtml + feedback +
+      (result && result.status === 'graded' && !result.correct && state.special.resultQuestionId === current.id ? specialDiagnosisHtml() : '') +
       '<div class="e4-question-actions">' + actions + '<button type="button" class="e4-btn" data-e4-special-feedback>反馈本题</button></div>' +
       '<p class="e4-footnote">提交后显示判定与参考答案；本页作答会计入 408 专项的真实作答记录（与课程练习分开统计）。</p>' +
+      keyHint +
       '</article>';
+  }
+  function reviewCauseLabel(cause) { return REVIEW_CAUSE_LABEL[cause] || '未标注'; }
+  function planDueText(item) {
+    if (item.status === 'mastered') return '已掌握';
+    if (item.status === 'pending') return '待判定';
+    if (item.overdue) return '已到回访时间';
+    if (!item.dueAt) return '';
+    var date = new Date(item.dueAt);
+    if (isNaN(date.getTime())) return '';
+    return (date.getMonth() + 1) + ' 月 ' + date.getDate() + ' 日回访';
+  }
+  function specialPlanHtml() {
+    if (state.special.planError) return '<p class="e4-meta">回访计划暂时读取失败：' + escapeHtml(state.special.planError) + '</p>';
+    var plan = state.special.plan;
+    if (!plan) return '<p class="e4-meta">回访计划已准备好，作答后按 2 / 3 天节奏提醒回访。</p>';
+    var counts = [['due', '待回访'], ['scheduled', '已排期'], ['pending', '待判定'], ['mastered', '已掌握']];
+    var summary = '<div class="e4-plan-counts">' + counts.map(function (pair) {
+      return '<span class="e4-plan-count is-' + pair[0] + '"><b>' + (Number(plan[pair[0]]) || 0) + '</b>' + pair[1] + '</span>';
+    }).join('') + '</div>';
+    var cid = state.special.courseId;
+    var items = (plan.questions || []).filter(function (item) { return item.courseId === cid; }).slice(0, 6);
+    var list = items.length ? items.map(function (item) {
+      var active = state.special.reviewTarget && state.special.reviewTarget.questionId === item.questionId;
+      var bare = String(item.prompt || '').replace(/<[^>]*>/g, ' ').slice(0, 46);
+      return '<button type="button" class="e4-plan-item' + (active ? ' is-active' : '') + '" data-e4-plan-open="' + escapeHtml(item.questionId) + '" aria-label="回访错题：' + escapeHtml(bare) + '">' +
+        '<span class="e4-plan-main"><b>' + escapeHtml(item.nodeTitle || item.topic || '408 错题') + '</b><small>' + escapeHtml(bare) + '</small></span>' +
+        '<span class="e4-plan-state is-' + escapeHtml(item.status || 'due') + '">' + escapeHtml(REVIEW_STATUS_LABEL[item.status] || item.status || '待回访') + '</span>' +
+        '<span class="e4-plan-due">' + escapeHtml(planDueText(item)) + (item.cause ? ' · ' + escapeHtml(reviewCauseLabel(item.cause)) : '') + '</span></button>';
+    }).join('') : '<p class="e4-meta">当前课程暂无错题回访，答错的题会自动出现在这里。</p>';
+    return summary + list + '<p class="e4-footnote">记录错因 → 同考点变式 → 2 天、3 天后回访；回访答对逐步升级，三次拿下标为已掌握。</p>';
+  }
+  function specialDiagnosisHtml() {
+    if (!state.special.resultQuestionId || !state.special.attemptId) return '';
+    var causes = ['concept', 'careless', 'method', 'calculation', 'other'];
+    var buttons = causes.map(function (key) {
+      var active = state.special.selectedCause === key;
+      return '<button type="button" class="e4-cause' + (active ? ' is-active' : '') + '" data-e4-cause="' + key + '" aria-pressed="' + active + '">' + escapeHtml(REVIEW_CAUSE_LABEL[key]) + '</button>';
+    }).join('');
+    var saved = state.special.diagnosisSaved ? '<span class="e4-chip e4-chip-ok">错因已记录</span>' : '';
+    var variants = '';
+    if (state.special.variantsLoading) variants = '<p class="e4-meta">正在同考点里找变式题…</p>';
+    else if (state.special.variantError) variants = '<p class="e4-meta">变式题暂时读取失败：' + escapeHtml(state.special.variantError) + '</p>';
+    else if (state.special.variants.length) {
+      variants = '<div class="e4-variant-list"><p class="e4-meta">同考点变式题（任选一道）：</p>' + state.special.variants.map(function (item, i) {
+        var bare = String(item.prompt || '').replace(/<[^>]*>/g, ' ').slice(0, 42);
+        return '<button type="button" class="e4-variant-item" data-e4-variant-start="' + escapeHtml(item.questionId) + '"><span><b>变式 ' + (i + 1) + '</b> · ' + escapeHtml(typeLabel(item.type)) + ' · ' + escapeHtml(item.topic || '同考点') + '<small>' + escapeHtml(bare) + '</small></span><em>去做 →</em></button>';
+      }).join('') + '</div>';
+    } else if (state.special.diagnosisSaved) variants = '<p class="e4-meta">同考点暂时没有可用的变式题，已记录错因并加入回访计划。</p>';
+    return '<section class="e4-diagnosis" aria-label="错因诊断"><div class="e4-diagnosis-head"><strong>这一步错在哪？</strong><span class="e4-meta">选一个原因，2 / 3 天后回访；也可以马上做一道同考点变式。</span></div>' +
+      '<div class="e4-cause-grid" role="group" aria-label="错因">' + buttons + '</div>' +
+      '<textarea class="e4-textarea e4-cause-note" data-e4-cause-note rows="2" maxlength="300" placeholder="补充一句当时的想法（可选）">' + escapeHtml(state.special.causeNote || '') + '</textarea>' +
+      '<div class="e4-diagnosis-actions"><button type="button" class="e4-btn e4-btn-primary" data-e4-cause-save' + (state.special.selectedCause && !state.special.diagnosisSaving ? '' : ' disabled') + '>' + (state.special.diagnosisSaving ? '保存中…' : '保存错因') + '</button>' + saved +
+      (state.special.diagnosisError ? '<span class="e4-diag-error" role="alert">' + escapeHtml(state.special.diagnosisError) + '</span>' : '') + '</div>' + variants + '</section>';
+  }
+  function specialVariantHtml() {
+    var v = state.special.variant;
+    if (!v) return '';
+    var back = '<button type="button" class="e4-btn" data-e4-variant-back>← 回到刚才的错题</button>';
+    if (v.loading) return '<article class="e4-panel e4-question"><p class="e4-detail-loading" role="status"><span class="e4-spinner" aria-hidden="true"></span><span>正在读取同考点变式题…</span></p><div class="e4-question-actions">' + back + '</div></article>';
+    if (v.error && !v.question) return '<article class="e4-panel e4-question"><div class="e4-banner e4-banner-warn" role="alert"><div><strong>变式题读取失败</strong><p>' + escapeHtml(v.error) + '</p></div></div><div class="e4-question-actions">' + back + '</div></article>';
+    var q = v.question;
+    var result = v.result || null;
+    var optionHtml = '';
+    if (q.type === 'single' || q.type === 'multiple' || q.type === 'boolean') {
+      var items = q.type === 'boolean' ? [['true', 'T', '正确'], ['false', 'F', '错误']] : (q.options || []).map(function (text, i) { return [String(i), String.fromCharCode(65 + i), String(text)]; });
+      var inputType = q.type === 'multiple' ? 'checkbox' : 'radio';
+      optionHtml = '<div class="e4-options" role="group" aria-label="变式题选项">' + items.map(function (item) {
+        return '<label class="e4-option"><input type="' + inputType + '" name="e4-variant-answer" value="' + escapeHtml(item[0]) + '"' + (result ? ' disabled' : '') + '><span class="e4-option-key">' + escapeHtml(item[1]) + '</span><span class="e4-option-text">' + escapeHtml(item[2]) + '</span></label>';
+      }).join('') + '</div>' + (q.type === 'multiple' ? '<p class="e4-hint">多选题：请选择所有正确选项（至少 2 项）。</p>' : '');
+    } else {
+      optionHtml = '<textarea class="e4-textarea" data-e4-variant-text rows="4" placeholder="写下你的答案或关键步骤"' + (result ? ' disabled' : '') + '>' + escapeHtml(v.answerText || '') + '</textarea>';
+    }
+    var feedback = '';
+    if (result) {
+      feedback = result.status === 'graded'
+        ? '<div class="e4-feedback ' + (result.correct ? 'is-good' : 'is-bad') + '" role="status"><strong>' + (result.correct ? '变式答对，掌握度升级' : '变式再试一次') + '</strong><p>你的答案：' + escapeHtml(formatAnswerValue(result.userAnswer, q)) + ' · 参考答案：' + escapeHtml(formatAnswerValue(result.correctAnswer, q)) + '</p>' + (result.explanation ? proseHtml(result.explanation) : '') + '</div>'
+        : '<div class="e4-feedback" role="status"><strong>已保存，待复核</strong><p>' + escapeHtml(result.feedback || '该题未自动判定，不记零分。') + '</p></div>';
+    }
+    return '<article class="e4-panel e4-question e4-variant-card">' +
+      '<div class="e4-q-meta"><span class="e4-chip e4-chip-ok">同考点变式</span><span class="e4-meta">' + escapeHtml(typeLabel(q.type)) + ' · ' + escapeHtml(q.topic || '') + ' · 由刚才的错题生成回访</span></div>' +
+      '<div class="e4-question-prompt">' + proseHtml(q.prompt || '') + '</div>' + optionHtml + feedback +
+      (v.error ? '<p class="e4-diag-error" role="alert">' + escapeHtml(v.error) + '</p>' : '') +
+      '<div class="e4-question-actions">' + (result ? '' : '<button type="button" class="e4-btn e4-btn-primary" data-e4-variant-submit' + (v.submitting ? ' disabled' : '') + '>' + (v.submitting ? '提交中…' : '提交变式') + '</button>') + back + '</div>' +
+      '<p class="e4-footnote">答对变式后，原错题会在 3 天后回访；下一次答对即标为已掌握。</p></article>';
+  }
+  function startSpecialVariant(questionId) {
+    if (!questionId) return;
+    var parentId = state.special.resultQuestionId || '';
+    if (!parentId) { toast('请先完成当前题目'); return; }
+    state.special.variant = { parentId: parentId, questionId: questionId, version: '', type: '', loading: true, error: '', question: null, result: null, submitting: false };
+    renderSpecial();
+    apiGet('/api/learning/space/catalog/questions/' + encodeURIComponent(questionId)).then(function (value) {
+      if (!mounted || !state.special.variant || state.special.variant.questionId !== questionId) return;
+      state.special.variant.question = value.question || null;
+      if (!state.special.variant.question) state.special.variant.error = '题目不存在或尚未发布';
+      state.special.variant.loading = false;
+      renderSpecial();
+    }).catch(function (error) {
+      if (!mounted || !state.special.variant || state.special.variant.questionId !== questionId) return;
+      state.special.variant.loading = false;
+      state.special.variant.error = error.message || '变式题读取失败';
+      renderSpecial();
+    });
+  }
+  function submitSpecialVariant() {
+    var v = state.special.variant;
+    if (!v || !v.question || v.submitting) return;
+    var q = v.question;
+    var answer;
+    if (q.type === 'single') {
+      var checked = target.querySelector('input[name="e4-variant-answer"]:checked');
+      if (!checked) { toast('请先选择一个选项'); return; }
+      answer = Number(checked.value);
+    } else if (q.type === 'multiple') {
+      var picks = Array.prototype.slice.call(target.querySelectorAll('input[name="e4-variant-answer"]:checked')).map(function (input) { return Number(input.value); });
+      if (picks.length < 2) { toast('多选题请至少选择 2 个选项'); return; }
+      answer = picks;
+    } else if (q.type === 'boolean') {
+      var bool = target.querySelector('input[name="e4-variant-answer"]:checked');
+      if (!bool) { toast('请选择正确或错误'); return; }
+      answer = bool.value === 'true';
+    } else {
+      var field = target.querySelector('[data-e4-variant-text]');
+      var text = field ? field.value.trim() : '';
+      if (!text) { toast('请写下你的答案或关键步骤'); return; }
+      v.answerText = text;
+      answer = text;
+    }
+    v.submitting = true;
+    v.error = '';
+    renderSpecial();
+    postJson('/api/learning/space/catalog/attempts', {
+      questionId: v.questionId,
+      questionVersion: q.version || v.version,
+      scene: q.scene || 'course',
+      answer: answer,
+      operationId: 'e4var-' + uuid(),
+      reviewParentQuestionId: v.parentId
+    }).then(function (value) {
+      if (!mounted || !state.special.variant || state.special.variant.questionId !== v.questionId) return;
+      var attempt = value.attempt || {};
+      var evidence = attempt.evidence || {};
+      state.special.variant.submitting = false;
+      state.special.variant.result = evidence.result || { status: 'pending-review' };
+      renderSpecial();
+      refreshSpecialPlan();
+    }).catch(function (error) {
+      if (!mounted || !state.special.variant || state.special.variant.questionId !== v.questionId) return;
+      state.special.variant.submitting = false;
+      state.special.variant.error = error.message || '提交失败';
+      renderSpecial();
+    });
+  }
+  function saveSpecialDiagnosis() {
+    if (!state.special.attemptId) { toast('请先完成本题再记录错因'); return; }
+    if (!state.special.selectedCause) { toast('请选择一个错因'); return; }
+    state.special.diagnosisSaving = true;
+    state.special.diagnosisError = '';
+    renderSpecial();
+    var nodeId = state.special.nodeId;
+    var qid = state.special.resultQuestionId;
+    var attemptId = state.special.attemptId;
+    var cause = state.special.selectedCause;
+    var note = state.special.causeNote || '';
+    var saved = false;
+    postJson('/api/learning/space/catalog/review/diagnose', { attemptId: attemptId, cause: cause, note: note }).then(function () {
+      if (!mounted) return null;
+      state.special.diagnosisSaving = false;
+      var record = specialRoundRecord(nodeId, qid);
+      if (!record || record.attemptId !== attemptId) { renderSpecial(); return null; }
+      saved = true;
+      rememberSpecialRound(nodeId, qid, { diagnosisSaved: true, selectedCause: cause, causeNote: note });
+      if (specialViewingQuestion(nodeId, qid, attemptId)) {
+        state.special.diagnosisSaved = true;
+        state.special.variantsLoading = true;
+        state.special.variantError = '';
+      }
+      renderSpecial();
+      return apiGet('/api/learning/space/catalog/review/variants?questionId=' + encodeURIComponent(qid) + '&exclude=' + encodeURIComponent(qid));
+    }).then(function (value) {
+      if (!mounted || !value) return;
+      var record = specialRoundRecord(nodeId, qid);
+      if (!record || record.attemptId !== attemptId) return;
+      var variants = value.variants || [];
+      rememberSpecialRound(nodeId, qid, { variants: variants, variantError: '' });
+      if (specialViewingQuestion(nodeId, qid, attemptId)) {
+        state.special.variants = variants.slice();
+        state.special.variantsLoading = false;
+        renderSpecial();
+      }
+      refreshSpecialPlan();
+    }).catch(function (error) {
+      if (!mounted) return;
+      state.special.diagnosisSaving = false;
+      var record = specialRoundRecord(nodeId, qid);
+      if (saved) {
+        var variantError = error.message || '变式题读取失败';
+        if (record && record.attemptId === attemptId) rememberSpecialRound(nodeId, qid, { variantError: variantError });
+        if (specialViewingQuestion(nodeId, qid, attemptId)) {
+          state.special.variantsLoading = false;
+          state.special.variantError = variantError;
+          renderSpecial();
+        }
+        return;
+      }
+      if (record && record.attemptId === attemptId && specialViewingQuestion(nodeId, qid, attemptId)) {
+        state.special.variantsLoading = false;
+        state.special.diagnosisError = error.message || '保存错因失败';
+        renderSpecial();
+      } else {
+        renderSpecial();
+        toast('保存错因失败：' + (error.message || '未知错误'));
+      }
+    });
+  }
+  function refreshSpecialPlan() {
+    apiGet('/api/learning/space/catalog/review/plan').then(function (value) {
+      if (!mounted) return;
+      state.special.plan = value || null;
+      state.special.planError = '';
+      renderSpecial();
+    }).catch(function (error) {
+      if (!mounted) return;
+      state.special.planError = error.message || '回访计划读取失败';
+      renderSpecial();
+    });
+  }
+  function openPlanQuestion(questionId) {
+    if (!questionId) return;
+    var item = null;
+    var planList = (state.special.plan && state.special.plan.questions) || [];
+    for (var i = 0; i < planList.length; i += 1) if (planList[i].questionId === questionId && planList[i].courseId === state.special.courseId) { item = planList[i]; break; }
+    var question = null;
+    for (var j = 0; j < state.special.questions.length; j += 1) if (state.special.questions[j].id === questionId) { question = state.special.questions[j]; break; }
+    if (!item || !question) { toast('该错题不在当前课程列表中'); return; }
+    var nodeId = item.nodeId || question.nodeId || '';
+    state.special.reviewItem = null;
+    state.special.nodeId = nodeId;
+    state.special.typeFilter = '';
+    forgetSpecialRound(nodeId, questionId);
+    setSpecialDraft(nodeId, questionId, []);
+    var filtered = specialFilteredQuestions();
+    var index = 0;
+    for (var k = 0; k < filtered.length; k += 1) if (filtered[k].id === questionId) { index = k; break; }
+    state.special.questionIndex = index;
+    state.special.reviewTarget = { questionId: questionId, stage: Number(item.stage) || 0 };
+    applySpecialRound(nodeId, questionId);
+    resetSpecialDetail();
+    replaceHash('space/exam408/special/' + encodeURIComponent(state.special.courseId) + '/' + encodeURIComponent(nodeId));
+    renderSpecial();
   }
   function formatAnswerValue(value, question) {
     if (value == null || value === '') return '未作答';
@@ -1158,6 +1589,68 @@
     try { localStorage.setItem(key, JSON.stringify(rows)); } catch (e) {}
     if (window.toast) window.toast('反馈已保存到本机，感谢指出问题');
   }
+  function toggleSpecialFocus() {
+    state.special.focus = !state.special.focus;
+    renderSpecial();
+  }
+  function syncSpecialOptionMarks() {
+    if (!target) return;
+    target.querySelectorAll('.e4-option').forEach(function (label) {
+      var input = label.querySelector('input[type="radio"], input[type="checkbox"]');
+      if (!input) return;
+      label.classList.toggle('is-checked', !!input.checked);
+    });
+  }
+  function handleSpecialKeydown(event) {
+    if (!mounted || !target) return;
+    if (event.defaultPrevented || event.isComposing) return;
+    if (document.querySelector('dialog[open], .e4-past-modal, [data-e4-dialog]')) return;
+    var key = event.key || '';
+    if (key === 'Escape') {
+      if (state.special.focus) {
+        event.preventDefault();
+        toggleSpecialFocus();
+      }
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    if (state.special.variant || state.special.reviewItem) return;
+    var active = document.activeElement;
+    if (active) {
+      var tag = (active.tagName || '').toLowerCase();
+      var isOption = !!(active.matches && active.matches('input[name="e4-special-answer"]'));
+      var onButton = tag === 'button';
+      if (!isOption && (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'a' || tag === 'summary' || active.isContentEditable)) return;
+    }
+    var current = specialCurrentQuestion();
+    if (!current) return;
+    var result = state.special.resultQuestionId === current.id ? state.special.result : null;
+    var lower = key.length === 1 ? key.toLowerCase() : key;
+    if (!result) {
+      if ((current.type === 'single' || current.type === 'multiple') && lower.length === 1 && lower >= 'a' && lower <= 'd') {
+        var optionIndex = lower.charCodeAt(0) - 97;
+        var input = target.querySelector('input[name="e4-special-answer"][data-e4-option="' + optionIndex + '"]');
+        if (input && !input.disabled) { event.preventDefault(); input.click(); }
+        return;
+      }
+      if (current.type === 'boolean' && (lower === 't' || lower === 'f')) {
+        var boolInput = target.querySelector('input[name="e4-special-answer"][data-e4-option="' + (lower === 't' ? 'true' : 'false') + '"]');
+        if (boolInput && !boolInput.disabled) { event.preventDefault(); boolInput.click(); }
+        return;
+      }
+      if (lower === 'Enter') {
+        if (onButton) return;
+        var submitButton = target.querySelector('[data-e4-special-submit]');
+        if (submitButton && !submitButton.disabled) { event.preventDefault(); submitButton.click(); }
+      }
+      return;
+    }
+    if (lower === 'Enter') {
+      if (onButton) return;
+      var nextButton = target.querySelector('[data-e4-special-next]');
+      if (nextButton) { event.preventDefault(); nextButton.click(); }
+    }
+  }
   function bindSpecial() {
     if (!target) return;
     target.querySelectorAll('[data-e4-subject]').forEach(function (button) {
@@ -1181,21 +1674,57 @@
     target.querySelectorAll('[data-e4-type-filter]').forEach(function (button) {
       button.onclick = function () {
         state.special.typeFilter = button.dataset.e4TypeFilter || '';
-        state.special.questionIndex = 0;
-        state.special.result = null;
-        state.special.resultQuestionId = '';
-        resetSpecialDetail();
-        renderSpecial();
+        showSpecialQuestionAt(0);
       };
     });
     var filters = target.querySelector('[data-e4-filters]');
     if (filters) filters.addEventListener('toggle', function () { state.special.filtersOpen = filters.open; });
     var toggleTree = target.querySelector('[data-e4-toggle-tree]');
     if (toggleTree) toggleTree.onclick = function () { state.special.treeOpen = !state.special.treeOpen; renderSpecial(); };
+    target.querySelectorAll('[data-e4-focus-toggle]').forEach(function (button) {
+      button.onclick = function () { toggleSpecialFocus(); };
+    });
+    target.querySelectorAll('.e4-option input[type="radio"], .e4-option input[type="checkbox"]').forEach(function (input) {
+      input.onchange = function () {
+        syncSpecialOptionMarks();
+        if (input.name !== 'e4-special-answer') return;
+        var question = specialCurrentQuestion();
+        if (!question) return;
+        var picks = Array.prototype.slice.call(target.querySelectorAll('input[name="e4-special-answer"]:checked')).map(function (item) { return item.value; });
+        setSpecialDraft(state.special.nodeId, question.id, picks);
+      };
+    });
     var submit = target.querySelector('[data-e4-special-submit]');
     if (submit) submit.onclick = submitSpecialAnswer;
+    target.querySelectorAll('[data-e4-cause]').forEach(function (button) {
+      button.onclick = function () {
+        var noteInput = target.querySelector('[data-e4-cause-note]');
+        if (noteInput) state.special.causeNote = noteInput.value;
+        state.special.selectedCause = button.dataset.e4Cause || '';
+        state.special.diagnosisError = '';
+        updateCurrentSpecialRound({ selectedCause: state.special.selectedCause, causeNote: state.special.causeNote });
+        renderSpecial();
+      };
+    });
+    var causeNote = target.querySelector('[data-e4-cause-note]');
+    if (causeNote) causeNote.oninput = function () {
+      state.special.causeNote = causeNote.value;
+      updateCurrentSpecialRound({ causeNote: state.special.causeNote });
+    };
+    var diagnoseSave = target.querySelector('[data-e4-cause-save]');
+    if (diagnoseSave) diagnoseSave.onclick = saveSpecialDiagnosis;
+    target.querySelectorAll('[data-e4-variant-start]').forEach(function (button) {
+      button.onclick = function () { startSpecialVariant(button.dataset.e4VariantStart || ''); };
+    });
+    var variantSubmit = target.querySelector('[data-e4-variant-submit]');
+    if (variantSubmit) variantSubmit.onclick = submitSpecialVariant;
+    var variantBack = target.querySelector('[data-e4-variant-back]');
+    if (variantBack) variantBack.onclick = function () { state.special.variant = null; renderSpecial(); };
+    target.querySelectorAll('[data-e4-plan-open]').forEach(function (button) {
+      button.onclick = function () { openPlanQuestion(button.dataset.e4PlanOpen || ''); };
+    });
     target.querySelectorAll('[data-e4-special-jump]').forEach(function (button) {
-      button.onclick = function () { state.special.questionIndex = Number(button.dataset.e4SpecialJump) || 0; state.special.resultQuestionId = ''; state.special.result = null; renderSpecial(); };
+      button.onclick = function () { showSpecialQuestionAt(Number(button.dataset.e4SpecialJump) || 0); };
     });
     var feedbackButton = target.querySelector('[data-e4-special-feedback]');
     if (feedbackButton) feedbackButton.onclick = function () { saveSpecialFeedback(specialCurrentQuestion()); };
@@ -1203,14 +1732,21 @@
     if (next) next.onclick = function () {
       var list = specialFilteredQuestions();
       if (!list.length) return;
-      state.special.questionIndex = (state.special.questionIndex + 1) % list.length;
-      state.special.result = null;
-      state.special.resultQuestionId = '';
-      resetSpecialDetail();
-      renderSpecial();
+      var nextIndex = (Math.min(state.special.questionIndex, list.length - 1) + 1) % list.length;
+      showSpecialQuestionAt(nextIndex);
     };
     var retry = target.querySelector('[data-e4-special-retry]');
-    if (retry) retry.onclick = function () { state.special.result = null; state.special.resultQuestionId = ''; renderSpecial(); };
+    if (retry) retry.onclick = function () {
+      var question = specialCurrentQuestion();
+      if (question) {
+        forgetSpecialRound(state.special.nodeId, question.id);
+        setSpecialDraft(state.special.nodeId, question.id, []);
+      }
+      applySpecialRound(state.special.nodeId, question ? question.id : '');
+      state.special.diagnosisSaving = false;
+      renderSpecial();
+    };
+    syncSpecialOptionMarks();
     ensureSpecialDetail();
     var back = target.querySelector('[data-e4-special-back]');
     if (back) back.onclick = function () { state.special.reviewItem = null; renderSpecial(); };
@@ -1256,21 +1792,41 @@
     }
     var button = target.querySelector('[data-e4-special-submit]');
     if (button) { button.disabled = true; button.textContent = '提交中…'; }
+    var reviewStage;
+    if (state.special.reviewTarget && state.special.reviewTarget.questionId === question.id) reviewStage = Math.min(2, (Number(state.special.reviewTarget.stage) || 0) + 1);
+    var nodeId = state.special.nodeId;
+    var questionId = question.id;
     postJson('/api/learning/space/catalog/attempts', {
       questionId: detail.id,
       questionVersion: detail.version,
-      scene: 'course',
+      scene: detail.scene || 'course',
       answer: answer,
+      reviewStage: reviewStage,
       operationId: 'e4sp-' + uuid()
     }).then(function (value) {
+      if (!mounted) return;
       var attempt = value.attempt || {};
       var evidence = attempt.evidence || {};
-      state.special.result = evidence.result || { status: 'pending-review' };
-      state.special.resultQuestionId = question.id;
-      renderSpecial();
+      rememberSpecialRound(nodeId, questionId, {
+        result: evidence.result || { status: 'pending-review' },
+        attemptId: attempt.id || '',
+        selectedCause: '', causeNote: '', diagnosisSaved: false,
+        variants: [], variantError: ''
+      });
+      setSpecialDraft(nodeId, questionId, []);
+      if (state.special.reviewTarget && state.special.reviewTarget.questionId === questionId) state.special.reviewTarget = null;
+      if (specialOnQuestion(nodeId, questionId)) {
+        applySpecialRound(nodeId, questionId);
+        renderSpecial();
+      }
+      refreshSpecialPlan();
     }).catch(function (error) {
-      if (button) { button.disabled = false; button.textContent = '提交答案'; }
-      toast('提交失败：' + error.message);
+      if (!mounted) return;
+      if (specialOnQuestion(nodeId, questionId)) {
+        var currentButton = target.querySelector('[data-e4-special-submit]');
+        if (currentButton) { currentButton.disabled = false; currentButton.textContent = '提交答案'; }
+      }
+      toast('提交失败：' + (error.message || '未知错误'));
     });
   }
 
@@ -1317,7 +1873,9 @@
   }
   function featuredCard(template, index) {
     var meta = templateMeta(template);
-    return '<article class="e4-featured-card"><div class="e4-featured-cover" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span><b>' + String(index + 1).padStart(2, '0') + '</b></div><div class="e4-featured-main"><div class="e4-featured-title"><h3>' + escapeHtml(meta.title) + '</h3>' + chip('已审核', 'ok') + '</div><p class="e4-meta">' + meta.questions + ' 题 · ' + meta.score + ' 分 · ' + meta.minutes + ' 分钟 · 原创 AI 卷</p><p class="e4-meta">开始考试后生成属于当前账号的独立快照；开考前后已作答记录互不影响。</p></div><button type="button" class="e4-btn e4-btn-primary" data-e4-start-template="' + escapeHtml(template.id) + '">开始考试</button></article>';
+    return '<article class="e4-featured-card e4-featured-card-v2"><div class="e4-featured-cover e4-cover-' + (index % 5) + '" aria-hidden="true">' +
+      '<span class="e4-cover-star">✦</span><span class="e4-cover-kicker">408 · 全真模拟</span><b>' + String(index + 1).padStart(2, '0') + '</b><i></i><span class="e4-cover-foot">STARWAY MOCK PAPER</span></div>' +
+      '<div class="e4-featured-main"><div class="e4-featured-title"><h3>' + escapeHtml(meta.title) + '</h3>' + chip('已审核', 'ok') + '</div><p class="e4-meta">' + meta.questions + ' 题 · ' + meta.score + ' 分 · ' + meta.minutes + ' 分钟 · 原创 AI 卷</p><p class="e4-meta">开始考试后生成属于当前账号的独立快照；开考前后已作答记录互不影响。</p></div><button type="button" class="e4-btn e4-btn-primary" data-e4-start-template="' + escapeHtml(template.id) + '">开始考试</button></article>';
   }
   function renderPapers() {
     if (!target) return;
@@ -1843,6 +2401,12 @@
     var composition = sections.map(function (section) {
       return section.title + ' ' + section.items.length + ' 题（第 ' + section.range + ' 题）· ' + section.points + ' 分';
     }).join('；');
+    var injections = paper.reviewInjections || [];
+    var injectionHtml = injections.length ? '<div class="e4-review-insert" role="note">' +
+      '<b>回访专练 · 本卷已插入 ' + injections.length + ' 道同考点新题</b>' +
+      '<span>来自你以往错过的知识点：' + injections.map(function (item) {
+        return escapeHtml(item.nodeTitle || item.nodeId || '知识点');
+      }).join('、') + '。答对后会推进对应错题的回访计划。</span></div>' : '';
     target.innerHTML = '<div class="e4-root">' +
       pageHead({
         eyebrow: 'MOCK EXAM · READY',
@@ -1855,6 +2419,7 @@
           '<p class="e4-meta">' + escapeHtml(shortId(paper.id)) + ' · ' + questions.length + ' 题 · ' + number(paper.total_score) + ' 分 · ' + number(paper.duration_minutes) + ' 分钟' + (paper.blueprintVersion ? ' · 蓝图 v' + escapeHtml(paper.blueprintVersion) : '') + '</p>' +
           '<p class="e4-meta e4-paper-id">试卷 ID：' + escapeHtml(paper.id) + '</p>' +
           '<p class="e4-meta">' + escapeHtml(composition) + '</p>' +
+          injectionHtml +
         '</div>' +
         '<div class="e4-ready-actions"><button type="button" class="e4-btn e4-btn-primary e4-btn-lg" data-e4-start>开始考试</button>' +
         '<a class="e4-btn" href="' + ROUTES.papers + '">返回列表</a></div>' +
@@ -1992,20 +2557,34 @@
       '<div class="e4-sit-toolbar"><div class="e4-mode-group" role="group" aria-label="作答模式">' +
         '<button type="button" class="e4-mode-btn is-active" data-e4-mode="paper" aria-pressed="true">整卷滚动</button>' +
         '<button type="button" class="e4-mode-btn" data-e4-mode="single" aria-pressed="false">单题模式</button></div>' +
-        '<div class="e4-sit-progress">已答 <b data-e4-answered>0</b> / ' + questions.length + ' · 标记 <b data-e4-marked-count>0</b></div>' +
+        '<div class="e4-sit-progress"><div class="e4-sit-progress-copy">已答 <b data-e4-answered>0</b> / ' + questions.length + ' · 标记 <b data-e4-marked-count>0</b></div>' +
+        '<div class="e4-sit-meter" role="progressbar" aria-label="作答进度" aria-valuemin="0" aria-valuemax="' + questions.length + '" aria-valuenow="0" data-e4-progress><i data-e4-progress-fill style="width:0%"></i></div></div>' +
         '<div class="e4-single-nav" data-e4-single-nav hidden><button type="button" class="e4-btn" data-e4-prev>上一题</button>' +
           '<span data-e4-single-label class="e4-meta">第 ' + state.exam.currentPos + ' 题</span>' +
           '<button type="button" class="e4-btn" data-e4-next>下一题</button></div>' +
+        '<button type="button" class="e4-btn e4-mobile-sheet-btn e4-toolbar-sheet-btn" data-e4-sheet-toggle aria-expanded="false" aria-controls="e4-sheet">答题卡</button>' +
+        '<div class="e4-sit-keys" aria-label="键盘快捷键：A 到 D 或 1 到 4 选择选项，左右方向键切换题目，M 标记题目，回车下一题"><kbd>A</kbd>–<kbd>D</kbd><span>选项</span><i>·</i><kbd>←</kbd><kbd>→</kbd><span>切题</span><i>·</i><kbd>M</kbd><span>标记</span><i>·</i><kbd>Enter</kbd><span>下一题</span></div>' +
         '<span class="e4-timeup-banner" data-e4-timeup hidden>考试时间已到，请交卷</span></div>' +
       '<div class="e4-sit-body">' +
         '<div class="e4-paper-scroll" data-e4-scroll><article class="e4-paper" aria-label="试卷正文">' + paperHtml + '</article></div>' +
-        '<aside class="e4-sheet" aria-label="答题卡"><div class="e4-sheet-head"><strong>答题卡</strong><span class="e4-meta" data-e4-sheet-count>已答 0 / ' + questions.length + '</span></div>' +
+        '<button type="button" class="e4-sheet-scrim" data-e4-sheet-close aria-label="关闭答题卡" tabindex="-1"></button>' +
+        '<aside class="e4-sheet" id="e4-sheet" data-e4-sheet-mode="all" aria-label="答题卡"><div class="e4-sheet-head"><strong>答题卡</strong><span class="e4-sheet-head-meta"><span class="e4-meta" data-e4-sheet-count>已答 0 / ' + questions.length + '</span><button type="button" class="e4-sheet-close" data-e4-sheet-close aria-label="关闭答题卡">收起</button></span></div>' +
+          '<div class="e4-sheet-tools"><div class="e4-sheet-filters" role="group" aria-label="答题卡筛选">' +
+            '<button type="button" class="e4-sheet-filter" data-e4-sheet-filter="all" aria-pressed="true">全部 <b data-e4-filter-count="all">' + questions.length + '</b></button>' +
+            '<button type="button" class="e4-sheet-filter" data-e4-sheet-filter="unanswered" aria-pressed="false">未答 <b data-e4-filter-count="unanswered">' + questions.length + '</b></button>' +
+            '<button type="button" class="e4-sheet-filter" data-e4-sheet-filter="marked" aria-pressed="false">标记 <b data-e4-filter-count="marked">0</b></button>' +
+          '</div><div class="e4-sheet-jumps">' +
+            '<button type="button" class="e4-sheet-jump" data-e4-jump="unanswered">下一道未答</button>' +
+            '<button type="button" class="e4-sheet-jump" data-e4-jump="marked" disabled>下一道标记</button>' +
+          '</div></div>' +
           '<div class="e4-sheet-scroll">' + sheetGroup('单项选择题', singlePositions) + sheetGroup('综合应用题', shortPositions) +
+            '<p class="e4-sheet-empty" data-e4-sheet-empty hidden>当前筛选下没有题目</p>' +
             '<div class="e4-sheet-legend"><span><i class="is-answered"></i>已答</span><span><i class="is-blank"></i>未答</span><span><i class="is-marked"></i>标记</span><span><i class="is-current"></i>当前</span></div>' +
             '<button type="button" class="e4-btn e4-btn-primary e4-sheet-submit" data-e4-submit>交卷</button>' +
             '<p class="e4-footnote">综合题交卷后记为待评，不虚构分数。</p>' +
           '</div></aside>' +
       '</div>' +
+      '<div class="e4-quick-nav" data-e4-quick-nav><button type="button" class="e4-quick-btn" data-e4-prev aria-label="上一题">← 上一题</button><span class="e4-quick-pos" data-e4-quick-pos>第 ' + state.exam.currentPos + ' 题 / 共 ' + questions.length + ' 题</span><button type="button" class="e4-quick-btn e4-mobile-sheet-btn e4-quick-sheet-btn" data-e4-sheet-toggle aria-expanded="false" aria-controls="e4-sheet">答题卡</button><button type="button" class="e4-quick-btn" data-e4-next aria-label="下一题">下一题 →</button></div>' +
       '</div>';
     bindSitting();
     refreshIndicators();
@@ -2065,10 +2644,11 @@
   function currentPositionFromScroll(scroller) {
     var blocks = scroller.querySelectorAll('.e4-q');
     if (!blocks.length) return 0;
-    var top = scroller.scrollTop + 120;
+    // 以滚动容器顶部为基准换算题目位置；题目 offsetTop 相对外层 .e4-sit，不含工具栏高度。
+    var top = scroller.getBoundingClientRect().top + 120;
     var current = number(blocks[0].dataset.pos);
     for (var i = 0; i < blocks.length; i += 1) {
-      if (blocks[i].offsetTop <= top) current = number(blocks[i].dataset.pos); else break;
+      if (blocks[i].getBoundingClientRect().top <= top) current = number(blocks[i].dataset.pos); else break;
     }
     return current;
   }
@@ -2100,16 +2680,14 @@
     }
   }
   function onSittingClick(event) {
-    var el = event.target.closest ? event.target.closest('[data-e4-goto],[data-e4-mark],[data-e4-save],[data-e4-submit],[data-e4-exit],[data-e4-mode],[data-e4-prev],[data-e4-next]') : null;
+    var el = event.target.closest ? event.target.closest('[data-e4-goto],[data-e4-mark],[data-e4-save],[data-e4-submit],[data-e4-exit],[data-e4-mode],[data-e4-prev],[data-e4-next],[data-e4-sheet-toggle],[data-e4-sheet-close],[data-e4-sheet-filter],[data-e4-jump]') : null;
     if (!el) return;
+    if (el.hasAttribute('data-e4-sheet-toggle')) { setSheetOpen(!sheetOpen()); return; }
+    if (el.hasAttribute('data-e4-sheet-close')) { setSheetOpen(false); return; }
+    if (el.hasAttribute('data-e4-sheet-filter')) { setSheetFilter(el.getAttribute('data-e4-sheet-filter')); return; }
+    if (el.hasAttribute('data-e4-jump')) { jumpToNext(el.getAttribute('data-e4-jump')); return; }
     if (el.hasAttribute('data-e4-goto')) {
-      var position = number(el.dataset.e4Goto);
-      if (state.exam.mode === 'single') setCurrentPosition(position, true);
-      else {
-        var block = target.querySelector('.e4-q[data-pos="' + position + '"]');
-        if (block) block.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        setCurrentPosition(position, false);
-      }
+      goToExamPosition(number(el.dataset.e4Goto));
       return;
     }
     if (el.hasAttribute('data-e4-mark')) { toggleMark(); return; }
@@ -2132,7 +2710,83 @@
     if (!positions.length) return;
     var index = positions.indexOf(state.exam.currentPos);
     index = Math.max(0, Math.min(positions.length - 1, (index < 0 ? 0 : index) + delta));
-    setCurrentPosition(positions[index], true);
+    var nextPosition = positions[index];
+    setCurrentPosition(nextPosition, true);
+    if (state.exam.mode !== 'single') {
+      var block = target.querySelector('.e4-q[data-pos="' + nextPosition + '"]');
+      if (block) block.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  }
+  function sheetOpen() {
+    var sit = target && target.querySelector('.e4-sit');
+    return !!(sit && sit.classList.contains('is-sheet-open'));
+  }
+  function setSheetOpen(open) {
+    var sit = target && target.querySelector('.e4-sit');
+    if (!sit) return;
+    sit.classList.toggle('is-sheet-open', !!open);
+    target.querySelectorAll('[data-e4-sheet-toggle]').forEach(function (button) {
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (open) {
+      var close = target.querySelector('.e4-sheet-close');
+      if (close) close.focus();
+    }
+  }
+  function setSheetFilter(mode) {
+    var sheet = target && target.querySelector('.e4-sheet');
+    if (!sheet) return;
+    sheet.setAttribute('data-e4-sheet-mode', mode === 'unanswered' || mode === 'marked' ? mode : 'all');
+    applySheetFilter();
+  }
+  function applySheetFilter() {
+    if (!target) return;
+    var sheet = target.querySelector('.e4-sheet');
+    if (!sheet) return;
+    var mode = sheet.getAttribute('data-e4-sheet-mode') || 'all';
+    var visible = 0;
+    sheet.querySelectorAll('.e4-sheet-group').forEach(function (group) {
+      var shown = 0;
+      group.querySelectorAll('.e4-sheet-num').forEach(function (button) {
+        var hide = mode === 'unanswered' ? button.classList.contains('is-answered') : mode === 'marked' ? !button.classList.contains('is-marked') : false;
+        button.hidden = hide;
+        if (!hide) shown += 1;
+      });
+      group.hidden = shown === 0;
+      visible += shown;
+    });
+    target.querySelectorAll('[data-e4-sheet-filter]').forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-e4-sheet-filter') === mode ? 'true' : 'false');
+    });
+    var empty = target.querySelector('[data-e4-sheet-empty]');
+    if (empty) empty.hidden = visible !== 0;
+  }
+  function goToExamPosition(position) {
+    var pos = number(position);
+    if (!examQuestionById(pos)) return;
+    if (sheetOpen()) setSheetOpen(false);
+    if (state.exam.mode === 'single') {
+      setCurrentPosition(pos, true);
+      return;
+    }
+    var block = target.querySelector('.e4-q[data-pos="' + pos + '"]');
+    if (block && block.scrollIntoView) block.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    setCurrentPosition(pos, false);
+  }
+  function jumpToNext(kind) {
+    var positions = examPositions();
+    if (!positions.length) return;
+    var current = state.exam.currentPos;
+    var ordered = positions.filter(function (position) { return position > current; }).concat(positions.filter(function (position) { return position <= current; }));
+    var found = null;
+    for (var i = 0; i < ordered.length; i += 1) {
+      var position = ordered[i];
+      var item = examQuestionById(position);
+      var match = kind === 'marked' ? !!state.exam.marked[position] : !!(item && !examAnswerFilled(item));
+      if (match) { found = position; break; }
+    }
+    if (found == null) { toast(kind === 'marked' ? '当前没有标记题目' : '所有题目都已作答'); return; }
+    goToExamPosition(found);
   }
   function setExamMode(mode) {
     state.exam.mode = mode === 'single' ? 'single' : 'paper';
@@ -2162,6 +2816,8 @@
     });
     var label = target.querySelector('[data-e4-single-label]');
     if (label) label.textContent = '第 ' + state.exam.currentPos + ' 题';
+    var quickPos = target.querySelector('[data-e4-quick-pos]');
+    if (quickPos) quickPos.textContent = '第 ' + state.exam.currentPos + ' 题 / 共 ' + ((state.exam.paper.questions || []).length) + ' 题';
     var markButton = target.querySelector('[data-e4-mark]');
     if (markButton) {
       var marked = !!state.exam.marked[state.exam.currentPos];
@@ -2293,6 +2949,11 @@
     target.querySelectorAll('[data-e4-marked-count]').forEach(function (el) { el.textContent = String(marked); });
     var sheetCount = target.querySelector('[data-e4-sheet-count]');
     if (sheetCount) sheetCount.textContent = '已答 ' + answered + ' / ' + total;
+    var percent = total ? Math.round((answered / total) * 100) : 0;
+    var meter = target.querySelector('[data-e4-progress]');
+    if (meter) meter.setAttribute('aria-valuenow', String(percent));
+    var meterFill = target.querySelector('[data-e4-progress-fill]');
+    if (meterFill) meterFill.style.width = percent + '%';
     target.querySelectorAll('[data-e4-goto]').forEach(function (button) {
       var position = number(button.dataset.e4Goto);
       var item = examQuestionById(position);
@@ -2308,6 +2969,73 @@
     }
     var label = target.querySelector('[data-e4-single-label]');
     if (label) label.textContent = '第 ' + state.exam.currentPos + ' 题';
+    var quickPos = target.querySelector('[data-e4-quick-pos]');
+    if (quickPos) quickPos.textContent = '第 ' + state.exam.currentPos + ' 题 / 共 ' + total + ' 题';
+    var unanswered = Math.max(0, total - answered);
+    target.querySelectorAll('[data-e4-filter-count]').forEach(function (el) {
+      var key = el.getAttribute('data-e4-filter-count');
+      el.textContent = String(key === 'marked' ? marked : key === 'unanswered' ? unanswered : total);
+    });
+    target.querySelectorAll('[data-e4-jump]').forEach(function (button) {
+      var key = button.getAttribute('data-e4-jump');
+      button.disabled = key === 'marked' ? marked === 0 : unanswered === 0;
+    });
+    applySheetFilter();
+  }
+  function handleSittingKeydown(event) {
+    if (!mounted || !target) return;
+    if (event.defaultPrevented || event.isComposing) return;
+    var sit = target.querySelector('.e4-sit');
+    if (!sit) return;
+    if (target.querySelector('[data-e4-dialog]')) return;
+    var key = event.key || '';
+    if (sheetOpen()) {
+      if (key === 'Escape') {
+        event.preventDefault();
+        setSheetOpen(false);
+      }
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    if (state.exam.expired || !state.exam.paper) return;
+    var active = document.activeElement;
+    var tag = active ? (active.tagName || '').toLowerCase() : '';
+    var inputType = tag === 'input' ? (active.type || 'text').toLowerCase() : '';
+    if (active && (active.isContentEditable || tag === 'textarea' || tag === 'select' || (tag === 'input' && inputType !== 'radio' && inputType !== 'checkbox'))) return;
+    var lower = key.length === 1 ? key.toLowerCase() : key;
+    if (lower === 'm') {
+      event.preventDefault();
+      toggleMark();
+      return;
+    }
+    if (lower === 'Enter') {
+      if (tag === 'button' || tag === 'a' || tag === 'summary') return;
+      event.preventDefault();
+      stepSingle(1);
+      return;
+    }
+    if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      event.preventDefault();
+      stepSingle(key === 'ArrowLeft' ? -1 : 1);
+      return;
+    }
+    var index = -1;
+    if (lower.length === 1 && lower >= 'a' && lower <= 'd') index = lower.charCodeAt(0) - 97;
+    else if (lower.length === 1 && lower >= '1' && lower <= '4') index = Number(lower) - 1;
+    if (index < 0) return;
+    var item = examQuestionById(state.exam.currentPos);
+    if (!item || !item.body || item.body.type !== 'single') return;
+    var input = target.querySelector('.e4-q[data-pos="' + state.exam.currentPos + '"] input[data-e4-opt][value="' + index + '"]');
+    if (!input || input.disabled) return;
+    event.preventDefault();
+    input.click();
+  }
+  function positionListText(positions) {
+    var shown = positions.slice(0, 12);
+    var text = '第 ' + shown.join('、') + ' 题';
+    if (positions.length > shown.length) text = text.slice(0, -1) + ' 等';
+    return text;
   }
   function showExamDialog(options) {
     var existing = target && target.querySelector('[data-e4-dialog]');
@@ -2318,28 +3046,36 @@
     holder.innerHTML = '<div class="e4-dialog" role="dialog" aria-modal="true" aria-labelledby="e4-dialog-title">' +
       '<h2 id="e4-dialog-title">' + escapeHtml(options.title) + '</h2>' +
       '<div class="e4-dialog-body">' + options.body + '</div>' +
-      '<div class="e4-dialog-actions"><button type="button" class="e4-btn" data-e4-dialog-cancel>' + escapeHtml(options.cancelLabel || '取消') + '</button>' +
+      '<div class="e4-dialog-actions">' + (options.extraLabel ? '<button type="button" class="e4-btn e4-dialog-extra" data-e4-dialog-extra>' + escapeHtml(options.extraLabel) + '</button>' : '') +
+      '<button type="button" class="e4-btn" data-e4-dialog-cancel>' + escapeHtml(options.cancelLabel || '取消') + '</button>' +
       '<button type="button" class="e4-btn e4-btn-primary" data-e4-dialog-confirm>' + escapeHtml(options.confirmLabel || '确认') + '</button></div></div>';
     (target.querySelector('.e4-sit') || target).appendChild(holder);
     var close = function () { holder.remove(); };
     holder.querySelector('[data-e4-dialog-cancel]').onclick = function () { close(); if (options.onCancel) options.onCancel(); };
     holder.querySelector('[data-e4-dialog-confirm]').onclick = function () { close(); options.onConfirm(); };
+    var extra = holder.querySelector('[data-e4-dialog-extra]');
+    if (extra) extra.onclick = function () { close(); if (options.onExtra) options.onExtra(); };
     holder.addEventListener('keydown', function (event) { if (event.key === 'Escape') close(); });
-    var confirm = holder.querySelector('[data-e4-dialog-confirm]');
-    if (confirm) confirm.focus();
+    var focusTarget = extra || holder.querySelector('[data-e4-dialog-confirm]');
+    if (focusTarget) focusTarget.focus();
   }
   function confirmSubmit() {
     if (!state.exam.paper || state.exam.submitting) return;
-    var total = (state.exam.paper.questions || []).length;
+    var questions = state.exam.paper.questions || [];
+    var total = questions.length;
     var answered = answeredCount();
-    var shortPoints = ((state.exam.paper.questions || []).filter(function (item) {
+    var blankPositions = questions.filter(function (item) { return !examAnswerFilled(item); }).map(function (item) { return number(item.position); });
+    var shortPoints = questions.filter(function (item) {
       return item.body && isShortType(item.body.type) && !examAnswerFilled(item);
-    })).reduce(function (sum, item) { return sum + number(item.points); }, 0);
+    }).reduce(function (sum, item) { return sum + number(item.points); }, 0);
     showExamDialog({
       title: '确认交卷？',
       body: '<p>已答 ' + answered + ' / ' + total + ' 题，标记 ' + markedCount() + ' 题。交卷后不可修改答案。</p>' +
+        (blankPositions.length ? '<p>未答 ' + blankPositions.length + ' 题：' + positionListText(blankPositions) + '</p>' : '<p>全部题目已作答。</p>') +
         '<p>综合题交卷后记为待评（未作答综合题 ' + shortPoints + ' 分）；本报告不虚构综合题得分。</p>',
       confirmLabel: '确认交卷',
+      extraLabel: blankPositions.length ? '先去补未答' : '',
+      onExtra: function () { if (blankPositions.length) goToExamPosition(blankPositions[0]); },
       onConfirm: doSubmitExam
     });
   }
@@ -2657,5 +3393,9 @@
         '<p class="e4-meta">AI 诊断 / 自动归因未接入：本页不生成模型结论，也不推测未作答考点的水平。</p></section></div>';
   }
 
+  if (typeof document !== 'undefined') {
+    document.addEventListener('keydown', handleSpecialKeydown);
+    document.addEventListener('keydown', handleSittingKeydown);
+  }
   root.XueyaExam408 = { mount: mount, unmount: unmount };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

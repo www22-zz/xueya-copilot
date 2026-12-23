@@ -16,6 +16,7 @@ from pathlib import Path
 
 from .catalog import CatalogRepository
 from .common import AppError, digest, dumps, require, utc_now
+from .exam_state import catalog_active_question_ids
 from .objective_questions import grade as grade_objective
 from .objective_questions import validate as validate_objective
 
@@ -38,6 +39,59 @@ COMPREHENSIVE_SLOTS = (
 SUBJECT_SCORES = {'数据结构': 45, '计算机组成原理': 45, '操作系统': 35, '计算机网络': 25}
 SHORT_TYPES = ('short', 'comprehensive')
 MAX_ANSWER_CHARS = 20000
+REVIEW_INJECTION_LIMIT = 4
+REVIEW_INJECTION_PER_SUBJECT = 2
+REVIEW_CHAPTER_KEYWORDS = {
+    '数据结构': (
+        ('ds-c01', ('绪论', '复杂度', '渐进', '算法与程序')),
+        ('ds-c02', ('线性表', '顺序表', '链表')),
+        ('ds-c03', ('栈', '队列')),
+        ('ds-c04', ('串', 'KMP', '数组', '矩阵', '广义表', '字符串')),
+        ('ds-c05', ('树', '二叉树', '堆', '哈夫曼', '并查集')),
+        ('ds-c06', ('图', '拓扑', '关键路径', '最短路径', '最小生成树', '连通')),
+        ('ds-c07', ('查找', '折半', '二分', '哈希', '散列', 'B树', 'B+树')),
+        ('ds-c08', ('排序', '归并', '希尔', '基数', '桶排序', '计数')),
+    ),
+    '计算机组成原理': (
+        ('co-c02', ('数据表示', '运算', '校验', '浮点', '补码', '溢出', '海明', 'CRC', '奇偶',
+                    '乘法', '除法', '移码', '原码', '反码', '字节序', '机器数', '定点', 'IEEE', 'ALU', '加法器')),
+        ('co-c07', ('存储层次', '局部性', '平均访存', '多级Cache', 'AMAT', '写策略与一致性')),
+        ('co-c05', ('CPU', '流水线', '控制器', '微程序', '微指令', '数据通路', '指令周期', '加速比',
+                    '寄存器', '单周期', '多周期', '异常')),
+        ('co-c04', ('指令格式', '指令编码', '寻址', '机器级', '机器码', '汇编', 'CISC', 'RISC', '指令系统', '操作码', 'x86')),
+        ('co-c03', ('存储', 'Cache', '主存', 'DRAM', 'SRAM', 'TLB', '虚拟存储', '页式', '地址映射', '替换算法')),
+        ('co-c06', ('总线', 'I/O', 'IO', '中断', 'DMA', '接口', '程序查询', '通道', '设备')),
+        ('co-c01', ('概述', '性能', 'CPI', 'MIPS', 'Amdahl', '系统层次', '冯', '存储程序', '发展')),
+    ),
+    '操作系统': (
+        ('os-c01', ('概述', '概念与功能', '内核态', '用户态', '系统调用', '中断异常', '引导', '分类', '发展', '结构与')),
+        ('os-c03', ('调度', '处理机', '时间片', 'SJF', 'HRRN', '优先级', '饥饿', '多处理机')),
+        ('os-c04', ('同步', '互斥', '信号量', 'PV', '管程', '临界区', '前趋', '条件变量')),
+        ('os-c05', ('死锁', '银行家', '资源分配图')),
+        ('os-c02', ('进程', '线程', 'PCB', '上下文', '通信', '管道', 'fork', 'exec', '僵尸', '孤儿', 'clone', 'IPC')),
+        ('os-c07', ('虚拟内存', '页面置换', '缺页', '抖动', 'FIFO', 'LRU', 'Belady', '工作集', '写时复制', '请求分页')),
+        ('os-c06', ('内存管理', '分页', '分段', '页表', '地址变换', '地址转换', '连续分配', '动态分区')),
+        ('os-c08', ('文件', '目录', '索引', '链接', 'inode', '打开文件表', '位示图', '空闲空间', '虚拟文件系统')),
+        ('os-c09', ('I/O', 'IO', '设备', '缓冲', 'SPOOLing', '磁盘', 'DMA', '通道', 'SSD', '输入输出')),
+    ),
+    '计算机网络': (
+        ('cn-c10', ('网络安全', '安全应用层', 'TLS', 'HTTPS', 'SSL', '加密', '签名', '哈希', '防火墙',
+                    '攻击', '密钥', 'Cookie', 'CSP', 'SSH', 'DNSSEC', '重放', '证书', '口令')),
+        ('cn-c09', ('应用层', 'DNS', 'HTTP', 'FTP', 'SMTP', '电子邮件', 'Web', 'CDN', 'URL')),
+        ('cn-c08', ('传输层', 'TCP', 'UDP')),
+        ('cn-c07', ('路由协议', '路由算法', 'RIP', 'OSPF', 'BGP', '组播', 'IGMP', '移动IP', '距离向量', '链路状态')),
+        ('cn-c06', ('网络层', 'IPv4', 'IPv6', 'IP地址', '子网', 'CIDR', 'ARP', 'DHCP', 'ICMP', 'NAT', 'NAPT',
+                    '路由表', '分片', '转发', 'TTL', '最长前缀匹配', '路由聚合', '默认网关')),
+        ('cn-c03', ('数据链路层', '链路层', '组帧', '帧定界', '差错', 'CRC', '海明', '检错', '纠错', '滑动窗口',
+                    'GBN', 'SR', '停止-等待', '停止等待', '后退N帧', '透明传输', '字节填充')),
+        ('cn-c04', ('局域网', 'CSMA', '以太网', 'VLAN', '交换机', '生成树', '802.11', '介质访问', 'MAC', '冲突域', '广播域')),
+        ('cn-c05', ('广域网', 'PPP', 'HDLC', '网桥')),
+        ('cn-c02', ('物理层', '奈奎斯特', '香农', '编码', '调制', '传输介质', '信道', '复用', '数据交换',
+                    '电路交换', '报文交换', '分组交换', 'CDMA', '基带', '频带', '码元', '波特率', '传输速率', '曼彻斯特')),
+        ('cn-c01', ('体系结构', '分层', '封装', 'PDU', '服务与协议', '协议、服务', '网络性能', '性能指标',
+                    '时延', 'RTT', '带宽时延积', '拓扑', '网络概念', '网络组成')),
+    ),
+}
 
 
 class ExamBlueprintError(AppError):
@@ -182,7 +236,7 @@ class CatalogExamService:
     # ------------------------------------------------------------------ pool
     def _pool(self):
         rows = self.db.all(
-            "SELECT q.id,v.subject,v.type,v.prompt,v.options_json,v.parts_json,v.answer_json,v.explanation,"
+            "SELECT q.id,v.subject,v.type,v.topic,v.prompt,v.options_json,v.parts_json,v.answer_json,v.explanation,"
             "q.current_version,v.content_hash FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version "
             "WHERE q.status='active' AND q.visibility='public_fixed' AND q.scene='exam408' "
             "AND v.subject IN ('数据结构','计算机组成原理','操作系统','计算机网络') "
@@ -243,6 +297,83 @@ class CatalogExamService:
         return {'parts': normalized, 'answer': answer}
 
     # --------------------------------------------------------------- assembly
+    @staticmethod
+    def _infer_knowledge_node(subject, topic):
+        """Map legacy questions without explicit links to their chapter node."""
+        text = str(topic or '').strip().lower()
+        if not text:
+            return ''
+        for node_id, keywords in REVIEW_CHAPTER_KEYWORDS.get(str(subject or '').strip(), ()):
+            if any(keyword.lower() in text for keyword in keywords):
+                return node_id
+        return ''
+
+    def _review_injection_plan(self, owner_id, ordered_rows, *, active_ids):
+        """Pick recent missed knowledge points that can return as fresh questions.
+
+        A point only qualifies when a different approved question in the same
+        published pool tests it; the source wrong question itself is never
+        enough, so a review injection always brings a new context.
+        """
+        candidates = self.repo.review_candidates(owner_id, limit=500)
+        rows_by_id = {row['id']: row for row in ordered_rows}
+        pool_ids = set(rows_by_id)
+        links = self.db.all(
+            "SELECT qk.question_id,qk.node_id,n.title AS node_title "
+            "FROM question_knowledge qk JOIN questions q ON q.id=qk.question_id AND q.current_version=qk.question_version "
+            "LEFT JOIN knowledge_nodes n ON n.id=qk.node_id")
+        row_nodes = {}
+        node_titles = {}
+        for link in links:
+            if link['question_id'] in pool_ids:
+                row_nodes.setdefault(link['question_id'], []).append((link['node_id'], link['node_title'] or link['node_id']))
+                node_titles.setdefault(link['node_id'], link['node_title'] or link['node_id'])
+        for row in ordered_rows:
+            if row['id'] in row_nodes:
+                continue
+            fallback = self._infer_knowledge_node(row.get('subject'), row.get('topic'))
+            if fallback:
+                if fallback not in node_titles:
+                    node = self.db.one('SELECT title FROM knowledge_nodes WHERE id=?', (fallback,))
+                    node_titles[fallback] = (node['title'] or fallback) if node else fallback
+                row_nodes[row['id']] = [(fallback, node_titles[fallback])]
+        plan = []
+        seen_nodes = set()
+        for candidate in candidates:
+            source_id = candidate['questionId']
+            node_id = candidate['nodeId'] or self._infer_knowledge_node(candidate.get('subject'), candidate.get('topic'))
+            if not node_id or node_id in seen_nodes or source_id in active_ids:
+                continue
+            siblings = []
+            node_title = node_titles.get(node_id, node_id)
+            for row in ordered_rows:
+                if row['id'] == source_id or row['id'] in active_ids:
+                    continue
+                for linked_node, title in row_nodes.get(row['id'], ()):
+                    if linked_node == node_id:
+                        siblings.append(row['id'])
+                        node_title = title
+                        break
+            if not siblings:
+                continue
+            seen_nodes.add(node_id)
+            plan.append({'nodeId': node_id, 'nodeTitle': node_title, 'sourceQuestionId': source_id,
+                         'lastWrongAt': candidate['lastWrongAt'], 'subject': rows_by_id[siblings[0]]['subject'],
+                         'siblings': set(siblings)})
+        chosen, counts = [], {}
+        for per_subject in range(1, REVIEW_INJECTION_PER_SUBJECT + 1):
+            for item in plan:
+                if len(chosen) >= REVIEW_INJECTION_LIMIT:
+                    break
+                if item in chosen:
+                    continue
+                subject = item['subject']
+                if counts.get(subject, 0) >= per_subject:
+                    continue
+                chosen.append(item)
+                counts[subject] = counts.get(subject, 0) + 1
+        return chosen
+
     def create_standard(self, owner_id, *, seed=None):
         blueprint = load_blueprint()
         seed = str(seed) if seed is not None and str(seed) else utc_now()
@@ -257,6 +388,9 @@ class CatalogExamService:
                 ordered['single'].append(row)
         for kind in ordered:
             ordered[kind].sort(key=lambda row: (digest([seed, row['id'], kind]), row['id']))
+        active_ids = catalog_active_question_ids(self.db, owner_id)
+        review_targets = self._review_injection_plan(
+            owner_id, [row for kind in ('single', 'comprehensive') for row in ordered[kind]], active_ids=active_ids)
         payload_cache = {}
         selected = []
         used = set()
@@ -276,6 +410,29 @@ class CatalogExamService:
         for slot in slots:
             subject, kind, points = slot['subject'], slot['type'], slot['points']
             chosen = None
+            injection = None
+            for target in review_targets:
+                if target['subject'] != subject or target.get('used'):
+                    continue
+                for row in ordered[kind]:
+                    if row['subject'] != subject or row['id'] in used or row['id'] not in target['siblings']:
+                        continue
+                    if row['id'] in active_ids:
+                        continue
+                    payload = payload_for(row, kind, points)
+                    if payload is None:
+                        continue
+                    chosen = {'row': row, 'slot': slot, 'payload': payload, 'points': points,
+                              'injection': target}
+                    injection = target
+                    break
+                if chosen is not None:
+                    break
+            if chosen is not None:
+                injection['used'] = True
+                used.add(chosen['row']['id'])
+                selected.append(chosen)
+                continue
             for row in ordered[kind]:
                 if row['subject'] != subject or row['id'] in used:
                     continue
@@ -317,6 +474,14 @@ class CatalogExamService:
                        'questionVersion': item['row']['current_version'], 'type': item['slot']['type'],
                        'subject': item['slot']['subject'], 'points': item['points']} for item in selected],
         }
+        review_injections = [{'position': item['slot']['position'], 'questionId': item['row']['id'],
+                              'questionVersion': item['row']['current_version'],
+                              'nodeId': item['injection']['nodeId'], 'nodeTitle': item['injection']['nodeTitle'],
+                              'sourceQuestionId': item['injection']['sourceQuestionId'],
+                              'sourceLastWrongAt': item['injection']['lastWrongAt']}
+                             for item in selected if item.get('injection')]
+        if review_injections:
+            source['reviewInjections'] = review_injections
         with self.db.transaction():
             self.db.execute('INSERT OR IGNORE INTO exam_blueprints(id,version,mode,exam_code,total_score,duration_minutes,'
                             'status,definition_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)',
@@ -386,6 +551,9 @@ class CatalogExamService:
         payload['blueprintVersion'] = reference.get('blueprintVersion')
         payload['auditGateVersion'] = reference.get('auditGateVersion')
         payload['snapshotHash'] = paper['snapshot_hash']
+        injections = reference.get('reviewInjections')
+        payload['reviewInjections'] = [{'nodeId': item.get('nodeId', ''), 'nodeTitle': item.get('nodeTitle', '')}
+                                       for item in injections if isinstance(item, dict)] if isinstance(injections, list) else []
         now = server_now()
         payload['remainingSeconds'] = None
         payload['expired'] = False
@@ -561,9 +729,13 @@ class CatalogExamService:
             responses = {row['question_id']: json.loads(row['answer_json'])
                          for row in self.db.all('SELECT question_id,answer_json FROM paper_responses WHERE paper_id=?', (paper_id,))}
             scores = {} if expired else self._validated_self_scores(rows, self_scores)
+            injections = self._reference(paper).get('reviewInjections') or []
+            injection_by_question = {item['questionId']: item for item in injections
+                                     if isinstance(item, dict) and item.get('questionId') and item.get('sourceQuestionId')}
             results = []
             objective = 0.0
             pending_points = 0.0
+            promoted_sources = set()
             stamp = utc_now()
             for row in rows:
                 body = json.loads(row['body_snapshot'])
@@ -612,7 +784,32 @@ class CatalogExamService:
                           'invalid-answer': 'deterministic-v1'}.get(item['status'], 'deterministic-v1')
                 evidence = {'exam': True, 'paperId': paper_id, 'position': item['position'],
                             'status': item['status'], 'settledAfterDeadline': expired, 'recordedAt': stamp}
+                injection = injection_by_question.get(item['questionId'])
+                if injection:
+                    evidence['reviewParentQuestionId'] = injection['sourceQuestionId']
+                    evidence['reviewInjection'] = True
+                    full_score = item.get('score') is not None and float(item.get('score') or 0) >= float(item.get('points') or 0) - 1e-6
+                    review_correct = item.get('correct') is True or (
+                        item.get('status') in ('self-assessed', 'ai-assisted-reference') and full_score)
+                    if review_correct:
+                        promoted_sources.add(injection['sourceQuestionId'])
+                    else:
+                        evidence['reviewStage'] = 0
+                        evidence['reviewStageAt'] = stamp
                 self._write_attempt(owner_id, paper_id, item, method=method, status=item['status'], evidence=evidence)
+            for source_id in sorted(promoted_sources):
+                parent_attempt = self.db.one('SELECT id,evidence_json FROM attempts WHERE owner_id=? AND question_id=? '
+                                             'ORDER BY created_at DESC, rowid DESC LIMIT 1', (owner_id, source_id))
+                if parent_attempt is None:
+                    continue
+                parent_evidence = json.loads(parent_attempt['evidence_json'] or '{}')
+                previous_stage = parent_evidence.get('reviewStage')
+                previous_stage = previous_stage if type(previous_stage) is int else 0
+                if previous_stage < 2:
+                    parent_evidence['reviewStage'] = max(1, previous_stage)
+                    parent_evidence['reviewStageAt'] = stamp
+                    self.db.execute('UPDATE attempts SET evidence_json=? WHERE id=?',
+                                    (dumps(parent_evidence), parent_attempt['id']))
             self.db.execute('UPDATE papers SET status=?,submitted_at=?,result_json=?,revision=revision+1,updated_at=? WHERE id=? AND status=?',
                             ('submitted', stamp, dumps(report), stamp, paper_id, 'running'))
         return self.get(owner_id, paper_id)

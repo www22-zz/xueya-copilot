@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .account_scope import account_owner
@@ -45,6 +46,25 @@ QUESTION_VISIBILITIES = ('public_fixed', 'personal', 'candidate', 'legacy_compat
 # exam408 (it can never be smuggled in as course/algorithm history). Paper attempts
 # remain disabled here: exam papers are written by CatalogExamService.
 ATTEMPT_SCENES = ('course', 'algorithm', 'exam408')
+REVIEW_CAUSES = ('concept', 'careless', 'method', 'calculation', 'other')
+REVIEW_DUE_DAYS = (2, 3)
+
+
+def _review_time(value):
+    text = str(value or '').strip()
+    if not text:
+        return datetime.now(timezone.utc)
+    try:
+        if text.endswith('Z'):
+            text = text[:-1] + '+00:00'
+        parsed = datetime.fromisoformat(text)
+        return parsed.astimezone(timezone.utc) if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return datetime.now(timezone.utc)
+
+
+def _review_iso(value):
+    return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 PUBLIC_REVIEW_STATUSES = ('approved',)
 _QUERY_UNSET = object()
 PUBLIC_LICENSE_STATUSES = ('original', 'authorized', 'public_domain', 'cc_by', 'cc_by_sa', 'local_reference')
@@ -948,7 +968,7 @@ class CatalogRepository:
         row = self.question_row(question_id)
         require(row is not None, 'QUESTION_NOT_FOUND')
         require(self._question_allowed(owner_id, row), 'QUESTION_FORBIDDEN')
-        payload = {key: row[key] for key in ('question_id', 'version', 'type', 'course_id', 'subject', 'topic',
+        payload = {key: row[key] for key in ('question_id', 'version', 'type', 'scene', 'course_id', 'subject', 'topic',
                                              'prompt', 'difficulty', 'source_type', 'review_status')}
         payload['id'] = payload.pop('question_id')
         payload['options'] = json.loads(row['options_json']) if row['options_json'] else None
@@ -996,6 +1016,25 @@ class CatalogRepository:
         else:
             score, max_score, status = None, None, 'pending'
             evidence = {'result': {'status': 'pending-review', 'method': 'not-implemented-stage01'}}
+        stage = value.get('reviewStage')
+        if stage is not None:
+            require(type(stage) is int and 0 <= stage <= 2, 'INVALID_REVIEW_STAGE')
+            evidence['reviewStage'] = stage
+        parent_id = value.get('reviewParentQuestionId')
+        if parent_id is not None:
+            require(isinstance(parent_id, str) and 0 < len(parent_id) <= 120, 'INVALID_REVIEW_PARENT')
+            parent = self.question_row(parent_id)
+            require(parent is not None and (parent_id == question_id or self._question_allowed(owner_id, parent)),
+                    'QUESTION_FORBIDDEN')
+            evidence['reviewParentQuestionId'] = parent_id
+        correct = status == 'graded' and (evidence.get('result') or {}).get('correct') is True
+        if status == 'graded':
+            if stage is not None:
+                evidence['reviewStage'] = stage if correct else 0
+            elif not correct:
+                evidence['reviewStage'] = 0
+            if 'reviewStage' in evidence:
+                evidence['reviewStageAt'] = created
         with self.db.transaction():
             self.db.execute('INSERT INTO attempts(id,owner_id,scene,question_id,question_version,paper_id,answer_json,score,max_score,grading_method,grading_status,duration_ms,evidence_json,idempotency_key,request_hash,created_at) '
                             'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -1005,7 +1044,175 @@ class CatalogRepository:
                              value.get('durationMs'), dumps(evidence), operation, request_hash, created))
             self.db.execute('INSERT INTO attempt_responses(attempt_id,part_id,answer_json,score,feedback) VALUES(?,?,?,?,?)',
                             (attempt_id, '', dumps(value.get('answer')), score, ''))
+            if parent_id and parent_id != question_id and correct:
+                parent_attempt = self.db.one('SELECT id,evidence_json FROM attempts WHERE owner_id=? AND question_id=? '
+                                             'ORDER BY created_at DESC, rowid DESC LIMIT 1', (owner_id, parent_id))
+                if parent_attempt:
+                    parent_evidence = json.loads(parent_attempt['evidence_json'] or '{}')
+                    previous_stage = parent_evidence.get('reviewStage')
+                    previous_stage = previous_stage if type(previous_stage) is int else 0
+                    if previous_stage < 2:
+                        parent_evidence['reviewStage'] = max(1, previous_stage)
+                        parent_evidence['reviewStageAt'] = created
+                        self.db.execute('UPDATE attempts SET evidence_json=? WHERE id=?',
+                                        (dumps(parent_evidence), parent_attempt['id']))
         return self.get_attempt(owner_id, attempt_id)
+
+    def _review_cause(self, attempt):
+        diagnosis = (attempt.get('evidence') or {}).get('diagnosis') or {}
+        cause = diagnosis.get('cause') if diagnosis.get('cause') in REVIEW_CAUSES else None
+        note = str(diagnosis.get('note') or '')[:300]
+        return cause, note, bool(cause)
+
+    def diagnose_attempt(self, owner_id, attempt_id, value):
+        attempt = self.get_attempt(owner_id, attempt_id)
+        cause = str(value.get('cause') or '').strip()
+        require(cause in REVIEW_CAUSES, 'INVALID_REVIEW_CAUSE')
+        note = str(value.get('note') or '').strip()[:300]
+        wrong = attempt['grading_status'] == 'pending' or attempt['score'] is None or \
+            attempt['score'] < (attempt['max_score'] or 0)
+        require(wrong, 'ATTEMPT_NOT_WRONG')
+        evidence = attempt['evidence'] or {}
+        evidence['diagnosis'] = {'cause': cause, 'note': note, 'confirmedAt': utc_now()}
+        self.db.execute('UPDATE attempts SET evidence_json=? WHERE id=? AND owner_id=?',
+                        (dumps(evidence), attempt_id, owner_id))
+        return self.get_attempt(owner_id, attempt_id)
+
+    def review_variants(self, owner_id, question_id, *, exclude=''):
+        row = self.question_row(question_id)
+        require(row is not None, 'QUESTION_NOT_FOUND')
+        require(self._question_allowed(owner_id, row), 'QUESTION_FORBIDDEN')
+        link = self.db.one('SELECT node_id FROM question_knowledge WHERE question_id=? '
+                           'ORDER BY node_id LIMIT 1', (question_id,))
+        node_id = link['node_id'] if link else None
+        if not node_id:
+            return {'questionId': question_id, 'nodeId': None, 'variants': []}
+        candidates = self.db.all('SELECT q.id,q.current_version,q.owner_id,q.visibility,q.status '
+                                 'FROM questions q JOIN question_knowledge qk ON qk.question_id=q.id '
+                                 'WHERE qk.node_id=? AND q.id!=? ORDER BY q.id LIMIT 24',
+                                 (node_id, question_id))
+        active = set()
+        username = self._exam_username(owner_id)
+        if username:
+            from .exam_state import active_question_ids
+            active = active_question_ids(self.db, username)
+        gate = self.audit_gate_version()
+        publications = self._publication_map([item['id'] for item in candidates], gate)
+        variants = []
+        for candidate in candidates:
+            qid = candidate['id']
+            if qid == exclude or qid in active:
+                continue
+            item = self.question_row(qid, candidate['current_version'])
+            if item is None or item.get('scene') != row.get('scene'):
+                continue
+            if not self._question_allowed(owner_id, item, gate=gate, publications=publications):
+                continue
+            variants.append({'questionId': qid, 'version': item['version'], 'type': item['type'],
+                             'prompt': item['prompt'], 'topic': item['topic'],
+                             'difficulty': item['difficulty'], 'nodeId': node_id})
+            if len(variants) >= 6:
+                break
+        return {'questionId': question_id, 'nodeId': node_id, 'variants': variants}
+
+    def _review_attempt_map(self, owner_id):
+        latest = {}
+        stage_base = {}
+        attempt_counts = {}
+        for row in self.db.all('SELECT * FROM attempts WHERE owner_id=? ORDER BY created_at, rowid', (owner_id,)):
+            qid = row['question_id']
+            attempt_counts[qid] = attempt_counts.get(qid, 0) + 1
+            latest[qid] = row
+            evidence = json.loads(row['evidence_json'] or '{}')
+            if evidence.get('reviewStage') == 0:
+                stage_base[qid] = row['created_at']
+        return latest, stage_base, attempt_counts
+
+    def review_plan(self, owner_id):
+        payload = self.review_questions(owner_id, limit=500)
+        latest, stage_base, attempt_counts = self._review_attempt_map(owner_id)
+        now = datetime.now(timezone.utc)
+        items = []
+        counts = {'due': 0, 'scheduled': 0, 'pending': 0, 'mastered': 0}
+        next_due = None
+        for item in payload.get('questions') or []:
+            qid = item['questionId']
+            attempt = latest.get(qid)
+            if attempt is None:
+                continue
+            evidence = json.loads(attempt['evidence_json'] or '{}')
+            stage = evidence.get('reviewStage')
+            if type(stage) is not int:
+                stage = 0
+            stage = max(0, min(2, stage))
+            base = _review_time(evidence.get('reviewStageAt') or stage_base.get(qid) or attempt['created_at'])
+            due_at = base + timedelta(days=REVIEW_DUE_DAYS[stage]) if stage < 2 else None
+            cause, note, diagnosed = self._review_cause({'evidence': evidence})
+            row = dict(item)
+            row.update({'stage': stage, 'reviewStage': stage, 'cause': cause, 'causeNote': note,
+                        'diagnosed': diagnosed, 'dueAt': _review_iso(due_at) if due_at else None,
+                        'dueDays': REVIEW_DUE_DAYS[stage] if stage < 2 else 0,
+                        'overdue': bool(due_at and due_at <= now), 'attemptCount': attempt_counts.get(qid, 0)})
+            if stage >= 2:
+                row['status'] = 'mastered'
+            elif row['lastAttempt']['gradingStatus'] != 'graded':
+                row['status'] = 'pending'
+            elif due_at <= now:
+                row['status'] = 'due'
+            else:
+                row['status'] = 'scheduled'
+            counts[row['status']] += 1
+            if row['status'] in ('due', 'scheduled') and due_at is not None:
+                if next_due is None or due_at < next_due:
+                    next_due = due_at
+            items.append(row)
+        items.sort(key=lambda row: ({'due': 0, 'scheduled': 1, 'pending': 2, 'mastered': 3}[row['status']],
+                                    row['dueAt'] or '9999'))
+        return {'questions': items, **counts, 'count': len(items),
+                'nextDueAt': _review_iso(next_due) if next_due else None,
+                'causes': list(REVIEW_CAUSES)}
+
+    def review_candidates(self, owner_id, *, node_id='', exclude='', limit=2):
+        rows = self.db.all('SELECT a.* FROM attempts a JOIN questions q ON q.id=a.question_id '
+                           'WHERE a.owner_id=? AND a.rowid IN ('
+                           '  SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER ('
+                           '    PARTITION BY question_id ORDER BY created_at DESC, rowid DESC) rn '
+                           '    FROM attempts WHERE owner_id=?) WHERE rn=1)'
+                           ' ORDER BY a.created_at DESC, a.rowid DESC', (owner_id, owner_id))
+        active = set()
+        username = self._exam_username(owner_id)
+        if username:
+            from .exam_state import active_question_ids
+            active = active_question_ids(self.db, username)
+        out = []
+        for attempt in rows:
+            qid = attempt['question_id']
+            if qid == exclude or qid in active:
+                continue
+            wrong = attempt['grading_status'] == 'pending' or attempt['score'] is None or \
+                attempt['score'] < (attempt['max_score'] or 0)
+            if not wrong:
+                continue
+            link = self.db.one('SELECT node_id FROM question_knowledge WHERE question_id=? '
+                               'ORDER BY node_id LIMIT 1', (qid,))
+            if node_id and (not link or link['node_id'] != node_id):
+                continue
+            source = self.db.one('SELECT scene,type,prompt,topic,subject,difficulty,visibility,owner_id,review_status,license_status '
+                                 'FROM questions q JOIN question_versions v ON v.question_id=q.id AND v.version=q.current_version '
+                                 'WHERE q.id=? AND q.status=?', (qid, 'active'))
+            if source is None or source['scene'] != 'exam408':
+                continue
+            out.append({'questionId': qid, 'version': attempt['question_version'], 'type': source['type'],
+                        'prompt': source['prompt'], 'topic': source['topic'], 'subject': source['subject'],
+                        'difficulty': source['difficulty'], 'nodeId': link['node_id'] if link else '',
+                        'lastWrongAt': attempt['created_at']})
+            if len(out) >= int(limit):
+                break
+        return out
+
+    def review_node_for(self, question_id):
+        link = self.db.one('SELECT node_id FROM question_knowledge WHERE question_id=? ORDER BY node_id LIMIT 1', (question_id,))
+        return link['node_id'] if link else ''
 
     def get_attempt(self, owner_id, attempt_id):
         row = self.db.one('SELECT * FROM attempts WHERE id=?', (attempt_id,))
