@@ -566,7 +566,6 @@ html[data-theme-preset] .lh-bank-count { color: var(--tp-dim); }
 html[data-theme-preset] .lh-bank-row { background: var(--tp-surface); border-color: var(--tp-line); color: var(--tp-text); }
 html[data-theme-preset] .lh-bank-row:hover,
 html[data-theme-preset] .lh-bank-row:focus-visible { border-color: var(--tp-accent); background: var(--tp-surface-2); }
-html[data-theme-preset] .lh-bank-type { color: var(--tp-accent); background: color-mix(in srgb, var(--tp-accent) 12%, transparent); }
 html[data-theme-preset] .lh-bank-main strong { color: var(--tp-text); }
 html[data-theme-preset] .lh-bank-main small { color: var(--tp-dim); }
 html[data-theme-preset] .lh-bank-row > .material-symbols-outlined { color: var(--tp-dim); }

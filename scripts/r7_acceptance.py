@@ -54,6 +54,7 @@ def main():
         page.locator('[data-lh-tab="bank"]').click(); page.wait_for_timeout(7000)
         bank_count = page.locator('.lh-bank-row').count()
         check('题库标签互斥（书架隐藏）', bank_count > 0 and page.locator('[data-ccv-open-course]').count() == 0, bank_count)
+        check('AI Agent 首组显示九章', page.locator('.lh-bank-grid').first.locator('.lh-bank-row').count() == 9)
         check('课程题库读取 1453 道', '1453' in page.locator('[data-lh-bank-count]').inner_text(), page.locator('[data-lh-bank-count]').inner_text())
         shot(page, '03-课程题库')
         first_href = page.locator('.lh-bank-row').first.get_attribute('href')

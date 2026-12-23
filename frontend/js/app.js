@@ -341,8 +341,9 @@
     courseSection.classList.toggle('is-current-section', inCourses);
     courseSection.classList.remove('active');
     courseSection.removeAttribute('aria-current');
-    const coursePage = location.hash.split('/')[2];
-    const currentSubpage = ['videos', 'bank'].includes(coursePage) ? coursePage : 'shelf';
+    const [, , coursePage, courseTab] = location.hash.split('/');
+    const currentSubpage = coursePage === 'videos' ? 'videos'
+      : coursePage === 'bank' || courseTab === 'practice' ? 'bank' : 'shelf';
     $$('[data-course-nav]').forEach(link => {
       if (inCourses && link.dataset.courseNav === currentSubpage) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
