@@ -311,9 +311,10 @@
       cards.forEach(function (card, i) {
         var dx = rects[0].left - rects[i].left;
         var dy = rects[0].top - rects[i].top;
-        play(card, 'translate(' + dx + 'px,' + dy + 'px) scale(.18)', 640, Math.min(i, 9) * 20);
+        play(card, 'translate(' + dx + 'px,' + dy + 'px) scale(.18)', 320, Math.min(i, 9) * 14);
+        progress.watch(card);
       });
-      timer = setTimeout(unlock, 820);
+      timer = setTimeout(unlock, 380);
     } else Array.from(first.children).forEach(progress.watch);
     var nextStart = 0;
     observer = new IntersectionObserver(function (entries) {
@@ -324,8 +325,9 @@
         observer.unobserve(card);
         card.classList.remove('is-pending');
         nextStart = Math.max(now, nextStart);
-        play(card, 'translateY(28px) scale(.94)', 460, nextStart - now);
-        nextStart += 70;
+        play(card, 'translateY(22px) scale(.96)', 280, nextStart - now);
+        progress.watch(card);
+        nextStart += 35;
       });
     }, { threshold: .15 });
     host.querySelectorAll('.lh-bank-course ~ .lh-bank-course .lh-bank-row').forEach(function (card) {
@@ -375,13 +377,13 @@
     var badges = ['single', 'multiple', 'fill', 'short', 'code', 'boolean', 'comprehensive']
       .filter(function (type) { return types.has(type); })
       .map(function (type) { return root.XueyaCourseCenter.typeBadge({ type: type }); }).join('');
-    return '<a class="lh-bank-row" href="' + esc(href) + '">' +
+    return '<article class="lh-bank-row">' +
       '<span class="lh-bank-meta"><span class="lh-bank-type">第 ' + String(chapter.number).padStart(2, '0') +
       ' 章</span>' + (isBankSearch() ? '匹配 ' : '') + items.length + ' 道题</span>' +
       '<span class="lh-bank-title"><strong>' + esc(chapter.title) + '</strong>' + chapterStars(chapter.levels) + '</span>' +
       chapterProgress(chapter) +
       '<span class="lh-bank-footer"><span class="lh-bank-badges">' + badges + '</span>' +
-      '<span class="lh-bank-action">进入练习<span aria-hidden="true">→</span></span></span></a>';
+      '<a class="lh-bank-action" href="' + esc(href) + '">进入练习<span aria-hidden="true">→</span></a></span></article>';
   }
   function unmount() {
     stopBankMotion();

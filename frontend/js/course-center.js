@@ -3218,17 +3218,17 @@
   var progressRuns = new Map(), progressFrame = 0;
   function createProgressRun(target, now, previous) {
     var from = previous ? previous.value : 0;
-    var duration = previous ? 520 : Math.min(3000, 1300 + 17 * target);
+    var duration = previous ? 240 : Math.min(480, 260 + 4 * target);
     var elapsed = 0, last = now;
     return {
       value: from, target: target,
       advance: function (time, reduced) {
-        // A slow first paint should not skip the first few counts.
         var step = Math.max(0, time - last);
         last = time;
-        elapsed += Math.min(step, 40, duration / (1.6 * Math.max(1, Math.abs(target - from))));
+        elapsed += Math.min(step, 48);
         var t = reduced || this.value === target ? 1 : Math.min(1, elapsed / duration);
-        this.value = t === 1 ? target : from + (target - from) * t * (1.6 - .6 * t);
+        var eased = 1 - Math.pow(1 - t, 3);
+        this.value = t === 1 ? target : from + (target - from) * eased;
         return t < 1;
       }
     };

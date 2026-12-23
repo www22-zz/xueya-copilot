@@ -34,7 +34,7 @@
   .lh-bank-row{transition:translate 180ms ease-out}
   .lh-bank-grid:not(.is-entering) .lh-bank-row:hover{translate:0 -5px;box-shadow:inset 0 1px rgba(255,255,255,.1),0 6px 12px rgba(4,9,23,.15),0 16px 32px rgba(4,9,23,.22)}
 }
-.lh-bank-row:hover,.lh-bank-row:focus-visible{border-color:#bcb0f8;background:#202838}
+.lh-bank-row:hover{border-color:rgba(148,163,184,.38);background:#202838}
 .lh-bank-meta,.lh-bank-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--tp-dim,#a3aec2)}
 .lh-bank-type{font-size:12px;font-weight:600;color:#bec5ff;background:#404574;border-radius:8px;padding:4px 9px}
 .lh-bank-row strong{font-size:18px;line-height:1.45;overflow-wrap:anywhere}
@@ -53,11 +53,14 @@
 .lh-bank-action{
   display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;
   padding:7px 13px;border-radius:999px;color:#d3d7ff;font-size:13px;font-weight:600;
+  text-decoration:none;cursor:pointer;
   background:linear-gradient(#4d5387,#404574 62%,#393e6b);
-  box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #171b4240,0 2px 0 #252a52,0 5px 10px #060b213d
+  box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #171b4240,0 2px 0 #252a52,0 5px 10px #060b213d;
+  transition:background .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease
 }
-.lh-bank-row:is(:hover,:focus-visible) .lh-bank-action{background:linear-gradient(#5c649e,#4a5088);color:#fff}
-.lh-bank-row:active .lh-bank-action{box-shadow:inset 0 2px 4px #171b4266;background:#404574}
+.lh-bank-action:is(:hover,:focus-visible){background:linear-gradient(#646cb0,#4e5594);color:#fff;transform:translateY(-1px);box-shadow:inset 0 1px 1px #ffffff55,0 3px 0 #252a52,0 8px 16px #060b2155}
+.lh-bank-action:focus-visible{outline:2px solid var(--tp-accent,#bcb0f8);outline-offset:2px}
+.lh-bank-action:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #171b4266;background:#404574}
 @container (max-width:900px){.lh-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:590px){.lh-bank-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
 .lh-loading,.lh-empty,.lh-error,.lh-note{padding:18px 2px;color:#97a3b8;font-size:13px}
