@@ -69,6 +69,12 @@
   }
   function toast(message) { if (typeof root.toast === 'function') root.toast(message); }
 
+  var subjectMeta = {
+    '数据结构': { icon: 'account_tree', tone: 'blue' },
+    '计算机组成原理': { icon: 'developer_board', tone: 'violet' },
+    '操作系统': { icon: 'terminal', tone: 'cyan' },
+    '计算机网络': { icon: 'public', tone: 'green' }
+  };
   var SUBJECTS = [
     { id: 'course-data-structures', name: '数据结构', abbr: 'DS' },
     { id: 'course-computer-organization', name: '计算机组成原理', abbr: 'CO' },
@@ -92,11 +98,11 @@
     years: { index: null, detail: null, year: '', past: null, pastError: '' },
     special: {
       courses: null, mastery: null, review: null, courseId: '', nodeId: '',
-      graph: null, questions: [], courseCounts: {}, typeFilter: '', questionIndex: 0,
+      graph: null, questions: [], typeFilter: '', questionIndex: 0,
       detail: null, detailId: '', detailLoading: '', detailError: '',
       result: null, resultQuestionId: '', reviewItem: null,
       favorites: [], favoriteAvailable: true, favoriting: false, indexStats: null,
-      openChapters: {}, treeOpen: true, filtersOpen: false,
+      chapterId: "", view: "guide", expanded: true, treeOpen: true,
       plan: null, planError: '', attemptId: '', selectedCause: '', causeNote: '',
       diagnosisSaving: false, diagnosisSaved: false, diagnosisError: '',
       variants: [], variantsLoading: false, variantError: '', reviewTarget: null, variant: null,
@@ -206,7 +212,7 @@
       (options.eyebrow ? '<p class="e4-eyebrow">' + escapeHtml(options.eyebrow) + '</p>' : '') +
       '<h1 class="e4-title">' + escapeHtml(options.title || '408 考研') + '</h1>' +
       (options.sub ? '<p class="e4-sub">' + options.sub + '</p>' : '') +
-      '</div>' + actions + '</div></header>';
+      '</div>' + (options.quote ? '<blockquote class="ccv-practice-quote" lang="en">“' + escapeHtml(options.quote) + '”</blockquote>' : '') + actions + '</div></header>';
   }
   function linkButton(href, label, variant) {
     return '<a class="e4-btn' + (variant ? ' ' + variant : '') + '" href="' + href + '">' + label + '</a>';
@@ -228,6 +234,7 @@
 
   /* --------------------------------------------------------------- 路由入口 */
   function mount(el, pieces) {
+    clearDrillEffects();
     target = el; mounted = true; seq += 1;
     stopAiPolling();
     leaveSitting();
@@ -248,6 +255,7 @@
     openHomeRoute();
   }
   function unmount() {
+    clearDrillEffects();
     mounted = false; seq += 1;
     stopAiPolling();
     if (state.exam.timer) { clearInterval(state.exam.timer); state.exam.timer = null; }
@@ -369,12 +377,6 @@
     }
     var diffDays = Math.max(0, Math.ceil((new Date(savedDate + 'T00:00:00').getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000));
 
-    var subjectMeta = {
-      '数据结构': { icon: 'account_tree', tone: 'blue' },
-      '计算机组成原理': { icon: 'developer_board', tone: 'violet' },
-      '操作系统': { icon: 'terminal', tone: 'cyan' },
-      '计算机网络': { icon: 'public', tone: 'green' }
-    };
     var progressHtml = SUBJECTS.map(function (subject) {
       var course = masteryForSubject(mastery, subject.name);
       var meta = subjectMeta[subject.name] || { icon: 'menu_book', tone: 'blue' };
@@ -741,15 +743,52 @@
     });
   }
   /* ------------------------------------------------------------ 3. 考点专项 */
+  function openDrillSubjects() {
+    var token = ++seq;
+    state.special.courseId = '';
+    state.special.nodeId = '';
+    state.special.detailLoading = '';
+    state.special.focus = false;
+    setLoading('正在读取四科进度…');
+    apiGet('/api/learning/space/catalog/mastery').then(function (mastery) {
+      if (!guard(token)) return;
+      var topics = {
+        DS: '线性表、树与图、查找与排序',
+        CO: '数据表示、存储系统、指令与处理器',
+        OS: '进程与线程、内存管理、文件系统',
+        CN: '物理层、数据链路层、网络层与传输层'
+      };
+      var cards = SUBJECTS.map(function (item) {
+        var course = (mastery.courses || []).find(function (c) { return c.courseId === item.id; });
+        var done = course && number(course.attempted);
+        var total = course && number(course.questionCount);
+        var percent = pct(done, total);
+        return '<a class="e4-drill-card" href="' + ROUTES.special + '/' + item.id + '" data-e4-subject="' + item.id + '">' +
+          '<span class="e4-drill-emblem material-symbols-outlined" aria-hidden="true">' + subjectMeta[item.name].icon + '</span>' +
+          '<h2>' + item.name + '</h2><p>' + topics[item.abbr] + '</p>' +
+          (course ? '<div class="e4-drill-stat">已作答 ' + done + ' / ' + total + ' 题<strong>' + percent + '%</strong></div>' +
+            '<progress aria-label="' + item.name + '作答进度" max="' + (total || 1) + '" value="' + done + '"></progress>' :
+            '<p>进度暂不可用</p>') +
+          '<span class="e4-drill-go">进入练习 <span aria-hidden="true">→</span></span></a>';
+      });
+      target.innerHTML = '<div class="e4-root">' + pageHead({
+        back: { href: ROUTES.home, label: '备考中心' }, eyebrow: 'TOPIC DRILL',
+        title: '408 考点专项', sub: '选择一门科目，开始章节练习。',
+        quote: 'One concept at a time, four subjects within reach.'
+      }) + '<nav class="e4-drill-grid" aria-label="选择科目">' + cards.join('') + '</nav></div>';
+    }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
+  }
+
   function openSpecialRoute(courseId, nodeId) {
+    clearDrillEffects();
     currentRetry = function () { openSpecialRoute(courseId, nodeId); };
     var subject = subjectByCourse(courseId);
-    var cid = subject ? courseId : (state.special.courseId || SUBJECTS[0].id);
+    if (!subject) return openDrillSubjects();
+    var cid = subject.id;
+    var progressRequest = apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/progress').catch(function () { return null; });
     var token = ++seq;
     setLoading('正在读取四科考点与题库…');
-    var courseQuestionRequests = SUBJECTS.map(function (item) {
-      return apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(item.id) + '/questions').catch(function () { return { questions: [] }; });
-    });
+    var questionsRequest = apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/questions');
     var planRequest = apiGet('/api/learning/space/catalog/review/plan').catch(function () { return null; });
     Promise.all([
       apiGet('/api/learning/space/catalog/courses'),
@@ -757,15 +796,10 @@
       apiGet('/api/learning/space/catalog/review').catch(function () { return { questions: [], count: 0 }; }),
       apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/graph'),
       apiGet('/api/learning/space/catalog/exam-frequency').catch(function () { return null; }),
-      apiGet('/api/learning/space/catalog/favorites').catch(function () { return { favorites: [], available: false }; })
-    ].concat(courseQuestionRequests).concat([planRequest])).then(function (values) {
+      apiGet('/api/learning/space/catalog/favorites').catch(function () { return { favorites: [], available: false }; }),
+      questionsRequest, planRequest, progressRequest
+    ]).then(function (values) {
       if (!guard(token)) return;
-      var counts = {}, lists = {};
-      SUBJECTS.forEach(function (item, index) {
-        var payload = values[6 + index] || { questions: [] };
-        lists[item.id] = payload.questions || [];
-        counts[item.id] = lists[item.id].length;
-      });
       state.special.courses = values[0];
       state.special.mastery = values[1];
       state.special.review = values[2];
@@ -775,26 +809,40 @@
       state.special.favorites = (values[5] && values[5].favorites) || [];
       state.special.favoriteAvailable = !!(values[5] && values[5].available);
       state.special.favoriting = false;
-      state.special.questions = lists[cid] || [];
-      state.special.courseCounts = counts;
+      state.special.questions = values[6].questions || [];
       state.special.detail = null;
       state.special.detailId = '';
       state.special.detailLoading = '';
       state.special.detailError = '';
-      var nodes = specialLeafNodes();
-      var wanted = null;
-      if (nodeId) for (var i = 0; i < nodes.length; i += 1) if (nodes[i].id === nodeId) { wanted = nodeId; break; }
-      if (!wanted) {
-        for (var j = 0; j < nodes.length; j += 1) {
-          if (specialNodeQuestions(nodes[j].id).length) { wanted = nodes[j].id; break; }
+      var progress = values[8];
+      state.special.answered = new Set(((progress && progress.latest) || []).map(function (row) { return row.question_id; }));
+      var wanted = specialLeafNodes().find(function (node) { return node.id === nodeId; });
+      var chapters = specialChapters();
+      var chapter = chapters.find(function (item) { return item.id === nodeId; }) || chapters[0];
+      state.special.chapterId = wanted ? wanted.parent_id : (chapter && chapter.id);
+      state.special.nodeId = wanted ? wanted.id : '';
+      state.special.view = wanted ? 'node' : 'guide';
+      state.special.typeFilter = '';
+      state.special.expanded = true;
+      state.special.side = false;
+      state.special.treeOpen = true;
+      var path = location.hash.split('/');
+      if (!wanted && nodeId && nodeId === state.special.chapterId) {
+        if (['types', 'sections'].includes(path[5])) state.special.view = path[5];
+        if (path[5] === 'type') {
+          var start = drillQuestions().find(function (q) { return q.type === path[6]; });
+          if (start) {
+            state.special.typeFilter = start.type;
+            state.special.nodeId = start.nodeId;
+            state.special.view = 'type';
+          }
         }
       }
-      state.special.nodeId = wanted || '';
       state.special.questionIndex = 0;
       state.special.result = null;
       state.special.resultQuestionId = '';
       state.special.reviewItem = null;
-      state.special.plan = values[6 + SUBJECTS.length] || null;
+      state.special.plan = values[7] || null;
       state.special.planError = '';
       state.special.attemptId = '';
       state.special.selectedCause = '';
@@ -810,7 +858,7 @@
       state.special.rounds = {};
       state.special.drafts = {};
       state.special.focus = false;
-      state.special.openChapters = {};
+      drillHash();
       renderSpecial();
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
@@ -837,7 +885,8 @@
     return null;
   }
   function specialFilteredQuestions() {
-    var list = specialNodeQuestions(state.special.nodeId);
+    if (!['type','node'].includes(state.special.view)) return [];
+    var list = state.special.view === 'type' ? drillQuestions() : specialNodeQuestions(state.special.nodeId);
     var filter = state.special.typeFilter;
     if (filter) list = list.filter(function (question) { return question.type === filter; });
     return list;
@@ -880,10 +929,9 @@
     return 'pending';
   }
   function specialRoundSummary(questionList) {
-    var map = specialRoundsFor(state.special.nodeId);
     var total = questionList.length, answered = 0, correct = 0, pending = 0;
     questionList.forEach(function (question) {
-      var record = map[question.id];
+      var record = specialRoundRecord(question.nodeId, question.id);
       if (!record || !record.result) return;
       answered += 1;
       if (record.result.status === 'graded') {
@@ -1013,21 +1061,21 @@
   }
   function ensureSpecialDetail() {
     var current = specialCurrentQuestion();
-    if (!current) return;
+    if (!current || state.special.detailError) return;
     if (state.special.detail && state.special.detail.id === current.id) return;
     if (state.special.detailLoading === current.id) return;
     state.special.detailLoading = current.id;
     var requested = current.id, courseId = state.special.courseId, nodeId = state.special.nodeId;
     apiGet('/api/learning/space/catalog/questions/' + encodeURIComponent(requested)).then(function (value) {
       if (!mounted) return;
-      if (state.special.courseId !== courseId || state.special.nodeId !== nodeId) return;
+      if (state.special.courseId !== courseId || state.special.nodeId !== nodeId || state.special.detailLoading !== requested) return;
       state.special.detail = value.question || null;
       state.special.detailId = requested;
       state.special.detailLoading = '';
       state.special.detailError = '';
       renderSpecial();
     }).catch(function (error) {
-      if (!mounted) return;
+      if (!mounted || state.special.detailLoading !== requested) return;
       state.special.detailLoading = '';
       state.special.detailError = error.message || '题目详情读取失败';
       renderSpecial();
@@ -1046,24 +1094,164 @@
     if (!isFinite(next)) next = 0;
     state.special.questionIndex = ((next % list.length) + list.length) % list.length;
     var current = list[state.special.questionIndex];
+    state.special.nodeId = current.nodeId;
     applySpecialRound(state.special.nodeId, current ? current.id : '');
     resetSpecialDetail();
     renderSpecial();
   }
   function setSpecialNode(nodeId) {
+    var selected = specialLeafNodes().find(function (node) { return node.id === nodeId; });
+    if (!selected) return;
     state.special.nodeId = nodeId;
+    state.special.chapterId = selected.parent_id;
+    state.special.view = 'node';
+    state.special.expanded = true;
+    state.special.typeFilter = '';
     state.special.questionIndex = 0;
     replaceHash('space/exam408/special/' + encodeURIComponent(state.special.courseId) + '/' + encodeURIComponent(nodeId));
     showSpecialQuestionAt(0);
   }
   function specialFocusBarHtml(subject, selectedNode, questionList) {
-    return '<div class="e4-focus-bar" role="region" aria-label="专注刷题控制栏">' +
+    return '<div class="e4-focus-bar" role="region" aria-label="专注模式控制栏">' +
       '<div class="e4-focus-info"><span class="e4-focus-eyebrow">FOCUS DRILL</span>' +
       '<strong class="e4-focus-title">' + escapeHtml(subject.name) + ' · ' + escapeHtml(selectedNode ? selectedNode.title : '未选择考点') + '</strong>' +
       '<span class="e4-focus-summary" role="status" aria-live="polite">' + escapeHtml(specialRoundSummaryText(questionList)) + '</span></div>' +
       '<button type="button" class="e4-btn e4-focus-exit" data-e4-focus-toggle aria-pressed="true">退出专注</button></div>';
   }
+  var releaseDrill, lastDrillView;
+  function clearDrillEffects() {
+    if (releaseDrill) releaseDrill();
+    releaseDrill = null;
+  }
+  function drillQuestions() {
+    var ids = new Set(specialChildNodes(state.special.chapterId).map(function (n) { return n.id; }));
+    return state.special.questions.filter(function (q) { return ids.has(q.nodeId); });
+  }
+  function drillHash() {
+    var sp = state.special;
+    var suffix = sp.view === 'node' ? encodeURIComponent(sp.nodeId) : encodeURIComponent(sp.chapterId || '') +
+      (sp.view === 'guide' ? '' : '/' + sp.view + (sp.view === 'type' ? '/' + encodeURIComponent(sp.typeFilter) : ''));
+    replaceHash('space/exam408/special/' + encodeURIComponent(sp.courseId) + '/' + suffix);
+  }
+  function drillView(view, type) {
+    var sp = state.special;
+    sp.view = view;
+    sp.typeFilter = type || '';
+    sp.expanded = true;
+    sp.nodeId = '';
+    sp.reviewTarget = null;
+    drillHash();
+    showSpecialQuestionAt(0);
+  }
+  function drillDone(list) {
+    return list.filter(function (q) { return state.special.answered.has(q.id); }).length;
+  }
+  function drillTree(chapters) {
+    var sp = state.special;
+    return chapters.map(function (chapter, i) {
+      var active = sp.chapterId === chapter.id;
+      var open = active && sp.expanded;
+      var total = 0;
+      var rows = specialChildNodes(chapter.id).map(function (node) {
+        var list = specialNodeQuestions(node.id), done = drillDone(list);
+        total += list.length;
+        var selected = sp.nodeId === node.id;
+        var status = !done ? 'idle' : done === list.length ? 'done' : 'partial';
+        return '<button class="ccv-tree-node' + (selected ? ' is-active' : '') + '" data-e4-node="' + escapeHtml(node.id) +
+          '" aria-current="' + selected + '"' + (list.length ? '' : ' disabled') + '><span class="ccv-tree-node__dot ccv-tree-node__dot--' + status +
+          '"></span><span class="ccv-tree-node__name">' + escapeHtml(node.title) + '</span><small>' + done + '/' + list.length + '</small></button>';
+      }).join('');
+      return '<div class="ccv-tree-chapter' + (open ? ' is-open' : '') + '"><button class="ccv-tree-item" data-e4-chapter="' +
+        escapeHtml(chapter.id) + '" aria-expanded="' + open + '"><span class="ccv-tree-number">' + String(i+1).padStart(2,'0') +
+        '</span><span class="ccv-tree-item__label">' + escapeHtml(chapter.title) + '</span><small>' + total +
+        ' 题</small><span class="material-symbols-outlined ccv-tree-item__chevron" aria-hidden="true">expand_more</span></button>' +
+        (open ? '<div class="ccv-tree-children">' + rows + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  function drillFrequency(node) {
+    var stats = state.special.indexStats;
+    var subject = specialSubjectFrequency();
+    var freq = node && specialNodeFrequency(node.id);
+    var label = '考频与范围';
+    var body = '';
+    if (!subject || !stats) {
+      body = '<p class="e4-meta">本科目考频暂不可用。</p>';
+    } else {
+      if (freq && freq.mapped) {
+        label = '本考点考频 · ' + freq.count + ' 次';
+        body = '<p class="e4-meta">' + escapeHtml(node.title) + ' · ' + freq.count + ' 次' +
+          (freq.years.length ? '（' + escapeHtml(freq.years.join('、')) + '）' : '') + '</p>';
+      } else if (node) {
+        body = '<p class="e4-meta">当前考点暂无已映射真题。</p>';
+      }
+      var topics = (subject.topics || []).slice(0, 5);
+      body += '<p class="e4-freq-heading">本科目高频考点 · ' + number(subject.verifiedEntries) + ' 条记录</p>' +
+        '<ul class="e4-topic-freq">' + topics.map(function (item) {
+          return '<li><span>' + escapeHtml(item.nodeTitle || item.topic || '未映射考点') +
+            '</span><small>' + number(item.count) + ' 次</small></li>';
+        }).join('') + '</ul><p class="e4-meta">统计范围 · 四科共 ' + number(stats.verifiedEntries) +
+          (stats.realQuestionCount ? ' 道真题' : ' 条已核验索引') + '</p>';
+    }
+    return '<details class="e4-freq"><summary>' + label + '</summary><div class="e4-freq-body" tabindex="0">' + body + '</div></details>';
+  }
+
+  function drillSidePanel(key, title, info, body) {
+    var open = target.querySelector('[data-e4-panel="' + key + '"][open]');
+    return '<details class="e4-panel e4-side-panel e4-fold" data-e4-panel="' + key + '"' + (open ? ' open' : '') +
+      '><summary><span>' + title + '</span>' + info + '</summary>' + body + '</details>';
+  }
+
+  function drillMain(current, list, node, parent) {
+    var sp = state.special;
+    var chapter = specialChapters().find(function (c) { return c.id === sp.chapterId; });
+    if (!chapter || sp.reviewItem || sp.variant) return specialMainHtml(current, list, node, parent);
+    var questions = drillQuestions(), scope = current ? list : questions;
+    var nodes = specialChildNodes(chapter.id).filter(function (n) { return specialNodeQuestions(n.id).length; });
+    var done = drillDone(scope), percent = scope.length ? Math.round(100 * done / scope.length) : 0;
+    var subtitle = sp.view === 'type' ? typeLabel(sp.typeFilter) : node && node.title;
+    var bar = '<div class="ccv-practice__bar"><div class="ccv-practice__crumb"><div class="e4-drill-label">' +
+      '<span class="ccv-eyebrow">当前练习</span>' + drillFrequency(node) + '</div><strong>' +
+      escapeHtml(chapter.title + (subtitle ? ' → ' + subtitle : '')) + '</strong></div>' +
+      '<div class="ccv-practice__progress"><span class="ccv-practice__progress-label">已作答 ' + done + ' / ' + scope.length +
+      '</span><progress aria-label="当前范围作答进度" value="' + done + '" max="' + (scope.length || 1) + '"></progress><small>' + percent + '%</small></div>' +
+      (current ? '<div class="e4-actions"><button class="e4-btn" data-e4-view="guide">返回章节</button></div>' : '') + '</div>';
+    if (current) return bar + specialMainHtml(current,list,node,parent);
+    if (!questions.length) return bar + '<div class="e4-panel">本章暂无已发布题目。</div>';
+    var arrow = '<span class="ccv-choice-arrow" aria-hidden="true">→</span>';
+    function entry(view, icon, title, hint) {
+      return '<button class="ccv-route-card" data-e4-view="' + view + '"><span class="material-symbols-outlined" aria-hidden="true">' +
+        icon + '</span><strong>' + title + '</strong><span>' + hint + '</span>' + arrow + '</button>';
+    }
+    if (sp.view === 'guide') return bar + '<section class="ccv-panel ccv-choices"><h2>从哪里开始练习？</h2><div class="ccv-route-grid">' +
+      entry('types','category','从题目出发','按题型专项训练 · 共 ' + questions.length + ' 题') +
+      entry('sections','account_tree','从知识小节出发','逐个攻克考点 · 共 ' + nodes.length + ' 节') + '</div></section>';
+    var types = sp.view === 'types';
+    var head = '<section class="ccv-panel ccv-choices"><div class="ccv-choice-head"><h2>' + (types ? '从题目出发' : '从知识小节出发') +
+      '</h2><button class="ccv-btn ccv-btn--primary" data-e4-view="guide">← 重新选择</button></div>';
+    if (types) {
+      var counts = new Map();
+      questions.forEach(function (q) { counts.set(q.type,(counts.get(q.type) || 0) + 1); });
+      return bar + head + '<div class="ccv-choice-types">' + Array.from(counts).sort(function (a, b) {
+        var order = Object.keys(TYPE_LABEL);
+        return order.indexOf(a[0]) - order.indexOf(b[0]);
+      }).map(function (pair) {
+        var key = escapeHtml(pair[0]);
+        return '<button class="ccv-choice" data-e4-drill-type="' + key + '" data-ccv-start-type="' + key + '"><span class="ccv-badge" data-ccv-type="' +
+          key + '">' + escapeHtml(typeLabel(pair[0])) + '</span><span>' + pair[1] + ' 题</span>' + arrow + '</button>';
+      }).join('') + '</div></section>';
+    }
+    return bar + head + nodes.map(function (n,i) {
+      var items = specialNodeQuestions(n.id);
+      return '<button class="ccv-choice" data-ccv-start-node="' + escapeHtml(n.id) + '" data-e4-node="' + escapeHtml(n.id) +
+        '"><span class="ccv-tree-number">' + String(i+1).padStart(2,'0') + '</span><strong>' + escapeHtml(n.title) +
+        '</strong><small>已答 ' + drillDone(items) + ' / ' + items.length + '</small>' + arrow + '</button>';
+    }).join('') + '</section>';
+  }
   function renderSpecial() {
+    if (!state.special.courseId) return;
+    clearDrillEffects();
+    var oldTree = target.querySelector('.e4-tree');
+    var scroll = oldTree ? oldTree.scrollTop : 0;
     var courseId = state.special.courseId;
     var subject = subjectByCourse(courseId) || SUBJECTS[0];
     var chapters = specialChapters();
@@ -1074,43 +1262,7 @@
     var totalQuestions = leafNodes.reduce(function (sum, node) { return sum + specialNodeQuestions(node.id).length; }, 0);
     var focusBar = state.special.focus ? specialFocusBarHtml(subject, selectedNode, questionList) : '';
 
-    var subjectTabs = SUBJECTS.map(function (item) {
-      var questionsCount = item.id === courseId ? totalQuestions : number((state.special.courseCounts || {})[item.id]);
-      return '<button type="button" class="e4-subject' + (item.id === courseId ? ' is-active' : '') + '" data-e4-subject="' + item.id + '" aria-pressed="' + (item.id === courseId) + '">' +
-        '<span class="e4-subject-abbr">' + item.abbr + '</span><span class="e4-subject-name">' + escapeHtml(item.name) + '</span><small>' + questionsCount + ' 题</small></button>';
-    }).join('');
-
-    var treeHtml = chapters.map(function (chapter) {
-      var children = specialChildNodes(chapter.id);
-      var chapterQuestions = children.reduce(function (sum, node) { return sum + specialNodeQuestions(node.id).length; }, 0);
-      var openKey = chapter.id;
-      var open = state.special.openChapters[openKey];
-      if (open === undefined) open = children.some(function (node) { return node.id === state.special.nodeId; });
-      var childHtml = children.map(function (node) {
-        var count = specialNodeQuestions(node.id).length;
-        var mastery = specialMasteryNode(node.id);
-        var masteryText = mastery && mastery.attempted ? '已答 ' + number(mastery.attempted) + '/' + number(mastery.questionCount) : (count ? count + ' 题' : '暂无题');
-        return '<button type="button" class="e4-tree-node' + (node.id === state.special.nodeId ? ' is-active' : '') + '" data-e4-node="' + escapeHtml(node.id) + '" aria-pressed="' + (node.id === state.special.nodeId) + '">' +
-          '<span class="e4-tree-node-title">' + escapeHtml(node.title) + '</span>' +
-          '<small class="' + (count ? '' : 'is-muted') + '">' + escapeHtml(masteryText) + '</small></button>';
-      }).join('');
-      return '<div class="e4-tree-group"><button type="button" class="e4-tree-chapter" data-e4-chapter="' + escapeHtml(chapter.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-        '<span class="material-symbols-outlined e4-tree-caret" aria-hidden="true">' + (open ? 'expand_more' : 'chevron_right') + '</span>' +
-        '<span class="e4-tree-chapter-title">' + escapeHtml(chapter.title) + '</span>' +
-        '<small>' + children.length + ' 考点 · ' + chapterQuestions + ' 题</small></button>' +
-        '<div class="e4-tree-children"' + (open ? '' : ' hidden') + '>' + (childHtml || '<p class="e4-meta e4-tree-empty">本章暂无考点题目</p>') + '</div></div>';
-    }).join('');
-
-    var typeCounts = { '': specialNodeQuestions(state.special.nodeId).length };
-    specialNodeQuestions(state.special.nodeId).forEach(function (question) {
-      typeCounts[question.type] = (typeCounts[question.type] || 0) + 1;
-    });
-    var typeChips = [['', '全部'], ['single', '单选'], ['multiple', '多选']].map(function (pair) {
-      var count = typeCounts[pair[0]] || 0;
-      return '<button type="button" class="e4-filter-chip' + (state.special.typeFilter === pair[0] ? ' is-active' : '') + '" data-e4-type-filter="' + pair[0] + '" aria-pressed="' + (state.special.typeFilter === pair[0]) + '">' +
-        pair[1] + ' <small>' + count + '</small></button>';
-    }).join('');
-
+    var treeHtml = drillTree(chapters);
     var currentNodeMastery = selectedNode ? specialMasteryNode(selectedNode.id) : null;
     var masteryLine = currentNodeMastery
       ? '已作答 ' + number(currentNodeMastery.attempted) + ' / ' + number(currentNodeMastery.questionCount) + ' 题 · 掌握 ' + number(currentNodeMastery.mastered) + ' 题'
@@ -1123,30 +1275,8 @@
     }
     var courseGraphHref = '#space/learn/' + encodeURIComponent(courseId) + '/graph' + (selectedNode ? '/' + encodeURIComponent(selectedNode.id) : '');
 
-    var nodeFrequency = selectedNode ? specialNodeFrequency(selectedNode.id) : null;
-    var subjectFrequency = specialSubjectFrequency();
     var favoriteSelected = selectedNode ? isSpecialFavorite(selectedNode.id) : false;
     var courseFavorites = specialFavoritesForCourse();
-    var frequencyHtml = '';
-    if (state.special.indexStats && subjectFrequency) {
-      var topTopics = subjectFrequency.topics.slice(0, 5).map(function (item) {
-        return '<li><span>' + escapeHtml(item.topic) + '</span><small>' + number(item.count) + ' 次 · ' +
-          (item.nodeId ? '已映射课程考点' : '未映射') + '</small></li>';
-      }).join('');
-      var currentNodeFrequency = nodeFrequency
-        ? (nodeFrequency.mapped
-          ? '<p class="e4-meta">当前考点在已核验索引出现 <strong>' + number(nodeFrequency.count) + '</strong> 次' +
-            (nodeFrequency.years.length ? '（' + escapeHtml(nodeFrequency.years.join('、')) + '）' : '') + '。</p>'
-          : '<p class="e4-meta">当前考点暂无已映射真题；不推断考频。</p>')
-        : '';
-      frequencyHtml = currentNodeFrequency +
-        (topTopics ? '<ul class="e4-topic-freq">' + topTopics + '</ul>' : '') +
-        '<p class="e4-meta">按知识节点聚合自 ' + number(state.special.indexStats.verifiedEntries) + ' 道已收录真题；真实考频，不以索引估算。</p>';
-    } else if (state.special.indexStats) {
-      frequencyHtml = '<p class="e4-meta">exam408 索引中没有可归属于本科目的已核验元数据，不显示考频。</p>';
-    } else {
-      frequencyHtml = '<p class="e4-meta">考频暂不可用；不显示推断数字，也不冒充官方大纲。</p>';
-    }
     var favoritesHtml = !state.special.favoriteAvailable
       ? '<p class="e4-meta">收藏数据暂不可用；当前不显示收藏状态，也不伪造收藏。</p>'
       : (courseFavorites.length
@@ -1162,33 +1292,30 @@
         '<span class="e4-meta">错 ' + number(item.wrongCount) + ' 次 · ' + escapeHtml(typeLabel(item.type)) + '</span></button>';
     }).join('') + '</div>' : '<p class="e4-meta">本科目暂无关联错题。完成练习后，答错的课程题会自动出现在这里。</p>';
 
-    target.innerHTML = '<div class="e4-root' + (state.special.focus ? ' is-special-focus' : '') + '">' + focusBar +
+    target.innerHTML = '<div class="e4-root e4-drill-page' + (state.special.focus ? ' is-special-focus' : '') + '">' + focusBar +
       pageHead({
         eyebrow: 'TOPIC DRILL · ' + escapeHtml(subject.name),
         title: '408 考点专项',
-        back: { href: ROUTES.home, label: '备考中心' },
-        sub: '四科 → 章节 → 考点逐层训练；题目来自审核通过的原创题，提交后显示判定、参考答案与解析。',
-        actions: '<button type="button" class="e4-btn" data-e4-focus-toggle aria-pressed="' + (state.special.focus ? 'true' : 'false') + '">' + (state.special.focus ? '退出专注' : '专注刷题') + '</button>' +
-          '<button type="button" class="e4-btn" data-e4-toggle-tree aria-pressed="' + (state.special.treeOpen ? 'false' : 'true') + '">' + (state.special.treeOpen ? '收起考点树' : '展开考点树') + '</button>' +
-          linkButton(ROUTES.papers, '去模拟考试')
+        quote: 'One concept at a time, four subjects within reach.',
+        back: { href: ROUTES.special, label: '返回科目选择' },
+        sub: '选择章节，按题型或知识小节开始练习。',
+        actions: '<div class="e4-drill-primary">' +
+          '<button type="button" class="e4-btn e4-drill-focus" data-e4-focus-toggle aria-pressed="' + state.special.focus + '">' +
+          '<span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span>专注模式</button>' +
+          '<a class="e4-btn e4-drill-exam" href="' + ROUTES.papers + '"><span class="material-symbols-outlined" aria-hidden="true">assignment</span>去模拟考试</a></div>' +
+          '<div class="e4-drill-layout">' +
+          '<button type="button" class="e4-btn" data-e4-toggle-tree aria-expanded="' + state.special.treeOpen + '">' + (state.special.treeOpen ? '收起考点树' : '展开考点树') + '</button>' +
+          '<button type="button" class="e4-btn" data-e4-side aria-expanded="' + state.special.side + '">' + (state.special.side ? '收起辅助' : '辅助栏') + '</button></div>'
       }) +
-      '<div class="e4-special' + (state.special.treeOpen ? '' : ' is-tree-collapsed') + '">' +
+      '<div class="e4-special' + (state.special.side ? '' : ' no-side') + (state.special.treeOpen ? '' : ' is-tree-collapsed') + '">' +
         '<aside class="e4-tree-panel" aria-label="四科考点树">' +
-          '<div class="e4-subjects" role="group" aria-label="选择科目">' + subjectTabs + '</div>' +
-          '<details class="e4-filters" data-e4-filters' + (state.special.filtersOpen ? ' open' : '') + '>' +
-            '<summary>筛选 <small>题型 · 难度 · 来源 · 年份</small></summary>' +
-            '<div class="e4-filter-body">' +
-              '<div class="e4-filter-group"><span class="e4-filter-label">题型</span><div class="e4-filter-chips">' + typeChips + '</div></div>' +
-              '<div class="e4-filter-group"><span class="e4-filter-label">难度</span><p class="e4-filter-empty">题目未标注难度字段，暂无可筛选的难度值（不伪造难度）。</p></div>' +
-              '<div class="e4-filter-group"><span class="e4-filter-label">来源</span><p class="e4-filter-empty">暂未接入：真题题面/答案授权未核验，专项只训练已发布原创题。</p></div>' +
-              '<div class="e4-filter-group"><span class="e4-filter-label">年份</span><p class="e4-filter-empty">暂未接入：真题仅索引且不可作答，无法作为专项来源。</p></div>' +
-            '</div>' +
-          '</details>' +
-          '<div class="e4-tree" role="tree" aria-label="' + escapeHtml(subject.name) + '章节与考点">' + (treeHtml || '<p class="e4-meta">课程图谱暂不可用</p>') + '</div>' +
+          '<div class="ccv-tree-overview"><div class="ccv-tree-all"><span>全部章节</span><small>' + drillDone(state.special.questions) + ' / ' + totalQuestions +
+          ' 题</small></div><progress aria-label="本科目作答进度" max="' + (totalQuestions || 1) + '" value="' + drillDone(state.special.questions) + '"></progress></div>' +
+          '<div class="e4-tree" role="group" aria-label="' + escapeHtml(subject.name) + '章节与考点">' + (treeHtml || '<p class="e4-meta">课程图谱暂不可用</p>') + '</div>' +
         '</aside>' +
-        '<section class="e4-special-main" aria-label="专项答题区">' + specialMainHtml(current, questionList, selectedNode, chapterOfNode) + '</section>' +
+        '<section class="e4-special-main" aria-label="专项答题区">' + drillMain(current, questionList, selectedNode, chapterOfNode) + '</section>' +
         '<aside class="e4-special-side" aria-label="考点信息与错题">' +
-          '<section class="e4-panel e4-side-panel e4-plan-panel"><div class="e4-panel-head"><h2>回访计划</h2>' + chip('2 / 3 天', 'muted') + '</div>' + specialPlanHtml() + '</section>' +
+          drillSidePanel('plan', '回访计划', chip('2 / 3 天', 'muted'), specialPlanHtml()) +
           '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>当前考点</h2></div>' +
             (selectedNode ? '<h3 class="e4-side-title">' + escapeHtml(selectedNode.title) + '</h3>' +
               '<p class="e4-meta">' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(subject.name) + ' · ' + number(specialNodeQuestions(selectedNode.id).length) + ' 道课程题</p>' +
@@ -1199,33 +1326,40 @@
               '<a class="e4-btn" href="#space/learn/' + encodeURIComponent(courseId) + '">课程主页</a></div>'
               : '<p class="e4-meta">从左侧选择考点开始训练。</p>') +
           '</section>' +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>考频与范围</h2>' +
-            (state.special.indexStats ? chip('真题 ' + number(state.special.indexStats.verifiedEntries) + ' 道', 'green') : chip('暂未接入', 'muted')) + '</div>' +
-            frequencyHtml +
-          '</section>' +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>错题</h2><span class="e4-meta">' + reviewItems.length + ' 条</span></div>' + reviewHtml + '</section>' +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>收藏</h2>' +
-            (state.special.favoriteAvailable ? '<span class="e4-meta">' + courseFavorites.length + ' 条</span>' : chip('需迁移', 'muted')) + '</div>' +
-            favoritesHtml + '</section>' +
+          drillSidePanel('wrong', '错题', '<span class="e4-meta">' + reviewItems.length + ' 条</span>', reviewHtml) +
+          drillSidePanel('favorites', '收藏', state.special.favoriteAvailable
+            ? '<span class="e4-meta">' + courseFavorites.length + ' 条</span>' : chip('需迁移', 'muted'), favoritesHtml) +
         '</aside>' +
       '</div></div>';
     bindSpecial();
+    var tree = target.querySelector('.e4-tree');
+    tree.scrollTop = scroll;
+    var selected = tree.querySelector('.is-active') || tree.querySelector('.is-open .ccv-tree-item');
+    if (selected) {
+      var rect = selected.getBoundingClientRect(), bounds = tree.getBoundingClientRect();
+      if (rect.bottom > bounds.bottom) tree.scrollTop += rect.bottom - bounds.bottom + 8;
+      if (rect.top < bounds.top) tree.scrollTop += rect.top - bounds.top - 8;
+    }
+    var panel = target.querySelector('.ccv-choices');
+    var key = state.special.chapterId + '/' + state.special.view;
+    if (panel && root.XueyaPracticeEffects) releaseDrill = root.XueyaPracticeEffects.mount(panel, key !== lastDrillView);
+    lastDrillView = key;
   }
   function specialMainHtml(current, questionList, selectedNode, chapterOfNode) {
     if (state.special.variant) return specialVariantHtml();
     if (state.special.reviewItem) return specialReviewCardHtml(state.special.reviewItem);
     if (!selectedNode) {
-      return '<div class="e4-panel">' + emptyState('account_tree', '选择一个考点', '左侧按「科目 → 章节 → 考点」选择，或在筛选里缩小题型。', '') + '</div>';
+      return '<div class="e4-panel">' + emptyState('account_tree', '选择一个考点', '请展开章节，选择要练习的知识小节。', '') + '</div>';
     }
     if (!questionList.length) {
-      return '<div class="e4-panel">' + emptyState('quiz', '该考点暂无匹配题目', '当前筛选条件下没有可作答的已发布题目。可切换题型筛选，或选择其它考点。', '') + '</div>';
+      return '<div class="e4-panel">' + emptyState('quiz', '该考点暂无匹配题目', '请返回章节，选择其他题型或知识小节。', '') + '</div>';
     }
     if (!current) return '<div class="e4-panel">' + emptyState('quiz', '暂无题目', '', '') + '</div>';
     var index = Math.max(0, Math.min(state.special.questionIndex, questionList.length - 1));
     var navHtml = '<div class="e4-qnav-head"><span class="e4-qnav-summary" role="status" aria-live="polite">' + escapeHtml(specialRoundSummaryText(questionList)) + '</span>' +
       '<span class="e4-qnav-legend" aria-hidden="true"><i class="is-correct"></i>答对<i class="is-wrong"></i>答错<i class="is-pending"></i>待复核</span></div>' +
       '<div class="e4-qnav" role="group" aria-label="题号导航">' + questionList.map(function (item, qi) {
-        var mark = specialRoundMark(specialRoundRecord(state.special.nodeId, item.id));
+        var mark = specialRoundMark(specialRoundRecord(item.nodeId, item.id));
         var markLabel = mark === 'correct' ? '答对' : (mark === 'wrong' ? '答错' : (mark === 'pending' ? '待复核' : '未作答'));
         return '<button type="button" class="e4-qnav-btn' + (qi === index ? ' is-active' : '') + (mark ? ' is-' + mark : '') +
           '" data-e4-special-jump="' + qi + '" aria-label="第 ' + (qi + 1) + ' 题，' + markLabel + '" title="第 ' + (qi + 1) + ' 题 · ' + markLabel + '">' + (qi + 1) + '</button>';
@@ -1257,6 +1391,17 @@
       optionHtml = '<div class="e4-options" role="group" aria-label="判断">' +
         '<label class="e4-option' + (trueChecked ? ' is-checked' : '') + '"><input type="radio" name="e4-special-answer" value="true" data-e4-option="true"' + (trueChecked ? ' checked' : '') + (result ? ' disabled' : '') + '><span class="e4-option-key">T</span><span class="e4-option-text">正确</span></label>' +
         '<label class="e4-option' + (falseChecked ? ' is-checked' : '') + '"><input type="radio" name="e4-special-answer" value="false" data-e4-option="false"' + (falseChecked ? ' checked' : '') + (result ? ' disabled' : '') + '><span class="e4-option-key">F</span><span class="e4-option-text">错误</span></label></div>';
+    } else if (current.type === 'fill' || current.type === 'short' || current.type === 'comprehensive') {
+      var saved = result ? (Array.isArray(userAnswer) ? userAnswer : [userAnswer]) : draft;
+      var disabled = result ? ' disabled' : '';
+      if (current.type === 'fill') {
+        var blanks = (String(detail.prompt || current.prompt).match(/____/g) || []).length || 1;
+        for (var blank = 0; blank < blanks; blank++) {
+          optionHtml += '<input class="e4-drill-input" data-e4-text-answer aria-label="第 ' + (blank+1) + ' 空" placeholder="第 ' +
+            (blank+1) + ' 空" value="' + escapeHtml(saved[blank] || '') + '"' + disabled + '>';
+        }
+      } else optionHtml = '<textarea class="e4-drill-input" rows="6" data-e4-text-answer aria-label="综合应用题作答" placeholder="写下解题思路与答案"' +
+        disabled + '>' + escapeHtml(saved[0] || '') + '</textarea>';
     } else {
       optionHtml = '<div class="e4-banner e4-banner-warn" role="note"><div><strong>该题型暂不支持在专项中作答</strong><p>当前专项支持单选、多选与判断题；其它题型请到课程练习或模拟考试完成。</p></div></div>';
     }
@@ -1275,24 +1420,15 @@
     var actions = result
       ? '<button type="button" class="e4-btn" data-e4-special-next>下一题</button><button type="button" class="e4-btn" data-e4-special-retry>重做本题</button>'
       : '<button type="button" class="e4-btn e4-btn-primary" data-e4-special-submit' + (detail ? '' : ' disabled') + '>提交答案</button><button type="button" class="e4-btn" data-e4-special-next>下一题</button>';
-    var keyParts = [];
-    if (current.type === 'single' || current.type === 'multiple') keyParts.push('<kbd>A</kbd>–<kbd>D</kbd> 选择');
-    if (current.type === 'boolean') keyParts.push('<kbd>T</kbd> / <kbd>F</kbd> 判断');
-    if (result) keyParts.push('<kbd>Enter</kbd> 下一题');
-    else if (current.type === 'single' || current.type === 'multiple' || current.type === 'boolean') keyParts.push('<kbd>Enter</kbd> 提交');
-    if (state.special.focus) keyParts.push('<kbd>Esc</kbd> 退出专注');
-    var keyHint = keyParts.length ? '<p class="e4-keyhint"><span>键盘</span>' + keyParts.join('<i>·</i>') + '</p>' : '';
     return '<article class="e4-panel e4-question">' +
       navHtml +
-      '<div class="e4-q-meta"><span class="e4-chip">' + escapeHtml(typeLabel(current.type)) + '</span>' +
+      '<div class="e4-q-meta"><span class="ccv-badge" data-ccv-type="' + escapeHtml(current.type) + '">' + escapeHtml(typeLabel(current.type)) + '</span>' +
         '<span class="e4-meta">第 ' + (index + 1) + ' / ' + questionList.length + ' 题 · ' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(selectedNode.title) + '</span></div>' +
       '<div class="e4-question-prompt">' + proseHtml((detail && detail.prompt) || current.prompt) + '</div>' +
       (current.type === 'multiple' ? '<p class="e4-hint">多选题：请选择所有正确选项（至少 2 项）。</p>' : '') +
       optionHtml + feedback +
       (result && result.status === 'graded' && !result.correct && state.special.resultQuestionId === current.id ? specialDiagnosisHtml() : '') +
       '<div class="e4-question-actions">' + actions + '<button type="button" class="e4-btn" data-e4-special-feedback>反馈本题</button></div>' +
-      '<p class="e4-footnote">提交后显示判定与参考答案；本页作答会计入 408 专项的真实作答记录（与课程练习分开统计）。</p>' +
-      keyHint +
       '</article>';
   }
   function reviewCauseLabel(cause) { return REVIEW_CAUSE_LABEL[cause] || '未标注'; }
@@ -1531,7 +1667,12 @@
     if (!item || !question) { toast('该错题不在当前课程列表中'); return; }
     var nodeId = item.nodeId || question.nodeId || '';
     state.special.reviewItem = null;
+    var selected = specialLeafNodes().find(function (node) { return node.id === nodeId; });
+    if (!selected) return;
     state.special.nodeId = nodeId;
+    state.special.chapterId = selected.parent_id;
+    state.special.view = 'node';
+    state.special.expanded = true;
     state.special.typeFilter = '';
     forgetSpecialRound(nodeId, questionId);
     setSpecialDraft(nodeId, questionId, []);
@@ -1614,7 +1755,7 @@
       return;
     }
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-    if (state.special.variant || state.special.reviewItem) return;
+    if (state.special.variant || state.special.reviewItem || !specialCurrentQuestion()) return;
     var active = document.activeElement;
     if (active) {
       var tag = (active.tagName || '').toLowerCase();
@@ -1653,14 +1794,51 @@
   }
   function bindSpecial() {
     if (!target) return;
-    target.querySelectorAll('[data-e4-subject]').forEach(function (button) {
-      button.onclick = function () { openSpecialRoute(button.dataset.e4Subject, ''); };
-    });
     target.querySelectorAll('[data-e4-chapter]').forEach(function (button) {
       button.onclick = function () {
         var id = button.dataset.e4Chapter;
-        state.special.openChapters[id] = button.getAttribute('aria-expanded') !== 'true';
-        renderSpecial();
+        var sp = state.special;
+        if (sp.chapterId === id && sp.view === 'guide' && !sp.reviewItem) {
+          sp.expanded = !sp.expanded;
+          renderSpecial();
+        } else {
+          sp.chapterId = id;
+          drillView('guide');
+        }
+      };
+    });
+    var frequency = target.querySelector('.e4-freq');
+    if (frequency) {
+      frequency.ontoggle = function () {
+        if (!frequency.open) return;
+        var body = frequency.querySelector('.e4-freq-body');
+        if (body.getBoundingClientRect().bottom > window.innerHeight) {
+          frequency.closest('.ccv-practice__bar').scrollIntoView({ block: 'start' });
+        }
+      };
+      frequency.onkeydown = function (event) {
+        if (event.key === 'Escape' && frequency.open) {
+          event.stopPropagation();
+          frequency.open = false;
+          frequency.querySelector('summary').focus();
+        }
+      };
+      frequency.onfocusout = function (event) {
+        if (!frequency.contains(event.relatedTarget)) frequency.open = false;
+      };
+    }
+    var side = target.querySelector('[data-e4-side]');
+    if (side) side.onclick = function () { state.special.side = !state.special.side; renderSpecial(); };
+    target.querySelectorAll('[data-e4-view]').forEach(function (button) {
+      button.onclick = function () { drillView(button.dataset.e4View); };
+    });
+    target.querySelectorAll('[data-e4-drill-type]').forEach(function (button) {
+      button.onclick = function () { drillView('type', button.dataset.e4DrillType); };
+    });
+    target.querySelectorAll('[data-e4-text-answer]').forEach(function (field) {
+      field.oninput = function () {
+        var values = Array.from(target.querySelectorAll('[data-e4-text-answer]'), function (input) { return input.value; });
+        setSpecialDraft(state.special.nodeId, specialCurrentQuestion().id, values);
       };
     });
     target.querySelectorAll('[data-e4-node]').forEach(function (button) {
@@ -1671,14 +1849,6 @@
     target.querySelectorAll('[data-e4-fav-node]').forEach(function (button) {
       button.onclick = function () { setSpecialNode(button.getAttribute('data-e4-fav-node')); };
     });
-    target.querySelectorAll('[data-e4-type-filter]').forEach(function (button) {
-      button.onclick = function () {
-        state.special.typeFilter = button.dataset.e4TypeFilter || '';
-        showSpecialQuestionAt(0);
-      };
-    });
-    var filters = target.querySelector('[data-e4-filters]');
-    if (filters) filters.addEventListener('toggle', function () { state.special.filtersOpen = filters.open; });
     var toggleTree = target.querySelector('[data-e4-toggle-tree]');
     if (toggleTree) toggleTree.onclick = function () { state.special.treeOpen = !state.special.treeOpen; renderSpecial(); };
     target.querySelectorAll('[data-e4-focus-toggle]').forEach(function (button) {
@@ -1786,6 +1956,10 @@
       var bool = target.querySelector('input[name="e4-special-answer"]:checked');
       if (!bool) { toast('请选择正确或错误'); return; }
       answer = bool.value === 'true';
+    } else if (['fill', 'short', 'comprehensive'].includes(question.type)) {
+      var values = Array.from(target.querySelectorAll('[data-e4-text-answer]'), function (input) { return input.value.trim(); });
+      if (!values.length || values.some(function (value) { return !value; })) { toast('请填写完整答案'); return; }
+      answer = question.type === 'fill' ? values : values[0];
     } else {
       toast('该题型暂不支持在专项中作答');
       return;
@@ -1807,6 +1981,8 @@
       if (!mounted) return;
       var attempt = value.attempt || {};
       var evidence = attempt.evidence || {};
+      if (evidence.result && evidence.result.userAnswer == null) evidence.result.userAnswer = answer;
+      state.special.answered.add(questionId);
       rememberSpecialRound(nodeId, questionId, {
         result: evidence.result || { status: 'pending-review' },
         attemptId: attempt.id || '',

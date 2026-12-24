@@ -1008,6 +1008,20 @@ class CatalogRepository:
         attempt_id = 'attempt-' + digest([owner_id, question_id, operation])[:40]
         created = utc_now()
         if row['type'] in OBJECTIVE_TYPES:
+            # The original 408 bank stores alternatives in blank order as a flat list.
+            if row['type'] == 'fill' and row.get('course_id') in (
+                    'course-data-structures', 'course-computer-organization',
+                    'course-operating-system', 'course-computer-network'):
+                choices = question['answer']
+                blanks = question['prompt'].count('____')
+                if (isinstance(choices, list) and choices and all(isinstance(x, str) for x in choices)
+                        and blanks and len(choices) % blanks == 0):
+                    width = len(choices) // blanks
+                    groups = [choices[i:i + width] for i in range(0, len(choices), width)]
+                    # The prompt already supplies the minus sign before the second blank.
+                    if question_id == 'cn-c02-n05-q1' and '-____' in question['prompt'] and blanks == 2:
+                        groups[1] += [x[1:] for x in groups[1] if x.startswith('-')]
+                    question['answer'] = groups
             result = grade_objective(question, value.get('answer'))
             result.setdefault('explanation', row['explanation'])
             score, max_score = result.get('score'), result.get('maxScore', 1)
