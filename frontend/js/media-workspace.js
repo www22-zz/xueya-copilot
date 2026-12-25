@@ -45,6 +45,7 @@
       INVALID_VIDEO_STUDY_TASK:'请检查研读方式，问题或关注点最多 600 字。',
       AI_PRICING_REQUIRED:'主平台已开启费用限制，当前视频模型没有费用配置。',
     });
+    errors.TRANSCRIPT_REVIEW_REQUIRED='请检查片段内容和核对状态。';
     const videoLimit = () => data?.maxVideoBytes || 14 * 1024 * 1024;
     const icon = (name) => `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
     const button = (label, action, id='', extra='', cls='button button-outline button-small') => `<button type="button" class="${cls}" data-g5="${action}" data-id="${e(id)}" ${extra}>${e(label)}</button>`;
@@ -66,7 +67,7 @@
     }
     function modal(title, content) {
       if(!dialog){dialog=document.createElement('dialog');dialog.id='g5Dialog';dialog.className='source-dialog c-dialog mw-dialog';dialog.setAttribute('aria-label','音视频工坊');document.body.append(dialog);dialog.addEventListener('close',cleanup);}
-      stop();delete dialog.dataset.videoRun;dialog.innerHTML=`<div class="dialog-head mw-dialog-head"><strong>${e(title)}</strong>${button('关闭','close')}</div><div class="c-dialog-body mw-dialog-body">${content}</div>`;
+      stop();dialog.oncancel=null;delete dialog.dataset.videoRun;dialog.innerHTML=`<div class="dialog-head mw-dialog-head"><strong>${e(title)}</strong>${button('关闭','close')}</div><div class="c-dialog-body mw-dialog-body">${content}</div>`;
       availability();if(!dialog.open)dialog.showModal();
     }
     async function blob(path, {platform=false}={}) {
@@ -87,8 +88,8 @@
         if(latest&&(latest.content.status!==activeRun.content.status||latest.content.videoProgress!==activeRun.content.videoProgress))await showRun(latest);
       }
     }
-    function capPill(name, ready, readyLabel='已就绪') {
-      return `<span class="mw-cap-pill ${ready?'is-ready':'is-off'}"><i aria-hidden="true"></i><span>${e(name)}</span><b>${ready?readyLabel:'未配置'}</b></span>`;
+    function capPill(name, ready, readyLabel='已就绪', unavailable='未配置') {
+      return `<span class="mw-cap-pill ${ready?'is-ready':'is-off'}"><i aria-hidden="true"></i><span>${e(name)}</span><b>${ready?readyLabel:unavailable}</b></span>`;
     }
     function studioStageHtml() {
       if (studioTab === 'video') {
@@ -97,11 +98,11 @@
             <div class="mw-stage-icon is-sky">${icon('smart_display')}</div>
             <div><h3>视频研读</h3><p>上传课程视频，选择总结、知识点、大纲、画面信息或视频问答。研读结果可存入个人资料库。</p></div>
           </div>
-          ${data.videoUnavailableReason ? `<p class="mw-inline-tip" role="status">${e(errors[data.videoUnavailableReason])} 仍可保存视频原件。</p>` : ''}
+          ${data.videoUnavailableReason && data.videoUnavailableReason !== 'VIDEO_DECODER_NOT_CONFIGURED' ? `<p class="mw-inline-tip" role="status">${e(errors[data.videoUnavailableReason])} 仍可保存视频原件。</p>` : ''}
           ${form('video-summary', `
             <label class="mw-dropzone">
               ${icon('upload_file')}
-              <div><strong>选择本地课程视频</strong><span>MP4 / WebM，最大 ${maxMiB} MiB，最长 8 分 20 秒</span></div>
+              <div><strong>选择或拖拽视频文件</strong><span>MP4 / WebM，最大 ${maxMiB} MiB，最长 8 分 20 秒</span></div>
               <input name="file" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
             </label>
           `, '上传课程视频')}`;
@@ -109,7 +110,7 @@
       const isRec = recorder?.state === 'recording';
       return `<div class="mw-stage-head">
           <div class="mw-stage-icon is-indigo">${icon('mic')}</div>
-          <div><h3>课堂录音上传或现场录制</h3><p>支持最长 1 小时 / 120MB 音频（WAV / MP3 / M4A / WebM / AAC / FLAC / OGG）；自动免费转为 16kHz 单声道 WAV 并按秒数切段，转写校对后可带时间定位一键导入个人资料库。</p></div>
+          <div><h3>课堂录音上传或现场录制</h3><p>支持最长 1 小时 / 120MB 音频（WAV / MP3 / M4A / WebM / AAC / FLAC / OGG）。</p></div>
         </div>
         <div class="mw-audio-split">
           <div class="mw-audio-pane">
@@ -117,7 +118,7 @@
             ${form('upload', `
               <label class="mw-dropzone">
                 ${icon('upload_file')}
-                <div><strong>选择音频文件</strong><span>WAV / MP3 / M4A / WebM / AAC / FLAC，最大 120MB</span></div>
+                <div><strong>选择或拖拽音频文件</strong><span>WAV / MP3 / M4A / WebM / AAC / FLAC，最大 120MB</span></div>
                 <input name="file" type="file" accept="audio/*,.m4a,.mp3,.wav,.webm,.aac,.ogg,.flac" required>
               </label>
               ${field('自动切段时长（30～180 秒/段，推荐 60 秒更稳）', 'seconds', '60', 'number')}
@@ -125,7 +126,7 @@
           </div>
           <div class="mw-audio-pane mw-rec-pane ${isRec?'is-recording':''}">
             <div class="mw-pane-label">${icon('mic')}<span>浏览器实时录音</span></div>
-            <p class="mw-rec-desc">听课或口述复盘时直接录制；停止后仅保存原件并免费分段，确认后再调用语音识别，不会静默扣费。</p>
+            <p class="mw-rec-desc">听课或口述复盘时直接录制；停止后仅保存原件并免费分段，点击「分段转写」后将调用外部语音识别服务，按实际用量计费。</p>
             <div class="mw-rec-actions">
               <button type="button" class="button button-primary mw-rec-btn" data-g5="record">${icon('mic')}<span>开始录音</span></button>
               <button type="button" class="button button-outline mw-stop-btn" data-g5="record-stop" ${isRec?'':'disabled'}>${icon('stop')}<span>停止并保存分段</span></button>
@@ -249,7 +250,7 @@
             : ['unknown','cancelled','failed'].includes(r.content.status)&&r.content.mode!=='prepare'
               &&(r.content.mode!=='video-summary'||(data.capabilities?.video&&r.content.status==='unknown'))
               ? button('核对后恢复','resume',r.id) : ''}
-          ${r.content.mode === 'prepare' && r.content.status === 'completed' ? button('确认分段转写', 'transcribe', r.id) : ''}
+          ${r.content.mode === 'prepare' && r.content.status === 'completed' ? button('分段转写', 'transcribe', r.id) + '<small class="mw-call-note">发送至外部语音服务，最多 ' + total + ' 次调用，可能产生费用</small>' : ''}
           ${button('删除', 'delete-run', r.id, '', 'button button-outline button-small mw-danger-btn')}
         </div>
       </article>`;
@@ -295,6 +296,21 @@
         </details>`;
       }).join('');
     }
+    function bindDropzones(root) {
+      for (const zone of root.querySelectorAll('.mw-dropzone')) {
+        const input=zone.querySelector('input');
+        zone.ondragover=event=>{event.preventDefault();zone.classList.add('is-over');};
+        zone.ondragleave=()=>zone.classList.remove('is-over');
+        zone.ondrop=event=>{
+          event.preventDefault();
+          event.stopPropagation();
+          zone.classList.remove('is-over');
+          if(event.dataTransfer.files.length!==1) return toast('请每次选择一个文件。');
+          input.files=event.dataTransfer.files;
+          input.dispatchEvent(new Event('change',{bubbles:true}));
+        };
+      }
+    }
     function draw() {
       const root=document.querySelector('#g5Workspace');if(!root)return;
       if(!data){
@@ -324,10 +340,9 @@
           <div class="mw-hero-side">
             <div class="mw-cap-list">
               ${capPill('语音转写 ASR', Boolean(data.capabilities?.asr))}
-              ${capPill('视频研读 ' + vModel, Boolean(data.capabilities?.video), '已就绪')}
+              ${capPill('视频研读 ' + vModel, Boolean(data.capabilities?.video), '已就绪', data.videoUnavailableReason==='VIDEO_DECODER_NOT_CONFIGURED'?'缺少解码工具':'未配置')}
             </div>
             <div class="mw-hero-actions">
-              <a class="mw-ghost-link" href="#space/ask">${icon('auto_awesome')}<span>去 AI 伴学助手按课堂资料提问</span></a>
               <button type="button" class="mw-icon-btn" data-g5="refresh" title="刷新状态与列表">${icon('refresh')}<span>刷新</span></button>
             </div>
           </div>
@@ -369,6 +384,7 @@
           </div>
         </section>
       </div>`;
+      bindDropzones(root);
       availability();
     }
     async function work(fn) {if(busy)return;busy=true;availability();const version=epoch;try{await fn();if(version===epoch)await load();}catch(error){if(version===epoch)toast(error.name==='NotAllowedError'?'浏览器限制了自动播放，请点击音频控件播放。':errors[error.code||error.message]||error.message||'操作未完成');}finally{busy=false;availability();if(recorder?.state==='recording'){const stop=document.querySelector('[data-g5=record-stop]');if(stop)stop.disabled=false;const status=document.querySelector('#g5Recording');if(status)status.textContent='正在录音，停止后保存分段。';}}}
@@ -539,6 +555,78 @@
       form.querySelector('[data-video-calls]').textContent=
         task==='visuals'?'最多调用 Kimi 1 次。':'预计 '+count+' 次调用，最多 '+(data.videoMaxCalls||7)+' 次。服务会在调用前检查实际音轨时长。';
     }
+    function audioReviewHtml(partial, row) {
+      return `<div class="mw-review">${partial}
+        <div class="mw-review-foot">
+          <label class="c-choice mw-choice"><input type="checkbox" data-review-all> 勾选全部片段</label>
+          <span role="status" data-review-status></span>
+          ${button('导入个人资料库','import',row.id,'','button button-primary mw-primary-btn')}
+        </div></div>`;
+    }
+
+    function bindAudioReview(row) {
+      const reviewCourse=course;
+      const box=dialog.querySelector('.mw-review');
+      const all=box.querySelector('[data-review-all]');
+      const status=box.querySelector('[data-review-status]');
+      const parts=[...box.querySelectorAll('[data-g5-transcript]')].map((el,i)=>{
+        const check=el.querySelector('[name=reviewed]');
+        const text=el.querySelector('textarea');
+        check.checked=!!row.content.items[i].reviewed;
+        text.placeholder='此段无转写文字，可补充内容或核对后留空';
+        return {id:el.dataset.g5Transcript,check,text};
+      });
+      let dirty=false, pending, delay;
+      function update(message) {
+        const count=parts.filter(p=>p.check.checked).length;
+        all.checked=count===parts.length;
+        all.indeterminate=count>0&&!all.checked;
+        status.textContent='已核对 '+count+' / '+parts.length+' 段'+(message?' · '+message:'');
+      }
+      async function save() {
+        while (dirty) {
+          dirty=false;
+          const items=parts.map(p=>({id:p.id,text:p.text.value,reviewed:p.check.checked}));
+          try {
+            const result=await window.XueyaPlatform.learningRequest('media-workspace/transcript/save',{
+              courseId:reviewCourse,method:'POST',body:{id:row.id,revision:row.revision,items,
+                confirmed:true,autosave:true,operationId:uid()}
+            });
+            row.revision=result.revision;
+            row.content=result.content;
+          } catch(error) {
+            dirty=true;
+            update('保存失败，请重试');
+            throw error;
+          }
+        }
+        update('已自动保存');
+      }
+      function flush() {
+        clearTimeout(delay);
+        if (!pending && dirty) pending=save().finally(()=>{pending=null;});
+        return pending;
+      }
+      function changed(event) {
+        if (event.target===all) parts.forEach(p=>{p.check.checked=all.checked;});
+        dirty=true;
+        update('保存中…');
+        clearTimeout(delay);
+        delay=setTimeout(()=>flush()?.catch(err=>toast(errors[err.code]||'自动保存失败，请重试')),event.target===all||event.target.type==='checkbox'?0:350);
+      }
+      box.addEventListener('input',changed);
+      box.flushReview=flush;
+      dialog.oncancel=event=>{
+        if(!dialog.contains(box)) return;
+        const saving=flush();
+        if(saving){
+          event.preventDefault();
+          saving.then(()=>dialog.close()).catch(()=>toast('保存失败，请重试。'));
+        }
+      };
+      update('');
+    }
+
     async function showRun(row) {
       activeRun=row;const c=row.content,completed=c.status==='completed';
       if(c.mode==='video-summary'){
@@ -573,7 +661,11 @@
       }
       const partial=c.items.map((p,i)=>`<article class="c-item mw-card"><strong>${i+1}. ${e(p.kind||('timeMs'in p?'采样画面':'录音片段'))}</strong><p class="mw-seg-meta">${p.startMs!==undefined?(p.startMs/1000).toFixed(3)+'–'+(p.endMs/1000).toFixed(3)+'秒（片段精度）':p.timeMs!==undefined?(p.timeMs/1000).toFixed(3)+'秒的采样画面':'角色 '+e(p.speaker||'')}</p><div class="mw-card-actions">${p.audioHash?button(c.mode==='synthesize'?'播放本段':'回放本段','play',String(i)):''}${c.mediaId?button('回到原件位置','seek',String(i)):''}</div>${p.analysis?`<h4>画面观察（待核对）</h4><ul>${p.analysis.observations.map(t=>'<li>'+e(t)+'</li>').join('')}</ul><h4>不确定内容</h4><p>${e(p.analysis.uncertainties.join('；')||'服务未标出不确定项，仍需人工核对。')}</p><h4>推断（不能当作画面事实）</h4><p>${e(p.analysis.inferences.join('；')||'没有额外推断。')}</p>`:''}${['transcribe','video'].includes(c.mode)&&completed?`<fieldset data-g5-transcript="${e(p.id)}" data-time="${p.timeMs??''}">${area('核对并修正转写或画面说明','text',p.text)}${check('reviewed',c.mode==='video'?'我已查看原画面并核对说明':'我已听原片段并核对这段文字')}</fieldset>`:`<p>${e(p.kind==='pause'?'回忆留白 '+p.pauseSeconds+' 秒':p.text||'等待处理')}</p>`}</article>`).join('');
       const recalls=c.mode==='synthesize'?(data.cards||[]).filter(card=>data.scripts.find(s=>s.id===c.scriptId)?.content.cardIds?.includes(card.id)):[];
-      modal(labels[c.mode]+' · '+(labels[c.status]||c.status),`<div class="mw-card-actions">${button('刷新进度与结果','run',row.id)}${c.mode==='synthesize'&&completed?button('按顺序播放（含回忆留白）','play-all','','','button button-primary button-small')+button('停止播放 / 留白','stop')+button('下载音频、脚本与字幕','export',row.id):''}</div><p class="mw-dialog-lead">仅片段对齐，不提供逐字时间。${c.coverage?'只覆盖 '+c.items.length+' 个采样画面，不代表整段视频。':''}</p><audio id="g5Player" controls preload="none"></audio><video id="g5VideoPlayer" controls preload="none" hidden style="max-width:100%"></video><p id="g5PlayStatus" role="status"></p>${['transcribe','video'].includes(c.mode)&&completed?form('transcript-save',partial+check('confirmed','确认保存逐段修订，原识别结果仍保留'),'保存已核对转写')+button('确认导入资料并关联原件片段','import',row.id,'','button button-primary button-small'):partial}${recalls.map(card=>`<article class="c-item mw-card"><h3>实际回忆：${e(card.content.prompt)}</h3><details><summary>回忆后核对答案</summary><p>${e(card.content.answer)}</p></details><p>以下是你明确提交的自评，会写入原 FSRS 复习记录：</p><div class="mw-card-actions">${[1,2,3,4].map((rating,i)=>button(['没想起来','困难','想起来了','很轻松'][i],'rate',card.id,`data-rating="${rating}"`)).join('')}</div></article>`).join('')}<p class="mw-dialog-foot">播放、结束或下载不会更新掌握度。<a href="#space/practice" data-g5="practice">进入题库实际作答 →</a></p>`);
+      modal(labels[c.mode]+' · '+(labels[c.status]||c.status),`<div class="mw-card-actions">${button('刷新进度与结果','run',row.id)}${c.mode==='synthesize'&&completed?button('按顺序播放（含回忆留白）','play-all','','','button button-primary button-small')+button('停止播放 / 留白','stop')+button('下载音频、脚本与字幕','export',row.id):''}</div><p class="mw-dialog-lead">仅片段对齐，不提供逐字时间。${c.coverage?'只覆盖 '+c.items.length+' 个采样画面，不代表整段视频。':''}</p><audio id="g5Player" controls preload="none"></audio><video id="g5VideoPlayer" controls preload="none" hidden style="max-width:100%"></video><p id="g5PlayStatus" role="status"></p>${c.mode==='transcribe'&&completed?audioReviewHtml(partial,row):c.mode==='video'&&completed?form('transcript-save',partial+check('confirmed','确认保存逐段修订，原识别结果仍保留'),'保存已核对转写')+button('确认导入资料并关联原件片段','import',row.id,'','button button-primary button-small'):partial}${recalls.map(card=>`<article class="c-item mw-card"><h3>实际回忆：${e(card.content.prompt)}</h3><details><summary>回忆后核对答案</summary><p>${e(card.content.answer)}</p></details><p>以下是你明确提交的自评，会写入原 FSRS 复习记录：</p><div class="mw-card-actions">${[1,2,3,4].map((rating,i)=>button(['没想起来','困难','想起来了','很轻松'][i],'rate',card.id,`data-rating="${rating}"`)).join('')}</div></article>`).join('')}<p class="mw-dialog-foot">播放、结束或下载不会更新掌握度。<a href="#space/practice" data-g5="practice">进入题库实际作答 →</a></p>`);
+      if (c.mode==='transcribe') {
+        if(completed) bindAudioReview(row);
+        else dialog.dataset.videoRun=row.id;
+      }
       player=document.querySelector('#g5Player');
     }
     async function play(index, sequence=false) {
@@ -608,7 +700,12 @@
       const el=event.target.closest('[data-g5]');if(!el)return;event.preventDefault();const action=el.dataset.g5,id=el.dataset.id;
       if(action==='tab'){if(['audio','video'].includes(id)){studioTab=id;draw();}return;}
       if(action==='refresh'){void load().then(()=>toast('已刷新工坊状态')).catch(err=>toast(err.message));return;}
-      if(action==='source-close'){referenceDialog.close();return;}if(action==='close'){dialog.close();return;}if(action==='record-stop'){if(recorder?.state==='recording')recorder.stop();return;}if(action==='stop'){stop();return;}if(action==='practice'){dialog.close();location.hash='space/practice';return;}
+      if(action==='source-close'){referenceDialog.close();return;}if(action==='close'){
+        const saving=dialog.querySelector('.mw-review')?.flushReview();
+        if(saving) saving.then(()=>dialog.close()).catch(()=>toast('保存失败，请检查网络后重试。'));
+        else dialog.close();
+        return;
+      }if(action==='record-stop'){if(recorder?.state==='recording')recorder.stop();return;}if(action==='stop'){stop();return;}if(action==='practice'){dialog.close();location.hash='space/practice';return;}
       if(action==='delete-media'){const media=data?.media?.find(m=>m.id===id);if(media)confirmDeleteMedia(media);return;}
       if(action==='delete-run'){confirmDeleteRuns([id],'确认删除任务记录');return;}
       if(action==='delete-group'){
@@ -619,6 +716,8 @@
         return;
       }
       void work(async()=>{
+        const editor=dialog?.open && dialog.querySelector('.mw-review');
+        if(editor && action==='run') await editor.flushReview();
         if(action==='source'){const value=await window.XueyaPlatform.learningRequest('search/read?'+new URLSearchParams({kind:'source',id}),{courseId:course});const source=value.source;if(!referenceDialog){referenceDialog=document.createElement('dialog');referenceDialog.id='g5SourceDialog';referenceDialog.className='source-dialog c-dialog mw-dialog';document.body.append(referenceDialog);}referenceDialog.innerHTML=`<div class="dialog-head mw-dialog-head"><strong>${e(source.title||'课程原文')}</strong>${button('关闭原文','source-close')}</div><div class="c-dialog-body mw-dialog-body"><p>${e(source.location||'原文片段')}</p><blockquote>${e(source.quote)}</blockquote><p>这是当前课程服务端重新读取的原文。</p></div>`;referenceDialog.showModal();}if(action==='run')await showRun(await api('result?id='+encodeURIComponent(id)));
         if(action==='confirm-delete-media'){
           const res=await api('media/delete',{id});
@@ -635,7 +734,15 @@
           const docCount=(res.deletedDocumentIds||[]).length;
           toast(`已删除 ${(res.deletedRunIds||[]).length} 条任务记录${docCount?`，并同步从个人资料库移除 ${docCount} 份关联资料`:''}。`);
         }
-        if(action==='prepare'){const media=data.media.find(m=>m.id===id);await api('prepare',{mediaId:media.content.id,mediaVersion:media.revision,seconds:60,confirmed:true,operationId:uid()});}if(action==='transcribe')confirmation('transcribe',data.runs.find(s=>s.id===id));
+        if(action==='prepare'){const media=data.media.find(m=>m.id===id);await api('prepare',{mediaId:media.content.id,mediaVersion:media.revision,seconds:60,confirmed:true,operationId:uid()});}
+        if(action==='transcribe'){
+          const prepared=data.runs.find(r=>r.id===id).content;
+          const maxCalls=prepared.items.length;
+          if (!maxCalls || maxCalls>120) throw Error('片段数应为 1～120，请调整切段时长后重新分段。');
+          const result=await api('transcribe',{preparedId:id,mediaId:prepared.mediaId,
+            mediaVersion:prepared.mediaVersion,confirmed:true,allowApi:true,maxCalls,operationId:uid()});
+          await showRun(result);
+        }
         if(action==='summarize-video')confirmation('video-summary',data.media.find(m=>m.id===id));
         if(action==='question-video')confirmation('video-summary',data.media.find(m=>m.content.id===id),false,'qa');
         if(action==='resume'){const row=data.runs.find(s=>s.id===id);confirmation(row.content.mode,row,true);}
@@ -644,7 +751,23 @@
         if(action==='play-all'){const previous=JSON.parse(localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-g5-position:'+course+':'+activeRun.id))||'{}');await play(Number.isInteger(previous.index)?previous.index:0,true);}
         if(action==='seek')await seek(Number(id));
         if(action==='export'){const file=await blob('export?id='+encodeURIComponent(id)),a=document.createElement('a');a.href=url(file);a.download='星途复习音频.zip';a.click();}
-        if(action==='import'){const row=await api('result?id='+encodeURIComponent(id));if(!row.content.items.every(p=>p.reviewed))throw Error('请先逐段核对并保存转写。');const result=await api('transcript/import',{id,revision:row.revision,confirmed:true,operationId:row.content.mode==='video-summary'?'video-import-'+row.id+'-'+row.revision:uid()});await waitJob(result.job);await api('transcript/link',{id,revision:row.revision,documentId:result.documentId,confirmed:true});window.dispatchEvent(new CustomEvent('xueya:knowledge-changed',{detail:{importedDocumentId:result.documentId}}));toast(row.content.mode==='video-summary'?'研读结果已存入个人资料库，可用于资料检索和问答。':'转写已导入资料，并关联到真实原件片段。');}
+        if(action==='import'){
+          const box=dialog.querySelector('.mw-review');
+          if (box) {
+            await box.flushReview();
+            const missing=box.querySelector('[name=reviewed]:not(:checked)');
+            if(missing){missing.focus();throw Error('请核对剩余片段，或勾选全部片段。');}
+          }
+          const row=box?activeRun:await api('result?id='+encodeURIComponent(id));
+          if(!row.content.items.every(p=>p.reviewed))throw Error('请先完成核对。');
+          const inputs=box?.querySelectorAll('input,textarea')||[];
+          inputs.forEach(input=>input.disabled=true);
+          try {
+            const result=await api('transcript/import',{id,revision:row.revision,confirmed:true,operationId:row.content.mode==='video-summary'?'video-import-'+row.id+'-'+row.revision:uid()});await waitJob(result.job);await api('transcript/link',{id,revision:row.revision,documentId:result.documentId,confirmed:true});window.dispatchEvent(new CustomEvent('xueya:knowledge-changed',{detail:{importedDocumentId:result.documentId}}));toast(row.content.mode==='video-summary'?'研读结果已存入个人资料库，可用于资料检索和问答。':'转写已导入个人资料库，并关联到原件片段。');
+          } finally {
+            inputs.forEach(input=>input.disabled=false);
+          }
+        }
         if(action==='original'){const m=data.media.find(m=>m.content.id===id);modal(m.content.name,`<${m.content.kind==='video'?'video':'audio'} id="g5Original" controls style="max-width:100%"></${m.content.kind==='video'?'video':'audio'}>`);document.querySelector('#g5Original').src=url(await blob('library/media-original?'+new URLSearchParams({id,version:m.revision}),{platform:true}));}
         if(action==='rate'){const card=data.cards.find(c=>c.id===id);await window.XueyaPlatform.learningRequest('reviews/rate',{courseId:course,method:'POST',body:{id,expectedRevision:card.revision,operationId:uid(),rating:Number(el.dataset.rating)}});toast('已记录你明确提交的自评与复习调度。');}
         if(action==='record'){if(recorder?.state==='recording')throw Error('正在录音，请先停止。');if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('此浏览器无法录音，请上传音频文件。');const requestedEpoch=epoch;recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});if(requestedEpoch!==epoch){recordingStream.getTracks().forEach(t=>t.stop());throw Error('课程已切换，本次没有开始录音。');}const parts=[],recordingEpoch=epoch,ownStream=recordingStream;let size=0;discard=false;recorder=new MediaRecorder(recordingStream);recorder.ondataavailable=event=>{parts.push(event.data);size+=event.data.size;if(size>80*1024*1024)recorder.stop();};recorder.onstop=async event=>{clearTimeout(recordingTimer);ownStream.getTracks().forEach(t=>t.stop());document.querySelector('[data-g5=record-stop]')?.setAttribute('disabled','');document.querySelector('.mw-rec-pane')?.classList.remove('is-recording');while(busy)await new Promise(r=>setTimeout(r,30));if(!discard&&recordingEpoch===epoch)void work(async()=>{const file=new File(parts,'课堂录音.webm',{type:event.target.mimeType});await upload(file);toast('录音已保存，正在免费分段。');});};recorder.start(1000);recordingTimer=setTimeout(()=>recorder.state==='recording'&&recorder.stop(),3600000);document.querySelector('[data-g5=record-stop]').disabled=false;document.querySelector('.mw-rec-pane')?.classList.add('is-recording');document.querySelector('#g5Recording').textContent='正在录音；停止后仅保存和分段，不进行付费识别。';}
@@ -652,6 +775,12 @@
       });
     });
     document.addEventListener('change',event=>{
+      const zone=event.target.closest('#g5Workspace .mw-dropzone');
+      if(zone && event.target.type==='file'){
+        const title=zone.querySelector('strong');
+        title.dataset.original ||= title.textContent;
+        title.textContent=event.target.files[0]?.name || title.dataset.original;
+      }
       if(event.target.matches('#g5Dialog [name=task]')){
         const form=event.target.form;
         form.elements.focus.required=event.target.value==='qa';

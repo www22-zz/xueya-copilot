@@ -591,7 +591,9 @@ class MediaWorkspace:
             precision = 'full-video'
         else:
             label = '人工核对片段转写' if c['mode'] == 'transcribe' else '人工核对采样画面说明，非完整视频转写'
-            text = '# '+media['content']['name']+'（'+label+'）\n\n'+'\n\n'.join(f"## {p.get('startMs', p.get('timeMs', 0))/1000:.3f} 秒\n{p['text']}" for p in c['items'])
+            def segment_text(item):
+                return item['text'] if item['text'].strip() else '（此段无转写文字）'
+            text = '# '+media['content']['name']+'（'+label+'）\n\n'+'\n\n'.join(f"## {p.get('startMs', p.get('timeMs', 0))/1000:.3f} 秒\n{segment_text(p)}" for p in c['items'])
             doc_title = media['content']['name'] + ' 转写'
             origin_type = 'media-transcript' if c['mode'] == 'transcribe' else 'media-sampled-frame-notes'
             precision = 'segment' if c['mode'] == 'transcribe' else 'sampled-frame'
@@ -733,9 +735,15 @@ class MediaWorkspace:
                     require(c['mode'] in (('transcribe',) if operation == 'transcript/save' else ('video', 'video-summary')) and c['status'] == 'completed' and row['revision'] == value.get('revision'), 'ARTIFACT_CONFLICT')
                     edits = value.get('items')
                     require(value.get('confirmed') is True and isinstance(edits, list) and len(edits) == len(c['items']), 'TRANSCRIPT_REVIEW_REQUIRED')
+                    partial = operation == 'transcript/save' and value.get('autosave') is True
                     for actual, edit in zip(c['items'], edits):
-                        require(isinstance(edit, dict) and edit.get('id') == actual['id'] and (c['mode'] != 'video' or edit.get('timeMs') == actual['timeMs']) and isinstance(edit.get('text'), str) and 0 < len(edit['text'].strip()) <= 40000 and edit.get('reviewed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
-                        actual.update(text=edit['text'], reviewed=True)
+                        require(isinstance(edit, dict) and edit.get('id') == actual['id']
+                                and (c['mode'] != 'video' or edit.get('timeMs') == actual['timeMs'])
+                                and isinstance(edit.get('text'), str) and len(edit['text'].strip()) <= 40000
+                                and isinstance(edit.get('reviewed'), bool), 'TRANSCRIPT_REVIEW_REQUIRED')
+                        if not partial:
+                            require(edit['text'].strip() and edit['reviewed'], 'TRANSCRIPT_REVIEW_REQUIRED')
+                        actual.update(text=edit['text'], reviewed=edit['reviewed'])
                     await self.media(course, c['mediaId'], c['mediaVersion'])
                     result = await self.h.pages.commit(course, row['id'], 'media-run', c, {**value, 'expectedRevision': row['revision']})
                 elif operation == 'transcript/import':

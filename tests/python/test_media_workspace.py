@@ -404,3 +404,24 @@ def test_delete_runs_single_and_batch_keeps_original_media(media_client):
     assert ws['runs'] == []
     assert any(m['id'] == media['id'] for m in ws['media'])
 
+
+
+def test_transcript_autosave_partial_and_empty_segment(media_client):
+    c = media_client
+    media, prepared = prepare(c)
+    run = finish(c, start_transcript(c, media, prepared))
+    items = [dict(id=p['id'], text=p['text'], reviewed=i == 0)
+             for i, p in enumerate(run['content']['items'])]
+    items[-1]['text'] = ''
+    request = dict(id=run['id'], revision=run['revision'], confirmed=True, items=items,
+                   autosave=True, operationId='partial-review')
+    saved = call(c, 'transcript/save', request)
+    assert [p['reviewed'] for p in saved['content']['items']] == [True, False, False]
+    call(c, 'transcript/import', dict(id=run['id'], revision=saved['revision'],
+         confirmed=True, operationId='not-ready'), status=400)
+    for part in items:
+        part['reviewed'] = True
+    final = call(c, 'transcript/save', dict(request, revision=saved['revision'], operationId='all-reviewed'))
+    assert final['content']['items'][-1]['originalText'] == run['content']['items'][-1]['originalText']
+    call(c, 'transcript/import', dict(id=run['id'], revision=final['revision'],
+         confirmed=True, operationId='auto-import'))
