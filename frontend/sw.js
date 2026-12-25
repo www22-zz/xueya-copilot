@@ -1,6 +1,6 @@
 /* Cache only the public application shell. API responses and account data are never cached here. */
 'use strict';
-const CACHE='xueya-public-shell-20261223-exam408-restore-v1';
+const CACHE='xueya-public-shell-20261225-past-fan-v12';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const response=await fetch('./',{cache:'reload'});
   if(!response.ok)throw Error('Shell unavailable');
@@ -13,6 +13,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
     paths.push(new URL('assets/cover-'+course+'.svg',self.location).href);
   }
   for(const path of ['book.html','css/book-page.css','js/book-page.js','css/book-opening-animation.css','js/book-opening-animation.js','css/theme-presets.css','css/theme-adapt.css?v=20261223-9','js/theme-presets.js','js/interaction-fx.js','js/comfort-preferences.js','js/preferences-extra.js'])paths.push(new URL(path,self.location).href);
+  for(const path of ['css/exam408-center.css?v=past-fan-v12','js/exam408-center.js?v=past-fan-v12','css/theme-adapt.css?v=past-practice-v2'])paths.push(new URL(path,self.location).href);
   await cache.addAll([...new Set(paths.filter(url=>new URL(url).origin===self.location.origin))]);
   await self.skipWaiting();
 })()));

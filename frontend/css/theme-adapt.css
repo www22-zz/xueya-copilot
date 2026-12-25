@@ -297,7 +297,7 @@ html[data-theme-preset] #spacePage .e4-root .e4-index-details > summary > .e4-me
 html[data-theme-preset] #spacePage .e4-root .e4-index-details > summary > .material-symbols-outlined { color: var(--tp-dim); }
 html[data-theme-preset] #spacePage .e4-root .e4-index-details .e4-table-wrap { border-color: var(--tp-line); }
 
-/* ---------------- 408：真题导航、年份卷、真题弹窗 ---------------- */
+/* ---------------- 408：真题导航、年份卷、逐题练习 ---------------- */
 html[data-theme-preset] #spacePage .e4-root .e4-qnav { border-bottom-color: var(--tp-line); }
 html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn {
   background: var(--tp-surface);
@@ -314,44 +314,13 @@ html[data-theme-preset] #spacePage .e4-root .e4-qnav-btn.is-active {
   border-color: var(--tp-accent);
   color: var(--tp-accent-ink);
 }
-html[data-theme-preset] #spacePage .e4-root .e4-past-actions .e4-meta { color: var(--tp-dim); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-row { border-top-color: var(--tp-line); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-row:hover { background: color-mix(in srgb, var(--tp-accent) 6%, transparent); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-no {
-  background: var(--tp-surface-2);
-  border-color: var(--tp-line);
-  color: var(--tp-dim);
-}
-html[data-theme-preset] #spacePage .e4-root .e4-past-title { color: var(--tp-text); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-title .e4-meta { color: var(--tp-dim); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-main p { color: var(--tp-dim); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-row > .material-symbols-outlined { color: var(--tp-dim); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog {
-  background: var(--tp-surface);
-  border-color: var(--tp-line);
-  color: var(--tp-text);
-  box-shadow: 0 20px 56px rgba(0, 0, 0, .3);
-}
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-head,
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-foot {
-  background: var(--tp-surface);
-  border-color: var(--tp-line);
-}
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-head h2 { color: var(--tp-text); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-close { color: var(--tp-dim); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-close:hover { color: var(--tp-text); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-q-prompt { color: var(--tp-text); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-option {
+html[data-theme-preset] #spacePage .e4-root .e4-past-question :is(.e4-option, .e4-textarea, .e4-rich pre) {
   background: var(--tp-surface-2);
   border-color: var(--tp-line);
   color: var(--tp-text);
 }
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog-body .e4-option:hover { border-color: var(--tp-accent); }
-html[data-theme-preset] #spacePage .e4-root .e4-past-dialog .e4-rich pre {
-  background: var(--tp-surface-2);
-  border-color: var(--tp-line);
-  color: var(--tp-text);
-}
+html[data-theme-preset] #spacePage .e4-root .e4-past-question .e4-option:hover { border-color: var(--tp-accent); }
+html[data-theme-preset] #spacePage .e4-root .e4-past-question .e4-q-prompt { color: var(--tp-text); }
 html[data-theme-preset] #spacePage .e4-root .e4-year.is-real {
   background: color-mix(in srgb, var(--tp-success) 8%, var(--tp-surface));
   border-color: color-mix(in srgb, var(--tp-success) 38%, var(--tp-line));

@@ -274,6 +274,25 @@ def assert_no_answer_leak(text):
     assert '"reference"' not in text
 
 
+def test_realtime_ai_focus_from_request_to_paper(harness):
+    client, headers = harness['client'], harness['headers']
+    endpoint = '/api/learning/space/catalog/exams'
+    value = {'operationId': 'op-focus', 'name': '网络强化', 'focusSubjects': ['计算机网络']}
+    reply = client.post(endpoint + '/ai/requests', headers=headers, json=value)
+    assert reply.status_code == 200, reply.text
+    request = reply.json()['request']
+    assert request['title'] == '网络强化' and request['focusSubjects'] == ['计算机网络']
+    assert sum(slot['subject'] == '计算机网络' for slot in request['slots'][:40]) == 14
+    final = wait_request(harness, request['requestId'])
+    assert final['status'] == 'succeeded', final
+    assert final['progress']['percent'] == 100
+    paper = client.get(endpoint + '/' + final['paperId'], headers=headers).json()['paper']
+    assert paper['title'] == '网络强化' and paper['total_score'] == 150
+    assert sum(q['body']['subject'] == '计算机网络' for q in paper['questions'][:40]) == 14
+    library = client.get(endpoint + '?library=1', headers=headers).json()
+    assert library['mockPapers'][0]['title'] == '网络强化'
+
+
 # --------------------------------------------------------------------- success
 def test_realtime_ai_paper_full_success(harness):
     db, provider, client = harness['db'], harness['provider'], harness['client']
