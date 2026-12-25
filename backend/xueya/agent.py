@@ -272,11 +272,13 @@ class Agent:
 
     def _library_from_rows(self, scope, documents, sources):
         from .rag_scope_adapter import ScopeAdapter
-        result = [s for s in sources
+        adapter = ScopeAdapter(self.platform, scope.user_id)
+        owned_sources = [] if adapter.personal_catalog().is_deleted(scope.user_id, scope.course_id) else sources
+        result = [s for s in owned_sources
                 if (not self.rag or self.rag.reviewed(documents.get(s.get('documentId'), {})))
                 if not any(documents.get(s.get('documentId'), {}).get(flag) for flag in ('archived', 'deleted', 'superseded'))]
         if self.rag and scope.user_id != self.platform.user_id:
-            result += [s for s in ScopeAdapter(self.platform, scope.user_id).sources(self.rag, scope.course_id)
+            result += [s for s in adapter.sources(self.rag, scope.course_id)
                        if s['id'] not in {x['id'] for x in result}]
         return result
 
@@ -439,6 +441,23 @@ class Agent:
         request['_documentScoped'] = isinstance(value.get('documentIds'), list)
         request['_singleDocumentScope'] = isinstance(value.get('documentIds'), list) and len(value['documentIds']) == 1
         request['_explicitScope'] = False
+        selection = None
+        if "libraryScope" in value:
+            from .personal_library_search import PersonalLibrarySearch, normalize_library_scope
+            require(self.platform is not None and self.rag is not None and request["mode"] == "ask",
+                    "INVALID_LIBRARY_SCOPE")
+            require(value.get("documentIds") is None, "INVALID_LIBRARY_SCOPE")
+            selection = normalize_library_scope(value["libraryScope"])
+            search = PersonalLibrarySearch(self.platform, self.platform.scope_user_id)
+            request["_librarySelection"] = selection
+            request["_libraryGroups"] = search.resolve(selection)
+            if selection["mode"] != "auto":
+                request["_explicitScope"] = True
+                request["scopeKind"] = "explicit"
+                request["_libraryWebSuppressed"] = request["webSearch"]
+                request["webSearch"] = False
+            else:
+                require(request["scopeKind"] != "explicit", "INVALID_LIBRARY_SCOPE")
         identity = assistant_identity_question(request['question'], request['mode'])
         local_reply = identity or bool(conversation_reply(request['question'], request['mode']))
         context = None
@@ -446,10 +465,10 @@ class Agent:
         scope, run_id, version, done = None, None, None, False
         lazy_auto = False
         if (self.platform and not local_reply and value.get('courseId')
-                and value.get('scopeKind') in ('default', 'none') and value.get('documentIds') is None):
+                and request['scopeKind'] in ('default', 'none') and value.get('documentIds') is None):
             scope = self.platform.scope(value['courseId'])
             lazy_auto = self._auto_rag_eligible(request, scope) and self._auto_rag_precheck(request)
-        if self.platform and (local_reply or lazy_auto):
+        if self.platform and (local_reply or lazy_auto or selection and selection["mode"] != "auto"):
             # Deterministic replies never read course context. A default-scope
             # automatic turn also needs it only if the model calls the RAG tool.
             # Keep course authorization and run persistence in both paths.
@@ -463,7 +482,7 @@ class Agent:
             context = {"library": []}
             if lazy_auto:
                 request['_scopeLibraryDeferred'] = True
-            if (scope.user_id != self.platform.user_id or scope.course_id != 'course-default' or ws
+            if (selection or scope.user_id != self.platform.user_id or scope.course_id != 'course-default' or ws
                     or self.platform.db.one('SELECT 1 FROM workspaces WHERE user_id=?', (scope.user_id,))
                     or self.platform.db.one("SELECT 1 FROM entities WHERE user_id=? AND course_id=? "
                                             "AND kind IN ('document', 'source') AND deleted=0 LIMIT 1",
@@ -662,6 +681,31 @@ class Agent:
         budget = 9000
         query = query if isinstance(query, str) and query.strip() else request["question"]
         history = request.get("history") or []
+        selection = request.get("_librarySelection")
+        if selection is not None:
+            from .personal_library_search import PersonalLibrarySearch
+            timing = current_timing.get()
+            if timing is not None:
+                timing.rag_calls += 1
+            search = PersonalLibrarySearch(self.platform, scope.user_id)
+            try:
+                result = await search.search(
+                    self.rag, scope.course_id, query, selection=selection, groups=request.get("_libraryGroups"),
+                    history=history, budget=budget, limit=limit)
+            except AppError as error:
+                result = {"sources": [], "status": "insufficient", "warnings": ["RAG_SEARCH_FALLBACK"],
+                          "conflicts": [], "error": error.code}
+            if selection["mode"] == "auto" and not result["sources"]:
+                # Legacy imports can contain authorized excerpts without an
+                # indexed document. Preserve their keyword-only fallback.
+                rewritten = rewrite_query(query, history)
+                hits = self._lexical_relevant(rewritten, self.current_library(scope), limit)
+                if hits:
+                    result.update(sources=hits, status="evidence_found")
+            if timing is not None:
+                timing.retrieval_status = result["status"]
+                timing.source_count = len(result["sources"])
+            return result
         document_ids = request.get("_scopeDocumentIds")
         allowed_source_ids = request.get("_allowedSourceIds")
         scope_library = request.get("_scopeLibrary")
@@ -784,7 +828,14 @@ class Agent:
         return True
 
     def _auto_rag_eligible(self, request, scope, *, explicit_scope=False):
-        """Whether an ask request may use the opt-in model-decided RAG tool path."""
+        """Whether an ask request may use the opt-in model-decided RAG tool path.
+
+        Decouples *authorization scope* (which library/document the search tool
+        may query) from *retrieval trigger* (whether to force retrieval before
+        calling the model).  In ``augmented`` mode the LLM decides whether to
+        invoke ``search_course_knowledge`` even inside an explicit library or
+        document view; ``strict`` mode still forces retrieval upfront.
+        """
         config = getattr(self.model, "config", None)
         if config is None or not getattr(config, "qa_auto_rag", False):
             return False
@@ -792,9 +843,9 @@ class Agent:
             return False
         if request.get("mode") != "ask" or request.get("sourcePolicy") != "augmented":
             return False
-        if request.get("webSearch") or request.get("scopeKind") == "explicit":
+        if request.get("webSearch"):
             return False
-        if explicit_scope or self.platform is None or scope is None or self.rag is None:
+        if self.platform is None or scope is None or self.rag is None:
             return False
         return True
 
@@ -1516,6 +1567,7 @@ class Agent:
 
     async def policy_stream(self, request, context, scope, stored):
         """Refactored ask-mode routing: guide/data tools, explicit Planner only, augmented or strict answer."""
+        personal_selection = request.get("_librarySelection", {}).get("mode") in ("libraries", "files")
         from . import qa_policy as Q
         config = self.model.config
         timing = current_timing.get()
@@ -1582,7 +1634,7 @@ class Agent:
             if prev_user:
                 probe = str(prev_user)[:200] + " " + question
         try:
-            guide_question = bool(Q.main_is_system_question(probe, page))
+            guide_question = not personal_selection and Q.main_is_system_question(probe, page)
         except Exception:
             guide_question = False
         if guide_question:
@@ -1654,9 +1706,9 @@ class Agent:
                 return
 
         # 4. Explicit multi-dependency learning task -> existing read-only Planner.
-        study = intent in ("plan", "review")
-        data_intents = Q.personal_data_intents(question)
-        planner_wanted = Q.requires_planner(question, intent)
+        study = not personal_selection and intent in ("plan", "review")
+        data_intents = Q.personal_data_intents(question) if not personal_selection else set()
+        planner_wanted = not personal_selection and Q.requires_planner(question, intent)
         can_planner = bool(self.platform is not None and scope is not None and
                            getattr(config, "agent_planning_enabled", False) and getattr(config, "api_key", "") and
                            getattr(self.model, "supports_planning", True))
@@ -1710,6 +1762,8 @@ class Agent:
             yield mark("retrieve", "找到 %d 个相关原文片段" % len(evidence), "completed")
         else:
             yield mark("retrieve", "当前资料中没有找到足够依据", "completed")
+            if personal_selection:
+                add_notice("INSUFFICIENT_LIBRARY_EVIDENCE", "所选资料未找到足够依据。若提供通用知识，将标为补充说明。")
         retrieval_meta = {"status": retrieval.get("status", "insufficient"),
                           "warnings": list(retrieval.get("warnings") or [])[:12],
                           "conflicts": list(retrieval.get("conflicts") or [])[:8]}
@@ -1728,6 +1782,9 @@ class Agent:
         if retrieval_meta["conflicts"]:
             add_notice("RETRIEVAL_CONFLICT_HINT", "检索结果中可能出现相互矛盾或否定表述，已在资料上下文中标记，请结合原文核对。")
         request["_retrieval_meta"] = retrieval_meta
+        if request.get("_libraryWebSuppressed"):
+            web_state = {"status": "skipped", "reason": "EXPLICIT_LIBRARY_SCOPE"}
+            add_notice("WEB_SEARCH_SKIPPED", "本轮仅在所选资料范围检索，未联网。")
 
         if web_requested:
             if policy == "strict":
@@ -1821,6 +1878,10 @@ class Agent:
             extra["calculation"] = calculated["calculation"]
         messages = Q.augmented_messages(question, history, sources, web_status=web_state,
                                         notices=notices, guide=False, extra=extra)
+        if personal_selection:
+            messages[0]["content"] += (
+                "\n本轮仅检索用户所选资料。清楚区分有引用的资料依据与通用知识补充。"
+                "如果来源列表为空，先明确说明没有找到足够的资料依据。")
         default_limit = getattr(config, "max_output_tokens", 4096)
         output_limit = min(int(getattr(config, "answer_output_tokens", default_limit) or default_limit), default_limit)
         course_sources = list(evidence)

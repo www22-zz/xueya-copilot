@@ -475,17 +475,6 @@
           '<input type="date" class="e4-countdown-input" data-e4-cd-input value="' + escapeHtml(savedDate) + '" aria-label="目标初试日期">' +
         '</div>' +
       '</header>' +
-      '<section class="e4-hero" aria-label="408 备考总览">' +
-        '<div class="e4-hero-copy">' +
-          '<p class="e4-eyebrow">STARWAY · 408 冲刺</p>' +
-          '<h2>把不会的题，<span>练成能拿的分。</span></h2>' +
-          '<p class="e4-hero-lead">先做考点专项把薄弱点击亮，再用全真模拟校准节奏；错题按 2 / 3 天节奏回访，直到真正掌握。</p>' +
-          '<div class="e4-hero-actions"><a class="e4-btn e4-btn-primary" href="' + ROUTES.special + '">开始考点专项 →</a><a class="e4-btn" href="' + ROUTES.papers + '">进入全真模考</a></div>' +
-          '<div class="e4-hero-tags"><span>错题待复习 <b>' + reviewList.length + '</b></span><span>已交卷 <b>' + submitted.length + '</b> 套</span><span>真题 <b>' + years.length + '</b> 年</span></div>' +
-        '</div>' +
-        '<div class="e4-hero-ring-wrap"><div class="e4-hero-ring" style="--e4-pct:' + overallPct + '"><div class="e4-hero-ring-inner"><strong>' + overallPct + '%</strong><span>408 总进度</span></div></div>' +
-          '<p class="e4-meta">已作答 ' + attemptedTotal + ' / ' + totalAnswerable.toLocaleString('en-US') + ' 题</p></div>' +
-      '</section>' +
       resumeBannerHtml +
       '<div class="e4-wb-grid">' +
         '<section class="e4-panel e4-progress-panel"><div class="e4-panel-head"><h2>四科备考进度与核心考点</h2></div>' +
@@ -497,7 +486,7 @@
         '</aside>' +
       '</div></div>';
 
-    target.querySelectorAll('.e4-wb-resume, .e4-countdown-card, .e4-hero').forEach(function (card) {
+    target.querySelectorAll('.e4-wb-resume, .e4-countdown-card').forEach(function (card) {
       card.addEventListener('pointermove', function (event) {
         var rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
@@ -1035,39 +1024,250 @@
     return panel;
   }
   /* ------------------------------------------------------------ 3. 考点专项 */
+  var DRILL_TOPICS = {
+    DS: '线性表、树与图、查找与排序',
+    CO: '数据表示、存储系统、指令与处理器',
+    OS: '进程与线程、内存管理、文件系统',
+    CN: '物理层、数据链路层、网络层与传输层'
+  };
+  var LAST_SPECIAL_COURSE_KEY = 'xueya.e4.lastSpecialCourse';
+  function getLastSpecialCourseId() {
+    try {
+      var v = localStorage.getItem(LAST_SPECIAL_COURSE_KEY) || '';
+      return subjectByCourse(v) ? v : '';
+    } catch (e) { return ''; }
+  }
+  function setLastSpecialCourseId(courseId) {
+    if (!subjectByCourse(courseId)) return;
+    try { localStorage.setItem(LAST_SPECIAL_COURSE_KEY, courseId); } catch (e) {}
+  }
+  var DRILL_BOOK_COVER = {
+    DS: 'assets/exam408/cover-ds.webp?v=2',
+    CO: 'assets/exam408/cover-co.webp?v=2',
+    OS: 'assets/exam408/cover-os.webp?v=2',
+    CN: 'assets/exam408/cover-cn.webp?v=2'
+  };
+  var DRILL_HERO_ART = {
+    DS: 'assets/exam408/ds-hero.webp',
+    CO: 'assets/exam408/co-hero.webp',
+    OS: 'assets/exam408/os-hero.webp',
+    CN: 'assets/exam408/cn-hero.webp'
+  };
+  function drillBookHtml(abbr, isHero) {
+    var src = DRILL_BOOK_COVER[abbr] || DRILL_BOOK_COVER.DS;
+    return '<div class="e4-3d-book-stage' + (isHero ? ' is-hero' : '') + '" aria-hidden="true">' +
+      '<div class="e4-3d-book">' +
+        '<div class="e4-3d-back"></div>' +
+        '<div class="e4-3d-spine"></div>' +
+        '<div class="e4-3d-pages"></div>' +
+        '<div class="e4-3d-top"></div>' +
+        '<div class="e4-3d-cover"><img src="' + src + '" alt=""></div>' +
+      '</div>' +
+    '</div>';
+  }
+  function drillSegBar(done, total, count, label) {
+    var segs = count || 10;
+    var exact = total > 0 ? Math.max(0, Math.min(segs, (Number(done) || 0) / Number(total) * segs)) : 0;
+    var html = '<div class="e4-drill-segs" role="progressbar" aria-label="' + escapeHtml(label || '练习进度') + '" aria-valuemin="0" aria-valuemax="' + (total || 0) + '" aria-valuenow="' + (done || 0) + '">';
+    for (var i = 0; i < segs; i += 1) {
+      var fill = Math.max(0, Math.min(1, exact - i));
+      html += '<span class="e4-drill-seg"><i style="width:' + Math.round(fill * 100) + '%"></i></span>';
+    }
+    return html + '</div>';
+  }
+  function drillChapterIcon(title) {
+    var t = String(title || '');
+    if (/树|二叉/.test(t)) return 'account_tree';
+    if (/图|网络|拓扑/.test(t)) return 'hub';
+    if (/查找|排序|检索/.test(t)) return 'sort';
+    if (/存储|内存|缓冲/.test(t)) return 'layers';
+    if (/指令|处理器|CPU|运算/.test(t)) return 'memory';
+    if (/进程|线程|调度|同步/.test(t)) return 'terminal';
+    if (/文件|输入|输出|I\/O/i.test(t)) return 'folder_open';
+    if (/物理|链路|传输|应用|协议/.test(t)) return 'lan';
+    return 'format_list_bulleted';
+  }
+  function drillHubChapters(graph) {
+    var nodes = (graph && graph.nodes) || [];
+    return nodes.filter(function (node) { return number(node.level) === 0; }).sort(function (a, b) {
+      return (number(a.sort) - number(b.sort)) || String(a.title).localeCompare(String(b.title), 'zh');
+    });
+  }
   function openDrillSubjects() {
     var token = ++seq;
     state.special.courseId = '';
     state.special.nodeId = '';
     state.special.detailLoading = '';
     state.special.focus = false;
+    if (!state.special.hubGraphs) state.special.hubGraphs = {};
     setLoading('正在读取四科进度…');
     apiGet('/api/learning/space/catalog/mastery').then(function (mastery) {
       if (!guard(token)) return;
-      var topics = {
-        DS: '线性表、树与图、查找与排序',
-        CO: '数据表示、存储系统、指令与处理器',
-        OS: '进程与线程、内存管理、文件系统',
-        CN: '物理层、数据链路层、网络层与传输层'
-      };
-      var cards = SUBJECTS.map(function (item) {
-        var course = (mastery.courses || []).find(function (c) { return c.courseId === item.id; });
-        var done = course && number(course.attempted);
-        var total = course && number(course.questionCount);
-        var percent = pct(done, total);
-        return '<a class="e4-drill-card" href="' + ROUTES.special + '/' + item.id + '" data-e4-subject="' + item.id + '">' +
-          '<span class="e4-drill-emblem material-symbols-outlined" aria-hidden="true">' + subjectMeta[item.name].icon + '</span>' +
-          '<h2>' + item.name + '</h2><p>' + topics[item.abbr] + '</p>' +
-          (course ? '<div class="e4-drill-stat">已作答 ' + done + ' / ' + total + ' 题<strong>' + percent + '%</strong></div>' +
-            '<progress aria-label="' + item.name + '作答进度" max="' + (total || 1) + '" value="' + done + '"></progress>' :
-            '<p>进度暂不可用</p>') +
-          '<span class="e4-drill-go">进入练习 <span aria-hidden="true">→</span></span></a>';
-      });
-      target.innerHTML = '<div class="e4-root">' + pageHead({
-        back: { href: ROUTES.home, label: '备考中心' }, eyebrow: 'TOPIC DRILL',
-        title: '408 考点专项', sub: '选择一门科目，开始章节练习。',
-        quote: 'One concept at a time, four subjects within reach.'
-      }) + '<nav class="e4-drill-grid" aria-label="选择科目">' + cards.join('') + '</nav></div>';
+      var courses = mastery.courses || [];
+      function courseOf(id) {
+        for (var i = 0; i < courses.length; i += 1) if (courses[i].courseId === id) return courses[i];
+        return null;
+      }
+      var activeId = state.special.hubCourseId;
+      if (!subjectByCourse(activeId)) {
+        var lastSaved = getLastSpecialCourseId();
+        if (lastSaved) {
+          activeId = lastSaved;
+        } else {
+          var best = null;
+          SUBJECTS.forEach(function (item) {
+            var row = courseOf(item.id);
+            var tried = row ? number(row.attempted) : 0;
+            if (!best || tried > best.tried) best = { id: item.id, tried: tried };
+          });
+          activeId = (best && best.tried > 0) ? best.id : SUBJECTS[0].id;
+        }
+        state.special.hubCourseId = activeId;
+      }
+
+      function renderHub(graphState) {
+        if (!guard(token) || !target) return;
+        var active = subjectByCourse(state.special.hubCourseId) || SUBJECTS[0];
+        var activeRow = courseOf(active.id);
+        var activeDone = activeRow ? number(activeRow.attempted) : 0;
+        var activeTotal = activeRow ? number(activeRow.questionCount) : 0;
+        var activePct = pct(activeDone, activeTotal);
+        var activeHeroMode = 'etching';
+        var activeArtHtml = '<img src="' + (DRILL_HERO_ART[active.abbr] || DRILL_HERO_ART.DS) + '" alt="">';
+        var activeCta = activeDone > 0 ? '继续练习' : '开始练习';
+
+        var chaptersExpanded = !!state.special.hubChaptersExpanded;
+        var COLLAPSED_LIMIT = 4;
+        var chaptersHtml = '';
+        if (graphState === 'loading') {
+          chaptersHtml = '<div class="e4-drill-ch-state"><span class="e4-spinner" aria-hidden="true"></span><span>正在读取章节目录…</span></div>';
+        } else if (graphState === 'error') {
+          chaptersHtml = '<div class="e4-drill-ch-state">章节目录暂不可用，可直接进入科目开始练习。</div>';
+        } else {
+          var chList = drillHubChapters(graphState);
+          if (!chList.length) {
+            chaptersHtml = '<div class="e4-drill-ch-state">暂无章节记录，点击上方「' + activeCta + '」查看考点。</div>';
+          } else {
+            var visible = chaptersExpanded ? chList : chList.slice(0, COLLAPSED_LIMIT);
+            chaptersHtml = visible.map(function (ch) {
+              var chHref = ROUTES.special + '/' + encodeURIComponent(active.id) + '/' + encodeURIComponent(ch.id);
+              return '<a class="e4-drill-ch-row" href="' + chHref + '">' +
+                '<span class="e4-drill-ch-icon material-symbols-outlined" aria-hidden="true">' + drillChapterIcon(ch.title) + '</span>' +
+                '<span class="e4-drill-ch-title">' + escapeHtml(ch.title || '未命名章节') + '</span>' +
+                '<span class="e4-drill-ch-arrow material-symbols-outlined" aria-hidden="true">chevron_right</span>' +
+                '</a>';
+            }).join('');
+            if (chList.length > COLLAPSED_LIMIT) {
+              chaptersHtml += '<button type="button" class="e4-drill-ch-toggle" data-e4-hub-toggle-chapters aria-expanded="' + (chaptersExpanded ? 'true' : 'false') + '">' +
+                '<span>' + (chaptersExpanded ? '收起章节列表' : '展开全部（共 ' + chList.length + ' 章）') + '</span>' +
+                '<span class="material-symbols-outlined" aria-hidden="true">' + (chaptersExpanded ? 'expand_less' : 'expand_more') + '</span>' +
+                '</button>';
+            }
+          }
+        }
+
+        var sideCards = SUBJECTS.filter(function (item) { return item.id !== active.id; }).map(function (item) {
+          var row = courseOf(item.id);
+          var done = row ? number(row.attempted) : 0;
+          var total = row ? number(row.questionCount) : 0;
+          var percent = pct(done, total);
+          var href = ROUTES.special + '/' + encodeURIComponent(item.id);
+          return '<div class="e4-drill-side-card" role="button" tabindex="0" data-e4-hub-select="' + item.id + '" aria-label="切换预览 ' + escapeHtml(item.name) + '">' +
+            '<div class="e4-drill-side-book">' + drillBookHtml(item.abbr, false) + '</div>' +
+            '<div class="e4-drill-side-body">' +
+              '<h3>' + escapeHtml(item.name) + '</h3>' +
+              '<p>' + escapeHtml(DRILL_TOPICS[item.abbr] || '') + '</p>' +
+              '<div class="e4-drill-progress-meta">' +
+                (row ? '<span>练习进度 <b>' + done + ' / ' + total + '</b></span><small>' + percent + '%</small>' : '<span>进度暂不可用</span>') +
+              '</div>' +
+              (row ? drillSegBar(done, total, 8, item.name + '练习进度') : '') +
+            '</div>' +
+            '<a class="e4-drill-side-go" href="' + href + '" data-e4-subject="' + item.id + '" aria-label="进入' + escapeHtml(item.name) + '练习" title="直接进入练习">' +
+              '<span aria-hidden="true">→</span>' +
+            '</a>' +
+          '</div>';
+        }).join('');
+
+        var heroHref = ROUTES.special + '/' + encodeURIComponent(active.id);
+        target.innerHTML = '<div class="e4-root e4-drill-hub-root">' +
+          '<div class="e4-drill-hub-head">' +
+            '<div class="e4-drill-hub-title">' +
+              '<h1>408 考点专项</h1>' +
+              '<p>按学科与章节系统练习 408 核心考点，夯实基础、查漏补缺。</p>' +
+            '</div>' +
+            '<a class="e4-drill-hub-back" href="' + ROUTES.home + '"><span aria-hidden="true">←</span> 备考中心</a>' +
+          '</div>' +
+          '<div class="e4-drill-hub">' +
+            '<section class="e4-drill-hub-main" aria-label="当前主推科目">' +
+              '<div class="e4-drill-hero is-' + activeHeroMode + '" data-e4-active-subject="' + active.id + '">' +
+                '<div class="e4-drill-hero-art" aria-hidden="true">' + activeArtHtml + '</div>' +
+                '<div class="e4-drill-hero-copy">' +
+                  '<h2>' + escapeHtml(active.name) + '</h2>' +
+                  '<p class="e4-drill-hero-topics">' + escapeHtml(DRILL_TOPICS[active.abbr] || '') + '</p>' +
+                  '<div class="e4-drill-progress-meta is-hero">' +
+                    (activeRow ? '<span>练习进度 <b>' + activeDone + ' / ' + activeTotal + '</b></span><small>' + activePct + '%</small>' : '<span>进度暂不可用</span>') +
+                  '</div>' +
+                  (activeRow ? drillSegBar(activeDone, activeTotal, 10, active.name + '练习进度') : '') +
+                  '<a class="e4-drill-hero-btn" href="' + heroHref + '" data-e4-subject="' + active.id + '">' +
+                    activeCta + ' <span aria-hidden="true">→</span>' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="e4-drill-chapters">' +
+                '<div class="e4-drill-ch-head">' +
+                  '<span class="material-symbols-outlined" aria-hidden="true">menu_book</span>' +
+                  '<h3>章节练习</h3>' +
+                '</div>' +
+                '<nav class="e4-drill-ch-list" aria-label="' + escapeHtml(active.name) + '章节列表">' + chaptersHtml + '</nav>' +
+              '</div>' +
+            '</section>' +
+            '<aside class="e4-drill-hub-side" aria-label="切换其他科目">' + sideCards + '</aside>' +
+          '</div>' +
+        '</div>';
+
+        var chToggle = target.querySelector('[data-e4-hub-toggle-chapters]');
+        if (chToggle) {
+          chToggle.addEventListener('click', function () {
+            state.special.hubChaptersExpanded = !state.special.hubChaptersExpanded;
+            renderHub(graphState);
+          });
+        }
+
+        target.querySelectorAll('[data-e4-hub-select]').forEach(function (card) {
+          function pick(event) {
+            if (event && event.target && event.target.closest && event.target.closest('.e4-drill-side-go')) return;
+            var nextId = card.getAttribute('data-e4-hub-select');
+            if (!nextId || nextId === state.special.hubCourseId) return;
+            state.special.hubCourseId = nextId;
+            state.special.hubChaptersExpanded = false;
+            loadHubGraph(nextId);
+          }
+          card.addEventListener('click', pick);
+          card.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              pick(event);
+            }
+          });
+        });
+      }
+
+      function loadHubGraph(courseId) {
+        var cached = state.special.hubGraphs[courseId];
+        if (cached) {
+          renderHub(cached);
+          return;
+        }
+        renderHub('loading');
+        apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(courseId) + '/graph').then(function (graph) {
+          state.special.hubGraphs[courseId] = graph;
+          if (guard(token) && state.special.hubCourseId === courseId) renderHub(graph);
+        }).catch(function () {
+          if (guard(token) && state.special.hubCourseId === courseId) renderHub('error');
+        });
+      }
+
+      loadHubGraph(activeId);
     }).catch(function (error) { if (guard(token)) renderFailure(error.message); });
   }
 
@@ -1077,6 +1277,8 @@
     var subject = subjectByCourse(courseId);
     if (!subject) return openDrillSubjects();
     var cid = subject.id;
+    setLastSpecialCourseId(cid);
+    state.special.hubCourseId = cid;
     var progressRequest = apiGet('/api/learning/space/catalog/courses/' + encodeURIComponent(cid) + '/progress').catch(function () { return null; });
     var token = ++seq;
     setLoading('正在读取四科考点与题库…');
@@ -1584,46 +1786,78 @@
         '<span class="e4-meta">错 ' + number(item.wrongCount) + ' 次 · ' + escapeHtml(typeLabel(item.type)) + '</span></button>';
     }).join('') + '</div>' : '<p class="e4-meta">本科目暂无关联错题。完成练习后，答错的课程题会自动出现在这里。</p>';
 
-    target.innerHTML = '<div class="e4-root e4-drill-page' + (state.special.focus ? ' is-special-focus' : '') + '">' + focusBar +
+    var treeWidth = 290;
+    try {
+      var savedW = Number(localStorage.getItem('xueya.e4.treeWidth'));
+      if (savedW >= 210 && savedW <= 480) treeWidth = savedW;
+    } catch (e) {}
+
+    target.innerHTML = '<div class="e4-root e4-drill-page">' +
       pageHead({
         eyebrow: 'TOPIC DRILL · ' + escapeHtml(subject.name),
         title: '408 考点专项',
         quote: 'One concept at a time, four subjects within reach.',
         back: { href: ROUTES.special, label: '返回科目选择' },
-        sub: '选择章节，按题型或知识小节开始练习。',
-        actions: '<div class="e4-drill-primary">' +
-          '<button type="button" class="e4-btn e4-drill-focus" data-e4-focus-toggle aria-pressed="' + state.special.focus + '">' +
-          '<span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span>专注模式</button>' +
-          '<a class="e4-btn e4-drill-exam" href="' + ROUTES.papers + '"><span class="material-symbols-outlined" aria-hidden="true">assignment</span>去模拟考试</a></div>' +
-          '<div class="e4-drill-layout">' +
-          '<button type="button" class="e4-btn" data-e4-toggle-tree aria-expanded="' + state.special.treeOpen + '">' + (state.special.treeOpen ? '收起考点树' : '展开考点树') + '</button>' +
-          '<button type="button" class="e4-btn" data-e4-side aria-expanded="' + state.special.side + '">' + (state.special.side ? '收起辅助' : '辅助栏') + '</button></div>'
+        sub: '选择章节，按题型或知识小节开始练习。'
       }) +
-      '<div class="e4-special' + (state.special.side ? '' : ' no-side') + (state.special.treeOpen ? '' : ' is-tree-collapsed') + '">' +
+      '<div class="e4-special is-resizable" style="--e4-tree-w:' + treeWidth + 'px">' +
         '<aside class="e4-tree-panel" aria-label="四科考点树">' +
           '<div class="ccv-tree-overview"><div class="ccv-tree-all"><span>全部章节</span><small>' + drillDone(state.special.questions) + ' / ' + totalQuestions +
           ' 题</small></div><progress aria-label="本科目作答进度" max="' + (totalQuestions || 1) + '" value="' + drillDone(state.special.questions) + '"></progress></div>' +
           '<div class="e4-tree" role="group" aria-label="' + escapeHtml(subject.name) + '章节与考点">' + (treeHtml || '<p class="e4-meta">课程图谱暂不可用</p>') + '</div>' +
         '</aside>' +
+        '<div class="e4-tree-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整考点树宽度" title="拖动调整宽度，双击重置" tabindex="0"></div>' +
         '<section class="e4-special-main" aria-label="专项答题区">' + drillMain(current, questionList, selectedNode, chapterOfNode) + '</section>' +
-        '<aside class="e4-special-side" aria-label="考点信息与错题">' +
-          drillSidePanel('plan', '回访计划', chip('2 / 3 天', 'muted'), specialPlanHtml()) +
-          '<section class="e4-panel e4-side-panel"><div class="e4-panel-head"><h2>当前考点</h2></div>' +
-            (selectedNode ? '<h3 class="e4-side-title">' + escapeHtml(selectedNode.title) + '</h3>' +
-              '<p class="e4-meta">' + escapeHtml(chapterOfNode ? chapterOfNode.title : '') + ' · ' + escapeHtml(subject.name) + ' · ' + number(specialNodeQuestions(selectedNode.id).length) + ' 道课程题</p>' +
-              '<p class="e4-meta">' + escapeHtml(masteryLine) + '</p>' +
-              '<div class="e4-inline-actions">' +
-              '<button type="button" class="e4-btn e4-btn-small' + (favoriteSelected ? ' is-fav' : '') + '" data-e4-favorite="' + escapeHtml(selectedNode.id) + '" aria-pressed="' + favoriteSelected + '"' + (state.special.favoriteAvailable ? '' : ' disabled') + '>' + (favoriteSelected ? '★ 已收藏' : '☆ 收藏考点') + '</button>' +
-              '<a class="e4-btn" href="' + courseGraphHref + '">打开知识图谱</a>' +
-              '<a class="e4-btn" href="#space/learn/' + encodeURIComponent(courseId) + '">课程主页</a></div>'
-              : '<p class="e4-meta">从左侧选择考点开始训练。</p>') +
-          '</section>' +
-          drillSidePanel('wrong', '错题', '<span class="e4-meta">' + reviewItems.length + ' 条</span>', reviewHtml) +
-          drillSidePanel('favorites', '收藏', state.special.favoriteAvailable
-            ? '<span class="e4-meta">' + courseFavorites.length + ' 条</span>' : chip('需迁移', 'muted'), favoritesHtml) +
-        '</aside>' +
       '</div></div>';
     bindSpecial();
+    var split = target.querySelector('.e4-special.is-resizable');
+    var resizer = target.querySelector('.e4-tree-resizer');
+    if (split && resizer) {
+      function applyTreeWidth(px, persist) {
+        var clamped = Math.max(210, Math.min(480, Math.round(px)));
+        split.style.setProperty('--e4-tree-w', clamped + 'px');
+        resizer.setAttribute('aria-valuenow', String(clamped));
+        if (persist) {
+          try { localStorage.setItem('xueya.e4.treeWidth', String(clamped)); } catch (e) {}
+        }
+        return clamped;
+      }
+      resizer.setAttribute('aria-valuemin', '210');
+      resizer.setAttribute('aria-valuemax', '480');
+      resizer.setAttribute('aria-valuenow', String(treeWidth));
+      resizer.addEventListener('pointerdown', function (event) {
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        event.preventDefault();
+        var startX = event.clientX;
+        var treePanel = split.querySelector('.e4-tree-panel');
+        var startW = treePanel ? treePanel.getBoundingClientRect().width : treeWidth;
+        var latest = startW;
+        resizer.classList.add('is-dragging');
+        document.body.classList.add('e4-is-resizing');
+        try { resizer.setPointerCapture(event.pointerId); } catch (e) {}
+        function onMove(ev) {
+          latest = applyTreeWidth(startW + (ev.clientX - startX), false);
+        }
+        function onUp() {
+          resizer.classList.remove('is-dragging');
+          document.body.classList.remove('e4-is-resizing');
+          resizer.removeEventListener('pointermove', onMove);
+          resizer.removeEventListener('pointerup', onUp);
+          resizer.removeEventListener('pointercancel', onUp);
+          applyTreeWidth(latest, true);
+        }
+        resizer.addEventListener('pointermove', onMove);
+        resizer.addEventListener('pointerup', onUp);
+        resizer.addEventListener('pointercancel', onUp);
+      });
+      resizer.addEventListener('dblclick', function () { applyTreeWidth(290, true); });
+      resizer.addEventListener('keydown', function (event) {
+        var cur = Number(resizer.getAttribute('aria-valuenow')) || treeWidth;
+        if (event.key === 'ArrowLeft') { event.preventDefault(); applyTreeWidth(cur - 20, true); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); applyTreeWidth(cur + 20, true); }
+        if (event.key === 'Home') { event.preventDefault(); applyTreeWidth(290, true); }
+      });
+    }
     var tree = target.querySelector('.e4-tree');
     tree.scrollTop = scroll;
     var selected = tree.querySelector('.is-active') || tree.querySelector('.is-open .ccv-tree-item');

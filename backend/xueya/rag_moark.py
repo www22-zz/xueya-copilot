@@ -48,6 +48,36 @@ class QwenEmbeddingProvider(EmbeddingProvider):
         return [normalize(r.get("embedding"), self.settings.dimension) for r in sorted(rows, key=lambda r: r["index"])]
 
 
+class OpenAICompatEmbeddingProvider(EmbeddingProvider):
+    """Standard OpenAI-compatible /embeddings adapter (e.g. OpenCode Go qwen3-embedding-8b)."""
+    @property
+    def identity(self):
+        return {"provider": self.settings.base_url, "model": self.settings.model, "revision": self.settings.revision,
+                "adapter": "openai-text-v1",
+                "dimension": self.settings.dimension, "normalized": True,
+                "documentTask": "text", "queryTask": "text"}
+
+    async def embed(self, scope, texts, *, query=False):
+        require(isinstance(texts, list) and 1 <= len(texts) <= 32
+                and all(isinstance(t, str) and 0 < len(t.encode()) <= 24_000 for t in texts), "INVALID_EMBEDDING_INPUT")
+        cache = getattr(self, "query_cache", None)
+        if query and cache is not None and len(texts) == 1:
+            key = cache.key(self.identity, scope, texts[0])
+            async def compute():
+                return await self._embed_uncached(scope, texts, query=query)
+            return await cache.get_or_compute(key, scope, compute)
+        return await self._embed_uncached(scope, texts, query=query)
+
+    async def _embed_uncached(self, scope, texts, *, query=False):
+        data = await self.post(scope, "/embeddings", {"input": list(texts), "encoding_format": "float"})
+        require(data.get("model", self.settings.model) == self.settings.model, "EMBEDDING_MODEL_MISMATCH")
+        rows = data.get("data")
+        require(isinstance(rows, list) and len(rows) == len(texts), "INVALID_EMBEDDING")
+        require(all(isinstance(r, dict) and type(r.get("index")) is int for r in rows), "INVALID_EMBEDDING")
+        require({r["index"] for r in rows} == set(range(len(texts))), "INVALID_EMBEDDING")
+        return [normalize(r.get("embedding"), self.settings.dimension) for r in sorted(rows, key=lambda r: r["index"])]
+
+
 def single_pdf_page(buffer, page):
     from pypdf import PdfReader, PdfWriter
     reader = PdfReader(io.BytesIO(buffer), strict=False)

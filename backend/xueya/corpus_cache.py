@@ -456,5 +456,8 @@ def evidence_scope_token(platform, scope):
         (scope.user_id, scope.course_id))
     course = platform.db.one("SELECT version FROM courses WHERE user_id=? AND id=?",
                              (scope.user_id, scope.course_id))
+    library = platform.db.one("SELECT deleted FROM personal_libraries WHERE user_id=? AND id=?",
+                              (scope.user_id, scope.course_id))
     return (row["n"] if row else 0, row["sv"] if row else 0, row["mu"] if row else "",
-            row["sd"] if row else 0, course["version"] if course else None)
+            row["sd"] if row else 0, course["version"] if course else None,
+            library["deleted"] if library else 0)
