@@ -22,6 +22,6 @@ def assistant_identity_question(question, mode='ask'):
 def assistant_identity_reply(config):
     model = getattr(config, 'model', '')
     if not model:
-        return '我是学涯 Copilot。当前应用尚未配置文字问答模型。'
+        return '我是星途。当前应用尚未配置文字问答模型。'
     name = 'DeepSeek 的 ' + model if model.startswith('deepseek-') else model
-    return '我是学涯 Copilot，当前文字问答使用的模型是' + name + '。这是应用当前的服务端配置。'
+    return '我是星途，当前文字问答使用的模型是' + name + '。这是应用当前的服务端配置。'

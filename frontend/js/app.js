@@ -102,21 +102,40 @@
   }
   /* Page-scoped answer stream for surfaces that render answers themselves (video
      courses). It never touches the global chat state or the route. */
-  async function askInline(question,{courseId,history=[],previousSources=[],onUpdate=()=>{},signal}={}){
+  async function askInline(question,{courseId,history=[],previousSources=[],documentIds=null,scopeKind=null,libraryScope=null,onUpdate=()=>{},signal}={}){
     const clean=String(question||'').trim();
     if(!clean)throw new Error('EMPTY_QUESTION');
     const releasePreload=window.XueyaPlatform?.deferLearningPreload?.();
     try{
-    const needsSync=Boolean(state.selectedDocuments?.length||workspace.uploadPending);
+    if(libraryScope){
+      if(!window.XueyaPlatform?.personalLibraryScope)throw Error('请重启本地服务以启用资料范围。');
+      return await chatService.stream({courseId:state.courseId,question:clean,mode:'ask',
+        scopeKind:libraryScope.mode==='auto'?'default':'explicit',libraryScope,
+        sources:[],history,previousSources,webSearch:false,deepThink:false,page:location.hash,
+        sourcePolicy:state.strictSources?'strict':'augmented'},{workflow:true,signal,onUpdate});
+    }
+    const explicitDocs=Array.isArray(documentIds)?documentIds.filter(id=>typeof id==='string'&&id):null;
+    const needsSync=Boolean(explicitDocs?.length||state.selectedDocuments?.length||workspace.uploadPending);
     let synced=true,awaitedSync=false;
     if(needsSync){awaitedSync=true;synced=await syncBeforeAsk();}else syncInBackground();
-    const request={courseId:typeof courseId==='string'&&courseId?courseId:state.courseId,question:clean,mode:'ask',scopeKind:'default',sources:allSources(),history:Array.isArray(history)?history:[],previousSources:Array.isArray(previousSources)?previousSources:[],learning:{questions:[],records:[]},webSearch:false,deepThink:false,page:location.hash,sourcePolicy:state.strictSources?'strict':'augmented'};
+    const scopedSources=explicitDocs?allSources().filter(s=>explicitDocs.includes(s.documentId)):allSources();
+    const effectiveScope=scopeKind||(explicitDocs?'explicit':'default');
+    const request={courseId:typeof courseId==='string'&&courseId?courseId:state.courseId,question:clean,mode:'ask',scopeKind:effectiveScope,sources:scopedSources,history:Array.isArray(history)?history:[],previousSources:Array.isArray(previousSources)?previousSources:[],learning:{questions:[],records:[]},webSearch:false,deepThink:false,page:location.hash,sourcePolicy:state.strictSources?'strict':'augmented'};
     const documents=state.documents.filter(document=>document.remote&&!document.superseded&&!document.archived).map(document=>document.id);
-    if(awaitedSync&&synced&&documents.length)request.documentIds=documents;
+    if(explicitDocs){request.documentIds=[...explicitDocs];}
+    else if(awaitedSync&&synced&&documents.length)request.documentIds=documents;
     return await chatService.stream(request,{workflow:true,signal,onUpdate});
     }finally{releasePreload?.();}
   }
   window.XueyaAskInline=askInline;
+  window.XueyaOpenLibraryChat=(scope)=>{
+    if(!window.XueyaPlatform?.personalLibraryScope){toast('请重启本地服务以启用资料范围。');return;}
+    const session=store.newSession();
+    session.libraryScope=scope;
+    state.mode='ask';
+    persist();
+    openHash('#space/ask');
+  };
   /* Companion (小涯) chat: system-guide knowledge first, ordinary chat fallback.
      The backend decides the route; when the endpoint is missing or the reply is
      unusable we keep the old course-RAG/general stream so the pet never breaks. */
@@ -400,6 +419,7 @@
   function sourceById(id){return [...viewLearning.sources,...state.documents.flatMap(d=>d.chunks||[])].find(s=>s.id===id)||state.messages.flatMap(m=>m.sources||[]).find(s=>s.id===id)||(id?.startsWith('web-')?{id,title:'全网搜索网页',location:'互联网搜索',isWeb:true}:null);}
   function openSource(source){
     if(!source)return;
+    if(source.originLibraryId&&knowledgeUI?.openCitation)return knowledgeUI.openCitation(source);
     const quote=typeof source.quote==='string'&&source.quote?source.quote:(typeof source.excerpt==='string'?source.excerpt:(typeof source.content==='string'?source.content:''));
     if(quote&&quote!==source.quote)source={...source,quote};
     const url=httpURL(source.url||(typeof source.location==='string'&&/^https?:\/\//i.test(source.location)?source.location:''));
@@ -500,25 +520,37 @@
         deepThink:Boolean(state.deepThink),
         sourcePolicy:state.strictSources?'strict':'augmented',
         page:location.hash,
-        selectedDocuments:[...(state.selectedDocuments||[])]
+        selectedDocuments:[...(state.selectedDocuments||[])],
+        libraryScope:targetSession?.libraryScope||null
       };
       let storedScope=null;
       try{const raw=localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+requestContext.courseId+':scope:'+requestContext.sessionId));if(raw!==null&&raw!==undefined){const scope=JSON.parse(raw);if(Array.isArray(scope))storedScope=scope;}}catch{}
-      const explicitScope=requestContext.selectedDocuments.length>0||storedScope!==null;
-      const needsDocumentSync=explicitScope||Boolean(workspace.attachments?.length||workspace.uploadPending);
+      const personalScope=requestContext.libraryScope&&requestContext.libraryScope.mode!=='auto'?requestContext.libraryScope:null;
+      if(personalScope&&!window.XueyaPlatform?.personalLibraryScope){
+        const error=new Error('请重启本地服务以启用资料范围。');error.code='PERSONAL_SCOPE_UNAVAILABLE';throw error;
+      }
+      const explicitScope=Boolean(personalScope)||requestContext.selectedDocuments.length>0||storedScope!==null;
+      const hasAttachments=Boolean(workspace.attachments?.length||workspace.uploadPending);
+      if(personalScope&&hasAttachments){
+        const error=new Error('请先将要使用的附件上传到资料库，或移除待发送的附件。');
+        error.code='PERSONAL_SCOPE_WITH_ATTACHMENTS';throw error;
+      }
+      const needsDocumentSync=!personalScope&&(explicitScope||hasAttachments);
       // History belongs to the snapshot session and must be read before the
       // await; verified unchanged below before any request/message mutation.
       const {history,previousSources,previousAnswerKind}=workspace.historyFor(clean);
-      if(needsDocumentSync){awaitedSync=true;synced=await syncBeforeAsk();}else syncInBackground();
+      if(needsDocumentSync){awaitedSync=true;synced=await syncBeforeAsk();}else if(!personalScope)syncInBackground();
       controller.signal.throwIfAborted();
       if(state.sessionId!==requestContext.sessionId||state.courseId!==requestContext.courseId){
         const error=new Error('对话或课程已切换');error.name='AbortError';error.code='CONTEXT_CHANGED';throw error;
       }
-      const sources=state.selectedDocuments.length?allSources().filter(s=>requestContext.selectedDocuments.includes(s.documentId)):allSources();
+      const sources=personalScope?[]:state.selectedDocuments.length?allSources().filter(s=>requestContext.selectedDocuments.includes(s.documentId)):allSources();
       const courseDocuments=state.documents.filter(d=>d.remote&&!d.superseded&&!d.archived).map(d=>d.id);
       const scopeKind=explicitScope?'explicit':(awaitedSync&&synced&&!courseDocuments.length?'none':'default');
-      request={courseId:requestContext.courseId,question:clean,mode:requestContext.mode,sources,history,previousSources,previousAnswerKind,learning:{questions:[],records:[]},webSearch:requestContext.webSearch,deepThink:requestContext.deepThink,page:requestContext.page,sourcePolicy:requestContext.sourcePolicy,scopeKind};
-      const includeDocuments=explicitScope||(awaitedSync&&synced);
+      request={courseId:requestContext.courseId,question:clean,mode:personalScope?'ask':requestContext.mode,sources,history,previousSources,previousAnswerKind,learning:{questions:[],records:[]},webSearch:!personalScope&&requestContext.webSearch,deepThink:requestContext.deepThink,page:requestContext.page,sourcePolicy:requestContext.sourcePolicy,scopeKind};
+      if(personalScope)request.libraryScope=personalScope;
+      else if(window.XueyaPlatform?.personalLibraryScope&&!explicitScope&&!hasAttachments&&!request.webSearch&&request.sourcePolicy==='augmented'&&request.mode==='ask')request.libraryScope={mode:'auto'};
+      const includeDocuments=!personalScope&&(explicitScope||(awaitedSync&&synced));
       if(includeDocuments&&courseDocuments.length)request.documentIds=requestContext.selectedDocuments.length?[...requestContext.selectedDocuments]:courseDocuments;
       if(includeDocuments&&storedScope!==null)request.documentIds=storedScope;
     }catch(error){
@@ -528,7 +560,8 @@
       syncPendingState();
       if(!contextChanged&&state.sessionId===targetSessionId&&!state.draft)state.draft=clean;
       persist();
-      if(contextChanged)toast('对话或课程已切换，本次问题未发送。');
+      if(['PERSONAL_SCOPE_WITH_ATTACHMENTS','PERSONAL_SCOPE_UNAVAILABLE'].includes(error?.code))toast(error.message);
+      else if(contextChanged)toast('对话或课程已切换，本次问题未发送。');
       else if(cancelled)toast('已停止生成。');
       else toast('问题发送失败，请重试。');
       if(!contextChanged)settleQueuedAsk(targetSessionId,true,cancelled?'cancelled':'failed');
@@ -681,8 +714,9 @@
     }):null;
     try{
       const stream=batch.length?((input,options)=>workspace.imageChat(input,options,batch)):chatService.stream.bind(chatService);
-      const planning=!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyChat?.handle({question:clean,history:request.history,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={studyPlanning:reference};persist();}}):null;
-      const quiz=!planning&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyQuiz?.tryChat({question:clean,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={quiz:reference};persist();}}):null;
+      const explicitPersonalScope=request.libraryScope&&request.libraryScope.mode!=='auto';
+      const planning=!explicitPersonalScope&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyChat?.handle({question:clean,history:request.history,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={studyPlanning:reference};persist();}}):null;
+      const quiz=!explicitPersonalScope&&!planning&&!batch.length&&window.XueyaPlatform?.available?await window.XueyaStudyQuiz?.tryChat({question:clean,sessionId:requestContext.sessionId,operationId:userMessage.id},{signal:controller.signal,onReference(reference){ai.artifacts={quiz:reference};persist();}}):null;
       const result=planning||quiz||await stream(request,{workflow:true,signal:controller.signal,onUpdate(update){
         if(!update||typeof update!=='object')return;
         const shownBefore=reveal?ai.text:'';
@@ -801,6 +835,20 @@
     $('#spaceContent').addEventListener('dragleave',event=>{if(event.target.closest('#uploadZone'))$('#uploadZone').classList.remove('drag-over');});
     $('#spaceContent').addEventListener('drop',event=>{if(event.target.closest('#uploadZone')){event.preventDefault();$('#uploadZone').classList.remove('drag-over');upload([...event.dataTransfer.files]);}});
     document.addEventListener('click',event=>{const b=event.target.closest('button, summary[data-toggle-archived]');if(!b)return;if(b.matches('summary'))event.preventDefault();if(workspace.handleClick(b))return;const d=b.dataset;
+      if('libraryChatScope'in d){
+        const session=state.sessions.find(item=>item.id===state.sessionId);
+        if(session)void window.XueyaLibraryChatScope?.open({scope:session.libraryScope,startsNewChat:Boolean(state.messages.length),escape:e,onApply(scope){
+          if(state.sessionId!==session.id)return;
+          const changed=JSON.stringify(session.libraryScope||{mode:'auto'})!==JSON.stringify(scope);
+          const target=changed&&state.messages.length?store.newSession():session;
+          target.libraryScope=scope;
+          state.selectedDocuments=[];
+          try{localStorage.removeItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+state.courseId+':scope:'+target.id));}catch{}
+          state.mode='ask';persist();render();
+          $('[data-library-chat-scope]')?.focus();
+        }});
+        return;
+      }
       if('closeDialog'in d)b.closest('dialog').close();if(d.citation)openSource(sourceById(d.citation));if(d.document)showDocument(d.document);if('upload'in d)$('#fileInput').click();if(d.prompt)ask(d.prompt);
       if('stopChat'in d)activeChats.get(String(state.sessionId||''))?.controller?.abort();
       if(d.openHash)openHash(d.openHash);

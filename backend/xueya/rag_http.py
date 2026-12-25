@@ -16,7 +16,7 @@ from .common import require
 from .document_limits import document_limit
 from .rag_api import ApiSettings, EmbeddingProvider, OcrProvider, RerankProvider
 from .rag_service import RagService
-from .rag_moark import MinerUProvider, QwenEmbeddingProvider
+from .rag_moark import MinerUProvider, OpenAICompatEmbeddingProvider, QwenEmbeddingProvider
 
 
 SHARED_EMBEDDING_FIELDS = (
@@ -52,13 +52,26 @@ def configured_service(platform, root, *, connection_reuse=False, query_cache=Fa
                            dimension=int(env.get(prefix+"_DIMENSION", str(dimension))), revision=env.get(prefix+"_REVISION", "1"),
                            timeout=float(env.get(prefix+"_TIMEOUT_SECONDS", "45")))
     embedding_kind, ocr_kind = env.get("RAG_EMBEDDING_PROVIDER", "jina"), env.get("RAG_OCR_PROVIDER", "mistral")
-    require(embedding_kind in ("jina", "moark-qwen"), "INVALID_EMBEDDING_PROVIDER")
+    require(embedding_kind in ("jina", "moark-qwen", "openai-compatible"), "INVALID_EMBEDDING_PROVIDER")
     require(ocr_kind in ("mistral", "moark-mineru"), "INVALID_OCR_PROVIDER")
-    embedding = settings("RAG_EMBEDDING", "https://api.moark.com/v1" if embedding_kind == "moark-qwen" else "https://api.jina.ai/v1",
-                         (4096 if "8B" in env.get("RAG_EMBEDDING_MODEL", "") else 2048) if embedding_kind == "moark-qwen" else 1024)
+    default_emb_url = (
+        "https://api.moark.com/v1" if embedding_kind == "moark-qwen"
+        else "https://opencode.ai/inference/go/openai/v1" if embedding_kind == "openai-compatible"
+        else "https://api.jina.ai/v1"
+    )
+    default_emb_dim = (4096 if "8b" in env.get("RAG_EMBEDDING_MODEL", "").lower() else 2048) if embedding_kind in ("moark-qwen", "openai-compatible") else 1024
+    embedding = settings("RAG_EMBEDDING", default_emb_url, default_emb_dim)
     rerank = settings("RAG_RERANK", "https://api.jina.ai/v1")
     ocr = settings("RAG_OCR", "https://api.moark.com/v1" if ocr_kind == "moark-mineru" else "https://api.mistral.ai/v1")
-    rag = RagService(platform, embedding=(QwenEmbeddingProvider(platform, embedding, name="moark-qwen-embedding") if embedding_kind == "moark-qwen" else EmbeddingProvider(platform, embedding, name="jina-embedding")) if embedding else None,
+    emb_provider = None
+    if embedding:
+        if embedding_kind == "moark-qwen":
+            emb_provider = QwenEmbeddingProvider(platform, embedding, name="moark-qwen-embedding")
+        elif embedding_kind == "openai-compatible":
+            emb_provider = OpenAICompatEmbeddingProvider(platform, embedding, name="openai-embedding")
+        else:
+            emb_provider = EmbeddingProvider(platform, embedding, name="jina-embedding")
+    rag = RagService(platform, embedding=emb_provider,
                      rerank=RerankProvider(platform, rerank, name="jina-rerank") if rerank else None,
                      ocr=(MinerUProvider(platform, ocr, name="moark-mineru-ocr") if ocr_kind == "moark-mineru" else OcrProvider(platform, ocr, name="mistral-ocr")) if ocr else None)
     for provider in (rag.embedding, rag.rerank, rag.ocr):
@@ -131,12 +144,23 @@ def install_rag(app, *, service_factory=None):
             require(type(value.get("version")) is int and value["version"] > 0, "INVALID_VERSION")
             return success(job=rag.submit(scope, "rag-"+operation, value.get("documentId"), value.get("idempotencyKey"), expected_version=value["version"], pages=value.get('pages')))
         if operation == "search" and post:
-            allowed = {"courseId", "query", "history", "newTopic", "documentIds", "section", "mode", "budget", "limit"}
+            allowed = {"courseId", "query", "history", "newTopic", "documentIds", "section", "mode", "budget", "limit", "libraryScope"}
             require(not set(value)-allowed and isinstance(value.get("history", []), list) and len(value.get("history", [])) <= 12 and type(value.get("newTopic", False)) is bool, "INVALID_SEARCH")
             from .rag_scope_adapter import ScopeAdapter
             adapter = ScopeAdapter(rag.p, scope.user_id)
-            evidence = await connected_work(request, adapter.search(rag, scope.course_id, value.get("query"), history=value.get("history", []), new_topic=value.get("newTopic", False),
-                            document_ids=value.get("documentIds"), section=value.get("section"), mode=value.get("mode", "hybrid"), budget=value.get("budget", 2000), limit=value.get("limit", 6)))
+            options = {"history": value.get("history", []), "new_topic": value.get("newTopic", False),
+                       "section": value.get("section"), "mode": value.get("mode", "hybrid"),
+                       "budget": value.get("budget", 2000), "limit": value.get("limit", 6)}
+            if "libraryScope" in value:
+                from .personal_library_search import PersonalLibrarySearch, normalize_library_scope
+                require(value.get("documentIds") is None, "INVALID_LIBRARY_SCOPE")
+                selection = normalize_library_scope(value["libraryScope"])
+                search = PersonalLibrarySearch(rag.p, scope.user_id)
+                work = search.search(rag, scope.course_id, value.get("query"), selection=selection, **options)
+            else:
+                work = adapter.search(rag, scope.course_id, value.get("query"),
+                                      document_ids=value.get("documentIds"), **options)
+            evidence = await connected_work(request, work)
             from .rag_scope_adapter import public_api_value
             return success(evidence=public_api_value(rag.p,evidence,scope.course_id))
         if operation == "read" and not post:

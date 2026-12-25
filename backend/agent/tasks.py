@@ -8,7 +8,7 @@ def conversation_reply(question, mode='ask'):
         return None
     text = re.sub(r'[，,。.!！?？~～\s]+$', '', question.strip())
     if re.fullmatch(r'(你好|您好|你们好|嗨|哈喽|早上好|下午好|晚上好|hi|hello)(呀|啊|哇|哦)?', text, re.I):
-        return '你好！我是学涯 Copilot。可以聊日常问题，也可以帮你理解知识、整理课程资料、生成练习和安排复习。你想聊什么？'
+        return '你好！我是星途。可以聊日常问题，也可以帮你理解知识、整理课程资料、生成练习和安排复习。你想聊什么？'
     return None
 
 

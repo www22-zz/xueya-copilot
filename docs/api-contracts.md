@@ -698,6 +698,8 @@ POST /plan/adopt继续要求confirmed=true、业务expectedRevision及operationI
 
 - sourcePolicy: "augmented" | "strict"。缺省为 augmented；显式 strict 或问题含“仅依据教材/只按课本/只按资料/不要外部知识/引用原文/第X页原文是什么/原话是什么/只回答教材内容”等严格意图时自动 strict，且严格意图优先于显式 sourcePolicy:"augmented" 与 webSearch:true。普通“结合教材”“根据资料”不自动 strict；“仅联网/不要联网”另行处理。
 - scopeKind: "default" | "explicit" | "none"，仅元数据与缓存隔离，不授予任何权限。documentIds 仍由服务端在已授权课程范围内过滤；context 与 sources 不能扩大范围。
+- `libraryScope` 是 `ask` 工作流的可选扩展，与旧 `documentIds` 互斥。`{"mode":"auto"}` 在现有自动 RAG 工具被调用时，保留当前课程范围并从账号可访问的其他资料库中选取相关候选。`{"mode":"libraries","libraryIds":[...]}` 或 `{"mode":"files","files":[{"libraryId":"...","documentId":"..."}]}` 显式限定范围，由服务端直接检索，关闭联网，不附带额外课程或公开来源。显式范围最多 12 个库和 100 份文件。无权限及错配文件拒绝请求。`/api/platform/rag/search` 接受相同参数。私有库来源带 `originLibraryId`、`originLibraryName`；引用 ID 可直接用于 `/api/platform/rag/read`，服务端按原库和当前会话重新授权。
+- `/api/platform/knowledge/bases?independent=1` 返回独立资料库及可关联课程。`/knowledge/create` 传 `independent:true` 走新建库，其余调用仍走兼容分支。`/knowledge/update-base` 和 `/knowledge/delete-base` 使用 `libraryId`、`version`，删除要求 `confirmed:true` 并保留历史数据。后续文件接口继续以 `courseId` 参数指向资料库返回的存储范围。`/knowledge/upload` 增加 `personal=1` 后，在后台确认干净的初次解析，标题或空白页不计为有效正文。`/knowledge/tasks` 可用重复 `jobId` 查询单库处理增量；`/knowledge/rename-document` 以版本更新文件显示名。
 - page: 当前页面路由提示（如 #space/review 或视图别名），仅作追问/指南语境；服务端 normalize_page 只接受已知路由与前缀，未知值丢弃，不用于权限判断。
 
 默认资料范围：顶层 request.sources 只是前端预取/预览命中提示，不再作为平台默认检索的排他筛选（也不能扩大范围）；只有显式 documentIds（空数组表示不选资料）或显式非空 context.library 才收窄默认全授权课程范围（空 context.library 不收窄）。前端提问前会静默调用 workspace.syncDocuments() 同步服务器课程资料；未显式选择范围时默认发送当前课程全部可用（remote 且未归档/未替代）的 documentIds 并置 scopeKind="default"（无可用资料时不发送 documentIds、scopeKind="none"），页面内联提问同样先同步并发送全部可用 documentIds。已上传并确认当前修订的资料因此自动进入默认范围，无需再点“用于问答”；点“用于问答”仍会把该资料设为显式选择（scopeKind="explicit"）。

@@ -355,7 +355,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             workspace = repo.get_workspace(user_id)
             schedule_snapshot_warm(((workspace or {}).get('data') or {}).get('activeId') or 'course-default')
             from .rag_scope_adapter import public_job_projection
-            return success(token=app.state.token, schemaVersion="1.0", workspace=workspace, courses=repo.courses(user_id), jobs=public_job_projection(p.jobs.list(user_id)), resources=p.resources.stats(), **({'portableKnowledge': prepared} if prepared else {}), **({'portableCorpus': prepared_corpus} if prepared_corpus else {}))
+            return success(token=app.state.token, schemaVersion="1.0", libraryScopeVersion=1, workspace=workspace, courses=repo.courses(user_id), jobs=public_job_projection(p.jobs.list(user_id)), resources=p.resources.stats(), **({'portableKnowledge': prepared} if prepared else {}), **({'portableCorpus': prepared_corpus} if prepared_corpus else {}))
         require(secrets.compare_digest(request.headers.get("x-xueya-token", ""), app.state.token), "AUTH_REQUIRED")
         binary = path in ("/documents/upload", "/documents/import-original")
         value = {}
@@ -491,7 +491,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
     async def static(request: Request, path: str):
         requested = "/"+path if path else "/index.html"
         shared = requested in PUBLIC_SHARED
-        frontend = requested in ("/index.html", "/book.html", "/algorithm-demo.html", "/reset.html", "/sw.js") or bool(re.fullmatch(r"/(?:css/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.css|css/fonts/[a-zA-Z0-9_.-]+\.(?:woff2|woff|ttf)|js/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.js|assets/[a-zA-Z0-9_-]+\.(?:svg|png|jpg|woff2))", requested))
+        frontend = requested in ("/index.html", "/book.html", "/algorithm-demo.html", "/reset.html", "/sw.js") or bool(re.fullmatch(r"/(?:css/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.css|css/fonts/[a-zA-Z0-9_.-]+\.(?:woff2|woff|ttf)|js/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.js|assets/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:svg|png|jpg|webp|woff2))", requested))
         if not shared and not frontend:
             return PlainTextResponse("Not found", status_code=404)
         root = config.root if shared else config.root / "frontend"
@@ -503,6 +503,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
             ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml",
             ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
             ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+            ".webp": "image/webp",
         }
         media_type = media_types.get(suffix)
         if suffix in (".woff2", ".woff"):

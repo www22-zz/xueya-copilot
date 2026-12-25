@@ -12,6 +12,10 @@ from .common import digest, identifier, require
 from .jobs import TERMINAL
 from .document_limits import document_limit
 from .document_catalog import is_demo_placeholder
+from .personal_libraries import PersonalLibraries
+
+
+DOCUMENT_TASKS = ('rag-parse', 'rag-index', 'rag-ocr', 'rag-visual-apply', 'rag-prepared-pdf')
 
 
 def infer_chapter(name):
@@ -34,6 +38,7 @@ def document_chapter(doc):
 class KnowledgeBase:
     def __init__(self, app):
         self.p, self.rag, self.library = app.state.platform, app.state.rag, app.state.library
+        self.bases = PersonalLibraries(self.p)
         from .visual_review import VisualReview
         self.visual = VisualReview(self.p, self.rag)
         from .knowledge_replacement import KnowledgeReplacement
@@ -58,7 +63,7 @@ class KnowledgeBase:
             self.p.repo.put(self.p.scope(course_id), 'artifact', 'knowledge-base-profile', content, 0)
         return next(c for c in self.p.repo.courses(self.p.scope_user_id) if c['id'] == course_id)
 
-    def upload(self, scope, buffer, name, chapter, key, *, review=False):
+    def upload(self, scope, buffer, name, chapter, key, *, review=False, auto_confirm=False):
         require(isinstance(name, str) and not name.startswith('~$'), 'TEMPORARY_FILE_FORBIDDEN')
         require(not any(c in name for c in ('/', '\\', '\x00')), 'INVALID_FILE_NAME')
         require(isinstance(chapter, str) and len(chapter) <= 200, 'INVALID_CHAPTER')
@@ -68,6 +73,7 @@ class KnowledgeBase:
         legacy_signature = digest({'name': name, 'chapter': infer_chapter(name), 'bytes': hashlib.sha256(buffer).hexdigest(), **({'review': True} if review else {})}) if default_chapter else None
         key = identifier(key)
         with self.p.db.transaction():
+            require(not self.bases.is_deleted(scope.user_id, scope.course_id), 'LIBRARY_NOT_FOUND')
             receipt_id = 'knowledge-import-' + digest(key)[:40]
             prior = self.p.repo.read(scope, 'artifact', receipt_id, include_deleted=True)
             require(not prior or prior['value']['signature'] in (signature, legacy_signature), 'IDEMPOTENCY_CONFLICT')
@@ -88,9 +94,16 @@ class KnowledgeBase:
             doc = self.rag.document(scope, payload['documentId'])
             if 'knowledgeImportSignature' in doc:
                 require(doc['knowledgeImportSignature'] in (signature, legacy_signature), 'IDEMPOTENCY_CONFLICT')
+                quality = doc.get('quality', {})
+                if (auto_confirm and job['status'] == 'succeeded' and self.rag.has_body(doc.get('chunks', [])) and not self.rag.reviewed(doc)
+                        and not doc.get('archived') and not doc.get('superseded') and not quality.get('warnings')
+                        and not any(page.get('needsOcr') for page in quality.get('pages', []))):
+                    self.rag.confirm_review(scope, doc['id'], doc['version'])
             else:
                 self.library.annotate(scope, job, {'chapter': chapter, 'knowledgeImportSignature': signature,
                                                  'origin': {'type': 'local-file', 'fileName': name},
+                                                 'personalLibraryUpload': True,
+                                                 **({'personalAutoConfirm': True} if auto_confirm else {}),
                                                  **({'knowledgeReview': {'confirmedRevision': None}} if review else {})})
             if not prior or prior['value']['documentId'] != doc['id']:
                 self.p.repo.put(scope, 'artifact', receipt_id, {'kind': 'knowledge-import-receipt', 'signature': signature, 'documentId': doc['id']}, prior['version'] if prior else 0)
@@ -106,18 +119,16 @@ class KnowledgeBase:
     def catalog(self, scope):
         # Latest task per document, including retries/reparses and external index jobs.
         latest = {}
-        for row in self.p.db.all("SELECT id,input FROM jobs WHERE user_id=? AND course_id=? AND type IN ('rag-parse','rag-index','rag-ocr','rag-visual-apply','rag-prepared-pdf') ORDER BY created_at DESC, rowid DESC", (scope.user_id, scope.course_id)):
-            document_id = json.loads(row['input']).get('documentId')
-            if not document_id:
-                preview = self.p.repo.read(scope, 'artifact', json.loads(row['input']).get('previewId', ''))
-                document_id = preview['value'].get('documentId') if preview else None
-            if document_id not in latest:
-                j = self.p.jobs.get(row['id'], scope.user_id)
-                latest[document_id] = {k: j[k] for k in ('id', 'type', 'status', 'progress', 'error', 'updatedAt')}
+        for task in self.tasks(scope):
+            latest.setdefault(task['documentId'], task)
+        timestamps = {r['id']: (r['created_at'], r['updated_at']) for r in self.p.db.all(
+            "SELECT id,created_at,updated_at FROM entities WHERE user_id=? AND course_id=? AND kind='document' AND deleted=0",
+            (scope.user_id, scope.course_id))}
         documents = []
         for doc in self.p.repo.all(scope, 'document'):
             if doc.get('superseded') or is_demo_placeholder(doc):
                 continue
+            created_at, updated_at = timestamps.get(doc['id'], (None, None))
             original_available = False
             if doc.get('fileHash'):
                 original_available = self.p.files.path(doc['fileHash']).is_file()
@@ -133,8 +144,11 @@ class KnowledgeBase:
                           unreadableImages=sum(r['kind'] == 'unreadable' for r in image_reviews))
             documents.append({**{k: doc.get(k) for k in ('id', 'name', 'chapter', 'version', 'contentRevision', 'kind', 'size', 'status', 'indexStatus', 'archived', 'quality')},
                               'chapter': document_chapter(doc), 'originalAvailable': original_available,
+                              'createdAt': created_at, 'updatedAt': updated_at,
                               'review': review, 'ocrPreparation': doc.get('ocrPreparation'), 'pageSelection': doc.get('pageSelection'),
                               'knowledgeReview': doc.get('knowledgeReview'), 'reviewReady': self.rag.reviewed(doc),
+                              'canAsk': bool(original_available and not doc.get('archived') and self.rag.reviewed(doc)
+                                             and self.rag.has_body(doc.get('chunks', []))),
                               'sourceCount': len(doc.get('chunks', [])) if original_available else 0, 'task': latest.get(doc['id']),
                               'vectorReady': bool(self.rag.embedding and doc.get('embeddingIdentity') == self.rag.embedding.identity and doc.get('indexStatus') == 'ready')})
         active = [d for d in documents if not d['archived']]
@@ -146,6 +160,47 @@ class KnowledgeBase:
                 'capabilities': self.capabilities(),
                 **({'demoImport': self.demo.status()} if self.demo and self.demo.config.auto_import_demo
                    and scope.course_id == 'course-default' and self.demo.status() else {})}
+
+    def tasks(self, scope, ids=None):
+        type_marks = ','.join('?' for _ in DOCUMENT_TASKS)
+        args = (scope.user_id, scope.course_id, *DOCUMENT_TASKS)
+        sql = ("SELECT id,input,type,status,progress,error,updated_at FROM jobs "
+               "WHERE user_id=? AND course_id=? AND type IN (" + type_marks + ")")
+        if ids is not None:
+            require(0 < len(ids) <= 100, 'INVALID_JOB')
+            args += tuple(identifier(task_id) for task_id in ids)
+            sql += " AND id IN (" + ','.join('?' for _ in ids) + ")"
+        tasks = []
+        for row in self.p.db.all(sql + " ORDER BY created_at DESC,rowid DESC", args):
+            payload = json.loads(row['input'])
+            document_id = payload.get('documentId')
+            if not document_id and payload.get('previewId'):
+                preview = self.p.repo.read(scope, 'artifact', payload['previewId'])
+                document_id = preview['value'].get('documentId') if preview else None
+            tasks.append({'id': row['id'], 'type': row['type'], 'status': row['status'],
+                          'progress': json.loads(row['progress']), 'error': row['error'],
+                          'updatedAt': row['updated_at'], 'documentId': document_id})
+        return tasks
+
+    def rename_document(self, scope, value):
+        name = value.get('name')
+        require(isinstance(name, str) and 0 < len(name.strip()) <= 200
+                and not name.lstrip().startswith('~$')
+                and not re.search(r'[/\\\x00-\x1f]', name), 'INVALID_FILE_NAME')
+        with self.p.db.transaction():
+            doc = self.rag.document(scope, value.get('documentId'), active=True)
+            require(type(value.get('version')) is int and doc['version'] == value['version'], 'VERSION_CONFLICT')
+            pending = next((task for task in self.tasks(scope)
+                            if task['documentId'] == doc['id'] and task['status'] not in TERMINAL), None)
+            require(not pending, 'VERSION_CONFLICT')
+            # The parser format and every evidence version remain unchanged.
+            suffix = '.' + doc['kind']
+            name = name.strip()
+            if not name.lower().endswith(suffix):
+                name += suffix
+            require(len(name) <= 200, 'INVALID_FILE_NAME')
+            updated = self.p.repo.put(scope, 'document', doc['id'], {**doc, 'name': name}, doc['version'])
+            return {'id': doc['id'], 'name': name, 'version': updated['version']}
 
     def task(self, scope, value):
         task_id = identifier(value.get('id'))
@@ -197,19 +252,31 @@ def install_knowledge_base(app):
         from .app import body, connected_work, json_body, success
         require(secrets.compare_digest(request.headers.get('x-xueya-token', ''), app.state.token), 'AUTH_REQUIRED')
         kb, q, post = app.state.knowledge, request.query_params, request.method == 'POST'
+        owner = kb.p.scope_user_id
         if operation == 'upload' and post:
             scope = kb.p.scope(q.get('courseId', 'course-default'))
-            review = q.get('review') == '1'
-            uploaded = kb.upload(scope, await body(request, document_limit(q.get('name'))), q.get('name'), q.get('chapter', ''), request.headers.get('idempotency-key'), review=review)
-            account = (app.state.account.current(request) or {}).get('username') or 'local'
-            generated = None if review else app.state.practice_generation.watch(account, scope, uploaded['documentId'])
-            return success(**uploaded, practiceGeneration=generated)
+            require(not kb.bases.is_deleted(owner, scope.course_id), 'LIBRARY_NOT_FOUND')
+            auto_confirm = q.get('personal') == '1'
+            review = auto_confirm or q.get('review') == '1'
+            uploaded = kb.upload(scope, await body(request, document_limit(q.get('name'))), q.get('name'), q.get('chapter', ''),
+                                 request.headers.get('idempotency-key'), review=review, auto_confirm=auto_confirm)
+            return success(**uploaded, practiceGeneration=None)
         value = await json_body(request) if post else {}
         if operation == 'bases' and not post:
-            return success(bases=[c for c in kb.p.repo.courses(kb.p.scope_user_id) if not c['archived']])
+            courses = [c for c in kb.p.repo.courses(owner) if not c['archived']]
+            if q.get('independent') == '1':
+                return success(bases=kb.bases.list(owner), courses=kb.bases.linkable_courses(owner))
+            return success(bases=[c for c in courses if not kb.bases.is_deleted(owner, c['id'])])
         if operation == 'create' and post:
-            return success(base=kb.create(value))
+            return success(base=kb.bases.create(owner, value) if value.get('independent') is True else kb.create(value))
+        if operation in ('update-base', 'delete-base') and post:
+            return success(base=kb.bases.change(owner, value, delete=operation == 'delete-base'))
         scope = kb.p.scope(value.get('courseId') or q.get('courseId') or 'course-default')
+        require(not kb.bases.is_deleted(owner, scope.course_id), 'LIBRARY_NOT_FOUND')
+        if operation == 'rename-document' and post:
+            return success(document=kb.rename_document(scope, value))
+        if operation == 'tasks' and not post:
+            return success(tasks=kb.tasks(scope, q.getlist('jobId')))
         if operation == 'index-plan' and not post:
             return success(plan=kb.rag.index_plan(scope, q.get('documentId')))
         if operation == 'remove' and post:

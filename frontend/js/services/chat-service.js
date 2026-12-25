@@ -163,6 +163,14 @@
     function prepare(input,{currentSourcesOnly=false}={}){
       const request=C.normalizeChatRequest(input);
       if(typeof input.courseId==='string')request.courseId=input.courseId.slice(0,150);
+      if(['auto','libraries','files'].includes(input.libraryScope?.mode))request.libraryScope=input.libraryScope;
+      if(request.libraryScope&&request.libraryScope.mode!=='auto'){
+        request.sources=[];
+        request.scopeKind='explicit';
+        delete request.documentIds;
+        delete request.webSearch;
+        return {request,hits:[]};
+      }
       if(Array.isArray(input.documentIds))request.documentIds=input.documentIds.filter(id=>typeof id==='string').slice(0,100);
       if(input.webSearch)request.webSearch=true;
       if(input.webSearch!==true)delete request.webSearch;

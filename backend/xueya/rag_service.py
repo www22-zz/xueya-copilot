@@ -68,11 +68,18 @@ class RagService:
         review = doc.get('knowledgeReview')
         return not review or review.get('confirmedRevision') == doc.get('contentRevision')
 
+    @staticmethod
+    def has_body(sources):
+        return any(source.get('blockType') != 'heading'
+                   and str(source.get('quote') or source.get('text') or '').strip()
+                   for source in sources)
+
     def confirm_review(self, scope, document_id, version):
         with self.p.db.transaction():
             doc = self.document(scope, document_id, active=True)
             require(doc['version'] == version, 'VERSION_CONFLICT')
-            require(bool(doc.get('chunks')), 'NO_SOURCES')
+            require(bool(doc.get('chunks')) and (not doc.get('personalLibraryUpload')
+                    or self.has_body(doc['chunks'])), 'NO_SOURCES')
             saved = self.repo.put(scope, 'document', document_id, {**doc, 'status': '已确认，可检索', 'knowledgeReview': {
                 'confirmedRevision': doc['contentRevision'], 'confirmedAt': utc_now(), 'confirmedBy': scope.user_id}}, version)
             result={'documentId': document_id, 'version': saved['version'], 'contentRevision': doc['contentRevision']}
@@ -194,9 +201,25 @@ class RagService:
         else:
             updated.pop('pageSelection', None)
         if doc.get('knowledgeReview'):
-            updated['status'] = '待人工校正与确认'
+            clean_initial_import = (doc.get('personalAutoConfirm') is True and revision == 1
+                                    and correction is None and self.has_body(sources) and not parsed['empty']
+                                    and not parsed['warnings'] and not any(page.get('needsOcr') for page in parsed['pages']))
+            if clean_initial_import:
+                updated['status'] = '已确认，可检索'
+                updated['knowledgeReview'] = {'confirmedRevision': revision, 'confirmedAt': utc_now(),
+                                              'confirmedBy': scope.user_id}
+            else:
+                updated['status'] = '待人工校正与确认'
         saved = self.repo.put(scope, "document", doc["id"], updated, doc["version"])
         self._prune_vectors(scope)
+        auto_index_enabled = __import__("os").environ.get("XUEYA_AUTO_INDEX_UPLOAD", "1").strip() != "0"
+        if (auto_index_enabled and doc.get('knowledgeReview') and updated.get('status') == '已确认，可检索'
+                and self.embedding is not None and getattr(self.embedding.settings, 'key', '')):
+            try:
+                self.submit(scope, "rag-index", doc["id"], f"auto-index-{doc['id']}-r{revision}",
+                            expected_version=saved["version"])
+            except Exception:
+                pass
         result = {"documentId": doc["id"], "version": saved["version"], "contentRevision": revision, "sourceCount": len(sources), "warnings": parsed["warnings"]}
         if self.on_publish:
             self.on_publish(scope, result)
@@ -433,23 +456,9 @@ class RagService:
         started = time.perf_counter()
         rewritten = rewrite_query(query, history, new_topic=new_topic)
         timing = current_timing.get()
-        speculative_emb = None
-        if self._parallel_retrieval and mode != "lexical" and self.embedding and _attempt == 0:
-            has_vec = self.repo.db.one(
-                "SELECT 1 FROM entities WHERE user_id=? AND course_id=? AND kind='vector' AND deleted=0 LIMIT 1",
-                (scope.user_id, scope.course_id))
-            if has_vec:
-                speculative_emb = asyncio.create_task(self._query_vector(scope, rewritten, shared_vectors))
-        try:
-            snap = await self._snapshot_cache.get_or_build_async(scope, self.embedding)
-        except BaseException:
-            if speculative_emb is not None and not speculative_emb.done():
-                speculative_emb.cancel()
-            raise
+        snap = await self._snapshot_cache.get_or_build_async(scope, self.embedding if mode != "lexical" else None)
         _retrieval_elapsed(timing, "ragSnapshot", started)
         if snap is None:
-            if speculative_emb is not None and not speculative_emb.done():
-                speculative_emb.cancel()
             if _attempt < 1:
                 return await self._search_cached(scope, query, history=history, new_topic=new_topic,
                                                  document_ids=document_ids, section=section, mode=mode,
@@ -467,12 +476,9 @@ class RagService:
         warnings, vector_rank = [], []
         lexical_rank = []
         term_df, query_terms = {}, set()
-        used_parallel = False
         lexical_done = False
         if mode != "lexical" and self.embedding:
             if snap.vector_error:
-                if speculative_emb is not None and not speculative_emb.done():
-                    speculative_emb.cancel()
                 warnings.append("VECTOR_API_UNAVAILABLE")
             else:
                 allowed = {s["id"] for s in sources}
@@ -481,34 +487,25 @@ class RagService:
                     async def run_embedding():
                         nonlocal vector_rank
                         try:
-                            vector = await speculative_emb if speculative_emb is not None else await self._query_vector(scope, rewritten, shared_vectors)
+                            vector = await self._query_vector(scope, rewritten, shared_vectors)
                             vector_rank = await _timed_search(timing, "ragVector", exact, vector, eligible)
                         except (AppError, httpx.HTTPError, TimeoutError, ValueError):
                             warnings.append("VECTOR_API_UNAVAILABLE")
 
                     if self._parallel_retrieval:
-                        used_parallel = True
-                        lex_future = asyncio.create_task(_timed_search(timing, "ragLexical", lexical, rewritten, sources, limit=24, return_meta=True))
-                        try:
-                            await run_embedding()
-                        except asyncio.CancelledError:
-                            lex_future.cancel(); raise
-                        lexical_rank, term_df, query_terms = await lex_future
+                        (lexical_rank, term_df, query_terms), _ = await asyncio.gather(
+                            _timed_search(timing, "ragLexical", lexical, rewritten, sources,
+                                          limit=24, return_meta=True),
+                            run_embedding())
                         lexical_done = True
                     else:
                         lexical_rank, term_df, query_terms = await _timed_search(timing, "ragLexical", lexical, rewritten, sources, return_meta=True)
                         lexical_done = True
                         await run_embedding()
                 else:
-                    if speculative_emb is not None and not speculative_emb.done():
-                        speculative_emb.cancel()
                     warnings.append("VECTOR_INDEX_UNAVAILABLE")
         elif mode != "lexical":
-            if speculative_emb is not None and not speculative_emb.done():
-                speculative_emb.cancel()
             warnings.append("EMBEDDING_UNAVAILABLE")
-        elif speculative_emb is not None and not speculative_emb.done():
-            speculative_emb.cancel()
         if not lexical_done:
             lexical_rank, term_df, query_terms = await _timed_search(timing, "ragLexical", lexical, rewritten, sources, return_meta=True)
         ranked = lexical_rank if mode == "lexical" else vector_rank if mode == "vector" and vector_rank else fuse(lexical_rank, vector_rank)

@@ -12,6 +12,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 from .common import require, utc_now, identifier, digest
 from .library_fetch import fetch_snapshot
+from .personal_libraries import PersonalLibraries
 
 
 class Library:
@@ -100,6 +101,7 @@ def install_library(app):
         value = await json_body(request, 1_100_000) if request.method == 'POST' else {}
         q, library, p = request.query_params, app.state.library, app.state.platform
         scope = p.scope(value.get('courseId') or q.get('courseId') or 'course-default')
+        require(not PersonalLibraries(p).is_deleted(scope.user_id, scope.course_id), 'LIBRARY_NOT_FOUND')
         p.repo.require_course(scope, archived=True)
         post = request.method == 'POST'
         if operation == 'catalog' and not post:
@@ -131,6 +133,7 @@ def install_library(app):
             doc = library.rag.document(scope, value.get('documentId'), active=True)
             require(doc['version'] == value.get('version'), 'VERSION_CONFLICT')
             target = p.scope(value.get('targetCourseId'))
+            require(not PersonalLibraries(p).is_deleted(target.user_id, target.course_id), 'LIBRARY_NOT_FOUND')
             require(target.course_id != scope.course_id, 'TARGET_COURSE_REQUIRED')
             p.repo.require_course(target)
             key = identifier(value.get('idempotencyKey'))

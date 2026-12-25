@@ -1,6 +1,7 @@
 """Versioned material knowledge and questions in the existing learning namespace."""
 import json
 from .common import Scope, digest, require, utc_now
+from .personal_libraries import PersonalLibraries
 from .account_scope import account_owner
 from .rag_scope_adapter import ScopeAdapter
 from .study_space_service import StudySpaceService
@@ -78,6 +79,10 @@ class MaterialLearning:
         previous = self.rag.on_publish
 
         def published(scope, result):
+            doc = self.rag.document(scope, result['documentId'])
+            if (doc.get('personalLibraryUpload') or doc.get('knowledgeImportSignature')
+                    or PersonalLibraries(self.p).owns_scope(scope.user_id, scope.course_id)):
+                return
             if previous:
                 previous(scope, result)
             # Only a uniquely identified private owner is automatically charged.
@@ -87,7 +92,6 @@ class MaterialLearning:
                 record = json.loads(row['value'])
                 if account_owner(record) == scope.user_id:
                     accounts.append(record.get('learningOwner') or record['username'])
-            doc = self.rag.document(scope, result['documentId'])
             if len(set(accounts)) == 1 and self.app.state.config.api_key and self.ready(doc):
                 self.submit(accounts[0], scope.user_id, scope.course_id, scope, result['documentId'])
 

@@ -28,6 +28,10 @@ class Database:
             for n in range(version + 1, SCHEMA_VERSION + 1):
                 sql = (Path(__file__).parent / "sql" / f"{n:03}.sql").read_text(encoding="utf-8")
                 self.connection.executescript(f"BEGIN IMMEDIATE;\n{sql}\nPRAGMA user_version={n};\nCOMMIT;")
+            # An additive feature schema, independent of the legacy/curriculum v3
+            # contract. Old databases need no entity or vector rewrite.
+            library_sql = (Path(__file__).parent / "sql" / "009_personal_libraries.sql").read_text(encoding="utf-8")
+            self.connection.executescript(f"BEGIN IMMEDIATE;\n{library_sql}\nCOMMIT;")
         except BaseException:
             if self.connection.in_transaction:
                 self.connection.rollback()

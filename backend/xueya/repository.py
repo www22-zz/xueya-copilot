@@ -67,10 +67,15 @@ class Repository:
         identifier(user_id)
         identifier(course.get("id"))
         require(isinstance(course.get("name"), str) and 0 < len(course["name"]) <= 100, "INVALID_COURSE")
+        require(not self.db.one("SELECT 1 FROM personal_libraries WHERE user_id=? AND id=? AND owns_scope=1",
+                                (user_id, course["id"])), "COURSE_NOT_FOUND")
         self.db.execute("INSERT INTO courses(user_id,id,name,archived) VALUES(?,?,?,?) ON CONFLICT(user_id,id) DO UPDATE SET name=excluded.name,archived=excluded.archived,version=courses.version+1", (user_id, course["id"], self.course_name(user_id, course['id'], course['name']), int(bool(course.get("archived")))))
 
     def courses(self, user_id):
-        rows = self.db.all("SELECT id,name,archived,version FROM courses WHERE user_id=? ORDER BY id", (user_id,))
+        rows = self.db.all(
+            "SELECT c.id,c.name,c.archived,c.version FROM courses c "
+            "WHERE c.user_id=? AND NOT EXISTS (SELECT 1 FROM personal_libraries l "
+            "WHERE l.user_id=c.user_id AND l.id=c.id AND l.owns_scope=1) ORDER BY c.id", (user_id,))
         names = self._course_names(user_id, [row['id'] for row in rows])
         return [{**row, "name": names.get(row['id'], row['name']), "archived": bool(row["archived"])} for row in rows]
 

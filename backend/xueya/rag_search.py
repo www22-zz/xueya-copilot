@@ -19,8 +19,26 @@ TERMS = {"二叉搜索树": ("bst", "binary search tree", "二叉查找树"), "�
          "散列表": ("哈希表", "hash table", "hashtable", "hashmap"),
          "哈夫曼树": ("霍夫曼树", "huffman tree", "huffman"),
          "最小生成树": ("最小支撑树", "minimum spanning tree", "mst"),
-         "邻接矩阵": ("adjacency matrix",), "快速排序": ("quicksort", "quick sort"),
-         "堆排序": ("heapsort", "heap sort"), "冒泡排序": ("起泡排序", "bubble sort")}
+         "邻接矩阵": ("adjacency matrix",), "邻接表": ("adjacency list",),
+         "快速排序": ("quicksort", "quick sort"),
+         "堆排序": ("heapsort", "heap sort"), "冒泡排序": ("起泡排序", "bubble sort"),
+         "归并排序": ("mergesort", "merge sort"), "插入排序": ("insertion sort",),
+         "折半插入": ("折半插入排序", "binary insertion sort", "binary insertion"),
+         "希尔排序": ("shellsort", "shell sort"), "选择排序": ("selection sort",),
+         "计数排序": ("counting sort",), "基数排序": ("radix sort",),
+         "迪杰斯特拉": ("dijkstra", "单源最短路", "最短路径", "最短路"),
+         "最短路": ("最短路径", "shortest path", "dijkstra", "迪杰斯特拉", "单源最短路"),
+         "弗洛伊德": ("floyd", "floyd-warshall", "多源最短路"),
+         "克鲁斯卡尔": ("kruskal",), "普里姆": ("prim",),
+         "拓扑排序": ("topological sort", "toposort"),
+         "平衡二叉树": ("avl", "avl树", "avl tree"),
+         "红黑树": ("rbtree", "red-black tree", "red black tree"),
+         "字典树": ("trie", "前缀树", "prefix tree"),
+         "并查集": ("dsu", "union-find", "union find", "disjoint set"),
+         "动态规划": ("dp", "dynamic programming"),
+         "字符串匹配": ("kmp", "模式匹配"),
+         "树状数组": ("fenwick", "fenwick tree", "binary indexed tree"),
+         "线段树": ("segment tree",)}
 STOP = {"什么", "怎么", "如何", "为何", "为什么", "哪里", "哪些", "这个", "那个", "请问", "一下", "可以", "是否", "介绍", "解释"}
 QUESTION_PHRASES = re.compile(r"(?:是什么|什么是|什么|什么叫|怎么样|怎么|如何|为什么|为何|有哪些|哪些|哪个|哪里|是否|吗|呢|？|\?|请问|请解释|解释一下|介绍一下)")
 
