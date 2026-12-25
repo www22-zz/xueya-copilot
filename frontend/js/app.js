@@ -75,7 +75,7 @@
   function syncPendingState(){state.pending=isSessionPending(state.sessionId);}
   const workspace=window.XueyaWorkspace.createWorkspace({state,L:viewLearning,store,e,icon,persist,toast,render,sourceById,allSources,libraryService:window.XueyaLibrary,isSessionPending,syncPendingState});
   const {titles,renders,documentRows,currentQuestions,messageHtml}=workspace.enhance(window.XueyaViews.createViews({state,L:viewLearning,e,icon,sourceById}));
-  titles.ask='AI 助手';titles.overview='工作台概览';titles.knowledge='个人资料库';titles.media='课堂录音与复习播客';renders.knowledge=()=>'';
+  titles.ask='AI 助手';titles.overview='工作台概览';titles.knowledge='个人资料库';titles.media='课堂录音与视频研读';renders.knowledge=()=>'';
   renders.overview=()=>window.XueyaOverview?window.XueyaOverview.render({state,store}):'';
   renders.practice=()=>'<div id="practiceModule"></div>';
   titles.review='错题本';renders.review=()=>'<div id="practiceModule"></div>';

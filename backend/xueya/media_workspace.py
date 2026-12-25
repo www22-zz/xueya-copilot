@@ -4,7 +4,10 @@ import base64
 import io
 import json
 import math
+import subprocess
+import tempfile
 import zipfile
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi.responses import JSONResponse, Response
@@ -15,6 +18,34 @@ from .rag_api import borrowed_api_permit
 from .video_study import (MAX_CALLS as VIDEO_MAX_CALLS, MAX_DURATION_MS, MAX_VIDEO_BYTES, MODEL as VIDEO_MODEL,
                           TASKS as VIDEO_TASKS, credentials as video_credentials, media_tools, prepare_video,
                           synthesis_messages, transcript_markdown, validate_video)
+
+AUDIO_ORIGINAL_MIMES = (
+    'audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/mp4a-latm',
+    'audio/aac', 'audio/x-aac', 'audio/flac', 'audio/x-flac', 'audio/ogg', 'audio/webm',
+    'video/webm', 'video/mp4', 'audio/wav', 'audio/x-wav', 'application/octet-stream',
+)
+
+
+def transcode_audio_to_wav(path):
+    ffmpeg, _ = media_tools()
+    require(bool(ffmpeg), 'AUDIO_TRANSCODER_NOT_CONFIGURED')
+    with tempfile.TemporaryDirectory(prefix='xueya-audio-wav-') as folder:
+        wav_path = Path(folder) / 'converted.wav'
+        try:
+            subprocess.run(
+                [ffmpeg, '-nostdin', '-v', 'error', '-protocol_whitelist', 'file',
+                 '-i', str(path), '-vn', '-map', '0:a:0', '-t', '3600.1',
+                 '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', str(wav_path)],
+                capture_output=True, check=True, timeout=120,
+            )
+        except subprocess.TimeoutExpired:
+            raise AppError('AUDIO_TRANSCODE_TIMEOUT') from None
+        except (subprocess.CalledProcessError, OSError):
+            raise AppError('AUDIO_TRANSCODE_FAILED') from None
+        raw = wav_path.read_bytes()
+    info = wav_info(raw)
+    require(0 < info['durationMs'] <= 3600000, 'AUDIO_TOO_LONG')
+    return raw, info
 
 
 class MediaWorkspace:
@@ -47,6 +78,149 @@ class MediaWorkspace:
                'content': clone(content), 'updatedAt': now_iso()}
         self.p.repo.put(self.p.scope(course), 'artifact', self.h.repo.key(key), row, old['version'] if old else 0)
         return row
+
+    def _delete_artifact(self, course, key):
+        scope = self.p.scope(course)
+        entity_id = self.h.repo.key(key)
+        current = self.p.repo.read(scope, 'artifact', entity_id)
+        if not current:
+            return False
+        self.p.repo.put(scope, 'artifact', entity_id, current['value'], current['version'], deleted=True)
+        return True
+
+    def _linked_documents(self, scope, *, media_ids=None, run_ids=None):
+        mids = set(media_ids or ())
+        rids = set(run_ids or ())
+        linked_doc_ids = set()
+        if mids:
+            for art in self.p.repo.all(scope, 'artifact'):
+                if art.get('kind') == 'library-media-link' and art.get('mediaId') in mids and art.get('documentId'):
+                    linked_doc_ids.add(art['documentId'])
+        matched = []
+        for doc in self.p.repo.all(scope, 'document'):
+            if doc.get('deleted'):
+                continue
+            origin = doc.get('origin') or {}
+            if (doc['id'] in linked_doc_ids
+                    or (mids and (origin.get('mediaId') in mids or origin.get('processingMediaId') in mids))
+                    or (rids and origin.get('runId') in rids)):
+                matched.append(doc)
+        return matched
+
+    def _cancel_run_job(self, run_content):
+        job_id = run_content.get('jobId')
+        if job_id and run_content.get('status') in ('queued', 'running'):
+            try:
+                self.p.jobs.cancel(job_id, self.p.scope_user_id)
+            except Exception:
+                pass
+
+    async def convert_audio(self, course, value):
+        original = await self.media(course, value.get('mediaId'), value.get('mediaVersion'))
+        c = original['content']
+        require(c.get('kind') == 'audio', 'INVALID_MEDIA')
+        existing_proc = c.get('processingMediaId')
+        if existing_proc:
+            proc_row = await self.h.repo.get(course, 'media:' + str(existing_proc))
+            if proc_row and proc_row.get('kind') == 'media':
+                return proc_row
+        raw, info = await asyncio.to_thread(transcode_audio_to_wav, self.p.files.path(c['fileHash']))
+        stored = await asyncio.to_thread(self.p.files.put, raw)
+        key = str(uuid4())
+        base_name = str(c.get('name') or '课堂录音').rsplit('.', 1)[0][:150] + '.wav'
+        with self.p.db.transaction():
+            latest = await self.media(course, c['id'], original['revision'])
+            next_version = latest['revision'] + 1
+            self.save(course, latest['id'], 'media', {
+                **latest['content'], 'version': str(next_version), 'pendingConversion': False,
+                'processingMediaId': key, 'durationMs': info['durationMs'],
+                'startMs': 0, 'endMs': info['durationMs'], 'timelineOrigin': 'ffmpeg-decoded-pcm',
+            })
+            result = self.save(course, 'media:' + key, 'media', {
+                'id': key, 'courseId': course, 'version': '1', 'kind': 'audio', 'mime': 'audio/wav',
+                'name': base_name, 'fileHash': stored['hash'],
+                'durationMs': info['durationMs'], 'startMs': 0, 'endMs': info['durationMs'],
+                'timelineOrigin': 'ffmpeg-decoded-pcm',
+                'originalMediaId': latest['content']['id'], 'originalMediaVersion': next_version,
+            })
+        return result
+
+    async def delete_media(self, course, value):
+        raw_id = value.get('id')
+        require(isinstance(raw_id, str) and raw_id.strip(), 'MEDIA_ITEM_NOT_FOUND')
+        lookup_key = raw_id if raw_id.startswith('media:') else 'media:' + raw_id
+        target = await self.get(course, lookup_key, 'media')
+        original = await self.original(course, target)
+        orig_id = original['content']['id']
+        rows = self.h.repo.all(course)
+        media_rows = [r for r in rows if r['kind'] == 'media']
+        related_media = {}
+        def add_media(row):
+            if row and row['id'] not in related_media:
+                related_media[row['id']] = row
+        add_media(original)
+        add_media(target)
+        for row in media_rows:
+            mc = row['content']
+            if mc.get('originalMediaId') == orig_id or mc.get('id') == original['content'].get('processingMediaId'):
+                add_media(row)
+        frame_ids = {f.get('id') for r in list(related_media.values()) for f in (r['content'].get('frames') or []) if isinstance(f, dict) and f.get('id')}
+        for row in media_rows:
+            if row['content'].get('id') in frame_ids:
+                add_media(row)
+        related_media_ids = {r['content']['id'] for r in related_media.values()}
+        related_runs = [r for r in rows if r['kind'] == 'media-run' and r['content'].get('mediaId') in related_media_ids]
+        related_run_ids = {r['id'] for r in related_runs}
+        for run in related_runs:
+            self._cancel_run_job(run['content'])
+        scope = self.p.scope(course)
+        linked_docs = self._linked_documents(scope, media_ids=related_media_ids, run_ids=related_run_ids)
+        deleted_doc_ids = []
+        for doc in linked_docs:
+            self.h.app.state.rag.remove(scope, doc['id'], doc['version'])
+            deleted_doc_ids.append(doc['id'])
+        with self.p.db.transaction():
+            for art in self.p.repo.all(scope, 'artifact'):
+                if art.get('kind') == 'library-media-link' and art.get('mediaId') in related_media_ids:
+                    self.p.repo.put(scope, 'artifact', art['id'], art, art['version'], deleted=True)
+            for run in related_runs:
+                self._delete_artifact(course, run['id'])
+            for row in related_media.values():
+                self._delete_artifact(course, row['id'])
+        return {
+            'deletedMediaIds': sorted(related_media_ids),
+            'deletedRunIds': sorted(related_run_ids),
+            'deletedDocumentIds': deleted_doc_ids,
+        }
+
+    async def delete_runs(self, course, value):
+        ids = value.get('ids')
+        if ids is None:
+            single = value.get('id')
+            require(isinstance(single, str) and single.strip(), 'MEDIA_ITEM_NOT_FOUND')
+            ids = [single]
+        require(isinstance(ids, list) and 0 < len(ids) <= 200 and all(isinstance(item, str) and item.strip() for item in ids), 'INVALID_RUN_IDS')
+        delete_docs = value.get('deleteDocuments', True) is not False
+        unique_ids = list(dict.fromkeys(ids))
+        runs = []
+        for run_id in unique_ids:
+            row = await self.h.repo.get(course, run_id)
+            if row and row.get('kind') == 'media-run':
+                runs.append(row)
+        require(bool(runs), 'MEDIA_ITEM_NOT_FOUND')
+        for run in runs:
+            self._cancel_run_job(run['content'])
+        run_ids = {r['id'] for r in runs}
+        scope = self.p.scope(course)
+        deleted_doc_ids = []
+        if delete_docs:
+            for doc in self._linked_documents(scope, run_ids=run_ids):
+                self.h.app.state.rag.remove(scope, doc['id'], doc['version'])
+                deleted_doc_ids.append(doc['id'])
+        with self.p.db.transaction():
+            for run in runs:
+                self._delete_artifact(course, run['id'])
+        return {'deletedRunIds': [r['id'] for r in runs], 'deletedDocumentIds': deleted_doc_ids}
 
     async def get(self, course, key, kind=None):
         identifier(key)
@@ -274,7 +448,13 @@ class MediaWorkspace:
                                                'AI_TIMEOUT', 'AI_UNAVAILABLE', 'AI_CONNECTION_FAILED', 'MEDIA_PROVIDER_OUTCOME_UNKNOWN') else 'failed'
             current = await self.get(course, row['id'], 'media-run')
             if current['content']['jobId'] == run['jobId'] and current['content']['status'] not in ('cancelled', 'unknown'):
+                details = getattr(error, 'details', None) or {}
+                upstream_status = details.get('status') if isinstance(details, dict) else None
                 run.update(status=status, error=code)
+                if type(upstream_status) is int and 100 <= upstream_status <= 599:
+                    run['errorStatus'] = upstream_status
+                else:
+                    run.pop('errorStatus', None)
                 self.save(course, row['id'], 'media-run', run)
             raise
 
@@ -325,8 +505,10 @@ class MediaWorkspace:
                 else:
                     require(any(part.get('text') for part in stages if part['kind'] == 'asr'), 'VIDEO_NO_SPEECH_RECOGNIZED')
                     provider = self.h.app.state.provider
+                    config = self.h.app.state.config
+                    options = {'thinking': {'type': 'disabled'}} if config.model.startswith('deepseek-') else {}
                     result = await provider.generate(synthesis_messages(run), scope=scope, timeout=65,
-                                                     max_output_tokens=min(4096, self.h.app.state.config.max_output_tokens))
+                                                     max_output_tokens=min(4096, config.max_output_tokens), **options)
                     text, model = result.get('content'), result.get('model') or self.h.app.state.config.model
             require(isinstance(text, str) and len(text) <= (20000 if kind == 'asr' else 40000)
                     and (kind == 'asr' or text.strip()), 'VIDEO_INVALID_RESPONSE')
@@ -454,8 +636,8 @@ class MediaWorkspace:
                     'startMs': 0, 'endMs': int(duration), 'timelineOrigin': 'browser-video-metadata',
                 })
             elif operation in ('upload', 'upload-original'):
-                mime = request.headers.get('content-type', '').split(';')[0]
-                require(mime == 'audio/wav' if operation == 'upload' else mime in ('audio/mpeg','audio/mp3','audio/mp4','audio/aac','audio/flac','audio/x-flac','audio/ogg','audio/webm','video/webm','audio/wav','audio/x-wav','application/octet-stream'), 'UNSUPPORTED_AUDIO_CONTAINER')
+                mime = request.headers.get('content-type', '').split(';')[0].strip().lower()
+                require(mime == 'audio/wav' if operation == 'upload' else mime in AUDIO_ORIGINAL_MIMES, 'UNSUPPORTED_AUDIO_CONTAINER')
                 raw = await body(request, MAX_ORIGINAL)
                 require(raw, 'INVALID_MEDIA')
                 info = await asyncio.to_thread(wav_info, raw) if operation == 'upload' else None
@@ -484,15 +666,27 @@ class MediaWorkspace:
                     if not video_reason and not all(media_tools()):
                         video_reason = 'VIDEO_DECODER_NOT_CONFIGURED'
                     video_ready = video_reason is None
+                    active_docs = [d for d in self.p.repo.all(self.p.scope(course), 'document') if not any(d.get(k) for k in ('archived', 'superseded', 'deleted'))]
+                    docs_by_media, docs_by_run = {}, {}
+                    for doc in active_docs:
+                        origin = doc.get('origin') or {}
+                        entry = {'id': doc['id'], 'name': doc.get('name') or doc['id']}
+                        if origin.get('mediaId'):
+                            docs_by_media.setdefault(origin['mediaId'], []).append(entry)
+                        if origin.get('runId'):
+                            docs_by_run.setdefault(origin['runId'], []).append(entry)
                     result = {'media': [r for r in rows if r['kind'] == 'media'], 'runs': [r for r in rows if r['kind'] == 'media-run'],
-                        'scripts': [r for r in rows if r['kind'] == 'review-script'], 'documents': [d for d in self.p.repo.all(self.p.scope(course), 'document') if not any(d.get(k) for k in ('archived', 'superseded', 'deleted'))],
+                        'scripts': [r for r in rows if r['kind'] == 'review-script'], 'documents': active_docs,
+                        'linkedDocuments': {'byMediaId': docs_by_media, 'byRunId': docs_by_run},
                         'parents': [{'id': r['id'], 'kind': r['kind'], 'revision': r['revision']} for r in rows if r['kind'] in ('note', 'memory-card', 'template-result')],
                         'cards': [r for r in rows if r['kind'] == 'memory-card'],
                         'voices': VOICES, 'speechConfigured': bool(self.h.app.state.config.api_key or getattr(self.h.app.state, 'learning_media_factory', None)),
                         'capabilities': {'asr': bool(media_service.asr), 'tts': bool(media_service.tts),
                                          'image': bool(media_service.image_model), 'video': video_ready,
+                                         'audioTranscode': bool(media_tools()[0]),
                                          'videoAudio': video_ready and bool(media_service.asr and self.h.app.state.config.api_key)},
                         'videoModel': VIDEO_MODEL, 'videoUnavailableReason': video_reason, 'videoMaxCalls': VIDEO_MAX_CALLS,
+                        'videoTextModel': self.h.app.state.config.model,
                         'maxVideoDurationMs': MAX_DURATION_MS,
                         'maxAudioMs': 3600000, 'maxVideoBytes': MAX_VIDEO_BYTES, 'maxVideoFrames': 24, 'paidCalls': 0}
                 else:
@@ -520,6 +714,12 @@ class MediaWorkspace:
                 require('courseId' not in value or value['courseId'] == course, 'COURSE_MISMATCH')
                 if operation in ('prepare', 'transcribe', 'video', 'video-summary', 'synthesize'):
                     result = await self.start(course, value, operation)
+                elif operation == 'audio/convert':
+                    result = await self.convert_audio(course, value)
+                elif operation == 'media/delete':
+                    result = await self.delete_media(course, value)
+                elif operation == 'run/delete':
+                    result = await self.delete_runs(course, value)
                 elif operation == 'cancel':
                     row = await self.get(course, value.get('id'), 'media-run')
                     require(row['content']['status'] in ('queued', 'running'), 'MEDIA_RUN_NOT_CANCELLABLE')

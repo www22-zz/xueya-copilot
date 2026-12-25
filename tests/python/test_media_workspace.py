@@ -184,6 +184,10 @@ def test_unknown_keeps_successes_and_explicit_resume_never_replays_them(media_cl
     c.controls['failAt'] = 2
     run = finish(c, start_transcript(c, media, prepared), 'unknown')
     assert len(c.calls) == 2 and sum(bool(p.get('done')) for p in run['content']['items']) == 1
+    assert run['content'].get('errorStatus') == 503
+    assert all(call['max_completion_tokens'] == 2048 for call in c.calls)
+    contexts = c.p.db.all("SELECT value FROM meta WHERE key LIKE 'invocation-context:%'")
+    assert any(json.loads(row['value']).get('upstreamStatus') == 503 for row in contexts)
     time.sleep(.2); assert len(c.calls) == 2
     value = {'resumeId': run['id'], 'operationId': 'resume', 'confirmed': True, 'allowApi': True, 'maxCalls': 2}
     call(c, 'transcribe', value, status=400)
@@ -298,3 +302,105 @@ def test_decoded_pcm_keeps_immutable_original_and_version_binding(media_client):
     response=c.post('/api/learning/media-workspace/upload?courseId=other&originalId='+original['content']['id']+'&originalVersion=2',
                     headers={**c.h,'Content-Type':'audio/wav'},content=wav())
     assert response.status_code==400
+
+
+def test_m4a_upload_and_ffmpeg_transcode_to_wav_and_segment(media_client, tmp_path):
+    import shutil, subprocess
+    ffmpeg = shutil.which('ffmpeg')
+    if not ffmpeg:
+        pytest.skip('ffmpeg not installed')
+    c = media_client
+    m4a_path = tmp_path / 'sample.m4a'
+    subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2.5',
+                    '-c:a', 'aac', '-b:a', '64k', str(m4a_path)], check=True)
+    m4a_bytes = m4a_path.read_bytes()
+    # Windows browsers commonly send audio/x-m4a for .m4a files.
+    up = c.post('/api/learning/media-workspace/upload-original?name=Java考试重点(zjh)(1).m4a&courseId=course-default',
+                headers={**c.h, 'Content-Type': 'audio/x-m4a'}, content=m4a_bytes)
+    assert up.status_code == 200, up.text
+    original = up.json()['result']
+    assert original['content']['pendingConversion'] is True
+
+    converted = call(c, 'audio/convert', {'mediaId': original['content']['id'], 'mediaVersion': original['revision']})
+    assert converted['content']['mime'] == 'audio/wav'
+    assert converted['content']['originalMediaId'] == original['content']['id']
+    assert 2000 <= converted['content']['durationMs'] <= 3200
+
+    prepared = finish(c, call(c, 'prepare', {
+        'mediaId': converted['content']['id'], 'mediaVersion': converted['revision'],
+        'seconds': 30, 'confirmed': True, 'operationId': 'prep-m4a',
+    }))
+    assert len(prepared['content']['items']) == 1
+    assert prepared['content']['items'][0]['audioHash']
+
+
+def test_delete_media_cascades_to_runs_and_personal_library_document(media_client):
+    c = media_client
+    raw = b'fake-m4a-original-bytes'
+    up = c.post('/api/learning/media-workspace/upload-original?name=课堂重点.m4a&courseId=course-default',
+                headers={**c.h, 'Content-Type': 'audio/x-m4a'}, content=raw)
+    assert up.status_code == 200, up.text
+    original = up.json()['result']
+    processed = c.post(
+        f"/api/learning/media-workspace/upload?name=课堂重点.wav&originalId={original['content']['id']}&originalVersion=1&courseId=course-default",
+        headers={**c.h, 'Content-Type': 'audio/wav'}, content=wav(2),
+    ).json()['result']
+    prepared = finish(c, call(c, 'prepare', {
+        'mediaId': processed['content']['id'], 'mediaVersion': processed['revision'],
+        'seconds': 30, 'confirmed': True, 'operationId': 'prep-del',
+    }))
+    transcribed = finish(c, start_transcript(c, processed, prepared, operation='asr-del'))
+    edited = [{'id': p['id'], 'text': '核对后的课堂转写内容。', 'reviewed': True} for p in transcribed['content']['items']]
+    saved = call(c, 'transcript/save', {
+        'id': transcribed['id'], 'revision': transcribed['revision'],
+        'items': edited, 'confirmed': True, 'operationId': 'save-del',
+    })
+    imported = call(c, 'transcript/import', {
+        'id': saved['id'], 'revision': saved['revision'], 'confirmed': True, 'operationId': 'import-del',
+    })
+    # Wait for rag-parse job to finish
+    for _ in range(300):
+        st = c.get('/api/platform/jobs/status?id=' + imported['job']['id'], headers=c.h).json()['job']['status']
+        if st == 'succeeded':
+            break
+        time.sleep(0.02)
+    else:
+        pytest.fail('rag-parse timeout')
+    call(c, 'transcript/link', {'id': saved['id'], 'revision': saved['revision'], 'documentId': imported['documentId'], 'confirmed': True})
+
+    # Verify document exists in personal library and linkedDocuments
+    kb_before = c.get('/api/platform/knowledge/catalog?courseId=course-default', headers=c.h).json()
+    assert any(d['id'] == imported['documentId'] for d in kb_before['documents'])
+    ws_before = call(c, 'workspace')
+    assert original['content']['id'] in ws_before['linkedDocuments']['byMediaId']
+
+    # Delete original media -> must cascade delete processed WAV, runs, AND personal library document
+    deleted = call(c, 'media/delete', {'id': original['id']})
+    assert original['content']['id'] in deleted['deletedMediaIds']
+    assert processed['content']['id'] in deleted['deletedMediaIds']
+    assert prepared['id'] in deleted['deletedRunIds']
+    assert transcribed['id'] in deleted['deletedRunIds']
+    assert imported['documentId'] in deleted['deletedDocumentIds']
+
+    ws_after = call(c, 'workspace')
+    assert not any(m['id'] in (original['id'], processed['id']) for m in ws_after['media'])
+    assert not any(r['id'] in (prepared['id'], transcribed['id']) for r in ws_after['runs'])
+    kb_after = c.get('/api/platform/knowledge/catalog?courseId=course-default', headers=c.h).json()
+    assert not any(d['id'] == imported['documentId'] for d in kb_after['documents'])
+
+
+def test_delete_runs_single_and_batch_keeps_original_media(media_client):
+    c = media_client
+    media, prepared = prepare(c, seconds=2)
+    run1 = finish(c, start_transcript(c, media, prepared, operation='asr-r1'))
+    run2 = finish(c, start_transcript(c, media, prepared, operation='asr-r2'))
+
+    single = call(c, 'run/delete', {'id': run1['id']})
+    assert single['deletedRunIds'] == [run1['id']]
+    batch = call(c, 'run/delete', {'ids': [run2['id'], prepared['id']]})
+    assert set(batch['deletedRunIds']) == {run2['id'], prepared['id']}
+
+    ws = call(c, 'workspace')
+    assert ws['runs'] == []
+    assert any(m['id'] == media['id'] for m in ws['media'])
+

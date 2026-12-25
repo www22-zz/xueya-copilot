@@ -28,6 +28,10 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  const CATALOG_TTL=60000,READ_MEMO_MAX=12,CATALOG_CACHE_MAX=4;
  function invalidateKnowledgeCache(){cacheGeneration++;catalogCache.clear();catalogPending.clear();basesCache=null;basesAt=0;basePendingClear();readMemo.clear();knownVersions.clear();}
  function basePendingClear(){basesPending.value=null;}
+ window.addEventListener('xueya:knowledge-changed', event => {
+  invalidateKnowledgeCache();
+  for (const id of event.detail?.deletedDocumentIds || []) removeDocumentFromScopes(id);
+ });
  const n=value=>{const number=Number(value);return Number.isFinite(number)?number:0;};
  const button=(text,action,id='',extra='')=>`<button type="button" class="button button-outline button-small" data-kb="${action}" data-id="${e(id)}" ${extra}>${e(text)}</button>`;
  const ALL_BASES='__all__';
@@ -1386,7 +1390,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
      <button type="button" class="lw-v2-icon-btn" data-kb="refresh" title="刷新状态" aria-label="刷新状态">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
      </button>
-     <a href="#space/media" class="lw-v2-btn" title="课堂录音、视频研读与复习播客">
+     <a href="#space/media" class="lw-v2-btn" title="课堂录音转写与课程视频研读">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
       <span>音视频工坊</span>
      </a>

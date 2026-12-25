@@ -40,10 +40,13 @@ def test_video_study_persists_audio_and_visual_evidence_and_indexes_result(tmp_p
                     audio_base_url='https://audio.invalid/v1', require_local_token=True)
     received = []
     video_status = 200
+    truncate_synthesis = True
 
     def fake_provider(request):
         payload = json.loads(request.content)
         model = payload['model']
+        if model == config.model and "visual_notes" not in payload['messages'][-1]['content']:
+            return httpx.Response(503)
         received.append(model)
         if model == MODEL:
             assert str(request.url) == GO_URL+'/chat/completions'
@@ -57,15 +60,17 @@ def test_video_study_persists_audio_and_visual_evidence_and_indexes_result(tmp_p
             answer = '板书数字是 13。'
         elif model == config.asr_model:
             assert request.url.host == 'audio.invalid'
+            assert payload['max_completion_tokens'] == 2048
             audio = payload['messages'][0]['content'][-1]['input_audio']['data']
             assert base64.b64decode(audio.split(',', 1)[-1]).startswith(b'RIFF')
             answer = 'The spoken mnemonic is violet kangaroo. Multiply by seven.'
         else:
             assert model == config.model
-            if "visual_notes" not in payload['messages'][-1]['content']:
-                return httpx.Response(503)
+            assert payload['thinking'] == {'type': 'disabled'}
             inputs = json.loads(payload['messages'][1]['content'])
             assert '13' in inputs['visual_notes'] and 'violet kangaroo' in inputs['transcript']
+            if truncate_synthesis:
+                return httpx.Response(200, json={'choices': [{'message': {'content': ''}, 'finish_reason': 'length'}]})
             answer = '# 课堂总结\n\n画面与口述结合得到 13 × 7 = 91。'
         return httpx.Response(200, json={'choices': [{'message': {'content': answer}, 'finish_reason': 'stop'}]})
 
@@ -97,8 +102,17 @@ def test_video_study_persists_audio_and_visual_evidence_and_indexes_result(tmp_p
         assert post('video-summary', request)['id'] == run['id']
         row = wait(lambda: client.get(prefix+'result?id='+run['id'], headers=headers).json()['result']['content'],
                    {'completed', 'failed', 'unknown'})
-        assert row['status'] == 'completed', row
+        assert row['status'] == 'failed' and row['error'] == 'AI_TRUNCATED', row
         assert received == [MODEL, config.asr_model, config.model]
+        assert [stage.get('done', False) for stage in row['videoStages']] == [True, True, False]
+        assert 'text' not in row['items'][0]
+        truncate_synthesis = False
+        run = post('video-summary', {'resumeId': run['id'], 'operationId': 'resume-synthesis', 'confirmed': True,
+                                     'allowApi': True, 'reviewedUnknown': True, 'maxCalls': 1})
+        row = wait(lambda: client.get(prefix+'result?id='+run['id'], headers=headers).json()['result']['content'],
+                   {'completed', 'failed', 'unknown'})
+        assert row['status'] == 'completed', row
+        assert received == [MODEL, config.asr_model, config.model, config.model]
         assert '91' in row['items'][0]['text']
         artifact = client.get(prefix+'result?id='+run['id'], headers=headers).json()['result']
         value = {'id': run['id'], 'revision': artifact['revision'], 'operationId': 'import-1', 'confirmed': True}

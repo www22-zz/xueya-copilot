@@ -98,6 +98,8 @@ class DeepSeekProvider:
                                         'reservedCny': str(budget.money), 'monetaryLimitEnabled': bool(budget.money_limit)})
                             if state.get('errorType'):
                                 context['errorType'] = state['errorType']
+                            if 'upstreamStatus' in state:
+                                context['upstreamStatus'] = state['upstreamStatus']
                             self.platform.db.execute('UPDATE meta SET value=? WHERE key=?', (dumps(context), key))
                 finally:
                     if release:

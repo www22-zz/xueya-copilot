@@ -34,12 +34,17 @@ class TrackedNativeModel:
     async def generate(self, value):
         provider = self.host.app.state.provider
         purpose = 'asr' if self.model == 'mimo-v2.5-asr' else 'tts' if self.model == 'mimo-v2.5-tts' else 'image'
-        async with provider.invocation(value['messages'], self.scope, capability=purpose, model=self.model) as state:
+        output_limit = min(provider.config.max_output_tokens, 2048) if purpose == 'asr' else None
+        async with provider.invocation(value['messages'], self.scope, capability=purpose, model=self.model,
+                                            max_output_tokens=output_limit) as state:
             index = len(self.native.records)
             try:
                 result = await self.native.generate({**value, 'maxOutputTokens': state['outputLimit'],
                     'timeoutMs': min(value.get('timeoutMs', 25000), max(1, int(current_budget.get().remaining()*1000)))})
-            except DomainError:
+            except DomainError as error:
+                status = error.details.get('status')
+                if type(status) is int and 100 <= status <= 599:
+                    state['upstreamStatus'] = status
                 if len(self.native.records) > index:
                     record = self.native.records[index]
                     if record.get('finishReason'):
@@ -69,7 +74,8 @@ class Speech:
                                       base_url=effective_base, api_key=audio_key)
 
     async def transcribe(self, value):
-        result = await self.asr.generate({'signal': value.get('signal'), 'asrOptions': {'language': 'auto'},
+        result = await self.asr.generate({'signal': value.get('signal'), 'timeoutMs': value.get('timeoutMs', 90000),
+            'asrOptions': {'language': 'auto'},
             'messages': [{'role': 'user', 'content': [{'type': 'input_audio', 'input_audio': {'data': value['audio']}}]}]})
         return {'text': result['content'], 'model': result['model']}
 
