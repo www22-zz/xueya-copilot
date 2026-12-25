@@ -730,6 +730,56 @@
     let episodeSearchQuery = '';
     let episodePage = null;
     let episodesCollapsed = false;
+    const videoTabs = [['intro', '课程简介'], ['qa', 'AI 问答'], ['comments', '视频评论']];
+    let videoTab = 'intro';
+
+    function selectVideoTab(container, tab) {
+      videoTab = tab.dataset.videoTab;
+      for (const button of container.querySelectorAll('[data-video-tab]')) {
+        button.setAttribute('aria-selected', String(button === tab));
+        button.tabIndex = button === tab ? 0 : -1;
+      }
+      for (const panel of container.querySelectorAll('[data-video-panel]')) {
+        panel.hidden = panel.dataset.videoPanel !== videoTab;
+      }
+      if (videoTab === 'comments') updateComments(container);
+      if (videoTab === 'qa') paintInClassThread();
+    }
+
+    function updateComments(container, edit) {
+      const panel = container.querySelector('[data-video-panel="comments"]');
+      if (!panel) return;
+      const list = panel.querySelector('.cv-comment-list');
+      const error = panel.querySelector('[role="alert"]');
+      const key = 'xueya-video-comments-v1:' + JSON.stringify([getAccountId(), activeCourseId, activeEpisodeId]);
+      try {
+        let comments = JSON.parse(localStorage.getItem(key) || '[]');
+        if (edit) {
+          comments = edit(comments);
+          if (comments.length) localStorage.setItem(key, JSON.stringify(comments));
+          else localStorage.removeItem(key);
+        }
+        error.textContent = '';
+        list.innerHTML = comments.length ? comments.map(comment => `
+          <article>
+            <header>
+              <strong>我</strong>
+              <time>${new Date(comment.time).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' })}</time>
+              <button type="button" data-delete-comment="${escapeHTML(comment.id)}">删除</button>
+            </header>
+            <p>${escapeHTML(comment.text)}</p>
+          </article>`).join('') : `
+          <div class="cv-comments-empty">
+            <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+            本集还没有评论
+          </div>`;
+        if (edit) list.scrollTop = 0;
+        return true;
+      } catch {
+        error.textContent = edit ? '保存失败，请检查浏览器存储空间后重试。' : '暂时无法读取本机评论。';
+        return false;
+      }
+    }
     const savingMarks = new Set();
     let isAddModalOpen = false;
     let activeSource = 'bilibili'; // 'bilibili' | 'html5'
@@ -1040,14 +1090,19 @@
         </section>`;
     }
 
-    function renderCourseCard(course, compact = false) {
-      const duration = courseDuration(course);
+    function courseDescription(course) {
       let description = course.description || '';
       if (course.platform) {
         // Built-in descriptions repeat the title before the topic list and end with player instructions.
         description = description.split('站内通过 B 站')[0].trim();
         description = description.slice(description.lastIndexOf('：') + 1).trim();
       }
+      return description;
+    }
+
+    function renderCourseCard(course, compact = false) {
+      const duration = courseDuration(course);
+      const description = courseDescription(course);
       const id = escapeHTML(course.id);
       return `
         <button type="button" class="cv-course" data-enter-course="${id}" data-course-card-id="${id}"
@@ -1191,6 +1246,12 @@
     function renderEpisodePicker(course) {
       return `
         <section class="cv-episodes" aria-label="课程选集">
+          <div class="cv-course-progress">
+            <button type="button" class="cv-player-action" data-back-to-catalog aria-label="返回目录" title="返回目录">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>返回目录</span>
+            </button>
+            <div class="cv-progress" aria-live="polite">${renderCourseProgress(course)}</div>
+          </div>
           <div class="cv-episodes-head">
             <h3>课程选集 <small>共 ${course.episodes.length} 集</small></h3>
             <label class="cv-search" ${episodesCollapsed ? 'hidden' : ''}>
@@ -1207,6 +1268,7 @@
     }
 
     function renderPlayer(course) {
+      const duration = courseDuration(course);
       const currentEp = course.episodes.find(e => e.id === activeEpisodeId) || course.episodes[0];
       const localKey = course.id + ':' + currentEp?.id;
       const localVideo = localVideosMap[localKey];
@@ -1218,12 +1280,6 @@
 
       return `
         <div class="cv-player-shell w-full max-w-[1680px] mx-auto px-4 lg:px-6 py-4 flex flex-col gap-5 animate-fade-in">
-          <section class="cv-course-progress">
-            <button type="button" class="cv-player-action" data-back-to-catalog>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>返回目录
-            </button>
-            <div class="cv-progress" aria-live="polite">${renderCourseProgress(course)}</div>
-          </section>
           <!-- Source Switcher Bar -->
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1">
             <div class="flex items-center gap-2 p-1 bg-surface-container-low rounded-xl border border-outline-variant/30 flex-wrap">
@@ -1280,65 +1336,77 @@
               ${renderEpisodePicker(course)}
             </div>
             <aside class="cv-companion min-w-0 w-full bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-[0_12px_32px_-4px_rgba(79,70,229,0.08)] border border-outline-variant/30 flex flex-col">
-                <!-- Copilot Header -->
-                <div class="p-4 rounded-t-2xl bg-surface-container-lowest flex items-center justify-between gap-3 border-b border-outline-variant/20">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-tertiary-container flex items-center justify-center text-on-primary shadow-sm flex-shrink-0">
-                      <span class="material-symbols-outlined text-[20px]">smart_toy</span>
-                    </div>
-                    <div class="flex flex-col min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">星途 随堂伴学</span>
-                        <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold">DeepSeek 3.5</span>
-                      </div>
-                      <div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span>已对齐当前课程与知识切片</span>
-                      </div>
-                    </div>
-                  </div>
+                <div class="cv-tabs" role="tablist" aria-label="课程互动">
+                  ${videoTabs.map(([key, label]) => `
+                    <button type="button" id="cv-tab-${key}" role="tab" data-video-tab="${key}"
+                      aria-selected="${key === videoTab}" aria-controls="cv-panel-${key}"
+                      tabindex="${key === videoTab ? 0 : -1}">${label}</button>`).join('')}
                 </div>
-
-                <div class="cv-discussion">
-                  <!-- Smart Quick Chips Capsule Bar -->
-                  <div class="cv-prompts px-4 py-2.5 bg-surface-container-low flex flex-col gap-2 border-b border-outline-variant/20">
-                    <div class="flex items-center gap-1 text-xs text-primary font-semibold">
-                      <span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
-                      <span>针对本节快速提问（点击即答）：</span>
-                    </div>
-                    <div class="flex flex-col gap-1.5">
-                      ${(currentEp?.copilotPrompts || [
-                        `请结合《${escapeHTML(course.title)}》本节内容，通俗讲解其核心原理。`,
-                        `本节知识点在实际生产或考研 408 中有什么典型应用和性能陷阱？`,
-                        `能根据本节知识点为我出两道期末复习或面试高频题吗？`
-                      ]).map(q => `
-                        <button type="button" class="px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-primary-fixed/30 text-on-surface hover:text-primary font-label-sm text-label-sm flex items-center justify-between gap-2 shadow-sm transition-all text-left border border-outline-variant/20 group" data-ask-in-class="${encodeURIComponent(q)}">
-                          <span class="truncate">${escapeHTML(q)}</span>
-                          <span class="material-symbols-outlined text-[14px] text-outline-variant group-hover:text-primary flex-shrink-0">arrow_forward</span>
-                        </button>
-                      `).join('')}
-                    </div>
+                <div id="cv-panel-intro" role="tabpanel" aria-labelledby="cv-tab-intro" data-video-panel="intro"
+                     tabindex="0" ${videoTab === 'intro' ? '' : 'hidden'}>
+                  <h3>${escapeHTML(course.title)}</h3>
+                  ${course.instructor ? `<div class="cv-intro-author">
+                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    ${escapeHTML(course.instructor)}
+                  </div>` : ''}
+                  <div class="cv-intro-meta">
+                    <span>共 ${course.totalPages || course.episodes.length} 集</span>
+                    ${duration ? `<span><span class="material-symbols-outlined" aria-hidden="true">schedule</span>${duration}</span>` : ''}
                   </div>
-
-                  <!-- In-class answers stay on this page so the video never stops -->
-                  <div id="csInClassThread" class="cs-inclass" role="log" aria-live="polite" aria-label="本节随堂问答" hidden></div>
+                  <p>${escapeHTML(courseDescription(course) || '暂无课程简介')}</p>
                 </div>
-                <!-- Copilot In-Class Custom Question Input -->
-                <div class="p-4 flex flex-col gap-3">
-                  <div class="relative w-full">
-                    <input type="text" id="inClassCustomInput" class="w-full h-11 pl-3.5 pr-20 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="输入关于本节的疑问…">
-                    <button type="button" class="absolute right-1.5 top-1.5 h-8 px-3 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm transition-all" data-send-in-class>
-                      <span>随堂提问</span>
-                      <span class="material-symbols-outlined text-[14px]">send</span>
-                    </button>
+                <div id="cv-panel-qa" role="tabpanel" aria-labelledby="cv-tab-qa" data-video-panel="qa"
+                     ${videoTab === 'qa' ? '' : 'hidden'}>
+                  <div class="cv-discussion">
+                    <!-- Smart Quick Chips Capsule Bar -->
+                    <div class="cv-prompts px-4 py-2.5 bg-surface-container-low flex flex-col gap-2 border-b border-outline-variant/20">
+                      <div class="flex items-center gap-1 text-xs text-primary font-semibold">
+                        <span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
+                        <span>针对本节快速提问（点击即答）：</span>
+                      </div>
+                      <div class="flex flex-col gap-1.5">
+                        ${(currentEp?.copilotPrompts || [
+                          `请结合《${escapeHTML(course.title)}》本节内容，通俗讲解其核心原理。`,
+                          `本节知识点在实际生产或考研 408 中有什么典型应用和性能陷阱？`,
+                          `能根据本节知识点为我出两道期末复习或面试高频题吗？`
+                        ]).map(q => `
+                          <button type="button" class="px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-primary-fixed/30 text-on-surface hover:text-primary font-label-sm text-label-sm flex items-center justify-between gap-2 shadow-sm transition-all text-left border border-outline-variant/20 group" data-ask-in-class="${encodeURIComponent(q)}">
+                            <span class="truncate">${escapeHTML(q)}</span>
+                            <span class="material-symbols-outlined text-[14px] text-outline-variant group-hover:text-primary flex-shrink-0">arrow_forward</span>
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- In-class answers stay on this page so the video never stops -->
+                    <div id="csInClassThread" class="cs-inclass" role="log" aria-live="polite" aria-label="本节随堂问答" hidden></div>
                   </div>
-                  <div class="flex items-center justify-between text-xs text-on-surface-variant px-1">
-                    <span>回答显示在本页 · 支持 LaTeX</span>
-                    <a href="#space/ask" class="text-primary hover:underline flex items-center gap-0.5">
+                  <!-- Copilot In-Class Custom Question Input -->
+                  <div class="p-4 flex flex-col gap-3">
+                    <div class="cv-question-row">
+                      <input type="text" id="inClassCustomInput" class="min-w-0 flex-1 h-11 px-3 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="输入关于本节的疑问…">
+                      <button type="button" class="h-11 px-3 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm transition-all" data-send-in-class>
+                        <span>随堂提问</span>
+                        <span class="material-symbols-outlined text-[14px]">send</span>
+                      </button>
+                    </div>
+                    <a href="#space/ask" class="self-end text-xs px-1 text-primary hover:underline flex items-center gap-0.5">
                       <span>打开完整对话台</span>
                       <span class="material-symbols-outlined text-[12px]">open_in_new</span>
                     </a>
                   </div>
+                </div>
+                <div id="cv-panel-comments" role="tabpanel" aria-labelledby="cv-tab-comments" data-video-panel="comments"
+                     ${videoTab === 'comments' ? '' : 'hidden'}>
+                  <div class="cv-comment-list" tabindex="0" aria-label="本集评论" aria-live="polite"></div>
+                  <form id="cvCommentForm">
+                    <textarea name="comment" aria-label="评论本集" placeholder="写下对本集的看法…" rows="2" maxlength="500" required></textarea>
+                    <div role="alert"></div>
+                    <div class="cv-comment-actions">
+                      <span>仅本浏览器当前账号可见</span>
+                      <button class="bg-primary text-on-primary" type="submit" disabled>发布</button>
+                    </div>
+                  </form>
                 </div>
             </aside>
             ${renderRelatedCourses(course)}
@@ -1498,7 +1566,8 @@
         if (offset + currentRow.offsetHeight > grid.clientHeight) grid.scrollTop = offset - 3;
       }
 
-      // Restore the in-class answer thread after every re-render.
+      // Restore the current episode's panel after switching episodes or sources.
+      if (videoTab === 'comments') updateComments(container);
       paintInClassThread();
 
       // Handle local file selection
@@ -1578,6 +1647,18 @@
       // Click delegations
       container.addEventListener('click', e => {
         if(!embedded&&typeof location!=='undefined'&&!location.hash.startsWith('#space/courses'))return;
+        const tab = e.target.closest('[data-video-tab]');
+        if (tab) {
+          selectVideoTab(container, tab);
+          return;
+        }
+        const remove = e.target.closest('[data-delete-comment]');
+        if (remove) {
+          if (window.confirm('删除这条评论？')) {
+            updateComments(container, items => items.filter(item => item.id !== remove.dataset.deleteComment));
+          }
+          return;
+        }
         // Switch source
         const srcBtn = e.target.closest('[data-switch-source]');
         if (srcBtn) {
@@ -1609,6 +1690,7 @@
             episodePage = null;
             episodeSearchQuery = '';
             episodesCollapsed = false;
+            videoTab = 'intro';
             activeSource = 'bilibili';
             playOnOpen = true;
             if (render) render();
@@ -1718,8 +1800,19 @@
         }
       }, listenerOptions);
 
-      // Enter sends the in-class question without leaving the video page.
+      // Arrow keys navigate the tabs. Enter in the question field sends inline.
       container.addEventListener('keydown', e => {
+        if (e.target.matches?.('[data-video-tab]')) {
+          const tabs = [...container.querySelectorAll('[data-video-tab]')];
+          const index = tabs.indexOf(e.target);
+          const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          const tab = tabs[(next + tabs.length) % tabs.length];
+          selectVideoTab(container, tab);
+          tab.focus();
+          return;
+        }
         if (e.target.id !== 'inClassCustomInput' || e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
         e.preventDefault();
         container.querySelector('[data-send-in-class]')?.click();
@@ -1727,6 +1820,10 @@
 
       // Search input
       container.addEventListener('input', e => {
+        if (e.target.form?.id === 'cvCommentForm') {
+          e.target.form.querySelector('button').disabled = !e.target.value.trim();
+          return;
+        }
         if (e.target.id === 'courseSearchInput') {
           searchQuery = e.target.value;
           const grid = container.querySelector('.courses-grid');
@@ -1742,8 +1839,21 @@
           refreshEpisodes();
         }
       }, listenerOptions);
-      // Submit add course form
+      // Both forms stay in the workspace.
       container.addEventListener('submit', async e => {
+        if (e.target.id === 'cvCommentForm') {
+          e.preventDefault();
+          const field = e.target.elements.comment;
+          const text = field.value.trim();
+          if (!text) return;
+          const time = Date.now();
+          const id = time + '-' + Math.random().toString(36).slice(2);
+          if (updateComments(container, items => [{ id, time, text }, ...items])) {
+            field.value = '';
+            e.target.querySelector('button').disabled = true;
+          }
+          return;
+        }
         if (e.target.id === 'addCourseForm') {
           e.preventDefault();
           const name = document.getElementById('addCourseName')?.value?.trim();
@@ -1817,6 +1927,7 @@
           episodePage = null;
           episodeSearchQuery = '';
           episodesCollapsed = false;
+          videoTab = 'intro';
           activeSource = bvMatch ? 'bilibili' : (rawUrl.startsWith('http') ? 'html5' : 'bilibili');
           if (toast) toast('课程添加成功，已为您开启视频播放！');
           if (render) render();

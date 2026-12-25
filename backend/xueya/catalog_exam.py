@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 from .catalog import CatalogRepository
-from .common import AppError, digest, dumps, require, utc_now
+from .common import AppError, digest, dumps, identifier, require, utc_now
 from .exam_state import catalog_active_question_ids
 from .objective_questions import grade as grade_objective
 from .objective_questions import validate as validate_objective
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BLUEPRINT_FILE = Path(__file__).with_name('data') / 'redesign' / 'exam408-blueprint-standard-v1.json'
 
 BLUEPRINT_VERSION = 2
+STANDARD_GENERATION_SCENE = 'exam408-standard'
 SINGLE_SCORE = 2
 SUBJECT_ORDER = ('数据结构', '计算机组成原理', '操作系统', '计算机网络')
 SUBJECT_SINGLES = {'数据结构': 11, '计算机组成原理': 11, '操作系统': 10, '计算机网络': 8}
@@ -127,6 +128,52 @@ def expected_slots():
     for comp_position, subject, points in COMPREHENSIVE_SLOTS:
         slots.append({'position': comp_position, 'subject': subject, 'type': 'comprehensive', 'points': points})
     return slots
+
+
+def exam_generation_options(value):
+    name = value.get('name', '')
+    require(isinstance(name, str) and len(name.strip()) <= 80, 'INVALID_EXAM_NAME')
+    focus = value.get('focusSubjects', list(SUBJECT_ORDER))
+    require(isinstance(focus, list) and 1 <= len(focus) <= len(SUBJECT_ORDER)
+            and all(isinstance(subject, str) and subject in SUBJECT_ORDER for subject in focus)
+            and len(set(focus)) == len(focus), 'INVALID_EXAM_FOCUS')
+    return name.strip(), [subject for subject in SUBJECT_ORDER if subject in focus]
+
+
+def exam_default_name(db, owner_id, scene, prefix):
+    row = db.one('SELECT COUNT(*) AS count FROM generation_requests WHERE owner_id=? AND scene=?',
+                 (owner_id, scene))
+    return prefix + str(row['count'] + 1)
+
+
+def focused_slots(focus):
+    slots = expected_slots()
+    if not focus or len(focus) == len(SUBJECT_ORDER):
+        return slots
+    transfer = 3 if len(focus) == 3 else 2
+    counts = {subject: count - (0 if subject in focus else transfer)
+              for subject, count in SUBJECT_SINGLES.items()}
+    for offset in range(transfer * (len(SUBJECT_ORDER) - len(focus))):
+        counts[focus[offset % len(focus)]] += 1
+    subjects = [subject for subject in SUBJECT_ORDER for _ in range(counts[subject])]
+    for slot, subject in zip(slots, subjects):
+        slot['subject'] = subject
+    return slots
+
+
+def exam_blueprint(focus):
+    blueprint = load_blueprint()
+    if not focus or len(focus) == len(SUBJECT_ORDER):
+        return blueprint
+    slots = focused_slots(focus)
+    suffix = ''.join(str(i + 1) for i, subject in enumerate(SUBJECT_ORDER) if subject in focus)
+    blueprint['id'] += '-focus-' + suffix
+    blueprint['slots'] = slots
+    for subject, entry in blueprint['subjects'].items():
+        own_slots = [slot for slot in slots if slot['subject'] == subject]
+        entry['single'] = sum(slot['type'] == 'single' for slot in own_slots)
+        entry['score'] = blueprint['scores'][subject] = sum(slot['points'] for slot in own_slots)
+    return blueprint
 
 
 def _fail(reason):
@@ -374,8 +421,8 @@ class CatalogExamService:
                 counts[subject] = counts.get(subject, 0) + 1
         return chosen
 
-    def create_standard(self, owner_id, *, seed=None):
-        blueprint = load_blueprint()
+    def create_standard(self, owner_id, *, seed=None, name='', focus=None):
+        blueprint = exam_blueprint(focus)
         seed = str(seed) if seed is not None and str(seed) else utc_now()
         seed = seed[:200]
         slots = blueprint['slots']
@@ -474,6 +521,8 @@ class CatalogExamService:
                        'questionVersion': item['row']['current_version'], 'type': item['slot']['type'],
                        'subject': item['slot']['subject'], 'points': item['points']} for item in selected],
         }
+        if name:
+            source.update(title=name, focusSubjects=focus)
         review_injections = [{'position': item['slot']['position'], 'questionId': item['row']['id'],
                               'questionVersion': item['row']['current_version'],
                               'nodeId': item['injection']['nodeId'], 'nodeTitle': item['injection']['nodeTitle'],
@@ -508,6 +557,36 @@ class CatalogExamService:
                                 (paper_id, row['id'], row['answer_json'], row['parts_json']))
         return self.get(owner_id, paper_id)
 
+    def generate_named_standard(self, owner_id, value):
+        operation = identifier(value.get('operationId'))
+        name, focus = exam_generation_options(value)
+        request_id = 'standard-exam-request-' + digest([owner_id, operation])[:40]
+        with self.db.transaction():
+            existing = self.db.one('SELECT request_json FROM generation_requests WHERE id=? AND owner_id=?',
+                                   (request_id, owner_id))
+            if existing:
+                task = json.loads(existing['request_json'])
+                require(task['focusSubjects'] == focus and task['requestedName'] == name, 'IDEMPOTENCY_CONFLICT')
+                return task
+            created = utc_now()
+            title = name or exam_default_name(self.db, owner_id, STANDARD_GENERATION_SCENE, '随机组卷')
+            task = {'requestId': request_id, 'title': title, 'requestedName': name,
+                    'focusSubjects': focus, 'createdAt': created, 'mode': 'standard'}
+            try:
+                paper = self.create_standard(owner_id, seed=request_id, name=title, focus=focus)
+                task.update(status='succeeded', paperId=paper['id'],
+                            progress={'approved': len(paper['questions']), 'total': 47, 'percent': 100})
+            except ExamPoolShortage as error:
+                task.update(status='failed', error={'code': error.code, 'reason': '审核题库的可用题目不足'},
+                            gaps=error.gaps, progress={'approved': 0, 'total': 47, 'percent': 0})
+            task['updatedAt'] = task['finishedAt'] = utc_now()
+            self.db.execute(
+                'INSERT INTO generation_requests(id,owner_id,scene,request_json,status,result_ref,created_at,updated_at)'
+                ' VALUES(?,?,?,?,?,?,?,?)',
+                (request_id, owner_id, STANDARD_GENERATION_SCENE, dumps(task), task['status'],
+                 task.get('paperId'), created, task['updatedAt']))
+            return task
+
     # --------------------------------------------------------------- read path
     def _paper(self, owner_id, paper_id):
         row = self.db.one('SELECT * FROM papers WHERE id=?', (paper_id,))
@@ -519,6 +598,8 @@ class CatalogExamService:
         rows = self.db.all('SELECT id,mode,status,total_score,duration_minutes,created_at,updated_at,submitted_at,result_json FROM papers WHERE owner_id=? ORDER BY created_at DESC', (owner_id,))
         output = []
         for row in rows:
+            if row['status'] == 'discarded':
+                continue
             result = json.loads(row['result_json']) if row['result_json'] else None
             output.append({key: row[key] for key in ('id', 'mode', 'status', 'total_score', 'duration_minutes', 'created_at', 'updated_at', 'submitted_at')} |
                           {'score': (result or {}).get('score')})
@@ -532,11 +613,118 @@ class CatalogExamService:
             return {}
         return value if isinstance(value, dict) else {}
 
-    def _questions(self, paper_id):
+    def _mock_rows(self, owner_id):
+        return self.db.all(
+            "SELECT *, (SELECT COUNT(*) FROM paper_questions WHERE paper_id=papers.id) AS question_count "
+            "FROM papers WHERE owner_id=? AND mode IN ('standard','ai_original') "
+            "ORDER BY created_at, rowid", (owner_id,))
+
+    @staticmethod
+    def _mock_group(paper, reference):
+        return reference.get('templateId') or reference.get('retryOf') or paper['id']
+
+    def mock_library(self, owner_id):
+        templates = {item['id']: item['source'] for item in self.ai_templates()}
+        groups = {}
+        for row in self._mock_rows(owner_id):
+            reference = self._reference(row)
+            if reference.get('removedFromLibrary'):
+                continue
+            template_id = reference.get('templateId')
+            group_id = self._mock_group(row, reference)
+            kind = 'featured' if template_id else ('ai' if row['mode'] == 'ai_original' else 'standard')
+            title = (reference.get('title') or templates.get(template_id, {}).get('title')
+                     or {'featured': '精选模拟卷', 'ai': 'AI 原创卷', 'standard': '标准随机组卷'}[kind])
+            group = groups.setdefault(group_id, {
+                'id': row['id'], 'title': title, 'kind': kind, 'focusSubjects': reference.get('focusSubjects'),
+                'questionCount': row['question_count'], 'totalScore': row['total_score'],
+                'durationMinutes': row['duration_minutes'], 'attempts': [], 'current': None,
+                'updatedAt': row['updated_at'],
+            })
+            group['updatedAt'] = max(group['updatedAt'], row['updated_at'])
+            if row['status'] == 'submitted':
+                result = json.loads(row['result_json'] or '{}')
+                group['attempts'].append({'id': row['id'], 'submittedAt': row['submitted_at'],
+                                          'score': result.get('score'), 'pendingPoints': result.get('pendingPoints'),
+                                          'maxScore': result.get('maxScore', row['total_score'])})
+            elif row['status'] in ('ready', 'running'):
+                group['current'] = {'id': row['id'], 'status': row['status']}
+        for group in groups.values():
+            group['attempts'].sort(key=lambda attempt: attempt['submittedAt'] or '')
+        tasks = self.db.all('SELECT request_json FROM generation_requests WHERE owner_id=? AND scene=? ORDER BY created_at DESC',
+                            (owner_id, STANDARD_GENERATION_SCENE))
+        return {'mockPapers': sorted(groups.values(), key=lambda group: group['updatedAt'], reverse=True),
+                'standardTasks': [json.loads(row['request_json']) for row in tasks],
+                'nextStandardName': exam_default_name(self.db, owner_id, STANDARD_GENERATION_SCENE, '随机组卷')}
+
+    def remove_mock_paper(self, owner_id, paper_id):
+        with self.db.transaction():
+            paper = self._paper(owner_id, paper_id)
+            require(paper['mode'] in ('standard', 'ai_original'), 'INVALID_EXAM_MODE')
+            group = self._mock_group(paper, self._reference(paper))
+            for row in self._mock_rows(owner_id):
+                reference = self._reference(row)
+                if self._mock_group(row, reference) != group or reference.get('removedFromLibrary'):
+                    continue
+                reference['removedFromLibrary'] = True
+                status = 'discarded' if row['status'] in ('ready', 'running') else row['status']
+                self.db.execute('UPDATE papers SET source_ref=?,status=?,revision=revision+1 WHERE id=?',
+                                (dumps(reference), status, row['id']))
+
+    def retry_mock_paper(self, owner_id, paper_id):
+        with self.db.transaction():
+            paper = self._paper(owner_id, paper_id)
+            reference = self._reference(paper)
+            require(paper['mode'] in ('standard', 'ai_original') and paper['status'] == 'submitted'
+                    and not reference.get('removedFromLibrary'), 'INVALID_EXAM_RETRY')
+            group = self._mock_group(paper, reference)
+            for row in reversed(self._mock_rows(owner_id)):
+                metadata = self._reference(row)
+                if (self._mock_group(row, metadata) == group and not metadata.get('removedFromLibrary')
+                        and row['status'] in ('ready', 'running')):
+                    return self.get(owner_id, row['id'])
+            created = utc_now()
+            retry_id = 'paper-retry-' + digest([owner_id, group, created])[:40]
+            reference['retryOf'] = group
+            self.db.execute(
+                'INSERT INTO papers(id,blueprint_id,mode,owner_id,status,total_score,duration_minutes,'
+                'snapshot_hash,source_ref,created_at,updated_at,revision) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                (retry_id, paper['blueprint_id'], paper['mode'], owner_id, 'ready', paper['total_score'],
+                 paper['duration_minutes'], paper['snapshot_hash'], dumps(reference), created, created, 1))
+            self.db.execute(
+                'INSERT INTO paper_questions(paper_id,position,question_id,question_version,points,body_snapshot) '
+                'SELECT ?,position,question_id,question_version,points,body_snapshot FROM paper_questions WHERE paper_id=?',
+                (retry_id, paper_id))
+            self.db.execute(
+                'INSERT INTO paper_answers(paper_id,question_id,answer_json,rubric_json) '
+                'SELECT ?,question_id,answer_json,rubric_json FROM paper_answers WHERE paper_id=?',
+                (retry_id, paper_id))
+        return self.get(owner_id, retry_id)
+
+    @staticmethod
+    def _past_subject(year, position, original):
+        # Imported v1 templates used the wrong subject boundaries for single-choice
+        # questions. Keep the original snapshots and apply the year's paper order.
+        if not year or not 2009 <= int(year) <= 2026 or not 1 <= position <= 47:
+            return original
+        year = int(year)
+        if position <= 40:
+            first_end = 10 if year == 2009 else 11
+            return SUBJECT_ORDER[sum(position > end for end in (first_end, 22, 32))]
+        # Primary subjects for the exceptional orders in scripts/classify_past_subjects.py.
+        order = {2014: (0, 3, 3, 1, 1, 2, 2), 2016: (3, 0, 0, 1, 1, 2, 2),
+                 2019: (0, 0, 2, 2, 1, 2, 3)}
+        if year in order:
+            return SUBJECT_ORDER[order[year][position - 41]]
+        return COMPREHENSIVE_SLOTS[position - 41][1]
+
+    def _questions(self, paper_id, past_year=None):
         rows = self.db.all('SELECT position,question_id,question_version,points,body_snapshot FROM paper_questions WHERE paper_id=? ORDER BY position', (paper_id,))
         output = []
         for row in rows:
             body = public_body(json.loads(row['body_snapshot']))
+            if past_year:
+                body['subject'] = self._past_subject(past_year, row['position'], body.get('subject'))
             output.append({'position': row['position'], 'slot': body.get('slot'),
                            'blueprintVersion': body.get('blueprintVersion'),
                            'questionId': row['question_id'], 'questionVersion': row['question_version'],
@@ -547,6 +735,8 @@ class CatalogExamService:
         paper = self._paper(owner_id, paper_id)
         payload = {key: paper[key] for key in ('id', 'mode', 'status', 'total_score', 'duration_minutes', 'created_at', 'updated_at', 'submitted_at', 'revision')}
         reference = self._reference(paper)
+        payload['title'] = reference.get('title')
+        payload['focusSubjects'] = reference.get('focusSubjects')
         payload['blueprintId'] = paper['blueprint_id']
         payload['blueprintVersion'] = reference.get('blueprintVersion')
         payload['auditGateVersion'] = reference.get('auditGateVersion')
@@ -560,7 +750,10 @@ class CatalogExamService:
         if paper['status'] == 'running':
             payload['remainingSeconds'] = self._remaining_seconds(paper, now)
             payload['expired'] = payload['remainingSeconds'] == 0
-        payload['questions'] = self._questions(paper_id)
+        past_year = paper['exam_year'] if paper['mode'] == 'past_exam' else None
+        if past_year:
+            payload['exam_year'] = past_year
+        payload['questions'] = self._questions(paper_id, past_year)
         payload['savedAnswers'] = {}
         if paper['status'] == 'running':
             for row in self.db.all('SELECT question_id,answer_json FROM paper_responses WHERE paper_id=?', (paper_id,)):
@@ -571,6 +764,11 @@ class CatalogExamService:
                 payload['answers'][row['question_id']] = {'answer': json.loads(row['answer_json']),
                                                           'rubric': json.loads(row['rubric_json']) if row['rubric_json'] else None}
         payload['result'] = json.loads(paper['result_json']) if paper['result_json'] else None
+        if past_year and (payload['result'] or {}).get('questions'):
+            items = payload['result']['questions']
+            for item in items:
+                item['subject'] = self._past_subject(past_year, item['position'], item.get('subject'))
+            payload['result']['subjectStats'] = self._subject_stats(items)
         return payload
 
     @staticmethod
@@ -759,6 +957,8 @@ class CatalogExamService:
                         score, status = float(raw), 'self-assessed'
                     else:
                         score, status, pending_points = 0.0, 'pending', pending_points + points
+                if paper['mode'] == 'past_exam':
+                    body['subject'] = self._past_subject(paper['exam_year'], row['position'], body.get('subject'))
                 results.append({'position': row['position'], 'questionId': question_id,
                                 'questionVersion': row['question_version'], 'slot': body.get('slot'),
                                 'type': body.get('type'), 'subject': body.get('subject') or '',
@@ -941,12 +1141,47 @@ class CatalogExamService:
     def past_paper_questions(self, owner_id, year):
         template = self.db.one("SELECT * FROM papers WHERE owner_id='past-exam-template' AND mode='past_exam' AND status='ready' AND json_extract(source_ref,'$.year')=? ORDER BY created_at DESC", (int(year),))
         require(template is not None, 'PAST_PAPER_NOT_FOUND')
-        rows = self.db.all('SELECT position,question_id,question_version,points,body_snapshot FROM paper_questions WHERE paper_id=? ORDER BY position', (template['id'],))
-        out = []
-        for row in rows:
-            body = public_body(json.loads(row['body_snapshot']))
-            out.append({'position': row['position'], 'questionId': row['question_id'], 'questionVersion': row['question_version'], 'points': row['points'], 'body': body})
-        return {'paper': self._template_meta(template), 'questions': out}
+        return {'paper': self._template_meta(template), 'questions': self._questions(template['id'], year)}
+
+    def remove_past_record(self, owner_id, paper_id):
+        with self.db.transaction():
+            paper = self._paper(owner_id, paper_id)
+            require(paper['mode'] == 'past_exam' and paper['exam_year'] is not None
+                    and owner_id != 'past-exam-template', 'INVALID_EXAM_MODE')
+            if paper['status'] == 'discarded':
+                return
+            require(paper['status'] in ('running', 'submitted'), 'INVALID_EXAM_STATUS')
+            self.db.execute("UPDATE papers SET status='discarded',updated_at=?,revision=revision+1 "
+                            "WHERE id=? AND owner_id=?", (utc_now(), paper_id, owner_id))
+
+    def past_training_records(self, owner_id, year=None):
+        # Keep personal history separate from cached templates and omit answer snapshots.
+        year_filter = ' AND exam_year=?' if year is not None else ''
+        params = (owner_id, str(year)) if year is not None else (owner_id,)
+        rows = self.db.all(
+            "SELECT id,exam_year,status,created_at,submitted_at,deadline,total_score,"
+            "json_extract(result_json,'$.secondsUsed') AS seconds_used,"
+            "json_extract(result_json,'$.score') AS score,json_extract(result_json,'$.pendingPoints') AS pending "
+            "FROM papers WHERE owner_id=? AND mode='past_exam' AND exam_year IS NOT NULL "
+            f"{year_filter} "
+            "AND status IN ('running','submitted') ORDER BY COALESCE(submitted_at,created_at) DESC, rowid DESC",
+            params)
+        now = server_now()
+        return [{'id': row['id'], 'year': row['exam_year'], 'status': row['status'],
+                 'date': row['submitted_at'] or row['created_at'], 'secondsUsed': row['seconds_used'],
+                 'expired': row['status'] == 'running' and self._expired(row, now),
+                 'score': row['score'], 'totalScore': row['total_score'], 'pendingPoints': row['pending']}
+                for row in rows]
+
+    def past_records(self, owner_id, year):
+        records = self.past_training_records(owner_id, year)
+        practiced = self.db.all(
+            "SELECT DISTINCT a.question_id FROM attempts a JOIN paper_questions pq ON pq.question_id=a.question_id "
+            "AND pq.question_version=a.question_version JOIN papers p ON p.id=pq.paper_id "
+            "WHERE a.owner_id=? AND a.paper_id IS NULL AND a.scene='exam408' "
+            "AND p.owner_id='past-exam-template' AND p.mode='past_exam' AND p.exam_year=?",
+            (owner_id, str(year)))
+        return {'records': records, 'practicedIds': [row['question_id'] for row in practiced]}
 
     def _template_meta(self, paper):
         ref = self._reference(paper)
@@ -987,6 +1222,7 @@ class CatalogExamService:
         paper_id = 'paper-ai-' + digest([owner_id, template_id, utc_now()])[:36]
         created = utc_now()
         reference = {'templateId': template_id, 'clonedAt': created, 'mode': 'ai_original'}
+        reference['title'] = self._reference(template).get('title')
         if template['blueprint_id']:
             reference['blueprintId'] = template['blueprint_id']
             reference['blueprintVersion'] = self._reference(template).get('blueprintVersion')

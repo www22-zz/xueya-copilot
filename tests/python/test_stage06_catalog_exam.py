@@ -507,12 +507,66 @@ def test_answer_isolation_refresh_and_cross_account(service, db):
     assert service.list('owner-b') == []
 
 
+def test_past_year_records_are_personal_and_separate_from_mock_papers(service, db):
+    created = utc_now()
+    db.execute('INSERT INTO papers(id,blueprint_id,mode,exam_year,owner_id,status,total_score,duration_minutes,'
+               'snapshot_hash,source_ref,created_at,updated_at,revision) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+               ('past-test', 'blueprint-408-standard-v1', 'past_exam', '2014', 'past-exam-template', 'ready',
+                2, 180, 'test-hash', json.dumps({'year': 2014}), created, created, 1))
+    body = {'type': 'single', 'subject': '操作系统', 'options': ['A', 'B', 'C', 'D'], 'prompt': '题干'}
+    db.execute('INSERT INTO paper_questions(paper_id,position,question_id,question_version,points,body_snapshot) '
+               'VALUES(?,?,?,?,?,?)', ('past-test', 33, 'past-2014-33', 1, 2, json.dumps(body)))
+    db.execute('INSERT INTO paper_answers(paper_id,question_id,answer_json) VALUES(?,?,?)',
+               ('past-test', 'past-2014-33', '0'))
+    assert service.past_records('a', 2014) == {'records': [], 'practicedIds': []}
+    paper = service.clone_past_paper('a', 2014)
+    assert paper['questions'][0]['body']['subject'] == '计算机网络'
+    assert paper['answers'] == {}
+    row = service.past_records('a', 2014)['records'][0]
+    assert row['status'] == 'running' and row['date'] and not row['expired'] and row['score'] is None
+    assert service.past_records('b', 2014)['records'] == service.past_records('a', 2015)['records'] == []
+    service.save_answers('a', paper['id'], {'past-2014-33': 0})
+    assert service.get('a', paper['id'])['savedAnswers'] == {'past-2014-33': 0}
+    result = service.submit('a', paper['id'])
+    assert result['result']['subjectStats']['计算机网络']['score'] == 2
+    history = service.past_records('a', 2014)
+    assert history['practicedIds'] == []
+    assert history['records'][0]['date'] == result['submitted_at']
+    assert history['records'][0]['status'] == 'submitted' and history['records'][0]['score'] == 2
+    second = service.clone_past_paper('a', 2014)
+    db.execute('UPDATE papers SET exam_year=?, deadline=0 WHERE id=?', ('2015', second['id']))
+    records = service.past_training_records('a')
+    assert [str(row['year']) for row in records] == ['2015', '2014']
+    assert records[0]['expired'] and records[0]['secondsUsed'] is None
+    assert records[1]['secondsUsed'] == result['result']['secondsUsed']
+    assert service.past_training_records('b') == []
+    assert service.past_records('a', 2014) == history
+    with pytest.raises(AppError, match='PAPER_FORBIDDEN'):
+        service.remove_past_record('b', paper['id'])
+    with pytest.raises(AppError, match='INVALID_EXAM_MODE'):
+        service.remove_past_record('past-exam-template', 'past-test')
+    ongoing = service.clone_past_paper('a', 2014)
+    service.remove_past_record('a', paper['id'])
+    service.remove_past_record('a', paper['id'])
+    assert [item['id'] for item in service.past_records('a', 2014)['records']] == [ongoing['id']]
+    service.remove_past_record('a', second['id'])
+    service.remove_past_record('a', ongoing['id'])
+    assert service.past_training_records('a') == service.list('a') == []
+    with pytest.raises(AppError, match='EXAM_NOT_STARTED'):
+        service.save_answers('a', ongoing['id'], {'past-2014-33': 0})
+    assert service.past_paper_questions('a', 2014)['paper']['questionCount'] == 1
+    assert service.mock_library('a')['mockPapers'] == []
+    assert service._past_subject(2009, 11, '') == '计算机组成原理'
+    assert service._past_subject(2014, 42, '') == service._past_subject(2016, 41, '') == '计算机网络'
+    assert service._past_subject(2019, 43, '') == '操作系统'
+
+
 def test_ai_template_clone_never_exposes_reference_answers(service, db):
     created = utc_now()
     db.execute('INSERT INTO papers(id,blueprint_id,mode,exam_year,owner_id,status,total_score,duration_minutes,'
                'snapshot_hash,source_ref,created_at,updated_at,revision) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
                ('ai-template-legacy', 'blueprint-408-standard-v1', 'ai_original', None, 'ai-template', 'ready',
-                150, 180, 'legacy-hash', '{}', created, created, 1))
+                150, 180, 'legacy-hash', json.dumps({'title': '408 AI 原创模拟卷 · 综合冲刺'}), created, created, 1))
     body = {'id': 'ai:tpl:1', 'type': 'short', 'prompt': '综合题', 'subject': '数据结构', 'points': 10,
             'parts': [{'id': 'p1', 'label': '小问一', 'points': 10, 'reference': '不允许提前下发的参考答案'}],
             'answer': '不允许提前下发的答案', 'explanation': '解析'}
@@ -527,6 +581,59 @@ def test_ai_template_clone_never_exposes_reference_answers(service, db):
     assert item['body']['parts'] == [{'id': 'p1', 'label': '小问一', 'points': 10}]
     assert '不允许提前下发' not in json.dumps(item['body'], ensure_ascii=False)
     assert 'answer' not in item['body'] and 'explanation' not in item['body']
+    entry = service.mock_library('owner-a')['mockPapers'][0]
+    assert entry['title'] == '408 AI 原创模拟卷 · 综合冲刺'
+    assert entry['kind'] == 'featured'
+    service.start('owner-a', cloned['id'])
+    service.remove_mock_paper('owner-a', cloned['id'])
+    assert service.get('owner-a', cloned['id'])['status'] == 'discarded'
+    assert service.mock_library('owner-a')['mockPapers'] == []
+    assert service.ai_templates()[0]['id'] == 'ai-template-legacy'
+
+
+def test_three_focused_subjects_all_gain_a_question():
+    focus = ['数据结构', '计算机组成原理', '操作系统']
+    slots = catalog_exam.focused_slots(focus)
+    for subject in focus:
+        assert sum(slot['subject'] == subject for slot in slots[:40]) == SINGLE_COUNTS[subject] + 1
+    assert sum(slot['subject'] == '计算机网络' for slot in slots[:40]) == SINGLE_COUNTS['计算机网络'] - 3
+
+
+def test_named_mock_library_keeps_retry_history(db):
+    repo = CatalogRepository(db).ensure_schema()
+    for i in range(4):
+        add_single(repo, 'q-ds-focus-%d' % i, '数据结构', answer=0)
+    publish_all(repo)
+    service = CatalogExamService(db)
+    owner = 'owner-a'
+    options = {'operationId': 'focus-1', 'name': '数据结构强化', 'focusSubjects': ['数据结构']}
+    task = service.generate_named_standard(owner, options)
+    assert task['status'] == 'succeeded'
+    assert service.generate_named_standard(owner, options) == task
+    paper = service.get(owner, task['paperId'])
+    singles = paper['questions'][:40]
+    assert sum(q['body']['subject'] == '数据结构' for q in singles) == 17
+    assert len(paper['questions']) == 47 and paper['total_score'] == 150 and paper['duration_minutes'] == 180
+    assert [(q['position'], q['body']['subject'], q['points']) for q in paper['questions'][40:]] == list(COMP_SLOTS)
+    with pytest.raises(AppError):
+        service.remove_mock_paper('owner-b', paper['id'])
+    service.start(owner, paper['id'])
+    service.save_answers(owner, paper['id'], {singles[0]['questionId']: 0})
+    first = service.submit(owner, paper['id'])
+    retry = service.retry_mock_paper(owner, paper['id'])
+    assert retry['id'] != paper['id'] and retry['snapshotHash'] == paper['snapshotHash']
+    assert not retry['savedAnswers'] and not retry['answers']
+    assert service.retry_mock_paper(owner, paper['id'])['id'] == retry['id']
+    service.start(owner, retry['id'])
+    second = service.submit(owner, retry['id'])
+    listing = service.mock_library(owner)
+    entry, = listing['mockPapers']
+    assert entry['title'] == '数据结构强化' and entry['current'] is None
+    assert [attempt['id'] for attempt in entry['attempts']] == [first['id'], second['id']]
+    assert listing['standardTasks'][0]['progress']['percent'] == 100
+    service.remove_mock_paper(owner, entry['id'])
+    assert not service.mock_library(owner)['mockPapers']
+    assert service.report(owner, first['id'])['result'] == first['result']
 
 
 # ----------------------------------------------------------------------- timing

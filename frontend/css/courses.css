@@ -1326,6 +1326,159 @@ html[data-theme="dark"] .source-pill.active {
   .cs-inclass-typing i { animation: none; opacity: .7; }
 }
 
+.cv-companion {
+  --cv-divider: 1px solid color-mix(in srgb, var(--stitch-outline-variant) 35%, transparent);
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--stitch-on-surface);
+}
+.cv-tabs {
+  display: flex;
+  gap: clamp(12px, 7.3cqi, 26px);
+  margin-inline: 16px;
+  border-bottom: var(--cv-divider);
+}
+.cv-tabs button {
+  position: relative;
+  padding: 8px 1px 10px;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--stitch-on-surface-variant);
+  transform: none !important;
+}
+.cv-tabs button:hover, .cv-tabs [aria-selected="true"] { color: var(--stitch-on-surface); }
+.cv-tabs [aria-selected="true"] { font-weight: 600; }
+.cv-tabs [aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--stitch-primary);
+}
+.cv-tabs button:focus-visible { outline: 2px solid var(--stitch-primary); outline-offset: 2px; border-radius: 4px; }
+.cv-companion [data-video-panel][hidden] { display: none; }
+.cv-companion [data-video-panel], .cv-discussion, .cv-comment-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#cv-panel-intro { padding: 20px; overflow-wrap: anywhere; }
+#cv-panel-intro h3 { font-size: 17px; font-weight: 700; line-height: 1.55; }
+.cv-intro-author, .cv-intro-meta, .cv-intro-meta > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--stitch-on-surface-variant);
+  font-size: 13px;
+}
+.cv-intro-author { margin-top: 8px; }
+.cv-intro-meta { margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+.cv-intro-meta > span {
+  background: var(--stitch-surface-container-high);
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#cv-panel-intro .material-symbols-outlined { font-size: 16px; }
+#cv-panel-intro p {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: var(--cv-divider);
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+[data-video-panel="qa"], [data-video-panel="comments"] { display: flex; flex-direction: column; }
+.cv-tabs, #cv-panel-qa > :last-child, #cvCommentForm { flex: none; }
+.cv-discussion { background: var(--stitch-surface-container-low); }
+.cv-discussion .cv-prompts:has(+ [hidden]) { min-height: 100%; }
+.cv-discussion .cs-inclass-list { max-height: none; overflow: visible; }
+.cv-question-row { display: flex; gap: 8px; }
+.cv-question-row button { white-space: nowrap; }
+.cv-comment-list { padding: 0 16px; }
+.cv-comments-empty {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--stitch-on-surface-variant);
+  font-size: 13px;
+}
+.cv-comments-empty span { font-size: 28px; }
+.cv-comment-list article { padding-block: 14px; }
+.cv-comment-list article + article, #cvCommentForm { border-top: var(--cv-divider); }
+.cv-comment-list header, .cv-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--stitch-on-surface-variant);
+}
+.cv-comment-list strong, .cv-comment-list button:hover { color: var(--stitch-primary); }
+.cv-comment-list button, .cv-comment-actions button { margin-left: auto; }
+.cv-comment-list p { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+#cvCommentForm { padding: 14px 16px; }
+#cvCommentForm textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  border: var(--cv-divider);
+  border-radius: 10px;
+  background: var(--stitch-surface-container-low);
+  padding: 9px 12px;
+  color: var(--stitch-on-surface);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#cvCommentForm textarea:focus { outline: 1px solid var(--stitch-primary); }
+#cvCommentForm [role="alert"] { color: var(--stitch-error); font-size: 12px; }
+.cv-comment-actions { margin-top: 9px; }
+.cv-comment-actions button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv-comment-actions button:disabled { opacity: .5; cursor: default; }
+@container (max-width: 300px) {
+  .cv-tabs { margin-inline: 10px; }
+  .cv-tabs button { padding-block: 8px; font-size: 12px; }
+  #cv-panel-intro, #cvCommentForm, #cv-panel-qa > :last-child, .cv-discussion .cv-prompts { padding: 10px; }
+  #cv-panel-intro h3 { font-size: 15px; }
+  .cv-intro-meta, #cv-panel-intro p { margin-top: 10px; }
+  .cv-question-row button span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #cv-panel-qa > :last-child { gap: 5px; }
+  .cv-question-row input, .cv-question-row button { height: 36px; }
+  .cv-discussion .cv-prompts button { padding: 5px 8px; }
+  .cv-comment-actions button { padding-inline: 10px; }
+}
+@container (max-width: 250px) {
+  .cv-prompts > div:first-child { display: none; }
+}
+@media (max-width: 1023px) {
+  .cv-companion { height: 380px; }
+  /* Leave the lower right free for the floating companion. */
+  body:has(.companion-dock:not([hidden])) .cv-comment-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    padding-right: 76px;
+  }
+  .cv-comment-actions button { margin-left: 0; }
+  body:has(.companion-dock:not([hidden])) .cv-question-row { flex-direction: row-reverse; }
+  #cv-panel-qa a { align-self: flex-start; }
+}
+
 /* In the two-column layout only the video sets the first row's height. */
 @media (min-width: 1024px) {
   .cv-companion {
@@ -1334,26 +1487,10 @@ html[data-theme="dark"] .source-pill.active {
     align-self: stretch;
     contain: size;
     min-height: 0;
-    overflow: hidden;
   }
-  .cv-companion > :not(.cv-discussion) { flex: none; }
-  .cv-discussion {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    background: var(--stitch-surface-container-low);
-  }
-  .cv-discussion .cv-prompts:has(+ [hidden]) {
-    min-height: 100%;
-    justify-content: center;
-  }
-  .cv-discussion .cs-inclass-list { max-height: none; overflow: visible; }
 }
-
 /* Course player and episode picker */
-.cv-course-progress, .cv-episodes {
+.cv-episodes {
   background: var(--stitch-surface-container-lowest);
   border: 1px solid color-mix(in srgb, var(--stitch-outline-variant) 32%, transparent);
   border-radius: 16px;
@@ -1368,9 +1505,20 @@ html[data-theme="dark"] .source-pill.active {
   flex-wrap: wrap;
   gap: 10px;
 }
-.cv-course-progress { gap: 12px 24px; }
-.cv-progress { min-width: 0; flex: 1 1 360px; }
-.cv-progress-line { justify-content: space-between; gap: 4px 16px; }
+.cv-course-progress {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--stitch-outline-variant) 35%, transparent);
+}
+.cv-course-progress .cv-player-action {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.cv-progress { min-width: 0; flex: 1; }
+.cv-progress-line { justify-content: space-between; gap: 2px 10px; }
 .cv-progress-line h2, .cv-episodes-head h3, .cv-now-playing strong {
   margin: 0;
   font-size: 16px;
@@ -1384,13 +1532,15 @@ html[data-theme="dark"] .source-pill.active {
   color: var(--stitch-on-surface-variant);
   font-variant-numeric: tabular-nums;
 }
-.cv-progress-line strong, .cv-progress-line b { color: var(--stitch-primary); font-size: 15px; }
-.cv-progress-line b { margin-left: 8px; }
+.cv-progress-line h2 { font-size: 14px; }
+.cv-progress-line span { font-size: 12px; white-space: nowrap; }
+.cv-progress-line strong, .cv-progress-line b { color: var(--stitch-primary); font-size: 13px; }
+.cv-progress-line b { margin-left: 5px; }
 .cv-progress progress {
   display: block;
   width: 100%;
-  height: 7px;
-  margin-top: 9px;
+  height: 4px;
+  margin-top: 6px;
   appearance: none;
   border: none;
   border-radius: 8px;
@@ -1523,6 +1673,9 @@ html[data-theme="dark"] .source-pill.active {
 .cv-mark[aria-pressed="true"] span { background: var(--stitch-primary); color: var(--stitch-on-primary); border-color: transparent; }
 .cv-mark:disabled { opacity: .6; }
 @container (max-width: 580px) {
+  .cv-course-progress { gap: 8px; }
+  .cv-course-progress .cv-player-action span:last-child { display: none; }
+  .cv-progress-line h2 { font-size: 13px; }
   .cv-episode-grid { grid-template-columns: minmax(0, 1fr); }
   .cv-episodes-head .cv-search { order: 1; flex: 1 0 100%; }
 }

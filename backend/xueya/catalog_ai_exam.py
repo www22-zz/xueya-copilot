@@ -43,12 +43,13 @@ import json
 import re
 import secrets
 import time
+from datetime import datetime
 
 from fastapi import APIRouter, Request
 
 from .account_scope import account_owner
 from .catalog import CatalogRepository
-from .catalog_exam import expected_slots, load_blueprint
+from .catalog_exam import exam_blueprint, exam_default_name, exam_generation_options, focused_slots
 from .common import AppError, Scope, digest, dumps, identifier, require, utc_now
 from .execution_budget import current_budget
 from .invocation_context import active_job
@@ -231,9 +232,9 @@ def _part_points(points):
     return list(splits.get(points) or [points])
 
 
-def _slot_specs():
+def _slot_specs(focus=None):
     output = []
-    for slot in expected_slots():
+    for slot in focused_slots(focus):
         value = dict(slot)
         if slot['type'] == 'single':
             value['questionType'] = 'single'
@@ -245,8 +246,8 @@ def _slot_specs():
     return output
 
 
-def _slot_map():
-    return {slot['position']: slot for slot in _slot_specs()}
+def _slot_map(focus=None):
+    return {slot['position']: slot for slot in _slot_specs(focus)}
 
 
 class CatalogAiExamService:
@@ -314,7 +315,7 @@ class CatalogAiExamService:
 
     def _load_request(self, owner, request_id):
         row = self.db.one('SELECT * FROM generation_requests WHERE id=?', (request_id,))
-        if row is None or row['owner_id'] != owner:
+        if row is None or row['owner_id'] != owner or row['scene'] != SCENE:
             return None
         return row
 
@@ -381,6 +382,7 @@ class CatalogAiExamService:
             raise
         note = value.get('note')
         require(note is None or (isinstance(note, str) and len(note) <= 500), 'INVALID_REQUEST')
+        name, focus = exam_generation_options(value)
         self.ensure_ready()
         request_id = self.request_id(owner, operation_id)
         created = False
@@ -389,8 +391,13 @@ class CatalogAiExamService:
             if existing is not None:
                 state = json.loads(existing['request_json'])
                 require(state.get('operationId') == operation_id, 'IDEMPOTENCY_CONFLICT')
+                require((state.get('requestedName') or '') == name
+                        and (state.get('focusSubjects') or focus) == focus, 'IDEMPOTENCY_CONFLICT')
             else:
                 state = self._new_state(owner, operation_id, note)
+                state.update(title=name or exam_default_name(self.db, owner, SCENE, 'AI 原创卷'),
+                             requestedName=name, focusSubjects=focus)
+                state['blueprint']['id'] = exam_blueprint(focus)['id']
                 now = state['createdAt']
                 self._append_event(state, {'type': 'request-created', 'status': 'queued'})
                 self.db.execute(
@@ -426,8 +433,8 @@ class CatalogAiExamService:
         })
 
     def list_requests(self, owner):
-        rows = self.db.all('SELECT * FROM generation_requests WHERE owner_id=? '
-                           'ORDER BY updated_at DESC LIMIT 50', (owner,))
+        rows = self.db.all('SELECT * FROM generation_requests WHERE owner_id=? AND scene=? '
+                           'ORDER BY updated_at DESC LIMIT 50', (owner, SCENE))
         output = []
         for row in rows:
             state = json.loads(row['request_json'])
@@ -475,7 +482,7 @@ class CatalogAiExamService:
                             event={'type': 'cancelled', 'status': 'cancelled'})
 
     def public_request(self, state):
-        slots = _slot_map()
+        slots = _slot_map(state.get('focusSubjects'))
         drafts = state.get('drafts') or {}
         attempts = state.get('attempts') or {}
         evaluated = set()
@@ -511,8 +518,14 @@ class CatalogAiExamService:
                                for p in range(1, TOTAL_QUESTIONS + 1)) + approved,
             'percent': 100 if status == 'succeeded' else min(99, int(round(approved * 100 / TOTAL_QUESTIONS))),
         }
+        remaining = None
+        if status == 'running' and approved and state.get('startedAt'):
+            seconds = time.time() - datetime.fromisoformat(state['startedAt']).timestamp()
+            remaining = max(0, round(seconds / approved * (TOTAL_QUESTIONS - approved)))
         return {
             'requestId': state['requestId'], 'operationId': state.get('operationId'),
+            'title': state.get('title'), 'focusSubjects': state.get('focusSubjects'),
+            'estimatedRemainingSeconds': remaining,
             'status': status, 'stage': state.get('stage') or 'queued',
             'stageLabel': _STAGE_LABELS.get(state.get('stage') or 'queued', ''),
             'blueprint': state.get('blueprint'),
@@ -607,6 +620,7 @@ class CatalogAiExamService:
             resumed = status in ('cancelled', 'failed', 'resuming')
             state.update(status='running', stage='resuming' if resumed else 'generating',
                          activeRunner=True, runnerJobId=current, finishedAt=None)
+            state.setdefault('startedAt', utc_now())
             if resumed:
                 state['error'] = None
             state['segments'] = int(state.get('segments') or 0) + 1
@@ -813,7 +827,7 @@ class CatalogAiExamService:
                 raise self._exhausted_failure(state, exhausted)
             if not self._has_batch_budget():
                 return
-            batch = self._batch_for(pending, _slot_map())
+            batch = self._batch_for(pending, _slot_map(state.get('focusSubjects')))
             calls += await self._generate_and_audit(owner, request_id, batch, progress, checkpoint)
 
     @staticmethod
@@ -833,7 +847,7 @@ class CatalogAiExamService:
 
     # ----------------------------------------------------- generation + audit
     def _generation_messages(self, state, batch):
-        slots = _slot_map()
+        slots = _slot_map(state.get('focusSubjects'))
         payload_slots = []
         for position in batch:
             slot = slots[position]
@@ -865,7 +879,7 @@ class CatalogAiExamService:
             'candidatesPerSlot': candidates_per_slot,
             'retryPositions': [position for position in batch
                                if int(attempts.get(str(position)) or 0) > 0],
-            'blueprint': {'id': BLUEPRINT_ID, 'version': BLUEPRINT_VERSION,
+            'blueprint': {'id': (state.get('blueprint') or {}).get('id', BLUEPRINT_ID), 'version': BLUEPRINT_VERSION,
                           'questionCount': TOTAL_QUESTIONS, 'totalScore': TOTAL_SCORE},
             'slots': payload_slots,
             'avoidPrompts': avoid,
@@ -1070,7 +1084,7 @@ class CatalogAiExamService:
 
     async def _generate_and_audit(self, owner, request_id, positions, progress, checkpoint):
         state = self._load_state(owner, request_id)
-        slots = _slot_map()
+        slots = _slot_map(state.get('focusSubjects'))
         course_id = state.get('courseId') or 'course-default'
         self._mutate(owner, request_id,
                      lambda current: current.update(stage='generating'),
@@ -1430,7 +1444,7 @@ class CatalogAiExamService:
     def _validate_blueprint_drafts(self, owner, request_id, state):
         drafts = state.get('drafts') or {}
         require(len(drafts) == TOTAL_QUESTIONS, 'AI_EXAM_DRAFT_INCOMPLETE')
-        blueprint = load_blueprint()
+        blueprint = exam_blueprint(state.get('focusSubjects'))
         slot_map = {slot['position']: slot for slot in blueprint['slots']}
         questions, seen_prompts, seen_ids = [], set(), set()
         subject_scores, question_scores = {}, 0
@@ -1460,8 +1474,7 @@ class CatalogAiExamService:
             questions.append({'position': position, 'slot': slot, 'question': question,
                               'audit': audit, 'questionId': question_id})
         require(question_scores == TOTAL_SCORE, 'AI_EXAM_ASSEMBLY_INVALID')
-        require(subject_scores == {'数据结构': 45, '计算机组成原理': 45,
-                                   '操作系统': 35, '计算机网络': 25},
+        require(subject_scores == blueprint['scores'],
                 'AI_EXAM_ASSEMBLY_INVALID')
         return questions, blueprint
 
@@ -1488,6 +1501,7 @@ class CatalogAiExamService:
         totals = (state.get('ledger') or {}).get('totals') or {}
         source = {
             'seed': request_id, 'blueprintId': blueprint['id'],
+            'title': state.get('title'), 'focusSubjects': state.get('focusSubjects'),
             'blueprintVersion': blueprint['version'], 'realtime': True,
             'generationMode': 'realtime-ai-original', 'templateReused': False,
             'requestId': request_id, 'operationId': state.get('operationId'),
@@ -1639,13 +1653,17 @@ def install_router(service, app):
     async def create_ai_exam_request(request: Request):
         authorize(request)
         value = await json_body(request, 16384)
-        return success(request=service.create_request(owner(request), value))
+        account = owner(request)
+        created = service.create_request(account, value)
+        return success(request=created, nextAiName=exam_default_name(service.db, account, SCENE, 'AI 原创卷'))
 
     @router.get('/exams/ai/requests')
     async def list_ai_exam_requests(request: Request):
         authorize(request)
         service.ensure_ready()
-        return success(requests=service.list_requests(owner(request)))
+        account = owner(request)
+        return success(requests=service.list_requests(account),
+                       nextAiName=exam_default_name(service.db, account, SCENE, 'AI 原创卷'))
 
     @router.get('/exams/ai/requests/{request_id}')
     async def get_ai_exam_request(request: Request, request_id: str):

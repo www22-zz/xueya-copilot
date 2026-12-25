@@ -37,6 +37,28 @@
 | `POST /exams/{id}/answers` | `{expectedRevision,answers:{questionId:选项下标}}`；只接受本卷题目和合法答案，过期不接受新答案。 |
 | `POST /exams/{id}/submit` | `{expectedRevision}`；评分与题目快照一致，重复交卷返回已存结果，不重复生成Attempt。 |
 
+### 408 历年真题
+
+`GET /api/learning/space/catalog/past-papers/{year}/records` 仅返回当前账号该年度的整套训练记录 `records` 与逐题练习已提交的题目 ID 列表 `practicedIds`。整卷记录含 `id/status/date/expired/score/totalScore/pendingPoints`。进行中显示开考日期，已提交显示交卷日期。逐题练习按题目版本去重，整套训练不计入逐题进度。整套训练仍由服务端计时，使用原有保存、交卷和报告接口。真题详情与报告增加 `exam_year`，按年份归类四科，保留原题快照。
+
+`GET /api/learning/space/catalog/past-papers/records` 返回当前账号所有年份的整套真题练习 `records`，按交卷时间或进行中试卷的创建时间倒序排列。汇总和年度记录均含 `year`（真题年份）和 `secondsUsed`（已交卷用时，单位秒，缺失时为 null）。通过 `id` 继续作答或回顾原试卷。
+
+`DELETE /api/learning/space/catalog/past-papers/records/{paper_id}` 删除本人指定的一次整套真题记录，重复请求幂等。服务将该次试卷标为 `discarded`，结束未交卷的作答，保留题库、逐题练习及其他场次。
+
+### 408 模拟考试试卷库
+
+下列接口以 `/api/learning/space/catalog/exams` 为前缀，沿用当前账号的鉴权。
+
+| 请求 | 行为 |
+| --- | --- |
+| `GET ?library=1` | 增加 `mockPapers`、`standardTasks` 和 `nextStandardName`。每张试卷包含当前未交卷的记录和历次已交卷的成绩。 |
+| `POST` 带 `operationId` | 接受可编辑的 `name` 和科目数组 `focusSubjects`，幂等创建随机组卷任务并返回 `task`。题库不足时记录缺少的题位。旧 `seed` 调用继续返回 `paper`。 |
+| `POST /ai/requests` | 同样接受名称和侧重科目。任务响应包含 `progress` 和可空的 `estimatedRemainingSeconds`，预计时间来自已审核题目和实际用时。 |
+| `POST /{id}/retry` | 基于已提交试卷创建独立的答题快照。若已有同卷未交卷记录，则返回该记录。 |
+| `DELETE /{id}` | 从本人试卷库移除整张试卷，结束未交卷的作答，保留学习成绩和精选模板。 |
+
+两种生成方式均保留四科覆盖、40 道选择题、7 道综合题、150 分和 180 分钟。选一科或两科时，每个未选科目各调出两道选择题，由选中科目均分。选三科时，唯一未选科目调出三道选择题，选中科目各增加一道。全选四科时使用标准分配。综合题的科目与分值固定。
+
 题目新增 `multiple/boolean/fill`。多选答案为无重复下标数组，完全匹配计分；判断为严格bool；填空为逐空字符串数组，仅匹配保存的标准形式，否则 `pending-review` 且无score/correct。未作答fill仅投影blankCount，不返回标准答案。人工修正及复核继续保留评阅版本。聊天按明确题型提交相同服务。
 
 资料生成 `material-learning` 单次最多读取18,000字符，遵守本机输出预算，最多六知识点/24题；4096预算对应最多两点/8题。对部分截取明确标记，不声称全书覆盖。确认解析质量后自动触发私人资料生成；新页面每次加载会话最多自动准备20份已有资料，超出可明确点击准备。发布前重查权限/修订，拒绝大段原文输出；API失败沿用主队列保守unknown语义，不自动重放。

@@ -327,12 +327,17 @@ def install_catalog(app):
     @router.get('/exams')
     async def list_exams(request: Request):
         authorize(request)
-        return success(exams=exams().list(owner(request)))
+        account = owner(request)
+        service = exams()
+        library = service.mock_library(account) if request.query_params.get('library') == '1' else {}
+        return success(exams=service.list(account), **library)
 
     @router.post('/exams')
     async def create_exam(request: Request):
         authorize(request)
         value = await json_body(request, 4096)
+        if 'operationId' in value:
+            return success(task=exams().generate_named_standard(owner(request), value))
         try:
             paper = exams().create_standard(owner(request), seed=value.get('seed'))
         except AppError as error:
@@ -360,10 +365,26 @@ def install_catalog(app):
         authorize(request)
         return success(papers=exams().past_papers(owner(request)))
 
+    @router.get('/past-papers/records')
+    async def past_training_records(request: Request):
+        authorize(request)
+        return success(records=exams().past_training_records(owner(request)))
+
+    @router.delete('/past-papers/records/{paper_id}')
+    async def remove_past_record(request: Request, paper_id: str):
+        authorize(request)
+        exams().remove_past_record(owner(request), paper_id)
+        return success()
+
     @router.get('/past-papers/{year}')
     async def past_paper(request: Request, year: int):
         authorize(request)
         return success(**exams().past_paper_questions(owner(request), year))
+
+    @router.get('/past-papers/{year}/records')
+    async def past_records(request: Request, year: int):
+        authorize(request)
+        return success(**exams().past_records(owner(request), year))
 
     @router.post('/past-papers/{year}/start')
     async def start_past_paper(request: Request, year: int):
@@ -374,6 +395,17 @@ def install_catalog(app):
     async def get_exam(request: Request, paper_id: str):
         authorize(request)
         return success(paper=exams().get(owner(request), paper_id))
+
+    @router.delete('/exams/{paper_id}')
+    async def remove_exam(request: Request, paper_id: str):
+        authorize(request)
+        exams().remove_mock_paper(owner(request), paper_id)
+        return success()
+
+    @router.post('/exams/{paper_id}/retry')
+    async def retry_exam(request: Request, paper_id: str):
+        authorize(request)
+        return success(paper=exams().retry_mock_paper(owner(request), paper_id))
 
     @router.post('/exams/{paper_id}/start')
     async def start_exam(request: Request, paper_id: str):

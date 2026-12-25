@@ -817,7 +817,6 @@ html[data-theme=dark] .cc-panel,html[data-theme=dark] .cc-card,html[data-theme=d
 
 /* Recovered graphical options must stay readable in the option row. */
 .e4-option-text img{max-width:130px;max-height:130px;width:auto;height:auto;display:inline-block;vertical-align:middle;margin:2px 8px 2px 0;border-radius:4px;background:#fff}
-.e4-past-dialog .e4-option-text img{max-width:160px;max-height:160px}
 
 /* ---------------- 练习页：分章节题单、答题卡与阅读排版（Top 8 #2 / #6） ---------------- */
 .ccv-practice__bar{position:sticky;top:76px;z-index:6;align-items:center;padding:10px 12px;border:1px solid var(--stitch-outline-variant);border-radius:14px;background:var(--stitch-surface-container-low);box-shadow:0 10px 26px rgba(0,0,0,.16)}
