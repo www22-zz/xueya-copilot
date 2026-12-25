@@ -10,6 +10,7 @@ from backend.agent.media_service import MediaService
 from backend.providers.deepseek import DeepSeekProvider as NativeProvider, MODELS
 from .common import AppError
 from .execution_budget import current_budget
+from .video_study import VideoSummarizer, credentials as video_credentials
 
 
 def _image_available(app):
@@ -58,12 +59,14 @@ class Speech:
         # Audio stays on the configured native-audio provider (DeepSeek) even though
         # the text model now comes from the OpenAI-compatible OpenCode Go endpoint.
         config = host.app.state.config
-        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
-        audio_base = getattr(config, 'audio_base_url', '') or config.base_url
+        audio_base = getattr(config, 'audio_base_url', '') or ''
+        same_host = (not audio_base) or (audio_base == config.base_url)
+        audio_key = getattr(config, 'audio_api_key', '') or (config.api_key if same_host else '')
+        effective_base = audio_base or config.base_url
         self.asr = TrackedNativeModel(host, course, getattr(config, 'asr_model', 'mimo-v2.5-asr'),
-                                      base_url=audio_base, api_key=audio_key)
+                                      base_url=effective_base, api_key=audio_key)
         self.tts = TrackedNativeModel(host, course, getattr(config, 'audio_model', 'mimo-v2.5-tts'),
-                                      base_url=audio_base, api_key=audio_key)
+                                      base_url=effective_base, api_key=audio_key)
 
     async def transcribe(self, value):
         result = await self.asr.generate({'signal': value.get('signal'), 'asrOptions': {'language': 'auto'},
@@ -116,7 +119,9 @@ class LearningPages:
         if factory:
             return factory(self.h, course)
         config = self.h.app.state.config
-        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        audio_base = getattr(config, 'audio_base_url', '') or ''
+        same_host = (not audio_base) or (audio_base == config.base_url)
+        audio_key = getattr(config, 'audio_api_key', '') or (config.api_key if same_host else '')
         speech = Speech(self.h, course) if audio_key else None
         vision = None
         try:
@@ -130,6 +135,13 @@ class LearningPages:
             vision = None
         return MediaService(self.resolve_media, image_model=vision,
                             asr=speech, tts=speech, cache=self.h.checkpoints)
+
+    def video_summarizer(self, course):
+        factory = getattr(self.h.app.state, 'learning_video_factory', None)
+        if factory:
+            return factory(self.h, course)
+        base, key, _ = video_credentials(self.h.app.state.config)
+        return VideoSummarizer(self.h, course, base, key) if key else None
 
     async def resolve_media(self, value, signal=None):
         row = await self.h.repo.get(value['courseId'], 'media:'+value['id'])

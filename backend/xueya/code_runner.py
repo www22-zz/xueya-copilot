@@ -875,8 +875,71 @@ def _trim(text, limit=MAX_CAPTURE_BYTES) -> str:
     return text[:limit] + '\n…（已截断）'
 
 
+def _run_process_tree(command, *, cwd, env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=5.0):
+    """Run a child process and guarantee its process tree is killed on timeout/exit."""
+    job_handle = None
+    if os.name == 'nt':
+        try:
+            import ctypes
+            from ctypes import wintypes
+            kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+            job_handle = kernel32.CreateJobObjectW(None, None)
+            if job_handle:
+                class _Basic(ctypes.Structure):
+                    _fields_ = [
+                        ('PerProcessUserTimeLimit', ctypes.c_int64), ('PerJobUserTimeLimit', ctypes.c_int64),
+                        ('LimitFlags', wintypes.DWORD), ('MinimumWorkingSetSize', ctypes.c_size_t),
+                        ('MaximumWorkingSetSize', ctypes.c_size_t), ('ActiveProcessLimit', wintypes.DWORD),
+                        ('Affinity', ctypes.c_size_t), ('PriorityClass', wintypes.DWORD),
+                        ('SchedulingClass', wintypes.DWORD),
+                    ]
+                class _Io(ctypes.Structure):
+                    _fields_ = [(f, ctypes.c_uint64) for f in ('ReadOperationCount', 'WriteOperationCount', 'OtherOperationCount', 'ReadTransferCount', 'WriteTransferCount', 'OtherTransferCount')]
+                class _Extended(ctypes.Structure):
+                    _fields_ = [
+                        ('BasicLimitInformation', _Basic), ('IoInfo', _Io),
+                        ('ProcessMemoryLimit', ctypes.c_size_t), ('JobMemoryLimit', ctypes.c_size_t),
+                        ('PeakProcessMemoryUsed', ctypes.c_size_t), ('PeakJobMemoryUsed', ctypes.c_size_t),
+                    ]
+                info = _Extended()
+                info.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                kernel32.SetInformationJobObject(job_handle, 9, ctypes.byref(info), ctypes.sizeof(info))
+        except Exception:
+            job_handle = None
+    proc = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+    if job_handle:
+        try:
+            import ctypes
+            kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+            kernel32.AssignProcessToJobObject(job_handle, int(proc._handle))
+        except Exception:
+            pass
+    try:
+        out_bytes, err_bytes = proc.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(command, proc.returncode, out_bytes, err_bytes)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        if job_handle:
+            try:
+                import ctypes
+                ctypes.WinDLL('kernel32', use_last_error=True).TerminateJobObject(job_handle, 1)
+            except Exception:
+                pass
+        proc.communicate()
+        raise
+    finally:
+        if job_handle:
+            try:
+                import ctypes
+                ctypes.WinDLL('kernel32', use_last_error=True).CloseHandle(job_handle)
+            except Exception:
+                pass
+
+
 def _execute_plan(plan: dict) -> dict:
     """Run one plan in a child interpreter; never raises for user-code problems."""
+    if os.environ.get('XUEYA_LOCAL_CODE_EXEC_ENABLED', '1') == '0':
+        return {'fatal': '本机代码执行已通过配置禁用（XUEYA_LOCAL_CODE_EXEC_ENABLED=0）。', 'durationMs': 0.0}
     directory = _make_workspace()
     started = time.perf_counter()
     try:
@@ -900,15 +963,13 @@ def _execute_plan(plan: dict) -> dict:
         command = [sys.executable or 'python', '-I', '-B', '-X', 'utf8', str(root / 'driver.py')]
         timeout_s = max(0.2, RUN_TIMEOUT_MS / 1000)
         try:
-            completed = subprocess.run(
+            completed = _run_process_tree(
                 command,
                 cwd=directory,
                 env=environment,
-                stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE,
                 timeout=timeout_s,
-                check=False,
             )
         except subprocess.TimeoutExpired:
             return {

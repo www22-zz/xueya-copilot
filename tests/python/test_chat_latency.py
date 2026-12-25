@@ -89,8 +89,8 @@ def test_browser_library_uses_authorized_context_with_shared_prompt_and_one_gene
             self.calls += 1
             assert options.get('thinking') == {'type': 'disabled'}  # default answer mode
             system = messages[0]['content']
-            assert '你是学涯 Copilot，一个面向学生的智能学习助手。' in system
-            assert '你是学涯的专业伴学助手。' in system
+            assert '你是星途（Xingtu），一个面向学生的智能学习助手。' in system
+            assert '你是星途的专业伴学助手。' in system
             assert '【资料增强作答规则】' in system
             assert '本次为通用问答' not in system
             assert '仅依据本轮有效资料回答' not in system, 'default augmented mode is not strict evidence-only'

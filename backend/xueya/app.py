@@ -7,6 +7,7 @@ import secrets
 from contextlib import asynccontextmanager, aclosing, AsyncExitStack
 from urllib.parse import quote
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from pydantic import ValidationError
 from .agent import Agent, normalize_request
@@ -131,7 +132,8 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                 if platform:
                     await app.state.analysis_schedule.stop()
                     await platform.close()
-    app = FastAPI(title="学涯 Copilot API", version="2.0.0", lifespan=lifespan, docs_url=None, redoc_url=None)
+    app = FastAPI(title="星途 API", version="2.0.0", lifespan=lifespan, docs_url=None, redoc_url=None)
+    app.add_middleware(GZipMiddleware, minimum_size=500)
     app.add_middleware(BudgetMiddleware, config=config)
     app.state.config = config
     app.state.instance_id = None
@@ -168,6 +170,7 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                                                      '/api/learning/chat/respond',
                                                      '/api/learning/space/companion/chat',
                                                      '/api/learning/space/companion/stream',
+                                                     '/api/learning/space/workbench/code/analyze',
                                                      '/api/learning/agent-runs'))
         if account is not None and account.record() and ai_exam_path:
             record = account.current(request)
@@ -179,6 +182,14 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
                     return JSONResponse({'ok': False, 'error': 'EXAM_AI_FORBIDDEN'}, status_code=409)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if not request.url.path.startswith("/api/"):
+            response.headers.setdefault(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data: blob: https:; media-src 'self' data: blob:; "
+                "font-src 'self' data:; connect-src 'self'; "
+                "frame-src 'self' https://player.bilibili.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+            )
         return response
 
     @app.exception_handler(AppError)
@@ -252,7 +263,9 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
 
         host = getattr(app.state, 'learning', None)
         config = app.state.config
-        audio_key = getattr(config, 'audio_api_key', '') or config.api_key
+        audio_base = getattr(config, 'audio_base_url', '') or ''
+        same_host = (not audio_base) or (audio_base == config.base_url)
+        audio_key = getattr(config, 'audio_api_key', '') or (config.api_key if same_host else '')
         if not host or not audio_key:
             return JSONResponse({"ok": False, "error": "TTS_NOT_CONFIGURED", "fallback": True})
 
@@ -516,7 +529,8 @@ def create_app(config: Config | None = None, *, provider=None, start_jobs=True):
         # the stat/ETag on refresh and avoid the streamed file-response path for
         # these small resources, while retaining range/HEAD support.
         stat = target.stat()
-        response = FileResponse(target, media_type=media_type, headers={"Cache-Control": "no-cache"}, stat_result=stat)
+        cache_control = "public, max-age=31536000, immutable" if (suffix in ('.js', '.css') and request.query_params.get('v')) else "no-cache"
+        response = FileResponse(target, media_type=media_type, headers={"Cache-Control": cache_control}, stat_result=stat)
         if request.headers.get('if-none-match') == response.headers.get('etag'):
             return Response(status_code=304, headers={key: response.headers[key] for key in ('etag', 'cache-control', 'last-modified')})
         if suffix in ('.js', '.css', '.html') and request.method == 'GET' and not request.headers.get('range') and stat.st_size <= 1024 * 1024:

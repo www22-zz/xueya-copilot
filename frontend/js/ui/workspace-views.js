@@ -178,7 +178,7 @@ function createViews(ctx,base){
           `<button type="button" class="composer-web composer-strict ${state.strictSources?'is-active':''}" data-toggle-strict aria-label="仅资料（仅依据课程/指南回答，不联网、不补充外部知识）" title="${state.strictSources?'仅资料已开启：仅依据课程/指南回答（课程资料与系统指南），不联网、不补充外部知识':'开启仅资料：仅依据课程/指南回答（课程资料与系统指南），不联网、不补充外部知识'}" aria-pressed="${Boolean(state.strictSources)}" ${locked?'disabled':''}>`+
             `<span class="text-sm">📚</span> <span class="web-search-text">仅资料</span>`+
           `</button>`+
-          (window.XueyaPlatform?.personalLibraryScope?`<button type="button" class="composer-web ${explicitLibraryScope?'is-active':''}" data-library-chat-scope aria-label="选择资料范围：${e(libraryLabel)}" aria-haspopup="dialog" ${locked?'disabled':''}>${e(libraryLabel)}</button>`:'')+
+          (typeof window!=='undefined'&&window.XueyaPlatform?.personalLibraryScope?`<button type="button" class="composer-web ${explicitLibraryScope?'is-active':''}" data-library-chat-scope aria-label="选择资料范围：${e(libraryLabel)}" aria-haspopup="dialog" ${locked?'disabled':''}>${e(libraryLabel)}</button>`:'')+
         `</div>`+
         `<div class="flex items-center gap-3">`+
           `<span class="composer-note text-xs text-on-surface-variant hidden sm:inline"${noteText?'':' hidden'}>${noteText}</span>`+
@@ -660,7 +660,8 @@ function createViews(ctx,base){
     const noticeRows=messageNotices(m);
     const noticesBlock=noticeRows.length?`<div class="message-notices">${noticeRows.map(item=>`<p class="capability-note message-notice${item.code==='ANSWER_PARTIAL'?' message-partial-note':''}" role="status">${e(item.message)}</p>`).join('')}</div>`:'';
     const linksBlock=messageLinks(m);
-    return `<article class="message ai-message ${isThinking?'loading-message':''}${INCOMPLETE_STATUS.includes(m.answerStatus)?' is-incomplete':''}" data-message-index="${index}" data-message-id="${e(m.id||index)}"${m.answerStatus?` data-answer-status="${e(m.answerStatus)}"`:''}><div class="message-avatar">${icon('spark')}</div><div class="message-body"><div class="message-meta"><strong>星途</strong><span ${isThinking?'hidden':''}>${metaText}</span></div>${thinkingBlock}<div class="rich-content">${renderedBody}${isThinking&&m.text?'<span class="stream-cursor" aria-hidden="true"></span>':''}</div>${noticesBlock}${citations(m.sources)}${linksBlock}${globalThis.XueyaStudyChat?.markup(m)||''}${globalThis.XueyaStudyQuiz?.markup(m)||''}${globalThis.XueyaAgentRuns?.markup(m,index,interactive)||''}${actionButtons}${followupBlock}</div></article>`;
+    const mcpTraceBlock=globalThis.XueyaMCPTrace?.render?globalThis.XueyaMCPTrace.render(m):'';
+    return `<article class="message ai-message ${isThinking?'loading-message':''}${INCOMPLETE_STATUS.includes(m.answerStatus)?' is-incomplete':''}" data-message-index="${index}" data-message-id="${e(m.id||index)}"${m.answerStatus?` data-answer-status="${e(m.answerStatus)}"`:''}><div class="message-avatar">${icon('spark')}</div><div class="message-body"><div class="message-meta"><strong>星途</strong><span ${isThinking?'hidden':''}>${metaText}</span></div>${thinkingBlock}${mcpTraceBlock}<div class="rich-content">${renderedBody}${isThinking&&m.text?'<span class="stream-cursor" aria-hidden="true"></span>':''}</div>${noticesBlock}${citations(m.sources)}${linksBlock}${globalThis.XueyaStudyChat?.markup(m)||''}${globalThis.XueyaStudyQuiz?.markup(m)||''}${globalThis.XueyaAgentRuns?.markup(m,index,interactive)||''}${actionButtons}${followupBlock}</div></article>`;
   }
   function explicitScope(){try{const v=JSON.parse(localStorage.getItem((window.XueyaDataKey||((key)=>key))('xueya-c-learning:'+state.courseId+':scope:'+state.sessionId)));return Array.isArray(v)?v:null;}catch{return null;}}
   

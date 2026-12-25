@@ -188,7 +188,7 @@ function preloadLearningPages(){
   const active=()=>generation===learningGeneration&&owner===currentLearningOwner()&&!onShelf();
   const catalog=endpoint=>catalogPrefix+endpoint;
   const coursePath=(id,part)=>catalog('courses/'+encodeURIComponent(id)+'/'+part);
-  const pause=()=>new Promise(resolve=>setTimeout(resolve,25));
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,40));
   const waitForPaint=()=>new Promise(resolve=>{
     setTimeout(()=>{
       if(typeof requestIdleCallback==='function')requestIdleCallback(()=>resolve(),{timeout:1000});
@@ -197,7 +197,7 @@ function preloadLearningPages(){
   });
   async function runPool(items,read){
     const queue=Array.from(new Set(items)),results=new Map();let next=0;
-    const workerCount=Math.min(3,queue.length);
+    const workerCount=Math.min(2,queue.length);
     async function worker(){
       while(active()&&next<queue.length){
         await waitForForegroundChat();

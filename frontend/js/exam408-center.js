@@ -8,9 +8,27 @@
 
   var rich = root.XueyaRich || null;
   var TRUSTED_HTML = '<!--xueya-trusted-html-->';
+  function sanitizeTrustedHtml(html) {
+    if (typeof document === 'undefined' || !document.createElement) return escapeHtml(html);
+    var tpl = document.createElement('template');
+    tpl.innerHTML = String(html == null ? '' : html);
+    var blocked = tpl.content.querySelectorAll('script,iframe,object,embed,form,link,style,meta,base');
+    for (var i = 0; i < blocked.length; i++) blocked[i].remove();
+    var all = tpl.content.querySelectorAll('*');
+    for (var j = 0; j < all.length; j++) {
+      var attrs = Array.prototype.slice.call(all[j].attributes || []);
+      for (var k = 0; k < attrs.length; k++) {
+        var name = attrs[k].name.toLowerCase(), val = String(attrs[k].value || '').trim();
+        if (name.indexOf('on') === 0 || ((name === 'href' || name === 'src' || name === 'xlink:href') && /^(?:javascript|vbscript|data\s*:\s*text\/html)/i.test(val))) {
+          all[j].removeAttribute(attrs[k].name);
+        }
+      }
+    }
+    return tpl.innerHTML;
+  }
   function trustedHtml(value) {
     var text = String(value == null ? '' : value);
-    return text.indexOf(TRUSTED_HTML) === 0 ? text.slice(TRUSTED_HTML.length) : null;
+    return text.indexOf(TRUSTED_HTML) === 0 ? sanitizeTrustedHtml(text.slice(TRUSTED_HTML.length)) : null;
   }
   function escapeHtml(value) {
     if (rich && rich.escape) return rich.escape(value);

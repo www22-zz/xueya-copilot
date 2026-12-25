@@ -152,7 +152,7 @@ def test_image_question_streams_augmented_markdown_and_records_image_ledger(tmp_
         if with_materials is False:
             assert '本次为通用问答' in system and '以下 JSON 是' not in prompt_text
         else:
-            assert '你是学涯 Copilot' in system and '你是学涯的专业伴学助手' in system
+            assert '你是星途' in system and '你是星途的专业伴学助手' in system
             assert prompt_text.startswith('以下 JSON 是本轮的问题、历史、来源状态和资料数据边界')
             prompt_payload = json.loads(prompt_text.split('\n', 1)[1])
             assert 'materials' not in prompt_payload

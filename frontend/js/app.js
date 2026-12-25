@@ -44,6 +44,23 @@
     $('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);
   }
   window.toast=toast;
+  let lastGlobalErrorAt=0;
+  function surfaceGlobalError(reason){
+    const msg=String(reason?.message||reason||'');
+    if(!msg||/ResizeObserver loop|AbortError|cancelled|canceled|The play\(\) request was interrupted/i.test(msg))return;
+    const now=Date.now();
+    if(now-lastGlobalErrorAt<4000)return;
+    lastGlobalErrorAt=now;
+    console.error('[星途全局异常拦截]',reason);
+    try{toast('页面遇到一点小波动，已自动保持当前状态；如显示异常可点击刷新。');}catch{}
+  }
+  window.addEventListener('error',event=>{
+    if(event?.target&&event.target!==window)return;
+    surfaceGlobalError(event?.error||event?.message);
+  });
+  window.addEventListener('unhandledrejection',event=>{
+    surfaceGlobalError(event?.reason);
+  });
   window.addEventListener('xueya:browser-cache-error',event=>{const notice=$('#storageNotice');if(notice){notice.hidden=false;const box=notice.querySelector('div,span');if(box)box.textContent='浏览器大容量缓存写入失败；修改已尝试写入本地降级副本，请尽快导出备份并释放浏览器存储空间。';}try{toast(event.detail?.message||'浏览器大容量缓存写入失败，请导出备份。');}catch{}});
   const sidebarHub=window.XueyaSidebarHub?.create({state,store,toast,platform:window.XueyaPlatform});
   window.XueyaAsk=ask;
@@ -58,7 +75,7 @@
   function syncPendingState(){state.pending=isSessionPending(state.sessionId);}
   const workspace=window.XueyaWorkspace.createWorkspace({state,L:viewLearning,store,e,icon,persist,toast,render,sourceById,allSources,libraryService:window.XueyaLibrary,isSessionPending,syncPendingState});
   const {titles,renders,documentRows,currentQuestions,messageHtml}=workspace.enhance(window.XueyaViews.createViews({state,L:viewLearning,e,icon,sourceById}));
-  titles.ask='AI 助手';titles.overview='工作台概览';titles.knowledge='个人资料库';renders.knowledge=()=>'';
+  titles.ask='AI 助手';titles.overview='工作台概览';titles.knowledge='个人资料库';titles.media='课堂录音与复习播客';renders.knowledge=()=>'';
   renders.overview=()=>window.XueyaOverview?window.XueyaOverview.render({state,store}):'';
   renders.practice=()=>'<div id="practiceModule"></div>';
   titles.review='错题本';renders.review=()=>'<div id="practiceModule"></div>';
@@ -349,7 +366,7 @@
     if(renderHold&&renderHold.view===state.view&&renderHold.sessionId===state.sessionId)return;
     renderHold=null;
     window.XueyaMaterialLearning?.unmount();window.XueyaLearnHub?.unmount();window.XueyaCourseCenter?.unmount();window.XueyaExam408?.unmount();analysisUI?.unmount();frameworkUI?.unmount?.();
-    const inCenter=['exams','exam408','algorithms','materials','courses','learn','practice','review','analysis','knowledge','frameworks'].includes(state.view);
+    const inCenter=['exams','exam408','algorithms','materials','courses','learn','practice','review','analysis','knowledge','frameworks','media'].includes(state.view);
     const sidebarOverview=state.view==='overview';
     document.body.classList.toggle('learning-center',inCenter);
     document.querySelector('[data-ai-session-section]').hidden=!(state.view==='ask'||sidebarOverview);
@@ -415,7 +432,7 @@
     // Legacy learning entry points now forward to the confirmed three-tab shell.
     if(parts[0]==='space'&&parts[1]==='materials'){try{history.replaceState(null,'','#space/learn');}catch{}parts[1]='learn';}
     if(parts[0]==='space'&&parts[1]==='courses'){try{history.replaceState(null,'','#space/learn/videos');}catch{}parts[1]='learn';parts[2]='videos';parts.length=3;}if(parts[0]==='space'&&parts[1]==='algorithms'){parts[1]='practice';parts[2]='hot100';if(location.hash!=='#space/practice/hot100'){try{history.replaceState(null,'','#space/practice/hot100');}catch{}}}
-    if(parts[0]==='space'&&parts[1]==='library'&&parts[2]!=='manage'&&window.XueyaPlatform?.available)parts[1]='knowledge';const space=parts[0]==='space';$('#homePage').hidden=space;$('#spacePage').hidden=!space;document.body.classList.toggle('in-space',space);document.body.classList.toggle('in-ask',space&&state.view==='ask');if(space){state.view=titles[parts[1]]?parts[1]:'ask';const activeView=state.view==='practice'?({hot100:'algorithms',exam408:'exams',legacy:'materials',foundation:'materials',interview:'materials',ai:'materials'})[parts[2]]||'materials':state.view==='courses'?'materials':state.view;$$('[data-view]').forEach(a=>{a.classList.toggle('active',a.dataset.view===activeView);a.dataset.view===activeView?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});render();void window.XueyaPlatform?.preloadLearningPages?.();document.title=`${titles[state.view]} · 星途`;if(!initialRoute){scrollTo({top:0,behavior:'instant'});$('#spaceContent').focus({preventScroll:true});}}else{document.title='星途 — 让知识，真正连起来';if(['possibilities','evidence','rhythm','learning-path'].includes(parts[0]))requestAnimationFrame(()=>document.getElementById(parts[0]).scrollIntoView());else if(!initialRoute)scrollTo({top:0,behavior:'instant'});}initialRoute=false;}
+    if(parts[0]==='space'&&parts[1]==='library'&&parts[2]!=='manage'&&window.XueyaPlatform?.available)parts[1]='knowledge';const space=parts[0]==='space';$('#homePage').hidden=space;$('#spacePage').hidden=!space;document.body.classList.toggle('in-space',space);document.body.classList.toggle('in-ask',space&&state.view==='ask');if(space){state.view=titles[parts[1]]?parts[1]:'ask';const activeView=state.view==='practice'?({hot100:'algorithms',exam408:'exams',legacy:'materials',foundation:'materials',interview:'materials',ai:'materials'})[parts[2]]||'materials':state.view==='courses'?'materials':state.view==='media'?'knowledge':state.view;$$('[data-view]').forEach(a=>{a.classList.toggle('active',a.dataset.view===activeView);a.dataset.view===activeView?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});render();void window.XueyaPlatform?.preloadLearningPages?.();document.title=`${titles[state.view]} · 星途`;if(!initialRoute){scrollTo({top:0,behavior:'instant'});$('#spaceContent').focus({preventScroll:true});}}else{document.title='星途 — 让知识，真正连起来';if(['possibilities','evidence','rhythm','learning-path'].includes(parts[0]))requestAnimationFrame(()=>document.getElementById(parts[0]).scrollIntoView());else if(!initialRoute)scrollTo({top:0,behavior:'instant'});}initialRoute=false;}
   function sourceById(id){return [...viewLearning.sources,...state.documents.flatMap(d=>d.chunks||[])].find(s=>s.id===id)||state.messages.flatMap(m=>m.sources||[]).find(s=>s.id===id)||(id?.startsWith('web-')?{id,title:'全网搜索网页',location:'互联网搜索',isWeb:true}:null);}
   function openSource(source){
     if(!source)return;

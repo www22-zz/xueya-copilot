@@ -7,6 +7,7 @@ import urllib.request
 from typing import Any, Dict, List
 
 from .config import load_config
+from .execution_budget import current_budget
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -46,6 +47,10 @@ async def search_tavily(query: str, limit: int = 5, api_key: str | None = None) 
         with urllib.request.urlopen(req, timeout=6.0) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
+    budget = current_budget.get()
+    if budget is not None:
+        budget.tool()
+
     try:
         data = await asyncio.to_thread(_do_search)
         results = data.get("results", [])
@@ -66,5 +71,5 @@ async def search_tavily(query: str, limit: int = 5, api_key: str | None = None) 
             })
         return {"sources": sources, "warnings": []}
     except Exception as e:
-        logger.warning("Tavily web search failed: %s", e)
-        return {"sources": [], "warnings": [f"WEB_SEARCH_FAILED: {e}"]}
+        logger.warning("Tavily web search failed: %s", type(e).__name__)
+        return {"sources": [], "warnings": ["WEB_SEARCH_FAILED"]}

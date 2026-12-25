@@ -251,11 +251,16 @@
           void open();
         }
       }, true);
-      timer = setInterval(() => {
-        if (dialog().open && !busy && !dirty && data?.runs.some(r => ['queued', 'running'].includes(r.content.status))) void reload().catch(() => {});
-      }, 1200);
+      const ensureTimer = () => {
+        if (timer) return;
+        timer = setInterval(() => {
+          if (!dialog().open) { clearInterval(timer); timer = null; return; }
+          if (!busy && !dirty && data?.runs.some(r => ['queued', 'running'].includes(r.content.status))) void reload().catch(() => {});
+        }, 1200);
+      };
+      const origOpen = open;
       return {
-        open
+        async open(...args) { ensureTimer(); return origOpen(...args); }
       };
     }
   };

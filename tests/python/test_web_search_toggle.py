@@ -66,8 +66,8 @@ def test_composer_web_search_copy_is_plain_opt_in() -> None:
     assert ">联网搜索</span>" in views
     assert "联网搜索已开启（结合互联网与课程知识库）" in views
     assert "开启联网搜索（结合互联网与课程知识库）" in views
-    # 开关状态只认严格 true；首次 undefined 不会渲染成开启。
-    assert 'aria-pressed="${Boolean(state.webSearch)}"' in views
+    # 开关状态只认严格 true；首次 undefined 不会渲染成开启，显式资料范围下自动关闭联网。
+    assert 'aria-pressed="${Boolean(state.webSearch&&!explicitLibraryScope)}"' in views
     # 旧文案不应残留（否则用户仍会以为默认混合检索）。
     for legacy in ("全网 + 课程知识库混合检索", "全网搜索已开启", "开启全网搜索", "联网获取最新信息"):
         assert legacy not in views, legacy
@@ -85,9 +85,9 @@ def test_controller_defaults_web_search_off_and_toast_copy() -> None:
 
 def test_ask_request_keeps_course_sources_and_sends_boolean_switch() -> None:
     app = read(APP)
-    # 课程资料检索与 webSearch 无关：sources 始终进入请求，documentIds 由当前资料范围决定。
+    # 课程资料检索与 webSearch 无关：sources 始终进入请求，documentIds/libraryScope 由当前资料范围决定。
     assert "webSearch:Boolean(state.webSearch)" in app
-    assert "const sources=state.selectedDocuments.length?allSources()" in app
+    assert "const sources=personalScope?[]:state.selectedDocuments.length?allSources()" in app
     assert "request.documentIds=" in app
     # 桌宠/内嵌问答固定 webSearch:false，不会绕过主开关联网。
     assert "webSearch:false" in app

@@ -6,7 +6,7 @@ import secrets
 import time
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
-import httpx2
+import httpx
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
 from mcp.server.transport_security import TransportSecuritySettings
@@ -104,7 +104,7 @@ def create_mcp_http_app(platform, *, authenticate, allowed_hosts, allowed_origin
     return HostPolicy()
 
 
-class BoundedStream(httpx2.AsyncByteStream):
+class BoundedStream(httpx.AsyncByteStream):
     def __init__(self, stream):
         self.stream = stream
 
@@ -119,10 +119,10 @@ class BoundedStream(httpx2.AsyncByteStream):
         await self.stream.aclose()
 
 
-class EndpointTransport(httpx2.AsyncBaseTransport):
+class EndpointTransport(httpx.AsyncBaseTransport):
     def __init__(self, endpoint):
         self.endpoint = endpoint
-        self.delegate = httpx2.AsyncHTTPTransport(retries=0)
+        self.delegate = httpx.AsyncHTTPTransport(retries=0)
 
     async def handle_async_request(self, request):
         require(str(request.url) == self.endpoint, "MCP_URL_FORBIDDEN")
@@ -140,7 +140,7 @@ class HttpTransport:
         self.endpoint, self.token, self.timeout = endpoint, token, timeout
 
     async def __aenter__(self):
-        self.http = httpx2.AsyncClient(transport=EndpointTransport(self.endpoint), timeout=self.timeout, follow_redirects=False, headers={"Authorization": "Bearer "+self.token} if self.token else {})
+        self.http = httpx.AsyncClient(transport=EndpointTransport(self.endpoint), timeout=self.timeout, follow_redirects=False, headers={"Authorization": "Bearer "+self.token} if self.token else {})
         await self.http.__aenter__()
         self.connector = streamable_http_client(self.endpoint, http_client=self.http, max_sse_event_size=524288)
         try:

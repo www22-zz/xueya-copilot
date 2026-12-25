@@ -265,4 +265,9 @@ body:not(.in-space) .study-companion,body:has(dialog[open]) .study-companion { d
 @keyframes companion-bounce { 0%,100% { transform:translateY(0); } 45% { transform:translateY(-9px) rotate(-3deg); } }
 @keyframes companion-wave { 0%,100% { transform:rotate(-118deg); } 50% { transform:rotate(-148deg); } }
 @keyframes companion-gooey-pinch { 0%,100% { scale:1 1; } 36% { scale:1.06 .72; } 68% { scale:.98 .92; } }
+@media(max-width:640px) {
+  .companion-dock { transform:scale(.82); transform-origin:bottom right; }
+  .companion-restore { right:12px; bottom:12px; padding:7px 12px; font-size:11.5px; }
+  body.in-space #spaceContent { padding-bottom:88px; }
+}
 @media(prefers-reduced-motion:reduce) { .study-companion * { animation:none!important; transition:none!important; } }

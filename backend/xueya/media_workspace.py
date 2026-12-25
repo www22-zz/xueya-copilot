@@ -12,6 +12,9 @@ from backend.agent.media_audio import MAX_ORIGINAL, VOICES, assemble_wav, make_s
 from backend.core import DomainError, clone, fingerprint, now_iso
 from .common import AppError, identifier, require
 from .rag_api import borrowed_api_permit
+from .video_study import (MAX_CALLS as VIDEO_MAX_CALLS, MAX_DURATION_MS, MAX_VIDEO_BYTES, MODEL as VIDEO_MODEL,
+                          TASKS as VIDEO_TASKS, credentials as video_credentials, media_tools, prepare_video,
+                          synthesis_messages, transcript_markdown, validate_video)
 
 
 class MediaWorkspace:
@@ -26,8 +29,15 @@ class MediaWorkspace:
                 if row['kind'] == 'media-run' and row['content']['status'] in ('running', 'queued'):
                     self.save(course['id'], row['id'], 'media-run', {**row['content'], 'status': 'unknown', 'error': 'INTERRUPTED_REQUIRES_REVIEW'})
 
-    def identity(self):
+    def identity(self, course=None, mode=None, video_task=None):
         c = self.h.app.state.config
+        if mode == 'video-summary':
+            summarizer = self.h.pages.video_summarizer(course)
+            video_identity = getattr(summarizer, 'identity', 'video-study-v2')
+            if video_task == 'visuals':
+                return video_identity
+            return fingerprint([video_identity, c.base_url, c.model, fingerprint(c.api_key), c.asr_model,
+                                c.audio_base_url, fingerprint(c.audio_api_key)])
         return fingerprint([c.base_url, c.model, fingerprint(c.api_key), 'asr-tts-g5-v1'])
 
     def save(self, course, key, kind, content):
@@ -83,7 +93,7 @@ class MediaWorkspace:
             require(existing['kind'] == 'media-run' and existing['content'].get('requestHash') == request_hash, 'IDEMPOTENCY_CONFLICT')
             return existing
         require(value.get('confirmed') is True, 'CONFIRMATION_REQUIRED')
-        run = {'mode': mode, 'status': 'queued', 'step': 0, 'requestHash': request_hash, 'configurationIdentity': self.identity(),
+        run = {'mode': mode, 'status': 'queued', 'step': 0, 'requestHash': request_hash,
                'items': [], 'createdAt': now_iso(), 'masteryUpdated': False}
         old = None
         if value.get('resumeId'):
@@ -91,16 +101,16 @@ class MediaWorkspace:
             old = previous['content']
             require(old['mode'] == mode and old['status'] in ('unknown', 'cancelled', 'failed')
                     and value.get('reviewedUnknown') is True, 'UNKNOWN_OUTCOME_REQUIRES_REVIEW')
-            require(old['configurationIdentity'] == self.identity(), 'CONFIGURATION_CHANGED_START_NEW')
-            run.update({k: clone(old[k]) for k in ('items', 'mediaId', 'mediaVersion', 'scriptId', 'scriptRevision', 'voices') if k in old})
+            require(old['configurationIdentity'] == self.identity(course, mode, old.get('videoTask')), 'CONFIGURATION_CHANGED_START_NEW')
+            run.update({k: clone(old[k]) for k in ('items', 'mediaId', 'mediaVersion', 'scriptId', 'scriptRevision', 'voices', 'videoStages') if k in old})
             run['resumeOf'] = previous['id']
-        if mode in ('prepare', 'transcribe', 'video'):
+        if mode in ('prepare', 'transcribe', 'video', 'video-summary'):
             if old:
                 media = await self.media(course, run['mediaId'], run['mediaVersion'])
             else:
                 media = await self.media(course, value.get('mediaId'), value.get('mediaVersion'))
                 run.update(mediaId=media['content']['id'], mediaVersion=media['revision'])
-            require(media['content']['kind'] == ('video' if mode == 'video' else 'audio'), 'INVALID_MEDIA_KIND')
+            require(media['content']['kind'] == ('video' if mode in ('video', 'video-summary') else 'audio'), 'INVALID_MEDIA_KIND')
             if mode == 'prepare':
                 require(media['content']['mime'] == 'audio/wav', 'PCM_WAV_REQUIRED')
                 require(type(value.get('seconds', 120)) is int and 30 <= value.get('seconds', 120) <= 180, 'INVALID_SEGMENT_SECONDS')
@@ -111,13 +121,30 @@ class MediaWorkspace:
                     c = prepared['content']
                     require(c['mode'] == 'prepare' and c['status'] == 'completed' and c['mediaId'] == run['mediaId'] and c['mediaVersion'] == run['mediaVersion'], 'AUDIO_NOT_PREPARED')
                     run['items'] = clone(c['items'])
+                elif mode == 'video-summary':
+                    task = value.get('task', 'summary')
+                    focus = value.get('focus', value.get('question', ''))
+                    require(isinstance(task, str) and task in VIDEO_TASKS and isinstance(focus, str)
+                            and len(focus) <= 600, 'INVALID_VIDEO_STUDY_TASK')
+                    require(task != 'qa' or focus.strip(), 'VIDEO_QUESTION_REQUIRED')
+                    target = self.p.files.path(media['content']['fileHash'])
+                    require(target.is_file(), 'ORIGINAL_NOT_FOUND')
+                    size = target.stat().st_size
+                    require(0 < size <= MAX_VIDEO_BYTES, 'VIDEO_TOO_LARGE_FOR_NATIVE')
+                    coverage = 'full-video-visual' if task == 'visuals' else 'full-video-visual-and-asr'
+                    run.update(question=focus.strip(), videoTask=task, coverage=coverage, videoModel=VIDEO_MODEL)
+                    run['items'] = [{'id': 'summary-0', 'startMs': 0, 'endMs': int(media['content'].get('durationMs') or 0), 'done': False}]
                 else:
                     require(media['content'].get('frames'), 'VIDEO_FRAMES_REQUIRED')
                     run['items'] = clone(media['content']['frames'])
                     run['coverage'] = 'sampled-frames-only'
                     run['question'] = str(value.get('question') or '描述可见内容，区分观察、不确定与推断。')[:2000]
-            if mode == 'video' and old:
-                run['question'] = old['question']; run['coverage'] = old['coverage']
+            if mode in ('video', 'video-summary') and old:
+                run['question'] = old.get('question', ''); run['coverage'] = old.get('coverage', '')
+                if old.get('videoModel'):
+                    run['videoModel'] = old['videoModel']
+                if mode == 'video-summary':
+                    run['videoTask'] = old.get('videoTask', 'summary')
         if mode == 'synthesize':
             script = await self.checked_script(course, run.get('scriptId', value.get('scriptId')), run.get('scriptRevision', value.get('scriptRevision')))
             voices = run.get('voices') or value.get('voices') or {'A': '冰糖', 'B': '苏打'}
@@ -127,8 +154,15 @@ class MediaWorkspace:
                 run['items'] = clone(script['content']['segments'])
         if mode != 'prepare':
             require(value.get('allowApi') is True, 'API_CONFIRMATION_REQUIRED')
-            service = self.h.pages.media(course)
-            require(getattr(service, 'tts' if mode == 'synthesize' else 'asr' if mode == 'transcribe' else 'image_model', None), 'MEDIA_PROVIDER_NOT_CONFIGURED')
+            if mode == 'video-summary':
+                _, _, reason = video_credentials(self.h.app.state.config)
+                require(self.h.pages.video_summarizer(course), reason or 'VIDEO_PROVIDER_NOT_CONFIGURED')
+                require(all(media_tools()), 'VIDEO_DECODER_NOT_CONFIGURED')
+                if run['videoTask'] != 'visuals':
+                    require(self.h.pages.media(course).asr and self.h.app.state.config.api_key, 'VIDEO_AUDIO_PIPELINE_NOT_CONFIGURED')
+            else:
+                service = self.h.pages.media(course)
+                require(getattr(service, 'tts' if mode == 'synthesize' else 'asr' if mode == 'transcribe' else 'image_model', None), 'MEDIA_PROVIDER_NOT_CONFIGURED')
             # Reuse only same-configuration/same-text/voice audio; never a new script revision key.
             if mode == 'synthesize':
                 for part in run['items']:
@@ -140,10 +174,15 @@ class MediaWorkspace:
                         self.p.files.read(cached['audioHash'])
                         part.update(cached, done=True, reused=True)
             pending = sum(not part.get('done') and part.get('kind') != 'pause' for part in run['items'])
+            if mode == 'video-summary' and run.get('videoStages'):
+                pending = sum(not stage.get('done') for stage in run['videoStages'])
             require(type(value.get('maxCalls')) is int and pending <= value['maxCalls'] <= 120, 'API_CALL_BUDGET_REQUIRED')
+            require(mode != 'video-summary' or value['maxCalls'] <= VIDEO_MAX_CALLS, 'API_CALL_BUDGET_REQUIRED')
             run['maxCalls'] = value['maxCalls']; run['calls'] = 0
+        run['configurationIdentity'] = self.identity(course, mode, run.get('videoTask'))
+        use_cpu = mode == 'prepare' or (mode == 'video-summary' and not run.get('videoStages')) or all(p.get('done') for p in run['items'])
         with self.p.db.transaction():
-            self.enqueue(course, key, run, 'cpu' if mode == 'prepare' or all(p.get('done') for p in run['items']) else 'api', mode == 'prepare')
+            self.enqueue(course, key, run, 'cpu' if use_cpu else 'api', mode == 'prepare')
         return await self.get(course, key)
 
     async def prepare(self, scope, args, *, progress, checkpoint, commit):
@@ -177,7 +216,9 @@ class MediaWorkspace:
         job = self.p.jobs.get(run['jobId'], scope.user_id)
         require(job and job['attempts'] == 1 and run['step'] == args['step'] and run['status'] in ('queued', 'running'), 'NOT_SENT')
         try:
-            require(run['configurationIdentity'] == self.identity(), 'NOT_SENT')
+            require(run['configurationIdentity'] == self.identity(course, run['mode'], run.get('videoTask')), 'NOT_SENT')
+            if run['mode'] == 'video-summary':
+                return await self.execute_video(scope, row, run, job, progress, checkpoint, commit)
             if run['mode'] == 'synthesize':
                 await self.checked_script(course, run['scriptId'], run['scriptRevision'])
             else:
@@ -225,10 +266,84 @@ class MediaWorkspace:
             commit(finish)
             return {'runId': row['id'], 'completed': done, 'status': run['status']}
         except (Exception, asyncio.CancelledError) as error:
-            code = getattr(error, 'code', 'MEDIA_PROVIDER_OUTCOME_UNKNOWN')
-            run.update(status='failed' if code == 'NOT_SENT' else 'unknown', error=code)
-            self.save(course, row['id'], 'media-run', run)
+            code = getattr(error, 'code', 'VIDEO_PROVIDER_TIMEOUT' if isinstance(error, TimeoutError) and run['mode'] == 'video-summary'
+                           else 'MEDIA_PROVIDER_OUTCOME_UNKNOWN')
+            status = 'failed' if code == 'NOT_SENT' else 'unknown'
+            if run['mode'] == 'video-summary' and not isinstance(error, asyncio.CancelledError):
+                status = 'unknown' if code in ('VIDEO_PROVIDER_TIMEOUT', 'VIDEO_PROVIDER_NETWORK_ERROR', 'VIDEO_PROVIDER_FAILED',
+                                               'AI_TIMEOUT', 'AI_UNAVAILABLE', 'AI_CONNECTION_FAILED', 'MEDIA_PROVIDER_OUTCOME_UNKNOWN') else 'failed'
+            current = await self.get(course, row['id'], 'media-run')
+            if current['content']['jobId'] == run['jobId'] and current['content']['status'] not in ('cancelled', 'unknown'):
+                run.update(status=status, error=code)
+                self.save(course, row['id'], 'media-run', run)
             raise
+
+    async def execute_video(self, scope, row, run, job, progress, checkpoint, commit):
+        course, key = scope.course_id, row['id']
+        media = (await self.media(course, run['mediaId'], run['mediaVersion']))['content']
+        run['status'] = 'running'
+        stages = run.get('videoStages')
+        if stages is None:
+            require(job['resource'] == 'cpu', 'NOT_SENT')
+            run['videoProgress'] = '校验视频文件与准备音轨'
+            self.save(course, key, 'media-run', run)
+            digest = media['fileHash']
+            original = await asyncio.to_thread(self.p.files.read, digest)
+            await asyncio.to_thread(validate_video, original, media['mime'])
+            with_audio = run['videoTask'] != 'visuals'
+            duration, clips = await asyncio.to_thread(prepare_video, self.p.files.path(digest), media['mime'], audio=with_audio)
+            stages = [{'kind': 'visuals'}]
+            for clip in clips:
+                stored = await asyncio.to_thread(self.p.files.put, clip.pop('bytes'))
+                stages.append({'kind': 'asr', 'audioHash': stored['hash'], **clip})
+            if with_audio:
+                stages.append({'kind': 'synthesis'})
+            require(len(stages) <= run['maxCalls'], 'API_CALL_BUDGET_REQUIRED')
+            run['items'][0]['endMs'] = duration or run['items'][0]['endMs']
+            run['videoStages'] = stages
+        else:
+            require(job['resource'] == 'api' and run['calls'] < run['maxCalls'], 'NOT_SENT')
+            stage = next(part for part in stages if not part.get('done'))
+            kind = stage['kind']
+            run['videoProgress'] = {'visuals': 'Kimi 正在研读视频画面', 'asr': 'MiMo 正在转写音轨',
+                                    'synthesis': 'DeepSeek 正在整理画面与转写'}[kind]
+            self.save(course, key, 'media-run', run)
+            with borrowed_api_permit(self.p):
+                if kind == 'visuals':
+                    summarizer = self.h.pages.video_summarizer(course)
+                    require(summarizer, 'VIDEO_PROVIDER_NOT_CONFIGURED')
+                    original = await asyncio.to_thread(self.p.files.read, media['fileHash'])
+                    focus = run['question'] if run['videoTask'] == 'visuals' else ''
+                    result = await summarizer.summarize(video=original, mime=media['mime'], task='visuals', focus=focus, title=media['name'])
+                    text, model = result.get('text'), result.get('model') or VIDEO_MODEL
+                elif kind == 'asr':
+                    service = self.h.pages.media(course)
+                    require(service.asr, 'VIDEO_AUDIO_PIPELINE_NOT_CONFIGURED')
+                    raw = await asyncio.to_thread(self.p.files.read, stage['audioHash'])
+                    result = await service.asr.transcribe({'audio': 'data:audio/wav;base64,'+base64.b64encode(raw).decode('ascii')})
+                    text, model = result.get('text'), self.h.app.state.config.asr_model
+                else:
+                    require(any(part.get('text') for part in stages if part['kind'] == 'asr'), 'VIDEO_NO_SPEECH_RECOGNIZED')
+                    provider = self.h.app.state.provider
+                    result = await provider.generate(synthesis_messages(run), scope=scope, timeout=65,
+                                                     max_output_tokens=min(4096, self.h.app.state.config.max_output_tokens))
+                    text, model = result.get('content'), result.get('model') or self.h.app.state.config.model
+            require(isinstance(text, str) and len(text) <= (20000 if kind == 'asr' else 40000)
+                    and (kind == 'asr' or text.strip()), 'VIDEO_INVALID_RESPONSE')
+            stage.update(done=True, text=text.strip(), model=model)
+            run['calls'] += 1
+        await self.media(course, run['mediaId'], run['mediaVersion'])
+        completed = sum(bool(stage.get('done')) for stage in stages)
+        finished = completed == len(stages)
+        label = '视频研读已完成' if finished else '已保存阶段结果，等待处理下一阶段'
+        run.update(status='completed' if finished else 'queued', step=run['step']+1, videoProgress=label)
+        if finished:
+            answer = stages[-1]
+            run['items'][0].update(done=True, text=answer['text'], originalText=answer['text'], reviewed=True, model=answer['model'])
+        progress({'percent': round(100*completed/len(stages)), 'completed': completed, 'total': len(stages), 'label': label})
+        checkpoint({'runId': key, 'completed': completed})
+        commit(lambda: self.save(course, key, 'media-run', run) if finished else self.enqueue(course, key, run))
+        return {'runId': key, 'completed': completed, 'status': run['status']}
 
     async def build_script(self, course, value):
         sources = await self.h.sources({'courseId': course, 'selection': value.get('selection')}, generation=False)
@@ -274,20 +389,36 @@ class MediaWorkspace:
 
     async def import_transcript(self, course, value):
         row = await self.get(course, value.get('id'), 'media-run'); c = row['content']
-        require(c['mode'] in ('transcribe', 'video') and c['status'] == 'completed' and value.get('confirmed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
+        require(c['mode'] in ('transcribe', 'video', 'video-summary') and c['status'] == 'completed' and value.get('confirmed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
         require(row['revision'] == value.get('revision') and all(p.get('reviewed') for p in c['items']), 'ARTIFACT_CONFLICT')
         processed = await self.media(course, c['mediaId'], c['mediaVersion'])
         media = await self.original(course, processed)
         operation = identifier(value.get('operationId'))
         signature = fingerprint([row['id'], row['revision']])
-        label = '人工核对片段转写' if c['mode'] == 'transcribe' else '人工核对采样画面说明，非完整视频转写'
-        text = '# '+media['content']['name']+'（'+label+'）\n\n'+'\n\n'.join(f"## {p.get('startMs', p.get('timeMs', 0))/1000:.3f} 秒\n{p['text']}" for p in c['items'])
+        if c['mode'] == 'video-summary':
+            model_name = c['items'][0].get('model') or c.get('videoModel') or VIDEO_MODEL
+            text = f"# {media['content']['name']} · 视频研读\n\n> 由 {model_name} 根据视频生成。\n\n"
+            if c.get('question'):
+                text += f"用户问题或关注点：{c['question']}\n\n"
+            text += '\n\n'.join(p['text'] for p in c['items'])
+            transcript = transcript_markdown(c.get('videoStages', []))
+            if transcript:
+                text += '\n\n## MiMo ASR 课堂转写\n\n' + transcript
+            doc_title = (media['content']['name'][:154] + ' 视频研读').strip()
+            origin_type = 'media-video-summary'
+            precision = 'full-video'
+        else:
+            label = '人工核对片段转写' if c['mode'] == 'transcribe' else '人工核对采样画面说明，非完整视频转写'
+            text = '# '+media['content']['name']+'（'+label+'）\n\n'+'\n\n'.join(f"## {p.get('startMs', p.get('timeMs', 0))/1000:.3f} 秒\n{p['text']}" for p in c['items'])
+            doc_title = media['content']['name'] + ' 转写'
+            origin_type = 'media-transcript' if c['mode'] == 'transcribe' else 'media-sampled-frame-notes'
+            precision = 'segment' if c['mode'] == 'transcribe' else 'sampled-frame'
         library = self.h.app.state.library
         with self.p.db.transaction():
-            job = library.text_import(self.p.scope(course), {'text': text, 'title': media['content']['name']+' 转写', 'chapter': str(value.get('chapter', ''))[:160],
-                'idempotencyKey': 'g5-import-'+operation}, {'type': 'media-transcript' if c['mode'] == 'transcribe' else 'media-sampled-frame-notes', 'mediaId': media['content']['id'], 'mediaVersion': media['revision'],
+            job = library.text_import(self.p.scope(course), {'text': text, 'title': doc_title, 'chapter': str(value.get('chapter', ''))[:160],
+                'idempotencyKey': 'g5-import-'+operation}, {'type': origin_type, 'mediaId': media['content']['id'], 'mediaVersion': media['revision'],
                 'processingMediaId': c['mediaId'], 'processingMediaVersion': c['mediaVersion'],
-                'runId': row['id'], 'runRevision': row['revision'], 'contentHash': signature, 'timestampPrecision': 'segment' if c['mode'] == 'transcribe' else 'sampled-frame'})
+                'runId': row['id'], 'runRevision': row['revision'], 'contentHash': signature, 'timestampPrecision': precision})
             payload = json.loads(self.p.db.one('SELECT input FROM jobs WHERE id=?', (job['id'],))['input'])
             doc = library.rag.document(self.p.scope(course), payload['documentId'])
         return {'job': job, 'documentId': doc['id']}
@@ -302,7 +433,27 @@ class MediaWorkspace:
         if request.method != ('GET' if operation in gets else 'POST'):
             return JSONResponse({'ok': False, 'error': 'METHOD_NOT_ALLOWED'}, status_code=405)
         try:
-            if operation in ('upload', 'upload-original'):
+            if operation == 'video/upload':
+                mime = request.headers.get('content-type', '').split(';')[0].strip().lower()
+                require(mime in ('video/mp4', 'video/webm'), 'UNSUPPORTED_VIDEO_CONTAINER')
+                duration = q.get('durationMs', '')
+                require(duration.isascii() and duration.isdecimal() and len(duration) <= 7
+                        and 0 < int(duration) <= MAX_DURATION_MS, 'INVALID_VIDEO_DURATION')
+                try:
+                    raw = await body(request, MAX_VIDEO_BYTES)
+                except AppError as error:
+                    if error.code == 'REQUEST_TOO_LARGE':
+                        raise AppError('VIDEO_TOO_LARGE_FOR_NATIVE') from None
+                    raise
+                await asyncio.to_thread(validate_video, raw, mime)
+                file = await asyncio.to_thread(self.p.files.put, raw)
+                key = str(uuid4())
+                result = self.save(course, 'media:'+key, 'media', {
+                    'id': key, 'courseId': course, 'version': '1', 'kind': 'video', 'mime': mime,
+                    'fileHash': file['hash'], 'name': q.get('name', '课程视频')[:160], 'durationMs': int(duration),
+                    'startMs': 0, 'endMs': int(duration), 'timelineOrigin': 'browser-video-metadata',
+                })
+            elif operation in ('upload', 'upload-original'):
                 mime = request.headers.get('content-type', '').split(';')[0]
                 require(mime == 'audio/wav' if operation == 'upload' else mime in ('audio/mpeg','audio/mp3','audio/mp4','audio/aac','audio/flac','audio/x-flac','audio/ogg','audio/webm','video/webm','audio/wav','audio/x-wav','application/octet-stream'), 'UNSUPPORTED_AUDIO_CONTAINER')
                 raw = await body(request, MAX_ORIGINAL)
@@ -329,13 +480,21 @@ class MediaWorkspace:
                 if operation == 'workspace':
                     rows = self.h.repo.all(course)
                     media_service = self.h.pages.media(course)
+                    video_reason = video_credentials(self.h.app.state.config)[2] if not self.h.pages.video_summarizer(course) else None
+                    if not video_reason and not all(media_tools()):
+                        video_reason = 'VIDEO_DECODER_NOT_CONFIGURED'
+                    video_ready = video_reason is None
                     result = {'media': [r for r in rows if r['kind'] == 'media'], 'runs': [r for r in rows if r['kind'] == 'media-run'],
                         'scripts': [r for r in rows if r['kind'] == 'review-script'], 'documents': [d for d in self.p.repo.all(self.p.scope(course), 'document') if not any(d.get(k) for k in ('archived', 'superseded', 'deleted'))],
                         'parents': [{'id': r['id'], 'kind': r['kind'], 'revision': r['revision']} for r in rows if r['kind'] in ('note', 'memory-card', 'template-result')],
                         'cards': [r for r in rows if r['kind'] == 'memory-card'],
                         'voices': VOICES, 'speechConfigured': bool(self.h.app.state.config.api_key or getattr(self.h.app.state, 'learning_media_factory', None)),
-                        'capabilities': {'asr': bool(media_service.asr), 'tts': bool(media_service.tts), 'image': bool(media_service.image_model)},
-                        'maxAudioMs': 3600000, 'maxVideoFrames': 24, 'paidCalls': 0}
+                        'capabilities': {'asr': bool(media_service.asr), 'tts': bool(media_service.tts),
+                                         'image': bool(media_service.image_model), 'video': video_ready,
+                                         'videoAudio': video_ready and bool(media_service.asr and self.h.app.state.config.api_key)},
+                        'videoModel': VIDEO_MODEL, 'videoUnavailableReason': video_reason, 'videoMaxCalls': VIDEO_MAX_CALLS,
+                        'maxVideoDurationMs': MAX_DURATION_MS,
+                        'maxAudioMs': 3600000, 'maxVideoBytes': MAX_VIDEO_BYTES, 'maxVideoFrames': 24, 'paidCalls': 0}
                 else:
                     row = await self.get(course, q.get('id'))
                     if operation == 'result':
@@ -359,21 +518,23 @@ class MediaWorkspace:
             else:
                 value = await json_body(request, 1048576)
                 require('courseId' not in value or value['courseId'] == course, 'COURSE_MISMATCH')
-                if operation in ('prepare', 'transcribe', 'video', 'synthesize'):
+                if operation in ('prepare', 'transcribe', 'video', 'video-summary', 'synthesize'):
                     result = await self.start(course, value, operation)
                 elif operation == 'cancel':
                     row = await self.get(course, value.get('id'), 'media-run')
                     require(row['content']['status'] in ('queued', 'running'), 'MEDIA_RUN_NOT_CANCELLABLE')
                     job = self.p.jobs.cancel(row['content']['jobId'], self.p.scope_user_id)
-                    c = {**row['content'], 'status': 'cancelled' if job['attempts'] == 0 else 'unknown', 'error': 'CANCELLED_CHECK_PROVIDER_OUTCOME'}
+                    unpaid = job['attempts'] == 0 or (row['content']['mode'] == 'video-summary' and job['resource'] == 'cpu')
+                    c = {**row['content'], 'status': 'cancelled' if unpaid else 'unknown',
+                         'error': 'NOT_SENT' if unpaid and row['content']['mode'] == 'video-summary' else 'CANCELLED_CHECK_PROVIDER_OUTCOME'}
                     result = self.save(course, row['id'], 'media-run', c)
                 elif operation in ('transcript/save', 'video/save'):
                     row = await self.get(course, value.get('id'), 'media-run'); c = clone(row['content'])
-                    require(c['mode'] == ('transcribe' if operation == 'transcript/save' else 'video') and c['status'] == 'completed' and row['revision'] == value.get('revision'), 'ARTIFACT_CONFLICT')
+                    require(c['mode'] in (('transcribe',) if operation == 'transcript/save' else ('video', 'video-summary')) and c['status'] == 'completed' and row['revision'] == value.get('revision'), 'ARTIFACT_CONFLICT')
                     edits = value.get('items')
                     require(value.get('confirmed') is True and isinstance(edits, list) and len(edits) == len(c['items']), 'TRANSCRIPT_REVIEW_REQUIRED')
                     for actual, edit in zip(c['items'], edits):
-                        require(isinstance(edit, dict) and edit.get('id') == actual['id'] and (c['mode'] != 'video' or edit.get('timeMs') == actual['timeMs']) and isinstance(edit.get('text'), str) and 0 < len(edit['text'].strip()) <= 20000 and edit.get('reviewed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
+                        require(isinstance(edit, dict) and edit.get('id') == actual['id'] and (c['mode'] != 'video' or edit.get('timeMs') == actual['timeMs']) and isinstance(edit.get('text'), str) and 0 < len(edit['text'].strip()) <= 40000 and edit.get('reviewed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
                         actual.update(text=edit['text'], reviewed=True)
                     await self.media(course, c['mediaId'], c['mediaVersion'])
                     result = await self.h.pages.commit(course, row['id'], 'media-run', c, {**value, 'expectedRevision': row['revision']})
@@ -381,7 +542,7 @@ class MediaWorkspace:
                     result = await self.import_transcript(course, value)
                 elif operation == 'transcript/link':
                     row = await self.get(course, value.get('id'), 'media-run'); c = row['content']
-                    require(row['revision'] == value.get('revision') and c['mode'] in ('transcribe', 'video') and c['status'] == 'completed'
+                    require(row['revision'] == value.get('revision') and c['mode'] in ('transcribe', 'video', 'video-summary') and c['status'] == 'completed'
                             and all(p.get('reviewed') for p in c['items']) and value.get('confirmed') is True, 'TRANSCRIPT_REVIEW_REQUIRED')
                     original = await self.original(course, await self.media(course, c['mediaId'], c['mediaVersion']))
                     scope = self.p.scope(course)
@@ -391,8 +552,9 @@ class MediaWorkspace:
                     with self.p.db.transaction():
                         for i, part in enumerate(c['items']):
                             key = 'library-link-'+fingerprint([doc['id'], doc.get('contentRevision'), i])[:40]
+                            duration = original['content'].get('durationMs', 0)
                             link = {'kind': 'library-media-link', 'documentId': doc['id'], 'documentVersion': doc['version'], 'documentContentRevision': doc.get('contentRevision'),
-                                    'mediaId': original['content']['id'], 'mediaVersion': original['revision'], 'location': {'startMs': part.get('startMs', part.get('timeMs', 0)), 'endMs': part.get('endMs', min(part.get('timeMs', 0)+1, original['content']['durationMs']))}, 'confirmedByUser': True}
+                                    'mediaId': original['content']['id'], 'mediaVersion': original['revision'], 'location': {'startMs': part.get('startMs', part.get('timeMs', 0)), 'endMs': part.get('endMs', min(part.get('timeMs', 0)+1, duration))}, 'confirmedByUser': True}
                             if not self.p.repo.read(scope, 'artifact', key):
                                 self.p.repo.put(scope, 'artifact', key, link, 0)
                     result = {'linkedSegments': len(c['items']), 'documentId': doc['id']}

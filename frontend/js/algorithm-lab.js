@@ -2340,6 +2340,7 @@
       '<p class="lab-error-message">' + esc(message) + '</p>',
       detail ? '<p class="lab-error-detail">接口信息：' + esc(detail) + '</p>' : '',
       '<div class="lab-error-actions">',
+      (error && error.code === 'AUTH_REQUIRED' ? '<a class="button" href="/#space/overview">前往登录星途</a>' : ''),
       '<a class="button" href="' + RETURN_LIST + '">返回 Hot100</a>',
       '<a class="button button-ghost" href="' + origin + '">返回原题</a>',
       '<button type="button" class="button button-ghost" data-retry>重新加载</button>',
@@ -2872,14 +2873,17 @@
 
   async function ensureToken() {
     if (app.token) return app.token;
-    let boot = null;
+    let response = null, boot = null;
     try {
-      const response = await fetch('/api/platform/bootstrap', { cache: 'no-store' });
-      boot = await response.json();
+      response = await fetch('/api/platform/bootstrap', { cache: 'no-store' });
+      boot = await response.json().catch(function () { return null; });
     } catch (error) {
       throw { code: 'NETWORK' };
     }
-    if (!boot || boot.ok === false || typeof boot.token !== 'string' || !boot.token) throw { code: 'NETWORK' };
+    if (response.status === 401 || response.status === 403 || (boot && (boot.error === 'LOGIN_REQUIRED' || boot.error === 'AUTH_REQUIRED'))) {
+      throw { code: 'AUTH_REQUIRED' };
+    }
+    if (!response.ok || !boot || boot.ok === false || typeof boot.token !== 'string' || !boot.token) throw { code: 'NETWORK' };
     app.token = boot.token;
     return app.token;
   }

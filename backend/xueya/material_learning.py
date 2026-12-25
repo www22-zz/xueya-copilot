@@ -79,12 +79,12 @@ class MaterialLearning:
         previous = self.rag.on_publish
 
         def published(scope, result):
+            if previous:
+                previous(scope, result)
             doc = self.rag.document(scope, result['documentId'])
             if (doc.get('personalLibraryUpload') or doc.get('knowledgeImportSignature')
                     or PersonalLibraries(self.p).owns_scope(scope.user_id, scope.course_id)):
                 return
-            if previous:
-                previous(scope, result)
             # Only a uniquely identified private owner is automatically charged.
             # Legacy/public materials are prepared explicitly through the catalog.
             accounts = []

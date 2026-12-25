@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(!response.ok)throw Error('Shell unavailable');
   const html=await response.clone().text(),cache=await caches.open(CACHE);
   await cache.put(new URL('./',self.location).href,response);
-  const paths=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg))"/g)].map(match=>new URL(match[1],self.location).href);
+  const paths=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|svg)(?:\?[^"#]*)?)"/g)].map(match=>new URL(match[1],self.location).href);
   paths.push(new URL('assets/material-symbols-outlined.woff2',self.location).href);
   paths.push(new URL('assets/earth-night.jpg',self.location).href);
   for(const course of ['operating-system','database','machine-learning','ai-agent']){

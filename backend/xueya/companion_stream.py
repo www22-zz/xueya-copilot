@@ -301,12 +301,11 @@ async def companion_auto_events(app, question, history, course_id, *, page=None,
         yield {"type": "done", "ok": True, "reply": failure_reply(
             code, auto_route="tool", tool_count=tool_count, retrieval_status=tool_result["status"])}
         return
-    cleaned, cited = Q.sanitize_citations(response_text.strip(), len(retrieved_sources), compact=True)
+    cleaned, cited_sources = A.resolve_tool_citations(response_text.strip(), retrieved_sources)
     if not cleaned:
         yield {"type": "done", "ok": True, "reply": failure_reply(
             "AI_EMPTY", auto_route="tool", tool_count=tool_count, retrieval_status=tool_result["status"])}
         return
-    cited_sources = [retrieved_sources[i - 1] for i in sorted(cited) if 1 <= i <= len(retrieved_sources)]
     if cited_sources:
         engine = "augmented-rag"
     else:

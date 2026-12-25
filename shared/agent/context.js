@@ -3,6 +3,11 @@
   'use strict';
   const CONTEXT_LIMITS=Object.freeze({sources:48,quote:1500,questions:100,records:120});
 
+  /**
+   * Bound and sanitize per-request learning context (sources, questions, records, dates).
+   * @param {Record<string, any>} [input]
+   * @returns {XueyaLearningContext}
+   */
   function normalizeContext(input={}){
     if(!input||typeof input!=='object')input={};
     const library=[],ids=new Set();

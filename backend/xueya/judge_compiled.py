@@ -904,9 +904,29 @@ def _environment(directory: Path) -> dict:
     return env
 
 
+_UNSAFE_INCLUDE_RE = re.compile(r'^\s*#\s*(?:include|include_next|embed)\s*["<]([^">\n]+)[">]', re.MULTILINE)
+
+
+def _check_unsafe_cpp_source(source: str) -> str | None:
+    """Reject C++ preprocessor directives that attempt arbitrary host file reads."""
+    if re.search(r'(?m)^\s*#\s*(?:include_next|embed)\b', source or ''):
+        return '安全限制：禁止使用 #include_next 或 #embed 预处理指令。'
+    for match in _UNSAFE_INCLUDE_RE.finditer(source or ''):
+        target = match.group(1).strip()
+        if '..' in target or target.startswith(('/', '\\')) or ':' in target or '\\' in target:
+            return f'安全限制：禁止包含外部或相对上级路径头文件（{target}）。'
+    return None
+
+
 def execute(plan: dict) -> dict:
     """Compile and run one C++/Java plan; never raises for user-code problems."""
+    if os.environ.get('XUEYA_LOCAL_CODE_EXEC_ENABLED', '1') == '0':
+        return {'fatal': '本机代码执行已通过配置禁用（XUEYA_LOCAL_CODE_EXEC_ENABLED=0）。', 'durationMs': 0.0}
     language = plan['language']
+    if language == 'cpp':
+        unsafe = _check_unsafe_cpp_source(plan.get('userSource', ''))
+        if unsafe:
+            return {'compileError': unsafe, 'stderr': unsafe, 'durationMs': 0.0}
     capabilities = judge_toolchain.detect()['capabilities']
     capability = capabilities.get(language) or {}
     if not capability.get('available'):
@@ -914,6 +934,7 @@ def execute(plan: dict) -> dict:
     directory = Path(_make_workspace())
     started = time.perf_counter()
     try:
+        from .code_runner import _run_process_tree
         env = _environment(directory)
         if language == 'cpp':
             source = directory / 'main.cpp'
@@ -935,9 +956,9 @@ def execute(plan: dict) -> dict:
         stdout_path, stderr_path = directory / 'stdout.txt', directory / 'stderr.txt'
         with open(stdout_path, 'wb') as out, open(stderr_path, 'wb') as err:
             try:
-                compile_run = subprocess.run(
-                    compile_command, cwd=str(directory), env=env, stdin=subprocess.DEVNULL,
-                    stdout=out, stderr=err, timeout=COMPILE_TIMEOUT_MS / 1000, check=False,
+                compile_run = _run_process_tree(
+                    compile_command, cwd=str(directory), env=env,
+                    stdout=out, stderr=err, timeout=COMPILE_TIMEOUT_MS / 1000,
                 )
             except subprocess.TimeoutExpired:
                 return {'compileError': f'编译超过 {COMPILE_TIMEOUT_MS} ms，已终止编译器。',
@@ -950,9 +971,9 @@ def execute(plan: dict) -> dict:
         stderr_path.write_bytes(b'')
         with open(stdout_path, 'wb') as out, open(stderr_path, 'wb') as err:
             try:
-                run = subprocess.run(
-                    run_command, cwd=str(directory), env=env, stdin=subprocess.DEVNULL,
-                    stdout=out, stderr=err, timeout=RUN_TIMEOUT_MS / 1000, check=False,
+                run = _run_process_tree(
+                    run_command, cwd=str(directory), env=env,
+                    stdout=out, stderr=err, timeout=RUN_TIMEOUT_MS / 1000,
                 )
             except subprocess.TimeoutExpired:
                 return {'timedOut': True, 'durationMs': _elapsed(started), 'timeoutMs': RUN_TIMEOUT_MS,

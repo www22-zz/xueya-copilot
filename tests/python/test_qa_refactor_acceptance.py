@@ -316,7 +316,7 @@ def test_t03_complex_worded_questions_do_not_trigger_planner(tmp_path, question)
 def test_t04_relevant_course_source_enriches_answer_without_forced_review(tmp_path):
     def handler(payload):
         system = payload["messages"][0]["content"]
-        assert "学涯 Copilot" in system and "仅依据本轮有效资料回答" not in system
+        assert "星途" in system and "仅依据本轮有效资料回答" not in system
         data = json.loads(payload["messages"][-1]["content"].split("\n", 1)[1])
         assert any(row["kind"] == "course" and "队列遵循先进先出" in row["text"] for row in data["sources"])
         return sse_text("队列遵循先进先出：队尾入队，队首出队，可以把它想成排队买饭[1]。")
@@ -724,7 +724,7 @@ def test_t19_private_original_and_history_markers_never_reach_web_search(tmp_pat
 # ---------------------------------------------------------------------------
 # T09-T11 全授权作用域召回、跨课程权限、生成过程中资料失效。
 # ---------------------------------------------------------------------------
-RB_QUESTION = "Explain how the five coloring invariants keep a red-black tree balanced"
+RB_QUESTION = "Explain how the five chromatic invariants keep a self-balancing search structure height bounded"
 RB_QUOTE = "红黑树通过五条着色性质保持近似平衡：根结点为黑色，红结点的子结点必须为黑色，任一结点到叶结点的黑高相同。\n"
 
 
@@ -763,7 +763,7 @@ def test_t09_vector_only_hit_beyond_old_48_sources_is_recalled_in_full_scope(tmp
         rag = h.app.state.rag
 
         def vector_for(text):
-            return [1.0, 0.0] if ("红黑树" in text or "red-black" in text.lower()) else [0.0, 1.0]
+            return [1.0, 0.0] if ("红黑树" in text or "chromatic" in text.lower()) else [0.0, 1.0]
 
         vector_sources = [row for row in all_sources if row["documentId"] == target["documentId"]]
         install_vectors(rag, scope, vector_sources, identity, vector_for)

@@ -1,140 +1,209 @@
-# 学涯 Copilot
+# 星途（Xingtu）
 
-基于课程资料的本地学习助手，提供知识库、有据问答、资料阅读、练习与错题，以及学习计划和复习服务。
+> **面向计算机专业与 408 考研/算法备考的本地隐私优先 AI 伴学工作台**  
+> （项目内部包名与兼容标识保留为 `xueya-copilot` / `backend/xueya/`）
 
-前端使用 HTML/CSS/JavaScript，后端使用 Python/FastAPI。所有 AI 推理只调用外部 API，不安装本地模型或 GPU/CUDA 环境。
+**星途**将课程知识库、有据 AI 问答、8 门 CS 核心课 3D 书架与知识星图、1,538 节已核验 MOOC 视频、力扣 Hot100 的 100 题真实追踪 3D 算法实验台与本机三语言判题、408 考研考频与 4 层防幻觉 AI 全真模拟卷、以及 FSRS 错题复习与个性化学习规划整合在同一个本机学习空间中。
 
-学习空间主入口为 **AI 助手 / 学习中心**。学习中心左侧依次为 **课程学习、练习、复习、学习分析**；执行计划在 **学习分析 → 我的学习计划**，知识框架历史在 **AI 助手工具** 中。学习中心内的学科、专题是各模块的筛选层级。当前修复范围和尚未完成的新方案要求见[交付说明](docs/delivery/FINAL-DELIVERY.md)，不能将已有界面入口视为整份新方案已经验收。
+- **纯外部 API 推理**：不安装本地大模型或 GPU/CUDA 运行时，密钥仅存本机 `.env`，前端与接口永不回传密钥。
+- **本地数据隐私优先**：个人资料、笔记、作答记录、计划与向量索引默认全部保存在本机 `.xueya-data/`（SQLite + SHA-256 内容寻址原件库）。
+- **工程诚实与可验证**：严格区分“资料原文依据”与“模型补充解释”；付费调用结果不明标记 `unknown` 且不静默重试；考试进行中服务端硬性阻断 AI 解答。
 
-课程书架与知识图谱在当前页面内按账号、课程保留最近读取的内容，切回时先显示并后台核对更新。停留期间每15秒检查一次，有后台作业时每8秒检查；切回浏览器窗口时也会检查。签到独立读取，更新失败保留当前内容并提示。缓存仅在内存中，不写入离线资源缓存；刷新页面仍需首次读取，正在编辑或作答时暂缓替换当前内容。
+---
 
-练习提供原版力扣算法 **Hot100**（100道代码题、17专题、三语言题解、跳转力扣作答）、**我的小测与作答**和固定 **408题库300题**（240单选＋60综合应用，四科分章）。408原有综合题仍按小问保存过程、对照评分点自评，不把自评改称 AI 评分。
+## 一、核心功能与真实技术亮点
 
-可在聊天主动请求小测，直接提交答案，并从练习打开同一题与同一次作答。新题卡客观题由服务端判定，主观题保存原答案后入后台评阅；有评分标准才给参考分，复核与人工修正保留版本，不新增作答次数。Hot100和408的主观文字作答可进入同一参考评阅链，原自评独立保留；不执行代码，也不声称已读嵌入PDF的图。AI生成题尚未独立审校，旧缺完整快照记录保留只读。
+### 1. 课程学习中心（3D 书架 · 知识星图 · 1,538 节视频课）
+- **8 门 CS/AI 核心课程**：数据结构、计算机组成原理、操作系统、计算机网络、数据库系统、机器学习、深度学习、AI Agent，共 **76 章、413 个知识点、1,466 道审校题**与 **15 道带服务端隐藏测试集的数据结构编程题**（需开启 `XUEYA_CATALOG_ENABLED=1` 并完成首次目录导入）。
+- **程序化 3D 书架与交互知识星图**：书脊厚度映射课程节点体量；知识星图支持缩放、拖拽、搜索、键盘导航、收藏、掌握度状态叠加与 408 历年考频映射。
+- **已核验 MOOC 视频课程库**：收录 **11 门课程、1,538 节分集视频**（含真实 BVID/分 P 与精选课时知识点/提示词），服务端持久化学习进度并与学习计划双向同步，明确区分“看完视频”与“真正掌握”。
 
-聊天提出学习规划时先补齐缺项；分析内也可输入目标与时间。两个入口都生成后台作业、草稿与独立知识框架，明确采用后才成为当前计划。任务依赖由程序校验，跨学科共用每日预算；可打开实际固定题/课程章节、补用户链接，并预览调整时间；已完成记录保留，竞争采用会明确冲突。框架支持持久AI细化、撤销及历史筛选，修改知识图不改变计划。
+### 2. 算法学习与 100 题 3D 算法交互实验室
+- **零幻觉 `sys.settrace` 执行追踪**：不依赖大模型“脑补”算法动画，而是将 Hot100 **全部 100 道官方 Python 题解**（含 LRU、MinStack、Trie、MedianFinder 4 道有状态设计题）在隔离 `-I -B` 子进程中通过 `sys.settrace` 采集真实执行行与变量快照，输出与标准样例校验一致后驱动 **12 类 3D/交互可视化器**（网格、矩阵、数组、DP、树、链表、图、字符串、栈/队列、回溯、设计类、标量），支持单步、播放/调速、3D 拖拽旋转与代码行实时联动。
+- **本机自动探测三语言判题 + AI 复杂度诊断**：`judge_toolchain.py` 通过路径、版本与最小编译运行探针自动检测本机 **Python 3 / C++17 (`g++`) / Java 21 (`javac`/`java`)**，自动构造 `ListNode`/`TreeNode` 用例并逐例比对（官方题解自测覆盖率：Python **96/100**、C++17 **90/100**、Java 21 **90/100**，支持题全通过）；支持按需调用外部模型进行时空复杂度与边界风险诊断。
 
-本人课程、手动完成与真实HTML5续播位置保存在本账号服务端，可刷新恢复并与课程任务双向同步；匿名旧缓存不自动归属，当前账号的本机旧记录可显式导入。原站嵌入播放器没有本站可读进度，完成与掌握分开。旧视频目录仍未完成真实分集/播放验收，详见[课程核验记录](docs/resources/course-source-verification.md)。
+### 3. 408 考研学习中心（18 年考频 · 4 层防幻觉 AI 全真组卷）
+- **18 年考频与专项刷题**：内置 2009–2026 共 **846 条** 408 真题考频索引、按科按章专项练习、错因归类与历年原卷外部溯源链接。
+- **47 题 / 150 分全真定时模考**：覆盖 40 道单选（80 分）+ 7 道综合应用大题（70 分），服务端权威倒计时、逐题自动保存、全屏沉浸作答；**考试进行期间服务端中间件自动拦截全部 AI 问答接口（`409 EXAM_AI_FORBIDDEN`）**防止作弊。
+- **4 层防幻觉 AI 原创全真卷引擎**（`backend/xueya/catalog_ai_exam.py` + `exam_verifiers.py`）：
+  1. **结构门禁**：拦截矛盾题干、选项异常、分值不符；
+  2. **15 个确定性 CS Python 求解器验算**：涵盖线性探测哈希、层次建树、FIFO 页面置换、地址划分、银行家安全性/请求、直接相联 Cache、总线突发传输、AMAT、指令编码、流水线周期、CPU 性能、CIDR 子网、RTT、TCP 慢启动；
+  3. **独立盲做重解**：由另一轮 LLM 在**看不到参考答案和解析**的前提下独立求解并核对答案一致性；
+  4. **独立教学语义审校**：通过后以单事务原子写入当前账号私有模拟卷，绝不污染公共题库。
 
-408现有151道历年考点改编、149道项目原创，全部题干及解答可在站内阅读；不是逐字原卷题库，原卷链接仅用于追溯考点，不应拿原卷答案判改编题。逐题来源与构建方法见[408题库说明](materials/exam408/README.md)。本地加载和作答不产生模型费用。
+### 4. 个人资料库与有据 AI 问答（RAG + MCP + Auto-RAG）
+- **多资料库、原位研读与多模态音视频闭环**：支持创建独立个人资料库、批量上传 `PDF / DOCX / PPTX / MD / TXT`、隔离多进程解析（含 Zip 炸弹与 XXE 防护、代码块/公式/表格原子分块），研读抽屉支持目录、正文与流式限定范围问答同屏联动，点击引文芯片直接高亮回跳原文；资料库内同步集成**课堂录音分段转写入库**、**课程视频研读**（`Kimi K3.1 Pro` 原生视频画面理解 + `MiMo ASR` 独立音轨转写 + `DeepSeek` 跨模态融合整理并存入资料库检索）以及**单人/双人复习播客生成**。
+- **零 API 费用便携 8B 向量包**：仓库随附经 SHA-256 与 L2 归一化校验的 **Qwen3-VL-Embedding-8B（4096 维）**预计算向量包（`资料库/portable/` 518 片段 + `materials/stack-queue/portable/` 178 片段），首次使用 0 外部调用自动安装；检索支持词法 BM25 + 向量余弦 + RRF 混合融合、跨库轻量预筛与检索快照缓存/并行优化。
+- **双模式有据生成与防幻觉护栏**：
+  - **资料增强模式（默认）**：支持按需 Auto-RAG（`XUEYA_QA_AUTO_RAG=1` 时由模型通过原生 `tool_choice=auto` 自主决策直答或调用 `search_course_knowledge`），结合实时 `EvidenceVersionGuard` 在流式生成中如发现资料被删改立即撤回过期正文。
+  - **仅资料严格模式**：输出结构化 `claims`，经分片 `EvidenceReviewer` 语义核验与 `AnswerRepair` 原文摘录兜底，证据不足明确拒答，绝不伪造出处。
+- **官方 MCP SDK 治理**：进程内集成官方 Python `mcp` SDK（含独立 Stdio MCP Server），提供 JSON Schema Draft 2020-12 参数校验、作用域绑定与只读工具白名单；在明确多领域复合学习分析请求下触发多轮 `ReadOnlyWorkflow` Planner 与持久化 `DurableAgent`。
 
-旧“每份上传资料自动生成Hot100＋基础100”流程已默认停用。上传继续解析和进入资料库，既有题目、错题、笔记和学习记录保留在历史来源中。此前[数据结构精选题库](materials/data-structures-practice/README.md)属于旧教材混合题，不覆盖新的固定算法或408入口。其他问答与AI分析仍按各自设置使用外部API。
+### 5. 错题巩固、FSRS 复习、学情分析与桌宠「小星」
+- **FSRS 间隔复习与错题闭环**：采用 `fsrs` 重放调度与三类错题归类（课程资料 / 算法 / 408），区分客观判分、AI 参考评阅、人工修正与自评。
+- **个性化学习计划与不可变学情快照**：计划任务经 DAG 先修依赖校验与跨科每日时间预算排程，草稿需显式采用；学情报告基于固定截止时间快照，定时分析默认关闭外部自动外发，须账号显式知情同意。
+- **桌面学习伙伴「小星」**：使用与课程隔离的系统指南知识库（`docs/guide/` + `materials/system-guide/`），内置本地词法短回路门控与合法路由白名单，可一键跳转站内功能页；通用学习问题支持 SSE 流式与按需检索。
+- **个性化主题与无障碍**：内置 8 套明暗主题预设（标注 WCAG AAA 对比度）、阅读排版自定义与减少动态效果适配；所有界面样式与图标字体本地提供，无需外部 CDN。
 
-## 启动
+---
 
-仓库随附[七份数据结构MD及预计算向量](资料库/portable/README.md)：518个片段、500条去重向量、Qwen3-VL-Embedding-8B/4096维。拉取后首次登录自动安装，不重新计算文档向量；已有账号也可增量加入，保留历史。语义查询仍需要自己的embedding密钥生成问题向量；无密钥可用关键词检索。栈与队列资料包已同步更新为 Qwen3-VL-Embedding-8B/4096维缓存，旧账号已有的 2B 缓存不会被误用。
+## 二、系统架构与核心代码索引
 
-Windows 双击根目录的 **一键启动学涯.cmd**，或安装 Python 3.11+ 后在项目根目录运行：
+```mermaid
+flowchart TB
+  FE["前端界面 (HTML/CSS/JS · IndexedDB + BroadcastChannel + SSE流式)"]
+  HOST["统一宿主 backend/xueya/server.py + app.py (FastAPI · 127.0.0.1)"]
+  DB["本地存储 SQLite (平台v3 + Catalog v5 + personal_libraries) + SHA-256 FileStore + 持久作业队列"]
+  AI["AI 核心: Agent.policy_stream / Auto-RAG / 严格模式 EvidenceReviewer / ReadOnly Planner / 官方 MCP SDK"]
+  EXAM["408 引擎: catalog_exam + catalog_ai_exam (4层审校 + 15 CS求解器) + 考中防作弊锁"]
+  ALGO["算法实验台: algorithm_demo (100题 sys.settrace) + code_runner/judge_compiled (Py/C++/Java)"]
+
+  FE <-->|HTTP / SSE| HOST
+  HOST --> DB & AI & EXAM & ALGO
+  AI --> DB
+  EXAM --> DB
+```
+
+| 能力领域 | 后端核心代码 | 前端核心代码 |
+|---|---|---|
+| 统一宿主、鉴权、考中禁 AI、预算 | `backend/xueya/server.py`, `app.py`, `account.py`, `execution_budget.py` | `frontend/index.html`, `frontend/js/app.js`, `account.js` |
+| 主问答、Auto-RAG、严格核验、提示词 | `backend/xueya/agent.py`, `auto_rag.py`, `qa_policy.py`, `evidence_review.py` | `frontend/js/services/chat-service.js`, `ui/workspace-views.js` |
+| RAG 解析、分块、向量、便携包、资料库 | `backend/xueya/rag_service.py`, `rag_parse.py`, `rag_search.py`, `personal_libraries.py`, `portable_corpus.py` | `frontend/js/knowledge-base.js`, `ui/library-chat-scope.js` |
+| MCP 协议与多轮只读 Planner / 持久运行 | `backend/xueya/mcp_core.py`, `mcp_server.py`, `durable_agent.py`, `backend/agent/orchestrator.py`, `planner.py` | `frontend/js/services/agent-run-ui.js`, `ui/mcp-trace.js` |
+| 8 门课 3D 书架、星图、视频课 | `backend/xueya/catalog.py`, `catalog_api.py`, `course_records.py`, `code_practice.py` | `frontend/js/course-books.js`, `course-star-map-v2.js`, `course-center.js`, `courses-workspace.js` |
+| Hot100 3D 算法实验台与三语言判题 | `backend/xueya/algorithm_demo.py`, `code_runner.py`, `judge_toolchain.py`, `judge_compiled.py` | `frontend/algorithm-demo.html`, `frontend/js/algorithm-lab.js`, `practice-view.js` |
+| 408 考研中心与 4 层 AI 组卷 | `backend/xueya/catalog_exam.py`, `catalog_ai_exam.py`, `exam_verifiers.py`, `question_audit.py` | `frontend/js/exam408-center.js`, `exam-workspace.js` |
+| 音视频闭环（录音转写、视频研读、复习播客） | `backend/xueya/media_workspace.py`, `video_study.py`, `learning_ui_api.py` | `frontend/js/media-workspace.js`, `frontend/css/workbench.css` |
+| 学习计划、FSRS 复习、学情分析、小星 | `backend/xueya/space_planning.py`, `practice_analysis.py`, `companion_api.py`, `backend/agent/review_service.py` | `frontend/js/plan-workbench.js`, `analysis-view.js`, `study-companion.js` |
+
+---
+
+## 三、快速启动
+
+### 环境要求
+- **Python 3.11+**（运行后端必需；推荐 3.12 / 3.13）
+- **Node.js 20+**（仅运行前端测试或重新编译 Tailwind 样式时需要，日常运行服务不依赖 Node.js）
+- **可选本机多媒体工具**：如需使用课程视频研读（提取音轨与时长校验），请在本机安装 `ffmpeg` 与 `ffprobe` 并加入 `PATH`；未安装时仅提示并禁用视频研读，不影响录音转写、播客与其他核心功能。
+- **可选本机编译器**：如需在 Hot100 中本地编译运行 C++17 / Java 21，请安装 `g++`（如 MinGW-W64）与 JDK；缺失时系统自动降级提示，不影响 Python 判题与其他功能。
+
+### 1. 安装依赖与配置环境变量
 
 ```powershell
+# 1) 创建虚拟环境并安装锁定依赖
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.lock
-.venv/Scripts/python.exe -m backend.xueya.cli doctor
-.venv/Scripts/python.exe -m backend.xueya.server
+
+# 2) 复制配置模板为本机 .env（切勿提交 .env）
+Copy-Item .env.example .env
 ```
 
-打开 [本机学习空间](http://127.0.0.1:4173/)。也可用 `scripts/start.ps1` 自动准备环境；macOS/Linux 的解释器路径为 `.venv/bin/python`。已有 npm 时，`npm start` 同样启动 Python 服务，后端不需要 Node.js。
+在 `.env` 中至少配置：
+- `DEEPSEEK_API_KEY`（文本问答、计划、分析、AI 组卷所用 OpenAI 兼容接口密钥）
+- `XUEYA_CATALOG_ENABLED=1`（**重要**：启用 8 门课 3D 书架、知识星图、408 考研中心与编程判题）
+- 如需语义向量检索，配置 `RAG_EMBEDDING_API_KEY`（配套 `Qwen3-VL-Embedding-8B` / 4096 维可复用随仓库附带的便携向量，无密钥时自动使用本地词法检索）
+- 如需开启模型自主按需 RAG 与检索性能优化，建议同时设置：
+  `XUEYA_QA_AUTO_RAG=1`、`XUEYA_RETRIEVAL_SNAPSHOT_CACHE=1`、`XUEYA_RETRIEVAL_PARALLEL=1`、`XUEYA_EMBEDDING_QUERY_CACHE=1`、`XUEYA_EMBEDDING_CONNECTION_REUSE=1`
 
-界面布局样式和图标字体由本地提供，打开页面无需访问 Tailwind CDN 或 Google Fonts。浅色、深色及跟随系统沿用「系统设置 → 通用设置」。开发时修改前端 utility 类后，运行 `npm ci`，再用 `.venv/Scripts/python.exe -m scripts.build_frontend_styles` 更新随应用提供的 `frontend/css/utilities.css`；此编译步骤需要 Node.js，Python 服务运行时不需要。图标字体许可证及来源见 `frontend/assets/material-symbols-LICENSE.txt` 与最终交付说明。
+### 2. 首次初始化目录数据（全新数据库必做）
 
-配置模板为 `.env.example`，个人密钥写入本机 `.env`。后端也可读取单独安全配置的本机 `.env.team-embedding`，该文件被 Git 忽略且不作为网页资源提供；仓库只包含空密钥模板 `.env.team-embedding.example`。停止服务运行 `.venv/Scripts/python.exe -m backend.xueya.cli stop`，或 `scripts/stop.ps1`。更新时保留 `.env`、原数据目录和访问地址；数据库升级与恢复见 [平台指南](docs/platform-guide.md)。
-
-点击网页右下角的小涯可直接打开对话。拖动可以移动位置，点击减号可以收起，再点小按钮恢复。对话沿用当前学习空间的模型与资料，支持停止回答和查看引用。对话和位置按账号保存在本机浏览器中。发送提问可能产生费用。
-
-## 使用
-
-学习平台现在有三个并列入口：**课程资料学习、算法学习、408考研学习**，默认从全部可访问资料学科中选择。问答课程选择器仅表示当前问答上下文，不要求先锁定学习科目。
-
-课程资料学习中，私人资料可信解析并完成必要校正后沿用上传处理流程；已有资料进入和刷新页面不再自动发起出题。知识点目录与图谱共享三档难度练习，旧题未分级时单独标识，补题需明确确认外部模型费用。图谱节点可打开关联的单选、多选、判断与填空，支持缩放、拖动画布与搜索。未匹配标准形式的填空进入待复核。相同内容修订不会因刷新或重复上传反复生成，失败/unknown不自动付费重试。首批题量受输出预算限制，大资料会明确标记部分覆盖，不能理解为整本教材已出完题。视频目录展示全部已核验课程总览，不再按当前已就绪资料的学科范围过滤。个人资料库展示资料索引状态和知识库规模；未配置的能力明确显示未配置。个性化学习工作台按目标、学科、难度与周期生成任务，按可学习天数均分完整任务；天数少时每天任务更多，预计耗时仅作参考，固定休息日不排任务。先核对草稿，再采用并通过连续连线的节点路线和每日任务推进；路线支持放大、缩小、拖动和全部节点总览，返回时保留缩放位置；树状思维导图及导出入口已移除。课程固定练习与书架、视频、个性化学习共用同一个面板和顶部导航。
-
-个性化计划可选择学科/专题、难度、起止日期与休息日；先查看草稿，再采用。资料题目可关联同一知识点的阶段导图和练习；有匹配资源时提供课程总览链接，没有精确分集时如实标注。个性化学习页可只填目标文字生成草稿，无本地题目绑定时任务明确标注“未绑定本地题目”；右侧估算与节点路线均来自程序真实计算和已保存计划。个性化学习默认展示阶段路线，保存节点题组及版本，按该节点的有效作答计算完成情况；阶段分析可追溯原题与原作答。每日签到独立于学习完成和掌握度。
-
-个性化学习分为“定制计划”和“我的计划”。新草稿在独立弹窗中核对；“重新生成”返回原表单供调整，采用成功后提示“采用成功”、关闭弹窗并进入我的计划，已采用草稿不再显示为待采用。采用旧草稿时先确认最新执行计划，确认期间发生并发修改仍会阻止覆盖。课程功能入口及侧栏资料入口统一命名“个人资料库”，我的学习计划路径不再携带资料文件名；课程页面隐藏签到记录区，保留每日签到功能。
-
-个人资料库提供“个人资料列表”和“资料上传”弹窗：先选择并核对文件，再点击“开始上传”。未填写章节时使用去掉扩展名的文件名。资料卡片可确认删除资料及关联向量索引；其他资料共用的向量缓存保留。删除保留可恢复历史和原件，不等同于彻底擦除。
-
-算法学习入口直接打开 Hot100 精选题库工作台（旧 `#space/algorithms` 自动重定向）；#35《搜索插入位置》和 #200《岛屿数量》仍提供独立交互演示，读取原题示例，展示二分区间或三维网格DFS的深入与回溯。演示支持播放/暂停、前后步、重置及调速，不执行用户代码。Hot100 代码台会对 Python、C++、Java 解法做真实本地运行：Python 用后端同款解释器，C++/Java 在检测到 g++/JDK 时本地编译执行，按题库示例逐用例比对并在页面显示编译或运行错误；未检测到编译器的语言会明确提示原因、不影响 Python 与其他功能。C++/Java 暂不支持 4 道设计类题和环/随机指针等特殊结构，会返回“暂不支持”。也可按需调用外部模型做复杂度诊断，未配置模型时明确报错。执行器是本机单用户功能，不是强安全沙箱。
-
-408入口保留分科练习，并提供历年原卷/整理解析的原站链接，以及程序选编和AI选题模拟卷。页面为双卡片工作台：**自主练习**进入分科练习；**模拟考试**在弹窗中选择科目、题量、时长与组卷方式，确认后进入全屏计时考试（服务端截止时间、逐题保存、右上角退出、底部交卷）。站内计时卷首版为固定单选题，逐题保存、刷新恢复、服务器截止时间、交卷评分与逐题解析；已答题交卷后进入统一作答记录。原卷尚未结构化接入自动阅卷，不能把固定改编题或模拟卷称为对应年份真题。详见[新方案边界](docs/architecture/material-learning-update.md)。
-
-**学习分析**可选最近7天、30天或全部历史、题库、随手记，以及对话/课程/小测/计划依据；可排除会话，非学习会话需手动纳入。报告使用固定截止快照，后续订正不改写旧报告；无练习但有其他记录也可做限定分析。程序统计区分客观题、AI参考分、人工修正及自评，不能把AI回答、课程确认或重复复核当作掌握或新作答。生成和追问使用外部模型，历史阅读不调用。
-
-首次打开分析会初始化每周一09:00（Asia/Shanghai）的本地回顾检查。设置可改周期或关闭。外部自动分析默认关闭，账号本人勾选并确认数据外发和付费后才启用；未启用时只准备本地候选。停机错过多个周期合并一份，无新记录跳过，多worker去重，未知作业不自动重放。更完整的验收与剩余限制见[交付说明](docs/delivery/FINAL-DELIVERY.md)。
-
-1. 从首页进入AI问答或学习平台；学习平台按全部可学科目选择，问答可另选课程上下文。
-2. 在“知识库”导入或查看资料、处理状态和原文；选定问答使用的资料范围。
-3. 在资料问答中输入问题，可附图片或语音，核对回答的原文引用。模型未配置或生成失败时明确提示未完成，原文保留在引用区供核对。
-4. 使用练习与错题页完成题目、查看解析并记录复习；服务端高级学习能力按实际入口和配置开放。
-5. 在设置中查看本机账号、任务、用量和服务数据。账号共用本机服务，但私人资料、工作区和任务按登录账号隔离，不跨电脑自动同步。旧共享空间中归属未知的资料不会自动分配给新账号。
-
-仓库自带 [栈与队列知识库.md](materials/stack-queue/栈与队列知识库.md)，归在“数据结构”科目下，章节为“栈与队列”；已安装的旧版本会自动修正科目名称，保留原资料、引用和学习记录。用户自行导入的同科目 Markdown 会在课程书架与知识图谱中合并展示。未生成资料知识点时，图谱直接从已校验正文的章节标题展开第三层目录，显示中文章节名，点击可读正文摘要；每组最多12个节点，支持切换和缩放。目录节点不调用模型、不生成题目、不计入AI提取进度；已有资料知识点优先展示。其他随仓库保留的课件、教材默认不接入产品。课件包默认不自动导入（`XUEYA_AUTO_IMPORT_DEMO=0`）；显式本机接入使用 `scripts.sync_local_knowledge`，只选择该 Markdown。私人数据库不随 Git 同步。
-
-仓库另提供[可分发向量资料包](materials/stack-queue/portable/README.md)：首次启动并进入新账号会自动解析这份 Markdown、导入已有的 178 条向量，无需重新向量化文档。语义查询和缺失片段的向量化仍需要外部服务密钥。本机 `.env` 的非空 `RAG_EMBEDDING_API_KEY` 优先，否则可读取单独安全配置的 `.env.team-embedding`；默认模型为 Qwen3-VL-Embedding-8B（4096维）。设置 `XUEYA_SHARED_EMBEDDING=0` 可禁用备用团队配置，`XUEYA_AUTO_IMPORT_STACK=0` 可关闭资料自动安装。仅拉取仓库不会取得真实密钥。
-
-点击“建立向量索引”会先展示当前模型、可复用向量数量和需要计算的数量，确认后提交；重新解析会使当前修订的索引状态失效，重新建立时复用匹配缓存。只有缺失向量才调用外部 API。所有真实服务密钥、私人账号、聊天和运行数据库只在本机配置或保存。问答生成还需配置 `DEEPSEEK_API_KEY`。
-
-知识库支持最大64MiB的PDF；扫描教材须先完成文字识别，之后才能预览并确认替换旧PPT资料。OCR每次仅处理显式选择的一批，不会自动调用整本教材；未配置服务时显示待识别。接口、当前扫描教材准备状态及限制见 [PDF教材换库](docs/contracts/pdf-knowledge.md)。
-
-“栈与队列”可直接使用新编写的 [Markdown知识库](materials/stack-queue/栈与队列知识库.md)，包含基础概念补课、核心实现、进阶算法和13个可分别编译的C++17完整程序，无需OCR。使用、验证与RAG接入方式见 [教材说明](materials/stack-queue/README.md)。
-
-演示可使用 [提问清单](materials/stack-queue/演示提问清单.md) 或 [直接复制的问题](materials/stack-queue/演示问题.txt)，分别注明历史真实问答与本地规则验证。本机已启用`AI_RAG_GENERAL_FALLBACK=1`：资料不足或回答未完成时，最多切换一次不带课程引用的DeepSeek自主回答；不会重放原超时请求，界面明确区分资料回答与自主回答。
-
-## 验证
+若为首次运行且启用了 `XUEYA_CATALOG_ENABLED=1`，请在启动前执行一次数据库初始化与课程/408 题库导入：
 
 ```powershell
-.venv/Scripts/python.exe -m pytest -q
-node scripts/test.js --frontend
-.venv/Scripts/python.exe -m pip check
-.venv/Scripts/python.exe -m backend.xueya.mcp_server --check
-.venv/Scripts/python.exe -m scripts.check_quality --repeats 1
-# 本机评测能力自检（Python / C++ / Java 是否可用、版本与路径）
-.venv/Scripts/python.exe -m backend.xueya.judge_toolchain --probe
-# 用题库官方参考解自测某语言的判题覆盖率（可按需加 cpp / java）
-.venv/Scripts/python.exe -m backend.xueya.code_runner --self-check --languages python
-# 学习工作台专项（代码运行/思维导图/静态资源；需先以 XUEYA_DATA_DIR 指向临时目录启动隔离服务）
-.venv/Scripts/python.exe -m scripts.check_workbench_http --base http://127.0.0.1:4199
-# 408/个性化学习/资料库/Hot100 页面截图与控制台、横向溢出检查（需 Playwright 与浏览器）
-.venv/Scripts/python.exe -m scripts.check_redesign_browser --base http://127.0.0.1:4199 --out test-results/redesign-shots
-# 视频课程页（顶部提示删除、算法演示入口删除、随堂内联问答）与 Ask 侧栏滚轮检查（隔离数据库、模拟流、无付费调用）
-.venv/Scripts/python.exe -m scripts.check_video_course_browser
-# 公开首页导航、完整演示、学习路线、四种宽度、主题与减少动态效果（隔离数据库、受控流、无付费调用）
-.venv/Scripts/python.exe -m scripts.check_homepage_browser
-# 首页双向路线联动与流光、ScrollSpy、分步入场、双层光影、轻微视差及布局稳定性
-.venv/Scripts/python.exe -m scripts.check_homepage_motion_browser
+.venv/Scripts/python.exe -m backend.xueya.cli init
+.venv/Scripts/python.exe -m backend.xueya.cli catalog-migrate --backup-dir .xueya-backups/init-catalog
+.venv/Scripts/python.exe -m backend.xueya.cli catalog-import --apply --backup-dir .xueya-backups/import-catalog
+.venv/Scripts/python.exe -m backend.xueya.cli catalog-verify
 ```
 
-Node.js 20+ 用于前端回归。可选浏览器检查为 `node tests/e2e/browser.js`、`workspace.js`、`platform.js`，需要 Playwright 和浏览器，可设置 `CHROME_PATH`。测试使用临时数据库及受控上游，不等于真实模型质量验收。生成文件统一位于被 Git 忽略的 `test-results/`。
+### 3. 启动与停止服务
 
-## 目录
+```powershell
+# 自检运行环境与三语言判题工具链
+.venv/Scripts/python.exe -m backend.xueya.cli doctor
 
-| 目录 | 最终交付用途 |
-| --- | --- |
-| `frontend/`、`shared/` | 页面、浏览器状态、客户端、离线规则与静态资源 |
-| `backend/xueya/` | 统一宿主、HTTP/SSE、SQLite、作业、RAG、MCP、模型账本与接入层 |
-| `backend/agent/`、`backend/providers/` | 学习领域、证据校验、复习计划、多模态与外部 API 适配 |
-| 其他 `backend/` 模块 | 仍被专项测试使用的兼容实现，不是第二个生产入口 |
-| `scripts/` | 启动、导入、维护和可复用验收工具 |
-| `tests/`、`tests_python/`、`evals/` | 回归测试、测试夹具、固定评测集及研究基线结果 |
-| `materials/`、`demo/` | 共享课程和演示资料 |
-| `docs/` | 最终操作指南、接口契约、技术报告与交付说明 |
+# 启动统一 Python/FastAPI 服务（默认监听 http://127.0.0.1:4173/）
+.venv/Scripts/python.exe -m backend.xueya.server
 
-## 文档
+# 安全停止服务
+.venv/Scripts/python.exe -m backend.xueya.cli stop
+```
 
-- [MinerU / Qwen 教材解析、校正与向量检索](docs/contracts/mineru-qwen.md)（含已核验的服务协议、样本验证和Markdown替代方案）
+Windows 也可双击根目录的 **`一键启动学涯.cmd`** 或运行 `scripts/start.ps1`。启动后浏览器访问 `http://127.0.0.1:4173/`。
 
-- [最终交付说明与已知限制](docs/delivery/FINAL-DELIVERY.md)
-- [技术报告](docs/reports/学涯Copilot技术报告.md) · [演示与验收指南](docs/demo/演示与验收指南.md)
-- [HTTP/SSE 契约](docs/api-contracts.md) · [学习服务契约](docs/contracts/learning-services.md)
-- [平台运维](docs/platform-guide.md) · [账号契约](docs/contracts/local-account.md)
-- [资料与工作台](docs/contracts/workbench-library.md) · [知识库](docs/contracts/knowledge-base.md)
-- [Agent 使用](docs/agent-mcp-guide.md) · [MCP 开发](docs/mcp-platform.md) · [RAG 接入](docs/rag-integration.md)
-- [高级学习说明](docs/C-learning-user-guide.md) · [录音与复习音频](docs/G5-media-user-guide.md)
-- [产品约束](docs/requirements.md) · [原创验收集](evals/acceptance/README.md)
+> 开发时如修改了前端 Tailwind utility 类，运行 `npm ci` 后执行 `.venv/Scripts/python.exe -m scripts.build_frontend_styles` 重新生成 `frontend/css/utilities.css`。
 
-## 数据与能力边界
+---
 
-服务默认只监听本机，持久数据位于 `.xueya-data/`。密钥仅由后端读取；选定资料和近期上下文可能发送至配置的外部服务。付费请求结果未知时不自动重放，Token 用量不是实际账单。
+## 四、关键环境变量说明（以 `backend/xueya/config.py` 为准）
 
-资料不足不伪造证据；流式增量不是正式完成结果，只有通过最终校验的 `done` 可保存。OCR、向量、重排、图像和语音能力按配置开放。视频分析只覆盖实际采样帧。受控测试、合成实验和共享课件补录不代表真实模型质量或学习收益已经验收。
+| 变量名 | 默认值（代码） | 说明 |
+|---|---|---|
+| `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | 空 / OpenCode Go / `deepseek-v4.1-flash` | 主文本模型（OpenAI 兼容接口） |
+| `XUEYA_CATALOG_ENABLED` | `1`（启动自动初始化空库） | 挂载 8 门课 3D 书架、星图、408 中心与隐藏用例编程判题 |
+| `XUEYA_QA_AUTO_RAG` | `0`（推荐设 `1`） | 开启原生 `tool_choice=auto` 按需检索（需上游支持原生工具调用） |
+| `RAG_EMBEDDING_API_KEY` / `RAG_EMBEDDING_PROVIDER` / `RAG_EMBEDDING_MODEL` / `RAG_EMBEDDING_DIMENSION` | 空 / `moark-qwen` / `Qwen3-VL-Embedding-8B` / `4096` | 向量检索与新建索引服务；无密钥时自动降级词法检索 |
+| `RAG_OCR_API_KEY` / `RAG_OCR_PROVIDER` / `RAG_OCR_MODEL` | 空 / `mistral`（可选 `moark-mineru`） | 扫描版 PDF 分批 OCR（按需显式确认调用） |
+| `RAG_RERANK_API_KEY` / `RAG_RERANK_MODEL` | 空 | 可选外部重排服务（适用于 `/api/platform/rag/search` 等接口） |
+| `IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL` | 空 / 空 / `mimo-v2.6-flash` | 独立视觉理解模型（永不回退文本模型） |
+| `VIDEO_BASE_URL` / `VIDEO_API_KEY` / `VIDEO_MODEL` | OpenCode Go / 复用文本密钥 / `kimi-k3.1-pro` | 课程视频原生画面理解模型（配合 `ASR_MODEL` 与主模型融合总结） |
+| `AUDIO_BASE_URL` / `AUDIO_API_KEY` / `AUDIO_MODEL` / `ASR_MODEL` | 空 / 空 / `mimo-v2.5-tts` / `mimo-v2.5-asr` | 独立语音识别与朗读服务 |
+| `TAVILY_API_KEY` | 空 | 可选公网搜索（仅显式开启联网、非仅资料模式、非私密查询触发） |
+| `AI_THINKING_CAPABILITY` | `unknown` | 上游深度思考支持状态（`enabled` / `disabled` / `unknown`） |
+| `XUEYA_RETRIEVAL_SNAPSHOT_CACHE` / `XUEYA_RETRIEVAL_PARALLEL` / `XUEYA_EMBEDDING_QUERY_CACHE` / `XUEYA_EMBEDDING_CONNECTION_REUSE` | `0`（推荐设 `1`） | 本地检索快照缓存、词法/向量并行、查询向量缓存与连接复用 |
+| `AI_RUN_MAX_MODEL_CALLS` / `AI_RUN_MAX_OUTPUT_TOKENS` / `AI_RUN_BUDGET_CNY` | `10` / `32768` / `0` | 单次请求/作业的调用次数、输出 Token 与可选人民币硬上限 |
+| `XUEYA_REQUIRE_LOCAL_TOKEN` | `1` | 保护本机可计费接口与平台接口需携带会话令牌 |
 
-教材PDF已整理为[逐页OCR资料包](materials/data-structures-textbook/README.md)，可导入已有课程并显式替换旧PPT；实际能力、私人历史保护与验证见[PDF换库说明](docs/contracts/pdf-knowledge.md)。
+---
+
+## 五、测试与离线验收命令
+
+以下命令均使用隔离数据与受控上游，**不产生任何外部付费 API 调用**：
+
+```powershell
+# 1. 全量后端隔离回归测试（清除密钥并阻断一切非回环出网）
+.venv/Scripts/python.exe -m scripts.check_isolated pytest -q
+
+# 2. 前端单元与集成测试（需 Node.js 20+）
+node scripts/test.js --frontend
+
+# 3. 依赖一致性、官方 MCP Stdio 与三语言工具链自检
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m backend.xueya.mcp_server --check
+.venv/Scripts/python.exe -m backend.xueya.judge_toolchain --probe
+
+# 4. Hot100 Python 官方题解判题覆盖率自测
+.venv/Scripts/python.exe -m backend.xueya.code_runner --self-check --languages python
+
+# 5. 离线检索质量基准（evals/acceptance 60 问固定评测集）
+.venv/Scripts/python.exe -m scripts.check_quality --repeats 1
+
+# 6. 启动无密钥、无出网的隔离预览实例（用于演示排练或自动化巡检）
+.venv/Scripts/python.exe scripts/run_isolated_server.py --port 4199 --data-dir .tmp/iso-preview
+```
+
+---
+
+## 六、仓库目录与核心文档
+
+| 目录 / 文件 | 用途 |
+|---|---|
+| `frontend/`、`shared/` | 浏览器前端页面、样式、状态存储、离线规则与本地静态资源 |
+| `backend/xueya/` | 统一 FastAPI 宿主、SQLite、作业队列、RAG、MCP、408 引擎、算法追踪、判题器与账本 |
+| `backend/agent/`、`backend/providers/` | 学习领域逻辑（证据核验、FSRS 复习、规划、学情、媒体）与外部模型适配 |
+| `scripts/` | 启动、备份恢复、目录迁移导入、样式构建与浏览器验收工具 |
+| `tests/`、`tests_python/`、`evals/` | 前后端自动化回归测试与原创离线检索评测集 |
+| `materials/`、`资料库/`、`demo/` | 共享课程资料、便携 8B 向量包与演示素材 |
+| `docs/guide/` | 桌宠「小星」使用的系统指南知识库源文档 |
+| `docs/api-contracts.md` | HTTP / SSE 核心接口契约 |
+| `docs/platform-guide.md` | 本机运维、备份恢复与数据目录指南 |
+| `docs/agent-mcp-guide.md` · `docs/mcp-platform.md` | Agent 与官方 MCP 工具使用/开发说明 |
+| `docs/rag-integration.md` · `docs/contracts/` | RAG、个人资料库、PDF/OCR 与学习服务边界契约 |
+| `docs/resources/course-source-verification.md` | 11 门 MOOC 视频课程来源核验记录 |
+
+---
+
+## 七、能力边界与安全说明
+
+1. **本机服务与代码执行边界**：服务默认仅监听 `127.0.0.1`。Hot100 与课程编程的本地代码运行是**本机单用户便利执行器（临时目录 + 子进程 + 超时与输出上限），不是强安全沙箱**，请勿直接暴露至公网或不可信多租户环境。
+2. **外部服务与计费透明**：所有模型问答、向量化、OCR、图像理解、语音识别/合成与联网搜索均依赖对应外部 API 配置；系统记录估算 Token 账本，但不等同于供应商最终账单；付费请求超时或断连标为 `unknown`，绝不自动重试。
+3. **证据与内容边界**：默认资料增强模式允许模型补充通用知识，仅资料严格模式才会做逐句语义核验；408 站内固定题与 AI 原创卷不冒充官方历年真题原卷；受控离线测试结果不代表真实在线模型质量或长期教学效果已获学术验证。

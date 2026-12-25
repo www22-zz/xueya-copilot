@@ -126,9 +126,9 @@
                   <h2 class="font-headline-lg text-lg text-on-surface font-bold">AI 伴学助手</h2>
                 </div>
               </div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-primary text-xs font-semibold">
+              <span id="overviewEngineBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-primary text-xs font-semibold">
                 <span class="material-symbols-outlined text-[13px]">neurology</span>
-                DeepSeek 启发式引擎就绪
+                <span data-engine-label>检测 AI 引擎中…</span>
               </span>
             </div>
             
@@ -463,6 +463,21 @@
       applyDeckDepth('all', true);
       // Load active scene immediately and warm the other 3 cards so 3D switching is instant
       ORDER.forEach(sc => { void fetchScene(sc); });
+    }
+    const engineBadge = document.getElementById('overviewEngineBadge');
+    if (engineBadge) {
+      const labelEl = engineBadge.querySelector('[data-engine-label]');
+      const applyEngine = (engine) => {
+        if (!engineBadge.isConnected || !labelEl) return;
+        const ready = engine && engine !== 'local-fallback';
+        labelEl.textContent = ready ? 'AI 引擎已就绪' : '本地模式（未配置外部模型）';
+        engineBadge.classList.toggle('opacity-75', !ready);
+      };
+      if (window.XueyaHealthEngine) applyEngine(window.XueyaHealthEngine);
+      else fetch('/api/health', { cache: 'no-store' }).then(r => r.json()).then(d => {
+        window.XueyaHealthEngine = d?.engine || 'local-fallback';
+        applyEngine(window.XueyaHealthEngine);
+      }).catch(() => applyEngine('local-fallback'));
     }
   }
 

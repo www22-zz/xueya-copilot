@@ -157,8 +157,9 @@
           const content = document.querySelector('#spaceContent');
           if (location.protocol === 'file:' || !['media'].includes(state.view)) return;
           const legacy = document.createElement('details');
-          legacy.className = 'wb-legacy';
-          legacy.innerHTML = '<summary>查看原有浏览器记录与练习</summary><p>这些私人记录保留原样；新的课程学习使用下方同一套服务，不会自动改写旧成绩。</p>';
+          legacy.className = 'wb-legacy mw-legacy';
+          legacy.innerHTML = '<summary><span class="material-symbols-outlined" aria-hidden="true">tune</span><span>快速工具箱：单段转写、语音直出与历史记录</span></summary><p class="mw-legacy-note">上方工坊支持长录音分段、双人复习播客与视频研读；此处保留轻量单段直出与旧版浏览器兼容入口。</p>';
+          content.querySelector('[data-media-file="video"]')?.closest('.media-panel')?.remove();
           while (content.firstChild) legacy.append(content.firstChild);
           content.append(legacy);
         },

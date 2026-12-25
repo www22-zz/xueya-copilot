@@ -789,3 +789,10 @@ POST /plan/adopt继续要求confirmed=true、业务expectedRevision及operationI
 
 - chat-service 的 done 映射把 verification 与 semanticReview 写入返回结果/消息状态（app.js 也据此把两者保存进会话消息）：semanticReview 接受字符串或对象并原样透传，当前服务端主问答取值为普通 augmented/本地 "not_run"、strict "claims-and-prose" 或 "excerpt-repair"；verification 为 "repaired-excerpts" 时消息保留该值。摘录修复提示由 verification="repaired-excerpts" 触发，UI 显示“本轮模型正文未通过核对，当前展示的是服务器逐字核对后的原文摘录，未将未核验正文作为答案发布。”
 - 来源 chips 按消息 sources 顺序显示 [1]…[K] 连续编号前缀，点击按来源 id 打开原文/网页；行内 [n] 仍是 Markdown 文本标记，不可点击。收到 stale done 时 chat-service 用 done.answer（撤回说明）覆盖流中已显示的旧正文，并按空 sources 清除旧来源。
+
+## 音视频工坊的视频研读
+
+- `GET /api/learning/media-workspace/workspace` 的 `capabilities.video` 表示已配置画面研读，`capabilities.videoAudio` 表示另可调用现有 ASR 与文本整理服务。响应同时返回 `videoModel`、`maxVideoBytes`、`maxVideoDurationMs` 和 `videoMaxCalls`。
+- `POST /api/learning/media-workspace/video/upload?name=…&durationMs=…` 接受原始 MP4 或 WebM 字节。当前限制为 14 MiB、500 秒。服务器校验后保存原件，返回现有媒体记录结构。
+- `POST /api/learning/media-workspace/video-summary` 接受 `mediaId`、`mediaVersion`、`operationId`、`confirmed`、`allowApi`、`maxCalls`、`task` 和可选 `focus`。`task` 支持 `summary`、`key-points`、`outline`、`visuals` 和 `qa`。`qa` 必须提交问题。原视频画面由 Kimi 研读。除 `visuals` 外，服务器提取音轨交给 MiMo ASR，并用现有文本模型整理两路证据。
+- 使用既有 `result`、`cancel`、`video/save`、`transcript/import` 和 `transcript/link` 查看进度、取消、修订和入库。`videoProgress` 和 `videoStages` 提供阶段信息。入库 Markdown 包含最终研读结果和分段转写。每个阶段最多自动发送一次，失败通过既有状态和错误字段返回。旧版抽帧 API 与历史记录继续可读。

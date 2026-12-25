@@ -214,36 +214,37 @@ def install_catalog(app):
             buckets[key] = {'date': key, 'points': 0, 'attempts': 0, 'papers': 0, 'lessons': 0, 'retries': 0}
 
         db = app.state.platform.db
-        for row in db.all('SELECT scene, created_at FROM attempts WHERE owner_id=?', (who,)):
-            sc = bucket_scene(row.get('scene'))
-            if scene_filter != 'all' and sc != scene_filter:
-                continue
-            key = to_local_day(row.get('created_at'))
-            if key in buckets:
-                buckets[key]['attempts'] += 1
-                buckets[key]['points'] += 1
-
-        if scene_filter in ('all', 'exam408'):
-            for row in db.all("SELECT submitted_at FROM papers WHERE owner_id=? AND status='submitted' AND submitted_at IS NOT NULL", (who,)):
-                key = to_local_day(row.get('submitted_at'))
+        if schema_ready(db):
+            for row in db.all('SELECT scene, created_at FROM attempts WHERE owner_id=?', (who,)):
+                sc = bucket_scene(row.get('scene'))
+                if scene_filter != 'all' and sc != scene_filter:
+                    continue
+                key = to_local_day(row.get('created_at'))
                 if key in buckets:
-                    buckets[key]['papers'] += 1
-                    buckets[key]['points'] += 5
+                    buckets[key]['attempts'] += 1
+                    buckets[key]['points'] += 1
 
-        for row in db.all('SELECT scene, action, effective_at, created_at FROM learning_events WHERE owner_id=?', (who,)):
-            sc = bucket_scene(row.get('scene'))
-            if scene_filter != 'all' and sc != scene_filter:
-                continue
-            key = to_local_day(row.get('effective_at') or row.get('created_at'))
-            if key not in buckets:
-                continue
-            action = str(row.get('action') or '').strip().lower()
-            if 'lesson' in action or 'chapter' in action or 'complete' in action or 'read' in action:
-                buckets[key]['lessons'] += 1
-                buckets[key]['points'] += 2
-            elif 'retry' in action or 'review' in action:
-                buckets[key]['retries'] += 1
-                buckets[key]['points'] += 1
+            if scene_filter in ('all', 'exam408'):
+                for row in db.all("SELECT submitted_at FROM papers WHERE owner_id=? AND status='submitted' AND submitted_at IS NOT NULL", (who,)):
+                    key = to_local_day(row.get('submitted_at'))
+                    if key in buckets:
+                        buckets[key]['papers'] += 1
+                        buckets[key]['points'] += 5
+
+            for row in db.all('SELECT scene, action, effective_at, created_at FROM learning_events WHERE owner_id=?', (who,)):
+                sc = bucket_scene(row.get('scene'))
+                if scene_filter != 'all' and sc != scene_filter:
+                    continue
+                key = to_local_day(row.get('effective_at') or row.get('created_at'))
+                if key not in buckets:
+                    continue
+                action = str(row.get('action') or '').strip().lower()
+                if 'lesson' in action or 'chapter' in action or 'complete' in action or 'read' in action:
+                    buckets[key]['lessons'] += 1
+                    buckets[key]['points'] += 2
+                elif 'retry' in action or 'review' in action:
+                    buckets[key]['retries'] += 1
+                    buckets[key]['points'] += 1
 
         day_list = list(buckets.values())
         for item in day_list:

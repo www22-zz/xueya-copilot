@@ -28,7 +28,8 @@
     if(['paused','failed'].includes(run.status))controls+=button('继续',index,'resume');
     if(run.status==='unknown')controls+=form('unknown','<p>上次请求可能已经计费。继续会发起新的规划请求，原请求不会重放。</p><label><input type="checkbox" name="acknowledge" required> 我理解并确认继续</label>','确认后继续');
     if(!['running','completed','cancelled'].includes(run.status))controls+=button('取消本轮',index,'cancel');
-    return `<section class="agent-run panel" aria-label="持续学习任务"><strong>${e(labels[run.status]||run.status)}</strong>${run.result?.answer?`<details><summary>查看资料核对结果</summary><p>${e(run.result.answer)}</p></details>`:''}${interaction.title?`<h3>${e(interaction.title)}</h3>`:''}${body}<div class="message-actions">${controls}</div></section>`;
+    const traceHtml=root.XueyaMCPTrace?.render?root.XueyaMCPTrace.render({toolCalls:run.toolCalls,agent:run.state,cancelled:run.status==='cancelled',failed:run.status==='failed'}):'';
+    return `<section class="agent-run panel" aria-label="持续学习任务"><strong>${e(labels[run.status]||run.status)}</strong>${traceHtml}${run.result?.answer?`<details><summary>查看资料核对结果</summary><p>${e(run.result.answer)}</p></details>`:''}${interaction.title?`<h3>${e(interaction.title)}</h3>`:''}${body}<div class="message-actions">${controls}</div></section>`;
   }
   function create({state,persist,render,toast}){
     const polling=new Map(),busy=new Set();let mounted=false;

@@ -2193,10 +2193,10 @@ html[data-theme="light"] .hot100-v2-stat.is-hard strong { color: #be123c; }
   overflow-y: hidden;
   scrollbar-width: thin;
   scrollbar-color: rgba(167, 179, 224, 0.34) rgba(15, 23, 42, 0.22);
-  padding: 0 16px 6px 0;
+  padding: 0 4px 6px 0;
   min-width: 0;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 14px), transparent 100%);
 }
 .hot100-topics-track {
   position: relative;
@@ -2205,6 +2205,7 @@ html[data-theme="light"] .hot100-v2-stat.is-hard strong { color: #be123c; }
   gap: 5px;
   height: 32px;
   min-width: max-content;
+  padding-right: 28px;
   isolation: isolate;
 }
 .hot100-topics-gooey-wrap {

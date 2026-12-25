@@ -15,7 +15,7 @@ async function request(path,body,protectedAction=false){let token='';if(protecte
 const response=await fetch('/api/account/'+path,{method:body?'POST':'GET',cache:'no-store',credentials:'same-origin',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{'X-Xueya-Token':token}:{})},...(body?{body:JSON.stringify(body)}:{})});const value=await response.json().catch(()=>({}));if(!response.ok){const error=Error(response.status===404?'当前后台尚未加载账号功能，请重启星途服务后再试。':errors[value.error]||'操作未完成，请稍后再试。');error.status=response.status;throw error;}return value;}
 const fields=(change=false)=>`${change?'<label>当前密码<input name="currentPassword" type="password" autocomplete="current-password" maxlength="256" required></label>':'<label>团队账号<input name="username" value="xueya-team" autocomplete="username" minlength="3" maxlength="40" required></label>'}<label>${change?'新密码':'密码'}<input name="password" type="password" autocomplete="${change?'new-password':'current-password'}" minlength="${change?'6':'1'}" maxlength="256" required></label>`;
 function identify(){window.XueyaDataOwner=status?.dataOwner||'';window.XueyaAccountId=status?.username||'local';try{localStorage.setItem('xueya-last-account',window.XueyaAccountId);}catch{}}
-function isAuthenticated(){return !!(status?.authenticated&&(status?.configured||status?.username));}
+function isAuthenticated(){return !!(status?.authenticated);}
 function notifyAccount(){window.dispatchEvent(new CustomEvent('xueya:accountstatus',{detail:{authenticated:isAuthenticated()}}));}
 async function refresh(){if(location.protocol==='file:')return;try{status=await request('status');identify();notifyAccount();draw();}catch(error){const root=document.querySelector('#accountSettingsBody');if(root)root.textContent=error.message;}}
 function draw(){const root=document.querySelector('#accountSettingsBody');if(!root||!status)return;root.innerHTML=status.authenticated?`<p>已登录团队账号 <strong>${e(status.username)}</strong></p><p>私人资料与学习记录按账号隔离；旧共享资料保留在原兼容空间，不自动分配。不同电脑不会自动同步。</p><details><summary>修改团队密码</summary><form class="account-form" data-account-action="password">${fields(true)}<button class="button button-blue button-small">保存新密码</button></form></details><button type="button" class="button button-outline button-small" data-account-logout style="margin-top:24px">退出登录</button>`:`<p>当前为本地学习空间。设置团队账号后，重新打开时需要登录。</p><form class="account-form" data-account-action="setup">${fields()}<small>密码至少6个字符，三位成员共用此账号。</small><button class="button button-blue button-small">启用团队账号</button></form>`;root.insertAdjacentHTML('beforeend','<p class="account-message" role="status" data-account-message></p>');}
@@ -96,7 +96,7 @@ async function gate(){
  try{status=await request('status');}catch(error){if(error.status===404)return;status=null;}
  notifyAccount();
  if(status&&typeof status.configured!=='boolean')return;
- if(status?.authenticated&&(status.configured||status.username)){identify();showEntering();return;}
+ if(status?.authenticated){identify();if(status.configured||status.username)showEntering();return;}
  if(status?.configured&&!status.authenticated)window.XueyaPlatform?.clearLearningCache();
  if(!status){try{window.XueyaAccountId=localStorage.getItem('xueya-last-account')||'local';}catch{}return;}
  await new Promise(resolve=>{

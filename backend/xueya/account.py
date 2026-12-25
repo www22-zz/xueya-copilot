@@ -23,8 +23,8 @@ class LocalAccount:
         self.sessions = {}
         self.identities = {}
         self.lock = asyncio.Lock()
-        self.failures = 0
-        self.blocked_until = 0
+        self.failures_by_user = {}
+        self.blocked_by_user = {}
 
     def record(self):
         row = self.platform.db.one('SELECT value FROM meta WHERE key=?', (KEY,))
@@ -145,14 +145,18 @@ def install_account(app):
         value = await json_body(request, 4096)
         account = app.state.account
         async with account.lock:
-            if time.monotonic() < account.blocked_until:
+            user_key = str(value.get('username') or '').strip() or '__unknown__'
+            now = time.monotonic()
+            if now < account.blocked_by_user.get(user_key, 0):
                 return error_response('LOGIN_THROTTLED', 429)
             row, _ = account.find(value.get('username'))
             if row is None:
-                account.failures += 1
-                if account.failures >= 5:
-                    account.blocked_until = time.monotonic()+60
-                    account.failures = 0
+                count = account.failures_by_user.get(user_key, 0) + 1
+                if count >= 5:
+                    account.blocked_by_user[user_key] = now + 60
+                    account.failures_by_user[user_key] = 0
+                else:
+                    account.failures_by_user[user_key] = count
                 await asyncio.to_thread(account.derive, '', '00'*16)
                 return error_response('LOGIN_INVALID', 401)
             supplied = value.get('password')
@@ -160,12 +164,15 @@ def install_account(app):
                 supplied = ''
             hashed = await asyncio.to_thread(account.derive, supplied, row['salt'])
             if not secrets.compare_digest(hashed, row['hash']) or value.get('username') != row['username']:
-                account.failures += 1
-                if account.failures >= 5:
-                    account.blocked_until = time.monotonic()+60
-                    account.failures = 0
+                count = account.failures_by_user.get(user_key, 0) + 1
+                if count >= 5:
+                    account.blocked_by_user[user_key] = now + 60
+                    account.failures_by_user[user_key] = 0
+                else:
+                    account.failures_by_user[user_key] = count
                 return error_response('LOGIN_INVALID', 401)
-            account.failures = 0
+            account.failures_by_user.pop(user_key, None)
+            account.blocked_by_user.pop(user_key, None)
             return account.issue(row['username'])
 
     @router.post('/api/account/logout')
@@ -173,7 +180,9 @@ def install_account(app):
         token(request)
         account = app.state.account
         raw = request.cookies.get(COOKIE, '')
-        account.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
+        digest = hashlib.sha256(raw.encode()).hexdigest()
+        account.sessions.pop(digest, None)
+        account.identities.pop(digest, None)
         response = JSONResponse({'ok': True})
         response.delete_cookie(COOKIE, path='/')
         response.headers['Cache-Control'] = 'no-store'
@@ -194,6 +203,7 @@ def install_account(app):
             derived = await asyncio.to_thread(account.derive, current, row['salt'])
             require(secrets.compare_digest(derived, row['hash']), 'LOGIN_INVALID')
             row['dataOwner'] = account_owner(row)
+            old_username = row['username']
             if 'username' in value:
                 username = value['username']
                 require(isinstance(username, str) and bool(re.fullmatch(r'[a-zA-Z0-9_.-]{3,40}', username)), 'INVALID_USERNAME')
@@ -209,7 +219,10 @@ def install_account(app):
             row['hash'] = await asyncio.to_thread(account.derive, secret, row['salt'])
             new_key = KEY if account_key == KEY else account.find(row['username'])[1]
             account.platform.db.execute('UPDATE meta SET key=?,value=? WHERE key=?', (new_key, json.dumps(row), account_key))
-            account.sessions.clear()
+            revoke = [k for k, uname in list(account.identities.items()) if uname in (old_username, row['username'])]
+            for k in revoke:
+                account.sessions.pop(k, None)
+                account.identities.pop(k, None)
             return account.issue(row['username'])
 
     before = len(app.router.routes)

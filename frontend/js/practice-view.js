@@ -277,7 +277,7 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     if(!llAvailable())return '本机服务未连接：学习闭环数据来自本地服务端真实记录，请启动服务后刷新页面。';
     if(code==='SERVICE_UNAVAILABLE')return '本地服务未就绪，请刷新页面后重试。';
     if(code==='LOGIN_REQUIRED'||code==='AUTH_REQUIRED')return '登录已失效：请重新登录后查看自己的真实错题与学情。';
-    if(code==='CATALOG_SCHEMA_NOT_APPLIED'||code==='PLATFORM_DISABLED')return '当前本地服务未启用 catalog 学习闭环（需以 XUEYA_CATALOG_ENABLED=1 启动）。';
+    if(code==='CATALOG_SCHEMA_NOT_APPLIED'||code==='PLATFORM_DISABLED')return '课程与 408 题库数据尚未初始化，请刷新页面或重新启动本地星途服务。';
     if(code==='NOT_FOUND')return '当前本地服务版本尚未提供 learning-loop 接口，请更新后端后重试。';
     if(error instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(String(error&&error.message||'')))return '网络连接失败，请检查本机服务是否启动，然后重试。';
     return '学习闭环数据读取失败'+(code?'（'+code+'）':'')+'：'+(error&&error.message?error.message:'未知错误')+'。可点击刷新重试。';
@@ -2406,7 +2406,16 @@ function createPracticeView({store,client,toast=()=>{},navigate=()=>{}}={}){
     window.addEventListener('online',()=>{if(root?.isConnected){const seq=store.state.serverSeq,ver=client.version;sync(true).then(()=>{if(seq!==store.state.serverSeq||ver!==client.version)render();});}});
     window.addEventListener('focus',()=>{if(root?.isConnected){const seq=store.state.serverSeq,ver=client.version;sync(true).then(()=>{if(seq!==store.state.serverSeq||ver!==client.version)render();});}});
     window.addEventListener('pagehide',()=>{flushWritten();flushNote();savePosition();});
-    setInterval(()=>{if(document.visibilityState==='visible'&&root?.isConnected){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}},5000);
+    let pollTimer=0;
+    const ensurePoll=()=>{
+      if(pollTimer)return;
+      pollTimer=setInterval(()=>{
+        if(!root?.isConnected){clearInterval(pollTimer);pollTimer=0;return;}
+        if(document.visibilityState==='visible'){const seq=store.state.serverSeq,version=client.version;sync().then(()=>{if(seq!==store.state.serverSeq||version!==client.version||pendingRender){if(root?.querySelector('.practice-select-trigger[aria-expanded=true]')){pendingRender=true;return;}pendingRender=false;render();}else if(current())updateNoteStatus(current().id);});}
+      },5000);
+    };
+    ensurePoll();
+    window.addEventListener('hashchange',()=>{if(root?.isConnected)ensurePoll();});
   }
   async function loadBank(){
     loading=true;loadError='';

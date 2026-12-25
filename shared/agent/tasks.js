@@ -6,7 +6,7 @@
     if(mode!=='ask')return null;
     const greeting=String(question).trim().replace(/[，,。.!！?？~～\s]+$/gu,'');
     if(/^(?:你好|您好|你们好|嗨|哈喽|早上好|下午好|晚上好|hi|hello)(?:呀|啊|哇|哦)?$/iu.test(greeting)){
-      return'你好！我是学涯 Copilot。你可以上传课程资料后向我提问，也可以让我整理重点、生成练习或查看学习情况。你想先学什么？';
+      return'你好！我是星途。你可以上传课程资料后向我提问，也可以让我整理重点、生成练习或查看学习情况。你想先学什么？';
     }
     return null;
   }

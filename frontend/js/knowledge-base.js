@@ -30,7 +30,14 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  function basePendingClear(){basesPending.value=null;}
  const n=value=>{const number=Number(value);return Number.isFinite(number)?number:0;};
  const button=(text,action,id='',extra='')=>`<button type="button" class="button button-outline button-small" data-kb="${action}" data-id="${e(id)}" ${extra}>${e(text)}</button>`;
- const valid=g=>g===epoch&&state.view==='knowledge'&&course===routeLibrary();
+ const ALL_BASES='__all__';
+ const valid=g=>g===epoch&&state.view==='knowledge'&&(course===ALL_BASES?(!routeLibrary()||routeLibrary()===ALL_BASES):course===routeLibrary());
+ function docCourse(docOrId,fallback=course){
+  const doc=typeof docOrId==='object'&&docOrId?docOrId:(data?.documents||[]).find(item=>item.id===docOrId);
+  if(doc?._baseId)return doc._baseId;
+  if(fallback&&fallback!==ALL_BASES)return fallback;
+  return bases.find(b=>b.id==='course-default')?.id||bases[0]?.id||'course-default';
+ }
  function removeDocumentFromScopes(documentId){
   if(course!==state.courseId)return;
   state.selectedDocuments=(state.selectedDocuments||[]).filter(value=>value!==documentId);
@@ -137,14 +144,18 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   const pending=(data?.documents||[]).filter(d=>activeTask(d.task));
   if(!pending.length){await load(false,{force:true});return;}
   try{
-   const query=new URLSearchParams({courseId:idCourse});
+   const byBase=new Map();
+   for(const row of pending){const bid=docCourse(row,idCourse);if(!byBase.has(bid))byBase.set(bid,[]);byBase.get(bid).push(row);}
    const tasks=[];
-   for(let start=0;start<pending.length;start+=100){
-    const params=new URLSearchParams(query);
-    for(const row of pending.slice(start,start+100))params.append('jobId',row.task.id);
-    const result=await api('knowledge/tasks?'+params);
-    if(!valid(g))return;
-    tasks.push(...result.tasks);
+   for(const [bid,group] of byBase){
+    const query=new URLSearchParams({courseId:bid});
+    for(let start=0;start<group.length;start+=100){
+     const params=new URLSearchParams(query);
+     for(const row of group.slice(start,start+100))params.append('jobId',row.task.id);
+     const result=await api('knowledge/tasks?'+params);
+     if(!valid(g))return;
+     tasks.push(...result.tasks);
+    }
    }
    taskFailures=0;
    const byId=new Map(tasks.map(task=>[task.id,task]));
@@ -221,6 +232,13 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    const documentIds=(data?.documents||[]).filter(doc=>!doc.archived&&
     (!kindFilter||doc.kind===kindFilter)&&(!statusFilter||docStatusInfo(doc).key===statusFilter)).map(doc=>doc.id);
    if((kindFilter||statusFilter)&&!documentIds.length){inlineHits={sources:[]};inlineSearching=false;paintInlineHits();return;}
+   if(idCourse===ALL_BASES){
+    const parts=await Promise.all(bases.map(b=>api('knowledge/search',{courseId:b.courseId||b.id,query:q,chapter,mode:'lexical',confirmedExternal:false}).then(r=>r.evidence?.sources||[]).catch(()=>[])));
+    if(!valid(g)||seq!==inlineSearchSeq)return;
+    const merged=parts.flat().sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).slice(0,8);
+    inlineHits={sources:merged};inlineSearching=false;paintInlineHits();
+    return;
+   }
    const range=kindFilter||statusFilter?{documentIds}:{};
    const r=await api('knowledge/search',{courseId:idCourse,query:q,chapter,mode:'lexical',confirmedExternal:false,...range});
    if(!valid(g)||seq!==inlineSearchSeq)return;
@@ -266,13 +284,15 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  function defaultLibrary(){
   let saved;
   try{saved=localStorage.getItem(libraryPreferenceKey());}catch{}
+  if(saved===ALL_BASES&&bases.length>1)return {id:ALL_BASES,name:'全部资料'};
   const legacy=bases.find(base=>base.id==='course-default');
   return bases.find(base=>base.id===saved)||(legacy?.documentCount>0?legacy:null)
    ||bases.find(base=>base.documentCount>0)||legacy||bases[0];
  }
  function baseSelectHtml(){
   if(!bases.length)return '';
-  return `<select id="kbBase" class="lw-v2-base-select" aria-label="切换资料库">${bases.map(base=>`<option value="${e(base.id)}" ${base.id===course?'selected':''}>${e(base.name)}</option>`).join('')}</select>`;
+  const allOpt=bases.length>1?`<option value="${ALL_BASES}" ${course===ALL_BASES?'selected':''}>全部资料</option>`:'';
+  return `<select id="kbBase" class="lw-v2-base-select" aria-label="切换资料库">${allOpt}${bases.map(base=>`<option value="${e(base.id)}" ${base.id===course?'selected':''}>${e(base.name)}</option>`).join('')}</select>`;
  }
  function editBase(base=null){
   const options=linkedCourses.map(item=>`<option value="${e(item.id)}"${item.id===base?.linkedCourseId?' selected':''}>${e(item.name)}</option>`).join('');
@@ -291,12 +311,37 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
     const result=await readBases(force);if(!valid(g))return;
     bases=result.bases||[];linkedCourses=result.courses||[];independentApi=Array.isArray(result.courses);
    }
-   if(!id||!bases.some(base=>base.id===id)){
+   if(id===ALL_BASES&&bases.length<=1){
     id=defaultLibrary()?.id||'';
     course=id;
     history.replaceState(history.state,'',id?libraryHash(id):'#space/knowledge');
+   }else if(id!==ALL_BASES&&(!id||!bases.some(base=>base.id===id))){
+    id=defaultLibrary()?.id||'';
+    course=id;
+    history.replaceState(history.state,'',id&&id!==ALL_BASES?libraryHash(id):'#space/knowledge');
    }
-   if(id){
+   if(id===ALL_BASES){
+    const parts=await Promise.all(bases.map(b=>readCatalog(b.courseId||b.id,force).then(cat=>({base:b,cat})).catch(()=>null)));
+    if(!valid(g))return;
+    const validParts=parts.filter(Boolean);
+    const mergedDocs=[];
+    for(const {base,cat} of validParts){
+     for(const doc of (cat.documents||[])){
+      mergedDocs.push({...doc,_baseId:base.id,_baseName:base.name});
+     }
+    }
+    mergedDocs.sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
+    const firstCat=validParts[0]?.cat||{};
+    data={...firstCat,documents:mergedDocs,summary:{...(firstCat.summary||{}),documents:mergedDocs.filter(d=>!d.archived).length}};
+    try{localStorage.setItem(libraryPreferenceKey(),ALL_BASES);}catch{}
+    syncedAt=fmtTime(new Date());loadError='';
+    if(notice==='上传完成，后台正在处理。'&&!mergedDocs.some(doc=>activeTask(doc.task)))notice='';
+    if(!full&&$('#kbDocuments')){
+     rows();updateDetailCount();
+     if($('#kbNotice'))$('#kbNotice').innerHTML=e(notice)+demoNotice();
+    }else draw();
+    schedule();
+   }else if(id){
     const base=bases.find(item=>item.id===id);
     const next=await readCatalog(base.courseId||id,force);if(!valid(g))return;
     try{localStorage.setItem(libraryPreferenceKey(),id);}catch{}
@@ -612,6 +657,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    <div class="lw-v2-col-name" role="cell">
     <span class="lw-kind" data-kind="${e(kind)}">${e(kindLabel(d.kind))}</span>
     <button type="button" class="lw-v2-filename" data-kb="read" data-id="${e(d.id)}" title="${e(d.name)}">${e(label)}</button>
+    ${d._baseName&&course===ALL_BASES?`<span class="lw-v2-mini-tag">${e(d._baseName)}</span>`:''}
     ${d.isPlatform?'<span class="lw-v2-mini-tag">公开</span>':''}
     ${subHint}
    </div>
@@ -844,6 +890,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
   }
  }
  async function openDocument(id,{libraryId=course,assist=false,opener=null,jumpText='',jumpQuery=''}={}){
+  if(libraryId===ALL_BASES){const found=(data?.documents||[]).find(d=>d.id===id);libraryId=found?._baseId||bases[0]?.id||course;}
   const g=epoch,seq=++readerSequence;readerLoad?.abort();
   const controller=new AbortController();readerLoad=controller;
   try{
@@ -936,7 +983,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    if(action==='archive'||action==='restore'){
     const d=(data?.documents||[]).find(item=>item.id===id);if(!d)throw Error('资料已更新，请刷新后再操作');
     busy=true;ownsBusy=true;
-    await api('library/organize',{courseId:idCourse,documentId:d.id,version:Number(d.version),action,confirmed:true});
+    await api('library/organize',{courseId:docCourse(d,idCourse),documentId:d.id,version:Number(d.version),action,confirmed:true});
     if(!valid(g))return;
     selectedIds.delete(d.id);results=null;
     notice=action==='archive'?'已归档「'+displayName(d.name)+'」，可在「状态：已归档」中随时恢复。':'已恢复「'+displayName(d.name)+'」到资料列表。';
@@ -953,7 +1000,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
     const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(Boolean);
     if(!docs.length)return;
     busy=true;ownsBusy=true;
-    for(const d of docs){await api('library/organize',{courseId:idCourse,documentId:d.id,version:Number(d.version),action:op,confirmed:true});selectedIds.delete(d.id);}
+    for(const d of docs){await api('library/organize',{courseId:docCourse(d,idCourse),documentId:d.id,version:Number(d.version),action:op,confirmed:true});selectedIds.delete(d.id);}
     if(!valid(g))return;
     results=null;notice=op==='archive'?`已归档 ${docs.length} 份资料，可在「状态：已归档」中随时恢复。`:`已恢复 ${docs.length} 份资料到资料列表。`;
     await load(false,{force:true});return;
@@ -979,7 +1026,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    if(action==='batch-chat'){
     const docs=(data?.documents||[]).filter(item=>selectedIds.has(item.id));
     if(!docs.length||docs.some(item=>docStatusInfo(item).key!=='ready'))throw Error('所选资料中包含暂不可问答的文件');
-    window.XueyaOpenLibraryChat?.({mode:'files',files:docs.map(doc=>({libraryId:idCourse,documentId:doc.id}))});return;
+    window.XueyaOpenLibraryChat?.({mode:'files',files:docs.map(doc=>({libraryId:docCourse(doc,idCourse),documentId:doc.id}))});return;
    }
    if(action==='batch-delete'){
     const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(Boolean);
@@ -1005,30 +1052,31 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
     dialog('删除资料',`<p>是否确认删除该资料？对应的向量索引将一同删除。</p><p><strong>${e(d.name)}</strong></p><form id="kbDeleteConfirm"><input type="hidden" name="documentId" value="${e(id)}"><input type="hidden" name="version" value="${n(d.version)}"><div class="kb-delete-actions">${button('取消','close')}<button type="submit" class="kb-delete-button">确认删除</button></div></form>`);return;
    }
    if(action==='index'){
-    const r=await api('knowledge/index-plan?'+new URLSearchParams({courseId:idCourse,documentId:id}));if(!valid(g))return;
+    const r=await api('knowledge/index-plan?'+new URLSearchParams({courseId:docCourse(id,idCourse),documentId:id}));if(!valid(g))return;
     const p=r.plan;
     dialog('建立向量索引',`<p>将使用已配置的向量化服务：<strong>${e(p.model)}</strong>。</p><p>当前 ${n(p.sourceCount)} 个片段，可复用 ${n(p.cachedVectors)} 条已有向量，${n(p.missingVectors)} 条需要计算。</p><p>${p.requiresExternal?'缺失片段会发送给上述服务，可能产生费用。':'已有向量全部匹配，预计直接复用缓存，无需重新计算文档向量。'}</p><form id="kbIndexConfirm"><input type="hidden" name="documentId" value="${e(id)}"><input type="hidden" name="version" value="${n(p.version)}"><label><input type="checkbox" name="confirmedExternal" required>确认建立索引；如有缺失片段，允许使用上述已配置 API</label><button class="button button-blue" type="submit">确认建立索引</button></form>`);return;
    }
    if(action==='demo-retry'){busy=true;ownsBusy=true;await api('knowledge/demo-retry',{courseId:idCourse,confirmed:true});if(valid(g)){notice='正在重新准备演示资料。';await load(false);}return;}
    if(action==='visual-review'){
-    const response=await api('knowledge/visual-pack?'+new URLSearchParams({courseId:idCourse,documentId:id}));if(!valid(g))return;visualPack=response.pack;visualPreview=null;
+    const response=await api('knowledge/visual-pack?'+new URLSearchParams({courseId:docCourse(id,idCourse),documentId:id}));if(!valid(g))return;visualPack=response.pack;visualPreview=null;
     dialog('图片文字补录与空白核对',`<p>普通正文和历史补录保留。可追加已有正文页的图片内容；背景、装饰、无法辨认的图片只记核查状态，不作为知识证据。本工具导入已完成的视觉核查，不调用 OCR 或聊天模型 API。</p><p>待核对页：${visualPack.pages.filter(p=>p.needsOcr).map(p=>p.page).join('、')||'无'}。含图页面不等于已被完整理解。</p><form id="kbVisualForm"><label class="form-field">选择识图结果 JSON<input id="kbVisualFile" type="file" accept=".json,application/json"></label><label class="form-field">或粘贴转写内容<textarea name="reviewJson" rows="9" required placeholder="通过导出工具生成草稿，完成图片核对后导入"></textarea></label><small>保留 documentId/version/fileHash/page/imageHashes；reviewer 为 assistant-in-session 或 human。blank 仅用于无图片的空白页；supplement 用 imageReviews 逐图追加，已核查图片不可重复补入。</small><button class="button button-blue button-small">预览补录</button></form>`);return;
    }
    if(action==='visual-apply'){
     if(!visualPreview)throw Error('请重新预览');busy=true;ownsBusy=true;
-    await api('knowledge/visual-apply',{courseId:idCourse,previewId:visualPreview.previewId,confirmed:true});if(!valid(g))return;visualPreview=null;reader.close();notice='图片转写已提交；原资料和历史版本保留，任务完成后自动更新片段。';await load(false);return;
+    await api('knowledge/visual-apply',{courseId:docCourse(visualPack?.documentId,idCourse),previewId:visualPreview.previewId,confirmed:true});if(!valid(g))return;visualPreview=null;reader.close();notice='图片转写已提交；原资料和历史版本保留，任务完成后自动更新片段。';await load(false);return;
    }
    if(action==='replace-ppt'){
-    const oldDocumentIds=data.documents.filter(d=>d.kind==='pptx'&&!d.archived).map(d=>d.id);
-    const response=await api('knowledge/replacement-preview',{courseId:idCourse,targetDocumentId:id,oldDocumentIds});if(!valid(g))return;replacementPreview=response.preview;
+    const targetCourse=docCourse(id,idCourse);
+    const oldDocumentIds=data.documents.filter(d=>d.kind==='pptx'&&!d.archived&&docCourse(d,idCourse)===targetCourse).map(d=>d.id);
+    const response=await api('knowledge/replacement-preview',{courseId:targetCourse,targetDocumentId:id,oldDocumentIds});if(!valid(g))return;replacementPreview=response.preview;
     dialog('确认更换课程资料',`<p>新资料：${e(replacementPreview.target.name)}。将从当前检索移除以下 ${replacementPreview.previous.length} 份 PPT，原件与历史保留供恢复，其他学习记录保留。</p><ul>${replacementPreview.previous.map(d=>`<li>${e(d.name)}</li>`).join('')}</ul>${button('确认使用PDF并移除旧PPT','replace-apply')}`);return;
    }
    if(action==='replace-apply'){
     if(!replacementPreview)throw Error('请重新预览');busy=true;ownsBusy=true;
-    await api('knowledge/replacement-apply',{courseId:idCourse,previewId:replacementPreview.previewId,confirmed:true});if(!valid(g))return;replacementPreview=null;reader.close();notice='已更换为PDF资料，旧PPT已退出当前检索，历史保留。';results=null;await load(false);return;
+    await api('knowledge/replacement-apply',{courseId:docCourse(replacementPreview.target?.id,idCourse),previewId:replacementPreview.previewId,confirmed:true});if(!valid(g))return;replacementPreview=null;reader.close();notice='已更换为PDF资料，旧PPT已退出当前检索，历史保留。';results=null;await load(false);return;
    }
    if(action==='review'){
-    const r=await api('rag/export?'+new URLSearchParams({courseId:idCourse,documentId:id}));if(!valid(g))return;
+    const r=await api('rag/export?'+new URLSearchParams({courseId:docCourse(id,idCourse),documentId:id}));if(!valid(g))return;
     reviewDoc=r.document;reviewArtifact=r.artifact;
     dialog('校正与确认 · '+reviewDoc.name,`<p>请对照原件检查定义、条件、公式和代码。每次保存产生新修订，向量索引失效；确认只覆盖当前已提取文字，未识别页仍需继续处理。</p>${button('下载原件对照','original',id)}<form id="kbCorrection"><label class="form-field">选择正文块<select name="blockId" id="kbReviewBlock">${reviewArtifact.blocks.map(b=>`<option value="${e(b.id)}">${b.page?'第 '+b.page+' 页':'正文'} · ${e(b.type)} · ${e(b.text.slice(0,45))}</option>`).join('')}</select></label><label class="form-field">校正内容<textarea name="replacement" id="kbReviewText" rows="12" maxlength="100000" required></textarea></label><label class="form-field">修订原因<input name="reason" maxlength="1000" required value="对照原件校正"></label><button class="button button-blue">保存校正</button></form><form id="kbReviewConfirm"><label><input type="checkbox" required>我已核对当前提取文字及关键条件，确认此修订可用于检索</label><button class="button button-blue">确认当前修订</button></form>`);
     if($('#kbReviewText'))$('#kbReviewText').value=reviewArtifact.blocks[0]?.text||'';return;
@@ -1040,7 +1088,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
    if(action==='chat'){
     const doc=(data?.documents||[]).find(item=>item.id===id);
     if(!doc||docStatusInfo(doc).key!=='ready')throw Error('文件暂不可问答');
-    window.XueyaOpenLibraryChat?.(scopeFor(id,idCourse));return;
+    window.XueyaOpenLibraryChat?.(scopeFor(id,docCourse(doc,idCourse)));return;
    }
    if(action==='read'){void openDocument(id,{opener:el});return;}
    if(action==='source'){
@@ -1048,14 +1096,14 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
     if(source)void showCitation(source,drawerIdCourse());return;
    }
    if(action==='original'){
-    const origin=el?.dataset?.libraryId||idCourse;
+    const origin=el?.dataset?.libraryId||docCourse(id,idCourse);
     const response=await fetch('/api/platform/rag/original?'+new URLSearchParams({courseId:origin,documentId:id}),{headers:{'X-Xueya-Token':token}});
     if(!response.ok)throw Error('原件暂不可用');
     const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');
     a.href=url;a.download=(data?.documents||[]).find(d=>d.id===id)?.name||reader?.getAttribute('aria-label')||'原件';
     a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
    }
-   let value={courseId:idCourse};busy=true;ownsBusy=true;
+   let value={courseId:docCourse(id,idCourse)};busy=true;ownsBusy=true;
    if(action==='cancel'||action==='retry')await api('knowledge/task',{...value,id,action});
    else if(['parse','index','ocr'].includes(action)){const d=data.documents.find(d=>d.id===id),confirmed=!!$('#kbPaidConfirm')?.checked;paidConfirmed=false;if($('#kbPaidConfirm'))$('#kbPaidConfirm').checked=false;await api('knowledge/process',{...value,documentId:id,version:d.version,action,idempotencyKey:uid(),confirmedExternal:confirmed,...(action==='ocr'?{pages:d.review.pendingPages.slice(0,16)}:{})});}
    if(valid(g)){notice='操作已提交，任务状态将自动刷新。';results=null;await load(false);}
@@ -1145,7 +1193,7 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  }
  async function upload(files){
   if(!independentApi){toast('请重启本地服务后上传资料');return;}
-  if(busy||!files?.length)return;const g=epoch,ch='',catName=String($('#kbUploadCategory')?.value||'').trim();let id=course,createdBase=null;uploadChapter=ch;busy=true;
+  if(busy||!files?.length)return;const g=epoch,ch='',catName=String($('#kbUploadCategory')?.value||'').trim();let id=course===ALL_BASES?docCourse(null,course):course,createdBase=null;uploadChapter=ch;busy=true;
   uploadState={done:0,total:files.length,current:''};notice='正在上传资料…';uploadMessage='';uploadError=false;draw();renderUploadSelection();renderUploadProgress();
   try{
    if(catName){
@@ -1229,7 +1277,13 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
  });
  document.addEventListener('change',event=>{
   const t=event.target;
-  if(t.id==='kbBase'){if(t.value&&t.value!==course)location.hash=libraryHash(t.value);return;}
+  if(t.id==='kbBase'){
+   if(t.value&&t.value!==course){
+    if(t.value===ALL_BASES){course=ALL_BASES;history.replaceState(history.state,'','#space/knowledge');void load(true);}
+    else location.hash=libraryHash(t.value);
+   }
+   return;
+  }
   if(t.id==='lwSelectAll'){
    const docs=filteredDocs();
    if(t.checked)docs.forEach(d=>selectedIds.add(d.id));
@@ -1269,38 +1323,41 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
     if(!valid(g))return;reader.close();
     if(id===v.libraryId&&f.id==='kbDeleteBase')location.hash='#space/knowledge';else await load(true,{force:true});
    }else if(f.id==='kbRenameDocument'){
-    await api('knowledge/rename-document',{courseId:id,documentId:v.documentId,version:Number(v.version),name:v.name.trim()});
+    await api('knowledge/rename-document',{courseId:docCourse(v.documentId,id),documentId:v.documentId,version:Number(v.version),name:v.name.trim()});
     if(!valid(g))return;reader.close();await load(false,{force:true});
    }else if(f.id==='kbChapterForm'){
-    await api('library/organize',{courseId:id,documentId:v.documentId,version:Number(v.version),action:'chapter',chapter:String(v.chapter||'').trim(),confirmed:true});if(!valid(g))return;
+    await api('library/organize',{courseId:docCourse(v.documentId,id),documentId:v.documentId,version:Number(v.version),action:'chapter',chapter:String(v.chapter||'').trim(),confirmed:true});if(!valid(g))return;
     reader.close();notice='章节已更新。';await load(false,{force:true});
    }else if(f.id==='kbBatchChapterForm'){
     const ch=String(v.chapter||'').trim();
     const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(d=>d&&!d.archived);
-    for(const d of docs){await api('library/organize',{courseId:id,documentId:d.id,version:Number(d.version),action:'chapter',chapter:ch,confirmed:true});selectedIds.delete(d.id);}
+    for(const d of docs){await api('library/organize',{courseId:docCourse(d,id),documentId:d.id,version:Number(d.version),action:'chapter',chapter:ch,confirmed:true});selectedIds.delete(d.id);}
     if(!valid(g))return;reader.close();notice=`已将 ${docs.length} 份资料移入「${ch||'未分章'}」。`;await load(false,{force:true});
    }else if(f.id==='kbDeleteConfirm'){
-    await api('knowledge/remove',{courseId:id,documentId:v.documentId,version:Number(v.version),confirmed:true});if(!valid(g))return;
-    selectedIds.delete(v.documentId);if(id===state.courseId){state.documents=state.documents.filter(d=>d.id!==v.documentId);removeDocumentFromScopes(v.documentId);store.persist();}reader.close();notice='资料及对应的向量索引已删除。';results=null;await load(false);
+    const targetCourse=docCourse(v.documentId,id);
+    await api('knowledge/remove',{courseId:targetCourse,documentId:v.documentId,version:Number(v.version),confirmed:true});if(!valid(g))return;
+    selectedIds.delete(v.documentId);if(targetCourse===state.courseId){state.documents=state.documents.filter(d=>d.id!==v.documentId);removeDocumentFromScopes(v.documentId);store.persist();}reader.close();notice='资料及对应的向量索引已删除。';results=null;await load(false);
    }else if(f.id==='kbBatchDeleteConfirm'){
     const docs=[...selectedIds].map(docId=>(data?.documents||[]).find(x=>x.id===docId)).filter(Boolean);
+    let touchedCurrent=false;
     for(const d of docs){
-     await api('knowledge/remove',{courseId:id,documentId:d.id,version:Number(d.version),confirmed:true});
-     if(id===state.courseId){state.documents=state.documents.filter(x=>x.id!==d.id);removeDocumentFromScopes(d.id);}if(valid(g))selectedIds.delete(d.id);
+     const targetCourse=docCourse(d,id);
+     await api('knowledge/remove',{courseId:targetCourse,documentId:d.id,version:Number(d.version),confirmed:true});
+     if(targetCourse===state.courseId){touchedCurrent=true;state.documents=state.documents.filter(x=>x.id!==d.id);removeDocumentFromScopes(d.id);}if(valid(g))selectedIds.delete(d.id);
     }
-    if(!valid(g))return;if(id===state.courseId)store.persist();reader.close();notice='已删除选中的 '+docs.length+' 份资料。';results=null;await load(false);
+    if(!valid(g))return;if(touchedCurrent)store.persist();reader.close();notice='已删除选中的 '+docs.length+' 份资料。';results=null;await load(false);
    }else if(f.id==='kbIndexConfirm'){
-    await api('knowledge/process',{courseId:id,documentId:v.documentId,version:Number(v.version),action:'index',idempotencyKey:uid(),confirmedExternal:v.confirmedExternal==='on'});if(!valid(g))return;reader.close();notice='已使用当前配置提交索引任务，优先复用已有向量缓存。';await load(false);
+    await api('knowledge/process',{courseId:docCourse(v.documentId,id),documentId:v.documentId,version:Number(v.version),action:'index',idempotencyKey:uid(),confirmedExternal:v.confirmedExternal==='on'});if(!valid(g))return;reader.close();notice='已使用当前配置提交索引任务，优先复用已有向量缓存。';await load(false);
    }else if(f.id==='kbCorrection'){
-    const r=await api('rag/correct',{courseId:id,documentId:reviewDoc.id,version:reviewDoc.version,blockId:v.blockId,replacement:v.replacement,reason:v.reason});if(!valid(g))return;await load(false);busy=false;await action('review',reviewDoc.id);
+    const r=await api('rag/correct',{courseId:docCourse(reviewDoc?.id,id),documentId:reviewDoc.id,version:reviewDoc.version,blockId:v.blockId,replacement:v.replacement,reason:v.reason});if(!valid(g))return;await load(false);busy=false;await action('review',reviewDoc.id);
    }else if(f.id==='kbReviewConfirm'){
-    await api('knowledge/review-confirm',{courseId:id,documentId:reviewDoc.id,version:reviewDoc.version,confirmed:true});if(!valid(g))return;reader.close();notice='当前修订已确认。可建立向量索引，或先使用关键词检索。';await load(false);
+    await api('knowledge/review-confirm',{courseId:docCourse(reviewDoc?.id,id),documentId:reviewDoc.id,version:reviewDoc.version,confirmed:true});if(!valid(g))return;reader.close();notice='当前修订已确认。可建立向量索引，或先使用关键词检索。';await load(false);
    }else if(f.id==='kbOcrBatch'){
     const pages=[];for(const part of v.pages.split(/[,，、\s]+/).filter(Boolean)){const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m)throw Error('页码格式不正确');const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b-a>20)throw Error('页码范围不正确');for(let page=a;page<=b;page++)pages.push(page);}
     if(!pages.length||pages.length>20||new Set(pages).size!==pages.length||pages.some(page=>!reviewDoc.review.pendingPages.includes(page)))throw Error('请选择1至20个尚待识别且不重复的页码');
-    await api('knowledge/process',{courseId:id,documentId:reviewDoc.id,version:reviewDoc.version,action:'ocr',pages,idempotencyKey:uid(),confirmedExternal:true});if(!valid(g))return;reader.close();notice='已提交所选页面，任务状态将自动刷新。';await load(false);
+    await api('knowledge/process',{courseId:docCourse(reviewDoc?.id,id),documentId:reviewDoc.id,version:reviewDoc.version,action:'ocr',pages,idempotencyKey:uid(),confirmedExternal:true});if(!valid(g))return;reader.close();notice='已提交所选页面，任务状态将自动刷新。';await load(false);
    }else if(f.id==='kbVisualForm'){
-    const input=JSON.parse(v.reviewJson);if(!visualPack||input.documentId!==visualPack.documentId||input.fileHash!==visualPack.fileHash||input.version!==visualPack.version)throw Error('转写文件与当前资料不匹配，请重新导出');const r=await api('knowledge/visual-preview',{...input,courseId:id});if(!valid(g))return;visualPreview=r.preview;
+    const input=JSON.parse(v.reviewJson);if(!visualPack||input.documentId!==visualPack.documentId||input.fileHash!==visualPack.fileHash||input.version!==visualPack.version)throw Error('转写文件与当前资料不匹配，请重新导出');const r=await api('knowledge/visual-preview',{...input,courseId:docCourse(visualPack?.documentId,id)});if(!valid(g))return;visualPreview=r.preview;
     dialog('确认图片补录预览',`<p>${e(r.preview.warning)}</p><p>资料内容修订：${visualPack.contentRevision} → ${visualPack.contentRevision+1}；来源：${e(r.preview.reviewer)}</p>${r.preview.pages.map(p=>`<article class="kb-original"><strong>第 ${p.page} 页 · ${p.kind==='blank'?'核对为空白页':p.kind==='supplement'?'追加图片补充':'图片文字转写'}</strong><p>${e(p.text||(p.kind==='supplement'?'本页仅记录图片核查状态，不新增正文':'无正文，不补造内容'))}</p>${p.imageReviews?.map(review=>`<small>${e(review.imageHash.slice(0,12))} · ${e(review.kind)}${review.partial?' · 部分内容':''}：${e(review.text)}</small>`).join('')||''}</article>`).join('')}${button('确认采纳并重建片段','visual-apply','',r.preview.expired?'disabled':'')}`);
    }
    else{results=null;searchError=null;searchErrorCode='';searching=true;lastSearchMode=v.mode||'lexical';searchMode=lastSearchMode;query=v.query;showResults();if(submit)submit.textContent='检索中…';externalConfirmed=false;const confirmBox=$('.kb-api-confirm input');if(confirmBox)confirmBox.checked=false;const r=await api('knowledge/search',{courseId:id,query:v.query,chapter,mode:v.mode,confirmedExternal:v.confirmedExternal==='on'});if(valid(g)){results=r.evidence;searching=false;searchError=null;searchErrorCode='';showResults();}}}
@@ -1329,8 +1386,12 @@ window.XueyaKnowledgeBase={create({state,store,toast,render}){
      <button type="button" class="lw-v2-icon-btn" data-kb="refresh" title="刷新状态" aria-label="刷新状态">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
      </button>
-     <button type="button" class="lw-v2-btn" data-kb="ask-library" ${!current||!independentApi?'disabled':''}>问资料库</button>
-     <button id="kbUploadToggle" type="button" class="lw-v2-btn is-primary" data-kb="toggle-upload" aria-haspopup="dialog" aria-controls="kbUploadDialog" ${!current||!independentApi?'disabled':''}>
+     <a href="#space/media" class="lw-v2-btn" title="课堂录音、视频研读与复习播客">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      <span>音视频工坊</span>
+     </a>
+     <button type="button" class="lw-v2-btn" data-kb="ask-library" ${(!current&&course!==ALL_BASES)||!independentApi?'disabled':''}>问资料库</button>
+     <button id="kbUploadToggle" type="button" class="lw-v2-btn is-primary" data-kb="toggle-upload" aria-haspopup="dialog" aria-controls="kbUploadDialog" ${(!current&&course!==ALL_BASES)||!independentApi?'disabled':''}>
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       <span>上传资料</span>
      </button>

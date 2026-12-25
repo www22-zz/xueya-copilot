@@ -63,11 +63,32 @@ def prepare_temp_directory(data_dir):
     tempfile.tempdir = str(directory)
 
 
+def _ensure_catalog_ready(config):
+    """Idempotently initialize catalog schema and built-in courses on fresh hosts."""
+    if not getattr(config, "catalog_enabled", False):
+        return
+    try:
+        from .database import Database
+        from .catalog import apply_schema, schema_ready
+        from .catalog_import import import_catalog
+        db_path = config.data_dir / "workspace.sqlite"
+        db = Database(db_path)
+        try:
+            if not schema_ready(db):
+                apply_schema(db)
+                import_catalog(db, config.data_dir, dry_run=False)
+        finally:
+            db.close()
+    except Exception as error:
+        print(f"Catalog auto-init skipped: {type(error).__name__}", flush=True)
+
+
 async def serve():
     config = load_config()
     config.data_dir.mkdir(parents=True, exist_ok=True)
     if os.name == 'nt':
         prepare_temp_directory(config.data_dir)
+    _ensure_catalog_ready(config)
     lock = config.data_dir / "server.json"
     if lock.exists():
         old = json.loads(lock.read_text(encoding="utf-8"))

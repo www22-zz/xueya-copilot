@@ -58,7 +58,13 @@ def image_provider_for(app):
     key = getattr(config, 'image_api_key', '') or ''
     main_config = getattr(main, 'config', None)
     main_model = getattr(main_config, 'model', '') or getattr(config, 'model', '')
-    if not model or not MODELS.get(model, {}).get('image'):
+    if not model:
+        return None
+    known = MODELS.get(model)
+    vision_capable = bool(known.get('image')) if known is not None else bool(
+        re.search(r'(?:gpt-4-vision|vl\b|-vl|gpt-4o|gemini|claude-[34]|glm-4v|llava|pixtral|internvl|mimo-v2\.6)', model, re.I)
+    )
+    if not vision_capable:
         return None
     if main_model == model:
         return main

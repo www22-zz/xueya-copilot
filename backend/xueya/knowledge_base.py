@@ -260,7 +260,9 @@ def install_knowledge_base(app):
             review = auto_confirm or q.get('review') == '1'
             uploaded = kb.upload(scope, await body(request, document_limit(q.get('name'))), q.get('name'), q.get('chapter', ''),
                                  request.headers.get('idempotency-key'), review=review, auto_confirm=auto_confirm)
-            return success(**uploaded, practiceGeneration=None)
+            account = (app.state.account.current(request) or {}).get('username') or 'local'
+            generated = None if review else app.state.practice_generation.watch(account, scope, uploaded['documentId'])
+            return success(**uploaded, practiceGeneration=generated)
         value = await json_body(request) if post else {}
         if operation == 'bases' and not post:
             courses = [c for c in kb.p.repo.courses(owner) if not c['archived']]

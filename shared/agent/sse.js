@@ -2,11 +2,22 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.XueyaSSE=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
 
+  /**
+   * Extract concatenated `data:` payload lines from one SSE frame block.
+   * @param {string} block
+   * @returns {string | null}
+   */
   function eventData(block){
     const lines=block.split(/\r?\n/).filter(line=>line.startsWith('data:'));
     return lines.length?lines.map(line=>line.slice(5).replace(/^ /,'')).join('\n'):null;
   }
 
+  /**
+   * Stream UTF-8 Server-Sent Events frames with abort & size-limit protection.
+   * @param {ReadableStream<Uint8Array>} stream
+   * @param {{ signal?: AbortSignal }} [options]
+   * @returns {AsyncGenerator<string, void, unknown>}
+   */
   async function* readSSE(stream,{signal}={}){
     signal?.throwIfAborted();
     if(!stream?.getReader)throw new Error('INVALID_STREAM');

@@ -22,10 +22,11 @@ class DeepSeekProvider:
         self._shared_client = None
 
     @asynccontextmanager
-    async def invocation(self, messages, scope, *, capability='text', model=None, max_output_tokens=None):
+    async def invocation(self, messages, scope, *, capability='text', model=None, max_output_tokens=None,
+                         request_identity=None, provider_name='deepseek'):
         if capability == 'text' and any(isinstance(m.get('content'), list) and any(isinstance(p, dict) and p.get('type') == 'image_url' for p in m['content']) for m in messages):
             capability = 'image'
-        require(bool(self.config.api_key), 'AI_UNAVAILABLE')
+        require(bool(request_identity or self.config.api_key), 'AI_UNAVAILABLE')
         output_limit = max_output_tokens if max_output_tokens is not None else self.config.max_output_tokens
         require(type(output_limit) is int and 0 < output_limit <= self.config.max_output_tokens, 'AI_OUTPUT_BUDGET_EXCEEDED')
         with budget_scope(self.config) as budget:
@@ -55,10 +56,10 @@ class DeepSeekProvider:
                 if self.platform:
                     request_id = str(uuid4())
                     self.platform.db.execute('INSERT INTO invocations(id,user_id,course_id,status,provider,request_hash,at,updated_at) VALUES(?,?,?,?,?,?,?,?)',
-                        (request_id, scope.user_id, scope.course_id, 'pending', 'deepseek', digest(messages), utc_now(), utc_now()))
+                        (request_id, scope.user_id, scope.course_id, 'pending', provider_name, digest(messages), utc_now(), utc_now()))
                     from .invocation_context import attach_invocation
                     attach_invocation(self.platform, scope, request_id, capability=capability, model=model or self.config.model,
-                                      base_url=self.config.base_url, key=self.config.api_key)
+                                      base_url=self.config.base_url, key=self.config.api_key, identity=request_identity)
                 if timing:
                     model_started = perf_counter()
                     timing.model_calls += 1

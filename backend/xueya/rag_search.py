@@ -13,8 +13,9 @@ from .common import require
 TERMS = {"二叉搜索树": ("bst", "binary search tree", "二叉查找树"), "广度优先": ("bfs", "宽度优先"),
          "深度优先": ("dfs",), "光合作用": ("photosynthesis",), "叶绿体": ("chloroplast",),
          "时间复杂度": ("time complexity",), "栈": ("stack", "后进先出", "lifo"), "队列": ("queue", "先进先出", "fifo"),
-         "先序遍历": ("前序遍历", "先根遍历", "preorder", "pre-order"),
-         "中序遍历": ("inorder", "in-order"), "后序遍历": ("后根遍历", "postorder", "post-order"),
+         "先序遍历": ("前序遍历", "先根遍历", "根左右", "preorder", "pre-order"),
+         "中序遍历": ("中根遍历", "左根右", "inorder", "in-order"),
+         "后序遍历": ("后根遍历", "左右根", "postorder", "post-order"),
          "层序遍历": ("level order", "level-order"), "二分查找": ("折半查找", "binary search"),
          "散列表": ("哈希表", "hash table", "hashtable", "hashmap"),
          "哈夫曼树": ("霍夫曼树", "huffman tree", "huffman"),
@@ -241,6 +242,8 @@ def relevant_lexical(source, query_terms, doc_freq, source_count):
     if any(a[1:] == b[:-1] or b[1:] == a[:-1] for a in cjk for b in cjk if a != b):
         return True  # a shared >=3-character Chinese phrase (overlapping bigrams)
     if len(matched) >= 2 and len(matched) / max(1, len(query_terms)) >= 0.4:
+        return True
+    if any(t.isascii() and not t.startswith("term:") for t in matched) and any(not t.isascii() for t in matched):
         return True
     rare = max(1, int(source_count * 0.03))
     return len(matched) == 1 and len(query_terms) <= 2 and any(doc_freq.get(term, 0) <= rare for term in matched)

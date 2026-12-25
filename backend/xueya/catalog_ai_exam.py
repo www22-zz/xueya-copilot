@@ -651,8 +651,7 @@ class CatalogAiExamService:
                 raise asyncio.CancelledError
             state = self._load_state(owner, request_id)
             self._emit(progress, checkpoint, state)
-            with borrowed_api_permit(self.platform):
-                await self._run(owner, request_id, progress, checkpoint)
+            await self._run(owner, request_id, progress, checkpoint)
             if self._cancel_requested(owner, request_id):
                 raise asyncio.CancelledError
             state = self._load_state(owner, request_id)

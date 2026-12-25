@@ -24,7 +24,7 @@ from urllib.parse import urlsplit
 # merge .env with os.environ and an explicit empty value wins over .env.
 CREDENTIAL_ENV = (
     'DEEPSEEK_API_KEY', 'DEEPSEEK_SESSION_ID',
-    'AUDIO_API_KEY', 'IMAGE_API_KEY',
+    'AUDIO_API_KEY', 'IMAGE_API_KEY', 'VIDEO_API_KEY',
     'RAG_EMBEDDING_API_KEY', 'RAG_OCR_API_KEY', 'RAG_RERANK_API_KEY',
     'TAVILY_API_KEY', 'OPENAI_API_KEY',
 )
@@ -122,6 +122,10 @@ def isolate():
     global _INSTALLED
     for key in CREDENTIAL_ENV:
         os.environ[key] = ''
+    os.environ['IMAGE_BASE_URL'] = ''
+    os.environ['AUDIO_BASE_URL'] = ''
+    os.environ['VIDEO_API_KEY'] = ''
+    os.environ['VIDEO_BASE_URL'] = ''
     # Never load separately provisioned team embedding credentials under guard.
     os.environ['XUEYA_SHARED_EMBEDDING'] = '0'
     os.environ['XUEYA_AUTO_IMPORT_DEMO'] = '0'

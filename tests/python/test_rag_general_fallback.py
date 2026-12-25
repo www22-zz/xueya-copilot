@@ -64,8 +64,8 @@ async def test_missing_knowledge_answers_once_without_course_evidence_or_fallbac
     assert len(model.calls) == 1
     messages, options = model.calls[0]
     system, user = messages[0]['content'], messages[-1]['content']
-    assert '你是学涯 Copilot，一个面向学生的智能学习助手。' in system
-    assert '你是学涯的专业伴学助手。' in system
+    assert '你是星途（Xingtu），一个面向学生的智能学习助手。' in system
+    assert '你是星途的专业伴学助手。' in system
     assert '【资料增强作答规则】' in system and '仅依据本轮有效资料回答' not in system
     guidance, raw = user.split('\n', 1)
     assert guidance.startswith('以下 JSON 是本轮的问题、历史、来源状态和资料数据边界')

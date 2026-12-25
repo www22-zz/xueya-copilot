@@ -10,7 +10,25 @@
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; });
   };
   var TRUSTED_HTML = '<!--xueya-trusted-html-->';
-  var trustedHtml = function (value) { var text = String(value == null ? '' : value); return text.indexOf(TRUSTED_HTML) === 0 ? text.slice(TRUSTED_HTML.length) : null; };
+  var sanitizeTrustedHtml = function (html) {
+    if (typeof document === 'undefined' || !document.createElement) return esc(html);
+    var tpl = document.createElement('template');
+    tpl.innerHTML = String(html == null ? '' : html);
+    var blocked = tpl.content.querySelectorAll('script,iframe,object,embed,form,link,style,meta,base');
+    for (var i = 0; i < blocked.length; i++) blocked[i].remove();
+    var all = tpl.content.querySelectorAll('*');
+    for (var j = 0; j < all.length; j++) {
+      var attrs = Array.prototype.slice.call(all[j].attributes || []);
+      for (var k = 0; k < attrs.length; k++) {
+        var name = attrs[k].name.toLowerCase(), val = String(attrs[k].value || '').trim();
+        if (name.indexOf('on') === 0 || ((name === 'href' || name === 'src' || name === 'xlink:href') && /^(?:javascript|vbscript|data\s*:\s*text\/html)/i.test(val))) {
+          all[j].removeAttribute(attrs[k].name);
+        }
+      }
+    }
+    return tpl.innerHTML;
+  };
+  var trustedHtml = function (value) { var text = String(value == null ? '' : value); return text.indexOf(TRUSTED_HTML) === 0 ? sanitizeTrustedHtml(text.slice(TRUSTED_HTML.length)) : null; };
   var rich = function (value) { var trusted = trustedHtml(value); if (trusted !== null) return trusted; return root.XueyaRich && root.XueyaRich.render ? root.XueyaRich.render(value == null ? '' : value) : esc(value).replace(/\r?\n/g, '<br>'); };
   var richInline = function (value) { var trusted = trustedHtml(value); if (trusted !== null) return trusted; return root.XueyaRich && root.XueyaRich.inline ? root.XueyaRich.inline(value == null ? '' : value) : esc(value); };
   var clip = function (text, limit) { var chars = Array.from(String(text == null ? '' : text)); return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : chars.join(''); };

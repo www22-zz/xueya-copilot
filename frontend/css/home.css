@@ -1938,5 +1938,17 @@ html[data-theme="dark"] #homePage :is(#possibilities, #rhythm)
   background-color: var(--demo-raised);
 }
 html[data-theme="dark"] #homePage #rhythm .practice-option:not(.is-chosen, .is-correct, .is-wrong, :hover) {
-  background-color: color-mix(in srgb, var(--tp-bg, var(--paper)) 90%, white);
+  background-color: color-mix(in srgb, var(--tp-bg, var(--paper)) 88%, #cbd5e1);
+  border-color: color-mix(in srgb, var(--tp-line, #475569) 70%, #94a3b8);
+  color: #f1f5f9;
+}
+html[data-theme="dark"] #homePage #rhythm .preview-workbench .button-outline {
+  border-color: rgba(165, 180, 252, 0.42);
+  background: rgba(48, 50, 73, 0.88);
+  color: #eef2ff;
+}
+html[data-theme="dark"] #homePage #rhythm .preview-workbench .button-outline:hover {
+  border-color: rgba(196, 181, 253, 0.68);
+  background: rgba(68, 69, 107, 0.92);
+  color: #ffffff;
 }

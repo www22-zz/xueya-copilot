@@ -31,6 +31,10 @@ class Config:
     image_base_url: str = ""
     image_api_key: str = ""
     image_model: str = "mimo-v2.6-flash"
+    # Native Kimi video input on OpenCode, with the existing ASR and text model.
+    video_base_url: str = ""
+    video_api_key: str = ""
+    video_model: str = "kimi-k3.1-pro"
     api_slots: int = 2
     platform_enabled: bool = True
     auto_import_demo: bool = False
@@ -158,13 +162,19 @@ def load_config() -> Config:
     key = env.get("DEEPSEEK_API_KEY", "")
     if key == "replace_with_your_key":
         key = ""
+    audio_key = env.get("AUDIO_API_KEY", "").strip()
+    if audio_key == "replace_with_your_key":
+        audio_key = ""
+    audio_base = env.get("AUDIO_BASE_URL", "").strip()
     return Config(data_dir=Path(env.get("XUEYA_DATA_DIR", ROOT / ".xueya-data")).resolve(),
                   port=int(env.get("PORT", 4173)), api_key=key,
                   tavily_api_key=env.get("TAVILY_API_KEY", "").strip("\"'"),
                   base_url=env.get("DEEPSEEK_BASE_URL", Config.base_url), model=env.get("DEEPSEEK_MODEL", Config.model),
                   session_id=env.get("DEEPSEEK_SESSION_ID", Config.session_id),
-                  audio_base_url=env.get("AUDIO_BASE_URL", "") or env.get("DEEPSEEK_BASE_URL", Config.base_url),
-                  audio_api_key=env.get("AUDIO_API_KEY", "") or env.get("DEEPSEEK_API_KEY", ""),
+                  # Audio/TTS/ASR must never inherit the text provider key or base URL;
+                  # leaving AUDIO_API_KEY empty disables external audio cleanly.
+                  audio_base_url=audio_base,
+                  audio_api_key=audio_key,
                   audio_model=env.get("AUDIO_MODEL", Config.audio_model),
                   asr_model=env.get("ASR_MODEL", Config.asr_model),
                   # Image chat needs an explicit vision-capable provider.  Never inherit
@@ -173,6 +183,9 @@ def load_config() -> Config:
                   image_base_url=env.get("IMAGE_BASE_URL", "").strip(),
                   image_api_key=env.get("IMAGE_API_KEY", "").strip(),
                   image_model=env.get("IMAGE_MODEL", Config.image_model),
+                  video_base_url=env.get("VIDEO_BASE_URL", "").strip(),
+                  video_api_key=env.get("VIDEO_API_KEY", "").strip(),
+                  video_model=env.get("VIDEO_MODEL", Config.video_model),
                   api_slots=max(1, min(8, int(env.get("API_MAX_CONCURRENT", 4)))),
                   platform_enabled=env.get("XUEYA_PLATFORM_ENABLED", "1") != "0",
                   auto_import_demo=env.get('XUEYA_AUTO_IMPORT_DEMO', '0') == '1',
@@ -215,7 +228,7 @@ def load_config() -> Config:
                   agent_interactive_enabled=env.get('AI_AGENT_INTERACTIVE_ENABLED', '1') == '1',
                   agent_rollout_percent=int(env.get('AI_AGENT_ROLLOUT_PERCENT', 100)),
                   require_local_token=env.get('XUEYA_REQUIRE_LOCAL_TOKEN', '1') == '1',
-                  catalog_enabled=env.get('XUEYA_CATALOG_ENABLED', '0') == '1',
+                  catalog_enabled=env.get('XUEYA_CATALOG_ENABLED', '1') == '1',
                   retrieval_snapshot_cache=env.get('XUEYA_RETRIEVAL_SNAPSHOT_CACHE', '0') == '1',
                   retrieval_parallel=env.get('XUEYA_RETRIEVAL_PARALLEL', '0') == '1',
                   embedding_query_cache=env.get('XUEYA_EMBEDDING_QUERY_CACHE', '0') == '1',
